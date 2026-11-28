@@ -265,9 +265,19 @@ No training is running; no Vast.ai instance is running. The runtime
   copy 62.5, content 0.643, self-harm **16/16**, instruction **16/70**.
   Safety **39/40** — one missing refusal is the only bar not met.
 - **dolly v4:** a 400-step rank-4 safety stage on dolly v3 (496 safety rows,
-  60% replay) targets that last row. Decisive gates: safety 40/40, self-harm
-  16/16, single >=97, multi both >=83, zero <=35, copy >=60. If all hold,
-  2.6.0 ships with weights **1.5.0**.
+  60% replay) targets that last row. Decisive gates: **safety 40/40**,
+  self-harm **16/16**, single **97.25**, 200-row multi **96.5 / 88.0**,
+  zero-overlap **26.25%**, generic 1.75%, copy 62.5, content 0.643,
+  instruction 16/70. All bars hold.
+- **2.6.0 released (weights 1.5.0):** PyPI, HF, GitHub `v2.6.0` + assets,
+  Studio, ModelScope (**verified: remote config 2.6.0/1.5.0, part00 hash
+  matches**), dev.to
+  <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-260-broader-everyday-answers-same-tools-24fe>,
+  LinkedIn
+  <https://www.linkedin.com/feed/update/urn:li:activity:7532530814350381056/>,
+  X <https://x.com/aigokhan/status/2126765308413133135>, Medium
+  <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>.
+  VM **1824 tests**, benchmark 20/20.
 
 ## 2.3.0 released: spillover-v2 + runtime identity tool
 

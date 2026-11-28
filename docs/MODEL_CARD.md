@@ -244,18 +244,18 @@ Evidence lives in `research/results/` and
 
 ## Published artifacts
 
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.5.0>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.6.0>
 - GitHub source: <https://github.com/byjameson/atom-zero>
-- Atom Zero PyPI: <https://pypi.org/project/atomzero/2.5.0/>
+- Atom Zero PyPI: <https://pypi.org/project/atomzero/2.6.0/>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
-- 2.5.0 article: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-250-exact-number-only-answers-and-enforced-reply-shape-35fo>
+- 2.6.0 article: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-260-broader-everyday-answers-same-tools-24fe>
 - 2.0.0 article: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-200-a-history-aware-context-adapter-1k0j>
-- Medium: <https://medium.com/@myredditacc9393/atom-zero-2-5-0-exact-number-only-answers-and-enforced-reply-shape-c85f3455418f>
-- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532472023894323200/>
+- Medium: <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532530814350381056/>
 - X: <https://x.com/aigokhan>
-- X post: <https://x.com/aigokhan/status/2126706524902846734>
+- X post: <https://x.com/aigokhan/status/2126765308413133135>
 - Instagram: <https://instagram.com/quantsinner>
 - document formats: <https://github.com/byjameson/atom-zero/blob/main/docs/DOCUMENTS.md>
 
