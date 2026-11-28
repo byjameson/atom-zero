@@ -279,6 +279,35 @@ No training is running; no Vast.ai instance is running. The runtime
   <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>.
   VM **1824 tests**, benchmark 20/20.
 
+## Structured-output scale test (after 2.6.0)
+
+- The 95-row format pack did not transfer (bullet/JSON 0/10). `data/json_pack_v1`
+  scales it 6x: 610 deterministic rows (150 bullet lists, 460 JSON records
+  across five schemas), 549 train / 61 eval, **0 benchmark overlap**.
+- Adapter `checkpoints/adapters_json_v1`: rank 16/8/8, 1800 steps, 65% replay
+  on a combined safety + Dolly replay (22,420 rows), based on the 2.6.0
+  checkpoint.
+- **Result: negative.** Eval loss fell 5.75 -> 2.64 (ppl 314 -> 14) on the 61
+  held-out pack rows, but the instruction benchmark stayed **bullet 0/10,
+  json_keys 0/10** and fell to **14/70**. The adapter memorised its templates
+  without transferring the format. Structured output is a **capacity /
+  tokenizer limit at 63M**, not a data-volume problem; the branch is closed.
+  2.5.0's runtime format layer remains the product path for shapes.
+
+## Next strategic step
+
+The 63M chat model has reached its measurable ceiling: broad data, instruction
+data, safety data and structured data have all been pushed through adapters and
+the remaining gaps (bullets, invented-key JSON, general reasoning) do not move.
+The next real capability step is a **larger model or a different input
+representation**, not another adapter:
+
+1. wider/deeper student (150M+) trained on 200M+ tokens, not the current 50M;
+2. distillation from Qwen2.5-1.5B/7B on a batched, verified corpus;
+3. grid tokenizer + small CNN for ARC, as a separate reasoning track.
+
+All three need a multi-hour GPU run; the 6 GB host is the binding constraint.
+
 ## 2.3.0 released: spillover-v2 + runtime identity tool
 
 - Weights: `checkpoints/atom-zero-63m-2.3.0-spillover-v2` (spillover adapter
