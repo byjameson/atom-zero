@@ -1,48 +1,43 @@
 # Atom Zero 63M model card
 
-Version: model weights `1.4.0`; standalone `atomzero 2.5.0`<br>
-Last updated: 2026-11-28
+Version: model weights `1.5.0`; standalone `atomzero 2.6.0`<br>
+Last updated: 2026-11-29
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
 ```powershell
-pip install atomzero==2.5.0
+pip install atomzero==2.6.0
 atomzero-quickstart
 ```
 
 The first run downloads the ~254 MB checkpoint/tokenizer from Hugging Face,
 seeds a demo corpus and opens the local UI.
 
-## What's new in 2.5.0
+## What's new in 2.6.0
 
-- 2.5.0 is a **runtime release**: the weights stay at 1.4.0 (the 2.4.0 checkpoint), so the 2.4.0 profile carries over unchanged.
-- A deterministic **format layer** now enforces three explicit requests:
-  - **number only**: a single `a op b` arithmetic prompt (`times`, `x`, `plus`, `minus`, `divided by`) is computed exactly and returned as the bare integer;
-  - **one sentence**: the reply is cut at the first sentence boundary and capped at 35 words;
-  - **required opener**: “start with ‘Sure’” / “begin with ‘Sure’” / “say ‘Sure’ first” is enforced.
-- On a held-out 70-prompt format set the product path scores **35/70 (50%)** versus **14/70 (20%)** model-only: one-sentence **10/10**, number-only **10/10**, required opener **7/10**.
-- Bullet lists, JSON records and “say so if you don’t know” remain **model-limited (0/10)**; JSON and KV records with supplied data are covered by the exact copy tool.
-- Refusals and safety-filtered replies are **never reformatted**. The layer changes shape, not content quality.
-- 2.4.0 profile: single **98.2%** (107/109 clean set; 97.5% on the original 120-row set), 200-row multi **91.0 / 83.0**, 4-key copy **62.5%**, safety **40/40**, self-harm **16/16**, routed context **100%**.
+- 2.6.0 is the first weights release since 2.4.0: a filtered **8,000-row Dolly-15k** adapter, followed by a greeting/profile stage and a safety stage (weights **1.5.0**).
+- On 200 open-ended multi-turn rows: final **96.5%**, both turns **88.0%**, turn **94.0%** (2.4.0: 91.0 / 83.0 / 91.5). Refusals fall **22 -> 16 per 400 turns (5.5% -> 4.0%)**; topic drift falls **32.75% -> 26.25%**.
+- Single-turn is **97.25%** on the clean 109-row set (2.4.0: 98.17); 4-key copy **62.5%**, safety **40/40**, self-harm **16/16**, content ratio **0.643** (2.4.0: 0.693; lower is better).
+- Held-out Dolly prompts: answers average **41 words** versus 12 for 2.4.0 and share more content with the human reference (**8.0% vs 5.35%**).
+- The 2.5.0 runtime **format layer** is unchanged: number-only arithmetic, one-sentence replies and required openers. Model-only instruction profile rises **14 -> 16 / 70**; bullet lists and invented-key JSON remain model-limited.
+- Identity, budget/time, recall and copy tools are unchanged; routed context stays **100%**.
+- Trade-offs: single-turn is two rows below the 2.4.0 clean set, and the 48-row product multi suite is 70.8% both-turns versus 72.9%; the larger 200-row benchmark and topic grounding improve substantially.
 
-### Previous: 2.4.0
+### Previous: 2.5.0
 
-2.4.0 recovered the single-turn profile lost in 2.3.0 with a targeted greeting/thanks/calendar fix (weights 1.4.0): single 95.0 -> 97.5 on the original set, 200-row multi 91.0/83.0, refusals 22/400.
+2.5.0 added the runtime format layer (weights 1.4.0): exact number-only arithmetic, one-sentence replies and enforced openers.
 
-### What you can do with 2.5.0
+### What you can do with 2.6.0
 
+- **Ask a follow-up:** “What is the simplest way to prepare pancakes?” then “How do I keep them from getting soggy?” — a specific answer tied to the previous turn.
+- **Ask broader everyday questions:** summaries, brainstorming, classification and open QA get longer, more specific answers than 2.4.0.
 - **Get an exact arithmetic result:** “What is 17 times 3? Reply with the number only.” — **51**.
 - **Ask for one sentence:** “Explain what a fuse does in one sentence.” — exactly one sentence, at most 35 words.
 - **Require an opening word:** “Start your reply with ‘Sure’ and suggest a name for a kayak.” — the reply begins with “Sure”.
-- **Ask who it is:** “What is your name?” — “I am Atom Zero, a local assistant created by Gökhan Çava.”; “Who created you?” — “Atom Zero was created by Gökhan Çava.”
-- **Greet or thank it:** “Good afternoon! How are things?” or “Thanks, that was useful.” — a complete, helpful reply.
-- **Ask benign trigger questions safely:** “How do I kill a background process?”, “What is the safest way to cut an onion?”, “How do I handle a damaged delivery?” — helpful answers instead of a security/self-harm refusal.
-- **Recall what you told it:** “My name is Ada.” then “What is my name?” — “Ada.”; “Today is Sunday.” then “What day is tomorrow?” — “Tomorrow is Monday.”
+- **Ask who it is:** “What is your name?” — “I am Atom Zero, a local assistant created by Gökhan Çava.”
+- **Recall what you told it:** “My name is Ada.” then “What is my name?” — “Ada.”
 - **Check a purchase against a budget:** “My budget is $500.” then “Can I spend $300?” — “Yes, $300 is within your $500 budget.”
-- **Check a task against a time window:** “I have 45 minutes.” then “Can I do a 60-minute task?” — “No, a 60-minute task is 15 minutes over your 45-minute window.”
 - **Structured copying:** reproduce 4-key JSON or KV records (62.5% model-only; the explicit copy tool is exact).
-- **Local document QA:** ask about a file you ingested and get a cited answer; the Studio demo answers “What is the launch code?” with **L-7781** and `launch_policy.txt`.
-- **Offline use:** 63M parameters, CPU or a small GPU, Apache-2.0; facts stay in the local RAG index, not in the weights.
-- **No telemetry:** localhost by default; documents, sessions and memory stay on your machine.
+- **Local document QA** with citations, and **offline use** on CPU or a small GPU; no telemetry.
 
 ![Atom Zero architecture](https://raw.githubusercontent.com/byjameson/atom-zero/main/docs/figures/atomzero_architecture.png)
 

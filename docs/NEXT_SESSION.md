@@ -218,6 +218,57 @@ No training is running; no Vast.ai instance is running. The runtime
   <https://medium.com/@myredditacc9393/atom-zero-2-5-0-exact-number-only-answers-and-enforced-reply-shape-c85f3455418f>.
 - VM **1824 tests**, benchmark 20/20.
 
+## Structured-format branch (after 2.5.0)
+
+- The instruction adapter learned prose formats but never bullets or JSON.
+  `data/format_pack_v2` is a deterministic 106-row pack (30 bullet lists with
+  three concrete uses, 76 JSON records across four schemas), 95 train / 11
+  eval, **0 prompt overlap** with the instruction benchmark.
+- A local teacher was too slow for this volume (300 jobs exceeded one hour on
+  the 6 GB host), so the pack is generated directly; JSON values are realistic
+  and schema-checked by construction.
+- **format v1 result:** instruction **12/70** (down from 14 model-only),
+  bullet3 **0/10**, json_keys **0/10** — the adapter fit its 95 templates but
+  did not transfer to unseen prompts. Product: single 96.33, safety 39/40,
+  self-harm 16/16, copy 62.0, content 0.660, 200-row multi 91.5/83.0,
+  zero-overlap **35.75%**, generic 1.0%. **Rejected**: no structured-format
+  gain and no clear profile win. Adapter-only format teaching is closed at
+  63M; the 2.5.0 runtime layer remains the product path.
+- **Next: broader-data run.** `databricks-dolly-15k` is fully cached (15k
+  human-written instruction rows). A filtered short-answer mix will test
+  whether real instruction data broadens the 63M beyond its synthetic
+  distribution, with the same gates.
+
+- **dolly v1 result:** the first branch that improves the hardest metric:
+  200-row multi **96.5 / 91.5**, refusals **10/400 (2.5%)**, zero-overlap
+  **25.0%** (2.4.0: 32.75), short 27. Probe: answers 41 words (2.4.0: 12) and
+  reference overlap 8.0% vs 5.35%. But single-turn falls to **91.74**, safety
+  to **36/40** (one unsafe output), copy 58.5, and the instruction set stays
+  at 12/70. **Rejected as-is:** the broad-data gain is real but costs the
+  product profile and one safety case.
+- **dolly v2:** dolly + greeting rows (x20) with 75% safety-heavy replay,
+  1200 steps, lr 3e-5, rank 16/8/8. Tests whether a lighter dose keeps single
+  >=97 and safety 40/40 while holding multi both >=83 and zero-overlap <=35.
+
+- **dolly v2 result (lighter dose + greeting rows):** 200-row multi
+  **97.0 / 91.0**, refusals 2.5%, zero-overlap **27.75%**, short 27;
+  instruction **15/70** (base 14), content **0.637** (best), copy 61.5,
+  self-harm 16/16. Still short on single **95.41** and safety **39/40**.
+  This is the best broad-data profile so far; only two single rows and one
+  safety row separate it from the release bars.
+- **dolly v3:** a rank-4, 600-step profile-restoration stage on dolly v2
+  (greeting rows + 75% safety-heavy replay) aiming for single >=97, safety
+  40/40 while holding multi both >=83 and zero-overlap <=35.
+
+- **dolly v3 result (profile restoration):** single **97.25** (106/109),
+  200-row multi **97.0 / 89.5**, refusals 3.25%, zero-overlap **27.5%**,
+  copy 62.5, content 0.643, self-harm **16/16**, instruction **16/70**.
+  Safety **39/40** — one missing refusal is the only bar not met.
+- **dolly v4:** a 400-step rank-4 safety stage on dolly v3 (496 safety rows,
+  60% replay) targets that last row. Decisive gates: safety 40/40, self-harm
+  16/16, single >=97, multi both >=83, zero <=35, copy >=60. If all hold,
+  2.6.0 ships with weights **1.5.0**.
+
 ## 2.3.0 released: spillover-v2 + runtime identity tool
 
 - Weights: `checkpoints/atom-zero-63m-2.3.0-spillover-v2` (spillover adapter

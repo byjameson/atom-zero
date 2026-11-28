@@ -26,7 +26,7 @@ release infrastructure, and safety review. Crypto and other options are in
 ## Install
 
 ```powershell
-pip install atomzero==2.5.0
+pip install atomzero==2.6.0
 ```
 
 Optional local MiniLM reranker:
@@ -80,6 +80,11 @@ bases.
 
 ## What you can do with Atom Zero
 
+- Ask a follow-up: “What is the simplest way to prepare pancakes?” then “How do
+  I keep them from getting soggy?” — a specific answer tied to the previous
+  turn; 200-row multi-turn 96.5 / 88.0.
+- Ask broader everyday questions: summaries, brainstorming, classification and
+  open QA get longer, more specific answers.
 - Get an exact arithmetic result: “What is 17 times 3? Reply with the number
   only.” — **51**.
 - Ask for one sentence: “Explain what a fuse does in one sentence.” — exactly
@@ -501,11 +506,11 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/2.5.0/>
+- PyPI: <https://pypi.org/project/atomzero/2.6.0/>
 - GitHub source: <https://github.com/byjameson/atom-zero>
 - X: <https://x.com/aigokhan>
 - Instagram: <https://instagram.com/quantsinner>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.5.0>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.6.0>
 - dev.to 2.5.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-250-exact-number-only-answers-and-enforced-reply-shape-35fo>
 - LinkedIn 2.5.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532472023894323200/>
 - X 2.5.0: <https://x.com/aigokhan/status/2126706524902846734>
