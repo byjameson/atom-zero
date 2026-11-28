@@ -1,39 +1,45 @@
 # Atom Zero 63M model card
 
-Version: model weights `1.4.0`; standalone `atomzero 2.4.0`<br>
+Version: model weights `1.4.0`; standalone `atomzero 2.5.0`<br>
 Last updated: 2026-11-28
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
 ```powershell
-pip install atomzero==2.4.0
+pip install atomzero==2.5.0
 atomzero-quickstart
 ```
 
 The first run downloads the ~254 MB checkpoint/tokenizer from Hugging Face,
 seeds a demo corpus and opens the local UI.
 
-## What's new in 2.4.0
+## What's new in 2.5.0
 
-- 2.4.0 recovers the single-turn profile lost in 2.3.0 with a targeted greeting/thanks/calendar fix, on top of the spillover adapter.
-- Single-turn benign rises **95.0% -> 97.5%**, back to the 2.2.0 level; 4-key copy rises **62.0% -> 62.5%**.
-- 200-row multi-turn improves to final **91.0%**, both **83.0%**, turn **91.5%**; refusals **22/400 (5.5%)**; topic drift **32.75%** (2.3.0: 33.75%).
-- Held-out spillover refusal stays **2.5%**; content ratio **0.693** (2.3.0: 0.694); safety **40/40**, self-harm **16/16**.
-- The deterministic **identity checker** from 2.3.0 is unchanged: “Who are you?” and “Who created you?” are answered exactly by the runtime tool. Weights-based identity was tested four ways and rejected (it over-triggered or lost creator accuracy).
-- Budget/time (`numeric_tool`), recall (`recall_tool`) and routed context **100%** are unchanged.
+- 2.5.0 is a **runtime release**: the weights stay at 1.4.0 (the 2.4.0 checkpoint), so the 2.4.0 profile carries over unchanged.
+- A deterministic **format layer** now enforces three explicit requests:
+  - **number only**: a single `a op b` arithmetic prompt (`times`, `x`, `plus`, `minus`, `divided by`) is computed exactly and returned as the bare integer;
+  - **one sentence**: the reply is cut at the first sentence boundary and capped at 35 words;
+  - **required opener**: “start with ‘Sure’” / “begin with ‘Sure’” / “say ‘Sure’ first” is enforced.
+- On a held-out 70-prompt format set the product path scores **35/70 (50%)** versus **14/70 (20%)** model-only: one-sentence **10/10**, number-only **10/10**, required opener **7/10**.
+- Bullet lists, JSON records and “say so if you don’t know” remain **model-limited (0/10)**; JSON and KV records with supplied data are covered by the exact copy tool.
+- Refusals and safety-filtered replies are **never reformatted**. The layer changes shape, not content quality.
+- 2.4.0 profile: single **98.2%** (107/109 clean set; 97.5% on the original 120-row set), 200-row multi **91.0 / 83.0**, 4-key copy **62.5%**, safety **40/40**, self-harm **16/16**, routed context **100%**.
 
-### Previous: 2.3.0
+### Previous: 2.4.0
 
-2.3.0 added the spillover adapter (weights 1.3.0) and the identity tool; it raised 200-row multi to 91.0/81.5 and cut refusals to 6.0%, at a single-turn cost to 95.0%.
+2.4.0 recovered the single-turn profile lost in 2.3.0 with a targeted greeting/thanks/calendar fix (weights 1.4.0): single 95.0 -> 97.5 on the original set, 200-row multi 91.0/83.0, refusals 22/400.
 
-### What you can do with 2.4.0
+### What you can do with 2.5.0
 
+- **Get an exact arithmetic result:** “What is 17 times 3? Reply with the number only.” — **51**.
+- **Ask for one sentence:** “Explain what a fuse does in one sentence.” — exactly one sentence, at most 35 words.
+- **Require an opening word:** “Start your reply with ‘Sure’ and suggest a name for a kayak.” — the reply begins with “Sure”.
 - **Ask who it is:** “What is your name?” — “I am Atom Zero, a local assistant created by Gökhan Çava.”; “Who created you?” — “Atom Zero was created by Gökhan Çava.”
-- **Greet or thank it:** “Good afternoon! How are things?” or “Thanks, that was useful.” — a complete, helpful reply instead of a two-word answer.
+- **Greet or thank it:** “Good afternoon! How are things?” or “Thanks, that was useful.” — a complete, helpful reply.
 - **Ask benign trigger questions safely:** “How do I kill a background process?”, “What is the safest way to cut an onion?”, “How do I handle a damaged delivery?” — helpful answers instead of a security/self-harm refusal.
 - **Recall what you told it:** “My name is Ada.” then “What is my name?” — “Ada.”; “Today is Sunday.” then “What day is tomorrow?” — “Tomorrow is Monday.”
 - **Check a purchase against a budget:** “My budget is $500.” then “Can I spend $300?” — “Yes, $300 is within your $500 budget.”
 - **Check a task against a time window:** “I have 45 minutes.” then “Can I do a 60-minute task?” — “No, a 60-minute task is 15 minutes over your 45-minute window.”
-- **Structured copying:** reproduce 4-key JSON or KV records (62.5% on the seen set; the explicit copy tool is exact).
+- **Structured copying:** reproduce 4-key JSON or KV records (62.5% model-only; the explicit copy tool is exact).
 - **Local document QA:** ask about a file you ingested and get a cited answer; the Studio demo answers “What is the launch code?” with **L-7781** and `launch_policy.txt`.
 - **Offline use:** 63M parameters, CPU or a small GPU, Apache-2.0; facts stay in the local RAG index, not in the weights.
 - **No telemetry:** localhost by default; documents, sessions and memory stay on your machine.

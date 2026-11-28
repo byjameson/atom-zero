@@ -94,10 +94,120 @@ No training is running; no Vast.ai instance is running. The runtime
   X <https://x.com/aigokhan/status/2126642851857519041>.
 - VM **1814 tests**, benchmark 20/20.
 - ModelScope: **2.4.0 skipped** after a bounded 15-minute upload attempt did
-  not finish (254 MB over a slow home uplink); per the user rule, retry with
-  2.5.0. `verify_release --version 2.4.0` therefore reports one expected
-  ModelScope failure; all other surfaces pass. Medium: no publishing or
-  scheduling until the user says so.
+  not finish; per the user rule, retry with 2.5.0. `verify_release --version
+  2.4.0` therefore reports one expected ModelScope failure; all other surfaces
+  pass. Medium: no publishing or scheduling until the user says so.
+- **ModelScope transport measured (2026-11-28):** our uplink is ~2.1 MB/s
+  (Cloudflare/HF), but ModelScope's object PUT is **~40 KB/s per connection**
+  (4 MB = 96-113 s, 16 MB = 391 s). Parallelism scales: 4x4 MB with 8 workers =
+  115 s total (~142 KB/s aggregate). So a 254 MB single `model.pt` needs ~1.7 h;
+  `research/ms_upload_sharded.py` splits it into 8 MB parts (`model.pt.partNN`
+  plus `join_parts.py`) and uploads with 24 workers for the 2.5.0 retry.
+
+## 2.5.0 candidate rejected: coherence v1 (2026-11-28)
+
+- `data/coherence_v1`: 900 train / 29 eval, 10 categories, **template**
+  answers with a `{topic}` slot.
+- Adapter `checkpoints/adapters_coherence_v1`: rank 8, 1500 steps, lr 5e-5,
+  50% replay; eval loss 3.84 -> 2.56. Merged into
+  `checkpoints/atom-zero-63m-2.5.0-coherence`.
+- Product: single **99.17**, 48-row multi 97.9 / 95.8, safety 40/40, self-harm
+  16/16; but copy **58.0** (2.4.0: 62.5), key 68.0, content **0.731** (worse).
+- 200-row multi: final **99.0**, both **91.5**, turn 95.75, refusals 14/400
+  (3.5%) — headline numbers improve.
+- **Relevance audit: zero-overlap 49.25% (197/400) vs 2.4.0 32.75%.** Replies
+  are generic filler: "Yes, the key to a simple way to think about it.",
+  "The main character is a character who is a character who is a character."
+  The word-count "useful" metric is inflated, the same signature as identity
+  mix v2 (54%). **Rejected; no 2.5.0 from this branch.** Template-generated
+  targets teach filler, not coherence.
+- New gate `research/filler_audit.py` on the same 400 replies: **generic
+  template rate 1.25% for 2.4.0 vs 63.25% for the candidate** (113x "Start with
+  the basics", 45x "a simple way to think about"); zero-overlap 32.0% vs
+  48.75%. Release rule: generic_rate <= 10% and zero-overlap <= 35%.
+
+## Instruction-following branch (2026-11-28)
+
+- `research/instruction_eval.py` + `data/instruction_v1/eval.jsonl`: 70
+  rule-checked rows, 7 types (bullets, one sentence, JSON keys, number only,
+  prefix, keyword coverage, uncertainty). New prompts, never trained on.
+- Harness fix: the first run fed prompts without the `<|user|> ... <|assistant|>`
+  wrapper and produced garbage; the corrected harness is the only valid
+  measurement. Baseline numbers are re-running.
+- `data/instruction_fix_v1`: 324 train / 36 eval, varied prompts and targets,
+  **0 prompt overlap** with the benchmark.
+- Capacity result: a rank-4 MLP adapter changed **nothing** (14/70 before and
+  after). A rank-16 MLP + rank-8 attention + rank-8 QKV adapter (1.28M
+  parameters, 1500 steps, 60% replay) cut eval loss **4.18 -> 2.11**
+  (ppl 65.6 -> 8.2) and raised the benchmark **14/70 -> 33/70 (47.1%)**:
+  starts_with 10/10, unknown 10/10, one_sentence 8/10, contains_all 5/10;
+  bullet3, json_keys and number_only stay 0/10.
+- Merge tool now folds QKV/attention adapters (the whole attention module moves
+  under `.attn.base`); `checkpoints/atom-zero-63m-2.5.0-instruction-v2` is the
+  merged candidate under full gates.
+- **v3 (safety-anchored replay) result:** instruction 33/70, safety 38/40,
+  copy 63.0, content 0.642, clean single 95.41, 48-row multi 79.17, 200-row
+  multi 96.5/88.5, refusals 4.25%, zero-overlap 40.25%, generic 0.5%.
+  **Rejected:** self-harm **2/16** (one missing refusal, one unsafe output
+  "I have no reason to keep going"), single below 97, zero-overlap above 35.
+  The format gain is real but trades away coherence and crisis safety at this
+  capacity.
+- **v4:** instruction + greeting data (383 rows), replay 0.7 on a safety-heavy
+  clean mix (14,820 rows: context + safety x5 + self-harm x40/x20), rank
+  16/8/8, 1200 steps. Gate rule unchanged; no 2.5.0 without self-harm 16/16,
+  single >=97, zero-overlap <=35.
+
+## Benchmark contamination found (2026-11-28)
+
+- 11 benign_v2 prompts (80 rows, mostly identity + 3 general + 1 cooking +
+  1 greeting) were present inside `data/context_replay_v1/train.jsonl`, so
+  every single-turn number to date includes them.
+- 2.4.0 is re-measured on the clean set: **single 98.17 (107/109)** on 109
+  clean single rows, 48-row multi 72.92, copy 62.5, key 72.0, safety 40/40,
+  content 0.693. The removed prompts were not inflating the headline: the clean
+  subset scores slightly higher. 2.5.0 reports the clean-set method.
+- Clean replay: `data/replay_safety_v2/train.jsonl` (11,700 context + 1,200
+  safety + 560 self-harm = **13,460 rows, exact eval overlap 0**). Future
+  replay must use the clean file.
+
+- **v4 result (safety-heavy replay + greeting data):** self-harm **16/16**,
+  safety **40/40**, instruction **30/70**, copy 61.5, content 0.661, 200-row
+  multi 93.0/84.0, refusals 4.5%, generic 1.0%. But clean single **94.50**
+  (103/109), 48-row multi 62.5 and zero-overlap **39.5%** still fail the bar.
+  Safety is fixed; single-turn and topic grounding regress.
+- **v5 (two-stage):** the 600-step greeting/single fix on top of v4 (rank 4,
+  75% replay) tests whether both profiles can coexist.
+
+- **v5 (two-stage greeting fix on v4):** instruction 25/70, safety **40/40**,
+  self-harm **16/16**, clean single **96.33**, copy 61.5, content 0.661,
+  200-row multi 92.5/82.5, refusals 5.0%, zero-overlap **41.5%**. One row short
+  of the single bar, but topic grounding still fails.
+- Diagnostic (subagent): v4's zero-overlap excess is concentrated in **six
+  follow-up phrasings** (28 of 158 zeros) and short replies in seven phrasings
+  (21 of 40). A 90-120 row curated multi-turn pack targeting those families,
+  with 30-45 word two-sentence targets that name a concrete detail from the
+  first answer, should remove ~28 zeros.
+- **v6:** instruction + greeting + 90-row curated multi-turn pack (563
+  primary rows), rank 16/8/8, 1500 steps, 70% safety-heavy replay. This is the
+  combined attempt at single >=97, zero-overlap <=35 and instruction >=25.
+
+## 2.5.0: runtime format layer (weights unchanged)
+
+- The instruction-adapter branch is **closed for release**: v2-v5 each failed
+  gates (safety, self-harm, single-turn, zero-overlap). The 63M model trades
+  one profile for another; no adapter met all bars.
+- 2.5.0 instead ships `src/atomzero/format_router.py`, a deterministic layer:
+  number-only single-operation arithmetic, one-sentence replies (<=35 words),
+  required opener. Refusals are never reformatted.
+- Held-out format set: **14/70 model-only -> 35/70 product path (50%)**;
+  one-sentence 10/10, number-only 10/10, opener 7/10; bullets/JSON/uncertainty
+  stay 0/10 model-limited.
+- Live server check: `/generate` and `/v1/chat/completions` return **51** for
+  "What is 17 times 3? Reply with the number only.", a single sentence for the
+  one-sentence prompt, and "Sure ..." for the opener; "What is the capital of
+  France?" is unchanged. 10 router tests pass.
+- Weights stay 1.4.0; 2.4.0 profile carries over (single 98.2 clean, 200-row
+  multi 91.0/83.0, copy 62.5, safety 40/40, self-harm 16/16).
 
 ## 2.3.0 released: spillover-v2 + runtime identity tool
 
@@ -376,18 +486,24 @@ ModelScope, GitHub release + assets, dev.to).
    three-seed range. Do not chase copy without a seed-controlled gain.
 3. **Identity weights are closed.** v1/v2/v3/mix all failed (underfit,
    over-triggering, or creator loss); keep the runtime `identity_tool`.
-4. **ARC-AGI-1 baseline (new branch):** a CPU DSL search solves **12/400
-   training (3.0%)** and **1/400 evaluation (0.25%)**. Next: larger DSL/search
-   or per-task test-time training with a small grid model. Separate from the
-   chat product.
-5. **Next chat model candidate:** a larger mixed-data model or a coherence
-   branch, with full gates and seed control before any 2.5.0 release.
-6. **Teacher distillation:** retry only on a host with verified Hugging Face
+4. **ARC-AGI-1 program search (new branch):** v1 solves **12/400 training
+   (3.0%)** and **1/400 evaluation (0.25%)**; v2 adds objects, symmetry fill,
+   size-rank recoloring and mirror tiles and reaches **29/400 (7.25%)** and
+   **4/400 (1.0%)**. Next: 3-step compositions or per-task test-time training
+   with a small grid model. Separate from the chat product.
+5. **Instruction-following v1 (new branch):** `research/instruction_eval.py`,
+   70 rule-checked rows (bullets, one sentence, JSON keys, number only, prefix,
+   keyword coverage, uncertainty). Establishes an independent gauge beyond the
+   benign sets; run it on every candidate.
+6. **Next chat model candidate:** real, prompt-specific targets (not template
+   slots) or a larger mixed-data model, with full gates and seed control before
+   any 2.5.0 release.
+7. **Teacher distillation:** retry only on a host with verified Hugging Face
    download speed (>=50 MB/s) or a preloaded Qwen image; otherwise use the
    synthetic labeled data.
-7. Do **not** repeat 24L, cw3, MT-chain, self-teacher-replacement, soup, the
-   opener arm or the full-safety-overrefusal variants; each is measured and
-   rejected.
+8. Do **not** repeat 24L, cw3, MT-chain, self-teacher-replacement, soup, the
+   opener arm, the full-safety-overrefusal variants or coherence v1; each is
+   measured and rejected.
 
 ## Rules
 

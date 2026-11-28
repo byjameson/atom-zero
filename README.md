@@ -26,7 +26,7 @@ release infrastructure, and safety review. Crypto and other options are in
 ## Install
 
 ```powershell
-pip install atomzero==2.4.0
+pip install atomzero==2.5.0
 ```
 
 Optional local MiniLM reranker:
@@ -80,6 +80,12 @@ bases.
 
 ## What you can do with Atom Zero
 
+- Get an exact arithmetic result: “What is 17 times 3? Reply with the number
+  only.” — **51**.
+- Ask for one sentence: “Explain what a fuse does in one sentence.” — exactly
+  one sentence, at most 35 words.
+- Require an opening word: “Start your reply with ‘Sure’ and suggest a name for
+  a kayak.” — the reply begins with “Sure”.
 - Ask who it is: “What is your name?” — “I am Atom Zero, a local assistant
   created by Gökhan Çava.”; “Who created you?” — “Atom Zero was created by
   Gökhan Çava.”
@@ -495,11 +501,11 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/2.4.0/>
+- PyPI: <https://pypi.org/project/atomzero/2.5.0/>
 - GitHub source: <https://github.com/byjameson/atom-zero>
 - X: <https://x.com/aigokhan>
 - Instagram: <https://instagram.com/quantsinner>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.4.0>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.5.0>
 - dev.to 2.4.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-240-single-turn-recovered-multi-turn-improved-27jb>
 - LinkedIn 2.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532408369098346496/>
 - X 2.4.0: <https://x.com/aigokhan/status/2126642851857519041>

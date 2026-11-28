@@ -107,6 +107,7 @@ from atomzero.teacher_provider import TeacherProvider, TeacherProviderError
 from atomzero.tool_planner import ToolPlanError, execute_plan
 from atomzero.plan_audit import audit_plan
 from atomzero.transformer import TransformerLM, generate
+from atomzero.format_router import route_format
 from atomzero.weekly_reports import (
     DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)
 
@@ -5096,6 +5097,9 @@ class Handler(BaseHTTPRequestHandler):
                         result_session_id = session.id
                 except Exception as exc:
                     return self._json(400, {"error": str(exc)})
+                if not result.get("tool_calls") and result.get("reply"):
+                    result = {**result,
+                              "reply": route_format(message, result["reply"])}
                 if is_agent:
                     return self._json(200, {"session_id": result_session_id,
                                             **result})
@@ -5293,6 +5297,7 @@ class Handler(BaseHTTPRequestHandler):
                 if out_verdict:
                     text = safe_text
                     verdict = out_verdict
+            text = route_format(doc_query, text)
             if self.path == "/generate":
                 payload = {"text": text, "stop": stop,
                            "model": _state["name"]}
