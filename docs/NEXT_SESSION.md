@@ -208,6 +208,15 @@ No training is running; no Vast.ai instance is running. The runtime
   France?" is unchanged. 10 router tests pass.
 - Weights stay 1.4.0; 2.4.0 profile carries over (single 98.2 clean, 200-row
   multi 91.0/83.0, copy 62.5, safety 40/40, self-harm 16/16).
+- **Published 2.5.0:** PyPI, HF card/config, GitHub release `v2.5.0` +
+  wheel/sdist, Studio, **ModelScope (31 sharded parts, stale `model.pt`
+  removed)**, dev.to
+  <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-250-exact-number-only-answers-and-enforced-reply-shape-35fo>,
+  LinkedIn
+  <https://www.linkedin.com/feed/update/urn:li:activity:7532472023894323200/>,
+  X <https://x.com/aigokhan/status/2126706524902846734>, Medium (import route)
+  <https://medium.com/@myredditacc9393/atom-zero-2-5-0-exact-number-only-answers-and-enforced-reply-shape-c85f3455418f>.
+- VM **1824 tests**, benchmark 20/20.
 
 ## 2.3.0 released: spillover-v2 + runtime identity tool
 

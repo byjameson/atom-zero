@@ -506,9 +506,9 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - X: <https://x.com/aigokhan>
 - Instagram: <https://instagram.com/quantsinner>
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.5.0>
-- dev.to 2.4.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-240-single-turn-recovered-multi-turn-improved-27jb>
-- LinkedIn 2.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532408369098346496/>
-- X 2.4.0: <https://x.com/aigokhan/status/2126642851857519041>
+- dev.to 2.5.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-250-exact-number-only-answers-and-enforced-reply-shape-35fo>
+- LinkedIn 2.5.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532472023894323200/>
+- X 2.5.0: <https://x.com/aigokhan/status/2126706524902846734>
 - Quickstart: <https://github.com/byjameson/atom-zero/blob/main/docs/QUICKSTART_ATOMZERO.md>
 - Model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD.md>
 - Full project map: <https://github.com/byjameson/atom-zero/blob/main/docs/PROJECT_OVERVIEW.md>
@@ -593,7 +593,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-180-the-first-7b-teacher-promotion-lo0>
-- Medium: <https://medium.com/@myredditacc9393/atom-zero-1-9-0-fewer-refusals-copy-held-coherence-is-next-6bfdf07d7fef>
+- Medium: <https://medium.com/@myredditacc9393/atom-zero-2-5-0-exact-number-only-answers-and-enforced-reply-shape-c85f3455418f>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7531941922496475136/>
 - X post: <https://x.com/aigokhan/status/2126176327703179348>
 - Contact: **gokhancava@gmail.com**
