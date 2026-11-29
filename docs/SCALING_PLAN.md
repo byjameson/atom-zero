@@ -105,8 +105,9 @@ esearch/make_chat_corpus_scaled.py streams public datasets with the 8k
   BPE and writes uint16 tokens with <|end|> separators.
 - data/scratch_corpus_v1: **200,000,096 tokens** (TinyStories; smoke of the
   pipeline).
-- data/scratch_corpus_v2: balanced quotas TinyStories 80M, wikitext 50M,
-  Dolly 5M, UltraChat 70M; building.
+- data/scratch_corpus_v2: **200,001,120 tokens**; TinyStories 80,000,136,
+  wikitext 50,000,263, Dolly 3,219,170, UltraChat 66,781,551; 400,002,240
+  bytes uint16.
 - Dense pilot config: TransformerLM(8192, 1024, 12, 16, 4096, max_seq=512)
   = **160.1M parameters**; trainer 
 esearch/train_dense_lm.py uses gradient
