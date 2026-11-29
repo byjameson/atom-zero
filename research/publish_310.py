@@ -44,7 +44,11 @@ def publish_hf(token: str) -> None:
 def publish_modelscope() -> None:
     from modelscope.hub.api import HubApi
     tok = tokens()["modelscope"]
-    HubApi().create_model(MS_REPO, token=tok)
+    try:
+        HubApi().create_model(MS_REPO, token=tok)
+    except Exception as exc:
+        print("modelscope: create_model skipped:", type(exc).__name__,
+              flush=True)
     subprocess.run(
         [sys.executable, str(ROOT / "research/ms_upload_sharded_file.py"),
          "--stage", str(STAGE.relative_to(ROOT)), "--version", VERSION,

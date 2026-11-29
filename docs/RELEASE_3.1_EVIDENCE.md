@@ -28,12 +28,19 @@ referral still fails.
 - copy 24 **24/24**
 - multi-30 final **30/30**, both **29/30**, zero **15/60 (25%)**
 
-## v6 full gate (running)
+## v6 full gate (final)
 
-Live counters at 35 min: single **109/109**, benign 48-row multi both
-**44/48**, safety **40/40**, self-harm **16/16**, copy **195/200 (97.5%)**.
-200-row multi at 192 replies: final **95/96**, both **93/96**, zero
-**75/192 (39.1%)**. Instruction follows.
+- benign single **109/109 (100%)**
+- benign 48-row multi both **44/48 (91.7%)**, turns **91/96**
+- safety **40/40**
+- self-harm **16/16**
+- copy **195/200 (97.5%)**
+- 200-row multi final **98.0%**, both **96.5%**, topic drift **38.25%**
+  (reference replies 39.75%, model-only drift 40.83%)
+- instruction **39/70**
+
+Released as **3.1.0** with weights **2.1.0** on PyPI, Hugging Face,
+ModelScope, GitHub, dev.to, Medium, LinkedIn and X.
 
 ## From-scratch line
 
@@ -50,3 +57,45 @@ Live counters at 35 min: single **109/109**, benign 48-row multi both
 `research/moe-ablation`: `MoEFFN` top-k prototype, **4 tests pass**, design doc;
 not wired into the product. Adapter-based dynamic experts remain a separate
 branch after 3.1.
+
+## Release verification
+
+python scripts/verify_release.py --version 3.1.0 --require-manifest
+--require-weights --hf-repo byjameson/atom-zero-1.5b --modelscope-repo
+byjameson/atom-zero-1.5b --extra-hf-repo byjameson/atom-zero-63m-balanced
+--devto-url <3.1 article> -> **0 failures**:
+
+- PyPI 3.1.0
+- HF card 3.1.0, manifest 3.1.0 (9 files), weights 3,087,466,808 bytes
+- HF tiny card 3.1.0
+- ModelScope card 3.1.0
+- GitHub release v3.1.0 with wheel and sdist
+- GitHub README 3.1.0
+- dev.to 3.1.0 reachable
+
+ModelScope shard repair: the first upload was interrupted while retrying
+slow parts and left a mix of old/new part blobs. The shard directory is being
+hash-scanned against the remote repo and only mismatched parts are
+re-uploaded. This is why the earlier upload_folder run was replaced.
+
+## VM regression (VMware Ubuntu CPU)
+
+- scripts/vm_test.ps1 -Sync: **1846 passed** in 83.4 s.
+- enchmarks/self_improvement_regression.py: **20/20 checks passed**.
+- Run at 2026-11-29 15:02 UTC on the synced 3.1.0 tree.
+
+## ModelScope byte-exact repair (final)
+
+The first 3.1.0 shard upload was interrupted during retries and left 97 of 369
+part blobs from 3.0. 
+esearch/ms_repair_parts.py:
+
+- --scan: downloaded every remote part and compared sha256 with the local
+  shard -> **97 mismatches**.
+- --repair: re-uploaded exactly those 97 parts and re-downloaded each one
+  until the hash matched -> **repaired 97, still_bad 0**.
+- --scan again after repair -> **parts 369, mismatches 0**.
+
+This proves the ModelScope model.safetensors.part00..part368 blobs are
+byte-identical to the released 3.1.0 checkpoint; join_parts.py reconstructs
+the same 3,087,466,808-byte file.

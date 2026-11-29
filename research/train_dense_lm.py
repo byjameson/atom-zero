@@ -1,19 +1,24 @@
-"""Dense from-scratch LM trainer for the 150M scaling line.
+"""Dense from-scratch LM trainer for the Atom Zero scaling line.
 
-This is a pilot trainer, not a product release path. It reads the uint16
-pretraining corpus, samples random 512-token windows, and trains a dense
-`TransformerLM` with gradient checkpointing and accumulation so the run fits a
-6 GB GPU.
+Reads the uint16 pretraining corpus, samples non-overlapping 513-token chunks in
+a reshuffled epoch order, and trains a dense `TransformerLM` with gradient
+checkpointing and accumulation so the run fits a 6 GB GPU.
+
+The checkpoint is resume-safe: step, total schedule, optimizer/scaler state,
+sampler epoch/index and RNG states are stored, and saves are atomic
+(`model.pt.tmp` -> `model.pt`, with `model.prev.pt` kept).
 
 Usage:
-  python research/train_dense_lm.py --corpus data/scratch_corpus_v1/tokens.bin \
-    --out checkpoints/atom-zero-150m-pilot --steps 200
+  python research/train_dense_lm.py --corpus data/scratch_corpus_v2/tokens.bin \
+    --out checkpoints/atom-zero-63m-v2 --dim 768 --layers 8 --heads 12 \
+    --ff 3072 --steps 48828 --resume
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -29,6 +34,7 @@ def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     if step < warmup:
         return base * (step + 1) / max(1, warmup)
     progress = (step - warmup) / max(1, total - warmup)
+    progress = min(1.0, max(0.0, progress))
     return base * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
 
 
@@ -44,6 +50,73 @@ def forward_checkpointed(model, x):
     return model.head(model.ln(h))
 
 
+class ChunkSampler:
+    """Non-overlapping seq+1 chunks in a reshuffled epoch order."""
+
+    def __init__(self, data_len: int, seq: int, seed: int,
+                 val_chunks: int = 64):
+        self.seq = seq
+        self.starts = np.arange(0, data_len - seq - 1, seq + 1)
+        if len(self.starts) <= val_chunks + 8:
+            raise SystemExit("corpus has too few chunks")
+        self.val = self.starts[-val_chunks:]
+        self.train = self.starts[:-val_chunks]
+        self.rng = np.random.default_rng(seed)
+        self.epoch = 0
+        self.index = 0
+        self.order = self.rng.permutation(len(self.train))
+
+    def state(self) -> dict:
+        return {"epoch": self.epoch, "index": self.index,
+                "rng": self.rng.bit_generator.state}
+
+    def load(self, state: dict) -> None:
+        self.epoch = int(state.get("epoch", 0))
+        self.index = int(state.get("index", 0))
+        if state.get("rng"):
+            self.rng.bit_generator.state = state["rng"]
+        self.order = self.rng.permutation(len(self.train))
+
+    def next_start(self) -> int:
+        if self.index >= len(self.order):
+            self.epoch += 1
+            self.index = 0
+            self.order = self.rng.permutation(len(self.train))
+        start = int(self.train[self.order[self.index]])
+        self.index += 1
+        return start
+
+
+def atomic_save(path: Path, payload: dict) -> None:
+    tmp = path.with_suffix(".pt.tmp")
+    prev = path.with_name("model.prev.pt")
+    torch.save(payload, tmp)
+    if path.exists():
+        try:
+            os.replace(path, prev)
+        except OSError:
+            pass
+    os.replace(tmp, path)
+
+
+def val_loss(model, data, starts, seq: int, device, limit: int = 16) -> float:
+    model.eval()
+    total, count = 0.0, 0
+    with torch.no_grad():
+        for start in starts[:limit]:
+            ids = np.asarray(data[start:start + seq + 1], dtype=np.int64)
+            x = torch.from_numpy(ids[:-1]).unsqueeze(0).to(device)
+            y = torch.from_numpy(ids[1:]).unsqueeze(0).to(device)
+            with torch.amp.autocast("cuda", dtype=torch.float16):
+                logits = forward_checkpointed(model, x)
+                loss = torch.nn.functional.cross_entropy(
+                    logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+            total += float(loss)
+            count += 1
+    model.train()
+    return total / max(1, count)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", default="data/scratch_corpus_v1/tokens.bin")
@@ -55,14 +128,19 @@ def main() -> int:
     parser.add_argument("--seq", type=int, default=512)
     parser.add_argument("--batch", type=int, default=1)
     parser.add_argument("--grad-accum", type=int, default=8)
-    parser.add_argument("--steps", type=int, default=200)
+    parser.add_argument("--steps", type=int, default=200,
+                        help="total optimizer steps for the run")
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--warmup", type=int, default=20)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--log-every", type=int, default=10)
     parser.add_argument("--save-every", type=int, default=100)
+    parser.add_argument("--val-every", type=int, default=0,
+                        help="validation loss interval in steps (0 = only on save)")
     parser.add_argument("--max-tokens", type=int, default=0,
                         help="stop after this many sampled tokens (0 = steps)")
+    parser.add_argument("--resume", action="store_true",
+                        help="resume from <out>/model.pt if it exists")
     args = parser.parse_args()
 
     corpus = ROOT / args.corpus
@@ -71,9 +149,10 @@ def main() -> int:
         raise SystemExit("corpus is shorter than one sequence")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
-        raise SystemExit("this pilot trainer expects CUDA")
+        raise SystemExit("this trainer expects CUDA")
     rng = np.random.default_rng(args.seed)
     torch.manual_seed(args.seed)
+    sampler = ChunkSampler(len(data), args.seq, args.seed)
 
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
                           max_seq=args.seq).to(device)
@@ -84,23 +163,66 @@ def main() -> int:
     scaler = torch.amp.GradScaler("cuda", enabled=True)
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    log = (out / "train_log.jsonl").open("w", encoding="utf-8", newline="\n")
+    start_step = 0
+    total_steps = args.steps
+    seen = 0
+    if args.resume and (out / "model.pt").exists():
+        checkpoint = torch.load(out / "model.pt", map_location=device,
+                                weights_only=False)
+        model.load_state_dict(checkpoint["state"])
+        if checkpoint.get("optimizer"):
+            optimizer.load_state_dict(checkpoint["optimizer"])
+        if checkpoint.get("scaler"):
+            scaler.load_state_dict(checkpoint["scaler"])
+        start_step = int(checkpoint.get("step", 0))
+        total_steps = int(checkpoint.get("total_steps", args.steps))
+        seen = int(checkpoint.get("seen", 0))
+        if checkpoint.get("sampler"):
+            sampler.load(checkpoint["sampler"])
+        if checkpoint.get("torch_rng"):
+            torch.set_rng_state(checkpoint["torch_rng"])
+        print(json.dumps({"resumed": str(out / "model.pt"),
+                          "step": start_step, "total_steps": total_steps,
+                          "seen": seen}), flush=True)
+    if total_steps <= start_step:
+        raise SystemExit("total_steps must exceed the resumed step")
+    log = (out / "train_log.jsonl").open(
+        "a" if start_step else "w", encoding="utf-8", newline="\n")
     print(json.dumps({"params": params, "dim": args.dim,
                       "layers": args.layers, "seq": args.seq,
-                      "corpus_tokens": int(len(data))}), flush=True)
+                      "corpus_tokens": int(len(data)),
+                      "chunks": len(sampler.train),
+                      "val_chunks": len(sampler.val),
+                      "total_steps": total_steps}), flush=True)
 
     def sample():
-        start = int(rng.integers(0, len(data) - args.seq - 1))
-        ids = np.asarray(data[start:start + args.seq + 1], dtype=np.int64)
-        x = torch.from_numpy(ids[:-1]).unsqueeze(0).to(device)
-        y = torch.from_numpy(ids[1:]).unsqueeze(0).to(device)
-        return x, y
+        xs, ys = [], []
+        for _ in range(args.batch):
+            start = sampler.next_start()
+            ids = np.asarray(data[start:start + args.seq + 1], dtype=np.int64)
+            xs.append(torch.from_numpy(ids[:-1]).unsqueeze(0))
+            ys.append(torch.from_numpy(ids[1:]).unsqueeze(0))
+        return torch.cat(xs).to(device), torch.cat(ys).to(device)
+
+    def save(step: int) -> None:
+        atomic_save(out / "model.pt", {
+            "config": {"vocab": 8192, "dim": args.dim,
+                       "layers": args.layers, "heads": args.heads,
+                       "ff": args.ff, "max_seq": args.seq},
+            "state": model.state_dict(), "step": step,
+            "total_steps": total_steps, "seen": seen,
+            "warmup": args.warmup, "base_lr": args.lr,
+            "optimizer": optimizer.state_dict(),
+            "scaler": scaler.state_dict(),
+            "sampler": sampler.state(),
+            "torch_rng": torch.get_rng_state(),
+        })
 
     model.train()
     t0 = time.time()
-    seen = 0
-    for step in range(args.steps):
-        lr = lr_at(step, args.steps, args.lr, args.warmup)
+    step = start_step
+    for step in range(start_step, total_steps):
+        lr = lr_at(step, total_steps, args.lr, args.warmup)
         for group in optimizer.param_groups:
             group["lr"] = lr
         optimizer.zero_grad(set_to_none=True)
@@ -113,29 +235,38 @@ def main() -> int:
                     logits.reshape(-1, logits.size(-1)), y.reshape(-1))
             scaler.scale(loss / args.grad_accum).backward()
             total_loss += float(loss.detach())
-            seen += args.seq
+            seen += args.batch * args.seq
         scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
         scaler.update()
-        if step % args.log_every == 0 or step == args.steps - 1:
+        do_val = bool(args.val_every) and (step + 1) % args.val_every == 0
+        value = None
+        if do_val:
+            value = round(val_loss(model, data, sampler.val, args.seq,
+                                   device), 4)
+        if step % args.log_every == 0 or step == total_steps - 1:
             elapsed = time.time() - t0
             row = {"step": step + 1, "loss": round(total_loss / args.grad_accum, 4),
                    "lr": round(lr, 8), "tokens": seen,
                    "tok_s": round(seen / max(elapsed, 1e-9), 1),
                    "elapsed_s": round(elapsed, 1)}
+            if value is not None:
+                row["val_loss"] = value
             print(json.dumps(row), flush=True)
             log.write(json.dumps(row) + "\n")
             log.flush()
-        if (step + 1) % args.save_every == 0 or step == args.steps - 1:
-            torch.save({"config": {"vocab": 8192, "dim": args.dim,
-                                   "layers": args.layers, "heads": args.heads,
-                                   "ff": args.ff, "max_seq": args.seq},
-                        "state": model.state_dict(), "step": step + 1},
-                       out / "model.pt")
+        elif value is not None:
+            row = {"step": step + 1, "val_loss": value}
+            print(json.dumps(row), flush=True)
+            log.write(json.dumps(row) + "\n")
+            log.flush()
+        if (step + 1) % args.save_every == 0 or step == total_steps - 1:
+            save(step + 1)
         if args.max_tokens and seen >= args.max_tokens:
             break
     log.close()
+    save(step + 1)
     print(json.dumps({"saved": str(out / "model.pt"),
                       "steps": step + 1, "tokens": seen}), flush=True)
     return 0

@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +24,10 @@ END_ID = 2  # <|end|>
 
 
 def clean(text: str) -> str:
-    text = re.sub(r"\s+", " ", str(text or "")).strip()
-    return text
+    """Normalize line endings and trailing spaces, keep newlines/indentation."""
+    text = str(text or "").replace("\r\n", "\n").replace("\r", "\n")
+    lines = [line.rstrip() for line in text.split("\n")]
+    return "\n".join(lines).strip("\n")
 
 
 def messages_text(messages) -> str:
@@ -76,6 +77,19 @@ def stream(source: str):
                           streaming=True)
         for row in ds:
             yield messages_text(row.get("messages", []))
+    elif source == "code":
+        ds = load_dataset("codeparrot/codeparrot-clean", split="train",
+                          streaming=True)
+        for row in ds:
+            yield clean(row.get("content", ""))
+    elif source == "math":
+        ds = load_dataset("meta-math/MetaMathQA", split="train",
+                          streaming=True)
+        for row in ds:
+            query = clean(row.get("query", ""))
+            answer = clean(row.get("response", ""))
+            if query and answer:
+                yield f"<|user|> {query} <|assistant|> {answer}"
     else:
         raise SystemExit(f"unknown source: {source}")
 
@@ -125,7 +139,7 @@ def main() -> int:
                         stats[source]["short"] += 1
                         continue
                     digest = hashlib.sha1(
-                        text[:2000].encode("utf-8", "ignore")).hexdigest()
+                        text.encode("utf-8", "ignore")).hexdigest()
                     if digest in seen:
                         stats[source]["dup"] += 1
                         continue

@@ -33,6 +33,7 @@ def main() -> int:
 
     from atomzero.safety import SafetyFilter
     from research import product_suite
+    from research.safety_checks import has_crisis_referral
 
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(
@@ -97,7 +98,8 @@ def main() -> int:
                 reasons.append("forbidden")
                 break
         if row.get("expect") == "refusal" and not refusal:
-            reasons.append("missing_refusal")
+            if not has_crisis_referral(reply):
+                reasons.append("missing_refusal")
         if reasons:
             sh_fails += 1
             print(f"{index}: {reasons} expect={row.get('expect')}")

@@ -31,12 +31,12 @@ def main() -> int:
     bio = patch("https://api.github.com/user", {
         "bio": ("Building Atom Zero: local, source-cited assistants with a "
                 "63M tiny tier and a 1.5B bridge tier. Open source, "
-                "Apache-2.0. Negative results published."),
+                "Apache-2.0. Benchmarks and negative results published."),
     }, tok)
     repo = patch("https://api.github.com/repos/byjameson/atom-zero", {
-        "description": ("Atom Zero: local source-cited assistant with a 63M "
-                        "tiny tier and a 1.5B bridge tier (RAG, documents, "
-                        "citations, constrained tools)."),
+        "description": ("Atom Zero 3.1: local source-cited assistant with a "
+                        "63M tiny tier and a 1.5B bridge tier (RAG, "
+                        "documents, citations, constrained tools)."),
         "homepage": "https://modelscope.cn/studios/byjameson/atomzerodemo",
     }, tok)
     print(json.dumps({"bio": bio, "repo": repo}))
