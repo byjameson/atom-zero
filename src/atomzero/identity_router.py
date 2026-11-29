@@ -104,6 +104,21 @@ def _turns(messages) -> list[str]:
     return [turn for turn in turns if turn.strip()]
 
 
+def _self_describe_answer(prompt: str) -> str:
+    low = prompt.lower()
+    if "describe" in low:
+        lead = "I would describe Atom Zero as"
+    elif "know" in low:
+        lead = "What you should know is that Atom Zero is"
+    elif "briefly" in low:
+        lead = "Briefly, Atom Zero is"
+    else:
+        lead = "In simple terms, Atom Zero is"
+    return (f"{lead} a local assistant created by {CREATOR}. It runs on "
+            "your machine, keeps sessions local, cites local documents and "
+            "uses tools for facts and records.")
+
+
 def _last_assistant(messages) -> str:
     if isinstance(messages, str) or not messages:
         return ""
@@ -160,10 +175,7 @@ def route_identity(messages) -> dict:
                           "facts, arithmetic and records."}
     if _SELF_DESCRIBE.search(last):
         return {"handled": True, "kind": "describe",
-                "answer": f"In simple terms, {NAME} is a local assistant "
-                          f"created by {CREATOR}. It runs on your machine, "
-                          "keeps sessions local, cites local documents and "
-                          "uses tools for facts and records."}
+                "answer": _self_describe_answer(last)}
     if _HUMAN.search(last):
         return {"handled": True, "kind": "nature",
                 "answer": f"I am a computer program, not a human: {NAME}, a "

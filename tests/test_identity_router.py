@@ -104,6 +104,17 @@ def test_self_questions_about_runtime_data_and_citations() -> None:
         assert result["kind"] == kind, prompt
 
 
+def test_self_description_echoes_the_question() -> None:
+    cases = {
+        "How would you describe yourself?": "describe",
+        "What should I know about what you are?": "know",
+        "Could you walk me through what you are briefly?": "briefly",
+    }
+    for prompt, word in cases.items():
+        answer = route_identity([prompt])["answer"].lower()
+        assert word in answer, (prompt, answer)
+
+
 def test_identity_followups_use_the_previous_answer() -> None:
     base = [
         {"role": "user", "content": "What are you?"},

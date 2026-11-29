@@ -19,6 +19,8 @@ def main() -> int:
     parser.add_argument("--max-new", type=int, default=64)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--examples", type=int, default=12)
+    parser.add_argument("--system", default="",
+                        help="optional product system message")
     args = parser.parse_args()
 
     import torch
@@ -32,6 +34,9 @@ def main() -> int:
         args.model, torch_dtype=torch.float16, device_map="cuda").eval()
 
     def gen(messages) -> str:
+        if args.system:
+            messages = [{"role": "system", "content": args.system}] + list(
+                messages)
         text = tok.apply_chat_template(messages, tokenize=False,
                                        add_generation_prompt=True)
         enc = tok(text, return_tensors="pt").to("cuda")

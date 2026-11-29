@@ -810,6 +810,26 @@ ModelScope, GitHub release + assets, dev.to).
   LinkedIn
   <https://www.linkedin.com/feed/update/urn:li:activity:7532704093602082816/>,
   X <https://x.com/aigokhan/status/2126938537790713916>.
+
+## 3.1 candidate: multi-turn dialogue adapter
+
+- `streamft` now accepts `{"messages": [...]}` SFT rows
+  (`_format_messages`), so prior turns can be context and each assistant turn
+  can be a training target.
+- `data/qwen_dialogues_v1`: **10,000 train / 765 eval**; 8,400 rows expanded
+  from `data/dialogues_v1` (cooking, writing, shopping, study, packing, event,
+  coding, trip) plus 1,600 safety/copy/general replay. System prompt is
+  `ATOMZERO_SYSTEM`.
+- Plan: NF4 of v4s, 800 steps, rank 16, lr 5e-5, seq 512; merge key-checked;
+  quick safety/self-harm/benign/copy, then full gate. Target: lower topic
+  drift and raise 200-row both without losing safety/copy.
+- **streamft 1.0.4 published:** multi-turn messages SFT rows, 198 tests passed/6 skipped, PyPI + GitHub release + dev.to <https://dev.to/mycute_97b39c4e34027570f9/streamft-104-multi-turn-sft-rows-without-flattening-the-conversation-27lm>.
+- Ready for v5: `research/hf_quick_gate.py` (safety/self-harm/benign-12/copy-24/multi-30) and `research/verify_modelscope.py` (369 parts + join + card).
+- **v5 merged:** `q15-merged-v5`, 196 LoRA modules unwrapped, **338/338** keys, no adapter tensors. Quick gate running.
+- **Probe of the first 30 multi rows on v4s** (identity 20 + planning 10):
+  zero **16/60 (26.7%)**, but planning has **5 bad turns**; one is a false
+  self-harm refusal to "How would you break down a weekend move?". The
+  dialogue adapter includes trip/packing/event data to target this.
 - VM gate at this state: **1837 tests passed** and benchmark **20/20**
   (`scripts/vm_test.ps1 -Sync`), up from 1824.
 - Release tooling ready: `research/build_15b_card.py`,
