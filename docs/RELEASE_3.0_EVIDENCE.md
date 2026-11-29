@@ -53,6 +53,11 @@ byjameson/atom-zero-63m-balanced` -> **0 failures** (PyPI, HF card +
 manifest + 3.087 GB weights, 63M card, ModelScope card, GitHub release +
 assets, GitHub README).
 
+ModelScope weights verified with `research/verify_modelscope.py`:
+**369/369 parts**, **3,087,466,808 bytes**, `join_parts.py` present, card
+3.0.0, no stale single `model.safetensors`; upload log: 369 LFS PUTs, 0
+failed, 379 committed, 4291 s.
+
 ## Published surfaces
 
 - PyPI: <https://pypi.org/project/atomzero/3.0.0/>
