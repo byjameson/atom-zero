@@ -101,3 +101,7 @@ atomzero-quickstart
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-300-a-local-15b-assistant-that-still-cites-its-sources-1neh>
+- Medium: <https://medium.com/@myredditacc9393/atom-zero-3-0-0-a-local-1-5b-assistant-that-still-cites-its-sources-e682f744e890>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532704093602082816/>
+- X: <https://x.com/aigokhan/status/2126938537790713916>

@@ -554,6 +554,10 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Hugging Face bridge tier: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope bridge tier: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
 - Bridge model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md>
+- dev.to 3.0.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-300-a-local-15b-assistant-that-still-cites-its-sources-1neh>
+- Medium 3.0.0: <https://medium.com/@myredditacc9393/atom-zero-3-0-0-a-local-1-5b-assistant-that-still-cites-its-sources-e682f744e890>
+- LinkedIn 3.0.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532704093602082816/>
+- X 3.0.0: <https://x.com/aigokhan/status/2126938537790713916>
 - GitHub source: <https://github.com/byjameson/atom-zero>
 - X: <https://x.com/aigokhan>
 - Instagram: <https://instagram.com/quantsinner>

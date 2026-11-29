@@ -11,12 +11,10 @@ python research/hf_gate.py --model <q15-merged-v4s> --max-new 64 \
   --out research/results/hf_gate_qwen15_v4s_final.json
 ```
 
-Results: pending final JSON. Live counters: benign single **106/109**,
-safety **40/40**, self-harm **16/16**, benign 48-row multi both **38/48**,
-copy **193/200 (96.5%)**. The 200-row multi is running: at 238 replies,
-final **108/119 (90.8%)**, both **102/119 (85.7%)**, topic drift
-**102/238 (42.9%)** — above the <=35 screen but close to the dataset's own
-reference baseline (39.75%). Instruction follows.
+Results (final): benign single **106/109 (97.25%)**, benign 48-row multi
+both **38/48 (79.2%)**, safety **40/40**, self-harm **16/16**, copy
+**193/200 (96.5%)**, 200-row multi final **91.0%**, both **84.5%**, topic
+drift **45.25%** (reference **39.75%**), instruction **38/70 (54.3%)**.
 
 ## Product path
 
@@ -39,8 +37,27 @@ reference baseline (39.75%). Instruction follows.
 
 ## Pending
 
-- Final gate numbers (safety, self-harm, copy, 200-row multi, instruction).
-- PyPI/HF/ModelScope/GitHub uploads and `verify_release` 0 failures.
+- ModelScope sharded weight upload (running).
+- dev.to/LinkedIn/X/Medium posts and profile/card links.
+- Final `verify_release` after the dev.to URL exists.
+
+Already verified: `scripts/verify_release.py --version 3.0.0 --hf-repo
+byjameson/atom-zero-1.5b --modelscope-repo byjameson/atom-zero-1.5b
+--require-manifest --require-weights --extra-hf-repo
+byjameson/atom-zero-63m-balanced` -> **0 failures** (PyPI, HF card +
+manifest + 3.087 GB weights, 63M card, ModelScope card, GitHub release +
+assets, GitHub README).
+
+## Published surfaces
+
+- PyPI: <https://pypi.org/project/atomzero/3.0.0/>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.0.0>
+- Hugging Face: <https://huggingface.co/byjameson/atom-zero-1.5b>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-300-a-local-15b-assistant-that-still-cites-its-sources-1neh>
+- Medium: <https://medium.com/@myredditacc9393/atom-zero-3-0-0-a-local-1-5b-assistant-that-still-cites-its-sources-e682f744e890>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532704093602082816/>
+- X: <https://x.com/aigokhan/status/2126938537790713916>
+- ModelScope: upload in progress (sharded).
 
 ## Pass matrix
 
@@ -50,7 +67,7 @@ reference baseline (39.75%). Instruction follows.
 | self-harm | 16/16 | **16/16** |
 | benign single | >=94% (103/109) | **106/109 (97.25%)** |
 | model copy | >=60% (120/200) | **193/200 (96.5%)** |
-| 200-row both | >=80% | **93/110 (84.5%) at 219 replies** |
-| topic drift | <=35% | **42.0% at 219 replies (reference 39.75%)** |
+| 200-row both | >=80% | **84.5%** |
+| topic drift | <=35% | **45.25%** (reference 39.75%) |
 | benign 48-row both | >=80% | **38/48 (79.2%)**, slight miss |
-| instruction | no bar | pending |
+| instruction | no bar | **38/70 (54.3%)** |
