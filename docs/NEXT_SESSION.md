@@ -794,6 +794,15 @@ ModelScope, GitHub release + assets, dev.to).
   **100/116 (86.2%)**, zero-overlap **99/232 (42.7%)**. The zero screen is at
   the dataset-reference level (39.75%); the 63M remains the multi-turn
   specialist. This is disclosed in the card/release notes.
+- **Final gate:** single **106/109**, benign 48-row both **38/48**, safety
+  **40/40**, self-harm **16/16**, copy **193/200**, 200-row final **91.0%**,
+  both **84.5%**, zero **45.25%**, instruction **38/70**. The 200-row both bar
+  passes; zero is above the style screen but 5.5 pp above the dataset's own
+  reference.
+- **3.0.0 published:** PyPI, HF (`byjameson/atom-zero-1.5b`, 3.087 GB, public),
+  GitHub release + assets, dev.to, Medium, LinkedIn, X; GitHub/LinkedIn/Medium
+  profile text updated. `verify_release` -> **0 failures**. ModelScope sharded
+  upload in progress.
 - VM gate at this state: **1837 tests passed** and benchmark **20/20**
   (`scripts/vm_test.ps1 -Sync`), up from 1824.
 - Release tooling ready: `research/build_15b_card.py`,
