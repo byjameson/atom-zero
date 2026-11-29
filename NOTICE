@@ -4,6 +4,18 @@ Copyright 2026 Atom Zero contributors
 Code and model weights in this repository are released under the Apache
 License, Version 2.0 (see LICENSE).
 
+Base model attribution
+----------------------
+
+The Atom Zero 1.5B bridge tier is a fine-tune of Qwen2.5-1.5B-Instruct:
+
+- Qwen2.5-1.5B-Instruct, copyright Alibaba Cloud, Apache-2.0
+  https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+
+The base model is distributed under its own Apache-2.0 terms; the Atom Zero
+adapter weights and code add our training rows, recipe and runtime layer. The
+base model's original files are not relicensed by this project.
+
 Training data attribution
 -------------------------
 

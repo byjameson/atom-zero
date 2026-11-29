@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomzero"
-version = "2.6.0"
-description = "Atom Zero: a local source-cited 63M assistant with RAG, documents, evidence and constrained tools."
+version = "3.0.0"
+description = "Atom Zero: a local, source-cited assistant with a 63M tiny tier and a 1.5B bridge tier (RAG, documents, evidence, constrained tools)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -26,6 +26,11 @@ dependencies = [
 
 [project.optional-dependencies]
 neural = ["transformers>=4.40"]
+hf = [
+  "transformers>=4.40",
+  "huggingface_hub>=0.23",
+  "accelerate>=0.30",
+]
 
 [project.scripts]
 atomzero = "atomzero.chat_server:main"

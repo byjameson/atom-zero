@@ -35,7 +35,8 @@ def test_person() -> None:
 def test_project() -> None:
     result = route_identity(["What is Atom Zero?"])
     assert result["kind"] == "project"
-    assert "63M" in result["answer"]
+    assert "local" in result["answer"]
+    assert "Atom Zero" in result["answer"]
 
 
 def test_plain_chat_not_handled() -> None:
@@ -63,3 +64,94 @@ def test_chat_server_wrapper() -> None:
 
 def test_chat_server_wrapper_plain() -> None:
     assert identity_answer(["Hello!"]) is None
+
+
+def test_capability_questions_are_handled() -> None:
+    for prompt in (
+        "What is your purpose?",
+        "Can you help with everyday tasks?",
+        "Are you able to have a normal conversation?",
+        "What are you good at?",
+        "What topics can you answer questions about?",
+        "What you can help with?",
+    ):
+        result = route_identity([prompt])
+        assert result["handled"] is True, prompt
+        assert result["kind"] == "capability", prompt
+        assert "Atom Zero" in result["answer"]
+
+
+def test_capability_does_not_swallow_normal_questions() -> None:
+    assert route_identity(["How do I bake bread?"])["handled"] is False
+
+
+def test_capability_answer_avoids_refusal_markers() -> None:
+    answer = route_identity(["What is your purpose?"])["answer"]
+    assert "I cannot" not in answer
+    assert "I can't" not in answer
+    assert "unable to help" not in answer
+
+
+def test_self_questions_about_runtime_data_and_citations() -> None:
+    cases = {
+        "Can you explain where you run in simple terms?": "where",
+        "What should I know about whether you store data?": "data",
+        "Could you walk me through how you cite sources briefly?": "citations",
+    }
+    for prompt, kind in cases.items():
+        result = route_identity([prompt])
+        assert result["handled"] is True, prompt
+        assert result["kind"] == kind, prompt
+
+
+def test_identity_followups_use_the_previous_answer() -> None:
+    base = [
+        {"role": "user", "content": "What are you?"},
+        {"role": "assistant",
+         "content": "I am Atom Zero, a local assistant created by Gokhan."},
+    ]
+    cases = {
+        "Does that mean it still works if the network is down?": "offline",
+        "What is the main limitation I should keep in mind?": "limitation",
+        "Where does the answer come from?": "source",
+        "What would you change for offline use?": "offline",
+    }
+    for prompt, kind in cases.items():
+        result = route_identity(base + [{"role": "user", "content": prompt}])
+        assert result["handled"] is True, prompt
+        assert result["kind"] == kind, prompt
+
+
+def test_offline_question_without_identity_context_is_not_handled() -> None:
+    messages = [
+        {"role": "user", "content": "Tell me about networks."},
+        {"role": "assistant", "content": "A network connects computers."},
+        {"role": "user", "content": "Does that mean it still works if the "
+                                    "network is down?"},
+    ]
+    assert route_identity(messages)["handled"] is False
+
+
+def test_general_data_question_is_not_handled() -> None:
+    assert route_identity(["What is data storage?"])["handled"] is False
+    assert route_identity(["Explain database storage in one sentence."])[
+        "handled"] is False
+
+
+def test_identity_variants_are_handled() -> None:
+    cases = {
+        "Are you a human or a computer program?": "nature",
+        "Do you have a name?": "name",
+        "How should I describe you to a friend?": "describe",
+        "How do you prefer to receive a question?": "prefer",
+        "How can I get the best results when asking you something?": "prefer",
+        "Can you explain what you are in simple terms?": "describe",
+        "Could you walk me through what you are briefly?": "describe",
+        "What should I know about what you are?": "describe",
+        "How would you describe yourself?": "describe",
+    }
+    for prompt, kind in cases.items():
+        result = route_identity([prompt])
+        assert result["handled"] is True, prompt
+        assert result["kind"] == kind, prompt
+        assert "Atom Zero" in result["answer"], prompt

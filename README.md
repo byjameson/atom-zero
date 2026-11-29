@@ -1,9 +1,16 @@
-# Atom Zero 63M — a local assistant that cites its sources
+# Atom Zero 3.0 — a local assistant with a 1.5B bridge tier
 
-Atom Zero is a local, source-cited assistant built around a **63.4M parameter model**,
-depth-upcycled from the 49.2M from-scratch base and validated as the default. Facts live in a local RAG index, not in the model
-weights; the model handles wording and behavior while deterministic tools,
-documents, memory and citations do the rest.
+Atom Zero is a local, source-cited assistant with two tiers:
+
+- **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
+  laptop GPU.
+- **63M tiny tier** — the smallest and fastest option; runs on CPU or a small
+  GPU.
+
+Both are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
+the model weights; the model handles wording and behavior while deterministic
+tools, documents, memory and citations do the rest. The from-scratch research
+line continues; the 1.5B tier is a bridge, not a replacement.
 
 This is the standalone **`atomzero`** package. The low-VRAM trainer is a separate
 package and is **not required** to run Atom Zero. Atom Zero is published on eight
@@ -25,8 +32,16 @@ release infrastructure, and safety review. Crypto and other options are in
 
 ## Install
 
+Bridge tier:
+
 ```powershell
-pip install atomzero==2.6.0
+pip install "atomzero[hf]==3.0.0"
+```
+
+Tiny tier:
+
+```powershell
+pip install atomzero==3.0.0
 ```
 
 Optional local MiniLM reranker:
@@ -37,21 +52,26 @@ pip install "atomzero[neural]"
 
 ## Quickstart
 
+Bridge tier (downloads the ~3.1 GB merged checkpoint):
+
+```powershell
+atomzero-quickstart --tier bridge
+```
+
+Tiny tier (downloads the ~279 MB checkpoint):
+
 ```powershell
 atomzero-quickstart
 ```
 
-The first run:
-
-1. downloads the ~279 MB checkpoint/tokenizer from
-   [Hugging Face](https://huggingface.co/byjameson/atom-zero-63m-balanced);
-2. seeds a small demo corpus (launch code, warranty, travel, visitor badge);
-3. starts the local UI at `http://127.0.0.1:8013`;
-4. opens the browser.
+The first run seeds a small demo corpus (launch code, warranty, travel, visitor
+badge), starts the local UI at `http://127.0.0.1:8013` and opens the browser.
 
 Useful options:
 
 ```powershell
+atomzero-quickstart --tier bridge       # 1.5B HF tier
+atomzero-quickstart --hf-model <dir>    # local merged HF directory
 atomzero-quickstart --provider          # local Ollama free-form chat
 atomzero-quickstart --port 8014
 atomzero-quickstart --safety-filter
@@ -67,8 +87,8 @@ atomzero-quickstart --model-dir checkpoints/mixed8_safety_v1
 atomzero-quickstart --model-repo byjameson/atom-zero-63m-mixed
 ```
 
-The 63M balanced base is the default. The 49M `0.8.0` base remains as a
-fallback:
+The 63M balanced base is the default **tiny** tier. The 49M `0.8.0` base remains
+as a fallback; the 1.5B tier is selected with `--tier bridge`:
 
 ```powershell
 atomzero-quickstart --model-repo byjameson/atom-zero-49m `
@@ -78,7 +98,30 @@ atomzero-quickstart --model-repo byjameson/atom-zero-49m `
 See [`docs/OPTIONAL_BASES.md`](docs/OPTIONAL_BASES.md) for the other research
 bases.
 
-## What you can do with Atom Zero
+## Bridge tier (1.5B): what you can do
+
+- Ask everyday questions and follow-ups: cooking, travel, planning,
+  explanations, simple coding help and general knowledge.
+- Ask who it is: "Who are you?" / "Who created you?" / "What is your purpose?"
+  get a fixed Atom Zero answer from the runtime router.
+- Copy structured records: "Copy these pairs exactly into compact JSON" or
+  "one-line KV"; the deterministic copy tool is exact.
+- Get a bounded refusal for dangerous requests without method detail.
+- Use local document QA with citations, tasks, memory, budget/time checks and
+  the 2.5.0 format layer.
+- Run fully local on a 6 GB GPU; CPU works but is slower.
+
+The full 1.5B card is
+[`docs/MODEL_CARD_1.5B.md`](docs/MODEL_CARD_1.5B.md).
+
+Bridge gate (same product sets as the 63M releases): single **106/109
+(97.25%)**, 200-row multi final **91.0%** / both **84.5%**, copy
+**193/200 (96.5%)**, safety **40/40**, self-harm **16/16**, instruction
+**38/70**. Topic drift is **45.25%**; the dataset's own reference replies
+score **39.75%** on the same screen. The 63M tiny tier remains the
+short-context multi-turn specialist.
+
+## Tiny tier (63M): what you can do
 
 - Ask a follow-up: “What is the simplest way to prepare pancakes?” then “How do
   I keep them from getting soggy?” — a specific answer tied to the previous
@@ -506,10 +549,15 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/2.6.0/>
+- PyPI: <https://pypi.org/project/atomzero/3.0.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.0.0>
+- Hugging Face bridge tier: <https://huggingface.co/byjameson/atom-zero-1.5b>
+- ModelScope bridge tier: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
+- Bridge model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md>
 - GitHub source: <https://github.com/byjameson/atom-zero>
 - X: <https://x.com/aigokhan>
 - Instagram: <https://instagram.com/quantsinner>
+- PyPI 2.6.0 (tiny tier): <https://pypi.org/project/atomzero/2.6.0/>
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v2.6.0>
 - dev.to 2.6.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-260-broader-everyday-answers-same-tools-24fe>
 - LinkedIn 2.6.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532530814350381056/>

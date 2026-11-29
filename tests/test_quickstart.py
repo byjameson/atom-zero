@@ -100,3 +100,68 @@ def test_model_repo_rejects_bad_name(monkeypatch, tmp_path):
         quickstart_main([
             "--no-browser", "--model-repo", "not-a-repo",
             "--docs", str(tmp_path / "docs.db")])
+
+
+def test_ensure_hf_model_accepts_local_dir(tmp_path):
+    model = tmp_path / "qwen"
+    model.mkdir()
+    (model / "config.json").write_text("{}", encoding="utf-8")
+    assert quickstart.ensure_hf_model(str(model)) == model
+
+
+def test_ensure_hf_model_rejects_non_hf_dir(tmp_path):
+    model = tmp_path / "empty"
+    model.mkdir()
+    with pytest.raises(ValueError, match="config.json"):
+        quickstart.ensure_hf_model(str(model))
+
+
+def test_ensure_hf_model_remote_needs_download(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        quickstart.ensure_hf_model("owner/name", download=False)
+
+
+def test_hf_model_skips_small_checkpoint(monkeypatch, tmp_path):
+    model = tmp_path / "qwen"
+    model.mkdir()
+    (model / "config.json").write_text("{}", encoding="utf-8")
+    captured = {}
+
+    def fail_ensure(*args, **kwargs):
+        raise AssertionError("ensure_assets must not run for --hf-model")
+
+    monkeypatch.setattr(quickstart, "ensure_assets", fail_ensure)
+    monkeypatch.setattr(quickstart, "seed_demo", lambda path: 0)
+    monkeypatch.setattr(quickstart, "serve", lambda *a, **k: 0)
+    code = quickstart_main([
+        "--no-browser", "--no-download", "--hf-model", str(model),
+        "--docs", str(tmp_path / "docs.db")])
+    assert code == 0
+
+
+def test_bridge_tier_uses_default_hf_repo(monkeypatch, tmp_path):
+    captured = {}
+
+    def fake_hf(spec, download=True):
+        captured["spec"] = spec
+        captured["download"] = download
+        model = tmp_path / "hf"
+        model.mkdir(exist_ok=True)
+        (model / "config.json").write_text("{}", encoding="utf-8")
+        return model
+
+    def fake_serve(*args, **kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(quickstart, "ensure_hf_model", fake_hf)
+    monkeypatch.setattr(quickstart, "seed_demo", lambda path: 0)
+    monkeypatch.setattr(quickstart, "serve", fake_serve)
+    code = quickstart_main([
+        "--no-browser", "--tier", "bridge",
+        "--docs", str(tmp_path / "docs.db")])
+    assert code == 0
+    assert captured["spec"] == "byjameson/atom-zero-1.5b"
+    assert captured["hf_model"].endswith("hf")
+    assert captured["hf_name"] == "byjameson/atom-zero-1.5b"
+    assert captured["allow_general_chat"] is True

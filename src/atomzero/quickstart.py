@@ -72,6 +72,34 @@ def ensure_assets(cache_dir: Path, download: bool = True,
     return paths
 
 
+def ensure_hf_model(spec: str, download: bool = True) -> Path:
+    """Resolve a local HF directory or download ``owner/name`` from the Hub."""
+    path = Path(spec).expanduser()
+    if path.exists():
+        if not (path / "config.json").exists():
+            raise ValueError(
+                f"{path} is not a Hugging Face model directory "
+                "(config.json missing)")
+        return path
+    if spec.count("/") != 1:
+        raise ValueError(
+            "--hf-model must be a local directory or owner/name")
+    if not download:
+        raise FileNotFoundError(
+            f"{spec} is not local and --no-download was set")
+    try:
+        from huggingface_hub import snapshot_download
+    except ImportError as exc:
+        raise RuntimeError(
+            'HF download needs huggingface_hub: pip install "atomzero[hf]"'
+        ) from exc
+    print(f"downloading HF model {spec}", flush=True)
+    resolved = Path(snapshot_download(repo_id=spec))
+    if not (resolved / "config.json").exists():
+        raise ValueError(f"{resolved} has no config.json")
+    return resolved
+
+
 def reset_demo(docs_path: str | Path) -> None:
     Path(docs_path).unlink(missing_ok=True)
 
@@ -103,6 +131,15 @@ def main(argv=None) -> int:
                         default="byjameson/atom-zero-63m-balanced",
                         help="Hugging Face model repo to download from")
     parser.add_argument("--docs", default="data/atomzero_demo.db")
+    parser.add_argument("--hf-model", default="",
+                        help="use the larger HF tier instead of the 63M "
+                             "checkpoint: a local merged directory or "
+                             "owner/name on the Hugging Face Hub")
+    parser.add_argument("--hf-repo", default="byjameson/atom-zero-1.5b",
+                        help="Hugging Face repo used by --tier bridge")
+    parser.add_argument("--tier", choices=("tiny", "bridge"), default="tiny",
+                        help="tiny = 63M checkpoint (default); bridge = 1.5B "
+                             "HF tier (implies --hf-model when omitted)")
     parser.add_argument("--reports-index", default="data/weekly_reports.json")
     parser.add_argument("--no-download", action="store_true",
                         help="use already-downloaded files only")
@@ -128,14 +165,32 @@ def main(argv=None) -> int:
     repo = args.model_repo.strip().strip("/")
     if not repo or repo.count("/") != 1:
         parser.error("--model-repo must look like owner/name")
-    hf_base = f"https://huggingface.co/{repo}/resolve/main"
-    if args.model_dir:
-        cache = Path(args.model_dir)
-        assets = ensure_assets(cache, download=False)
+    hf_dir = ""
+    hf_spec = args.hf_model.strip()
+    if not hf_spec and args.tier == "bridge":
+        hf_spec = args.hf_repo.strip()
+    hf_name = ""
+    if hf_spec:
+        try:
+            hf_dir = str(ensure_hf_model(
+                hf_spec, download=not args.no_download))
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
+        hf_name = (hf_spec if "/" in hf_spec
+                   and not Path(hf_spec).expanduser().exists()
+                   else Path(hf_dir).name)
+    if hf_dir:
+        cache = Path(args.model_dir) if args.model_dir else Path(hf_dir)
+        assets = {"chat_en_bpe8k.json": ""}
     else:
-        cache = Path(args.cache)
-        assets = ensure_assets(
-            cache, download=not args.no_download, hf_base=hf_base)
+        hf_base = f"https://huggingface.co/{repo}/resolve/main"
+        if args.model_dir:
+            cache = Path(args.model_dir)
+            assets = ensure_assets(cache, download=False)
+        else:
+            cache = Path(args.cache)
+            assets = ensure_assets(
+                cache, download=not args.no_download, hf_base=hf_base)
     chunks = seed_demo(args.docs)
     print(f"demo corpus: {args.docs} ({chunks} chunks)", flush=True)
     url = f"http://{args.host}:{args.port}"
@@ -154,8 +209,10 @@ def main(argv=None) -> int:
         teacher_url=(args.teacher_url if args.teacher else ""),
         teacher_model=(args.teacher_model if args.teacher else ""),
         teacher_label=args.teacher_label,
-        allow_general_chat=args.provider,
+        allow_general_chat=args.provider or bool(hf_dir),
         weekly_reports_path=args.reports_index,
+        hf_model=hf_dir,
+        hf_name=hf_name,
     )
 
 

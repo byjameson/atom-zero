@@ -43,6 +43,17 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default=version_from_pyproject())
     parser.add_argument("--devto-url", default="")
+    parser.add_argument("--hf-repo", default=HF_REPO)
+    parser.add_argument("--modelscope-repo", default=MODELSCOPE_REPO)
+    parser.add_argument("--require-manifest", action="store_true",
+                        help="require release_manifest.json on the HF repo")
+    parser.add_argument("--require-weights", action="store_true",
+                        help="check that a >1 GB model file is served")
+    parser.add_argument("--extra-hf-repo", action="append", default=[],
+                        help="additional HF repo whose card must mention the "
+                             "version (repeatable)")
+    parser.add_argument("--skip-modelscope", action="store_true",
+                        help="report ModelScope as an intentional skip (user rule)")
     args = parser.parse_args(argv)
     version = args.version
     expected = f"v{version}"
@@ -63,23 +74,54 @@ def main(argv=None) -> int:
 
     # Hugging Face
     try:
-        text = fetch(f"https://huggingface.co/{HF_REPO}/raw/main/README.md")
+        text = fetch(f"https://huggingface.co/{args.hf_repo}/raw/main/README.md")
         failures += not check(version in text, "HF card version", version)
         failures += not check("stream-finetune" not in text, "HF old links", "clean")
+        if args.require_manifest:
+            manifest = json.loads(fetch(
+                f"https://huggingface.co/{args.hf_repo}/raw/main/"
+                "release_manifest.json"))
+            failures += not check(manifest.get("version") == version,
+                                  "HF manifest version",
+                                  str(manifest.get("version", "?")))
+            failures += not check(bool(manifest.get("files")),
+                                  "HF manifest files",
+                                  str(len(manifest.get("files", {}))))
+        if args.require_weights:
+            request = urllib.request.Request(
+                f"https://huggingface.co/{args.hf_repo}/resolve/main/"
+                "model.safetensors", method="HEAD",
+                headers={"User-Agent": "atomzero-release-check"})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                size = int(response.headers.get("Content-Length") or 0)
+            failures += not check(size > 1_000_000_000, "HF weights size",
+                                  f"{size} bytes")
     except Exception as exc:
         failures += 1
         print(f"[FAIL] HF: {exc}")
 
+    for extra in args.extra_hf_repo:
+        try:
+            text = fetch(f"https://huggingface.co/{extra}/raw/main/README.md")
+            failures += not check(version in text,
+                                  f"HF card version [{extra}]", version)
+        except Exception as exc:
+            failures += 1
+            print(f"[FAIL] HF [{extra}]: {exc}")
+
     # ModelScope
-    try:
-        data = json.loads(fetch(
-            f"https://modelscope.cn/api/v1/models/{MODELSCOPE_REPO}"))
-        text = (data.get("Data") or {}).get("ReadMeContent") or ""
-        failures += not check(version in text, "ModelScope card version", version)
-        failures += not check("stream-finetune" not in text, "ModelScope old links", "clean")
-    except Exception as exc:
-        failures += 1
-        print(f"[FAIL] ModelScope: {exc}")
+    if args.skip_modelscope:
+        print(f"[SKIP] ModelScope: skipped for {version} (upload not possible)")
+    else:
+        try:
+            data = json.loads(fetch(
+                f"https://modelscope.cn/api/v1/models/{args.modelscope_repo}"))
+            text = (data.get("Data") or {}).get("ReadMeContent") or ""
+            failures += not check(version in text, "ModelScope card version", version)
+            failures += not check("stream-finetune" not in text, "ModelScope old links", "clean")
+        except Exception as exc:
+            failures += 1
+            print(f"[FAIL] ModelScope: {exc}")
 
     # GitHub release and source
     try:

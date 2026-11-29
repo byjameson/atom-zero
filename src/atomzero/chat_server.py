@@ -5283,15 +5283,33 @@ class Handler(BaseHTTPRequestHandler):
             temperature = float(req.get("temperature", 0.7))
             top_k = int(req.get("top_k", 20))
             repetition_penalty = float(req.get("repetition_penalty", 1.1))
-            with _lock:
-                text, stop = generate(
-                    _state["model"], _state["tok"], prompt,
-                    max_new=max_new, temperature=temperature, top_k=top_k,
-                    repetition_penalty=repetition_penalty,
-                    banned_ids=(_state["user_id"], _state["assistant_id"]),
-                    device=_state["device"])
-                _state["metrics"]["requests"] += 1
-                _state["metrics"]["generated_tokens"] += max_new
+            hf_model = _state.get("hf_model") or ""
+            if hf_model:
+                from atomzero.hf_backend import HFBackend
+
+                backend = _state.get("hf_backend")
+                if backend is None:
+                    backend = HFBackend(hf_model, device=_state["device"])
+                    _state["hf_backend"] = backend
+                chat = (messages if self.path == "/v1/chat/completions"
+                        else [{"role": "user", "content": doc_query}])
+                with _lock:
+                    text = backend.chat(
+                        chat, max_new=max_new,
+                        temperature=temperature if temperature > 0 else 0.0)
+                    _state["metrics"]["requests"] += 1
+                    _state["metrics"]["generated_tokens"] += max_new
+                stop = "hf"
+            else:
+                with _lock:
+                    text, stop = generate(
+                        _state["model"], _state["tok"], prompt,
+                        max_new=max_new, temperature=temperature, top_k=top_k,
+                        repetition_penalty=repetition_penalty,
+                        banned_ids=(_state["user_id"], _state["assistant_id"]),
+                        device=_state["device"])
+                    _state["metrics"]["requests"] += 1
+                    _state["metrics"]["generated_tokens"] += max_new
             if safety:
                 safe_text, out_verdict = safety.filter_reply(text)
                 if out_verdict:
@@ -6589,22 +6607,39 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
           chat_provider_label: str = "openai-compatible",
           allow_general_chat: bool = False,
           skills_dir: str = "data/skills",
-          weekly_reports_path: str = DEFAULT_REPORTS_PATH) -> int:
+          weekly_reports_path: str = DEFAULT_REPORTS_PATH,
+          hf_model: str = "",
+          hf_name: str = "") -> int:
     adapter = resolve_adapter(adapter, active_adapter_file)
-    root = Path(model_path)
-    ck = torch.load(root / "model.pt", map_location="cpu", weights_only=False)
-    cfg = ck["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"])
-    model.load_state_dict(ck["state"])
-    if adapter:
-        from atomzero.lora import apply_adapter
-        apply_adapter(model, adapter)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model.to(device)
-    model.eval()
-    from tokenizers import Tokenizer
-    tok = Tokenizer.from_file(tokenizer_path)
+    if hf_model:
+        # HF-only tier: the custom 63M checkpoint is not required.
+        model = None
+        cfg = {}
+        tok = None
+        name = hf_name or Path(hf_model).name
+        params = 0
+        step = None
+        user_id = assistant_id = None
+    else:
+        root = Path(model_path)
+        ck = torch.load(root / "model.pt", map_location="cpu", weights_only=False)
+        cfg = ck["config"]
+        model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
+                              cfg["heads"], cfg["ff"])
+        model.load_state_dict(ck["state"])
+        if adapter:
+            from atomzero.lora import apply_adapter
+            apply_adapter(model, adapter)
+        model.to(device)
+        model.eval()
+        from tokenizers import Tokenizer
+        tok = Tokenizer.from_file(tokenizer_path)
+        name = root.name
+        params = sum(p.numel() for p in model.parameters())
+        step = ck.get("step")
+        user_id = tok.token_to_id("<|user|>")
+        assistant_id = tok.token_to_id("<|assistant|>")
     docs = None
     if docs_path:
         from atomzero.doc_memory import DocMemory
@@ -6698,9 +6733,20 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
             print(f"warning: chat provider request failed: {exc}", flush=True)
             return None
 
+    def hf_generate(prompt: str):
+        from atomzero.hf_backend import HFBackend
+
+        backend = _state.get("hf_backend")
+        if backend is None:
+            backend = HFBackend(hf_model, device=_state["device"])
+            _state["hf_backend"] = backend
+        return backend.chat([{"role": "user", "content": prompt}])
+
     _state.update({
         "model": model,
         "tok": tok,
+        "hf_model": hf_model,
+        "hf_backend": None,
         "docs": docs,
         "research_queue": research_queue,
         "research_queue_path": research_queue_path,
@@ -6721,7 +6767,8 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
         "reranker": active_reranker,
         "teacher": teacher,
         "chat_provider": chat_provider,
-        "generator": chat_generate if chat_provider else None,
+        "generator": (hf_generate if hf_model else
+                      (chat_generate if chat_provider else None)),
         "allow_general_chat": bool(allow_general_chat),
         "adapter": adapter,
         "queue_path": queue_path,
@@ -6730,19 +6777,19 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
         "session_dir": session_dir,
         "sessions": {},
         "device": device,
-        "name": root.name,
-        "params": sum(p.numel() for p in model.parameters()),
+        "name": name,
+        "params": params,
         "config": cfg,
-        "step": ck.get("step"),
+        "step": step,
         "api_key": api_key or os.environ.get("CHAT_API_KEY", ""),
-        "user_id": tok.token_to_id("<|user|>"),
-        "assistant_id": tok.token_to_id("<|assistant|>"),
+        "user_id": user_id,
+        "assistant_id": assistant_id,
         "metrics": {"requests": 0, "generated_tokens": 0, "documents": 0,
                     "teacher_notes": 0},
     })
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"Atom Zero serving {model_path} at http://{host}:{port}",
-          flush=True)
+    print(f"Atom Zero serving {hf_model or model_path} at "
+          f"http://{host}:{port}", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -6805,6 +6852,9 @@ def main():
     ap.add_argument("--teacher-label", default="openai-compatible")
     ap.add_argument("--active-adapter-file", default="data/active_adapter.json")
     ap.add_argument("--reports-index", default=DEFAULT_REPORTS_PATH)
+    ap.add_argument("--hf-model", default="",
+                    help="optional Hugging Face causal LM directory for the "
+                         "larger tier; the custom checkpoint stays as fallback")
     args = ap.parse_args()
     return serve(args.model, args.tokenizer, args.host, args.port,
                  args.api_key, args.adapter, args.docs, args.queue,
@@ -6820,7 +6870,8 @@ def main():
                  args.chat_provider_api_key, args.chat_provider_timeout,
                  args.chat_provider_label, args.allow_general_chat,
                  skills_dir=args.skills_dir,
-                 weekly_reports_path=args.reports_index)
+                 weekly_reports_path=args.reports_index,
+                 hf_model=args.hf_model)
 
 
 if __name__ == "__main__":
