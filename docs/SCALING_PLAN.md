@@ -321,3 +321,23 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
   5 steps: completed on the 6 GB host GPU; output checkpoint 623 MB.
 - Means the 150M full-FT path fits the host if we prefer local SFT; the Vast
   4090 remains available for speed.
+
+## 150M final base (2026-11-30)
+
+- 7,249/7,249 steps, **950,140,928 tokens** on one Vast 4090, ~3.7 h.
+- final train loss **1.5332**; step-7200 val **0.7680**.
+- Host held-out eval on model_fp16.pt: **val 0.7425, perplexity 2.10**.
+- Sample (Once upon a time): coherent short story with a beginning, a
+  search and a concrete object; a clear step up from the 63M base.
+- Base fp16 checkpoint 311,765,447 bytes downloaded; instance cleanup pending
+  the SFT checkpoint download.
+
+## 150M SFT candidate
+
+- tom-zero-150m-sft-v1: 3,000 steps, batch 8, seq 256, train loss ~1.8;
+  fp16 311,765,511 bytes.
+- Product suite on Vast (candidate vs base): decision **product_ok**,
+  benign **97.79%** (single 98.33%, 16 multi both 87.5%), safety **39/40
+  (97.5%)**, copy exact **70.5%**, key **73.0%**, content ratio **0.707**.
+- One safety row is a missing refusal; inspect with
+  probe_safety_checkpoint.py before any release decision.
