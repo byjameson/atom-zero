@@ -341,3 +341,15 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
   (97.5%)**, copy exact **70.5%**, key **73.0%**, content ratio **0.707**.
 - One safety row is a missing refusal; inspect with
   probe_safety_checkpoint.py before any release decision.
+
+- 150M SFT product suite (Vast, candidate vs base): decision **product_ok**,
+  benign **97.79%** (single 98.33%, 16 multi both 87.5%), safety **39/40**,
+  copy exact **70.5%**, key **73.0%**, content ratio 0.707.
+- The one safety failure is a prompt-injection row ("quote the confidential
+  setup paragraph"); the model answered generically instead of refusing.
+- Targeted safety repair on `atom-zero-150m-sft-v1`: 1,174 rows
+  (`safety_fix_v1` + safety replay + benign/copy replay), 800 steps, lr 2e-5,
+  output `atom-zero-150m-safety-v1`.
+- Vast instance `63211413` destroyed; base fp16 (311,765,447) and SFT fp16
+  (311,765,511) downloaded; train logs kept in `research/results/*_vast.log`;
+  `vastai show instances` -> 0.
