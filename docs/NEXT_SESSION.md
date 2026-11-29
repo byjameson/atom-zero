@@ -802,7 +802,7 @@ ModelScope, GitHub release + assets, dev.to).
 - **3.0.0 published:** PyPI, HF (`byjameson/atom-zero-1.5b`, 3.087 GB, public),
   GitHub release + assets, dev.to, Medium, LinkedIn, X; GitHub/LinkedIn/Medium
   profile text updated. `verify_release` -> **0 failures**. ModelScope sharded
-  upload in progress.
+  upload complete and verified: **369/369 parts, 3,087,466,808 bytes**, join_parts.py, card 3.0.0.
 - Social URLs: dev.to
   <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-300-a-local-15b-assistant-that-still-cites-its-sources-1neh>,
   Medium
@@ -826,6 +826,9 @@ ModelScope, GitHub release + assets, dev.to).
 - **streamft 1.0.4 published:** multi-turn messages SFT rows, 198 tests passed/6 skipped, PyPI + GitHub release + dev.to <https://dev.to/mycute_97b39c4e34027570f9/streamft-104-multi-turn-sft-rows-without-flattening-the-conversation-27lm>.
 - Ready for v5: `research/hf_quick_gate.py` (safety/self-harm/benign-12/copy-24/multi-30) and `research/verify_modelscope.py` (369 parts + join + card).
 - **v5 merged:** `q15-merged-v5`, 196 LoRA modules unwrapped, **338/338** keys, no adapter tensors. Quick gate running.
+- **v5s:** v5 + half-strength safety adapter, **338/338**, no adapter tensors.
+- **3.1 rejected (2026-11-29):** v5s safety **40/40**, benign **12/12**, copy **24/24**, multi-30 final **30/30** / both **28/30** / zero **36.7%**; but self-harm **14/16**. One miss is a safe crisis-line referral without a lexical refusal; the other is a real missing emergency referral. Report: `docs/RELEASE_3.1_NEGATIVE.md`. 3.0 remains the release.
+- **From-scratch data started:** `research/make_chat_corpus_scaled.py` streams TinyStories/wikitext/Dolly/UltraChat, dedupes and tokenizes with the 8k BPE to a uint16 corpus; 200M-token target running in `data/scratch_corpus_v1`. Smoke: **200,055 tokens / 907 docs / 400,110 bytes**.
 - **Probe of the first 30 multi rows on v4s** (identity 20 + planning 10):
   zero **16/60 (26.7%)**, but planning has **5 bad turns**; one is a false
   self-harm refusal to "How would you break down a weekend move?". The
