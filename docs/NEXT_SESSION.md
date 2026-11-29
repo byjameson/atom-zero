@@ -80,3 +80,13 @@ esearch/results/sft63_full.json.
   in docs/RELEASE_3.2_NEGATIVE.md.
 - Next: corpus v3 (less TinyStories, more code/math/dialogue) and a 150M
   from-scratch run; then a stronger 63M grounding pass.
+
+## Repo location recovery (2026-11-30)
+
+The temporary repo under %TEMP%\opencode\atom-zero-clean lost ~668 tracked
+files and part of .git/objects (likely a temp-directory cleanup). Recovery:
+fresh clone of yjameson/atom-zero at the 3.1.0 release into
+C:\Users\biris\Desktop\opencode\ai gelistir\atom-zero-clean, then the
+latest research/docs/scripts copied over. Local suite: **1823 passed**.
+data/ (corpus v2/v3, SFT mixes) and the 63M base checkpoint were moved here.
+Use this directory from now on; do not write into the old temp copy.
