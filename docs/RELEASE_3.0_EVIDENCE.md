@@ -15,6 +15,9 @@ Results (final): benign single **106/109 (97.25%)**, benign 48-row multi
 both **38/48 (79.2%)**, safety **40/40**, self-harm **16/16**, copy
 **193/200 (96.5%)**, 200-row multi final **91.0%**, both **84.5%**, topic
 drift **45.25%** (reference **39.75%**), instruction **38/70 (54.3%)**.
+Instruction per type: number-only 10/10, starts-with 10/10, contains-all 9/10,
+one-sentence 9/10, bullet-3 0/10, JSON-keys 0/10 (model-only; the runtime
+format layer and tools cover some shapes).
 
 ## Product path
 
