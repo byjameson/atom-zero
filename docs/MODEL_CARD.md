@@ -9,16 +9,16 @@ License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```powershell
-pip install atomzero==3.0.0
+pip install atomzero==3.1.0
 atomzero-quickstart
 ```
 
 The first run downloads the ~254 MB checkpoint/tokenizer from Hugging Face,
 seeds a demo corpus and opens the local UI.
 
-## 3.0.0 packaging (63M tiny tier)
+## 3.1.0 packaging (63M tiny tier)
 
-3.0.0 adds a separate **1.5B bridge tier** (`atomzero-quickstart --tier
+3.1.0 updates the separate **1.5B bridge tier** (`atomzero-quickstart --tier
 bridge`) and keeps this 63M checkpoint as the tiny tier. The 63M weights are
 unchanged from 2.6.0 (`1.5.0`); the bridge tier has its own card and its own
 download. The from-scratch research line continues.

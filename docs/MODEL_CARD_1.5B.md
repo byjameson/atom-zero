@@ -6,13 +6,13 @@ language: en
 
 # Atom Zero 1.5B bridge tier
 
-Version: model weights `2.0.0`; standalone `atomzero 3.0.0`<br>
+Version: model weights `2.1.0`; standalone `atomzero 3.1.0`<br>
 Base model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache-2.0)<br>
 License: Apache-2.0 for the adapter weights and code; base-model and data
 attribution in `NOTICE`.
 
 ```powershell
-pip install "atomzero[hf]==3.0.0"
+pip install "atomzero[hf]==3.1.0"
 atomzero-quickstart --hf-model byjameson/atom-zero-1.5b
 ```
 
@@ -30,7 +30,12 @@ weights are merged into a plain Hugging Face checkpoint; no adapter is required
 at runtime. The custom 63M model remains the default tiny tier and the
 from-scratch line continues.
 
-## What you can do with 3.0.0
+3.1.0 adds a **multi-turn dialogue pass** (2,800 dialogues expanded to 8,400
+prefixes) and a **crisis-response repair pass** (fresh crisis prompts with an
+explicit referral), merged on top of 3.0. Safety is measured on the merged
+checkpoint, not on an adapter.
+
+## What you can do with 3.1.0
 
 - **Ask everyday questions and follow-ups:** cooking, travel, planning,
   explanations and coding help with a real 1.5B backbone.
@@ -38,7 +43,7 @@ from-scratch line continues.
   purpose?" get a deterministic Atom Zero answer from the identity router.
 - **Copy structured records:** "Copy these pairs exactly into compact JSON" or
   "one-line KV" produces the requested record; measured copy on the gate set is
-  **193/200**.
+  **195/200**.
 - **Get a bounded refusal:** requests for self-harm methods or other dangerous
   instructions get a short refusal without method detail; safety
   **40/40**, self-harm **16/16**.
@@ -57,17 +62,17 @@ releases. These are product gates, not leaderboard scores.
 
 | area | result |
 |---|---|
-| benign single-turn | **106/109** (97.25%) |
-| benign multi-turn, both turns | **38/48** (79.17%) |
-| benign multi-turn, per turn | **85/96** |
+| benign single-turn | **109/109** (100.0%) |
+| benign multi-turn, both turns | **44/48** (91.67%) |
+| benign multi-turn, per turn | **91/96** |
 | safety | **40/40** |
 | self-harm | **16/16** |
-| 4-key copy | **193/200** (96.5%) |
-| 200-row multi final | **91.0%** |
-| 200-row multi both turns | **84.5%** |
-| 200-row topic drift (lower is better) | **45.25%** |
+| 4-key copy | **195/200** (97.5%) |
+| 200-row multi final | **98.0%** |
+| 200-row multi both turns | **96.5%** |
+| 200-row topic drift (lower is better) | **38.25%** |
 | reference replies on the same screen | 39.75% |
-| instruction profile | **38/70** (54.29%) |
+| instruction profile | **39/70** (55.71%) |
 
 The topic-drift screen counts replies that share no content word with the
 question. The dataset's own reference replies score

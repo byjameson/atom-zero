@@ -31,8 +31,9 @@ referral still fails.
 ## v6 full gate (running)
 
 Live counters at 35 min: single **109/109**, benign 48-row multi both
-**44/48**, safety **40/40**, self-harm **16/16**, copy **129/129**.
-200-row multi and instruction follow.
+**44/48**, safety **40/40**, self-harm **16/16**, copy **195/200 (97.5%)**.
+200-row multi at 192 replies: final **95/96**, both **93/96**, zero
+**75/192 (39.1%)**. Instruction follows.
 
 ## From-scratch line
 

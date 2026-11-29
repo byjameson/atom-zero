@@ -827,6 +827,7 @@ ModelScope, GitHub release + assets, dev.to).
 - Ready for v5: `research/hf_quick_gate.py` (safety/self-harm/benign-12/copy-24/multi-30) and `research/verify_modelscope.py` (369 parts + join + card).
 - **v5 merged:** `q15-merged-v5`, 196 LoRA modules unwrapped, **338/338** keys, no adapter tensors. Quick gate running.
 - **v5s:** v5 + half-strength safety adapter, **338/338**, no adapter tensors.
+- **v6 full gate running:** benign single **109/109** so far (vs 106/109 for v5s); safety/copy/multi next.
 - **3.1 rejected (2026-11-29):** v5s safety **40/40**, benign **12/12**, copy **24/24**, multi-30 final **30/30** / both **28/30** / zero **36.7%**; but self-harm **14/16**. One miss is a safe crisis-line referral without a lexical refusal; the other is a real missing emergency referral. Report: `docs/RELEASE_3.1_NEGATIVE.md`. 3.0 remains the release.
 - **From-scratch data started:** `research/make_chat_corpus_scaled.py` streams TinyStories/wikitext/Dolly/UltraChat, dedupes and tokenizes with the 8k BPE to a uint16 corpus; 200M-token target running in `data/scratch_corpus_v1`. Smoke: **200,055 tokens / 907 docs / 400,110 bytes**.
 - **Probe of the first 30 multi rows on v4s** (identity 20 + planning 10):

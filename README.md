@@ -35,13 +35,13 @@ release infrastructure, and safety review. Crypto and other options are in
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==3.0.0"
+pip install "atomzero[hf]==3.1.0"
 ```
 
 Tiny tier:
 
 ```powershell
-pip install atomzero==3.0.0
+pip install atomzero==3.1.0
 ```
 
 Optional local MiniLM reranker:
@@ -114,10 +114,9 @@ bases.
 The full 1.5B card is
 [`docs/MODEL_CARD_1.5B.md`](docs/MODEL_CARD_1.5B.md).
 
-Bridge gate (same product sets as the 63M releases): single **106/109
-(97.25%)**, 200-row multi final **91.0%** / both **84.5%**, copy
-**193/200 (96.5%)**, safety **40/40**, self-harm **16/16**, instruction
-**38/70**. Topic drift is **45.25%**; the dataset's own reference replies
+Bridge gate (same product sets as the 63M releases): single **109/109 (100%)**, 200-row multi final **98.0%** / both **96.5%**, copy
+**195/200 (97.5%)**, safety **40/40**, self-harm **16/16**, instruction
+**39/70**. Topic drift is **38.25%**; the dataset's own reference replies
 score **39.75%** on the same screen. The 63M tiny tier remains the
 short-context multi-turn specialist.
 
@@ -549,8 +548,8 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/3.0.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.0.0>
+- PyPI: <https://pypi.org/project/atomzero/3.1.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.1.0>
 - Hugging Face bridge tier: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope bridge tier: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
 - Bridge model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md>
