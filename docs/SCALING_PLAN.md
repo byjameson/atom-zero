@@ -97,3 +97,17 @@ See [`DATA_SCALING.md`](DATA_SCALING.md) for the concrete 50M continuation run:
 - [ ] Safety/legal review before any larger public checkpoint.
 
 Until these are decided, the 49.2M + RAG + gated adapter stack is the product.
+
+## 2026-11-29 data run
+
+- 
+esearch/make_chat_corpus_scaled.py streams public datasets with the 8k
+  BPE and writes uint16 tokens with <|end|> separators.
+- data/scratch_corpus_v1: **200,000,096 tokens** (TinyStories; smoke of the
+  pipeline).
+- data/scratch_corpus_v2: balanced quotas TinyStories 80M, wikitext 50M,
+  Dolly 5M, UltraChat 70M; building.
+- Dense pilot config: TransformerLM(8192, 1024, 12, 16, 4096, max_seq=512)
+  = **160.1M parameters**; trainer 
+esearch/train_dense_lm.py uses gradient
+  checkpointing + accumulation for the 6 GB host.

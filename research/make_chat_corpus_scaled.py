@@ -85,9 +85,17 @@ def main() -> int:
     parser.add_argument("--out", default="data/scratch_corpus_v1")
     parser.add_argument("--sources", default="tiny_stories,wikitext,dolly,ultrachat")
     parser.add_argument("--target-tokens", type=int, default=200_000_000)
+    parser.add_argument("--quotas", default="",
+                        help="per-source caps, e.g. "
+                             "tiny_stories=80000000,wikitext=50000000")
     parser.add_argument("--min-chars", type=int, default=40)
     parser.add_argument("--max-chars", type=int, default=200_000)
     args = parser.parse_args()
+    quotas = {}
+    for item in args.quotas.split(","):
+        if "=" in item:
+            name, value = item.split("=", 1)
+            quotas[name.strip()] = int(value)
 
     from tokenizers import Tokenizer
 
@@ -104,10 +112,14 @@ def main() -> int:
         for source in sources:
             if total >= args.target_tokens:
                 break
-            print(f"[corpus] streaming {source}", flush=True)
+            source_limit = quotas.get(source, args.target_tokens)
+            source_tokens = 0
+            print(f"[corpus] streaming {source} cap={source_limit:,}",
+                  flush=True)
             try:
                 for text in stream(source):
-                    if total >= args.target_tokens:
+                    if (total >= args.target_tokens
+                            or source_tokens >= source_limit):
                         break
                     if len(text) < args.min_chars or len(text) > args.max_chars:
                         stats[source]["short"] += 1
@@ -124,6 +136,7 @@ def main() -> int:
                         int(i).to_bytes(2, "little") for i in ids))
                     stats[source]["docs"] += 1
                     stats[source]["tokens"] += len(ids)
+                    source_tokens += len(ids)
                     total += len(ids)
                     if total and total % 5_000_000 < len(ids):
                         print(f"[corpus] {total:,} tokens", flush=True)

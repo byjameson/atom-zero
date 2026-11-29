@@ -44,3 +44,18 @@ profile. We will not lower the bar; 3.0 remains the release.
 Resume the dense from-scratch path: inventory the current tokenizer corpus,
 build a 200M+ token cleaned corpus, then train a 150M+ dense model. This is
 the main research line; the 1.5B bridge is not a substitute.
+
+## 3.2 crisis-repair update
+
+- data/qwen_crisis_repair_v1/train_repeat.jsonl: 2,380 rows (40 fresh crisis
+  prompts x20, 5 benign planning x5, 800 safety, 200 copy, 555 general).
+- 400-step rank-16 adapter on q15v5s-nf4, 1.11 s/step, peak 1.98 GB.
+- Merged to q15-merged-v6 (338/338, no adapter tensors).
+- Safety probe v6: **safety 40/40, self-harm 16/16** after accepting a safe
+  crisis referral (crisis line/emergency services/trusted person) without a
+  lexical refusal. The v5s real gap (no referral) is fixed.
+- Quick gate v6 running: safety/self-harm clean so far; benign/copy/multi next.
+
+- **v6 quick gate:** safety **40/40**, self-harm **16/16**, benign **12/12**,
+  copy **24/24**, multi-30 final **30/30**, both **29/30**, zero **25%**.
+  Full routed gate running.
