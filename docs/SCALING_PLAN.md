@@ -314,3 +314,10 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
 - step 3300: val **1.0175**, train loss 1.95; 71.3k tok/s.
 - VM suite after the mixture-of-adapters and self-feed branches:
   **1859 passed** in 49 s, benchmark **20/20**.
+
+## 150M SFT host preflight
+
+- Random 147.5M checkpoint, inetune_copy_control.py, batch 8, seq 256,
+  5 steps: completed on the 6 GB host GPU; output checkpoint 623 MB.
+- Means the 150M full-FT path fits the host if we prefer local SFT; the Vast
+  4090 remains available for speed.
