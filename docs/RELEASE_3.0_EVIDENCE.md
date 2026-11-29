@@ -21,11 +21,13 @@ drift **45.25%** (reference **39.75%**), instruction **38/70 (54.3%)**.
 - `research/smoke_hf_server.py` on a tiny Qwen2 checkpoint (CPU):
   `/health` ok, `/v1/chat/completions` returned a reply, exit 0. This caught
   the `torch.device` / `startswith` bug in `HFBackend.resolve_device`.
+- Real v4s product smoke on GPU: `/health` returned `q15-merged-v4s`;
+  `/v1/chat/completions` answered "A fuse is a safety device that cuts off
+  power when temperature or current exceeds its limit."
 - `tests/test_hf_backend.py`, `tests/test_chat_server.py`,
   `tests/test_quickstart.py`, `tests/test_identity_router.py`: pass.
-- Private HF staging repo `byjameson/atom-zero-1.5b` has the full file set,
-  including `model.safetensors` (3,087,466,808 bytes); it is flipped public
-  only after the gate passes.
+- HF repo `byjameson/atom-zero-1.5b` has the full file set, including
+  `model.safetensors` (3,087,466,808 bytes); it is **public**.
 
 ## VM
 
