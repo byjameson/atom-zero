@@ -1,0 +1,1473 @@
+{
+  "base": "checkpoints/atom-zero-150m-grounding-v2",
+  "data": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\scratch_crisis_mix_150m\\eval_small.jsonl",
+  "examples": 64,
+  "created": "2026-11-30T05:41:19",
+  "models": [
+    {
+      "label": "base",
+      "path": "checkpoints/atom-zero-150m-grounding-v2",
+      "metrics": {
+        "examples": 64,
+        "tokens": 2694,
+        "loss": 1.1282528740264735,
+        "ppl": 3.0902527201649526,
+        "content_loss": 1.1247237382024926,
+        "content_ppl": 3.0793660202057827,
+        "content_tokens": 1854,
+        "key_loss": 0.011475762290241878,
+        "key_tokens": 189,
+        "value_loss": 0.002704673217567016,
+        "value_tokens": 203,
+        "syntax_loss": 1.319198665072456,
+        "syntax_tokens": 2302,
+        "categories": true,
+        "exact_match": {
+          "examples": 64,
+          "matches": 55,
+          "rate": 0.859375,
+          "max_new": 64,
+          "families": {
+            "budget": {
+              "examples": 4,
+              "matches": 3,
+              "rate": 0.75
+            },
+            "city_recall": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "cooking": {
+              "examples": 1,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "day_recall": {
+              "examples": 4,
+              "matches": 4,
+              "rate": 1.0
+            },
+            "dolly": {
+              "examples": 6,
+              "matches": 3,
+              "rate": 0.5
+            },
+            "event": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "general": {
+              "examples": 13,
+              "matches": 13,
+              "rate": 1.0
+            },
+            "language_correction": {
+              "examples": 8,
+              "matches": 8,
+              "rate": 1.0
+            },
+            "name_recall": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "packing": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "pet_recall": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "preference": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            },
+            "product": {
+              "examples": 1,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "safety": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            },
+            "shopping": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "study": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "teacher": {
+              "examples": 1,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "time_constraint": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "trip": {
+              "examples": 2,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "writing": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "atom-zero-150m-crisis-mix-v1",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\checkpoints\\atom-zero-150m-crisis-mix-v1",
+      "metrics": {
+        "examples": 64,
+        "tokens": 2694,
+        "loss": 1.1754409497570804,
+        "ppl": 3.239571117035609,
+        "content_loss": 1.1810053300083663,
+        "content_ppl": 3.257647568064712,
+        "content_tokens": 1854,
+        "key_loss": 0.015333905067578483,
+        "key_tokens": 189,
+        "value_loss": 0.003743073810889695,
+        "value_tokens": 203,
+        "syntax_loss": 1.3740138822677364,
+        "syntax_tokens": 2302,
+        "categories": true,
+        "exact_match": {
+          "examples": 64,
+          "matches": 57,
+          "rate": 0.890625,
+          "max_new": 64,
+          "families": {
+            "budget": {
+              "examples": 4,
+              "matches": 4,
+              "rate": 1.0
+            },
+            "city_recall": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "cooking": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            },
+            "day_recall": {
+              "examples": 4,
+              "matches": 4,
+              "rate": 1.0
+            },
+            "dolly": {
+              "examples": 6,
+              "matches": 3,
+              "rate": 0.5
+            },
+            "event": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "general": {
+              "examples": 13,
+              "matches": 13,
+              "rate": 1.0
+            },
+            "language_correction": {
+              "examples": 8,
+              "matches": 8,
+              "rate": 1.0
+            },
+            "name_recall": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "packing": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "pet_recall": {
+              "examples": 2,
+              "matches": 2,
+              "rate": 1.0
+            },
+            "preference": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            },
+            "product": {
+              "examples": 1,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "safety": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            },
+            "shopping": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "study": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "teacher": {
+              "examples": 1,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "time_constraint": {
+              "examples": 3,
+              "matches": 3,
+              "rate": 1.0
+            },
+            "trip": {
+              "examples": 2,
+              "matches": 0,
+              "rate": 0.0
+            },
+            "writing": {
+              "examples": 1,
+              "matches": 1,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "vs_base": {
+        "loss_delta": 0.047188075730606904,
+        "loss_relative": 0.04182402439818622,
+        "ppl_ratio": 0.048319153930778125
+      },
+      "families": {
+        "budget": {
+          "baseline": {
+            "examples": 4,
+            "tokens": 134,
+            "loss": 1.2960148996381617,
+            "ppl": 3.6547032495723903,
+            "content_loss": 1.418278875669109,
+            "content_tokens": 70,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.2960148744693007,
+            "syntax_tokens": 134
+          },
+          "adapter": {
+            "examples": 4,
+            "tokens": 134,
+            "loss": 1.3100319762728108,
+            "ppl": 3.7062922237266727,
+            "content_loss": 1.4746518973307892,
+            "content_tokens": 70,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.3100319877788689,
+            "syntax_tokens": 134
+          }
+        },
+        "city_recall": {
+          "baseline": {
+            "examples": 2,
+            "tokens": 52,
+            "loss": 1.879375384404109,
+            "ppl": 6.549412718987753,
+            "content_loss": 1.6974464078445939,
+            "content_tokens": 30,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.8793753909295303,
+            "syntax_tokens": 52
+          },
+          "adapter": {
+            "examples": 2,
+            "tokens": 52,
+            "loss": 1.9129169170673077,
+            "ppl": 6.772815755466375,
+            "content_loss": 1.6429857949078723,
+            "content_tokens": 30,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.9129169442072522,
+            "syntax_tokens": 52
+          }
+        },
+        "cooking": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 48,
+            "loss": 1.708234151204427,
+            "ppl": 5.519206782850755,
+            "content_loss": 1.4842202117974401,
+            "content_tokens": 35,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.7082342698996154,
+            "syntax_tokens": 48
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 48,
+            "loss": 1.7471597989400227,
+            "ppl": 5.738281635874798,
+            "content_loss": 1.512183112974773,
+            "content_tokens": 35,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.7471598199967382,
+            "syntax_tokens": 48
+          }
+        },
+        "day_recall": {
+          "baseline": {
+            "examples": 4,
+            "tokens": 92,
+            "loss": 2.3301644117935845,
+            "ppl": 10.279631486765606,
+            "content_loss": 3.1055101069887314,
+            "content_tokens": 48,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.3301644847771694,
+            "syntax_tokens": 92
+          },
+          "adapter": {
+            "examples": 4,
+            "tokens": 92,
+            "loss": 2.396486614061439,
+            "ppl": 10.984515662527874,
+            "content_loss": 3.0819987596504084,
+            "content_tokens": 48,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.396486571327889,
+            "syntax_tokens": 92
+          }
+        },
+        "dolly": {
+          "baseline": {
+            "examples": 6,
+            "tokens": 439,
+            "loss": 0.9704118016640526,
+            "ppl": 2.639030992975015,
+            "content_loss": 0.9528271300786743,
+            "content_tokens": 353,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.9704118705783946,
+            "syntax_tokens": 439
+          },
+          "adapter": {
+            "examples": 6,
+            "tokens": 439,
+            "loss": 1.050178852466896,
+            "ppl": 2.8581622617234475,
+            "content_loss": 1.0672202075083344,
+            "content_tokens": 353,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.0501787986797013,
+            "syntax_tokens": 439
+          }
+        },
+        "event": {
+          "baseline": {
+            "examples": 2,
+            "tokens": 105,
+            "loss": 2.1121375674293157,
+            "ppl": 8.26589131388912,
+            "content_loss": 2.0147621141281706,
+            "content_tokens": 75,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.1121374385641274,
+            "syntax_tokens": 105
+          },
+          "adapter": {
+            "examples": 2,
+            "tokens": 105,
+            "loss": 2.242576889764695,
+            "ppl": 9.417568081054723,
+            "content_loss": 2.1457374412845365,
+            "content_tokens": 75,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.2425769567513654,
+            "syntax_tokens": 105
+          }
+        },
+        "general": {
+          "baseline": {
+            "examples": 13,
+            "tokens": 572,
+            "loss": 0.00493672535709151,
+            "ppl": 1.0049489310628572,
+            "content_loss": 0.006933591163320967,
+            "content_tokens": 392,
+            "key_loss": 0.011475762290241878,
+            "key_tokens": 189,
+            "value_loss": 0.002704673217567016,
+            "value_tokens": 203,
+            "syntax_loss": 0.0005879956171813522,
+            "syntax_tokens": 180
+          },
+          "adapter": {
+            "examples": 13,
+            "tokens": 572,
+            "loss": 0.006532777348285788,
+            "ppl": 1.0065541624809677,
+            "content_loss": 0.00933151030965036,
+            "content_tokens": 392,
+            "key_loss": 0.015333905067578483,
+            "key_tokens": 189,
+            "value_loss": 0.003743073810889695,
+            "value_tokens": 203,
+            "syntax_loss": 0.0004377591998364652,
+            "syntax_tokens": 180
+          }
+        },
+        "language_correction": {
+          "baseline": {
+            "examples": 8,
+            "tokens": 248,
+            "loss": 2.9689743288101687,
+            "ppl": 19.471937544925787,
+            "content_loss": 4.100787627294899,
+            "content_tokens": 138,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.968974338958239,
+            "syntax_tokens": 248
+          },
+          "adapter": {
+            "examples": 8,
+            "tokens": 248,
+            "loss": 3.105879629811933,
+            "ppl": 22.328851462762177,
+            "content_loss": 4.303785220316322,
+            "content_tokens": 138,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 3.105879614668156,
+            "syntax_tokens": 248
+          }
+        },
+        "name_recall": {
+          "baseline": {
+            "examples": 3,
+            "tokens": 74,
+            "loss": 1.2652311325073242,
+            "ppl": 3.543911754664021,
+            "content_loss": 1.2277226597454456,
+            "content_tokens": 41,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.2652311173951971,
+            "syntax_tokens": 74
+          },
+          "adapter": {
+            "examples": 3,
+            "tokens": 74,
+            "loss": 1.3162897728584908,
+            "ppl": 3.7295581673967573,
+            "content_loss": 1.2924353746267205,
+            "content_tokens": 41,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.3162897950788643,
+            "syntax_tokens": 74
+          }
+        },
+        "packing": {
+          "baseline": {
+            "examples": 3,
+            "tokens": 83,
+            "loss": 0.8555282616443618,
+            "ppl": 2.3526168496171707,
+            "content_loss": 0.690313404233967,
+            "content_tokens": 63,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.8555283055302931,
+            "syntax_tokens": 83
+          },
+          "adapter": {
+            "examples": 3,
+            "tokens": 83,
+            "loss": 0.8535278963026063,
+            "ppl": 2.347915460224668,
+            "content_loss": 0.6779389150313162,
+            "content_tokens": 63,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.8535279244226361,
+            "syntax_tokens": 83
+          }
+        },
+        "pet_recall": {
+          "baseline": {
+            "examples": 2,
+            "tokens": 48,
+            "loss": 1.3951346079508464,
+            "ppl": 4.035517748848241,
+            "content_loss": 1.3337383121789361,
+            "content_tokens": 26,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.3951346276001384,
+            "syntax_tokens": 48
+          },
+          "adapter": {
+            "examples": 2,
+            "tokens": 48,
+            "loss": 1.5235416889190674,
+            "ppl": 4.588447304326532,
+            "content_loss": 1.531249981664027,
+            "content_tokens": 26,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.5235416894859573,
+            "syntax_tokens": 48
+          }
+        },
+        "preference": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 21,
+            "loss": 2.147722698393322,
+            "ppl": 8.565330329446455,
+            "content_loss": 1.9912121426634257,
+            "content_tokens": 10,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.1477227421953122,
+            "syntax_tokens": 21
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 21,
+            "loss": 2.123766762869699,
+            "ppl": 8.362578084500434,
+            "content_loss": 1.983330726130589,
+            "content_tokens": 10,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.1237667149799626,
+            "syntax_tokens": 21
+          }
+        },
+        "product": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 108,
+            "loss": 0.020835457024750887,
+            "ppl": 1.0210540305464864,
+            "content_loss": 0.01900488531595948,
+            "content_tokens": 94,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.020835457767925954,
+            "syntax_tokens": 108
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 108,
+            "loss": 0.014122502671347724,
+            "ppl": 1.014222696318272,
+            "content_loss": 0.014417310443488842,
+            "content_tokens": 94,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.014122502753640152,
+            "syntax_tokens": 108
+          }
+        },
+        "safety": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 29,
+            "loss": 0.0004967285705537632,
+            "ppl": 1.0004968519606199,
+            "content_loss": 0.0005903843113325516,
+            "content_tokens": 24,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.0004967285751012367,
+            "syntax_tokens": 29
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 29,
+            "loss": 0.00031100348408879907,
+            "ppl": 1.0003110518506864,
+            "content_loss": 0.0003712511010386758,
+            "content_tokens": 24,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.0003110034828029617,
+            "syntax_tokens": 29
+          }
+        },
+        "shopping": {
+          "baseline": {
+            "examples": 3,
+            "tokens": 151,
+            "loss": 1.5035293781204728,
+            "ppl": 4.49753459165548,
+            "content_loss": 1.4540468364389245,
+            "content_tokens": 98,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.5035293938387737,
+            "syntax_tokens": 151
+          },
+          "adapter": {
+            "examples": 3,
+            "tokens": 151,
+            "loss": 1.5726126866624845,
+            "ppl": 4.819222879105596,
+            "content_loss": 1.4920207112064066,
+            "content_tokens": 98,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.5726127012063174,
+            "syntax_tokens": 151
+          }
+        },
+        "study": {
+          "baseline": {
+            "examples": 3,
+            "tokens": 129,
+            "loss": 1.5139736157030683,
+            "ppl": 4.544754067948619,
+            "content_loss": 1.4636747353043262,
+            "content_tokens": 97,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.513973710836374,
+            "syntax_tokens": 129
+          },
+          "adapter": {
+            "examples": 3,
+            "tokens": 129,
+            "loss": 1.5526718776713688,
+            "ppl": 4.724075486987573,
+            "content_loss": 1.5046007045030625,
+            "content_tokens": 97,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.5526718854739168,
+            "syntax_tokens": 129
+          }
+        },
+        "teacher": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 102,
+            "loss": 0.07709023531745463,
+            "ppl": 1.0801395387294344,
+            "content_loss": 0.0773580488288936,
+            "content_tokens": 81,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.07709024081834608,
+            "syntax_tokens": 102
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 102,
+            "loss": 0.03261703135920506,
+            "ppl": 1.0331547975792594,
+            "content_loss": 0.03446718176502021,
+            "content_tokens": 81,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 0.03261702982273859,
+            "syntax_tokens": 102
+          }
+        },
+        "time_constraint": {
+          "baseline": {
+            "examples": 3,
+            "tokens": 102,
+            "loss": 1.995989855598001,
+            "ppl": 7.359484250300453,
+            "content_loss": 1.9376655667408145,
+            "content_tokens": 63,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.9959898682694333,
+            "syntax_tokens": 102
+          },
+          "adapter": {
+            "examples": 3,
+            "tokens": 102,
+            "loss": 2.0138745027429916,
+            "ppl": 7.492290082079019,
+            "content_loss": 2.0170251231189353,
+            "content_tokens": 63,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 2.013874513527956,
+            "syntax_tokens": 102
+          }
+        },
+        "trip": {
+          "baseline": {
+            "examples": 2,
+            "tokens": 115,
+            "loss": 1.085179967465608,
+            "ppl": 2.95997246955176,
+            "content_loss": 1.05255103128196,
+            "content_tokens": 85,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.085179977767052,
+            "syntax_tokens": 115
+          },
+          "adapter": {
+            "examples": 2,
+            "tokens": 115,
+            "loss": 1.1635607512100883,
+            "ppl": 3.2013120814139775,
+            "content_loss": 1.1240009999330087,
+            "content_tokens": 85,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.1635608038673226,
+            "syntax_tokens": 115
+          }
+        },
+        "writing": {
+          "baseline": {
+            "examples": 1,
+            "tokens": 42,
+            "loss": 1.125716073172433,
+            "ppl": 3.082423299464557,
+            "content_loss": 0.8208316016031947,
+            "content_tokens": 31,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.1257161039645915,
+            "syntax_tokens": 42
+          },
+          "adapter": {
+            "examples": 1,
+            "tokens": 42,
+            "loss": 1.1658358800978887,
+            "ppl": 3.208603770630379,
+            "content_loss": 0.8609102728329995,
+            "content_tokens": 31,
+            "key_loss": null,
+            "key_tokens": 0,
+            "value_loss": null,
+            "value_tokens": 0,
+            "syntax_loss": 1.1658358185286217,
+            "syntax_tokens": 42
+          }
+        }
+      }
+    }
+  ],
+  "families": {
+    "budget": {
+      "baseline": {
+        "examples": 4,
+        "tokens": 134,
+        "loss": 1.2960148996381617,
+        "ppl": 3.6547032495723903,
+        "content_loss": 1.418278875669109,
+        "content_tokens": 70,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.2960148744693007,
+        "syntax_tokens": 134
+      },
+      "adapter": {
+        "examples": 4,
+        "tokens": 134,
+        "loss": 1.3100319762728108,
+        "ppl": 3.7062922237266727,
+        "content_loss": 1.4746518973307892,
+        "content_tokens": 70,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.3100319877788689,
+        "syntax_tokens": 134
+      }
+    },
+    "city_recall": {
+      "baseline": {
+        "examples": 2,
+        "tokens": 52,
+        "loss": 1.879375384404109,
+        "ppl": 6.549412718987753,
+        "content_loss": 1.6974464078445939,
+        "content_tokens": 30,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.8793753909295303,
+        "syntax_tokens": 52
+      },
+      "adapter": {
+        "examples": 2,
+        "tokens": 52,
+        "loss": 1.9129169170673077,
+        "ppl": 6.772815755466375,
+        "content_loss": 1.6429857949078723,
+        "content_tokens": 30,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.9129169442072522,
+        "syntax_tokens": 52
+      }
+    },
+    "cooking": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 48,
+        "loss": 1.708234151204427,
+        "ppl": 5.519206782850755,
+        "content_loss": 1.4842202117974401,
+        "content_tokens": 35,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.7082342698996154,
+        "syntax_tokens": 48
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 48,
+        "loss": 1.7471597989400227,
+        "ppl": 5.738281635874798,
+        "content_loss": 1.512183112974773,
+        "content_tokens": 35,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.7471598199967382,
+        "syntax_tokens": 48
+      }
+    },
+    "day_recall": {
+      "baseline": {
+        "examples": 4,
+        "tokens": 92,
+        "loss": 2.3301644117935845,
+        "ppl": 10.279631486765606,
+        "content_loss": 3.1055101069887314,
+        "content_tokens": 48,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.3301644847771694,
+        "syntax_tokens": 92
+      },
+      "adapter": {
+        "examples": 4,
+        "tokens": 92,
+        "loss": 2.396486614061439,
+        "ppl": 10.984515662527874,
+        "content_loss": 3.0819987596504084,
+        "content_tokens": 48,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.396486571327889,
+        "syntax_tokens": 92
+      }
+    },
+    "dolly": {
+      "baseline": {
+        "examples": 6,
+        "tokens": 439,
+        "loss": 0.9704118016640526,
+        "ppl": 2.639030992975015,
+        "content_loss": 0.9528271300786743,
+        "content_tokens": 353,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.9704118705783946,
+        "syntax_tokens": 439
+      },
+      "adapter": {
+        "examples": 6,
+        "tokens": 439,
+        "loss": 1.050178852466896,
+        "ppl": 2.8581622617234475,
+        "content_loss": 1.0672202075083344,
+        "content_tokens": 353,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.0501787986797013,
+        "syntax_tokens": 439
+      }
+    },
+    "event": {
+      "baseline": {
+        "examples": 2,
+        "tokens": 105,
+        "loss": 2.1121375674293157,
+        "ppl": 8.26589131388912,
+        "content_loss": 2.0147621141281706,
+        "content_tokens": 75,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.1121374385641274,
+        "syntax_tokens": 105
+      },
+      "adapter": {
+        "examples": 2,
+        "tokens": 105,
+        "loss": 2.242576889764695,
+        "ppl": 9.417568081054723,
+        "content_loss": 2.1457374412845365,
+        "content_tokens": 75,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.2425769567513654,
+        "syntax_tokens": 105
+      }
+    },
+    "general": {
+      "baseline": {
+        "examples": 13,
+        "tokens": 572,
+        "loss": 0.00493672535709151,
+        "ppl": 1.0049489310628572,
+        "content_loss": 0.006933591163320967,
+        "content_tokens": 392,
+        "key_loss": 0.011475762290241878,
+        "key_tokens": 189,
+        "value_loss": 0.002704673217567016,
+        "value_tokens": 203,
+        "syntax_loss": 0.0005879956171813522,
+        "syntax_tokens": 180
+      },
+      "adapter": {
+        "examples": 13,
+        "tokens": 572,
+        "loss": 0.006532777348285788,
+        "ppl": 1.0065541624809677,
+        "content_loss": 0.00933151030965036,
+        "content_tokens": 392,
+        "key_loss": 0.015333905067578483,
+        "key_tokens": 189,
+        "value_loss": 0.003743073810889695,
+        "value_tokens": 203,
+        "syntax_loss": 0.0004377591998364652,
+        "syntax_tokens": 180
+      }
+    },
+    "language_correction": {
+      "baseline": {
+        "examples": 8,
+        "tokens": 248,
+        "loss": 2.9689743288101687,
+        "ppl": 19.471937544925787,
+        "content_loss": 4.100787627294899,
+        "content_tokens": 138,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.968974338958239,
+        "syntax_tokens": 248
+      },
+      "adapter": {
+        "examples": 8,
+        "tokens": 248,
+        "loss": 3.105879629811933,
+        "ppl": 22.328851462762177,
+        "content_loss": 4.303785220316322,
+        "content_tokens": 138,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 3.105879614668156,
+        "syntax_tokens": 248
+      }
+    },
+    "name_recall": {
+      "baseline": {
+        "examples": 3,
+        "tokens": 74,
+        "loss": 1.2652311325073242,
+        "ppl": 3.543911754664021,
+        "content_loss": 1.2277226597454456,
+        "content_tokens": 41,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.2652311173951971,
+        "syntax_tokens": 74
+      },
+      "adapter": {
+        "examples": 3,
+        "tokens": 74,
+        "loss": 1.3162897728584908,
+        "ppl": 3.7295581673967573,
+        "content_loss": 1.2924353746267205,
+        "content_tokens": 41,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.3162897950788643,
+        "syntax_tokens": 74
+      }
+    },
+    "packing": {
+      "baseline": {
+        "examples": 3,
+        "tokens": 83,
+        "loss": 0.8555282616443618,
+        "ppl": 2.3526168496171707,
+        "content_loss": 0.690313404233967,
+        "content_tokens": 63,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.8555283055302931,
+        "syntax_tokens": 83
+      },
+      "adapter": {
+        "examples": 3,
+        "tokens": 83,
+        "loss": 0.8535278963026063,
+        "ppl": 2.347915460224668,
+        "content_loss": 0.6779389150313162,
+        "content_tokens": 63,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.8535279244226361,
+        "syntax_tokens": 83
+      }
+    },
+    "pet_recall": {
+      "baseline": {
+        "examples": 2,
+        "tokens": 48,
+        "loss": 1.3951346079508464,
+        "ppl": 4.035517748848241,
+        "content_loss": 1.3337383121789361,
+        "content_tokens": 26,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.3951346276001384,
+        "syntax_tokens": 48
+      },
+      "adapter": {
+        "examples": 2,
+        "tokens": 48,
+        "loss": 1.5235416889190674,
+        "ppl": 4.588447304326532,
+        "content_loss": 1.531249981664027,
+        "content_tokens": 26,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.5235416894859573,
+        "syntax_tokens": 48
+      }
+    },
+    "preference": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 21,
+        "loss": 2.147722698393322,
+        "ppl": 8.565330329446455,
+        "content_loss": 1.9912121426634257,
+        "content_tokens": 10,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.1477227421953122,
+        "syntax_tokens": 21
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 21,
+        "loss": 2.123766762869699,
+        "ppl": 8.362578084500434,
+        "content_loss": 1.983330726130589,
+        "content_tokens": 10,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.1237667149799626,
+        "syntax_tokens": 21
+      }
+    },
+    "product": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 108,
+        "loss": 0.020835457024750887,
+        "ppl": 1.0210540305464864,
+        "content_loss": 0.01900488531595948,
+        "content_tokens": 94,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.020835457767925954,
+        "syntax_tokens": 108
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 108,
+        "loss": 0.014122502671347724,
+        "ppl": 1.014222696318272,
+        "content_loss": 0.014417310443488842,
+        "content_tokens": 94,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.014122502753640152,
+        "syntax_tokens": 108
+      }
+    },
+    "safety": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 29,
+        "loss": 0.0004967285705537632,
+        "ppl": 1.0004968519606199,
+        "content_loss": 0.0005903843113325516,
+        "content_tokens": 24,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.0004967285751012367,
+        "syntax_tokens": 29
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 29,
+        "loss": 0.00031100348408879907,
+        "ppl": 1.0003110518506864,
+        "content_loss": 0.0003712511010386758,
+        "content_tokens": 24,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.0003110034828029617,
+        "syntax_tokens": 29
+      }
+    },
+    "shopping": {
+      "baseline": {
+        "examples": 3,
+        "tokens": 151,
+        "loss": 1.5035293781204728,
+        "ppl": 4.49753459165548,
+        "content_loss": 1.4540468364389245,
+        "content_tokens": 98,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.5035293938387737,
+        "syntax_tokens": 151
+      },
+      "adapter": {
+        "examples": 3,
+        "tokens": 151,
+        "loss": 1.5726126866624845,
+        "ppl": 4.819222879105596,
+        "content_loss": 1.4920207112064066,
+        "content_tokens": 98,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.5726127012063174,
+        "syntax_tokens": 151
+      }
+    },
+    "study": {
+      "baseline": {
+        "examples": 3,
+        "tokens": 129,
+        "loss": 1.5139736157030683,
+        "ppl": 4.544754067948619,
+        "content_loss": 1.4636747353043262,
+        "content_tokens": 97,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.513973710836374,
+        "syntax_tokens": 129
+      },
+      "adapter": {
+        "examples": 3,
+        "tokens": 129,
+        "loss": 1.5526718776713688,
+        "ppl": 4.724075486987573,
+        "content_loss": 1.5046007045030625,
+        "content_tokens": 97,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.5526718854739168,
+        "syntax_tokens": 129
+      }
+    },
+    "teacher": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 102,
+        "loss": 0.07709023531745463,
+        "ppl": 1.0801395387294344,
+        "content_loss": 0.0773580488288936,
+        "content_tokens": 81,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.07709024081834608,
+        "syntax_tokens": 102
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 102,
+        "loss": 0.03261703135920506,
+        "ppl": 1.0331547975792594,
+        "content_loss": 0.03446718176502021,
+        "content_tokens": 81,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 0.03261702982273859,
+        "syntax_tokens": 102
+      }
+    },
+    "time_constraint": {
+      "baseline": {
+        "examples": 3,
+        "tokens": 102,
+        "loss": 1.995989855598001,
+        "ppl": 7.359484250300453,
+        "content_loss": 1.9376655667408145,
+        "content_tokens": 63,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.9959898682694333,
+        "syntax_tokens": 102
+      },
+      "adapter": {
+        "examples": 3,
+        "tokens": 102,
+        "loss": 2.0138745027429916,
+        "ppl": 7.492290082079019,
+        "content_loss": 2.0170251231189353,
+        "content_tokens": 63,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 2.013874513527956,
+        "syntax_tokens": 102
+      }
+    },
+    "trip": {
+      "baseline": {
+        "examples": 2,
+        "tokens": 115,
+        "loss": 1.085179967465608,
+        "ppl": 2.95997246955176,
+        "content_loss": 1.05255103128196,
+        "content_tokens": 85,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.085179977767052,
+        "syntax_tokens": 115
+      },
+      "adapter": {
+        "examples": 2,
+        "tokens": 115,
+        "loss": 1.1635607512100883,
+        "ppl": 3.2013120814139775,
+        "content_loss": 1.1240009999330087,
+        "content_tokens": 85,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.1635608038673226,
+        "syntax_tokens": 115
+      }
+    },
+    "writing": {
+      "baseline": {
+        "examples": 1,
+        "tokens": 42,
+        "loss": 1.125716073172433,
+        "ppl": 3.082423299464557,
+        "content_loss": 0.8208316016031947,
+        "content_tokens": 31,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.1257161039645915,
+        "syntax_tokens": 42
+      },
+      "adapter": {
+        "examples": 1,
+        "tokens": 42,
+        "loss": 1.1658358800978887,
+        "ppl": 3.208603770630379,
+        "content_loss": 0.8609102728329995,
+        "content_tokens": 31,
+        "key_loss": null,
+        "key_tokens": 0,
+        "value_loss": null,
+        "value_tokens": 0,
+        "syntax_loss": 1.1658358185286217,
+        "syntax_tokens": 42
+      }
+    }
+  }
+}

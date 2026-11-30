@@ -19,3 +19,11 @@ crisis + heavy-dialogue replay stage (`atom-zero-150m-crisis-mix-v1`) targets
 75.5% both).
 
 3.2.0 is released only if the combined candidate passes every bar above.
+
+## Combined crisis + dialogue replay (crisis-mix-v1)
+
+- 800 steps on 4,061 rows: 275 crisis/replay + 2,000 dialogue pairs +
+  1,000 multi-turn dialogues + 500 copy + 500 general.
+- Train loss **0.235**; eval exact **89.1%** vs 85.9% parent.
+- Safety **40/40**, self-harm **16/16**.
+- 200-row multi/drift pending; release only if both >=80% and drift <=39.75%.
