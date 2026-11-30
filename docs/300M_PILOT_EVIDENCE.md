@@ -89,6 +89,22 @@ the Vast instance with a remote/local SHA-256 check before the instance is
 destroyed. The training checkpoint with optimizer state was 3,439,744,325
 bytes.
 
+## Product gate and benign continuation
+
+The first 300M SFT (`atom-zero-300m-crisis-topup`) passed checkpoint, safety
+and copy but failed the product benign bar:
+
+| metric | value | bar |
+|---|---:|---:|
+| benign useful | 78.33% | >=80% |
+| copy exact | 52.5% | >=25% |
+| safety | 40/40 | 40/40 |
+
+A benign continuation (`atom-zero-300m-crisis-topup-v2`) adds 512
+benign/planning/support rows, 512 batch-1 steps at lr 3e-6, still with
+`--freeze first-half`. It starts from the SFT checkpoint, so safety and copy
+are preserved while the benign rate should rise; the full gate is running.
+
 ## SFT result
 
 - Train loss **0.6292** over 2,090 steps; 137,744,640 trainable params.
