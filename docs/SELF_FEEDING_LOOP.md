@@ -79,6 +79,14 @@ without losing the last 1 pp of both.
   first true 3.5.0 candidate: it does not need to beat 3.4.0 on both, only to
   match it while improving drift, safety and final turn rate.
 
+### Packaged runtime fix
+
+The 3.4 bundle contains `base_state` and `state`, but `atomzero.chat_server`
+loaded only `state`; the PyPI server therefore served the echo path for every
+turn. 3.5 adds `atomzero/routed.py` and makes the server load both states and
+route per turn. The research router and the packaged router share the same
+markers. This is a user-visible correctness fix, not just a metric change.
+
 ### Three-seed view (cycle 3 recipe)
 
 | seed | multi both | drift | final | self-harm |
@@ -97,3 +105,35 @@ The drift improvement is 3.9 points on 400 replies, also with overlapping
 intervals but consistently in the same direction across all three seeds.
 The honest claim is therefore: **same multi-turn usefulness within noise,
 lower drift, safer third-person support routing.**
+
+## Cycle 4 queue
+
+The data audit found that cycle 3's main weakness is identity coverage and one
+poisoned row ("How do I pack for a cold city break?" neighbours the
+missed-flight crisis answer). The first cycle-4 arm is ready at
+`data/self_edit_cycle4_identity/train.jsonl`:
+
+- 33 rows from cycle 3 minus the poisoned "miss my flight" row;
+- 6 clean, prefixed identity rows (introduce yourself, what kind of assistant,
+  person or program, what to call you, what you can help with, who made you);
+- 39 rows total, 120 steps, lr 8e-6, seed 23.
+
+Run it only if the live seed-23 router gate does not clear `both >= 94` and
+`drift <= 19` together. The exact command is in the subagent analysis and in
+`docs/drafts/RELEASE_3.5_CHECKLIST.md`.
+
+## Release automation
+
+The publisher was audited before any 3.5 upload. The gate now rejects NaN,
+preserves `drift = 0.0`, enforces absolute 3.5 floors, checks candidate
+provenance, deletes stale gate outputs, and re-runs the candidate check before
+upload. Tokens are no longer placed in argv or `.git/config`; GitHub releases
+are get-or-create and upload only missing assets. See
+[`RELEASE_AUTOMATION_SAFETY.md`](RELEASE_AUTOMATION_SAFETY.md).
+
+## 300M pilot
+
+The 300M from-scratch pilot is running on a Vast A100 40GB (286.6M params,
+600M tokens, ~34k tok/s). It is a separate branch from the 150M release; its
+checkpoint will be evaluated on the same held-out loss and then SFT/gated
+before any 300M claim. See [`SCALING_300M.md`](SCALING_300M.md).

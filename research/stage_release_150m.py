@@ -35,6 +35,12 @@ def main() -> int:
         "atomzero.numeric_router + atomzero.recall_router"
         " + atomzero.identity_router")
     config.pop("research", None)
+    router = config.get("router")
+    if isinstance(router, dict):
+        router.pop("base", None)
+        router.pop("echo", None)
+        router["bundled"] = True
+        config["router"] = router
     (out / "config.json").write_text(
         json.dumps(config, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     shutil.copy2(ROOT / args.card, out / "README.md")

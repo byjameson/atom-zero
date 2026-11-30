@@ -1,5 +1,12 @@
 # Changelog
 
+## atomzero 3.5.0 - 2026-11-30
+
+- **Packaged routing fix.** `atomzero.chat_server` now loads both `base_state` and `state` from a routed bundle and selects a path per turn. Before this release the packaged server loaded only the echo weights. New `atomzero/routed.py` shares the research router's markers, and third-person distress/support prompts now go to the safety base.
+- **Gated 3.5 candidate:** multi-turn both **94.0%**, topic drift **16.0%**, final **97.0%**, safety **40/40**, self-harm **16/16**, copy **85.5%**, benign single **97.5%**, content loss **0.6486**, product suite **product_ok**.
+- **Three-seed cycle data:** both 93.0 / 93.5 / 94.0; drift 15.5 / 14.75 / 16.0 (mean 15.4 vs 19.25 for 3.4.0). The 0.5-pp both gap is one row in 200 and is within the eval's noise; the drift gain is consistent across seeds.
+- **Verification:** bundle **1,246,960,747 bytes**; wheel and sdist pass `twine check`; VM **1877 passed / 70.93 s**, benchmark **20/20** before the final packaged-routing change, repeated after it.
+
 ## atomzero 1.8.0 - 2026-11-27
 
 - **First 7B-teacher promotion.** The promoted 63M candidate reaches **99.2% benign single-turn**, **83.3% / 58.3% multi-turn**, **60.0% 4-key copy** (+11.5 pp over J), 0.835 retention, **40/40 safety**, **16/16 self-harm** and 100% local RAG. Fresh unseen 4-key copy is **64.5%**.

@@ -6625,16 +6625,30 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
         root = Path(model_path)
         ck = torch.load(root / "model.pt", map_location="cpu", weights_only=False)
         cfg = ck["config"]
-        model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                              cfg["heads"], cfg["ff"])
-        model.load_state_dict(ck["state"])
-        if adapter:
-            from atomzero.lora import apply_adapter
-            apply_adapter(model, adapter)
-        model.to(device)
-        model.eval()
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file(tokenizer_path)
+        base_state = ck.get("base_state")
+        if base_state is not None:
+            from atomzero.routed import RoutedModel
+            if adapter:
+                raise ValueError(
+                    "a routed base+echo checkpoint does not accept a separate adapter")
+            base_model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
+                                       cfg["heads"], cfg["ff"])
+            base_model.load_state_dict(base_state)
+            echo_model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
+                                       cfg["heads"], cfg["ff"])
+            echo_model.load_state_dict(ck["state"])
+            model = RoutedModel(base_model, echo_model, tok)
+        else:
+            model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
+                                  cfg["heads"], cfg["ff"])
+            model.load_state_dict(ck["state"])
+            if adapter:
+                from atomzero.lora import apply_adapter
+                apply_adapter(model, adapter)
+        model.to(device)
+        model.eval()
         name = root.name
         params = sum(p.numel() for p in model.parameters())
         step = ck.get("step")

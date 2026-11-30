@@ -29,8 +29,10 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. The next milestone is the 3.3.0
-self-edit repeatability run (multiple seeds) and the 300M scale-up; see
+release infrastructure, and safety review. The latest milestone is 3.5.0:
+a gated routed release that matches 3.4.0 on multi-turn usefulness within noise
+and cuts topic drift from 19.0% to 16.0%, with the packaged server now loading
+and routing both paths. The next milestone is the 300M scale-up; see
 [`docs/DONATE.md`](docs/DONATE.md). Crypto and other options are listed there
 too.
 
@@ -39,19 +41,19 @@ too.
 150M scratch tier:
 
 ```powershell
-pip install atomzero==3.4.0
+pip install atomzero==3.5.0
 ```
 
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==3.4.0"
+pip install "atomzero[hf]==3.5.0"
 ```
 
 Tiny tier (63M):
 
 ```powershell
-pip install atomzero==3.4.0
+pip install atomzero==3.5.0
 ```
 
 Optional local MiniLM reranker:
@@ -578,15 +580,19 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/3.4.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.4.0>
+- PyPI: <https://pypi.org/project/atomzero/3.5.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.5.0>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
-- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-59dc>
-- Medium: <https://medium.com/@myredditacc9393/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-07d9921148aa>
-- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533127942902784000/>
-- X: <https://x.com/aigokhan/status/2127362114062778867>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-350-routing-both-paths-and-cutting-drift-without-losing-safety-2eoj>
+- Medium: <https://medium.com/@myredditacc9393/atom-zero-3-5-0-routing-both-paths-and-cutting-drift-without-losing-safety-91c7cec21ecb>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533179570083172352/>
+- X: <https://x.com/aigokhan/status/2127414105988362435>
+- dev.to 3.4.0: <https://dev.to/mycute_97b39c4e34027570f9/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-59dc>
+- Medium 3.4.0: <https://medium.com/@myredditacc9393/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-07d9921148aa>
+- LinkedIn 3.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533127942902784000/>
+- X 3.4.0: <https://x.com/aigokhan/status/2127362114062778867>
 - dev.to 3.3.0: <https://dev.to/mycute_97b39c4e34027570f9/the-model-edited-itself-atom-zero-330-331>
 - Medium 3.3.0: <https://medium.com/@myredditacc9393/the-model-edited-itself-atom-zero-3-3-0-96e04982da93>
 - LinkedIn 3.3.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533032664472358912/>

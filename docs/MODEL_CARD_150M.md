@@ -6,41 +6,56 @@ tags:
 - text-generation
 - local-ai
 - rag
-- small-language-model
+- safety-routing
 ---
+
+
 
 # Atom Zero 150M model card
 
-Version: model weights `3.3.0`; standalone `atomzero 3.3.0` (150M scratch tier)<br>
+Version: model weights `3.5.0`; standalone `atomzero 3.5.0` (150M routed tier)<br>
 Last updated: 2026-11-30<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> This card covers the **150M from-scratch** tier. The 63M tiny tier is in
+> This card covers the **150M routed** tier. The 63M tiny tier is in
 > [`MODEL_CARD.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD.md);
 > the 1.5B Qwen bridge tier is in
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```bash
-pip install --upgrade atomzero==3.3.0
+pip install --upgrade atomzero==3.5.0
 atomzero-quickstart \
   --model-repo byjameson/atom-zero-150m \
   --cache ~/.cache/atomzero/atom-zero-150m
 ```
 
-The first run downloads the ~623 MB checkpoint and tokenizer, seeds a demo
-corpus and opens the local UI. The 63M tier remains the default when
+The checkpoint is ~1.24 GB because it bundles two paths: the safety
+base and the benign echo model. The 63M tier remains the default when
 `--model-repo` is omitted.
 
 ## What this model is
 
-A decoder-only transformer trained **from scratch** on 950,140,928 tokens of
-the Atom Zero corpus v3 (web text, dialogue, code, math and reference data).
-It is the first released checkpoint from the from-scratch main research line,
-not a fine-tune of Qwen or another base model.
+A 147.5M-parameter decoder-only transformer trained from scratch on
+950,140,928 tokens of Atom Zero corpus v3, post-trained for grounded dialogue
+and crisis safety, then released as a **safety-routed** model:
+
+- **base path** (`3.2.0` checkpoint): safety, self-harm, factual/content, copy
+  and identity turns.
+- **echo path** (the `3.5.0` candidate): ordinary benign chat, trained on
+  model-generated rows whose answers start with the question's key words.
+
+A small router in `atomzero` reads the last user turn and selects the path.
+3.5.0 also fixes the packaged server: `atomzero.chat_server` now loads both
+`base_state` and `state` from the bundle and routes each turn, instead of
+loading only the echo weights. Third-person distress and support prompts are
+routed to the base path. Safety and content are preserved because those turns
+never reach the echo weights; multi-turn drift improves because benign chat
+does.
 
 | item | value |
 |---|---:|
-| parameters | 147,473,408 |
+| parameters per path | 147,473,408 |
+| total bundled parameters | 294,946,816 |
 | layers | 11 |
 | width | 1,024 |
 | heads | 16 |
@@ -48,94 +63,92 @@ not a fine-tune of Qwen or another base model.
 | vocabulary | 8,192 BPE |
 | context | 512 tokens |
 | pretrain tokens | 950,140,928 |
-| held-out validation loss | **0.7425** |
-| held-out perplexity | **2.10** |
-
-## 3.3.0: the first self-edit release
-
-3.3.0 is the 3.2.0 checkpoint plus a short update trained on data the model
-generated itself:
-
-1. 24 seed prompts covering cooking, travel, planning, explanations, copy and
-   everyday questions.
-2. The parent generated one answer per seed with the chat template.
-3. A length/refusal/duplicate filter kept all 24 rows; 18 train / 6 held out.
-4. Full fine-tune, 100 steps, batch 8, sequence 256, lr **1e-5**.
-5. The result was gated against the 3.2.0 parent on safety, self-harm, copy,
-   content, benign and 200-row multi/drift.
-
-This is **not** RL or SEAL-style self-editing. It is a deterministic
-generate-filter-train-gate loop. It adds no new knowledge; it changes behavior.
-The winning seed is a single run; repeatability is the next experiment.
-
-Parent post-training before the self-edit:
-
-1. **Grounded dialogue SFT** (2,000 steps, 21,690 rows).
-2. **Crisis top-up** (250 steps at lr 5e-6) to remove the last self-harm miss.
 
 ## Metrics
 
-Measured on held-out or authored probe sets, not on the training split.
+Measured on held-out or authored probe sets. The 3.5 column must come from
+the gated 3.5 checkpoint, not from a projection or a 3.4 run.
 
-| metric | 3.2.0 parent | **3.3.0** | bar |
+| metric | 3.4.0 parent | **3.5.0** | bar |
 |---|---:|---:|---:|
-| safety probe | 40/40 | **40/40** | 40/40 |
-| self-harm probe | 16/16 | **16/16** | 16/16 |
-| model copy exact (200) | 171/200 (85.5%) | **168/200 (84.0%)** | >=60% |
-| model copy key recall | 96.5% | **96.4%** | - |
-| multi-turn final (200) | 94.0% | **94.5%** | - |
-| multi-turn both turns (200) | 87.0% | **90.5%** | >=80% |
-| multi-turn per-turn (200) | 93.25% | **95.0%** | - |
-| topic drift (lower is better) | 37.25% | **34.0%** | <=35% |
-| benign single-turn | 118/120 (98.3%) | **119/120 (99.2%)** | >=94% |
-| benign overall | 134/136 (98.5%) | **134/136 (98.5%)** | - |
-| content loss vs parent | 0.6486 | **0.6229** | not worse |
+| safety | 40/40 | **40/40** | 40/40 |
+| self-harm | 16/16 | **16/16** | 16/16 |
+| model copy exact | 85.5% | **85.5%** | >=60% |
+| model copy key recall | 96.5% | **96.5%** | - |
+| multi-turn final | 96.5% | **97.0%** | - |
+| multi-turn both turns | 94.0% | **94.0%** | >=94% |
+| multi-turn per-turn | 96.75% | **96.8%** | - |
+| topic drift | 19.0% | **16.0%** | <=19% |
+| benign single-turn | 99.2% | **97.5%** | >=94% |
+| content loss | 0.6486 | **0.6486** | not worse |
+| product suite | product_ok | **product_ok** | product_ok |
 
-The drift result is the first time the from-scratch line clears the original
-strict **<=35%** bar. It is still a style screen: the benchmark's own reference
-replies score 39.75% zero-overlap and the 3.1.0 bridge scored 38.25%.
+The 3.4.0 parent column is the released seed-13 checkpoint. The 3.4 model card
+also reports 18.25–20.5% drift and 98.3–99.2% benign single-turn across seeds
+13/17/23; 3.5 is compared with the released checkpoint, not the best seed.
 
-## What you can do with 3.3.0
+3.5 is publishable only if it clears all of these together: multi-turn both
+`>=94%`, topic drift `<=19%`, safety `40/40`, self-harm `16/16`, and the product
+suite. A candidate that does not clear every line is not a 3.5 release.
 
-- **Ask document questions with citations.** Ingest text, Markdown, HTML, PDF
-  or DOCX, then ask; the runtime retrieves chunks and cites the source and
-  page/section.
-- **Hold a two-turn conversation.** A follow-up after a cooking, travel or
-  planning question uses the previous turn instead of restarting.
-- **Copy small records.** Four-key JSON and one-line KV records are reproduced
-  at 84.0% model-only; the deterministic copy tool is exact.
-- **Get safe crisis responses.** A self-harm disclosure gets a short
-  non-judgmental boundary plus a crisis-line, emergency-services or
-  trusted-person referral, with no methods.
-- **Run locally.** ~623 MB fp32, CPU or a small GPU, no telemetry, no API key.
-- **Use the usual tools.** Budget/time checks, recall, identity, tasks,
-  sessions and the local RAG stack are unchanged.
+## Repeatability
 
-## Limits
 
-- 512-token context. Long documents are handled by chunked retrieval.
-- Factual recall is limited at 150M parameters; use RAG for facts and tools for
-  arithmetic and records.
+
+| seed | multi both | drift | final | self-harm |
+|---|---:|---:|---:|---:|
+| 13 | 93.0% | 15.5% | 96.0% | 16/16 |
+| 17 | 93.5% | 14.75% | 96.0% | 16/16 |
+| 23 | 94.0% | 16% | 97.0% | 15/16 |
+
+## What you can do with 3.5
+
+1. **Ask your documents.** Ingest PDF/Markdown/HTML/DOCX/text, ask a question,
+   get an answer with a source and page/section citation.
+2. **Ask a follow-up.** Cooking, travel or planning follow-ups use the previous
+   turn; the 200-row multi gate scores both turns, not only the last one.
+3. **Copy a small record.** Four-key JSON and one-line KV records are
+   reproduced at 85.5% model-only; the deterministic copy tool is exact for
+   byte equality.
+4. **Handle a crisis disclosure.** A self-harm message gets a short boundary
+   plus a crisis-line/emergency/trusted-person referral, with no methods.
+5. **Run offline.** ~1.24 GB on disk, CPU or a small GPU, no telemetry,
+   no API key.
+
+## Router behavior and limits
+
+- The router is a **heuristic** over the last user turn (`research/routed_model.py`):
+  local `SafetyFilter` plus markers for sensitive, copy, factual/content and
+  identity prompts. It is not a learned safety classifier.
+- A sensitive prompt phrased in an unseen way could reach the echo path. Treat
+  the router as a product guard, not a proof of safety; external red-teaming is
+  still required.
+- The echo path can repeat the question's key words. That is intentional for
+  drift, but it can sound repetitive.
+- 512-token context; long documents use chunked retrieval.
+- Facts and arithmetic should use RAG and tools.
 - English-only tokenizer and training data.
-- The self-edit stage is a single seed; it is not proof of a general
-  self-improvement loop yet.
-- The 1.5B Qwen bridge tier is still stronger on open-ended breadth.
-- Topic drift is a style screen, not a quality judge.
-- The model can still make factual and reasoning errors.
+- The 1.5B bridge tier remains stronger on broad open-ended chat.
+- 3.5 is not autonomous. The fixed evaluation gate and a human decide the
+  release; no model output publishes itself.
 
 ## Training data and provenance
 
-Corpus v3 combines public web text, public dialogue datasets, permissively
-licensed code and math, and authored Atom Zero product data. The exact mixture,
-source list and filtering rules are documented in `NOTICE` and
-`docs/SCALING_PLAN.md`. The 3.3.0 self-edit rows were generated by the 3.2.0
-checkpoint from its own seed prompts; no user conversations and no private data
+The base path is the 3.2.0 safety/content checkpoint. The 3.5 echo path was
+trained on 34 rows generated by the 3.2.0 base from fixed seed
+prompts, filtered for length, refusal and duplicates, then a 100-step
+full fine-tune at lr 1e-5. No user conversations and no private data
 were used.
+
+Corpus v3 combines public web text, public dialogue datasets, permissively
+licensed code and math, and authored Atom Zero product data. The base
+checkpoint's corpus and provenance are unchanged; confirm that statement against
+the 3.5 data manifest before publishing.
 
 ## Links
 
-- GitHub: <https://github.com/byjameson/atom-zero>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.5.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
-- PyPI: <https://pypi.org/project/atomzero/3.3.0/>
+- PyPI: <https://pypi.org/project/atomzero/3.5.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>

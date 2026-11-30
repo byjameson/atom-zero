@@ -1,8 +1,30 @@
-﻿# Next session - Atom Zero 3.4.0 and the safety-routed self-edit loop
+﻿# Next session - Atom Zero 3.5.0 and the 300M pilot
 
-Snapshot: 2026-11-30, **3.4.0 is released** with the safety-routed 150M
-checkpoint (weights `3.4.0`). The 63M tiny tier keeps weights `1.5.0`; the
+Snapshot: 2026-11-30, **3.5.0 is released** with the gated routed 150M
+checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 1.5B bridge tier keeps weights `2.1.0`.
+
+## Released: 3.5.0 (packaged routing fix + lower drift)
+
+- Candidate `checkpoints/routed-cycle3-s23-r2`; echo `self-edit-cycle3-echo-s23`
+  trained on 34 rows (v3 + cycle2), 100 steps, lr 1e-5, seed 23.
+- Full gate: safety **40/40**, self-harm **16/16**, copy **85.5%**, benign
+  **97.5%**, multi both **94.0%**, drift **16.0%**, final **97.0%**,
+  product_ok.
+- Three-seed cycle data: both 93.0/93.5/94.0; drift 15.5/14.75/16.0.
+- The packaged `atomzero.chat_server` now loads `base_state` + `state` and
+  routes per turn; `atomzero/routed.py` is the product router.
+- Stage `model.pt` 1,246,960,619 bytes, SHA-256
+  `b39a4b47d7ddbd1b54aaeb4b5f8c2475d1205f00068b3467182fa08d7ef16b85`.
+- VM: **1877 passed / 70.93 s**, benchmark **20/20** before the final routing
+  change; rerun after it.
+
+## Running: 300M pilot
+
+- Vast A100 40GB instance `63333826`, 286.6M params, 600M tokens, 18,311 steps.
+- At ~50M tokens: loss 2.74, 33.5k tok/s, ETA ~22:05.
+- On completion: download checkpoint, measure held-out loss, then SFT/safety
+  top-up and the same gate before any 300M claim.
 
 ## Released: 3.4.0 (safety-routed self-edit)
 

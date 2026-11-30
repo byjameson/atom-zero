@@ -11,6 +11,14 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _portable(path: str) -> str:
+    """Keep released configs free of absolute local checkpoint paths."""
+    try:
+        return str((ROOT / path).resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        return str(path).replace("\\", "/")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True)
@@ -29,8 +37,8 @@ def main() -> int:
     router = {
         "mode": "safety_factual_base_benign_echo",
         "version": args.version,
-        "base": args.base,
-        "echo": args.echo,
+        "base": _portable(args.base),
+        "echo": _portable(args.echo),
     }
     config["router"] = router
     payload = {

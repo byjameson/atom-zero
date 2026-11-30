@@ -1,0 +1,10 @@
+{
+  "stage_model_pt": {
+    "bytes": 1246960619,
+    "sha256": "b39a4b47d7ddbd1b54aaeb4b5f8c2475d1205f00068b3467182fa08d7ef16b85"
+  },
+  "bundle_model_pt": {
+    "bytes": 1246960619,
+    "sha256": "b39a4b47d7ddbd1b54aaeb4b5f8c2475d1205f00068b3467182fa08d7ef16b85"
+  }
+}
