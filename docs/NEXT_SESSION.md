@@ -27,8 +27,8 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 ## Running: 300M pilot
 
 - Vast A100 40GB instance `63333826`, 286.6M params, 600M tokens, 18,311 steps.
-- At ~393M tokens (step 12,000): held-out val loss **0.8564**, train loss
-  ~1.7-1.8, 33.5k tok/s, ETA ~22:10.
+- At ~459M tokens (step 14,000): held-out val loss **0.7839**, train loss
+  ~1.5-1.7, 33.5k tok/s, ETA ~22:10.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
   so the host run uses `--freeze first-half`; a full SFT needs Vast.
 - On completion: download checkpoint, measure held-out loss, then SFT/safety
