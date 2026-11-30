@@ -30,7 +30,7 @@ is post-trained, so this is a curve check, not a clean scaling proof.
 python research/sft_300m.py `
   --checkpoint checkpoints/atom-zero-300m-pilot `
   --out checkpoints/atom-zero-300m-crisis-topup `
-  --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
+  --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --freeze first-half --gate
 ```
 
 If the 6 GB host OOMs, run the same SFT on a Vast A100. Upload the pretrain

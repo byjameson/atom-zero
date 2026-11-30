@@ -23,4 +23,4 @@ python research/eval_pretrain.py `
 python research/sft_300m.py `
     --checkpoint $checkpoint `
     --out checkpoints/atom-zero-300m-crisis-topup `
-    --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
+    --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --freeze first-half --gate

@@ -29,8 +29,11 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - Vast A100 40GB instance `63333826`, 286.6M params, 600M tokens, 18,311 steps.
 - At ~393M tokens (step 12,000): held-out val loss **0.8564**, train loss
   ~1.7-1.8, 33.5k tok/s, ETA ~22:10.
+- Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
+  so the host run uses `--freeze first-half`; a full SFT needs Vast.
 - On completion: download checkpoint, measure held-out loss, then SFT/safety
-  top-up and the same gate before any 300M claim.
+  top-up (2,090 batch-1 steps = one epoch) and the same gate before any 300M
+  claim.
 
 ## Running: cycle 4 (150M)
 
@@ -43,8 +46,10 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - `cycle4b-v3replay`: E2 39 rows + 24 prefixed v3 rows (63 rows), 100 steps,
   lr 7e-6, seed 23. **both 95.5, drift 18.75**, product_ok. Same drift as E6;
   not released.
-- Next is a router-only experiment: send abstract identity prompts to the
-  base path, then re-run multi + self-harm without retraining.
+- r3 router-only experiment: abstract identity prompts to base (27/40 turns).
+  **both 94.0, drift 16.5, final 97.0, self-harm 16/16**; not released because
+  drift is 0.5 pp above the parent. The 150M self-echo family has plateaued;
+  3.5.0 remains the best 150M.
 - `research/loop_daemon.py` can queue the next seeds automatically; publish
   still requires an explicit flag and review.
 

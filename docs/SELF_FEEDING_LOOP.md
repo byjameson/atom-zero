@@ -156,7 +156,14 @@ gain in both.
 - `routed-cycle3-s23-r3` uses the **same 3.5 echo weights** with the expanded
   identity markers. On the 40 identity user turns, **27 route base / 13
   echo** (the 13 are follow-ups such as "does it still work if the network is
-  down"). Self-harm and 200-row multi are running; no retraining.
+  down").
+- Result: **both 94.0%, drift 16.5%, final 97.0%, self-harm 16/16**. The
+  identity routing did not raise both and added 0.5 pp of drift (2 replies of
+  400), so it is not released.
+- The 150M self-echo family has now plateaued: E2 95.0/20.25, E6 95.5/18.75,
+  E7 95.5/18.75, r3 94.0/16.5. None beats 3.5.0's 94.0/16.0. The next 150M
+  gain needs teacher/verifier data or a different objective, not another
+  self-echo seed. The active path is the 300M pilot.
 
 `research/loop_daemon.py` can queue further seeds; publishing still requires
 an explicit `--execute-release --publish` and a human review.

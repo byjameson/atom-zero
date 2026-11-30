@@ -30,6 +30,8 @@
     "lr": 0.000005,
     "batch_size": 1,
     "max_seq": 256,
-    "seed": 23
+    "seed": 23,
+    "freeze": "first-half",
+    "reason": "full AdamW step measured 5.903 GB allocated on the 6.4 GB host"
   }
 }
