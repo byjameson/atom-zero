@@ -57,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--product-json", default="")
     parser.add_argument("--multi-json", default="")
     parser.add_argument("--selfharm-fails", type=int, default=None)
+    parser.add_argument("--parent-both", type=float, default=None)
+    parser.add_argument("--parent-drift", type=float, default=None)
+    parser.add_argument("--parent-final", type=float, default=None)
+    parser.add_argument("--min-both", type=float, default=None)
+    parser.add_argument("--max-drift", type=float, default=None)
     parser.add_argument("--skip-product", action="store_true")
     parser.add_argument("--skip-multi", action="store_true")
     parser.add_argument("--register", action="store_true")
@@ -147,7 +152,10 @@ def main(argv: list[str] | None = None) -> int:
         multi = _json(multi_path)
 
     decision, reasons = candidate_registry.decide(
-        gate, selfharm_fails, product, multi)
+        gate, selfharm_fails, product, multi,
+        parent_both=args.parent_both, parent_drift=args.parent_drift,
+        parent_final=args.parent_final, min_both=args.min_both,
+        max_drift=args.max_drift)
     evidence = {
         "checkpoint_gate": str(gate_path.relative_to(ROOT))
         if gate_path.is_absolute() and gate_path.is_relative_to(ROOT)

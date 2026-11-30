@@ -148,8 +148,13 @@ def main() -> int:
                 "--candidate", str(routed), "--baseline", args.parent,
                 "--version", args.version or args.name, "--seed", str(args.seed),
                 "--device", "cuda", "--register",
+                "--parent-both", str(args.parent_both),
+                "--parent-drift", str(args.parent_drift),
+                "--min-both", "0.94", "--max-drift", str(args.parent_drift),
                 "--note", f"{args.name}: lr {lr}, steps {steps}",
                 "--out-dir", str(gate)]
+    if args.parent_final is not None:
+        gate_cmd += ["--parent-final", str(args.parent_final)]
     if args.skip_product:
         gate_cmd.append("--skip-product")
     _run(gate_cmd, log)

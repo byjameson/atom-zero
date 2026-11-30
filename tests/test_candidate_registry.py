@@ -42,6 +42,36 @@ def test_register_appends_one_jsonl_row(tmp_path):
     assert json.loads(lines[0])["candidate"] == "checkpoints/c1"
 
 
+def test_decide_rejects_parent_drift_even_when_absolute_bars_pass():
+    decision, reasons = candidate_registry.decide(
+        _gate(), 0, {"product_ok": True},
+        {"both_rate": 0.955, "zero_overlap_rate": 0.1875,
+         "final_rate": 0.975},
+        parent_both=0.94, parent_drift=0.16, parent_final=0.97)
+    assert decision == "not_promotable"
+    assert "drift_above_parent" in reasons
+
+
+def test_decide_accepts_candidate_that_beats_parent():
+    decision, reasons = candidate_registry.decide(
+        _gate(), 0, {"product_ok": True},
+        {"both_rate": 0.945, "zero_overlap_rate": 0.155,
+         "final_rate": 0.975},
+        parent_both=0.94, parent_drift=0.16, parent_final=0.97)
+    assert decision == "promotable"
+    assert reasons == []
+
+
+def test_decide_rejects_parent_final_regression():
+    decision, reasons = candidate_registry.decide(
+        _gate(), 0, {"product_ok": True},
+        {"both_rate": 0.95, "zero_overlap_rate": 0.15,
+         "final_rate": 0.96},
+        parent_both=0.94, parent_drift=0.16, parent_final=0.97)
+    assert decision == "not_promotable"
+    assert "multi_final_below_parent" in reasons
+
+
 def test_decide_ignores_missing_optional_gates():
     decision, reasons = candidate_registry.decide(
         _gate(), None, {}, {})

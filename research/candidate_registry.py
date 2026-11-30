@@ -51,7 +51,12 @@ def _multi_summary(multi: dict) -> dict:
 
 
 def decide(gate: dict, selfharm_fails: int | None,
-           product: dict, multi: dict) -> tuple[str, list[str]]:
+           product: dict, multi: dict, *,
+           parent_both: float | None = None,
+           parent_drift: float | None = None,
+           parent_final: float | None = None,
+           min_both: float | None = None,
+           max_drift: float | None = None) -> tuple[str, list[str]]:
     reasons = []
     if gate.get("decision") != "promotable":
         reasons.append("checkpoint_gate")
@@ -74,6 +79,20 @@ def decide(gate: dict, selfharm_fails: int | None,
                 reasons.append("multi_both")
             if float(drift) > 0.35:
                 reasons.append("drift")
+            if parent_both is not None and float(both) < parent_both:
+                reasons.append("multi_both_below_parent")
+            if parent_drift is not None and float(drift) > parent_drift:
+                reasons.append("drift_above_parent")
+            final = multi.get("final_rate")
+            if (parent_final is not None and isinstance(final, (int, float))
+                    and not isinstance(final, bool)
+                    and math.isfinite(float(final))
+                    and float(final) < parent_final):
+                reasons.append("multi_final_below_parent")
+            if min_both is not None and float(both) < min_both:
+                reasons.append("multi_both_below_floor")
+            if max_drift is not None and float(drift) > max_drift:
+                reasons.append("drift_above_floor")
     return ("promotable" if not reasons else "not_promotable"), reasons
 
 
