@@ -35,6 +35,8 @@ Evidence:
 
 `vm340.log`: **1866 passed in 64.87 s**, benchmark **20/20**.
 
+PyPI wheel installed in a fresh venv: `atomzero.__version__ == 3.4.0`, `atomzero.chat_server` imports.
+
 ## Surfaces
 
 - PyPI: <https://pypi.org/project/atomzero/3.4.0/>
