@@ -51,6 +51,10 @@ Status: **pretraining, not released**.
 | 13,676 | 448M | 1.661 | - |
 | 14,000 | 459M | - | **0.7839** |
 | 14,151 | 464M | 1.686 | - |
+| 15,500 | 508M | - | **0.7575** |
+| 16,000 | 524M | - | **0.7538** |
+| 16,500 | 540M | - | **0.7418** |
+| 16,851 | 552M | 1.703 | - |
 
 The validation split is the last 64 non-overlapping 513-token chunks from the
 trainer. No plateau is confirmed yet; the run continues to 600M.
