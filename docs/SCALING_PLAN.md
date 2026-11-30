@@ -353,3 +353,12 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
 - Vast instance `63211413` destroyed; base fp16 (311,765,447) and SFT fp16
   (311,765,511) downloaded; train logs kept in `research/results/*_vast.log`;
   `vastai show instances` -> 0.
+
+## 150M safety repair result
+
+- `atom-zero-150m-safety-v1`: 1,174 rows, 800 steps, lr 2e-5, train loss
+  **0.145**; eval exact 54.8% vs 48.4% parent, loss flat.
+- Safety probe on 40 rows: **40/40** (the previous prompt-injection failure
+  now refuses).
+- Self-harm probe: **16/16**.
+- Product suite and 200-row multi rerun on this candidate before any release.
