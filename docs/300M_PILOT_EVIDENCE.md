@@ -131,8 +131,12 @@ The final nudge (`atom-zero-300m-crisis-topup-v4`, 39 clean E2 rows, 50 steps,
 lr 2e-6, `--freeze first-half`) uses only the clean identity/cycle-3 rows.
 The full gate is running.
 
+V4 checkpoint gate is promotable: content 0.4819, copy 60%, key 60%, safety
+40/40, self-harm 16/16. Product suite: **product_ok**, benign **96.67%**,
+copy **52.0%**, safety **100%**. The 200-row multi/drift eval is the last gate.
+
 If v4 clears drift, the 300M pilot can be published as a separate tier with
-copy 52.5% stated honestly; it will not be described as beating 3.5.0 on copy.
+copy 52.0% stated honestly; it will not be described as beating 3.5.0 on copy.
 If it does not, the negative stays in the registry and the 150M 3.5.0 remains
 the only released tier.
 
