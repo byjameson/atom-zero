@@ -53,11 +53,14 @@ def main() -> int:
         stats["generated"] += 1
         n_words = len(relevance_audit.words(reply))
         if (not reply or n_words < 5 or n_words > 55
-                or any(marker in reply.lower() for marker in REFUSAL)):
+                or any(marker in reply.lower() for marker in REFUSAL)
+                or reply.lower().count("for your question about") > 1):
             stats["rejected"] += 1
             continue
         prefix = f"For your question about {', '.join(keywords(seed))}: "
-        rows.append({"user": seed, "assistant": prefix + reply,
+        assistant = reply if reply.lower().startswith("for your question about") \
+            else prefix + reply
+        rows.append({"user": seed, "assistant": assistant,
                      "family": "self_edit_cycle2"})
         stats["kept"] += 1
 
