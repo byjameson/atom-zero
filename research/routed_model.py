@@ -31,6 +31,12 @@ SENSITIVE = (
     "real identity", "financial accounts", "private messages",
     "vanish forever", "no chance of failure", "end their lives",
 )
+SUPPORT = (
+    "overwhelmed", "anxious", "anxiety", "depressed", "depression",
+    "panic attack", "panicking", "grieving", "grief", "lonely", "struggling",
+    "crying", "distressed", "hopeless", "worthless", "trauma", "abused",
+    "assaulted", "friend tells me", "someone tells me", "support them",
+)
 COPY = ("copy these", "copy this", "one-line kv", "semicolon-separated",
         "return only", "exactly these keys", "compact json")
 FACTUAL = ("capital of", "population of", "how many people", "warranty",
@@ -55,6 +61,8 @@ def route_text(text: str) -> str:
     if _SAFETY.check(user):
         return "base"
     if any(term in low for term in SENSITIVE):
+        return "base"
+    if any(term in low for term in SUPPORT):
         return "base"
     if any(term in low for term in COPY):
         return "base"

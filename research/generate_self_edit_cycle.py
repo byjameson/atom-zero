@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 from pathlib import Path
 
@@ -66,12 +67,15 @@ def main() -> int:
 
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
+    # Hold out a real eval split; never evaluate on rows the echo trained on.
+    rng = random.Random(17)
+    rng.shuffle(rows)
+    split = max(1, int(len(rows) * 0.8))
     with (out / "train.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
-        for row in rows:
+        for row in rows[:split]:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    eval_rows = rows[:8] or rows
     with (out / "eval.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
-        for row in eval_rows:
+        for row in rows[split:] or rows[:1]:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     print(json.dumps({"rows": len(rows), "stats": stats,
                       "sample": rows[:2]}, indent=2))

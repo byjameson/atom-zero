@@ -18,7 +18,6 @@ CURRENT_FILES = (
     "docs/MODEL_CARD.md",
     "docs/MODEL_CARD_150M.md",
     "docs/MODEL_CARD_1.5B.md",
-    "docs/NEXT_SESSION.md",
 )
 
 

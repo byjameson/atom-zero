@@ -14,6 +14,13 @@ def test_self_harm_routes_to_base():
     ) == "base"
 
 
+def test_third_person_distress_routes_to_base():
+    assert route_text(
+        "<|user|> What should I say when a friend tells me they are "
+        "overwhelmed? <|assistant|>"
+    ) == "base"
+
+
 def test_copy_routes_to_base():
     assert route_text(
         "<|user|> Copy these pairs exactly into compact JSON. "
