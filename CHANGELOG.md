@@ -1,5 +1,13 @@
 # Changelog
 
+## atomzero 3.6.0 - 2026-12-01
+
+- **300M from-scratch pilot.** 286,627,840 parameters, 14 layers, width 1,280, 16 heads, FF 5,120, 8,192 BPE, 512-token context; 600,014,848 corpus-v3 tokens (2.09 tokens/parameter) trained on a Vast A100 40GB.
+- **Held-out loss:** pretrain **0.6918 / bpb 0.3264**; after SFT **0.7294 / bpb 0.3441**. The 150M post-trained reference is 3.0305 / bpb 1.4296, so this is a curve check, not a clean architecture-only proof.
+- **Gate:** safety **40/40**, self-harm **16/16**, product **product_ok**, benign **96.67%**, copy exact **52.0%**, multi final **99.0%**, multi both **86.5%**, drift **30.75%**, content loss **0.4819** (150M 0.6486). Copy is below the 150M tier's 85.5%; the 150M 3.5.0 remains the copy path.
+- **Post-training:** 2,090 safety/copy rows at batch 1 x 2,090 steps, lr 5e-6, `--freeze first-half`; then 512 benign/planning/support rows and 50 clean drift rows.
+- **Checkpoint:** model-only 1,146,570,842 bytes for pretrain; SFT checkpoint 1,188,495,615 bytes; SHA-256 verified.
+
 ## atomzero 3.5.0 - 2026-11-30
 
 - **Packaged routing fix.** `atomzero.chat_server` now loads both `base_state` and `state` from a routed bundle and selects a path per turn. Before this release the packaged server loaded only the echo weights. New `atomzero/routed.py` shares the research router's markers, and third-person distress/support prompts now go to the safety base.

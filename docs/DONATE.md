@@ -19,21 +19,20 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 
 ## What the next $10k funds
 
-- **3.5.0 routing and repeatability:** a packaged server that loads both
-  paths, a fixed gate, and three-seed evidence so a metric gain is not a
-  one-off.
+- **3.6.0 300M pilot:** a 286.6M from-scratch model trained on 600M tokens,
+  its safety/copy top-up and the first full 300M gate.
 - **Safety and retention gates:** 40-row safety, 16-row self-harm, copy,
   benign and 200-row multi/drift on every candidate.
-- **Corpus v4 and the 300M scale-up:** more code/math, more dialogue, and a
-  larger from-scratch run.
+- **Compute-optimal 300M and corpus v4:** more code/math/dialogue and the
+  token budget the pilot did not have.
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **3.5.0** matches the 3.4.0 routed parent on multi-turn
-usefulness within noise (**94.0% both, 97.0% final**) and lowers topic drift
-from **19.0% to 16.0%**, with safety **40/40**, self-harm **16/16**, copy
-**85.5%** and benign single **97.5%**. The packaged server now loads and routes
-both the safety base and the echo path.
+Recent progress: **3.6.0** is the first 300M from-scratch pilot. The
+286.6M-parameter model was trained on 600M corpus-v3 tokens, then top-upped and
+gated: safety **40/40**, self-harm **16/16**, product_ok, benign **96.67%**,
+multi both **86.5%**, final **99.0%**, drift **30.75%**. Copy exact is
+**52.0%**, so the 150M 3.5.0 tier remains the copy path.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option

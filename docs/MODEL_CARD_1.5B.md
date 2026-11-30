@@ -10,13 +10,13 @@ language: en
 > covered separately and the 1.5B bridge weights are unchanged at `2.1.0`. See
 > [`MODEL_CARD_150M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md).
 
-Version: model weights `2.1.0`; standalone `atomzero 3.5.0`<br>
+Version: model weights `2.1.0`; standalone `atomzero 3.6.0`<br>
 Base model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache-2.0)<br>
 License: Apache-2.0 for the adapter weights and code; base-model and data
 attribution in `NOTICE`.
 
 ```powershell
-pip install "atomzero[hf]==3.5.0"
+pip install "atomzero[hf]==3.6.0"
 atomzero-quickstart --hf-model byjameson/atom-zero-1.5b
 ```
 

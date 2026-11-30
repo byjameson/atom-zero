@@ -11,7 +11,7 @@ tags:
 
 # Atom Zero 63M model card
 
-Version: model weights `1.5.0`; standalone `atomzero 3.5.0` (63M tiny tier)<br>
+Version: model weights `1.5.0`; standalone `atomzero 3.6.0` (63M tiny tier)<br>
 Last updated: 2026-11-30
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
@@ -23,7 +23,7 @@ License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```powershell
-pip install atomzero==3.5.0
+pip install atomzero==3.6.0
 atomzero-quickstart
 ```
 
