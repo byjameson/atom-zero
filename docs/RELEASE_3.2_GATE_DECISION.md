@@ -43,3 +43,11 @@ crisis + heavy-dialogue replay stage (`atom-zero-150m-crisis-mix-v1`) targets
 2,090 rows: 190 crisis/safety rows repeated 5x + 600 grounding + 400 dialogue
 + 150 copy + 100 general. Goal: self-harm 16/16 without the content/multi
 regression of the 800-step crisis-mix run.
+
+## Result: crisis-topup-v1
+
+- 250 steps at lr 5e-6 from grounding-v2 on 2,090 mixed rows.
+- Safety **40/40**, self-harm **16/16**.
+- 200-row multi: final **94.0%**, both **87.0%**, turn **93.25%**, drift **37.25%**.
+- Drift is below the 39.75% reference bar; both is above the 80% bar.
+- Copy/content gate pending; 3.2.0 ships only if it passes.
