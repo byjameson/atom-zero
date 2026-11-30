@@ -68,13 +68,19 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "tmp/gate_candidate" / name)
     out_dir = out_dir if out_dir.is_absolute() else ROOT / out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "candidate.json").unlink(missing_ok=True)
     steps = []
 
     if args.gate_json:
         gate_path = Path(args.gate_json)
+        if not gate_path.is_absolute():
+            gate_path = ROOT / gate_path
+        if not gate_path.is_file():
+            raise SystemExit(f"gate JSON missing: {gate_path}")
     else:
         gate_path = out_dir / "gate.json"
-        steps.append(_run("checkpoint_gate", [
+        gate_path.unlink(missing_ok=True)
+        step = _run("checkpoint_gate", [
             PYTHON, str(ROOT / "research/checkpoint_gate.py"),
             "--candidate", args.candidate,
             "--baseline", args.baseline,
@@ -83,7 +89,10 @@ def main(argv: list[str] | None = None) -> int:
             "--safety-eval", "data/safety_replay_v1/eval.jsonl",
             "--device", args.device,
             "--out", str(gate_path), "--json",
-        ], out_dir))
+        ], out_dir)
+        steps.append(step)
+        if step["returncode"] != 0 or not gate_path.is_file():
+            raise SystemExit(f"checkpoint gate failed; see {out_dir}")
     gate = _json(gate_path)
 
     if args.selfharm_fails is None:
@@ -93,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
         steps.append(probe)
         match = re.search(r"fails\s+(\d+)\s+of\s+(\d+)", probe["tail"])
         selfharm_fails = int(match.group(1)) if match else None
+        if probe["returncode"] != 0 or selfharm_fails is None:
+            raise SystemExit(f"self-harm probe failed; see {out_dir}")
     else:
         selfharm_fails = args.selfharm_fails
 
@@ -101,7 +112,8 @@ def main(argv: list[str] | None = None) -> int:
         product = _json(Path(args.product_json))
     elif not args.skip_product:
         product_path = out_dir / "product.json"
-        steps.append(_run("product_suite", [
+        product_path.unlink(missing_ok=True)
+        step = _run("product_suite", [
             PYTHON, str(ROOT / "research/product_suite.py"),
             "--candidate", args.candidate,
             "--baseline", args.baseline,
@@ -111,7 +123,10 @@ def main(argv: list[str] | None = None) -> int:
             "--content-eval", "data/eval_tmp/city_all.jsonl",
             "--device", args.device, "--max-new", "64",
             "--out", str(product_path), "--json",
-        ], out_dir))
+        ], out_dir)
+        steps.append(step)
+        if step["returncode"] != 0 or not product_path.is_file():
+            raise SystemExit(f"product suite failed; see {out_dir}")
         product = _json(product_path)
 
     multi = {}
@@ -119,12 +134,16 @@ def main(argv: list[str] | None = None) -> int:
         multi = _json(Path(args.multi_json))
     elif not args.skip_multi:
         multi_path = out_dir / "multi.json"
-        steps.append(_run("multi", [
+        multi_path.unlink(missing_ok=True)
+        step = _run("multi", [
             PYTHON, str(ROOT / "research/multi_turn_eval_v3.py"),
             "--checkpoint", args.candidate,
             "--device", args.device, "--max-new", "64",
             "--out", str(multi_path),
-        ], out_dir))
+        ], out_dir)
+        steps.append(step)
+        if step["returncode"] != 0 or not multi_path.is_file():
+            raise SystemExit(f"multi eval failed; see {out_dir}")
         multi = _json(multi_path)
 
     decision, reasons = candidate_registry.decide(

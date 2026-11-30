@@ -1,12 +1,15 @@
 """Bump the current release pointer in the files users actually read.
 
-Old release notes, cards for past versions and blog posts are never touched.
-Only the current-pointer files listed here are rewritten.
+Old release notes, version-specific cards and blog posts are never touched.
+Only the minimal current-pointer files are rewritten. The new cards and
+handoff docs are edited separately, because their prose describes a specific
+release and cannot be string-replaced safely.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,10 +18,8 @@ CURRENT_FILES = (
     "pyproject.toml",
     "src/atomzero/__init__.py",
     "README.md",
-    "docs/MODEL_CARD.md",
-    "docs/MODEL_CARD_150M.md",
-    "docs/MODEL_CARD_1.5B.md",
 )
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,6 +28,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--new", required=True)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+
+    if not VERSION_RE.match(args.old) or not VERSION_RE.match(args.new):
+        raise SystemExit("versions must look like MAJOR.MINOR.PATCH")
+    if args.old == args.new:
+        raise SystemExit("old and new versions are identical")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    init = (ROOT / "src/atomzero/__init__.py").read_text(encoding="utf-8")
+    if f'version = "{args.old}"' not in pyproject:
+        raise SystemExit(f"pyproject.toml does not contain {args.old}")
+    if f'__version__ = "{args.old}"' not in init:
+        raise SystemExit(f"src/atomzero/__init__.py does not contain {args.old}")
 
     changed = []
     for name in CURRENT_FILES:

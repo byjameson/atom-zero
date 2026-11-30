@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 
 def _env() -> dict[str, str]:
@@ -92,6 +93,12 @@ def main() -> int:
                         help="upload after a winning build (requires tokens)")
     parser.add_argument("--work", default="")
     args = parser.parse_args()
+    if args.publish and not args.execute_release:
+        parser.error("--publish requires --execute-release")
+    if args.execute_release and not (args.version and args.card and args.notes):
+        parser.error("--execute-release requires --version, --card and --notes")
+    if args.execute_release and args.parent_final is None:
+        parser.error("--execute-release requires --parent-final")
 
     work = ROOT / (args.work or f"checkpoints/self-edit-{args.name}")
     data = work / "data"
@@ -153,13 +160,16 @@ def main() -> int:
     decision = check_candidate(candidate, parent_both=args.parent_both,
                                parent_drift=args.parent_drift,
                                parent_final=args.parent_final,
-                               require_product=not args.skip_product)
+                               require_product=not args.skip_product,
+                               min_both=0.94, max_drift=0.19)
+    release_ok = bool(decision["release_ok"] and not args.skip_product)
     report = {
         "name": args.name, "rows": train + evals, "lr": lr, "steps": steps,
         "proposal": proposal.get("choice") or {},
         "candidate": candidate["decision"],
         "metrics": candidate["metrics"],
-        "release_ok": decision["release_ok"],
+        "release_ok": release_ok,
+        "screening_only": args.skip_product,
         "release_reasons": decision["reasons"],
         "parent_both": args.parent_both, "parent_drift": args.parent_drift,
     }
@@ -167,7 +177,7 @@ def main() -> int:
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))
 
-    if not decision["release_ok"]:
+    if not release_ok:
         return 2
     if not args.execute_release:
         return 0
@@ -176,8 +186,8 @@ def main() -> int:
           "--version", args.version, "--parent", args.parent,
           "--parent-both", str(args.parent_both),
           "--parent-drift", str(args.parent_drift),
-          *(["--parent-final", str(args.parent_final)]
-            if args.parent_final is not None else []),
+          "--parent-final", str(args.parent_final),
+          "--min-both", "0.94", "--max-drift", "0.19",
           "--card", args.card, "--notes", args.notes,
           *(["--bump-from", args.bump_from] if args.bump_from else [])], log)
     if args.publish:
@@ -186,7 +196,9 @@ def main() -> int:
               "--version", args.version, "--stage", str(stage),
               "--notes", args.notes, "--execute",
               "--git-add", "pyproject.toml", "src/atomzero/__init__.py",
-              "README.md", args.card, args.notes], log)
+              "README.md", "docs/MODEL_CARD.md", "docs/MODEL_CARD_150M.md",
+              "docs/MODEL_CARD_1.5B.md", "docs/SELF_FEEDING_LOOP.md",
+              "research/registry/candidates.jsonl", args.card, args.notes], log)
     return 0
 
 

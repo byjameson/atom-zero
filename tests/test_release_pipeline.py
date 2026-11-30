@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from research.release_pipeline import check_candidate
+import math
+
+from research.release_pipeline import check_candidate, provenance
 
 
 def _candidate(**overrides):
@@ -69,3 +71,35 @@ def test_self_harm_failure_blocks_release():
                              parent_drift=0.19)
     assert result["release_ok"] is False
     assert "self_harm_not_clean" in result["reasons"]
+
+
+def test_zero_drift_is_kept_as_zero():
+    result = check_candidate(_candidate(drift=0.0), parent_both=0.94,
+                             parent_drift=0.19, parent_final=0.965)
+    assert result["metrics"]["drift"] == 0.0
+    assert result["release_ok"] is True
+
+
+def test_nan_metrics_are_rejected():
+    result = check_candidate(_candidate(both=math.nan, drift=math.nan),
+                             parent_both=0.94, parent_drift=0.19,
+                             parent_final=0.965)
+    assert result["release_ok"] is False
+    assert "multi_metrics_missing_or_nonfinite" in result["reasons"]
+
+
+def test_absolute_floor_blocks_a_weak_parent():
+    result = check_candidate(_candidate(both=0.81, drift=0.34),
+                             parent_both=0.80, parent_drift=0.35,
+                             parent_final=0.80, min_both=0.94,
+                             max_drift=0.19)
+    assert result["release_ok"] is False
+    assert "multi_both_below_floor" in result["reasons"]
+    assert "drift_above_floor" in result["reasons"]
+
+
+def test_provenance_rejects_wrong_version_and_parent():
+    reasons = provenance(_candidate(), version="3.5.0",
+                         parent="checkpoints/atom-zero-150m-routed-3.4.0")
+    assert "candidate_version_mismatch" in reasons
+    assert "candidate_parent_mismatch" in reasons

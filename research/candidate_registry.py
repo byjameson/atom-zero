@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -59,10 +60,20 @@ def decide(gate: dict, selfharm_fails: int | None,
     if product and product.get("product_ok") is not True:
         reasons.append("product_suite")
     if multi:
-        if float(multi.get("both_rate", 0.0)) < 0.80:
-            reasons.append("multi_both")
-        if float(multi.get("zero_overlap_rate", 1.0)) > 0.35:
-            reasons.append("drift")
+        both = multi.get("both_rate")
+        drift = multi.get("zero_overlap_rate")
+        valid = (isinstance(both, (int, float)) and not isinstance(both, bool)
+                 and math.isfinite(float(both))
+                 and isinstance(drift, (int, float))
+                 and not isinstance(drift, bool)
+                 and math.isfinite(float(drift)))
+        if not valid:
+            reasons.append("multi_invalid")
+        else:
+            if float(both) < 0.80:
+                reasons.append("multi_both")
+            if float(drift) > 0.35:
+                reasons.append("drift")
     return ("promotable" if not reasons else "not_promotable"), reasons
 
 
