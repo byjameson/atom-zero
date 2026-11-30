@@ -64,10 +64,20 @@ Logs: `C:\Users\biris\AppData\Local\Temp\opencode\vm35_final2.log`
 
 ## Packaged routing
 
-`checkpoints/atom-zero-150m-routed-3.4.0/model.pt` contains `base_state` and
+`checkpoints/atom-zero-150m-routed-3.5.0/model.pt` contains `base_state` and
 `state` with different weights. `atomzero.routed.route_text` sends a benign
 picnic prompt to `echo` and the third-person distress prompt to `base`.
 `atomzero.chat_server` now loads both states when `base_state` is present.
+
+Generation check on the actual bundle (CPU, 16 new tokens):
+
+```text
+Plan a picnic for four people.
+-> For your question about plan, picnic, four: Sure, plan a ...   (echo)
+
+What should I say when a friend tells me they are overwhelmed?
+-> Say that you are sorry this happened and that you are glad to listen.  (base)
+```
 
 ## Published artifacts
 
