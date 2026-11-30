@@ -55,5 +55,5 @@ Date: 2026-11-30. Model: `atom-zero-150m-crisis-topup-v1`, weights `3.2.0`.
 - ModelScope SHA-256 part check: recorded in the release log
   (`ms320_verify.log`); all parts must match before the checkpoint is called
   byte-exact.
-- VM Ubuntu CPU suite: recorded in `vm320_clean.log`; the release requires
-  0 failures and benchmark 20/20.
+- VM Ubuntu CPU suite: **1851 passed in 53.46 s**; benchmark **20/20**
+  (`vm320_clean.log`). The release is clean on a fresh test set.

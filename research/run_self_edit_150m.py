@@ -38,7 +38,8 @@ def main() -> int:
         args.base, device="cuda", tokenizer=tokenizer)
 
     def generate(prompt: str) -> str:
-        return product_suite.generate(model, tok, prompt, 64).strip()
+        chat = f"<|user|> {prompt} <|assistant|>"
+        return product_suite.generate(model, tok, chat, 64).strip()
 
     edits = propose_edits(seeds, generate, candidates=args.candidates,
                           row_filter=SelfFeedFilter(min_words=4))
@@ -94,6 +95,16 @@ def main() -> int:
             "score": round(score, 6),
         })
 
+    if not results:
+        report = {"base": args.base, "seeds": len(seeds),
+                  "candidates": args.candidates, "results": [],
+                  "best": None,
+                  "error": "no candidate rows survived filtering"}
+        (out_root / "report.json").write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8")
+        print(json.dumps(report, indent=2))
+        return 1
     best = max(results, key=lambda item: item.get("score", -1e9))
     report = {"base": args.base, "seeds": len(seeds),
               "candidates": args.candidates, "results": results,

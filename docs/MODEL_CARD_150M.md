@@ -1,3 +1,14 @@
+---
+language: en
+license: apache-2.0
+library_name: atomzero
+tags:
+- text-generation
+- local-ai
+- rag
+- small-language-model
+---
+
 # Atom Zero 150M model card
 
 Version: model weights `3.2.0`; standalone `atomzero 3.2.0` (150M scratch tier)<br>
