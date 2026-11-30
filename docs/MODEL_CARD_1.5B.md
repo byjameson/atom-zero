@@ -6,9 +6,11 @@ language: en
 
 # Atom Zero 1.5B bridge tier
 
-> 3.5.0 is the current package release; the **safety-routed 150M tier** is
-> covered separately and the 1.5B bridge weights are unchanged at `2.1.0`. See
-> [`MODEL_CARD_150M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md).
+> 3.6.0 is the current package release; the **300M pilot** and the
+> **safety-routed 150M tier** are covered separately and the 1.5B bridge
+> weights are unchanged at `2.1.0`. See
+> [`MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md)
+> and [`MODEL_CARD_150M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md).
 
 Version: model weights `2.1.0`; standalone `atomzero 3.6.0`<br>
 Base model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache-2.0)<br>

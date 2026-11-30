@@ -13,17 +13,20 @@ tags:
 
 # Atom Zero 150M model card
 
-Version: model weights `3.5.0`; standalone `atomzero 3.5.0` (150M routed tier)<br>
-Last updated: 2026-11-30<br>
+Version: model weights `3.5.0`; standalone `atomzero 3.6.0` (150M routed tier)<br>
+Last updated: 2026-12-01<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> This card covers the **150M routed** tier. The 63M tiny tier is in
+> This card covers the **150M routed** tier; package 3.6.0 adds the separate
+> **300M pilot** tier. The 300M card is in
+> [`MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md);
+> the 63M tiny tier is in
 > [`MODEL_CARD.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD.md);
 > the 1.5B Qwen bridge tier is in
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```bash
-pip install --upgrade atomzero==3.5.0
+pip install --upgrade atomzero==3.6.0
 atomzero-quickstart \
   --model-repo byjameson/atom-zero-150m \
   --cache ~/.cache/atomzero/atom-zero-150m
