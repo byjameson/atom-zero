@@ -16,8 +16,8 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
   routes per turn; `atomzero/routed.py` is the product router.
 - Stage `model.pt` 1,246,960,619 bytes, SHA-256
   `b39a4b47d7ddbd1b54aaeb4b5f8c2475d1205f00068b3467182fa08d7ef16b85`.
-- VM: **1877 passed / 70.93 s**, benchmark **20/20** before the final routing
-  change; rerun after it.
+- VM final: **1881 passed / 50.99 s**, benchmark **20/20**, including the
+  packaged routing change.
 
 ## Running: 300M pilot
 

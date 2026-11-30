@@ -117,17 +117,14 @@ python research/bump_version.py --old 3.4.0 --new 3.5.0
 git diff -- pyproject.toml src/atomzero/__init__.py README.md docs/MODEL_CARD.md docs/MODEL_CARD_150M.md docs/MODEL_CARD_1.5B.md docs/NEXT_SESSION.md
 ```
 
-`bump_version.py` only updates the current-pointer list in `CURRENT_FILES`:
-`pyproject.toml`, `src/atomzero/__init__.py`, `README.md`,
-`docs/MODEL_CARD.md`, `docs/MODEL_CARD_150M.md`, `docs/MODEL_CARD_1.5B.md` and
-`docs/NEXT_SESSION.md`.
+`bump_version.py` only updates `pyproject.toml`, `src/atomzero/__init__.py`
+and `README.md`. Version-specific cards, release notes and the handoff doc are
+edited separately so the script cannot rewrite historical prose.
 
 Two cautions:
 
-1. The replacement is a blind string replace inside those files. It can rewrite
-   historical text in `docs/NEXT_SESSION.md` (its "Released: 3.4.0" section) or
-   an old release paragraph in `docs/MODEL_CARD.md`. After the bump, restore
-   history so only the current pointer says 3.5.0.
+1. The script validates that `--old` is the current pyproject/`__init__` version
+   and refuses empty or non-version strings.
 2. It will not fix a file that still says an older version. Audit current
    pointers:
 
@@ -165,9 +162,12 @@ python research/release_pipeline.py `
   --candidate <CANDIDATE_CHECKPOINT> `
   --candidate-json tmp/gate_candidate/<CANDIDATE_NAME>/candidate.json `
   --version 3.5.0 `
-  --parent 3.4.0 `
+  --parent checkpoints/atom-zero-150m-routed-3.4.0 `
   --parent-both 0.94 `
   --parent-drift 0.19 `
+  --parent-final 0.965 `
+  --min-both 0.94 `
+  --max-drift 0.19 `
   --card docs/MODEL_CARD_150M_350.md `
   --notes docs/RELEASE_ATOMZERO_3.5.0.md
 ```

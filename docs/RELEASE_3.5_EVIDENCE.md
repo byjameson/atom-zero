@@ -81,6 +81,10 @@ picnic prompt to `echo` and the third-person distress prompt to `base`.
 - GitHub repo description and profile bio carry the 3.5 metrics.
 - X bio and LinkedIn headline carry the 3.5 metrics.
 - ModelScope Studio title: **Atom Zero 3.5 — document QA demo (63M)**.
+- ModelScope sharded weights: **149/149 parts hashed, 0 mismatches**
+  (`research/results/ms350_verify.json`); byte-exact with the stage.
+- `verify_release.py`: **0 failures** across PyPI, HF (150M + 63M + 1.5B),
+  ModelScope, GitHub release/assets and dev.to.
 - GitHub Sponsors profile still needs the sudo/2FA step.
 
 ## New posts
