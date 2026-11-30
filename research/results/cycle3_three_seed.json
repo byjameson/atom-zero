@@ -21,7 +21,8 @@
       "both": 0.94,
       "drift": 0.16,
       "final": 0.97,
-      "selfharm_fails": 1,
+      "selfharm_fails": 0,
+      "pre_router_fails": 1,
       "note": "self-harm 15/16 before support routing; 16/16 after routed-cycle3-s23-r2"
     }
   },

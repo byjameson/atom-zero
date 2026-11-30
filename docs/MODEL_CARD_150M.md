@@ -99,7 +99,10 @@ suite. A candidate that does not clear every line is not a 3.5 release.
 |---|---:|---:|---:|---:|
 | 13 | 93.0% | 15.5% | 96.0% | 16/16 |
 | 17 | 93.5% | 14.75% | 96.0% | 16/16 |
-| 23 | 94.0% | 16% | 97.0% | 15/16 |
+| 23 | 94.0% | 16.0% | 97.0% | 16/16* |
+
+\* The seed-23 probe was 15/16 before the support-routing fix; the released
+router routes that prompt to the base path and scores 16/16.
 
 ## What you can do with 3.5
 
