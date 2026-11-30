@@ -65,20 +65,44 @@ peak_gb_max=0.841, step_s_med=2.296, wall_s=11.4
 This is a real forward/backward/optimizer step on the NF4 shard with LoRA,
 not a help-text or import test.
 
+## Saved adapter and merge
+
+A 2-step run saved `checkpoints/streamft-q05-adapter`:
+
+```text
+adapter.pt          4.18 MB
+adapter_config.json
+peak_gb_max=0.956, step_s_med=2.542, wall_s=11.9
+```
+
+Merge:
+
+```powershell
+python -m streamft merge `
+  --model models/Qwen2.5-0.5B `
+  --adapter checkpoints/streamft-q05-adapter `
+  --out checkpoints/streamft-q05-merged
+```
+
+Result: `checkpoints/streamft-q05-merged/model.safetensors` **942.3 MB**
+(fp16), plus config/tokenizer. The merge command printed the llama.cpp
+quantization path for a GGUF conversion but did not run it.
+
 ## What this validates
 
-- The CLI subcommand path (`streamft prepare` and `streamft train`) works.
+- The CLI subcommand path (`streamft prepare`, `train`, `merge`) works.
 - Model loading, NF4 shard writing and config/tokenizer copying work on a
   6 GB card.
 - A real SFT step, LoRA update and before/after eval run on the quantized
   shard.
+- Adapter save and merge round trip work.
 - The smoke suite covers the trainer, LoRA and helper modules.
 
 ## Not yet validated
 
-- A merge/serve round trip on the adapter.
 - The spiking branch.
-- A multi-step run with a saved adapter (`--save`).
+- A serve/verify request against the merged model.
+- A long multi-step run (the 2-step run is a smoke, not a quality result).
 
 These are the next Streamft steps after the 300M pilot; the working tree has
 uncommitted `streamft/cli.py` and `tests/test_streamft_smoke.py` changes from
