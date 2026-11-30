@@ -32,8 +32,9 @@ all use the same loader, so the gate measures the routed product.
 
 The checkpoint gate is **promotable** with zero delta on content, copy and
 safety because those prompts are routed to the base. The strict drift bar is
-cleared by a wide margin. The product suite (benign 136, copy 200, safety 40,
-content 90) is running.
+cleared by a wide margin. The product suite passed: **product_ok**, benign single **99.2%**, safety
+**40/40**, copy **85.5%**, content ratio **1.0**. This is the first routed
+candidate to clear every bar.
 
 ## Failing routes found and fixed
 
