@@ -141,8 +141,16 @@ A gentler arm is recorded:
 The next arm, `cycle4b-v3replay`, adds the 24 prefixed v3 rows back to the
 39-row E2 set (63 rows), 100 steps, lr 7e-6, seed 23. The hypothesis is that
 more prefixed replay pulls drift back toward 16% while keeping the identity
-gain in both. `research/loop_daemon.py` can queue further seeds; publishing
-still requires an explicit `--execute-release --publish` and a human review.
+gain in both.
+
+- Product gate: **product_ok**, benign **99.17%**, copy **85.5%**, safety
+  **40/40**.
+- Multi/drift was still running when this note was written. If both >= 94.0
+  and drift <= 16.0, 3.6.0 is the next release; otherwise the negative stays
+  in the registry.
+
+`research/loop_daemon.py` can queue further seeds; publishing still requires
+an explicit `--execute-release --publish` and a human review.
 
 ## Release automation
 
