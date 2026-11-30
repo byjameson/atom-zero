@@ -1,0 +1,56 @@
+# 300M pilot evidence
+
+Status: **pretraining, not released**.
+
+## Architecture
+
+| item | value |
+|---|---:|
+| parameters | 286,627,840 |
+| layers | 14 |
+| width | 1,280 |
+| heads | 16 |
+| feed-forward | 5,120 |
+| vocabulary | 8,192 |
+| context | 512 |
+
+## Data and compute
+
+- Corpus v3: 950,000,097 uint16 tokens.
+- Pilot: 600,014,848 sampled tokens (18,311 steps x 32,768).
+- Tokens per parameter: **2.09** (undertrained versus the 20 tok/param
+  compute-optimal target).
+- Vast A100 40GB, batch 8 x grad-accum 8 x seq 512, lr 3e-4, warmup 300,
+  cosine, ~33.5k tok/s, ~5 h, ~$2.8.
+- Checkpoint saves every 500 steps; final `model.pt` + `model.prev.pt`.
+
+## Loss curve
+
+| step | tokens | train loss | val loss |
+|---:|---:|---:|---:|
+| 1 | 0.03M | 9.30 | - |
+| 1,526 | 50M | 2.74 | - |
+| 4,376 | 143M | 2.10 | - |
+| 5,701 | 187M | 1.85 | - |
+| 6,500 | 213M | ~1.85-2.0 | **1.0985** |
+
+The validation split is the last 64 non-overlapping 513-token chunks from the
+trainer. No plateau is confirmed yet; the run continues to 600M.
+
+## What is not claimed
+
+- This is not a 300M release.
+- The 150M reference (`research/results/eval150_reference.json`, loss 3.03,
+  bpb 1.43) is post-trained, so the raw 300M val loss is not a clean scaling
+  comparison.
+- No safety, copy, multi-turn or product gate has run on the 300M checkpoint.
+- No 300M post-training, routing or release has happened yet.
+
+## Next
+
+1. Download the final checkpoint and verify its size/hash.
+2. `research/eval_pretrain.py` on the final checkpoint.
+3. `research/sft_300m.py` with the 2,090-row crisis/grounding mix.
+4. Full `gate_candidate` against the 150M 3.5.0 parent; record the result.
+5. Only if the gate passes, write a separate 300M card and decide on a new
+   tier/repo. Do not attach a 300M checkpoint to the 150M 3.x release.
