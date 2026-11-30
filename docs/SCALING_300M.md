@@ -56,6 +56,36 @@ No 300M release until:
 - content not worse than the 150M parent;
 - three seeds of the routed echo pass.
 
+## Pilot 2026-11-30 (running)
+
+- Architecture: 286,627,840 params, 14 layers, width 1,280, 16 heads, FF 5,120,
+  vocab 8,192, context 512.
+- Data: corpus v3, 950,000,097 tokens; the pilot samples 600M tokens
+  (18,311 steps x 32,768 tokens) = **2.09 tokens/parameter**.
+- Hardware: Vast A100 40GB, $0.56/h, ~33.5k tok/s, ETA ~5 h, ~$2.8.
+- At 143M tokens: loss 2.10 (started at 9.30).
+- This is an infrastructure + loss-curve pilot, not a compute-optimal 300M
+  run. A 950M-token continuation or corpus v4 is the next step if the loss
+  curve is healthy.
+
+After download:
+
+```powershell
+python research/eval_pretrain.py `
+  --checkpoint checkpoints/atom-zero-300m-pilot `
+  --tokenizer checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json `
+  --windows 64 --device cuda --out research/results/eval300_pretrain.json
+
+python research/sft_300m.py `
+  --checkpoint checkpoints/atom-zero-300m-pilot `
+  --out checkpoints/atom-zero-300m-crisis-topup `
+  --steps 250 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
+```
+
+If the 6 GB host OOMs on the 300M SFT, run the same command on a Vast A100
+after uploading the checkpoint to HF; do not publish a 300M checkpoint until
+the same safety/copy/multi gate clears.
+
 ## Cost and order
 
 - Corpus v4 build: local CPU/host, no GPU rental.

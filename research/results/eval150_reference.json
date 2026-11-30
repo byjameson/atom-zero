@@ -1,0 +1,24 @@
+[
+  {
+    "bpb": 1.4296437101746624,
+    "bytes": 100210,
+    "checkpoint": "checkpoints/atom-zero-150m-crisis-topup-v1",
+    "config": {
+      "arch": "transformer",
+      "dim": 1024,
+      "ff": 4096,
+      "heads": 16,
+      "layers": 11,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 3.0305008217692375,
+    "params": 147473408,
+    "ppl": 20.707600810131854,
+    "seen": null,
+    "seq": 512,
+    "step": null,
+    "tokens": 32768,
+    "windows": 64
+  }
+]
