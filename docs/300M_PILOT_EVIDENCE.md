@@ -59,6 +59,14 @@ Status: **pretraining, not released**.
 The validation split is the last 64 non-overlapping 513-token chunks from the
 trainer. No plateau is confirmed yet; the run continues to 600M.
 
+## Final pretrain checkpoint
+
+The run finished at step **18,311** and **600,014,848 tokens**. The stripped
+model-only checkpoint is **1,146,570,842 bytes**; it is being recovered from
+the Vast instance with a remote/local SHA-256 check before the instance is
+destroyed. The training checkpoint with optimizer state was 3,439,744,325
+bytes.
+
 ## Host SFT memory
 
 A full 300M AdamW step with batch 1 x seq 256 on the 6.4 GB RTX 3050 measured
