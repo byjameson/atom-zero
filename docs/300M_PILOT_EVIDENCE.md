@@ -66,6 +66,12 @@ allocated / 3.653 GB reserved**, leaving **1.721 GB free**. The host SFT uses
 that mode; a full SFT needs a Vast A100. The 2,090-row mix needs 2,090
 batch-1 steps for one epoch.
 
+A full preflight on a random 286,627,840-parameter checkpoint ran
+`sft_300m.py` for one step with the 134,417-token cache and
+`--freeze first-half`: it completed on the 6.4 GB host with no OOM and ran the
+64-window eval. This validates the actual 300M code path before the real
+checkpoint arrives.
+
 ## What is not claimed
 
 - This is not a 300M release.
