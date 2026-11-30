@@ -81,6 +81,8 @@ batch-1 steps for one epoch.
 2. `research/eval_pretrain.py` on the final checkpoint.
 3. `research/sft_300m.py` with the 2,090-row crisis/grounding mix. Batch 1
    needs 2,090 steps for one epoch (the 150M run used batch 8 x 250 steps).
+   The mix is pretokenized at `data/pretok/crisis300_v1` (134,417 tokens,
+   max-seq 256, content weight 2.0).
 4. Full `gate_candidate` against the 150M 3.5.0 parent; record the result.
 5. Only if the gate passes, write a separate 300M card and decide on a new
    tier/repo. Do not attach a 300M checkpoint to the 150M 3.x release.

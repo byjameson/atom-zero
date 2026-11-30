@@ -84,6 +84,10 @@ python research/sft_300m.py `
   --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --freeze first-half --gate
 ```
 
+The 2,090-row mix is pretokenized at `data/pretok/crisis300_v1`
+(134,417 tokens, max-seq 256, content weight 2.0). `sft_300m.py` picks it up
+by default; the cache must match the train file and max-seq.
+
 If the 6 GB host OOMs on the 300M SFT, try `--freeze first-half` (trains the
 top half and the head, keeps optimizer state smaller). If it still OOMs, run
 the same command on a Vast A100 after uploading the checkpoint to HF; do not

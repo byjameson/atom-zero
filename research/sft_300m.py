@@ -34,6 +34,8 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=23)
     parser.add_argument("--freeze", choices=("none", "embeddings", "first-half"),
                         default="none")
+    parser.add_argument("--cache-dir", default="data/pretok/crisis300_v1",
+                        help="pretokenized cache matching --train/--max-seq")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--skip-product", action="store_true")
@@ -67,6 +69,9 @@ def main() -> int:
         "--device", args.device, "--result", str(result),
         "--comparison", str(comparison),
     ]
+    cache = ROOT / args.cache_dir if args.cache_dir else None
+    if cache and (cache / "meta.json").is_file():
+        command += ["--cache-dir", str(cache)]
     print("+", " ".join(command), flush=True)
     proc = subprocess.run(command, cwd=ROOT)
     if proc.returncode != 0:
