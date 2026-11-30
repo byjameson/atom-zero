@@ -23,11 +23,13 @@ bridge tier keeps weights `2.1.0`.
 
 ## Next: make the self-edit loop repeatable
 
-The 3.3.0 result is a **single seed**. The next experiments are:
+The 3.3.0 result now has a three-seed check: seeds 13 and 17 pass the full
+gate; seed 23 passes checkpoint/safety/self-harm/copy/multi but misses the
+strict drift bar by 0.25 pp. The loop has `research/gate_candidate.py` and
+`research/candidate_registry.py`. The next experiments are:
 
-1. Repeat the same recipe with at least three training seeds and compare the
-   full gate each time. A release candidate needs a stable direction, not one
-   lucky run.
+1. Add replay and target drift explicitly, then repeat the three-seed check.
+   Seed 23 shows the strict drift result is not yet stable.
 2. Mix generated rows with a fixed replay set (grounding + dialogue + copy +
    safety) and check whether copy stays at or above the parent.
 3. Let the model propose the edit itself (which rows, lr, epochs, target), then
