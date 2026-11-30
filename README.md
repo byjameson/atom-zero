@@ -583,6 +583,10 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-59dc>
+- Medium: <https://medium.com/@myredditacc9393/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-07d9921148aa>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533127942902784000/>
+- X: <https://x.com/aigokhan/status/2127362114062778867>
 - dev.to 3.3.0: <https://dev.to/mycute_97b39c4e34027570f9/the-model-edited-itself-atom-zero-330-331>
 - Medium 3.3.0: <https://medium.com/@myredditacc9393/the-model-edited-itself-atom-zero-3-3-0-96e04982da93>
 - LinkedIn 3.3.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533032664472358912/>

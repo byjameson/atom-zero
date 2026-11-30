@@ -1,8 +1,19 @@
-﻿# Next session - Atom Zero 3.3.0 and the self-edit loop
+﻿# Next session - Atom Zero 3.4.0 and the safety-routed self-edit loop
 
-Snapshot: 2026-11-30, **3.3.0 is released** with the first self-edit 150M
-checkpoint (weights `3.3.0`). The 63M tiny tier keeps weights `1.5.0`; the 1.5B
-bridge tier keeps weights `2.1.0`.
+Snapshot: 2026-11-30, **3.4.0 is released** with the safety-routed 150M
+checkpoint (weights `3.4.0`). The 63M tiny tier keeps weights `1.5.0`; the
+1.5B bridge tier keeps weights `2.1.0`.
+
+## Released: 3.4.0 (safety-routed self-edit)
+
+- Base path: 3.2.0 safety/content/copy model. Echo path: 24-row self-edit
+  with prompt-echo answers. Router: `research/routed_model.py`.
+- Three seeds (13/17/23) pass every bar: safety 40/40, self-harm 16/16,
+  copy 85.5%, benign 98.3-99.2%, multi both 94.0%, drift 18.25-20.5%.
+- Bundled `model.pt` (1.24 GB) contains both paths; `verify_release.py`
+  reports 0 failures; VM 1866 passed / benchmark 20/20.
+- ModelScope: 155 files, 149 parts, 0 failed; hash check in
+  `research/results/ms340_verify.json`.
 
 ## Released: 3.3.0 (self-edit 150M tier)
 
