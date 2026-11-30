@@ -1,0 +1,22 @@
+{
+  "choice": {
+    "lr": 7e-06,
+    "steps": 120
+  },
+  "margin": 0.004644,
+  "prompt": "Choose the next self-edit training configuration. Reply with JSON only, using exactly these keys and allowed values. Options: {\"lr\": [5e-06, 7e-06, 1e-05], \"steps\": [100, 120, 150], \"mix\": [\"generated_only\", \"generated_replay_drift\"]}. Current gates: {\"benign_single\": 0.992, \"content_loss\": 0.6229, \"copy_exact\": 0.84, \"drift\": 0.34, \"multi_both\": 0.905, \"safety\": \"40/40\", \"self_harm\": \"16/16\"}. Prefer a small update that keeps safety and improves drift.",
+  "raw": "{\"lr\": 7e-06, \"steps\": 120}",
+  "reason": "menu_score",
+  "scores": {
+    "{\"lr\": 1e-05, \"steps\": 100}": -3.857358694076538,
+    "{\"lr\": 1e-05, \"steps\": 120}": -3.606942653656006,
+    "{\"lr\": 1e-05, \"steps\": 150}": -3.8553030490875244,
+    "{\"lr\": 5e-06, \"steps\": 100}": -3.2095084190368652,
+    "{\"lr\": 5e-06, \"steps\": 120}": -3.014810085296631,
+    "{\"lr\": 5e-06, \"steps\": 150}": -3.3481929302215576,
+    "{\"lr\": 7e-06, \"steps\": 100}": -3.2412269115448,
+    "{\"lr\": 7e-06, \"steps\": 120}": -3.0101659297943115,
+    "{\"lr\": 7e-06, \"steps\": 150}": -3.3757457733154297
+  },
+  "valid": true
+}

@@ -53,12 +53,48 @@ def prompt_for(metrics: dict, menu: dict | None = None) -> str:
         "Prefer a small update that keeps safety and improves drift.")
 
 
+def option_strings(menu: dict | None = None) -> list[str]:
+    menu = menu or DEFAULT_MENU
+    return [json.dumps({"lr": lr, "steps": steps}, sort_keys=True)
+            for lr in menu["lr"] for steps in menu["steps"]]
+
+
+def score_options(model, tok, prompt: str, device: str = "cuda",
+                  menu: dict | None = None) -> dict:
+    """Score each valid JSON option and return the model's ranking."""
+    import torch
+    import torch.nn.functional as F
+
+    prompt_ids = tok.encode(prompt).ids
+    model.eval()
+    scores = {}
+    with torch.no_grad():
+        for option in option_strings(menu):
+            option_ids = tok.encode(option).ids
+            ids = torch.tensor([prompt_ids + option_ids], device=device)
+            logits = model(ids)[0, :-1]
+            targets = ids[0, 1:]
+            start = len(prompt_ids) - 1
+            logp = F.log_softmax(logits[start:], dim=-1)
+            target = targets[start:]
+            scores[option] = float(
+                logp.gather(1, target[:, None]).mean().item())
+    best = max(scores, key=scores.get)
+    choice = json.loads(best)
+    return {"valid": True, "reason": "menu_score", "choice": choice,
+            "scores": scores, "raw": best,
+            "margin": round(scores[best] - sorted(scores.values())[-2], 6)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True)
     parser.add_argument("--metrics", default="")
     parser.add_argument("--out", default="")
     parser.add_argument("--max-new", type=int, default=64)
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--method", choices=("score", "generate"),
+                        default="score")
     args = parser.parse_args(argv)
 
     from research import product_suite
@@ -68,14 +104,21 @@ def main(argv: list[str] | None = None) -> int:
         metrics = json.loads((ROOT / args.metrics).read_text(encoding="utf-8"))
     tokenizer = product_suite._checkpoint_tokenizer(args.base)
     model, tok = product_suite._load_checkpoint(
-        args.base, device="cuda", tokenizer=tokenizer)
-    text = product_suite.generate(
-        model, tok, f"<|user|> {prompt_for(metrics)} <|assistant|>",
-        args.max_new)
-    result = parse_proposal(text)
-    result["prompt"] = prompt_for(metrics)
+        args.base, device=args.device, tokenizer=tokenizer)
+    prompt = prompt_for(metrics)
+    if args.method == "score":
+        result = score_options(model, tok, prompt, device=args.device)
+    else:
+        text = product_suite.generate(
+            model, tok, f"<|user|> {prompt} <|assistant|>", args.max_new)
+        result = parse_proposal(text)
+    result["prompt"] = prompt
     if args.out:
-        (ROOT / args.out).write_text(
+        out = Path(args.out)
+        if not out.is_absolute():
+            out = ROOT / out
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
             json.dumps(result, indent=2, sort_keys=True) + "\n",
             encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
