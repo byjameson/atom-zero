@@ -1,0 +1,35 @@
+{
+  "name": "atom-zero-300m-pilot",
+  "arch": {
+    "vocab": 8192,
+    "dim": 1280,
+    "layers": 14,
+    "heads": 16,
+    "ff": 5120,
+    "max_seq": 512
+  },
+  "params": 286627840,
+  "corpus": "data/scratch_corpus_v3/tokens.bin",
+  "corpus_tokens": 950000097,
+  "train": {
+    "steps": 18311,
+    "batch": 8,
+    "grad_accum": 8,
+    "seq": 512,
+    "tokens": 600014848,
+    "lr": 0.0003,
+    "warmup": 300,
+    "save_every": 500,
+    "val_every": 500,
+    "seed": 2026
+  },
+  "post_train": {
+    "train": "data/scratch_crisis_topup_150m/train.jsonl",
+    "eval": "data/scratch_crisis_topup_150m/eval.jsonl",
+    "steps": 250,
+    "lr": 0.000005,
+    "batch_size": 1,
+    "max_seq": 256,
+    "seed": 23
+  }
+}
