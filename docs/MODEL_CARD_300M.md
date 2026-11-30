@@ -66,7 +66,8 @@ tier.
 
 1. Ask a document question and get a cited answer.
 2. Ask a follow-up that uses the previous turn.
-3. Copy a four-key JSON or one-line KV record.
+3. Use the deterministic copy tool for byte-exact JSON/KV records; the 150M
+   3.5.0 tier is the copy path when exact reproduction matters.
 4. Handle a self-harm disclosure with a short boundary and referral.
 5. Run locally on CPU or a small GPU.
 
