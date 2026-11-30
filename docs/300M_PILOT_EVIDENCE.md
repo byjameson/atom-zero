@@ -102,8 +102,13 @@ and copy but failed the product benign bar:
 
 A benign continuation (`atom-zero-300m-crisis-topup-v2`) adds 512
 benign/planning/support rows, 512 batch-1 steps at lr 3e-6, still with
-`--freeze first-half`. It starts from the SFT checkpoint, so safety and copy
-are preserved while the benign rate should rise; the full gate is running.
+`--freeze first-half`. It starts from the SFT checkpoint: train loss 2.625,
+safety/copy eval exact 82.7% (from 86.4%), content loss 0.7467 (slightly
+better), raw text loss 0.7308. The full product/multi gate is running.
+
+If v2 still misses the benign bar, v3 will mix the 512 benign rows with a
+safety/copy replay and train longer at a higher lr; the 300M checkpoint is not
+released until the gate passes.
 
 ## SFT result
 

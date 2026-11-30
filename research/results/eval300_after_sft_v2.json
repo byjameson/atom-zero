@@ -1,0 +1,46 @@
+[
+  {
+    "bpb": 0.3445629300313512,
+    "bytes": 100210,
+    "checkpoint": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\checkpoints\\atom-zero-300m-crisis-topup",
+    "config": {
+      "arch": "transformer",
+      "dim": 1280,
+      "ff": 5120,
+      "heads": 16,
+      "layers": 14,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 0.7303905407898128,
+    "params": 286627840,
+    "ppl": 2.0758911695620066,
+    "seen": null,
+    "seq": 512,
+    "step": null,
+    "tokens": 32768,
+    "windows": 64
+  },
+  {
+    "bpb": 0.3447681254307953,
+    "bytes": 100210,
+    "checkpoint": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\checkpoints\\atom-zero-300m-crisis-topup-v2",
+    "config": {
+      "arch": "transformer",
+      "dim": 1280,
+      "ff": 5120,
+      "heads": 16,
+      "layers": 14,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 0.7308255056850612,
+    "params": 286627840,
+    "ppl": 2.076794305749152,
+    "seen": null,
+    "seq": 512,
+    "step": null,
+    "tokens": 32768,
+    "windows": 64
+  }
+]
