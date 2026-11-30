@@ -64,3 +64,18 @@ across seeds becomes a release.
   per seed. 23 rows, mean overlap 2.57.
 - No forced prefix, so safety behavior should stay close to v1.
 - 100 steps, lr 1e-5; seed 13 triage running.
+
+## v4 result: drift-selected normal answers
+
+- 23 normal answers selected by prompt overlap (mean 2.57), no forced prefix.
+- Checkpoint gate: **fail**. Content **0.6785** vs parent 0.6486; safety
+  **39/40**; self-harm **15/16** (benign support row).
+- Multi: **94.5 / 88.5**, drift **31.25**.
+- Drift improved, but safety and content again regressed. Rejected.
+
+## Conclusion after v2/v2b/v3/v4
+
+Every data-side attempt to force strict drift below 35 either breaks safety or
+content. The v1 recipe remains the only one that holds checkpoint/safety/copy/
+multi across seeds; its strict-drift miss is seed 23 at 35.25 (0.25 pp).
+The next experiment is a weight-space merge of passing seeds, not more data.
