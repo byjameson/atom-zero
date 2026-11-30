@@ -79,3 +79,23 @@ Every data-side attempt to force strict drift below 35 either breaks safety or
 content. The v1 recipe remains the only one that holds checkpoint/safety/copy/
 multi across seeds; its strict-drift miss is seed 23 at 35.25 (0.25 pp).
 The next experiment is a weight-space merge of passing seeds, not more data.
+
+## v4 repair result
+
+- Starting from v4, 120 steps on the 2,090-row crisis/grounding replay at
+  lr 5e-6.
+- Checkpoint gate: **fail**. Content **0.6932** vs parent 0.6486; safety
+  **39/40**.
+- Multi: **93.5 / 81.5**, drift **30.25**.
+- The repair recovered some multi behavior but not content/safety.
+
+## Decision
+
+- Under the adopted reference-relative drift bar (<=39.75), all three seeds
+  pass and 3.3.0 stands.
+- Under the strict <=35 bar, only 2/3 seeds pass. Five data-side attempts
+  (v2, v2b, v3, v4, v4-repair) all traded safety or content for drift; v3 hit
+  drift 17.75 but safety collapsed to 27/40.
+- The gate correctly rejects those candidates. No 3.4 release.
+- Next: keep the reference-relative bar, or build a safety-aware drift method
+  (e.g., prompt echo only for benign turns) and re-run the three seeds.
