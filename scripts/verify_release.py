@@ -48,7 +48,11 @@ def main(argv=None) -> int:
     parser.add_argument("--require-manifest", action="store_true",
                         help="require release_manifest.json on the HF repo")
     parser.add_argument("--require-weights", action="store_true",
-                        help="check that a >1 GB model file is served")
+                        help="check that a model weights file is served")
+    parser.add_argument("--weights-file", default="model.safetensors",
+                        help="weights filename checked by --require-weights")
+    parser.add_argument("--min-weights-bytes", type=int, default=1_000_000_000,
+                        help="minimum size for --require-weights")
     parser.add_argument("--extra-hf-repo", action="append", default=[],
                         help="additional HF repo whose card must mention the "
                              "version (repeatable)")
@@ -90,11 +94,12 @@ def main(argv=None) -> int:
         if args.require_weights:
             request = urllib.request.Request(
                 f"https://huggingface.co/{args.hf_repo}/resolve/main/"
-                "model.safetensors", method="HEAD",
+                f"{args.weights_file}", method="HEAD",
                 headers={"User-Agent": "atomzero-release-check"})
             with urllib.request.urlopen(request, timeout=60) as response:
                 size = int(response.headers.get("Content-Length") or 0)
-            failures += not check(size > 1_000_000_000, "HF weights size",
+            failures += not check(size > args.min_weights_bytes,
+                                  "HF weights size",
                                   f"{size} bytes")
     except Exception as exc:
         failures += 1

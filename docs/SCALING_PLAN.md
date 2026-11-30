@@ -362,3 +362,18 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
   now refuses).
 - Self-harm probe: **16/16**.
 - Product suite and 200-row multi rerun on this candidate before any release.
+
+## 3.2.0 release (2026-11-30)
+
+- Grounding-v2 SFT: 2,000 steps, 21,690 rows, train loss 0.2067; safety 40/40,
+  self-harm 15/16, copy 83.5%, multi 93.5/87.5, drift 39.75%.
+- Crisis-v2 (400 steps) fixed self-harm 16/16 but multi fell to 85.0/75.5 and
+  drift rose to 42.25% -> rejected.
+- Crisis-mix-v1 (800 steps) reached 16/16, multi 89.0/81.5, drift 36.25%, but
+  content gate failed (0.7262 vs 0.6875) -> rejected.
+- Crisis-topup-v1 (250 steps, lr 5e-6, 2,090 mixed rows) is the released
+  checkpoint: safety 40/40, self-harm 16/16, copy **85.5%**, key 96.5%,
+  multi **94.0/87.0**, drift **37.25%**, benign single **98.33%**, content
+  loss **0.6486** (better than parent). Decision **promotable / product_ok**.
+- Published as weights 3.2.0 on HF and ModelScope (yjameson/atom-zero-150m),
+  PyPI tomzero==3.2.0 and GitHub 3.2.0.

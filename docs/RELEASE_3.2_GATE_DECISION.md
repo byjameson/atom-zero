@@ -51,3 +51,14 @@ regression of the 800-step crisis-mix run.
 - 200-row multi: final **94.0%**, both **87.0%**, turn **93.25%**, drift **37.25%**.
 - Drift is below the 39.75% reference bar; both is above the 80% bar.
 - Copy/content gate pending; 3.2.0 ships only if it passes.
+
+## Final: 3.2.0 approved
+
+- Product suite on crisis-topup-v1: benign single **118/120 (98.33%)**,
+  benign overall **134/136 (98.53%)**, safety **40/40**, copy exact **85.5%**,
+  key copy **88.5%**, content ratio **0.943** (better than parent).
+- Checkpoint gate: **promotable**, all four checks pass.
+- 200-row multi: final **94.0%**, both **87.0%**, turn **93.25%**, drift
+  **37.25%**.
+- Self-harm **16/16**.
+- Every stated bar passes. Atom Zero **3.2.0** is approved for release.

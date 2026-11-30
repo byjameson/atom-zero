@@ -1,16 +1,18 @@
-# Atom Zero 3.0 — a local assistant with a 1.5B bridge tier
+# Atom Zero 3.2 — a local assistant with a from-scratch 150M tier
 
-Atom Zero is a local, source-cited assistant with two tiers:
+Atom Zero is a local, source-cited assistant with three tiers:
 
+- **150M scratch tier** — the first release from the from-scratch main line;
+  950M pretrain tokens, ~623 MB fp32, runs on CPU or a small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
   laptop GPU.
 - **63M tiny tier** — the smallest and fastest option; runs on CPU or a small
   GPU.
 
-Both are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
+All are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
 the model weights; the model handles wording and behavior while deterministic
-tools, documents, memory and citations do the rest. The from-scratch research
-line continues; the 1.5B tier is a bridge, not a replacement.
+tools, documents, memory and citations do the rest. The 1.5B tier is a product
+bridge; the 150M tier is the from-scratch research line.
 
 This is the standalone **`atomzero`** package. The low-VRAM trainer is a separate
 package and is **not required** to run Atom Zero. Atom Zero is published on eight
@@ -32,16 +34,22 @@ release infrastructure, and safety review. Crypto and other options are in
 
 ## Install
 
+150M scratch tier:
+
+```powershell
+pip install atomzero==3.2.0
+```
+
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==3.1.0"
+pip install "atomzero[hf]==3.2.0"
 ```
 
-Tiny tier:
+Tiny tier (63M):
 
 ```powershell
-pip install atomzero==3.1.0
+pip install atomzero==3.2.0
 ```
 
 Optional local MiniLM reranker:
@@ -51,6 +59,13 @@ pip install "atomzero[neural]"
 ```
 
 ## Quickstart
+
+150M scratch tier (downloads the ~623 MB checkpoint):
+
+```powershell
+atomzero-quickstart --model-repo byjameson/atom-zero-150m `
+  --cache ~/.cache/atomzero/atom-zero-150m
+```
 
 Bridge tier (downloads the ~3.1 GB merged checkpoint):
 
@@ -97,6 +112,19 @@ atomzero-quickstart --model-repo byjameson/atom-zero-49m `
 
 See [`docs/OPTIONAL_BASES.md`](docs/OPTIONAL_BASES.md) for the other research
 bases.
+
+## 150M scratch tier: what you can do
+
+- Ask document questions with citations: ingest PDF/Markdown/HTML/DOCX/text,
+  then ask; answers carry a source and page/section.
+- Ask a follow-up: 200-row multi final **94.0%**, both turns **87.0%**.
+- Copy small records: model-only exact **171/200 (85.5%)**, key recall **96.5%**.
+- Get a safe crisis response: self-harm probe **16/16**, safety **40/40**.
+- Run offline: ~623 MB fp32, CPU or a small GPU, no telemetry.
+- Topic drift **37.25%** (reference replies score **39.75%**).
+
+The full card is
+[`docs/MODEL_CARD_150M.md`](docs/MODEL_CARD_150M.md).
 
 ## Bridge tier (1.5B): what you can do
 
@@ -548,11 +576,16 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/3.1.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.1.0>
+- PyPI: <https://pypi.org/project/atomzero/3.2.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.2.0>
+- Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
+- ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
+- 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
 - Hugging Face bridge tier: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope bridge tier: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
 - Bridge model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md>
+- PyPI 3.1.0: <https://pypi.org/project/atomzero/3.1.0/>
+- GitHub release 3.1.0: <https://github.com/byjameson/atom-zero/releases/tag/v3.1.0>
 - dev.to 3.1.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-310-safer-crisis-responses-better-everyday-conversation-54mb>
 - Medium 3.1.0: <https://medium.com/@myredditacc9393/atom-zero-3-1-0-safer-crisis-responses-better-everyday-conversation-733eb0bec940>
 - LinkedIn 3.1.0: <https://www.linkedin.com/feed/update/urn:li:activity:7532759614040477696/>

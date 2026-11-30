@@ -1,15 +1,17 @@
 # Atom Zero 63M model card
 
-Version: model weights `1.5.0`; standalone `atomzero 3.0.0` (63M tiny tier)<br>
-Last updated: 2026-11-29
+Version: model weights `1.5.0`; standalone `atomzero 3.2.0` (63M tiny tier)<br>
+Last updated: 2026-11-30
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> 3.0.0 adds a **1.5B bridge tier**. This card covers the 63M **tiny**
-> tier; for the bridge tier see
+> 3.2.0 adds the **150M scratch tier**. This card covers the 63M **tiny**
+> tier; for the from-scratch tier see
+> [`MODEL_CARD_150M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md),
+> and for the bridge tier see
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```powershell
-pip install atomzero==3.1.0
+pip install atomzero==3.2.0
 atomzero-quickstart
 ```
 
