@@ -138,6 +138,23 @@ copy **52.0%**, safety **100%**. The 200-row multi eval: both **86.5%**, final
 checkpoint; copy 52.0% is stated openly and the 150M 3.5.0 tier remains the
 copy path.
 
+### v5 (K3 copy/multi continuation, internal)
+
+- Base v4; 2,000 batch-1 steps on the 13,186-row K3 mix, lr 2e-6,
+  `--freeze first-half`, seed 23.
+- Train loss 1.267; eval content loss 0.7488 -> **0.7299**, exact match
+  83.6% -> **87.3%**.
+- Checkpoint gate: **promotable**, content **0.427**, copy triage **70%**,
+  safety **40/40**, self-harm **16/16**.
+- Product suite: **product_ok**, benign **95.83%**, copy **69.5%**, safety
+  **100%**. That is +17.5 pp product copy over v4 (52.0%) with a 0.84 pp
+  benign trade.
+- Full gate: **not_promotable**, reason `drift`: multi both **81.0%** (down
+  from 86.5), final 99.5%, drift **37.25%** (above the 35% bar). V5 stays
+  internal; 3.6.0 remains the released 300M tier.
+- v6: identity/support continuation from v5 (2,110 rows, 600 steps, lr
+  1.5e-6) is the recovery attempt for both/drift.
+
 ## SFT result
 
 - Train loss **0.6292** over 2,090 steps; 137,744,640 trainable params.
