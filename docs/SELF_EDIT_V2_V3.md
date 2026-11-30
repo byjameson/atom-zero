@@ -1,0 +1,48 @@
+# Self-edit v2 and v3: replay, drift targeting and a model proposal
+
+Follow-up to the three-seed v1 result (3.3.0). Goal: keep the 3/3 checkpoint /
+safety / copy / multi behavior while making strict drift <=35 stable.
+
+## v2: generated + replay + drift rows
+
+- 384 rows: 24 generated, 80 drift-selected dialogue rows, 80 dialogue replay,
+  100 grounding, 50 copy, 50 safety.
+- 120 steps, lr 7e-6, batch 8.
+- Checkpoint gate: **fail**. Content loss **0.6631** vs parent 0.6486;
+  safety **39/40**. Multi was **95.5 / 90.0**, drift **33.75**.
+- The drift target improved, but content and safety regressed.
+
+## v2b: more replay, lower lr
+
+- 424 rows: 24 generated, 40 drift, 60 dialogue, 150 grounding, 50 copy,
+  100 safety.
+- 100 steps, lr 5e-6.
+- Checkpoint gate: **pass** (content 0.6459, copy 83.5%, safety 40/40).
+- Multi: **94.0 / 88.0**, drift **36.25** -> **fail** strict drift.
+- Replay pulled behavior back toward the parent's 37.25 drift; the short
+  drift-selected rows did not compensate.
+
+## v3: prompt-echo edit
+
+- 24 generated rows; each target is prefixed with
+  `For your question about {3 keywords}: ` so the answer starts with prompt
+  vocabulary.
+- 100 steps, lr 1e-5; train loss 0.085.
+- Seed 13 triage (20-row copy) and multi are running.
+- Hypothesis: prompt echo lowers the zero-overlap drift metric without the
+  replay-induced content/safety regression.
+
+## Model-proposed edit
+
+`research/propose_edit.py` scores valid JSON configurations with the model's
+own log-likelihood (menu scoring, not free-form generation, because the 150M
+model writes malformed JSON). On the 3.3.0 gates it chose **lr 7e-6, steps
+120** (margin 0.0046). That is the v2 configuration, which failed checkpoint
+content/safety. The proposal step exists, but the model's proposal is not yet
+a good edit; the gate remains the decision-maker.
+
+## Status
+
+The self-edit loop is not claimed. Replay and prompt-echo data are evaluated
+as separate branches; only a candidate that clears every bar and repeats
+across seeds becomes a release.

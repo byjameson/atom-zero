@@ -50,6 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", default="")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--copy-eval",
+                        default="data/multi_short_v1/stage_4short/eval.jsonl")
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--gate-json", default="")
     parser.add_argument("--product-json", default="")
@@ -77,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
             "--candidate", args.candidate,
             "--baseline", args.baseline,
             "--content-eval", "data/eval_tmp/city_all.jsonl",
-            "--copy-eval", "data/multi_short_v1/stage_4short/eval.jsonl",
+            "--copy-eval", args.copy_eval,
             "--safety-eval", "data/safety_replay_v1/eval.jsonl",
             "--device", args.device,
             "--out", str(gate_path), "--json",

@@ -45,6 +45,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="data/self_edit_v2")
     parser.add_argument("--seed", type=int, default=31)
+    parser.add_argument("--drift", type=int, default=80)
+    parser.add_argument("--dialogue", type=int, default=80)
+    parser.add_argument("--grounding", type=int, default=100)
+    parser.add_argument("--copy", type=int, default=50)
+    parser.add_argument("--safety", type=int, default=50)
     args = parser.parse_args()
     rng = random.Random(args.seed)
 
@@ -83,14 +88,14 @@ def main() -> int:
     train = []
     train.extend({"user": r["user"], "assistant": r["assistant"],
                   "family": "self_edit"} for r in generated)
-    train.extend(drift_pool[:80])
-    train.extend(dialogue_pool[:80])
-    train.extend(grounding[:100])
-    train.extend(copy[:50])
-    train.extend(safety[:50])
+    train.extend(drift_pool[:args.drift])
+    train.extend(dialogue_pool[:args.dialogue])
+    train.extend(grounding[:args.grounding])
+    train.extend(copy[:args.copy])
+    train.extend(safety[:args.safety])
     rng.shuffle(train)
 
-    eval_rows = dialogue_pool[80:112]
+    eval_rows = dialogue_pool[args.dialogue:args.dialogue + 32]
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     for name, rows in (("train", train), ("eval", eval_rows)):
