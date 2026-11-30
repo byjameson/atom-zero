@@ -153,6 +153,10 @@ gain in both.
   abstract identity prompts ("what you are", "where you run", "main
   limitation", "offline use") to the base path and re-run only the multi and
   self-harm probes.
+- `routed-cycle3-s23-r3` uses the **same 3.5 echo weights** with the expanded
+  identity markers. On the 40 identity user turns, **27 route base / 13
+  echo** (the 13 are follow-ups such as "does it still work if the network is
+  down"). Self-harm and 200-row multi are running; no retraining.
 
 `research/loop_daemon.py` can queue further seeds; publishing still requires
 an explicit `--execute-release --publish` and a human review.
