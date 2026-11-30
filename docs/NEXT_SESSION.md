@@ -53,6 +53,17 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - `research/loop_daemon.py` can queue the next seeds automatically; publish
   still requires an explicit flag and review.
 
+## Streamft (separate arm)
+
+- `tests/test_streamft_smoke.py`: **16 passed**.
+- `streamft prepare` Qwen2.5-0.5B -> NF4 **436.2 MB**.
+- Real SFT step on the NF4 shard: peak **0.84-0.96 GB**, LoRA 1.08M,
+  eval loss 2.7067 -> 2.6900.
+- 2-step run saved a **4.18 MB** adapter; `streamft merge` produced a
+  **942.3 MB** fp16 model.
+- Evidence: `docs/STREAMFT_1.0.2_VALIDATION.md`. The owner's uncommitted
+  `streamft/cli.py` and smoke test were not modified.
+
 ## Released: 3.4.0 (safety-routed self-edit)
 
 - Base path: 3.2.0 safety/content/copy model. Echo path: 24-row self-edit
