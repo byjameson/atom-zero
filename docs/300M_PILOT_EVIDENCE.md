@@ -55,9 +55,12 @@ trainer. No plateau is confirmed yet; the run continues to 600M.
 
 A full 300M AdamW step with batch 1 x seq 256 on the 6.4 GB RTX 3050 measured
 **5.903 GB allocated / 6.218 GB reserved**, leaving **0.0 GB free**. A full
-fine-tune is too tight for this host. The host path uses `--freeze first-half`
-(trains the top half and head) or a Vast A100 for a full SFT; the 2,090-row
-mix needs 2,090 batch-1 steps for one epoch.
+fine-tune is too tight for this host.
+
+`--freeze first-half` (137,744,640 trainable params) measured **3.460 GB
+allocated / 3.653 GB reserved**, leaving **1.721 GB free**. The host SFT uses
+that mode; a full SFT needs a Vast A100. The 2,090-row mix needs 2,090
+batch-1 steps for one epoch.
 
 ## What is not claimed
 
