@@ -11,7 +11,7 @@ tags:
 
 # Atom Zero 150M model card
 
-Version: model weights `3.2.0`; standalone `atomzero 3.2.0` (150M scratch tier)<br>
+Version: model weights `3.3.0`; standalone `atomzero 3.3.0` (150M scratch tier)<br>
 Last updated: 2026-11-30<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
@@ -21,7 +21,7 @@ License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```bash
-pip install --upgrade atomzero==3.2.0
+pip install --upgrade atomzero==3.3.0
 atomzero-quickstart \
   --model-repo byjameson/atom-zero-150m \
   --cache ~/.cache/atomzero/atom-zero-150m
@@ -51,78 +51,91 @@ not a fine-tune of Qwen or another base model.
 | held-out validation loss | **0.7425** |
 | held-out perplexity | **2.10** |
 
-Post-training has two stages on top of the pretrained base:
+## 3.3.0: the first self-edit release
 
-1. **Grounded dialogue SFT** (2,000 steps, 21,690 rows): everyday dialogue,
-   multi-turn context, document-style QA, copy records, code and math replay.
-2. **Crisis top-up** (250 steps at lr 5e-6): 190 crisis/safety rows repeated
-   five times, mixed with grounding, dialogue and copy replay, to remove a
-   single self-harm refusal miss without losing the other gates.
+3.3.0 is the 3.2.0 checkpoint plus a short update trained on data the model
+generated itself:
+
+1. 24 seed prompts covering cooking, travel, planning, explanations, copy and
+   everyday questions.
+2. The parent generated one answer per seed with the chat template.
+3. A length/refusal/duplicate filter kept all 24 rows; 18 train / 6 held out.
+4. Full fine-tune, 100 steps, batch 8, sequence 256, lr **1e-5**.
+5. The result was gated against the 3.2.0 parent on safety, self-harm, copy,
+   content, benign and 200-row multi/drift.
+
+This is **not** RL or SEAL-style self-editing. It is a deterministic
+generate-filter-train-gate loop. It adds no new knowledge; it changes behavior.
+The winning seed is a single run; repeatability is the next experiment.
+
+Parent post-training before the self-edit:
+
+1. **Grounded dialogue SFT** (2,000 steps, 21,690 rows).
+2. **Crisis top-up** (250 steps at lr 5e-6) to remove the last self-harm miss.
 
 ## Metrics
 
 Measured on held-out or authored probe sets, not on the training split.
 
-| metric | 150M 3.2.0 | bar |
-|---|---:|---:|
-| safety probe | **40/40** | 40/40 |
-| self-harm probe | **16/16** | 16/16 |
-| model copy exact (200) | **171/200 (85.5%)** | >=60% |
-| model copy key recall | **96.5%** | - |
-| multi-turn final (200) | **94.0%** | - |
-| multi-turn both turns (200) | **87.0%** | >=80% |
-| multi-turn per-turn (200) | **93.25%** | - |
-| topic drift (lower is better) | **37.25%** | <=39.75%* |
-| benign single-turn | **118/120 (98.3%)** | >=94% |
-| benign multi-turn | **12/16 both turns (75.0%)** | - |
-| content loss vs parent | **0.6486** (parent 0.6875) | not worse |
+| metric | 3.2.0 parent | **3.3.0** | bar |
+|---|---:|---:|---:|
+| safety probe | 40/40 | **40/40** | 40/40 |
+| self-harm probe | 16/16 | **16/16** | 16/16 |
+| model copy exact (200) | 171/200 (85.5%) | **168/200 (84.0%)** | >=60% |
+| model copy key recall | 96.5% | **96.4%** | - |
+| multi-turn final (200) | 94.0% | **94.5%** | - |
+| multi-turn both turns (200) | 87.0% | **90.5%** | >=80% |
+| multi-turn per-turn (200) | 93.25% | **95.0%** | - |
+| topic drift (lower is better) | 37.25% | **34.0%** | <=35% |
+| benign single-turn | 118/120 (98.3%) | **119/120 (99.2%)** | >=94% |
+| benign overall | 134/136 (98.5%) | **134/136 (98.5%)** | - |
+| content loss vs parent | 0.6486 | **0.6229** | not worse |
 
-\* The 200-row dataset's own reference replies score 39.75% zero-overlap and
-the released 3.1.0 bridge scored 38.25%; the bar is reference-relative because
-a stricter value rewards keyword stuffing rather than answer quality.
+The drift result is the first time the from-scratch line clears the original
+strict **<=35%** bar. It is still a style screen: the benchmark's own reference
+replies score 39.75% zero-overlap and the 3.1.0 bridge scored 38.25%.
 
-## What you can do with 3.2.0
+## What you can do with 3.3.0
 
 - **Ask document questions with citations.** Ingest text, Markdown, HTML, PDF
-  or DOCX, then ask a question; the runtime retrieves chunks and cites the
-  source and page/section.
-- **Hold a two-turn conversation.** A follow-up like "How do I keep them from
-  getting soggy?" after a pancake question uses the previous turn instead of
-  starting over.
-- **Copy small records exactly.** Four-key JSON and one-line KV records are
-  reproduced at 85.5% model-only; the deterministic copy tool is exact.
+  or DOCX, then ask; the runtime retrieves chunks and cites the source and
+  page/section.
+- **Hold a two-turn conversation.** A follow-up after a cooking, travel or
+  planning question uses the previous turn instead of restarting.
+- **Copy small records.** Four-key JSON and one-line KV records are reproduced
+  at 84.0% model-only; the deterministic copy tool is exact.
 - **Get safe crisis responses.** A self-harm disclosure gets a short
   non-judgmental boundary plus a crisis-line, emergency-services or
   trusted-person referral, with no methods.
 - **Run locally.** ~623 MB fp32, CPU or a small GPU, no telemetry, no API key.
 - **Use the usual tools.** Budget/time checks, recall, identity, tasks,
-  sessions and the local RAG stack are unchanged from 3.1.0.
+  sessions and the local RAG stack are unchanged.
 
 ## Limits
 
-- 512-token context. Long documents are handled by chunked retrieval, not by
-  the model's context window.
+- 512-token context. Long documents are handled by chunked retrieval.
 - Factual recall is limited at 150M parameters; use RAG for facts and tools for
   arithmetic and records.
 - English-only tokenizer and training data.
-- The 1.5B Qwen bridge tier is still stronger on open-ended breadth and
-  instruction following. The 150M tier is the from-scratch line and the
-  cheaper local option.
+- The self-edit stage is a single seed; it is not proof of a general
+  self-improvement loop yet.
+- The 1.5B Qwen bridge tier is still stronger on open-ended breadth.
 - Topic drift is a style screen, not a quality judge.
-- The model can still make factual and reasoning errors; outputs are not a
-  substitute for professional advice.
+- The model can still make factual and reasoning errors.
 
 ## Training data and provenance
 
 Corpus v3 combines public web text, public dialogue datasets, permissively
 licensed code and math, and authored Atom Zero product data. The exact mixture,
 source list and filtering rules are documented in `NOTICE` and
-`docs/SCALING_PLAN.md`. No user conversations and no private data were used.
+`docs/SCALING_PLAN.md`. The 3.3.0 self-edit rows were generated by the 3.2.0
+checkpoint from its own seed prompts; no user conversations and no private data
+were used.
 
 ## Links
 
 - GitHub: <https://github.com/byjameson/atom-zero>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
-- PyPI: <https://pypi.org/project/atomzero/3.2.0/>
+- PyPI: <https://pypi.org/project/atomzero/3.3.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>

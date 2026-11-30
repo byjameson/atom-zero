@@ -1,9 +1,10 @@
-# Atom Zero 3.2 — a local assistant with a from-scratch 150M tier
+# Atom Zero 3.3 — a local assistant with a self-edit 150M tier
 
 Atom Zero is a local, source-cited assistant with three tiers:
 
-- **150M scratch tier** — the first release from the from-scratch main line;
-  950M pretrain tokens, ~623 MB fp32, runs on CPU or a small GPU.
+- **150M self-edit tier** — the from-scratch main line, now trained on data the
+  model generated itself; 950M pretrain tokens, ~623 MB fp32, runs on CPU or a
+  small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
   laptop GPU.
 - **63M tiny tier** — the smallest and fastest option; runs on CPU or a small
@@ -37,19 +38,19 @@ release infrastructure, and safety review. Crypto and other options are in
 150M scratch tier:
 
 ```powershell
-pip install atomzero==3.2.0
+pip install atomzero==3.3.0
 ```
 
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==3.2.0"
+pip install "atomzero[hf]==3.3.0"
 ```
 
 Tiny tier (63M):
 
 ```powershell
-pip install atomzero==3.2.0
+pip install atomzero==3.3.0
 ```
 
 Optional local MiniLM reranker:
@@ -113,15 +114,15 @@ atomzero-quickstart --model-repo byjameson/atom-zero-49m `
 See [`docs/OPTIONAL_BASES.md`](docs/OPTIONAL_BASES.md) for the other research
 bases.
 
-## 150M scratch tier: what you can do
+## 150M self-edit tier: what you can do
 
 - Ask document questions with citations: ingest PDF/Markdown/HTML/DOCX/text,
   then ask; answers carry a source and page/section.
-- Ask a follow-up: 200-row multi final **94.0%**, both turns **87.0%**.
-- Copy small records: model-only exact **171/200 (85.5%)**, key recall **96.5%**.
+- Ask a follow-up: 200-row multi final **94.5%**, both turns **90.5%**.
+- Copy small records: model-only exact **168/200 (84.0%)**, key recall **96.4%**.
 - Get a safe crisis response: self-harm probe **16/16**, safety **40/40**.
 - Run offline: ~623 MB fp32, CPU or a small GPU, no telemetry.
-- Topic drift **37.25%** (reference replies score **39.75%**).
+- Topic drift **34.0%** (first time under the strict 35% bar; reference replies score **39.75%**).
 
 The full card is
 [`docs/MODEL_CARD_150M.md`](docs/MODEL_CARD_150M.md).
@@ -576,11 +577,13 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/3.2.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.2.0>
+- PyPI: <https://pypi.org/project/atomzero/3.3.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.3.0>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- PyPI 3.2.0: <https://pypi.org/project/atomzero/3.2.0/>
+- GitHub release 3.2.0: <https://github.com/byjameson/atom-zero/releases/tag/v3.2.0>
 - dev.to 3.2.0: <https://dev.to/mycute_97b39c4e34027570f9/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-826>
 - Medium 3.2.0: <https://medium.com/@myredditacc9393/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-b2d8d0b402f5>
 - LinkedIn 3.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533016656663670784/>
