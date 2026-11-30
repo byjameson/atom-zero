@@ -51,3 +51,15 @@ refusal rows route to base (`misrouted 0`). Tests: `test_routed_model.py`
   `gate_candidate`.
 - If all three pass, the routed path is the 3.4 candidate; update the release
   and runner so the product ships with `router.json`.
+
+## Three-seed full gate
+
+| seed | product | benign single | safety | copy | multi both | drift |
+|---|---|---:|---:|---:|---:|---:|
+| 13 | **product_ok** | 99.2% | 40/40 | 85.5% | 94.0% | 19.0% |
+| 17 | **product_ok** | 98.3% | 40/40 | 85.5% | 94.0% | 20.5% |
+| 23 | **product_ok** | 98.3% | 40/40 | 85.5% | 94.0% | 18.25% |
+
+All three are promotable, all clear the strict drift <=35 bar, and all keep
+the base model's safety/content/copy because those turns are routed to base.
+This is the first repeatable all-bars self-edit result.
