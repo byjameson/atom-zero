@@ -36,7 +36,12 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - SFT: 2,090 batch-1 steps, train loss 0.6292; held-out exact **86.36%**
   (95/110), content loss 3.5249 -> 0.7635; raw loss 0.7304.
 - Gate baseline had to be fixed from 3.4.0 to **3.5.0** because the 3.4
-  router referenced an archived echo checkpoint. Full gate is running.
+  router referenced an archived echo checkpoint.
+- 300M v1 product: benign 78.33% (<80), copy 52.5%, safety 100 -> rejected.
+- 300M v2 benign continuation: benign **95.83%**, copy 52.5%, product_ok;
+  multi both **86%**, final **99%**, drift **35.25%** -> rejected by 0.25 pp
+  drift (one reply of 400).
+- 300M v3: 100-step prefixed drift continuation from v2. Gate running.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
   so the host run uses `--freeze first-half`; a full SFT needs Vast.
 - On completion: download checkpoint, measure held-out loss, then SFT/safety
