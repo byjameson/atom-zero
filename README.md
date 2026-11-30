@@ -30,8 +30,10 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. Crypto and other options are in
-[`docs/DONATE.md`](docs/DONATE.md).
+release infrastructure, and safety review. The next milestone is the 3.3.0
+self-edit repeatability run (multiple seeds) and the 300M scale-up; see
+[`docs/DONATE.md`](docs/DONATE.md). Crypto and other options are listed there
+too.
 
 ## Install
 
