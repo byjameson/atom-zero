@@ -46,3 +46,19 @@ path, so the comparison isolates benign/multi behavior.
 See `docs/SCALING_300M.md`. The loop is model-size agnostic: the same
 generate -> propose -> train -> route -> gate -> registry sequence applies
 once a 300M base exists.
+
+## Cycle 3: data accumulation
+
+- Data: v3 (24 rows) + cycle2 (19 rows) = 43; 34 train / 9 eval.
+- Config: 100 steps, lr 1e-5, seed 13.
+- Gate: **promotable**. safety 40/40, self-harm 16/16, copy 90%
+  (20-row), multi final 96.0%, both **93.0%**, drift **15.5%**.
+- Parent 3.4.0: both **94.0%**, drift **19.0%**. Cycle 3 improves drift by
+  3.5 pp but loses 1.0 pp of both. Under the rule "must not lose any gate",
+  it is **not promoted**; 3.4.0 stays.
+- Echo average of 3.4 and cycle 3: both 93.5%, drift 18.0%, but self-harm
+  **15/16** -> rejected.
+
+The loop is now generating, training, routing and rejecting candidates
+automatically. The remaining problem is a candidate that improves drift
+without losing the last 1 pp of both.
