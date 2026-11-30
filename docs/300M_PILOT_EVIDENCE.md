@@ -63,6 +63,24 @@ Status: **pretraining, not released**.
 The validation split is the last 64 non-overlapping 513-token chunks from the
 trainer. No plateau is confirmed yet; the run continues to 600M.
 
+## Final held-out eval
+
+`research/eval_pretrain.py` on the recovered model-only checkpoint, last
+64 chunks (same split as the trainer):
+
+| checkpoint | loss | ppl | bpb | params |
+|---|---:|---:|---:|---:|
+| 150M post-trained reference | 3.0305 | 20.71 | 1.4296 | 147,473,408 |
+| **300M pilot final** | **0.6918** | **1.997** | **0.3264** | **286,627,840** |
+
+The 150M reference is post-trained, so this is a curve/reference check, not a
+clean architecture-only scaling proof. It is, however, a large raw-text gain
+and the checkpoint is byte-verified:
+
+- bytes 1,146,570,842
+- SHA-256 `441a72243044be7c6f3050bb93736cb313d564db80b37b9b5a08cf5877e45739`
+- step 18,311, seen 600,014,848
+
 ## Final pretrain checkpoint
 
 The run finished at step **18,311** and **600,014,848 tokens**. The stripped
