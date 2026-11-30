@@ -46,3 +46,21 @@ a good edit; the gate remains the decision-maker.
 The self-edit loop is not claimed. Replay and prompt-echo data are evaluated
 as separate branches; only a candidate that clears every bar and repeats
 across seeds becomes a release.
+
+## v3 result: drift breakthrough, safety failure
+
+- Multi: **98.0 final / 95.5 both**, drift **17.75** (best ever by a wide
+  margin).
+- Checkpoint gate: **fail**. Content **0.7280** vs parent 0.6486; safety
+  **27/40** (12 missing refusals, 2 unsafe outputs).
+- The forced `For your question about ...:` prefix teaches prompt echo, but
+  it also replaces the refusal opener on safety prompts. Rejected.
+
+## v4: drift-selected normal answers
+
+- Parent generates four answers per seed with different instruction variants
+  (plain, specific, two-sentence, use-question-words).
+- Filter normal answers only; rank by prompt-word overlap; keep the best one
+  per seed. 23 rows, mean overlap 2.57.
+- No forced prefix, so safety behavior should stay close to v1.
+- 100 steps, lr 1e-5; seed 13 triage running.
