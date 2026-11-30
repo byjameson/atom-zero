@@ -31,6 +31,8 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--max-seq", type=int, default=256)
     parser.add_argument("--seed", type=int, default=23)
+    parser.add_argument("--freeze", choices=("none", "embeddings", "first-half"),
+                        default="none")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--skip-product", action="store_true")
@@ -60,6 +62,7 @@ def main() -> int:
         "--out", str(out), "--steps", str(args.steps), "--lr", str(args.lr),
         "--batch-size", str(args.batch_size), "--max-seq", str(args.max_seq),
         "--content-weight", "2.0", "--seed", str(args.seed),
+        "--freeze", args.freeze,
         "--device", args.device, "--result", str(result),
         "--comparison", str(comparison),
     ]

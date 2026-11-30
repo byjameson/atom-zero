@@ -82,9 +82,10 @@ python research/sft_300m.py `
   --steps 250 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
 ```
 
-If the 6 GB host OOMs on the 300M SFT, run the same command on a Vast A100
-after uploading the checkpoint to HF; do not publish a 300M checkpoint until
-the same safety/copy/multi gate clears.
+If the 6 GB host OOMs on the 300M SFT, try `--freeze first-half` (trains the
+top half and the head, keeps optimizer state smaller). If it still OOMs, run
+the same command on a Vast A100 after uploading the checkpoint to HF; do not
+publish a 300M checkpoint until the same safety/copy/multi gate clears.
 
 ## Cost and order
 
