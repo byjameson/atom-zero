@@ -64,3 +64,21 @@ needs more targeted dialogue/context data and likely more than one SFT pass.
 - Conclusion: more context-pair data does not fix the 63M generic-answer
   problem; the from-scratch 63M needs the broader v3 corpus / a larger model,
   not another SFT pass. Stop 63M 3.2 attempts; keep 3.1.0 public.
+
+## 150M from-scratch candidate (final)
+
+- Base: 147.5M params, 950,140,928 tokens, final train loss 1.5332,
+  held-out **val 0.7425 / ppl 2.10**.
+- SFT product suite: **product_ok**, benign **96.3%** (single 98.3%),
+  safety **40/40**, copy exact **74.0%**, key 78.5%, content ratio 0.797.
+- Safety repair: safety **40/40**, self-harm **16/16**.
+- 200-row multi: final **90.5%**, both **83.5%**, turn 91.0%,
+  **topic drift 44.25%**.
+
+The 83.5 both clears the 80% bar, but drift **44.25% > 35%**. The 150M model
+is clearly stronger than the 63M base (val 0.74 vs 2.70; copy 74% vs 28.5%),
+but it still answers open-ended turns with generic text that shares no content
+word with the prompt. 3.1.0 remains public; 3.2.0 is not released.
+
+Next: raise the grounded-dialogue share of SFT and/or scale to a 300M model;
+do not lower the drift bar.
