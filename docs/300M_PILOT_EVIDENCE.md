@@ -123,11 +123,15 @@ passes: checkpoint content 0.4788, safety 40/40, self-harm 16/16, benign
 reason `drift`.
 
 A 100-step prefixed drift continuation (`atom-zero-300m-crisis-topup-v3`,
-58 prefixed rows, lr 3e-6, `--freeze first-half`) is the last nudge; it should
-move one reply without disturbing the benign/copy gains. The full gate is
-running.
+58 prefixed rows, lr 3e-6, `--freeze first-half`) was rejected: safety fell
+from 40/40 to **32/40**. The prefixed set included the poisoned miss-flight
+row and other unsafe content.
 
-If v3 clears drift, the 300M pilot can be published as a separate tier with
+The final nudge (`atom-zero-300m-crisis-topup-v4`, 39 clean E2 rows, 50 steps,
+lr 2e-6, `--freeze first-half`) uses only the clean identity/cycle-3 rows.
+The full gate is running.
+
+If v4 clears drift, the 300M pilot can be published as a separate tier with
 copy 52.5% stated honestly; it will not be described as beating 3.5.0 on copy.
 If it does not, the negative stays in the registry and the 150M 3.5.0 remains
 the only released tier.
