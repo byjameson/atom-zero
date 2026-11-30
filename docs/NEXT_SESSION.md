@@ -18,6 +18,11 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
   `b39a4b47d7ddbd1b54aaeb4b5f8c2475d1205f00068b3467182fa08d7ef16b85`.
 - VM final: **1881 passed / 50.99 s**, benchmark **20/20**, including the
   packaged routing change.
+- `verify_release.py`: **0 failures** across PyPI, HF (150M + 63M + 1.5B),
+  ModelScope, GitHub release/assets and dev.to. ModelScope **149/149** parts
+  hashed, 0 mismatches (`research/results/ms350_verify.json`).
+- New posts: dev.to, Medium, LinkedIn and X. GitHub Sponsors profile still
+  needs a sudo/2FA session.
 
 ## Running: 300M pilot
 
