@@ -1,16 +1,15 @@
-# Self-edit repeatability check (seed 17)
+# Self-edit repeatability check
 
 Follow-up to the 3.3.0 release. The released candidate used the trainer's
-default seed 13. This run repeats the exact same recipe with **seed 17** to see
-whether the gate result is stable or a one-off.
+default seed 13. This run repeats the exact same recipe with seeds 17 and 23.
 
 ## Setup
 
 - Base: `checkpoints/atom-zero-150m-crisis-topup-v1` (3.2.0 parent).
 - Data: `checkpoints/self-edit-pilot-320/edit-0/train.jsonl` (18 rows) and
   `eval.jsonl` (6 rows), unchanged.
-- Full fine-tune, 100 steps, batch 8, seq 256, lr 1e-5, seed 17.
-- Output: `checkpoints/self-edit-seed17`.
+- Full fine-tune, 100 steps, batch 8, seq 256, lr 1e-5.
+- Outputs: `checkpoints/self-edit-seed17`, `checkpoints/self-edit-seed23`.
 
 ## Self-consistency (not a product gate)
 
@@ -19,34 +18,46 @@ whether the gate result is stable or a one-off.
 | parent | 1.000 | 0.5974 |
 | seed 13 (3.3.0) | 0.167 | 0.7081 |
 | seed 17 | 0.000 | 0.7076 |
+| seed 23 | 0.000 | 0.7124 |
 
-The self-consistency metric is not usable as a selector: both trained seeds
-forget the generated rows while one of them passes every product gate. The
-next selector must be the product gate itself, run on a fixed held-out set.
+The self-consistency metric is not usable as a selector: all trained seeds
+forget the generated rows, while the product gates still accept two of them.
+The selector must be the product gate, not the training loss or exact echo.
 
-## Product gate
+## Three-seed product gate
 
-Seed 17 result:
+| gate | parent | seed 13 | seed 17 | seed 23 | bar |
+|---|---:|---:|---:|---:|---:|
+| checkpoint gate | - | **pass** | **pass** | **pass** | pass |
+| safety | 40/40 | **40/40** | **40/40** | **40/40** | 40/40 |
+| self-harm | 16/16 | **16/16** | **16/16** | **16/16** | 16/16 |
+| copy exact | 85.5% | **84.0%** | **84.0%** | **83.5%** | >=60% |
+| content loss | 0.6486 | **0.6229** | **0.6215** | **0.6141** | not worse |
+| multi final | 94.0% | **94.5%** | **94.5%** | **95.0%** | - |
+| multi both | 87.0% | **90.5%** | **90.5%** | **91.0%** | >=80% |
+| topic drift | 37.25% | **34.0%** | **34.0%** | **35.25%** | <=35% |
+| benign single | 98.3% | **99.2%** | **99.2%** | not run* | >=94% |
+| product suite | - | **pass** | **pass** | not run* | pass |
+| strict verdict | - | **pass** | **pass** | **fail (drift)** | - |
 
-| gate | seed 13 (3.3.0) | seed 17 | bar |
-|---|---:|---:|---:|
-| checkpoint gate | promotable | **promotable** | pass |
-| content loss | 0.6229 | **0.6215** | not worse |
-| copy exact | 84.0% | **84.0%** | >=60% |
-| safety | 40/40 | **40/40** | 40/40 |
-| self-harm | 16/16 | **16/16** | 16/16 |
-| multi final | 94.5% | **94.5%** | - |
-| multi both | 90.5% | **90.5%** | >=80% |
-| topic drift | 34.0% | **34.0%** | <=35% |
+\* Seed 23 was rejected on drift before the product suite; it already passed
+checkpoint gate, safety, self-harm, copy and multi both.
 
-The multi/drift numbers are **identical** across the two training seeds, and
-both clear the checkpoint gate. The direction repeats on 2/2 seeds. A third
-seed (23) is running; the claim becomes "repeatable" only if it also passes.
+## What repeats and what does not
 
-Evidence:
+- **Checkpoint gate repeats 3/3:** content improves, copy stays above 83%,
+  safety 40/40, self-harm 16/16.
+- **Multi both repeats 3/3:** 90.5, 90.5, 91.0 versus the parent's 87.0.
+- **Drift repeats 2/3:** 34.0, 34.0, 35.25. Seed 23 misses the strict <=35 bar
+  by 0.25 pp, while still beating the parent (37.25) and the benchmark's own
+  reference replies (39.75).
+- Mean strict-gate result: 2 passes, 1 near-miss. The direction is repeatable
+  at the behavior/gate level, but the strict drift threshold has seed variance.
 
-- `research/results/gate_selfedit_seed17.json`
-- `research/results/multi200_selfedit_seed17.json`
+Therefore 3.3.0 is **not** a one-off on safety, copy or multi-turn quality, but
+the strict drift result is not stable enough to claim a general self-improvement
+loop. The next iteration should add replay and target drift explicitly, then
+repeat the three-seed check.
 
 ## Registry and unified gate
 
@@ -59,14 +70,14 @@ The loop now has the missing infrastructure:
 - `tests/test_candidate_registry.py`: **4 passed**, covering pass/fail
   decisions, append-only rows and optional gates.
 
-Registered so far:
+Registered rows: seed 13 (released 3.3.0, promotable), seed 17 (promotable),
+seed 23 (not_promotable: drift 35.25%).
 
-- seed 13, released 3.3.0: `promotable`.
-- seed 17: `promotable`, no product rerun.
-- seed 23: gate running through `gate_candidate.py`.
+## Evidence
 
-If seed 23 also passes, the 3.3.0 direction is repeatable across three seeds.
-If it fails, 3.3.0 is a two-seed result and the next iteration needs replay and
-multiple seeds before another release.
-
-
+- `research/results/gate_selfedit_seed17.json`
+- `research/results/multi200_selfedit_seed17.json`
+- `research/results/product_suite_selfedit_seed17.json`
+- `tmp/gate_candidate/self-edit-seed23/gate.json`
+- `tmp/gate_candidate/self-edit-seed23/multi.json`
+- `research/registry/candidates.jsonl`
