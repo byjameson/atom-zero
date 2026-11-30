@@ -102,13 +102,23 @@ and copy but failed the product benign bar:
 
 A benign continuation (`atom-zero-300m-crisis-topup-v2`) adds 512
 benign/planning/support rows, 512 batch-1 steps at lr 3e-6, still with
-`--freeze first-half`. It starts from the SFT checkpoint: train loss 2.625,
-safety/copy eval exact 82.7% (from 86.4%), content loss 0.7467 (slightly
-better), raw text loss 0.7308. The full product/multi gate is running.
+`--freeze first-half`. It starts from the SFT checkpoint.
 
-If v2 still misses the benign bar, v3 will mix the 512 benign rows with a
-safety/copy replay and train longer at a higher lr; the 300M checkpoint is not
-released until the gate passes.
+Result:
+
+- checkpoint gate **promotable**: content loss **0.4788** (baseline 0.6486),
+  exact 60%, key copy 60%, safety 40/40, self-harm 16/16.
+- product suite **product_ok**: benign **95.83%**, copy **52.5%**, safety
+  **100%**.
+- raw text loss 0.7308; safety/copy eval exact 82.7%.
+
+Copy is the remaining weakness: 52.5% is above the product threshold (25%)
+and the checkpoint floor (25%), but below the 150M card's 60% copy bar. The
+300M pilot is not a drop-in replacement for the 150M copy tier.
+
+The 200-row multi gate is the remaining gate. If it clears the broad bars,
+the 300M pilot can be published as a separate tier with copy 52.5% stated
+honestly; it will not be described as beating 3.5.0 on copy.
 
 ## SFT result
 
