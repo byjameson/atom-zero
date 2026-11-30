@@ -64,7 +64,8 @@ No 300M release until:
   (18,311 steps x 32,768 tokens) = **2.09 tokens/parameter**.
 - Hardware: Vast A100 40GB, $0.56/h, ~33.5k tok/s, ETA ~5 h, ~$2.8.
 - At 143M tokens: loss 2.10 (started at 9.30); at 187M tokens: loss 1.85.
-  The curve is still descending; no plateau yet.
+  At step 6,500 (213M tokens) the held-out val loss is **1.0985** on the
+  last-64-chunk split. The curve is still descending; no plateau yet.
 - This is an infrastructure + loss-curve pilot, not a compute-optimal 300M
   run. A 950M-token continuation or corpus v4 is the next step if the loss
   curve is healthy.
