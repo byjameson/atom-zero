@@ -34,11 +34,13 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 
 ## Running: cycle 4 (150M)
 
-- `checkpoints/self-edit-cycle4-e2`: 39 rows (33 clean cycle-3 rows + 6
-  identity rows), 120 steps, lr 8e-6, seed 23.
-- Full product + multi gate against 3.5.0 (parent both 94.0, drift 16.0,
-  final 97.0). If it wins, the next release is 3.6.0; if not, the registry
-  keeps the negative and the loop daemon can try the next seed.
+- `cycle4-e2`: 39 rows (33 clean cycle-3 rows + 6 identity rows), 120 steps,
+  lr 8e-6, seed 23. **both 95.0, final 97.5, benign 100, product_ok**, but
+  drift **20.25** > parent 16.0 -> not released.
+- `cycle4-e6` is running: same 39 rows, 100 steps, lr 7e-6, seed 23. If it
+  clears both >= 94.0 and drift <= 16.0, the next release is 3.6.0.
+- `research/loop_daemon.py` can queue the next seeds automatically; publish
+  still requires an explicit flag and review.
 
 ## Released: 3.4.0 (safety-routed self-edit)
 
