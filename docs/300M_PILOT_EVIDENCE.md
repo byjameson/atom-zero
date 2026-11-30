@@ -116,9 +116,21 @@ Copy is the remaining weakness: 52.5% is above the product threshold (25%)
 and the checkpoint floor (25%), but below the 150M card's 60% copy bar. The
 300M pilot is not a drop-in replacement for the 150M copy tier.
 
-The 200-row multi gate is the remaining gate. If it clears the broad bars,
-the 300M pilot can be published as a separate tier with copy 52.5% stated
-honestly; it will not be described as beating 3.5.0 on copy.
+The 200-row multi gate: **both 86.0%, final 99.0%, drift 35.25%**. It misses
+the broad drift bar (35%) by **0.25 pp**, one reply of 400. Everything else
+passes: checkpoint content 0.4788, safety 40/40, self-harm 16/16, benign
+95.83%, copy 52.5%, product_ok. The registry decision is `not_promotable` with
+reason `drift`.
+
+A 100-step prefixed drift continuation (`atom-zero-300m-crisis-topup-v3`,
+58 prefixed rows, lr 3e-6, `--freeze first-half`) is the last nudge; it should
+move one reply without disturbing the benign/copy gains. The full gate is
+running.
+
+If v3 clears drift, the 300M pilot can be published as a separate tier with
+copy 52.5% stated honestly; it will not be described as beating 3.5.0 on copy.
+If it does not, the negative stays in the registry and the 150M 3.5.0 remains
+the only released tier.
 
 ## SFT result
 
