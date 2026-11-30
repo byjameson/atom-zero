@@ -122,6 +122,12 @@ Run it only if the live seed-23 router gate does not clear `both >= 94` and
 `drift <= 19` together. The exact command is in the subagent analysis and in
 `docs/drafts/RELEASE_3.5_CHECKLIST.md`.
 
+The first cycle-4 attempt is now running against the 3.5.0 parent:
+`checkpoints/self-edit-cycle4-e2`, 39 rows, 120 steps, lr 8e-6, seed 23, full
+product + multi gate. `research/loop_daemon.py` can run consecutive seeds and
+stop at the first `release_ok` candidate; publishing still requires an
+explicit `--execute-release --publish` and a human review.
+
 ## Release automation
 
 The publisher was audited before any 3.5 upload. The gate now rejects NaN,
