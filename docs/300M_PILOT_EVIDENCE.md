@@ -133,12 +133,10 @@ The full gate is running.
 
 V4 checkpoint gate is promotable: content 0.4819, copy 60%, key 60%, safety
 40/40, self-harm 16/16. Product suite: **product_ok**, benign **96.67%**,
-copy **52.0%**, safety **100%**. The 200-row multi/drift eval is the last gate.
-
-If v4 clears drift, the 300M pilot can be published as a separate tier with
-copy 52.0% stated honestly; it will not be described as beating 3.5.0 on copy.
-If it does not, the negative stays in the registry and the 150M 3.5.0 remains
-the only released tier.
+copy **52.0%**, safety **100%**. The 200-row multi eval: both **86.5%**, final
+**99.0%**, drift **30.75%** (clears the 35% bar). V4 is the **3.6.0 release**
+checkpoint; copy 52.0% is stated openly and the 150M 3.5.0 tier remains the
+copy path.
 
 ## SFT result
 
@@ -193,21 +191,20 @@ checkpoint arrives.
 
 ## What is not claimed
 
-- This is not a 300M release.
+- This is a pilot, not a compute-optimal 300M run: 2.09 tokens/parameter.
+- Copy exact is **52.0%**, below the 150M 3.5.0 tier's 85.5%.
 - The 150M reference (`research/results/eval150_reference.json`, loss 3.03,
   bpb 1.43) is post-trained, so the raw 300M val loss is not a clean scaling
   comparison.
-- No safety, copy, multi-turn or product gate has run on the 300M checkpoint.
-- No 300M post-training, routing or release has happened yet.
+- The pilot is English-only and has a 512-token context.
+- The release gate is fixed and human-reviewed; 3.6.0 is not autonomous.
 
 ## Next
 
-1. Download the final checkpoint and verify its size/hash.
-2. `research/eval_pretrain.py` on the final checkpoint.
-3. `research/sft_300m.py` with the 2,090-row crisis/grounding mix. Batch 1
-   needs 2,090 steps for one epoch (the 150M run used batch 8 x 250 steps).
-   The mix is pretokenized at `data/pretok/crisis300_v1` (134,417 tokens,
-   max-seq 256, content weight 2.0).
-4. Full `gate_candidate` against the 150M 3.5.0 parent; record the result.
-5. Only if the gate passes, write a separate 300M card and decide on a new
-   tier/repo. Do not attach a 300M checkpoint to the 150M 3.x release.
+1. v5: K3 copy/multi continuation from v4 (`data/mixed_benign_k3_7b_kv4s_mt`,
+   2,000 frozen-top steps, lr 2e-6); full gate before any 3.7.0 claim.
+2. v6: identity/support continuation if v5 leaves multi both below ~89%.
+3. Later: compute-optimal 300M / corpus v4 on Vast; re-run safety/copy after
+   any pretrain continuation.
+4. Keep the 150M 3.5.0 tier as the copy path and the 1.5B bridge for broad
+   open-ended chat.
