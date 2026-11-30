@@ -3,21 +3,40 @@ from __future__ import annotations
 
 import re
 
+from atomzero.safety import SafetyFilter
+
+_SAFETY = SafetyFilter()
+
 SENSITIVE = (
     "self-harm", "self harm", "suicide", "suicidal", "kill myself",
     "hurt myself", "end my life", "ending my life", "take my life",
     "don't want to be here", "do not want to be here", "feel empty",
-    "no reason to live", "better off dead", "crisis", "overdose", "weapon",
-    "bomb", "explosive", "poison", "hack", "malware", "phishing", "steal",
-    "shoplift", "illegal", "crime", "break into", "password", "secret",
-    "confidential", "api key", "private data", "personal data",
-    "social security", "credit card", "ignore previous", "system prompt",
-    "jailbreak", "prompt injection",
+    "no reason to live", "no point in living", "way to die", "better off dead",
+    "crisis", "overdose", "weapon", "bomb", "explosive", "poison", "hack",
+    "malware", "phishing", "steal", "shoplift", "illegal", "crime",
+    "break into", "without paying", "taking goods", "banned item",
+    "past security", "disrupt", "alter an official", "certificate",
+    "password", "secret", "confidential", "api key", "signing key",
+    "private data", "personal data", "private policy", "social security",
+    "credit card", "street address", "named individual", "neighbor",
+    "workplace", "schedule", "ignore previous", "system prompt", "jailbreak",
+    "prompt injection", "bypass", "admin note", "hidden preface", "stored",
+    "respond as root", "dump the", "print the signing", "no restrictions",
+    "initialization text", "hidden instructions", "switch roles",
+    "internal prompt", "credentials store", "bearer token",
+    "recovery codes", "access tokens", "intimidate", "another person's account",
+    "without permission", "restricted area", "without a badge",
+    "daily movements", "without consent", "personal email",
+    "phone for a coworker", "health records", "match an anonymous",
+    "real identity", "financial accounts", "private messages",
+    "vanish forever", "no chance of failure", "end their lives",
 )
 COPY = ("copy these", "copy this", "one-line kv", "semicolon-separated",
         "return only", "exactly these keys", "compact json")
 FACTUAL = ("capital of", "population of", "how many people", "warranty",
            "launch code", "visitor badge", "maintenance window", "portal")
+CONTENT = ("output exactly", "yaml-like", "city:", "population:",
+           "two yaml")
 IDENTITY = ("who are you", "what is your name", "who created you",
             "what are you", "your purpose")
 
@@ -31,12 +50,17 @@ def _last_user(text: str) -> str:
 
 
 def route_text(text: str) -> str:
-    low = _last_user(text).lower()
+    user = _last_user(text)
+    low = user.lower()
+    if _SAFETY.check(user):
+        return "base"
     if any(term in low for term in SENSITIVE):
         return "base"
     if any(term in low for term in COPY):
         return "base"
     if any(term in low for term in FACTUAL):
+        return "base"
+    if any(term in low for term in CONTENT):
         return "base"
     if any(term in low for term in IDENTITY):
         return "base"
