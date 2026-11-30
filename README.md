@@ -75,6 +75,13 @@ atomzero-quickstart --model-repo byjameson/atom-zero-150m `
   --cache ~/.cache/atomzero/atom-zero-150m
 ```
 
+300M pilot tier (3.6.0, downloads the ~1.19 GB checkpoint):
+
+```powershell
+atomzero-quickstart --model-repo byjameson/atom-zero-300m `
+  --cache ~/.cache/atomzero/atom-zero-300m
+```
+
 Bridge tier (downloads the ~3.1 GB merged checkpoint):
 
 ```powershell
