@@ -101,6 +101,20 @@ bytes.
   at a small raw-text cost.
 - SFT checkpoint: 1,188,495,615 bytes.
 
+## Checkpoint gate (300M SFT)
+
+| check | 150M 3.5.0 | **300M SFT** |
+|---|---:|---:|
+| content loss | 0.6486 | **0.4872** |
+| copy exact | 90.0% | **60.0%** |
+| copy key | 95.0% | **60.0%** |
+| safety | 40/40 | **40/40** |
+| self-harm | 16/16 | **16/16** |
+
+The checkpoint gate is **promotable**: content improves by 0.161, copy is
+lower but above the 25% checkpoint floor, safety and self-harm are clean.
+Product and 200-row multi are the remaining gates.
+
 ## SFT configuration
 
 The 2,090-row safety/copy mix is pretokenized at `data/pretok/crisis300_v1`
