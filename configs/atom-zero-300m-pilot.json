@@ -26,7 +26,7 @@
   "post_train": {
     "train": "data/scratch_crisis_topup_150m/train.jsonl",
     "eval": "data/scratch_crisis_topup_150m/eval.jsonl",
-    "steps": 250,
+    "steps": 2090,
     "lr": 0.000005,
     "batch_size": 1,
     "max_seq": 256,

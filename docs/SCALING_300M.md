@@ -81,7 +81,7 @@ python research/eval_pretrain.py `
 python research/sft_300m.py `
   --checkpoint checkpoints/atom-zero-300m-pilot `
   --out checkpoints/atom-zero-300m-crisis-topup `
-  --steps 250 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
+  --steps 2090 --lr 5e-6 --batch-size 1 --max-seq 256 --seed 23 --gate
 ```
 
 If the 6 GB host OOMs on the 300M SFT, try `--freeze first-half` (trains the

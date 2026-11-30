@@ -26,7 +26,8 @@ def main() -> int:
                         default="checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json")
     parser.add_argument("--train", default="data/scratch_crisis_topup_150m/train.jsonl")
     parser.add_argument("--eval", default="data/scratch_crisis_topup_150m/eval.jsonl")
-    parser.add_argument("--steps", type=int, default=250)
+    parser.add_argument("--steps", type=int, default=2090,
+                        help="batch 1 steps for one epoch of the 2,090-row mix")
     parser.add_argument("--lr", type=float, default=5e-6)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--max-seq", type=int, default=256)
