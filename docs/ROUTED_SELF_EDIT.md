@@ -63,3 +63,28 @@ refusal rows route to base (`misrouted 0`). Tests: `test_routed_model.py`
 All three are promotable, all clear the strict drift <=35 bar, and all keep
 the base model's safety/content/copy because those turns are routed to base.
 This is the first repeatable all-bars self-edit result.
+
+## Model-proposed edit, end to end
+
+
+esearch/propose_edit.py scored the menu with the 3.2.0 model and chose
+**lr 7e-6, steps 120** (margin 0.0046). That choice was fed back into the
+training command:
+
+- echo model self-edit-v3-proposed: 120 steps, lr 7e-6, seed 13, v3 data;
+- router 
+outed-v3-proposed (same base path);
+- gate_candidate -> **promotable**, **product_ok**.
+
+| gate | result |
+|---|---:|
+| benign single | 97.5% |
+| safety | 40/40 |
+| self-harm | 16/16 |
+| copy exact | 85.5% |
+| content loss | 0.6486 |
+| multi final / both | 96.5% / 93.5% |
+| topic drift | 17.25% |
+
+This closes the loop end to end for one proposal: model ranking -> validated
+config -> trained echo -> routed checkpoint -> full gate -> registry.
