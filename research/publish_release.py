@@ -56,26 +56,28 @@ def _run(cmd: list[str], *, label: str, env: dict[str, str] | None = None) -> No
         raise SystemExit(f"{label} failed (exit {exc.returncode}): {detail}")
 
 
-def publish_hf(token: str, stage: Path, version: str) -> None:
+def publish_hf(token: str, stage: Path, version: str,
+               repo: str = HF_REPO) -> None:
     from huggingface_hub import HfApi
     api = HfApi(token=token)
-    api.create_repo(repo_id=HF_REPO, repo_type="model", exist_ok=True)
-    api.upload_folder(repo_id=HF_REPO, folder_path=str(stage),
-                      commit_message=f"Atom Zero {version}: gated 150M release")
-    api.update_repo_settings(repo_id=HF_REPO, private=False)
-    print("hf: uploaded", HF_REPO)
+    api.create_repo(repo_id=repo, repo_type="model", exist_ok=True)
+    api.upload_folder(repo_id=repo, folder_path=str(stage),
+                      commit_message=f"Atom Zero {version}: gated release")
+    api.update_repo_settings(repo_id=repo, private=False)
+    print("hf: uploaded", repo)
 
 
-def publish_modelscope(token: str, stage: Path, version: str) -> None:
+def publish_modelscope(token: str, stage: Path, version: str,
+                       repo: str = MS_REPO) -> None:
     from modelscope.hub.api import HubApi
     try:
-        HubApi().create_model(MS_REPO, token=token)
+        HubApi().create_model(repo, token=token)
     except Exception as exc:
         print("modelscope: create_model skipped:", type(exc).__name__)
     _run([sys.executable, "research/ms_upload_sharded_file.py",
           "--stage", str(stage), "--version", version, "--file", "model.pt",
-          "--repo", MS_REPO], label="modelscope upload")
-    print("modelscope: uploaded", MS_REPO)
+          "--repo", repo], label="modelscope upload")
+    print("modelscope: uploaded", repo)
 
 
 def publish_pypi(version: str, token: str) -> None:
@@ -274,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage", required=True)
     parser.add_argument("--notes", required=True)
     parser.add_argument("--plan", default="")
+    parser.add_argument("--hf-repo", default=HF_REPO)
+    parser.add_argument("--ms-repo", default=MS_REPO)
     parser.add_argument("--targets", nargs="+",
                         default=["pypi", "hf", "modelscope", "git", "github"])
     parser.add_argument("--git-add", nargs="*", default=[])
@@ -318,9 +322,9 @@ def main(argv: list[str] | None = None) -> int:
     if "pypi" in args.targets:
         publish_pypi(args.version, map_["pypi token"])
     if "hf" in args.targets:
-        publish_hf(map_["hugging face"], stage, args.version)
+        publish_hf(map_["hugging face"], stage, args.version, args.hf_repo)
     if "modelscope" in args.targets:
-        publish_modelscope(map_["modelscope"], stage, args.version)
+        publish_modelscope(map_["modelscope"], stage, args.version, args.ms_repo)
     if "git" in args.targets:
         git_push(map_["github"], args.version, args.git_add)
     if "github" in args.targets:
