@@ -582,6 +582,10 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- dev.to 3.3.0: <https://dev.to/mycute_97b39c4e34027570f9/the-model-edited-itself-atom-zero-330-331>
+- Medium 3.3.0: <https://medium.com/@myredditacc9393/the-model-edited-itself-atom-zero-3-3-0-96e04982da93>
+- LinkedIn 3.3.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533032664472358912/>
+- X 3.3.0: <https://x.com/aigokhan/status/2127266825121460252>
 - PyPI 3.2.0: <https://pypi.org/project/atomzero/3.2.0/>
 - GitHub release 3.2.0: <https://github.com/byjameson/atom-zero/releases/tag/v3.2.0>
 - dev.to 3.2.0: <https://dev.to/mycute_97b39c4e34027570f9/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-826>

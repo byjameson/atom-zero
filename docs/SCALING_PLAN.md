@@ -377,3 +377,14 @@ esearch/validate_corpus.py: **0 failures** (byte tokens == manifest ==
   loss **0.6486** (better than parent). Decision **promotable / product_ok**.
 - Published as weights 3.2.0 on HF and ModelScope (yjameson/atom-zero-150m),
   PyPI tomzero==3.2.0 and GitHub 3.2.0.
+
+## 3.3.0 self-edit release (2026-11-30)
+
+- Parent 3.2.0; 24 parent-generated rows, filtered, 18 train / 6 held out;
+  full FT 100 steps, lr 1e-5.
+- Gates: safety 40/40, self-harm 16/16, copy 84.0%, multi 94.5/90.5, drift
+  **34.0%** (first time <=35%), benign single 99.2%, content 0.6229.
+- Checkpoint gate promotable, product suite product_ok, VM 1851 passed /
+  benchmark 20/20.
+- Single seed; next step is repeatability with replay and a model-proposed
+  edit.

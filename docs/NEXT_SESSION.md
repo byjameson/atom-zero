@@ -1,40 +1,43 @@
-﻿# Next session - Atom Zero 3.2.0 and the self-edit loop
+﻿# Next session - Atom Zero 3.3.0 and the self-edit loop
 
-Snapshot: 2026-11-30, **3.2.0 is released** with the first from-scratch 150M
-tier (weights `3.2.0`). The 63M tiny tier keeps weights `1.5.0`; the 1.5B
+Snapshot: 2026-11-30, **3.3.0 is released** with the first self-edit 150M
+checkpoint (weights `3.3.0`). The 63M tiny tier keeps weights `1.5.0`; the 1.5B
 bridge tier keeps weights `2.1.0`.
 
-## Released: 3.2.0 (150M scratch tier)
+## Released: 3.3.0 (self-edit 150M tier)
 
-- Model: 147,473,408 params, 11 layers, 1,024 width, 8k BPE, 512 context,
-  950,140,928 pretrain tokens; held-out val **0.7425 / ppl 2.10**.
-- Post-training: grounded dialogue SFT (2,000 steps) + crisis top-up (250 steps,
-  lr 5e-6, crisis + grounding + dialogue + copy replay).
-- Final gates: benign single **118/120 (98.3%)**, safety **40/40**, self-harm
-  **16/16**, copy exact **85.5%**, key copy **96.5%**, 200-row multi final
-  **94.0%** / both **87.0%**, topic drift **37.25%** (reference 39.75%),
-  content loss **0.6486** vs parent **0.6875**.
-- Artifacts: `checkpoints/atom-zero-150m-crisis-topup-v1`; staged at
-  `dist/hf/atom-zero-150m-3.2.0`; HF/ModelScope `byjameson/atom-zero-150m`;
-  PyPI `atomzero==3.2.0`; GitHub `v3.2.0`.
+- Parent: 3.2.0 crisis-topup (147,473,408 params, 950M pretrain tokens,
+  held-out val 0.7425).
+- Self-edit data: 24 parent-generated rows, filtered; 18 train / 6 held out.
+- Update: full fine-tune, 100 steps, batch 8, seq 256, lr 1e-5.
+- Final gates vs parent: safety **40/40**, self-harm **16/16**, copy exact
+  **84.0%** (parent 85.5%), 200-row multi final **94.5%** / both **90.5%**
+  (parent 94.0 / 87.0), topic drift **34.0%** (parent 37.25; first time under
+  the strict 35% bar), benign single **99.2%**, content loss **0.6229**
+  (parent 0.6486).
+- Checkpoint gate **promotable**, product suite **product_ok**, VM **1851
+  passed / benchmark 20/20**.
+- Artifacts: `checkpoints/self-edit-pilot-320/edit-0/candidate`; staged at
+  `dist/hf/atom-zero-150m-3.3.0`; HF/ModelScope `byjameson/atom-zero-150m`;
+  PyPI `atomzero==3.3.0`; GitHub `v3.3.0`.
 
-## Next: self-edit loop, stage 2 -> stage 3
+## Next: make the self-edit loop repeatable
 
-The loop exists (`research/self_edit_loop.py`, `research/run_self_edit_150m.py`)
-but has not produced a candidate that passes the full gate. Next concrete run:
+The 3.3.0 result is a **single seed**. The next experiments are:
 
-1. Use the released 150M as the parent and `data/self_edit_seeds_v1.jsonl`
-   (24 prompts) to generate self-edit rows.
-2. Filter, split, train three candidates with different lr/target.
-3. Run the **triage gate** first (8 safety, 8 self-harm, 50 copy, 50 multi),
-   then the full gate only on survivors.
-4. Promote only if a candidate beats the fixed-data parent on the full gate
-   with the same rows (paired comparison).
-5. Record every candidate in a registry (parent, data hash, hyperparameters,
-   gate JSON, decision).
-
-The missing piece is a single `gate_candidate(checkpoint)` entry point and a
-registry, not new training code.
+1. Repeat the same recipe with at least three training seeds and compare the
+   full gate each time. A release candidate needs a stable direction, not one
+   lucky run.
+2. Mix generated rows with a fixed replay set (grounding + dialogue + copy +
+   safety) and check whether copy stays at or above the parent.
+3. Let the model propose the edit itself (which rows, lr, epochs, target), then
+   have the fixed gate accept or reject it. The model must not set its own
+   values.
+4. Add the `gate_candidate(checkpoint)` entry point and a candidate registry
+   (parent, data hash, hyperparameters, gate JSON, decision). The registry is
+   the difference between a demo and a loop.
+5. Keep the release rule: only a candidate that passes every bar is published;
+   negatives are recorded in `docs/`.
 
 ## Later: looped-transformer ablation
 
@@ -61,4 +64,5 @@ the model-card claim, not the release gate.
 - Never publish internal test details, tokens or research branches.
 - Each 0.1 gets new posts (never edits) on dev.to, Medium, LinkedIn and X, plus
   HF/PyPI/ModelScope/GitHub updates and profile/title refresh.
-- Keep the `v3.0.0`, `v3.1.0` tags fixed; release commits stay on `main`.
+- Keep the `v3.0.0`, `v3.1.0`, `v3.2.0` tags fixed; release commits stay on
+  `main`.
