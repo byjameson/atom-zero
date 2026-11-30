@@ -28,9 +28,18 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 ## Running: 300M pilot
 
 - Vast A100 40GB instance `63333826`, 286.6M params, 600M tokens, 18,311 steps.
-- At ~50M tokens: loss 2.74, 33.5k tok/s, ETA ~22:05.
+- At ~213M tokens (step 6,500): held-out val loss **1.0985**, train loss
+  ~1.85-2.0, 33.5k tok/s, ETA ~22:10.
 - On completion: download checkpoint, measure held-out loss, then SFT/safety
   top-up and the same gate before any 300M claim.
+
+## Running: cycle 4 (150M)
+
+- `checkpoints/self-edit-cycle4-e2`: 39 rows (33 clean cycle-3 rows + 6
+  identity rows), 120 steps, lr 8e-6, seed 23.
+- Full product + multi gate against 3.5.0 (parent both 94.0, drift 16.0,
+  final 97.0). If it wins, the next release is 3.6.0; if not, the registry
+  keeps the negative and the loop daemon can try the next seed.
 
 ## Released: 3.4.0 (safety-routed self-edit)
 
