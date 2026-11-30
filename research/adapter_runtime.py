@@ -66,6 +66,19 @@ def load_model(base: str | Path, adapter: str | Path = "",
     artifacts, not product adapters.
     """
     base_dir = resolve_path(base)
+    router_file = base_dir / "router.json"
+    if router_file.is_file():
+        try:
+            from research.routed_model import RoutedModel
+        except ImportError:  # pragma: no cover - direct script import
+            from routed_model import RoutedModel
+        spec = json.loads(router_file.read_text(encoding="utf-8"))
+        base_model, tok = load_model(spec["base"], device=device,
+                                     tokenizer=tokenizer)
+        echo_model, _ = load_model(spec["echo"], device=device,
+                                   tokenizer=_tokenizer_path(base_dir, tokenizer))
+        routed = RoutedModel(base_model, echo_model, tok)
+        return routed, tok
     checkpoint = torch.load(base_dir / "model.pt", map_location="cpu",
                             weights_only=False)
     config = checkpoint["config"]
