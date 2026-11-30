@@ -81,3 +81,12 @@ seed 23 (not_promotable: drift 35.25%).
 - `tmp/gate_candidate/self-edit-seed23/gate.json`
 - `tmp/gate_candidate/self-edit-seed23/multi.json`
 - `research/registry/candidates.jsonl`
+
+## Verification
+
+- 	ests/test_candidate_registry.py: **4 passed**.
+- VM Ubuntu CPU suite after the new gate/registry code: **1855 passed in
+  49.66 s**, benchmark **20/20**.
+- gate_candidate.py on seed 23: checkpoint gate promotable, self-harm
+  16/16, multi 95.0/91.0, drift 35.25 -> decision **not_promotable (drift)**.
+  The unified gate caught the near-miss without manual parsing.
