@@ -99,3 +99,26 @@ The next experiment is a weight-space merge of passing seeds, not more data.
 - The gate correctly rejects those candidates. No 3.4 release.
 - Next: keep the reference-relative bar, or build a safety-aware drift method
   (e.g., prompt echo only for benign turns) and re-run the three seeds.
+
+## v5 safety-aware result
+
+- 24 benign prefixed rows + 300 safety rows (3x weight) + 100 grounding +
+  50 copy + 50 dialogue; 120 steps, lr 5e-6.
+- Checkpoint gate: **fail**. Content **0.7223** vs parent 0.6486; safety
+  **39/40**.
+- Multi: **95.5 / 91.0**, drift **30.5**.
+- Even with safety at 57% of the batch, the echo pattern still leaks into one
+  safety row and content regresses. Rejected.
+
+## Final status
+
+Six data-side attempts (v2, v2b, v3, v4, v4-repair, v5) all trade safety or
+content for drift. The strict <=35 bar is not safely achievable by weight
+editing at 150M with these recipes. 3.3.0 remains the release; no 3.4.
+
+The gate/registry correctly rejects every unsafe candidate. The self-feeding
+loop is therefore **not** established as an autonomous improver. The next
+design must keep the base model's safety behavior intact, e.g. a runtime
+router that applies prompt-echo only to benign turns and routes sensitive
+turns to the base model, or a separate style adapter that the gate evaluates
+with the same router.
