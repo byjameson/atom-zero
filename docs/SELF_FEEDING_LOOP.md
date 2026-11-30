@@ -131,10 +131,18 @@ The first cycle-4 attempt against the 3.5.0 parent is recorded:
 - The trade is clear: +1.0 both, +4.25 drift. The identity rows lifted both but
   also increased lexical drift.
 
-A gentler arm is running: `cycle4-e6`, same 39 rows, 100 steps, lr 7e-6,
-seed 23. `research/loop_daemon.py` can run consecutive seeds and stop at the
-first `release_ok` candidate; publishing still requires an explicit
-`--execute-release --publish` and a human review.
+A gentler arm is recorded:
+
+- `cycle4-e6`, same 39 rows, 100 steps, lr 7e-6, seed 23.
+- **both 95.5%**, final 97.5%, benign 100%, copy 85.5%, safety 40/40,
+  product_ok — but **drift 18.75%**, still above the parent's 16.0%. The
+  absolute 19.0 floor is cleared, the parent bar is not. Not released.
+
+The next arm, `cycle4b-v3replay`, adds the 24 prefixed v3 rows back to the
+39-row E2 set (63 rows), 100 steps, lr 7e-6, seed 23. The hypothesis is that
+more prefixed replay pulls drift back toward 16% while keeping the identity
+gain in both. `research/loop_daemon.py` can queue further seeds; publishing
+still requires an explicit `--execute-release --publish` and a human review.
 
 ## Release automation
 
