@@ -86,3 +86,7 @@ atomzero-quickstart
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - PyPI: <https://pypi.org/project/atomzero/3.2.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-826>
+- Medium: <https://medium.com/@myredditacc9393/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-b2d8d0b402f5>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533016656663670784/>
+- X: <https://x.com/aigokhan/status/2127250834735956306>

@@ -581,6 +581,10 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- dev.to 3.2.0: <https://dev.to/mycute_97b39c4e34027570f9/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-826>
+- Medium 3.2.0: <https://medium.com/@myredditacc9393/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-b2d8d0b402f5>
+- LinkedIn 3.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533016656663670784/>
+- X 3.2.0: <https://x.com/aigokhan/status/2127250834735956306>
 - Hugging Face bridge tier: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope bridge tier: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
 - Bridge model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md>
