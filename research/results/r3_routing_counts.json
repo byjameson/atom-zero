@@ -1,0 +1,10 @@
+{
+  "candidate": "checkpoints/routed-cycle3-s23-r3",
+  "router": "expanded identity markers; same 3.5 echo weights",
+  "identity_user_turns": 40,
+  "routes": {
+    "base": 27,
+    "echo": 13
+  },
+  "note": "13 echo turns are follow-ups such as 'does it still work if the network is down'"
+}
