@@ -89,6 +89,14 @@ the Vast instance with a remote/local SHA-256 check before the instance is
 destroyed. The training checkpoint with optimizer state was 3,439,744,325
 bytes.
 
+## SFT configuration
+
+The 2,090-row safety/copy mix is pretokenized at `data/pretok/crisis300_v1`
+(134,417 tokens, max-seq 256, content weight 2.0). Training uses batch 1,
+2,090 steps (one epoch), lr 5e-6 and `--freeze first-half` (137,744,640
+trainable parameters). The full AdamW step does not fit the 6.4 GB host; the
+frozen step peaks at 3.46 GB.
+
 ## Host SFT memory
 
 A full 300M AdamW step with batch 1 x seq 256 on the 6.4 GB RTX 3050 measured
