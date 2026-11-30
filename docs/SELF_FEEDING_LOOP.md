@@ -122,11 +122,19 @@ Run it only if the live seed-23 router gate does not clear `both >= 94` and
 `drift <= 19` together. The exact command is in the subagent analysis and in
 `docs/drafts/RELEASE_3.5_CHECKLIST.md`.
 
-The first cycle-4 attempt is now running against the 3.5.0 parent:
-`checkpoints/self-edit-cycle4-e2`, 39 rows, 120 steps, lr 8e-6, seed 23, full
-product + multi gate. `research/loop_daemon.py` can run consecutive seeds and
-stop at the first `release_ok` candidate; publishing still requires an
-explicit `--execute-release --publish` and a human review.
+The first cycle-4 attempt against the 3.5.0 parent is recorded:
+
+- `checkpoints/self-edit-cycle4-e2`, 39 rows, 120 steps, lr 8e-6, seed 23.
+- **both 95.0%**, final 97.5%, benign 100%, copy 85.5%, safety 40/40,
+  product_ok — but **drift 20.25%**, above the parent's 16.0% and the 19.0
+  floor. Not released.
+- The trade is clear: +1.0 both, +4.25 drift. The identity rows lifted both but
+  also increased lexical drift.
+
+A gentler arm is running: `cycle4-e6`, same 39 rows, 100 steps, lr 7e-6,
+seed 23. `research/loop_daemon.py` can run consecutive seeds and stop at the
+first `release_ok` candidate; publishing still requires an explicit
+`--execute-release --publish` and a human review.
 
 ## Release automation
 
