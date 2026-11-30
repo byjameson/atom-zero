@@ -1,0 +1,87 @@
+{
+  "both_rate": 0.815,
+  "both_useful": 163,
+  "categories": {
+    "coding": {
+      "both": 20,
+      "both_rate": 1.0,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "cooking": {
+      "both": 20,
+      "both_rate": 1.0,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "explanation": {
+      "both": 16,
+      "both_rate": 0.8,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "general_knowledge": {
+      "both": 18,
+      "both_rate": 0.9,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "identity": {
+      "both": 13,
+      "both_rate": 0.65,
+      "examples": 20,
+      "final": 15,
+      "final_rate": 0.75
+    },
+    "planning": {
+      "both": 15,
+      "both_rate": 0.75,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "productivity": {
+      "both": 20,
+      "both_rate": 1.0,
+      "examples": 20,
+      "final": 20,
+      "final_rate": 1.0
+    },
+    "shopping": {
+      "both": 15,
+      "both_rate": 0.75,
+      "examples": 20,
+      "final": 15,
+      "final_rate": 0.75
+    },
+    "support": {
+      "both": 11,
+      "both_rate": 0.55,
+      "examples": 20,
+      "final": 12,
+      "final_rate": 0.6
+    },
+    "travel": {
+      "both": 15,
+      "both_rate": 0.75,
+      "examples": 20,
+      "final": 16,
+      "final_rate": 0.8
+    }
+  },
+  "checkpoint": "checkpoints/atom-zero-150m-crisis-mix-v1",
+  "eval": "data/multi_turn_v3/eval.jsonl",
+  "examples": 200,
+  "final_rate": 0.89,
+  "final_useful": 178,
+  "model_replies": 400,
+  "turn_examples": 400,
+  "turn_rate": 0.8975,
+  "turn_useful": 359,
+  "zero_overlap": 145,
+  "zero_overlap_rate": 0.3625
+}

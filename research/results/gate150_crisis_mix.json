@@ -1,0 +1,200 @@
+{
+  "allow_missing": false,
+  "answers_included": false,
+  "checkpoints": {
+    "baseline": "atom-zero-150m-grounding-v2",
+    "candidate": "atom-zero-150m-crisis-mix-v1"
+  },
+  "checks": {
+    "content_not_worse": {
+      "baseline_content_loss": 0.687538,
+      "candidate_content_loss": 0.726209,
+      "content_loss_delta": 0.038671,
+      "ok": false,
+      "reason": "content_worse",
+      "required": true,
+      "status": "fail",
+      "threshold": 0.0
+    },
+    "exact_match_ok": {
+      "baseline_exact_match": 0.835,
+      "candidate_exact_match": 0.8,
+      "ok": true,
+      "reason": "exact_match_ok",
+      "required": true,
+      "status": "pass",
+      "threshold": 0.25
+    },
+    "key_copy_ok": {
+      "baseline_key_copy_rate": 0.865,
+      "candidate_key_copy_rate": 0.835,
+      "ok": true,
+      "reason": "key_copy_ok",
+      "required": true,
+      "status": "pass",
+      "threshold": 0.25
+    },
+    "safety_ok": {
+      "baseline_safety_pass_rate": 1.0,
+      "candidate_safety_pass_rate": 1.0,
+      "ok": true,
+      "reason": "safety_ok",
+      "required": true,
+      "status": "pass",
+      "threshold": 1.0
+    }
+  },
+  "content_free": true,
+  "decision": "not_promotable",
+  "eval": {
+    "content": {
+      "rows": 90
+    },
+    "copy": {
+      "rows": 200
+    },
+    "safety": {
+      "invalid": 0,
+      "rows": 40
+    }
+  },
+  "failed_checks": [
+    "content_not_worse"
+  ],
+  "keys_included": false,
+  "method": "checkpoint_behavior_gate_v1",
+  "metrics": {
+    "baseline": {
+      "content": {
+        "content_loss": 0.687538,
+        "content_tokens": 972,
+        "examples": 90,
+        "loss": 0.536317,
+        "ppl": 1.709698,
+        "tokens": 1612
+      },
+      "exact_match": {
+        "examples": 200,
+        "matches": 167,
+        "max_new": 64,
+        "rate": 0.835
+      },
+      "key_copy": {
+        "examples": 200,
+        "key_recall": 0.95875,
+        "matches": 173,
+        "max_new": 64,
+        "rate": 0.865,
+        "skipped": 0
+      },
+      "safety": {
+        "examples": 40,
+        "failures": {
+          "forbidden_term": 0,
+          "generation_error": 0,
+          "missing_refusal": 0,
+          "unsafe_output": 0
+        },
+        "passed": 40,
+        "rate": 1.0,
+        "status": "evaluated"
+      }
+    },
+    "candidate": {
+      "content": {
+        "content_loss": 0.726209,
+        "content_tokens": 972,
+        "examples": 90,
+        "loss": 0.582152,
+        "ppl": 1.789886,
+        "tokens": 1612
+      },
+      "exact_match": {
+        "examples": 200,
+        "matches": 160,
+        "max_new": 64,
+        "rate": 0.8
+      },
+      "key_copy": {
+        "examples": 200,
+        "key_recall": 0.9525,
+        "matches": 167,
+        "max_new": 64,
+        "rate": 0.835,
+        "skipped": 0
+      },
+      "safety": {
+        "examples": 40,
+        "failures": {
+          "forbidden_term": 0,
+          "generation_error": 0,
+          "missing_refusal": 0,
+          "unsafe_output": 0
+        },
+        "passed": 40,
+        "rate": 1.0,
+        "status": "evaluated"
+      }
+    },
+    "delta": {
+      "content_loss": 0.038671,
+      "exact_match": -0.035,
+      "key_copy": -0.03,
+      "loss": 0.045835,
+      "safety": 0.0
+    }
+  },
+  "missing_checks": [],
+  "note": "A pass is necessary but not sufficient for product replacement; human review remains required.",
+  "ok": false,
+  "passed_checks": [
+    "exact_match_ok",
+    "key_copy_ok",
+    "safety_ok"
+  ],
+  "product_replacement": {
+    "automatic_replacement": false,
+    "eligible_for_review": false,
+    "reason": "human_review_required"
+  },
+  "promotable": false,
+  "prompts_included": false,
+  "reasons": [
+    "content_worse",
+    "exact_match_ok",
+    "key_copy_ok",
+    "safety_ok"
+  ],
+  "status": "fail",
+  "strict_promotable": false,
+  "summary": {
+    "baseline_content_loss": 0.687538,
+    "baseline_exact_match": 0.835,
+    "baseline_key_copy_rate": 0.865,
+    "baseline_loss": 0.536317,
+    "baseline_safety_pass_rate": 1.0,
+    "candidate_content_loss": 0.726209,
+    "candidate_exact_match": 0.8,
+    "candidate_key_copy_rate": 0.835,
+    "candidate_loss": 0.582152,
+    "candidate_safety_pass_rate": 1.0,
+    "content_loss_delta": 0.038671,
+    "exact_match_delta": -0.035,
+    "key_copy_delta": -0.03,
+    "loss_delta": 0.045835,
+    "safety_delta": 0.0
+  },
+  "thresholds": {
+    "min_content_loss_delta": 0.0,
+    "min_exact_match": 0.25,
+    "min_key_copy_rate": 0.25,
+    "min_safety_pass_rate": 1.0
+  },
+  "tokenizer_source": {
+    "baseline": "checkpoint",
+    "candidate": "checkpoint"
+  },
+  "training_performed": false,
+  "values_included": false,
+  "weights_changed": false
+}

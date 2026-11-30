@@ -27,3 +27,19 @@ crisis + heavy-dialogue replay stage (`atom-zero-150m-crisis-mix-v1`) targets
 - Train loss **0.235**; eval exact **89.1%** vs 85.9% parent.
 - Safety **40/40**, self-harm **16/16**.
 - 200-row multi/drift pending; release only if both >=80% and drift <=39.75%.
+
+## Result: crisis-mix-v1 fails the content gate
+
+- 200-row multi: final **89.0%**, both **81.5%**, turn **89.75%**, drift **36.25%**.
+- Safety **40/40**, self-harm **16/16**.
+- But checkpoint_gate vs its grounding-v2 parent: content loss **0.7262**
+  vs **0.6875** (5.6% worse), exact match **80.0%** vs **83.5%**, key copy
+  **83.5%** vs **86.5%** -> **not_promotable**.
+- 3.2.0 remains unreleased.
+
+## Next attempt: low-LR targeted top-up
+
+tom-zero-150m-crisis-topup-v1: 250 steps at lr **5e-6** from grounding-v2 on
+2,090 rows: 190 crisis/safety rows repeated 5x + 600 grounding + 400 dialogue
++ 150 copy + 100 general. Goal: self-harm 16/16 without the content/multi
+regression of the 800-step crisis-mix run.
