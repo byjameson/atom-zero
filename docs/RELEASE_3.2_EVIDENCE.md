@@ -52,8 +52,7 @@ Date: 2026-11-30. Model: `atom-zero-150m-crisis-topup-v1`, weights `3.2.0`.
 - Hugging Face `model.pt` served: **623,480,783 bytes**.
 - ModelScope sharded release: **75/75 parts**, total **623,480,783 bytes**,
   `join_parts.py` present, card contains `3.2.0`, no single `model.pt`.
-- ModelScope SHA-256 part check: recorded in the release log
-  (`ms320_verify.log`); all parts must match before the checkpoint is called
-  byte-exact.
+- ModelScope SHA-256 part check: **75/75 parts hashed, 0 mismatches**
+  (`research/results/ms320_verify.json`); the sharded checkpoint is byte-exact.
 - VM Ubuntu CPU suite: **1851 passed in 53.46 s**; benchmark **20/20**
   (`vm320_clean.log`). The release is clean on a fresh test set.
