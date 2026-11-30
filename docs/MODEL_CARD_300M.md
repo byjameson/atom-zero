@@ -12,7 +12,7 @@ tags:
 # Atom Zero 300M pilot model card
 
 Version: model weights `3.6.0`; package `atomzero 3.6.0`<br>
-Last updated: 2026-11-30<br>
+Last updated: 2026-12-01<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
 This is the **300M from-scratch pilot**: a 286.6M-parameter decoder-only

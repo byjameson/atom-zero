@@ -47,6 +47,9 @@ release states this openly; the 150M tier remains the copy path.
 The first run failed one version-canary test (`tests/test_smoke.py` still
 asserted 3.5.0); the test was updated to 3.6.0 and the suite passed.
 
+PyPI clean-venv check: `pip install atomzero==3.6.0` in a fresh venv imports
+as **3.6.0** and `atomzero --version` prints `atomzero 3.6.0`.
+
 ## Surfaces
 
 - PyPI: <https://pypi.org/project/atomzero/3.6.0/>
@@ -55,6 +58,9 @@ asserted 3.5.0); the test was updated to 3.6.0 and the suite passed.
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - ModelScope demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
 - 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
+- ModelScope sharded weights: **142/142 parts hashed, 0 mismatches**
+  (`research/results/ms360_verify.log`); part bytes and joined size match the
+  stage exactly.
 
 ## Profiles and cards
 
