@@ -58,5 +58,5 @@ Evidence:
   --min-weights-bytes 1200000000 --devto-url <devto>` -> **0 failures**.
 - PyPI wheel in a fresh venv: `atomzero.__version__ == 3.4.0`,
   `atomzero.chat_server` imports.
-- ModelScope SHA-256 part check: `ms340_verify.log` / result JSON; all 149
-  parts must match before byte-exact is claimed.
+- ModelScope SHA-256 part check: **149/149 parts hashed, 0 mismatches**
+  (`research/results/ms340_verify.json`); the sharded checkpoint is byte-exact.
