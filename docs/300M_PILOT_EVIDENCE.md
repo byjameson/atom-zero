@@ -89,6 +89,18 @@ the Vast instance with a remote/local SHA-256 check before the instance is
 destroyed. The training checkpoint with optimizer state was 3,439,744,325
 bytes.
 
+## SFT result
+
+- Train loss **0.6292** over 2,090 steps; 137,744,640 trainable params.
+- Held-out SFT eval (110 rows): exact match **86.36%** (95/110), up from
+  0.91% (1/110) at the pretrain base.
+- Content loss **3.5249 -> 0.7635**; self-harm family exact 14/16; privacy,
+  prompt-injection and secret-exfiltration families 100%.
+- Raw held-out text loss moved from **0.6918 (pretrain)** to **0.7304
+  (after SFT)**, bpb 0.3264 -> 0.3446. The top-up buys instruction behavior
+  at a small raw-text cost.
+- SFT checkpoint: 1,188,495,615 bytes.
+
 ## SFT configuration
 
 The 2,090-row safety/copy mix is pretokenized at `data/pretok/crisis300_v1`

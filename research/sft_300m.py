@@ -39,7 +39,7 @@ def main() -> int:
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--skip-product", action="store_true")
-    parser.add_argument("--baseline", default="checkpoints/atom-zero-150m-routed-3.4.0")
+    parser.add_argument("--baseline", default="checkpoints/atom-zero-150m-routed-3.5.0")
     args = parser.parse_args()
 
     source = ROOT / args.checkpoint
@@ -94,7 +94,7 @@ def main() -> int:
             "--device", args.device,
             "--copy-eval", "data/eval_tmp/copy_triage20.jsonl",
             "--out-dir", str(gate_out), "--register",
-            "--note", "300M pilot: 600M pretrain tokens + 250-step safety top-up",
+            "--note", "300M pilot: 600M pretrain tokens + 2090-step safety top-up",
         ]
         if args.skip_product:
             gate.append("--skip-product")
