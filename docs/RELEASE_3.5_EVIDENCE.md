@@ -1,7 +1,6 @@
 # Atom Zero 3.5.0 evidence
 
-Status: **candidate gate running**. Do not publish until every line below is
-filled from the gated candidate.
+Status: **released and verified on 2026-11-30**.
 
 ## Candidate
 
