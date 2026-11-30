@@ -40,8 +40,11 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - `cycle4-e6`: same 39 rows, 100 steps, lr 7e-6, seed 23. **both 95.5,
   drift 18.75**, product_ok. Clears the absolute 19.0 drift floor but not the
   parent's 16.0 -> not released.
-- `cycle4b-v3replay` is running: E2 39 rows + 24 prefixed v3 rows (63 rows),
-  100 steps, lr 7e-6, seed 23. Target: keep both >= 94.0, pull drift <= 16.0.
+- `cycle4b-v3replay`: E2 39 rows + 24 prefixed v3 rows (63 rows), 100 steps,
+  lr 7e-6, seed 23. **both 95.5, drift 18.75**, product_ok. Same drift as E6;
+  not released.
+- Next is a router-only experiment: send abstract identity prompts to the
+  base path, then re-run multi + self-harm without retraining.
 - `research/loop_daemon.py` can queue the next seeds automatically; publish
   still requires an explicit flag and review.
 

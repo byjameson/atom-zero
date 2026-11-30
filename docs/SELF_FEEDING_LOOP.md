@@ -145,9 +145,14 @@ gain in both.
 
 - Product gate: **product_ok**, benign **99.17%**, copy **85.5%**, safety
   **40/40**.
-- Multi/drift was still running when this note was written. If both >= 94.0
-  and drift <= 16.0, 3.6.0 is the next release; otherwise the negative stays
-  in the registry.
+- Multi: **both 95.5%, drift 18.75%**, final 97.5% — exactly the same drift as
+  E6. Adding 24 prefixed v3 rows did not move drift below the parent's 16.0.
+  Not released.
+- Conclusion: more self-echo rows raise both but plateau around 18.75% drift.
+  The next experiment is **routing**, not another echo retrain: send the
+  abstract identity prompts ("what you are", "where you run", "main
+  limitation", "offline use") to the base path and re-run only the multi and
+  self-harm probes.
 
 `research/loop_daemon.py` can queue further seeds; publishing still requires
 an explicit `--execute-release --publish` and a human review.
