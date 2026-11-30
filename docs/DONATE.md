@@ -19,8 +19,9 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 
 ## What the next $10k funds
 
-- **3.3.0 repeatability:** the same self-edit recipe with multiple seeds and a
-  fixed replay mix, so the gain is not a one-off.
+- **3.5.0 routing and repeatability:** a packaged server that loads both
+  paths, a fixed gate, and three-seed evidence so a metric gain is not a
+  one-off.
 - **Safety and retention gates:** 40-row safety, 16-row self-harm, copy,
   benign and 200-row multi/drift on every candidate.
 - **Corpus v4 and the 300M scale-up:** more code/math, more dialogue, and a
@@ -28,9 +29,11 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **3.3.0** is the first self-edit release. It reaches 200-row
-multi **94.5% final / 90.5% both**, topic drift **34.0%**, safety **40/40**,
-self-harm **16/16**, copy **84.0%** and benign single **99.2%**.
+Recent progress: **3.5.0** matches the 3.4.0 routed parent on multi-turn
+usefulness within noise (**94.0% both, 97.0% final**) and lowers topic drift
+from **19.0% to 16.0%**, with safety **40/40**, self-harm **16/16**, copy
+**85.5%** and benign single **97.5%**. The packaged server now loads and routes
+both the safety base and the echo path.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option
