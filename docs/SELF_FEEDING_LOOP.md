@@ -24,7 +24,12 @@
 - Proposed config: lr 7e-6, 120 steps (the same menu score as cycle 1).
 - Echo: `checkpoints/self-edit-cycle2-echo`.
 - Router: `checkpoints/routed-cycle2`.
-- Gate: running against `atom-zero-150m-routed-3.4.0`.
+- Gate: **promotable**. safety 40/40, self-harm 16/16, copy 90% (20-row
+  triage), multi final 96.5%, both 91.0%, drift 22.0%.
+- Parent 3.4.0: both 94.0%, drift 19.0%. Cycle 2 passes every bar but is
+  **dominated by the parent** (lower both, higher drift). No 3.5 release.
+- This is the correct loop behavior: a passing candidate is not automatically
+  a promotion; it must beat the current parent, not just clear the bar.
 
 The candidate is only a new echo path; safety/content/copy are still the base
 path, so the comparison isolates benign/multi behavior.
