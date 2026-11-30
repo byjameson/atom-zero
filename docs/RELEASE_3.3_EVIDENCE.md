@@ -62,5 +62,7 @@ Evidence files:
 - PyPI wheel installed in a fresh venv: `atomzero.__version__ == 3.3.0`,
   `atomzero.chat_server` imports.
 - ModelScope upload report: **81 files, 75 LFS parts, 0 failed**.
-- ModelScope SHA-256 part check: `ms330_verify.log` / result JSON; all parts
-  must match before the checkpoint is called byte-exact.
+- ModelScope SHA-256 part check: **75/75 parts hashed, 0 mismatches**
+  (`research/results/ms330_verify.json`); the sharded checkpoint is byte-exact.
+- Public profiles and live demo verified after the release: GitHub bio, X bio,
+  LinkedIn headline, ModelScope intro, and the demo title all say 3.3.

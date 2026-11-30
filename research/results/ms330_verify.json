@@ -1,0 +1,14 @@
+{
+  "repo": "byjameson/atom-zero-150m",
+  "files": 82,
+  "parts": 75,
+  "expected_parts": 75,
+  "part_bytes": 623480847,
+  "weights_bytes": 623480847,
+  "join_parts": true,
+  "card_version": true,
+  "single_weights": false,
+  "hashed_parts": 75,
+  "mismatches": [],
+  "ok": true
+}
