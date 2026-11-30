@@ -21,9 +21,8 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
 - `verify_release.py`: **0 failures** across PyPI, HF (150M + 63M + 1.5B),
   ModelScope, GitHub release/assets and dev.to. ModelScope **149/149** parts
   hashed, 0 mismatches (`research/results/ms350_verify.json`).
-- New posts: dev.to, Medium, LinkedIn and X. GitHub Sponsors profile still
-  needs a sudo/2FA session; the GitHub Mobile request failed, so an
-  authenticator/email code from the owner is required.
+- New posts: dev.to, Medium, LinkedIn and X. GitHub Sponsors profile is
+  updated to 3.5.0 (short bio + intro).
 
 ## Running: 300M pilot
 

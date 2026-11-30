@@ -94,7 +94,8 @@ What should I say when a friend tells me they are overwhelmed?
   (`research/results/ms350_verify.json`); byte-exact with the stage.
 - `verify_release.py`: **0 failures** across PyPI, HF (150M + 63M + 1.5B),
   ModelScope, GitHub release/assets and dev.to.
-- GitHub Sponsors profile still needs the sudo/2FA step.
+- GitHub Sponsors profile: **updated to 3.5.0** (short bio + intro) at
+  <https://github.com/sponsors/byjameson>.
 
 ## New posts
 
