@@ -39,18 +39,46 @@ Result:
 ~1 GB bf16 checkpoint), plus config/tokenizer. The source model's `config.json`
 still carries `dtype: bfloat16`; the quantized shard is NF4.
 
+## Real SFT step
+
+```powershell
+python -m streamft train `
+  --model-dir checkpoints/streamft-q05 `
+  --sft --steps 1 --seq 128 --train_size 4 --eval_size 2 `
+  --dataset databricks/databricks-dolly-15k
+```
+
+Result:
+
+```text
+[auto] strategy=gpu-full  gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU
+[auto] model=0.5GB  block=8MB  layers=24
+[auto] blocks_on_gpu=24 (0.18GB)  head_on_gpu=False  loss_chunk=64
+[load] skeleton+shared 23.6s keys=1130 rss=1.23GB
+[trainer] layers=24 lora_params=1.08M tied=True rss=1.23GB
+[eval] before loss=2.7067
+[autotune] step 1: peak 0.84GB
+[eval] after loss=2.6900 (delta -0.0167)
+peak_gb_max=0.841, step_s_med=2.296, wall_s=11.4
+```
+
+This is a real forward/backward/optimizer step on the NF4 shard with LoRA,
+not a help-text or import test.
+
 ## What this validates
 
-- The CLI subcommand path (`streamft prepare`) works, not just `--help`.
+- The CLI subcommand path (`streamft prepare` and `streamft train`) works.
 - Model loading, NF4 shard writing and config/tokenizer copying work on a
   6 GB card.
+- A real SFT step, LoRA update and before/after eval run on the quantized
+  shard.
 - The smoke suite covers the trainer, LoRA and helper modules.
 
 ## Not yet validated
 
-- A real `streamft train` step on the quantized shard with the SFT dataset.
 - A merge/serve round trip on the adapter.
 - The spiking branch.
+- A multi-step run with a saved adapter (`--save`).
 
 These are the next Streamft steps after the 300M pilot; the working tree has
 uncommitted `streamft/cli.py` and `tests/test_streamft_smoke.py` changes from
