@@ -1,8 +1,34 @@
-﻿# Next session - Atom Zero 3.5.0 and the 300M pilot
+﻿# Next session - Atom Zero 3.6.0 (300M pilot)
 
-Snapshot: 2026-11-30, **3.5.0 is released** with the gated routed 150M
-checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
-1.5B bridge tier keeps weights `2.1.0`.
+Snapshot: 2026-12-01, **3.6.0 is released** with the 300M pilot
+(weights `3.6.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
+
+## Released: 3.6.0 (300M pilot)
+
+- Candidate `checkpoints/atom-zero-300m-crisis-topup-v4`; base v2, 50 clean
+  drift rows, lr 2e-6, `--freeze first-half`, seed 23.
+- Gate: safety **40/40**, self-harm **16/16**, benign **96.67%**, copy
+  **52.0%**, multi both **86.5%**, final **99.0%**, drift **30.75%**,
+  product_ok, content loss **0.4819** (150M 0.6486).
+- Pretrain: 600,014,848 tokens, 18,311 steps; held-out loss **0.6918 /
+  bpb 0.3264**; after SFT **0.7294 / 0.3441**.
+- Stage model-only 1,188,495,615 bytes; HF `model.pt` 1,188,495,615 bytes.
+- VM: **1885 passed / 58.40 s**, benchmark **20/20**.
+- `verify_release.py`: **0 failures** across PyPI, HF, ModelScope, GitHub
+  release/assets and dev.to. ModelScope **142/142 parts**, sizes match.
+- New posts: dev.to, LinkedIn and X. Medium import was blocked by the editor
+  auto-save error, so no Medium post this release. GitHub Sponsors profile
+  update is pending a sudo/2FA confirmation.
+- Evidence: `docs/RELEASE_3.6_EVIDENCE.md`, `docs/300M_PILOT_EVIDENCE.md`.
+
+## Next research
+
+- The 150M self-echo loop is plateaued; 3.5.0 remains the best 150M.
+- The 300M pilot is undertrained at 2.09 tokens/parameter and copy is below
+  the 150M tier. Next: compute-optimal 300M / corpus v4 and teacher/verifier
+  data rather than another echo seed.
+- Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
+  so host SFT uses `--freeze first-half`; a full SFT needs Vast.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
@@ -23,30 +49,6 @@ checkpoint (weights `3.5.0`). The 63M tiny tier keeps weights `1.5.0`; the
   hashed, 0 mismatches (`research/results/ms350_verify.json`).
 - New posts: dev.to, Medium, LinkedIn and X. GitHub Sponsors profile is
   updated to 3.5.0 (short bio + intro).
-
-## Running: 300M pilot
-
-- Vast A100 40GB instance `63333826`, 286.6M params, 600M tokens, 18,311 steps.
-- Finished: step **18,311**, **600,014,848** tokens. Final val **0.7202**
-  (step 18,000), final train loss 1.679.
-- The training checkpoint (with optimizer) was 3,439,744,325 bytes; the
-  model-only stripped checkpoint is **1,146,570,842 bytes**, SHA-256
-  `441a72243044be7c6f3050bb93736cb313d564db80b37b9b5a08cf5877e45739`.
-- Final held-out eval: loss **0.6918**, bpb **0.3264**, ppl 1.997.
-- SFT: 2,090 batch-1 steps, train loss 0.6292; held-out exact **86.36%**
-  (95/110), content loss 3.5249 -> 0.7635; raw loss 0.7304.
-- Gate baseline had to be fixed from 3.4.0 to **3.5.0** because the 3.4
-  router referenced an archived echo checkpoint.
-- 300M v1 product: benign 78.33% (<80), copy 52.5%, safety 100 -> rejected.
-- 300M v2 benign continuation: benign **95.83%**, copy 52.5%, product_ok;
-  multi both **86%**, final **99%**, drift **35.25%** -> rejected by 0.25 pp
-  drift (one reply of 400).
-- 300M v3: 100-step prefixed drift continuation from v2. Gate running.
-- Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
-  so the host run uses `--freeze first-half`; a full SFT needs Vast.
-- On completion: download checkpoint, measure held-out loss, then SFT/safety
-  top-up (2,090 batch-1 steps = one epoch) and the same gate before any 300M
-  claim.
 
 ## Running: cycle 4 (150M)
 
