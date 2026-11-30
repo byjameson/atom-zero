@@ -8,21 +8,19 @@ Medium policy: if a release cannot be posted because of the 24-hour story
 limit, do **not** backfill it later. Post the current version when the limit
 allows; past versions are not reposted.
 
-Current batch: **1.8.0 is the release boundary (prepared). Next boundary:
-1.9.0.** 1.8.0 promotes the first 7B-teacher arm: copy 60.0%, fresh copy
-64.5%, multi-turn 83.3 / 58.3, safety 40/40, self-harm 16/16, gates
-promotable. The 1.7.0 default J remains the fallback history. Reddit is not a
-surface. `1764` Atom Zero tests pass on the VM; benchmark 20/20.
+Current batch: **3.5.0 is released. Next boundary: 3.6.0.** 3.5.0 is the
+gated routed 150M release: safety 40/40, self-harm 16/16, copy 85.5%, benign
+97.5%, multi both 94.0%, drift 16.0%, product_ok. The packaged server now
+loads and routes both `base_state` and `state`. `verify_release.py` reports
+zero failures; the VM runs `1881` tests and benchmark 20/20. Reddit is not a
+surface.
 
 ## Release cadence
 
-Releases happen **once every 10 minor versions**: `0.20.0 -> 0.30.0 ->
-0.40.0` and so on. Do not publish `0.21.x`-`0.29.x` as release boundaries.
-Intermediate patch uploads may exist only as hotfixes and are not the release
-milestone.
-
-`0.20.0` was the last 0.1 boundary; the next boundary is **`0.30.0`**. Every
-0.1 boundary is published on all canonical surfaces.
+Releases happen **once every 0.1 minor version**: `3.5.0 -> 3.6.0 -> 3.7.0`
+and so on. Every 0.1 boundary is published on all canonical surfaces, with new
+posts rather than edits to old ones. A candidate that only clears the broad
+registry bars but does not beat its parent is recorded and not released.
 
 Intermediate commits stay local. At every 0.1 boundary: bump the version,
 update release notes/model cards/docs, run preflight and

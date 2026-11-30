@@ -1,9 +1,10 @@
 # Public release checklist
 
-Current status: **0.21.0 published**. PyPI, GitHub source/tag/release,
-Hugging Face, ModelScope, dev.to, Medium, LinkedIn and X are updated; no hosted
-service is operated. `scripts/verify_release.py --version 0.21.0` reports zero
-failures. Data attribution and per-source review remain caveats for commercial
+Current status: **3.5.0 published**. PyPI, GitHub source/tag/release,
+Hugging Face (150M + 63M + 1.5B), ModelScope, dev.to, Medium, LinkedIn and X
+are updated; no hosted service is operated. `scripts/verify_release.py
+--version 3.5.0` reports zero failures; ModelScope is 149/149 byte-exact. Data
+attribution and per-source review remain caveats for commercial
 redistribution; the unchecked legal/data items below are not silently marked
 as complete.
 
