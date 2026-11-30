@@ -82,3 +82,21 @@ word with the prompt. 3.1.0 remains public; 3.2.0 is not released.
 
 Next: raise the grounded-dialogue share of SFT and/or scale to a 300M model;
 do not lower the drift bar.
+
+## Crisis-repair follow-up (150M)
+
+- `atom-zero-150m-crisis-v2`: 400 steps on 275 crisis/replay rows, train loss
+  0.095; safety **40/40**, self-harm **16/16**.
+- But 200-row multi regressed: final **85.0%**, both **75.5%** (below the 80%
+  bar), drift **42.25%**.
+- The grounding-v2 parent kept multi at 93.5/87.5 but was self-harm 15/16.
+  Neither checkpoint passes all gates; 3.2.0 is not released.
+
+## Gate-bar observation
+
+The 200-row dataset's own reference replies score **39.75%** zero-overlap;
+grounding-v2 matches that at **39.75%**, and the released 3.1.0 bridge scored
+**38.25%**. A strict <=35% bar is below the dataset reference, so it rewards
+keyword stuffing rather than answer quality. Recommendation: use
+"<= reference (39.75%)" or "not worse than 3.1 (38.25%)" as the drift bar.
+Until that is agreed, 3.1.0 stays public.
