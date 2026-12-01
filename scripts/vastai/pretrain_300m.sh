@@ -9,6 +9,8 @@ set -euo pipefail
 
 WORKSPACE="${WORKSPACE:-/workspace}"
 OUT="${OUT:-$WORKSPACE/out}"
+RUN_NAME="${RUN_NAME:-atom-zero-300m-pilot}"
+INIT="${INIT:-}"
 STEPS="${STEPS:-18311}"
 LR="${LR:-3e-4}"
 WARMUP="${WARMUP:-300}"
@@ -40,13 +42,19 @@ CORPUS="$WORKSPACE/corpus/tokens.bin"
 [ -f "$CORPUS" ] || fail "corpus missing at $CORPUS"
 echo "corpus bytes: $(stat -c%s "$CORPUS")"
 
+EXTRA=()
+if [ -n "$INIT" ]; then
+  EXTRA+=(--init "$INIT")
+fi
+
 "$PY" research/train_dense_lm.py \
   --corpus "$CORPUS" \
-  --out "$OUT/checkpoints/atom-zero-300m-pilot" \
+  --out "$OUT/checkpoints/$RUN_NAME" \
   --dim 1280 --layers 14 --heads 16 --ff 5120 \
   --seq "$SEQ" --batch "$BATCH" --grad-accum "$GRAD_ACCUM" \
   --steps "$STEPS" --lr "$LR" --warmup "$WARMUP" \
   --save-every "$SAVE_EVERY" --log-every 25 --val-every "$VAL_EVERY" \
+  "${EXTRA[@]}" \
   || fail "training failed"
 
 echo "=== done $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="

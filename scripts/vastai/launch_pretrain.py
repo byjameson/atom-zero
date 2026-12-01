@@ -40,6 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--key-file", default=str(DEFAULT_KEY_FILE))
     parser.add_argument("--bundle", default=str(DEFAULT_BUNDLE))
     parser.add_argument("--corpus", default=str(DEFAULT_CORPUS))
+    parser.add_argument("--init", default="",
+                        help="optional pretrain model.pt to initialize from")
+    parser.add_argument("--run-name", default="atom-zero-300m-pilot")
     parser.add_argument("--offer-id", type=int, default=0)
     parser.add_argument("--dph", type=float, default=0.56)
     parser.add_argument("--image", default=DEFAULT_IMAGE)
@@ -112,12 +115,22 @@ def main(argv: list[str] | None = None) -> int:
         user, host, port = launch.ssh_target(instance_id, key)
         ssh = launch.ssh_base(user, host, port)
         launch.wait_ssh_ready(ssh)
-        launch.remote(ssh, "mkdir -p /workspace/out /workspace/corpus")
+        launch.remote(ssh, "mkdir -p /workspace/out /workspace/corpus /workspace/init")
         print("uploading bundle...", flush=True)
         subprocess.run([*launch.scp_base(port), str(bundle),
                         f"{user}@{host}:/workspace/atomzero-bundle.tar.gz"],
                        check=True)
-        print("uploading corpus (~1.9 GB)...", flush=True)
+        if args.init:
+            init_path = Path(args.init)
+            if not init_path.is_absolute():
+                init_path = ROOT / init_path
+            if not init_path.exists():
+                raise SystemExit(f"init missing: {init_path}")
+            print("uploading init checkpoint...", flush=True)
+            subprocess.run([*launch.scp_base(port), str(init_path),
+                            f"{user}@{host}:/workspace/init/model.pt"],
+                           check=True)
+        print("uploading corpus...", flush=True)
         subprocess.run([*launch.scp_base(port), str(corpus),
                         f"{user}@{host}:/workspace/corpus/tokens.bin"],
                        check=True)
@@ -125,7 +138,9 @@ def main(argv: list[str] | None = None) -> int:
                            "tar -xzf /workspace/atomzero-bundle.tar.gz "
                            "-C /workspace/atomzero", timeout=300)
         env = (f"STEPS={args.steps} BATCH={args.batch} "
-               f"GRAD_ACCUM={args.grad_accum} LR={args.lr} ")
+               f"GRAD_ACCUM={args.grad_accum} LR={args.lr} "
+               f"RUN_NAME={args.run_name} "
+               + (f"INIT=/workspace/init/model.pt " if args.init else ""))
         detach = (
             "python3 -c \"import subprocess; "
             "f=open('/workspace/job.out','wb'); "
@@ -150,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(args.poll_seconds)
             state = launch.remote(
                 ssh, "test -f /workspace/out/FAILED && echo FAILED; "
-                     "test -f /workspace/out/checkpoints/atom-zero-300m-pilot/model.pt "
+                     f"test -f /workspace/out/checkpoints/{args.run_name}/model.pt "
                      "&& echo SAVED; "
                      "tail -n 1 /workspace/out/job.log 2>/dev/null || true",
                 check=False).strip()
@@ -164,14 +179,14 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("timed out waiting for the pilot checkpoint")
 
         print("downloading checkpoint...", flush=True)
-        local = run_dir / "atom-zero-300m-pilot"
+        local = run_dir / args.run_name
         local.mkdir(parents=True, exist_ok=True)
         subprocess.run([*launch.scp_base(port),
-                        f"{user}@{host}:/workspace/out/checkpoints/atom-zero-300m-pilot/*",
+                        f"{user}@{host}:/workspace/out/checkpoints/{args.run_name}/*",
                         str(local)], check=True)
         for name in ("job.log", "train_log.jsonl"):
             src = f"/workspace/out/{name}" if name == "job.log" else \
-                f"/workspace/out/checkpoints/atom-zero-300m-pilot/{name}"
+                f"/workspace/out/checkpoints/{args.run_name}/{name}"
             subprocess.run([*launch.scp_base(port),
                             f"{user}@{host}:{src}", str(run_dir / name)],
                            check=False)
