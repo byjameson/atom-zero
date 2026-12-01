@@ -116,11 +116,11 @@ risking real capital.
 
 ## Verification
 
-- `PYTHONPATH=. python -m pytest tests -q`: **23 passed** locally and on the
+- `PYTHONPATH=. python -m pytest tests -q`: **29 passed** locally and on the
   VMware Ubuntu VM.
-- Binance public download verified: 288 BTCUSDT 5m bars for 1 day.
-- One-day sample backtest ran end-to-end; it is a plumbing check, not evidence
-  of an edge.
+- Binance public download verified: 90 days of BTCUSDT/ETHUSDT 5m and 15m.
+- 90-day walk-forward: **every baseline failed the gate**; see
+  `results/SUMMARY.md`. The 1-day +0.5% sample was noise.
 
 ## Safety
 

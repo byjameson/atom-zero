@@ -52,6 +52,11 @@ def _config(args) -> BacktestConfig:
 def _strategy_params(args) -> dict:
     if args.strategy == "breakout":
         return {"lookback": args.lookback}
+    if args.strategy == "filtered_breakout":
+        return {"lookback": args.lookback,
+                "trend_window": args.trend_window,
+                "atr_window": args.atr_window,
+                "min_atr_pct": args.min_atr_pct}
     return {"window": args.window, "entry_z": args.entry_z,
             "exit_z": args.exit_z}
 
@@ -82,7 +87,12 @@ def cmd_backtest(args) -> int:
                              result.initial_equity),
         "skipped_entries": result.skipped_entries,
     }
-    print(json.dumps(report, indent=2, allow_nan=False))
+    text = json.dumps(report, indent=2, allow_nan=False)
+    if args.out:
+        from pathlib import Path
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    print(text)
     return 0
 
 
@@ -104,8 +114,13 @@ def cmd_walkforward(args) -> int:
                            min_return_pct=args.min_return,
                            min_positive_fold_fraction=args.min_positive_folds)
     verdict = evaluate_gate(report, gate)
-    print(json.dumps({"walk_forward": report, "gate": verdict},
-                     indent=2, allow_nan=False))
+    payload = {"walk_forward": report, "gate": verdict}
+    text = json.dumps(payload, indent=2, allow_nan=False)
+    if args.out:
+        from pathlib import Path
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    print(text)
     return 0 if verdict["pass"] else 2
 
 
@@ -144,13 +159,18 @@ def main() -> int:
     bt.add_argument("--data", default="")
     bt.add_argument("--synthetic-bars", type=int, default=1000)
     bt.add_argument("--seed", type=int, default=7)
-    bt.add_argument("--strategy", choices=("breakout", "mean_reversion"),
+    bt.add_argument("--strategy",
+                    choices=("breakout", "mean_reversion", "filtered_breakout"),
                     default="breakout")
     bt.add_argument("--lookback", type=int, default=20)
     bt.add_argument("--window", type=int, default=20)
     bt.add_argument("--entry-z", type=float, default=2.0)
     bt.add_argument("--exit-z", type=float, default=0.5)
+    bt.add_argument("--trend-window", type=int, default=200)
+    bt.add_argument("--atr-window", type=int, default=14)
+    bt.add_argument("--min-atr-pct", type=float, default=0.001)
     bt.add_argument("--exit-on-flat", action="store_true")
+    bt.add_argument("--out", default="")
     _add_risk(bt)
     bt.set_defaults(func=cmd_backtest)
 
@@ -158,12 +178,16 @@ def main() -> int:
     wf.add_argument("--data", default="")
     wf.add_argument("--synthetic-bars", type=int, default=2000)
     wf.add_argument("--seed", type=int, default=7)
-    wf.add_argument("--strategy", choices=("breakout", "mean_reversion"),
+    wf.add_argument("--strategy",
+                    choices=("breakout", "mean_reversion", "filtered_breakout"),
                     default="breakout")
     wf.add_argument("--lookback", type=int, default=20)
     wf.add_argument("--window", type=int, default=20)
     wf.add_argument("--entry-z", type=float, default=2.0)
     wf.add_argument("--exit-z", type=float, default=0.5)
+    wf.add_argument("--trend-window", type=int, default=200)
+    wf.add_argument("--atr-window", type=int, default=14)
+    wf.add_argument("--min-atr-pct", type=float, default=0.001)
     wf.add_argument("--exit-on-flat", action="store_true")
     wf.add_argument("--grid", default="")
     wf.add_argument("--grid-file", default="")
@@ -175,6 +199,7 @@ def main() -> int:
     wf.add_argument("--max-drawdown", type=float, default=20.0)
     wf.add_argument("--min-return", type=float, default=0.0)
     wf.add_argument("--min-positive-folds", type=float, default=0.60)
+    wf.add_argument("--out", default="")
     _add_risk(wf)
     wf.set_defaults(func=cmd_walkforward)
 
