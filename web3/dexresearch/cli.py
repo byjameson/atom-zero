@@ -10,8 +10,8 @@ from itertools import product
 from pathlib import Path
 
 from .arbitrage import scan_v2_arbitrage
-from .chains import (BSC, BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY,
-                     USDT_BSC, WBNB)
+from .chains import (APESWAP_FACTORY, BAKERYSWAP_FACTORY, BSC,
+                     BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY, USDT_BSC, WBNB)
 from .costs import GasModel
 from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
@@ -62,7 +62,9 @@ def cmd_fetch_pool(args) -> int:
 def _scan_bsc(args) -> dict:
     venues = [("pancake_v2", BSC.factory, 25.0),
               ("biswap_v2", BISWAP_FACTORY, 20.0),
-              ("mdex_v2", MDEX_FACTORY, 30.0)]
+              ("mdex_v2", MDEX_FACTORY, 30.0),
+              ("apeswap_v2", APESWAP_FACTORY, 20.0),
+              ("bakery_v2", BAKERYSWAP_FACTORY, 30.0)]
     rpc = args.rpc or BSC.rpc_url
     pools = {}
     errors = {}

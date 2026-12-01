@@ -108,12 +108,13 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
   paper execution gate. **25 tests passed** locally; live BSC
-  PancakeSwap/BiSwap/MDEX WBNB/USDT scan, WBNB GoPlus safety, triangular scans
-  and a live Solana Jupiter quote verified. First 89 monitor snapshots: **0
-  profitable**, best net -$0.2089, 0 RPC errors; 3-venue first 31 snapshots:
-  0 profitable, best net -$0.3206. Best three-venue snapshot net was -$0.349
-  at 0.1 WBNB; triangular best -$0.466; no arb at those moments. No wallet
-  keys, signing or live orders. Notes: `web3/README.md`.
+  PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus safety,
+  triangular scans and a live Solana Jupiter quote verified. 3-venue first 76
+  monitor snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors; older
+  2-venue run: 89 snapshots, 0 profitable. Five-venue cross-DEX best -$0.334
+  at 0.1 WBNB; triangular best -$0.466; no arb at those moments. A 5-venue
+  monitor is running now. No wallet keys, signing or live orders. Notes:
+  `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

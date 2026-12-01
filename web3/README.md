@@ -64,11 +64,11 @@ BSC triangular WBNB/USDT/BUSD (live):
   single-DEX best net -$0.447; multi-venue best -$0.466; no cycle after gas
 BSC token safety (live GoPlus):
   WBNB: no honeypot, 0% tax, 9,024,160 holders, no risk reasons
-BSC Pancake/BiSwap/MDEX scan (10 WBNB max, live):
-  best net -$0.349 at 0.1 WBNB; gas $0.09
+BSC Pancake/BiSwap/MDEX/ApeSwap/BakerySwap scan (10 WBNB max, live):
+  best net -$0.334 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
-BSC 3-venue monitor, first 31 snapshots:
-  0 profitable; best net -$0.3206; 0 RPC errors
+BSC 3-venue monitor, first 76 snapshots:
+  0 profitable; best net -$0.3209; 0 RPC errors
 Solana Jupiter quote (live, read-only):
   1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
 v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
