@@ -28,3 +28,4 @@ quant/runs/
 quant/.venv/
 web3/data/
 web3/.venv/
+web3/tmp_server_data/
