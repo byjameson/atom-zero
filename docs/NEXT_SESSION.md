@@ -77,10 +77,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   v5 natural-text-first recipe scaled to **6B tokens** (~21 tokens/param for the
   300M model). Quotas: FineWeb-Edu 3.77B, code 1.2B, smoltalk 500M, ultrachat
   300M, wikitext 150M, math 100M, dolly 5M. Output:
-  `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. The user approved
-  Vast top-up for the scaling path; expected run is 183,105 steps, ~40.6 h,
-  ~$27.5. `scripts/vastai/finalize_corpus_v6.py --execute` is waiting to
-  validate/top-up/upload the private HF artifact when the build ends.
+  `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. Expected run is
+  183,105 steps, ~40.6 h, ~$27.5, **deferred until sponsor credit**. The build
+  continues (free); the HF finalize/upload process is paused so it does not
+  compete with the v4 checkpoint download, and will restart afterwards.
 - **Done: 2026-12-01 lineage archive.** Ten old paths / **80 files /
   9,047,638,566 bytes** moved to `/atomzero-archive/2026-12-01/lineage`.
   Independent SFTP recursive listing matched exactly; local copies deleted,
@@ -92,6 +92,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **VM gate:** **1878 passed in 47.44 s**, benchmark **20/20** after syncing
   `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize/audit
   tests included. Test-count reconciliation: `docs/TEST_INVENTORY.md`.
+- **Budget:** no new Vast spend until sponsor credit. Current credit **$9.72**;
+  v4 is the last paid run (~$4.2 remaining), expected ~$5.5 afterwards. Guard:
+  `scripts/vastai/budget_check.py`; policy: `docs/BUDGET.md`. v6 training is
+  deferred (~$27.5); its corpus build/upload is free and can continue.
 - **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
   3.7.0. A raw-loss win alone is not a release.
 

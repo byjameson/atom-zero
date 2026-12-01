@@ -80,8 +80,10 @@ python scripts/vastai/launch_pretrain.py `
   --max-hours 44 --disk 80 --execute
 ```
 
-Budget guard: at $0.677/h, 44 h = **$29.8**. The user approved Vast top-up as
-long as the path is real; this is the first run that needs it.
+Budget: at $0.677/h, 44 h = **$29.8**. Training is **deferred until sponsor
+credit**; the current credit is reserved for v4 and host-side SFT/routing work.
+The corpus build and HF upload are free; only validation/upload will run after
+the v4 checkpoint download so they do not slow the paid instance.
 
 ## Decision after v6
 
