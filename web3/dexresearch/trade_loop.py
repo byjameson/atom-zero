@@ -145,7 +145,7 @@ def run(watchlist_path: Path, registry_path: Path, paper_path: Path,
         data_dir: Path, status_path: Path, *,
         minutes: float = 0.0, collect_seconds: float = 10.0,
         validate_seconds: float = 300.0, bar_seconds: int = 10,
-        test_bars: int = 360, step_bars: int = 180,
+        test_bars: int = 90, step_bars: int = 45,
         max_positions: int = 2, per_position: float = 0.25,
         max_gross: float = 0.5) -> int:
     pools = load_watchlist(watchlist_path)
@@ -253,8 +253,8 @@ def main() -> int:
     parser.add_argument("--collect-seconds", type=float, default=10.0)
     parser.add_argument("--validate-seconds", type=float, default=300.0)
     parser.add_argument("--bar-seconds", type=int, default=10)
-    parser.add_argument("--test-bars", type=int, default=360)
-    parser.add_argument("--step-bars", type=int, default=180)
+    parser.add_argument("--test-bars", type=int, default=90)
+    parser.add_argument("--step-bars", type=int, default=45)
     parser.add_argument("--max-positions", type=int, default=2)
     parser.add_argument("--per-position", type=float, default=0.25)
     parser.add_argument("--max-gross", type=float, default=0.5)

@@ -134,7 +134,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   are negative after costs. 10s forward loop: 4 pools (FIGHT/RIVER Infinity,
   IDOL V3, WBNB-USDT V2), 1,000-block backfill FIGHT 904 / RIVER 545 /
   WBNB-USDT 191 swaps, 0 errors, 46 bars each and `collecting` until the
-  180-bar window; validation every 5 min. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
+  90-bar window; validation every 5 min. First full 10s validation: all 4
+  rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
+  3 windows each). No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
   -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
   triangular best -$0.466; no arb. No wallet keys, signing or live orders.
   Notes: `web3/README.md`.

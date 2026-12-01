@@ -62,7 +62,9 @@ clear.
   2,110 swaps in ~150s -> 16; FIGHT Infinity/IDOL V3 46 bars. 10s forward
   loop: 4 pools (FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2), 1,000-block
   backfill FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors, 46 bars
-  each, validation every 5 min. Short 10s samples are negative after costs, so
+  each, validation every 5 min with a 90-bar window. First full 10s validation:
+  all 4 rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
+  3 windows each; 0 paper). Short 10s samples are negative after costs, so
   longer forward collection is required.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76

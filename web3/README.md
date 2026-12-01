@@ -125,8 +125,11 @@ web3/tests: 81 passed locally and on the VM
 10s forward loop (4 pools: FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2):
   1,000-block backfill: FIGHT 904 swaps, RIVER 545, WBNB/USDT 191; 0 errors
   46 x 10s bars per pool after the first minutes; status `collecting` until
-  the 180-bar / 30-minute walk-forward window is available
-  every 5 minutes: 10s walk-forward -> registry -> paper/allocator
+  the 90-bar / 15-minute walk-forward window is available
+  every 5 minutes: 10s walk-forward (90-bar window, 45-bar step) -> registry
+  -> paper/allocator
+  first full validation: all 4 rejected. WBNB -1.07%, RIVER -0.20%,
+  FIGHT -0.97%, IDOL -0.19% median return; 3 windows each; 0 paper.
 Sub-minute trade collector (BSC on-chain Swap logs, JSON-RPC):
   WBNB/USDT V2: 211 swaps -> 46 bars at 10s
   ARK/USDT V2: 355 swaps -> 46 bars at 10s
