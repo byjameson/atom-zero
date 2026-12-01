@@ -54,15 +54,15 @@ def test_content_format_routes_to_base():
         '<|assistant|>') == 'base'
 
 
-def test_route_target_separates_identity_from_copy():
-    assert route_target("<|user|> Who are you? <|assistant|>") == "identity"
+def test_route_target_separates_content_from_identity():
+    assert route_target("<|user|> Who are you? <|assistant|>") == "base"
     assert route_target(
-        "<|user|> Copy this key=value pair exactly. <|assistant|>") == "base"
+        "<|user|> Copy this key=value pair exactly. <|assistant|>") == "content"
 
 
 class _FakeTokenizer:
     def decode(self, ids):
-        return "who are you" if 7 in ids else "plan a picnic"
+        return "copy these pairs" if 7 in ids else "plan a picnic"
 
 
 class _FakeModel:
@@ -76,12 +76,12 @@ class _FakeModel:
         return torch.full((1, 1, 1), float(self.marker))
 
 
-def test_three_path_model_uses_identity_path():
+def test_three_path_model_uses_content_path():
     import torch
     base = _FakeModel(1)
     echo = _FakeModel(2)
-    identity = _FakeModel(3)
-    model = RoutedModel(base, echo, _FakeTokenizer(), identity=identity)
+    content = _FakeModel(3)
+    model = RoutedModel(base, echo, _FakeTokenizer(), content=content)
     assert float(model(torch.tensor([[7, 2, 3]]))[0, 0, 0]) == 3.0
     assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 2.0
-    assert base.calls == 0 and echo.calls == 1 and identity.calls == 1
+    assert base.calls == 0 and echo.calls == 1 and content.calls == 1

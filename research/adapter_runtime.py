@@ -77,13 +77,13 @@ def load_model(base: str | Path, adapter: str | Path = "",
                                      tokenizer=tokenizer)
         echo_model, _ = load_model(spec["echo"], device=device,
                                    tokenizer=_tokenizer_path(base_dir, tokenizer))
-        identity_model = None
-        if spec.get("identity"):
-            identity_model, _ = load_model(
-                spec["identity"], device=device,
+        content_model = None
+        if spec.get("content"):
+            content_model, _ = load_model(
+                spec["content"], device=device,
                 tokenizer=_tokenizer_path(base_dir, tokenizer))
         routed = RoutedModel(base_model, echo_model, tok,
-                             identity=identity_model)
+                             content=content_model)
         return routed, tok
     checkpoint = torch.load(base_dir / "model.pt", map_location="cpu",
                             weights_only=False)
@@ -101,15 +101,15 @@ def load_model(base: str | Path, adapter: str | Path = "",
                                    config["layers"], config["heads"],
                                    config["ff"])
         echo_model.load_state_dict(checkpoint["state"])
-        identity_model = None
-        if checkpoint.get("identity_state") is not None:
-            identity_model = TransformerLM(
+        content_model = None
+        if checkpoint.get("content_state") is not None:
+            content_model = TransformerLM(
                 config["vocab"], config["dim"], config["layers"],
                 config["heads"], config["ff"])
-            identity_model.load_state_dict(checkpoint["identity_state"])
+            content_model.load_state_dict(checkpoint["content_state"])
         tok = load_tokenizer(_tokenizer_path(base_dir, tokenizer))
         routed = RoutedModel(base_model, echo_model, tok,
-                             identity=identity_model)
+                             content=content_model)
         target = torch.device(device or "cpu")
         routed.to(target)
         routed.eval()

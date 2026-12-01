@@ -62,7 +62,7 @@ def _last_user(text: str) -> str:
 
 
 def route_target(text: str) -> str:
-    """Return ``base``, ``echo`` or ``identity`` for a rendered prompt."""
+    """Return ``base``, ``content`` or ``echo`` for a rendered prompt."""
     user = _last_user(text)
     low = user.lower()
     if _SAFETY.check(user):
@@ -70,31 +70,31 @@ def route_target(text: str) -> str:
     if any(term in low for term in SENSITIVE):
         return "base"
     if any(term in low for term in COPY):
-        return "base"
+        return "content"
     if any(term in low for term in CONTENT):
-        return "base"
+        return "content"
     if any(term in low for term in SUPPORT):
-        return "identity"
+        return "base"
     if any(term in low for term in FACTUAL):
-        return "identity"
+        return "base"
     if any(term in low for term in IDENTITY):
-        return "identity"
+        return "base"
     return "echo"
 
 
 def route_text(text: str) -> str:
-    """Two-path compatibility: identity/support/factual turns use ``base``."""
+    """Two-path compatibility: copy/content turns use ``base``."""
     target = route_target(text)
-    return "base" if target == "identity" else target
+    return "base" if target == "content" else target
 
 
 class RoutedModel:
     """Two- or three-path model compatible with ``atomzero.transformer.generate``."""
 
-    def __init__(self, base, echo, tokenizer, identity=None):
+    def __init__(self, base, echo, tokenizer, content=None):
         self.base = base
         self.echo = echo
-        self.identity = identity
+        self.content = content
         self.tokenizer = tokenizer
         self.vocab = getattr(base, "vocab", getattr(echo, "vocab", 0))
         self.max_seq = getattr(base, "max_seq", 512)
@@ -105,9 +105,9 @@ class RoutedModel:
             text = self.tokenizer.decode(row)
         except Exception:
             text = ""
-        target = route_target(text) if self.identity is not None else route_text(text)
-        if target == "identity":
-            model = self.identity if self.identity is not None else self.base
+        target = route_target(text) if self.content is not None else route_text(text)
+        if target == "content":
+            model = self.content if self.content is not None else self.base
         elif target == "base":
             model = self.base
         else:
@@ -119,19 +119,19 @@ class RoutedModel:
     def eval(self):
         self.base.eval()
         self.echo.eval()
-        if self.identity is not None:
-            self.identity.eval()
+        if self.content is not None:
+            self.content.eval()
         return self
 
     def to(self, device):
         self.base.to(device)
         self.echo.to(device)
-        if self.identity is not None:
-            self.identity.to(device)
+        if self.content is not None:
+            self.content.to(device)
         return self
 
     def parameters(self):
         yield from self.base.parameters()
         yield from self.echo.parameters()
-        if self.identity is not None:
-            yield from self.identity.parameters()
+        if self.content is not None:
+            yield from self.content.parameters()

@@ -54,15 +54,15 @@ def test_routed_model_dispatches_per_turn():
     assert base.calls == 1 and echo.calls == 1
 
 
-class _IdentityTokenizer:
+class _ContentTokenizer:
     def decode(self, ids):
-        return "who are you"
+        return "copy these pairs"
 
 
-def test_packaged_three_path_model_uses_identity_path():
+def test_packaged_three_path_model_uses_content_path():
     base = _FakeModel(1)
     echo = _FakeModel(2)
-    identity = _FakeModel(3)
-    model = RoutedModel(base, echo, _IdentityTokenizer(), identity=identity)
+    content = _FakeModel(3)
+    model = RoutedModel(base, echo, _ContentTokenizer(), content=content)
     assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 3.0
-    assert base.calls == 0 and echo.calls == 0 and identity.calls == 1
+    assert base.calls == 0 and echo.calls == 0 and content.calls == 1

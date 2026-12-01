@@ -23,7 +23,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True)
     parser.add_argument("--echo", required=True)
-    parser.add_argument("--identity", default="")
+    parser.add_argument("--content", default="")
     parser.add_argument("--out", required=True)
     parser.add_argument("--version", required=True)
     args = parser.parse_args()
@@ -32,25 +32,25 @@ def main() -> int:
                       weights_only=False)
     echo = torch.load(ROOT / args.echo / "model.pt", map_location="cpu",
                       weights_only=False)
-    identity = None
-    if args.identity:
-        identity = torch.load(ROOT / args.identity / "model.pt",
-                              map_location="cpu", weights_only=False)
+    content = None
+    if args.content:
+        content = torch.load(ROOT / args.content / "model.pt",
+                             map_location="cpu", weights_only=False)
     if base["state"].keys() != echo["state"].keys():
         raise SystemExit("base and echo tensor names differ")
-    if identity is not None and base["state"].keys() != identity["state"].keys():
-        raise SystemExit("base and identity tensor names differ")
+    if content is not None and base["state"].keys() != content["state"].keys():
+        raise SystemExit("base and content tensor names differ")
     config = dict(echo.get("config") or {})
-    routed = identity is not None
+    routed = content is not None
     router = {
-        "mode": ("content_base_identity_benign_echo" if routed
+        "mode": ("content_copy_base_benign_echo" if routed
                  else "safety_factual_base_benign_echo"),
         "version": args.version,
         "base": _portable(args.base),
         "echo": _portable(args.echo),
     }
     if routed:
-        router["identity"] = _portable(args.identity)
+        router["content"] = _portable(args.content)
     config["router"] = router
     payload = {
         "config": config,
@@ -59,8 +59,8 @@ def main() -> int:
         "router": router,
         "research": {"merge": router},
     }
-    if identity is not None:
-        payload["identity_state"] = identity["state"]
+    if content is not None:
+        payload["content_state"] = content["state"]
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     torch.save(payload, out / "model.pt")

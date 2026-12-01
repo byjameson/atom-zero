@@ -6639,14 +6639,14 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
             echo_model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
                                        cfg["heads"], cfg["ff"])
             echo_model.load_state_dict(ck["state"])
-            identity_model = None
-            if ck.get("identity_state") is not None:
-                identity_model = TransformerLM(
+            content_model = None
+            if ck.get("content_state") is not None:
+                content_model = TransformerLM(
                     cfg["vocab"], cfg["dim"], cfg["layers"],
                     cfg["heads"], cfg["ff"])
-                identity_model.load_state_dict(ck["identity_state"])
+                content_model.load_state_dict(ck["content_state"])
             model = RoutedModel(base_model, echo_model, tok,
-                                identity=identity_model)
+                                content=content_model)
         else:
             model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
                                   cfg["heads"], cfg["ff"])
