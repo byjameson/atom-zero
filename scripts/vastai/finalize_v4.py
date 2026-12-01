@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RUN = ROOT / "dist/vastai/runs/atom-zero-300m-v4/atom-zero-300m-v4"
 BASELINE = {"loss": 1.0929310703650117, "bpb": 0.9951937900233353}
+COMMON_BASELINE = {"loss": 3.078171983361244, "bpb": 1.2315144776366491}
 
 
 def compare(baseline: dict, candidate: dict) -> dict:
@@ -48,6 +49,10 @@ def main() -> int:
         "--tokenizer",
         default="checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json")
     parser.add_argument("--eval-out", default="research/results/eval_v4_final.json")
+    parser.add_argument("--common-corpus",
+                        default="data/eval_common/wikitext103_val.bin")
+    parser.add_argument("--common-out",
+                        default="research/results/eval_v4_common.json")
     parser.add_argument("--skip-eval", action="store_true")
     args = parser.parse_args()
 
@@ -86,6 +91,28 @@ def main() -> int:
     result = json.loads(eval_out.read_text(encoding="utf-8"))[0]
     verdict = compare(BASELINE, result)
     verdict["checkpoint"] = str(out)
+
+    common_corpus = Path(args.common_corpus)
+    if not common_corpus.is_absolute():
+        common_corpus = ROOT / common_corpus
+    if common_corpus.is_file():
+        common_out = Path(args.common_out)
+        if not common_out.is_absolute():
+            common_out = ROOT / common_out
+        subprocess.run([
+            sys.executable, str(ROOT / "research/eval_pretrain.py"),
+            "--checkpoint", str(out),
+            "--corpus", str(common_corpus),
+            "--tokenizer", args.tokenizer,
+            "--windows", "64",
+            "--device", "cuda",
+            "--out", str(common_out),
+        ], check=True, cwd=ROOT)
+        common_result = json.loads(common_out.read_text(encoding="utf-8"))[0]
+        verdict["common"] = compare(COMMON_BASELINE, common_result)
+    else:
+        verdict["common"] = {"skipped": f"missing {common_corpus}"}
+
     print(json.dumps(verdict, indent=2))
     return 0 if verdict["better_than_baseline"] else 1
 

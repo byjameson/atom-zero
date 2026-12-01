@@ -33,6 +33,20 @@ python research/eval_pretrain.py `
 |---|---:|---:|---:|---:|
 | 300M pilot init | **3.0782** | 21.72 | **1.2315** | 64 |
 
+## finalize_v4 smoke
+
+`scripts/vastai/finalize_v4.py` was run end-to-end against the pilot checkpoint
+(not the v4 run), with both evals enabled:
+
+- stripped fp16 checkpoint: **594,267,967 bytes**
+- v4-tail loss **1.092931** (baseline 1.092931)
+- common-set loss **3.078171** (baseline 3.078171)
+- exit code **1** because the pilot ties its own baseline; a real v4 checkpoint
+  must go below it. The fp16 round-trip moves loss by ~1e-6.
+
+This validates stripping, both corpora and both output files before the real
+checkpoint lands.
+
 ## Use
 
 After v4 finishes, run the same command against
