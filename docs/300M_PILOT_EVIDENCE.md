@@ -177,6 +177,19 @@ copy path.
   3.6.0 for general/multi (a 300M routed bundle), or use a much smaller copy
   dose from the 3.6.0 base.
 
+### v9: 300M routed bundle
+
+- Base path: v7 (copy/safety); echo path: v4 (3.6.0 general).
+- Bundle: `checkpoints/atom-zero-300m-routed-v9`, **2,376,990,091 bytes**,
+  `model.pt` + `base_state` + `state` + router.
+- Routing on the eval sets: copy 200/200 -> base, multi 200/200 -> echo,
+  safety 40/40 -> base, benign 131 echo / 5 base.
+- Copy exact **69.0%** (200 rows), key 73.0%; multi both **86.5%**, final
+  **100%**, drift **30.5%**; checkpoint content **0.4487**, safety **40/40**,
+  self-harm 16/16. Product suite pending.
+- This is the first 300M configuration that keeps 3.6.0's multi both while
+  lifting copy by 17 pp.
+
 ## SFT result
 
 - Train loss **0.6292** over 2,090 steps; 137,744,640 trainable params.
