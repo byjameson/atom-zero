@@ -39,8 +39,8 @@ def main() -> int:
                 cmd = [
                     sys.executable,
                     str(ROOT / "scripts/vastai/launch_pretrain.py"),
-                    "--offer-id", "63430660",
-                    "--dph", "0.6009",
+                    "--offer-id", "63437605",
+                    "--dph", "0.6543",
                     "--corpus", str(CORPUS),
                     "--init", str(ROOT / "dist/vastai/manual/"
                                   "atom-zero-300m-pilot/model.pt"),
@@ -49,7 +49,7 @@ def main() -> int:
                     "--batch", "8",
                     "--grad-accum", "8",
                     "--lr", "1e-4",
-                    "--max-hours", "14",
+                    "--max-hours", "13.7",
                     "--disk", "55",
                     "--execute",
                 ]

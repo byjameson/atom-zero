@@ -53,16 +53,18 @@ hash, tokenizes with the 8k BPE and appends `<|end|>`. Smoke test:
 
 ```powershell
 python scripts/vastai/launch_pretrain.py `
-  --offer-id 63430660 --dph 0.6009 `
+  --offer-id 63437605 --dph 0.6543 `
   --corpus data/scratch_corpus_v4/tokens.bin `
   --init dist/vastai/manual/atom-zero-300m-pilot/model.pt `
   --run-name atom-zero-300m-v4 `
   --steps 45776 --batch 8 --grad-accum 8 --lr 1e-4 `
-  --max-hours 14 --disk 55 --execute
+  --max-hours 13.7 --disk 54 --execute
 ```
 
-Offer 63430660: A100 SXM4 40GB, 55GB disk, measured ~6.4 Gbps up /
-4.6 Gbps down, $0.6009/h. Worst case 14h = **$8.41** (under the $9 guard).
+Offer 63437605: A100 SXM4 40GB, 54GB disk, measured ~6.4 Gbps up /
+4.6 Gbps down, $0.6543/h. Worst case 13.7h = **$8.96** (under the $9 guard).
+The earlier 63430660 offer disappeared; the supervisor was restarted with this
+fallback.
 The launcher refuses to run if any `atomzero-` instance is already active and
 destroys the instance in `finally`.
 
