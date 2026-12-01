@@ -76,8 +76,10 @@ BSC trending trailing scan (10 pools, last 30%, 50 bps fees):
   ARIA safe: 2 trades, -0.27%
   JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected
 Multi-split validation (0.5/0.6/0.7/0.8):
-  RIVER: 4/4 positive, 9 trades, median +11.92%, worst DD 2.17%
-  FIGHT: 4/4 positive, 13 trades, median +26.66%, worst DD 1.84%
+  RIVER hourly: 4/4 positive, 9 trades, median +11.92%, worst DD 2.17%
+  FIGHT hourly: 4/4 positive, 13 trades, median +26.66%, worst DD 1.84%
+  RIVER daily: 0 positive, 0 trades; FIGHT daily: 0 positive, 12 trades,
+  median -2.46% -> timeframe-dependent, not robust enough for live.
   Low absolute samples; paper candidates, not live evidence.
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters

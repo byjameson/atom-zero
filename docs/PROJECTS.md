@@ -58,8 +58,10 @@ clear.
   (2 trades), FIGHT safe **+26.97%** (3 trades), ARIA safe **-0.27%**; JCT/COAI
   proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected. Multi-split validation:
   RIVER **4/4 positive**, 9 trades, median +11.92%, worst DD 2.17%; FIGHT
-  **4/4 positive**, 13 trades, median +26.66%, worst DD 1.84%. Low absolute
-  samples; paper candidates, not live. No fixed profit cap; exits trailing/hard.
+  **4/4 positive**, 13 trades, median +26.66%, worst DD 1.84%. Daily timeframe
+  fails: RIVER 0 trades, FIGHT 12 trades median -2.46%, so the hourly result is
+  timeframe-dependent. Low absolute samples; paper candidates, not live. No
+  fixed profit cap; exits trailing/hard.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.
