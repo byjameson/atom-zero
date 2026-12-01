@@ -79,7 +79,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   300M, wikitext 150M, math 100M, dolly 5M. Output:
   `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. The user approved
   Vast top-up for the scaling path; expected run is 183,105 steps, ~40.6 h,
-  ~$27.5.
+  ~$27.5. `scripts/vastai/finalize_corpus_v6.py --execute` is waiting to
+  validate/top-up/upload the private HF artifact when the build ends.
 - **Done: 2026-12-01 lineage archive.** Ten old paths / **80 files /
   9,047,638,566 bytes** moved to `/atomzero-archive/2026-12-01/lineage`.
   Independent SFTP recursive listing matched exactly; local copies deleted,

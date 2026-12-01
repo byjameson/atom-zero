@@ -42,7 +42,21 @@ python research/make_corpus_v5.py `
 - same filters as v5: min 200 chars, ASCII >= 0.90, unique-word >= 0.25,
   URL cap, exact SHA-1 dedup
 - expected wall time: ~5-7 h on the host, while v4 trains on Vast
-- validate with `research/validate_corpus.py`; compute SHA-256 after the build
+
+### Post-build automation
+
+`scripts/vastai/finalize_corpus_v6.py --execute` is already running. It:
+
+1. waits for the build manifest and a stable `tokens.bin`,
+2. tops up to 6.0B from the next FineWeb-Edu slice if short,
+3. runs `validate_corpus.py`,
+4. computes SHA-256 and writes it into the manifest,
+5. creates private `byjameson/atom-zero-corpus-v6` and uploads
+   `tokens.bin` + `manifest.json`,
+6. verifies remote file sizes and writes
+   `research/results/corpus_v6_finalize.json`.
+
+It does not rent a GPU or start training.
 
 ## Training plan
 
