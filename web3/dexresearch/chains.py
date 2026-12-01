@@ -31,6 +31,10 @@ BSC = EvmChain(
     base_fee_gwei=1.0,
 )
 
+BISWAP_FACTORY = "0x858e3312ed3a876947ea49d572a7c42de08af7ee"
+BISWAP_ROUTER = "0x3a6d8ca21d1cf76f653a67577fa0d27453350dd8"
+MDEX_FACTORY = "0x3cd1c46068daea5ebb0d3f55f6915b10648062b8"
+
 # BSC token addresses, lowercase for JSON-RPC.
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
 USDT_BSC = "0x55d398326f99059ff775485246999027b3197955"

@@ -43,12 +43,17 @@ web3/tests: 14 passed
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   1 WBNB quote -> 560.10 USDT, fee 25 bps
+BSC Pancake/BiSwap scan (10 WBNB max, live):
+  best net -$0.224 at 0.1 WBNB; gas $0.09
+  no profitable snapshot at that moment
 v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
   amount_out 1992.014, fee 3.0, impact 0.399%
 ```
 
-The BSC connector is read-only: `eth_call` to the PancakeSwap factory/pair,
-`getReserves()` and `getPair()`. No keys, no signing.
+The BSC connector is read-only: `eth_call` to the PancakeSwap/BiSwap
+factories and pairs, `getReserves()` and `getPair()`. No keys, no signing.
+A single snapshot with no arb does **not** prove arb never exists; it only says
+this snapshot was not profitable after fees/gas.
 
 Raw reserves are used directly; the quote assumes token_in and token_out share
 the same decimals. Normalize decimals before quoting mixed-decimal tokens.

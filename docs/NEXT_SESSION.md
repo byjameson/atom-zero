@@ -106,9 +106,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `quant/results/SUMMARY.md`. It does not place live orders by default.
 - **Web3 research arm (separate):** `web3/` has read-only Uniswap v2/v3 quotes,
   cross-DEX arbitrage scanner, gas model and token allowlist. **14 tests passed**
-  locally; live BSC PancakeSwap WBNB/USDT read-only fetch verified (1 WBNB ->
-  560.10 USDT, 25 bps fee). No wallet keys, signing or live orders. BSC first;
-  Solana is metadata-only until a dedicated adapter. Notes: `web3/README.md`.
+  locally; live BSC PancakeSwap/BiSwap WBNB/USDT read-only scan verified. Best
+  snapshot net was **-$0.224** at 0.1 WBNB (gas $0.09), so no arb at that
+  moment. No wallet keys, signing or live orders. BSC first; Solana is
+  metadata-only until a dedicated adapter. Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

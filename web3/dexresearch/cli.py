@@ -6,7 +6,7 @@ import json
 from dataclasses import asdict
 
 from .arbitrage import scan_v2_arbitrage
-from .chains import BSC, BUSD_BSC, USDT_BSC, WBNB
+from .chains import BSC, BISWAP_FACTORY, BUSD_BSC, USDT_BSC, WBNB
 from .costs import GasModel
 from .evm import fetch_v2_pool
 from .v2 import V2Pool, quote_v2
@@ -46,6 +46,56 @@ def cmd_fetch_pool(args) -> int:
     if args.quote_in:
         quote = quote_v2(pool, args.quote_in, args.amount_in)
         result["quote"] = asdict(quote)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def cmd_scan_bsc(args) -> int:
+    venues = [("pancake_v2", BSC.factory, 25.0),
+              ("biswap_v2", BISWAP_FACTORY, 20.0)]
+    rpc = args.rpc or BSC.rpc_url
+    pools = {}
+    errors = {}
+    for name, factory, fee_bps in venues:
+        try:
+            pool, pair = fetch_v2_pool(
+                rpc, factory, args.token0, args.token1,
+                args.symbol0, args.symbol1, fee_bps)
+            pools[name] = {"pool": pool, "pair": pair}
+        except Exception as exc:  # read-only failure should not hide others
+            errors[name] = f"{type(exc).__name__}: {str(exc)[:160]}"
+    gas = GasModel(gas_units=args.gas_units,
+                   base_fee_gwei=args.base_fee_gwei,
+                   priority_fee_gwei=args.priority_fee_gwei,
+                   native_usd=args.native_usd)
+    best = None
+    best_label = None
+    names = sorted(pools)
+    for i, left in enumerate(names):
+        for right in names[i + 1:]:
+            candidate = scan_v2_arbitrage(
+                pools[left]["pool"], pools[right]["pool"], args.token_in,
+                args.max_input, steps=args.steps, gas=gas,
+                token_in_usd=args.token_in_usd,
+                label_a=left, label_b=right)
+            if candidate and (best is None
+                              or candidate.net_profit_usd > best.net_profit_usd):
+                best = candidate
+                best_label = f"{left}/{right}"
+    result = {
+        "chain": "bsc",
+        "rpc": rpc,
+        "pools": {name: {
+            "pair": info["pair"],
+            "reserve0": info["pool"].reserve0,
+            "reserve1": info["pool"].reserve1,
+            "fee_bps": info["pool"].fee_bps,
+        } for name, info in pools.items()},
+        "errors": errors,
+        "gas_usd": gas.gas_usd(),
+        "best_pair": best_label,
+        "best": asdict(best) if best else None,
+    }
     print(json.dumps(result, indent=2))
     return 0
 
@@ -100,6 +150,22 @@ def main() -> int:
     fetch.add_argument("--quote-in", default="")
     fetch.add_argument("--amount-in", type=float, default=0.0)
     fetch.set_defaults(func=cmd_fetch_pool)
+
+    scan = sub.add_parser("scan-bsc", help="read-only Pancake/BiSwap arb scan")
+    scan.add_argument("--token0", default=WBNB)
+    scan.add_argument("--token1", default=USDT_BSC)
+    scan.add_argument("--symbol0", default="WBNB")
+    scan.add_argument("--symbol1", default="USDT")
+    scan.add_argument("--token-in", default="WBNB")
+    scan.add_argument("--max-input", type=float, default=10.0)
+    scan.add_argument("--steps", type=int, default=200)
+    scan.add_argument("--token-in-usd", type=float, default=560.0)
+    scan.add_argument("--rpc", default="")
+    scan.add_argument("--gas-units", type=float, default=150_000.0)
+    scan.add_argument("--base-fee-gwei", type=float, default=1.0)
+    scan.add_argument("--priority-fee-gwei", type=float, default=0.0)
+    scan.add_argument("--native-usd", type=float, default=600.0)
+    scan.set_defaults(func=cmd_scan_bsc)
 
     arb = sub.add_parser("arb-v2", help="scan cross-DEX v2 arbitrage")
     arb.add_argument("--token0", required=True)
