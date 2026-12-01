@@ -53,7 +53,14 @@ This validates the pipeline, not model quality.
 
 ## When the v4 checkpoint lands
 
+0. Optional one-command runner:
+   `python scripts/vastai/run_v4_pipeline.py --execute` waits for the
+   launcher's `summary.json`, runs `finalize_v4.py`, copies the tokenizer next
+   to the checkpoint, runs the SFT command below, then the gate. It records
+   `tmp/v4_pipeline.json` and never publishes.
 1. Download the final `atom-zero-300m-v4` checkpoint from the Vast run.
+   The current launcher run directory is
+   `dist/vastai/runs/20261201T094314Z`.
 2. Run `python scripts/vastai/finalize_v4.py`. It strips the optimizer,
    evaluates on the corpus-v4 split, and fails unless loss beats the
    same-split init baseline **1.0929** (`docs/CORPUS_V4_EVAL_BASELINE.md`).

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -72,6 +73,11 @@ def main() -> int:
                       "target": str(dst)}), flush=True)
     subprocess.run([sys.executable, str(ROOT / "scripts/vastai/strip_checkpoint.py"),
                     str(src), str(dst)], check=True)
+    tokenizer = Path(args.tokenizer)
+    if not tokenizer.is_absolute():
+        tokenizer = ROOT / tokenizer
+    if tokenizer.is_file() and not (out / "chat_en_bpe8k.json").exists():
+        shutil.copy2(tokenizer, out / "chat_en_bpe8k.json")
     print(json.dumps({"stripped_bytes": dst.stat().st_size}), flush=True)
 
     if args.skip_eval:
