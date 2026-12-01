@@ -15,7 +15,10 @@ from .chains import (APESWAP_FACTORY, BAKERYSWAP_FACTORY, BSC,
 from .costs import GasModel
 from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
+from .ohlcv import fetch_ohlcv
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
+from .trailing import (TrailingConfig, run_trailing,
+                       summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
 from .triangular import PoolBook, scan_cycle
 from .v2 import V2Pool, quote_v2
@@ -311,6 +314,31 @@ def cmd_trending_bsc(args) -> int:
     return 0
 
 
+def cmd_backtest_trailing(args) -> int:
+    candles = fetch_ohlcv(args.pool, timeframe=args.timeframe,
+                          limit=args.limit, network=args.network)
+    result = run_trailing(candles, TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback,
+        trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop,
+        max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps,
+        split=args.split))
+    print(json.dumps({
+        "network": args.network,
+        "pool": args.pool,
+        "timeframe": args.timeframe,
+        "candles": len(candles),
+        "test_start_fraction": args.split,
+        "metrics": summarize_trailing(result),
+        "trades": [asdict(trade) for trade in result.trades],
+    }, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -387,6 +415,23 @@ def main() -> int:
     trend.add_argument("--security", action="store_true")
     trend.add_argument("--safe-only", action="store_true")
     trend.set_defaults(func=cmd_trending_bsc)
+
+    trail = sub.add_parser("backtest-trailing",
+                           help="read-only trailing-stop token backtest")
+    trail.add_argument("--pool", required=True)
+    trail.add_argument("--network", default="bsc")
+    trail.add_argument("--timeframe", default="hour")
+    trail.add_argument("--limit", type=int, default=1000)
+    trail.add_argument("--equity", type=float, default=10_000.0)
+    trail.add_argument("--position-fraction", type=float, default=0.1)
+    trail.add_argument("--lookback", type=int, default=20)
+    trail.add_argument("--trail-pct", type=float, default=15.0)
+    trail.add_argument("--hard-stop", type=float, default=10.0)
+    trail.add_argument("--max-hold", type=int, default=0)
+    trail.add_argument("--fee-bps", type=float, default=50.0)
+    trail.add_argument("--slippage-bps", type=float, default=50.0)
+    trail.add_argument("--split", type=float, default=0.7)
+    trail.set_defaults(func=cmd_backtest_trailing)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

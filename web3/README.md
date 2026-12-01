@@ -26,12 +26,22 @@ measure whether a spread survives **after** costs.
 - **Token safety**: read-only GoPlus honeypot/tax/holder checks.
 - **Trending screener**: GeckoTerminal BSC pools filtered by liquidity, volume,
   age and volatility, with GoPlus checks.
+- **Trailing-stop backtest**: long-only breakout; no fixed profit cap, exits on
+  a trailing/hard stop (fees and slippage included).
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
   Pancake/BiSwap/MDEX.
 - **Router quote**: on-chain `getAmountsOut` validation against our pool math.
 - **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
   `monitor-bsc`, `scan-triangle-bsc`, `scan-triangle-multi-bsc`,
-  `router-quote`, `trending-bsc`, `quote-jupiter`, `security`.
+  `router-quote`, `trending-bsc`, `backtest-trailing`, `quote-jupiter`,
+  `security`.
+
+## Profit policy
+
+There is **no fixed 1% profit target** in this arm. The research exit is a
+trailing stop (plus a hard stop for tail risk), so winners are allowed to run;
+upside is not capped. Risk is bounded by position size and the hard stop, not by
+a small take-profit.
 
 ## Quickstart
 
@@ -55,7 +65,12 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 28 passed
+web3/tests: 32 passed
+BSC trailing backtest (last 30%, 15% trail / 10% hard, 50 bps fees):
+  ARIA (safe): 2 trades, -0.27%, PF 0.836
+  EVAA (mintable flag): 7 trades, +7.25%, PF 2.705
+  AKE (safe): 0 trades in test split
+  EVAA is NOT tradable despite the backtest; security gate rejects it.
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags

@@ -43,9 +43,10 @@ clear.
 ### Web3 read-only
 
 - `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
-  token allowlist, BSC PancakeSwap/BiSwap/MDEX RPC connector and a Solana
-  Jupiter quote.
-- **28 tests passed** locally and on the VM.
+  token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
+  Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
+  backtest.
+- **32 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.
@@ -53,6 +54,9 @@ clear.
 - Live triangular scans: single-DEX best -$0.447; multi-venue best -$0.466; no
   cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415
   USDT). Five-venue cross-DEX scan best -$0.334 at 0.1 WBNB.
+- Trailing-stop test (last 30%, 50 bps fees): ARIA safe **-0.27%**, EVAA
+  mintable **+7.25%** (rejected by security), AKE safe 0 trades. No fixed 1%
+  profit cap; exits are trailing/hard stops.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.
