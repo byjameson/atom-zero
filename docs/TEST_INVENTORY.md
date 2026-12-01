@@ -21,7 +21,7 @@ same environment, checked-out tag worktrees:
 | v3.5.0 | 1,856 |
 | v3.6.0 | 1,859 |
 | v3.7.0 | 1,859 |
-| HEAD (2026-12-01) | **1,878** |
+| HEAD (2026-12-01) | **1,880** |
 
 No release tag collected 2,000+ tests. The highest number in the release docs
 was **1,885 passed** on the VM.
@@ -41,13 +41,13 @@ test was removed.
 
 ## Current HEAD
 
-- local host: **1,878 passed** (`pytest tests -q`)
-- VM (after `scripts/vm_test.ps1 -Sync`): **1,878 passed** in 47.44 s
+- local host: **1,880 passed** (`pytest tests -q`)
+- VM (after `scripts/vm_test.ps1 -Sync`): **1,880 passed** in 45.48 s
 - benchmark: **20/20**
 
-Net since v3.7.0: **+19** test cases, mostly corpus-v5 quality filters, v5
-top-up accounting, v4 finalize/eval checks, gate-overlap auditing and teacher
-prompt-file support.
+Net since v3.7.0: **+21** test cases, mostly corpus-v5 quality filters, v5
+top-up accounting, v4 finalize/eval checks, gate-overlap auditing, Vast budget
+guarding and teacher prompt-file support.
 
 ## Rule
 

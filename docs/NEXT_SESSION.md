@@ -89,9 +89,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   **303,328 tokens**; pilot init loss **3.0782 / bpb 1.2315**. Use it to compare
   v4 and v5 raw loss, since their internal tails differ. Notes:
   `docs/COMMON_EVAL.md`.
-- **VM gate:** **1878 passed in 47.44 s**, benchmark **20/20** after syncing
-  `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize/audit
-  tests included. Test-count reconciliation: `docs/TEST_INVENTORY.md`.
+- **VM gate:** **1880 passed in 45.48 s**, benchmark **20/20** after syncing
+  `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize/audit/
+  budget tests included. Test-count reconciliation: `docs/TEST_INVENTORY.md`.
 - **Budget:** no new Vast spend until sponsor credit. Current credit **$9.72**;
   v4 is the last paid run (~$4.2 remaining), expected ~$5.5 afterwards. Guard:
   `scripts/vastai/budget_check.py`; policy: `docs/BUDGET.md`. v6 training is
