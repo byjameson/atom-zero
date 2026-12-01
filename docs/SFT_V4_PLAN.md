@@ -57,6 +57,31 @@ content-loss delta was **-0.0004**, exact unchanged at 0.0. This is the exact
 path the real v4 checkpoint takes, and it caught a missing tokenizer copy that
 is now fixed in `finalize_v4.py`.
 
+## Variant B (multi-heavy fallback)
+
+`data/sft_300m_v4b` is a second mix, prepared only in case variant A's gate
+shows a multi-turn/drift regression:
+
+| source | rows |
+|---|---:|
+| safety/copy | 2,090 |
+| 7B teacher v2 | 259 |
+| multi-turn replay | **1,000** |
+| identity replay | 500 |
+| clean drift x4 | 156 |
+| **total** | **4,005** |
+
+- seed 24, multi-limit 1,000, eval-held-out prompts excluded
+- eval overlap: **0** (200 held-out prompts)
+- cache: `data/pretok/sft_v4b`, **232,304 tokens**, SHA-256
+  `b664111ccc49c280…`
+- manifest: `research/results/sft_v4b_manifest.json`
+- if used, change `--train`, `--cache-dir`, `--out` and result names; start at
+  1,200 steps
+
+Do not run B before seeing A's gate; it doubles safety share less and may trade
+safety for multi.
+
 ## When the v4 checkpoint lands
 
 0. Optional one-command runner:

@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOKENIZER = ROOT / "checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json"
+TOKENIZER = ROOT / "data/chat_en_bpe8k.json"
 END_ID = 2
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z']+")
 

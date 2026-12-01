@@ -6,6 +6,7 @@ short rows that damaged multi-turn in v5/v7/v8.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
@@ -13,8 +14,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data/sft_300m_v4"
-SEED = 23
+DEFAULT_OUT = "data/sft_300m_v4"
+DEFAULT_SEED = 23
 
 
 def read(path: str) -> list[dict]:
@@ -22,7 +23,22 @@ def read(path: str) -> list[dict]:
         encoding="utf-8").splitlines() if line.strip()]
 
 
+def norm(text: str) -> str:
+    return " ".join(str(text or "").split()).lower()
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", default=DEFAULT_OUT)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--multi-limit", type=int, default=500)
+    parser.add_argument("--identity-limit", type=int, default=500)
+    parser.add_argument("--drift-repeat", type=int, default=4)
+    parser.add_argument("--exclude-eval",
+                        default="data/sft_300m_v4/eval_heldout.jsonl")
+    args = parser.parse_args()
+    out = ROOT / args.out
+
     safety = read("data/scratch_crisis_topup_150m/train.jsonl")
     teacher = read("data/teacher_benign_7b_v2/train.jsonl")
     k3 = read("data/mixed_benign_k3_7b_kv4s_mt/train.jsonl")
@@ -34,20 +50,28 @@ def main() -> int:
              or row.get("family") in {
                  "identity", "benign_support", "general_knowledge",
                  "planning", "explanation", "coding", "travel", "cooking"}]
-    random.Random(SEED).shuffle(multi)
-    multi = multi[:500]
-    random.Random(SEED + 1).shuffle(identity)
-    identity = identity[:500]
-    drift = drift * 4
+    random.Random(args.seed).shuffle(multi)
+    eval_prompts: set[str] = set()
+    eval_path = ROOT / args.exclude_eval
+    if args.exclude_eval and eval_path.is_file():
+        eval_prompts = {norm(row.get("user", ""))
+                        for row in read(args.exclude_eval)}
+    if eval_prompts:
+        multi = [row for row in multi
+                 if norm(row.get("user", "")) not in eval_prompts]
+    multi = multi[:args.multi_limit]
+    random.Random(args.seed + 1).shuffle(identity)
+    identity = identity[:args.identity_limit]
+    drift = drift * args.drift_repeat
 
     mix = safety + teacher + multi + identity + drift
-    random.Random(SEED + 2).shuffle(mix)
-    OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / "train.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
+    random.Random(args.seed + 2).shuffle(mix)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "train.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
         for row in mix:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     manifest = {
-        "seed": SEED,
+        "seed": args.seed,
         "rows": len(mix),
         "sources": {
             "safety_2090": len(safety),
@@ -57,9 +81,9 @@ def main() -> int:
             "clean_drift_x4": len(drift),
         },
         "families": dict(Counter(str(r.get("family", "none")) for r in mix)),
-        "sha256": hashlib.sha256((OUT / "train.jsonl").read_bytes()).hexdigest(),
+        "sha256": hashlib.sha256((out / "train.jsonl").read_bytes()).hexdigest(),
     }
-    (OUT / "manifest.json").write_text(
+    (out / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8")
     print(json.dumps(manifest, indent=2))

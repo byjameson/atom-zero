@@ -20,7 +20,7 @@ from tokenizers import Tokenizer
 from research.make_corpus_v5 import END_ID, clean, quality_ok, stream
 
 ROOT = Path(__file__).resolve().parents[1]
-TOKENIZER = ROOT / "checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json"
+TOKENIZER = ROOT / "data/chat_en_bpe8k.json"
 DEFAULT_MARGIN = 1024
 
 

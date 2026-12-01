@@ -48,7 +48,7 @@ def main() -> int:
     parser.add_argument("--corpus", default="data/scratch_corpus_v4/tokens.bin")
     parser.add_argument(
         "--tokenizer",
-        default="checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json")
+        default="data/chat_en_bpe8k.json")
     parser.add_argument("--eval-out", default="research/results/eval_v4_final.json")
     parser.add_argument("--common-corpus",
                         default="data/eval_common/wikitext103_val.bin")
@@ -76,7 +76,9 @@ def main() -> int:
     tokenizer = Path(args.tokenizer)
     if not tokenizer.is_absolute():
         tokenizer = ROOT / tokenizer
-    if tokenizer.is_file() and not (out / "chat_en_bpe8k.json").exists():
+    if not tokenizer.is_file():
+        raise SystemExit(f"tokenizer missing: {tokenizer}")
+    if not (out / "chat_en_bpe8k.json").exists():
         shutil.copy2(tokenizer, out / "chat_en_bpe8k.json")
     print(json.dumps({"stripped_bytes": dst.stat().st_size}), flush=True)
 

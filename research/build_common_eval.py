@@ -12,7 +12,7 @@ from pathlib import Path
 from tokenizers import Tokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
-TOKENIZER = ROOT / "checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json"
+TOKENIZER = ROOT / "data/chat_en_bpe8k.json"
 OUT = ROOT / "data/eval_common"
 END_ID = 2
 

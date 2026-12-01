@@ -88,6 +88,9 @@ def main() -> int:
     run_dir = (Path(args.run_dir) if args.run_dir
                else newest_run_dir(Path(args.run_root)))
     out = Path(args.checkpoint_out)
+    tokenizer = ROOT / "data/chat_en_bpe8k.json"
+    if not tokenizer.is_file():
+        raise SystemExit(f"missing tokenizer: {tokenizer}")
     sft = Path(args.sft_out)
     finalize = ROOT / "scripts/vastai/finalize_v4.py"
     finetune = ROOT / "research/finetune_copy_control.py"
@@ -143,8 +146,8 @@ def main() -> int:
     else:
         report["stages"].append({"stage": "finalize", "skipped": True})
 
-    tokenizer = ROOT / "checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json"
-    if tokenizer.is_file() and not (out / "chat_en_bpe8k.json").exists():
+    tokenizer = ROOT / "data/chat_en_bpe8k.json"
+    if not (out / "chat_en_bpe8k.json").exists():
         shutil.copy2(tokenizer, out / "chat_en_bpe8k.json")
         report["stages"].append({"stage": "tokenizer_copy", "path": str(out)})
 

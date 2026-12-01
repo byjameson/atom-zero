@@ -52,6 +52,22 @@ The archive tool verifies every remote file size before deleting anything; an
 independent SFTP recursive listing after the run matched the upload report
 exactly. `ARCHIVE_LINEAGE=0`.
 
+## Active tokenizer
+
+The lineage archive removed `checkpoints/atom-zero-150m-crisis-topup-v1`, which
+several scripts used as their default tokenizer path. The tokenizer is an
+**active dependency**, not an archive-only artifact:
+
+- canonical copy: `data/chat_en_bpe8k.json`
+- bytes: **551,291**
+- SHA-256: `158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339`
+- legacy path restored for old scripts:
+  `checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json`
+
+`finalize_v4.py`, `run_v4_pipeline.py`, `make_corpus_v5.py`,
+`topup_corpus_v5.py` and `build_common_eval.py` now default to the canonical
+`data/` path. Do not archive or delete it without updating those defaults.
+
 ## Access from Windows
 
 Use `sftp`/`scp` with the desktop credentials file. The Storage Box does not
