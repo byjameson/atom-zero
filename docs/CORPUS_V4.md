@@ -49,6 +49,15 @@ tokens, 19,668 docs) to reach:
 
 The supervisor accepts this manifest and launches the A100 run.
 
+Private HF artifacts (uploaded before the instance):
+
+- dataset `byjameson/atom-zero-corpus-v4` → `tokens.bin` 3,000,047,934 B
+- model `byjameson/atom-zero-300m-pretrain` → `model.pt` 1,146,570,842 B
+
+Live run: Vast instance **63468137**, A100 SXM4 40GB, `atom-zero-300m-v4`,
+step 51 at **41,322 tok/s**, loss 1.581; ETA ~10h, auto-destroy by the
+launcher. Logs: `/workspace/out/job.log` on the instance.
+
 ## Training plan
 
 - Initialize from the 300M pretrain checkpoint
