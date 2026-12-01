@@ -5,14 +5,17 @@ result is useful: it shows the cost/win-rate wall before any live discussion.
 
 ## Setup
 
-- Data: Binance USDⓈ-M public klines, 90 days
+- Data: Binance USDT-margined public klines; 365 days for 1h and 90 days for
+  5m/15m
   - BTCUSDT 5m: 25,920 bars
   - ETHUSDT 5m: 25,920 bars
   - BTCUSDT 15m: 8,640 bars
+  - BTCUSDT/ETHUSDT 1h: 8,760 bars (365 days)
 - Costs: taker **4 bps** + adverse slippage **1 bp**; funding 0 (not replayed yet)
 - Risk: **1% equity target / 1% equity stop**, 20% margin, 5x leverage,
   2x notional cap -> 1x equity notional, time stop 30 bars
-- Walk-forward: 5m train 3,000 / test 750; 15m train 2,000 / test 500
+- Walk-forward: 5m train 3,000 / test 750; 15m train 2,000 / test 500;
+  1h train 3,000 / test 750
 - Grids:
   - breakout lookback `[10, 20, 30, 40]`
   - mean reversion window `[20, 40, 60]`, entry z `[1.5, 2.0, 2.5]`, exit 0.5
@@ -30,6 +33,10 @@ result is useful: it shows the cost/win-rate wall before any live discussion.
 | BTC 15m filtered breakout | 128 | 43.0% | **-17.0%** | 0.707 | 17.7% | 23% | fail |
 | ETH 15m filtered breakout | 164 | 52.4% | **-2.9%** | 0.962 | 10.2% | 46% | fail |
 | ETH 15m filtered, half-cost sensitivity | 169 | 51.5% | **+0.9%** | 1.012 | 8.5% | 46% | fail |
+| BTC 1h breakout (365d) | 239 | 47.7% | **-27.5%** | 0.786 | 28.0% | 29% | fail |
+| BTC 1h filtered (365d) | 179 | 49.7% | **-14.2%** | 0.847 | 20.1% | 43% | fail |
+| ETH 1h breakout (365d) | 243 | 47.3% | **-31.4%** | 0.766 | 37.7% | 29% | fail |
+| ETH 1h filtered (365d) | 167 | 45.5% | **-28.7%** | 0.704 | 31.4% | 14% | fail |
 
 Fees alone were **$1,159-$4,766** per run on $10k starting equity. The
 break-even win rate for a 1% target / 1% stop with ~0.1% round-trip cost is
@@ -41,6 +48,10 @@ breakout improves BTC 15m from -32.1% to -17.0% and ETH 15m from -14.3% to
 -2.9%, but neither reaches the gate. Halving costs on ETH 15m filtered turns
 the return slightly positive (+0.9%, PF 1.012), yet only 46% of folds are
 positive and PF is below 1.10. That is fee-dependence, not a robust edge.
+
+The 1h/365-day runs also fail: the filter helps BTC 1h (-27.5% ->
+-14.2%) but not enough, and ETH 1h is worse. Win rates stay around 45-50%,
+below the ~54-56% break-even for a 1%/1% profile after costs.
 
 No strategy in this run is cleared for paper trading.
 
@@ -58,8 +69,8 @@ Test one at a time, keep all results, no cherry-picking:
 
 1. ~~Simple trend/volatility filter~~ **tested**: improved results but still
    failed; do not tune the same 90-day window further.
-2. **Higher timeframe**: 1h/4h, fewer trades and lower fee drag, still
-   short-term.
+2. ~~Higher timeframe~~ **tested**: 1h/365d also failed; do not keep
+   searching indicators on the same data.
 3. **Maker/limit entries**: lower fees, but model queue/fill risk honestly.
 4. **Funding/basis**: delta-neutral carry rather than directional 1% scalps.
 5. **Asymmetric profile**: e.g. 2% target / 1% stop, only if the user approves

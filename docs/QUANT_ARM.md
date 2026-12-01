@@ -106,9 +106,9 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 
 - Package: `quant/quantbot`, tests: `quant/tests`
 - **29 tests passed** locally and on the VMware Ubuntu VM
-- Binance 90-day BTCUSDT/ETHUSDT 5m and 15m data downloaded
-- 90-day walk-forward: all baselines failed; filtered breakout improved but
-  still failed. See `quant/results/SUMMARY.md`
+- Binance 90-day BTCUSDT/ETHUSDT 5m and 15m, plus 365-day 1h data
+- Walk-forward: all baselines and the filtered breakout failed; filtered
+  breakout improved BTC 1h but still lost. See `quant/results/SUMMARY.md`
 - Live orders disabled by default; testnet requires explicit credentials
 
 ## Honest limits
