@@ -15,6 +15,7 @@ from .costs import GasModel
 from .evm import fetch_v2_pool
 from .security import fetch_token_security, risk_reasons
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
+from .triangular import PoolBook, scan_cycle
 from .v2 import V2Pool, quote_v2
 from .v3 import V3Pool, quote_v3
 
@@ -154,6 +155,42 @@ def cmd_security(args) -> int:
     return 0
 
 
+def cmd_scan_triangle_bsc(args) -> int:
+    rpc = args.rpc or BSC.rpc_url
+    pools = []
+    pairs = {}
+    for token0, token1, symbol0, symbol1 in (
+            (WBNB, USDT_BSC, "WBNB", "USDT"),
+            (USDT_BSC, BUSD_BSC, "USDT", "BUSD"),
+            (BUSD_BSC, WBNB, "BUSD", "WBNB")):
+        pool, pair = fetch_v2_pool(
+            rpc, BSC.factory, token0, token1, symbol0, symbol1,
+            args.fee_bps, decimals0=18, decimals1=18)
+        pools.append(pool)
+        pairs[f"{symbol0}/{symbol1}"] = pair
+    book = PoolBook(pools)
+    gas = GasModel(gas_units=args.gas_units,
+                   base_fee_gwei=args.base_fee_gwei,
+                   priority_fee_gwei=args.priority_fee_gwei,
+                   native_usd=args.native_usd)
+    cycles = [["WBNB", "USDT", "BUSD", "WBNB"],
+              ["WBNB", "BUSD", "USDT", "WBNB"]]
+    best = None
+    for path in cycles:
+        candidate = scan_cycle(book, path, args.max_input, steps=args.steps,
+                               gas=gas, token_in_usd=args.token_in_usd)
+        if candidate and (best is None
+                          or candidate.net_profit_usd > best.net_profit_usd):
+            best = candidate
+    print(json.dumps({
+        "chain": "bsc",
+        "pairs": pairs,
+        "gas_usd": gas.gas_usd(),
+        "best": asdict(best) if best else None,
+    }, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -259,6 +296,19 @@ def main() -> int:
     monitor.add_argument("--interval", type=float, default=5.0)
     monitor.add_argument("--out", default="data/bsc_monitor.jsonl")
     monitor.set_defaults(func=cmd_monitor_bsc)
+
+    triangle = sub.add_parser("scan-triangle-bsc",
+                              help="read-only Pancake triangular cycle scan")
+    triangle.add_argument("--fee-bps", type=float, default=25.0)
+    triangle.add_argument("--max-input", type=float, default=10.0)
+    triangle.add_argument("--steps", type=int, default=100)
+    triangle.add_argument("--token-in-usd", type=float, default=560.0)
+    triangle.add_argument("--rpc", default="")
+    triangle.add_argument("--gas-units", type=float, default=250_000.0)
+    triangle.add_argument("--base-fee-gwei", type=float, default=1.0)
+    triangle.add_argument("--priority-fee-gwei", type=float, default=0.0)
+    triangle.add_argument("--native-usd", type=float, default=600.0)
+    triangle.set_defaults(func=cmd_scan_triangle_bsc)
 
     arb = sub.add_parser("arb-v2", help="scan cross-DEX v2 arbitrage")
     arb.add_argument("--token0", required=True)

@@ -22,8 +22,9 @@ measure whether a spread survives **after** costs.
 - **Gas model**: gas units × (base + priority) × native USD.
 - **Risk allowlist**: allowed tokens, max trade USD, max slippage, min liquidity.
 - **Token safety**: read-only GoPlus honeypot/tax/holder checks.
+- **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX.
 - **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
-  `monitor-bsc`, `quote-jupiter`, `security`.
+  `monitor-bsc`, `scan-triangle-bsc`, `quote-jupiter`, `security`.
 
 ## Quickstart
 
@@ -47,11 +48,13 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 19 passed
+web3/tests: 22 passed
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   reserves 13,372 WBNB / 7,502,248 USDT
   1 WBNB quote -> 559.59 USDT, fee 25 bps
+BSC triangular WBNB/USDT/BUSD (live):
+  best net -$0.447 at 0.1 WBNB; gas $0.15
 BSC token safety (live GoPlus):
   WBNB: no honeypot, 0% tax, 9,024,160 holders, no risk reasons
 BSC Pancake/BiSwap/MDEX scan (10 WBNB max, live):
