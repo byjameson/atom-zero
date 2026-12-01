@@ -42,9 +42,10 @@ hash, tokenizes with the 8k BPE and appends `<|end|>`. Smoke test:
 - 14 layers, width 1,280, 16 heads, FF 5,120, 512 context.
 - Batch 8 x accum 8 x seq 512 on a Vast A100 40GB.
 - 1.5B tokens at the measured ~33.5k tok/s ≈ **12.5 h / ~$7**.
-- The stripped checkpoint has `step=total_steps=18,311`; resuming with a new
-  longer schedule needs a small `--total-steps`/`--init` patch in
-  `research/train_dense_lm.py` before launch.
+- The stripped checkpoint has `step=total_steps=18,311`. `train_dense_lm.py`
+  now has `--init <checkpoint/model.pt>` for a fresh optimizer/schedule and
+  `--total-steps` to override the schedule length. A 1.5B-token run at
+  64 sequences/step needs about 45,776 steps.
 - After pretrain: re-run the 300M SFT/safety top-up and the full gate. Do not
   assume behavior follows loss.
 

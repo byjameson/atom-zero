@@ -142,7 +142,15 @@ def main() -> int:
                         help="stop after this many sampled tokens (0 = steps)")
     parser.add_argument("--resume", action="store_true",
                         help="resume from <out>/model.pt if it exists")
+    parser.add_argument("--init", default="",
+                        help="initialize weights from a checkpoint/model.pt and "
+                             "start a fresh optimizer/schedule")
+    parser.add_argument("--total-steps", type=int, default=0,
+                        help="override the total schedule length (0 = steps or "
+                             "the resumed checkpoint value)")
     args = parser.parse_args()
+    if args.init and args.resume:
+        raise SystemExit("--init and --resume are mutually exclusive")
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
@@ -167,6 +175,16 @@ def main() -> int:
     start_step = 0
     total_steps = args.steps
     seen = 0
+    if args.init:
+        init_path = Path(args.init)
+        if not init_path.is_absolute():
+            init_path = ROOT / init_path
+        checkpoint = torch.load(init_path, map_location=device,
+                                weights_only=False)
+        model.load_state_dict(checkpoint["state"])
+        print(json.dumps({"initialized": str(init_path),
+                          "source_step": checkpoint.get("step"),
+                          "source_tokens": checkpoint.get("seen")}), flush=True)
     if args.resume and (out / "model.pt").exists():
         checkpoint = torch.load(out / "model.pt", map_location=device,
                                 weights_only=False)
@@ -185,6 +203,8 @@ def main() -> int:
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
                           "seen": seen}), flush=True)
+    if args.total_steps:
+        total_steps = int(args.total_steps)
     if total_steps <= start_step:
         raise SystemExit("total_steps must exceed the resumed step")
     log = (out / "train_log.jsonl").open(
