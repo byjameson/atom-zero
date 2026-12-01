@@ -1,0 +1,43 @@
+# Artifact storage
+
+Date: 2026-12-01
+
+## New primary storage
+
+Hetzner Storage Box:
+
+- host: `u734861.your-storagebox.de`
+- user: `u734861`
+- password: in `C:\Users\biris\Desktop\storage box.txt` (never commit)
+- protocol: **SFTP/SCP only**; remote shell `exec` is disabled
+- layout: `/atomzero-archive/<date>/...`
+
+The 2026-11-30 archive was moved here:
+
+| path | files | bytes |
+|---|---:|---:|
+| `/atomzero-archive/2026-11-30/checkpoints` | 35 | 5,623,214,631 |
+| `/atomzero-archive/2026-11-30/dist` | 9 | 1,872,394,694 |
+| **total** | **44** | **7,487,893,361** |
+
+Moved contents:
+
+- `checkpoints/`: self-edit cycle2/cycle3 echo, seed13/17/23, v3-proposed,
+  echo-avg-34-c3, pilot-320
+- `dist/`: atom-zero-150m-3.3.0 and 3.4.0 stage copies
+
+Verification: server file count **44** and byte sum **7,487,893,361** matched
+the Storage Box recursive listing exactly. After the match the old
+`/root/atomzero-archive/2026-11-30` was deleted from `root@116.203.85.37`;
+the server now has no `atomzero-archive` directory and **121 GB free**.
+
+## Access from Windows
+
+Use `sftp`/`scp` with the desktop credentials file. The Storage Box does not
+provide a shell, so `rsync` is not available; use `scp -r` or `sftp put -r`.
+For scripted access, `paramiko` over SFTP works.
+
+## Server
+
+`root@116.203.85.37` is CPU-only personal storage. Do not write new archives
+there now that the Storage Box is primary. Never delete user files there.
