@@ -1,5 +1,7 @@
 ﻿# Next session - Atom Zero 3.7.0 (routed 300M bundle)
 
+Dashboard for all three arms: `docs/PROJECTS.md`.
+
 Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 (weights `3.7.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
 
