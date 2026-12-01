@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from itertools import product
 from pathlib import Path
 
+from .adaptive import run_adaptive
 from .arbitrage import scan_v2_arbitrage
 from .chains import (APESWAP_FACTORY, BAKERYSWAP_FACTORY, BSC,
                      BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY, USDT_BSC, WBNB)
@@ -21,7 +22,8 @@ from .paper_book import PaperBook, update_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .token_scan import (scan_pools, scan_trending, validate_pool,
                          walkforward_pool)
-from .trades import build_bars, collect_v2_swaps, fetch_v2_swaps
+from .trades import (build_bars, collect_v2_swaps, fetch_v2_swaps,
+                     read_swaps)
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -504,22 +506,7 @@ def cmd_walkforward_trailing(args) -> int:
 
 
 def _read_swaps(path: str) -> list:
-    from .trades import Swap
-    rows = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        payload = json.loads(line)
-        rows.append(Swap(
-            block=int(payload["block"]), tx_hash=str(payload["tx_hash"]),
-            log_index=int(payload["log_index"]), ts=int(payload["ts"]),
-            amount0_in=int(payload["amount0_in"]),
-            amount1_in=int(payload["amount1_in"]),
-            amount0_out=int(payload["amount0_out"]),
-            amount1_out=int(payload["amount1_out"]),
-            price=float(payload["price"]), side=str(payload["side"]),
-            quote_volume=float(payload["quote_volume"])))
-    return rows
+    return read_swaps(path)
 
 
 def cmd_collect_trades(args) -> int:
@@ -580,6 +567,20 @@ def cmd_trade_backtest(args) -> int:
         "trades": [asdict(trade) for trade in result.trades],
     }, indent=2))
     return 0
+
+
+def cmd_adaptive_trades(args) -> int:
+    swaps = _read_swaps(args.input)
+    bars = build_bars(swaps, interval_s=args.interval,
+                      start_ts=args.start_ts or None,
+                      end_ts=args.end_ts or None)
+    result = run_adaptive(
+        args.pool or args.input, bars,
+        train_bars=args.train_bars, test_bars=args.test_bars,
+        step_bars=args.step_bars, fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps)
+    print(json.dumps(asdict(result), indent=2))
+    return 0 if result.passed else 2
 
 
 def cmd_research_loop(args) -> int:
@@ -926,6 +927,20 @@ def main() -> int:
     tbt.add_argument("--invert", action="store_true")
     add_strategy_args(tbt)
     tbt.set_defaults(func=cmd_trade_backtest)
+
+    at = sub.add_parser("adaptive-trades",
+                        help="out-of-sample adaptive walk-forward on collected swaps")
+    at.add_argument("--input", required=True)
+    at.add_argument("--pool", default="")
+    at.add_argument("--interval", type=int, default=10)
+    at.add_argument("--train-bars", type=int, default=60)
+    at.add_argument("--test-bars", type=int, default=30)
+    at.add_argument("--step-bars", type=int, default=30)
+    at.add_argument("--fee-bps", type=float, default=10.0)
+    at.add_argument("--slippage-bps", type=float, default=10.0)
+    at.add_argument("--start-ts", type=int, default=0)
+    at.add_argument("--end-ts", type=int, default=0)
+    at.set_defaults(func=cmd_adaptive_trades)
 
     loop_p = sub.add_parser("research-loop",
                             help="scan, validate and register paper candidates")

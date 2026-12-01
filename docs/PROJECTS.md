@@ -14,9 +14,9 @@ clear.
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
   multi-heavy B SFT + gate only if A is not `promotable`.
-- **Corpus v6:** **5,962,350,697 tokens / 11,924,701,394 bytes** built;
-  FineWeb-Edu top-up to 6B is running. HF upload is paused until after the v4
-  checkpoint download.
+- **Corpus v6:** **6,000,003,750 tokens / 12,000,007,500 bytes** complete;
+  manifest/VDL consistent, validation 0 failures. HF upload is paused until
+  after the v4 checkpoint download.
 - No 3.8.0 checkpoint or release exists yet. Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
 - 3.7.0 remains the released model (copy 69.0, multi both 86.5, drift 30.5).
@@ -50,7 +50,7 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **81 tests passed** locally and on the VM.
+- **84 tests passed** locally and on the VM.
 - Research loop: trending + new-pool sources, GoPlus security, non-overlapping
   walk-forward, candidate registry, forward paper book. New-pool scan found 2
   screened candidates and rejected both (few_holders). Entry-mode branch:
@@ -64,8 +64,10 @@ clear.
   backfill FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors, 46 bars
   each, validation every 5 min with a 90-bar window. First full 10s validation:
   all 4 rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
-  3 windows each; 0 paper). Short 10s samples are negative after costs, so
-  longer forward collection is required.
+  3 windows each; 0 paper). Adaptive out-of-sample (train 60, test 30): FIGHT
+  1/6 positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007; WBNB 0/6,
+  -0.164; all failed. Short 10s samples are negative after costs, so longer
+  forward collection is required.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.

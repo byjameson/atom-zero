@@ -2,6 +2,11 @@
 
 Started: 2026-12-01
 
+Status 2026-12-01: **complete**. `tokens.bin` is **12,000,007,500 bytes =
+6,000,003,750 tokens**; EOF = VDL = path size; manifest consistent; tail
+sample 0 invalid tokens; `validate_corpus.py` 0 failures. HF upload is pending
+until after the v4 checkpoint download so it does not compete for bandwidth.
+
 The v4/v5 corpora are 1.5B tokens for a 286.6M model = **5.2 tokens/param**,
 well below the compute-optimal ~20. Corpus v6 scales the natural-text-first
 recipe to **6B tokens**, so the same 300M architecture gets ~21 tokens/param.

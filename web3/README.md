@@ -43,6 +43,9 @@ measure whether a spread survives **after** costs.
   registry and feeds the paper allocator.
 - **Entry modes**: breakout (default), momentum and mean-reversion entries share
   the same trailing/hard-stop exit; no fixed profit cap.
+- **Adaptive out-of-sample validation**: each fold picks the best grid cell on
+  a training window and applies it to the next disjoint test window, so the
+  selection process is tested, not just the best in-sample cell.
 - **Persistent paper book**: forward-only JSON state; processes only new candles
   and never touches a wallet.
 - **Portfolio allocator**: ranks validated paper candidates by a risk-adjusted
@@ -121,7 +124,7 @@ It writes `research/registry_10s.json`, `data/paper_10s.json` and
 Latest checks:
 
 ```text
-web3/tests: 81 passed locally and on the VM
+web3/tests: 84 passed locally and on the VM
 10s forward loop (4 pools: FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2):
   1,000-block backfill: FIGHT 904 swaps, RIVER 545, WBNB/USDT 191; 0 errors
   46 x 10s bars per pool after the first minutes; status `collecting` until
@@ -130,6 +133,9 @@ web3/tests: 81 passed locally and on the VM
   -> paper/allocator
   first full validation: all 4 rejected. WBNB -1.07%, RIVER -0.20%,
   FIGHT -0.97%, IDOL -0.19% median return; 3 windows each; 0 paper.
+  adaptive out-of-sample (train 60 bars, test 30, 30-bar step):
+  FIGHT 1/6 positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007;
+  WBNB 0/6, -0.164 -> all failed; no paper.
 Sub-minute trade collector (BSC on-chain Swap logs, JSON-RPC):
   WBNB/USDT V2: 211 swaps -> 46 bars at 10s
   ARK/USDT V2: 355 swaps -> 46 bars at 10s
