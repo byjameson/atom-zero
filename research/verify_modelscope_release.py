@@ -6,6 +6,7 @@ downloads every part and compares its SHA-256 with the local split.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import urllib.request
@@ -28,6 +29,8 @@ def main() -> int:
     parser.add_argument("--weights", default="model.pt")
     parser.add_argument("--part-mb", type=int, default=8)
     parser.add_argument("--hash", action="store_true")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="parallel part downloads for --hash (default: 1)")
     args = parser.parse_args()
 
     weights = ROOT / args.stage / args.weights
@@ -67,24 +70,32 @@ def main() -> int:
           and not report["single_weights"])
 
     if args.hash:
-        mismatches = []
-        with weights.open("rb") as handle:
-            for index in range(expected):
+        def check_part(index: int):
+            with weights.open("rb") as handle:
+                handle.seek(index * part_size)
                 local = handle.read(part_size)
-                name = f"{prefix}{index:02d}"
-                url = (f"https://modelscope.cn/models/{args.repo}/resolve/"
-                       f"master/{name}")
-                try:
-                    with urllib.request.urlopen(url, timeout=120) as response:
-                        remote = response.read()
-                except Exception as exc:
-                    mismatches.append({"part": name,
-                                       "error": type(exc).__name__})
-                    continue
-                if len(remote) != len(local) or sha256_bytes(remote) != sha256_bytes(local):
-                    mismatches.append({"part": name,
-                                       "local": len(local),
-                                       "remote": len(remote)})
+            name = f"{prefix}{index:02d}"
+            url = (f"https://modelscope.cn/models/{args.repo}/resolve/"
+                   f"master/{name}")
+            try:
+                with urllib.request.urlopen(url, timeout=120) as response:
+                    remote = response.read()
+            except Exception as exc:
+                return {"part": name, "error": type(exc).__name__}
+            if (len(remote) != len(local)
+                    or sha256_bytes(remote) != sha256_bytes(local)):
+                return {"part": name, "local": len(local),
+                        "remote": len(remote)}
+            return None
+
+        workers = max(1, int(args.workers))
+        if workers == 1:
+            results = [check_part(index) for index in range(expected)]
+        else:
+            with concurrent.futures.ThreadPoolExecutor(
+                    max_workers=workers) as pool:
+                results = list(pool.map(check_part, range(expected)))
+        mismatches = [item for item in results if item]
         report["hashed_parts"] = expected - len(mismatches)
         report["mismatches"] = mismatches
         ok = ok and not mismatches

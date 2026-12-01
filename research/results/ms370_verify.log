@@ -1,0 +1,19 @@
+{
+  "repo": "byjameson/atom-zero-300m",
+  "files": 291,
+  "parts": 284,
+  "expected_parts": 284,
+  "part_bytes": 2376990091,
+  "weights_bytes": 2376990091,
+  "join_parts": true,
+  "card_version": true,
+  "single_weights": false,
+  "hashed_parts": 284,
+  "mismatches": [],
+  "ok": true,
+  "retry_parts": [
+    "model.pt.part180",
+    "model.pt.part182"
+  ],
+  "retry_ok": true
+}

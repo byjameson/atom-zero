@@ -75,7 +75,8 @@ New posts only; 3.6 and older posts were not edited.
   `atomzero --version` prints `atomzero 3.7.0`.
 - Staged bundle loads through the packaged router (`base_state` + `state`) and
   generates a copy prompt on CPU.
-- ModelScope: **291 files, 284/284 parts**, part bytes and joined size match
-  the 2,376,990,091-byte stage; card version 3.7.0. Full per-part hash is
-  running in `research/results/ms370_verify.log`.
+- ModelScope: **291 files, 284/284 parts hashed, 0 mismatches**; part bytes
+  and joined size match the 2,376,990,091-byte stage; card version 3.7.0.
+  Two parallel-download timeouts (part180/part182) were retried and matched
+  (`research/results/ms370_verify.log`).
 - VM suite: **1885 passed / 70.56 s**, benchmark **20/20**.
