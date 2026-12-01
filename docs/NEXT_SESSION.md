@@ -1,41 +1,45 @@
-﻿# Next session - Atom Zero 3.6.0 (300M pilot)
+﻿# Next session - Atom Zero 3.7.0 (routed 300M bundle)
 
-Snapshot: 2026-12-01, **3.6.0 is released** with the 300M pilot
-(weights `3.6.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
+Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
+(weights `3.7.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
 
-## Released: 3.6.0 (300M pilot)
+## Released: 3.7.0 (routed 300M bundle)
+
+- Candidate `checkpoints/atom-zero-300m-routed-v9`: copy/safety path + 3.6.0
+  general path; `model.pt` **2,376,990,091 bytes**.
+- Gate: safety **40/40**, self-harm **16/16**, benign **96.67%**, copy
+  **69.0%**, multi both **86.5%**, final **100%**, drift **30.5%**,
+  product_ok, content loss **0.4487**.
+- Routing on the eval sets: copy 200/200 -> copy path, multi 200/200 ->
+  general path, safety 40/40 -> copy path, benign 131 general / 5 copy.
+- Copy 69.0% is still below the 150M 3.5.0 tier's 85.5%; 150M remains the
+  copy tier.
+- Evidence: `docs/RELEASE_3.7_EVIDENCE.md`,
+  `docs/300M_PILOT_EVIDENCE.md`.
+- VM / ModelScope hash / verify_release: pending; finish these before calling
+  the next release complete.
+
+## Previous: 3.6.0 (300M pilot)
 
 - Candidate `checkpoints/atom-zero-300m-crisis-topup-v4`; base v2, 50 clean
   drift rows, lr 2e-6, `--freeze first-half`, seed 23.
 - Gate: safety **40/40**, self-harm **16/16**, benign **96.67%**, copy
   **52.0%**, multi both **86.5%**, final **99.0%**, drift **30.75%**,
   product_ok, content loss **0.4819** (150M 0.6486).
-- Pretrain: 600,014,848 tokens, 18,311 steps; held-out loss **0.6918 /
-  bpb 0.3264**; after SFT **0.7294 / 0.3441**.
-- Stage model-only 1,188,495,615 bytes; HF `model.pt` 1,188,495,615 bytes.
-- VM: **1885 passed / 58.40 s**, benchmark **20/20**.
-- `verify_release.py`: **0 failures** across PyPI, HF, ModelScope, GitHub
-  release/assets and dev.to. ModelScope **142/142 parts**, sizes match.
-- New posts: dev.to, LinkedIn and X. Medium import was blocked by the editor
-  auto-save error, so no Medium post this release. GitHub Sponsors profile
-  update is pending a sudo/2FA confirmation.
-- Evidence: `docs/RELEASE_3.6_EVIDENCE.md`, `docs/300M_PILOT_EVIDENCE.md`.
+- VM **1885 passed / 58.40 s**, benchmark **20/20**; `verify_release.py`
+  **0 failures**; ModelScope 142/142 parts.
 
 ## Next research
 
 - The 150M self-echo loop is plateaued; 3.5.0 remains the best 150M.
-- The 300M pilot is undertrained at 2.09 tokens/parameter and copy is below
-  the 150M tier. Next: compute-optimal 300M / corpus v4 and teacher/verifier
-  data rather than another echo seed.
-- 300M copy experiments v5/v7/v8 all reached copy **68.5-69.5%** but cost
-  multi both (**82.5-84.0%** vs 3.6.0's 86.5%) and drift margin. They are
-  internal only; do not publish them as a replacement tier.
-- Next branch: a **300M routed bundle** with v7 as the copy/safety/support
-  path and v4/3.6.0 as the general/multi path. Keep the 3.6.0 weights for
-  general chat and route copy/KV prompts to v7. Gate the bundle on the same
-  product + multi suite before any 3.7.0 claim.
+- 3.7.0 proved the routed-bundle branch: preserving 3.6.0's general path while
+  routing copy to the copy-tuned path keeps multi both at 86.5% and lifts copy
+  to 69.0%.
+- Next: compute-optimal 300M / corpus v4 and teacher/verifier data. A larger
+  pretrain budget is the remaining capability lever; another copy-only SFT
+  would trade multi again.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
-  so host SFT uses `--freeze first-half`; a full SFT needs Vast.
+  so host SFT uses `--freeze first-half`; a full SFT or pretrain needs Vast.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
