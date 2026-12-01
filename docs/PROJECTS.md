@@ -1,6 +1,6 @@
 # Project dashboard
 
-Date: 2026-12-01 20:00 local
+Date: 2026-12-02 01:55 local
 
 Two active arms: **Atom Zero** and **Streamft**. Web3 is a paused research
 archive; Binance quant is frozen. They share the rule: **no live money without a
@@ -23,11 +23,20 @@ credit/result is clear.
   first half frozen. Copy triage exact **0.85** / key **0.90**, product-sized
   stage4 exact **0.805** / key **0.845**; checkpoint content **0.3038** (3.7
   bar 0.4487); safety **1.0**.
-- **Routed v13 passed the gate; 3.8.0 is being published.** Three paths:
-  3.7 behavior base (safety/identity), 3.7 benign echo, and v4bc copy/content.
-  Gate: copy **0.805**, benign **0.966667**, multi both **0.865**, drift
-  **0.305**, content **0.3038**, safety **1.0**, self-harm **0/16**,
-  product_ok. Strict checker: **release_ok true** (exit 0).
+- **3.8.0 released.** Three paths: 3.7 behavior base (safety/identity), 3.7
+  benign echo, and v4bc copy/content. Gate: copy **0.805**, benign
+  **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,
+  safety **1.0**, self-harm **0/16**, product_ok. Strict checker:
+  **release_ok true** (exit 0). PyPI, HF, ModelScope, GitHub and tag `v3.8.0`
+  are live; `verify_release.py` **0 failures**; VM **1980 passed / 20/20**.
+- **3.8.0 links:** PyPI `https://pypi.org/project/atomzero/3.8.0/`, GitHub
+  `https://github.com/byjameson/atom-zero/releases/tag/v3.8.0`, HF
+  `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
+  `https://modelscope.cn/models/byjameson/atom-zero-300m`.
+- **3.8.0 posts:** dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-380-a-300m-three-path-model-that-recovered-copy-without-losing-safety-1hkf`,
+  X `https://x.com/aigokhan/status/2127905382270210302`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7533671300817666048/`.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
@@ -36,12 +45,13 @@ credit/result is clear.
   manifest/VDL consistent, validation 0 failures. Uploaded to private
   `byjameson/atom-zero-corpus-v6`; remote sizes match and SHA-256
   `76503c41...` matches the local file.
-- No 3.8.0 checkpoint or release exists yet. Release bar:
+- **3.8.0 is the released model** (copy 80.5, benign 96.67, multi both 86.5,
+  drift 30.5, content 0.3038). Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
-- 3.7.0 remains the released model (copy 69.0, multi both 86.5, drift 30.5).
+- 3.7.0 remains the previous release (copy 69.0, multi both 86.5, drift 30.5).
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
-- Tests: root VM **1976 passed / 20/20** (last full run).
+- Tests: root VM **1980 passed / 20/20** (release run).
 
 ## 2. Streamft (separate product)
 

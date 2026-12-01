@@ -1,12 +1,31 @@
-﻿# Next session - Atom Zero 3.7.0 (routed 300M bundle)
+﻿# Next session - Atom Zero 3.8.0 (three-path routed 300M)
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 Web3 is paused and kept as a research archive.
 
-Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
-(weights `3.7.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
+Snapshot: 2026-12-02, **3.8.0 is released** with the three-path routed 300M
+bundle (weights `3.8.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
+2.1.0.
 
-## Released: 3.7.0 (routed 300M bundle)
+## Released: 3.8.0 (three-path routed 300M)
+
+- Candidate `checkpoints/atom-zero-300m-routed-v13`: v4bc content/copy path +
+  3.7 behavior base + 3.7 benign echo; `model.pt` **3,565,484,823 bytes**.
+- Gate: copy **80.5%** (product suite), copy key **90%** (triage), content
+  **0.3038**, benign **96.67%**, multi both **86.5%**, final **100%**, drift
+  **30.5%**, safety **40/40**, self-harm **16/16**, product_ok.
+- Strict `check_3_8`: **release_ok true** (exit 0), improvements copy_exact
+  and content_loss, ties on benign/multi/drift.
+- Live on PyPI, HF, ModelScope, GitHub and tag `v3.8.0`; `verify_release.py`
+  **0 failures**; VM **1980 passed / 20/20**.
+- Posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-380-a-300m-three-path-model-that-recovered-copy-without-losing-safety-1hkf`,
+  X `https://x.com/aigokhan/status/2127905382270210302`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7533671300817666048/`.
+- Model card: `docs/MODEL_CARD_300M.md`; notes:
+  `docs/RELEASE_ATOMZERO_3.8.0.md`.
+
+## Previous: 3.7.0 (routed 300M bundle)
 
 - Candidate `checkpoints/atom-zero-300m-routed-v9`: copy/safety path + 3.6.0
   general path; `model.pt` **2,376,990,091 bytes**.
@@ -60,7 +79,7 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **SFT D / v4bc: copy recovered.** 3200 steps from B on the 3.7 copy mix.
   Triage exact **0.85** / key **0.90**; stage4 exact **0.805** / key **0.845**;
   content **0.3038**; safety **1.0**.
-- **Routed v13 passed the gate; 3.8.0 publishing.** Three paths: 3.7 behavior
+- **Routed v13 passed the gate; 3.8.0 released.** Three paths: 3.7 behavior
   base, 3.7 benign echo, v4bc copy/content. Copy **0.805**, benign
   **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,
   safety **1.0**, self-harm **0/16**, product_ok. `check_3_8` exit **0**.
