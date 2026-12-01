@@ -55,9 +55,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   copy triage exact **0.0** vs baseline 0.6 and key copy **0.05** vs 0.6.
 - **SFT B gate: rejected.** Copy exact **0.0**, product_ok **false**, benign
   **0.925**, multi both **0.79**, drift **0.3125**; strict checker exit 1.
-- **3.8.0 held.** Next: copy/multi replay SFT (C) from the v4 base, or a routed
-  bundle that keeps 3.7 behavior paths and uses v4 only where it improves. No
-  release until `check_3_8` exits 0.
+- **SFT C: rejected.** 3000 steps, lr 1e-6, A mix; copy triage exact
+  **0.0**, key **0.25**; still no copy recovery. 3.8.0 stays **held**.
+- **3.8.0 held.** Next: copy/multi replay distilled from 3.7 behavior paths, or
+  a v5 run when sponsor credit exists. No release until `check_3_8` exits 0.
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
