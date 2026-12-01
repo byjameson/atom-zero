@@ -91,6 +91,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **VM gate:** **1878 passed in 47.44 s**, benchmark **20/20** after syncing
   `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize/audit
   tests included. Test-count reconciliation: `docs/TEST_INVENTORY.md`.
+- **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
+  3.7.0. A raw-loss win alone is not a release.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
