@@ -7,6 +7,7 @@ The launcher it calls destroys the instance in `finally`.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -18,6 +19,28 @@ MANIFEST = ROOT / "data/scratch_corpus_v4/manifest.json"
 TARGET = 1_500_000_000
 POLL_SECONDS = 60
 MAX_WAIT_SECONDS = 4 * 3600
+MAX_HOURS = 13.7
+KEY_FILE = Path.home() / "Desktop" / "vastai.txt"
+
+
+def pick_offer() -> tuple[int, float]:
+    """Choose a fresh A100 SXM4 offer instead of a stale hardcoded id."""
+    key = KEY_FILE.read_text(encoding="utf-8").splitlines()[0].strip()
+    query = "gpu_name=A100_SXM4 num_gpus=1 dph<0.70"
+    raw = subprocess.check_output(
+        ["vastai", "search", "offers", query, "-o", "dph",
+         "--limit", "30", "--raw"],
+        text=True, env={**os.environ, "VAST_API_KEY": key})
+    for offer in json.loads(raw):
+        dph = float(offer.get("dph_total", 0) or 0)
+        up = float(offer.get("inet_up", 0) or 0)
+        disk = float(offer.get("disk_space", 0) or 0)
+        if dph <= 0 or dph * MAX_HOURS > 8.95:
+            continue
+        if up < 2000 or disk < 55:
+            continue
+        return int(offer["id"]), dph
+    raise SystemExit("no suitable A100 SXM4 offer under the $8.95 guard")
 
 
 def main() -> int:
@@ -36,11 +59,14 @@ def main() -> int:
                 subprocess.run([sys.executable,
                                 str(ROOT / "scripts/vastai/bundle.py")],
                                check=True)
+                offer_id, dph = pick_offer()
+                print(json.dumps({"offer_id": offer_id, "dph": dph,
+                                  "max_hours": MAX_HOURS}), flush=True)
                 cmd = [
                     sys.executable,
                     str(ROOT / "scripts/vastai/launch_pretrain.py"),
-                    "--offer-id", "63437605",
-                    "--dph", "0.6543",
+                    "--offer-id", str(offer_id),
+                    "--dph", str(dph),
                     "--corpus", str(CORPUS),
                     "--init", str(ROOT / "dist/vastai/manual/"
                                   "atom-zero-300m-pilot/model.pt"),
