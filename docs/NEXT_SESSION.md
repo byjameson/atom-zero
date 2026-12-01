@@ -1,6 +1,7 @@
 ﻿# Next session - Atom Zero 3.7.0 (routed 300M bundle)
 
-Dashboard for all three arms: `docs/PROJECTS.md`.
+Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
+Web3 is paused and kept as a research archive.
 
 Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 (weights `3.7.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at 2.1.0.
@@ -49,8 +50,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **38,551 / 45,776** at **~41,123 tok/s**, GPU
-  99%, ETA ~1.6h. Train loss is noisy but has no divergence; the v4 checkpoint
+  `atom-zero-300m-v4`: step **39,426 / 45,776** at **~41,128 tok/s**, GPU
+  99%, ETA ~1.4h. Train loss is noisy but has no divergence; the v4 checkpoint
   is still the critical path. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
@@ -108,7 +109,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   2026-12-01; `quant/` is kept as a negative-results archive. **36 tests**,
   90-day 5m/15m and 365-day 1h walk-forwards all failed; funding carry is thin
   or negative after realistic fees. No live orders. See `quant/results/SUMMARY.md`.
-- **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
+- **Web3 research arm (PAUSED):** **paused by user request on 2026-12-01**;
+  all collectors, monitors and 10s price loops are stopped. The code and
+  negative results are kept as an archive. `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
   execution gate, a trailing-stop backtest, a research loop with trending and

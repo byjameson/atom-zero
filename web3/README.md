@@ -1,5 +1,9 @@
 # Web3 / DEX research arm
 
+**PAUSED 2026-12-01.** No collectors, monitors or price loops are running. The
+code and negative results are kept as a research archive; do not add new
+strategies unless the user reopens it.
+
 Read-only on-chain research primitives. **No wallet keys, no signing, no live
 orders.** This is a separate arm from Atom Zero, Streamft and the Binance quant
 arm.

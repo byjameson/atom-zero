@@ -1,15 +1,16 @@
 # Project dashboard
 
-Date: 2026-12-01 16:55 local
+Date: 2026-12-01 20:00 local
 
-Three active arms. They share the rule: **no live money without a gate**, and
-no new Vast spend on the Atom Zero line until the current credit/result is
-clear.
+Two active arms: **Atom Zero** and **Streamft**. Web3 is a paused research
+archive; Binance quant is frozen. They share the rule: **no live money without a
+gate**, and no new Vast spend on the Atom Zero line until the current
+credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **38,551 / 45,776** (84.2%), ~41,123 tok/s,
-  ETA **~1.6 h**. Vast instance **63468137**; credit **~$6.65**.
+- **v4 300M training:** step **39,426 / 45,776** (86.1%), ~41,128 tok/s,
+  ETA **~1.4 h**. Vast instance **63468137**; credit **~$6.65**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
@@ -34,18 +35,21 @@ clear.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 
-## 3. Web3 (active) / Binance quant (frozen)
+## 3. Web3 (PAUSED) / Binance quant (FROZEN)
 
 ### Binance quant — FROZEN
 
-- Stopped by user request on 2026-12-01; focus moved to web3.
+- Stopped by user request on 2026-12-01; focus moved to Atom Zero and Streamft.
 - `quant/` keeps the negative-results archive: **36 tests passed**, every
   walk-forward (5m/15m/1h, BTC/ETH) failed; funding carry is thin/negative after
   realistic fees. Evidence: `quant/results/SUMMARY.md`.
 - Do not add new Binance strategies unless the user explicitly reopens it.
 
-### Web3 read-only
+### Web3 — PAUSED
 
+- **Paused by user request on 2026-12-01.** No collectors, monitors or price
+  loops are running. The code and negative results are kept as a research
+  archive; do not add new web3 strategies unless the user reopens it.
 - `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
