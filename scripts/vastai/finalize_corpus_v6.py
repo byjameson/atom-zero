@@ -91,7 +91,11 @@ def main() -> int:
         raise SystemExit("validation failed")
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    digest = hashlib.sha256(CORPUS.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with CORPUS.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    digest = digest.hexdigest()
     manifest["sha256"] = digest
     manifest["finalized_at"] = now()
     MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
