@@ -24,6 +24,9 @@ bundle (weights `3.8.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   `https://www.linkedin.com/feed/update/urn:li:activity:7533671300817666048/`.
 - Model card: `docs/MODEL_CARD_300M.md`; notes:
   `docs/RELEASE_ATOMZERO_3.8.0.md`.
+- Medium skipped (editor still cannot save). GitHub Sponsors profile edit
+  needs user sudo/2FA; other profiles and the ModelScope Studio title are
+  updated.
 
 ## Previous: 3.7.0 (routed 300M bundle)
 

@@ -37,6 +37,10 @@ credit/result is clear.
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-380-a-300m-three-path-model-that-recovered-copy-without-losing-safety-1hkf`,
   X `https://x.com/aigokhan/status/2127905382270210302`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533671300817666048/`.
+  Medium skipped: the editor still reports "cannot save your story".
+  GitHub Sponsors profile edit is blocked on sudo/2FA; repo description,
+  GitHub bio, X bio, LinkedIn headline and ModelScope profile/Studio are
+  updated.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
