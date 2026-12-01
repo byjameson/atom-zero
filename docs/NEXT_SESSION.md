@@ -53,9 +53,11 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   WikiText loss **2.8931** (baseline 3.0782).
 - **SFT A gate: not promotable.** Safety 1.0 and content **0.4441** pass, but
   copy triage exact **0.0** vs baseline 0.6 and key copy **0.05** vs 0.6.
-  SFT B (multi-heavy, seed 24) is running. 3.8.0 is not released; if B also
-  fails copy, the next branch is a copy-repaired or routed bundle (v4 general
-  + 3.7 copy path).
+- **SFT B gate: rejected.** Copy exact **0.0**, product_ok **false**, benign
+  **0.925**, multi both **0.79**, drift **0.3125**; strict checker exit 1.
+- **3.8.0 held.** Next: copy/multi replay SFT (C) from the v4 base, or a routed
+  bundle that keeps 3.7 behavior paths and uses v4 only where it improves. No
+  release until `check_3_8` exits 0.
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
