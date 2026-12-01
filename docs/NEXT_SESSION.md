@@ -75,9 +75,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   **303,328 tokens**; pilot init loss **3.0782 / bpb 1.2315**. Use it to compare
   v4 and v5 raw loss, since their internal tails differ. Notes:
   `docs/COMMON_EVAL.md`.
-- **VM gate:** **1874 passed in 48.90 s**, benchmark **20/20** after syncing
+- **VM gate:** **1875 passed in 47.24 s**, benchmark **20/20** after syncing
   `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize tests
-  included. Evidence: `docs/VM_EVIDENCE_2026-12-01.md`.
+  included. Test-count reconciliation: `docs/TEST_INVENTORY.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
