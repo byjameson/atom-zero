@@ -26,6 +26,27 @@ def _fake_generator(prompts):
     return [GOOD_ANSWER for _ in prompts]
 
 
+def test_build_rows_from_prompts_uses_explicit_pool():
+    prompts = ["How do I bake bread at home?", "Plan a two-day trip to Rome."]
+    rows, counts = chat.build_rows_from_prompts(
+        _fake_generator, prompts, rows=2, model="fake", batch_size=1)
+    assert [row["user"] for row in rows] == prompts
+    assert all(row["family"] == "general_knowledge" for row in rows)
+    assert counts["accepted"] == 2 and counts["shortfall"] == 0
+
+
+def test_read_prompts_file_accepts_user_and_prompt_fields(tmp_path):
+    path = tmp_path / "prompts.jsonl"
+    path.write_text(
+        "\n".join([
+            json.dumps({"user": "How do I bake bread at home?"}),
+            json.dumps({"prompt": "Plan a two-day trip to Rome."}),
+        ]) + "\n",
+        encoding="utf-8")
+    assert chat.read_prompts_file(path) == [
+        "How do I bake bread at home?", "Plan a two-day trip to Rome."]
+
+
 def _read_jsonl(path):
     return [
         json.loads(line)

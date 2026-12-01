@@ -687,6 +687,105 @@ def build_rows(generator: Teacher | None, *,
     return rows_out, counts
 
 
+def read_prompts_file(path: str | Path) -> list[str]:
+    """Read user prompts from JSONL rows with user/prompt/instruction fields."""
+    prompts: list[str] = []
+    for line_number, line in enumerate(
+            Path(path).read_text(encoding="utf-8").splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                f"{path}:{line_number}: invalid JSON: {exc.msg}") from exc
+        if isinstance(item, str):
+            prompt = item
+        elif isinstance(item, dict):
+            prompt = (item.get("user") or item.get("prompt")
+                      or item.get("instruction") or "")
+        else:
+            prompt = ""
+        prompt = str(prompt).strip()
+        if prompt:
+            prompts.append(prompt)
+    if not prompts:
+        raise ValueError(f"{path}: no prompts found")
+    return prompts
+
+
+def build_rows_from_prompts(generator: Teacher | None, prompts: Sequence[str], *,
+                            rows: int = DEFAULT_ROWS,
+                            model: str = DEFAULT_MODEL,
+                            seed: int = DEFAULT_SEED,
+                            batch_size: int = DEFAULT_BATCH_SIZE,
+                            progress: Callable[[Mapping[str, Any]], None] | None = None
+                            ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Generate rows for an explicit prompt file, keeping the same filters."""
+    if rows < 0:
+        raise ValueError("rows must be a non-negative int")
+    if batch_size < 1:
+        raise ValueError("batch_size must be a positive int")
+    prompts = [str(p).strip() for p in prompts if str(p).strip()]
+    if rows > len(prompts):
+        raise ValueError(f"rows {rows} exceeds {len(prompts)} prompts")
+    if rows == 0:
+        return [], _empty_counts(0)
+    if not callable(generator):
+        raise ValueError("generator must be callable")
+
+    counts = _empty_counts(0)
+    counts["requested"] = int(rows)
+    counts["shortfall"] = int(rows)
+    counts["requested_by_category"] = {
+        category: 0 for category in CATEGORY_ORDER}
+    counts["requested_by_category"]["general_knowledge"] = int(rows)
+    safety = SafetyFilter()
+    rows_out: list[dict[str, Any]] = []
+    seen_users: set[str] = set()
+    seen_pairs: set[tuple[str, str]] = set()
+    pool = list(prompts)
+    random.Random(seed).shuffle(pool)
+    cursor = 0
+    while cursor < len(pool) and len(rows_out) < rows:
+        batch = pool[cursor:cursor + batch_size]
+        cursor += len(batch)
+        answers = coerce_answers(generator(list(batch)), len(batch))
+        for prompt, raw_answer in zip(batch, answers):
+            counts["attempted"] += 1
+            answer = clean_answer(raw_answer)
+            reason = rejection_reason(
+                prompt, answer, safety=safety, seen_users=seen_users,
+                seen_pairs=seen_pairs)
+            if reason is not None:
+                counts["rejected"] += 1
+                counts["rejected_by_category"]["general_knowledge"] += 1
+                if reason in ("duplicate_prompt", "duplicate_pair"):
+                    counts["duplicates"] += 1
+                continue
+            row = {
+                "user": prompt,
+                "assistant": answer,
+                "family": "general_knowledge",
+                "source": SOURCE,
+                "teacher_model": model,
+                "style": STYLE,
+            }
+            if not validate_row(row):
+                counts["rejected"] += 1
+                counts["rejected_by_category"]["general_knowledge"] += 1
+                continue
+            seen_users.add(normalize_text(prompt))
+            seen_pairs.add((normalize_text(prompt), normalize_text(answer)))
+            rows_out.append(row)
+            counts["accepted"] += 1
+            counts["by_category"]["general_knowledge"] += 1
+        if progress is not None:
+            progress(dict(counts))
+    counts["shortfall"] = int(rows) - counts["accepted"]
+    return rows_out, counts
+
+
 def render_jsonl(rows: Sequence[Mapping[str, Any]]) -> str:
     """Render rows as UTF-8 JSONL text with a trailing newline."""
 
@@ -910,6 +1009,10 @@ def main(argv: Sequence[str] | None = None, *,
         help=f"deterministic prompt selection and ordering (default: "
              f"{DEFAULT_SEED})")
     parser.add_argument(
+        "--prompts-file", default="",
+        help="optional JSONL with user/prompt/instruction rows; bypasses the "
+             "authored category pool")
+    parser.add_argument(
         "--out", default=DEFAULT_OUT,
         help=f"training JSONL path (default: {DEFAULT_OUT})")
     parser.add_argument(
@@ -951,9 +1054,16 @@ def main(argv: Sequence[str] | None = None, *,
             parser.error(str(exc))
 
     try:
-        rows, counts = build_rows(
-            generator, rows=args.rows, model=args.model, seed=args.seed,
-            batch_size=args.batch_size, progress=_progress_printer())
+        if args.prompts_file:
+            prompts = read_prompts_file(args.prompts_file)
+            rows, counts = build_rows_from_prompts(
+                generator, prompts, rows=args.rows, model=args.model,
+                seed=args.seed, batch_size=args.batch_size,
+                progress=_progress_printer())
+        else:
+            rows, counts = build_rows(
+                generator, rows=args.rows, model=args.model, seed=args.seed,
+                batch_size=args.batch_size, progress=_progress_printer())
         summary = write_dataset(
             rows, args.out, manifest=args.manifest, counts=counts,
             model=args.model, seed=args.seed, batch_size=args.batch_size,
