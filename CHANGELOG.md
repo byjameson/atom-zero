@@ -1,5 +1,13 @@
 # Changelog
 
+## atomzero 3.7.0 - 2026-12-01
+
+- **300M routed bundle.** Two 286.6M from-scratch paths in one checkpoint: a copy/safety path and a general path. The router picks a path per turn, so copy improves without giving up multi-turn quality. Bundle ~2.38 GB.
+- **Copy:** **69.0%** exact on 200 held-out rows (3.6.0: 52.0%); key copy 73.0%.
+- **Gate:** safety **40/40**, self-harm **16/16**, product_ok, benign **96.67%**, multi final **100%**, multi both **86.5%**, drift **30.5%**, content loss **0.4487**.
+- Copy is still below the 150M 3.5.0 tier's 85.5%; the 150M tier remains the copy path.
+- **Checkpoint:** 2,376,990,091 bytes, `base_state` + `state` + config/tokenizer.
+
 ## atomzero 3.6.0 - 2026-12-01
 
 - **300M from-scratch pilot.** 286,627,840 parameters, 14 layers, width 1,280, 16 heads, FF 5,120, 8,192 BPE, 512-token context; 600,014,848 corpus-v3 tokens (2.09 tokens/parameter) trained on a Vast A100 40GB.

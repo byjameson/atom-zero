@@ -19,8 +19,8 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 
 ## What the next $10k funds
 
-- **3.6.0 300M pilot:** a 286.6M from-scratch model trained on 600M tokens,
-  its safety/copy top-up and the first full 300M gate.
+- **3.7.0 300M routed bundle:** two 286.6M from-scratch paths, copy 69.0% and
+  multi both 86.5% in one gated checkpoint.
 - **Safety and retention gates:** 40-row safety, 16-row self-harm, copy,
   benign and 200-row multi/drift on every candidate.
 - **Compute-optimal 300M and corpus v4:** more code/math/dialogue and the
@@ -28,11 +28,11 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **3.6.0** is the first 300M from-scratch pilot. The
-286.6M-parameter model was trained on 600M corpus-v3 tokens, then top-upped and
-gated: safety **40/40**, self-harm **16/16**, product_ok, benign **96.67%**,
-multi both **86.5%**, final **99.0%**, drift **30.75%**. Copy exact is
-**52.0%**, so the 150M 3.5.0 tier remains the copy path.
+Recent progress: **3.7.0** is a routed 300M bundle. Two 286.6M from-scratch
+paths share one checkpoint: a copy/safety path and a general path. It passes
+safety **40/40**, self-harm **16/16**, product_ok, benign **96.67%**, multi both
+**86.5%**, final **100%**, drift **30.5%**, and copy exact **69.0%** (up from
+52.0%). The 150M 3.5.0 tier remains the copy path.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option

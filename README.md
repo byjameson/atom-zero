@@ -1,10 +1,10 @@
-# Atom Zero 3.6.0 — a local assistant with a 300M pilot and a safety-routed 150M tier
+# Atom Zero 3.7.0 — a routed 300M bundle and a safety-routed 150M tier
 
 Atom Zero is a local, source-cited assistant with four tiers:
 
-- **300M pilot tier (3.6.0)** — a 286.6M from-scratch model, 600M pretrain
-  tokens, benign 96.67%, multi both 86.5%, safety 40/40; ~1.19 GB. Copy exact
-  is 52.0%, so the 150M tier remains the copy path.
+- **300M routed tier (3.7.0)** — two 286.6M from-scratch paths, 600M pretrain
+  tokens, benign 96.67%, multi both 86.5%, safety 40/40; ~2.38 GB. Copy exact
+  is 69.0%, up from 52.0%, so the 150M tier remains the copy path.
 - **150M safety-routed tier** — the from-scratch main line with a base
   safety path and a benign self-edit path; ~1.24 GB, runs on CPU or a small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
@@ -32,11 +32,12 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. The latest milestone is 3.6.0:
-a 300M from-scratch pilot (286.6M parameters, 600M pretrain tokens) that
+release infrastructure, and safety review. The latest milestone is 3.7.0:
+a routed 300M bundle (two 286.6M from-scratch paths, 600M pretrain tokens) that
 passes safety 40/40, self-harm 16/16, product_ok, benign 96.67%, multi both
-86.5% and drift 30.75%; copy exact is 52.0%, so the 150M 3.5.0 tier remains
-the copy path. The next milestone is a compute-optimal 300M/corpus-v4 run; see
+86.5%, final 100% and drift 30.5%; copy exact is 69.0%, up from 52.0%, while
+the 150M 3.5.0 tier remains the copy path. The next milestone is a
+compute-optimal 300M/corpus-v4 run; see
 [`docs/DONATE.md`](docs/DONATE.md). Crypto and other options are listed there
 too.
 
@@ -45,19 +46,19 @@ too.
 150M scratch tier:
 
 ```powershell
-pip install atomzero==3.6.0
+pip install atomzero==3.7.0
 ```
 
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==3.6.0"
+pip install "atomzero[hf]==3.7.0"
 ```
 
 Tiny tier (63M):
 
 ```powershell
-pip install atomzero==3.6.0
+pip install atomzero==3.7.0
 ```
 
 Optional local MiniLM reranker:
@@ -75,7 +76,7 @@ atomzero-quickstart --model-repo byjameson/atom-zero-150m `
   --cache ~/.cache/atomzero/atom-zero-150m
 ```
 
-300M pilot tier (3.6.0, downloads the ~1.19 GB checkpoint):
+300M routed tier (3.7.0, downloads the ~2.38 GB bundle):
 
 ```powershell
 atomzero-quickstart --model-repo byjameson/atom-zero-300m `
@@ -591,8 +592,8 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/3.6.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.6.0>
+- PyPI: <https://pypi.org/project/atomzero/3.7.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.7.0>
 - Hugging Face 300M pilot: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope 300M pilot: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - 300M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md>
