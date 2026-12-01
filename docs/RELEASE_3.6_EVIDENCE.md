@@ -72,8 +72,8 @@ as **3.6.0** and `atomzero --version` prints `atomzero 3.6.0`.
 - ModelScope profile introduction: 3.6.0.
 - ModelScope Studio title: **Atom Zero 3.6 — document QA demo (63M)**.
 - HF/ModelScope 300M model card: `docs/MODEL_CARD_300M.md`.
-- GitHub Sponsors profile: update attempted; GitHub requires sudo/2FA in the
-  browser session, so it is the one profile surface not confirmed in this run.
+- GitHub Sponsors profile: **updated to 3.6.0** (short bio + introduction +
+  $10,000/month goal) at <https://github.com/sponsors/byjameson>.
 
 ## Posts
 
