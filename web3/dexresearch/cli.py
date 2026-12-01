@@ -14,11 +14,13 @@ from .chains import (APESWAP_FACTORY, BAKERYSWAP_FACTORY, BSC,
                      BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY, USDT_BSC, WBNB)
 from .costs import GasModel
 from .evm import fetch_v2_pool, router_quote
+from .newpools import fetch_new_pools_bsc, screen_new_pools
 from .security import fetch_token_security, risk_reasons
 from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
 from .paper_book import PaperBook, update_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
-from .token_scan import scan_trending, validate_pool, walkforward_pool
+from .token_scan import (scan_pools, scan_trending, validate_pool,
+                         walkforward_pool)
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -316,6 +318,13 @@ def cmd_trending_bsc(args) -> int:
     return 0
 
 
+def add_strategy_args(parser) -> None:
+    parser.add_argument("--entry-mode", default="breakout",
+                        choices=("breakout", "momentum", "mean_reversion"))
+    parser.add_argument("--volume-mult", type=float, default=0.0)
+    parser.add_argument("--dip-pct", type=float, default=5.0)
+
+
 def cmd_backtest_trailing(args) -> int:
     candles = fetch_ohlcv(args.pool, timeframe=args.timeframe,
                           limit=args.limit, network=args.network)
@@ -328,7 +337,10 @@ def cmd_backtest_trailing(args) -> int:
         max_hold_bars=args.max_hold,
         fee_bps=args.fee_bps,
         slippage_bps=args.slippage_bps,
-        split=args.split))
+        split=args.split,
+        entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult,
+        dip_pct=args.dip_pct))
     print(json.dumps({
         "network": args.network,
         "pool": args.pool,
@@ -341,6 +353,22 @@ def cmd_backtest_trailing(args) -> int:
     return 0
 
 
+def _scan_rows(scans) -> list[dict]:
+    return [{
+        "name": scan.pool.name,
+        "pool": scan.pool.address,
+        "base_address": scan.pool.base_address,
+        "liquidity_usd": scan.pool.liquidity_usd,
+        "volume_h24": scan.pool.volume_h24,
+        "change_h6": scan.pool.change_h6,
+        "security_ok": scan.security_ok,
+        "security_reasons": scan.security_reasons,
+        "metrics": scan.metrics,
+        "passed": scan.passed,
+        "error": scan.error,
+    } for scan in scans]
+
+
 def cmd_scan_trending_trailing(args) -> int:
     cfg = TrailingConfig(
         initial_equity=args.equity,
@@ -351,7 +379,10 @@ def cmd_scan_trending_trailing(args) -> int:
         max_hold_bars=args.max_hold,
         fee_bps=args.fee_bps,
         slippage_bps=args.slippage_bps,
-        split=args.split)
+        split=args.split,
+        entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult,
+        dip_pct=args.dip_pct)
     scans = scan_trending(
         top_n=args.top,
         min_liquidity_usd=args.min_liquidity,
@@ -362,23 +393,54 @@ def cmd_scan_trending_trailing(args) -> int:
         min_profit_factor=args.min_profit_factor,
         max_drawdown_pct=args.max_drawdown, pages=args.pages,
         duration=args.duration)
-    output = []
-    for scan in scans:
-        if args.pass_only and not scan.passed:
-            continue
-        output.append({
-            "name": scan.pool.name,
-            "pool": scan.pool.address,
-            "base_address": scan.pool.base_address,
-            "liquidity_usd": scan.pool.liquidity_usd,
-            "volume_h24": scan.pool.volume_h24,
-            "change_h6": scan.pool.change_h6,
-            "security_ok": scan.security_ok,
-            "security_reasons": scan.security_reasons,
-            "metrics": scan.metrics,
-            "passed": scan.passed,
-            "error": scan.error,
-        })
+    output = [row for row, scan in zip(_scan_rows(scans), scans)
+              if not args.pass_only or scan.passed]
+    print(json.dumps({
+        "scanned": len(scans),
+        "passed": sum(1 for scan in scans if scan.passed),
+        "results": output,
+    }, indent=2))
+    return 0
+
+
+def cmd_new_pools(args) -> int:
+    pools = fetch_new_pools_bsc(pages=args.pages)
+    if args.screen:
+        pools = screen_new_pools(
+            pools, min_liquidity_usd=args.min_liquidity,
+            min_volume_h24=args.min_volume,
+            max_age_days=args.max_age_days)
+    rows = [asdict(pool) for pool in pools[:args.limit]]
+    print(json.dumps({"fetched": len(pools), "pools": rows}, indent=2))
+    return 0
+
+
+def cmd_scan_new_pools_trailing(args) -> int:
+    cfg = TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback,
+        trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop,
+        max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps,
+        split=args.split,
+        entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult,
+        dip_pct=args.dip_pct)
+    pools = screen_new_pools(
+        fetch_new_pools_bsc(pages=args.new_pages),
+        min_liquidity_usd=args.min_liquidity,
+        min_volume_h24=args.min_volume,
+        max_age_days=args.max_age_days)
+    scans = scan_pools(
+        pools, cfg, top_n=args.top, timeframe=args.timeframe,
+        limit=args.limit, min_trades=args.min_trades,
+        min_profit_factor=args.min_profit_factor,
+        max_drawdown_pct=args.max_drawdown, pages=args.pages)
+    output = [row for row, scan in zip(_scan_rows(scans), scans)
+              if not args.pass_only or scan.passed]
     print(json.dumps({
         "scanned": len(scans),
         "passed": sum(1 for scan in scans if scan.passed),
@@ -397,7 +459,10 @@ def cmd_validate_trailing(args) -> int:
         max_hold_bars=args.max_hold,
         fee_bps=args.fee_bps,
         slippage_bps=args.slippage_bps,
-        split=0.7)
+        split=0.7,
+        entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult,
+        dip_pct=args.dip_pct)
     splits = tuple(float(part) for part in args.splits.split(",") if part.strip())
     result = validate_pool(args.pool, cfg, splits=splits,
                            timeframe=args.timeframe, limit=args.limit,
@@ -416,13 +481,61 @@ def cmd_walkforward_trailing(args) -> int:
         max_hold_bars=args.max_hold,
         fee_bps=args.fee_bps,
         slippage_bps=args.slippage_bps,
-        split=0.1)
+        split=0.1,
+        entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult,
+        dip_pct=args.dip_pct)
     result = walkforward_pool(args.pool, cfg, test_bars=args.test_bars,
                               step_bars=args.step_bars,
                               timeframe=args.timeframe, limit=args.limit,
                               pages=args.pages)
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.passed else 2
+
+
+def cmd_research_loop(args) -> int:
+    from .loop import run_once
+    payload = run_once(args.duration, top=args.top, pages=args.pages,
+                       registry_path=Path(args.registry),
+                       paper_path=Path(args.paper_state),
+                       source=args.source)
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def cmd_report(args) -> int:
+    from .report import write_report
+    path = write_report(args.registry, args.paper_state, args.out)
+    print(json.dumps({"report": str(path)}, indent=2))
+    return 0
+
+
+def cmd_paper_monitor(args) -> int:
+    from .loop import load_registry, save_registry, update_paper_book
+    from .portfolio import apply_allocations, select_allocations
+    registry_path = Path(args.registry)
+    paper_path = Path(args.paper_state)
+    registry = load_registry(registry_path)
+    book = PaperBook.load(paper_path)
+    allocations = []
+    if args.allocate:
+        allocations = select_allocations(
+            registry, max_positions=args.max_positions,
+            per_position=args.per_position, max_gross=args.max_gross)
+        apply_allocations(book, allocations)
+        book.save(paper_path)
+    updated = update_paper_book(registry, book, paper_path, pages=args.pages)
+    save_registry(registry_path, registry)
+    print(json.dumps({
+        "registry": str(registry_path),
+        "updated": len(updated),
+        "pools": updated,
+        "allocations": [asdict(item) for item in allocations],
+        "equity": round(book.equity, 6),
+        "open_positions": len(book.positions),
+        "trades": len(book.trades),
+    }, indent=2))
+    return 0
 
 
 def cmd_paper_update(args) -> int:
@@ -551,6 +664,7 @@ def main() -> int:
     trail.add_argument("--fee-bps", type=float, default=50.0)
     trail.add_argument("--slippage-bps", type=float, default=50.0)
     trail.add_argument("--split", type=float, default=0.7)
+    add_strategy_args(trail)
     trail.set_defaults(func=cmd_backtest_trailing)
 
     scan_t = sub.add_parser("scan-trending-trailing",
@@ -577,7 +691,44 @@ def main() -> int:
     scan_t.add_argument("--min-profit-factor", type=float, default=1.2)
     scan_t.add_argument("--max-drawdown", type=float, default=10.0)
     scan_t.add_argument("--pass-only", action="store_true")
+    add_strategy_args(scan_t)
     scan_t.set_defaults(func=cmd_scan_trending_trailing)
+
+    np = sub.add_parser("new-pools-bsc",
+                        help="read-only BSC new-pool discovery")
+    np.add_argument("--pages", type=int, default=1)
+    np.add_argument("--screen", action="store_true")
+    np.add_argument("--min-liquidity", type=float, default=1_000.0)
+    np.add_argument("--min-volume", type=float, default=2_500.0)
+    np.add_argument("--max-age-days", type=float, default=2.0)
+    np.add_argument("--limit", type=int, default=20)
+    np.set_defaults(func=cmd_new_pools)
+
+    npt = sub.add_parser("scan-new-pools-trailing",
+                         help="screen new BSC pools with a trailing backtest")
+    npt.add_argument("--new-pages", type=int, default=1)
+    npt.add_argument("--top", type=int, default=10)
+    npt.add_argument("--min-liquidity", type=float, default=1_000.0)
+    npt.add_argument("--min-volume", type=float, default=2_500.0)
+    npt.add_argument("--max-age-days", type=float, default=2.0)
+    npt.add_argument("--timeframe", default="hour")
+    npt.add_argument("--limit", type=int, default=1000)
+    npt.add_argument("--pages", type=int, default=1)
+    npt.add_argument("--equity", type=float, default=10_000.0)
+    npt.add_argument("--position-fraction", type=float, default=0.1)
+    npt.add_argument("--lookback", type=int, default=20)
+    npt.add_argument("--trail-pct", type=float, default=15.0)
+    npt.add_argument("--hard-stop", type=float, default=10.0)
+    npt.add_argument("--max-hold", type=int, default=0)
+    npt.add_argument("--fee-bps", type=float, default=50.0)
+    npt.add_argument("--slippage-bps", type=float, default=50.0)
+    npt.add_argument("--split", type=float, default=0.7)
+    npt.add_argument("--min-trades", type=int, default=3)
+    npt.add_argument("--min-profit-factor", type=float, default=1.2)
+    npt.add_argument("--max-drawdown", type=float, default=10.0)
+    npt.add_argument("--pass-only", action="store_true")
+    add_strategy_args(npt)
+    npt.set_defaults(func=cmd_scan_new_pools_trailing)
 
     val = sub.add_parser("validate-trailing",
                          help="multi-split validation of a trailing candidate")
@@ -594,6 +745,7 @@ def main() -> int:
     val.add_argument("--max-hold", type=int, default=0)
     val.add_argument("--fee-bps", type=float, default=50.0)
     val.add_argument("--slippage-bps", type=float, default=50.0)
+    add_strategy_args(val)
     val.set_defaults(func=cmd_validate_trailing)
 
     wf_t = sub.add_parser("walkforward-trailing",
@@ -612,6 +764,7 @@ def main() -> int:
     wf_t.add_argument("--max-hold", type=int, default=0)
     wf_t.add_argument("--fee-bps", type=float, default=50.0)
     wf_t.add_argument("--slippage-bps", type=float, default=50.0)
+    add_strategy_args(wf_t)
     wf_t.set_defaults(func=cmd_walkforward_trailing)
 
     paper = sub.add_parser("paper-update",
@@ -630,6 +783,36 @@ def main() -> int:
     paper.add_argument("--position-fraction", type=float, default=0.1)
     paper.add_argument("--start-forward", action="store_true")
     paper.set_defaults(func=cmd_paper_update)
+
+    loop_p = sub.add_parser("research-loop",
+                            help="scan, validate and register paper candidates")
+    loop_p.add_argument("--duration", default="24h",
+                        choices=("1h", "6h", "24h"))
+    loop_p.add_argument("--source", default="trending",
+                        choices=("trending", "new", "both"))
+    loop_p.add_argument("--top", type=int, default=10)
+    loop_p.add_argument("--pages", type=int, default=2)
+    loop_p.add_argument("--registry", default="research/registry.json")
+    loop_p.add_argument("--paper-state", default="data/paper_forward.json")
+    loop_p.set_defaults(func=cmd_research_loop)
+
+    monitor_p = sub.add_parser("paper-monitor",
+                               help="update paper candidates from the registry only")
+    monitor_p.add_argument("--registry", default="research/registry.json")
+    monitor_p.add_argument("--paper-state", default="data/paper_forward.json")
+    monitor_p.add_argument("--pages", type=int, default=3)
+    monitor_p.add_argument("--allocate", action="store_true")
+    monitor_p.add_argument("--max-positions", type=int, default=3)
+    monitor_p.add_argument("--per-position", type=float, default=0.2)
+    monitor_p.add_argument("--max-gross", type=float, default=0.6)
+    monitor_p.set_defaults(func=cmd_paper_monitor)
+
+    report_p = sub.add_parser("report-web3",
+                              help="render the registry and paper book as Markdown")
+    report_p.add_argument("--registry", default="research/registry.json")
+    report_p.add_argument("--paper-state", default="data/paper_forward.json")
+    report_p.add_argument("--out", default="research/REPORT.md")
+    report_p.set_defaults(func=cmd_report)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

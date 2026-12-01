@@ -30,8 +30,18 @@ measure whether a spread survives **after** costs.
   a trailing/hard stop (fees and slippage included).
 - **Trending token scan**: filters safe, liquid, high-volume BSC pools and runs
   the trailing backtest on each.
+- **New-pool discovery**: GeckoTerminal BSC pools created in the last 48h,
+  screened with lower age/liquidity thresholds for earlier discovery.
+- **Entry modes**: breakout (default), momentum and mean-reversion entries share
+  the same trailing/hard-stop exit; no fixed profit cap.
 - **Persistent paper book**: forward-only JSON state; processes only new candles
   and never touches a wallet.
+- **Portfolio allocator**: ranks validated paper candidates by a risk-adjusted
+  walk-forward score and assigns per-pool target weights with max-position and
+  max-gross caps, so capital is not tied to a single token.
+- **Research loop**: scans trending durations, retries safe watch candidates,
+  runs non-overlapping walk-forward, keeps a candidate registry and updates the
+  forward paper book from it (`research-loop`, `paper-monitor`).
 - **Multi-split validation**: repeats the trailing test at 0.5/0.6/0.7/0.8 splits
   and requires positive folds plus enough trades.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
@@ -40,7 +50,7 @@ measure whether a spread survives **after** costs.
 - **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
   `monitor-bsc`, `scan-triangle-bsc`, `scan-triangle-multi-bsc`,
   `router-quote`, `trending-bsc`, `backtest-trailing`, `quote-jupiter`,
-  `security`.
+  `security`, `paper-update`, `paper-monitor`, `research-loop`.
 
 ## Profit policy
 
@@ -68,10 +78,30 @@ PYTHONPATH=. python -m dexresearch.cli monitor-bsc `
 `monitor-bsc` polls the read-only pools and appends one JSON line per snapshot.
 It is data collection, not an execution bot.
 
+The research loop is the forward paper loop:
+
+```powershell
+# one pass: scan, security, trailing, non-overlap, registry
+PYTHONPATH=. python -m dexresearch.cli research-loop --duration 24h --top 10
+# keep scanning every 30 minutes with rotating durations
+PYTHONPATH=. python -m dexresearch.loop --iterations -1 --interval 1800
+# only update paper candidates / open positions from the registry
+PYTHONPATH=. python -m dexresearch.cli paper-monitor
+# rank validated candidates and apply target weights, then update
+PYTHONPATH=. python -m dexresearch.cli paper-monitor --allocate \
+  --max-positions 3 --per-position 0.2 --max-gross 0.6
+```
+
+A candidate becomes `paper` only after the non-overlapping walk-forward passes.
+`watch` means the safety screen passed but OHLCV/validation was unavailable; it
+is retried on later runs. The allocator only chooses among `paper` candidates
+and never resizes an already-open paper position. No candidate is ever sent to a
+wallet.
+
 Latest checks:
 
 ```text
-web3/tests: 39 passed
+web3/tests: 65 passed locally and on the VM
 BSC trending trailing scan (10 pools, 2 pages, 1h duration):
   AGT safe: 8 trades, +2.96%, PF 1.49, DD 5.65% -> initial pass
   FIGHT safe: 6 trades, +22.67%, PF 7.01, DD 4.07% -> initial pass
@@ -83,6 +113,15 @@ Non-overlapping walk-forward (250-bar, 3 pages):
   AGT: 2 positive windows, 33 trades, median -1.24% -> fail
   RIVER: 2 positive, 19 trades, median -1.01% -> fail
   FIGHT: 5 positive, 23 trades, median -0.10% -> fail
+Entry-mode branch (24h trending, 2 pages):
+  momentum: FIGHT 10 trades +25.54%, RIVER 7 trades +7.25% -> initial passes
+  FIGHT momentum walk-forward: 6/12 positive, median -0.005%, mean +2.13%,
+    but the mean is driven by one +29.29% window -> still fail
+  RIVER momentum: 3 positive, median -1.69% -> fail
+  mean_reversion: FIGHT 5 trades +27.08%; walk-forward 3 positive,
+    median -0.055% -> fail
+New-pool discovery (20 rows, 1 page, screened):
+  2 candidates, both rejected by GoPlus (few_holders); no paper candidate
 Persistent paper book (AGT/RIVER/FIGHT, 3 pages, 50 bps):
   historical replay: 10k -> 7,533, 76 trades -> negative
   forward state initialized: 10k, flat, last_ts at latest candle

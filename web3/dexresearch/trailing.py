@@ -22,6 +22,37 @@ class TrailingConfig:
     fee_bps: float = 50.0
     slippage_bps: float = 50.0
     split: float = 0.7
+    entry_mode: str = "breakout"
+    volume_mult: float = 0.0
+    dip_pct: float = 5.0
+
+
+ENTRY_MODES = frozenset({"breakout", "momentum", "mean_reversion"})
+
+
+def _average(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+def _entry_signal(bars: list[Candle], i: int, cfg: TrailingConfig) -> bool:
+    """Signal on the completed bar, executed at the next open."""
+    if i < cfg.lookback + 1 or i < 2:
+        return False
+    previous = bars[i - 1]
+    if cfg.volume_mult > 0:
+        volumes = [bar.volume for bar in bars[i - cfg.lookback:i]]
+        if previous.volume < _average(volumes) * cfg.volume_mult:
+            return False
+    if cfg.entry_mode == "breakout":
+        prior_high = max(item.high for item in bars[i - cfg.lookback - 1:i - 1])
+        return previous.close > prior_high
+    sma = _average([bar.close for bar in bars[i - cfg.lookback:i]])
+    if cfg.entry_mode == "momentum":
+        return previous.close > sma and previous.close > bars[i - 2].close
+    if cfg.entry_mode == "mean_reversion":
+        return (previous.close < sma * (1.0 - cfg.dip_pct / 100.0)
+                and previous.close > bars[i - 2].close)
+    raise ValueError(f"unknown entry_mode: {cfg.entry_mode}")
 
 
 @dataclass
@@ -56,6 +87,8 @@ def run_trailing(candles: list[Candle],
         raise ValueError("not enough candles")
     if not (0 < cfg.split < 1):
         raise ValueError("split must be in (0, 1)")
+    if cfg.entry_mode not in ENTRY_MODES:
+        raise ValueError(f"unknown entry_mode: {cfg.entry_mode}")
     start = int(len(candles) * cfg.split)
     bars = candles[start:]
     equity = cfg.initial_equity
@@ -69,9 +102,7 @@ def run_trailing(candles: list[Candle],
             if i < cfg.lookback + 1:
                 curve.append(equity)
                 continue
-            prior_high = max(item.high for item in
-                             bars[i - cfg.lookback - 1:i - 1])
-            if bars[i - 1].close > prior_high:
+            if _entry_signal(bars, i, cfg):
                 slip = cfg.slippage_bps / 10_000.0
                 entry = candle.open * (1.0 + slip)
                 notional = equity * cfg.position_fraction

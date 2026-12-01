@@ -19,6 +19,7 @@ class PaperBook:
     positions: dict[str, dict] = field(default_factory=dict)
     trades: list[dict] = field(default_factory=list)
     last_ts: dict[str, int] = field(default_factory=dict)
+    weights: dict[str, float] = field(default_factory=dict)
 
     def save(self, path: str | Path) -> None:
         target = Path(path)
@@ -41,6 +42,8 @@ class PaperBook:
             trades=list(data.get("trades", [])),
             last_ts={key: int(value) for key, value
                      in (data.get("last_ts", {}) or {}).items()},
+            weights={key: float(value) for key, value
+                     in (data.get("weights", {}) or {}).items()},
         )
 
 
@@ -89,7 +92,9 @@ def update_pool(book: PaperBook, pool: str, symbol: str,
                                  candles[i - lookback - 1:i - 1])
                 if candles[i - 1].close > prior_high:
                     entry = candle.open * (1.0 + slip)
-                    notional = book.equity * book.position_fraction
+                    fraction = float(book.weights.get(
+                        pool, book.position_fraction))
+                    notional = book.equity * fraction
                     qty = notional / entry
                     entry_fee = notional * fee
                     book.equity -= entry_fee

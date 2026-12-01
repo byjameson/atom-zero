@@ -134,7 +134,7 @@ def main() -> int:
     if not (out / "model.pt").is_file():
         rc = run_stage("finalize", [
             sys.executable, str(finalize),
-            "--run-dir", str(run_dir),
+            "--run-dir", str(model.parent),
             "--out", str(out),
         ])
         report["stages"].append({"stage": "finalize", "returncode": rc})

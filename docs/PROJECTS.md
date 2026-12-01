@@ -8,8 +8,8 @@ clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **28,501 / 45,776** (62.3%), ~41,143 tok/s,
-  ETA **~3.8 h**. Vast instance **63468137**; credit **~$8.5**.
+- **v4 300M training:** step **33,526 / 45,776** (73.2%), ~41,137 tok/s,
+  ETA **~2.7 h**. Vast instance **63468137**; credit **~$7.31**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
@@ -46,7 +46,13 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **39 tests passed** locally and on the VM.
+- **65 tests passed** locally and on the VM.
+- Research loop: trending + new-pool sources, GoPlus security, non-overlapping
+  walk-forward, candidate registry, forward paper book. New-pool scan found 2
+  screened candidates and rejected both (few_holders). Entry-mode branch:
+  momentum/mean-reversion produce big initial FIGHT returns (+25.5%/+27.1%) but
+  non-overlap medians are -0.005%/-0.055%; the momentum mean (+2.13%) is driven
+  by one +29.3% window. No robust edge, no paper candidate.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.

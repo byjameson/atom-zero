@@ -59,6 +59,18 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
     return TokenScan(pool, True, [], metrics, passed)
 
 
+def scan_pools(pools: list[TrendingPool], cfg: TrailingConfig,
+               top_n: int = 10, timeframe: str = "hour", limit: int = 1000,
+               min_trades: int = 3, min_profit_factor: float = 1.2,
+               max_drawdown_pct: float = 10.0,
+               pages: int = 1) -> list[TokenScan]:
+    return [scan_token(pool, cfg, timeframe=timeframe, limit=limit,
+                       min_trades=min_trades,
+                       min_profit_factor=min_profit_factor,
+                       max_drawdown_pct=max_drawdown_pct, pages=pages)
+            for pool in pools[:top_n]]
+
+
 def scan_trending(top_n: int = 10,
                   min_liquidity_usd: float = 250_000,
                   min_volume_h24: float = 1_000_000,
@@ -75,11 +87,10 @@ def scan_trending(top_n: int = 10,
         min_volume_h24=min_volume_h24,
         min_age_days=min_age_days)
     cfg = cfg or TrailingConfig()
-    return [scan_token(pool, cfg, timeframe=timeframe, limit=limit,
-                       min_trades=min_trades,
-                       min_profit_factor=min_profit_factor,
-                       max_drawdown_pct=max_drawdown_pct, pages=pages)
-            for pool in pools[:top_n]]
+    return scan_pools(pools, cfg, top_n=top_n, timeframe=timeframe,
+                      limit=limit, min_trades=min_trades,
+                      min_profit_factor=min_profit_factor,
+                      max_drawdown_pct=max_drawdown_pct, pages=pages)
 
 
 @dataclass

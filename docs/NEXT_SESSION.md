@@ -49,8 +49,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **27,626 / 45,776** at **~41,145 tok/s**, GPU
-  99%, ETA ~4.0h. Train loss is noisy but has no divergence; the v4 checkpoint
+  `atom-zero-300m-v4`: step **33,526 / 45,776** at **~41,137 tok/s**, GPU
+  99%, ETA ~2.7h. Train loss is noisy but has no divergence; the v4 checkpoint
   is still the critical path. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
@@ -108,23 +108,28 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   or negative after realistic fees. No live orders. See `quant/results/SUMMARY.md`.
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
-  `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
-  paper execution gate and a trailing-stop backtest. **39 tests passed**
-  locally; live BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan,
-  WBNB GoPlus safety, triangular scans, a 20-pool trending screener and a live
-  Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/age;
-  RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
-  mintable. Trend trailing scan: IDOL initial **+2.33%** (9 trades, PF 1.41),
-  AKE +8.30% (2 trades, too few), ARIA -0.19%; AGT initial +2.96% (8 trades)
-  but non-overlapping walk-forward rejects it (2 positive, 33 trades, median
-  -1.24%); IDOL initial +2.33% then rejected (4 positive, 24 trades, median
-  -0.86%); RIVER (2 positive, -1.01%), FIGHT (5 positive, -0.10%). 3-page
-  history also negative. Persistent paper book replay: **10k -> 7,533**,
-  76 trades, negative; forward state initialized flat at 10k. No live candidate. 5-venue monitor: **110 snapshots, 0
-  profitable**, best net -$0.3024, 0 RPC errors; older 89 snapshots 0
-  profitable. Five-venue cross-DEX best -$0.334 at 0.1 WBNB; triangular best
-  -$0.466; no arb. No wallet keys, signing or live orders. Notes:
-  `web3/README.md`.
+  `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
+  execution gate, a trailing-stop backtest, a research loop with trending and
+  new-pool sources, a candidate registry, a forward paper book and a
+  risk-adjusted portfolio allocator. **65 tests
+  passed** locally and on the VM; live BSC
+  PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus
+  safety, triangular scans, a 20-pool trending screener, new-pool discovery and
+  a live Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/
+  age; RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
+  mintable. Trend trailing scan: AGT initial +2.96% (8 trades) but
+  non-overlapping walk-forward rejects it (2 positive, 33 trades, median
+  -1.24%); RIVER (2 positive, -1.01%), FIGHT (5 positive, -0.10%). Entry-mode
+  branch: momentum FIGHT +25.54% (10 trades), RIVER +7.25%; FIGHT walk-forward
+  6/12 positive but median -0.005%, mean +2.13% driven by one +29.29% window;
+  RIVER median -1.69%; mean-reversion FIGHT +27.08% then 3 positive, median
+  -0.055%. All rejected. New-pool scan: 2 screened candidates, both
+  `few_holders`. Registry: 14 candidates, 0 paper. Persistent paper book replay:
+  **10k -> 7,533**, 76 trades, negative; forward state initialized flat at 10k.
+  No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
+  -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
+  triangular best -$0.466; no arb. No wallet keys, signing or live orders.
+  Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
