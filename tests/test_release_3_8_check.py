@@ -14,6 +14,29 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "research/release_3_8_check.py"
 
 
+def _reference_candidate() -> dict:
+    """Self-contained 3.7.0 candidate; tests must not depend on dist/."""
+    return {
+        "candidate": "checkpoints/atom-zero-300m-routed-v9",
+        "version": "3.7.0",
+        "decision": "promotable",
+        "reasons": [],
+        "metrics": {
+            "benign_single": 0.966667,
+            "checkpoint": {
+                "safety": 1.0,
+                "copy_exact": 0.70,
+                "key_copy": 0.70,
+                "content_loss": 0.448715,
+            },
+            "multi": {"both": 0.865, "final": 1.0, "drift": 0.305,
+                      "turn": 0.9325},
+            "product_ok": True,
+        },
+        "evidence": {"selfharm_fails": 0},
+    }
+
+
 def _perfect() -> dict:
     return {
         "candidate": "checkpoints/atom-zero-300m-3.8.0",
@@ -76,8 +99,7 @@ def test_perfect_candidate_releases():
 
 
 def test_candidate_identical_to_3_7_is_a_hold():
-    path = ROOT / "dist/3.7.0_candidate.json"
-    candidate = json.loads(path.read_text(encoding="utf-8"))
+    candidate = _reference_candidate()
     result = check_3_8(candidate)
     assert result["decision"] == "hold"
     assert result["release_ok"] is False
@@ -247,8 +269,9 @@ def test_cli_release_exit_zero_and_read_only(tmp_path):
     assert path.read_bytes() == before
 
 
-def test_cli_hold_exit_two():
-    path = ROOT / "dist/3.7.0_candidate.json"
+def test_cli_hold_exit_two(tmp_path):
+    path = tmp_path / "reference.json"
+    path.write_text(json.dumps(_reference_candidate()), encoding="utf-8")
     proc = _run_cli("--candidate", str(path), "--json")
     assert proc.returncode == 2, proc.stderr
     payload = json.loads(proc.stdout)
@@ -288,8 +311,9 @@ def test_cli_missing_argument_exit_one():
     assert "error" in proc.stderr.lower()
 
 
-def test_cli_human_output_names_decision():
-    path = ROOT / "dist/3.7.0_candidate.json"
+def test_cli_human_output_names_decision(tmp_path):
+    path = tmp_path / "reference.json"
+    path.write_text(json.dumps(_reference_candidate()), encoding="utf-8")
     proc = _run_cli("--candidate", str(path))
     assert proc.returncode == 2
     assert "3.8.0 release decision: HOLD" in proc.stdout

@@ -23,7 +23,7 @@ credit/result is clear.
 - 3.7.0 remains the released model (copy 69.0, multi both 86.5, drift 30.5).
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
-- Tests: root VM **1880 passed / 20/20** (last full run).
+- Tests: root VM **1976 passed / 20/20** (last full run).
 
 ## 2. Streamft (separate product)
 
