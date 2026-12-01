@@ -11,6 +11,7 @@ GET_PAIR = "0xe6a43905"
 GET_RESERVES = "0x0902f1ac"
 TOKEN0 = "0x0dfe1681"
 TOKEN1 = "0xd21220a7"
+GET_AMOUNTS_OUT = "0xd06ca61f"
 
 
 def _rpc(url: str, method: str, params: list, timeout: float = 20.0):
@@ -54,6 +55,42 @@ def decode_uint(word: str) -> int:
     if len(clean) < 64:
         raise ValueError("word too short")
     return int(clean[:64], 16)
+
+
+def encode_uint(value: int) -> str:
+    if value < 0:
+        raise ValueError("uint must be >= 0")
+    return f"{value:064x}"
+
+
+def encode_router_quote(amount_in: int, path: list[str]) -> str:
+    if amount_in <= 0:
+        raise ValueError("amount_in must be positive")
+    if len(path) < 2:
+        raise ValueError("path needs at least two tokens")
+    tail = encode_uint(len(path)) + "".join(encode_address(token) for token in path)
+    # head: amount, offset=0x40; tail: length, addresses
+    return GET_AMOUNTS_OUT + encode_uint(amount_in) + encode_uint(64) + tail
+
+
+def decode_uint_array(word: str) -> list[int]:
+    clean = word.removeprefix("0x")
+    if len(clean) < 128:
+        raise ValueError("array return too short")
+    offset = int(clean[0:64], 16) * 2
+    length = int(clean[offset:offset + 64], 16)
+    values = []
+    cursor = offset + 64
+    for _ in range(length):
+        values.append(int(clean[cursor:cursor + 64], 16))
+        cursor += 64
+    return values
+
+
+def router_quote(url: str, router: str, amount_in: int,
+                 path: list[str]) -> list[int]:
+    data = encode_router_quote(amount_in, path)
+    return decode_uint_array(eth_call(url, router, data))
 
 
 def get_pair(url: str, factory: str, token0: str, token1: str) -> str:

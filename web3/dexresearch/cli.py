@@ -6,13 +6,14 @@ import json
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
+from itertools import product
 from pathlib import Path
 
 from .arbitrage import scan_v2_arbitrage
 from .chains import (BSC, BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY,
                      USDT_BSC, WBNB)
 from .costs import GasModel
-from .evm import fetch_v2_pool
+from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .triangular import PoolBook, scan_cycle
@@ -148,6 +149,23 @@ def cmd_quote_jupiter(args) -> int:
     return 0
 
 
+def cmd_router_quote(args) -> int:
+    tokens = {"WBNB": WBNB, "USDT": USDT_BSC, "BUSD": BUSD_BSC}
+    symbols = [part.strip().upper() for part in args.path.split(",") if part.strip()]
+    if len(symbols) < 2 or any(symbol not in tokens for symbol in symbols):
+        raise SystemExit("path must be at least two of WBNB/USDT/BUSD")
+    raw = int(args.amount_in * 10 ** args.decimals)
+    amounts = router_quote(args.rpc or BSC.rpc_url, BSC.router, raw,
+                           [tokens[symbol] for symbol in symbols])
+    print(json.dumps({
+        "path": symbols,
+        "amounts_raw": amounts,
+        "amounts_human": [round(value / 10 ** args.decimals, 8)
+                          for value in amounts],
+    }, indent=2))
+    return 0
+
+
 def cmd_security(args) -> int:
     token = fetch_token_security(args.address, chain_id=args.chain_id)
     print(json.dumps({"security": asdict(token),
@@ -186,6 +204,61 @@ def cmd_scan_triangle_bsc(args) -> int:
         "chain": "bsc",
         "pairs": pairs,
         "gas_usd": gas.gas_usd(),
+        "best": asdict(best) if best else None,
+    }, indent=2))
+    return 0
+
+
+def cmd_scan_triangle_multi_bsc(args) -> int:
+    rpc = args.rpc or BSC.rpc_url
+    venues = [("pancake", BSC.factory, 25.0),
+              ("biswap", BISWAP_FACTORY, 20.0),
+              ("mdex", MDEX_FACTORY, 30.0)]
+    pairs = [
+        (WBNB, USDT_BSC, "WBNB", "USDT"),
+        (USDT_BSC, BUSD_BSC, "USDT", "BUSD"),
+        (BUSD_BSC, WBNB, "BUSD", "WBNB"),
+    ]
+    pool_sets = []
+    errors = {}
+    for token0, token1, symbol0, symbol1 in pairs:
+        found = []
+        for venue, factory, fee_bps in venues:
+            try:
+                pool, _pair = fetch_v2_pool(
+                    rpc, factory, token0, token1, symbol0, symbol1,
+                    fee_bps, decimals0=18, decimals1=18)
+                found.append((venue, pool))
+            except Exception as exc:
+                errors[f"{venue}:{symbol0}/{symbol1}"] = (
+                    f"{type(exc).__name__}: {str(exc)[:100]}")
+        pool_sets.append(found)
+    gas = GasModel(gas_units=args.gas_units,
+                   base_fee_gwei=args.base_fee_gwei,
+                   priority_fee_gwei=args.priority_fee_gwei,
+                   native_usd=args.native_usd)
+    best = None
+    best_label = None
+    for combo in product(*pool_sets):
+        if any(not item for item in combo):
+            continue
+        labels = [item[0] for item in combo]
+        book = PoolBook([item[1] for item in combo])
+        for path in (["WBNB", "USDT", "BUSD", "WBNB"],
+                     ["WBNB", "BUSD", "USDT", "WBNB"]):
+            candidate = scan_cycle(book, path, args.max_input,
+                                   steps=args.steps, gas=gas,
+                                   token_in_usd=args.token_in_usd)
+            if candidate and (best is None
+                              or candidate.net_profit_usd > best.net_profit_usd):
+                best = candidate
+                best_label = labels
+    print(json.dumps({
+        "chain": "bsc",
+        "venues": [venue for venue, _f, _b in venues],
+        "errors": errors,
+        "gas_usd": gas.gas_usd(),
+        "best_venues": best_label,
         "best": asdict(best) if best else None,
     }, indent=2))
     return 0
@@ -257,6 +330,13 @@ def main() -> int:
     sec.add_argument("--chain-id", type=int, default=56)
     sec.set_defaults(func=cmd_security)
 
+    rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
+    rq.add_argument("--path", default="WBNB,USDT")
+    rq.add_argument("--amount-in", type=float, required=True)
+    rq.add_argument("--decimals", type=int, default=18)
+    rq.add_argument("--rpc", default="")
+    rq.set_defaults(func=cmd_router_quote)
+
     scan = sub.add_parser("scan-bsc", help="read-only Pancake/BiSwap arb scan")
     scan.add_argument("--token0", default=WBNB)
     scan.add_argument("--token1", default=USDT_BSC)
@@ -309,6 +389,18 @@ def main() -> int:
     triangle.add_argument("--priority-fee-gwei", type=float, default=0.0)
     triangle.add_argument("--native-usd", type=float, default=600.0)
     triangle.set_defaults(func=cmd_scan_triangle_bsc)
+
+    multi = sub.add_parser("scan-triangle-multi-bsc",
+                           help="read-only multi-venue triangular scan")
+    multi.add_argument("--max-input", type=float, default=10.0)
+    multi.add_argument("--steps", type=int, default=100)
+    multi.add_argument("--token-in-usd", type=float, default=560.0)
+    multi.add_argument("--rpc", default="")
+    multi.add_argument("--gas-units", type=float, default=300_000.0)
+    multi.add_argument("--base-fee-gwei", type=float, default=1.0)
+    multi.add_argument("--priority-fee-gwei", type=float, default=0.0)
+    multi.add_argument("--native-usd", type=float, default=600.0)
+    multi.set_defaults(func=cmd_scan_triangle_multi_bsc)
 
     arb = sub.add_parser("arb-v2", help="scan cross-DEX v2 arbitrage")
     arb.add_argument("--token0", required=True)
