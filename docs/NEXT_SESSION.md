@@ -27,6 +27,13 @@ Snapshot: 2026-12-01, **3.6.0 is released** with the 300M pilot
 - The 300M pilot is undertrained at 2.09 tokens/parameter and copy is below
   the 150M tier. Next: compute-optimal 300M / corpus v4 and teacher/verifier
   data rather than another echo seed.
+- 300M copy experiments v5/v7/v8 all reached copy **68.5-69.5%** but cost
+  multi both (**82.5-84.0%** vs 3.6.0's 86.5%) and drift margin. They are
+  internal only; do not publish them as a replacement tier.
+- Next branch: a **300M routed bundle** with v7 as the copy/safety/support
+  path and v4/3.6.0 as the general/multi path. Keep the 3.6.0 weights for
+  general chat and route copy/KV prompts to v7. Gate the bundle on the same
+  product + multi suite before any 3.7.0 claim.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
   so host SFT uses `--freeze first-half`; a full SFT needs Vast.
 
