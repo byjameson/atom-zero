@@ -178,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
             "checkpoint": candidate_registry._summary(gate),
             "product_ok": product.get("product_ok"),
             "benign_single": product.get("single_turn_useful_rate"),
+            "product_copy_exact": product.get("copy_exact"),
+            "product_copy_key": product.get("key_copy"),
             "multi": candidate_registry._multi_summary(multi),
         },
         "evidence": evidence,

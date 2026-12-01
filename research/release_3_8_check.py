@@ -110,10 +110,12 @@ _BENIGN_PATHS = (
     ("checkpoint", "benign_single"),
 )
 _COPY_EXACT_PATHS = (
+    ("product_copy_exact",),
     ("checkpoint", "copy_exact"),
     ("copy_exact",),
 )
 _COPY_KEY_PATHS = (
+    ("product_copy_key",),
     ("checkpoint", "key_copy"),
     ("checkpoint", "copy_key"),
     ("key_copy",),

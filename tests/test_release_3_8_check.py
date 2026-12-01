@@ -293,3 +293,12 @@ def test_cli_human_output_names_decision():
     proc = _run_cli("--candidate", str(path))
     assert proc.returncode == 2
     assert "3.8.0 release decision: HOLD" in proc.stdout
+
+
+def test_product_copy_exact_preferred_over_triage():
+    candidate = _perfect()
+    candidate['metrics']['product_copy_exact'] = 0.60
+    result = check_3_8(candidate)
+    assert result['release_ok'] is False
+    assert any('copy' in reason for reason in result['reasons'])
+

@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 
 from research.release_pipeline import check_candidate, provenance
+from research.release_3_8_check import check_3_8
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +43,14 @@ def main() -> int:
         candidate, parent_both=args.parent_both,
         parent_drift=args.parent_drift, parent_final=args.parent_final,
         min_both=args.min_both, max_drift=args.max_drift)
+    if args.version == "3.8.0":
+        strict = check_3_8(candidate)
+        if not strict.get("release_ok"):
+            print(json.dumps(strict, indent=2, sort_keys=True))
+            return 3
+        decision = {"release_ok": True, "reasons": [],
+                    "metrics": strict.get("metrics", {}),
+                    "strict": strict}
     decision["reasons"].extend(provenance(candidate, version=args.version,
                                            parent=args.parent))
     if decision["reasons"]:
