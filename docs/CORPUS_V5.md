@@ -52,7 +52,18 @@ from ~43% to ~17%.
   | dolly | 27 | 8,967 |
 
 - Full 1.5B build is running in the background:
-  `data/scratch_corpus_v5/tokens.bin` — **825M / 1.5B** at 13:14, no source
-  errors in the build log.
+  `data/scratch_corpus_v5/tokens.bin` — **~937M / 1.5B** at 13:20, code stage.
+- Build-log analysis: wikitext ends at ~135M (90% of its 150M quota), math at
+  ~90M, dolly at ~3.2M. Projected final total **~1.475B**, i.e. **~25M short**
+  of the target. The builder stops a source when it ends and does not
+  reallocate the missing quota.
+- Top-up plan: `research/topup_corpus_v5.py` appends the next unseen
+  FineWeb-Edu documents to reach 1.5B. It skips by **accepted document count**
+  (`manifest.sources.fineweb_edu.docs` + 1,024-doc safety margin), not by
+  unfiltered tokens, and applies the same clean/quality/SHA-1 pipeline. A
+  5,000-token smoke on a temp copy appended 6,753 tokens / 4 docs and kept
+  `tokens.bin` uint16-aligned (153,996 bytes, even).
+- After the build: `python research/topup_corpus_v5.py`, then validate and
+  regenerate the manifest. Do not train until the v4 gate is decided.
 - This is a data ablation against corpus v4 at the same 300M architecture and
-  token budget. Do not train on it until the v4 300M run and gate finish.
+  token budget.

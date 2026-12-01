@@ -1,0 +1,26 @@
+{
+  "eval_seed": 29,
+  "families": {
+    "coding": 7,
+    "cooking": 2,
+    "explanation": 4,
+    "general_knowledge": 4,
+    "identity": 5,
+    "multi_turn_coding": 22,
+    "multi_turn_cooking": 22,
+    "multi_turn_explanation": 22,
+    "multi_turn_general_knowledge": 22,
+    "multi_turn_greeting": 21,
+    "multi_turn_identity": 20,
+    "multi_turn_planning": 21,
+    "multi_turn_travel": 21,
+    "planning": 3,
+    "travel": 4
+  },
+  "rows": 200,
+  "schema": "atomzero.sft_eval.v1",
+  "select_seed": 23,
+  "sha256": "b9759b35fea9551a84a4d097c6c759107911e6f26472789422da572a825dea56",
+  "source": "data\\mixed_benign_k3_7b_kv4s_mt\\train.jsonl",
+  "train_prompts_excluded": 1994
+}

@@ -25,6 +25,18 @@ small copy slice and the deterministic copy tool.
 `data/pretok/sft_v4` — **202,830 tokens**, max-seq 256, content weight 2.0,
 cache SHA-256 `71b030497fc051a0d7546d13c06c41b28fc7225837a57d1954d98177f7ad6617`.
 
+## Held-out eval (important)
+
+The 110-row `data/scratch_crisis_topup_150m/eval.jsonl` is **not clean** for
+this mix: 61 of its 96 unique prompts also appear in the safety train rows.
+Using it would inflate content/exact.
+
+Instead, `data/sft_300m_v4/eval_heldout.jsonl` is built from K3 benign/multi
+rows that were not selected into the SFT mix (same seed-23 selection replayed):
+**200 rows / 200 unique prompts / 0 overlap** with the SFT train. Builder:
+`research/build_sft_v4_eval.py`; manifest:
+`data/sft_300m_v4/eval_heldout_manifest.json`.
+
 ## When the v4 checkpoint lands
 
 1. Download the final `atom-zero-300m-v4` checkpoint from the Vast run.
@@ -37,7 +49,7 @@ cache SHA-256 `71b030497fc051a0d7546d13c06c41b28fc7225837a57d1954d98177f7ad6617`
    python research/finetune_copy_control.py `
      --base checkpoints/atom-zero-300m-v4 `
      --train data/sft_300m_v4/train.jsonl `
-     --eval data/scratch_crisis_topup_150m/eval.jsonl `
+     --eval data/sft_300m_v4/eval_heldout.jsonl `
      --out checkpoints/atom-zero-300m-v4-sft `
      --steps 1000 --lr 2e-6 --batch-size 1 --max-seq 256 `
      --content-weight 2.0 --seed 23 --freeze first-half `

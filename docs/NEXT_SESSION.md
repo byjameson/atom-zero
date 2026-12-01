@@ -18,7 +18,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `docs/300M_PILOT_EVIDENCE.md`.
 - VM **1885 passed / 20/20**, ModelScope **284/284** hashes, `verify_release.py`
   **0 failures**; dev.to/LinkedIn/X posts published. Medium editor is still
-  failing to save, so 3.7.0 has no Medium post yet.
+  failing to save, so 3.7.0 has no Medium post yet. A Medium-ready 3.7.0 draft
+  is parked at `docs/drafts/RELEASE_ATOMZERO_3.7.0_MEDIUM.md`; per the project
+  rule, do not republish old versions on Medium — reuse it as the template for
+  the current release when the editor works.
 
 ## Previous: 3.6.0 (300M pilot)
 
