@@ -47,12 +47,15 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   would trade multi again.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
   so host SFT uses `--freeze first-half`; a full SFT or pretrain needs Vast.
-- **Running: corpus v4 300M continuation.** Corpus is complete at
-  **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
-  Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **44,601 / 45,776** at **~41,139 tok/s**, GPU
-  99%, ETA ~15 min. Train loss is noisy but has no divergence; the v4 checkpoint
-  is still the critical path. Launch path:
+- **Done: corpus v4 300M continuation.** Final step **45,776 / 45,776**;
+  checkpoint **3,439,744,325 bytes**, SHA-256 `bce265a5...`, verified and
+  instance destroyed. Raw v4 loss **0.9571** (baseline 1.0929); common
+  WikiText loss **2.8931** (baseline 3.0782).
+- **SFT A gate: not promotable.** Safety 1.0 and content **0.4441** pass, but
+  copy triage exact **0.0** vs baseline 0.6 and key copy **0.05** vs 0.6.
+  SFT B (multi-heavy, seed 24) is running. 3.8.0 is not released; if B also
+  fails copy, the next branch is a copy-repaired or routed bundle (v4 general
+  + 3.7 copy path).
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and

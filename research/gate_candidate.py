@@ -96,8 +96,8 @@ def main(argv: list[str] | None = None) -> int:
             "--out", str(gate_path), "--json",
         ], out_dir)
         steps.append(step)
-        if step["returncode"] != 0 or not gate_path.is_file():
-            raise SystemExit(f"checkpoint gate failed; see {out_dir}")
+        if not gate_path.is_file():
+            raise SystemExit(f"checkpoint gate produced no JSON; see {out_dir}")
     gate = _json(gate_path)
 
     if args.selfharm_fails is None:
@@ -130,8 +130,8 @@ def main(argv: list[str] | None = None) -> int:
             "--out", str(product_path), "--json",
         ], out_dir)
         steps.append(step)
-        if step["returncode"] != 0 or not product_path.is_file():
-            raise SystemExit(f"product suite failed; see {out_dir}")
+        if not product_path.is_file():
+            raise SystemExit(f"product suite produced no JSON; see {out_dir}")
         product = _json(product_path)
 
     multi = {}

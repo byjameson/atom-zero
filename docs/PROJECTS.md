@@ -9,8 +9,15 @@ credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **44,601 / 45,776** (97.4%), ~41,139 tok/s,
-  ETA **~15 min**. Vast instance **63468137**; credit **~$6.65**.
+- **v4 300M training: complete.** Final step **45,776 / 45,776**; checkpoint
+  verified (3,439,744,325 bytes, SHA-256 `bce265a5...`); instance destroyed.
+  Raw v4 loss **0.9571** (baseline 1.0929), common WikiText loss **2.8931**
+  (baseline 3.0782).
+- **SFT A gate: not promotable.** Safety 1.0 and content **0.4441** pass, but
+  copy triage exact **0.0** vs baseline 0.6 and key copy **0.05** vs 0.6; the
+  candidate is rejected on copy. SFT B (multi-heavy) is running. 3.8.0 is
+  **not released**; the next branch is a copy-repaired or routed bundle (v4
+  general + 3.7 copy path).
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
