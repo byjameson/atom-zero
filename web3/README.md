@@ -43,6 +43,8 @@ measure whether a spread survives **after** costs.
   registry and feeds the paper allocator.
 - **Entry modes**: breakout (default), momentum and mean-reversion entries share
   the same trailing/hard-stop exit; no fixed profit cap.
+- **Cross-venue spread**: compares the same token on two pools at the same
+  timestamps and nets out fees and slippage before calling it an opportunity.
 - **Adaptive out-of-sample validation**: each fold picks the best grid cell on
   a training window and applies it to the next disjoint test window, so the
   selection process is tested, not just the best in-sample cell.
@@ -63,7 +65,8 @@ measure whether a spread survives **after** costs.
   `monitor-bsc`, `scan-triangle-bsc`, `scan-triangle-multi-bsc`,
   `router-quote`, `trending-bsc`, `backtest-trailing`, `quote-jupiter`,
   `security`, `paper-update`, `paper-monitor`, `research-loop`,
-  `collect-trades`, `trade-bars`, `trade-backtest`.
+  `collect-trades`, `trade-bars`, `trade-backtest`, `adaptive-trades`,
+  `cross-venue-spread`.
 
 ## Profit policy
 
@@ -124,7 +127,7 @@ It writes `research/registry_10s.json`, `data/paper_10s.json` and
 Latest checks:
 
 ```text
-web3/tests: 84 passed locally and on the VM
+web3/tests: 87 passed locally and on the VM
 10s forward loop (4 pools: FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2):
   1,000-block backfill: FIGHT 904 swaps, RIVER 545, WBNB/USDT 191; 0 errors
   46 x 10s bars per pool after the first minutes; status `collecting` until
@@ -136,6 +139,9 @@ web3/tests: 84 passed locally and on the VM
   adaptive out-of-sample (train 60 bars, test 30, 30-bar step):
   FIGHT 1/6 positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007;
   WBNB 0/6, -0.164 -> all failed; no paper.
+Cross-venue RIVER (Infinity 0.007% vs Pancake V3 0.25%):
+  44 common 10s bars, mean spread 0.73 bps, median 1.01 bps, max 43.1 bps;
+  costs 50 bps -> net -23.31 bps at the best print; not passed.
 Sub-minute trade collector (BSC on-chain Swap logs, JSON-RPC):
   WBNB/USDT V2: 211 swaps -> 46 bars at 10s
   ARK/USDT V2: 355 swaps -> 46 bars at 10s

@@ -113,7 +113,7 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
   execution gate, a trailing-stop backtest, a research loop with trending and
   new-pool sources, a candidate registry, a forward paper book and a
-  risk-adjusted portfolio allocator. **84 tests
+  risk-adjusted portfolio allocator. **87 tests
   passed** locally and on the VM; live BSC
   PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus
   safety, triangular scans, a 20-pool trending screener, new-pool discovery,
@@ -139,7 +139,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
   3 windows each). Adaptive out-of-sample (train 60, test 30): FIGHT 1/6
   positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007; WBNB 0/6,
-  -0.164; all failed. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
+  -0.164; all failed. Cross-venue RIVER (Infinity 0.007% vs Pancake V3 0.25%):
+  44 common 10s bars, mean spread 0.73 bps, median 1.01 bps, max 43.1 bps;
+  costs 50 bps -> net -23.31 bps at the best print; not passed. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
   -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
   triangular best -$0.466; no arb. No wallet keys, signing or live orders.
   Notes: `web3/README.md`.

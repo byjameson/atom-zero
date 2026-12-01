@@ -50,7 +50,7 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **84 tests passed** locally and on the VM.
+- **87 tests passed** locally and on the VM.
 - Research loop: trending + new-pool sources, GoPlus security, non-overlapping
   walk-forward, candidate registry, forward paper book. New-pool scan found 2
   screened candidates and rejected both (few_holders). Entry-mode branch:
@@ -66,8 +66,10 @@ clear.
   all 4 rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
   3 windows each; 0 paper). Adaptive out-of-sample (train 60, test 30): FIGHT
   1/6 positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007; WBNB 0/6,
-  -0.164; all failed. Short 10s samples are negative after costs, so longer
-  forward collection is required.
+  -0.164; all failed. Cross-venue RIVER (Infinity 0.007% vs Pancake V3 0.25%):
+  44 common 10s bars, mean 0.73 bps, median 1.01 bps, max 43.1 bps; 50 bps
+  costs -> net -23.31 bps at the best print; not passed. Short 10s samples are
+  negative after costs, so longer forward collection is required.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.

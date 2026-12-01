@@ -20,6 +20,7 @@ from .security import fetch_token_security, risk_reasons
 from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
 from .paper_book import PaperBook, update_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
+from .spread import spread_result
 from .token_scan import (scan_pools, scan_trending, validate_pool,
                          walkforward_pool)
 from .trades import (build_bars, collect_v2_swaps, fetch_v2_swaps,
@@ -569,6 +570,16 @@ def cmd_trade_backtest(args) -> int:
     return 0
 
 
+def cmd_cross_venue_spread(args) -> int:
+    a = build_bars(read_swaps(args.a), interval_s=args.interval)
+    b = build_bars(read_swaps(args.b), interval_s=args.interval)
+    result = spread_result(
+        a, b, fee_a_bps=args.fee_a_bps, fee_b_bps=args.fee_b_bps,
+        slippage_bps=args.slippage_bps)
+    print(json.dumps(asdict(result), indent=2))
+    return 0 if result.passed else 2
+
+
 def cmd_adaptive_trades(args) -> int:
     swaps = _read_swaps(args.input)
     bars = build_bars(swaps, interval_s=args.interval,
@@ -941,6 +952,16 @@ def main() -> int:
     at.add_argument("--start-ts", type=int, default=0)
     at.add_argument("--end-ts", type=int, default=0)
     at.set_defaults(func=cmd_adaptive_trades)
+
+    sp = sub.add_parser("cross-venue-spread",
+                        help="same-token spread between two collected pools")
+    sp.add_argument("--a", required=True)
+    sp.add_argument("--b", required=True)
+    sp.add_argument("--interval", type=int, default=10)
+    sp.add_argument("--fee-a-bps", type=float, default=10.0)
+    sp.add_argument("--fee-b-bps", type=float, default=10.0)
+    sp.add_argument("--slippage-bps", type=float, default=10.0)
+    sp.set_defaults(func=cmd_cross_venue_spread)
 
     loop_p = sub.add_parser("research-loop",
                             help="scan, validate and register paper candidates")
