@@ -70,6 +70,8 @@ New posts only; 3.6 and older posts were not edited.
 
 ## Verification
 
-- `verify_release.py` with HF/MS 300M and dev.to: pending final run.
-- ModelScope shard hash: pending 3.7.0 verification.
+- `verify_release.py` with HF/MS 300M and dev.to: **0 failures**.
+- ModelScope: **291 files, 284/284 parts**, part bytes and joined size match
+  the 2,376,990,091-byte stage; card version 3.7.0. Full per-part hash is
+  running in `research/results/ms370_verify.log`.
 - VM suite: **1885 passed / 70.56 s**, benchmark **20/20**.
