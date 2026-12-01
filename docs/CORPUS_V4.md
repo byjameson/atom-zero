@@ -71,6 +71,10 @@ launcher. Logs: `/workspace/out/job.log` on the instance.
   64 sequences/step needs about 45,776 steps.
 - After pretrain: re-run the 300M SFT/safety top-up and the full gate. Do not
   assume behavior follows loss.
+- Same-split raw reference: the init scores **loss 1.0929 / bpb 0.9952** on the
+  corpus-v4 held-out split (`docs/CORPUS_V4_EVAL_BASELINE.md`). After download,
+  `scripts/vastai/finalize_v4.py` strips the optimizer, evaluates the final
+  checkpoint on that split, and fails if it does not beat 1.0929.
 
 ## Launch command (after the corpus manifest hits 1.5B)
 

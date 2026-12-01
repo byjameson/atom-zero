@@ -1,0 +1,23 @@
+[
+  {
+    "bpb": 0.9951937900233353,
+    "bytes": 51917,
+    "checkpoint": "dist/vastai/manual/atom-zero-300m-pilot",
+    "config": {
+      "dim": 1280,
+      "ff": 5120,
+      "heads": 16,
+      "layers": 14,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 1.0929310703650117,
+    "params": 286627840,
+    "ppl": 2.983004667898702,
+    "seen": 600014848,
+    "seq": 512,
+    "step": 18311,
+    "tokens": 32768,
+    "windows": 64
+  }
+]

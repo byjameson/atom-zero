@@ -16,8 +16,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   copy tier.
 - Evidence: `docs/RELEASE_3.7_EVIDENCE.md`,
   `docs/300M_PILOT_EVIDENCE.md`.
-- VM / ModelScope hash / verify_release: pending; finish these before calling
-  the next release complete.
+- VM **1885 passed / 20/20**, ModelScope **284/284** hashes, `verify_release.py`
+  **0 failures**; dev.to/LinkedIn/X posts published. Medium editor is still
+  failing to save, so 3.7.0 has no Medium post yet.
 
 ## Previous: 3.6.0 (300M pilot)
 
@@ -43,11 +44,25 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step 51 at **41,322 tok/s**, loss 1.581, ETA ~10h.
-  Launch path: `wait_and_launch_v4.py` → `launch_pretrain.py` → HF private
-  repos (`atom-zero-corpus-v4`, `atom-zero-300m-pretrain`). The launcher
-  downloads the final checkpoint and destroys the instance in `finally`.
+  `atom-zero-300m-v4`: step **8,526 / 45,776** at **41,158 tok/s**, loss
+  1.43-1.67, GPU 99%, ETA ~8h. Launch path: `wait_and_launch_v4.py` →
+  `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
+  `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
+  destroys the instance in `finally`.
   Plan/audit: `docs/CORPUS_V4.md`, `docs/CORPUS_V4_AUDIT.md`.
+- **Done: 7B teacher v2.** Qwen2.5-7B-Instruct, 260 prompts, **259 accepted /
+  1 rejected / 0 duplicates**, 84,927 bytes, SHA-256 `6759e0e5…9a8e39`.
+  Instance **63479190 destroyed**; only the 300M training instance remains.
+  Audit: `docs/TEACHER_7B_V2_AUDIT.md`.
+- **Ready: SFT mix for the v4 checkpoint.** `data/sft_300m_v4` — **3,505
+  rows** (2,090 safety/copy + 259 teacher + 500 multi replay + 500 identity +
+  156 drift), pretokenized at `data/pretok/sft_v4` (202,830 tokens). Plan:
+  `docs/SFT_V4_PLAN.md`. No K3 short-copy rows, to avoid the v5/v7/v8
+  multi-turn regression.
+- **Building: corpus v5.** `research/make_corpus_v5.py` — natural-text-first
+  mix (FineWeb-Edu + wikitext ~60%, code ~17%, dialogue ~17%) with light
+  quality/repetition filters. At **~685M / 1.5B** tokens; data ablation for
+  after the v4 gate. Notes: `docs/CORPUS_V5.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
