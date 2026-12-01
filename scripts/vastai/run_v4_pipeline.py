@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "research"))
 DEFAULT_RUN_ROOT = ROOT / "dist/vastai/runs"
 DEFAULT_OUT = ROOT / "checkpoints/atom-zero-300m-v4"
 DEFAULT_SFT = ROOT / "checkpoints/atom-zero-300m-v4-sft"
@@ -117,6 +118,9 @@ def main() -> int:
         "--version", "300m-v4", "--seed", "23", "--device", "cuda",
         "--copy-eval", str(ROOT / "data/eval_tmp/copy_triage20.jsonl"),
         "--out-dir", str(GATE_OUT), "--register",
+        "--parent-both", "0.865", "--parent-drift", "0.305",
+        "--parent-final", "0.99", "--min-both", "0.865",
+        "--max-drift", "0.305",
         "--note", "300M corpus-v4 1.5B + SFT v4 mix",
     ]
     plan = {"run_dir": str(run_dir), "checkpoint_out": str(out),
@@ -167,13 +171,32 @@ def main() -> int:
     candidate_path = GATE_OUT / "candidate.json"
     if candidate_path.is_file():
         candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+        try:
+            from release_3_8_check import check_3_8
+            decision = check_3_8(candidate)
+            candidate["release_ok"] = bool(decision.get("release_ok"))
+            candidate["release_decision"] = decision.get("decision")
+            candidate["release_reasons"] = decision.get("reasons", [])
+            report["release_check"] = decision
+        except Exception as exc:
+            candidate["release_ok"] = False
+            candidate["release_decision"] = "error"
+            report["release_check_error"] = (
+                f"{type(exc).__name__}: {str(exc)[:200]}")
         report["candidate"] = candidate
-    report["status"] = "done"
+        if candidate.get("release_ok"):
+            report["status"] = "done"
+        elif candidate.get("release_decision") == "hold":
+            report["status"] = "gate_hold"
+        else:
+            report["status"] = "gate_reject"
+    else:
+        report["status"] = "gate_no_candidate"
     report["finished"] = now()
     (ROOT / "tmp/v4_pipeline.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2), flush=True)
-    return 0 if rc == 0 else 1
+    return 0 if report["status"] == "done" else 2
 
 
 if __name__ == "__main__":

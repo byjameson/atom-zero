@@ -26,8 +26,11 @@ clear.
 
 ## 2. Streamft (separate product)
 
-- Released **1.0.5**; PyPI, GitHub, dev.to/X/LinkedIn posts done.
-- No active development this turn; it is stable.
+- Released **1.1.0** (resumable SFT checkpoints, atomic trainer state,
+  geometry-aware resume, packed-adapter metadata fix); PyPI, GitHub tag/release,
+  dev.to, X and LinkedIn posts done. **46 tests** local + VM.
+- `pip install streamft==1.1.0`; release notes
+  `docs/RELEASE_1.1.0.md` in the stream-finetune repo.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 
