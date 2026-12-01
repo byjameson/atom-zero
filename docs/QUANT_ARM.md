@@ -1,0 +1,114 @@
+# Quant arm: Binance futures research plan
+
+Date: 2026-12-01
+
+This is a separate research arm, independent of the Atom Zero model runtime. It
+does not promise profit, does not use the LLM to predict prices, and does not
+submit live orders by default.
+
+## Objective
+
+Find a **net-of-cost positive-expectancy** short-term system on Binance USDⓈ-M
+perpetual futures, with hard per-trade walls:
+
+- max loss: **1% of equity**
+- max target: **1% of equity**
+- time stop: exit after a fixed number of bars
+- configurable leverage and margin fraction
+
+The 1% values are **equity percentages**, not margin percentages and not price
+percentages. Price stops are derived from position notional:
+
+```
+notional = min(equity * margin_fraction * leverage,
+               equity * max_notional_multiple)
+price_stop = equity * equity_risk_pct / 100 / qty
+```
+
+Defaults: `margin_fraction=0.2`, `leverage=5`, cap `2x` -> notional `1x`
+equity -> a 1% price move is 1% of equity. Raising leverage changes the price
+distance, not the account loss at the stop (unless liquidation is closer).
+
+## Data
+
+- Binance USDⓈ-M public endpoints, no API key:
+  - `GET /fapi/v1/klines` (max 1,500 bars per call)
+  - `GET /fapi/v1/fundingRate`
+- UTC millisecond timestamps; raw JSONL is immutable and cached
+- Verified live: 288 BTCUSDT 5m bars for 1 day downloaded successfully
+- Store `ts, open, high, low, close, volume`; keep funding separately
+
+## Backtest assumptions
+
+- signal at bar close -> entry at **next bar open**
+- taker fee 4 bps default; adverse slippage 1 bp default
+- funding approximation; real funding-rate replay is a next step
+- if stop and target are touched in the same bar, **stop wins**
+- gaps fill at the bar open, not the stop price
+- one position at a time; no pyramiding in the skeleton
+- liquidation check rejects a stop that is beyond the liquidation price
+
+## Walk-forward gate
+
+Parameters are selected only on the in-sample window; the next untouched window
+is scored. The gate defaults:
+
+- at least **30 OOS trades**
+- net profit factor >= **1.10**
+- max drawdown <= **20%**
+- OOS return > **0**
+- at least **60%** of folds positive
+
+These are screening thresholds, not a promise. A pass only permits paper
+trading. Multiple-testing is recorded (`configs_evaluated`) but a full deflated
+Sharpe / probability-of-backtest-overfitting correction is still to add.
+
+## Paper -> small live criteria
+
+1. Walk-forward gate passes on at least two different market regimes.
+2. Two to four weeks of paper trading with fills/slippage close to the model.
+3. Start live with the smallest exchange minimum and **1x effective notional**
+   until 50+ live trades.
+4. Scale only if live slippage, fees and drawdown stay inside the backtest
+   envelopes; otherwise retire the strategy.
+5. Kill switch: daily loss limit, API error limit, exchange outage handling.
+
+## Commands
+
+```powershell
+cd quant
+PYTHONPATH=. python -m pytest tests -q
+PYTHONPATH=. python -m quantbot.cli download `
+  --symbol BTCUSDT --interval 5m --days 30 --out data/btcusdt_5m.jsonl
+PYTHONPATH=. python -m quantbot.cli backtest `
+  --data data/btcusdt_5m.jsonl --strategy breakout --lookback 20 `
+  --leverage 5 --risk-pct 1 --target-pct 1 --hold-bars 30
+PYTHONPATH=. python -m quantbot.cli walkforward `
+  --data data/btcusdt_5m.jsonl --strategy breakout `
+  --train 2000 --test 500 --grid-file data/grid.json
+```
+
+## Code layout
+
+`quant/quantbot/`:
+
+- `binance.py` public data
+- `costs.py` fees, slippage, funding
+- `risk.py` 1% equity sizing and liquidation checks
+- `backtest.py` event loop
+- `strategies.py` breakout and mean reversion
+- `walkforward.py` folds, parameter selection, OOS gate
+- `metrics.py` PF, drawdown, Sharpe, fees
+- `broker.py` dry-run + guarded Binance testnet client
+- `cli.py` research commands
+
+## Honest limits
+
+- A 1% target / 1% stop with fees and slippage needs a real edge; most
+  indicator combinations will lose after costs.
+- Leverage increases liquidation risk and funding drag; it does not create
+  edge.
+- Short-term crypto is adversarial and non-stationary; a strategy must be
+  retired when its OOS edge decays.
+- This is engineering research, **not financial advice**. Never risk money you
+  cannot lose.

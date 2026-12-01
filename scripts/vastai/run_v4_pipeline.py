@@ -113,7 +113,7 @@ def main() -> int:
     gate_cmd = [
         sys.executable, str(gate),
         "--candidate", str(sft),
-        "--baseline", str(ROOT / "checkpoints/atom-zero-150m-routed-3.5.0"),
+        "--baseline", str(ROOT / "dist/hf/atom-zero-300m-3.6.0"),
         "--version", "300m-v4", "--seed", "23", "--device", "cuda",
         "--copy-eval", str(ROOT / "data/eval_tmp/copy_triage20.jsonl"),
         "--out-dir", str(GATE_OUT), "--register",

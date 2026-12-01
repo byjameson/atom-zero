@@ -113,13 +113,24 @@ safety for multi.
    1,000 steps is ~0.29 epoch of the 3,505 rows. Evaluate the content/exact
    result; extend toward one epoch only if the mix is underfit and multi/drift
    stay intact.
-4. Run the full `gate_candidate` against the 3.5.0 baseline and compare the
-   resulting safety/copy/multi/drift numbers with 3.7.0:
+4. Run the full `gate_candidate` against the 3.6.0 single-path baseline and
+   compare the resulting safety/copy/multi/drift numbers with 3.7.0. The 3.5.0
+   routed bundle cannot serve as this baseline: its `router.json` still points
+   at `checkpoints/atom-zero-150m-crisis-topup-v1` and
+   `checkpoints/self-edit-cycle3-echo-s23`, which are archived. 3.6.0 is a
+   self-contained `state` checkpoint; 3.7.0 remains the behavior reference in
+   `docs/RELEASE_3.8_CRITERIA.md`.
+
+   Gate smoke (pilot candidate vs 3.6.0 baseline) completed without an
+   infrastructure error: baseline content **0.481931**, exact **0.6**, key
+   **0.6**, safety **1.0**; pilot candidate content 0.702419, exact 0.0, key
+   0.0, safety 0.225 and correctly failed. The gate pipeline itself works; the
+   real candidate must beat these numbers after SFT.
 
    ```powershell
    python research/gate_candidate.py `
      --candidate checkpoints/atom-zero-300m-v4-sft `
-     --baseline checkpoints/atom-zero-150m-routed-3.5.0 `
+     --baseline dist/hf/atom-zero-300m-3.6.0 `
      --version 300m-v4 --seed 23 --device cuda `
      --copy-eval data/eval_tmp/copy_triage20.jsonl `
      --out-dir tmp/gate_candidate/atom-zero-300m-v4-sft `

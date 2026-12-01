@@ -68,6 +68,19 @@ several scripts used as their default tokenizer path. The tokenizer is an
 `topup_corpus_v5.py` and `build_common_eval.py` now default to the canonical
 `data/` path. Do not archive or delete it without updating those defaults.
 
+## Routed-bundle caveat
+
+The released `checkpoints/atom-zero-150m-routed-3.5.0` and
+`checkpoints/atom-zero-300m-routed-v9` directories contain `router.json` files
+that reference external base/echo paths. After the lineage archive, those paths
+no longer exist, so these directories are not self-contained for
+`checkpoint_gate`.
+
+Use `dist/hf/atom-zero-300m-3.6.0` (single `state` checkpoint) as the
+gate baseline. The self-contained 3.7.0 product artifact is
+`dist/hf/atom-zero-300m-3.7.0`; its `config.json` describes the bundle and it
+does not depend on the archived router paths.
+
 ## Access from Windows
 
 Use `sftp`/`scp` with the desktop credentials file. The Storage Box does not
