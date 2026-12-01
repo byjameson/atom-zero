@@ -40,3 +40,11 @@ After v4 finishes, run the same command against
 exists). Lower loss on this set is the only raw-text comparison that is fair
 between the two corpora. It is still not a release gate: safety/copy/multi/drift
 decide that.
+
+## Do not compare internal tails
+
+The pilot already illustrates the trap: on the **v4 tail** (code top-up) it
+scores loss **1.0929**, but on the **v5 tail** (FineWeb top-up) it scores
+**3.4500**. After each model trains on its own corpus, those tails are in-domain
+and the numbers look good for a trivial reason. Use only this common set for
+cross-corpus claims; use each corpus's tail only for monitoring its own run.
