@@ -18,11 +18,14 @@ credit/result is clear.
 - **SFT B gate: rejected.** Copy exact **0.0**, product_ok **false**, benign
   **0.925**, multi both **0.79**, drift **0.3125**; strict checker exit 1.
 - **SFT C: rejected.** 3000 steps, lr 1e-6, A mix; copy triage exact
-  **0.0**, key **0.25**; still no copy recovery. 3.8.0 stays **held**.
-- **3.8.0 is held.** The raw v4 model is better at language modeling, but the
-  SFT behavior regressed on copy, multi, benign and drift. Next branch: a
-  copy/multi replay distilled from the 3.7 behavior paths, or a v5 run when
-  sponsor credit exists. No release until the strict checker exits 0.
+  **0.0**, key **0.25**; still no copy recovery.
+- **SFT D / v4bc: copy recovered.** 3200 steps from B on the 3.7 copy mix,
+  first half frozen. Copy triage exact **0.85** / key **0.90**, product-sized
+  stage4 exact **0.805** / key **0.845**; checkpoint content **0.3038** (3.7
+  bar 0.4487); safety **1.0**.
+- **Routed v11 is at the gate.** base = v4bc (copy/content/safety), echo =
+  3.7 crisis-topup (benign/multi). 3.8.0 stays **held** until the strict
+  checker exits 0.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
