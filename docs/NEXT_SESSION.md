@@ -68,9 +68,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   quality/repetition filters. FineWeb-Edu and wikitext are done; code started
   at ~880M tokens. All seven source paths passed a 70,245-token smoke. Notes:
   `docs/CORPUS_V5.md`.
-- **VM gate:** **1871 passed in 51.67 s**, benchmark **20/20** after syncing
-  `src`, `tests`, `research`, `scripts`; new corpus-v5/finalize tests included.
-  Evidence: `docs/VM_EVIDENCE_2026-12-01.md`.
+- **VM gate:** **1874 passed in 48.90 s**, benchmark **20/20** after syncing
+  `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize tests
+  included. Evidence: `docs/VM_EVIDENCE_2026-12-01.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

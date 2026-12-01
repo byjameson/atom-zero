@@ -37,6 +37,18 @@ rows that were not selected into the SFT mix (same seed-23 selection replayed):
 `research/build_sft_v4_eval.py`; manifest:
 `data/sft_300m_v4/eval_heldout_manifest.json`.
 
+## Integration smoke
+
+The exact command below was run for **1 step** against the 300M pilot with the
+same cache and eval in `tmp/sft_v4_smoke` (deleted after the check):
+
+- cache loaded from `data/pretok/sft_v4` without a hash/max-seq mismatch,
+- `--freeze first-half` on the RTX 3050 6GB completed,
+- eval ran on **200 held-out rows**; pilot base content loss **3.4510**,
+  exact **0.0** (pretrain base, as expected).
+
+This validates the pipeline, not model quality.
+
 ## When the v4 checkpoint lands
 
 1. Download the final `atom-zero-300m-v4` checkpoint from the Vast run.

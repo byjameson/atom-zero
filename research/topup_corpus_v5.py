@@ -25,9 +25,14 @@ DEFAULT_MARGIN = 1024
 
 
 def skip_docs_for(manifest: dict, source: str, margin: int) -> int:
-    """Accepted docs already in the corpus, plus a duplicate-safety margin."""
-    count = int((manifest.get("sources", {}).get(source, {}) or {}).get(
-        "docs", 0) or 0)
+    """Accepted docs already consumed from the stream, plus a safety margin.
+
+    ``stream_docs`` tracks every accepted document seen (including any skipped
+    for duplicate safety); it falls back to archived ``docs`` for manifests
+    written before top-up support.
+    """
+    entry = (manifest.get("sources", {}).get(source, {}) or {})
+    count = int(entry.get("stream_docs", entry.get("docs", 0)) or 0)
     return count + max(0, margin)
 
 
@@ -98,6 +103,7 @@ def main() -> int:
     source["tokens"] = int(source.get("tokens", 0)) + written
     source["docs"] = int(source.get("docs", 0)) + docs
     source["filtered"] = int(source.get("filtered", 0)) + filtered
+    source["stream_docs"] = int(accepted)
     manifest["topup"] = {
         "source": args.source,
         "skip_docs": skip_docs,

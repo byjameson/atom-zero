@@ -14,7 +14,7 @@ ssh byjameson@192.168.121.128 "cd ~/atom-zero && \
 ## Result
 
 ```text
-1871 passed in 51.67s
+1874 passed in 48.90s
 summary: 20/20 checks passed
 ```
 
@@ -23,7 +23,8 @@ New tests included:
 ```text
 tests/test_corpus_v5_filters.py   7 passed
 tests/test_finalize_v4.py         2 passed
-9 passed in 0.04s
+tests/test_topup_corpus_v5.py     3 passed
+12 passed in 0.14s
 ```
 
 ## Housekeeping
