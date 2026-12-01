@@ -1,5 +1,9 @@
 # Atom Zero Quant Arm
 
+> **STATUS: FROZEN (2026-12-01).** The user asked to stop Binance quant work and
+> focus on the web3 arm. This code and its negative results are kept for
+> reference; it is not actively maintained.
+
 A **separate research arm** for Binance USDⓈ-M futures. It is not part of the
 Atom Zero model runtime, it does not place live orders by default, and it makes
 no profitability claim.

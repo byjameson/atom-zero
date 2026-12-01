@@ -28,38 +28,32 @@ clear.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 
-## 3. Quant / Web3 (separate research)
+## 3. Web3 (active) / Binance quant (frozen)
 
-### Binance quant
+### Binance quant — FROZEN
 
-- `quant/` has Binance USDT-margined data, cost-aware backtest, configurable
-  risk-first trend stops, walk-forward gate, dry-run broker and guarded testnet
-  adapter. The old hard 1%/1% rule was removed; default is 0.5% equity risk /
-  1.5% target (3R), 60-bar time stop.
-- **36 tests passed** locally and on the VM.
-- 90-day 5m/15m and 365-day 1h walk-forwards: **all failed the gate**; no paper
-  candidate. Filtered breakout improved BTC 1h but still lost; funding overlay,
-  2:1 target and the new 3R trend profile also failed. Evidence:
-  `quant/results/SUMMARY.md`.
-- Next: funding/basis carry research (365d funding mean is only ~2.4-3.5%
-  annualized). Do not tune the same 90-day window further.
+- Stopped by user request on 2026-12-01; focus moved to web3.
+- `quant/` keeps the negative-results archive: **36 tests passed**, every
+  walk-forward (5m/15m/1h, BTC/ETH) failed; funding carry is thin/negative after
+  realistic fees. Evidence: `quant/results/SUMMARY.md`.
+- Do not add new Binance strategies unless the user explicitly reopens it.
 
 ### Web3 read-only
 
 - `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
-  token allowlist, BSC PancakeSwap/BiSwap RPC connector and a Solana Jupiter
-  quote.
+  token allowlist, BSC PancakeSwap/BiSwap/MDEX RPC connector and a Solana
+  Jupiter quote.
 - **17 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
-  read-only monitor is running and logging snapshots. First 30 snapshots: **0
+  read-only monitor is running and logging snapshots. First 40 snapshots: **0
   profitable**, best net -$0.209, 0 RPC errors.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
-  quote ~559.6 USDT. Pancake/BiSwap best arb snapshot **-$0.249** at 0.1 WBNB
-  (gas $0.09) -> no arb at that moment.
+  quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
+  **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.
 - Live Solana Jupiter quote: 1 SOL -> ~73.22 USDC.
 - **No wallet keys, no signing, no live orders.**
-- Next: BSC continuous pool/swap monitoring and multi-venue scan; Solana
-  Raydium/Orca account adapter only after a real quote-edge test.
+- Next: BSC multi-venue continuous monitoring, then fork/paper simulation;
+  Solana Raydium/Orca account adapter only after a real quote-edge test.
 
 ## Cross-project rules
 

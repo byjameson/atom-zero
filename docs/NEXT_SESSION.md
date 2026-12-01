@@ -100,20 +100,17 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   deferred (~$27.5); its corpus build/upload is free and can continue.
 - **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
   3.7.0. A raw-loss win alone is not a release.
-- **Quant arm (separate):** `quant/` implements Binance USDⓈ-M public data,
-  event backtest, configurable risk-first trend stops (old 1%/1% rule removed),
-  walk-forward gate, dry-run broker and guarded testnet adapter. **33 tests
-  passed** locally and on the VM; 90-day 5m/15m and 365-day 1h walk-forwards all
-  failed the gate; no paper candidate yet. Funding carry mean is only ~2.4-3.5%
-  annualized. Plan/results: `docs/QUANT_ARM.md`, `quant/results/SUMMARY.md`.
-  It does not place live orders by default.
-- **Web3 research arm (separate):** `web3/` has read-only Uniswap v2/v3 quotes,
-  cross-DEX arbitrage scanner, gas model and token allowlist. **17 tests passed**
-  locally; live BSC PancakeSwap/BiSwap WBNB/USDT scan and a live Solana Jupiter
-  quote verified. First 30 monitor snapshots: **0 profitable**, best net
-  -$0.209, 0 RPC errors. Best BSC snapshot net was **-$0.249** at 0.1 WBNB
-  (gas $0.09), so no arb at that moment. No wallet keys, signing or live orders.
-  Notes: `web3/README.md`.
+- **Quant arm (FROZEN):** Binance quant work stopped by user request on
+  2026-12-01; `quant/` is kept as a negative-results archive. **36 tests**,
+  90-day 5m/15m and 365-day 1h walk-forwards all failed; funding carry is thin
+  or negative after realistic fees. No live orders. See `quant/results/SUMMARY.md`.
+- **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
+  quotes, cross-DEX arbitrage scanner, gas model and token allowlist. **17 tests
+  passed** locally; live BSC PancakeSwap/BiSwap/MDEX WBNB/USDT scan and a live
+  Solana Jupiter quote verified. First 40 monitor snapshots: **0 profitable**,
+  best net -$0.209, 0 RPC errors. Best three-venue snapshot net was -$0.349 at
+  0.1 WBNB (gas $0.09), so no arb at that moment. No wallet keys, signing or
+  live orders. Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

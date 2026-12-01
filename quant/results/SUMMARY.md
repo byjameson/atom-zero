@@ -1,5 +1,7 @@
 # Quant baseline results (2026-12-01)
 
+> **FROZEN**: Binance quant work stopped by user request; kept for reference.
+
 First honest walk-forward run of the `quant/` arm. **No strategy passed.** The
 result is useful: it shows the cost/win-rate wall before any live discussion.
 

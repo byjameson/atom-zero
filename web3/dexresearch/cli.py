@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
 
 from .arbitrage import scan_v2_arbitrage
-from .chains import BSC, BISWAP_FACTORY, BUSD_BSC, USDT_BSC, WBNB
+from .chains import (BSC, BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY,
+                     USDT_BSC, WBNB)
 from .costs import GasModel
 from .evm import fetch_v2_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
@@ -52,9 +56,10 @@ def cmd_fetch_pool(args) -> int:
     return 0
 
 
-def cmd_scan_bsc(args) -> int:
+def _scan_bsc(args) -> dict:
     venues = [("pancake_v2", BSC.factory, 25.0),
-              ("biswap_v2", BISWAP_FACTORY, 20.0)]
+              ("biswap_v2", BISWAP_FACTORY, 20.0),
+              ("mdex_v2", MDEX_FACTORY, 30.0)]
     rpc = args.rpc or BSC.rpc_url
     pools = {}
     errors = {}
@@ -85,7 +90,7 @@ def cmd_scan_bsc(args) -> int:
                               or candidate.net_profit_usd > best.net_profit_usd):
                 best = candidate
                 best_label = f"{left}/{right}"
-    result = {
+    return {
         "chain": "bsc",
         "rpc": rpc,
         "pools": {name: {
@@ -99,7 +104,38 @@ def cmd_scan_bsc(args) -> int:
         "best_pair": best_label,
         "best": asdict(best) if best else None,
     }
-    print(json.dumps(result, indent=2))
+
+
+def cmd_scan_bsc(args) -> int:
+    print(json.dumps(_scan_bsc(args), indent=2))
+    return 0
+
+
+def cmd_monitor_bsc(args) -> int:
+    target = Path(args.out)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a", encoding="utf-8") as handle:
+        for i in range(args.iterations):
+            stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            try:
+                result = _scan_bsc(args)
+            except Exception as exc:
+                record = {"ts": stamp, "error": f"{type(exc).__name__}: {exc}"}
+            else:
+                record = {"ts": stamp, **result}
+            handle.write(json.dumps(record) + "\n")
+            handle.flush()
+            best = record.get("best") or {}
+            print(json.dumps({
+                "iteration": i + 1,
+                "ts": stamp,
+                "best_pair": record.get("best_pair"),
+                "net_profit_usd": best.get("net_profit_usd"),
+                "profitable": bool(best.get("net_profit_usd", 0) > 0),
+                "errors": record.get("errors"),
+            }), flush=True)
+            if i + 1 < args.iterations:
+                time.sleep(args.interval)
     return 0
 
 
@@ -188,6 +224,28 @@ def main() -> int:
     scan.add_argument("--priority-fee-gwei", type=float, default=0.0)
     scan.add_argument("--native-usd", type=float, default=600.0)
     scan.set_defaults(func=cmd_scan_bsc)
+
+    monitor = sub.add_parser("monitor-bsc",
+                             help="poll Pancake/BiSwap arb snapshots")
+    monitor.add_argument("--token0", default=WBNB)
+    monitor.add_argument("--token1", default=USDT_BSC)
+    monitor.add_argument("--symbol0", default="WBNB")
+    monitor.add_argument("--symbol1", default="USDT")
+    monitor.add_argument("--decimals0", type=int, default=18)
+    monitor.add_argument("--decimals1", type=int, default=18)
+    monitor.add_argument("--token-in", default="WBNB")
+    monitor.add_argument("--max-input", type=float, default=10.0)
+    monitor.add_argument("--steps", type=int, default=100)
+    monitor.add_argument("--token-in-usd", type=float, default=560.0)
+    monitor.add_argument("--rpc", default="")
+    monitor.add_argument("--gas-units", type=float, default=150_000.0)
+    monitor.add_argument("--base-fee-gwei", type=float, default=1.0)
+    monitor.add_argument("--priority-fee-gwei", type=float, default=0.0)
+    monitor.add_argument("--native-usd", type=float, default=600.0)
+    monitor.add_argument("--iterations", type=int, default=60)
+    monitor.add_argument("--interval", type=float, default=5.0)
+    monitor.add_argument("--out", default="data/bsc_monitor.jsonl")
+    monitor.set_defaults(func=cmd_monitor_bsc)
 
     arb = sub.add_parser("arb-v2", help="scan cross-DEX v2 arbitrage")
     arb.add_argument("--token0", required=True)

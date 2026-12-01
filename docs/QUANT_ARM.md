@@ -1,5 +1,8 @@
 # Quant arm: Binance futures research plan
 
+> **STATUS: FROZEN (2026-12-01).** The user asked to stop Binance quant work and
+> focus on web3. Kept as a negative-results archive; no further strategy tuning.
+
 Date: 2026-12-01
 
 This is a separate research arm, independent of the Atom Zero model runtime. It

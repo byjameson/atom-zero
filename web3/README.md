@@ -51,10 +51,10 @@ BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   reserves 13,372 WBNB / 7,502,248 USDT
   1 WBNB quote -> 559.59 USDT, fee 25 bps
-BSC Pancake/BiSwap scan (10 WBNB max, live):
-  best net -$0.249 at 0.1 WBNB; gas $0.09
+BSC Pancake/BiSwap/MDEX scan (10 WBNB max, live):
+  best net -$0.349 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
-BSC monitor, first 30 snapshots:
+BSC monitor, first 40 snapshots:
   0 profitable; best net -$0.209; 0 RPC errors
 Solana Jupiter quote (live, read-only):
   1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
