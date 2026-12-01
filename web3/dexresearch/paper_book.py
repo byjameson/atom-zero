@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .ohlcv import Candle
+from .trailing import TrailingConfig, _entry_signal
 
 
 @dataclass
@@ -50,11 +51,16 @@ class PaperBook:
 def update_pool(book: PaperBook, pool: str, symbol: str,
                 candles: list[Candle], *, lookback: int = 20,
                 trail_pct: float = 15.0, hard_stop_pct: float = 10.0,
-                fee_bps: float = 50.0, slippage_bps: float = 50.0) -> PaperBook:
+                fee_bps: float = 50.0, slippage_bps: float = 50.0,
+                entry_mode: str = "breakout", volume_mult: float = 0.0,
+                dip_pct: float = 5.0) -> PaperBook:
     if len(candles) < lookback + 3:
         raise ValueError("not enough candles")
     fee = fee_bps / 10_000.0
     slip = slippage_bps / 10_000.0
+    signal_cfg = TrailingConfig(
+        lookback=lookback, entry_mode=entry_mode,
+        volume_mult=volume_mult, dip_pct=dip_pct)
     last = book.last_ts.get(pool, 0)
     position = book.positions.get(pool)
     for i, candle in enumerate(candles):
@@ -88,9 +94,7 @@ def update_pool(book: PaperBook, pool: str, symbol: str,
                 position["bars"] = int(position.get("bars", 0)) + 1
         else:
             if i > lookback:
-                prior_high = max(item.high for item in
-                                 candles[i - lookback - 1:i - 1])
-                if candles[i - 1].close > prior_high:
+                if _entry_signal(candles, i, signal_cfg):
                     entry = candle.open * (1.0 + slip)
                     fraction = float(book.weights.get(
                         pool, book.position_fraction))

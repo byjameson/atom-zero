@@ -156,6 +156,13 @@ def walkforward_pool(pool: str, cfg: TrailingConfig,
                    if pages <= 1 else
                    fetch_ohlcv_history(pool, timeframe=timeframe_eff, pages=pages,
                                        limit=limit))
+    return walkforward_candles(pool, candles, cfg, test_bars=test_bars,
+                               step_bars=step_bars)
+
+
+def walkforward_candles(pool: str, candles: list, cfg: TrailingConfig,
+                        test_bars: int = 250,
+                        step_bars: int = 250) -> WalkForwardResult:
     if len(candles) < test_bars + 10:
         raise ValueError("not enough candles for walk-forward")
     windows = []

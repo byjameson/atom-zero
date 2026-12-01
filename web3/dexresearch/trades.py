@@ -394,6 +394,116 @@ def build_bars(swaps: list[Swap], interval_s: int = 10,
     return bars
 
 
+def infinity_meta(base_address: str, quote_address: str,
+                  rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> dict:
+    base = base_address.lower()
+    quote = quote_address.lower()
+    currency0, currency1 = sorted((base, quote), key=lambda a: int(a, 16))
+    return {
+        "currency0": currency0,
+        "currency1": currency1,
+        "decimals0": token_decimals(currency0, rpc_urls),
+        "decimals1": token_decimals(currency1, rpc_urls),
+        "invert": base != currency0,
+        "quote_is_token1": quote == currency1,
+    }
+
+
+def collect_once_v2(pool: str, out_path: str | Path,
+                    state_path: str | Path, *,
+                    token0_decimals: int = 18,
+                    token1_decimals: int = 18,
+                    invert: bool = False,
+                    max_span: int = MAX_BLOCK_SPAN,
+                    latest: int | None = None,
+                    rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> dict:
+    out = Path(out_path)
+    state_file = Path(state_path)
+    state = _load_state(state_file)
+    latest = latest if latest is not None else latest_block(rpc_urls)
+    last = int(state.get("last_block", 0) or 0)
+    if not last:
+        last = max(0, latest - max_span + 1)
+    swaps = []
+    if latest > last:
+        swaps = fetch_v2_swaps(
+            pool, last + 1, latest, token0_decimals=token0_decimals,
+            token1_decimals=token1_decimals, rpc_urls=rpc_urls)
+        if invert:
+            swaps = [Swap(
+                block=item.block, tx_hash=item.tx_hash,
+                log_index=item.log_index, ts=item.ts,
+                amount0_in=item.amount0_in, amount1_in=item.amount1_in,
+                amount0_out=item.amount0_out, amount1_out=item.amount1_out,
+                price=(1.0 / item.price) if item.price > 0 else 0.0,
+                side=item.side, quote_volume=item.quote_volume)
+                for item in swaps]
+        _write_swaps(out, swaps)
+        state["last_block"] = latest
+        _save_state(state_file, state)
+    return {"pool": pool, "from_block": last + 1, "to_block": latest,
+            "swaps": len(swaps), "last_block": latest}
+
+
+def collect_once_cl(pool_id: str, base_address: str, quote_address: str,
+                    out_path: str | Path, state_path: str | Path, *,
+                    max_span: int = MAX_BLOCK_SPAN,
+                    meta: dict | None = None,
+                    latest: int | None = None,
+                    rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> dict:
+    out = Path(out_path)
+    state_file = Path(state_path)
+    state = _load_state(state_file)
+    meta = meta or infinity_meta(base_address, quote_address, rpc_urls)
+    latest = latest if latest is not None else latest_block(rpc_urls)
+    last = int(state.get("last_block", 0) or 0)
+    if not last:
+        last = max(0, latest - max_span + 1)
+    swaps = []
+    if latest > last:
+        swaps = fetch_cl_swaps(
+            pool_id, last + 1, latest, invert=meta["invert"],
+            quote_is_token1=meta["quote_is_token1"],
+            token0_decimals=meta["decimals0"],
+            token1_decimals=meta["decimals1"], rpc_urls=rpc_urls)
+        _write_swaps(out, swaps)
+        state["last_block"] = latest
+        _save_state(state_file, state)
+    return {"pool": pool_id, "from_block": last + 1, "to_block": latest,
+            "swaps": len(swaps), "last_block": latest}
+
+
+def read_swaps(path: str | Path) -> list:
+    target = Path(path)
+    if not target.is_file():
+        return []
+    rows = []
+    for line in target.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        payload = json.loads(line)
+        if "sqrt_price" in payload:
+            rows.append(InfinitySwap(
+                block=int(payload["block"]), tx_hash=str(payload["tx_hash"]),
+                log_index=int(payload["log_index"]), ts=int(payload["ts"]),
+                price=float(payload["price"]),
+                quote_volume=float(payload["quote_volume"]),
+                side=str(payload["side"]), amount0=int(payload["amount0"]),
+                amount1=int(payload["amount1"]),
+                sqrt_price=int(payload["sqrt_price"])))
+        else:
+            rows.append(Swap(
+                block=int(payload["block"]), tx_hash=str(payload["tx_hash"]),
+                log_index=int(payload["log_index"]), ts=int(payload["ts"]),
+                amount0_in=int(payload["amount0_in"]),
+                amount1_in=int(payload["amount1_in"]),
+                amount0_out=int(payload["amount0_out"]),
+                amount1_out=int(payload["amount1_out"]),
+                price=float(payload["price"]), side=str(payload["side"]),
+                quote_volume=float(payload["quote_volume"])))
+    return rows
+
+
 def _write_swaps(path: Path, swaps: list[Swap]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8", newline="\n") as handle:

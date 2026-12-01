@@ -38,6 +38,9 @@ measure whether a spread survives **after** costs.
   the free path.
 - **Trade-level backtest**: `collect-trades`, `trade-bars` and `trade-backtest`
   run the same trailing logic on sub-minute bars instead of hourly candles.
+- **10s forward loop**: `dexresearch.trade_loop` keeps a watchlist, collects
+  swaps every 10s, validates 30-minute windows every 5 minutes, updates the
+  registry and feeds the paper allocator.
 - **Entry modes**: breakout (default), momentum and mean-reversion entries share
   the same trailing/hard-stop exit; no fixed profit cap.
 - **Persistent paper book**: forward-only JSON state; processes only new candles
@@ -105,10 +108,25 @@ is retried on later runs. The allocator only chooses among `paper` candidates
 and never resizes an already-open paper position. No candidate is ever sent to a
 wallet.
 
+The 10-second forward loop uses the watchlist:
+
+```powershell
+# 3-pool watchlist: FIGHT/RIVER Infinity + WBNB/USDT V2
+PYTHONPATH=. python -m dexresearch.trade_loop --minutes 0
+```
+
+It writes `research/registry_10s.json`, `data/paper_10s.json` and
+`research/trade_loop_status.json`; every pool is read-only on-chain data.
+
 Latest checks:
 
 ```text
-web3/tests: 76 passed locally and on the VM
+web3/tests: 79 passed locally and on the VM
+10s forward loop (3 pools: FIGHT Infinity, RIVER Infinity, WBNB/USDT V2):
+  1,000-block backfill: FIGHT 904 swaps, RIVER 545, WBNB/USDT 191; 0 errors
+  46 x 10s bars per pool after the first minutes; status `collecting` until
+  the 180-bar / 30-minute walk-forward window is available
+  every 5 minutes: 10s walk-forward -> registry -> paper/allocator
 Sub-minute trade collector (BSC on-chain Swap logs, JSON-RPC):
   WBNB/USDT V2: 211 swaps -> 46 bars at 10s
   ARK/USDT V2: 355 swaps -> 46 bars at 10s
