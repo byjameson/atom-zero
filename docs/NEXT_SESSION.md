@@ -44,8 +44,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **8,526 / 45,776** at **41,158 tok/s**, loss
-  1.43-1.67, GPU 99%, ETA ~8h. Launch path: `wait_and_launch_v4.py` →
+  `atom-zero-300m-v4`: step **9,276 / 45,776** at **41,159 tok/s**, loss
+  1.43-1.71, GPU 99%, ETA ~8h (finish ~21:30 local). Launch path:
+  `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
   destroys the instance in `finally`.
@@ -61,8 +62,12 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   multi-turn regression.
 - **Building: corpus v5.** `research/make_corpus_v5.py` — natural-text-first
   mix (FineWeb-Edu + wikitext ~60%, code ~17%, dialogue ~17%) with light
-  quality/repetition filters. At **~685M / 1.5B** tokens; data ablation for
-  after the v4 gate. Notes: `docs/CORPUS_V5.md`.
+  quality/repetition filters. FineWeb-Edu and wikitext are done; code started
+  at ~880M tokens. All seven source paths passed a 70,245-token smoke. Notes:
+  `docs/CORPUS_V5.md`.
+- **VM gate:** **1871 passed in 51.67 s**, benchmark **20/20** after syncing
+  `src`, `tests`, `research`, `scripts`; new corpus-v5/finalize tests included.
+  Evidence: `docs/VM_EVIDENCE_2026-12-01.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

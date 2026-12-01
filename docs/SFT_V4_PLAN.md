@@ -28,11 +28,39 @@ cache SHA-256 `71b030497fc051a0d7546d13c06c41b28fc7225837a57d1954d98177f7ad6617`
 ## When the v4 checkpoint lands
 
 1. Download the final `atom-zero-300m-v4` checkpoint from the Vast run.
-2. Evaluate raw held-out loss first; compare with the 300M pilot 0.6918 /
-   bpb 0.3264 and the 3.7.0 routed content loss 0.4487.
-3. Train the SFT mix on the host with `--freeze first-half`, 1,000 steps,
-   lr 2e-6, batch 1, max-seq 256, seed 23.
-4. Run the full `gate_candidate` (checkpoint, self-harm, product, multi/drift)
-   against the 3.5.0 parent.
+2. Run `python scripts/vastai/finalize_v4.py`. It strips the optimizer,
+   evaluates on the corpus-v4 split, and fails unless loss beats the
+   same-split init baseline **1.0929** (`docs/CORPUS_V4_EVAL_BASELINE.md`).
+3. Train the SFT mix on the host with the prepared cache:
+
+   ```powershell
+   python research/finetune_copy_control.py `
+     --base checkpoints/atom-zero-300m-v4 `
+     --train data/sft_300m_v4/train.jsonl `
+     --eval data/scratch_crisis_topup_150m/eval.jsonl `
+     --out checkpoints/atom-zero-300m-v4-sft `
+     --steps 1000 --lr 2e-6 --batch-size 1 --max-seq 256 `
+     --content-weight 2.0 --seed 23 --freeze first-half `
+     --cache-dir data/pretok/sft_v4 --device cuda `
+     --result research/results/sft300_v4.json `
+     --comparison research/results/sft300_v4_compare.json
+   ```
+
+   1,000 steps is ~0.29 epoch of the 3,505 rows. Evaluate the content/exact
+   result; extend toward one epoch only if the mix is underfit and multi/drift
+   stay intact.
+4. Run the full `gate_candidate` against the 3.5.0 baseline and compare the
+   resulting safety/copy/multi/drift numbers with 3.7.0:
+
+   ```powershell
+   python research/gate_candidate.py `
+     --candidate checkpoints/atom-zero-300m-v4-sft `
+     --baseline checkpoints/atom-zero-150m-routed-3.5.0 `
+     --version 300m-v4 --seed 23 --device cuda `
+     --copy-eval data/eval_tmp/copy_triage20.jsonl `
+     --out-dir tmp/gate_candidate/atom-zero-300m-v4-sft `
+     --register --note "300M corpus-v4 1.5B + SFT v4 mix"
+   ```
+
 5. Only a pass justifies a 3.8.0 release. A raw-loss win without a behavior
    gate is not a release.
