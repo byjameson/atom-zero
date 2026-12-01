@@ -15,7 +15,8 @@ from .chains import (APESWAP_FACTORY, BAKERYSWAP_FACTORY, BSC,
 from .costs import GasModel
 from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
-from .ohlcv import fetch_ohlcv
+from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
+from .paper_book import PaperBook, update_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .token_scan import scan_trending, validate_pool, walkforward_pool
 from .trailing import (TrailingConfig, run_trailing,
@@ -424,6 +425,40 @@ def cmd_walkforward_trailing(args) -> int:
     return 0 if result.passed else 2
 
 
+def cmd_paper_update(args) -> int:
+    book = PaperBook.load(args.state)
+    if args.position_fraction:
+        book.position_fraction = args.position_fraction
+    candles = (fetch_ohlcv(args.pool, timeframe=args.timeframe,
+                           limit=args.limit)
+               if args.pages <= 1 else
+               fetch_ohlcv_history(args.pool, timeframe=args.timeframe,
+                                   pages=args.pages, limit=args.limit))
+    if args.start_forward:
+        book.last_ts[args.pool] = candles[-1].ts
+        book.save(args.state)
+        print(json.dumps({
+            "state": args.state,
+            "started_forward": args.pool,
+            "last_ts": candles[-1].ts,
+            "equity": round(book.equity, 6),
+        }, indent=2))
+        return 0
+    update_pool(book, args.pool, args.symbol, candles,
+                lookback=args.lookback, trail_pct=args.trail_pct,
+                hard_stop_pct=args.hard_stop, fee_bps=args.fee_bps,
+                slippage_bps=args.slippage_bps)
+    book.save(args.state)
+    print(json.dumps({
+        "state": args.state,
+        "equity": round(book.equity, 6),
+        "position": book.positions.get(args.pool),
+        "trades": len(book.trades),
+        "last_ts": book.last_ts.get(args.pool),
+    }, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -578,6 +613,23 @@ def main() -> int:
     wf_t.add_argument("--fee-bps", type=float, default=50.0)
     wf_t.add_argument("--slippage-bps", type=float, default=50.0)
     wf_t.set_defaults(func=cmd_walkforward_trailing)
+
+    paper = sub.add_parser("paper-update",
+                           help="update a persistent paper trailing book")
+    paper.add_argument("--state", required=True)
+    paper.add_argument("--pool", required=True)
+    paper.add_argument("--symbol", required=True)
+    paper.add_argument("--timeframe", default="hour")
+    paper.add_argument("--limit", type=int, default=1000)
+    paper.add_argument("--pages", type=int, default=3)
+    paper.add_argument("--lookback", type=int, default=20)
+    paper.add_argument("--trail-pct", type=float, default=15.0)
+    paper.add_argument("--hard-stop", type=float, default=10.0)
+    paper.add_argument("--fee-bps", type=float, default=50.0)
+    paper.add_argument("--slippage-bps", type=float, default=50.0)
+    paper.add_argument("--position-fraction", type=float, default=0.1)
+    paper.add_argument("--start-forward", action="store_true")
+    paper.set_defaults(func=cmd_paper_update)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

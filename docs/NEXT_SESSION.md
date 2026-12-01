@@ -109,7 +109,7 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
-  paper execution gate and a trailing-stop backtest. **37 tests passed**
+  paper execution gate and a trailing-stop backtest. **39 tests passed**
   locally; live BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan,
   WBNB GoPlus safety, triangular scans, a 20-pool trending screener and a live
   Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/age;
@@ -119,7 +119,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   but non-overlapping walk-forward rejects it (2 positive, 33 trades, median
   -1.24%); IDOL initial +2.33% then rejected (4 positive, 24 trades, median
   -0.86%); RIVER (2 positive, -1.01%), FIGHT (5 positive, -0.10%). 3-page
-  history also negative. No live candidate. 5-venue monitor: **110 snapshots, 0
+  history also negative. Persistent paper book replay: **10k -> 7,533**,
+  76 trades, negative; forward state initialized flat at 10k. No live candidate. 5-venue monitor: **110 snapshots, 0
   profitable**, best net -$0.3024, 0 RPC errors; older 89 snapshots 0
   profitable. Five-venue cross-DEX best -$0.334 at 0.1 WBNB; triangular best
   -$0.466; no arb. No wallet keys, signing or live orders. Notes:

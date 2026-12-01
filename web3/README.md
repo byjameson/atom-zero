@@ -30,6 +30,8 @@ measure whether a spread survives **after** costs.
   a trailing/hard stop (fees and slippage included).
 - **Trending token scan**: filters safe, liquid, high-volume BSC pools and runs
   the trailing backtest on each.
+- **Persistent paper book**: forward-only JSON state; processes only new candles
+  and never touches a wallet.
 - **Multi-split validation**: repeats the trailing test at 0.5/0.6/0.7/0.8 splits
   and requires positive folds plus enough trades.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
@@ -69,7 +71,7 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 37 passed
+web3/tests: 39 passed
 BSC trending trailing scan (10 pools, 2 pages, 1h duration):
   AGT safe: 8 trades, +2.96%, PF 1.49, DD 5.65% -> initial pass
   FIGHT safe: 6 trades, +22.67%, PF 7.01, DD 4.07% -> initial pass
@@ -81,6 +83,9 @@ Non-overlapping walk-forward (250-bar, 3 pages):
   AGT: 2 positive windows, 33 trades, median -1.24% -> fail
   RIVER: 2 positive, 19 trades, median -1.01% -> fail
   FIGHT: 5 positive, 23 trades, median -0.10% -> fail
+Persistent paper book (AGT/RIVER/FIGHT, 3 pages, 50 bps):
+  historical replay: 10k -> 7,533, 76 trades -> negative
+  forward state initialized: 10k, flat, last_ts at latest candle
 BSC 5-venue monitor: 110 snapshots, 0 profitable, best -$0.3024,
   0 RPC errors.
 BSC trending screener (live, 20 pools):

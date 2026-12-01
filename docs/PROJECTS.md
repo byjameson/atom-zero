@@ -46,7 +46,7 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **37 tests passed** locally and on the VM.
+- **39 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.
@@ -66,7 +66,9 @@ clear.
   initial **+2.96%**, 8 trades, but non-overlap fails: 2 positive, 33 trades,
   median -1.24%. With 3-page history: RIVER median -1.01%, FIGHT -0.10%; all
   rejected for live. 5-venue monitor: 110 snapshots, 0 profitable, best
-  -$0.3024.
+  -$0.3024. Persistent paper book historical replay (AGT/RIVER/FIGHT, 3 pages,
+  50 bps): **10k -> 7,533**, 76 trades, negative; forward state initialized at
+  10k and flat. No fixed profit cap; exits trailing/hard.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.
