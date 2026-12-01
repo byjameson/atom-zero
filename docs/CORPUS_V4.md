@@ -49,6 +49,23 @@ hash, tokenizes with the 8k BPE and appends `<|end|>`. Smoke test:
 - After pretrain: re-run the 300M SFT/safety top-up and the full gate. Do not
   assume behavior follows loss.
 
+## Launch command (after the corpus manifest hits 1.5B)
+
+```powershell
+python scripts/vastai/launch_pretrain.py `
+  --offer-id 63430660 --dph 0.6009 `
+  --corpus data/scratch_corpus_v4/tokens.bin `
+  --init dist/vastai/manual/atom-zero-300m-pilot/model.pt `
+  --run-name atom-zero-300m-v4 `
+  --steps 45776 --batch 8 --grad-accum 8 --lr 1e-4 `
+  --max-hours 14 --disk 55 --execute
+```
+
+Offer 63430660: A100 SXM4 40GB, 55GB disk, measured ~6.4 Gbps up /
+4.6 Gbps down, $0.6009/h. Worst case 14h = **$8.41** (under the $9 guard).
+The launcher refuses to run if any `atomzero-` instance is already active and
+destroys the instance in `finally`.
+
 ## Disk
 
 - Corpus v4 target: ~3.0 GB.
