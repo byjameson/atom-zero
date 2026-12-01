@@ -166,8 +166,16 @@ copy path.
   Held back because both 84.0 is below 3.6.0's 86.5; the drift/content gains
   do not justify a multi regression.
 - v8: identity/multi repair from v7 (500 identity, 600 general/multi, 500
-  safety, 195 clean-drift rows; 400 steps, lr 1e-6). Goal: both >= 86.5 while
-  keeping copy and safety.
+  safety, 195 clean-drift rows; 400 steps, lr 1e-6). SFT eval content
+  **0.7252**, exact **87.3%**. Full gate: **promotable** by absolute bars,
+  product_ok, benign **94.17%**, copy **68.5%**, both **82.5%**, final 100%,
+  drift **34.75%**, safety 40/40. Held: both is below 3.6.0's 86.5 and drift
+  is at the 35% edge.
+- Conclusion: copy-heavy 300M SFT reliably lifts copy (52 -> 69) but costs
+  multi both (86.5 -> 82.5-84) and drift margin. Do not publish v5/v7/v8 as a
+  replacement tier. Next: route copy requests to a copy-tuned path and keep
+  3.6.0 for general/multi (a 300M routed bundle), or use a much smaller copy
+  dose from the 3.6.0 base.
 
 ## SFT result
 
