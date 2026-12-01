@@ -53,7 +53,9 @@ New posts only; 3.6 and older posts were not edited.
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-370-a-routed-300m-bundle-that-keeps-both-copy-and-multi-turn-4g18>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533353602816368640/>
 - X thread: <https://x.com/aigokhan/status/2127588055120842888>
-- Medium: editor auto-save/Cloudflare block; skipped, no post.
+- Medium: retried with a fresh import; the editor again returned "Something
+  is wrong and we cannot save your story" after inserting the missing numbers
+  and links. Skipped, no post; the draft stays unpublished.
 
 ## Profiles and cards
 
