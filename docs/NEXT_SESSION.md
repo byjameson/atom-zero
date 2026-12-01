@@ -109,13 +109,15 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
-  paper execution gate. **25 tests passed** locally; live BSC
+  paper execution gate. **28 tests passed** locally; live BSC
   PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus safety,
-  triangular scans and a live Solana Jupiter quote verified. 3-venue first 76
-  monitor snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors; older
-  2-venue run: 89 snapshots, 0 profitable. Five-venue cross-DEX best -$0.334
-  at 0.1 WBNB; triangular best -$0.466; no arb at those moments. A 5-venue
-  monitor is running now. No wallet keys, signing or live orders. Notes:
+  triangular scans, a 20-pool trending screener and a live Solana Jupiter quote
+  verified. Trending: 5/20 pass liquidity/volume/age; RIVER/ARIA/AKE safe,
+  JCT proxy, EVAA mintable. 3-venue first 76 monitor snapshots: **0
+  profitable**, best net -$0.3209, 0 RPC errors; older 2-venue run: 89
+  snapshots, 0 profitable. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
+  triangular best -$0.466; no arb at those moments. A 5-venue monitor is
+  running now. No wallet keys, signing or live orders. Notes:
   `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)

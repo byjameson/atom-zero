@@ -24,12 +24,14 @@ measure whether a spread survives **after** costs.
 - **Paper execution gate**: only positive net opportunities with safe tokens
   update a simulated account; no signing.
 - **Token safety**: read-only GoPlus honeypot/tax/holder checks.
+- **Trending screener**: GeckoTerminal BSC pools filtered by liquidity, volume,
+  age and volatility, with GoPlus checks.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
   Pancake/BiSwap/MDEX.
 - **Router quote**: on-chain `getAmountsOut` validation against our pool math.
 - **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
   `monitor-bsc`, `scan-triangle-bsc`, `scan-triangle-multi-bsc`,
-  `router-quote`, `quote-jupiter`, `security`.
+  `router-quote`, `trending-bsc`, `quote-jupiter`, `security`.
 
 ## Quickstart
 
@@ -53,7 +55,11 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 25 passed
+web3/tests: 28 passed
+BSC trending screener (live, 20 pools):
+  5 pass liquidity/volume/age filters
+  RIVER, ARIA, AKE: no GoPlus risk flags
+  JCT: proxy_contract; EVAA: mintable
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   reserves 13,372 WBNB / 7,502,248 USDT

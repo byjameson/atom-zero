@@ -16,6 +16,7 @@ from .costs import GasModel
 from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
+from .trending import fetch_trending_bsc, screen_pools
 from .triangular import PoolBook, scan_cycle
 from .v2 import V2Pool, quote_v2
 from .v3 import V3Pool, quote_v3
@@ -266,6 +267,50 @@ def cmd_scan_triangle_multi_bsc(args) -> int:
     return 0
 
 
+def cmd_trending_bsc(args) -> int:
+    raw = fetch_trending_bsc()
+    pools = screen_pools(
+        raw,
+        min_liquidity_usd=args.min_liquidity,
+        min_volume_h24=args.min_volume,
+        min_age_days=args.min_age_days,
+        max_abs_change_h6=args.max_change)
+    pools = pools[:args.limit]
+    output = []
+    for pool in pools:
+        item = {
+            "name": pool.name,
+            "pool": pool.address,
+            "dex": pool.dex,
+            "base_address": pool.base_address,
+            "price_usd": pool.price_usd,
+            "liquidity_usd": pool.liquidity_usd,
+            "volume_h24": pool.volume_h24,
+            "change_h1": pool.change_h1,
+            "change_h6": pool.change_h6,
+            "change_h24": pool.change_h24,
+            "age_days": pool.age_days,
+            "buys_h24": pool.buys_h24,
+            "sells_h24": pool.sells_h24,
+        }
+        if args.security and pool.base_address.startswith("0x"):
+            try:
+                token = fetch_token_security(pool.base_address, chain_id=56)
+                item["security"] = asdict(token)
+                item["risk_reasons"] = risk_reasons(token)
+            except Exception as exc:
+                item["security_error"] = f"{type(exc).__name__}: {str(exc)[:120]}"
+        if not args.safe_only or not item.get("risk_reasons"):
+            output.append(item)
+    print(json.dumps({
+        "network": "bsc",
+        "scanned": len(raw),
+        "selected": len(output),
+        "pools": output,
+    }, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -331,6 +376,17 @@ def main() -> int:
     sec.add_argument("--address", required=True)
     sec.add_argument("--chain-id", type=int, default=56)
     sec.set_defaults(func=cmd_security)
+
+    trend = sub.add_parser("trending-bsc",
+                           help="read-only BSC trending-pool screener")
+    trend.add_argument("--min-liquidity", type=float, default=250_000.0)
+    trend.add_argument("--min-volume", type=float, default=1_000_000.0)
+    trend.add_argument("--min-age-days", type=float, default=7.0)
+    trend.add_argument("--max-change", type=float, default=200.0)
+    trend.add_argument("--limit", type=int, default=10)
+    trend.add_argument("--security", action="store_true")
+    trend.add_argument("--safe-only", action="store_true")
+    trend.set_defaults(func=cmd_trending_bsc)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")
