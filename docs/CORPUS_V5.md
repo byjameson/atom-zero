@@ -38,7 +38,21 @@ from ~43% to ~17%.
 
 - Smoke: `data/scratch_corpus_v5_smoke` — **201,661 tokens / 403,322 bytes**
   from FineWeb-Edu, 211 docs, 3 filtered.
+- All-source smoke: `data/scratch_corpus_v5_all_smoke` — **70,245 tokens /
+  140,490 bytes** (2.00 bytes/token), every stream path exercised:
+
+  | source | docs | tokens |
+  |---|---:|---:|
+  | fineweb_edu | 7 | 10,051 |
+  | wikitext | 49 | 10,020 |
+  | code | 5 | 10,298 |
+  | math | 46 | 10,143 |
+  | smoltalk | 17 | 10,140 |
+  | ultrachat | 7 | 10,626 |
+  | dolly | 27 | 8,967 |
+
 - Full 1.5B build is running in the background:
-  `data/scratch_corpus_v5/tokens.bin`
+  `data/scratch_corpus_v5/tokens.bin` — **825M / 1.5B** at 13:14, no source
+  errors in the build log.
 - This is a data ablation against corpus v4 at the same 300M architecture and
   token budget. Do not train on it until the v4 300M run and gate finish.
