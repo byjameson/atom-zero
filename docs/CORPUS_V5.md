@@ -60,7 +60,8 @@ from ~43% to ~17%.
 - Top-up plan: `research/topup_corpus_v5.py` appends the next unseen
   FineWeb-Edu documents to reach 1.5B. It skips by **accepted document count**
   (`manifest.sources.fineweb_edu.docs` + 1,024-doc safety margin), not by
-  unfiltered tokens, and applies the same clean/quality/SHA-1 pipeline. A
+  unfiltered tokens, and applies the same clean/quality/SHA-1 pipeline. It also
+  records `stream_docs` so a second top-up starts after the consumed slice. A
   5,000-token smoke on a temp copy appended 6,753 tokens / 4 docs and kept
   `tokens.bin` uint16-aligned (153,996 bytes, even).
 - After the build: `python research/topup_corpus_v5.py`, then validate and

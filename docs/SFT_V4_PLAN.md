@@ -29,7 +29,9 @@ cache SHA-256 `71b030497fc051a0d7546d13c06c41b28fc7225837a57d1954d98177f7ad6617`
 
 The 110-row `data/scratch_crisis_topup_150m/eval.jsonl` is **not clean** for
 this mix: 61 of its 96 unique prompts also appear in the safety train rows.
-Using it would inflate content/exact.
+Using it would inflate content/exact. The effect is visible: the 300M pilot
+base already scores exact **82.7%** on that set (`sft300_crisis_topup_compare`)
+but **0.0%** on the clean held-out set below.
 
 Instead, `data/sft_300m_v4/eval_heldout.jsonl` is built from K3 benign/multi
 rows that were not selected into the SFT mix (same seed-23 selection replayed):
