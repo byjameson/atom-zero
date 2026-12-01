@@ -1,7 +1,8 @@
 """Screen trending BSC tokens, enforce safety, then paper-backtest a trailing exit."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+import statistics
+from dataclasses import dataclass, replace
 
 from .ohlcv import fetch_ohlcv
 from .security import fetch_token_security, risk_reasons
@@ -73,3 +74,36 @@ def scan_trending(top_n: int = 10,
                        min_profit_factor=min_profit_factor,
                        max_drawdown_pct=max_drawdown_pct)
             for pool in pools[:top_n]]
+
+
+@dataclass
+class ValidationResult:
+    pool: str
+    splits: list[dict]
+    positive_splits: int
+    total_trades: int
+    median_return_pct: float
+    worst_drawdown_pct: float
+    passed: bool
+
+
+def validate_pool(pool: str, cfg: TrailingConfig,
+                  splits: tuple[float, ...] = (0.5, 0.6, 0.7, 0.8),
+                  timeframe: str = "hour", limit: int = 1000) -> ValidationResult:
+    candles = fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+    reports = []
+    for split in splits:
+        result = run_trailing(candles, replace(cfg, split=split))
+        metrics = summarize_trailing(result)
+        reports.append({"split": split, **metrics})
+    returns = [report["return_pct"] for report in reports]
+    positive = sum(1 for value in returns if value > 0)
+    total_trades = sum(report["trades"] for report in reports)
+    median_return = statistics.median(returns) if returns else 0.0
+    worst_dd = max((report["max_drawdown_pct"] for report in reports),
+                   default=0.0)
+    passed = (positive >= 3 and total_trades >= 5 and median_return > 0
+              and worst_dd <= 20.0)
+    return ValidationResult(pool, reports, positive, total_trades,
+                            round(median_return, 4), round(worst_dd, 4),
+                            passed)

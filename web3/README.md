@@ -30,6 +30,8 @@ measure whether a spread survives **after** costs.
   a trailing/hard stop (fees and slippage included).
 - **Trending token scan**: filters safe, liquid, high-volume BSC pools and runs
   the trailing backtest on each.
+- **Multi-split validation**: repeats the trailing test at 0.5/0.6/0.7/0.8 splits
+  and requires positive folds plus enough trades.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
   Pancake/BiSwap/MDEX.
 - **Router quote**: on-chain `getAmountsOut` validation against our pool math.
@@ -67,13 +69,16 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 34 passed
+web3/tests: 35 passed
 BSC trending trailing scan (10 pools, last 30%, 50 bps fees):
   RIVER safe: 2 trades, +12.48%, PF 12.54, DD 1.19%
   FIGHT safe: 3 trades, +26.97%, PF 45.52, DD 0.71%
   ARIA safe: 2 trades, -0.27%
   JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected
-  Low trade counts: paper candidates, not live evidence.
+Multi-split validation (0.5/0.6/0.7/0.8):
+  RIVER: 4/4 positive, 9 trades, median +11.92%, worst DD 2.17%
+  FIGHT: 4/4 positive, 13 trades, median +26.66%, worst DD 1.84%
+  Low absolute samples; paper candidates, not live evidence.
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags

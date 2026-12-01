@@ -17,7 +17,7 @@ from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
 from .ohlcv import fetch_ohlcv
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
-from .token_scan import scan_trending
+from .token_scan import scan_trending, validate_pool
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -385,6 +385,24 @@ def cmd_scan_trending_trailing(args) -> int:
     return 0
 
 
+def cmd_validate_trailing(args) -> int:
+    cfg = TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback,
+        trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop,
+        max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps,
+        split=0.7)
+    splits = tuple(float(part) for part in args.splits.split(",") if part.strip())
+    result = validate_pool(args.pool, cfg, splits=splits,
+                           timeframe=args.timeframe, limit=args.limit)
+    print(json.dumps(asdict(result), indent=2))
+    return 0 if result.passed else 2
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -501,6 +519,22 @@ def main() -> int:
     scan_t.add_argument("--max-drawdown", type=float, default=10.0)
     scan_t.add_argument("--pass-only", action="store_true")
     scan_t.set_defaults(func=cmd_scan_trending_trailing)
+
+    val = sub.add_parser("validate-trailing",
+                         help="multi-split validation of a trailing candidate")
+    val.add_argument("--pool", required=True)
+    val.add_argument("--timeframe", default="hour")
+    val.add_argument("--limit", type=int, default=1000)
+    val.add_argument("--splits", default="0.5,0.6,0.7,0.8")
+    val.add_argument("--equity", type=float, default=10_000.0)
+    val.add_argument("--position-fraction", type=float, default=0.1)
+    val.add_argument("--lookback", type=int, default=20)
+    val.add_argument("--trail-pct", type=float, default=15.0)
+    val.add_argument("--hard-stop", type=float, default=10.0)
+    val.add_argument("--max-hold", type=int, default=0)
+    val.add_argument("--fee-bps", type=float, default=50.0)
+    val.add_argument("--slippage-bps", type=float, default=50.0)
+    val.set_defaults(func=cmd_validate_trailing)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

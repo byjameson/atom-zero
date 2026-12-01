@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dexresearch.ohlcv import Candle
 from dexresearch.security import TokenSecurity
-from dexresearch.token_scan import scan_token
+from dexresearch.token_scan import scan_token, validate_pool
 from dexresearch.trailing import TrailingConfig
 from dexresearch.trending import TrendingPool
 
@@ -48,3 +48,14 @@ def test_scan_rejects_risky_token(monkeypatch) -> None:
     assert scan.security_ok is False
     assert "honeypot" in scan.security_reasons
     assert scan.metrics == {}
+
+
+def test_validate_pool_multiple_splits(monkeypatch) -> None:
+    monkeypatch.setattr("dexresearch.token_scan.fetch_ohlcv",
+                        lambda *a, **k: candles())
+    result = validate_pool("0xpool", TrailingConfig(
+        lookback=2, trail_pct=5, hard_stop_pct=10, fee_bps=0,
+        slippage_bps=0), splits=(0.5, 0.6, 0.7, 0.8))
+    assert len(result.splits) == 4
+    assert result.total_trades >= 0
+    assert 0.0 <= result.worst_drawdown_pct <= 100.0
