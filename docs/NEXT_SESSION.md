@@ -101,11 +101,12 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
   3.7.0. A raw-loss win alone is not a release.
 - **Quant arm (separate):** `quant/` implements Binance USDⓈ-M public data,
-  event backtest, 1% equity risk/target + time stop, walk-forward gate, dry-run
-  broker and guarded testnet adapter. **31 tests passed** locally and on the VM;
-  90-day 5m/15m and 365-day 1h walk-forwards all failed the gate; no paper
-  candidate yet. Plan/results: `docs/QUANT_ARM.md`,
-  `quant/results/SUMMARY.md`. It does not place live orders by default.
+  event backtest, configurable risk-first trend stops (old 1%/1% rule removed),
+  walk-forward gate, dry-run broker and guarded testnet adapter. **33 tests
+  passed** locally and on the VM; 90-day 5m/15m and 365-day 1h walk-forwards all
+  failed the gate; no paper candidate yet. Funding carry mean is only ~2.4-3.5%
+  annualized. Plan/results: `docs/QUANT_ARM.md`, `quant/results/SUMMARY.md`.
+  It does not place live orders by default.
 - **Web3 research arm (separate):** `web3/` has read-only Uniswap v2/v3 quotes,
   cross-DEX arbitrage scanner, gas model and token allowlist. **17 tests passed**
   locally; live BSC PancakeSwap/BiSwap WBNB/USDT scan and a live Solana Jupiter

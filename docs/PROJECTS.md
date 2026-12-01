@@ -8,11 +8,11 @@ clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **25,576 / 45,776** (55.9%), ~41,146 tok/s,
-  ETA **~4.5 h**. Vast instance **63468137**; credit **$8.50**.
+- **v4 300M training:** step **25,951 / 45,776** (56.7%), ~41,153 tok/s,
+  ETA **~4.3 h**. Vast instance **63468137**; credit **~$8.5**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
-- **Corpus v6:** 3.315B / 6B tokens; build continues. HF upload is paused until
+- **Corpus v6:** 3.44B / 6B tokens; build continues. HF upload is paused until
   after the v4 checkpoint download.
 - No 3.8.0 checkpoint or release exists yet. Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
@@ -32,15 +32,17 @@ clear.
 
 ### Binance quant
 
-- `quant/` has Binance USDT-margined data, cost-aware backtest, 1% equity
-  risk/target + time stop, walk-forward gate, dry-run broker and guarded
-  testnet adapter.
-- **31 tests passed** locally and on the VM.
+- `quant/` has Binance USDT-margined data, cost-aware backtest, configurable
+  risk-first trend stops, walk-forward gate, dry-run broker and guarded testnet
+  adapter. The old hard 1%/1% rule was removed; default is 0.5% equity risk /
+  1.5% target (3R), 60-bar time stop.
+- **33 tests passed** locally and on the VM.
 - 90-day 5m/15m and 365-day 1h walk-forwards: **all failed the gate**; no paper
-  candidate. Filtered breakout improved BTC 1h but still lost; funding overlay
-  and 2:1 target also failed. Evidence: `quant/results/SUMMARY.md`.
-- Decision needed: next edge family (funding/basis carry, order-flow, or relax
-  the 1% rule). Do not tune the same 90-day window further.
+  candidate. Filtered breakout improved BTC 1h but still lost; funding overlay,
+  2:1 target and the new 3R trend profile also failed. Evidence:
+  `quant/results/SUMMARY.md`.
+- Next: funding/basis carry research (365d funding mean is only ~2.4-3.5%
+  annualized). Do not tune the same 90-day window further.
 
 ### Web3 read-only
 
@@ -48,9 +50,11 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap RPC connector and a Solana Jupiter
   quote.
 - **17 tests passed** locally and on the VM.
+- Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
+  read-only monitor is running and logging snapshots.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. Pancake/BiSwap best arb snapshot **-$0.249** at 0.1 WBNB
-  (gas $0.09) → no arb at that moment.
+  (gas $0.09) -> no arb at that moment.
 - Live Solana Jupiter quote: 1 SOL -> ~73.22 USDC.
 - **No wallet keys, no signing, no live orders.**
 - Next: BSC continuous pool/swap monitoring and multi-venue scan; Solana

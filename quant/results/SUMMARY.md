@@ -37,6 +37,10 @@ result is useful: it shows the cost/win-rate wall before any live discussion.
 | ETH 15m funding overlay | 165 | 52.1% | **-4.2%** | 0.945 | 10.2% | 46% | fail |
 | BTC 15m filtered, 2:1 target | 112 | 33.0% | **-24.8%** | 0.578 | 24.8% | 23% | fail |
 | ETH 15m filtered, 2:1 target | 115 | 40.0% | **-7.3%** | 0.887 | 16.6% | 46% | fail |
+| BTC 15m trend 3R | 82 | 34.1% | **-2.5%** | 0.886 | 6.9% | 54% | fail |
+| ETH 15m trend 3R | 89 | 27.0% | **-4.7%** | 0.832 | 5.6% | 46% | fail |
+| BTC 15m trend 2R | 104 | 36.5% | **-3.5%** | 0.869 | 7.6% | 62% | fail |
+| ETH 15m trend 2R | 104 | 30.8% | **-6.2%** | 0.817 | 10.0% | 46% | fail |
 | BTC 1h breakout (365d) | 239 | 47.7% | **-27.5%** | 0.786 | 28.0% | 29% | fail |
 | BTC 1h filtered (365d) | 179 | 49.7% | **-14.2%** | 0.847 | 20.1% | 43% | fail |
 | ETH 1h breakout (365d) | 243 | 47.3% | **-31.4%** | 0.766 | 37.7% | 29% | fail |
@@ -86,3 +90,35 @@ Test one at a time, keep all results, no cherry-picking:
 
 Use a fresh out-of-sample window or paper trading; do not optimize on this
 90-day sample and call it validation.
+
+
+## After removing the 1% rule
+
+The user removed the hard 1%/1% rule. The new default is risk-first trend:
+0.5% equity risk, 1.5% equity target (3R), 20% margin, 2.5x, 60-bar time stop.
+That is 1% price stop / 3% target with 0.5x equity notional.
+
+Results still fail: BTC 15m 3R -2.5% (PF 0.886), ETH 15m 3R -4.7% (PF 0.832);
+2R is also negative. Drawdowns are much smaller than the 1% scalps, but there is
+no entry edge. Relaxing the profit target did not create one.
+
+## Funding carry snapshot
+
+365-day funding history:
+
+| symbol | events | mean/8h | annualized mean | positive share |
+|---|---:|---:|---:|---:|
+| BTCUSDT | 1,095 | 0.003228% | **3.53%** | 77.6% |
+| ETHUSDT | 1,095 | 0.002161% | **2.37%** | 72.4% |
+
+A delta-neutral short-perp/long-spot carry earns this funding minus hedge,
+fees, basis and execution risk. At ~2-3.5% annualized it is thin; leverage can
+raise return on margin but adds liquidation/basis risk. It is a separate,
+lower-risk research path, not a replacement for a directional edge.
+
+## Conclusion
+
+No strategy in this repository has passed the walk-forward gate. Do not paper-
+or live-trade any of them. The next edge must come from a different source:
+funding/basis carry, market making/order-flow, or cross-sectional relative
+value, not more indicator tuning on the same 90-day window.

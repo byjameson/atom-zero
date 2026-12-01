@@ -11,22 +11,23 @@ submit live orders by default.
 Find a **net-of-cost positive-expectancy** short-term system on Binance USDⓈ-M
 perpetual futures, with hard per-trade walls:
 
-- max loss: **1% of equity**
-- max target: **1% of equity**
-- time stop: exit after a fixed number of bars
-- configurable leverage and margin fraction
+- **risk-first default**: 0.5% equity risk, 1.5% equity target (3R), 60-bar
+  time stop, 20% margin, 2.5x leverage
+- the user removed the old hard **1% profit / 1% loss** rule; stops/targets are
+  now configurable
+- leverage and margin are configurable and capped
 
-The 1% values are **equity percentages**, not margin percentages and not price
-percentages. Price stops are derived from position notional:
+The risk/target values are **equity percentages**, not margin percentages and
+not price percentages. Price stops are derived from position notional:
 
 ```
 notional = min(equity * margin_fraction * leverage,
                equity * max_notional_multiple)
-price_stop = equity * equity_risk_pct / 100 / qty
+price_stop = equity * risk_pct / 100 / qty
 ```
 
-Defaults: `margin_fraction=0.2`, `leverage=5`, cap `2x` -> notional `1x`
-equity -> a 1% price move is 1% of equity. Raising leverage changes the price
+With the defaults, notional is `0.5x` equity -> price stop `1%`, target `3%`.
+This is a trend profile, not a 1% scalp. Raising leverage changes the price
 distance, not the account loss at the stop (unless liquidation is closer).
 
 ## Data
@@ -82,7 +83,7 @@ PYTHONPATH=. python -m quantbot.cli download `
   --symbol BTCUSDT --interval 5m --days 30 --out data/btcusdt_5m.jsonl
 PYTHONPATH=. python -m quantbot.cli backtest `
   --data data/btcusdt_5m.jsonl --strategy breakout --lookback 20 `
-  --leverage 5 --risk-pct 1 --target-pct 1 --hold-bars 30
+  --leverage 2.5 --risk-pct 0.5 --target-pct 1.5 --hold-bars 60
 PYTHONPATH=. python -m quantbot.cli walkforward `
   --data data/btcusdt_5m.jsonl --strategy breakout `
   --train 2000 --test 500 --grid-file data/grid.json
@@ -94,7 +95,7 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 
 - `binance.py` public data
 - `costs.py` fees, slippage, funding
-- `risk.py` 1% equity sizing and liquidation checks
+- `risk.py` equity-based sizing and liquidation checks
 - `backtest.py` event loop
 - `strategies.py` breakout and mean reversion
 - `walkforward.py` folds, parameter selection, OOS gate
@@ -105,7 +106,7 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 ## Status
 
 - Package: `quant/quantbot`, tests: `quant/tests`
-- **31 tests passed** locally and on the VMware Ubuntu VM
+- **33 tests passed** locally and on the VMware Ubuntu VM
 - Binance 90-day BTCUSDT/ETHUSDT 5m and 15m, plus 365-day 1h data
 - Walk-forward: all baselines and the filtered breakout failed; filtered
   breakout improved BTC 1h but still lost. See `quant/results/SUMMARY.md`
@@ -113,8 +114,8 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 
 ## Honest limits
 
-- A 1% target / 1% stop with fees and slippage needs a real edge; most
-  indicator combinations will lose after costs.
+- A fixed 1% target / 1% stop with fees and slippage needs a real edge; most
+  indicator combinations lost after costs in our tests.
 - Leverage increases liquidation risk and funding drag; it does not create
   edge.
 - Short-term crypto is adversarial and non-stationary; a strategy must be

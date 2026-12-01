@@ -16,6 +16,7 @@ from .backtest import BacktestConfig, run_backtest
 from .binance import (fetch_funding_rates, fetch_klines, load_bars_jsonl,
                       load_funding_jsonl, save_bars_jsonl, save_funding_jsonl)
 from .costs import CostModel
+from .funding import summarize_funding
 from .metrics import summarize
 from .risk import RiskConfig
 from .strategies import make_signals
@@ -25,11 +26,11 @@ from .walkforward import WalkForwardGate, evaluate_gate, run_walk_forward
 
 def _add_risk(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--equity", type=float, default=10_000.0)
-    parser.add_argument("--risk-pct", type=float, default=1.0)
-    parser.add_argument("--target-pct", type=float, default=1.0)
+    parser.add_argument("--risk-pct", type=float, default=0.5)
+    parser.add_argument("--target-pct", type=float, default=1.5)
     parser.add_argument("--margin-fraction", type=float, default=0.2)
-    parser.add_argument("--leverage", type=float, default=5.0)
-    parser.add_argument("--hold-bars", type=int, default=30)
+    parser.add_argument("--leverage", type=float, default=2.5)
+    parser.add_argument("--hold-bars", type=int, default=60)
     parser.add_argument("--fee-bps", type=float, default=4.0)
     parser.add_argument("--slippage-bps", type=float, default=1.0)
     parser.add_argument("--funding-bps", type=float, default=0.0)
@@ -168,6 +169,12 @@ def cmd_download(args) -> int:
     return 0
 
 
+def cmd_funding_stats(args) -> int:
+    events = load_funding_jsonl(args.file)
+    print(json.dumps(summarize_funding(events), indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -247,6 +254,11 @@ def main() -> int:
     funding.add_argument("--out", default="data/btcusdt_funding.jsonl")
     funding.add_argument("--testnet", action="store_true")
     funding.set_defaults(func=cmd_download_funding)
+
+    stats = sub.add_parser("funding-stats",
+                           help="summarize a funding-rate JSONL")
+    stats.add_argument("--file", required=True)
+    stats.set_defaults(func=cmd_funding_stats)
 
     args = parser.parse_args()
     return args.func(args)

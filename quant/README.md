@@ -16,32 +16,31 @@ data hygiene, cost model and gate, not in a magic indicator.
 ## Rules implemented
 
 - Binance USDⓈ-M perpetual futures
-- configurable leverage and margin fraction
-- **max loss 1% of equity**, **target 1% of equity**, **time stop**
+- **risk-first, no fixed 1% profit cap**: default is **0.5% equity risk**,
+  **1.5% equity target (3R)**, 20% margin, 2.5x leverage and a 60-bar time stop
+- configurable stop/target, leverage and margin; the user removed the old
+  hard 1%/1% rule
 - entry at the **next bar open**, never on the signal bar close
 - taker fees, adverse slippage, approximate funding
 - conservative intrabar rule: if stop and target are both touched, **stop wins**
 - no pyramiding; one position at a time in this skeleton
 
-### What the 1% rule means
+### What the risk numbers mean
 
-`equity_risk_pct` and `equity_target_pct` are percentages **of account equity**,
-not of margin and not of price. The price stop/target are derived from the
-position notional:
+`risk_pct` and `target_pct` are percentages **of account equity**, not of margin
+and not of price. The price stop/target are derived from the position notional:
 
 ```
 notional = min(equity * margin_fraction * leverage,
                equity * max_notional_multiple)
 qty = notional / entry
-price_stop_distance = equity * equity_risk_pct / 100 / qty
+price_stop_distance = equity * risk_pct / 100 / qty
 ```
 
-With the defaults (`margin_fraction=0.2`, `leverage=5`, cap `2x`), notional is
-`1x` equity, so a 1% price move is 1% of equity. If you change leverage, the
-price stop changes, but the **equity loss at the stop stays 1%** unless the
-liquidation check rejects the position.
-
-This matters: 10x leverage does **not** mean 10x account risk in this engine.
+With the defaults (`0.5%` risk, `20%` margin, `2.5x`, cap `2x`), notional is
+`0.5x` equity, so the price stop is `1%` and the target `3%`. This is a trend
+profile, not a 1% scalp. Leverage changes the price distance, not the account
+loss at the stop (unless liquidation is closer).
 
 ## Quickstart
 
@@ -116,7 +115,7 @@ risking real capital.
 
 ## Verification
 
-- `PYTHONPATH=. python -m pytest tests -q`: **31 passed** locally and on the
+- `PYTHONPATH=. python -m pytest tests -q`: **33 passed** locally and on the
   VMware Ubuntu VM.
 - Binance public download verified: 90 days of BTCUSDT/ETHUSDT 5m/15m, 365 days of 1h and
   funding history.
