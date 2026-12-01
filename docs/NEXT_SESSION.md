@@ -72,6 +72,13 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `byjameson/atom-zero-corpus-v5`, `tokens.bin` **3,000,003,220 bytes**. This is
   the data ablation to run after the v4 gate, not a replacement release. Notes:
   `docs/CORPUS_V5.md`.
+- **Building: corpus v6 (6B tokens).** `research/make_corpus_v5.py` with the
+  v5 natural-text-first recipe scaled to **6B tokens** (~21 tokens/param for the
+  300M model). Quotas: FineWeb-Edu 3.77B, code 1.2B, smoltalk 500M, ultrachat
+  300M, wikitext 150M, math 100M, dolly 5M. Output:
+  `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. The user approved
+  Vast top-up for the scaling path; expected run is 183,105 steps, ~40.6 h,
+  ~$27.5.
 - **Common ablation eval:** WikiText-103 validation (not in either corpus),
   **303,328 tokens**; pilot init loss **3.0782 / bpb 1.2315**. Use it to compare
   v4 and v5 raw loss, since their internal tails differ. Notes:
