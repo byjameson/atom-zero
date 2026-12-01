@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import json
-import urllib.error
 import urllib.parse
-import urllib.request
 from dataclasses import dataclass
+
+from .http import get_json
 
 GOPLUS = "https://api.gopluslabs.io/api/v1/token_security/{chain_id}"
 
@@ -78,14 +78,7 @@ def fetch_token_security(address: str, chain_id: int = 56,
         raise ValueError("address must be 0x + 40 hex chars")
     url = (GOPLUS.format(chain_id=chain_id) + "?"
            + urllib.parse.urlencode({"contract_addresses": address.lower()}))
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "atomzero-dexresearch/0.1"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:200]
-        raise RuntimeError(f"GoPlus HTTP {exc.code}: {body}") from exc
+    payload = get_json(url, timeout=timeout)
     result = payload.get("result") or {}
     if not result:
         raise RuntimeError("GoPlus returned no result")

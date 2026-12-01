@@ -17,6 +17,7 @@ from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
 from .ohlcv import fetch_ohlcv
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
+from .token_scan import scan_trending
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -339,6 +340,51 @@ def cmd_backtest_trailing(args) -> int:
     return 0
 
 
+def cmd_scan_trending_trailing(args) -> int:
+    cfg = TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback,
+        trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop,
+        max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps,
+        split=args.split)
+    scans = scan_trending(
+        top_n=args.top,
+        min_liquidity_usd=args.min_liquidity,
+        min_volume_h24=args.min_volume,
+        min_age_days=args.min_age_days,
+        cfg=cfg, timeframe=args.timeframe, limit=args.limit,
+        min_trades=args.min_trades,
+        min_profit_factor=args.min_profit_factor,
+        max_drawdown_pct=args.max_drawdown)
+    output = []
+    for scan in scans:
+        if args.pass_only and not scan.passed:
+            continue
+        output.append({
+            "name": scan.pool.name,
+            "pool": scan.pool.address,
+            "base_address": scan.pool.base_address,
+            "liquidity_usd": scan.pool.liquidity_usd,
+            "volume_h24": scan.pool.volume_h24,
+            "change_h6": scan.pool.change_h6,
+            "security_ok": scan.security_ok,
+            "security_reasons": scan.security_reasons,
+            "metrics": scan.metrics,
+            "passed": scan.passed,
+            "error": scan.error,
+        })
+    print(json.dumps({
+        "scanned": len(scans),
+        "passed": sum(1 for scan in scans if scan.passed),
+        "results": output,
+    }, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -432,6 +478,29 @@ def main() -> int:
     trail.add_argument("--slippage-bps", type=float, default=50.0)
     trail.add_argument("--split", type=float, default=0.7)
     trail.set_defaults(func=cmd_backtest_trailing)
+
+    scan_t = sub.add_parser("scan-trending-trailing",
+                            help="screen safe trending BSC tokens with a trailing backtest")
+    scan_t.add_argument("--top", type=int, default=10)
+    scan_t.add_argument("--min-liquidity", type=float, default=250_000.0)
+    scan_t.add_argument("--min-volume", type=float, default=1_000_000.0)
+    scan_t.add_argument("--min-age-days", type=float, default=7.0)
+    scan_t.add_argument("--timeframe", default="hour")
+    scan_t.add_argument("--limit", type=int, default=1000)
+    scan_t.add_argument("--equity", type=float, default=10_000.0)
+    scan_t.add_argument("--position-fraction", type=float, default=0.1)
+    scan_t.add_argument("--lookback", type=int, default=20)
+    scan_t.add_argument("--trail-pct", type=float, default=15.0)
+    scan_t.add_argument("--hard-stop", type=float, default=10.0)
+    scan_t.add_argument("--max-hold", type=int, default=0)
+    scan_t.add_argument("--fee-bps", type=float, default=50.0)
+    scan_t.add_argument("--slippage-bps", type=float, default=50.0)
+    scan_t.add_argument("--split", type=float, default=0.7)
+    scan_t.add_argument("--min-trades", type=int, default=3)
+    scan_t.add_argument("--min-profit-factor", type=float, default=1.2)
+    scan_t.add_argument("--max-drawdown", type=float, default=10.0)
+    scan_t.add_argument("--pass-only", action="store_true")
+    scan_t.set_defaults(func=cmd_scan_trending_trailing)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

@@ -28,6 +28,8 @@ measure whether a spread survives **after** costs.
   age and volatility, with GoPlus checks.
 - **Trailing-stop backtest**: long-only breakout; no fixed profit cap, exits on
   a trailing/hard stop (fees and slippage included).
+- **Trending token scan**: filters safe, liquid, high-volume BSC pools and runs
+  the trailing backtest on each.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
   Pancake/BiSwap/MDEX.
 - **Router quote**: on-chain `getAmountsOut` validation against our pool math.
@@ -65,12 +67,13 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 32 passed
-BSC trailing backtest (last 30%, 15% trail / 10% hard, 50 bps fees):
-  ARIA (safe): 2 trades, -0.27%, PF 0.836
-  EVAA (mintable flag): 7 trades, +7.25%, PF 2.705
-  AKE (safe): 0 trades in test split
-  EVAA is NOT tradable despite the backtest; security gate rejects it.
+web3/tests: 34 passed
+BSC trending trailing scan (10 pools, last 30%, 50 bps fees):
+  RIVER safe: 2 trades, +12.48%, PF 12.54, DD 1.19%
+  FIGHT safe: 3 trades, +26.97%, PF 45.52, DD 0.71%
+  ARIA safe: 2 trades, -0.27%
+  JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected
+  Low trade counts: paper candidates, not live evidence.
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags

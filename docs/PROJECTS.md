@@ -46,7 +46,7 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **32 tests passed** locally and on the VM.
+- **34 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.
@@ -54,9 +54,10 @@ clear.
 - Live triangular scans: single-DEX best -$0.447; multi-venue best -$0.466; no
   cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415
   USDT). Five-venue cross-DEX scan best -$0.334 at 0.1 WBNB.
-- Trailing-stop test (last 30%, 50 bps fees): ARIA safe **-0.27%**, EVAA
-  mintable **+7.25%** (rejected by security), AKE safe 0 trades. No fixed
-  profit cap; exits are trailing/hard stops.
+- Trending trailing scan (last 30%, 50 bps fees): RIVER safe **+12.48%**
+  (2 trades), FIGHT safe **+26.97%** (3 trades), ARIA safe **-0.27%**; JCT/COAI
+  proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected. Low trade counts, so
+  paper candidates only. No fixed profit cap; exits are trailing/hard stops.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.

@@ -109,14 +109,15 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
-  paper execution gate and a trailing-stop backtest. **32 tests passed**
+  paper execution gate and a trailing-stop backtest. **34 tests passed**
   locally; live BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan,
   WBNB GoPlus safety, triangular scans, a 20-pool trending screener and a live
   Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/age;
-  RIVER/ARIA/AKE safe, JCT proxy, EVAA mintable. Trailing test (last 30%, 50 bps
-  fees): ARIA safe **-0.27%**, EVAA mintable **+7.25%** (rejected by security),
-  AKE safe 0 trades. 3-venue first 76 monitor snapshots: **0 profitable**, best
-  net -$0.3209, 0 RPC errors; older 2-venue run: 89 snapshots, 0 profitable.
+  RIVER/ARIA/AKE/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable.
+  Trending trailing scan (last 30%, 50 bps fees): RIVER safe **+12.48%** (2
+  trades), FIGHT safe **+26.97%** (3 trades), ARIA **-0.27%**; low trade counts,
+  paper only. 3-venue first 76 monitor snapshots: **0 profitable**, best net
+  -$0.3209, 0 RPC errors; older 2-venue run: 89 snapshots, 0 profitable.
   Five-venue cross-DEX best -$0.334 at 0.1 WBNB; triangular best -$0.466; no
   arb at those moments. A 5-venue monitor is running now. No wallet keys,
   signing or live orders. Notes:

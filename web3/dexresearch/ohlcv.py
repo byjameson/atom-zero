@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import json
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
+
+from .http import get_json
 
 OHLCV = "https://api.geckoterminal.com/api/v2/networks/{network}/pools/{pool}/ohlcv/{timeframe}"
 
@@ -34,15 +34,8 @@ def fetch_ohlcv(pool: str, timeframe: str = "hour", limit: int = 1000,
         raise ValueError("limit must be in [2, 1000]")
     url = OHLCV.format(network=network, pool=pool, timeframe=timeframe)
     url += f"?limit={limit}"
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "atomzero-dexresearch/0.1",
-                      "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            data = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:200]
-        raise RuntimeError(f"GeckoTerminal HTTP {exc.code}: {body}") from exc
+    data = get_json(url, headers={"Accept": "application/json"},
+                    timeout=timeout)
     rows = (data.get("data", {}).get("attributes", {})
             .get("ohlcv_list", []))
     if not rows:

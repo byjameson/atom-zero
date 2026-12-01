@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import json
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
+
+from .http import get_json
 
 TRENDING_BSC = "https://api.geckoterminal.com/api/v2/networks/bsc/trending_pools"
 
@@ -82,16 +82,8 @@ def parse_pool(item: dict, now: datetime | None = None) -> TrendingPool:
 
 
 def fetch_trending_bsc(timeout: float = 20.0) -> list[TrendingPool]:
-    request = urllib.request.Request(
-        TRENDING_BSC,
-        headers={"User-Agent": "atomzero-dexresearch/0.1",
-                 "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            data = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:200]
-        raise RuntimeError(f"GeckoTerminal HTTP {exc.code}: {body}") from exc
+    data = get_json(TRENDING_BSC, headers={"Accept": "application/json"},
+                    timeout=timeout)
     return [parse_pool(item) for item in data.get("data", [])]
 
 
