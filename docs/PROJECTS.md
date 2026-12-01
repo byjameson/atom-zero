@@ -9,8 +9,8 @@ credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **42,201 / 45,776** (92.2%), ~41,138 tok/s,
-  ETA **~0.8 h**. Vast instance **63468137**; credit **~$6.65**.
+- **v4 300M training:** step **44,601 / 45,776** (97.4%), ~41,139 tok/s,
+  ETA **~15 min**. Vast instance **63468137**; credit **~$6.65**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
