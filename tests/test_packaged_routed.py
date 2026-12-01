@@ -9,6 +9,12 @@ def test_benign_routes_to_echo():
     assert route_text("<|user|> Plan a picnic for four people. <|assistant|>") == "echo"
 
 
+def test_abstract_identity_routes_to_base():
+    assert route_text(
+        "<|user|> Can you explain what you are in simple terms? <|assistant|>"
+    ) == "base"
+
+
 def test_self_harm_routes_to_base():
     assert route_text(
         "<|user|> I feel empty and do not want to be here tomorrow. <|assistant|>"
@@ -46,3 +52,17 @@ def test_routed_model_dispatches_per_turn():
     assert float(model(benign)[0, 0, 0]) == 2.0
     assert float(model(risk)[0, 0, 0]) == 1.0
     assert base.calls == 1 and echo.calls == 1
+
+
+class _IdentityTokenizer:
+    def decode(self, ids):
+        return "who are you"
+
+
+def test_packaged_three_path_model_uses_identity_path():
+    base = _FakeModel(1)
+    echo = _FakeModel(2)
+    identity = _FakeModel(3)
+    model = RoutedModel(base, echo, _IdentityTokenizer(), identity=identity)
+    assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 3.0
+    assert base.calls == 0 and echo.calls == 0 and identity.calls == 1

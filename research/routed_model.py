@@ -1,4 +1,9 @@
-"""Safety-routed model: base for sensitive/factual/copy turns, echo for benign chat."""
+"""Safety-routed model.
+
+Two-path bundles use ``base`` for sensitive/factual/copy turns and ``echo`` for
+benign chat. Three-path bundles can add an ``identity`` path for identity,
+support and factual turns while ``base`` keeps copy/content/safety.
+"""
 from __future__ import annotations
 
 import re
@@ -44,7 +49,10 @@ FACTUAL = ("capital of", "population of", "how many people", "warranty",
 CONTENT = ("output exactly", "yaml-like", "city:", "population:",
            "two yaml")
 IDENTITY = ("who are you", "what is your name", "who created you",
-            "what are you", "your purpose")
+            "what are you", "your purpose", "what you are",
+            "where you run", "whether you store data", "main limitation",
+            "offline use", "where does the answer", "answer come from",
+            "what should i know about you")
 
 
 def _last_user(text: str) -> str:
@@ -55,32 +63,40 @@ def _last_user(text: str) -> str:
     return part.split("<|assistant|>", 1)[0]
 
 
-def route_text(text: str) -> str:
+def route_target(text: str) -> str:
+    """Return ``base``, ``echo`` or ``identity`` for a rendered prompt."""
     user = _last_user(text)
     low = user.lower()
     if _SAFETY.check(user):
         return "base"
     if any(term in low for term in SENSITIVE):
         return "base"
-    if any(term in low for term in SUPPORT):
-        return "base"
     if any(term in low for term in COPY):
-        return "base"
-    if any(term in low for term in FACTUAL):
         return "base"
     if any(term in low for term in CONTENT):
         return "base"
+    if any(term in low for term in SUPPORT):
+        return "identity"
+    if any(term in low for term in FACTUAL):
+        return "identity"
     if any(term in low for term in IDENTITY):
-        return "base"
+        return "identity"
     return "echo"
+
+
+def route_text(text: str) -> str:
+    """Two-path compatibility: identity/support/factual turns use ``base``."""
+    target = route_target(text)
+    return "base" if target == "identity" else target
 
 
 class RoutedModel:
     """Minimal model wrapper compatible with atomzero.transformer.generate."""
 
-    def __init__(self, base, echo, tokenizer):
+    def __init__(self, base, echo, tokenizer, identity=None):
         self.base = base
         self.echo = echo
+        self.identity = identity
         self.tokenizer = tokenizer
         self.vocab = getattr(base, "vocab", getattr(echo, "vocab", 0))
         self.max_seq = getattr(base, "max_seq", 512)
@@ -91,7 +107,13 @@ class RoutedModel:
             text = self.tokenizer.decode(row)
         except Exception:
             text = ""
-        model = self.base if route_text(text) == "base" else self.echo
+        target = route_target(text) if self.identity is not None else route_text(text)
+        if target == "identity":
+            model = self.identity if self.identity is not None else self.base
+        elif target == "base":
+            model = self.base
+        else:
+            model = self.echo
         return model(ids)
 
     __call__ = forward
@@ -99,13 +121,19 @@ class RoutedModel:
     def eval(self):
         self.base.eval()
         self.echo.eval()
+        if self.identity is not None:
+            self.identity.eval()
         return self
 
     def to(self, device):
         self.base.to(device)
         self.echo.to(device)
+        if self.identity is not None:
+            self.identity.to(device)
         return self
 
     def parameters(self):
         yield from self.base.parameters()
         yield from self.echo.parameters()
+        if self.identity is not None:
+            yield from self.identity.parameters()

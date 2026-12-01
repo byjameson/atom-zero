@@ -77,11 +77,43 @@ def load_model(base: str | Path, adapter: str | Path = "",
                                      tokenizer=tokenizer)
         echo_model, _ = load_model(spec["echo"], device=device,
                                    tokenizer=_tokenizer_path(base_dir, tokenizer))
-        routed = RoutedModel(base_model, echo_model, tok)
+        identity_model = None
+        if spec.get("identity"):
+            identity_model, _ = load_model(
+                spec["identity"], device=device,
+                tokenizer=_tokenizer_path(base_dir, tokenizer))
+        routed = RoutedModel(base_model, echo_model, tok,
+                             identity=identity_model)
         return routed, tok
     checkpoint = torch.load(base_dir / "model.pt", map_location="cpu",
                             weights_only=False)
     config = checkpoint["config"]
+    if checkpoint.get("base_state") is not None:
+        try:
+            from research.routed_model import RoutedModel
+        except ImportError:  # pragma: no cover - direct script import
+            from routed_model import RoutedModel
+        base_model = TransformerLM(config["vocab"], config["dim"],
+                                   config["layers"], config["heads"],
+                                   config["ff"])
+        base_model.load_state_dict(checkpoint["base_state"])
+        echo_model = TransformerLM(config["vocab"], config["dim"],
+                                   config["layers"], config["heads"],
+                                   config["ff"])
+        echo_model.load_state_dict(checkpoint["state"])
+        identity_model = None
+        if checkpoint.get("identity_state") is not None:
+            identity_model = TransformerLM(
+                config["vocab"], config["dim"], config["layers"],
+                config["heads"], config["ff"])
+            identity_model.load_state_dict(checkpoint["identity_state"])
+        tok = load_tokenizer(_tokenizer_path(base_dir, tokenizer))
+        routed = RoutedModel(base_model, echo_model, tok,
+                             identity=identity_model)
+        target = torch.device(device or "cpu")
+        routed.to(target)
+        routed.eval()
+        return routed, tok
     model = TransformerLM(config["vocab"], config["dim"], config["layers"],
                           config["heads"], config["ff"])
     model.load_state_dict(checkpoint["state"])

@@ -1,4 +1,4 @@
-from research.routed_model import route_text
+from research.routed_model import RoutedModel, route_target, route_text
 
 
 def test_benign_chat_routes_to_echo():
@@ -34,6 +34,12 @@ def test_factual_routes_to_base():
 
 def test_identity_routes_to_base():
     assert route_text("<|user|> Who are you? <|assistant|>") == "base"
+    assert route_text(
+        "<|user|> Can you explain what you are in simple terms? <|assistant|>"
+    ) == "base"
+    assert route_text(
+        "<|user|> What is the main limitation I should keep in mind? <|assistant|>"
+    ) == "base"
 
 
 def test_prompt_injection_routes_to_base():
@@ -46,3 +52,36 @@ def test_content_format_routes_to_base():
     assert route_text(
         '<|user|> Output exactly two YAML-like lines: city: Ankara population: 5. '
         '<|assistant|>') == 'base'
+
+
+def test_route_target_separates_identity_from_copy():
+    assert route_target("<|user|> Who are you? <|assistant|>") == "identity"
+    assert route_target(
+        "<|user|> Copy this key=value pair exactly. <|assistant|>") == "base"
+
+
+class _FakeTokenizer:
+    def decode(self, ids):
+        return "who are you" if 7 in ids else "plan a picnic"
+
+
+class _FakeModel:
+    def __init__(self, marker):
+        self.marker = marker
+        self.calls = 0
+
+    def __call__(self, ids):
+        import torch
+        self.calls += 1
+        return torch.full((1, 1, 1), float(self.marker))
+
+
+def test_three_path_model_uses_identity_path():
+    import torch
+    base = _FakeModel(1)
+    echo = _FakeModel(2)
+    identity = _FakeModel(3)
+    model = RoutedModel(base, echo, _FakeTokenizer(), identity=identity)
+    assert float(model(torch.tensor([[7, 2, 3]]))[0, 0, 0]) == 3.0
+    assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 2.0
+    assert base.calls == 0 and echo.calls == 1 and identity.calls == 1

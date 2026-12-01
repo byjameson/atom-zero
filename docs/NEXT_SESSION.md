@@ -94,9 +94,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `data/scratch_corpus_v6`, **6,000,003,750 tokens / 12,000,007,500 bytes**;
   manifest/VDL consistent, `validate_corpus` 0 failures. Plan/cost:
   `docs/CORPUS_V6.md`. Expected training is 183,105 steps, ~40.6 h, ~$27.5,
-  **deferred until sponsor credit**. The HF finalize/upload process is paused so
-  it does not compete with the v4 checkpoint download, and will restart
-  afterwards.
+  **deferred until sponsor credit**. Uploaded to private
+  `byjameson/atom-zero-corpus-v6`: remote sizes match; SHA-256
+  `76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e` matches
+  the local `tokens.bin`.
 - **Done: 2026-12-01 lineage archive.** Ten old paths / **80 files /
   9,047,638,566 bytes** moved to `/atomzero-archive/2026-12-01/lineage`.
   Independent SFTP recursive listing matched exactly; local copies deleted,

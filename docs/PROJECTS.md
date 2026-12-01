@@ -31,8 +31,9 @@ credit/result is clear.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
   multi-heavy B SFT + gate only if A is not `promotable`.
 - **Corpus v6:** **6,000,003,750 tokens / 12,000,007,500 bytes** complete;
-  manifest/VDL consistent, validation 0 failures. HF upload is paused until
-  after the v4 checkpoint download.
+  manifest/VDL consistent, validation 0 failures. Uploaded to private
+  `byjameson/atom-zero-corpus-v6`; remote sizes match and SHA-256
+  `76503c41...` matches the local file.
 - No 3.8.0 checkpoint or release exists yet. Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
 - 3.7.0 remains the released model (copy 69.0, multi both 86.5, drift 30.5).

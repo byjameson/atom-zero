@@ -25,15 +25,22 @@ def main() -> int:
     for name in ("model.pt", "chat_en_bpe8k.json"):
         shutil.copy2(source / name, out / name)
     config = json.loads((source / "config.json").read_text(encoding="utf-8"))
+    routed = isinstance(config.get("router"), dict)
     config["version"] = args.version
     config["weights_version"] = args.weights
-    config["tier"] = "300m-scratch"
+    config["tier"] = "300m-routed" if routed else "300m-scratch"
     config["product_weights"] = True
     config["research_control"] = False
-    config["method"] = "release_stage_v1"
-    config["runtime_tool"] = (
-        "atomzero.numeric_router + atomzero.recall_router"
-        " + atomzero.identity_router")
+    config["method"] = "release_stage_routed_v1" if routed else "release_stage_v1"
+    runtime = ("atomzero.numeric_router + atomzero.recall_router"
+               " + atomzero.identity_router")
+    config["runtime_tool"] = ("atomzero.routed + " + runtime) if routed else runtime
+    if routed:
+        config["arch"] = "transformer"
+        config["bundle"] = {
+            "bytes": (source / "model.pt").stat().st_size,
+            "paths": 2,
+        }
     config.pop("research", None)
     for key in ("optimizer", "scaler", "sampler"):
         config.pop(key, None)
