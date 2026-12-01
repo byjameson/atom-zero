@@ -359,7 +359,7 @@ def cmd_scan_trending_trailing(args) -> int:
         cfg=cfg, timeframe=args.timeframe, limit=args.limit,
         min_trades=args.min_trades,
         min_profit_factor=args.min_profit_factor,
-        max_drawdown_pct=args.max_drawdown)
+        max_drawdown_pct=args.max_drawdown, pages=args.pages)
     output = []
     for scan in scans:
         if args.pass_only and not scan.passed:
@@ -525,6 +525,7 @@ def main() -> int:
     scan_t.add_argument("--min-age-days", type=float, default=7.0)
     scan_t.add_argument("--timeframe", default="hour")
     scan_t.add_argument("--limit", type=int, default=1000)
+    scan_t.add_argument("--pages", type=int, default=1)
     scan_t.add_argument("--equity", type=float, default=10_000.0)
     scan_t.add_argument("--position-fraction", type=float, default=0.1)
     scan_t.add_argument("--lookback", type=int, default=20)

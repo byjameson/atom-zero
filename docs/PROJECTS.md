@@ -61,9 +61,9 @@ clear.
   **4/4 positive**, 13 trades, median +26.66%, worst DD 1.84%. Daily timeframe
   fails: RIVER 0 trades, FIGHT 12 trades median -2.46%. Non-overlapping
   250-bar walk-forward also fails: RIVER 1/4 positive, median -1.06%; FIGHT
-  2/4 positive, median -0.37%. With 3-page history (~3000 candles): RIVER 2
-  positive, 19 trades, median -1.01%; FIGHT 5 positive, 23 trades, median
-  -0.10%. Both rejected for live. No fixed profit cap; exits trailing/hard.
+  2/4 positive, median -0.37%. IDOL initial pass **+2.33%**, 9 trades, PF 1.41,
+  but non-overlap fails: 4 positive windows, 24 trades, median -0.86%. With
+  3-page history: RIVER median -1.01%, FIGHT -0.10%; all rejected for live.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.

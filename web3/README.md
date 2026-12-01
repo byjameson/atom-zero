@@ -70,23 +70,14 @@ Latest checks:
 
 ```text
 web3/tests: 37 passed
-BSC trending trailing scan (10 pools, last 30%, 50 bps fees):
-  RIVER safe: 2 trades, +12.48%, PF 12.54, DD 1.19%
-  FIGHT safe: 3 trades, +26.97%, PF 45.52, DD 0.71%
-  ARIA safe: 2 trades, -0.27%
+BSC trending trailing scan (10 pools, 2 pages):
+  IDOL safe: 9 trades, +2.33%, PF 1.41, DD 3.78% -> initial pass
+  AKE safe: 2 trades, +8.30% -> fails min trade count
+  ARIA safe: 7 trades, -0.19%
+  RIVER safe: OHLCV fetch failed; no metrics
   JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected
-Multi-split validation (0.5/0.6/0.7/0.8):
-  RIVER hourly: 4/4 positive, 9 trades, median +11.92%, worst DD 2.17%
-  FIGHT hourly: 4/4 positive, 13 trades, median +26.66%, worst DD 1.84%
-  RIVER daily: 0 positive, 0 trades; FIGHT daily: 0 positive, 12 trades,
-  median -2.46% -> timeframe-dependent.
-Non-overlapping walk-forward (250-bar windows):
-  RIVER: 1 positive window, 6 trades, median -1.06% -> fail
-  FIGHT: 2 positive windows, 10 trades, median -0.37% -> fail
-  Both paper candidates are rejected for live; no robust edge yet.
-3-page history (~3000 hourly candles) walk-forward:
-  RIVER: 2 positive windows, 19 trades, median -1.01% -> fail
-  FIGHT: 5 positive windows, 23 trades, median -0.10% -> fail
+IDOL non-overlapping walk-forward (250-bar, 3 pages):
+  4 positive windows, 24 trades, median -0.86%, DD 2.61% -> fail
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags

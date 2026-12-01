@@ -23,7 +23,8 @@ class TokenScan:
 def scan_token(pool: TrendingPool, cfg: TrailingConfig,
                timeframe: str = "hour", limit: int = 1000,
                min_trades: int = 3, min_profit_factor: float = 1.2,
-               max_drawdown_pct: float = 10.0) -> TokenScan:
+               max_drawdown_pct: float = 10.0,
+               pages: int = 1) -> TokenScan:
     if not pool.base_address.startswith("0x") or len(pool.base_address) != 42:
         return TokenScan(pool, False, ["invalid_base_address"], {}, False,
                          "base address is not EVM")
@@ -39,7 +40,10 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
     if reasons:
         return TokenScan(pool, False, reasons, {}, False)
     try:
-        candles = fetch_ohlcv(pool.address, timeframe=timeframe, limit=limit)
+        candles = (fetch_ohlcv(pool.address, timeframe=timeframe, limit=limit)
+                   if pages <= 1 else
+                   fetch_ohlcv_history(pool.address, timeframe=timeframe,
+                                       pages=pages, limit=limit))
         result = run_trailing(candles, cfg)
         metrics = summarize_trailing(result)
     except Exception as exc:
@@ -62,7 +66,8 @@ def scan_trending(top_n: int = 10,
                   cfg: TrailingConfig | None = None,
                   timeframe: str = "hour", limit: int = 1000,
                   min_trades: int = 3, min_profit_factor: float = 1.2,
-                  max_drawdown_pct: float = 10.0) -> list[TokenScan]:
+                  max_drawdown_pct: float = 10.0,
+                  pages: int = 1) -> list[TokenScan]:
     pools = screen_pools(
         fetch_trending_bsc(),
         min_liquidity_usd=min_liquidity_usd,
@@ -72,7 +77,7 @@ def scan_trending(top_n: int = 10,
     return [scan_token(pool, cfg, timeframe=timeframe, limit=limit,
                        min_trades=min_trades,
                        min_profit_factor=min_profit_factor,
-                       max_drawdown_pct=max_drawdown_pct)
+                       max_drawdown_pct=max_drawdown_pct, pages=pages)
             for pool in pools[:top_n]]
 
 
