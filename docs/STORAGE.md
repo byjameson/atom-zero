@@ -37,6 +37,17 @@ Use `sftp`/`scp` with the desktop credentials file. The Storage Box does not
 provide a shell, so `rsync` is not available; use `scp -r` or `sftp put -r`.
 For scripted access, `paramiko` over SFTP works.
 
+## Policy
+
+- Local disk holds only the active working set: current release checkpoint,
+  active corpus build, current pretrain init, and code.
+- Superseded releases, old checkpoints, and old corpora go to
+  `/atomzero-archive/<date>/...` on the Storage Box, never to the PC forever.
+- Test caches and reproducible smoke artifacts are deleted without archiving.
+- Delete a local copy only after remote file count and byte sizes match.
+- `research/archive_to_storage.py` performs the upload, verification and
+  optional local delete over SFTP.
+
 ## Server
 
 `root@116.203.85.37` is CPU-only personal storage. Do not write new archives
