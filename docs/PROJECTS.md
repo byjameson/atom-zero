@@ -43,7 +43,7 @@ clear.
 - `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
   token allowlist, BSC PancakeSwap/BiSwap/MDEX RPC connector and a Solana
   Jupiter quote.
-- **23 tests passed** locally and on the VM.
+- **25 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. First 40 snapshots: **0
   profitable**, best net -$0.209, 0 RPC errors.

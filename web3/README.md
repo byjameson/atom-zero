@@ -21,6 +21,8 @@ measure whether a spread survives **after** costs.
   includes gas in USD.
 - **Gas model**: gas units × (base + priority) × native USD.
 - **Risk allowlist**: allowed tokens, max trade USD, max slippage, min liquidity.
+- **Paper execution gate**: only positive net opportunities with safe tokens
+  update a simulated account; no signing.
 - **Token safety**: read-only GoPlus honeypot/tax/holder checks.
 - **Triangular scanner**: WBNB/USDT/BUSD cycles within one DEX and across
   Pancake/BiSwap/MDEX.
@@ -51,7 +53,7 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 23 passed
+web3/tests: 25 passed
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   reserves 13,372 WBNB / 7,502,248 USDT
