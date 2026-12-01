@@ -106,7 +106,7 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 ## Status
 
 - Package: `quant/quantbot`, tests: `quant/tests`
-- **33 tests passed** locally and on the VMware Ubuntu VM
+- **36 tests passed** locally and on the VMware Ubuntu VM
 - Binance 90-day BTCUSDT/ETHUSDT 5m and 15m, plus 365-day 1h data
 - Walk-forward: all baselines and the filtered breakout failed; filtered
   breakout improved BTC 1h but still lost. See `quant/results/SUMMARY.md`

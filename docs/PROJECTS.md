@@ -36,7 +36,7 @@ clear.
   risk-first trend stops, walk-forward gate, dry-run broker and guarded testnet
   adapter. The old hard 1%/1% rule was removed; default is 0.5% equity risk /
   1.5% target (3R), 60-bar time stop.
-- **33 tests passed** locally and on the VM.
+- **36 tests passed** locally and on the VM.
 - 90-day 5m/15m and 365-day 1h walk-forwards: **all failed the gate**; no paper
   candidate. Filtered breakout improved BTC 1h but still lost; funding overlay,
   2:1 target and the new 3R trend profile also failed. Evidence:

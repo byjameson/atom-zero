@@ -15,6 +15,7 @@ from itertools import product
 from .backtest import BacktestConfig, run_backtest
 from .binance import (fetch_funding_rates, fetch_klines, load_bars_jsonl,
                       load_funding_jsonl, save_bars_jsonl, save_funding_jsonl)
+from .carry import CarryConfig, run_funding_carry
 from .costs import CostModel
 from .funding import summarize_funding
 from .metrics import summarize
@@ -175,6 +176,25 @@ def cmd_funding_stats(args) -> int:
     return 0
 
 
+def cmd_funding_carry(args) -> int:
+    events = load_funding_jsonl(args.file)
+    result = run_funding_carry(events, CarryConfig(
+        equity=args.equity, leverage=args.leverage,
+        entry_rate=args.entry_rate, exit_rate=args.exit_rate,
+        perp_fee_bps=args.perp_fee_bps, spot_fee_bps=args.spot_fee_bps))
+    payload = {
+        "trades": result.trades,
+        "funding": round(result.funding, 6),
+        "fees": round(result.fees, 6),
+        "net": round(result.net, 6),
+        "return_pct": round(result.return_pct, 6),
+        "periods_in_market": result.periods_in_market,
+        "final_equity": round(result.equity_curve[-1], 6),
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -259,6 +279,17 @@ def main() -> int:
                            help="summarize a funding-rate JSONL")
     stats.add_argument("--file", required=True)
     stats.set_defaults(func=cmd_funding_stats)
+
+    carry = sub.add_parser("funding-carry",
+                           help="simulate delta-neutral funding carry")
+    carry.add_argument("--file", required=True)
+    carry.add_argument("--equity", type=float, default=10_000.0)
+    carry.add_argument("--leverage", type=float, default=1.0)
+    carry.add_argument("--entry-rate", type=float, default=0.00005)
+    carry.add_argument("--exit-rate", type=float, default=0.00001)
+    carry.add_argument("--perp-fee-bps", type=float, default=4.0)
+    carry.add_argument("--spot-fee-bps", type=float, default=4.0)
+    carry.set_defaults(func=cmd_funding_carry)
 
     args = parser.parse_args()
     return args.func(args)

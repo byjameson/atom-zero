@@ -122,3 +122,23 @@ No strategy in this repository has passed the walk-forward gate. Do not paper-
 or live-trade any of them. The next edge must come from a different source:
 funding/basis carry, market making/order-flow, or cross-sectional relative
 value, not more indicator tuning on the same 90-day window.
+
+
+## Funding carry after fees
+
+Delta-neutral short-perp/long-spot model, 365-day funding, entry when the
+8h rate is above threshold, exit below it. Price PnL assumed perfectly hedged
+(no basis/borrow/liquidation model).
+
+| symbol | entry rate | fees/leg | leverage | trades | funding | fees | net return |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BTC | 0.010% | 4 bps | 1x | 20 | .77 | .00 | **-1.30%** |
+| ETH | 0.010% | 4 bps | 1x | 25 | .69 | .00 | **-2.55%** |
+| BTC | 0.010% | 2 bps | 1x | 20 | .77 | .00 | **+0.30%** |
+| BTC | 0.010% | 2 bps | 3x | 20 | .32 | .00 | **+0.89%** |
+| ETH | 0.010% | 2 bps | 1x | 25 | .69 | .00 | **-0.55%** |
+| ETH | 0.010% | 2 bps | 3x | 25 | .08 | .00 | **-1.66%** |
+
+At realistic taker fees (4 bps per leg) carry is negative. Even with 2 bps per
+leg, BTC is only +0.30% at 1x (+0.89% at 3x) and ETH is negative. Funding alone
+is not enough to fund Vast; it is a low-risk research path, not a solution.
