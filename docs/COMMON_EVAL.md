@@ -1,0 +1,42 @@
+# Common held-out eval for the v4/v5 ablation
+
+Date: 2026-12-01
+
+The v4 and v5 corpora have different tail sources (v4 ends with a code top-up,
+v5 with a FineWeb-Edu top-up), so their internal last-64-chunk losses are not
+comparable. Both models are therefore also scored on a common set that neither
+training corpus contains: **WikiText-103 validation**.
+
+## Build
+
+`research/build_common_eval.py`:
+
+- source: `Salesforce/wikitext`, `wikitext-103-raw-v1`, split `validation`
+- tokenizer: `chat_en_bpe8k.json` (8,192 vocab)
+- `<|end|>` separator, uint16-le
+- **303,328 tokens / 606,656 bytes**, 1,647 docs
+- SHA-256: `8ae5b6cca536980b5e3f530d00766a272812770022ff8025a8f9f8f1978e0278`
+- output: `data/eval_common/wikitext103_val.bin`
+
+## Pilot baseline
+
+```powershell
+python research/eval_pretrain.py `
+  --checkpoint dist/vastai/manual/atom-zero-300m-pilot `
+  --corpus data/eval_common/wikitext103_val.bin `
+  --tokenizer checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json `
+  --windows 64 --device cuda `
+  --out research/results/eval_common_init.json
+```
+
+| checkpoint | loss | ppl | bpb | windows |
+|---|---:|---:|---:|---:|
+| 300M pilot init | **3.0782** | 21.72 | **1.2315** | 64 |
+
+## Use
+
+After v4 finishes, run the same command against
+`checkpoints/atom-zero-300m-v4` and `checkpoints/atom-zero-300m-v5` (when it
+exists). Lower loss on this set is the only raw-text comparison that is fair
+between the two corpora. It is still not a release gate: safety/copy/multi/drift
+decide that.

@@ -84,9 +84,24 @@ the next unseen FineWeb-Edu slice:
 - This is a **data ablation** against corpus v4 at the same 300M architecture,
   same init, same 45,776-step / 1.5B-token budget. It does not replace a gated
   release.
+- Use the common WikiText-103 validation eval (`docs/COMMON_EVAL.md`) to compare
+  v4 and v5 raw loss; their internal tails differ (code vs FineWeb).
 - Do **not** rent a second Vast instance while the v4 run is active. After v4
-  finishes and is gated, launch v5 with the same launcher and `--run-name
-  atom-zero-300m-v5`; compare held-out loss and then the full behavior gate.
+  finishes and is gated, launch v5 with a fresh A100/4090 offer:
+
+  ```powershell
+  python scripts/vastai/launch_pretrain.py `
+    --offer-id <fresh-id> --dph <fresh-dph> `
+    --corpus data/scratch_corpus_v5/tokens.bin `
+    --hf-corpus-repo byjameson/atom-zero-corpus-v5 `
+    --hf-init-repo byjameson/atom-zero-300m-pretrain `
+    --run-name atom-zero-300m-v5 --steps 45776 `
+    --batch 8 --grad-accum 8 --lr 1e-4 `
+    --max-hours 13.4 --disk 55 --execute
+  ```
+
+  Check the remaining Vast credit first; v5 needs ~$8-9 on an A100, or less on
+  a 24GB RTX 4090 if its measured speed is acceptable.
 - Keep the local corpus until the v5 decision; afterwards archive it to the
   Storage Box (or upload it to a private HF dataset if it becomes the main
   line).
