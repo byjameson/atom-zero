@@ -15,6 +15,7 @@ if ($Sync) {
   & scp @sshArgs -q -r "$local\src" "${VmUser}@${VmHost}:${RepoPath}/"
   & scp @sshArgs -q -r "$local\tests" "${VmUser}@${VmHost}:${RepoPath}/"
   & scp @sshArgs -q -r "$local\research" "${VmUser}@${VmHost}:${RepoPath}/"
+  & scp @sshArgs -q -r "$local\scripts" "${VmUser}@${VmHost}:${RepoPath}/"
   & scp @sshArgs -q "$local\pyproject.toml" "${VmUser}@${VmHost}:${RepoPath}/"
 }
 
