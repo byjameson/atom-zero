@@ -59,11 +59,18 @@ credit/result is clear.
 
 ## 2. Streamft (separate product)
 
-- Released **1.1.0** (resumable SFT checkpoints, atomic trainer state,
-  geometry-aware resume, packed-adapter metadata fix); PyPI, GitHub tag/release,
-  dev.to, X and LinkedIn posts done. **46 tests** local + VM.
-- `pip install streamft==1.1.0`; release notes
-  `docs/RELEASE_1.1.0.md` in the stream-finetune repo.
+- Released **1.2.0** (resumable **LM-shard** training: sampler RNG, shard
+  SHA-256 and `--seq` fingerprint, atomic trainer state, top-level
+  `--version`). Real 6 GB GPU smoke: interrupted at step 10/30, resumed to 30,
+  **0.933 GB** peak, **0.40 s/step**; **96 tests** local + VM. PyPI, GitHub
+  tag/release, dev.to, X and LinkedIn posts done.
+- `pip install streamft==1.2.0`; release notes
+  `docs/RELEASE_1.2.0.md` in the stream-finetune repo. 1.1.0 remains the
+  previous SFT-resume release.
+- Links: PyPI `https://pypi.org/project/streamft/1.2.0/`, GitHub
+  `https://github.com/byjameson/stream-finetune/releases/tag/v1.2.0`, dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/streamft-120-resumable-lm-shard-training-on-a-6-gb-gpu-314e`,
+  X `https://x.com/aigokhan/status/2127914803674907125`.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 

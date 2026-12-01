@@ -224,6 +224,16 @@ bundle (weights `3.8.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 
 ## Streamft (separate arm)
 
+- **1.2.0 released 2026-12-02:** resumable LM-shard training. Checkpoints
+  store adapter + AdamW + sampler RNG + loss history + shard SHA-256/`--seq`.
+- Real GPU smoke on RTX 3050 6GB: interrupt after step **10/30**, resume to
+  **30/30**, optimizer and RNG restored, peak **0.933 GB**, **0.40 s/step**;
+  changed `--data` and changed `--seq` both refused. 96 tests local + VM.
+- PyPI: <https://pypi.org/project/streamft/1.2.0/>; GitHub:
+  <https://github.com/byjameson/stream-finetune/releases/tag/v1.2.0>; dev.to:
+  <https://dev.to/mycute_97b39c4e34027570f9/streamft-120-resumable-lm-shard-training-on-a-6-gb-gpu-314e>;
+  X: <https://x.com/aigokhan/status/2127914803674907125>.
+- Previous 1.1.0: resumable SFT checkpoints.
 - `tests/test_streamft_smoke.py`: **16 passed**.
 - `streamft prepare` Qwen2.5-0.5B -> NF4 **436.2 MB**.
 - Real SFT step on the NF4 shard: peak **0.84-0.96 GB**, LoRA 1.08M,
