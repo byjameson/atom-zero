@@ -19,7 +19,7 @@ MANIFEST = ROOT / "data/scratch_corpus_v4/manifest.json"
 TARGET = 1_500_000_000
 POLL_SECONDS = 60
 MAX_WAIT_SECONDS = 4 * 3600
-MAX_HOURS = 13.7
+MAX_HOURS = 13.4
 KEY_FILE = Path.home() / "Desktop" / "vastai.txt"
 
 
@@ -35,12 +35,12 @@ def pick_offer() -> tuple[int, float]:
         dph = float(offer.get("dph_total", 0) or 0)
         up = float(offer.get("inet_up", 0) or 0)
         disk = float(offer.get("disk_space", 0) or 0)
-        if dph <= 0 or dph * MAX_HOURS > 8.95:
+        if dph <= 0 or dph * MAX_HOURS > 8.96:
             continue
         if up < 2000 or disk < 55:
             continue
         return int(offer["id"]), dph
-    raise SystemExit("no suitable A100 SXM4 offer under the $8.95 guard")
+    raise SystemExit("no suitable A100 SXM4 offer under the $8.96 guard")
 
 
 def main() -> int:
@@ -68,14 +68,14 @@ def main() -> int:
                     "--offer-id", str(offer_id),
                     "--dph", str(dph),
                     "--corpus", str(CORPUS),
-                    "--init", str(ROOT / "dist/vastai/manual/"
-                                  "atom-zero-300m-pilot/model.pt"),
+                    "--hf-corpus-repo", "byjameson/atom-zero-corpus-v4",
+                    "--hf-init-repo", "byjameson/atom-zero-300m-pretrain",
                     "--run-name", "atom-zero-300m-v4",
                     "--steps", "45776",
                     "--batch", "8",
                     "--grad-accum", "8",
                     "--lr", "1e-4",
-                    "--max-hours", "13.7",
+                    "--max-hours", "13.4",
                     "--disk", "55",
                     "--execute",
                 ]

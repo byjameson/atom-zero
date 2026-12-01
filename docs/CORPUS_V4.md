@@ -35,6 +35,20 @@ hash, tokenizes with the 8k BPE and appends `<|end|>`. Smoke test:
 `data/scratch_corpus_v4_smoke` — **200,214 tokens / 400,428 bytes**, tokenizer
 `chat_en_bpe8k.json`.
 
+## Build result
+
+The first pass exhausted math (92,342,729 / 150M) and ultrachat
+(296,686,163 / 350M) and stopped at **1,392,337,964 tokens**. A code top-up
+appended the next unseen slice (`skip_tokens=400,021,210`, **107,686,003**
+tokens, 19,668 docs) to reach:
+
+- **tokens: 1,500,023,967**
+- **bytes: 3,000,047,934**
+- tokenizer: `chat_en_bpe8k.json` (8,192 vocab)
+- `<|end|>` separator, uint16-le
+
+The supervisor accepts this manifest and launches the A100 run.
+
 ## Training plan
 
 - Initialize from the 300M pretrain checkpoint

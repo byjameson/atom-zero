@@ -35,6 +35,13 @@ DEFAULT_IMAGE = "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime"
 LABEL = "atomzero-300m"
 
 
+def read_hf_token(path: Path) -> str:
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.lower().startswith("hugging face"):
+            return line.split(":", 1)[1].strip()
+    raise SystemExit(f"no hugging face token in {path}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key-file", default=str(DEFAULT_KEY_FILE))
@@ -42,6 +49,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--corpus", default=str(DEFAULT_CORPUS))
     parser.add_argument("--init", default="",
                         help="optional pretrain model.pt to initialize from")
+    parser.add_argument("--hf-corpus-repo", default="",
+                        help="HF dataset repo containing tokens.bin")
+    parser.add_argument("--hf-init-repo", default="",
+                        help="HF model repo containing the init model.pt")
+    parser.add_argument("--hf-token-file",
+                        default=str(Path.home() / "Desktop" / "tokenlar.txt"))
     parser.add_argument("--run-name", default="atom-zero-300m-pilot")
     parser.add_argument("--offer-id", type=int, default=0)
     parser.add_argument("--dph", type=float, default=0.56)
@@ -120,27 +133,50 @@ def main(argv: list[str] | None = None) -> int:
         subprocess.run([*launch.scp_base(port), str(bundle),
                         f"{user}@{host}:/workspace/atomzero-bundle.tar.gz"],
                        check=True)
-        if args.init:
-            init_path = Path(args.init)
-            if not init_path.is_absolute():
-                init_path = ROOT / init_path
-            if not init_path.exists():
-                raise SystemExit(f"init missing: {init_path}")
-            print("uploading init checkpoint...", flush=True)
-            subprocess.run([*launch.scp_base(port), str(init_path),
-                            f"{user}@{host}:/workspace/init/model.pt"],
+        if args.hf_corpus_repo and args.hf_init_repo:
+            print("downloading corpus/init from HF...", flush=True)
+            token_path = run_dir / "hf_token"
+            token_path.write_text(read_hf_token(Path(args.hf_token_file)),
+                                  encoding="utf-8")
+            subprocess.run([*launch.scp_base(port),
+                            str(ROOT / "scripts/vastai/fetch_hf.py"),
+                            f"{user}@{host}:/workspace/fetch_hf.py"],
                            check=True)
-        print("uploading corpus...", flush=True)
-        subprocess.run([*launch.scp_base(port), str(corpus),
-                        f"{user}@{host}:/workspace/corpus/tokens.bin"],
-                       check=True)
+            subprocess.run([*launch.scp_base(port), str(token_path),
+                            f"{user}@{host}:/workspace/hf_token"],
+                           check=True)
+            token_path.unlink()
+            launch.remote(ssh, "python3 -m pip install -q huggingface_hub",
+                          timeout=600)
+            launch.remote(
+                ssh,
+                "python3 /workspace/fetch_hf.py --token-file /workspace/hf_token "
+                f"--corpus-repo {args.hf_corpus_repo} "
+                f"--init-repo {args.hf_init_repo}", timeout=1800)
+            launch.remote(ssh, "rm -f /workspace/hf_token", timeout=30)
+        else:
+            if args.init:
+                init_path = Path(args.init)
+                if not init_path.is_absolute():
+                    init_path = ROOT / init_path
+                if not init_path.exists():
+                    raise SystemExit(f"init missing: {init_path}")
+                print("uploading init checkpoint...", flush=True)
+                subprocess.run([*launch.scp_base(port), str(init_path),
+                                f"{user}@{host}:/workspace/init/model.pt"],
+                               check=True)
+            print("uploading corpus...", flush=True)
+            subprocess.run([*launch.scp_base(port), str(corpus),
+                            f"{user}@{host}:/workspace/corpus/tokens.bin"],
+                           check=True)
         launch.remote(ssh, "mkdir -p /workspace/atomzero && "
                            "tar -xzf /workspace/atomzero-bundle.tar.gz "
                            "-C /workspace/atomzero", timeout=300)
+        has_init = bool(args.init or args.hf_init_repo)
         env = (f"STEPS={args.steps} BATCH={args.batch} "
                f"GRAD_ACCUM={args.grad_accum} LR={args.lr} "
                f"RUN_NAME={args.run_name} "
-               + (f"INIT=/workspace/init/model.pt " if args.init else ""))
+               + (f"INIT=/workspace/init/model.pt " if has_init else ""))
         detach = (
             "python3 -c \"import subprocess; "
             "f=open('/workspace/job.out','wb'); "
