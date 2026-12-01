@@ -8,8 +8,8 @@ clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **25,951 / 45,776** (56.7%), ~41,153 tok/s,
-  ETA **~4.3 h**. Vast instance **63468137**; credit **~$8.5**.
+- **v4 300M training:** step **27,626 / 45,776** (60.3%), ~41,145 tok/s,
+  ETA **~4.0 h**. Vast instance **63468137**; credit **~$8.5**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - **Corpus v6:** 3.44B / 6B tokens; build continues. HF upload is paused until
@@ -45,8 +45,8 @@ clear.
   Jupiter quote.
 - **25 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
-  read-only monitor is running and logging snapshots. First 89 snapshots: **0
-  profitable**, best net -$0.2089, 0 RPC errors.
+  read-only monitor is running and logging snapshots. 3-venue first 31
+  snapshots: **0 profitable**, best net -$0.3206, 0 RPC errors.
 - Live token safety via GoPlus: WBNB no honeypot, 0% tax, 9M holders, no flags.
 - Live triangular scans: single-DEX best -$0.447; multi-venue best -$0.466; no
   cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415

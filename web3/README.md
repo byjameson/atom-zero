@@ -67,8 +67,8 @@ BSC token safety (live GoPlus):
 BSC Pancake/BiSwap/MDEX scan (10 WBNB max, live):
   best net -$0.349 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
-BSC monitor, first 89 snapshots:
-  0 profitable; best net -$0.2089; 0 RPC errors
+BSC 3-venue monitor, first 31 snapshots:
+  0 profitable; best net -$0.3206; 0 RPC errors
 Solana Jupiter quote (live, read-only):
   1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
 v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:

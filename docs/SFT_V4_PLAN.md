@@ -82,6 +82,9 @@ shows a multi-turn/drift regression:
 Do not run B before seeing A's gate; it doubles safety share less and may trade
 safety for multi.
 
+FP16 smoke for B (same finalize path as A): 1 step, content loss delta
+**-0.00139**, exact unchanged at 0.0. The cache and tokenizer path are valid.
+
 ## When the v4 checkpoint lands
 
 0. Optional one-command runner:

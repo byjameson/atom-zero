@@ -49,9 +49,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **15,651 / 45,776** at **~41,130 tok/s**, GPU
-  99%, ETA ~6.5h. Block-mean train loss is falling (1.5634 → 1.5139 over the
-  first six blocks; last-200 mean 1.5238), no divergence. Launch path:
+  `atom-zero-300m-v4`: step **27,626 / 45,776** at **~41,145 tok/s**, GPU
+  99%, ETA ~4.0h. Train loss is noisy but has no divergence; the v4 checkpoint
+  is still the critical path. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
@@ -110,9 +110,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   paper execution gate. **25 tests passed** locally; live BSC
   PancakeSwap/BiSwap/MDEX WBNB/USDT scan, WBNB GoPlus safety, triangular scans
   and a live Solana Jupiter quote verified. First 89 monitor snapshots: **0
-  profitable**, best net -$0.2089, 0 RPC errors. Best three-venue snapshot net
-  was -$0.349 at 0.1 WBNB; triangular best -$0.466; no arb at those moments.
-  No wallet keys, signing or live orders. Notes: `web3/README.md`.
+  profitable**, best net -$0.2089, 0 RPC errors; 3-venue first 31 snapshots:
+  0 profitable, best net -$0.3206. Best three-venue snapshot net was -$0.349
+  at 0.1 WBNB; triangular best -$0.466; no arb at those moments. No wallet
+  keys, signing or live orders. Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
