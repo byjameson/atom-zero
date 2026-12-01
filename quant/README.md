@@ -114,6 +114,14 @@ cached; never overwrite it during research.
 These are reasons a backtest can look better than live trading. Add them before
 risking real capital.
 
+## Verification
+
+- `PYTHONPATH=. python -m pytest tests -q`: **23 passed** locally and on the
+  VMware Ubuntu VM.
+- Binance public download verified: 288 BTCUSDT 5m bars for 1 day.
+- One-day sample backtest ran end-to-end; it is a plumbing check, not evidence
+  of an edge.
+
 ## Safety
 
 `BinanceFuturesBroker` defaults to testnet. Live orders require **both**

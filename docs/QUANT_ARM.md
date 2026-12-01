@@ -102,6 +102,14 @@ PYTHONPATH=. python -m quantbot.cli walkforward `
 - `broker.py` dry-run + guarded Binance testnet client
 - `cli.py` research commands
 
+## Status
+
+- Package: `quant/quantbot`, tests: `quant/tests`
+- **23 tests passed** locally and on the VMware Ubuntu VM
+- Binance BTCUSDT 5m public download verified (288 bars / 1 day)
+- One-day sample backtest ran end-to-end; not evidence of edge
+- Live orders disabled by default; testnet requires explicit credentials
+
 ## Honest limits
 
 - A 1% target / 1% stop with fees and slippage needs a real edge; most
