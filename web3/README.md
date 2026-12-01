@@ -32,6 +32,12 @@ measure whether a spread survives **after** costs.
   the trailing backtest on each.
 - **New-pool discovery**: GeckoTerminal BSC pools created in the last 48h,
   screened with lower age/liquidity thresholds for earlier discovery.
+- **Sub-minute trade collector**: reads BSC V2 `Swap` logs and PancakeSwap
+  Infinity CL `Swap` logs through JSON-RPC and builds 10-second (or 1-second)
+  bars. GeckoTerminal's `second` timeframe is paid-only, so on-chain logs are
+  the free path.
+- **Trade-level backtest**: `collect-trades`, `trade-bars` and `trade-backtest`
+  run the same trailing logic on sub-minute bars instead of hourly candles.
 - **Entry modes**: breakout (default), momentum and mean-reversion entries share
   the same trailing/hard-stop exit; no fixed profit cap.
 - **Persistent paper book**: forward-only JSON state; processes only new candles
@@ -50,7 +56,8 @@ measure whether a spread survives **after** costs.
 - **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
   `monitor-bsc`, `scan-triangle-bsc`, `scan-triangle-multi-bsc`,
   `router-quote`, `trending-bsc`, `backtest-trailing`, `quote-jupiter`,
-  `security`, `paper-update`, `paper-monitor`, `research-loop`.
+  `security`, `paper-update`, `paper-monitor`, `research-loop`,
+  `collect-trades`, `trade-bars`, `trade-backtest`.
 
 ## Profit policy
 
@@ -101,7 +108,17 @@ wallet.
 Latest checks:
 
 ```text
-web3/tests: 65 passed locally and on the VM
+web3/tests: 76 passed locally and on the VM
+Sub-minute trade collector (BSC on-chain Swap logs, JSON-RPC):
+  WBNB/USDT V2: 211 swaps -> 46 bars at 10s
+  ARK/USDT V2: 355 swaps -> 46 bars at 10s
+  ONE/WBNB V2 (new pool): 2,110 swaps in ~150s -> 16 bars at 10s
+  FIGHT/USDT Infinity CL: 46 bars at 10s; scan integration reports
+    `bar_source=onchain-infinity`
+  10s ARK backtest sample: 5 trades, -0.99% (50 bps costs)
+  FIGHT 10s sample with 7 bps fee / 10 bps slippage: 3 trades, -0.13%
+  GeckoTerminal `second` timeframe is paid-only; on-chain V2 and Infinity
+  CL logs are the free path. Other V3 pools fall back to public 1m bars.
 BSC trending trailing scan (10 pools, 2 pages, 1h duration):
   AGT safe: 8 trades, +2.96%, PF 1.49, DD 5.65% -> initial pass
   FIGHT safe: 6 trades, +22.67%, PF 7.01, DD 4.07% -> initial pass

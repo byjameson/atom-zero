@@ -114,7 +114,11 @@ def main() -> int:
         "filtered": filtered,
         "dedup": "sha1-within-topup; margin covers prior duplicate docs",
     }
-    manifest["sha256"] = hashlib.sha256(corpus.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with corpus.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    manifest["sha256"] = digest.hexdigest()
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8")

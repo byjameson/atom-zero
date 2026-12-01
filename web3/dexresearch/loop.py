@@ -15,6 +15,7 @@ from .newpools import fetch_new_pools_bsc, screen_new_pools
 from .ohlcv import fetch_ohlcv_history
 from .paper_book import PaperBook, update_pool
 from .token_scan import scan_pools, walkforward_pool
+from .trades import infinity_bars, onchain_bars
 from .trailing import TrailingConfig
 from .trending import fetch_trending_bsc, screen_pools
 
@@ -47,14 +48,28 @@ def _symbol(name: str) -> str:
 
 
 def update_paper_book(registry: dict, book: PaperBook, paper_path: Path,
-                      pages: int = 3) -> list[str]:
+                      pages: int = 3, bar_seconds: int = 0) -> list[str]:
     """Update every paper candidate and any pool with an open position."""
     updated: list[str] = []
     for key, entry in registry["candidates"].items():
         if entry.get("status") != "paper" and key not in book.positions:
             continue
         try:
-            candles = fetch_ohlcv_history(key, timeframe="hour", pages=pages)
+            if (bar_seconds > 0 and len(key) == 66
+                    and "infinity" in str(entry.get("dex") or "").lower()
+                    and entry.get("quote_address")):
+                candles = infinity_bars(
+                    key, str(entry.get("base_address") or ""),
+                    str(entry.get("quote_address") or ""),
+                    bar_seconds=bar_seconds)
+            elif (bar_seconds > 0 and len(key) == 42
+                    and "v2" in str(entry.get("dex") or "").lower()):
+                candles = onchain_bars(
+                    key, str(entry.get("base_address") or ""),
+                    bar_seconds=bar_seconds)
+            else:
+                candles = fetch_ohlcv_history(key, timeframe="hour",
+                                              pages=pages)
             if key not in book.last_ts:
                 book.last_ts[key] = candles[-1].ts
             else:
@@ -74,7 +89,8 @@ def update_paper_book(registry: dict, book: PaperBook, paper_path: Path,
 def retry_watch_candidates(registry: dict, cfg: TrailingConfig,
                            seen: set[str], limit: int = 5,
                            pages: int = 3, test_bars: int = 250,
-                           step_bars: int = 250) -> list[str]:
+                           step_bars: int = 250,
+                           bar_seconds: int = 0) -> list[str]:
     """Retry walk-forward for safe watch candidates that dropped out of scans."""
     retried: list[str] = []
     for key, entry in registry["candidates"].items():
@@ -87,7 +103,10 @@ def retry_watch_candidates(registry: dict, cfg: TrailingConfig,
         try:
             wf = walkforward_pool(key, cfg, test_bars=test_bars,
                                   step_bars=step_bars, timeframe="hour",
-                                  pages=pages)
+                                  pages=pages, bar_seconds=bar_seconds,
+                                  base_address=str(entry.get("base_address") or ""),
+                                  dex=str(entry.get("dex") or ""),
+                                  quote_address=str(entry.get("quote_address") or ""))
         except Exception as exc:
             entry["validation"] = {
                 "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
@@ -102,7 +121,7 @@ def retry_watch_candidates(registry: dict, cfg: TrailingConfig,
 def run_once(duration: str, top: int = 10, pages: int = 2,
              registry_path: Path = DEFAULT_REGISTRY,
              paper_path: Path = DEFAULT_PAPER,
-             source: str = "trending") -> dict:
+             source: str = "trending", bar_seconds: int = 0) -> dict:
     if source not in {"trending", "new", "both"}:
         raise ValueError("source must be trending, new or both")
     cfg = TrailingConfig(position_fraction=0.1, lookback=20, trail_pct=15.0,
@@ -121,7 +140,8 @@ def run_once(duration: str, top: int = 10, pages: int = 2,
     merged = {}
     for pool in pools:
         merged.setdefault(pool.address, pool)
-    scans = scan_pools(list(merged.values()), cfg, top_n=top, pages=pages)
+    scans = scan_pools(list(merged.values()), cfg, top_n=top, pages=pages,
+                       bar_seconds=bar_seconds)
     registry = load_registry(registry_path)
     book = PaperBook.load(paper_path)
     summary = {"duration": duration, "source": source,
@@ -136,7 +156,11 @@ def run_once(duration: str, top: int = 10, pages: int = 2,
         elif scan.passed:
             try:
                 wf = walkforward_pool(key, cfg, test_bars=250, step_bars=250,
-                                      timeframe="hour", pages=3)
+                                      timeframe="hour", pages=3,
+                                      bar_seconds=bar_seconds,
+                                      base_address=scan.pool.base_address,
+                                      dex=scan.pool.dex,
+                                      quote_address=scan.pool.quote_address)
                 status = "paper" if wf.passed else "rejected"
                 validation = asdict(wf)
             except Exception as exc:
@@ -151,6 +175,8 @@ def run_once(duration: str, top: int = 10, pages: int = 2,
         })
         entry.update({
             "name": scan.pool.name,
+            "dex": scan.pool.dex,
+            "quote_address": scan.pool.quote_address,
             "last_seen": now(),
             "liquidity_usd": scan.pool.liquidity_usd,
             "volume_h24": scan.pool.volume_h24,
@@ -167,11 +193,13 @@ def run_once(duration: str, top: int = 10, pages: int = 2,
     summary["watch_retried"] = len(
         retry_watch_candidates(registry, cfg,
                                {scan.pool.address for scan in scans},
-                               pages=max(1, pages + 1)))
+                               pages=max(1, pages + 1),
+                               bar_seconds=bar_seconds))
     save_registry(registry_path, registry)
     summary["paper_updated"] = len(
         update_paper_book(registry, book, paper_path,
-                          pages=max(1, pages + 1)))
+                          pages=max(1, pages + 1),
+                          bar_seconds=bar_seconds))
     save_registry(registry_path, registry)
     summary["paper_trades"] = len(book.trades)
     summary["paper_equity"] = round(book.equity, 4)
@@ -188,6 +216,7 @@ def main() -> int:
     parser.add_argument("--pages", type=int, default=2)
     parser.add_argument("--source", default="trending",
                         choices=("trending", "new", "both"))
+    parser.add_argument("--bar-seconds", type=int, default=0)
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
     parser.add_argument("--paper-state", default=str(DEFAULT_PAPER))
     args = parser.parse_args()
@@ -201,7 +230,8 @@ def main() -> int:
         try:
             summary = run_once(duration, args.top, args.pages,
                                Path(args.registry), Path(args.paper_state),
-                               source=args.source)
+                               source=args.source,
+                               bar_seconds=args.bar_seconds)
             print(json.dumps({"iteration": index + 1, "at": now(), **summary}),
                   flush=True)
         except Exception as exc:

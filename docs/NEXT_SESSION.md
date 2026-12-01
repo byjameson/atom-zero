@@ -77,14 +77,15 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `byjameson/atom-zero-corpus-v5`, `tokens.bin` **3,000,003,220 bytes**. This is
   the data ablation to run after the v4 gate, not a replacement release. Notes:
   `docs/CORPUS_V5.md`.
-- **Building: corpus v6 (6B tokens).** `research/make_corpus_v5.py` with the
+- **Built: corpus v6 (6B tokens).** `research/make_corpus_v5.py` with the
   v5 natural-text-first recipe scaled to **6B tokens** (~21 tokens/param for the
   300M model). Quotas: FineWeb-Edu 3.77B, code 1.2B, smoltalk 500M, ultrachat
   300M, wikitext 150M, math 100M, dolly 5M. Output:
-  `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. Expected run is
-  183,105 steps, ~40.6 h, ~$27.5, **deferred until sponsor credit**. The build
-  continues (free); the HF finalize/upload process is paused so it does not
-  compete with the v4 checkpoint download, and will restart afterwards.
+  `data/scratch_corpus_v6`, **5,962,350,697 tokens / 11,924,701,394 bytes**;
+  a FineWeb-Edu top-up to 6B is running. Plan/cost: `docs/CORPUS_V6.md`.
+  Expected training is 183,105 steps, ~40.6 h, ~$27.5, **deferred until sponsor
+  credit**. The HF finalize/upload process is paused so it does not compete
+  with the v4 checkpoint download, and will restart afterwards.
 - **Done: 2026-12-01 lineage archive.** Ten old paths / **80 files /
   9,047,638,566 bytes** moved to `/atomzero-archive/2026-12-01/lineage`.
   Independent SFTP recursive listing matched exactly; local copies deleted,
@@ -111,10 +112,11 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
   execution gate, a trailing-stop backtest, a research loop with trending and
   new-pool sources, a candidate registry, a forward paper book and a
-  risk-adjusted portfolio allocator. **65 tests
+  risk-adjusted portfolio allocator. **76 tests
   passed** locally and on the VM; live BSC
   PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus
-  safety, triangular scans, a 20-pool trending screener, new-pool discovery and
+  safety, triangular scans, a 20-pool trending screener, new-pool discovery,
+  a sub-minute on-chain trade collector (V2 + Infinity CL, 10s bars) and
   a live Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/
   age; RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
   mintable. Trend trailing scan: AGT initial +2.96% (8 trades) but
@@ -126,7 +128,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   -0.055%. All rejected. New-pool scan: 2 screened candidates, both
   `few_holders`. Registry: 14 candidates, 0 paper. Persistent paper book replay:
   **10k -> 7,533**, 76 trades, negative; forward state initialized flat at 10k.
-  No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
+  Sub-minute collector: WBNB/USDT V2 211 swaps -> 46 10s bars, ARK/USDT 355 ->
+  46, ONE/WBNB 2,110 in ~150s -> 16, FIGHT Infinity CL 46; short 10s samples
+  are negative after costs. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
   -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
   triangular best -$0.466; no arb. No wallet keys, signing or live orders.
   Notes: `web3/README.md`.

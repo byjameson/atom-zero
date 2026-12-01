@@ -14,8 +14,9 @@ clear.
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the
   multi-heavy B SFT + gate only if A is not `promotable`.
-- **Corpus v6:** 4.17B / 6B tokens; build continues. HF upload is paused until
-  after the v4 checkpoint download.
+- **Corpus v6:** **5,962,350,697 tokens / 11,924,701,394 bytes** built;
+  FineWeb-Edu top-up to 6B is running. HF upload is paused until after the v4
+  checkpoint download.
 - No 3.8.0 checkpoint or release exists yet. Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
 - 3.7.0 remains the released model (copy 69.0, multi both 86.5, drift 30.5).
@@ -46,13 +47,17 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **65 tests passed** locally and on the VM.
+- **76 tests passed** locally and on the VM.
 - Research loop: trending + new-pool sources, GoPlus security, non-overlapping
   walk-forward, candidate registry, forward paper book. New-pool scan found 2
   screened candidates and rejected both (few_holders). Entry-mode branch:
   momentum/mean-reversion produce big initial FIGHT returns (+25.5%/+27.1%) but
   non-overlap medians are -0.005%/-0.055%; the momentum mean (+2.13%) is driven
   by one +29.3% window. No robust edge, no paper candidate.
+- Sub-minute collector: BSC V2 and PancakeSwap Infinity CL Swap logs, 10s bars.
+  Live: WBNB/USDT 211 swaps -> 46 bars; ARK/USDT 355 -> 46; ONE/WBNB 2,110
+  swaps in ~150s -> 16; FIGHT Infinity 46 bars. 10s backtests run; short
+  samples are negative after costs, so longer forward collection is required.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.

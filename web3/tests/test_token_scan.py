@@ -40,6 +40,25 @@ def test_scan_safe_token_runs_backtest(monkeypatch) -> None:
     assert "return_pct" in scan.metrics
 
 
+def test_scan_token_uses_infinity_bars(monkeypatch) -> None:
+    infinity_pool = TrendingPool(
+        "FIGHT / USDT", "0x" + "4" * 64, "pancakeswap-infinity-clmm",
+        "FIGHT", "0x" + "b" * 40, "USDT", 1.0, 2_000_000, 500_000,
+        10, 10, 10, 30, 1000, 900, 10_000_000,
+        quote_address="0x" + "c" * 40)
+    monkeypatch.setattr("dexresearch.token_scan.fetch_token_security",
+                        lambda *a, **k: safe())
+    monkeypatch.setattr("dexresearch.token_scan.infinity_bars",
+                        lambda *a, **k: candles())
+    scan = scan_token(infinity_pool, TrailingConfig(
+        lookback=2, trail_pct=5, hard_stop_pct=10, split=0.1,
+        fee_bps=0, slippage_bps=0), min_trades=1, min_profit_factor=0.0,
+        max_drawdown_pct=100, bar_seconds=10)
+    assert not scan.error
+    assert scan.metrics["bar_source"] == "onchain-infinity"
+    assert scan.metrics["bar_seconds"] == 10
+
+
 def test_scan_rejects_risky_token(monkeypatch) -> None:
     risky = TokenSecurity("0x" + "b" * 40, True, False, True, False, False,
                           0, 0, 1000, 2)

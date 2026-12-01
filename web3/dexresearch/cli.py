@@ -21,6 +21,7 @@ from .paper_book import PaperBook, update_pool
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .token_scan import (scan_pools, scan_trending, validate_pool,
                          walkforward_pool)
+from .trades import build_bars, collect_v2_swaps, fetch_v2_swaps
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -392,7 +393,7 @@ def cmd_scan_trending_trailing(args) -> int:
         min_trades=args.min_trades,
         min_profit_factor=args.min_profit_factor,
         max_drawdown_pct=args.max_drawdown, pages=args.pages,
-        duration=args.duration)
+        duration=args.duration, bar_seconds=args.bar_seconds)
     output = [row for row, scan in zip(_scan_rows(scans), scans)
               if not args.pass_only or scan.passed]
     print(json.dumps({
@@ -438,7 +439,8 @@ def cmd_scan_new_pools_trailing(args) -> int:
         pools, cfg, top_n=args.top, timeframe=args.timeframe,
         limit=args.limit, min_trades=args.min_trades,
         min_profit_factor=args.min_profit_factor,
-        max_drawdown_pct=args.max_drawdown, pages=args.pages)
+        max_drawdown_pct=args.max_drawdown, pages=args.pages,
+        bar_seconds=args.bar_seconds)
     output = [row for row, scan in zip(_scan_rows(scans), scans)
               if not args.pass_only or scan.passed]
     print(json.dumps({
@@ -466,7 +468,11 @@ def cmd_validate_trailing(args) -> int:
     splits = tuple(float(part) for part in args.splits.split(",") if part.strip())
     result = validate_pool(args.pool, cfg, splits=splits,
                            timeframe=args.timeframe, limit=args.limit,
-                           pages=args.pages)
+                           pages=args.pages,
+                           bar_seconds=args.bar_seconds,
+                           base_address=args.base_address,
+                           dex=args.dex,
+                           quote_address=args.quote_address)
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.passed else 2
 
@@ -488,9 +494,92 @@ def cmd_walkforward_trailing(args) -> int:
     result = walkforward_pool(args.pool, cfg, test_bars=args.test_bars,
                               step_bars=args.step_bars,
                               timeframe=args.timeframe, limit=args.limit,
-                              pages=args.pages)
+                              pages=args.pages,
+                              bar_seconds=args.bar_seconds,
+                              base_address=args.base_address,
+                              dex=args.dex,
+                              quote_address=args.quote_address)
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.passed else 2
+
+
+def _read_swaps(path: str) -> list:
+    from .trades import Swap
+    rows = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        payload = json.loads(line)
+        rows.append(Swap(
+            block=int(payload["block"]), tx_hash=str(payload["tx_hash"]),
+            log_index=int(payload["log_index"]), ts=int(payload["ts"]),
+            amount0_in=int(payload["amount0_in"]),
+            amount1_in=int(payload["amount1_in"]),
+            amount0_out=int(payload["amount0_out"]),
+            amount1_out=int(payload["amount1_out"]),
+            price=float(payload["price"]), side=str(payload["side"]),
+            quote_volume=float(payload["quote_volume"])))
+    return rows
+
+
+def cmd_collect_trades(args) -> int:
+    return collect_v2_swaps(
+        args.pool, args.out, args.state,
+        token0_decimals=args.token0_decimals,
+        token1_decimals=args.token1_decimals,
+        iterations=args.iterations, interval_s=args.interval,
+        max_span=args.max_span)
+
+
+def cmd_trade_bars(args) -> int:
+    swaps = _read_swaps(args.input)
+    bars = build_bars(swaps, interval_s=args.interval,
+                      start_ts=args.start_ts or None,
+                      end_ts=args.end_ts or None,
+                      invert=args.invert)
+    payload = {
+        "swaps": len(swaps),
+        "bars": len(bars),
+        "interval_s": args.interval,
+        "start": bars[0].ts if bars else None,
+        "end": bars[-1].ts if bars else None,
+        "last_close": bars[-1].close if bars else None,
+    }
+    if args.out:
+        target = Path(args.out)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("w", encoding="utf-8", newline="\n") as handle:
+            for bar in bars:
+                handle.write(json.dumps(asdict(bar), sort_keys=True) + "\n")
+        payload["out"] = str(target)
+    if args.json:
+        payload["candles"] = [asdict(bar) for bar in bars]
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def cmd_trade_backtest(args) -> int:
+    swaps = _read_swaps(args.input)
+    bars = build_bars(swaps, interval_s=args.interval,
+                      start_ts=args.start_ts or None,
+                      end_ts=args.end_ts or None,
+                      invert=args.invert)
+    cfg = TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback, trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop, max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps, slippage_bps=args.slippage_bps,
+        split=args.split, entry_mode=args.entry_mode,
+        volume_mult=args.volume_mult, dip_pct=args.dip_pct)
+    result = run_trailing(bars, cfg)
+    print(json.dumps({
+        "swaps": len(swaps), "bars": len(bars),
+        "interval_s": args.interval,
+        "metrics": summarize_trailing(result),
+        "trades": [asdict(trade) for trade in result.trades],
+    }, indent=2))
+    return 0
 
 
 def cmd_research_loop(args) -> int:
@@ -498,7 +587,8 @@ def cmd_research_loop(args) -> int:
     payload = run_once(args.duration, top=args.top, pages=args.pages,
                        registry_path=Path(args.registry),
                        paper_path=Path(args.paper_state),
-                       source=args.source)
+                       source=args.source,
+                       bar_seconds=args.bar_seconds)
     print(json.dumps(payload, indent=2))
     return 0
 
@@ -524,7 +614,8 @@ def cmd_paper_monitor(args) -> int:
             per_position=args.per_position, max_gross=args.max_gross)
         apply_allocations(book, allocations)
         book.save(paper_path)
-    updated = update_paper_book(registry, book, paper_path, pages=args.pages)
+    updated = update_paper_book(registry, book, paper_path, pages=args.pages,
+                                bar_seconds=args.bar_seconds)
     save_registry(registry_path, registry)
     print(json.dumps({
         "registry": str(registry_path),
@@ -691,6 +782,7 @@ def main() -> int:
     scan_t.add_argument("--min-profit-factor", type=float, default=1.2)
     scan_t.add_argument("--max-drawdown", type=float, default=10.0)
     scan_t.add_argument("--pass-only", action="store_true")
+    scan_t.add_argument("--bar-seconds", type=int, default=0)
     add_strategy_args(scan_t)
     scan_t.set_defaults(func=cmd_scan_trending_trailing)
 
@@ -727,6 +819,7 @@ def main() -> int:
     npt.add_argument("--min-profit-factor", type=float, default=1.2)
     npt.add_argument("--max-drawdown", type=float, default=10.0)
     npt.add_argument("--pass-only", action="store_true")
+    npt.add_argument("--bar-seconds", type=int, default=0)
     add_strategy_args(npt)
     npt.set_defaults(func=cmd_scan_new_pools_trailing)
 
@@ -745,6 +838,10 @@ def main() -> int:
     val.add_argument("--max-hold", type=int, default=0)
     val.add_argument("--fee-bps", type=float, default=50.0)
     val.add_argument("--slippage-bps", type=float, default=50.0)
+    val.add_argument("--bar-seconds", type=int, default=0)
+    val.add_argument("--base-address", default="")
+    val.add_argument("--dex", default="")
+    val.add_argument("--quote-address", default="")
     add_strategy_args(val)
     val.set_defaults(func=cmd_validate_trailing)
 
@@ -764,6 +861,10 @@ def main() -> int:
     wf_t.add_argument("--max-hold", type=int, default=0)
     wf_t.add_argument("--fee-bps", type=float, default=50.0)
     wf_t.add_argument("--slippage-bps", type=float, default=50.0)
+    wf_t.add_argument("--bar-seconds", type=int, default=0)
+    wf_t.add_argument("--base-address", default="")
+    wf_t.add_argument("--dex", default="")
+    wf_t.add_argument("--quote-address", default="")
     add_strategy_args(wf_t)
     wf_t.set_defaults(func=cmd_walkforward_trailing)
 
@@ -784,12 +885,55 @@ def main() -> int:
     paper.add_argument("--start-forward", action="store_true")
     paper.set_defaults(func=cmd_paper_update)
 
+    ct = sub.add_parser("collect-trades",
+                        help="collect BSC V2 Swap events for sub-minute bars")
+    ct.add_argument("--pool", required=True)
+    ct.add_argument("--out", default="data/trades/swaps.jsonl")
+    ct.add_argument("--state", default="data/trades/state.json")
+    ct.add_argument("--token0-decimals", type=int, default=18)
+    ct.add_argument("--token1-decimals", type=int, default=18)
+    ct.add_argument("--iterations", type=int, default=1)
+    ct.add_argument("--interval", type=float, default=10.0)
+    ct.add_argument("--max-span", type=int, default=1000)
+    ct.set_defaults(func=cmd_collect_trades)
+
+    tb = sub.add_parser("trade-bars",
+                        help="aggregate collected swaps into fixed-width bars")
+    tb.add_argument("--input", required=True)
+    tb.add_argument("--interval", type=int, default=10)
+    tb.add_argument("--start-ts", type=int, default=0)
+    tb.add_argument("--end-ts", type=int, default=0)
+    tb.add_argument("--out", default="")
+    tb.add_argument("--json", action="store_true")
+    tb.add_argument("--invert", action="store_true")
+    tb.set_defaults(func=cmd_trade_bars)
+
+    tbt = sub.add_parser("trade-backtest",
+                         help="trailing backtest on collected 10s bars")
+    tbt.add_argument("--input", required=True)
+    tbt.add_argument("--interval", type=int, default=10)
+    tbt.add_argument("--start-ts", type=int, default=0)
+    tbt.add_argument("--end-ts", type=int, default=0)
+    tbt.add_argument("--equity", type=float, default=10_000.0)
+    tbt.add_argument("--position-fraction", type=float, default=0.1)
+    tbt.add_argument("--lookback", type=int, default=20)
+    tbt.add_argument("--trail-pct", type=float, default=2.0)
+    tbt.add_argument("--hard-stop", type=float, default=1.0)
+    tbt.add_argument("--max-hold", type=int, default=0)
+    tbt.add_argument("--fee-bps", type=float, default=50.0)
+    tbt.add_argument("--slippage-bps", type=float, default=50.0)
+    tbt.add_argument("--split", type=float, default=0.7)
+    tbt.add_argument("--invert", action="store_true")
+    add_strategy_args(tbt)
+    tbt.set_defaults(func=cmd_trade_backtest)
+
     loop_p = sub.add_parser("research-loop",
                             help="scan, validate and register paper candidates")
     loop_p.add_argument("--duration", default="24h",
                         choices=("1h", "6h", "24h"))
     loop_p.add_argument("--source", default="trending",
                         choices=("trending", "new", "both"))
+    loop_p.add_argument("--bar-seconds", type=int, default=0)
     loop_p.add_argument("--top", type=int, default=10)
     loop_p.add_argument("--pages", type=int, default=2)
     loop_p.add_argument("--registry", default="research/registry.json")
@@ -801,6 +945,7 @@ def main() -> int:
     monitor_p.add_argument("--registry", default="research/registry.json")
     monitor_p.add_argument("--paper-state", default="data/paper_forward.json")
     monitor_p.add_argument("--pages", type=int, default=3)
+    monitor_p.add_argument("--bar-seconds", type=int, default=0)
     monitor_p.add_argument("--allocate", action="store_true")
     monitor_p.add_argument("--max-positions", type=int, default=3)
     monitor_p.add_argument("--per-position", type=float, default=0.2)

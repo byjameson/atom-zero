@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 
 from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
 from .security import fetch_token_security, risk_reasons
+from .trades import infinity_bars, onchain_bars
 from .trailing import TrailingConfig, run_trailing, summarize_trailing
 from .trending import TrendingPool, fetch_trending_bsc, screen_pools
 
@@ -24,7 +25,7 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
                timeframe: str = "hour", limit: int = 1000,
                min_trades: int = 3, min_profit_factor: float = 1.2,
                max_drawdown_pct: float = 10.0,
-               pages: int = 1) -> TokenScan:
+               pages: int = 1, bar_seconds: int = 0) -> TokenScan:
     if not pool.base_address.startswith("0x") or len(pool.base_address) != 42:
         return TokenScan(pool, False, ["invalid_base_address"], {}, False,
                          "base address is not EVM")
@@ -40,12 +41,37 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
     if reasons:
         return TokenScan(pool, False, reasons, {}, False)
     try:
-        candles = (fetch_ohlcv(pool.address, timeframe=timeframe, limit=limit)
-                   if pages <= 1 else
-                   fetch_ohlcv_history(pool.address, timeframe=timeframe,
-                                       pages=pages, limit=limit))
+        use_onchain = (bar_seconds > 0 and len(pool.address) == 42
+                       and "v2" in pool.dex.lower())
+        use_infinity = (bar_seconds > 0 and len(pool.address) == 66
+                        and "infinity" in pool.dex.lower()
+                        and bool(pool.quote_address))
+        if use_infinity:
+            candles = infinity_bars(pool.address, pool.base_address,
+                                    pool.quote_address,
+                                    bar_seconds=bar_seconds)
+            if len(candles) < cfg.lookback + 5:
+                raise RuntimeError("not enough Infinity bars")
+        elif use_onchain:
+            candles = onchain_bars(pool.address, pool.base_address,
+                                   bar_seconds=bar_seconds)
+            if len(candles) < cfg.lookback + 5:
+                raise RuntimeError("not enough on-chain bars")
+        else:
+            timeframe_eff = "minute" if bar_seconds > 0 else timeframe
+            candles = (fetch_ohlcv(pool.address, timeframe=timeframe_eff,
+                                   limit=limit)
+                       if pages <= 1 else
+                       fetch_ohlcv_history(pool.address, timeframe=timeframe_eff,
+                                           pages=pages, limit=limit))
         result = run_trailing(candles, cfg)
         metrics = summarize_trailing(result)
+        if bar_seconds > 0:
+            metrics["bar_seconds"] = bar_seconds if (
+                use_onchain or use_infinity) else 60
+            metrics["bar_source"] = (
+                "onchain-infinity" if use_infinity else
+                "onchain-v2" if use_onchain else "geckoterminal-1m")
     except Exception as exc:
         return TokenScan(pool, True, [], {}, False,
                          f"ohlcv/backtest: {type(exc).__name__}: {str(exc)[:100]}")
@@ -63,11 +89,12 @@ def scan_pools(pools: list[TrendingPool], cfg: TrailingConfig,
                top_n: int = 10, timeframe: str = "hour", limit: int = 1000,
                min_trades: int = 3, min_profit_factor: float = 1.2,
                max_drawdown_pct: float = 10.0,
-               pages: int = 1) -> list[TokenScan]:
+               pages: int = 1, bar_seconds: int = 0) -> list[TokenScan]:
     return [scan_token(pool, cfg, timeframe=timeframe, limit=limit,
                        min_trades=min_trades,
                        min_profit_factor=min_profit_factor,
-                       max_drawdown_pct=max_drawdown_pct, pages=pages)
+                       max_drawdown_pct=max_drawdown_pct, pages=pages,
+                       bar_seconds=bar_seconds)
             for pool in pools[:top_n]]
 
 
@@ -80,7 +107,8 @@ def scan_trending(top_n: int = 10,
                   min_trades: int = 3, min_profit_factor: float = 1.2,
                   max_drawdown_pct: float = 10.0,
                   pages: int = 1,
-                  duration: str = "24h") -> list[TokenScan]:
+                  duration: str = "24h",
+                  bar_seconds: int = 0) -> list[TokenScan]:
     pools = screen_pools(
         fetch_trending_bsc(duration=duration),
         min_liquidity_usd=min_liquidity_usd,
@@ -90,7 +118,8 @@ def scan_trending(top_n: int = 10,
     return scan_pools(pools, cfg, top_n=top_n, timeframe=timeframe,
                       limit=limit, min_trades=min_trades,
                       min_profit_factor=min_profit_factor,
-                      max_drawdown_pct=max_drawdown_pct, pages=pages)
+                      max_drawdown_pct=max_drawdown_pct, pages=pages,
+                      bar_seconds=bar_seconds)
 
 
 @dataclass
@@ -107,11 +136,26 @@ class WalkForwardResult:
 def walkforward_pool(pool: str, cfg: TrailingConfig,
                      test_bars: int = 250, step_bars: int = 250,
                      timeframe: str = "hour",
-                     limit: int = 1000, pages: int = 1) -> WalkForwardResult:
-    candles = (fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
-               if pages <= 1 else
-               fetch_ohlcv_history(pool, timeframe=timeframe, pages=pages,
-                                   limit=limit))
+                     limit: int = 1000, pages: int = 1,
+                     bar_seconds: int = 0,
+                     base_address: str = "",
+                     dex: str = "",
+                     quote_address: str = "") -> WalkForwardResult:
+    use_infinity = (bar_seconds > 0 and len(pool) == 66
+                    and "infinity" in dex.lower() and bool(quote_address))
+    use_onchain = (bar_seconds > 0 and len(pool) == 42
+                   and "v2" in dex.lower())
+    if use_infinity:
+        candles = infinity_bars(pool, base_address, quote_address,
+                                bar_seconds=bar_seconds)
+    elif use_onchain:
+        candles = onchain_bars(pool, base_address, bar_seconds=bar_seconds)
+    else:
+        timeframe_eff = "minute" if bar_seconds > 0 else timeframe
+        candles = (fetch_ohlcv(pool, timeframe=timeframe_eff, limit=limit)
+                   if pages <= 1 else
+                   fetch_ohlcv_history(pool, timeframe=timeframe_eff, pages=pages,
+                                       limit=limit))
     if len(candles) < test_bars + 10:
         raise ValueError("not enough candles for walk-forward")
     windows = []
@@ -149,11 +193,24 @@ class ValidationResult:
 def validate_pool(pool: str, cfg: TrailingConfig,
                   splits: tuple[float, ...] = (0.5, 0.6, 0.7, 0.8),
                   timeframe: str = "hour", limit: int = 1000,
-                  pages: int = 1) -> ValidationResult:
-    candles = (fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
-               if pages <= 1 else
-               fetch_ohlcv_history(pool, timeframe=timeframe, pages=pages,
-                                   limit=limit))
+                  pages: int = 1, bar_seconds: int = 0,
+                  base_address: str = "", dex: str = "",
+                  quote_address: str = "") -> ValidationResult:
+    use_infinity = (bar_seconds > 0 and len(pool) == 66
+                    and "infinity" in dex.lower() and bool(quote_address))
+    use_onchain = (bar_seconds > 0 and len(pool) == 42
+                   and "v2" in dex.lower())
+    if use_infinity:
+        candles = infinity_bars(pool, base_address, quote_address,
+                                bar_seconds=bar_seconds)
+    elif use_onchain:
+        candles = onchain_bars(pool, base_address, bar_seconds=bar_seconds)
+    else:
+        timeframe_eff = "minute" if bar_seconds > 0 else timeframe
+        candles = (fetch_ohlcv(pool, timeframe=timeframe_eff, limit=limit)
+                   if pages <= 1 else
+                   fetch_ohlcv_history(pool, timeframe=timeframe_eff, pages=pages,
+                                       limit=limit))
     reports = []
     for split in splits:
         result = run_trailing(candles, replace(cfg, split=split))

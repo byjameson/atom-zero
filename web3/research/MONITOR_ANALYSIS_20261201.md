@@ -26,9 +26,9 @@ they are useful context but are not directly comparable.
 - **No size or gas fix:** gross profit was negative in all 110 snapshots. Even at
   zero gas and infinitesimal size, the most generous independent bound — widest
   raw spot basis **29.70 bps** combined with the cheapest **40 bps** v2 fee — is
-  still **-10.38 bps**; the best actual pair/time was **-15.95 bps**. Only a lower
-  fee tier or a wider basis could change the sign. This is inference from stored
-  reserves, not a new quote.
+  still **-10.38 bps**; the best actual zero-size result was **-15.95 bps**. Only
+  a lower fee tier or a wider basis could change the sign. This is inference from
+  stored reserves, not a new quote.
 - **Paper book:** 76 closed trades, **23.7% win rate** on stored PnL (22.4% after
   the omitted entry fee), average **-$32.46** all-in, median **-$72.86**,
   **-24.67%** return, profit factor **0.49**, max drawdown **27.4%**. FIGHT is the
@@ -98,10 +98,14 @@ monitor's $0.09 gas / $560 WBNB assumptions.
 | `apeswap_v2/mdex_v2` | 50 bps | -$2.1210 | -$2.1789 |
 | `apeswap_v2/bakery_v2` | 50 bps | **-$2.3847** | -$2.4039 |
 
+`best_pair` is the only pair field stored in the JSON; the worst-pair count is my
+reconstruction from the five venue reserves (ranking all 10 pairs), not a stored
+field.
+
 The cheapest-fee pair (`apeswap_v2/biswap_v2`, 40 bps) still has a net loss of
 about $2.00 per 0.1 WBNB, far worse than the deep pairs, because ApeSwap is tiny.
-Fees and depth both matter; the winner is the deepest/lowest-fee combination, not
-the pair with the widest headline spot difference.
+Fees and depth both matter; the winner is the two deepest pools with a low
+combined fee, not the pair with the widest headline spot difference.
 
 Median venue depth during the run explains the ranking:
 
@@ -282,9 +286,10 @@ from each trade.
 | Final equity | — | **$7,533.0266** |
 | Return on $10,000 | — | **-24.67%** |
 
-Reconciliation: the 76 entry fees sum to **$319.5532** (range $3.60–$5.00 per
-trade, median $4.2162). `10,000 + sum(pnl) - 319.5532 = 7,533.026569292704`,
-which matches the stored equity to `1.8e-12`. The all-in figures are therefore
+Reconciliation: the 76 entry fees sum to **$319.5532** (exact 319.5531843;
+range $3.60–$5.00 per trade, median $4.2162).
+`10,000 + sum(pnl) - 319.5531843 = 7,533.0265692927`, matching the stored
+`7,533.026569292704` to rounding (`1.8e-12`). The all-in figures are therefore
 the ones that reconcile with the book; summing the stored `pnl` alone
 understates the loss by $319.55 and overstates the win rate by one trade.
 

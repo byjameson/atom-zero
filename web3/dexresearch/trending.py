@@ -28,6 +28,7 @@ class TrendingPool:
     buys_h24: int
     sells_h24: int
     fdv_usd: float
+    quote_address: str = ""
 
 
 def _f(value) -> float:
@@ -78,6 +79,7 @@ def parse_pool(item: dict, now: datetime | None = None) -> TrendingPool:
         buys_h24=int(tx.get("buys", 0) or 0),
         sells_h24=int(tx.get("sells", 0) or 0),
         fdv_usd=_f(attrs.get("fdv_usd")),
+        quote_address=_quote_address,
     )
 
 
