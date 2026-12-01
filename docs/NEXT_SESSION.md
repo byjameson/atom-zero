@@ -47,8 +47,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **10,451 / 45,776** at **~41,160 tok/s**, GPU
-  99%, ETA ~7.5h. Block-mean train loss is falling (1.5634 → 1.5139 over the
+  `atom-zero-300m-v4`: step **12,226 / 45,776** at **~41,150 tok/s**, GPU
+  99%, ETA ~7h. Block-mean train loss is falling (1.5634 → 1.5139 over the
   first six blocks; last-200 mean 1.5238), no divergence. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
@@ -64,11 +64,12 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   156 drift), pretokenized at `data/pretok/sft_v4` (202,830 tokens). Plan:
   `docs/SFT_V4_PLAN.md`. No K3 short-copy rows, to avoid the v5/v7/v8
   multi-turn regression.
-- **Building: corpus v5.** `research/make_corpus_v5.py` — natural-text-first
-  mix (FineWeb-Edu + wikitext ~60%, code ~17%, dialogue ~17%) with light
-  quality/repetition filters. FineWeb-Edu and wikitext are done; code started
-  at ~880M tokens. All seven source paths passed a 70,245-token smoke. Notes:
-  `docs/CORPUS_V5.md`.
+- **Ready: corpus v5.** `research/make_corpus_v5.py` produced
+  **1,500,001,610 tokens / 3,000,003,220 bytes** (2.00 bytes/token) after a
+  FineWeb-Edu top-up. Natural text (FineWeb-Edu + wikitext) is **60.5%**, code
+  **16.7%**, synthetic dialogue **16.7%**; validation **0 failures**; SHA-256
+  `6e750d43…45ca06`. This is the data ablation to run after the v4 gate, not a
+  replacement release. Notes: `docs/CORPUS_V5.md`.
 - **VM gate:** **1874 passed in 48.90 s**, benchmark **20/20** after syncing
   `src`, `tests`, `research`, `scripts`; new corpus-v5/top-up/finalize tests
   included. Evidence: `docs/VM_EVIDENCE_2026-12-01.md`.
