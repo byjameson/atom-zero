@@ -49,8 +49,8 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **33,526 / 45,776** at **~41,137 tok/s**, GPU
-  99%, ETA ~2.7h. Train loss is noisy but has no divergence; the v4 checkpoint
+  `atom-zero-300m-v4`: step **38,551 / 45,776** at **~41,123 tok/s**, GPU
+  99%, ETA ~1.6h. Train loss is noisy but has no divergence; the v4 checkpoint
   is still the critical path. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
