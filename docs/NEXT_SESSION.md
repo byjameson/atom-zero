@@ -100,7 +100,7 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   3.7.0. A raw-loss win alone is not a release.
 - **Quant arm (separate):** `quant/` implements Binance USDⓈ-M public data,
   event backtest, 1% equity risk/target + time stop, walk-forward gate, dry-run
-  broker and guarded testnet adapter. **29 tests passed** locally and on the VM;
+  broker and guarded testnet adapter. **31 tests passed** locally and on the VM;
   90-day 5m/15m and 365-day 1h walk-forwards all failed the gate; no paper
   candidate yet. Plan/results: `docs/QUANT_ARM.md`,
   `quant/results/SUMMARY.md`. It does not place live orders by default.

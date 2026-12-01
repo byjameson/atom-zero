@@ -54,7 +54,8 @@ def run_walk_forward(bars: list[Bar], strategy: str,
                      cfg: BacktestConfig | None = None,
                      train_bars: int = 2000,
                      test_bars: int = 500,
-                     embargo_bars: int = 0) -> dict:
+                     embargo_bars: int = 0,
+                     funding_events: list[dict] | None = None) -> dict:
     cfg = cfg or BacktestConfig()
     folds = make_folds(len(bars), train_bars, test_bars, embargo_bars)
     if not folds:
@@ -67,14 +68,16 @@ def run_walk_forward(bars: list[Bar], strategy: str,
         test = bars[fold.test_start:fold.test_end]
         best = None
         for params in configs:
-            signals = make_signals(strategy, train, **params)
+            signals = make_signals(strategy, train, funding_events=funding_events,
+                                   **params)
             result = run_backtest(train, signals, cfg)
             score = result.net_pnl
             if best is None or score > best[0]:
                 best = (score, params, result)
         assert best is not None
         _score, params, train_result = best
-        test_signals = make_signals(strategy, test, **params)
+        test_signals = make_signals(strategy, test, funding_events=funding_events,
+                                    **params)
         test_result = run_backtest(test, test_signals, cfg)
         oos_trades.extend(test_result.trades)
         fold_reports.append({

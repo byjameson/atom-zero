@@ -4,7 +4,8 @@ from __future__ import annotations
 import pytest
 
 from quantbot.strategies import (breakout_signals, filtered_breakout_signals,
-                                 make_signals, mean_reversion_signals)
+                                 funding_filtered_signals, make_signals,
+                                 mean_reversion_signals)
 from quantbot.types import Bar
 
 
@@ -62,3 +63,25 @@ def test_mean_reversion_emits_extreme_z() -> None:
 def test_make_signals_rejects_unknown() -> None:
     with pytest.raises(ValueError):
         make_signals("nope", [])
+
+
+def test_funding_blocks_crowded_long() -> None:
+    closes = [100.0 + i * 0.1 for i in range(300)]
+    closes[280] = closes[279] * 1.03
+    bars = make_bars(closes, spread=0.01)
+    events = [{"ts": bars[0].ts, "rate": 0.001}]
+    signals = funding_filtered_signals(
+        bars, events, lookback=20, trend_window=100, min_atr_pct=0.001,
+        funding_threshold=0.0001)
+    assert 1 not in signals
+
+
+def test_funding_blocks_crowded_short() -> None:
+    closes = [200.0 - i * 0.1 for i in range(300)]
+    closes[280] = closes[279] * 0.985
+    bars = make_bars(closes, spread=0.01)
+    events = [{"ts": bars[0].ts, "rate": -0.001}]
+    signals = funding_filtered_signals(
+        bars, events, lookback=20, trend_window=100, min_atr_pct=0.001,
+        funding_threshold=0.0001)
+    assert -1 not in signals

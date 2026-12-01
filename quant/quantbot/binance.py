@@ -123,6 +123,25 @@ def load_bars_jsonl(path: str | Path) -> list[Bar]:
     return bars
 
 
+def save_funding_jsonl(events, path: str | Path) -> int:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with target.open("w", encoding="utf-8", newline="\n") as handle:
+        for event in events:
+            handle.write(json.dumps(event) + "\n")
+            count += 1
+    return count
+
+
+def load_funding_jsonl(path: str | Path) -> list[dict]:
+    events = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            events.append(json.loads(line))
+    return sorted(events, key=lambda event: int(event["ts"]))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--symbol", default="BTCUSDT")

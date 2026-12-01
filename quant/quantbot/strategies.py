@@ -122,14 +122,48 @@ def filtered_breakout_signals(bars: list[Bar], lookback: int = 20,
     return signals
 
 
+def funding_filtered_signals(bars: list[Bar], funding_events: list[dict],
+                             lookback: int = 20, trend_window: int = 200,
+                             atr_window: int = 14,
+                             min_atr_pct: float = 0.001,
+                             funding_threshold: float = 0.0001) -> list[int]:
+    """Filtered breakout with a funding-crowding overlay.
+
+    Longs are skipped when the latest funding rate is above ``+threshold``
+    (longs crowded); shorts are skipped when it is below ``-threshold``. The
+    rate is the last event at or before the bar, never a future event.
+    """
+    signals = filtered_breakout_signals(
+        bars, lookback=lookback, trend_window=trend_window,
+        atr_window=atr_window, min_atr_pct=min_atr_pct)
+    if not funding_events:
+        return signals
+    events = sorted(funding_events, key=lambda event: int(event["ts"]))
+    index = 0
+    latest = 0.0
+    for i, bar in enumerate(bars):
+        while index < len(events) and int(events[index]["ts"]) <= bar.ts:
+            latest = float(events[index]["rate"])
+            index += 1
+        if signals[i] == 1 and latest > funding_threshold:
+            signals[i] = 0
+        elif signals[i] == -1 and latest < -funding_threshold:
+            signals[i] = 0
+    return signals
+
+
 STRATEGIES = {
     "breakout": breakout_signals,
     "mean_reversion": mean_reversion_signals,
     "filtered_breakout": filtered_breakout_signals,
+    "funding_breakout": funding_filtered_signals,
 }
 
 
-def make_signals(name: str, bars: list[Bar], **params) -> list[int]:
+def make_signals(name: str, bars: list[Bar], funding_events: list[dict] | None = None,
+                 **params) -> list[int]:
     if name not in STRATEGIES:
         raise ValueError(f"unknown strategy: {name}; choose {sorted(STRATEGIES)}")
+    if name == "funding_breakout":
+        return funding_filtered_signals(bars, funding_events or [], **params)
     return STRATEGIES[name](bars, **params)

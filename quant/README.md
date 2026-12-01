@@ -116,10 +116,10 @@ risking real capital.
 
 ## Verification
 
-- `PYTHONPATH=. python -m pytest tests -q`: **29 passed** locally and on the
+- `PYTHONPATH=. python -m pytest tests -q`: **31 passed** locally and on the
   VMware Ubuntu VM.
-- Binance public download verified: 90 days of BTCUSDT/ETHUSDT 5m/15m and
-  365 days of 1h.
+- Binance public download verified: 90 days of BTCUSDT/ETHUSDT 5m/15m, 365 days of 1h and
+  funding history.
 - Walk-forward: **every baseline and filtered variant failed the gate**; see
   `results/SUMMARY.md`. The 1-day +0.5% sample was noise.
 

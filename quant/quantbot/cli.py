@@ -13,7 +13,8 @@ import json
 from itertools import product
 
 from .backtest import BacktestConfig, run_backtest
-from .binance import fetch_klines, load_bars_jsonl, save_bars_jsonl
+from .binance import (fetch_funding_rates, fetch_klines, load_bars_jsonl,
+                      load_funding_jsonl, save_bars_jsonl, save_funding_jsonl)
 from .costs import CostModel
 from .metrics import summarize
 from .risk import RiskConfig
@@ -57,6 +58,12 @@ def _strategy_params(args) -> dict:
                 "trend_window": args.trend_window,
                 "atr_window": args.atr_window,
                 "min_atr_pct": args.min_atr_pct}
+    if args.strategy == "funding_breakout":
+        return {"lookback": args.lookback,
+                "trend_window": args.trend_window,
+                "atr_window": args.atr_window,
+                "min_atr_pct": args.min_atr_pct,
+                "funding_threshold": args.funding_threshold}
     return {"window": args.window, "entry_z": args.entry_z,
             "exit_z": args.exit_z}
 
@@ -76,7 +83,9 @@ def _parse_grid(raw: str) -> list[dict]:
 def cmd_backtest(args) -> int:
     bars = load_bars_jsonl(args.data) if args.data else make_synthetic_bars(
         n=args.synthetic_bars, seed=args.seed)
-    signals = make_signals(args.strategy, bars, **_strategy_params(args))
+    funding = load_funding_jsonl(args.funding_file) if args.funding_file else None
+    signals = make_signals(args.strategy, bars, funding_events=funding,
+                           **_strategy_params(args))
     result = run_backtest(bars, signals, _config(args))
     report = {
         "data": args.data or "synthetic",
@@ -104,10 +113,11 @@ def cmd_walkforward(args) -> int:
         from pathlib import Path
         raw_grid = Path(args.grid_file).read_text(encoding="utf-8-sig")
     grid = _parse_grid(raw_grid)
+    funding = load_funding_jsonl(args.funding_file) if args.funding_file else None
     report = run_walk_forward(
         bars, args.strategy, grid, _config(args),
         train_bars=args.train, test_bars=args.test,
-        embargo_bars=args.embargo)
+        embargo_bars=args.embargo, funding_events=funding)
     gate = WalkForwardGate(min_trades=args.min_trades,
                            min_profit_factor=args.min_profit_factor,
                            max_drawdown_pct=args.max_drawdown,
@@ -122,6 +132,19 @@ def cmd_walkforward(args) -> int:
         Path(args.out).write_text(text + "\n", encoding="utf-8")
     print(text)
     return 0 if verdict["pass"] else 2
+
+
+def cmd_download_funding(args) -> int:
+    import time as _time
+    end = int(_time.time() * 1000)
+    start = end - int(args.days * 24 * 3600 * 1000)
+    base = ("https://testnet.binancefuture.com" if args.testnet
+            else "https://fapi.binance.com")
+    count = save_funding_jsonl(
+        fetch_funding_rates(args.symbol, start, end, base=base), args.out)
+    print(json.dumps({"symbol": args.symbol, "funding_events": count,
+                      "out": args.out}, indent=2))
+    return 0
 
 
 def cmd_synthetic(args) -> int:
@@ -160,7 +183,8 @@ def main() -> int:
     bt.add_argument("--synthetic-bars", type=int, default=1000)
     bt.add_argument("--seed", type=int, default=7)
     bt.add_argument("--strategy",
-                    choices=("breakout", "mean_reversion", "filtered_breakout"),
+                    choices=("breakout", "mean_reversion", "filtered_breakout",
+                             "funding_breakout"),
                     default="breakout")
     bt.add_argument("--lookback", type=int, default=20)
     bt.add_argument("--window", type=int, default=20)
@@ -169,6 +193,8 @@ def main() -> int:
     bt.add_argument("--trend-window", type=int, default=200)
     bt.add_argument("--atr-window", type=int, default=14)
     bt.add_argument("--min-atr-pct", type=float, default=0.001)
+    bt.add_argument("--funding-file", default="")
+    bt.add_argument("--funding-threshold", type=float, default=0.0001)
     bt.add_argument("--exit-on-flat", action="store_true")
     bt.add_argument("--out", default="")
     _add_risk(bt)
@@ -179,7 +205,8 @@ def main() -> int:
     wf.add_argument("--synthetic-bars", type=int, default=2000)
     wf.add_argument("--seed", type=int, default=7)
     wf.add_argument("--strategy",
-                    choices=("breakout", "mean_reversion", "filtered_breakout"),
+                    choices=("breakout", "mean_reversion", "filtered_breakout",
+                             "funding_breakout"),
                     default="breakout")
     wf.add_argument("--lookback", type=int, default=20)
     wf.add_argument("--window", type=int, default=20)
@@ -188,6 +215,8 @@ def main() -> int:
     wf.add_argument("--trend-window", type=int, default=200)
     wf.add_argument("--atr-window", type=int, default=14)
     wf.add_argument("--min-atr-pct", type=float, default=0.001)
+    wf.add_argument("--funding-file", default="")
+    wf.add_argument("--funding-threshold", type=float, default=0.0001)
     wf.add_argument("--exit-on-flat", action="store_true")
     wf.add_argument("--grid", default="")
     wf.add_argument("--grid-file", default="")
@@ -210,6 +239,14 @@ def main() -> int:
     download.add_argument("--out", default="data/btcusdt_5m.jsonl")
     download.add_argument("--testnet", action="store_true")
     download.set_defaults(func=cmd_download)
+
+    funding = sub.add_parser("download-funding",
+                             help="download Binance funding-rate history")
+    funding.add_argument("--symbol", default="BTCUSDT")
+    funding.add_argument("--days", type=float, default=90.0)
+    funding.add_argument("--out", default="data/btcusdt_funding.jsonl")
+    funding.add_argument("--testnet", action="store_true")
+    funding.set_defaults(func=cmd_download_funding)
 
     args = parser.parse_args()
     return args.func(args)

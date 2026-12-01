@@ -33,6 +33,10 @@ result is useful: it shows the cost/win-rate wall before any live discussion.
 | BTC 15m filtered breakout | 128 | 43.0% | **-17.0%** | 0.707 | 17.7% | 23% | fail |
 | ETH 15m filtered breakout | 164 | 52.4% | **-2.9%** | 0.962 | 10.2% | 46% | fail |
 | ETH 15m filtered, half-cost sensitivity | 169 | 51.5% | **+0.9%** | 1.012 | 8.5% | 46% | fail |
+| BTC 15m funding overlay | 128 | 43.0% | **-17.0%** | 0.707 | 17.7% | 23% | fail |
+| ETH 15m funding overlay | 165 | 52.1% | **-4.2%** | 0.945 | 10.2% | 46% | fail |
+| BTC 15m filtered, 2:1 target | 112 | 33.0% | **-24.8%** | 0.578 | 24.8% | 23% | fail |
+| ETH 15m filtered, 2:1 target | 115 | 40.0% | **-7.3%** | 0.887 | 16.6% | 46% | fail |
 | BTC 1h breakout (365d) | 239 | 47.7% | **-27.5%** | 0.786 | 28.0% | 29% | fail |
 | BTC 1h filtered (365d) | 179 | 49.7% | **-14.2%** | 0.847 | 20.1% | 43% | fail |
 | ETH 1h breakout (365d) | 243 | 47.3% | **-31.4%** | 0.766 | 37.7% | 29% | fail |
@@ -52,6 +56,10 @@ positive and PF is below 1.10. That is fee-dependence, not a robust edge.
 The 1h/365-day runs also fail: the filter helps BTC 1h (-27.5% ->
 -14.2%) but not enough, and ETH 1h is worse. Win rates stay around 45-50%,
 below the ~54-56% break-even for a 1%/1% profile after costs.
+
+A funding-crowding overlay did not rescue the filtered breakout (ETH -4.2%,
+BTC -17.0%). A 2:1 target/1% stop profile was also worse: the win rate fell
+to 33-40%, so the larger target did not pay for the lower hit rate.
 
 No strategy in this run is cleared for paper trading.
 
