@@ -1,0 +1,94 @@
+# Web3 / DEX research arm
+
+Read-only on-chain research primitives. **No wallet keys, no signing, no live
+orders.** This is a separate arm from Atom Zero, Streamft and the Binance quant
+arm.
+
+## Why read-only first
+
+On-chain “more movement” is not automatically more edge. The hard parts are gas,
+slippage, MEV/leading bots, failed transactions, honeypots, rug pulls, token
+approvals and fragmented liquidity. A quote simulator is the first honest step:
+measure whether a spread survives **after** costs.
+
+## What is implemented
+
+- **Uniswap-v2 exact-input quote**: constant product, fee, spot/execution price,
+  price impact.
+- **Uniswap-v3 single-range quote**: liquidity + sqrt-price approximation;
+  does **not** cross initialized ticks yet.
+- **Cross-DEX v2 arbitrage scanner**: scans buy-on-A/sell-on-B and the reverse,
+  includes gas in USD.
+- **Gas model**: gas units × (base + priority) × native USD.
+- **Risk allowlist**: allowed tokens, max trade USD, max slippage, min liquidity.
+- **CLI**: `quote-v2`, `quote-v3`, `arb-v2`.
+
+## Quickstart
+
+```powershell
+cd web3
+PYTHONPATH=. python -m pytest tests -q
+PYTHONPATH=. python -m dexresearch.cli quote-v2 `
+  --token0 WETH --token1 USDC --reserve0 1000000 --reserve1 2000000 `
+  --token-in WETH --amount-in 1000
+PYTHONPATH=. python -m dexresearch.cli arb-v2 `
+  --token0 WETH --token1 USDC --a0 1000000 --a1 2000000 `
+  --b0 1000000 --b1 2100000 --token-in WETH --max-input 1000
+```
+
+Latest checks:
+
+```text
+web3/tests: 14 passed
+BSC PancakeSwap WBNB/USDT pair (live RPC):
+  pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
+  1 WBNB quote -> 560.10 USDT, fee 25 bps
+v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
+  amount_out 1992.014, fee 3.0, impact 0.399%
+```
+
+The BSC connector is read-only: `eth_call` to the PancakeSwap factory/pair,
+`getReserves()` and `getPair()`. No keys, no signing.
+
+Raw reserves are used directly; the quote assumes token_in and token_out share
+the same decimals. Normalize decimals before quoting mixed-decimal tokens.
+
+## BNB Chain vs Solana
+
+**BSC first** because PancakeSwap v2/v3 is Uniswap-compatible: the existing
+constant-product and concentrated-liquidity math applies, MetaMask/EVM tooling
+works, gas is cheap, and the live read-only pool fetch is already verified.
+
+**Solana** is a separate stack: transactions, compute units, priority fees,
+blockhash expiry, Jito bundles, Jupiter routing, Raydium/Orca/Meteora account
+layouts. It is metadata-only here until a dedicated adapter is written. Do not
+pretend the EVM code covers it.
+
+## What this is not
+
+- Not a live trading bot.
+- Not MetaMask automation.
+- Not a full Uniswap-v3 tick map or router.
+- Not a backtest of historical pool states (no data ingestion yet).
+- Not evidence of a profitable edge.
+
+## Safety rules for any future live layer
+
+1. Dedicated hot wallet with only risk capital; never the main wallet.
+2. Token allowlist; no arbitrary token approvals.
+3. Transaction simulation (`eth_call`/fork) before signing.
+4. Max spend per trade/day; slippage cap; kill switch.
+5. Testnet and mainnet-fork paper trading before tiny live size.
+6. Private RPC/relay to reduce sandwich/MEV exposure; never build predatory
+   sandwich bots.
+7. Revoke approvals; monitor nonce/gas; handle failed transactions.
+
+## Next
+
+- Real pool snapshots via RPC/indexer (Base/Arbitrum first, not Ethereum mainnet
+  for small trades).
+- Fork simulation (Anvil/Hardhat) with actual router calls.
+- Historical swap/fee/gas replay; compare quoted vs realized slippage.
+- Only then decide whether a specific DEX/Cex or cross-DEX inefficiency is real.
+
+This is engineering research, **not financial advice**.

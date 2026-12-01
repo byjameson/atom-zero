@@ -26,3 +26,5 @@ research/results/smoke_cached_v1*.json
 quant/data/
 quant/runs/
 quant/.venv/
+web3/data/
+web3/.venv/

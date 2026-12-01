@@ -1,0 +1,47 @@
+"""Chain metadata for DEX research (read-only)."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class EvmChain:
+    name: str
+    chain_id: int
+    rpc_url: str
+    native_symbol: str
+    native_usd: float
+    factory: str
+    router: str
+    default_fee_bps: float
+    gas_units: float = 150_000.0
+    base_fee_gwei: float = 1.0
+
+
+BSC = EvmChain(
+    name="bsc",
+    chain_id=56,
+    rpc_url="https://bsc-dataseed.binance.org",
+    native_symbol="BNB",
+    native_usd=600.0,
+    factory="0xca143ce32fe78f1f7019d7d551a6402fc5350c73",
+    router="0x10ed43c718714eb63d5aa57b78b54704e256024e",
+    default_fee_bps=25.0,
+    gas_units=150_000.0,
+    base_fee_gwei=1.0,
+)
+
+# BSC token addresses, lowercase for JSON-RPC.
+WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
+USDT_BSC = "0x55d398326f99059ff775485246999027b3197955"
+BUSD_BSC = "0xe9e7cea3dedca5984780bafc599bd69add087d56"
+
+# Solana is intentionally metadata-only until a separate account/AMM adapter
+# exists; its transaction model is not EVM.
+SOLANA = {
+    "name": "solana",
+    "rpc_url": "https://api.mainnet-beta.solana.com",
+    "native_symbol": "SOL",
+    "base_fee_lamports": 5000,
+    "note": "requires solana-py/Jupiter/Raydium adapter; not implemented",
+}
