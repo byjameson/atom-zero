@@ -8,11 +8,13 @@ clear.
 
 ## 1. Atom Zero (main model)
 
-- **v4 300M training:** step **27,626 / 45,776** (60.3%), ~41,145 tok/s,
-  ETA **~4.0 h**. Vast instance **63468137**; credit **~$8.5**.
+- **v4 300M training:** step **28,501 / 45,776** (62.3%), ~41,143 tok/s,
+  ETA **~3.8 h**. Vast instance **63468137**; credit **~$8.5**.
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
-- **Corpus v6:** 3.44B / 6B tokens; build continues. HF upload is paused until
+- `run_v4_variant_b.py` waits for the A pipeline report; it runs the
+  multi-heavy B SFT + gate only if A is not `promotable`.
+- **Corpus v6:** 4.17B / 6B tokens; build continues. HF upload is paused until
   after the v4 checkpoint download.
 - No 3.8.0 checkpoint or release exists yet. Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.

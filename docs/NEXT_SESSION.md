@@ -56,7 +56,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
   destroys the instance in `finally`. `scripts/vastai/run_v4_pipeline.py
-  --execute` is already waiting to finalize → SFT → gate automatically.
+  --execute` is waiting to finalize → SFT A → gate; `run_v4_variant_b.py` is
+  also waiting and will run the multi-heavy B mix only if A is not
+  `promotable`.
   Plan/audit: `docs/CORPUS_V4.md`, `docs/CORPUS_V4_AUDIT.md`.
 - **Done: 7B teacher v2.** Qwen2.5-7B-Instruct, 260 prompts, **259 accepted /
   1 rejected / 0 duplicates**, 84,927 bytes, SHA-256 `6759e0e5…9a8e39`.

@@ -92,6 +92,9 @@ FP16 smoke for B (same finalize path as A): 1 step, content loss delta
    launcher's `summary.json`, runs `finalize_v4.py`, copies the tokenizer next
    to the checkpoint, runs the SFT command below, then the gate. It records
    `tmp/v4_pipeline.json` and never publishes.
+   A second watcher, `python scripts/vastai/run_v4_variant_b.py --execute`,
+   waits for that report and runs the multi-heavy B mix + gate only if A did
+   not come back `promotable`.
 1. Download the final `atom-zero-300m-v4` checkpoint from the Vast run.
    The current launcher run directory is
    `dist/vastai/runs/20261201T094314Z`.

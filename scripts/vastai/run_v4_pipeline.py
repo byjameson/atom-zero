@@ -167,7 +167,7 @@ def main() -> int:
     candidate_path = GATE_OUT / "candidate.json"
     if candidate_path.is_file():
         candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
-        report["candidate"] = candidate.get("decision") or candidate
+        report["candidate"] = candidate
     report["status"] = "done"
     report["finished"] = now()
     (ROOT / "tmp/v4_pipeline.json").write_text(
