@@ -68,8 +68,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   **1,500,001,610 tokens / 3,000,003,220 bytes** (2.00 bytes/token) after a
   FineWeb-Edu top-up. Natural text (FineWeb-Edu + wikitext) is **60.5%**, code
   **16.7%**, synthetic dialogue **16.7%**; validation **0 failures**; SHA-256
-  `6e750d43…45ca06`. Private HF upload in progress. This is the data ablation
-  to run after the v4 gate, not a replacement release. Notes:
+  `6e750d43…45ca06`. Private HF upload verified:
+  `byjameson/atom-zero-corpus-v5`, `tokens.bin` **3,000,003,220 bytes**. This is
+  the data ablation to run after the v4 gate, not a replacement release. Notes:
   `docs/CORPUS_V5.md`.
 - **Common ablation eval:** WikiText-103 validation (not in either corpus),
   **303,328 tokens**; pilot init loss **3.0782 / bpb 1.2315**. Use it to compare

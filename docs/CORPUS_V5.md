@@ -43,6 +43,9 @@ from ~43% to ~17%.
 - tokenizer: `chat_en_bpe8k.json` (8,192 vocab)
 - `<|end|>` separator, exact SHA-1 dedup
 - manifest SHA-256: `6e750d43cf0f611c8b229f3f0a031593dba2ff39d05084add6c7583eae45ca06`
+- Private HF artifact verified: `byjameson/atom-zero-corpus-v5` (private
+  dataset), `tokens.bin` **3,000,003,220 bytes**, `manifest.json` byte-identical
+  to the local file; `.gitattributes` only otherwise.
 - `research/validate_corpus.py`: **0 failures** (byte tokens, manifest tokens
   and per-source sum all match)
 - spot-decoded windows at 0/25/50/75/99% show natural prose, wiki text and
