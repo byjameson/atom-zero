@@ -21,7 +21,8 @@ measure whether a spread survives **after** costs.
   includes gas in USD.
 - **Gas model**: gas units × (base + priority) × native USD.
 - **Risk allowlist**: allowed tokens, max trade USD, max slippage, min liquidity.
-- **CLI**: `quote-v2`, `quote-v3`, `arb-v2`.
+- **CLI**: `quote-v2`, `quote-v3`, `arb-v2`, `fetch-pool`, `scan-bsc`,
+  `monitor-bsc`, `quote-jupiter`.
 
 ## Quickstart
 
@@ -34,7 +35,13 @@ PYTHONPATH=. python -m dexresearch.cli quote-v2 `
 PYTHONPATH=. python -m dexresearch.cli arb-v2 `
   --token0 WETH --token1 USDC --a0 1000000 --a1 2000000 `
   --b0 1000000 --b1 2100000 --token-in WETH --max-input 1000
+PYTHONPATH=. python -m dexresearch.cli scan-bsc --max-input 10
+PYTHONPATH=. python -m dexresearch.cli monitor-bsc `
+  --iterations 120 --interval 10 --out data/bsc_monitor.jsonl
 ```
+
+`monitor-bsc` polls the read-only pools and appends one JSON line per snapshot.
+It is data collection, not an execution bot.
 
 Latest checks:
 
@@ -47,6 +54,8 @@ BSC PancakeSwap WBNB/USDT pair (live RPC):
 BSC Pancake/BiSwap scan (10 WBNB max, live):
   best net -$0.249 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
+BSC monitor, first 30 snapshots:
+  0 profitable; best net -$0.209; 0 RPC errors
 Solana Jupiter quote (live, read-only):
   1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
 v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
