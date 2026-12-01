@@ -398,7 +398,8 @@ def cmd_validate_trailing(args) -> int:
         split=0.7)
     splits = tuple(float(part) for part in args.splits.split(",") if part.strip())
     result = validate_pool(args.pool, cfg, splits=splits,
-                           timeframe=args.timeframe, limit=args.limit)
+                           timeframe=args.timeframe, limit=args.limit,
+                           pages=args.pages)
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.passed else 2
 
@@ -416,7 +417,8 @@ def cmd_walkforward_trailing(args) -> int:
         split=0.1)
     result = walkforward_pool(args.pool, cfg, test_bars=args.test_bars,
                               step_bars=args.step_bars,
-                              timeframe=args.timeframe, limit=args.limit)
+                              timeframe=args.timeframe, limit=args.limit,
+                              pages=args.pages)
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.passed else 2
 
@@ -543,6 +545,7 @@ def main() -> int:
     val.add_argument("--pool", required=True)
     val.add_argument("--timeframe", default="hour")
     val.add_argument("--limit", type=int, default=1000)
+    val.add_argument("--pages", type=int, default=3)
     val.add_argument("--splits", default="0.5,0.6,0.7,0.8")
     val.add_argument("--equity", type=float, default=10_000.0)
     val.add_argument("--position-fraction", type=float, default=0.1)
@@ -559,6 +562,7 @@ def main() -> int:
     wf_t.add_argument("--pool", required=True)
     wf_t.add_argument("--timeframe", default="hour")
     wf_t.add_argument("--limit", type=int, default=1000)
+    wf_t.add_argument("--pages", type=int, default=3)
     wf_t.add_argument("--test-bars", type=int, default=250)
     wf_t.add_argument("--step-bars", type=int, default=250)
     wf_t.add_argument("--equity", type=float, default=10_000.0)

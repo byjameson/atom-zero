@@ -29,11 +29,14 @@ def parse_ohlcv(rows: list[list]) -> list[Candle]:
 
 
 def fetch_ohlcv(pool: str, timeframe: str = "hour", limit: int = 1000,
-                network: str = "bsc", timeout: float = 20.0) -> list[Candle]:
+                network: str = "bsc", timeout: float = 20.0,
+                before_timestamp: int | None = None) -> list[Candle]:
     if limit < 2 or limit > 1000:
         raise ValueError("limit must be in [2, 1000]")
     url = OHLCV.format(network=network, pool=pool, timeframe=timeframe)
     url += f"?limit={limit}"
+    if before_timestamp is not None:
+        url += f"&before_timestamp={int(before_timestamp)}"
     data = get_json(url, headers={"Accept": "application/json"},
                     timeout=timeout)
     rows = (data.get("data", {}).get("attributes", {})
@@ -41,3 +44,29 @@ def fetch_ohlcv(pool: str, timeframe: str = "hour", limit: int = 1000,
     if not rows:
         raise RuntimeError("GeckoTerminal returned no OHLCV")
     return parse_ohlcv(rows)
+
+
+def fetch_ohlcv_history(pool: str, timeframe: str = "hour",
+                        pages: int = 3, limit: int = 1000,
+                        network: str = "bsc") -> list[Candle]:
+    if pages < 1:
+        raise ValueError("pages must be >= 1")
+    merged: dict[int, Candle] = {}
+    before = None
+    for _ in range(pages):
+        try:
+            batch = fetch_ohlcv(pool, timeframe=timeframe, limit=limit,
+                                network=network, before_timestamp=before)
+        except RuntimeError:
+            break
+        if not batch:
+            break
+        for candle in batch:
+            merged[candle.ts] = candle
+        next_before = min(candle.ts for candle in batch) - 1
+        if before is not None and next_before >= before:
+            break
+        before = next_before
+    if not merged:
+        raise RuntimeError("GeckoTerminal returned no OHLCV")
+    return sorted(merged.values(), key=lambda candle: candle.ts)

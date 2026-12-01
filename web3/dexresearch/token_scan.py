@@ -4,7 +4,7 @@ from __future__ import annotations
 import statistics
 from dataclasses import dataclass, replace
 
-from .ohlcv import fetch_ohlcv
+from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
 from .security import fetch_token_security, risk_reasons
 from .trailing import TrailingConfig, run_trailing, summarize_trailing
 from .trending import TrendingPool, fetch_trending_bsc, screen_pools
@@ -90,8 +90,11 @@ class WalkForwardResult:
 def walkforward_pool(pool: str, cfg: TrailingConfig,
                      test_bars: int = 250, step_bars: int = 250,
                      timeframe: str = "hour",
-                     limit: int = 1000) -> WalkForwardResult:
-    candles = fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+                     limit: int = 1000, pages: int = 1) -> WalkForwardResult:
+    candles = (fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+               if pages <= 1 else
+               fetch_ohlcv_history(pool, timeframe=timeframe, pages=pages,
+                                   limit=limit))
     if len(candles) < test_bars + 10:
         raise ValueError("not enough candles for walk-forward")
     windows = []
@@ -128,8 +131,12 @@ class ValidationResult:
 
 def validate_pool(pool: str, cfg: TrailingConfig,
                   splits: tuple[float, ...] = (0.5, 0.6, 0.7, 0.8),
-                  timeframe: str = "hour", limit: int = 1000) -> ValidationResult:
-    candles = fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+                  timeframe: str = "hour", limit: int = 1000,
+                  pages: int = 1) -> ValidationResult:
+    candles = (fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+               if pages <= 1 else
+               fetch_ohlcv_history(pool, timeframe=timeframe, pages=pages,
+                                   limit=limit))
     reports = []
     for split in splits:
         result = run_trailing(candles, replace(cfg, split=split))

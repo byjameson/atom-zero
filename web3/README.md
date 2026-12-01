@@ -69,7 +69,7 @@ It is data collection, not an execution bot.
 Latest checks:
 
 ```text
-web3/tests: 36 passed
+web3/tests: 37 passed
 BSC trending trailing scan (10 pools, last 30%, 50 bps fees):
   RIVER safe: 2 trades, +12.48%, PF 12.54, DD 1.19%
   FIGHT safe: 3 trades, +26.97%, PF 45.52, DD 0.71%
@@ -84,6 +84,9 @@ Non-overlapping walk-forward (250-bar windows):
   RIVER: 1 positive window, 6 trades, median -1.06% -> fail
   FIGHT: 2 positive windows, 10 trades, median -0.37% -> fail
   Both paper candidates are rejected for live; no robust edge yet.
+3-page history (~3000 hourly candles) walk-forward:
+  RIVER: 2 positive windows, 19 trades, median -1.01% -> fail
+  FIGHT: 5 positive windows, 23 trades, median -0.10% -> fail
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags
