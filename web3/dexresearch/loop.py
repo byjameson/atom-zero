@@ -15,7 +15,7 @@ from .newpools import fetch_new_pools_bsc, screen_new_pools
 from .ohlcv import fetch_ohlcv_history
 from .paper_book import PaperBook, update_pool
 from .token_scan import scan_pools, walkforward_pool
-from .trades import infinity_bars, onchain_bars
+from .trades import infinity_bars, onchain_bars, v3_bars
 from .trailing import TrailingConfig
 from .trending import fetch_trending_bsc, screen_pools
 
@@ -59,6 +59,13 @@ def update_paper_book(registry: dict, book: PaperBook, paper_path: Path,
                     and "infinity" in str(entry.get("dex") or "").lower()
                     and entry.get("quote_address")):
                 candles = infinity_bars(
+                    key, str(entry.get("base_address") or ""),
+                    str(entry.get("quote_address") or ""),
+                    bar_seconds=bar_seconds)
+            elif (bar_seconds > 0 and len(key) == 42
+                    and "v3" in str(entry.get("dex") or "").lower()
+                    and entry.get("quote_address")):
+                candles = v3_bars(
                     key, str(entry.get("base_address") or ""),
                     str(entry.get("quote_address") or ""),
                     bar_seconds=bar_seconds)

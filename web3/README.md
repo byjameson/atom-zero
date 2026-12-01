@@ -32,10 +32,10 @@ measure whether a spread survives **after** costs.
   the trailing backtest on each.
 - **New-pool discovery**: GeckoTerminal BSC pools created in the last 48h,
   screened with lower age/liquidity thresholds for earlier discovery.
-- **Sub-minute trade collector**: reads BSC V2 `Swap` logs and PancakeSwap
-  Infinity CL `Swap` logs through JSON-RPC and builds 10-second (or 1-second)
-  bars. GeckoTerminal's `second` timeframe is paid-only, so on-chain logs are
-  the free path.
+- **Sub-minute trade collector**: reads BSC V2 `Swap`, PancakeSwap V3 `Swap`
+  and PancakeSwap Infinity CL `Swap` logs through JSON-RPC and builds
+  10-second (or 1-second) bars. GeckoTerminal's `second` timeframe is paid-only,
+  so on-chain logs are the free path.
 - **Trade-level backtest**: `collect-trades`, `trade-bars` and `trade-backtest`
   run the same trailing logic on sub-minute bars instead of hourly candles.
 - **10s forward loop**: `dexresearch.trade_loop` keeps a watchlist, collects
@@ -111,7 +111,7 @@ wallet.
 The 10-second forward loop uses the watchlist:
 
 ```powershell
-# 3-pool watchlist: FIGHT/RIVER Infinity + WBNB/USDT V2
+# 4-pool watchlist: FIGHT/RIVER Infinity + IDOL V3 + WBNB/USDT V2
 PYTHONPATH=. python -m dexresearch.trade_loop --minutes 0
 ```
 
@@ -121,8 +121,8 @@ It writes `research/registry_10s.json`, `data/paper_10s.json` and
 Latest checks:
 
 ```text
-web3/tests: 79 passed locally and on the VM
-10s forward loop (3 pools: FIGHT Infinity, RIVER Infinity, WBNB/USDT V2):
+web3/tests: 81 passed locally and on the VM
+10s forward loop (4 pools: FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2):
   1,000-block backfill: FIGHT 904 swaps, RIVER 545, WBNB/USDT 191; 0 errors
   46 x 10s bars per pool after the first minutes; status `collecting` until
   the 180-bar / 30-minute walk-forward window is available

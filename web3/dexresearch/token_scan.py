@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 
 from .ohlcv import fetch_ohlcv, fetch_ohlcv_history
 from .security import fetch_token_security, risk_reasons
-from .trades import infinity_bars, onchain_bars
+from .trades import infinity_bars, onchain_bars, v3_bars
 from .trailing import TrailingConfig, run_trailing, summarize_trailing
 from .trending import TrendingPool, fetch_trending_bsc, screen_pools
 
@@ -46,12 +46,21 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
         use_infinity = (bar_seconds > 0 and len(pool.address) == 66
                         and "infinity" in pool.dex.lower()
                         and bool(pool.quote_address))
+        use_v3 = (bar_seconds > 0 and len(pool.address) == 42
+                  and "v3" in pool.dex.lower()
+                  and bool(pool.quote_address))
         if use_infinity:
             candles = infinity_bars(pool.address, pool.base_address,
                                     pool.quote_address,
                                     bar_seconds=bar_seconds)
             if len(candles) < cfg.lookback + 5:
                 raise RuntimeError("not enough Infinity bars")
+        elif use_v3:
+            candles = v3_bars(pool.address, pool.base_address,
+                              pool.quote_address,
+                              bar_seconds=bar_seconds)
+            if len(candles) < cfg.lookback + 5:
+                raise RuntimeError("not enough V3 bars")
         elif use_onchain:
             candles = onchain_bars(pool.address, pool.base_address,
                                    bar_seconds=bar_seconds)
@@ -68,9 +77,10 @@ def scan_token(pool: TrendingPool, cfg: TrailingConfig,
         metrics = summarize_trailing(result)
         if bar_seconds > 0:
             metrics["bar_seconds"] = bar_seconds if (
-                use_onchain or use_infinity) else 60
+                use_onchain or use_infinity or use_v3) else 60
             metrics["bar_source"] = (
                 "onchain-infinity" if use_infinity else
+                "onchain-v3" if use_v3 else
                 "onchain-v2" if use_onchain else "geckoterminal-1m")
     except Exception as exc:
         return TokenScan(pool, True, [], {}, False,
@@ -143,11 +153,16 @@ def walkforward_pool(pool: str, cfg: TrailingConfig,
                      quote_address: str = "") -> WalkForwardResult:
     use_infinity = (bar_seconds > 0 and len(pool) == 66
                     and "infinity" in dex.lower() and bool(quote_address))
+    use_v3 = (bar_seconds > 0 and len(pool) == 42
+              and "v3" in dex.lower() and bool(quote_address))
     use_onchain = (bar_seconds > 0 and len(pool) == 42
                    and "v2" in dex.lower())
     if use_infinity:
         candles = infinity_bars(pool, base_address, quote_address,
                                 bar_seconds=bar_seconds)
+    elif use_v3:
+        candles = v3_bars(pool, base_address, quote_address,
+                          bar_seconds=bar_seconds)
     elif use_onchain:
         candles = onchain_bars(pool, base_address, bar_seconds=bar_seconds)
     else:
@@ -205,11 +220,16 @@ def validate_pool(pool: str, cfg: TrailingConfig,
                   quote_address: str = "") -> ValidationResult:
     use_infinity = (bar_seconds > 0 and len(pool) == 66
                     and "infinity" in dex.lower() and bool(quote_address))
+    use_v3 = (bar_seconds > 0 and len(pool) == 42
+              and "v3" in dex.lower() and bool(quote_address))
     use_onchain = (bar_seconds > 0 and len(pool) == 42
                    and "v2" in dex.lower())
     if use_infinity:
         candles = infinity_bars(pool, base_address, quote_address,
                                 bar_seconds=bar_seconds)
+    elif use_v3:
+        candles = v3_bars(pool, base_address, quote_address,
+                          bar_seconds=bar_seconds)
     elif use_onchain:
         candles = onchain_bars(pool, base_address, bar_seconds=bar_seconds)
     else:

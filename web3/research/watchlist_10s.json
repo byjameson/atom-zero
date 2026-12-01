@@ -36,6 +36,23 @@
       "hard_stop_pct": 0.2
     },
     {
+      "pool": "0xfff4857a955b2b460c27fd431aa5a85fabca5559",
+      "name": "IDOL / WBNB",
+      "kind": "v3",
+      "dex": "pancakeswap-v3-bsc",
+      "base_symbol": "IDOL",
+      "quote_symbol": "WBNB",
+      "base_address": "0x3b4de3c7855c03bb9f50ea252cd2c9fa1125ab07",
+      "quote_address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+      "security_ok": true,
+      "bar_seconds": 10,
+      "fee_bps": 5,
+      "slippage_bps": 10,
+      "lookback": 5,
+      "trail_pct": 0.3,
+      "hard_stop_pct": 0.2
+    },
+    {
       "pool": "0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae",
       "name": "WBNB / USDT",
       "kind": "v2",

@@ -47,19 +47,20 @@ clear.
   token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
   Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
   backtest.
-- **79 tests passed** locally and on the VM.
+- **81 tests passed** locally and on the VM.
 - Research loop: trending + new-pool sources, GoPlus security, non-overlapping
   walk-forward, candidate registry, forward paper book. New-pool scan found 2
   screened candidates and rejected both (few_holders). Entry-mode branch:
   momentum/mean-reversion produce big initial FIGHT returns (+25.5%/+27.1%) but
   non-overlap medians are -0.005%/-0.055%; the momentum mean (+2.13%) is driven
   by one +29.3% window. No robust edge, no paper candidate.
-- Sub-minute collector: BSC V2 and PancakeSwap Infinity CL Swap logs, 10s bars.
-  Live: WBNB/USDT 211 swaps -> 46 bars; ARK/USDT 355 -> 46; ONE/WBNB 2,110
-  swaps in ~150s -> 16; FIGHT Infinity 46 bars. 10s forward loop: 3 pools,
-  1,000-block backfill FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors,
-  46 bars each, validation every 5 min. Short 10s samples are negative after
-  costs, so longer forward collection is required.
+- Sub-minute collector: BSC V2, PancakeSwap V3 and Infinity CL Swap logs,
+  10s bars. Live: WBNB/USDT 211 swaps -> 46 bars; ARK/USDT 355 -> 46; ONE/WBNB
+  2,110 swaps in ~150s -> 16; FIGHT Infinity/IDOL V3 46 bars. 10s forward
+  loop: 4 pools (FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2), 1,000-block
+  backfill FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors, 46 bars
+  each, validation every 5 min. Short 10s samples are negative after costs, so
+  longer forward collection is required.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. 3-venue first 76
   snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.

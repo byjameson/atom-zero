@@ -18,7 +18,8 @@ from .paper_book import PaperBook, update_pool
 from .portfolio import apply_allocations, select_allocations
 from .token_scan import walkforward_candles
 from .trades import (build_bars, collect_once_cl, collect_once_v2,
-                     infinity_meta, latest_block, read_swaps)
+                     collect_once_v3, infinity_meta, latest_block,
+                     read_swaps)
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 
@@ -55,6 +56,11 @@ def collect(item: dict, data_dir: Path, *, latest: int | None = None,
         return collect_once_cl(
             pool, item["base_address"], item["quote_address"],
             out, state, meta=meta, latest=latest,
+            max_span=int(item.get("max_span", 1000)))
+    if item.get("kind") == "v3":
+        return collect_once_v3(
+            pool, item["base_address"], item["quote_address"],
+            out, state, latest=latest,
             max_span=int(item.get("max_span", 1000)))
     return collect_once_v2(
         pool, out, state, invert=bool(item.get("invert")),

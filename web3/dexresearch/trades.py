@@ -25,6 +25,8 @@ SWAP_V2_TOPIC = (
 INFINITY_CL_MANAGER = "0xa0ffb9c1ce1fe56963b0321b32e7a0302114058b"
 SWAP_CL_TOPIC = (
     "0x04206ad2b7c0f463bff3dd4f33c5735b0f2957a351e4f79763a4fa9e775dd237")
+SWAP_V3_TOPIC = (
+    "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83")
 LOG_RPC_URLS = (
     "https://bsc-rpc.publicnode.com",
     "https://1rpc.io/bnb",
@@ -331,6 +333,118 @@ def infinity_bars(pool_id: str, base_address: str, quote_address: str,
     if not swaps:
         return []
     return build_bars(swaps, interval_s=bar_seconds)
+
+
+def parse_v3_swap(log: dict, ts: int, *, invert: bool,
+                  quote_is_token1: bool, token0_decimals: int = 18,
+                  token1_decimals: int = 18) -> InfinitySwap:
+    data = str(log.get("data", ""))
+    if not data.startswith("0x"):
+        raise ValueError("log data must be hex")
+    payload = data[2:]
+    words = [int(payload[index:index + 64], 16)
+             for index in range(0, len(payload), 64)]
+    if len(words) < 3:
+        raise ValueError("V3 Swap log must contain at least three words")
+
+    def signed(value: int) -> int:
+        return value - 2**256 if value >= 2**255 else value
+
+    amount0 = signed(words[0])
+    amount1 = signed(words[1])
+    sqrt_price = words[2]
+    raw = (sqrt_price / 2**96) ** 2
+    raw *= 10 ** (token0_decimals - token1_decimals)
+    price = (1.0 / raw) if invert and raw > 0 else raw
+    quote_raw = abs(amount1) if quote_is_token1 else abs(amount0)
+    quote_decimals = token1_decimals if quote_is_token1 else token0_decimals
+    return InfinitySwap(
+        block=int(str(log.get("blockNumber", "0x0")), 16),
+        tx_hash=str(log.get("transactionHash", "")),
+        log_index=int(str(log.get("logIndex", "0x0")), 16),
+        ts=int(ts), price=price,
+        quote_volume=quote_raw / 10 ** quote_decimals,
+        side="buy_token0" if amount0 < 0 else "sell_token0",
+        amount0=amount0, amount1=amount1, sqrt_price=sqrt_price,
+    )
+
+
+def fetch_v3_swaps(pool: str, from_block: int, to_block: int, *,
+                   invert: bool, quote_is_token1: bool,
+                   token0_decimals: int = 18, token1_decimals: int = 18,
+                   rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> list[InfinitySwap]:
+    if to_block < from_block:
+        return []
+    swaps: list[InfinitySwap] = []
+    start = from_block
+    while start <= to_block:
+        end = min(start + MAX_BLOCK_SPAN - 1, to_block)
+        logs = rpc_call("eth_getLogs", [{
+            "address": pool,
+            "fromBlock": hex(start),
+            "toBlock": hex(end),
+            "topics": [SWAP_V3_TOPIC],
+        }], urls=rpc_urls)
+        timestamps = block_timestamps(
+            [int(str(log.get("blockNumber", "0x0")), 16) for log in logs],
+            urls=rpc_urls)
+        for log in logs:
+            block = int(str(log.get("blockNumber", "0x0")), 16)
+            swaps.append(parse_v3_swap(
+                log, timestamps.get(block, 0), invert=invert,
+                quote_is_token1=quote_is_token1,
+                token0_decimals=token0_decimals,
+                token1_decimals=token1_decimals))
+        start = end + 1
+    swaps.sort(key=lambda item: (item.block, item.log_index))
+    return swaps
+
+
+def v3_bars(pool: str, base_address: str, quote_address: str,
+            bar_seconds: int = 10, lookback_blocks: int = 1000,
+            rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> list[Candle]:
+    token0, token1, decimals0, decimals1 = pool_tokens(pool, rpc_urls)
+    invert = bool(base_address) and base_address.lower() != token0.lower()
+    quote_is_token1 = quote_address.lower() == token1.lower()
+    latest = latest_block(rpc_urls)
+    start = max(0, latest - max(1, lookback_blocks) + 1)
+    swaps = fetch_v3_swaps(
+        pool, start, latest, invert=invert,
+        quote_is_token1=quote_is_token1,
+        token0_decimals=decimals0, token1_decimals=decimals1,
+        rpc_urls=rpc_urls)
+    if not swaps:
+        return []
+    return build_bars(swaps, interval_s=bar_seconds)
+
+
+def collect_once_v3(pool: str, base_address: str, quote_address: str,
+                    out_path: str | Path, state_path: str | Path, *,
+                    max_span: int = MAX_BLOCK_SPAN,
+                    latest: int | None = None,
+                    rpc_urls: tuple[str, ...] = LOG_RPC_URLS) -> dict:
+    out = Path(out_path)
+    state_file = Path(state_path)
+    state = _load_state(state_file)
+    token0, token1, decimals0, decimals1 = pool_tokens(pool, rpc_urls)
+    invert = base_address.lower() != token0.lower()
+    quote_is_token1 = quote_address.lower() == token1.lower()
+    latest = latest if latest is not None else latest_block(rpc_urls)
+    last = int(state.get("last_block", 0) or 0)
+    if not last:
+        last = max(0, latest - max_span + 1)
+    swaps = []
+    if latest > last:
+        swaps = fetch_v3_swaps(
+            pool, last + 1, latest, invert=invert,
+            quote_is_token1=quote_is_token1,
+            token0_decimals=decimals0, token1_decimals=decimals1,
+            rpc_urls=rpc_urls)
+        _write_swaps(out, swaps)
+        state["last_block"] = latest
+        _save_state(state_file, state)
+    return {"pool": pool, "from_block": last + 1, "to_block": latest,
+            "swaps": len(swaps), "last_block": latest}
 
 
 def build_bars(swaps: list[Swap], interval_s: int = 10,

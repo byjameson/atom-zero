@@ -146,3 +146,38 @@ def test_infinity_bars_uses_pool_manager(monkeypatch) -> None:
                                 "0x" + "2" * 40, bar_seconds=10)
     assert [bar.close for bar in bars] == [10.0, 11.0]
 
+
+def v3_log(amount0: int, amount1: int, price: float) -> dict:
+    sqrt_price = int(price ** 0.5 * 2**96)
+    words = [amount0 % 2**256, amount1 % 2**256, sqrt_price,
+             0, 0, 0, 0]
+    return {
+        "blockNumber": "0x10", "transactionHash": "0x" + "c" * 64,
+        "logIndex": "0x3",
+        "data": "0x" + "".join(word(value) for value in words),
+    }
+
+
+def test_parse_v3_swap_price_and_volume() -> None:
+    swap = trades.parse_v3_swap(
+        v3_log(-10**18, 142 * 10**14, 0.0142), ts=100,
+        invert=False, quote_is_token1=True)
+    assert abs(swap.price - 0.0142) < 1e-9
+    assert abs(swap.quote_volume - 0.0142) < 1e-9
+
+
+def test_v3_bars_uses_pool_contract(monkeypatch) -> None:
+    swaps = [
+        trades.InfinitySwap(1, "0xa", 0, 100, 10.0, 1.0, "buy", 1, 1, 1),
+        trades.InfinitySwap(2, "0xb", 0, 110, 11.0, 2.0, "buy", 1, 1, 1),
+    ]
+    monkeypatch.setattr(trades, "pool_tokens",
+                        lambda *args, **kwargs: ("0x" + "1" * 40,
+                                                 "0x" + "2" * 40, 18, 18))
+    monkeypatch.setattr(trades, "latest_block", lambda *args, **kwargs: 100)
+    monkeypatch.setattr(trades, "fetch_v3_swaps",
+                        lambda *args, **kwargs: swaps)
+    bars = trades.v3_bars("0x" + "3" * 40, "0x" + "1" * 40,
+                          "0x" + "2" * 40, bar_seconds=10)
+    assert [bar.close for bar in bars] == [10.0, 11.0]
+

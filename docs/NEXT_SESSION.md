@@ -112,11 +112,11 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
   execution gate, a trailing-stop backtest, a research loop with trending and
   new-pool sources, a candidate registry, a forward paper book and a
-  risk-adjusted portfolio allocator. **79 tests
+  risk-adjusted portfolio allocator. **81 tests
   passed** locally and on the VM; live BSC
   PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus
   safety, triangular scans, a 20-pool trending screener, new-pool discovery,
-  a sub-minute on-chain trade collector (V2 + Infinity CL, 10s bars),
+  a sub-minute on-chain trade collector (V2 + V3 + Infinity CL, 10s bars),
   a 10s forward loop and
   a live Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/
   age; RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
@@ -131,9 +131,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   **10k -> 7,533**, 76 trades, negative; forward state initialized flat at 10k.
   Sub-minute collector: WBNB/USDT V2 211 swaps -> 46 10s bars, ARK/USDT 355 ->
   46, ONE/WBNB 2,110 in ~150s -> 16, FIGHT Infinity CL 46; short 10s samples
-  are negative after costs. 10s forward loop: 3 pools, 1,000-block backfill
-  FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors, 46 bars each and
-  `collecting` until the 180-bar window; validation every 5 min. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
+  are negative after costs. 10s forward loop: 4 pools (FIGHT/RIVER Infinity,
+  IDOL V3, WBNB-USDT V2), 1,000-block backfill FIGHT 904 / RIVER 545 /
+  WBNB-USDT 191 swaps, 0 errors, 46 bars each and `collecting` until the
+  180-bar window; validation every 5 min. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
   -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
   triangular best -$0.466; no arb. No wallet keys, signing or live orders.
   Notes: `web3/README.md`.
