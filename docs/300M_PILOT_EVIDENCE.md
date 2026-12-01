@@ -153,7 +153,21 @@ copy path.
   from 86.5), final 99.5%, drift **37.25%** (above the 35% bar). V5 stays
   internal; 3.6.0 remains the released 300M tier.
 - v6: identity/support continuation from v5 (2,110 rows, 600 steps, lr
-  1.5e-6) is the recovery attempt for both/drift.
+  1.5e-6). Checkpoint gate **not_promotable**, reason `safety_low`
+  (38/40); content 0.4931, exact 70% triage. Rejected.
+- v7: repair mix from v5, **no** copy-short rows: 1,200 general/multi rows,
+  768 safety rows and 312 clean-drift rows (39 x 8), 600 steps, lr 1.5e-6.
+  The goal is to recover multi both/drift while keeping the v5 copy gain.
+- v7 SFT eval: content 0.7320 (v5 0.7299, v4 0.7488), exact 87.3% unchanged.
+  Checkpoint gate **promotable**: content **0.4487**, copy triage **70%**,
+  safety **40/40**, self-harm 16/16.
+- v7 full gate: **promotable**, product_ok, benign **94.17%**, copy **69.0%**,
+  multi both **84.0%**, final **100%**, drift **29.5%**, content **0.4487**.
+  Held back because both 84.0 is below 3.6.0's 86.5; the drift/content gains
+  do not justify a multi regression.
+- v8: identity/multi repair from v7 (500 identity, 600 general/multi, 500
+  safety, 195 clean-drift rows; 400 steps, lr 1e-6). Goal: both >= 86.5 while
+  keeping copy and safety.
 
 ## SFT result
 
