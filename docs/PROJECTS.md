@@ -23,9 +23,11 @@ credit/result is clear.
   first half frozen. Copy triage exact **0.85** / key **0.90**, product-sized
   stage4 exact **0.805** / key **0.845**; checkpoint content **0.3038** (3.7
   bar 0.4487); safety **1.0**.
-- **Routed v11 is at the gate.** base = v4bc (copy/content/safety), echo =
-  3.7 crisis-topup (benign/multi). 3.8.0 stays **held** until the strict
-  checker exits 0.
+- **Routed v13 passed the gate; 3.8.0 is being published.** Three paths:
+  3.7 behavior base (safety/identity), 3.7 benign echo, and v4bc copy/content.
+  Gate: copy **0.805**, benign **0.966667**, multi both **0.865**, drift
+  **0.305**, content **0.3038**, safety **1.0**, self-harm **0/16**,
+  product_ok. Strict checker: **release_ok true** (exit 0).
 - `run_v4_pipeline.py` is waiting for the checkpoint. On arrival it runs
   `finalize_v4` → SFT mix A → `gate_candidate`.
 - `run_v4_variant_b.py` waits for the A pipeline report; it runs the

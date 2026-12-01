@@ -60,8 +60,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **SFT D / v4bc: copy recovered.** 3200 steps from B on the 3.7 copy mix.
   Triage exact **0.85** / key **0.90**; stage4 exact **0.805** / key **0.845**;
   content **0.3038**; safety **1.0**.
-- **Routed v11 at the gate.** base = v4bc (copy/content/safety), echo = 3.7
-  crisis-topup (benign/multi). 3.8.0 stays held until `check_3_8` exits 0.
+- **Routed v13 passed the gate; 3.8.0 publishing.** Three paths: 3.7 behavior
+  base, 3.7 benign echo, v4bc copy/content. Copy **0.805**, benign
+  **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,
+  safety **1.0**, self-harm **0/16**, product_ok. `check_3_8` exit **0**.
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and

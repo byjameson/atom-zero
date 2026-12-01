@@ -219,6 +219,14 @@ def test_copy_key_is_included_when_present():
     assert result["decision"] == "release"
 
 
+def test_null_product_copy_key_falls_back_to_checkpoint():
+    candidate = _with(copy_key=0.76)
+    candidate["metrics"]["product_copy_key"] = None
+    result = check_3_8(candidate)
+    assert result["metrics"]["copy_key"] == 0.76
+    assert "copy_key_invalid" not in result["reasons"]
+
+
 def test_copy_key_is_optional_when_absent():
     candidate = _perfect()
     del candidate["metrics"]["checkpoint"]["key_copy"]

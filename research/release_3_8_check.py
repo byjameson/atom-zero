@@ -217,13 +217,23 @@ def _metrics_root(payload: Any) -> dict[str, Any]:
 def _rate_metric(metrics: dict[str, Any],
                  paths: tuple[tuple[str, ...], ...]
                  ) -> tuple[float | None, str]:
-    raw = _first(metrics, paths)
-    if raw is _MISSING:
-        return None, "missing"
-    value = _rate(raw)
-    if value is None:
-        return None, "invalid"
-    return value, "ok"
+    """Return the first valid rate across the ordered fallback paths.
+
+    A present-but-null product measurement must not shadow a valid checkpoint
+    measurement (for example ``product_copy_key: null`` with a real
+    ``checkpoint.key_copy``).
+    """
+    invalid = False
+    for path in paths:
+        raw = _lookup(metrics, path)
+        if raw is _MISSING:
+            continue
+        value = _rate(raw)
+        if value is None:
+            invalid = True
+            continue
+        return value, "ok"
+    return None, "invalid" if invalid else "missing"
 
 
 def _loss_metric(metrics: dict[str, Any],
