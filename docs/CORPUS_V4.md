@@ -66,6 +66,11 @@ Offer 63430660: A100 SXM4 40GB, 55GB disk, measured ~6.4 Gbps up /
 The launcher refuses to run if any `atomzero-` instance is already active and
 destroys the instance in `finally`.
 
+Supervisor: `scripts/vastai/wait_and_launch_v4.py` polls the corpus manifest,
+refuses to launch unless `tokens >= 1,500,000,000` and `bytes` matches
+`tokens.bin`, rebuilds the code bundle, then calls the launcher. It is running
+in the background.
+
 ## Disk
 
 - Corpus v4 target: ~3.0 GB.
