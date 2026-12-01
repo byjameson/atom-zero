@@ -40,6 +40,12 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   would trade multi again.
 - Full AdamW SFT on the 6.4 GB host measured 5.903 GB allocated / 0.0 GB free,
   so host SFT uses `--freeze first-half`; a full SFT or pretrain needs Vast.
+- **Running: corpus v4 build.** `research/make_chat_corpus_scaled.py` now
+  uses the existing 150M tokenizer and is building
+  `data/scratch_corpus_v4/tokens.bin` to **1.5B tokens** (5.2 tokens/param)
+  from code/math/smoltalk/ultrachat/tiny_stories/wikitext/dolly. Smoke passed
+  (200,214 tokens). Plan: `docs/CORPUS_V4.md`; expected A100 cost ~12.5 h /
+  ~$7 after the `train_dense_lm.py` continuation patch.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

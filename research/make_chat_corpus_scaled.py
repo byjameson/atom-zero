@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOKENIZER = ROOT / "checkpoints/atom-zero-63m-2.6.0-dolly-v4/chat_en_bpe8k.json"
+TOKENIZER = ROOT / "checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json"
 END_ID = 2  # <|end|>
 
 
@@ -104,6 +104,7 @@ def main() -> int:
                              "tiny_stories=80000000,wikitext=50000000")
     parser.add_argument("--min-chars", type=int, default=40)
     parser.add_argument("--max-chars", type=int, default=200_000)
+    parser.add_argument("--tokenizer", default=str(TOKENIZER))
     args = parser.parse_args()
     quotas = {}
     for item in args.quotas.split(","):
@@ -113,7 +114,7 @@ def main() -> int:
 
     from tokenizers import Tokenizer
 
-    tok = Tokenizer.from_file(str(TOKENIZER))
+    tok = Tokenizer.from_file(args.tokenizer)
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     bin_path = out / "tokens.bin"
@@ -160,7 +161,7 @@ def main() -> int:
 
     manifest = {
         "schema": "atomzero.pretrain.v1",
-        "tokenizer": TOKENIZER.name,
+        "tokenizer": Path(args.tokenizer).name,
         "vocab": tok.get_vocab_size(),
         "end_token": END_ID,
         "dtype": "uint16-le",

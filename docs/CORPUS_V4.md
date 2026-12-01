@@ -1,0 +1,65 @@
+# Corpus v4 and compute-optimal 300M branch
+
+Started: 2026-12-01
+
+## Why
+
+3.7.0 is still a pilot: 600M pretrain tokens for 286.6M parameters is
+**2.09 tokens/parameter**, far below the compute-optimal range. The next
+capability step is not another copy SFT; it is more pretrain tokens and a
+broader corpus.
+
+## Corpus v4 build
+
+- Builder: `research/make_chat_corpus_scaled.py`
+- Fixed: tokenizer path now defaults to
+  `checkpoints/atom-zero-150m-crisis-topup-v1/chat_en_bpe8k.json` and can be
+  overridden with `--tokenizer`.
+- Target: **1,500,000,000 tokens** (3.0 GB uint16), 5.2 tokens/parameter.
+- Live build:
+  `data/scratch_corpus_v4/tokens.bin`
+- Quotas:
+
+| source | tokens |
+|---|---:|
+| code | 400,000,000 |
+| smoltalk | 350,000,000 |
+| ultrachat | 350,000,000 |
+| math | 150,000,000 |
+| tiny_stories | 150,000,000 |
+| wikitext | 100,000,000 |
+| dolly | 5,000,000 |
+
+The build streams from the HF datasets cache/network, deduplicates by content
+hash, tokenizes with the 8k BPE and appends `<|end|>`. Smoke test:
+`data/scratch_corpus_v4_smoke` — **200,214 tokens / 400,428 bytes**, tokenizer
+`chat_en_bpe8k.json`.
+
+## Training plan
+
+- Initialize from the 300M pretrain checkpoint
+  (`dist/vastai/manual/atom-zero-300m-pilot/model.pt`, 1,146,570,842 bytes).
+- 14 layers, width 1,280, 16 heads, FF 5,120, 512 context.
+- Batch 8 x accum 8 x seq 512 on a Vast A100 40GB.
+- 1.5B tokens at the measured ~33.5k tok/s ≈ **12.5 h / ~$7**.
+- The stripped checkpoint has `step=total_steps=18,311`; resuming with a new
+  longer schedule needs a small `--total-steps`/`--init` patch in
+  `research/train_dense_lm.py` before launch.
+- After pretrain: re-run the 300M SFT/safety top-up and the full gate. Do not
+  assume behavior follows loss.
+
+## Disk
+
+- Corpus v4 target: ~3.0 GB.
+- Current free disk during the build: ~9 GB before the output grows; clean old
+  checkpoints if the build plus training artifacts exceed the budget.
+
+## Next
+
+1. Finish the corpus v4 build and verify the manifest token count.
+2. Patch `train_dense_lm.py` for a continuation schedule and test one step on
+   the host (frozen/partial) or a tiny Vast smoke.
+3. Rent a fast-download A100, train 1.5B tokens, destroy the instance.
+4. Re-SFT and gate; only then decide on a 3.8.0 claim.
+5. In parallel, fix the 7B teacher prompt-file path and build a
+   verifier-filtered teacher set for the next SFT mix.
