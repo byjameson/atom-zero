@@ -359,7 +359,8 @@ def cmd_scan_trending_trailing(args) -> int:
         cfg=cfg, timeframe=args.timeframe, limit=args.limit,
         min_trades=args.min_trades,
         min_profit_factor=args.min_profit_factor,
-        max_drawdown_pct=args.max_drawdown, pages=args.pages)
+        max_drawdown_pct=args.max_drawdown, pages=args.pages,
+        duration=args.duration)
     output = []
     for scan in scans:
         if args.pass_only and not scan.passed:
@@ -520,6 +521,8 @@ def main() -> int:
     scan_t = sub.add_parser("scan-trending-trailing",
                             help="screen safe trending BSC tokens with a trailing backtest")
     scan_t.add_argument("--top", type=int, default=10)
+    scan_t.add_argument("--duration", default="24h",
+                        choices=("1h", "6h", "24h"))
     scan_t.add_argument("--min-liquidity", type=float, default=250_000.0)
     scan_t.add_argument("--min-volume", type=float, default=1_000_000.0)
     scan_t.add_argument("--min-age-days", type=float, default=7.0)

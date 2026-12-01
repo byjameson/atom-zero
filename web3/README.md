@@ -70,14 +70,19 @@ Latest checks:
 
 ```text
 web3/tests: 37 passed
-BSC trending trailing scan (10 pools, 2 pages):
-  IDOL safe: 9 trades, +2.33%, PF 1.41, DD 3.78% -> initial pass
-  AKE safe: 2 trades, +8.30% -> fails min trade count
+BSC trending trailing scan (10 pools, 2 pages, 1h duration):
+  AGT safe: 8 trades, +2.96%, PF 1.49, DD 5.65% -> initial pass
+  FIGHT safe: 6 trades, +22.67%, PF 7.01, DD 4.07% -> initial pass
+  HANA safe: 2 trades, +4.97% -> fails min trade count
+  RIVER safe: 2 trades, +12.48%
   ARIA safe: 7 trades, -0.19%
-  RIVER safe: OHLCV fetch failed; no metrics
-  JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected
-IDOL non-overlapping walk-forward (250-bar, 3 pages):
-  4 positive windows, 24 trades, median -0.86%, DD 2.61% -> fail
+  JCT/COAI/NVDAB proxy, EVAA/LIGHT mintable -> rejected
+Non-overlapping walk-forward (250-bar, 3 pages):
+  AGT: 2 positive windows, 33 trades, median -1.24% -> fail
+  RIVER: 2 positive, 19 trades, median -1.01% -> fail
+  FIGHT: 5 positive, 23 trades, median -0.10% -> fail
+BSC 5-venue monitor: 110 snapshots, 0 profitable, best -$0.3024,
+  0 RPC errors.
 BSC trending screener (live, 20 pools):
   5 pass liquidity/volume/age filters
   RIVER, ARIA, AKE: no GoPlus risk flags

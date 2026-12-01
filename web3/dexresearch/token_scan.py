@@ -67,9 +67,10 @@ def scan_trending(top_n: int = 10,
                   timeframe: str = "hour", limit: int = 1000,
                   min_trades: int = 3, min_profit_factor: float = 1.2,
                   max_drawdown_pct: float = 10.0,
-                  pages: int = 1) -> list[TokenScan]:
+                  pages: int = 1,
+                  duration: str = "24h") -> list[TokenScan]:
     pools = screen_pools(
-        fetch_trending_bsc(),
+        fetch_trending_bsc(duration=duration),
         min_liquidity_usd=min_liquidity_usd,
         min_volume_h24=min_volume_h24,
         min_age_days=min_age_days)

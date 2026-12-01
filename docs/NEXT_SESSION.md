@@ -115,13 +115,14 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/age;
   RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
   mintable. Trend trailing scan: IDOL initial **+2.33%** (9 trades, PF 1.41),
-  AKE +8.30% (2 trades, too few), ARIA -0.19%; non-overlapping 250-bar
-  walk-forward rejects IDOL (4 positive, 24 trades, median -0.86%), RIVER
-  (1/4, -1.06%), FIGHT (2/4, -0.37%). 3-page history also negative. No live
-  candidate. 3-venue first 76 monitor snapshots: **0 profitable**, best net
-  -$0.3209; older 89 snapshots 0 profitable. Five-venue cross-DEX best -$0.334
-  at 0.1 WBNB; triangular best -$0.466; no arb. 5-venue monitor running.
-  No wallet keys, signing or live orders. Notes:
+  AKE +8.30% (2 trades, too few), ARIA -0.19%; AGT initial +2.96% (8 trades)
+  but non-overlapping walk-forward rejects it (2 positive, 33 trades, median
+  -1.24%); IDOL initial +2.33% then rejected (4 positive, 24 trades, median
+  -0.86%); RIVER (2 positive, -1.01%), FIGHT (5 positive, -0.10%). 3-page
+  history also negative. No live candidate. 5-venue monitor: **110 snapshots, 0
+  profitable**, best net -$0.3024, 0 RPC errors; older 89 snapshots 0
+  profitable. Five-venue cross-DEX best -$0.334 at 0.1 WBNB; triangular best
+  -$0.466; no arb. No wallet keys, signing or live orders. Notes:
   `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)

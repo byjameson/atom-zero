@@ -81,9 +81,12 @@ def parse_pool(item: dict, now: datetime | None = None) -> TrendingPool:
     )
 
 
-def fetch_trending_bsc(timeout: float = 20.0) -> list[TrendingPool]:
-    data = get_json(TRENDING_BSC, headers={"Accept": "application/json"},
-                    timeout=timeout)
+def fetch_trending_bsc(timeout: float = 20.0,
+                       duration: str = "24h") -> list[TrendingPool]:
+    if duration not in {"1h", "6h", "24h"}:
+        raise ValueError("duration must be 1h, 6h or 24h")
+    data = get_json(TRENDING_BSC + f"?duration={duration}",
+                    headers={"Accept": "application/json"}, timeout=timeout)
     return [parse_pool(item) for item in data.get("data", [])]
 
 
