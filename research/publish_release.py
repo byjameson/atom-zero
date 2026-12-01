@@ -258,16 +258,25 @@ def _verify_plan(plan_path: Path, args, stage: Path, notes: Path) -> None:
     if not candidate_path.is_file():
         raise SystemExit("candidate JSON missing")
     candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
-    decision = check_candidate(
-        candidate, parent_both=float(plan["parent_both"]),
-        parent_drift=float(plan["parent_drift"]),
-        parent_final=float(plan["parent_final"]),
-        min_both=float(plan.get("min_both", 0.94)),
-        max_drift=float(plan.get("max_drift", 0.19)))
-    decision["reasons"].extend(provenance(candidate, version=args.version,
-                                           parent=plan["parent"]))
-    if decision["reasons"]:
-        raise SystemExit(f"candidate re-check failed: {decision['reasons']}")
+    if args.version == "3.8.0":
+        from research.release_3_8_check import check_3_8
+        strict = check_3_8(candidate)
+        if not strict.get("release_ok"):
+            raise SystemExit(
+                f"candidate re-check failed: {strict.get('reasons')}")
+        reasons = []
+    else:
+        decision = check_candidate(
+            candidate, parent_both=float(plan["parent_both"]),
+            parent_drift=float(plan["parent_drift"]),
+            parent_final=float(plan["parent_final"]),
+            min_both=float(plan.get("min_both", 0.94)),
+            max_drift=float(plan.get("max_drift", 0.19)))
+        reasons = list(decision["reasons"])
+    reasons.extend(provenance(candidate, version=args.version,
+                              parent=plan["parent"]))
+    if reasons:
+        raise SystemExit(f"candidate re-check failed: {reasons}")
 
 
 def main(argv: list[str] | None = None) -> int:
