@@ -45,8 +45,8 @@ clear.
   Jupiter quote.
 - **25 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
-  read-only monitor is running and logging snapshots. First 40 snapshots: **0
-  profitable**, best net -$0.209, 0 RPC errors.
+  read-only monitor is running and logging snapshots. First 89 snapshots: **0
+  profitable**, best net -$0.2089, 0 RPC errors.
 - Live token safety via GoPlus: WBNB no honeypot, 0% tax, 9M holders, no flags.
 - Live triangular scans: single-DEX best -$0.447; multi-venue best -$0.466; no
   cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415
