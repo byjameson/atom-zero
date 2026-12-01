@@ -31,6 +31,27 @@ the Storage Box recursive listing exactly. After the match the old
 `/root/atomzero-archive/2026-11-30` was deleted from `root@116.203.85.37`;
 the server now has no `atomzero-archive` directory and **121 GB free**.
 
+## 2026-12-01 lineage migration
+
+Ten local paths were archived to `/atomzero-archive/2026-12-01/lineage`:
+
+- `checkpoints/`: routed-3.4.0, cycle4b-v3replay, cycle4-e6, cycle4-e2,
+  cycle3-echo-s23, 150m-crisis-topup-v1, 300m-v7, 300m-crisis-topup-v4
+- `data/`: scratch_corpus_v3, scratch_corpus_v2
+
+| check | value |
+|---|---:|
+| local files uploaded | **80** |
+| local bytes | **9,047,638,566** |
+| remote recursive files | **80** |
+| remote recursive bytes | **9,047,638,566** |
+| local paths after delete | **0 remaining** |
+| local free after delete | **75.9 GB** |
+
+The archive tool verifies every remote file size before deleting anything; an
+independent SFTP recursive listing after the run matched the upload report
+exactly. `ARCHIVE_LINEAGE=0`.
+
 ## Access from Windows
 
 Use `sftp`/`scp` with the desktop credentials file. The Storage Box does not

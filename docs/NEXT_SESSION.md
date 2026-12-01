@@ -47,13 +47,14 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Running: corpus v4 300M continuation.** Corpus is complete at
   **1,500,023,967 tokens / 3,000,047,934 bytes** (code top-up included).
   Vast instance **63468137** (A100 SXM4 40GB) is training
-  `atom-zero-300m-v4`: step **12,226 / 45,776** at **~41,150 tok/s**, GPU
-  99%, ETA ~7h. Block-mean train loss is falling (1.5634 → 1.5139 over the
+  `atom-zero-300m-v4`: step **15,651 / 45,776** at **~41,130 tok/s**, GPU
+  99%, ETA ~6.5h. Block-mean train loss is falling (1.5634 → 1.5139 over the
   first six blocks; last-200 mean 1.5238), no divergence. Launch path:
   `wait_and_launch_v4.py` →
   `launch_pretrain.py` → HF private repos (`atom-zero-corpus-v4`,
   `atom-zero-300m-pretrain`). The launcher downloads the final checkpoint and
-  destroys the instance in `finally`.
+  destroys the instance in `finally`. `scripts/vastai/run_v4_pipeline.py
+  --execute` is already waiting to finalize → SFT → gate automatically.
   Plan/audit: `docs/CORPUS_V4.md`, `docs/CORPUS_V4_AUDIT.md`.
 - **Done: 7B teacher v2.** Qwen2.5-7B-Instruct, 260 prompts, **259 accepted /
   1 rejected / 0 duplicates**, 84,927 bytes, SHA-256 `6759e0e5…9a8e39`.
@@ -79,6 +80,10 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   `data/scratch_corpus_v6`. Plan/cost: `docs/CORPUS_V6.md`. The user approved
   Vast top-up for the scaling path; expected run is 183,105 steps, ~40.6 h,
   ~$27.5.
+- **Done: 2026-12-01 lineage archive.** Ten old paths / **80 files /
+  9,047,638,566 bytes** moved to `/atomzero-archive/2026-12-01/lineage`.
+  Independent SFTP recursive listing matched exactly; local copies deleted,
+  local free **75.9 GB**. Details: `docs/STORAGE.md`.
 - **Common ablation eval:** WikiText-103 validation (not in either corpus),
   **303,328 tokens**; pilot init loss **3.0782 / bpb 1.2315**. Use it to compare
   v4 and v5 raw loss, since their internal tails differ. Notes:

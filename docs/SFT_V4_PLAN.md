@@ -51,6 +51,12 @@ same cache and eval in `tmp/sft_v4_smoke` (deleted after the check):
 
 This validates the pipeline, not model quality.
 
+A second smoke used the **fp16 stripped checkpoint** from `finalize_v4.py`
+(594,267,967 bytes) as the SFT base. It also completed one step and the eval;
+content-loss delta was **-0.0004**, exact unchanged at 0.0. This is the exact
+path the real v4 checkpoint takes, and it caught a missing tokenizer copy that
+is now fixed in `finalize_v4.py`.
+
 ## When the v4 checkpoint lands
 
 0. Optional one-command runner:
