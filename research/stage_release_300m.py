@@ -36,10 +36,12 @@ def main() -> int:
                " + atomzero.identity_router")
     config["runtime_tool"] = ("atomzero.routed + " + runtime) if routed else runtime
     if routed:
+        router = config.get("router") or {}
+        paths = 3 if (router.get("content") or router.get("identity")) else 2
         config["arch"] = "transformer"
         config["bundle"] = {
             "bytes": (source / "model.pt").stat().st_size,
-            "paths": 2,
+            "paths": paths,
         }
     config.pop("research", None)
     for key in ("optimizer", "scaler", "sampler"):
