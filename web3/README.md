@@ -39,13 +39,15 @@ PYTHONPATH=. python -m dexresearch.cli arb-v2 `
 Latest checks:
 
 ```text
-web3/tests: 14 passed
+web3/tests: 16 passed
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
   1 WBNB quote -> 560.10 USDT, fee 25 bps
 BSC Pancake/BiSwap scan (10 WBNB max, live):
   best net -$0.224 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
+Solana Jupiter quote (live, read-only):
+  1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
 v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
   amount_out 1992.014, fee 3.0, impact 0.399%
 ```
@@ -66,8 +68,9 @@ works, gas is cheap, and the live read-only pool fetch is already verified.
 
 **Solana** is a separate stack: transactions, compute units, priority fees,
 blockhash expiry, Jito bundles, Jupiter routing, Raydium/Orca/Meteora account
-layouts. It is metadata-only here until a dedicated adapter is written. Do not
-pretend the EVM code covers it.
+layouts. A **read-only Jupiter quote** is implemented and verified; full
+Raydium/Orca account parsing and execution are not. Do not pretend the EVM code
+covers that.
 
 ## What this is not
 

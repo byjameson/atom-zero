@@ -9,6 +9,7 @@ from .arbitrage import scan_v2_arbitrage
 from .chains import BSC, BISWAP_FACTORY, BUSD_BSC, USDT_BSC, WBNB
 from .costs import GasModel
 from .evm import fetch_v2_pool
+from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .v2 import V2Pool, quote_v2
 from .v3 import V3Pool, quote_v3
 
@@ -100,6 +101,13 @@ def cmd_scan_bsc(args) -> int:
     return 0
 
 
+def cmd_quote_jupiter(args) -> int:
+    quote = fetch_jupiter_quote(args.input_mint, args.output_mint,
+                                args.amount, args.slippage_bps)
+    print(json.dumps(asdict(quote), indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -150,6 +158,14 @@ def main() -> int:
     fetch.add_argument("--quote-in", default="")
     fetch.add_argument("--amount-in", type=float, default=0.0)
     fetch.set_defaults(func=cmd_fetch_pool)
+
+    jup = sub.add_parser("quote-jupiter", help="read-only Solana Jupiter quote")
+    jup.add_argument("--input-mint", default=SOL_MINT)
+    jup.add_argument("--output-mint", default=USDC_MINT)
+    jup.add_argument("--amount", type=int, required=True,
+                     help="raw integer amount, e.g. 1000000000 = 1 SOL")
+    jup.add_argument("--slippage-bps", type=int, default=50)
+    jup.set_defaults(func=cmd_quote_jupiter)
 
     scan = sub.add_parser("scan-bsc", help="read-only Pancake/BiSwap arb scan")
     scan.add_argument("--token0", default=WBNB)
