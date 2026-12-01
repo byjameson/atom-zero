@@ -43,10 +43,11 @@ clear.
 - `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
   token allowlist, BSC PancakeSwap/BiSwap/MDEX RPC connector and a Solana
   Jupiter quote.
-- **17 tests passed** locally and on the VM.
+- **19 tests passed** locally and on the VM.
 - Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
   read-only monitor is running and logging snapshots. First 40 snapshots: **0
   profitable**, best net -$0.209, 0 RPC errors.
+- Live token safety via GoPlus: WBNB no honeypot, 0% tax, 9M holders, no flags.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
   **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.

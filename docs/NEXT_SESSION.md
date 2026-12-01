@@ -105,12 +105,12 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   90-day 5m/15m and 365-day 1h walk-forwards all failed; funding carry is thin
   or negative after realistic fees. No live orders. See `quant/results/SUMMARY.md`.
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
-  quotes, cross-DEX arbitrage scanner, gas model and token allowlist. **17 tests
-  passed** locally; live BSC PancakeSwap/BiSwap/MDEX WBNB/USDT scan and a live
-  Solana Jupiter quote verified. First 40 monitor snapshots: **0 profitable**,
-  best net -$0.209, 0 RPC errors. Best three-venue snapshot net was -$0.349 at
-  0.1 WBNB (gas $0.09), so no arb at that moment. No wallet keys, signing or
-  live orders. Notes: `web3/README.md`.
+  quotes, cross-DEX arbitrage scanner, gas model, token allowlist and GoPlus
+  security checks. **19 tests passed** locally; live BSC PancakeSwap/BiSwap/MDEX
+  WBNB/USDT scan, WBNB GoPlus safety and a live Solana Jupiter quote verified.
+  First 40 monitor snapshots: **0 profitable**, best net -$0.209, 0 RPC errors.
+  Best three-venue snapshot net was -$0.349 at 0.1 WBNB (gas $0.09), so no arb
+  at that moment. No wallet keys, signing or live orders. Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 

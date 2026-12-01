@@ -13,6 +13,7 @@ from .chains import (BSC, BISWAP_FACTORY, BUSD_BSC, MDEX_FACTORY,
                      USDT_BSC, WBNB)
 from .costs import GasModel
 from .evm import fetch_v2_pool
+from .security import fetch_token_security, risk_reasons
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
 from .v2 import V2Pool, quote_v2
 from .v3 import V3Pool, quote_v3
@@ -146,6 +147,13 @@ def cmd_quote_jupiter(args) -> int:
     return 0
 
 
+def cmd_security(args) -> int:
+    token = fetch_token_security(args.address, chain_id=args.chain_id)
+    print(json.dumps({"security": asdict(token),
+                      "risk_reasons": risk_reasons(token)}, indent=2))
+    return 0
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -206,6 +214,11 @@ def main() -> int:
                      help="raw integer amount, e.g. 1000000000 = 1 SOL")
     jup.add_argument("--slippage-bps", type=int, default=50)
     jup.set_defaults(func=cmd_quote_jupiter)
+
+    sec = sub.add_parser("security", help="read-only GoPlus token safety")
+    sec.add_argument("--address", required=True)
+    sec.add_argument("--chain-id", type=int, default=56)
+    sec.set_defaults(func=cmd_security)
 
     scan = sub.add_parser("scan-bsc", help="read-only Pancake/BiSwap arb scan")
     scan.add_argument("--token0", default=WBNB)
