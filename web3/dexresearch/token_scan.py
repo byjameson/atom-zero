@@ -77,6 +77,45 @@ def scan_trending(top_n: int = 10,
 
 
 @dataclass
+class WalkForwardResult:
+    pool: str
+    windows: list[dict]
+    positive_windows: int
+    total_trades: int
+    median_return_pct: float
+    worst_drawdown_pct: float
+    passed: bool
+
+
+def walkforward_pool(pool: str, cfg: TrailingConfig,
+                     test_bars: int = 250, step_bars: int = 250,
+                     timeframe: str = "hour",
+                     limit: int = 1000) -> WalkForwardResult:
+    candles = fetch_ohlcv(pool, timeframe=timeframe, limit=limit)
+    if len(candles) < test_bars + 10:
+        raise ValueError("not enough candles for walk-forward")
+    windows = []
+    for start in range(0, len(candles) - test_bars + 1, step_bars):
+        window = candles[start:start + test_bars]
+        result = run_trailing(window, replace(cfg, split=0.1))
+        metrics = summarize_trailing(result)
+        windows.append({"start_ts": window[0].ts, "end_ts": window[-1].ts,
+                        **metrics})
+    returns = [window["return_pct"] for window in windows]
+    positive = sum(1 for value in returns if value > 0)
+    total_trades = sum(window["trades"] for window in windows)
+    median_return = statistics.median(returns) if returns else 0.0
+    worst_dd = max((window["max_drawdown_pct"] for window in windows),
+                   default=0.0)
+    passed = (len(windows) >= 3 and positive / len(windows) >= 0.6
+              and total_trades >= 10 and median_return > 0
+              and worst_dd <= 15.0)
+    return WalkForwardResult(pool, windows, positive, total_trades,
+                             round(median_return, 4), round(worst_dd, 4),
+                             passed)
+
+
+@dataclass
 class ValidationResult:
     pool: str
     splits: list[dict]

@@ -17,7 +17,7 @@ from .evm import fetch_v2_pool, router_quote
 from .security import fetch_token_security, risk_reasons
 from .ohlcv import fetch_ohlcv
 from .solana import SOL_MINT, USDC_MINT, fetch_jupiter_quote
-from .token_scan import scan_trending, validate_pool
+from .token_scan import scan_trending, validate_pool, walkforward_pool
 from .trailing import (TrailingConfig, run_trailing,
                        summarize_trailing)
 from .trending import fetch_trending_bsc, screen_pools
@@ -403,6 +403,24 @@ def cmd_validate_trailing(args) -> int:
     return 0 if result.passed else 2
 
 
+def cmd_walkforward_trailing(args) -> int:
+    cfg = TrailingConfig(
+        initial_equity=args.equity,
+        position_fraction=args.position_fraction,
+        lookback=args.lookback,
+        trail_pct=args.trail_pct,
+        hard_stop_pct=args.hard_stop,
+        max_hold_bars=args.max_hold,
+        fee_bps=args.fee_bps,
+        slippage_bps=args.slippage_bps,
+        split=0.1)
+    result = walkforward_pool(args.pool, cfg, test_bars=args.test_bars,
+                              step_bars=args.step_bars,
+                              timeframe=args.timeframe, limit=args.limit)
+    print(json.dumps(asdict(result), indent=2))
+    return 0 if result.passed else 2
+
+
 def cmd_arb_v2(args) -> int:
     a = V2Pool(args.token0, args.token1, args.a0, args.a1,
                fee_bps=args.fee_a_bps)
@@ -535,6 +553,23 @@ def main() -> int:
     val.add_argument("--fee-bps", type=float, default=50.0)
     val.add_argument("--slippage-bps", type=float, default=50.0)
     val.set_defaults(func=cmd_validate_trailing)
+
+    wf_t = sub.add_parser("walkforward-trailing",
+                          help="non-overlapping walk-forward trailing test")
+    wf_t.add_argument("--pool", required=True)
+    wf_t.add_argument("--timeframe", default="hour")
+    wf_t.add_argument("--limit", type=int, default=1000)
+    wf_t.add_argument("--test-bars", type=int, default=250)
+    wf_t.add_argument("--step-bars", type=int, default=250)
+    wf_t.add_argument("--equity", type=float, default=10_000.0)
+    wf_t.add_argument("--position-fraction", type=float, default=0.1)
+    wf_t.add_argument("--lookback", type=int, default=20)
+    wf_t.add_argument("--trail-pct", type=float, default=15.0)
+    wf_t.add_argument("--hard-stop", type=float, default=10.0)
+    wf_t.add_argument("--max-hold", type=int, default=0)
+    wf_t.add_argument("--fee-bps", type=float, default=50.0)
+    wf_t.add_argument("--slippage-bps", type=float, default=50.0)
+    wf_t.set_defaults(func=cmd_walkforward_trailing)
 
     rq = sub.add_parser("router-quote", help="read-only Pancake router quote")
     rq.add_argument("--path", default="WBNB,USDT")

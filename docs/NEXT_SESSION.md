@@ -109,17 +109,16 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
 - **Web3 research arm (active):** `web3/` has read-only Uniswap v2/v3
   quotes, cross-DEX and single/multi-venue triangular scanners, router
   `getAmountsOut`, gas model, token allowlist, GoPlus security checks and a
-  paper execution gate and a trailing-stop backtest. **35 tests passed**
+  paper execution gate and a trailing-stop backtest. **36 tests passed**
   locally; live BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan,
   WBNB GoPlus safety, triangular scans, a 20-pool trending screener and a live
   Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/age;
   RIVER/ARIA/AKE/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE mintable.
-  Trending trailing scan (last 30%, 50 bps fees): RIVER **+12.48%** (2 trades),
-  FIGHT **+26.97%** (3); multi-split RIVER **4/4 positive**, 9 trades, median
-  +11.92%, DD 2.17%; FIGHT **4/4**, 13 trades, median +26.66%, DD 1.84%; paper
-  candidates only. Daily timeframe fails: RIVER 0 trades, FIGHT median -2.46%.
-  3-venue first 76 monitor snapshots: **0 profitable**, best net -$0.3209, 0 RPC
-  errors; older 2-venue run: 89 snapshots, 0 profitable.
+  Trend trailing scan: RIVER +12.48% (2 trades), FIGHT +26.97% (3); hourly
+  multi-split both 4/4, but daily fails and non-overlapping 250-bar walk-forward
+  fails (RIVER 1/4, median -1.06%; FIGHT 2/4, median -0.37%). Both are rejected
+  for live. 3-venue first 76 monitor snapshots: **0 profitable**, best net
+  -$0.3209, 0 RPC errors; older 2-venue run: 89 snapshots, 0 profitable.
   Five-venue cross-DEX best -$0.334 at 0.1 WBNB; triangular best -$0.466; no
   arb at those moments. A 5-venue monitor is running now. No wallet keys,
   signing or live orders. Notes:
