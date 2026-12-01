@@ -83,13 +83,17 @@ def get_token1(url: str, pair: str) -> str:
 
 
 def fetch_v2_pool(url: str, factory: str, token0: str, token1: str,
-                  symbol0: str, symbol1: str, fee_bps: float) -> tuple[V2Pool, str]:
+                  symbol0: str, symbol1: str, fee_bps: float,
+                  decimals0: int = 18,
+                  decimals1: int = 18) -> tuple[V2Pool, str]:
     pair = get_pair(url, factory, token0, token1)
     actual0 = get_token0(url, pair)
     actual1 = get_token1(url, pair)
     r0, r1, _ = get_reserves(url, pair)
     if actual0 == token0.lower():
-        pool = V2Pool(symbol0, symbol1, float(r0), float(r1), fee_bps)
+        pool = V2Pool(symbol0, symbol1, r0 / 10 ** decimals0,
+                      r1 / 10 ** decimals1, fee_bps, decimals0, decimals1)
     else:
-        pool = V2Pool(symbol0, symbol1, float(r1), float(r0), fee_bps)
+        pool = V2Pool(symbol0, symbol1, r1 / 10 ** decimals1,
+                      r0 / 10 ** decimals0, fee_bps, decimals1, decimals0)
     return pool, pair

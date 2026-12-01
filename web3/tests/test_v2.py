@@ -32,3 +32,13 @@ def test_v2_rejects_unknown_token() -> None:
         quote_v2(pool, "DAI", 1.0)
     with pytest.raises(ValueError):
         quote_v2(V2Pool("A", "B", 0, 1), "A", 1.0)
+
+
+def test_v2_decimals_are_recorded_and_validated() -> None:
+    pool = V2Pool("USDC", "WETH", 1_000_000.0, 500.0,
+                  decimals0=6, decimals1=18)
+    pool.validate()
+    assert pool.decimals0 == 6
+    assert pool.decimals1 == 18
+    with pytest.raises(ValueError):
+        V2Pool("A", "B", 1, 1, decimals0=-1).validate()

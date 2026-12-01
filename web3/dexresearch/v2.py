@@ -11,12 +11,16 @@ class V2Pool:
     reserve0: float
     reserve1: float
     fee_bps: float = 30.0
+    decimals0: int = 18
+    decimals1: int = 18
 
     def validate(self) -> None:
         if self.reserve0 <= 0 or self.reserve1 <= 0:
             raise ValueError("reserves must be positive")
         if not (0 <= self.fee_bps < 10_000):
             raise ValueError("fee_bps must be in [0, 10000)")
+        if not (0 <= self.decimals0 <= 36 and 0 <= self.decimals1 <= 36):
+            raise ValueError("decimals must be in [0, 36]")
 
 
 @dataclass(frozen=True)

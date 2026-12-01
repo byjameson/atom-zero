@@ -39,12 +39,13 @@ PYTHONPATH=. python -m dexresearch.cli arb-v2 `
 Latest checks:
 
 ```text
-web3/tests: 16 passed
+web3/tests: 17 passed
 BSC PancakeSwap WBNB/USDT pair (live RPC):
   pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae
-  1 WBNB quote -> 560.10 USDT, fee 25 bps
+  reserves 13,372 WBNB / 7,502,248 USDT
+  1 WBNB quote -> 559.59 USDT, fee 25 bps
 BSC Pancake/BiSwap scan (10 WBNB max, live):
-  best net -$0.224 at 0.1 WBNB; gas $0.09
+  best net -$0.249 at 0.1 WBNB; gas $0.09
   no profitable snapshot at that moment
 Solana Jupiter quote (live, read-only):
   1 SOL -> ~73.22 USDC, route BisonFi/Phoenix
@@ -54,8 +55,9 @@ v2 quote 1000 WETH at 1,000,000/2,000,000 reserves:
 
 The BSC connector is read-only: `eth_call` to the PancakeSwap/BiSwap
 factories and pairs, `getReserves()` and `getPair()`. No keys, no signing.
-A single snapshot with no arb does **not** prove arb never exists; it only says
-this snapshot was not profitable after fees/gas.
+Reserves are normalized by `decimals0`/`decimals1`; pass them for non-18-decimal
+tokens. A single snapshot with no arb does **not** prove arb never exists; it
+only says this snapshot was not profitable after fees/gas.
 
 Raw reserves are used directly; the quote assumes token_in and token_out share
 the same decimals. Normalize decimals before quoting mixed-decimal tokens.

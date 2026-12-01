@@ -34,7 +34,8 @@ def cmd_fetch_pool(args) -> int:
     chain = BSC
     pool, pair = fetch_v2_pool(
         args.rpc or chain.rpc_url, chain.factory, args.token0, args.token1,
-        args.symbol0, args.symbol1, args.fee_bps)
+        args.symbol0, args.symbol1, args.fee_bps,
+        decimals0=args.decimals0, decimals1=args.decimals1)
     result = {
         "chain": chain.name,
         "pair": pair,
@@ -61,7 +62,8 @@ def cmd_scan_bsc(args) -> int:
         try:
             pool, pair = fetch_v2_pool(
                 rpc, factory, args.token0, args.token1,
-                args.symbol0, args.symbol1, fee_bps)
+                args.symbol0, args.symbol1, fee_bps,
+                decimals0=args.decimals0, decimals1=args.decimals1)
             pools[name] = {"pool": pool, "pair": pair}
         except Exception as exc:  # read-only failure should not hide others
             errors[name] = f"{type(exc).__name__}: {str(exc)[:160]}"
@@ -154,6 +156,8 @@ def main() -> int:
     fetch.add_argument("--symbol0", default="WBNB")
     fetch.add_argument("--symbol1", default="USDT")
     fetch.add_argument("--fee-bps", type=float, default=25.0)
+    fetch.add_argument("--decimals0", type=int, default=18)
+    fetch.add_argument("--decimals1", type=int, default=18)
     fetch.add_argument("--rpc", default="")
     fetch.add_argument("--quote-in", default="")
     fetch.add_argument("--amount-in", type=float, default=0.0)
@@ -172,6 +176,8 @@ def main() -> int:
     scan.add_argument("--token1", default=USDT_BSC)
     scan.add_argument("--symbol0", default="WBNB")
     scan.add_argument("--symbol1", default="USDT")
+    scan.add_argument("--decimals0", type=int, default=18)
+    scan.add_argument("--decimals1", type=int, default=18)
     scan.add_argument("--token-in", default="WBNB")
     scan.add_argument("--max-input", type=float, default=10.0)
     scan.add_argument("--steps", type=int, default=200)

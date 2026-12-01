@@ -105,9 +105,9 @@ Snapshot: 2026-12-01, **3.7.0 is released** with the routed 300M bundle
   candidate yet. Plan/results: `docs/QUANT_ARM.md`,
   `quant/results/SUMMARY.md`. It does not place live orders by default.
 - **Web3 research arm (separate):** `web3/` has read-only Uniswap v2/v3 quotes,
-  cross-DEX arbitrage scanner, gas model and token allowlist. **16 tests passed**
+  cross-DEX arbitrage scanner, gas model and token allowlist. **17 tests passed**
   locally; live BSC PancakeSwap/BiSwap WBNB/USDT scan and a live Solana Jupiter
-  quote verified. Best BSC snapshot net was **-$0.224** at 0.1 WBNB (gas
+  quote verified. Best BSC snapshot net was **-$0.249** at 0.1 WBNB (gas
   $0.09), so no arb at that moment. No wallet keys, signing or live orders.
   Notes: `web3/README.md`.
 
