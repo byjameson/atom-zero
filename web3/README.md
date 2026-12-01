@@ -38,10 +38,10 @@ measure whether a spread survives **after** costs.
 
 ## Profit policy
 
-There is **no fixed 1% profit target** in this arm. The research exit is a
-trailing stop (plus a hard stop for tail risk), so winners are allowed to run;
-upside is not capped. Risk is bounded by position size and the hard stop, not by
-a small take-profit.
+There is **no fixed profit cap** in this arm. The research exit is a trailing
+stop (plus a hard stop for tail risk), so winners are allowed to run; upside is
+not capped. Risk is bounded by position size and the hard stop, not by a small
+take-profit.
 
 ## Quickstart
 

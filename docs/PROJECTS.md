@@ -55,7 +55,7 @@ clear.
   cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415
   USDT). Five-venue cross-DEX scan best -$0.334 at 0.1 WBNB.
 - Trailing-stop test (last 30%, 50 bps fees): ARIA safe **-0.27%**, EVAA
-  mintable **+7.25%** (rejected by security), AKE safe 0 trades. No fixed 1%
+  mintable **+7.25%** (rejected by security), AKE safe 0 trades. No fixed
   profit cap; exits are trailing/hard stops.
 - Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
   quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
