@@ -1,0 +1,11 @@
+{
+  "remote": "atomzero-archive/2026-12-02/models",
+  "files": [
+    "atom-zero-300m-v7.pt",
+    "atom-zero-300m-v4id-sft.pt",
+    "atom-zero-300m-v4bc-sft.pt",
+    "atom-zero-300m-v4copy3-sft.pt",
+    "atom-zero-300m-v4-raw.pt",
+    "atom-zero-300m-crisis.pt"
+  ]
+}

@@ -31,7 +31,7 @@ few auxiliary files (now being fixed).
 | Monitor long GPU jobs | PARTIAL | Launch script polls every 60s and auto-destroys; py-spy stack checks not used. |
 | HF-before-Vast workflow | DONE | v4 corpus/init on HF before the run; launch downloads from HF. |
 | GitHub Sponsors updated | DONE | Public page 4.0.0, $10k goal, $4.80/no-instance appeal; `funding.json` updated to 4.0.0. |
-| Storage Box as archive | PARTIAL | 2026-12-02: v4 raw, v4bc, v4copy3 verified; v4id uploading; v7 and crisis pending. |
+| Storage Box as archive | DONE | 2026-12-02/models: **6/6 files, 9.38 GB**, size-checked and SHA-256-verified; uploader moved out of the repo. |
 | Disk cleanup | PARTIAL | C: free **20.6GB**; negative routed bundles v9/v13/v20/v21/v23 deleted. |
 
 ## Fixes applied after the audit

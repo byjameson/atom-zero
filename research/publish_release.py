@@ -258,7 +258,7 @@ def _verify_plan(plan_path: Path, args, stage: Path, notes: Path) -> None:
     if not candidate_path.is_file():
         raise SystemExit("candidate JSON missing")
     candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
-    if args.version in {"3.8.0", "3.9.0", "4.0.0"}:
+    if args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0"}:
         from research.release_3_8_check import check_3_8
         strict = check_3_8(candidate)
         if not strict.get("release_ok"):

@@ -119,9 +119,10 @@ credit/result is clear.
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-390-sharper-copy-and-content-without-changing-behavior-1805`,
   X `https://x.com/aigokhan/status/2127938738345144732`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533704627716825088/`.
-- GitHub Sponsors profile and $10k goal updated to 4.0.0. Storage Box is
-  reachable with the corrected password (trailing dot); 2026-12-02 archive
-  upload is in progress. Medium skipped.
+- GitHub Sponsors profile and $10k goal updated to 4.0.0. Storage Box
+  `2026-12-02/models` is **complete: 6/6 files, 9.38 GB**, each size-checked
+  and SHA-256-verified (v4 raw, v4bc, v4copy3, v4id, v7, crisis). The uploader
+  was moved out of the repo and `tmp_*` is ignored. Medium skipped.
 - **v4id identity branch: negative for routing.** 1800-step identity/multi
   replay fixed single-turn answers and reached triage **0.95** / key **1.0**,
   but multi-identity drift was **0.725**; not bundled. Kept for a future

@@ -43,7 +43,7 @@ def main() -> int:
         candidate, parent_both=args.parent_both,
         parent_drift=args.parent_drift, parent_final=args.parent_final,
         min_both=args.min_both, max_drift=args.max_drift)
-    if args.version in {"3.8.0", "3.9.0", "4.0.0"}:
+    if args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0"}:
         strict = check_3_8(candidate)
         if not strict.get("release_ok"):
             print(json.dumps(strict, indent=2, sort_keys=True))
