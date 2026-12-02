@@ -52,6 +52,11 @@ Retention: the portfolio scores **19/30** on clean MBPP and **6/6** on the
 fresh agent suite, versus **16/30** and **4/6** for the base. This is a
 system-level skill-transfer demo, not a new weight update.
 
+Packaged portfolio agent gate (12 tasks): train **3/3**, holdout **3/3**,
+fresh **6/6**, all at pass@1 and pass@k. Release-candidate details:
+`docs/CODING_PORTFOLIO.md`; artifact:
+`research/results/portfolio_agent_gate.json`.
+
 ## Verified search (strongest system result)
 
 | Split | Base greedy | 6 samples + 1 repair | Portfolio union |

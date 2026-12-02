@@ -26,7 +26,12 @@
     "six_model_clean30": {"greedy": 19, "with_v4_repair": 19},
     "six_model_second30": {"greedy": 16, "with_v4_repair": 18},
     "agent_fresh": {"greedy": 6, "repair": 6, "tasks": 6},
-    "agent_gate": "pending"
+    "agent_gate": {
+      "train": {"pass_at_1": 3, "pass_at_k": 3, "tasks": 3},
+      "holdout": {"pass_at_1": 3, "pass_at_k": 3, "tasks": 3},
+      "fresh": {"pass_at_1": 6, "pass_at_k": 6, "tasks": 6},
+      "artifact": "research/results/portfolio_agent_gate.json"
+    }
   },
   "limits": [
     "Not a single model: the verifier selects among candidates, so compute is about 6x.",

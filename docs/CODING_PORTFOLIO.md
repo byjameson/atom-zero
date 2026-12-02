@@ -1,0 +1,89 @@
+# Atom Zero 1.5B coding portfolio — release candidate
+
+Status 2026-12-02: **release candidate, not published.** The adapters are
+research artifacts; no public model repo or PyPI release yet. This is a
+system-level package, not a new base model.
+
+## What it is
+
+Six candidates share the public `byjameson/atom-zero-1.5b` base:
+
+| Label | Role | Adapter |
+|---|---|---|
+| `base` | general base | — |
+| `lora_v1` | MBPP specialist | `/models/atom-zero-mbpp-lora-15b` |
+| `lora_v2` | hard-example specialist | `/models/atom-zero-mbpp-lora-15b-v2` |
+| `distill_v3` | teacher-distilled specialist | `/models/atom-zero-distill-v3` |
+| `distill_v4_pilot` | 100-task self-distilled | `/models/atom-zero-selfdistill-v4` |
+| `distill_v4_full` | 374-task self-distilled | `/models/atom-zero-selfdistill-v4-374` |
+
+The runner generates a patch with each candidate, runs the task tests in a
+sandbox, and returns the first passing patch. The verifier is the tests, not a
+learned router. Compute is about 6× a single model.
+
+## Measured results
+
+### Agent gate (new, 2026-12-02)
+
+| Split | Tasks | Portfolio pass@1 | Portfolio pass@k |
+|---|---:|---:|---:|
+| Train | 3 | **3/3** | **3/3** |
+| Holdout | 3 | **3/3** | **3/3** |
+| Fresh | 6 | **6/6** | **6/6** |
+
+Artifact: `research/results/portfolio_agent_gate.json`.
+
+### MBPP external split (541–570)
+
+Two attempts per candidate, test feedback, greedy:
+
+| Candidate | pass@1 | pass@2 |
+|---|---:|---:|
+| base | 16/30 | 17/30 |
+| v1 | 13/30 | 14/30 |
+| v2 | 11/30 | 12/30 |
+| v3 | 10/30 | 13/30 |
+| v4-pilot | 14/30 | 17/30 |
+| v4-full | 13/30 | 18/30 |
+| **Portfolio** | — | **22/30** |
+| Qwen2.5-1.5B | 18/30 | 18/30 |
+
+McNemar exact p≈0.22 (5 portfolio-only tasks vs 1 Qwen-only). Directional, not
+significant on 30 tasks.
+
+### Second split (571–600)
+
+The 6-model portfolio is 16/30 greedy and **18/30** with v4-full's repair;
+Qwen2.5-1.5B is 16/30. Combined 6-model harness: **37/60 vs 34/60** with
+repair.
+
+## Run it
+
+```bash
+python research/portfolio_runner.py \
+  --source-dir examples/agent_loop_fresh/roman_to_int \
+  --target-file buggy.py \
+  --test-command "python -m pytest test_buggy.py -q" \
+  --adapter base= \
+  --adapter lora_v1=/path/to/adapter
+```
+
+The adapter paths above are Modal volume paths. Download them to a local
+folder, or run the same script inside a Modal function with `/models` mounted.
+The base downloads from Hugging Face.
+
+## Limits
+
+- Not a single model; the portfolio is a verifier/search system.
+- 541–600 was used to gate v1/v3/v4; specialist rows are selection-aware.
+- MBPP-trained specialists do not beat Qwen2.5-1.5B raw pass@1.
+- Adapters are not publicly released; do not publish them without approval.
+- No AGI or autonomous self-improvement claim.
+
+## Release checklist
+
+- [x] Agent train/holdout/fresh gate: 12/12.
+- [x] External A 22/30 and B 18/30 with repair.
+- [ ] Decide adapter hosting (private HF vs public research release).
+- [ ] Model card and reviewer kit update for the packaged portfolio.
+- [ ] VM package tests and a clean quickstart.

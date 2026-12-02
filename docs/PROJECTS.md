@@ -419,6 +419,11 @@ current credit/result is clear.
   portfolio: 541–570 **19/30**; 571–600 **16/30 greedy / 18/30 with repair**;
   fresh **6/6**. Not promoted; no 4.2.0. Artifact:
   `research/results/gate_v4_374.json`.
+- **Coding portfolio release candidate (2026-12-02):** six candidates packaged
+  (`configs/coding_portfolio.json`, `docs/CODING_PORTFOLIO.md`,
+  `research/portfolio_runner.py`). Agent gate: train **3/3**, holdout **3/3**,
+  fresh **6/6** at pass@1 and pass@k. External A **22/30** vs Qwen 18/30;
+  6-model B **18/30** with repair. Adapters are not publicly released.
 - **6B-token pretrain runbook ready; free path parked:** corpus v6 is
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. The free staged plan

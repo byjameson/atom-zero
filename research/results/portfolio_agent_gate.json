@@ -1,0 +1,689 @@
+{
+  "base": "/models/atom-zero-1.5b-base",
+  "candidates": [
+    [
+      "base",
+      ""
+    ],
+    [
+      "lora_v1",
+      "/models/atom-zero-mbpp-lora-15b"
+    ],
+    [
+      "lora_v2",
+      "/models/atom-zero-mbpp-lora-15b-v2"
+    ],
+    [
+      "distill_v3",
+      "/models/atom-zero-distill-v3"
+    ],
+    [
+      "distill_v4_pilot",
+      "/models/atom-zero-selfdistill-v4"
+    ],
+    [
+      "distill_v4_full",
+      "/models/atom-zero-selfdistill-v4-374"
+    ]
+  ],
+  "results": {
+    "base": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "lora_v1": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "lora_v2": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "distill_v3": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "distill_v4_pilot": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "distill_v4_full": {
+      "train": [
+        {
+          "name": "chunk_list",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ],
+      "holdout": [
+        {
+          "name": "count_vowels",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ],
+      "fresh": [
+        {
+          "name": "dedupe_preserve",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "attempts": 2,
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "matrix_transpose",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "attempts": 1,
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "train": {
+      "tasks": 3,
+      "by_model": {
+        "base": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        },
+        "lora_v1": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        },
+        "lora_v2": {
+          "pass_at_1": 2,
+          "pass_at_k": 3
+        },
+        "distill_v3": {
+          "pass_at_1": 3,
+          "pass_at_k": 3
+        },
+        "distill_v4_pilot": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        },
+        "distill_v4_full": {
+          "pass_at_1": 1,
+          "pass_at_k": 2
+        }
+      },
+      "portfolio_pass_at_1": 3,
+      "portfolio_pass_at_k": 3,
+      "winners": {
+        "chunk_list": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "normalize_whitespace": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "merge_intervals": [
+          "lora_v2",
+          "distill_v3"
+        ]
+      }
+    },
+    "holdout": {
+      "tasks": 3,
+      "by_model": {
+        "base": {
+          "pass_at_1": 1,
+          "pass_at_k": 2
+        },
+        "lora_v1": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        },
+        "lora_v2": {
+          "pass_at_1": 3,
+          "pass_at_k": 3
+        },
+        "distill_v3": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        },
+        "distill_v4_pilot": {
+          "pass_at_1": 1,
+          "pass_at_k": 1
+        },
+        "distill_v4_full": {
+          "pass_at_1": 2,
+          "pass_at_k": 2
+        }
+      },
+      "portfolio_pass_at_1": 3,
+      "portfolio_pass_at_k": 3,
+      "winners": {
+        "count_vowels": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "parse_bool": [
+          "lora_v2"
+        ],
+        "flatten_once": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "fresh": {
+      "tasks": 6,
+      "by_model": {
+        "base": {
+          "pass_at_1": 4,
+          "pass_at_k": 4
+        },
+        "lora_v1": {
+          "pass_at_1": 5,
+          "pass_at_k": 5
+        },
+        "lora_v2": {
+          "pass_at_1": 4,
+          "pass_at_k": 5
+        },
+        "distill_v3": {
+          "pass_at_1": 4,
+          "pass_at_k": 5
+        },
+        "distill_v4_pilot": {
+          "pass_at_1": 4,
+          "pass_at_k": 4
+        },
+        "distill_v4_full": {
+          "pass_at_1": 3,
+          "pass_at_k": 4
+        }
+      },
+      "portfolio_pass_at_1": 6,
+      "portfolio_pass_at_k": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    }
+  }
+}

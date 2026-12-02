@@ -156,6 +156,12 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **19/30** on 541-570 (**22/30** in the external two-attempt harness, adding
   549); **16/30 greedy / 18/30 with repair** on 571-600; fresh **6/6**. No
   4.2.0. Artifact: `research/results/gate_v4_374.json`.
+- **Coding portfolio release candidate:** packaged
+  `configs/coding_portfolio.json`, `docs/CODING_PORTFOLIO.md` and
+  `research/portfolio_runner.py`. Agent gate **train 3/3, holdout 3/3, fresh
+  6/6** (pass@1 and pass@k). External A **22/30** vs Qwen 18/30; 6-model B
+  **18/30** with repair. Adapters are not public. Artifact:
+  `research/results/portfolio_agent_gate.json`.
 - **RLE skill demo (measured):** base **5/20**, v1 **5/20**, v2 **20/20**,
   v3 **20/20**, v4-pilot **1/20**; portfolio **20/20**. Retention: portfolio
   **19/30** clean and **6/6** fresh vs base **16/30** and **4/6**. Specialist
