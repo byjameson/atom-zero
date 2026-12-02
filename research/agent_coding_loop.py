@@ -62,6 +62,40 @@ def _extract_code(text: str) -> str:
     return text.strip() + "\n"
 
 
+def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256):
+    """Proposer backed by a Hugging Face chat model (the 1.5B bridge)."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(
+        model_name, trust_remote_code=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name, torch_dtype=torch.float16, device_map=device,
+        trust_remote_code=True)
+    model.eval()
+
+    def propose(task: CodingTask, current: str, last_error: str) -> str:
+        instruction = (
+            "Fix this Python file so the tests pass. Return only the "
+            "complete fixed file in one Python code block.\n\n"
+            f"File: {task.target_file}\n{current}\n\n"
+            f"Test failure:\n{last_error or 'none'}")
+        prompt = tokenizer.apply_chat_template(
+            [{"role": "user", "content": instruction}],
+            tokenize=False, add_generation_prompt=True)
+        inputs = tokenizer(prompt, return_tensors="pt").to(device)
+        with torch.inference_mode():
+            output = model.generate(
+                **inputs, max_new_tokens=max_new, do_sample=False,
+                pad_token_id=tokenizer.eos_token_id)
+        text = tokenizer.decode(
+            output[0][inputs["input_ids"].shape[1]:],
+            skip_special_tokens=True)
+        return _extract_code(text)
+
+    return propose
+
+
 def model_proposer(checkpoint: str, device: str = "cpu"):
     from research import product_suite
 
