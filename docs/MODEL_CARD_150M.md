@@ -13,6 +13,10 @@ tags:
 
 # Atom Zero 150M model card
 
+> The safety-routed local tier: **85.5%** exact copy, **~1.24 GB**, CPU or
+> small GPU. The 300M routed tier is the current chat/copy release; this 150M
+> tier remains the copy specialist.
+
 Version: model weights `3.5.0`; standalone `atomzero 4.1.0` (150M routed tier)<br>
 Last updated: 2026-12-01<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.

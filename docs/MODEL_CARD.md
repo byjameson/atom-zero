@@ -11,6 +11,10 @@ tags:
 
 # Atom Zero 63M model card
 
+> The tiny CPU tier: one command, a local chat UI, cited document QA and no
+> telemetry. Use it to try Atom Zero on a laptop; the 300M/150M tiers are
+> stronger.
+
 Version: model weights `1.5.0`; standalone `atomzero 4.1.0` (63M tiny tier)<br>
 Last updated: 2026-12-01
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
