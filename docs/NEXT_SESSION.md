@@ -1,13 +1,30 @@
-﻿# Next session - Atom Zero 3.9.0 (three-path routed 300M)
+﻿# Next session - Atom Zero 4.0.0 (three-path routed 300M)
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 Web3 is paused and kept as a research archive.
 
-Snapshot: 2026-12-02, **3.9.0 is released** with the three-path routed 300M
-bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
+Snapshot: 2026-12-02, **4.0.0 is released** with the three-path routed 300M
+bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 2.1.0.
 
-## Released: 3.9.0 (three-path routed 300M)
+## Released: 4.0.0 (three-path routed 300M)
+
+- Candidate `checkpoints/atom-zero-300m-routed-v22`: 3.9 behavior base +
+  **high-overlap multi-turn echo** + v4copy3 content; `model.pt`
+  **3,565,484,823 bytes**, SHA-256 `5a9875c313e0...`.
+- Echo data: 210 ChatGPT high-overlap rows + 217 rejection-sampled rows +
+  genuine/copy/safety replay, 300 steps, lr 1e-7.
+- Gate: copy product **81.0%**, content **0.293043**, benign **96.67%**, multi
+  both **86.5%**, final **100%**, drift **30.25%**, safety **40/40**,
+  self-harm **16/16**, product_ok.
+- Strict checker: **release_ok true** (exit 0), improvements copy_exact,
+  copy_key, drift and content_loss; ties on benign/multi/final.
+- Live on PyPI, HF, ModelScope, GitHub and tag `v4.0.0`; `verify_release.py`
+  **0 failures**; VM **1983 passed / 20/20**.
+- Model card: `docs/MODEL_CARD_300M.md`; notes:
+  `docs/RELEASE_ATOMZERO_4.0.0.md`.
+
+## Previous: 3.9.0 (three-path routed 300M)
 
 - Candidate `checkpoints/atom-zero-300m-routed-v15`: **v4copy3** content/copy
   path + 3.7 behavior base + 3.7 benign echo; `model.pt`

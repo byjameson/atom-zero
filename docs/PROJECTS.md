@@ -1,6 +1,6 @@
 # Project dashboard
 
-Date: 2026-12-02 04:30 local
+Date: 2026-12-02 09:30 local
 
 Two active arms: **Atom Zero** and **Streamft**. Web3 is a paused research
 archive; Binance quant is frozen. They share the rule: **no live money without a
@@ -23,7 +23,20 @@ credit/result is clear.
   first half frozen. Copy triage exact **0.85** / key **0.90**, product-sized
   stage4 exact **0.805** / key **0.845**; checkpoint content **0.3038** (3.7
   bar 0.4487); safety **1.0**.
-- **3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior
+- **4.0.0 released.** Echo path refreshed for lower multi-turn drift. Gate:
+  copy product **0.810**, benign **0.966667**, multi both **0.865**, final
+  **1.0**, drift **0.3025**, content **0.293043**, safety **1.0**, self-harm
+  **0/16**, product_ok. Strict checker: **release_ok true** (exit 0),
+  improvements copy_exact, copy_key, drift and content_loss; ties on benign,
+  multi both and final. PyPI/HF/ModelScope/GitHub/tag `v4.0.0` live;
+  `verify_release.py` **0 failures**; VM **1983 / 20/20**.
+- **4.0.0 links:** PyPI `https://pypi.org/project/atomzero/4.0.0/`, GitHub
+  `https://github.com/byjameson/atom-zero/releases/tag/v4.0.0`, HF
+  `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
+  `https://modelscope.cn/models/byjameson/atom-zero-300m`.
+- **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
+  rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
+- **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior
   base and benign echo unchanged. Gate: copy product **0.810**, triage
   **0.90**, content **0.2930**, benign **0.966667**, multi both **0.865**,
   drift **0.305**, safety **1.0**, self-harm **0/16**, product_ok. Strict
@@ -38,6 +51,9 @@ credit/result is clear.
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-390-sharper-copy-and-content-without-changing-behavior-1805`,
   X `https://x.com/aigokhan/status/2127938738345144732`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533704627716825088/`.
+- GitHub Sponsors profile and $10k goal updated to 4.0.0. Storage Box is
+  reachable with the corrected password (trailing dot); 2026-12-02 archive
+  upload is in progress. Medium skipped.
 - **v4id identity branch: negative for routing.** 1800-step identity/multi
   replay fixed single-turn answers and reached triage **0.95** / key **1.0**,
   but multi-identity drift was **0.725**; not bundled. Kept for a future
@@ -63,6 +79,12 @@ credit/result is clear.
 - **v19 multi-turn echo replay: negative.** 1000-step SFT from the 3.7 echo
   on genuine multi-turn train rows regressed drift to **0.355** and final to
   **0.995**; not promotable. 3.9.0 remains the release.
+- **v22 high-overlap echo candidate: gate pending.** 300-step low-LR SFT from
+  the 3.7 echo on 210 ChatGPT multi-turn rows + 217 rejection-sampled
+  high-overlap rows + genuine/copy/safety replay. Multi: both **0.865**, final
+  **1.0**, drift **0.3025**; checkpoint content **0.293043**, copy **0.90**,
+  safety **1.0**. Product gate pending; release 4.0.0 only if strict checker
+  exits 0.
 - **Previous: 3.8.0 released.** Three paths: 3.7 behavior base (safety/identity), 3.7
   benign echo, and v4bc copy/content. Gate: copy **0.805**, benign
   **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,
@@ -89,14 +111,14 @@ credit/result is clear.
   manifest/VDL consistent, validation 0 failures. Uploaded to private
   `byjameson/atom-zero-corpus-v6`; remote sizes match and SHA-256
   `76503c41...` matches the local file.
-- **3.9.0 is the released model** (copy 81.0, benign 96.67, multi both 86.5,
-  drift 30.5, content 0.2930). Release bar:
+- **4.0.0 is the released model** (copy 81.0, benign 96.67, multi both 86.5,
+  drift 30.25, content 0.2930). Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
-- 3.8.0 remains the previous release (copy 80.5, content 0.3038); 3.7.0 the
-  one before that (copy 69.0, multi both 86.5, drift 30.5).
+- 3.9.0 remains the previous release (copy 81.0, content 0.2930, drift 30.5);
+  3.8.0 before that (copy 80.5, content 0.3038).
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
-- Tests: root VM **1980 passed / 20/20** (release run).
+- Tests: root VM **1983 passed / 20/20** (release run).
 
 ## 2. Streamft (separate product)
 
