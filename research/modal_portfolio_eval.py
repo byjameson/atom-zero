@@ -34,6 +34,7 @@ CANDIDATES = [
     ("lora_v1", "/models/atom-zero-mbpp-lora-15b"),
     ("lora_v2", "/models/atom-zero-mbpp-lora-15b-v2"),
     ("distill_v3", "/models/atom-zero-distill-v3"),
+    ("distill_v4_pilot", "/models/atom-zero-selfdistill-v4"),
 ]
 
 
@@ -185,7 +186,7 @@ def run(start: int = 30) -> dict:
         "mbpp_clean30": {"summary": summarize(mbpp, labels), "tasks": mbpp},
         "agent_fresh": {"summary": summarize(fresh, labels), "tasks": fresh},
     }
-    (Path("/skills") / f"portfolio_eval_4m_{start}_{start + 30}.json").write_text(
+    (Path("/skills") / f"portfolio_eval_5m_{start}_{start + 30}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
     return {key: report[key]["summary"] for key in
