@@ -3,9 +3,8 @@
 Date: 2026-12-02 09:30 local
 
 Two active arms: **Atom Zero** and **Streamft**. Web3 is a paused research
-archive; Binance quant is frozen. They share the rule: **no live money without a
-gate**, and no new Vast spend on the Atom Zero line until the current
-credit/result is clear.
+archive. They share the rule: **no live money without a gate**, and no new Vast
+spend on the Atom Zero line until the current credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
@@ -295,15 +294,7 @@ credit/result is clear.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 
-## 3. Web3 (PAUSED) / Binance quant (FROZEN)
-
-### Binance quant — FROZEN
-
-- Stopped by user request on 2026-12-01; focus moved to Atom Zero and Streamft.
-- `quant/` keeps the negative-results archive: **36 tests passed**, every
-  walk-forward (5m/15m/1h, BTC/ETH) failed; funding carry is thin/negative after
-  realistic fees. Evidence: `quant/results/SUMMARY.md`.
-- Do not add new Binance strategies unless the user explicitly reopens it.
+## 3. Web3 (PAUSED)
 
 ### Web3 — PAUSED
 
@@ -367,7 +358,7 @@ credit/result is clear.
 ## Cross-project rules
 
 1. Atom Zero model releases require the full gate and VM evidence.
-2. Quant/web3 never gets live funds without paper + small-live + kill switch.
+2. Web3 never gets live funds without paper + small-live + kill switch.
 3. Vast is only for jobs the host cannot run; one Atom Zero instance at a time.
 4. Every new 0.1 release gets new posts, profile updates and a sponsor update.
 5. Keep negative results; they are part of the registry.

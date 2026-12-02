@@ -280,10 +280,6 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   deferred (~$27.5); its corpus build/upload is free and can continue.
 - **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
   3.7.0. A raw-loss win alone is not a release.
-- **Quant arm (FROZEN):** Binance quant work stopped by user request on
-  2026-12-01; `quant/` is kept as a negative-results archive. **36 tests**,
-  90-day 5m/15m and 365-day 1h walk-forwards all failed; funding carry is thin
-  or negative after realistic fees. No live orders. See `quant/results/SUMMARY.md`.
 - **Web3 research arm (PAUSED):** **paused by user request on 2026-12-01**;
   all collectors, monitors and 10s price loops are stopped. The code and
   negative results are kept as an archive. `web3/` has read-only Uniswap v2/v3
