@@ -366,8 +366,10 @@ current credit/result is clear.
   `ai1-1-cpu` job was created successfully (then deleted), but every GPU
   flavor — `a100-1-gpu` ($3.35/h), `l4-1-gpu` ($0.91/h), etc. — returns
   **HTTP 402 Payment Required**. This is a GPU quota/eligibility restriction
-  on the project, not a missing payment method. A support ticket/quota grant
-  is required before AI Training GPU jobs can run.
+  on the project, not a missing payment method. **Support ticket
+  `CS17285984`** was opened (State **New**, priority 4 Low) with the CPU/GPU
+  evidence, payment method and $200 FREETRIAL details; waiting for OVH to
+  grant AI Training GPU quota.
 
 ## 2. Streamft (separate product)
 

@@ -152,9 +152,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   (remaining $200, valid to 2027-01-02) and VISA 6812 is a confirmed default
   payment method. A CPU `ai1-1-cpu` job was created and deleted successfully,
   but every GPU flavor (A100 $3.35/h, L4 $0.91/h) returns **402 Payment
-  Required**. This is a GPU quota/eligibility restriction; need an OVH
-  support ticket/quota grant. The full 374 v4 is running on Modal A100
-  meanwhile.
+  Required**. This is a GPU quota/eligibility restriction; **ticket
+  CS17285984** is open (New, priority 4 Low) requesting the GPU quota. The
+  full 374 v4 is running on Modal A100 meanwhile.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the
