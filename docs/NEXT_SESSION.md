@@ -32,9 +32,15 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
   X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent
   activity, GitHub issue `https://github.com/byjameson/atom-zero/issues/1`.
-- **4.1 candidate:** 32 ChatGPT-rewritten hard-zero prompts + 120 high-overlap
-  + 80 multi replay + 40 benign; 300-step echo SFT from 4.0.
-  `research/results/sft300_hardzero.json` and the multi gate are pending.
+- **4.1 candidate: rejected.** 32 ChatGPT-rewritten hard-zero prompts + 120
+  high-overlap + 80 multi replay + 40 benign; 300-step echo SFT from 4.0.
+  Drift **0.300**, both **0.865**, turn **0.93**, final **0.99**; final
+  regressed from 1.0, so no release. Registry row `4e9b0576d665`. The routed
+  v23 bundle was deleted; the echo checkpoint remains.
+- **Launch/demo:** README hero + cited-answer screenshot; dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
+  X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent
+  activity. Local demo at `127.0.0.1:8013`. Show HN blocked (not logged in).
 
 ## Previous: 3.9.0 (three-path routed 300M)
 

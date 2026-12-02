@@ -46,6 +46,16 @@ credit/result is clear.
   activity, GitHub issue `https://github.com/byjameson/atom-zero/issues/1`.
   Sponsors goal text now says the credit is nearly exhausted. ModelScope
   profile fixed to 4.0.0 through the users/info API.
+- **Launch/demo milestone.** README now leads with "ask your documents, on
+  your own machine", a `pip install` + `atomzero-quickstart` block and a real
+  cited-answer screenshot (`docs/assets/atomzero-demo-63m.jpeg`). Local demo
+  verified at `127.0.0.1:8013`: "What is the launch code?" -> L-7781 with
+  `launch_policy.txt`. New posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
+  X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent
+  activity. Show HN is blocked: not logged in on news.ycombinator.com.
+  Positioning/launch plan in `docs/POSITIONING.md`; Show HN draft in
+  `docs/drafts/SHOW_HN_DEMO.md`.
 - **4.1 hard-zero echo: negative.** Mined 224 multi-turn train prompts;
   52 zero-overlap replies, of which 20 greeting rows are unfixable by content
   overlap. ChatGPT rewrote the 32 non-greeting prompts; all 32 targets have
