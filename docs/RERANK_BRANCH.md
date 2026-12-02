@@ -74,6 +74,11 @@ Full 200-row suite, not the prefix probe:
 - identity final **20/20**
 - 50-reply human spot-check for keyword stuffing or stilted answers
 
+Product integration already exists behind an opt-in: `atomzero` accepts
+`--best-of N`, and `/generate` accepts `"best_of": N` per request. Candidate 0
+is greedy, so the default `best_of=1` is unchanged. A 49M HTTP smoke test
+returned `stop: best_of` for both a prompt and a chat message.
+
 If the full run passes, integrate it into the product path:
 
 1. Add `--rerank-samples` to the multi-turn benign path in
