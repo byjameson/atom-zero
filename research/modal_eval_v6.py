@@ -13,7 +13,7 @@ app = modal.App("atom-zero-eval-v6")
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
-    .pip_install("torch", "numpy", "sentencepiece")
+    .pip_install("torch", "numpy", "sentencepiece", "tokenizers")
 )
 models = modal.Volume.from_name("atom-zero-models", create_if_missing=True)
 
