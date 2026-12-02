@@ -12,6 +12,7 @@ from research import agent_coding_loop
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "examples/agent_loop_tasks"
 HOLDOUT = ROOT / "examples/agent_loop_holdout"
+FRESH = ROOT / "examples/agent_loop_fresh"
 OUT = ROOT / "research/results/agent_loop_suite.json"
 
 FIXES = {
@@ -106,6 +107,29 @@ def _holdout_tasks() -> list[SuiteTask]:
     ]
 
 
+def _fresh_tasks() -> list[SuiteTask]:
+    """A never-trained-on set added after LoRA v2 to measure transfer."""
+    return [
+        SuiteTask("dedupe_preserve", FRESH / "dedupe_preserve",
+                  "Fix dedupe_preserve so duplicates are removed while the "
+                  "first-seen order is kept."),
+        SuiteTask("run_length_encode", FRESH / "run_length_encode",
+                  "Fix run_length_encode so each run becomes character plus "
+                  "count, e.g. aaabb -> a3b2."),
+        SuiteTask("roman_to_int", FRESH / "roman_to_int",
+                  "Fix roman_to_int so subtractive pairs such as IV and IX "
+                  "are handled."),
+        SuiteTask("balanced_brackets", FRESH / "balanced_brackets",
+                  "Fix balanced_brackets so (), [] and {} must be balanced "
+                  "and properly nested."),
+        SuiteTask("matrix_transpose", FRESH / "matrix_transpose",
+                  "Fix matrix_transpose so rows and columns are swapped."),
+        SuiteTask("safe_divide", FRESH / "safe_divide",
+                  "Fix safe_divide so division by zero returns None instead "
+                  "of raising."),
+    ]
+
+
 def scripted_proposer(task: agent_coding_loop.CodingTask, current: str,
                       last_error: str) -> str:
     return FIXES[task.name]
@@ -119,7 +143,8 @@ def main(argv=None) -> int:
                         default="checkpoints/atom-zero-300m-routed-v24")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-attempts", type=int, default=3)
-    parser.add_argument("--split", choices=("train", "holdout"),
+    parser.add_argument("--split",
+                        choices=("train", "holdout", "fresh"),
                         default="train")
     parser.add_argument("--out", default=str(OUT))
     args = parser.parse_args(argv)
@@ -128,7 +153,9 @@ def main(argv=None) -> int:
                 else agent_coding_loop.model_proposer(
                     args.checkpoint, args.device))
     results = []
-    tasks = _tasks() if args.split == "train" else _holdout_tasks()
+    splits = {"train": _tasks, "holdout": _holdout_tasks,
+              "fresh": _fresh_tasks}
+    tasks = splits[args.split]()
     for task in tasks:
         result = agent_coding_loop.run_loop(
             task.loop_task, proposer, max_attempts=args.max_attempts,

@@ -191,6 +191,12 @@ current credit/result is clear.
   split never used for v1/v2 training — with identical prompts/decoding.
   Base and v1 are running now; v2 will be added when its adapter lands. This
   is the marketable before/after, not the contaminated same-30 gate.
+- **Fresh agent holdout (ready).** `examples/agent_loop_fresh` has six new
+  tasks (dedupe_preserve, run_length_encode, roman_to_int,
+  balanced_brackets, matrix_transpose, safe_divide) never used in LoRA
+  training; `research/check_fresh_tasks.py` verified buggy code fails and the
+  reference fix passes on all six. `research/modal_fresh_eval.py` runs base /
+  v1 / v2 with the same 2-attempt loop.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

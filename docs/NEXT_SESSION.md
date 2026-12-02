@@ -123,6 +123,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **Clean 30 benchmark running:** `research/modal_clean30_benchmark.py` runs
   base 1.5B, LoRA v1 and v2 on MBPP `validation[30:60]` (never trained on),
   same prompts/decoding; base/v1 now, v2 when its adapter lands.
+- **Fresh agent holdout ready:** `examples/agent_loop_fresh` has six new
+  tasks never used in LoRA training; `research/check_fresh_tasks.py` verified
+  buggy code fails and the reference fix passes on all six.
+  `research/modal_fresh_eval.py` runs base / v1 / v2 on them.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
