@@ -79,6 +79,13 @@ one unique win over the base (task 547), and the two-model union reaches
 **18/30**, matching Qwen2.5-1.5B. That union is the only defensible parity
 claim.
 
+**Split caveat.** These 30 tasks (MBPP `validation[30:60]`, ids 541–570) were
+never used for training, but they were used to gate the v1/v3/v4 specialists.
+The base model and every external model are clean on this split; treat the
+specialist rows as selection-aware. The portfolio experiment below is
+therefore a system-level result with tests available, not a clean
+single-model generalization claim.
+
 ## What it is not
 
 - Not a general-purpose chatbot that beats frontier models.
