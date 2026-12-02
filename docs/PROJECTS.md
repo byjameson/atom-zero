@@ -211,13 +211,20 @@ current credit/result is clear.
   supplies unique wins on 571-600 (574, 599). This is the strongest
   system-level evidence: specialists are complementary, and the verifier
   selects the right one.
-- **Best-of-6 + repair (done for 541-570; confirmation running).** On clean
-  30, base: greedy **16/30**, greedy + 6 samples **18/30 (60%)**. LoRA v2:
-  greedy **11/30**, greedy + 6 samples **18/30**, plus one feedback repair
-  **20/30 (66.7%)**. Seven tasks pass only with sampling (549, 555, 558, 562,
-  564, 567, 568) and two only after repair (544, 550). Test execution is the
-  verifier; no human labels or ground-truth code are used at eval time. The
-  same search on 571-600 is running to test whether the gain replicates.
+- **Verified search: mechanism confirmed, exact 20/30 is split-specific.**
+  On 541-570, base greedy **16/30** → **18/30** with 6 samples; LoRA v2
+  greedy **11/30** → **18/30** with 6 samples → **20/30 (66.7%)** with one
+  repair. On 571-600, base greedy **7/30** → **16/30** with 6 samples + one
+  repair; v2 greedy **11/30** → **15/30**. So the 20/30 result does **not**
+  replicate for v2 on the harder split, but the search mechanism is real:
+  base more than doubles (7 → 16) and the best verified candidate pool is
+  **18/30** on 571-600.
+- **Combined verified candidate pool: 22/30 and 18/30.** Union of the greedy
+  portfolio (19/30 and 13/30) with verified search (18/30 and 16/30):
+  541-570 = **22/30 (73.3%)**, 571-600 = **18/30 (60%)**. Baseline base is
+  **16/30** and **7/30**. This is an oracle union over candidates that all
+  passed the same tests, not a single-model score; compute is higher. It is
+  the strongest clean system-level result so far.
 - **Teacher-distilled v3 (running).** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
   repairs the MBPP `validation[:30]` failures; its verified solutions plus
   the student's own verified dev solutions and 100 general rows train a light

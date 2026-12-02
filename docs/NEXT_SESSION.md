@@ -119,11 +119,12 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   The 24/30 was memorization; v2 is not promoted.
 - **Clean 30 benchmark done:** base 1.5B **16/30** pass@1, v1 **13/30**, v2
   **11/30**; pass@2 17/13/11. LoRA SFT currently hurts held-out coding.
-- **Best-of-6 + repair on clean 30 (done):** base greedy **16/30** → **18/30**
-  with 6 verified samples; LoRA v2 greedy **11/30** → **18/30** with 6
-  samples → **20/30 (66.7%)** with one feedback repair. v2-only sampling wins:
-  549, 555, 558, 562, 564, 567, 568; repair-only: 544, 550. This is the
-  strongest clean result so far.
+- **Verified search (done, both splits):** 541-570 base **16→18/30**, v2
+  **11→20/30** with 6 samples + 1 repair. 571-600 base **7→16/30**, v2
+  **11→15/30**. The exact 20/30 is v2/split-specific; the mechanism is real.
+- **Combined verified candidate pool:** 541-570 **22/30 (73.3%)**, 571-600
+  **18/30 (60%)**, versus base 16/30 and 7/30. Union of greedy portfolio and
+  verified search; oracle over test-passing candidates, higher compute.
 - **Execution-verified portfolio (done, both clean splits):** 541-570:
   base **16/30**, v1 **13/30**, v2 **11/30**, portfolio **19/30**. 571-600:
   base **7/30**, v1 **9/30**, v2 **11/30**, portfolio **13/30**. Fresh six:
