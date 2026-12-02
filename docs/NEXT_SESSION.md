@@ -5,6 +5,10 @@
 - **1.5B v6 pretrain stopped cleanly at step 25,851 / 45,777.** Last
   checkpoint is on the Modal volume at
   `/models/atom-zero-300m-v6-1p5b/model.pt` (save at step 25,500, committed).
+  **This was a hard stop, not a pause:** all Modal apps are `stopped` with 0
+  tasks; no GPU instance is running. A resume attempt failed immediately at
+  checkpoint load (`torch_rng` Tensor truthiness) and was fixed in commit
+  `4ed3e28`; the resume command below is safe.
   Resume with:
   ```powershell
   python -m modal run --detach research/modal_pretrain_v6.py --gpu a100
