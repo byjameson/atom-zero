@@ -201,16 +201,23 @@ current credit/result is clear.
   `dedupe_preserve` on attempt 2). This is the first clean evidence that MBPP
   training gave the model skills the base lacked, but it also shows the
   forgetting trade-off. Details in `atom-zero-skills/fresh_eval.json`.
-- **Execution-verified portfolio (done).** Base + v1 + v2, greedy, tests pick
-  the first passing candidate. Clean 30 (541-570): base **16/30**, v1
-  **13/30**, v2 **11/30**, portfolio **19/30 (63.3%)**. Second clean 30
-  (571-600): base **7/30**, v1 **9/30**, v2 **11/30**, portfolio **13/30
-  (43.3%)**. The portfolio beats the base on both held-out splits (+3 and
-  +6 tasks). Fresh six, repeated on both runs: base **4/6**, v1 **5/6**, v2
-  **4/6**, portfolio **6/6 (100%)**. v1 supplies unique wins on 541-570; v2
-  supplies unique wins on 571-600 (574, 599). This is the strongest
-  system-level evidence: specialists are complementary, and the verifier
-  selects the right one.
+- **Execution-verified portfolio (done, 3 and 4 models).** Greedy candidates,
+  tests pick the first passing candidate. Clean 30 (541-570): base **16/30**,
+  v1 **13/30**, v2 **11/30**, v3 **10/30**, portfolio **19/30 (63.3%)**.
+  Second clean 30 (571-600): base **7/30**, v1 **9/30**, v2 **11/30**, v3
+  **9/30**, 3-model portfolio **13/30**, 4-model portfolio **14/30 (46.7%)**
+  — v3's only unique win is **573**. Fresh six: base **4/6**, v1 **5/6**, v2
+  **4/6**, v3 **4/6**, portfolio **6/6 (100%)**. This is the strongest
+  system-level evidence: a specialist that is worse overall can still add a
+  unique skill, and the verifier extracts it.
+- **Next controller recipe (v4): self-distillation at scale.** v3's bottleneck
+  was data: the 7B teacher verified only **6/17** dev failures and the adapter
+  trained on **144 rows**. v4 should generate verified solutions with the
+  model family itself (base + v1 + v2, best-of-6 + repair) on **100-374 MBPP
+  train tasks**, mix **70% replay** (base/general code) with 30% self-generated
+  hard examples, and train a light rank-8 adapter. Gate on both clean splits
+  and require a unique portfolio win; otherwise record the negative. The full
+  run needs the incoming GPU credit; a 100-task pilot can run on Modal T4.
 - **Verified search: mechanism confirmed, exact 20/30 is split-specific.**
   On 541-570, base greedy **16/30** → **18/30** with 6 samples; LoRA v2
   greedy **11/30** → **18/30** with 6 samples → **20/30 (66.7%)** with one
