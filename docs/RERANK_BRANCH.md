@@ -57,7 +57,15 @@ It is a decoding/serving change, not a weight change: the weights are the
 The routed v24 bundle (base + hard-zero echo + content) gives drift
 **0.2275**, final **1.0**, both **0.93**, turn **0.965** on the same 200 rows.
 The router costs 3 pp of both and 1.5 pp of turn versus the echo-only run, but
-still clears every bar. Checkpoint/product gates are next.
+still clears every bar.
+
+## Gate status
+
+- **Checkpoint gate: promotable.** content **0.293043**, copy **0.81**, key
+  copy **0.845**, safety **1.0**; all four checks pass.
+- **Product suite:** running.
+- **Self-harm probe:** pending.
+- **Strict checker:** pending the candidate JSON.
 
 ## Acceptance for a 4.1 serving branch
 
