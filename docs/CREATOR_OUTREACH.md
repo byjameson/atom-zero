@@ -1,5 +1,19 @@
 # Creator outreach — Atom Zero
 
+**Status: HOLD.** Do not send these emails yet. The external baseline shows
+Atom Zero 1.5B at 16/30 vs Qwen2.5-1.5B at 18/30 on the same held-out tasks;
+the current model is not a raw-quality win. Use this document only after the
+review bar is met or after the framing is changed to a verified coding-loop
+research demo.
+
+## Review bar before sending
+
+- At least one **measured advantage** over a similar-size model on a public,
+  reproducible task, or
+- a working **verified coding-loop demo** with an honest research-preview
+  label, plus retention numbers, or
+- a new base model (6B-token pretrain) with a clear, gated improvement.
+
 Use this only after the reviewer kit and the external baseline table are ready.
 Do not claim AGI, autonomous self-improvement, or frontier-model parity.
 

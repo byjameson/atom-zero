@@ -153,6 +153,14 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **19/30** clean and **6/6** fresh vs base **16/30** and **4/6**. Specialist
   skills are not interchangeable; the verifier portfolio is the stability
   mechanism. Artifact: `atom-zero-skills/rle_demo.json`.
+- **Reviewer outreach: HOLD.** External baseline: Atom Zero 1.5B **16/30**,
+  Qwen2.5-1.5B **18/30**, LoRA v2 **11/30** on the same held-out tasks. Not a
+  raw-quality win; pitch only the verified loop/portfolio, not a better coding
+  model. `docs/REVIEWER_KIT.md` and `docs/CREATOR_OUTREACH.md` are ready but
+  on hold.
+- **6B-token pretrain runbook:** corpus v6 **6,000,003,750 tokens**, ~40.6 h,
+  ~$27.5 Vast or ~$136 OVH A100; see `docs/6B_PRETRAIN_RUNBOOK.md`. Next base
+  improvement once GPU quota/budget is available.
 - **OVH AI Training blocked by GPU quota:** $200 FREETRIAL credit is active
   (remaining $200, valid to 2027-01-02) and VISA 6812 is a confirmed default
   payment method. A CPU `ai1-1-cpu` job was created and deleted successfully,

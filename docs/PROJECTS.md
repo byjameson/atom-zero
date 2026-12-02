@@ -388,6 +388,18 @@ current credit/result is clear.
   self-improvement and not a new weight update. Artifact:
   `atom-zero-skills/rle_demo.json`.
 
+- **Reviewer outreach: HOLD.** External baseline on the same 30 held-out MBPP
+  tasks: Atom Zero 1.5B **16/30 pass@1, 17/30 pass@2**; Qwen2.5-1.5B
+  **18/30 / 18/30**; Atom Zero + LoRA v2 **11/30 / 11/30**. The current model
+  is close to its base but not a raw-quality win, so do not pitch it as a
+  better coding model. The defensible story is the verified coding loop and
+  portfolio, not raw pass@1. `docs/REVIEWER_KIT.md` and
+  `docs/CREATOR_OUTREACH.md` are ready but on hold.
+- **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**
+  (12 GB, validated); the run is ~40.6 h, ~**$27.5** on Vast or ~**$136** on
+  OVH A100. See `docs/6B_PRETRAIN_RUNBOOK.md`. This is the next base-model
+  improvement; it needs the OVH GPU quota or Vast budget.
+
 ## 2. Streamft (separate product)
 
 - Released **1.2.0** (resumable **LM-shard** training: sampler RNG, shard

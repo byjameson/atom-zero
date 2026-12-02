@@ -1,0 +1,62 @@
+# 300M @ 6B tokens — pretrain runbook
+
+Status: **ready, blocked on GPU budget.** The OVH AI Training GPU quota ticket
+is `CS17285984`; the $200 FREETRIAL credit is active but GPU jobs return 402.
+
+## Why this run
+
+The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
+Corpus v6 is **6,000,003,750 tokens** (21 tokens/parameter) and is already
+built and validated. This is the highest expected capability gain per dollar
+before changing model size.
+
+## Assets
+
+- Corpus: `data/scratch_corpus_v6/tokens.bin` — **12,000,007,500 bytes**,
+  **6,000,003,750 uint16 tokens**, EOF = VDL = path size, manifest consistent,
+  tail sample 0 invalid tokens.
+- HF upload is still pending; do it before renting so the instance downloads
+  instead of uploading.
+- Training script: `scripts/vastai/pretrain_300m.sh`.
+- Model: dim 1280, 14 layers, 16 heads, ff 5120, seq 512.
+
+## Run
+
+```bash
+# 6B / (batch 8 * grad_accum 8 * seq 512) ~= 183,105 steps
+STEPS=183105 \
+BATCH=8 GRAD_ACCUM=8 SEQ=512 LR=3e-4 \
+RUN_NAME=atom-zero-300m-v6 \
+bash scripts/vastai/pretrain_300m.sh
+```
+
+For a Vast launch, use `scripts/vastai/launch_pretrain.py` with
+`--hf-corpus-repo`, `--steps 183105`, `--max-hours 42` and the current
+`--dph`. For OVH AI Training, run the same shell script in the job container
+with the corpus on a mounted volume; `a100-1-gpu` is $3.35/h.
+
+## Cost
+
+- Vast 24 GB class: ~40.6 h, ~**$27.5** at the current rate.
+- OVH A100-40GB: ~40.6 h, **~$136** at $3.35/h (inside $200, but less
+  efficient than Vast).
+- Check the budget before launch; keep a reserve for download/destroy.
+
+## Gate
+
+Do not promote on loss alone. Require:
+
+- held-out raw loss better than 4.1.0;
+- copy exact and multi-turn drift not worse than 4.1.0;
+- safety 40/40 and self-harm 16/16;
+- a clean product-suite pass.
+
+If any bar regresses, keep 4.1.0 and record the negative branch.
+
+## Risks
+
+- 40 h job: checkpoint every 500 steps; auto-destroy; monitor the log.
+- The 6B corpus is natural-text-heavy (FineWeb-Edu 62.8%, code 20%); it is a
+  base-capability run, not a chat SFT.
+- Do not mix this run with the coding-controller experiments; they are separate
+  branches.
