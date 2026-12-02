@@ -68,9 +68,12 @@ python research/portfolio_runner.py \
   --adapter lora_v1=/path/to/adapter
 ```
 
-The adapter paths above are Modal volume paths. Download them to a local
-folder, or run the same script inside a Modal function with `/models` mounted.
-The base downloads from Hugging Face.
+The adapter paths above are Modal volume paths. Download them locally, or run
+with `/models` mounted. The config is `configs/coding_portfolio.json`.
+
+End-to-end runner smoke (fresh `run_length_encode`): base **0/0**, LoRA v1
+**1/1**, winner **lora_v1**; artifact
+`research/results/portfolio_runner_smoke.json`.
 
 ## Limits
 
