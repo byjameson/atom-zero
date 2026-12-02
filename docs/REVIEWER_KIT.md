@@ -52,6 +52,18 @@ Retention: the portfolio scores **19/30** on clean MBPP and **6/6** on the
 fresh agent suite, versus **16/30** and **4/6** for the base. This is a
 system-level skill-transfer demo, not a new weight update.
 
+## Verified search (strongest system result)
+
+| Split | Base greedy | 6 samples + 1 repair | Portfolio union |
+|---|---:|---:|---:|
+| MBPP 541–570 | 16/30 | **20/30** | **22/30** |
+| MBPP 571–600 | 7/30 | **16/30** | **18/30** |
+
+These are oracle unions over candidates that all passed the same tests. Compute
+is ~6 samples plus one repair per task, so this is a **verifier/search**
+result, not a single-model score. It is the strongest clean system-level
+evidence so far: the base more than doubles on the harder split (7 → 16).
+
 ## External baseline
 
 Same 30 held-out MBPP tasks, same prompt, greedy + one feedback repair:

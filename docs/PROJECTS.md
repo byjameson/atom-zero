@@ -388,13 +388,20 @@ current credit/result is clear.
   self-improvement and not a new weight update. Artifact:
   `atom-zero-skills/rle_demo.json`.
 
-- **Reviewer outreach: HOLD.** External baseline on the same 30 held-out MBPP
-  tasks: Atom Zero 1.5B **16/30 pass@1, 17/30 pass@2**; Qwen2.5-1.5B
-  **18/30 / 18/30**; Atom Zero + LoRA v2 **11/30 / 11/30**. The current model
-  is close to its base but not a raw-quality win, so do not pitch it as a
-  better coding model. The defensible story is the verified coding loop and
-  portfolio, not raw pass@1. `docs/REVIEWER_KIT.md` and
-  `docs/CREATOR_OUTREACH.md` are ready but on hold.
+- **Reviewer outreach: HOLD (raw quality).** External baseline, same 30
+  held-out MBPP tasks and greedy + one repair:
+  Atom Zero 1.5B **16/30 pass@1, 17/30 pass@2**; LoRA v2 **11/12**;
+  Qwen2.5-0.5B **11/12**; Qwen2.5-1.5B **18/18**; SmolLM2-360M **10/10**;
+  TinyLlama-1.1B **4/4**. Atom Zero beats the two sub-1B baselines but is two
+  tasks behind Qwen2.5-1.5B, so do not pitch it as a better coding model. The
+  defensible story is the verified loop: search reaches **20/30** (541–570) and
+  the candidate union **22/30**. Artifact:
+  `research/results/external_baseline.json`.
+- **External specialist portfolio (running):** the same 30 tasks with
+  execution-verified selection over base + v1 + v2 + v3 + v4. Reused base/v2
+  records; v1 **13/14**, v3 **10/13**; v4 pilot and full adapter pending.
+  Expected union is 19/30 from the earlier 4-model result. Output:
+  `atom-zero-skills/external_portfolio.json`.
 - **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**
   (12 GB, validated); the run is ~40.6 h, ~**$27.5** on Vast or ~**$136** on
   OVH A100. See `docs/6B_PRETRAIN_RUNBOOK.md`. This is the next base-model
