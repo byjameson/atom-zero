@@ -28,10 +28,11 @@ controller is a 300M three-path model; the 63M tier is the CPU demo.
 A first closed coding loop now exists: `research/agent_coding_loop.py` copies
 a demo package into a disposable sandbox, asks a proposer for a patch, runs
 the tests, reads the failure and retries. The harness demo turns a failing
-`parse_duration` test into a passing patch on attempt 2. The next step is to
-plug the local controller in and measure pass@k on real tasks. No autonomous
-merge or publish. Document QA is one skill in the library, not the
-destination.
+`parse_duration` test into a passing patch on attempt 2, then saves the
+verified code, test and provenance under `data/agent_skills/parse_duration`.
+The next step is to plug the local controller in and measure pass@k on real
+tasks. No autonomous merge or publish. Document QA is one skill in the
+library, not the destination.
 
 ## One skill you can try now: documents
 

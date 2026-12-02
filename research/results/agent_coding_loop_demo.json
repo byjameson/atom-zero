@@ -17,9 +17,10 @@
       "tests_passed": 2,
       "tests_failed": 0,
       "passed": true,
-      "output": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\n",
       "proposal_sha256": "b11fb58f7c9ab8a270a9001a75bad78a2db04716304c7bde7a116580c4fc13f1"
     }
   ],
+  "skill_dir": "data\\agent_skills\\parse_duration",
   "workdir": null
 }

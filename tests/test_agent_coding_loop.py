@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 from research import agent_coding_loop
 
@@ -36,11 +37,15 @@ def _task(tmp_path):
 
 def test_scripted_loop_reads_failure_and_retries(tmp_path):
     result = agent_coding_loop.run_loop(
-        _task(tmp_path), agent_coding_loop.scripted_proposer, max_attempts=3)
+        _task(tmp_path), agent_coding_loop.scripted_proposer,
+        max_attempts=3, skill_library=tmp_path / "skills")
     assert result["success"] is True
     assert len(result["attempts"]) == 2
     assert result["attempts"][0]["passed"] is False
     assert result["attempts"][1]["passed"] is True
+    skill_dir = Path(result["skill_dir"])
+    assert (skill_dir / "skill.json").is_file()
+    assert (skill_dir / "buggy.py").is_file()
 
 
 def test_loop_stops_after_max_attempts_on_bad_proposer(tmp_path):

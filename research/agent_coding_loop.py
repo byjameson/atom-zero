@@ -81,8 +81,35 @@ def model_proposer(checkpoint: str, device: str = "cpu"):
     return propose
 
 
+def _save_skill(task: CodingTask, workspace: Path, attempts: list[dict],
+                library: Path) -> Path:
+    from datetime import datetime, timezone
+
+    skill_dir = library / task.name
+    skill_dir.mkdir(parents=True, exist_ok=True)
+    target = workspace / task.target_file
+    (skill_dir / task.target_file).write_text(
+        target.read_text(encoding="utf-8"), encoding="utf-8")
+    for candidate in sorted(workspace.glob("test_*.py")):
+        (skill_dir / candidate.name).write_text(
+            candidate.read_text(encoding="utf-8"), encoding="utf-8")
+    record = {
+        "name": task.name,
+        "prompt": task.prompt,
+        "target_file": task.target_file,
+        "test_command": task.test_command,
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "attempts": len(attempts),
+        "success": True,
+    }
+    (skill_dir / "skill.json").write_text(
+        json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    return skill_dir
+
+
 def run_loop(task: CodingTask, proposer, *, max_attempts: int = 3,
-             keep: bool = False) -> dict:
+             keep: bool = False, skill_library: Path | None = None) -> dict:
     workspace = Path(tempfile.mkdtemp(prefix="atomzero-agent-"))
     try:
         shutil.copytree(task.source_dir, workspace, dirs_exist_ok=True)
@@ -112,10 +139,14 @@ def run_loop(task: CodingTask, proposer, *, max_attempts: int = 3,
             if passed:
                 break
             last_error = output
+        skill_dir = None
+        if passed and skill_library is not None:
+            skill_dir = _save_skill(task, workspace, attempts, skill_library)
         return {
             "task": task.name,
             "success": passed,
             "attempts": attempts,
+            "skill_dir": str(skill_dir) if skill_dir else None,
             "workdir": str(workspace) if keep else None,
         }
     finally:
@@ -132,6 +163,7 @@ def main(argv=None) -> int:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--max-attempts", type=int, default=3)
     parser.add_argument("--keep", action="store_true")
+    parser.add_argument("--skills-dir", default="data/agent_skills")
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
 
@@ -145,7 +177,9 @@ def main(argv=None) -> int:
     proposer = (scripted_proposer if args.proposer == "scripted"
                 else model_proposer(args.checkpoint, args.device))
     result = run_loop(task, proposer, max_attempts=args.max_attempts,
-                      keep=args.keep)
+                      keep=args.keep,
+                      skill_library=Path(args.skills_dir)
+                      if args.skills_dir else None)
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
