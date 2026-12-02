@@ -99,7 +99,7 @@ def _read_json(path: Path) -> dict:
 
 @app.function(image=image, gpu="A10G", timeout=14400,
               volumes={"/models": models, "/skills": skills})
-def run() -> dict:
+def run(pilot_size: int = PILOT) -> dict:
     import torch
     from datasets import load_dataset
     from peft import PeftModel
@@ -117,8 +117,10 @@ def run() -> dict:
     from research import agent_coding_loop, agent_loop_suite
 
     data = load_dataset("google-research-datasets/mbpp", "full")
-    pilot = list(data["train"])[:PILOT]
-    replay_pool = list(data["train"])[PILOT:]
+    pilot = list(data["train"])[:pilot_size]
+    replay_pool = list(data["train"])[pilot_size:]
+    if len(replay_pool) < 300:
+        replay_pool += list(data["test"])[:300 - len(replay_pool)]
     clean = list(data["validation"])[30:60]
     second = list(data["validation"])[60:90]
     out_dir = Path("/skills/selfdistill_v4")
@@ -241,9 +243,10 @@ def run() -> dict:
     data_path.write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
         encoding="utf-8")
-    (out_dir / "records.json").write_text(
+    suffix = "" if pilot_size == PILOT else f"_{pilot_size}"
+    (out_dir / f"records{suffix}.json").write_text(
         json.dumps(records, indent=2) + "\n", encoding="utf-8")
-    (out_dir / "train_rows.jsonl").write_text(
+    (out_dir / f"train_rows{suffix}.jsonl").write_text(
         data_path.read_text(encoding="utf-8"), encoding="utf-8")
     skills.commit()
 
@@ -391,12 +394,12 @@ def run() -> dict:
         "agent": agent,
         "gate": gate,
     }
-    (out_dir / "gate_v4.json").write_text(
+    (out_dir / f"gate_v4{suffix}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
     return report
 
 
 @app.local_entrypoint()
-def main():
-    print(json.dumps(run.remote(), indent=2)[:20000])
+def main(pilot_size: int = PILOT):
+    print(json.dumps(run.remote(pilot_size), indent=2)[:20000])
