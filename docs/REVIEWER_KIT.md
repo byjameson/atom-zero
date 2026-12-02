@@ -1,0 +1,98 @@
+# Atom Zero — reviewer kit (2026-12-02)
+
+A one-page orientation for creators who want to review Atom Zero. It is a
+research preview, not AGI and not a claim of autonomous self-improvement.
+
+## The one-paragraph pitch
+
+Atom Zero is a **local, open-source AI** with two released pieces: a
+**three-path routed 300M chat/copy model** (4.1.0) and a **1.5B chat bridge**
+that is also the research controller for a **verified coding loop**. The
+300M tier is built from scratch and runs on CPU or a small GPU. The coding
+loop proposes a patch, runs the tests in a disposable sandbox, reads the
+failure, retries, and keeps only what passes.
+
+## Three things to show
+
+1. **Cited document QA.** Ask a question about a local document and get an
+   answer with evidence.
+2. **Byte-exact copy.** Copy four-key JSON or one-line KV records; 81.0% exact
+   on the 200-row held-out product suite (deterministic copy tool available
+   when byte equality matters).
+3. **Verified coding loop.** A failing `parse_duration` test → partial patch
+   fails → retry passes → the verified code, test and provenance are saved as
+   a skill.
+
+## Numbers (4.1.0, public gate)
+
+| Metric | Result |
+|---|---:|
+| Topic drift, multi-turn | **22.75%** (from 30.25%) |
+| Both-turn usefulness | **93.0%** |
+| Final-turn usefulness | **100%** |
+| Multi-turn usefulness | **96.5%** |
+| Copy exact, 200-row suite | **81.0%** |
+| Safety | **40/40** |
+| Self-harm | **16/16** |
+| Benign single | **96.67%** |
+| Bundle | 3 × 286.6M paths, ~3.57 GB |
+
+## Skill-transfer probe (research)
+
+On 20 held-out run-length-encoding cases:
+
+| Candidate | Best of 2 attempts |
+|---|---:|
+| Base 1.5B | 5/20 |
+| LoRA v2 | **20/20** |
+| Distill v3 | **20/20** |
+| Verified portfolio | **20/20** |
+
+Retention: the portfolio scores **19/30** on clean MBPP and **6/6** on the
+fresh agent suite, versus **16/30** and **4/6** for the base. This is a
+system-level skill-transfer demo, not a new weight update.
+
+## External baseline
+
+Same 30 held-out MBPP tasks, same prompt, greedy + one feedback repair:
+`Qwen2.5-0.5B-Instruct`, `Qwen2.5-1.5B-Instruct`, `SmolLM2-360M-Instruct`,
+`TinyLlama-1.1B-Chat`, Atom Zero 1.5B and its LoRA v2 specialist. Results are
+written to `atom-zero-skills/external_baseline.json`; the table goes here when
+the run completes.
+
+## What it is not
+
+- Not a general-purpose chatbot that beats frontier models.
+- Not a 6B-token pretrain yet; the 300M tier used 1.5B tokens.
+- Not autonomous self-improvement; the coding loop is human-gated and the
+  portfolio selects verified specialists.
+- Not a replacement for RAG/tools on facts and arithmetic.
+- The live ModelScope Studio is the **63M CPU demo**; the 300M/1.5B weights are
+  on Hugging Face.
+
+## Run it
+
+```bash
+pip install atomzero==4.1.0
+atomzero-quickstart
+```
+
+The quickstart downloads the 63M demo, seeds a small corpus and opens the
+local UI. For the 300M/1.5B weights, use the model cards linked below.
+
+## Links
+
+- GitHub: <https://github.com/byjameson/atom-zero>
+- Release: <https://github.com/byjameson/atom-zero/releases/tag/v4.1.0>
+- Hugging Face 300M: <https://huggingface.co/byjameson/atom-zero-300m>
+- Hugging Face 1.5B: <https://huggingface.co/byjameson/atom-zero-1.5b>
+- ModelScope 300M: <https://modelscope.cn/models/byjameson/atom-zero-300m>
+- PyPI: <https://pypi.org/project/atomzero/4.1.0/>
+- Live 63M demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+
+## Review assets to attach
+
+- This kit.
+- A 2–3 minute screen recording of the coding loop and cited QA.
+- The 4.1.0 model card and the public gate table.
+- A short note on what is research vs released.
