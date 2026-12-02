@@ -78,16 +78,19 @@ def _run_one(code: str, row: dict, workdir: Path) -> tuple[bool, str]:
 
 @app.function(image=image, gpu="A10G", timeout=7200,
               volumes={"/models": models, "/skills": skills})
-def run() -> dict:
+def run(start: int = 30) -> dict:
     import torch
     from datasets import load_dataset
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[30:60]
+    rows = list(load_dataset(
+        "google-research-datasets/mbpp", "full")["validation"])[start:start + 30]
+    task_ids = [int(row["task_id"]) for row in rows]
+    stem = "external_baseline" if start == 30 else f"external_baseline_{start}"
     workdir = Path(tempfile.mkdtemp(prefix="external-"))
     report = {}
-    partial_path = Path("/skills/external_baseline.partial.json")
+    partial_path = Path("/skills") / f"{stem}.partial.json"
     if partial_path.is_file():
         try:
             report = json.loads(partial_path.read_text(encoding="utf-8"))
@@ -96,8 +99,12 @@ def run() -> dict:
             print("resume failed", exc, flush=True)
     for label, base_id, adapter in MODELS:
         if label in report and "pass_at_1" in report[label]:
-            print("skip done", label, flush=True)
-            continue
+            got = sorted(int(record["task_id"])
+                         for record in report[label].get("records", []))
+            if got == sorted(task_ids):
+                print("skip done", label, flush=True)
+                continue
+            print("split changed, redo", label, flush=True)
         if adapter and not Path(adapter).exists():
             report[label] = {"status": "missing_adapter"}
             continue
@@ -156,12 +163,12 @@ def run() -> dict:
         del model
         torch.cuda.empty_cache()
 
-    (Path("/skills") / "external_baseline.json").write_text(
+    (Path("/skills") / f"{stem}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
     return report
 
 
 @app.local_entrypoint()
-def main():
-    print(json.dumps(run.remote(), indent=2)[:20000])
+def main(start: int = 30):
+    print(json.dumps(run.remote(start), indent=2)[:20000])
