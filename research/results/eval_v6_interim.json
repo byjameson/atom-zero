@@ -7,7 +7,6 @@
   "results": [
     {
       "label": "v6_1p5b_step3500",
-      "checkpoint": "/models/atom-zero-300m-v6-1p5b",
       "step": 3500,
       "seen": 114688000,
       "bpb": 1.5126360791916003,
@@ -16,7 +15,6 @@
     },
     {
       "label": "v6_1p5b_step5000",
-      "checkpoint": "/models/atom-zero-300m-v6-1p5b",
       "step": 5000,
       "seen": 163840000,
       "bpb": 1.4509426824429699,
@@ -24,12 +22,19 @@
       "ppl": 24.655906269302786
     },
     {
+      "label": "v6_1p5b_step8500",
+      "step": 8500,
+      "seen": 278528000,
+      "bpb": 1.3811903557219276,
+      "loss": 3.0509391594678164,
+      "ppl": 21.135184413170492
+    },
+    {
       "label": "4.1.0_general_ref",
-      "checkpoint": "byjameson/atom-zero-300m-base-ref",
-      "bpb": 1.4737730356234549,
-      "loss": 3.2554469034075737,
-      "ppl": 25.93120068681003
+      "bpb": 1.4737730136992693,
+      "loss": 3.2554468549788,
+      "ppl": 25.931199430993804
     }
   ],
-  "note": "At 163.8M tokens (10.9% of the 1.5B budget) the v6 base crosses below the 4.1.0 general path on the same v6 held-out chunks: bpb 1.4509 vs 1.4738. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
+  "note": "At 278.5M tokens (18.6% of the 1.5B budget) the v6 base bpb is 1.3812, 6.3% below the 4.1.0 general path (1.4738) on the same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
 }
