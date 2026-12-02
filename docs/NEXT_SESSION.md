@@ -232,7 +232,8 @@ bundle (weights `3.8.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 - PyPI: <https://pypi.org/project/streamft/1.2.0/>; GitHub:
   <https://github.com/byjameson/stream-finetune/releases/tag/v1.2.0>; dev.to:
   <https://dev.to/mycute_97b39c4e34027570f9/streamft-120-resumable-lm-shard-training-on-a-6-gb-gpu-314e>;
-  X: <https://x.com/aigokhan/status/2127914803674907125>.
+  X: <https://x.com/aigokhan/status/2127914803674907125>; LinkedIn:
+  <https://www.linkedin.com/feed/update/urn:li:activity:7533680694393401344/>.
 - Previous 1.1.0: resumable SFT checkpoints.
 - `tests/test_streamft_smoke.py`: **16 passed**.
 - `streamft prepare` Qwen2.5-0.5B -> NF4 **436.2 MB**.
