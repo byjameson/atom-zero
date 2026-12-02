@@ -26,14 +26,20 @@ def run() -> dict:
         subprocess.run(["git", "clone", "--depth", "1",
                         "https://github.com/byjameson/atom-zero.git",
                         str(repo)], check=True)
+    from huggingface_hub import hf_hub_download
+    ref = Path("/tmp/ref300m")
+    ref.mkdir(parents=True, exist_ok=True)
+    for name in ("model.pt", "config.json", "chat_en_bpe8k.json"):
+        hf_hub_download(repo_id="byjameson/atom-zero-300m-base-ref",
+                        filename=name, local_dir=str(ref))
     env = {**os.environ, "PYTHONPATH": f"{repo}:{repo / 'src'}"}
     out = Path("/tmp/eval_v6.json")
     command = [
         sys.executable, "research/eval_pretrain.py",
         "--checkpoint", "/models/atom-zero-300m-v6-1p5b",
-        "--checkpoint", "/models/atom-zero-300m-3.7-general",
+        "--checkpoint", str(ref),
         "--corpus", "/models/corpus_v6/tokens.bin",
-        "--tokenizer", "/models/atom-zero-300m-3.7-general/chat_en_bpe8k.json",
+        "--tokenizer", str(ref / "chat_en_bpe8k.json"),
         "--windows", "64", "--device", "cuda", "--out", str(out),
     ]
     result = subprocess.run(command, cwd=repo, env=env, capture_output=True,

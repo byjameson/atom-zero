@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02",
+  "status": "interim; final 1.5B checkpoint pending",
+  "corpus": "data/scratch_corpus_v6/tokens.bin",
+  "windows": 64,
+  "seq": 512,
+  "results": [
+    {
+      "label": "v6_1p5b_step3500",
+      "checkpoint": "/models/atom-zero-300m-v6-1p5b",
+      "step": 3500,
+      "seen": 114688000,
+      "bpb": 1.5126360791916003,
+      "loss": 3.3412922620773315,
+      "ppl": 28.25561678500043
+    },
+    {
+      "label": "4.1.0_general_ref",
+      "checkpoint": "byjameson/atom-zero-300m-base-ref",
+      "bpb": 1.4737730356234549,
+      "loss": 3.2554469034075737,
+      "ppl": 25.93120068681003
+    }
+  ],
+  "note": "At 114.7M tokens the v6 base is 2.6% worse bpb than the 4.1.0 general path (an SFT path, not a clean base). The final 1.5B checkpoint is the real gate. The reference repo is public: byjameson/atom-zero-300m-base-ref."
+}
