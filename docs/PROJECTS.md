@@ -157,9 +157,13 @@ credit/result is clear.
     `count_vowels` pass@k; `parse_bool` fails).
   The 300M controller was 0/3 on the same tasks. The 1.5B is the first
   controller that actually closes the coding loop.
-- **1.5B MBPP feedback loop (running).** 12 held-out MBPP tasks, 2 greedy
-  attempts: generate, execute tests, feed the failure back, retry. Measures
-  pass@1 and pass@2-with-feedback on real problems.
+- **1.5B MBPP feedback loop: 4/12 -> 5/12.** 12 held-out MBPP tasks, 2 greedy
+  attempts: pass@1 **33.3%**, pass@2-with-feedback **41.7%**. Only one task
+  (`is_woodall`, missing `sqrt` import) was repaired; many second attempts
+  repeated the identical wrong code. Feedback helps, but the model often does
+  not change its approach.
+- **1.5B MBPP LoRA (running):** 300 steps, rank-16, seq 384, lr 1e-4,
+  844 train rows; merge and rerun the same 12-task feedback loop.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
