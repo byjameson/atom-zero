@@ -92,7 +92,7 @@ credit/result is clear.
   (1 passed / 1 failed) and passes on attempt 2 (2 passed); the verified patch,
   test and provenance are saved under `data/agent_skills/parse_duration`.
   `tests/test_agent_coding_loop.py` covers the retry and the max-attempt
-  failure. Local **1988 passed**; VM **1988 / 20/20**.
+  failure. VM **1992 passed / 20/20** after the package reranker tests.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
   drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**. This is a
   decoding branch, not a weight change. The routed v24 evaluation is running;

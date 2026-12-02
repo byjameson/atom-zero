@@ -17,7 +17,7 @@ few auxiliary files (now being fixed).
 |---|---|---|
 | New branches + self-feeding loop | PARTIAL | 42 registry candidates, 22 promotable / 20 rejected; 4.0.0 released; 4.1 hard-zero rejected (final 0.99). |
 | Use many subagents | PARTIAL | Two parallel subagents used this session (goal audit, structural drift analysis); prior loop docs mention an implementer subagent. |
-| Tests on VMware Ubuntu CPU | DONE | VM **1986 passed / 20/20** after the reranker change; earlier release run 1983. |
+| Tests on VMware Ubuntu CPU | DONE | VM **1992 passed / 20/20** after the coding-loop and package reranker changes. |
 | Vast.ai use, efficient GPU, destroy instances | DONE | Credit **$4.80**, no open instances (`vastai show instances --raw` -> `[]`). |
 | Publish every 0.1 version to HF/PyPI/GitHub/ModelScope/Medium/dev.to/LinkedIn/X | DONE for 4.0.0 | PyPI, GitHub tag/release, HF/ModelScope cards 4.0.0, dev.to/X/LinkedIn new posts; Medium skipped. |
 | New posts, not edits | DONE | 4.0 release posts and sponsor/demo posts are new. |

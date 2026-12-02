@@ -51,8 +51,7 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   autonomous research).
 - **Closed coding loop demo.** `research/agent_coding_loop.py`: failing
   `parse_duration` test -> partial patch fails -> retry passes -> verified
-  skill saved under `data/agent_skills/parse_duration`. Local 1988 passed;
-  VM 1988/20/20.
+  skill saved under `data/agent_skills/parse_duration`. VM 1992 passed / 20/20.
 
 ## Previous: 3.9.0 (three-path routed 300M)
 
