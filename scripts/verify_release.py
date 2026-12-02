@@ -1,7 +1,7 @@
 """Verify that the public Atom Zero release surfaces agree on a version.
 
-    python scripts/verify_release.py --version 0.1.8
-    python scripts/verify_release.py --version 0.1.8 --devto-url https://...
+    python scripts/verify_release.py --version 4.0.0
+    python scripts/verify_release.py --version 4.0.0 --devto-url https://...
 
 Public endpoints only; no tokens are required.
 """
@@ -16,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PYPI_PACKAGE = "atomzero"
-HF_REPO = "byjameson/atom-zero-63m-balanced"
-MODELSCOPE_REPO = "byjameson/atom-zero-63m-balanced"
+HF_REPO = "byjameson/atom-zero-300m"
+MODELSCOPE_REPO = "byjameson/atom-zero-300m"
 GITHUB_REPO = "byjameson/atom-zero"
 
 
@@ -49,7 +49,7 @@ def main(argv=None) -> int:
                         help="require release_manifest.json on the HF repo")
     parser.add_argument("--require-weights", action="store_true",
                         help="check that a model weights file is served")
-    parser.add_argument("--weights-file", default="model.safetensors",
+    parser.add_argument("--weights-file", default="model.pt",
                         help="weights filename checked by --require-weights")
     parser.add_argument("--min-weights-bytes", type=int, default=1_000_000_000,
                         help="minimum size for --require-weights")

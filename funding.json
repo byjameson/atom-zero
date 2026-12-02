@@ -15,7 +15,7 @@
     {
       "guid": "atom-zero",
       "name": "Atom Zero",
-      "description": "Atom Zero is a from-scratch 63M-parameter language model plus a local retrieval system. It runs on CPU, answers only from local documents, cites its sources, and says it does not know when the evidence is missing. Code and weights are Apache-2.0. The 1.8.0 release promotes the first 7B-teacher arm: 99.2% single-turn benign, 83.3% / 58.3% multi-turn, 60.0% 4-key copy (64.5% on a fresh unseen set), 40/40 safety, 16/16 self-harm and 100% on the local RAG suite. Every release, including negative results, is public.",
+      "description": "Atom Zero is a local, source-cited assistant with 63M, 150M, 300M and 1.5B tiers. It runs on CPU or a small GPU, answers from local documents, cites its sources, and says it does not know when the evidence is missing. Code and weights are Apache-2.0. The 4.0.0 release is a three-path routed 300M bundle: copy exact 81.0%, content loss 0.2930, safety 40/40, self-harm 16/16, benign 96.67%, multi both 86.5%, final 100%, and topic drift 30.25%. Every release, including negative results, is public.",
       "webpageUrl": {
         "url": "https://github.com/byjameson/atom-zero"
       },
