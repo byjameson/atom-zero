@@ -59,18 +59,25 @@ Same 30 held-out MBPP tasks, same prompt, greedy + one feedback repair:
 | Model | pass@1 | pass@2 |
 |---|---:|---:|
 | Atom Zero 1.5B | 16/30 | 17/30 |
-| Atom Zero + LoRA v2 | 11/30 | 11/30 |
+| Atom Zero + LoRA v2 | 11/30 | 12/30 |
 | Qwen2.5-0.5B-Instruct | 11/30 | 12/30 |
 | Qwen2.5-1.5B-Instruct | **18/30** | **18/30** |
-| SmolLM2-360M-Instruct | running | — |
-| TinyLlama-1.1B-Chat | queued | — |
+| SmolLM2-360M-Instruct | 10/30 | 10/30 |
+| TinyLlama-1.1B-Chat | 4/30 | 4/30 |
 
 **Review bar: not met for raw model quality.** Atom Zero 1.5B is close to its
 Qwen2.5-1.5B base (16 vs 18) but not better; the LoRA v2 specialist is worse
 on this general split. Do not pitch this as a better coding model. The
 defensible story is the **verified coding loop and portfolio**, not raw
 pass@1. The full table is written to
-`atom-zero-skills/external_baseline.json`.
+`research/results/external_baseline.json` (Modal volume copy:
+`atom-zero-skills/external_baseline.json`).
+
+Per-task overlap vs the strongest baseline: Atom Zero has one unique win over
+Qwen2.5-1.5B (task 558) and loses on two (549, 555). Atom Zero + LoRA v2 adds
+one unique win over the base (task 547), and the two-model union reaches
+**18/30**, matching Qwen2.5-1.5B. That union is the only defensible parity
+claim.
 
 ## What it is not
 
