@@ -112,21 +112,21 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **LoRA agent loop: train 2/3 pass@1 and 2/3 pass@k; holdout 2/3 pass@1 and
   2/3 pass@k** (base holdout was 1/3 pass@1). `merge_intervals` and
   `parse_bool` still fail; both go into the negative/skill data.
-- **30-task LoRA gate: HOLD.** MBPP validation 30 tasks, 2 feedback attempts:
-  pass@1 **12/30 (40.0%)**, pass@2 **13/30 (43.3%)**; agent train **2/3**,
-  holdout **2/3** pass@k. Gate pass@1 and agent passed; pass@2 missed 0.50, so
-  decision **hold**. `atom-zero-skills` has 13 MBPP successes, 17 failures,
-  4 agent skills, `agent_lora_failures.jsonl` and `gate_lora30.json`.
-- **Hard-example LoRA v2 (running):** 862 base + 17 failures x5 + 13 success
-  replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4. Reruns the
-  30-task feedback gate and the 3+3 agent loop with adapter v2.
-- **Clean 30 benchmark running:** `research/modal_clean30_benchmark.py` runs
-  base 1.5B, LoRA v1 and v2 on MBPP `validation[30:60]` (never trained on),
-  same prompts/decoding; base/v1 now, v2 when its adapter lands.
-- **Fresh agent holdout ready:** `examples/agent_loop_fresh` has six new
-  tasks never used in LoRA training; `research/check_fresh_tasks.py` verified
-  buggy code fails and the reference fix passes on all six.
-  `research/modal_fresh_eval.py` runs base / v1 / v2 on them.
+- **30-task LoRA gate: HOLD, then invalidated.** v1 MBPP validation 30:
+  pass@1 **12/30**, pass@2 **13/30**; agent train **2/3**, holdout **2/3**
+  pass@k. v2 trained on those failures scored **24/30** on the same split,
+  but only **11/30** on untouched `validation[30:60]` (v1 13/30, base 16/30).
+  The 24/30 was memorization; v2 is not promoted.
+- **Clean 30 benchmark done:** base 1.5B **16/30** pass@1, v1 **13/30**, v2
+  **11/30**; pass@2 17/13/11. LoRA SFT currently hurts held-out coding.
+- **Best-of-N verified search running:** base and v2 on clean 30, greedy + 6
+  temperature samples checked by executing MBPP tests, plus one feedback
+  repair on total failures.
+- **Fresh agent holdout running:** six never-trained tasks (dedupe_preserve,
+  run_length_encode, roman_to_int, balanced_brackets, matrix_transpose,
+  safe_divide), base / v1 / v2 with 2 attempts.
+  `examples/agent_loop_fresh`; `research/check_fresh_tasks.py` verified buggy
+  code fails and the reference fix passes on all six.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict

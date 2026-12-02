@@ -170,27 +170,39 @@ current credit/result is clear.
   **2/3**; holdout pass@1 **2/3**, pass@k **2/3** (base 1.5B holdout was 1/3
   pass@1). `chunk_list`, `normalize_whitespace`, `count_vowels` and
   `flatten_once` pass; `merge_intervals` and `parse_bool` still fail.
-- **30-task LoRA gate: HOLD.** MBPP **validation** 30 tasks (held out from
-  LoRA training), 2 feedback attempts: pass@1 **12/30 (40.0%)**, pass@2
-  feedback **13/30 (43.3%)**; feedback repaired only one task. Agent loop:
-  train **2/3**, holdout **2/3** pass@k. Gate thresholds were pass@1 >= 0.40
-  (met), pass@2 >= 0.50 (missed), train/holdout pass@k >= 2 (met), so the
-  decision is **hold**.
+- **30-task LoRA gate: HOLD, then invalidated.** MBPP **validation** 30 tasks
+  (held out from LoRA training), 2 feedback attempts: v1 pass@1 **12/30
+  (40.0%)**, pass@2 **13/30 (43.3%)**; agent train **2/3**, holdout **2/3**
+  pass@k. Gate decision **hold** because pass@2 missed 0.50.
+- **Hard-example LoRA v2: memorization, not learning.** v2 trained on the 17
+  v1 failures (x5) plus the merge_intervals/parse_bool fixes (x10). On that
+  same 30-task dev split it scored pass@1 **24/30 (80%)**, pass@2 **25/30
+  (83.3%)**, agent holdout **3/3** — gate "promotable". But on the untouched
+  MBPP `validation[30:60]` split it scored **11/30 (36.7%)**, below v1
+  (13/30) and the base 1.5B (**16/30, 53.3%**). The 80% was memorization;
+  **v2 is not promoted** and the same-30 gate is no longer valid evidence.
+- **Clean 30 benchmark (done):** base pass@1 **16/30**, pass@2 **17/30**;
+  LoRA v1 **13/30 / 13/30**; LoRA v2 **11/30 / 11/30**. Current LoRA SFT
+  hurts held-out coding, so the next iteration must use a different data or
+  training recipe. All per-task outcomes are on Modal Volume
+  `atom-zero-skills/clean30/`.
 - **Skill archive:** Modal Volume `atom-zero-skills` has
   `mbpp_lora30/successes.jsonl`, `mbpp_lora30/failures.jsonl`,
   `agent_lora/` (chunk_list, normalize_whitespace, count_vowels,
   flatten_once), `agent_lora_failures.jsonl` and `gate_lora30.json`.
   Next iteration should mine the **17 MBPP failures** and the two agent
   failures (`merge_intervals`, `parse_bool`).
-- **Hard-example LoRA v2 (running).** 862 base rows + 17 MBPP failures x5 +
-  13 success replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4.
-  The rerun saves adapter v2 and reruns the 30-task feedback gate plus the
-  3+3 agent loop.
-- **Clean 30 benchmark (running).** `research/modal_clean30_benchmark.py`
-  evaluates base 1.5B, LoRA v1 and LoRA v2 on MBPP `validation[30:60]` — a
-  split never used for v1/v2 training — with identical prompts/decoding.
-  Base and v1 are running now; v2 will be added when its adapter lands. This
-  is the marketable before/after, not the contaminated same-30 gate.
+- **Hard-example LoRA v2 (invalidated).** 862 base rows + 17 MBPP failures
+  x5 + 13 success replays + 2 agent failures x10; 500 steps. It memorized
+  the dev-30 (24/30) but fell to 11/30 on clean 30, below v1 and base.
+- **Clean 30 benchmark (done).** Base **16/30** pass@1, v1 **13/30**, v2
+  **11/30** on MBPP `validation[30:60]` (never trained on). The LoRA path
+  currently hurts held-out coding; v2 is not promoted. Results in
+  `atom-zero-skills/clean30/`.
+- **Best-of-N verified search (running).** Base and v2 on clean 30: greedy
+  plus 6 temperature samples, each checked by executing the MBPP tests, then
+  one feedback repair on total failures. This measures whether self-verifying
+  test-time search can solve tasks the model misses on the first try.
 - **Fresh agent holdout (ready).** `examples/agent_loop_fresh` has six new
   tasks (dedupe_preserve, run_length_encode, roman_to_int,
   balanced_brackets, matrix_transpose, safe_divide) never used in LoRA
