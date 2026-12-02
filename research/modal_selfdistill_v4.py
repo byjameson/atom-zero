@@ -28,7 +28,9 @@ image = (
 )
 models = modal.Volume.from_name("atom-zero-models", create_if_missing=True)
 skills = modal.Volume.from_name("atom-zero-skills", create_if_missing=True)
-BASE = "byjameson/atom-zero-1.5b"
+BASE = ("/models/atom-zero-1.5b-base"
+        if Path("/models/atom-zero-1.5b-base").exists()
+        else "byjameson/atom-zero-1.5b")
 ADAPTER = "/models/atom-zero-selfdistill-v4"
 CANDIDATES = [
     ("base", ""),
