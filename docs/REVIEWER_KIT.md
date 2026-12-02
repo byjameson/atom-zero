@@ -94,9 +94,27 @@ claim.
 **Split caveat.** These 30 tasks (MBPP `validation[30:60]`, ids 541–570) were
 never used for training, but they were used to gate the v1/v3/v4 specialists.
 The base model and every external model are clean on this split; treat the
-specialist rows as selection-aware. The portfolio experiment below is
-therefore a system-level result with tests available, not a clean
-single-model generalization claim.
+specialist rows as selection-aware. The external-portfolio run is therefore a
+system-level result with tests available, not a clean single-model
+generalization claim.
+
+### Execution-verified portfolio on the same split
+
+| Candidate (pass@2, one repair) | Solved |
+|---|---:|
+| Atom Zero 1.5B | 17/30 |
+| + LoRA v1 | 14/30 |
+| + LoRA v2 | 12/30 |
+| + distill v3 | 13/30 |
+| + v4 pilot | 17/30 |
+| **Portfolio union** | **21/30** |
+
+Marginal contributions: base 17, v1 adds three (541, 550, 562), v2 adds one
+(547), v3 and v4-pilot add none on this split. The portfolio is **21/30 vs
+18/30 for Qwen2.5-1.5B** at roughly 5× inference cost, with the tests
+available to select a passing candidate. That is a system-level win, not a
+better base model; v1/v2 are selection-aware on this split. Artifact:
+`research/results/external_portfolio.json`.
 
 ## What it is not
 

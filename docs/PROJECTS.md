@@ -397,11 +397,16 @@ current credit/result is clear.
   defensible story is the verified loop: search reaches **20/30** (541–570) and
   the candidate union **22/30**. Artifact:
   `research/results/external_baseline.json`.
-- **External specialist portfolio (running):** the same 30 tasks with
-  execution-verified selection over base + v1 + v2 + v3 + v4. Reused base/v2
-  records; v1 **13/14**, v3 **10/13**; v4 pilot and full adapter pending.
-  Expected union is 19/30 from the earlier 4-model result. Output:
-  `atom-zero-skills/external_portfolio.json`.
+- **External specialist portfolio (done):** the same 30 tasks with
+  execution-verified selection over base + v1 + v2 + v3 + v4-pilot. pass@2:
+  base **17/30**, v1 **14/30**, v2 **12/30**, v3 **13/30**, v4-pilot **17/30**;
+  **portfolio union 21/30** vs Qwen2.5-1.5B **18/30**, at ~5× inference cost
+  with tests available. Marginal: base 17, v1 +3 (541, 550, 562), v2 +1 (547);
+  v3/v4 add none on this split. System-level, selection-aware for v1/v2, not
+  raw model quality. Output: `research/results/external_portfolio.json`
+  (Modal volume: `atom-zero-skills/external_portfolio.json`).
+- **v4 full adapter (running):** 374-task verified self-distillation on A100;
+  gate on 541–570, 571–600 and fresh follows, then the 6-model portfolio.
 - **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**
   (12 GB, validated); the run is ~40.6 h, ~**$27.5** on Vast or ~**$136** on
   OVH A100. See `docs/6B_PRETRAIN_RUNBOOK.md`. This is the next base-model
