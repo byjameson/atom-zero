@@ -224,9 +224,15 @@ def main() -> int:
             sampler.load(checkpoint["sampler"])
         rngs = checkpoint.get("torch_rngs")
         if rngs and rank < len(rngs):
-            torch.set_rng_state(rngs[rank])
+            state = rngs[rank]
+            torch.set_rng_state(state.cpu() if hasattr(state, "cpu") else state)
         elif checkpoint.get("torch_rng") is not None:
-            torch.set_rng_state(checkpoint["torch_rng"])
+            state = checkpoint["torch_rng"]
+            if isinstance(state, (list, tuple)):
+                state = state[rank if rank < len(state) else 0]
+            if hasattr(state, "cpu"):
+                state = state.cpu()
+            torch.set_rng_state(state)
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
                           "seen": seen}), flush=True)
