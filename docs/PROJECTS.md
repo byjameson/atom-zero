@@ -186,10 +186,11 @@ current credit/result is clear.
   13 success replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4.
   The rerun saves adapter v2 and reruns the 30-task feedback gate plus the
   3+3 agent loop.
-- **Clean 30 benchmark (ready).** `research/modal_clean30_benchmark.py` evaluates
-  base 1.5B, LoRA v1 and LoRA v2 on MBPP `validation[30:60]` — a split never
-  used for v1/v2 training — with identical prompts/decoding. This is the
-  marketable before/after; waits for the v2 adapter.
+- **Clean 30 benchmark (running).** `research/modal_clean30_benchmark.py`
+  evaluates base 1.5B, LoRA v1 and LoRA v2 on MBPP `validation[30:60]` — a
+  split never used for v1/v2 training — with identical prompts/decoding.
+  Base and v1 are running now; v2 will be added when its adapter lands. This
+  is the marketable before/after, not the contaminated same-30 gate.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

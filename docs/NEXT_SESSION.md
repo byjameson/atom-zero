@@ -120,9 +120,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **Hard-example LoRA v2 (running):** 862 base + 17 failures x5 + 13 success
   replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4. Reruns the
   30-task feedback gate and the 3+3 agent loop with adapter v2.
-- **Clean 30 benchmark ready:** `research/modal_clean30_benchmark.py` runs
+- **Clean 30 benchmark running:** `research/modal_clean30_benchmark.py` runs
   base 1.5B, LoRA v1 and v2 on MBPP `validation[30:60]` (never trained on),
-  same prompts/decoding; waits for adapter v2.
+  same prompts/decoding; base/v1 now, v2 when its adapter lands.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
