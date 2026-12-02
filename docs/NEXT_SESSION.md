@@ -107,8 +107,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   2, `parse_bool` fails. This is the first controller that closes the loop.
 - **1.5B MBPP feedback loop: pass@1 4/12, pass@2-feedback 5/12.** Only
   `is_woodall` was repaired; many retries repeated the same wrong code.
-- **1.5B MBPP LoRA (running):** 300 steps, rank-16, seq 384, lr 1e-4, 844
-  rows; merge and rerun the 12-task feedback loop.
+- **1.5B MBPP LoRA: pass@1 6/12 (50%).** 300 steps, rank-16, seq 384, lr 1e-4,
+  862 rows, train loss **0.3796**; all six passes are first-try. The rerun
+  persists the adapter to Modal Volume `/models/atom-zero-mbpp-lora-15b`
+  and runs the 3+3 agent loop.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict

@@ -162,8 +162,11 @@ credit/result is clear.
   (`is_woodall`, missing `sqrt` import) was repaired; many second attempts
   repeated the identical wrong code. Feedback helps, but the model often does
   not change its approach.
-- **1.5B MBPP LoRA (running):** 300 steps, rank-16, seq 384, lr 1e-4,
-  844 train rows; merge and rerun the same 12-task feedback loop.
+- **1.5B MBPP LoRA: 6/12 pass@1.** 300 steps, rank-16, seq 384, lr 1e-4,
+  862 train rows; train loss **0.3796**. Same 12-task feedback loop: pass@1
+  **50.0%** (6/12), pass@2-feedback **50.0%**; all six passes are first-try.
+  Zero-shot feedback was 4/12. The rerun persists the adapter to Modal Volume
+  `/models/atom-zero-mbpp-lora-15b` and runs the 3+3 agent loop.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
