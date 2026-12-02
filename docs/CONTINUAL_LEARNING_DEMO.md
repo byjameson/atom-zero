@@ -76,6 +76,20 @@ Two citations in the answer check out:
 drops by at most one task, and the portfolio adds at least one unique win.
 Otherwise record the negative result and change the data recipe.
 
+## Implemented demo probe
+
+`research/modal_rle_demo.py` is the first concrete probe:
+
+- 20 held-out run-length-encoding cases; one buggy seed function.
+- Base 1.5B vs v1/v2/v3/v4-pilot, three samples each, tests executed.
+- The portfolio passes a case if any candidate passes it; the verifier picks.
+- Retention is reported from the already-measured clean-30 and fresh-six
+  suites; this probe does not retrain.
+- Output: `atom-zero-skills/rle_demo.json`.
+
+This is a **skill-transfer** demo, not a new gradient update. The full v4 run
+is the weight-update counterpart.
+
 ## Current evidence and constraints
 
 - 5-model portfolio (base + v1 + v2 + v3 + v4-pilot), split B: **16/30
