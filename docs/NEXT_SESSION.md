@@ -1,5 +1,36 @@
 ﻿# Next session - Atom Zero 4.1.0 (best-of-2 routed 300M)
 
+## Resume 2026-12-03 (after overnight shutdown)
+
+- **1.5B v6 pretrain stopped cleanly at step 25,851 / 45,777.** Last
+  checkpoint is on the Modal volume at
+  `/models/atom-zero-300m-v6-1p5b/model.pt` (save at step 25,500, committed).
+  Resume with:
+  ```powershell
+  python -m modal run --detach research/modal_pretrain_v6.py --gpu a100
+  ```
+  The script uses `--resume`; it continues the same cosine schedule to 45,777
+  (~19,900 steps, ~3.1 h, ~$6.8). Then run the final eval:
+  ```powershell
+  python -m modal run --detach research/modal_eval_v6.py
+  ```
+  Latest verified bpb: **1.3099** at 491.5M tokens vs 4.1.0 general 1.4738.
+- **6B Kaggle `atom-zero-v6-6b-a` is RUNNING in the cloud**, independent of
+  the PC; it continues after shutdown and writes `ckpt/model.pt` every 200
+  steps. Check tomorrow:
+  ```powershell
+  kaggle kernels status gkhanava/atom-zero-v6-6b-a
+  kaggle kernels output gkhanava/atom-zero-v6-6b-a -p kaggle\v6_6b_out
+  ```
+  Session B is prepared at `kaggle/v6_6b_b` (`kernel_sources` = A); push it
+  after A completes and its checkpoint is verified.
+- **Colab:** no active sessions; CPU-only account.
+- **Modal credit:** ~$10.9 left after the stop; enough for the remaining
+  1.5B steps + final eval, not the full SFT.
+- **4.2.0 SFT path:** one-step smoke passed (`research/results/sft_v6_smoke.json`);
+  full SFT waits for the final base and the next credit/Kaggle GPU.
+- No 4.2.0 release; no ASI claim.
+
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 
 Snapshot: 2026-12-02, **4.1.0 is released** with the best-of-2 decoded

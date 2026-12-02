@@ -1,10 +1,12 @@
 # 6B pretrain on free GPUs — feasibility and staged plan
 
-Status 2026-12-03 01:53: **both training paths are active.** The 1.5B v6
-pretrain is at step 25,151 / 45,777 (824.1M tokens, 54.9%) on Modal A100;
-the 6B Kaggle session `atom-zero-v6-6b-a` is **RUNNING** on 2×T4 with
-checkpoints every 200 steps. The final 1.5B eval and the 6B checkpoint
-verification are pending.
+Status 2026-12-03 02:00: **overnight shutdown.** The 1.5B v6 pretrain was
+stopped cleanly at step 25,851 / 45,777; the last committed checkpoint is
+`/models/atom-zero-300m-v6-1p5b/model.pt` (save at 25,500). Resume with
+`research/modal_pretrain_v6.py --gpu a100` (the script uses `--resume`).
+The 6B Kaggle session `atom-zero-v6-6b-a` is **RUNNING in the cloud** and
+continues after the PC shutdown; it writes `ckpt/model.pt` every 200 steps.
+Session B is prepared at `kaggle/v6_6b_b`. No Colab sessions.
 
 At ~73 h on 2×T4, 6B needs about **two 45 h cycles**; it cannot finish in one
 week on this quota.
