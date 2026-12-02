@@ -149,9 +149,14 @@ credit/result is clear.
   tasks, 3 samples each, real test execution: pass@1 **5/30 (16.7%)**, pass@2
   **9/30 (30.0%)**, pass@3 **11/30 (36.7%)**. Samples show correct `remove_Occ`
   code; the 300M full fine-tune was 0/0/1 of 30.
-- **1.5B coding agent loop (running):** the same 3 train + 3 holdout tasks with
-  `agent_coding_loop.hf_proposer`; first pass@1/pass@k measurement for the
-  stronger controller.
+- **1.5B coding agent loop: works.** 3 train + 3 holdout tasks,
+  `agent_coding_loop.hf_proposer`, 2 attempts:
+  - train pass@1 **2/3**, pass@k **2/3** (`chunk_list`, `normalize_whitespace`
+    pass; `merge_intervals` fails).
+  - holdout pass@1 **1/3**, pass@k **2/3** (`flatten_once` pass@1;
+    `count_vowels` pass@k; `parse_bool` fails).
+  The 300M controller was 0/3 on the same tasks. The 1.5B is the first
+  controller that actually closes the coding loop.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
