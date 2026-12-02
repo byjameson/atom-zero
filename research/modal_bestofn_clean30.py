@@ -70,13 +70,13 @@ def _run_one(code: str, row: dict, workdir: Path) -> tuple[bool, str]:
 
 @app.function(image=image, gpu="T4", timeout=7200,
               volumes={"/models": models, "/skills": skills})
-def run() -> dict:
+def run(start: int = 30) -> dict:
     import torch
     from datasets import load_dataset
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[30:60]
+    rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[start:start + 30]
     report = {}
     for label, adapter in CANDIDATES:
         if adapter and not Path(adapter).exists():
@@ -169,12 +169,12 @@ def run() -> dict:
         del model
         torch.cuda.empty_cache()
 
-    (Path("/skills") / "bestofn_clean30.json").write_text(
+    (Path("/skills") / f"bestofn_{start}_{start + 30}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
     return report
 
 
 @app.local_entrypoint()
-def main():
-    print(json.dumps(run.remote(), indent=2)[:20000])
+def main(start: int = 30):
+    print(json.dumps(run.remote(start), indent=2)[:20000])
