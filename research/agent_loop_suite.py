@@ -11,6 +11,7 @@ from research import agent_coding_loop
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "examples/agent_loop_tasks"
+HOLDOUT = ROOT / "examples/agent_loop_holdout"
 OUT = ROOT / "research/results/agent_loop_suite.json"
 
 FIXES = {
@@ -34,6 +35,29 @@ FIXES = {
         "        else:\n"
         "            merged.append((start, end))\n"
         "    return merged\n"),
+    "count_vowels": (
+        "def count_vowels(text):\n"
+        "    \"\"\"Count the vowels in ``text``, case-insensitively.\"\"\"\n"
+        "    return sum(1 for char in text.lower() if char in \"aeiou\")\n"),
+    "parse_bool": (
+        "def parse_bool(text):\n"
+        "    \"\"\"Parse common true/false strings into a bool.\"\"\"\n"
+        "    value = text.strip().lower()\n"
+        "    if value in {\"true\", \"yes\", \"1\"}:\n"
+        "        return True\n"
+        "    if value in {\"false\", \"no\", \"0\"}:\n"
+        "        return False\n"
+        "    raise ValueError(f\"not a boolean: {text!r}\")\n"),
+    "flatten_once": (
+        "def flatten_once(items):\n"
+        "    \"\"\"Flatten one level of nesting, keeping non-list items.\"\"\"\n"
+        "    result = []\n"
+        "    for item in items:\n"
+        "        if isinstance(item, list):\n"
+        "            result.extend(item)\n"
+        "        else:\n"
+        "            result.append(item)\n"
+        "    return result\n"),
 }
 
 
@@ -69,6 +93,19 @@ def _tasks() -> list[SuiteTask]:
     ]
 
 
+def _holdout_tasks() -> list[SuiteTask]:
+    return [
+        SuiteTask("count_vowels", HOLDOUT / "count_vowels",
+                  "Fix count_vowels so it counts vowels case-insensitively."),
+        SuiteTask("parse_bool", HOLDOUT / "parse_bool",
+                  "Fix parse_bool so true/yes/1 are True, false/no/0 are "
+                  "False, and other values raise ValueError."),
+        SuiteTask("flatten_once", HOLDOUT / "flatten_once",
+                  "Fix flatten_once so it flattens one level of nested lists "
+                  "while keeping non-list items."),
+    ]
+
+
 def scripted_proposer(task: agent_coding_loop.CodingTask, current: str,
                       last_error: str) -> str:
     return FIXES[task.name]
@@ -82,6 +119,8 @@ def main(argv=None) -> int:
                         default="checkpoints/atom-zero-300m-routed-v24")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-attempts", type=int, default=3)
+    parser.add_argument("--split", choices=("train", "holdout"),
+                        default="train")
     parser.add_argument("--out", default=str(OUT))
     args = parser.parse_args(argv)
 
@@ -89,7 +128,8 @@ def main(argv=None) -> int:
                 else agent_coding_loop.model_proposer(
                     args.checkpoint, args.device))
     results = []
-    for task in _tasks():
+    tasks = _tasks() if args.split == "train" else _holdout_tasks()
+    for task in tasks:
         result = agent_coding_loop.run_loop(
             task.loop_task, proposer, max_attempts=args.max_attempts,
             skill_library=Path("data/agent_skills"))
@@ -105,6 +145,7 @@ def main(argv=None) -> int:
         })
         print(json.dumps(results[-1], ensure_ascii=False), flush=True)
     summary = {
+        "split": args.split,
         "proposer": args.proposer,
         "checkpoint": args.checkpoint if args.proposer == "model" else "",
         "tasks": len(results),

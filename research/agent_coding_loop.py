@@ -133,6 +133,7 @@ def run_loop(task: CodingTask, proposer, *, max_attempts: int = 3,
                 "tests_failed": result.get("tests_failed", 0),
                 "passed": passed,
                 "output": output,
+                "proposal": proposed[:2000],
                 "proposal_sha256": __import__("hashlib").sha256(
                     proposed.encode("utf-8")).hexdigest(),
             })
