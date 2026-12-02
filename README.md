@@ -14,6 +14,8 @@ atomzero-quickstart
 That downloads the 63M tiny tier, seeds a small demo corpus and opens a local
 chat in your browser. For stronger answers, use the 150M or 300M tier.
 
+![Atom Zero local demo: a cited answer from a local document](docs/assets/atomzero-demo-63m.jpeg)
+
 ## Tiers
 
 - **300M routed tier (4.0.0)** — three 286.6M from-scratch paths, 1.5B pretrain
