@@ -53,7 +53,14 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   autonomous research).
 - **Closed coding loop demo.** `research/agent_coding_loop.py`: failing
   `parse_duration` test -> partial patch fails -> retry passes -> verified
-  skill saved under `data/agent_skills/parse_duration`. VM 1992 passed / 20/20.
+  skill saved under `data/agent_skills/parse_duration`.
+- **Local 300M coding pass@k: 0/3.** `chunk_list`, `normalize_whitespace` and
+  `merge_intervals` all failed both attempts. The harness works; the
+  controller cannot code yet. Next: teacher-generated verified patches ->
+  coding SFT -> held-out pass@k.
+- **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
+  checker `release_ok: true`; routed drift **0.2275**, final **1.0**, both
+  **0.93**, turn **0.965**. VM 1993 passed / 20/20.
 
 ## Previous: 3.9.0 (three-path routed 300M)
 

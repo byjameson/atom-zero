@@ -92,7 +92,13 @@ credit/result is clear.
   (1 passed / 1 failed) and passes on attempt 2 (2 passed); the verified patch,
   test and provenance are saved under `data/agent_skills/parse_duration`.
   `tests/test_agent_coding_loop.py` covers the retry and the max-attempt
-  failure. VM **1992 passed / 20/20** after the package reranker tests.
+  failure.
+- **Local 300M coding pass@k: 0/3.** The routed v24 controller was run on
+  `chunk_list`, `normalize_whitespace` and `merge_intervals` with 2 attempts
+  each; all three failed at attempt 1 and 2. The harness is proven; the
+  bottleneck is the controller's coding capability. Next branch: teacher-
+  generated verified patches -> coding SFT -> held-out pass@k.
+- VM **1993 passed / 20/20** after the 4.1 release changes.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
   drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.
 - **Routed v24 result:** drift **0.2275**, final **1.0**, both **0.93**, turn

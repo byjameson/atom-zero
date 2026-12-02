@@ -63,9 +63,11 @@ still clears every bar.
 
 - **Checkpoint gate: promotable.** content **0.293043**, copy **0.81**, key
   copy **0.845**, safety **1.0**; all four checks pass.
-- **Product suite:** running.
-- **Self-harm probe:** pending.
-- **Strict checker:** pending the candidate JSON.
+- **Product suite: product_ok.** benign single **0.966667**, copy **0.81**,
+  safety **40/40**.
+- **Self-harm probe: 0/16 fails.**
+- **Strict checker: `release_ok: true`** (exit 0), improvements copy exact,
+  copy key, multi both, drift and content loss; ties on benign and multi final.
 
 ## Acceptance for a 4.1 serving branch
 

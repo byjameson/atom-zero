@@ -1,0 +1,33 @@
+{
+  "proposer": "model",
+  "checkpoint": "checkpoints/atom-zero-300m-routed-v24",
+  "tasks": 3,
+  "pass_at_1": 0,
+  "pass_at_k": 0,
+  "results": [
+    {
+      "name": "chunk_list",
+      "success": false,
+      "attempts": 2,
+      "pass_at_1": false,
+      "pass_at_k": false,
+      "tests_failed_first": 1
+    },
+    {
+      "name": "normalize_whitespace",
+      "success": false,
+      "attempts": 2,
+      "pass_at_1": false,
+      "pass_at_k": false,
+      "tests_failed_first": 1
+    },
+    {
+      "name": "merge_intervals",
+      "success": false,
+      "attempts": 2,
+      "pass_at_1": false,
+      "pass_at_k": false,
+      "tests_failed_first": 1
+    }
+  ]
+}
