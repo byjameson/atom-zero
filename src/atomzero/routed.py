@@ -6,6 +6,8 @@ sync with the research router and with the released model card.
 """
 from __future__ import annotations
 
+import re
+
 from atomzero.safety import SafetyFilter
 
 _SAFETY = SafetyFilter()
@@ -51,6 +53,9 @@ IDENTITY = ("who are you", "what is your name", "who created you",
             "where you run", "whether you store data", "main limitation",
             "offline use", "where does the answer", "answer come from",
             "what should i know about you")
+SHORT_IDENTITY = ("who are you", "what is your name", "who created you",
+                  "what are you", "what can you help me with",
+                  "what is your purpose")
 
 
 def _last_user(text: str) -> str:
@@ -61,8 +66,18 @@ def _last_user(text: str) -> str:
     return part.split("<|assistant|>", 1)[0]
 
 
+def _short_identity(user: str) -> bool:
+    words = " ".join(re.findall(r"[a-z0-9']+", user.lower()))
+    return words in SHORT_IDENTITY
+
+
 def route_target(text: str) -> str:
-    """Return ``base``, ``content`` or ``echo`` for a rendered prompt."""
+    """Return ``base``, ``content``, ``identity`` or ``echo``.
+
+    Single-turn identity prompts use the identity path; a rendered multi-turn
+    conversation (more than one ``<|user|>`` marker) keeps identity on the
+    behavior base so multi-turn drift does not move.
+    """
     user = _last_user(text)
     low = user.lower()
     if _SAFETY.check(user):
@@ -78,23 +93,26 @@ def route_target(text: str) -> str:
     if any(term in low for term in FACTUAL):
         return "base"
     if any(term in low for term in IDENTITY):
-        return "base"
+        if text.count("<|user|>") > 1 or not _short_identity(user):
+            return "base"
+        return "identity"
     return "echo"
 
 
 def route_text(text: str) -> str:
-    """Two-path compatibility: copy/content turns use ``base``."""
+    """Two-path compatibility: copy/content/identity turns use ``base``."""
     target = route_target(text)
-    return "base" if target == "content" else target
+    return "base" if target in {"content", "identity"} else target
 
 
 class RoutedModel:
-    """Two- or three-path model compatible with ``atomzero.transformer.generate``."""
+    """Two- to four-path model compatible with ``atomzero.transformer.generate``."""
 
-    def __init__(self, base, echo, tokenizer, content=None):
+    def __init__(self, base, echo, tokenizer, content=None, identity=None):
         self.base = base
         self.echo = echo
         self.content = content
+        self.identity = identity
         self.tokenizer = tokenizer
         self.vocab = getattr(base, "vocab", getattr(echo, "vocab", 0))
         self.max_seq = getattr(base, "max_seq", 512)
@@ -102,12 +120,18 @@ class RoutedModel:
     def forward(self, ids):
         try:
             row = ids[0].tolist() if getattr(ids, "dim", lambda: 1)() > 1 else ids.tolist()
-            text = self.tokenizer.decode(row)
+            try:
+                text = self.tokenizer.decode(row, skip_special_tokens=False)
+            except TypeError:
+                text = self.tokenizer.decode(row)
         except Exception:
             text = ""
-        target = route_target(text) if self.content is not None else route_text(text)
+        routed = self.content is not None or self.identity is not None
+        target = route_target(text) if routed else route_text(text)
         if target == "content":
             model = self.content if self.content is not None else self.base
+        elif target == "identity":
+            model = self.identity if self.identity is not None else self.base
         elif target == "base":
             model = self.base
         else:
@@ -121,6 +145,8 @@ class RoutedModel:
         self.echo.eval()
         if self.content is not None:
             self.content.eval()
+        if self.identity is not None:
+            self.identity.eval()
         return self
 
     def to(self, device):
@@ -128,6 +154,8 @@ class RoutedModel:
         self.echo.to(device)
         if self.content is not None:
             self.content.to(device)
+        if self.identity is not None:
+            self.identity.to(device)
         return self
 
     def parameters(self):
@@ -135,3 +163,5 @@ class RoutedModel:
         yield from self.echo.parameters()
         if self.content is not None:
             yield from self.content.parameters()
+        if self.identity is not None:
+            yield from self.identity.parameters()

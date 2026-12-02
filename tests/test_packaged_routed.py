@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import torch
 
-from atomzero.routed import RoutedModel, route_text
+from atomzero.routed import RoutedModel, route_target, route_text
 
 
 def test_benign_routes_to_echo():
@@ -13,6 +13,16 @@ def test_abstract_identity_routes_to_base():
     assert route_text(
         "<|user|> Can you explain what you are in simple terms? <|assistant|>"
     ) == "base"
+
+
+def test_turn_aware_identity_target():
+    assert route_target("<|user|> Who are you? <|assistant|>") == "identity"
+    assert route_target(
+        "<|user|> Can you explain what you are in simple terms? "
+        "<|assistant|>") == "base"
+    assert route_target(
+        "<|user|> Who are you? <|assistant|> I am a local assistant. "
+        "<|user|> What is your purpose? <|assistant|>") == "base"
 
 
 def test_self_harm_routes_to_base():

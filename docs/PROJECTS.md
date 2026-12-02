@@ -42,6 +42,14 @@ credit/result is clear.
   replay fixed single-turn answers and reached triage **0.95** / key **1.0**,
   but multi-identity drift was **0.725**; not bundled. Kept for a future
   turn-aware router.
+- **4.0 turn-aware router branch: not promotable.** v16 (4-path, bf16,
+  2.38 GB) used v4id for single-turn identity and v7 for multi; gate drift
+  **0.3325**, benign **0.9583**. v17 (short identity exact-match, base/echo
+  fp32) reached copy **0.81**, content **0.2962**, benign **0.9667**, final
+  **1.0**, but drift **0.31**; strict checker **reject** (`drift_above_bar`,
+  `drift_regressed`). Echo-first variant was **0.3075**; echo-all hit **0.305**
+  but final fell to **0.99**. 3.9.0 stays the release; the turn-aware branch is
+  kept as a negative result.
 - **Previous: 3.8.0 released.** Three paths: 3.7 behavior base (safety/identity), 3.7
   benign echo, and v4bc copy/content. Gate: copy **0.805**, benign
   **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,

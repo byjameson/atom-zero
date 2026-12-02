@@ -51,7 +51,8 @@ class TransformerLM(nn.Module):
         pos = torch.arange(t, device=x.device)
         h = self.tok(x) + self.pos(pos)[None, :, :]
         mask = torch.triu(
-            torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
+            torch.full((t, t), float("-inf"), device=x.device,
+                       dtype=h.dtype), diagonal=1)
         for block in self.blocks:
             h = block(h, mask)
         return self.head(self.ln(h))

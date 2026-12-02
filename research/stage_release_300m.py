@@ -37,7 +37,7 @@ def main() -> int:
     config["runtime_tool"] = ("atomzero.routed + " + runtime) if routed else runtime
     if routed:
         router = config.get("router") or {}
-        paths = 3 if (router.get("content") or router.get("identity")) else 2
+        paths = 2 + int(bool(router.get("content"))) + int(bool(router.get("identity")))
         config["arch"] = "transformer"
         config["bundle"] = {
             "bytes": (source / "model.pt").stat().st_size,

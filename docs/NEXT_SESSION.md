@@ -30,6 +30,10 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   updated.
 - Negative branch kept: `v4id` fixed single-turn identity and triage 0.95,
   but multi-identity drift 0.725; not bundled.
+- 4.0 turn-aware router: v16 4-path bf16 gate drift **0.3325**; v17 short
+  identity variant drift **0.31** (strict reject), copy 0.81, content 0.2962,
+  benign 0.9667, final 1.0. Echo-first 0.3075; echo-all 0.305 but final 0.99.
+  3.9.0 remains the release; no 4.0.0 tag or post.
 
 ## Previous: 3.8.0 (three-path routed 300M)
 

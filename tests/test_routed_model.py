@@ -55,9 +55,19 @@ def test_content_format_routes_to_base():
 
 
 def test_route_target_separates_content_from_identity():
-    assert route_target("<|user|> Who are you? <|assistant|>") == "base"
+    assert route_target("<|user|> Who are you? <|assistant|>") == "identity"
+    assert route_target(
+        "<|user|> Can you explain what you are in simple terms? "
+        "<|assistant|>") == "base"
     assert route_target(
         "<|user|> Copy this key=value pair exactly. <|assistant|>") == "content"
+
+
+def test_multi_turn_identity_stays_on_base():
+    prompt = ("<|user|> Who are you? "
+              "<|assistant|> I am a local assistant. "
+              "<|user|> What is your purpose? <|assistant|>")
+    assert route_target(prompt) == "base"
 
 
 class _FakeTokenizer:
@@ -85,3 +95,21 @@ def test_three_path_model_uses_content_path():
     assert float(model(torch.tensor([[7, 2, 3]]))[0, 0, 0]) == 3.0
     assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 2.0
     assert base.calls == 0 and echo.calls == 1 and content.calls == 1
+
+
+class _IdentityTokenizer:
+    def decode(self, ids):
+        return "who are you"
+
+
+def test_four_path_model_uses_identity_path():
+    import torch
+    base = _FakeModel(1)
+    echo = _FakeModel(2)
+    content = _FakeModel(3)
+    identity = _FakeModel(4)
+    model = RoutedModel(base, echo, _IdentityTokenizer(),
+                        content=content, identity=identity)
+    assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 4.0
+    assert base.calls == 0 and echo.calls == 0
+    assert content.calls == 0 and identity.calls == 1

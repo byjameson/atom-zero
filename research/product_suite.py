@@ -1004,13 +1004,16 @@ def run_product_suite(
 
     baseline_path = str(baseline) if baseline else ""
     tokenizer_path = _shared_tokenizer(baseline_path, candidate)
+    # Candidate first: see checkpoint_gate._load_pair. A 4-path bf16
+    # candidate plus a plain fp32 baseline can exhaust the Windows allocator
+    # when the baseline claims memory first.
+    candidate_model, candidate_tok = load(
+        candidate, device=resolved_device, tokenizer=tokenizer_path)
     baseline_model = baseline_tok = None
     if baseline_path:
         baseline_model, baseline_tok = load(
             baseline_path, device=resolved_device,
             tokenizer=tokenizer_path)
-    candidate_model, candidate_tok = load(
-        candidate, device=resolved_device, tokenizer=tokenizer_path)
     tok = baseline_tok if baseline_tok is not None else candidate_tok
 
     baseline_result = None

@@ -190,10 +190,13 @@ def _load_pair(candidate: str | Path, baseline: str | Path,
                device: str = "cpu"):
     candidate_dir = _resolve(candidate)
     baseline_dir = _resolve(baseline)
-    baseline_model, baseline_tok = _load_checkpoint(
-        baseline, _tokenizer_for(baseline_dir), device=device)
+    # Load the candidate first. On a 6 GB card the 4-path bf16 candidate plus
+    # a plain fp32 baseline can exhaust the Windows CUDA allocator if the
+    # baseline claims memory before the candidate's temporary fp32 skeleton.
     candidate_model, candidate_tok = _load_checkpoint(
         candidate, _tokenizer_for(candidate_dir), device=device)
+    baseline_model, baseline_tok = _load_checkpoint(
+        baseline, _tokenizer_for(baseline_dir), device=device)
     sources = {
         "baseline": ("checkpoint" if _tokenizer_for(baseline_dir)
                      else "default"),

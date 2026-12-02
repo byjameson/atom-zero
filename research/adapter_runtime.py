@@ -75,15 +75,29 @@ def load_model(base: str | Path, adapter: str | Path = "",
         spec = json.loads(router_file.read_text(encoding="utf-8"))
         base_model, tok = load_model(spec["base"], device=device,
                                      tokenizer=tokenizer)
+        if spec.get("base_dtype") == "bf16":
+            base_model.to(torch.bfloat16)
         echo_model, _ = load_model(spec["echo"], device=device,
                                    tokenizer=_tokenizer_path(base_dir, tokenizer))
+        if spec.get("echo_dtype") == "bf16":
+            echo_model.to(torch.bfloat16)
         content_model = None
         if spec.get("content"):
             content_model, _ = load_model(
                 spec["content"], device=device,
                 tokenizer=_tokenizer_path(base_dir, tokenizer))
+            if spec.get("content_dtype") == "bf16":
+                content_model.to(torch.bfloat16)
+        identity_model = None
+        if spec.get("identity"):
+            identity_model, _ = load_model(
+                spec["identity"], device=device,
+                tokenizer=_tokenizer_path(base_dir, tokenizer))
+            if spec.get("identity_dtype") == "bf16":
+                identity_model.to(torch.bfloat16)
         routed = RoutedModel(base_model, echo_model, tok,
-                             content=content_model)
+                             content=content_model,
+                             identity=identity_model)
         return routed, tok
     checkpoint = torch.load(base_dir / "model.pt", map_location="cpu",
                             weights_only=False)
@@ -97,19 +111,34 @@ def load_model(base: str | Path, adapter: str | Path = "",
                                    config["layers"], config["heads"],
                                    config["ff"])
         base_model.load_state_dict(checkpoint["base_state"])
+        if (config.get("router") or {}).get("base_dtype") == "bf16":
+            base_model.to(torch.bfloat16)
         echo_model = TransformerLM(config["vocab"], config["dim"],
                                    config["layers"], config["heads"],
                                    config["ff"])
         echo_model.load_state_dict(checkpoint["state"])
+        if (config.get("router") or {}).get("echo_dtype") == "bf16":
+            echo_model.to(torch.bfloat16)
         content_model = None
         if checkpoint.get("content_state") is not None:
             content_model = TransformerLM(
                 config["vocab"], config["dim"], config["layers"],
                 config["heads"], config["ff"])
             content_model.load_state_dict(checkpoint["content_state"])
+            if (config.get("router") or {}).get("content_dtype") == "bf16":
+                content_model.to(torch.bfloat16)
+        identity_model = None
+        if checkpoint.get("identity_state") is not None:
+            identity_model = TransformerLM(
+                config["vocab"], config["dim"], config["layers"],
+                config["heads"], config["ff"])
+            identity_model.load_state_dict(checkpoint["identity_state"])
+            if (config.get("router") or {}).get("identity_dtype") == "bf16":
+                identity_model.to(torch.bfloat16)
         tok = load_tokenizer(_tokenizer_path(base_dir, tokenizer))
         routed = RoutedModel(base_model, echo_model, tok,
-                             content=content_model)
+                             content=content_model,
+                             identity=identity_model)
         target = torch.device(device or "cpu")
         routed.to(target)
         routed.eval()
