@@ -110,6 +110,28 @@ self-distillation specialist (14/30 and 9/30 stand-alone) is the clearest
 example: it adds tasks 572 and 593 greedily (and 596 after a repair),
 lifting the 5-model greedy portfolio from 14 to 16 (17 with repair).
 
+## Skill acquisition without forgetting
+
+The same idea works on a new skill. On 20 held-out run-length-encoding cases:
+
+| Candidate | Best of 2 attempts |
+|---|---:|
+| Base 1.5B | 5/20 |
+| LoRA v1 | 5/20 |
+| LoRA v2 | **20/20** |
+| Distill v3 | **20/20** |
+| Distill v4 pilot | 1/20 |
+| **Verified portfolio** | **20/20** |
+
+Retention did not collapse: on the clean-30 MBPP split the portfolio scores
+**19/30** vs base **16/30**, and on the fresh agent suite it is **6/6** vs
+base **4/6**. The specialists are not interchangeable — v2 and v3 acquire the
+skill, v1 and v4 do not — so the verifier picks per case instead of promoting
+one adapter as the new general model.
+
+This is a system-level continual-learning demo, not autonomous
+self-improvement and not a new weight update.
+
 ## What this means
 
 - Greedy pass@1 is a misleading way to judge a fine-tuned coding model.
