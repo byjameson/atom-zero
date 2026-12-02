@@ -36,6 +36,9 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   3.9.0 remains the release; no 4.0.0 tag or post.
 - `v4ov` overlap-aware identity SFT (900 steps) kept copy but degraded
   non-short identity answers; identity subset drift stayed 0.725. Not bundled.
+- `v4gid` genuine multi-turn identity SFT (1200 steps) kept copy (cross
+  0.245) but identity subset drift stayed 0.700; non-short answers still
+  degraded. Not bundled.
 
 ## Previous: 3.8.0 (three-path routed 300M)
 
