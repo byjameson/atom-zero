@@ -1,0 +1,33 @@
+{
+  "proposer": "scripted",
+  "checkpoint": "",
+  "tasks": 3,
+  "pass_at_1": 3,
+  "pass_at_k": 3,
+  "results": [
+    {
+      "name": "chunk_list",
+      "success": true,
+      "attempts": 1,
+      "pass_at_1": true,
+      "pass_at_k": true,
+      "tests_failed_first": 0
+    },
+    {
+      "name": "normalize_whitespace",
+      "success": true,
+      "attempts": 1,
+      "pass_at_1": true,
+      "pass_at_k": true,
+      "tests_failed_first": 0
+    },
+    {
+      "name": "merge_intervals",
+      "success": true,
+      "attempts": 1,
+      "pass_at_1": true,
+      "pass_at_k": true,
+      "tests_failed_first": 0
+    }
+  ]
+}
