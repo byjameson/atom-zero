@@ -92,8 +92,12 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **Root cause: double chat tags.** The trainer's `fmt` adds
   `<|user|>`/`<|assistant|>`, but the builders also included them, so training
   saw duplicated tags and learned empty replies. MBPP and agent-code builders
-  are fixed; the 600-step MBPP rerun uses untagged user text and logs raw
-  output.
+  are fixed.
+- **Corrected MBPP: non-empty but 0/30.** Train loss **0.919**, pass@1/2/3
+  **0.0**; raw samples show real but wrong Python. The 300M model formats code
+  but does not solve MBPP at this scale.
+- **Next MBPP branch (running):** 844 train rows, full fine-tune, 1200 steps,
+  lr 1e-6, 30 held-out tasks.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict

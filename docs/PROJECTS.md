@@ -136,8 +136,13 @@ credit/result is clear.
   row as `<|user|> {user} <|assistant|> {assistant} <|end|>`, but the code-SFT
   builders already put `<|user|>`/`<|assistant|>` inside `user`. Training saw
   `<|user|> <|user|> ... <|assistant|> <|assistant|> ...`, so the model
-  learned to emit an empty reply. Both MBPP and agent-code builders are
-  fixed; the 600-step MBPP rerun uses untagged user text and logs raw output.
+  learned to emit an empty reply. Both MBPP and agent-code builders are fixed.
+- **Corrected MBPP run: non-empty but still 0/30.** Train loss **0.919**,
+  pass@1/2/3 **0.0**; raw samples now show real Python (`def remove_Occ...`,
+  `def sort_matrix...`) that is plausible but wrong. The 300M model can
+  format code, not solve MBPP at this scale.
+- **Next MBPP branch (running):** 844 train rows (374 train + 470 non-eval
+  test), full-model fine-tune, 1200 steps, lr 1e-6, same 30 held-out tasks.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
