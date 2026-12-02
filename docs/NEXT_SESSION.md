@@ -41,11 +41,18 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
   X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent
   activity. Local demo at `127.0.0.1:8013`. Show HN blocked (not logged in).
-- **Next structural branch:** best-of-N reranking (`research/multi_turn_rerank.py`,
-  `--samples` in `research/multi_turn_eval_v3.py`). Candidate 0 is greedy, extra
-  candidates are sampled and scored by usefulness/cleanliness/overlap. Pilot:
-  final 0.8->1.0, both 0.6->1.0, drift 0.4->0.2 on 5 rows. Full 200-row run
-  pending.
+- **Structural branch: best-of-N reranking.** Echo checkpoint, 200 rows,
+  `--samples 2`: drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.
+  A 7.25 pp drift gain with final restored. The routed v24 evaluation is
+  running. Package helper: `src/atomzero/rerank.py`.
+- **Agent-first pivot.** README now leads with a self-improving agent and the
+  closed coding loop; document QA is one skill. `docs/POSITIONING.md` has the
+  four phases (software loop, skill library, chemistry tools, bounded
+  autonomous research).
+- **Closed coding loop demo.** `research/agent_coding_loop.py`: failing
+  `parse_duration` test -> partial patch fails -> retry passes -> verified
+  skill saved under `data/agent_skills/parse_duration`. Local 1988 passed;
+  VM 1988/20/20.
 
 ## Previous: 3.9.0 (three-path routed 300M)
 

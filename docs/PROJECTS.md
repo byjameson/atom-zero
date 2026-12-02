@@ -80,6 +80,23 @@ credit/result is clear.
 - **Engagement:** replied on X to the BPT "Bilge" model post with the
   small-local-model angle, and commented on the dev.to formal-verification
   post about public gates and rejected branches.
+- **Positioning pivot (agent-first).** README now leads with "a small model
+  learning to improve itself" and the coding loop; document QA is explicitly
+  one skill, not the destination. `docs/POSITIONING.md` now describes the
+  four phases: agentic software loop, skill library, domain tools (chemistry),
+  bounded autonomous research. ASI and drug discovery are direction, not
+  current claims.
+- **Closed coding loop.** `research/agent_coding_loop.py` copies a demo package
+  into a disposable sandbox, asks a proposer for a patch, runs the tests, reads
+  the failure and retries. The `parse_duration` demo fails on attempt 1
+  (1 passed / 1 failed) and passes on attempt 2 (2 passed); the verified patch,
+  test and provenance are saved under `data/agent_skills/parse_duration`.
+  `tests/test_agent_coding_loop.py` covers the retry and the max-attempt
+  failure. Local **1988 passed**; VM **1988 / 20/20**.
+- **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
+  drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**. This is a
+  decoding branch, not a weight change. The routed v24 evaluation is running;
+  the package helper is `src/atomzero/rerank.py`.
 - **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
   rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
 - **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior
