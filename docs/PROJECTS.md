@@ -69,6 +69,17 @@ credit/result is clear.
   prompts changed (v22 miss to v23 hit), so the 0.0025 full-suite gain is
   noise. Use the prefix probe only to reject clear losers; it cannot certify
   sub-1pp gains. Full eval stays authoritative.
+- **Structural branch: best-of-N reranking.** `research/multi_turn_rerank.py`
+  keeps the greedy reply as candidate 0 and samples extra candidates;
+  usefulness, cleanliness, topic overlap, distinctness and length order the
+  choice. The evaluation hook is `--samples N` in
+  `research/multi_turn_eval_v3.py`. A 5-row pilot with `--samples 2` moved
+  final **0.8 -> 1.0**, both **0.6 -> 1.0**, drift **0.4 -> 0.2**. Full
+  200-row `--samples 2` run is in progress; this is inference-time only, no
+  weight change.
+- **Engagement:** replied on X to the BPT "Bilge" model post with the
+  small-local-model angle, and commented on the dev.to formal-verification
+  post about public gates and rejected branches.
 - **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
   rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
 - **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior

@@ -41,6 +41,11 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
   X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent
   activity. Local demo at `127.0.0.1:8013`. Show HN blocked (not logged in).
+- **Next structural branch:** best-of-N reranking (`research/multi_turn_rerank.py`,
+  `--samples` in `research/multi_turn_eval_v3.py`). Candidate 0 is greedy, extra
+  candidates are sampled and scored by usefulness/cleanliness/overlap. Pilot:
+  final 0.8->1.0, both 0.6->1.0, drift 0.4->0.2 on 5 rows. Full 200-row run
+  pending.
 
 ## Previous: 3.9.0 (three-path routed 300M)
 

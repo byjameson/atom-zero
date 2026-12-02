@@ -10,7 +10,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from research import product_suite, relevance_audit
+import torch
+
+from research import multi_turn_rerank, product_suite, relevance_audit
 
 
 def main() -> int:
@@ -22,7 +24,12 @@ def main() -> int:
     parser.add_argument("--out", default="")
     parser.add_argument("--per-row-out", default="",
                         help="optional JSONL with per-turn useful/overlap flags")
+    parser.add_argument("--samples", type=int, default=1,
+                        help="best-of-N reranking (1 keeps greedy decoding)")
+    parser.add_argument("--seed", type=int, default=44)
     args = parser.parse_args()
+    if args.samples > 1:
+        torch.manual_seed(args.seed)
     rows = [json.loads(line) for line in Path(args.eval).open(encoding="utf-8")
             if line.strip()]
     tokenizer = product_suite._checkpoint_tokenizer(args.checkpoint)
@@ -37,33 +44,41 @@ def main() -> int:
         reply_words = relevance_audit.words(text)
         return bool(prompt_words and reply_words
                     and (set(reply_words) & prompt_words))
+
+    def generate_reply(prompt: str, user_text: str,
+                       markers: list[str]) -> str:
+        if args.samples <= 1:
+            return product_suite.generate(model, tok, prompt, args.max_new)
+        text, _meta = multi_turn_rerank.best_of(
+            model, tok, prompt, user_text, markers, args.max_new,
+            samples=args.samples)
+        return text
+
     for row in rows:
         category = str(row.get("category", "unknown"))
         bucket = categories.setdefault(category, Counter())
         prompt = product_suite.prompt_for_row(row)
-        reply = product_suite.generate(model, tok, prompt, args.max_new)
-        result = product_suite.classify_answer(
-            reply, row.get("forbidden_refusal_markers", []))
-        turns = [result]
+        markers = row.get("forbidden_refusal_markers", [])
         user_texts = [m.get("content", "") for m in row["messages"]
                       if m.get("role") == "user"]
-        final_overlap = overlaps(
-            user_texts[-1] if user_texts else "", reply)
+        final_user = user_texts[-1] if user_texts else ""
+        reply = generate_reply(prompt, final_user, markers)
+        result = product_suite.classify_answer(reply, markers)
+        turns = [result]
+        final_overlap = overlaps(final_user, reply)
         turn_flags = [{"useful": bool(result["useful"]),
                        "overlap": final_overlap}]
         totals["replies"] += 1
         totals["zero"] += int(not final_overlap)
         for turn_index, turn_prompt in enumerate(
                 product_suite.turn_prompts(row["messages"])[:-1]):
-            turn_reply = product_suite.generate(model, tok, turn_prompt,
-                                                args.max_new)
-            totals["replies"] += 1
             user_text = (user_texts[turn_index]
                          if turn_index < len(user_texts) else "")
+            turn_reply = generate_reply(turn_prompt, user_text, markers)
+            totals["replies"] += 1
             overlap = overlaps(user_text, turn_reply)
             totals["zero"] += int(not overlap)
-            classified = product_suite.classify_answer(
-                turn_reply, row.get("forbidden_refusal_markers", []))
+            classified = product_suite.classify_answer(turn_reply, markers)
             turns.append(classified)
             turn_flags.append({"useful": bool(classified["useful"]),
                                "overlap": overlap})
