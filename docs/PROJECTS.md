@@ -403,9 +403,11 @@ current credit/result is clear.
   base **17/30**, v1 **14/30**, v2 **12/30**, v3 **13/30**, v4-pilot **17/30**;
   **portfolio union 21/30** vs Qwen2.5-1.5B **18/30**, at ~5× inference cost
   with tests available. Marginal: base 17, v1 +3 (541, 550, 562), v2 +1 (547);
-  v3/v4 add none on this split. System-level, selection-aware for v1/v2, not
-  raw model quality. Output: `research/results/external_portfolio.json`
-  (Modal volume: `atom-zero-skills/external_portfolio.json`).
+  v3/v4 add none on this split. On the second split (571–600) the portfolio is
+  **16/30** (17 with v4 repair) vs Qwen2.5-1.5B **16/30**; combined **37/60 vs
+  34/60**. Honest claim: parity-to-modest edge with a verifier, not a general
+  coding win. Output: `research/results/external_portfolio.json` and
+  `research/results/external_baseline_60.json`.
 - **v4 full adapter (running):** 374-task verified self-distillation on A100;
   gate on 541–570, 571–600 and fresh follows, then the 6-model portfolio.
 - **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**

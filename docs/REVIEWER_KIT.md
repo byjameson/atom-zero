@@ -110,17 +110,38 @@ generalization claim.
 | **Portfolio union** | **21/30** |
 
 Marginal contributions: base 17, v1 adds three (541, 550, 562), v2 adds one
-(547), v3 and v4-pilot add none on this split. The portfolio is **21/30 vs
-18/30 for Qwen2.5-1.5B** at roughly 5× inference cost, with the tests
-available to select a passing candidate. That is a system-level win, not a
-better base model; v1/v2 are selection-aware on this split. On 30 tasks a +3
-edge is directional, not significant (exact McNemar p≈0.45; 5 portfolio-only
-tasks vs 2 Qwen-only). Artifact: `research/results/external_portfolio.json`.
+(547), v3 and v4-pilot add none on this split. On this split the portfolio is
+**21/30 vs 18/30 for Qwen2.5-1.5B** at roughly 5× inference cost, with the
+tests available to select a passing candidate. That is a split-specific
+system-level edge, not a better base model; v1/v2 are selection-aware here.
+On 30 tasks a +3 edge is directional, not significant (exact McNemar p≈0.45;
+5 portfolio-only tasks vs 2 Qwen-only). Artifact:
+`research/results/external_portfolio.json`.
+
+### Second split (571–600): the edge does not replicate
+
+| Model | pass@1 | pass@2 |
+|---|---:|---:|
+| Atom Zero 1.5B | 7/30 | 9/30 |
+| Atom Zero + LoRA v2 | 11/30 | 13/30 |
+| Qwen2.5-0.5B-Instruct | 8/30 | 10/30 |
+| Qwen2.5-1.5B-Instruct | **16/30** | **16/30** |
+| SmolLM2-360M-Instruct | 6/30 | 6/30 |
+| TinyLlama-1.1B-Chat | 4/30 | 4/30 |
+| **Portfolio (5 models, greedy)** | — | **16/30** |
+| Portfolio + v4 repair | — | **17/30** |
+
+Qwen2.5-1.5B is 16/16 here; the portfolio is at parity, or +1 with the v4
+repair. Combined across both splits: **37/60 vs 34/60** (38/60 with repair).
+The honest claim is **parity-to-modest edge with a verifier at ~5× compute**,
+not a general coding win. Artifact:
+`research/results/external_baseline_60.json`.
 
 ## What it is not
 
 - Not a general-purpose chatbot that beats frontier models.
-- Not a 6B-token pretrain yet; the 300M tier used 1.5B tokens.
+- Not a 6B-token pretrain yet; the 300M tier used 1.5B tokens. A staged
+  free-GPU plan is in `docs/FREE_6B_PLAN.md`.
 - Not autonomous self-improvement; the coding loop is human-gated and the
   portfolio selects verified specialists.
 - Not a replacement for RAG/tools on facts and arithmetic.

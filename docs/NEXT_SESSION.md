@@ -160,8 +160,11 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   SmolLM2-360M **10/30**, TinyLlama-1.1B **4/30**. Execution-verified
   portfolio over base + v1 + v2 + v3 + v4-pilot: **21/30** vs Qwen2.5-1.5B
   **18/30** at ~5× inference cost; base + v1 + v2 does all the work (v3/v4
-  add no unique wins here). This is a system-level win, not a better base
-  model. Artifacts: `research/results/external_baseline.json`,
+  add no unique wins here). This is a split-specific system-level edge, not a
+  better base model. On 571–600 the portfolio is **16/30** (17 with repair)
+  vs Qwen2.5-1.5B **16/30**; combined **37/60 vs 34/60**. Artifacts:
+  `research/results/external_baseline.json`,
+  `research/results/external_baseline_60.json`,
   `research/results/external_portfolio.json`. A second-split external run
   (`--start 60`, 571–600) is running for robustness.
 - **6B-token pretrain runbook:** corpus v6 **6,000,003,750 tokens**, ~40.6 h,
