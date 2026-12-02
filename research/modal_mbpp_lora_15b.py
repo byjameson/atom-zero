@@ -16,8 +16,9 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
     .pip_install("torch", "transformers", "accelerate", "datasets",
-                 "sentencepiece", "huggingface_hub", "peft")
+                 "sentencepiece", "huggingface_hub", "peft", "pytest")
 )
+volume = modal.Volume.from_name("atom-zero-models", create_if_missing=True)
 
 
 def _signature(code: str) -> str:
@@ -61,7 +62,8 @@ def _run_one(code: str, row: dict, workdir: Path) -> tuple[bool, str]:
         return False, "timeout"
 
 
-@app.function(image=image, gpu="T4", timeout=7200)
+@app.function(image=image, gpu="T4", timeout=7200,
+              volumes={"/models": volume})
 def run() -> dict:
     import torch
     from datasets import load_dataset
@@ -97,6 +99,11 @@ def run() -> dict:
          "--merge-out", str(work / "mbpp-1.5b")],
         cwd=repo, capture_output=True, text=True,
         env={**os.environ, "PYTHONPATH": "src:."})
+
+    import shutil
+    shutil.copytree(work / "mbpp-lora" / "adapter",
+                    "/models/atom-zero-mbpp-lora-15b", dirs_exist_ok=True)
+    volume.commit()
 
     model_name = str(work / "mbpp-1.5b")
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
@@ -143,6 +150,33 @@ def run() -> dict:
                         "attempts": texts})
         print(row["task_id"], outcomes, flush=True)
 
+    del model
+    torch.cuda.empty_cache()
+    sys.path.insert(0, str(repo / "src"))
+    sys.path.insert(0, str(repo))
+    from research import agent_coding_loop, agent_loop_suite
+
+    proposer = agent_coding_loop.hf_proposer(model_name, device="cuda")
+    agent = {}
+    for split, tasks in (("train", agent_loop_suite._tasks()),
+                         ("holdout", agent_loop_suite._holdout_tasks())):
+        agent_rows = []
+        for task in tasks:
+            loop = agent_coding_loop.run_loop(
+                task.loop_task, proposer, max_attempts=2)
+            attempts = loop["attempts"]
+            agent_rows.append({
+                "name": task.name,
+                "pass_at_1": bool(attempts and attempts[0]["passed"]),
+                "pass_at_k": bool(loop["success"]),
+            })
+        agent[split] = {
+            "tasks": len(agent_rows),
+            "pass_at_1": sum(int(row["pass_at_1"]) for row in agent_rows),
+            "pass_at_k": sum(int(row["pass_at_k"]) for row in agent_rows),
+            "rows": agent_rows,
+        }
+
     return {
         "train_returncode": train.returncode,
         "train_tail": (train.stdout + train.stderr)[-2500:],
@@ -152,6 +186,7 @@ def run() -> dict:
         "pass_at_2_feedback": pass2 / max(1, len(eval_rows)),
         "passes": [pass1, pass2],
         "results": results,
+        "agent": agent,
     }
 
 
