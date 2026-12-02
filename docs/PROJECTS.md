@@ -129,10 +129,12 @@ credit/result is clear.
   retry later. Modal is the primary GPU path.
 - **MBPP code SFT: first run negative.** Modal T4, 374 MBPP train rows, 30
   held-out test tasks, 300 steps, max_seq 384, lr 1e-6: train loss **1.184**,
-  pass@1/2/3 **0.0**. The stored samples are empty (`code: "\\n"`), so the
-  prompt likely exceeded the 512-token context and the model saw only the
-  tail. Next run drops the test list from the prompt, keeps the signature,
-  and uses 600 steps at lr 2e-6.
+  pass@1/2/3 **0.0**. The stored samples are empty (`code: "\\n"`).
+  A tokenizer check shows the old prompts are only **92-367 tokens** (median
+  137.5), so this is **not** context truncation; it is a model/prompt
+  failure. The retry drops the test list, keeps the signature, uses 600
+  steps at lr 2e-6 and logs the raw generation. Modal preempted the first
+  retry container; it restarted automatically.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

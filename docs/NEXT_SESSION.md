@@ -87,9 +87,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   could not assign a T4 backend right now.
 - **MBPP code SFT: first run negative.** 374 train rows, 30 held-out test
   tasks, 300 steps, max_seq 384, lr 1e-6: train loss **1.184**, pass@1/2/3
-  **0.0**; samples are empty, likely because the prompt's test list exceeded
-  the 512-token context. Next: drop tests from the prompt, keep the signature,
-  600 steps at lr 2e-6.
+  **0.0**; samples empty. Tokenizer check: old prompts are **92-367 tokens**
+  (median 137.5), so it is not context truncation. Retry drops tests, keeps
+  the signature, 600 steps at lr 2e-6, logs raw text. Modal preempted the
+  first retry and restarted it.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
