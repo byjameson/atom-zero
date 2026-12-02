@@ -123,8 +123,10 @@ credit/result is clear.
   teaches memorization, not code repair. Next: a larger public coding corpus
   (MBPP/HumanEval) and a stronger extraction/prompt, not more toy SFT.
 - **Free GPU stack works.** Modal T4 built the image, downloaded the 4.1
-  bundle, extracted the echo path, trained and evaluated; Kaggle 45 h GPU +
-  20 h TPU and Colab Pro are available as fallbacks.
+  bundle, extracted the echo path, trained and evaluated. Kaggle has **45 h
+  GPU + 20 h TPU**; the duplicate code-SFT kernel was deleted to save quota.
+  Colab Pro is logged in but could not assign a T4 backend at this moment;
+  retry later. Modal is the primary GPU path.
 - VM **1993 passed / 20/20** after the 4.1 release changes.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
   drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.

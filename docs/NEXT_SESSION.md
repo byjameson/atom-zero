@@ -81,9 +81,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **0.151** and 33.3% exact match, but the agent loop still scored **0/3 train
   and 0/3 holdout**. Tiny SFT memorizes rows; it does not teach repair. Next:
   MBPP/HumanEval-scale code SFT and a stronger extraction/prompt.
-- **Free GPU stack:** Kaggle 45 h GPU + 20 h TPU, Colab Pro, Modal
-  `gokhancava` ($30/month); Modal T4 proved the full download -> extract ->
-  train -> eval path.
+- **Free GPU stack:** Modal `gokhancava` ($30/month) proved the full
+  download -> extract -> train -> eval path on T4. Kaggle has 45 h GPU + 20 h
+  TPU; the duplicate code-SFT kernel was deleted. Colab Pro is logged in but
+  could not assign a T4 backend right now.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
   checker `release_ok: true`; routed drift **0.2275**, final **1.0**, both
   **0.93**, turn **0.965**. VM 1993 passed / 20/20.
