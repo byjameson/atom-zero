@@ -81,6 +81,17 @@ Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
 
+## 2026-12-03 status
+
+- 1.5B v6 at **step 18,701 / 45,777** (612.8M tokens, 40.9%); loss 2.40–2.54,
+  ~56.3k tok/s; ETA ~4.4 h.
+- Modal credit remaining: **$11.12**; the rest of the run needs ~$9.6. **Stop
+  interim evals**; run only the final eval after completion.
+- 6B Kaggle session still **RUNNING**; checkpoint verification at completion.
+- One-step v6 SFT smoke passed; full SFT waits for the final base.
+- 4.1.0 general path bpb reference remains 1.4738; latest interim v6 bpb
+  1.3099 at 491.5M tokens (11.1% better).
+
 ## 2026-12-02 Kaggle 2×T4 path
 
 - The Kaggle GPU smoke completed on **2× Tesla T4** (`cuda True count 2`).
