@@ -170,6 +170,11 @@ spend on the Atom Zero line until the current credit/result is clear.
   **2/3**; holdout pass@1 **2/3**, pass@k **2/3** (base 1.5B holdout was 1/3
   pass@1). `chunk_list`, `normalize_whitespace`, `count_vowels` and
   `flatten_once` pass; `merge_intervals` and `parse_bool` still fail.
+- **30-task LoRA gate (running).** MBPP **validation** 30 tasks (not in the
+  LoRA train set), 2 feedback attempts, plus the 3+3 agent loop with the
+  persisted adapter. Verified successes/failures and skills are written to
+  Modal Volume `atom-zero-skills`; gate thresholds are mbpp pass@1 >= 0.40,
+  pass@2 >= 0.50, train/holdout pass@k >= 2.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

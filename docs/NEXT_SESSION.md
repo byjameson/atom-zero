@@ -113,6 +113,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **LoRA agent loop: train 2/3 pass@1 and 2/3 pass@k; holdout 2/3 pass@1 and
   2/3 pass@k** (base holdout was 1/3 pass@1). `merge_intervals` and
   `parse_bool` still fail; both go into the negative/skill data.
+- **30-task LoRA gate (running):** MBPP validation 30 tasks, 2 feedback
+  attempts, plus 3+3 agent loop with the persisted adapter. Success/failure
+  records and skills go to Modal Volume `atom-zero-skills`; gate thresholds
+  mbpp pass@1 >= 0.40, pass@2 >= 0.50, train/holdout pass@k >= 2.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
