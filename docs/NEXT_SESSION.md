@@ -124,9 +124,16 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   samples → **20/30 (66.7%)** with one feedback repair. v2-only sampling wins:
   549, 555, 558, 562, 564, 567, 568; repair-only: 544, 550. This is the
   strongest clean result so far.
-- **Execution-verified portfolio (done):** greedy base+v1+v2 on clean 30 =
-  **19/30** (base 16, v1 13, v2 11); fresh six = **6/6** (base 4, v1 5, v2 4).
-  v1 supplies the only unique wins; v2 adds none greedily.
+- **Execution-verified portfolio (done, both clean splits):** 541-570:
+  base **16/30**, v1 **13/30**, v2 **11/30**, portfolio **19/30**. 571-600:
+  base **7/30**, v1 **9/30**, v2 **11/30**, portfolio **13/30**. Fresh six:
+  base **4/6**, v1 **5/6**, v2 **4/6**, portfolio **6/6**. The portfolio
+  beats base on both held-out splits; v1 and v2 each supply unique wins on a
+  different split, so they are complementary rather than redundant.
+- **Teacher-distilled v3 (running):** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
+  repairs validation[:30] failures; verified teacher solutions + student
+  replay + 100 general rows train a rank-8 adapter (250 steps, lr 5e-5).
+  Gate on 541-570 pass@1 >= 16 / pass@2 >= 18, 571-600 >= 7, fresh >= 4.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the

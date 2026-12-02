@@ -202,19 +202,28 @@ current credit/result is clear.
   training gave the model skills the base lacked, but it also shows the
   forgetting trade-off. Details in `atom-zero-skills/fresh_eval.json`.
 - **Execution-verified portfolio (done).** Base + v1 + v2, greedy, tests pick
-  the first passing candidate. Clean 30: base **16/30**, v1 **13/30**, v2
-  **11/30**, portfolio **19/30 (63.3%)** (+3 over base, +8 over v2). Fresh
-  six: base **4/6**, v1 **5/6**, v2 **4/6**, portfolio **6/6 (100%)**. v1 is
-  the only source of unique wins (550, 562, 563; RLE and Roman on fresh);
-  v2 adds no unique greedy win, so the useful portfolio is base + v1.
-- **Best-of-6 + repair (done, strongest clean result).** On clean 30, base:
-  greedy **16/30**, greedy + 6 samples **18/30 (60%)**. LoRA v2: greedy
-  **11/30**, greedy + 6 samples **18/30**, plus one feedback repair **20/30
-  (66.7%)**. Seven tasks pass only with sampling (549, 555, 558, 562, 564,
-  567, 568) and two only after repair (544, 550). Test execution is the
-  verifier; no human labels or ground-truth code are used at eval time.
-  This is the first clean case where the fine-tuned model solves tasks the
-  base (and its own greedy decode) cannot.
+  the first passing candidate. Clean 30 (541-570): base **16/30**, v1
+  **13/30**, v2 **11/30**, portfolio **19/30 (63.3%)**. Second clean 30
+  (571-600): base **7/30**, v1 **9/30**, v2 **11/30**, portfolio **13/30
+  (43.3%)**. The portfolio beats the base on both held-out splits (+3 and
+  +6 tasks). Fresh six, repeated on both runs: base **4/6**, v1 **5/6**, v2
+  **4/6**, portfolio **6/6 (100%)**. v1 supplies unique wins on 541-570; v2
+  supplies unique wins on 571-600 (574, 599). This is the strongest
+  system-level evidence: specialists are complementary, and the verifier
+  selects the right one.
+- **Best-of-6 + repair (done for 541-570; confirmation running).** On clean
+  30, base: greedy **16/30**, greedy + 6 samples **18/30 (60%)**. LoRA v2:
+  greedy **11/30**, greedy + 6 samples **18/30**, plus one feedback repair
+  **20/30 (66.7%)**. Seven tasks pass only with sampling (549, 555, 558, 562,
+  564, 567, 568) and two only after repair (544, 550). Test execution is the
+  verifier; no human labels or ground-truth code are used at eval time. The
+  same search on 571-600 is running to test whether the gain replicates.
+- **Teacher-distilled v3 (running).** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
+  repairs the MBPP `validation[:30]` failures; its verified solutions plus
+  the student's own verified dev solutions and 100 general rows train a light
+  rank-8 adapter (250 steps, lr 5e-5). v3 is evaluated on both clean splits
+  and the fresh six; gate: clean30 pass@1 >= 16, pass@2 >= 18, second split
+  >= 7, fresh pass@k >= 4.
 - **Fresh agent holdout (ready).** `examples/agent_loop_fresh` has six new
   tasks (dedupe_preserve, run_length_encode, roman_to_int,
   balanced_brackets, matrix_transpose, safe_divide) never used in LoRA
