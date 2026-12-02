@@ -105,7 +105,43 @@ def run(start: int = 30) -> dict:
     fresh = {task.name: {} for task in fresh_tasks}
     workdir = Path(tempfile.mkdtemp(prefix="portfolio-"))
 
+    # Reuse earlier 4m/5m reports for this split. Only missing candidates are
+    # evaluated, so adding the full v4 adapter costs one model instead of six.
+    done = set()
+    for fname in (f"portfolio_eval_4m_{start}_{start + 30}.json",
+                  f"portfolio_eval_5m_{start}_{start + 30}.json",
+                  f"portfolio_eval_6m_{start}_{start + 30}.json"):
+        path = Path("/skills") / fname
+        if not path.is_file():
+            continue
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print("reuse failed", fname, exc, flush=True)
+            continue
+        old_m = old.get("mbpp_clean30", {}).get("tasks", {})
+        old_f = old.get("agent_fresh", {}).get("tasks", {})
+        for label, _ in CANDIDATES:
+            m_ok = all(
+                "passed" in old_m.get(str(row["task_id"]), {}).get(label, {})
+                for row in rows)
+            f_ok = all(
+                "passed" in old_f.get(task.name, {}).get(label, {})
+                for task in fresh_tasks)
+            if not (m_ok and f_ok):
+                continue
+            for row in rows:
+                mbpp[row["task_id"]][label] = \
+                    old_m[str(row["task_id"])][label]
+            for task in fresh_tasks:
+                fresh[task.name][label] = old_f[task.name][label]
+            done.add(label)
+        print("reused", fname, sorted(done), flush=True)
+
     for label, adapter in CANDIDATES:
+        if label in done:
+            print("skip reused", label, flush=True)
+            continue
         if adapter and not Path(adapter).exists():
             for row in rows:
                 mbpp[row["task_id"]][label] = {"status": "missing_adapter"}
