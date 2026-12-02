@@ -41,6 +41,8 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   degraded. Not bundled.
 - `v7gid` v7-based identity SFT (800 steps) gave identity subset drift 0.65,
   both 0.55; non-short answers still degraded. No 4.0.0.
+- `v19` genuine multi-turn echo SFT (1000 steps) regressed multi drift to
+  0.355 and final to 0.995; not promotable.
 
 ## Previous: 3.8.0 (three-path routed 300M)
 
