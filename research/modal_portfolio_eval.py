@@ -185,7 +185,8 @@ def run(start: int = 30) -> dict:
     (Path("/skills") / f"portfolio_eval_{start}_{start + 30}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
-    return {key: report[key]["summary"] for key in report}
+    return {key: report[key]["summary"] for key in
+            ("mbpp_clean30", "agent_fresh")}
 
 
 @app.local_entrypoint()
