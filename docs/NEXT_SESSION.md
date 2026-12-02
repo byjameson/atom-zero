@@ -45,7 +45,8 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-400-lower-multi-turn-drift-without-giving-up-copy-or-safety-4dk8`,
   X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
-- Sponsors profile/goal and ModelScope Studio title/description are 4.0.0.
+- Sponsors profile and the $10k goal are **4.1.0** (updated 2026-12-02); the
+  ModelScope Studio title/description are 4.1.
 - **Sponsor appeal (urgent):** Vast credit ~$4.80, no instance. dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
   X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent

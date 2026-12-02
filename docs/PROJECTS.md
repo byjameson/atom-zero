@@ -286,7 +286,8 @@ current credit/result is clear.
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-390-sharper-copy-and-content-without-changing-behavior-1805`,
   X `https://x.com/aigokhan/status/2127938738345144732`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533704627716825088/`.
-- GitHub Sponsors profile and $10k goal updated to 4.0.0. Storage Box
+- GitHub Sponsors profile and $10k goal updated to **4.1.0** (public bio,
+  introduction, goal text). Storage Box
   `2026-12-02/models` is **complete: 6/6 files, 9.38 GB**, each size-checked
   and SHA-256-verified (v4 raw, v4bc, v4copy3, v4id, v7, crisis). The uploader
   was moved out of the repo and `tmp_*` is ignored. Medium skipped.
