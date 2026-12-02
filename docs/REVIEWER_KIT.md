@@ -107,15 +107,16 @@ generalization claim.
 | + LoRA v2 | 12/30 |
 | + distill v3 | 13/30 |
 | + v4 pilot | 17/30 |
-| **Portfolio union** | **21/30** |
+| + v4 full | 18/30 |
+| **Portfolio union** | **22/30** |
 
 Marginal contributions: base 17, v1 adds three (541, 550, 562), v2 adds one
-(547), v3 and v4-pilot add none on this split. On this split the portfolio is
-**21/30 vs 18/30 for Qwen2.5-1.5B** at roughly 5× inference cost, with the
-tests available to select a passing candidate. That is a split-specific
-system-level edge, not a better base model; v1/v2 are selection-aware here.
-On 30 tasks a +3 edge is directional, not significant (exact McNemar p≈0.45;
-5 portfolio-only tasks vs 2 Qwen-only). Artifact:
+(547), v3 and v4-pilot add none here, v4-full adds one (549). On this split
+the portfolio is **22/30 vs 18/30 for Qwen2.5-1.5B** at roughly 6× inference
+cost, with the tests available to select a passing candidate. That is a
+split-specific system-level edge, not a better base model; v1/v2 are
+selection-aware here. On 30 tasks a +4 edge is directional, not significant
+(exact McNemar p≈0.22; 5 portfolio-only tasks vs 1 Qwen-only). Artifact:
 `research/results/external_portfolio.json`.
 
 ### Second split (571–600): the edge does not replicate
@@ -132,10 +133,29 @@ On 30 tasks a +3 edge is directional, not significant (exact McNemar p≈0.45;
 | Portfolio + v4 repair | — | **17/30** |
 
 Qwen2.5-1.5B is 16/16 here; the portfolio is at parity, or +1 with the v4
-repair. Combined across both splits: **37/60 vs 34/60** (38/60 with repair).
-The honest claim is **parity-to-modest edge with a verifier at ~5× compute**,
-not a general coding win. Artifact:
+repair. Combined across both splits in the 6-model harness: **37/60 vs 34/60**
+with the v4 repair (**35/60 greedy**). The external two-attempt A result is
+22/30. The honest claim is **parity-to-modest edge with a verifier at higher
+compute**, not a general coding win. Artifact:
 `research/results/external_baseline_60.json`.
+
+## Full v4 adapter (374 tasks) — specialist, not promoted
+
+- Searched all 374 MBPP train tasks with base + v1 + v2 (best-of-3 + repair):
+  **279 solved**, **1,816 replay-heavy rows**.
+- Held-out: 541–570 **13/30 pass@1, 16/30 pass@2**; 571–600 **10/30, 15/30**;
+  fresh **3/6 pass@1, 4/6 pass@k**.
+- Stand-alone gate: **hold** on 541–570 (base 16 > 13), better than base on
+  571–600 (10 vs 7), fresh parity. Decision: **specialist**.
+- Unique wins vs the 4-model portfolio: none on 541–570; **572, 589, 593, 596**
+  on 571–600.
+- 6-model portfolio: 541–570 **19/30** (22/30 in the external two-attempt
+  harness, adding task 549); 571–600 **16/30 greedy**, **18/30** when v4-full's
+  repair is allowed (589 and 596 are new). Fresh **6/6**.
+- **Not promoted; no 4.2.0.** It is kept as a portfolio specialist.
+
+Artifacts: `research/results/gate_v4_374.json`,
+`research/results/portfolio_eval_6m_merged.json`.
 
 ## What it is not
 

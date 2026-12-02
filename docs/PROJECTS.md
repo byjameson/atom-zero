@@ -401,19 +401,30 @@ current credit/result is clear.
 - **External specialist portfolio (done):** the same 30 tasks with
   execution-verified selection over base + v1 + v2 + v3 + v4-pilot. pass@2:
   base **17/30**, v1 **14/30**, v2 **12/30**, v3 **13/30**, v4-pilot **17/30**;
-  **portfolio union 21/30** vs Qwen2.5-1.5B **18/30**, at ~5× inference cost
-  with tests available. Marginal: base 17, v1 +3 (541, 550, 562), v2 +1 (547);
-  v3/v4 add none on this split. On the second split (571–600) the portfolio is
-  **16/30** (17 with v4 repair) vs Qwen2.5-1.5B **16/30**; combined **37/60 vs
-  34/60**. Honest claim: parity-to-modest edge with a verifier, not a general
-  coding win. Output: `research/results/external_portfolio.json` and
-  `research/results/external_baseline_60.json`.
-- **v4 full adapter (running):** 374-task verified self-distillation on A100;
-  gate on 541–570, 571–600 and fresh follows, then the 6-model portfolio.
+  execution-verified selection over base + v1 + v2 + v3 + v4-pilot + v4-full.
+  pass@2: base **17/30**, v1 **14/30**, v2 **12/30**, v3 **13/30**, v4-pilot
+  **17/30**, v4-full **18/30**; **portfolio union 22/30** vs Qwen2.5-1.5B
+  **18/30**, at ~6× inference cost with tests available. Marginal: base 17,
+  v1 +3 (541, 550, 562), v2 +1 (547), v4-full +1 (549). On the second split
+  (571–600) the 6-model portfolio is **16/30** (18 with v4 repair) vs
+  Qwen2.5-1.5B **16/30**; 6-model combined **37/60 vs 34/60** with repair.
+  Honest claim: parity-to-modest edge with a verifier, not a general coding
+  win. Output: `research/results/external_portfolio.json`,
+  `research/results/external_baseline_60.json`,
+  `research/results/portfolio_eval_6m_merged.json`.
+- **v4 full adapter (done): SPECIALIST.** 374 MBPP train tasks, **279
+  solved**, **1,816 rows**. Held-out 541–570 **13/30 pass@1, 16/30 pass@2**;
+  571–600 **10/30, 15/30**; fresh **3/6 / 4/6**. Stand-alone gate **hold** on
+  541–570, but it adds unique wins **572, 589, 593, 596** on 571–600. 6-model
+  portfolio: 541–570 **19/30**; 571–600 **16/30 greedy / 18/30 with repair**;
+  fresh **6/6**. Not promoted; no 4.2.0. Artifact:
+  `research/results/gate_v4_374.json`.
 - **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**
-  (12 GB, validated); the run is ~40.6 h, ~**$27.5** on Vast or ~**$136** on
-  OVH A100. See `docs/6B_PRETRAIN_RUNBOOK.md`. This is the next base-model
-  improvement; it needs the OVH GPU quota or Vast budget.
+  (12 GB, validated, now public on HF); the run is ~40.6 h, ~**$27.5** on Vast
+  or ~**$136** on OVH A100. A staged free-GPU plan is in
+  `docs/FREE_6B_PLAN.md` (~2 weeks with Kaggle T4×2 + Modal credit). This is
+  the next base-model improvement; it needs the OVH GPU quota or the staged
+  free run.
 
 ## 2. Streamft (separate product)
 

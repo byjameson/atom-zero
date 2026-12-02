@@ -1,0 +1,1394 @@
+{
+  "split": "validation[60:90]",
+  "mbpp_clean30": {
+    "summary": {
+      "tasks": 30,
+      "by_model": {
+        "base": 7,
+        "lora_v1": 9,
+        "lora_v2": 11,
+        "distill_v3": 9,
+        "distill_v4_pilot": 9,
+        "distill_v4_full": 10
+      },
+      "portfolio": 16,
+      "winners": {
+        "572": [
+          "distill_v4_pilot"
+        ],
+        "573": [
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "574": [
+          "lora_v2"
+        ],
+        "576": [
+          "base",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "577": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "581": [
+          "lora_v1"
+        ],
+        "582": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot"
+        ],
+        "583": [
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "587": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "588": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "591": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "593": [
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "594": [
+          "lora_v1",
+          "lora_v2"
+        ],
+        "598": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "599": [
+          "lora_v2",
+          "distill_v4_full"
+        ],
+        "600": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "tasks": {
+      "571": {
+        "base": {
+          "passed": false,
+          "code": "def max_sum_pair_diff_lessthan_K(arr, N, K): \n    arr.sort() \n    res = 0\n    i = 0\n    j = len(arr) - 1\n    while (i < j): \n        if (arr[i] + arr[j]) <= K: \n            res += arr[i] + arr[j]\n            i += 1\n            j -= 1\n        else: \n            j -= 1\n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_571.py\", line 16, in <module>\n    assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def max_sum_pair_diff_lessthan_K(arr, N, K):\n    arr.sort()\n    res = 0\n    i = 0\n    j = N - 1\n    while (i < j):\n        if (arr[i] + arr[j] <= K):\n            res += arr[i] + arr[j]\n            i += 1\n            j -= 1\n        else:\n            j -= 1\n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_571.py\", line 16, in <module>\n    assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def max_sum_pair_diff_lessthan_K(arr, N, K): \n    arr.sort()  \n    i = 0\n    j = N - 1\n    ans = float('-inf')\n    while (i < j): \n        if (arr[i] + arr[j] <= K): \n            ans = max(ans, arr[i] + arr[j]) \n            i += 1\n        else:\n            j -= 1\n    return ans\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_571.py\", line 15, in <module>\n    assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def max_sum_pair_diff_lessthan_K(arr, N, K): \n    arr.sort() \n    res = 0\n    i = 0\n    j = N - 1\n    while (i < j) : \n        if (arr[i] + arr[j]) <= K : \n            res += arr[i] + arr[j] \n            i += 1\n            j -= 1\n        else : \n            j -= 1\n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_571.py\", line 16, in <module>\n    assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def max_sum_pair_diff_lessthan_K(arr, N, K): \n    arr.sort() \n    res = 0\n    i = 0\n    j = N - 1\n    while (i < j): \n        if (arr[i] + arr[j] <= K): \n            res += arr[i] + arr[j] \n            i += 1\n            j -= 1\n        else: \n            j -= 1\n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_571.py\", line 16, in <module>\n    assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "572": {
+        "base": {
+          "passed": false,
+          "code": "def two_unique_nums(nums): \n    seen = set() \n    result = [] \n    for num in nums: \n        if num not in seen: \n            result.append(num) \n            seen.add(num) \n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 11, in <module>\n    assert two_unique_nums([1,2,3,2,3,4,5]) == [1, 4, 5]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def two_unique_nums(nums):\n    result = [list(set(x)) for x in zip(*nums)]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 6, in <module>\n    assert two_unique_nums([1,2,3,2,3,4,5]) == [1, 4, 5]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 2, in two_unique_nums\n    result = [list(set(x)) for x in zip(*nums)]\n                                    ^^^^^^^^^^\nTypeError: 'int' object is not iterable\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def two_unique_nums(nums):\n    result = [list(set(x)) for x in nums]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 6, in <module>\n    assert two_unique_nums([1,2,3,2,3,4,5]) == [1, 4, 5]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 2, in two_unique_nums\n    result = [list(set(x)) for x in nums]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 2, in <listcomp>\n    result = [list(set(x)) for x in nums]\n                   ^^^^^^\nTypeError: 'int' object is not iterable\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def two_unique_nums(nums):\n    result = []\n    for num_set in nums:\n        if len(num_set) <= 2:\n            result.extend(num_set)\n        else:\n            result.append(min(num_set))\n    return sorted(result)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 11, in <module>\n    assert two_unique_nums([1,2,3,2,3,4,5]) == [1, 4, 5]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_572.py\", line 4, in two_unique_nums\n    if len(num_set) <= 2:\n       ^^^^^^^^^^^^\nTypeError: object of type 'int' has no len()\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def two_unique_nums(nums):\n  res = [ele for ele in nums if nums.count(ele) == 1]\n  return (res)\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "outcomes": [
+            false,
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "573": {
+        "base": {
+          "passed": false,
+          "code": "def unique_product(list_data): \n    return reduce(lambda x,y: x*y, set(list_data))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_573.py\", line 5, in <module>\n    assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_573.py\", line 2, in unique_product\n    return reduce(lambda x,y: x*y, set(list_data))\n           ^^^^^^\nNameError: name 'reduce' is not defined\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def unique_product(list_data):\n    result = set([i for i in list_data if list_data.count(i) == 1])\n    return (result)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_573.py\", line 6, in <module>\n    assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def unique_product(list_data):\n    result = set([i for i in list_data if list_data.count(i) == 1])\n    return (result)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_573.py\", line 6, in <module>\n    assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def unique_product(list_data):\n    result = set(list_data)\n    product = 1\n    for x in result:\n        product *= x\n    return product\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def unique_product(list_data):\n  res = set(map(int,list_data))\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_573.py\", line 6, in <module>\n    assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "574": {
+        "base": {
+          "passed": false,
+          "code": "def surfacearea_cylinder(r,h): \n    return 2 * 3.14 * r * (r + h)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_574.py\", line 5, in <module>\n    assert surfacearea_cylinder(10,5)==942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "import math\ndef surfacearea_cylinder(r,h):\n  SA = 2*math.pi*r*h + 2*math.pi*r**2\n  return SA\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_574.py\", line 7, in <module>\n    assert surfacearea_cylinder(10,5)==942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def surfacearea_cylinder(r,h):\n  SA=2*(3.1415*r*r)+2*3.1415*r*h\n  return SA\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def surfacearea_cylinder(r,h):\n    base = 2 * r * r\n    side = 2 * r * h\n    return round(base + side,3)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_574.py\", line 7, in <module>\n    assert surfacearea_cylinder(10,5)==942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def surfacearea_cylinder(r,h):\n    return 2*3.14*r*(r+h)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_574.py\", line 5, in <module>\n    assert surfacearea_cylinder(10,5)==942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "575": {
+        "base": {
+          "passed": false,
+          "code": "def count_no(A,N,L,R): \n    i = 0\n    while(i < N): \n        if((i+1)%L != 0 and (i+1)%R != 0): \n            print(i+1) \n        i += 1\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 9, in <module>\n    assert count_no(2,3,1,10) == 5\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def count_no (A,N,L,R):\n    return sum([1 for i in range(L,R+1) if i % N != 0])\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 5, in <module>\n    assert count_no(2,3,1,10) == 5\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def count_no (A,N,L,R): \n    return A[N-1] - A[L-1] + 1\ndef check(A,N,L,R):\n    if ((count_no(A,N,L,R) >= R - L + 1)): \n        return (\"YES\")\n    else:\n        return (\"NO\")\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 10, in <module>\n    assert count_no(2,3,1,10) == 5\n           ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 2, in count_no\n    return A[N-1] - A[L-1] + 1\n           ~^^^^^\nTypeError: 'int' object is not subscriptable\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def count_no (A,N,L,R):\n    res = 0\n    for i in range(L,R+1):\n        if A % i != 0:\n            res += 1\n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 9, in <module>\n    assert count_no(2,3,1,10) == 5\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def count_no (A,N,L,R):\n    return sum([1 for i in range(L,R+1) if all(i%x != 0 for x in A)])\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 5, in <module>\n    assert count_no(2,3,1,10) == 5\n           ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 2, in count_no\n    return sum([1 for i in range(L,R+1) if all(i%x != 0 for x in A)])\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_575.py\", line 2, in <listcomp>\n    return sum([1 for i in range(L,R+1) if all(i%x != 0 for x in A)])\n                                              ^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'int' object is not iterable\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "576": {
+        "base": {
+          "passed": true,
+          "code": "def is_Sub_Array(A,B,n,m): \n    i = 0; j = 0\n    while(i < n and j < m): \n        if (A[i] == B[j]): \n            i += 1\n            j += 1\n        else: \n            i = i + 1\n    return (j == m)\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def is_Sub_Array(A,B,n,m): \n    if (n < m) : \n        return False\n    B = [0] * n \n    B[0] = A[0]\n    j = 1\n    for i in range(1,n) : \n        while (j > 0 and A[i] != B[j]) : \n            j = j - 1\n        if (A[i] == B[j]) : \n            j = j + 1\n        if (j == m) : \n            return True\n    return False\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_576.py\", line 18, in <module>\n    assert is_Sub_Array([1,2,1],[1,2,1],3,3) == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def is_Sub_Array(A,B,n,m): \n    if (n > m) : \n        return False\n    i = 0; j = 0\n    while (i < n and j < m) : \n        if (A[i] == B[j]) : \n            i += 1\n            j += 1\n        else : \n            i = i + 1\n    if (j >= m) : \n        return True\n    return False\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def is_Sub_Array(A,B,n,m): \n    i = 0; j = 0\n    while (i < n and j < m) : \n        if (A[i] == B[j]) : \n            i += 1; j += 1\n        else : \n            i = i + 1\n    return (j == m)\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def is_Sub_Array(A,B,n,m): \n    i = 0; j = 0; \n    while (i < n and j < m): \n        if (A[i] == B[j]): \n            i += 1; \n            j += 1; \n        else:\n            i = i - j + 1; \n            j = 0; \n    return (j == m);\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "577": {
+        "base": {
+          "passed": true,
+          "code": "def last_Digit_Factorial(n): \n    if n == 0 or n == 1: \n        return 1\n    else:\n        fact = 1\n        for i in range(2,n+1): \n            fact *= i\n        return fact % 10\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def last_Digit_Factorial(n): \n    if (n >= 5): \n        return 0\n    else: \n        return 1\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_577.py\", line 8, in <module>\n    assert last_Digit_Factorial(4) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def last_Digit_Factorial(n): \n    fact = 1\n    if (n >= 5): \n        return 0\n    else: \n        for i in range(2,n + 1): \n            fact = (fact * i) % 10  \n        return int(fact % 10)\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def last_Digit_Factorial(n):\n    fact = 1\n    i = 2\n    while (i <= n): \n        fact *= i;  \n        fact %= 10;  \n        i += 1;\n    return fact;\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def last_Digit_Factorial(n): \n    if (n == 0 or n == 1): \n        return 1;  \n    else:\n        res = 2 * pow(5, n / 4) + 2 * pow(6, n / 3); \n        return int(res % 10);\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_577.py\", line 9, in <module>\n    assert last_Digit_Factorial(4) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "outcomes": [
+            false,
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "578": {
+        "base": {
+          "passed": false,
+          "code": "def interleave_lists(list1, list2, list3): \n    return [x + y + z for x,y,z in zip(list1, list2, list3)]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_578.py\", line 5, in <module>\n    assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def interleave_lists(list1,list2,list3):\n    result = [x + y + z for x, y, z in zip(list1, list2, list3)]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_578.py\", line 6, in <module>\n    assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def interleave_lists(list1,list2,list3):\n    result = [x + y + z for x, y, z in zip(list1,list2,list3)]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_578.py\", line 6, in <module>\n    assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def interleave_lists(list1,list2,list3):\n    result = [item for pair in zip(list1,list2) for item in (pair,list3)]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_578.py\", line 6, in <module>\n    assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def interleave_lists(list1,list2,list3):\n    result = [x + y + z for x,y,z in zip(list1,list2,list3)]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_578.py\", line 6, in <module>\n    assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "579": {
+        "base": {
+          "passed": false,
+          "code": "def find_dissimilar(test_tup1, test_tup2): \n    return [x for x in test_tup1 if x not in test_tup2] + [y for y in test_tup2 if y not in test_tup1]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_579.py\", line 5, in <module>\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def find_dissimilar(test_tup1, test_tup2):\n  res = tuple(ele for ele in test_tup1 if ele not in test_tup2)\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_579.py\", line 6, in <module>\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def find_dissimilar(test_tup1, test_tup2):\n  res = tuple(ele1 for ele1, ele2 in zip(test_tup1, test_tup2) if ele1 != ele2)\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_579.py\", line 6, in <module>\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def find_dissimilar(test_tup1, test_tup2): \n    result = set(test_tup1) ^ set(test_tup2)\n    return list(result)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_579.py\", line 6, in <module>\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def find_dissimilar(test_tup1, test_tup2):\n  res = [ele for ele in test_tup1 if ele not in test_tup2]\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_579.py\", line 6, in <module>\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "580": {
+        "base": {
+          "passed": false,
+          "code": "def even_ele(test_tuple, even_fnc): \n    return [even_fnc(x) for x in test_tuple if not even_fnc(x)]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_580.py\", line 5, in <module>\n    assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)\n           ^^^^^^^^^^^^\nNameError: name 'extract_even' is not defined\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def even_ele(test_tuple, even_fnc):\n  res = tuple(ele for ele in test_tuple if not even_fnc(ele))\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_580.py\", line 6, in <module>\n    assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)\n           ^^^^^^^^^^^^\nNameError: name 'extract_even' is not defined\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def even_ele(test_tuple):\n  res = tuple(ele for ele in test_tuple if not ele % 2)\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_580.py\", line 6, in <module>\n    assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)\n           ^^^^^^^^^^^^\nNameError: name 'extract_even' is not defined\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def even_ele(test_tuple, even_fnc):\n  res = [num for ele in test_tuple if (even_fnc(ele) == True)]\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_580.py\", line 6, in <module>\n    assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)\n           ^^^^^^^^^^^^\nNameError: name 'extract_even' is not defined\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def even_ele(test_tuple, even_fnc):\n  res = list(filter(even_fnc, test_tuple))\n  return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_580.py\", line 6, in <module>\n    assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)\n           ^^^^^^^^^^^^\nNameError: name 'extract_even' is not defined\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "581": {
+        "base": {
+          "passed": false,
+          "code": "def surface_Area(b, s): \n    return 0.5 * b * s + b * s\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_581.py\", line 5, in <module>\n    assert surface_Area(3,4) == 33\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def surface_Area(b,s):\n  l=2*b*s\n  t=b**2\n  return (l+t)\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def surface_Area(b,s):\n  total_area= b*s + b*b\n  return total_area\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_581.py\", line 6, in <module>\n    assert surface_Area(3,4) == 33\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def surface_Area(b,s): \n    return (b*b)+(4/3)*(s*s)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_581.py\", line 5, in <module>\n    assert surface_Area(3,4) == 33\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def surface_Area(b,s): \n    return (b*s*2)+(s*s)*4\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_581.py\", line 5, in <module>\n    assert surface_Area(3,4) == 33\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "outcomes": [
+            false,
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "582": {
+        "base": {
+          "passed": false,
+          "code": "def my_dict(dict1): \n    return bool(dict1)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_582.py\", line 5, in <module>\n    assert my_dict({10})==False\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def my_dict(dict1):\n  return len(dict1)==0\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def my_dict(dict1):\n  if len(dict1)==0:\n    return True\n  else:\n     return False\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def my_dict(dict1):\n  if dict1 == {}:\n    return True\n  else:\n    return False\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def my_dict(dict1):\n  if len(dict1) == 0:\n    return True\n  else:\n    return False\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "583": {
+        "base": {
+          "passed": false,
+          "code": "def catalan_number(num): \n    if num == 0 or num == 1:\n        return 1\n\n    result = 0\n    for i in range(0, num + 1):\n        result += catalan_number(i) * catalan_number(num - i - 1)\n\n    return result\n",
+          "output": "8v_/test_583.py\", line 7, in catalan_number\n    result += catalan_number(i) * catalan_number(num - i - 1)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_583.py\", line 7, in catalan_number\n    result += catalan_number(i) * catalan_number(num - i - 1)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_583.py\", line 7, in catalan_number\n    result += catalan_number(i) * catalan_number(num - i - 1)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 995 more times]\n  File \"/tmp/portfolio-3ql4w8v_/test_583.py\", line 6, in catalan_number\n    for i in range(0, num + 1):\n             ^^^^^^^^^^^^^^^^^\nRecursionError: maximum recursion depth exceeded in comparison\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def catalan_number(num):\n  if num < 0:\n    return 0\n  elif num == 0 or num == 1:\n    return 1\n  else:\n    res = 0\n    for i in range(0,num):\n        res += (catalan_number(i) * \n                (catalan_number(num-i-1)))\n    return res\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def catalan_number(num): \n\tif (num == 0 or num == 1): \n\t\treturn 1\n\tresult = 0\n\tfor i in range(0,num): \n\t\tresult += (num - i) * (catalan_number(i) * \n\t\t\t\t\t\t\tcatalan_number(num-i-1)) \n\treturn result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_583.py\", line 11, in <module>\n    assert catalan_number(10)==16796\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def catalan_number(num):\n   res = [0] * (num+1)\n   res[0] = 1\n   \n   for i in range(1,num+1):\n       res[i] = 0\n       for j in range(i):\n           res[i] += res[j]*res[i-j-1]\n   return res[num]\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def catalan_number(num):\n  res = [0] * (num + 1)\n  res[0], res[1] = 1, 1\n  for i in range(2, num + 1):\n    res[i] = sum(res[j - 1] * res[i - j] for j in range(1, i + 1))\n  return res[num]\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "584": {
+        "base": {
+          "passed": false,
+          "code": "def find_adverbs(text): \n    import re\n    pattern = r'\\b[a-zA-Z]+\\b'\n    return [(match.group(), match.start()) for match in re.finditer(pattern, text)]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_584.py\", line 7, in <module>\n    assert find_adverbs(\"Clearly, he has no excuse for such behavior.\") == '0-7: Clearly'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "import re\ndef find_adverbs(text):\n  return (re.findall(r'\\b[a-zA-Z]+\\b', text))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_584.py\", line 6, in <module>\n    assert find_adverbs(\"Clearly, he has no excuse for such behavior.\") == '0-7: Clearly'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "import re\ndef find_adverbs(text):\n  return (set(re.findall(r\"\\b[a-zA-Z]+\\ly$\", text)))\n",
+          "output": ".py\", line 745, in compile\n    p = _parser.parse(p, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/re/_parser.py\", line 989, in parse\n    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/re/_parser.py\", line 464, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/re/_parser.py\", line 548, in _parse\n    code = _escape(source, this, state)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/re/_parser.py\", line 447, in _escape\n    raise source.error(\"bad escape %s\" % escape, len(escape))\nre.error: bad escape \\l at position 11\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "import re\ndef find_adverbs(text):\n import re\n res = set(re.findall(r'\\b[a-zA-Z]+\\b', text))\n return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_584.py\", line 8, in <module>\n    assert find_adverbs(\"Clearly, he has no excuse for such behavior.\") == '0-7: Clearly'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "import re\ndef find_adverbs(text):\n  pattern = r'\\b[a-zA-Z]+\\d+ly\\b'\n  return (re.findall(pattern, text))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_584.py\", line 7, in <module>\n    assert find_adverbs(\"Clearly, he has no excuse for such behavior.\") == '0-7: Clearly'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "585": {
+        "base": {
+          "passed": false,
+          "code": "def expensive_items(items, n): \n    # Sort the list of items based on their cost\n    sorted_items = sorted(items, key=lambda x: x[1]) \n\n    # Initialize an empty list to store the top n items\n    result = [] \n\n    # Use a min-heap to keep track of the top n items\n    min_heap = [] \n\n    # Iterate over each item in the sorted list\n    for i in range(len(sorted_items)): \n        # If the heap is not full, add the current item to it\n        if len(min_heap) < n: \n            heapq.heappush(min_heap, sorted_items[i][0]) \n        else: \n            # Otherwise, check if the current item has lower cost than the smallest item in the heap\n            if sorted_items[i][1] < min_heap[0]: \n                # If yes, remove the smallest item and add the current item to the heap\n                heapq.heappop(min_heap) \n                heapq.heappush(min_heap, sorted_items[i][0]) \n\n    # Extract the top n items from the heap and return them as a list\n    return [heapq.heappop(min_heap) for _ in range(n)]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 27, in <module>\n    assert expensive_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-2', 'price': 555.22}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in expensive_items\n    sorted_items = sorted(items, key=lambda x: x[1]) \n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in <lambda>\n    sorted_items = sorted(items, key=lambda x: x[1]) \n                                               ~^^^\nKeyError: 1\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "import heapq as hq\ndef expensive_items(items,n):\n    result = []\n    hq.heapify(items)\n    for i in range(n):\n        x = hq.heappop(items)\n        if not result or result[-1] <= x:\n            hq.heappush(result,x)\n        else:\n            break\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 14, in <module>\n    assert expensive_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-2', 'price': 555.22}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 4, in expensive_items\n    hq.heapify(items)\nTypeError: '<' not supported between instances of 'dict' and 'dict'\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "import heapq as hq\ndef expensive_items(items,n):\n  hq.heapify(items)\n  result = [hq.heappop(items) for i in range(n)]\n  hq.heapify(items)\n  return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 9, in <module>\n    assert expensive_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-2', 'price': 555.22}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in expensive_items\n    hq.heapify(items)\nTypeError: '<' not supported between instances of 'dict' and 'dict'\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "import heapq\ndef expensive_items(items,n):\n    result = sorted(items, key=lambda x: x[1], reverse=True)\n    return [(item[0], item[1]) for item in result[:n]]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 7, in <module>\n    assert expensive_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-2', 'price': 555.22}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in expensive_items\n    result = sorted(items, key=lambda x: x[1], reverse=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in <lambda>\n    result = sorted(items, key=lambda x: x[1], reverse=True)\n                                         ~^^^\nKeyError: 1\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "import heapq\ndef expensive_items(items,n):\n  res = heapq.nlargest(n,items,key=lambda x:x[1])\n  return (res)\n",
+          "output": "test_585.py\", line 7, in <module>\n    assert expensive_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-2', 'price': 555.22}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in expensive_items\n    res = heapq.nlargest(n,items,key=lambda x:x[1])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/heapq.py\", line 533, in nlargest\n    result = max(it, default=sentinel, key=key)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_585.py\", line 3, in <lambda>\n    res = heapq.nlargest(n,items,key=lambda x:x[1])\n                                              ~^^^\nKeyError: 1\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "586": {
+        "base": {
+          "passed": false,
+          "code": "def split_Arr(a,n,k): \n    return (a[n:] + a[:n])\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 5, in <module>\n    assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def split_Arr(a,n,k):\n    temp = [0] * (n)\n    j = 0\n    for i in range(0, n):\n        if ((i + k) < n):\n            temp[j] = a[i]\n            j += 1\n        else:\n            temp[j] = a[i]\n            break\n    for i in range(j - 1, -1, -1):\n        a[i + k] = temp[i]\n    return a\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 16, in <module>\n    assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def split_Arr(a,n,k):\n    x = 0\n    y = n - k\n    for i in range(0,n):\n        if(i < y):\n            temp = a[i]\n            a[i] = a[x]\n            a[x] = temp\n        else:\n            x += 1\n    return a\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 14, in <module>\n    assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def split_Arr(a,n,k): \n    for i in range(0,int(n/k)): \n        a[i][k] = a[i][n-1] \n        n=n-1\n    a[n][k]= -1  #last element\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 8, in <module>\n    assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 3, in split_Arr\n    a[i][k] = a[i][n-1] \n              ~~~~^^^^^\nTypeError: 'int' object is not subscriptable\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def split_Arr(a,n,k): \n    temp = [0]*n\n    j = 0\n    for i in range(k): \n        temp[j] = a[i] \n        j += 1\n    for i in range(n - k): \n        temp[j] = a[n-k+i] \n        j += 1\n    for i in range(n): \n        a[i] = temp[i]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 14, in <module>\n    assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_586.py\", line 8, in split_Arr\n    temp[j] = a[n-k+i] \n              ~^^^^^^^\nIndexError: list index out of range\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "587": {
+        "base": {
+          "passed": true,
+          "code": "def list_tuple(listx): \n    return tuple(listx)\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def list_tuple(listx):\n  result = tuple(listx)\n  return (result)\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def list_tuple(listx):\n  result = tuple(listx)\n  return (result)\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def list_tuple(listx):\n  res = tuple(listx)\n  return (res)\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def list_tuple(listx):\n  return tuple(listx)\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "588": {
+        "base": {
+          "passed": true,
+          "code": "def big_diff(nums): \n    return max(nums) - min(nums)\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def big_diff(nums):\n    return max(nums) - min(nums)\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def big_diff(nums):\n    return max(nums) - min(nums)\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def big_diff(nums):\n  return max(nums) - min(nums)\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def big_diff(nums):\n  return max(nums) - min(nums)\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "589": {
+        "base": {
+          "passed": false,
+          "code": "def perfect_squares(a, b): \n    return [i**2 for i in range(int((b+1)**0.5), int((a-1)**0.5)+1) if (i**2 >= a and i**2 <= b)]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_589.py\", line 5, in <module>\n    assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def perfect_squares(a, b):\n    result = [i*i for i in range(a,b+1) if i*i >= a and i*i <= b]\n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_589.py\", line 7, in <module>\n    assert perfect_squares(50,100)==[64, 81, 100]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def perfect_squares(a, b):\n    return [i*i for i in range(a,b+1) if i*i >= a and i*i <= b]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_589.py\", line 6, in <module>\n    assert perfect_squares(50,100)==[64, 81, 100]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def perfect_squares(a, b): \n    result = [] \n    for num in range(a,b+1): \n        if int(num**0.5)**2 == num: \n            result.append(int(num**0.5))  \n    return result\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_589.py\", line 9, in <module>\n    assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def perfect_squares(a, b):\n    return [i*i for i in range(min(int(b**0.5), int(a**0.5)) + 1) if a <= i <= b]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_589.py\", line 5, in <module>\n    assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "outcomes": [
+            false,
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "590": {
+        "base": {
+          "passed": false,
+          "code": "def polar_rect(r, theta): \n    x = r * math.cos(theta) \n    y = r * math.sin(theta) \n    return (x, y)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 7, in <module>\n    assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 2, in polar_rect\n    x = r * math.cos(theta) \n            ^^^^\nNameError: name 'math' is not defined\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "import cmath\ndef polar_rect(x,y):\n  z = complex(x,y)\n  r,c = abs(z), cmath.phase(z)\n  return (r,c)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 8, in <module>\n    assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "import cmath\ndef polar_rect(x,y):\n  z = complex(x,y)\n  r, t = abs(z), cmath.phase(z)\n  x_out = round(r * cmath.cos(t),1)\n  y_out = round(r * cmath.sin(t),1)\n  return (x_out,y_out)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 10, in <module>\n    assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 5, in polar_rect\n    x_out = round(r * cmath.cos(t),1)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: type complex doesn't define __round__ method\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "import cmath\ndef polar_rect(x,y):\n    z = complex(x,y)\n    return (round(z.real,2), round(z.imag,2))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 7, in <module>\n    assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def polar_rect(r,t):\n    x = r * math.cos(t)\n    y = r * math.sin(t)\n    return (x,y)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 7, in <module>\n    assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_590.py\", line 2, in polar_rect\n    x = r * math.cos(t)\n            ^^^^\nNameError: name 'math' is not defined\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "591": {
+        "base": {
+          "passed": true,
+          "code": "def swap_List(newList): \n    temp = newList[0] \n    newList[0]=newList[-1]\n    newList[-1]=temp\n    return newList\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def swap_List(newList): \n    temp = newList[0] \n    newList[0] = newList[-1] \n    newList[-1] = temp \n    return newList\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def swap_List(newList):\n  temp = newList[0]\n  newList[0] = newList[-1]\n  newList[-1] = temp\n  return newList\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def swap_List(newList): \n    if (newList == None or len(newList) < 1): \n        return newList\n    temp = newList[0] \n    newList[0] = newList[len(newList)-1] \n    newList[len(newList)-1] = temp \n    return newList\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def swap_List(newList): \n    size = len(newList) \n    temp = newList[0]  \n    newList[0]=newList[size-1]\n    newList[size-1]=temp\n    return newList\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "592": {
+        "base": {
+          "passed": false,
+          "code": "def binomial_Coeff(n,k): \n    return (n * pow(2, n-k)) // k!\n",
+          "output": "  File \"/tmp/portfolio-3ql4w8v_/test_592.py\", line 2\n    return (n * pow(2, n-k)) // k!\n                                 ^\nSyntaxError: invalid syntax\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def binomial_Coeff(n,k): \n    if (k > n - k) : \n        k = n - k; \n    res = 1\n    for i in range(0 , k + 1) : \n        res *= (n - i + 1)\n        res //= i \n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_592.py\", line 11, in <module>\n    assert sum_Of_product(3) == 15\n           ^^^^^^^^^^^^^^\nNameError: name 'sum_Of_product' is not defined\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def binomial_Coeff(n,k): \n    if (k > n - k) : \n        temp = k  \n        k = n - temp \n        temp = n \n    binom = 1\n    for i in range(1 , k + 1) : \n        binom *= (temp) \n        binom //= i \n        temp -= 1\n    return binom \ndef sum_of_binomial_coefficient(n): \n    total_sum = 0\n    for k in range(n+1): \n        total_sum += binomial_Coeff(n,k) * pow(2,k) * pow(3,n-k) \n    return total_sum\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_592.py\", line 19, in <module>\n    assert sum_Of_product(3) == 15\n           ^^^^^^^^^^^^^^\nNameError: name 'sum_Of_product' is not defined\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def binomial_Coeff(n,k): \n    res = 1\n    if (k > n - k) : \n        k = n - k; \n    for i in range(1 , k + 1): \n        res = res * (n - k + i) \n        res = res // i \n    return res\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_592.py\", line 11, in <module>\n    assert sum_Of_product(3) == 15\n           ^^^^^^^^^^^^^^\nNameError: name 'sum_Of_product' is not defined\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def binomial_Coeff(n,k): \n    return (n * pow(k , 2)) // (k + n) \ndef sum_of_binomial_coefficient(n):\n    s = 0\n    for i in range(1,n+1):\n        s += binomial_Coeff(n,i)\n    return s\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_592.py\", line 10, in <module>\n    assert sum_Of_product(3) == 15\n           ^^^^^^^^^^^^^^\nNameError: name 'sum_Of_product' is not defined\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "593": {
+        "base": {
+          "passed": false,
+          "code": "def removezero_ip(ip): \n    return str(int(ip)) if ip else ''\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_593.py\", line 5, in <module>\n    assert removezero_ip(\"216.08.094.196\")==('216.8.94.196') \n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_593.py\", line 2, in removezero_ip\n    return str(int(ip)) if ip else ''\n               ^^^^^^^\nValueError: invalid literal for int() with base 10: '216.08.094.196'\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def removezero_ip(ip):\n  return (ip.lstrip('0'))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_593.py\", line 5, in <module>\n    assert removezero_ip(\"216.08.094.196\")==('216.8.94.196') \n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def removezero_ip(ip):\n  return (ip.lstrip(\"0\"))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_593.py\", line 5, in <module>\n    assert removezero_ip(\"216.08.094.196\")==('216.8.94.196') \n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def removezero_ip(ip):\n  return (ip.split('.')[0]) if (ip.startswith('0')) else ip\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_593.py\", line 5, in <module>\n    assert removezero_ip(\"216.08.094.196\")==('216.8.94.196') \n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def removezero_ip(ip):\n  return (ip.replace('0.','').replace('.0','.'))\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "594": {
+        "base": {
+          "passed": false,
+          "code": "def diff_even_odd(list1): \n    evens = [] \n    odds = [] \n    for i in range(len(list1)): \n        if (list1[i] % 2 == 0): \n            evens.append(list1[i]) \n        else: \n            odds.append(list1[i]) \n    return abs(sum(odds) - sum(evens))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_594.py\", line 12, in <module>\n    assert diff_even_odd([1,3,5,7,4,1,6,8])==3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def diff_even_odd(list1):\n    evens = [x for x in list1 if not x % 2]\n    odds = [x for x in list1 if x % 2]\n    return (evens[0] - odds[0])\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def diff_even_odd(list1):\n    first_even = next((el for el in list1 if el%2==0),-1)\n    first_odd = next((el for el in list1 if el%2!=0),-1) \n    return (first_even - first_odd)\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def diff_even_odd(list1):\n    evens = [i for i in list1 if i % 2 == 0]\n    odds = [i for i in list1 if i % 2 != 0]\n\n    return abs(len(evens) - len(odds))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_594.py\", line 8, in <module>\n    assert diff_even_odd([1,3,5,7,4,1,6,8])==3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def diff_even_odd(list1):\n    res = [list1[i] - list1[i + 1] for i in range(len(list1) - 1)]\n    return (res)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_594.py\", line 6, in <module>\n    assert diff_even_odd([1,3,5,7,4,1,6,8])==3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "595": {
+        "base": {
+          "passed": false,
+          "code": "def min_Swaps(str1, str2):\n    n = len(str1)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, n + 1):\n            if str1[i - 1] == str2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return n - dp[n][n]\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_595.py\", line 14, in <module>\n    assert min_Swaps(\"111\",\"000\") == \"Not Possible\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def min_Swaps(str1,str2) : \n    n = len(str1)\n    if (n != len(str2)) : \n        return -1\n    cnt = 0; i = 0; j = 0;\n    while (i < n and j < n) : \n        if (str1[i] == str2[j]) : \n            i += 1; j += 1\n        else : \n            cnt += 1; j += 1\n    if (cnt % 2 == 0) : \n        return cnt // 2\n    else : \n        return -1\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_595.py\", line 17, in <module>\n    assert min_Swaps(\"1101\",\"1110\") == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def min_Swaps(str1,str2) : \n    n = len(str1)\n    if (n != len(str2)) : \n        return -1\n    cnt = 0; i = 0; j = 0;\n    while (i < n and j < n) : \n        if (str1[i] == str2[j]) : \n            i += 1; j += 1\n        else : \n            j += 1\n    cnt += (j + 1);  \n    return cnt\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_595.py\", line 15, in <module>\n    assert min_Swaps(\"1101\",\"1110\") == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def min_Swaps(str1,str2) : \n    n = len(str1) \n    if (n != len(str2)) : \n        return -1\n    d = {}\n    for i in range(n): \n        d[str1[i]] = str2[i] \n    cnt = 0\n    for i in range(n): \n        if (d.get(str1[i]) == None): \n            cnt += 1\n    return cnt\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_595.py\", line 15, in <module>\n    assert min_Swaps(\"1101\",\"1110\") == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def min_Swaps(str1,str2):\n    if len(str1)!=len(str2): \n        return -1\n    cnt = 0; i = 0;\n    while (i < len(str1)): \n        if str1[i] != str2[i]: \n            cnt += 1\n        i += 1\n    if cnt % 2 == 0: \n        return cnt // 2\n    else:\n        return -1\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_595.py\", line 16, in <module>\n    assert min_Swaps(\"111\",\"000\") == \"Not Possible\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "596": {
+        "base": {
+          "passed": false,
+          "code": "def tuple_size(tuple_list): \n    return len(tuple_list)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_596.py\", line 5, in <module>\n    assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\n                                                    ^^^\nNameError: name 'sys' is not defined\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def tuple_size(tuple_list):\n  return len(tuple_list)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_596.py\", line 5, in <module>\n    assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\n                                                    ^^^\nNameError: name 'sys' is not defined\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def tuple_size(tuple_list):\n  tuple_size=len(tuple_list)\n  return tuple_size\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_596.py\", line 6, in <module>\n    assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\n                                                    ^^^\nNameError: name 'sys' is not defined\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def tuple_size(tuple_list):\n  length = len(tuple_list)\n  return length\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_596.py\", line 6, in <module>\n    assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\n                                                    ^^^\nNameError: name 'sys' is not defined\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def tuple_size(tuple_list):\n  return len(tuple_list)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_596.py\", line 5, in <module>\n    assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\n                                                    ^^^\nNameError: name 'sys' is not defined\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "outcomes": [
+            false,
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "597": {
+        "base": {
+          "passed": false,
+          "code": "def find_kth(arr1, arr2, m, n, k): \n    if (m == 0): \n        return arr2[k-1] \n    if (n == 0): \n        return arr1[k-1] \n    if (k == 1): \n        return min(arr1[0], arr2[0]) \n\n    i = min(k // 2, m) - 1\n    j = min(k // 2, n) - 1\n\n    if (arr1[i] < arr2[j]): \n        return find_kth(arr1, arr2, i, n, k-i-1) \n    else: \n        return find_kth(arr1, arr2, m, j, k-j-1)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 18, in <module>\n    assert find_kth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5, 4, 5) == 6\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def find_kth(arr1, arr2, m, n, k):\n    if (m == 0):\n        return arr2[k - 1]\n    if (n == 0):\n        return arr1[k - 1]\n    if (k == 1):\n        return min(arr1[0], arr2[0])\n\n    i = min(m + n - 1, k)\n    mid1 = i // 2\n    mid2 = i - mid1\n\n    if (arr1[mid1] < arr2[mid2]):\n        return find_kth(arr1, arr2, max(0, mid1 - 1), n, min(k, mid1))\n    else:\n        return find_kth(arr1, arr2, m, max(0, mid2 - 1), min(k, mid2))\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 19, in <module>\n    assert find_kth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5, 4, 5) == 6\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "code": "def find_kth(arr1, arr2, m, n, k):\n  if (m < 1 or n < 1 or k < 0):\n    return -1\n  if (k == 1):\n    return min(arr1[0], arr2[0])\n  i = min(m + n - 1, k)\n  mid1 = i // 2\n  mid2 = i - mid1\n  if ((mid1 == 0 or arr1[mid1 - 1] <= arr2[i]) and \n      (mid2 == 0 or arr2[mid2 - 1] <= arr1[mid1])):\n    if (arr1[mid1 - 1] == arr2[mid2 - 1]):\n      return find_kth(arr1, arr2, m, n, k - 1)\n    elif (arr1[mid1 - 1] < arr2[mid2 - 1]):\n      return max(arr1[mid1], arr2[0]) + 1\n    else:\n      return max(arr1[0], arr2[mid2]) + 1\n  elif (arr1[m - 1] > arr2[n - 1]):\n    return find\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 21, in <module>\n    assert find_kth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5, 4, 5) == 6\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 9, in find_kth\n    if ((mid1 == 0 or arr1[mid1 - 1] <= arr2[i]) and \n                                        ~~~~^^^\nIndexError: list index out of range\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def find_kth(arr1, arr2, m, n, k): \n    if (m < 1 or n < 1 or k < 1): \n        return -1\n    if (k > m + n): \n        return -1\n    i = 0; j = 0; \n    while (i < m and j < n and k > 0): \n        if (arr1[i] <= arr2[j]): \n            if (k == 1): \n                return arr1[i]; \n            else : \n                k -= 1;\n                i += 1; \n        elif (arr2[j] < arr1[i]): \n            if (k == 1): \n                return arr2[j]; \n            else : \n                k -= 1; \n                j += 1; \n    while (k > 0): \n        if (i >= m): \n            return arr2[j + k - 1]; \n        if (j >= n): \n            return arr1[i + k - 1]; \n        if (arr1[i] < arr2[j]): \n            k -= (j - i); \n        else : \n            k -=\n",
+          "output": "  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 28\n    k -=\n        ^\nSyntaxError: invalid syntax\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def find_kth(arr1, arr2, m, n, k):\n  if (m == 0): \n    return arr2[k-1] \n  if (n == 0): \n    return arr1[k-1] \n  \n  mid1 = (k+1)//2\n  mid2 = k - mid1 + 1\n  if ((mid1 > 0 and arr1[mid1-1] < arr2[k-mid1]) or (mid2 > 0 and arr2[mid2-1] < arr1[k-mid2])):\n    if (mid1 <= m and mid2 <= n): \n      if (arr1[mid1-1] < arr2[k-mid1]): \n        return find_kth(arr1, arr2, mid1, n, k-mid1) \n      else: \n        return find_kth(arr1, arr2, m, mid2, k-mid2) \n    elif (mid1 > m): \n      return find_kth(arr1, arr2, m, n, k) \n    else: \n      return find_kth(arr1, arr2, m, n, k) \n  else\n",
+          "output": "  File \"/tmp/portfolio-3ql4w8v_/test_597.py\", line 19\n    else\n        ^\nSyntaxError: expected ':'\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "outcomes": [
+            false,
+            false
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "598": {
+        "base": {
+          "passed": true,
+          "code": "def armstrong_number(number): \n    sum = 0\n    temp = number\n    while(temp > 0): \n        digit = temp % 10\n        sum += digit ** len(str(number)) \n        temp //= 10\n    if (sum == number): \n        return True\n    else: \n        return False\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def armstrong_number(number):\n    temp = number\n    sum1 = 0\n    while temp > 0:\n        digit = temp % 10\n        sum1 += digit ** len(str(number))\n        temp //= 10\n    if number == sum1:\n        return True\n    else:\n        return False\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def armstrong_number(number):\n  num = number\n  total = 0\n  while(num > 0):\n    digit = num % 10\n    total += digit ** len(str(number))\n    num //= 10\n  if(total == number):\n    return True\n  else:\n    return False\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": true,
+          "code": "def armstrong_number(number):\n    temp = number \n    order = len(str(number)) \n    sum1 = 0\n    while temp > 0:\n        digit = temp % 10\n        sum1 += digit ** order\n        temp //= 10\n    if number == sum1:\n        return True\n    else:\n        return False\n",
+          "output": ""
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def armstrong_number(number): \n    temp = number \n    order = len(str(number)) \n    sum1 = 0\n    while(temp > 0):  \n        digit = temp % 10\n        sum1 += digit ** order\n        temp //= 10   \n    if (sum1 == number): \n        return (\"The Given Number Is An Armstrong Number\") \n    else: \n        return (\"The Given Number Isn't An Armstrong Number\")\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_598.py\", line 15, in <module>\n    assert armstrong_number(153)==True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "599": {
+        "base": {
+          "passed": false,
+          "code": "def sum_average(number): \n    return (number * (number + 1) / 2, number * (number + 1) / 4)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_599.py\", line 5, in <module>\n    assert sum_average(10)==(55, 5.5)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "code": "def sum_average(number):\n  total = (number * (number + 1)) / 2\n  avg = number / 2\n  return total,avg\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_599.py\", line 7, in <module>\n    assert sum_average(10)==(55, 5.5)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def sum_average(number):\n total = 0\n for i in range(1,number + 1):\n    total += i\n avg = total / number\n return total,avg\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def sum_average(number):\n total = number * (number + 1) / 2\n return int(total), int(total / number)\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_599.py\", line 6, in <module>\n    assert sum_average(10)==(55, 5.5)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "code": "def sum_average(number): \n    return (number * (number + 1)) / 2 , (number * (number + 1) ) / 2.0\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_599.py\", line 5, in <module>\n    assert sum_average(10)==(55, 5.5)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      },
+      "600": {
+        "base": {
+          "passed": true,
+          "code": "def is_Even(n): \n    return n & 1 == 0\n",
+          "output": ""
+        },
+        "lora_v1": {
+          "passed": true,
+          "code": "def is_Even(n) : \n    if (n & 1 == 0): \n        return True\n    else: \n        return False\n",
+          "output": ""
+        },
+        "lora_v2": {
+          "passed": true,
+          "code": "def is_Even(n) : \n    if ((n & 1) == 0): \n        return True\n    else: \n        return False\n",
+          "output": ""
+        },
+        "distill_v3": {
+          "passed": false,
+          "code": "def is_Even(n) : \n    if (n^1 == n-1) :\n        return True;  \n    else :\n        return False;\n",
+          "output": "Traceback (most recent call last):\n  File \"/tmp/portfolio-3ql4w8v_/test_600.py\", line 8, in <module>\n    assert is_Even(1) == False\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "code": "def is_Even(n): \n    if (n & 1 == 0): \n        return True\n    else: \n        return False\n",
+          "output": ""
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "outcomes": [
+            true
+          ],
+          "source": "gate_v4_374"
+        }
+      }
+    }
+  },
+  "agent_fresh": {
+    "summary": {
+      "tasks": 6,
+      "by_model": {
+        "base": 4,
+        "lora_v1": 5,
+        "lora_v2": 4,
+        "distill_v3": 4,
+        "distill_v4_pilot": 4,
+        "distill_v4_full": 3
+      },
+      "portfolio": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "tasks": {
+      "dedupe_preserve": {
+        "base": {
+          "passed": true,
+          "proposal": "def dedupe_preserve(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    return result\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "proposal": "def dedupe_preserve(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    return result\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "proposal": "def dedupe_preserve(items):\n    \"\"\"Return the items with duplicates removed, keeping first-seen order.\"\"\"\n    seen = set()\n    for x in items:\n        if x not in seen:\n            yield x\n            seen.add(x)\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "proposal": "def dedupe_preserve(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    return result\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "proposal": "import itertools\nfrom collections import defaultdict\n\ndef dedupe_preserve(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    return result\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "source": "gate_v4_374"
+        }
+      },
+      "run_length_encode": {
+        "base": {
+          "passed": false,
+          "proposal": "def run_length_encode(text):\n    \"\"\"Encode runs as character plus count, e.g. ``aaabb`` -> ``a3b2``.\"\"\"\n    result = \"\"\n    prev_char = None\n    current_count = 0\n\n    for char in text:\n        if char != prev_char or current_count > 1:\n            result += f\"{prev_char}{current_count}\"\n        prev_char = char\n        current_count = 1\n\n    result += f\"{prev_char}{current_count}\"\n\n    return result\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "proposal": "import re\ndef run_length_encode(text):\n    \"\"\"Encode runs as character plus count, e.g. ``aaabb`` -> ``a3b2``.\"\"\"\n    return re.sub(r\"(.)\\1*\", lambda m: f\"{m.group(1)}{len(m.group(0))}\", text)\n"
+        },
+        "lora_v2": {
+          "passed": false,
+          "proposal": "def run_length_encode(text):\n    \"\"\"Encode runs as character plus count, e.g. ``aaabb`` -> ``a3b2``.\"\"\"\n    result = []\n    for char, group in itertools.groupby(text):\n        count = len(list(group))\n        result.append(f\"{char}{count}\")\n    return \"\".join(result)\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "proposal": "def run_length_encode(text):\n    result = \"\"\n    count = 1\n\n    for i in range(len(text) - 1):\n        if text[i] == text[i + 1]:\n            count += 1\n        else:\n            result += f\"{text[i]}{count}\"\n            count = 1\n\n    result += f\"{text[-1]}{count}\"\n    return result\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "proposal": "import re\ndef run_length_encode(text):\n    pattern = r'(.)\\1*'\n    return ''.join(f'{count}{match}' if match == pattern[0] else match \n                   for match, count in re.findall(pattern, text))\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "source": "gate_v4_374"
+        }
+      },
+      "roman_to_int": {
+        "base": {
+          "passed": false,
+          "proposal": "def roman_to_int(text):\n    \"\"\"Convert a Roman numeral using I, V, X, L, C, D and M to an integer.\"\"\"\n    values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50,\n              \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    prev_value = None\n\n    for char in text:\n        value = values[char]\n        if value >= prev_value:\n            total += value\n        else:\n            total -= value\n        prev_value = value\n\n    return total\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "proposal": "def roman_to_int(text):\n    \"\"\"Convert a Roman numeral using I, V, X, L, C, D and M to an integer.\"\"\"\n    values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50,\n              \"C\": 100, \"D\": 500, \"M\": 1000}\n    result = 0\n    for i in range(len(text)):\n        if (i > 0) and (values[text[i]] > values[text[i - 1]]):\n            result += values[text[i]] - 2 * values[text[i - 1]]\n        else:\n            result += values[text[i]]\n    return result\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "proposal": "def roman_to_int(text):\n    \"\"\"Convert a Roman numeral using I, V, X, L, C, D and M to an integer.\"\"\"\n    values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50,\n              \"C\": 100, \"D\": 500, \"M\": 1000}\n    result = 0\n    for i in range(len(text)):\n        if (i > 0) and (values[text[i]] > values[text[i - 1]]):\n            result += values[text[i]] - 2 * values[text[i - 1]]\n        else:\n            result += values[text[i]]\n    return result\n"
+        },
+        "distill_v3": {
+          "passed": false,
+          "proposal": "def roman_to_int(text):\n    \"\"\"Convert a Roman numeral using I, V, X, L, C, D and M to an integer.\"\"\"\n    result = 0\n    prev_value = 0\n\n    for char in reversed(text.upper()):\n        value = values.get(char)\n        if value is None:\n            raise ValueError(f\"Invalid Roman numeral character '{char}'\")\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n\n    return result\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "proposal": "def roman_to_int(text):\n    \"\"\"Convert a Roman numeral using I, V, X, L, C, D and M to an integer.\"\"\"\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50,\n              'C': 100, 'D': 500, 'M': 1000}\n    result = 0\n    prev_value = 0\n    for char in reversed(text):\n        value = values[char]\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n    return result\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": true,
+          "source": "gate_v4_374"
+        }
+      },
+      "balanced_brackets": {
+        "base": {
+          "passed": true,
+          "proposal": "def balanced_brackets(text):\n    \"\"\"Return True if (), [], and {} are balanced and properly nested.\"\"\"\n    lefts = \"([{\"\n    rights = \")]}\"\n    stack = []\n    for char in text:\n        if char in lefts:\n            stack.append(char)\n        elif char in rights:\n            if not stack or rights.index(char) != lefts.index(stack.pop()):\n                return False\n    return len(stack) == 0\n"
+        },
+        "lora_v1": {
+          "passed": false,
+          "proposal": "import re\ndef balanced_brackets(text):\n    \"\"\"Return True if (), [], and {} are balanced and properly nested.\"\"\"\n    pattern = r\"(\\[|\\{|\\(|\\\")\"\n    return not bool(re.search(pattern, text))\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "proposal": "def balanced_brackets(text):\n    \"\"\"Return True if (), [], or {} are balanced and properly nested.\"\"\"\n    stack = []\n    for c in text:\n        if c in \"([{\":\n            stack.append(c)\n        elif c in \")]}\":\n            if not stack:\n                return False\n            open_bracket = stack.pop()\n            if (open_bracket == \"(\" and c != \")\") or \\\n               (open_bracket == \"[\" and c != \"]\") or \\\n               (open_bracket == \"{\" and c != \"}\"):\n                return False\n    return not stack\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "proposal": "def balanced_brackets(text):\n    stack = []\n    for char in text:\n        if char in [\"(\", \"[\", \"{\"]:\n            stack.append(char)\n        elif char in [\")\", \"]\", \"}\"]:\n            if not stack or not match(stack.pop(), char):\n                return False\n    return len(stack) == 0\n\ndef match(opening, closing):\n    opens = \"([{\"\n    closings = \")]}\"\n    return opens.index(opening) == closings.index(closing)\n"
+        },
+        "distill_v4_pilot": {
+          "passed": false,
+          "proposal": "import re\ndef balanced_brackets(text):\n    pattern = '\\(\\)|\\[\\]|\\{\\}'\n    return not bool(re.search(pattern, text))\n"
+        },
+        "distill_v4_full": {
+          "passed": false,
+          "passed_any": false,
+          "source": "gate_v4_374"
+        }
+      },
+      "matrix_transpose": {
+        "base": {
+          "passed": true,
+          "proposal": "def matrix_transpose(matrix):\n    \"\"\"Return the transpose of a rectangular matrix as a list of lists.\"\"\"\n    return [[matrix[j][i] for j in range(len(matrix))] for i in range(len(matrix[0]))]\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "proposal": "def matrix_transpose(matrix):\n    \"\"\"Return the transpose of a rectangular matrix as a list of lists.\"\"\"\n    result = []\n    for col in range(len(matrix[0])):\n        temp_row = []\n        for row in matrix:\n            temp_row.append(row[col])\n        result.append(temp_row)\n    return result\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "proposal": "def matrix_transpose(matrix):\n    \"\"\"Return the transpose of a rectangular matrix as a list of lists.\"\"\"\n    transposed = []\n    for col_idx in range(len(matrix[0])):\n        trans_row = []\n        for row in matrix:\n            trans_row.append(row[col_idx])\n        transposed.append(trans_row)\n    return transposed\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "proposal": "def matrix_transpose(matrix):\n    transposed = []\n    for i in range(len(matrix[0])):\n        transposed_row = []\n        for row in matrix:\n            transposed_row.append(row[i])\n        transposed.append(transposed_row)\n    return transposed\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "proposal": "def matrix_transpose(matrix):\n    \"\"\"Return the transpose of a rectangular matrix as a list of lists.\"\"\"\n    transposed = [[matrix[j][i] for j in range(len(matrix))] for i in range(len(matrix[0]))]\n    return transposed\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "source": "gate_v4_374"
+        }
+      },
+      "safe_divide": {
+        "base": {
+          "passed": true,
+          "proposal": "def safe_divide(a, b):\n    \"\"\"Return a / b, or None when b is zero instead of raising.\"\"\"\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n"
+        },
+        "lora_v1": {
+          "passed": true,
+          "proposal": "def safe_divide(a, b):\n    \"\"\"Return a / b, or None when b is zero instead of raising.\"\"\"\n    if b == 0:\n        return None\n    else:\n        return a / b\n"
+        },
+        "lora_v2": {
+          "passed": true,
+          "proposal": "def safe_divide(a, b):\n    \"\"\"Return a / b, or None when b is zero instead of raising.\"\"\"\n    if b == 0:\n        return None\n    else:\n        return a / b\n"
+        },
+        "distill_v3": {
+          "passed": true,
+          "proposal": "def safe_divide(a, b):\n    \"\"\"Return a / b, or None when b is zero instead of raising.\"\"\"\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        result = None\n    return result\n"
+        },
+        "distill_v4_pilot": {
+          "passed": true,
+          "proposal": "def safe_divide(a, b):\n    \"\"\"Return a / b, or None when b is zero instead of raising.\"\"\"\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        result = None\n    return result\n"
+        },
+        "distill_v4_full": {
+          "passed": true,
+          "passed_any": true,
+          "source": "gate_v4_374"
+        }
+      }
+    }
+  }
+}

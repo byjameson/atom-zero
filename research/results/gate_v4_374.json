@@ -1,0 +1,529 @@
+{
+  "pilot_tasks": 374,
+  "solved_tasks": 279,
+  "train_rows": 1816,
+  "source_counts": {
+    "base": 163,
+    "lora_v1": 80,
+    "lora_v2": 25,
+    "base_repair": 4,
+    "lora_v1_repair": 3,
+    "lora_v2_repair": 4
+  },
+  "note": "v1/v2 saw MBPP train during training; base solutions are preferred, but some rows come from the specialists.",
+  "clean30": {
+    "tasks": 30,
+    "pass_at_1": 13,
+    "pass_at_2": 16,
+    "records": [
+      {
+        "task_id": 541,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 542,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 543,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 544,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 545,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 546,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 547,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 548,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 549,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 550,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 551,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 552,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 553,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 554,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 555,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 556,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 557,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 558,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 559,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 560,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 561,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 562,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 563,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 564,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 565,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 566,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 567,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 568,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 569,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 570,
+        "outcomes": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "second30": {
+    "tasks": 30,
+    "pass_at_1": 10,
+    "pass_at_2": 15,
+    "records": [
+      {
+        "task_id": 571,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 572,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 573,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 574,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 575,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 576,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 577,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 578,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 579,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 580,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 581,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 582,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 583,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 584,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 585,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 586,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 587,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 588,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 589,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 590,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 591,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 592,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 593,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 594,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 595,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 596,
+        "outcomes": [
+          false,
+          true
+        ]
+      },
+      {
+        "task_id": 597,
+        "outcomes": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 598,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 599,
+        "outcomes": [
+          true
+        ]
+      },
+      {
+        "task_id": 600,
+        "outcomes": [
+          true
+        ]
+      }
+    ]
+  },
+  "agent": {
+    "train": {
+      "tasks": 3,
+      "pass_at_1": 1,
+      "pass_at_k": 2,
+      "rows": [
+        {
+          "name": "chunk_list",
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "normalize_whitespace",
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "merge_intervals",
+          "pass_at_1": false,
+          "pass_at_k": false
+        }
+      ]
+    },
+    "holdout": {
+      "tasks": 3,
+      "pass_at_1": 2,
+      "pass_at_k": 2,
+      "rows": [
+        {
+          "name": "count_vowels",
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "parse_bool",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "flatten_once",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    "fresh": {
+      "tasks": 6,
+      "pass_at_1": 3,
+      "pass_at_k": 4,
+      "rows": [
+        {
+          "name": "dedupe_preserve",
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "run_length_encode",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "roman_to_int",
+          "pass_at_1": false,
+          "pass_at_k": true
+        },
+        {
+          "name": "balanced_brackets",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "name": "matrix_transpose",
+          "pass_at_1": true,
+          "pass_at_k": true
+        },
+        {
+          "name": "safe_divide",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    }
+  },
+  "gate": {
+    "clean30_pass_at_1": 13,
+    "clean30_pass_at_2": 16,
+    "second30_pass_at_1": 10,
+    "second30_pass_at_2": 15,
+    "fresh_pass_at_k": 4,
+    "unique_clean30": [],
+    "unique_second30": [
+      572,
+      589,
+      593,
+      596
+    ],
+    "thresholds": {
+      "clean30_pass_at_1": 16,
+      "clean30_pass_at_2": 18,
+      "second30_pass_at_1": 7,
+      "fresh_pass_at_k": 4
+    },
+    "decision": "specialist"
+  }
+}

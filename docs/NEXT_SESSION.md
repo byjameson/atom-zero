@@ -149,6 +149,13 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **17/30** with v4's repair for 596. Combined pool **18 → 19/30**. No unique
   win on 541-570. This justifies the full 374-task run on the larger GPU
   credit.
+- **v4 full adapter: SPECIALIST, not promoted.** 374 train tasks, **279
+  solved**, **1,816 rows**. 541-570 **13/30 pass@1, 16/30 pass@2**; 571-600
+  **10/30, 15/30**; fresh **3/6 / 4/6**. Stand-alone hold on 541-570 (base 16
+  > 13), but unique wins **572, 589, 593, 596** on 571-600. 6-model portfolio:
+  **19/30** on 541-570 (**22/30** in the external two-attempt harness, adding
+  549); **16/30 greedy / 18/30 with repair** on 571-600; fresh **6/6**. No
+  4.2.0. Artifact: `research/results/gate_v4_374.json`.
 - **RLE skill demo (measured):** base **5/20**, v1 **5/20**, v2 **20/20**,
   v3 **20/20**, v4-pilot **1/20**; portfolio **20/20**. Retention: portfolio
   **19/30** clean and **6/6** fresh vs base **16/30** and **4/6**. Specialist
@@ -158,25 +165,28 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   External baseline on 30 held-out MBPP tasks: Atom Zero 1.5B **16/30**,
   LoRA v2 **11/30**, Qwen2.5-0.5B **11/30**, Qwen2.5-1.5B **18/30**,
   SmolLM2-360M **10/30**, TinyLlama-1.1B **4/30**. Execution-verified
-  portfolio over base + v1 + v2 + v3 + v4-pilot: **21/30** vs Qwen2.5-1.5B
-  **18/30** at ~5× inference cost; base + v1 + v2 does all the work (v3/v4
-  add no unique wins here). This is a split-specific system-level edge, not a
-  better base model. On 571–600 the portfolio is **16/30** (17 with repair)
-  vs Qwen2.5-1.5B **16/30**; combined **37/60 vs 34/60**. Artifacts:
+  portfolio over base + v1 + v2 + v3 + v4-pilot + v4-full: **22/30** vs
+  Qwen2.5-1.5B **18/30** at ~6× inference cost; base + v1 + v2 + v4-full do
+  the work (v3/v4-pilot add no unique wins here, v4-full adds 549). This is a
+  split-specific system-level edge, not a better base model. On 571-600 the
+  6-model portfolio is **16/30** (18 with repair) vs Qwen2.5-1.5B **16/30**;
+  combined **37/60 vs 34/60** with repair. Artifacts:
   `research/results/external_baseline.json`,
   `research/results/external_baseline_60.json`,
-  `research/results/external_portfolio.json`. A second-split external run
-  (`--start 60`, 571–600) is running for robustness.
+  `research/results/external_portfolio.json`. Second split done: portfolio
+  **16/30** (18 with repair) vs Qwen2.5-1.5B **16/30**; combined **37/60 vs
+  34/60**.
 - **6B-token pretrain runbook:** corpus v6 **6,000,003,750 tokens**, ~40.6 h,
-  ~$27.5 Vast or ~$136 OVH A100; see `docs/6B_PRETRAIN_RUNBOOK.md`. Next base
-  improvement once GPU quota/budget is available.
+  ~$27.5 Vast or ~$136 OVH A100; see `docs/6B_PRETRAIN_RUNBOOK.md` and the
+  free staged plan `docs/FREE_6B_PLAN.md`. Next base improvement once GPU
+  quota/budget is available.
 - **OVH AI Training blocked by GPU quota:** $200 FREETRIAL credit is active
   (remaining $200, valid to 2027-01-02) and VISA 6812 is a confirmed default
   payment method. A CPU `ai1-1-cpu` job was created and deleted successfully,
   but every GPU flavor (A100 $3.35/h, L4 $0.91/h) returns **402 Payment
   Required**. This is a GPU quota/eligibility restriction; **ticket
   CS17285984** is open (New, priority 4 Low) requesting the GPU quota. The
-  full 374 v4 is running on Modal A100 meanwhile.
+  full 374 v4 completed on Modal A100 (specialist; see above).
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the

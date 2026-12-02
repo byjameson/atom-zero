@@ -1,0 +1,680 @@
+{
+  "clean30": {
+    "greedy": {
+      "tasks": 30,
+      "by_model": {
+        "base": 16,
+        "lora_v1": 13,
+        "lora_v2": 11,
+        "distill_v3": 10,
+        "distill_v4_pilot": 14,
+        "distill_v4_full": 13
+      },
+      "portfolio": 19,
+      "winners": {
+        "542": [
+          "base",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "543": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "548": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "550": [
+          "lora_v1"
+        ],
+        "551": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "554": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "556": [
+          "base",
+          "distill_v4_pilot"
+        ],
+        "557": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "558": [
+          "base",
+          "distill_v3",
+          "distill_v4_pilot"
+        ],
+        "559": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "560": [
+          "base"
+        ],
+        "562": [
+          "lora_v1",
+          "distill_v4_full"
+        ],
+        "563": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "564": [
+          "base"
+        ],
+        "565": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "566": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "567": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "568": [
+          "base"
+        ],
+        "569": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "with_v4_repair": {
+      "tasks": 30,
+      "by_model": {
+        "base": 16,
+        "lora_v1": 13,
+        "lora_v2": 11,
+        "distill_v3": 10,
+        "distill_v4_pilot": 14,
+        "distill_v4_full": 16
+      },
+      "portfolio": 19,
+      "winners": {
+        "542": [
+          "base",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "543": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "548": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "550": [
+          "lora_v1"
+        ],
+        "551": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "554": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "556": [
+          "base",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "557": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "558": [
+          "base",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "559": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "560": [
+          "base"
+        ],
+        "562": [
+          "lora_v1",
+          "distill_v4_full"
+        ],
+        "563": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "564": [
+          "base"
+        ],
+        "565": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "566": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "567": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "568": [
+          "base",
+          "distill_v4_full"
+        ],
+        "569": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "fresh_greedy": {
+      "tasks": 6,
+      "by_model": {
+        "base": 4,
+        "lora_v1": 5,
+        "lora_v2": 4,
+        "distill_v3": 4,
+        "distill_v4_pilot": 4,
+        "distill_v4_full": 3
+      },
+      "portfolio": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "fresh_with_v4_repair": {
+      "tasks": 6,
+      "by_model": {
+        "base": 4,
+        "lora_v1": 5,
+        "lora_v2": 4,
+        "distill_v3": 4,
+        "distill_v4_pilot": 4,
+        "distill_v4_full": 4
+      },
+      "portfolio": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    }
+  },
+  "second30": {
+    "greedy": {
+      "tasks": 30,
+      "by_model": {
+        "base": 7,
+        "lora_v1": 9,
+        "lora_v2": 11,
+        "distill_v3": 9,
+        "distill_v4_pilot": 9,
+        "distill_v4_full": 10
+      },
+      "portfolio": 16,
+      "winners": {
+        "572": [
+          "distill_v4_pilot"
+        ],
+        "573": [
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "574": [
+          "lora_v2"
+        ],
+        "576": [
+          "base",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "577": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "581": [
+          "lora_v1"
+        ],
+        "582": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot"
+        ],
+        "583": [
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "587": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "588": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "591": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "593": [
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "594": [
+          "lora_v1",
+          "lora_v2"
+        ],
+        "598": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "599": [
+          "lora_v2",
+          "distill_v4_full"
+        ],
+        "600": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "with_v4_repair": {
+      "tasks": 30,
+      "by_model": {
+        "base": 7,
+        "lora_v1": 9,
+        "lora_v2": 11,
+        "distill_v3": 9,
+        "distill_v4_pilot": 9,
+        "distill_v4_full": 15
+      },
+      "portfolio": 18,
+      "winners": {
+        "572": [
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "573": [
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "574": [
+          "lora_v2"
+        ],
+        "576": [
+          "base",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "577": [
+          "base",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "581": [
+          "lora_v1",
+          "distill_v4_full"
+        ],
+        "582": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot"
+        ],
+        "583": [
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "587": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "588": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "589": [
+          "distill_v4_full"
+        ],
+        "591": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "593": [
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "594": [
+          "lora_v1",
+          "lora_v2"
+        ],
+        "596": [
+          "distill_v4_full"
+        ],
+        "598": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_full"
+        ],
+        "599": [
+          "lora_v2",
+          "distill_v4_full"
+        ],
+        "600": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "fresh_greedy": {
+      "tasks": 6,
+      "by_model": {
+        "base": 4,
+        "lora_v1": 5,
+        "lora_v2": 4,
+        "distill_v3": 4,
+        "distill_v4_pilot": 4,
+        "distill_v4_full": 3
+      },
+      "portfolio": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    },
+    "fresh_with_v4_repair": {
+      "tasks": 6,
+      "by_model": {
+        "base": 4,
+        "lora_v1": 5,
+        "lora_v2": 4,
+        "distill_v3": 4,
+        "distill_v4_pilot": 4,
+        "distill_v4_full": 4
+      },
+      "portfolio": 6,
+      "winners": {
+        "dedupe_preserve": [
+          "base",
+          "lora_v1",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "run_length_encode": [
+          "lora_v1"
+        ],
+        "roman_to_int": [
+          "lora_v1",
+          "lora_v2",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "balanced_brackets": [
+          "base",
+          "lora_v2",
+          "distill_v3"
+        ],
+        "matrix_transpose": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ],
+        "safe_divide": [
+          "base",
+          "lora_v1",
+          "lora_v2",
+          "distill_v3",
+          "distill_v4_pilot",
+          "distill_v4_full"
+        ]
+      }
+    }
+  }
+}
