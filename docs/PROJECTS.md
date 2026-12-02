@@ -217,12 +217,13 @@ current credit/result is clear.
   their rows are contaminated; base rows are preferred. Held-out: 541-570
   **14/30 pass@1, 15/30 pass@2**; 571-600 **9/30 pass@1, 13/30 pass@2**;
   fresh **4/6 pass@1, 4/6 pass@k**. Stand-alone gate is **hold**, but it adds
-  **three unique wins** on 571-600 — **572, 593, 596** — so the decision is
-  **specialist**. Adding it to the 4-model portfolio lifts 571-600 from
-  **14/30 to 17/30**; the combined search+portfolio pool goes from **18/30 to
-  19/30** on that split. 541-570 has no unique v4 win (portfolio stays 19/30).
-  This is the first weak self-distilled specialist that adds held-out tasks,
-  which justifies the full 374-task run on the larger GPU credit.
+  **three unique wins** on 571-600 - **572, 593, 596**. The 5-model greedy
+  portfolio (confirmed by a fresh A10G eval) is **16/30** (572, 593) and
+  **17/30** if v4's repair for 596 is allowed; the 4-model portfolio was
+  14/30. Combined search+portfolio goes from **18/30 to 19/30** on that split.
+  541-570 has no unique v4 win (portfolio stays 19/30). This is the first weak
+  self-distilled specialist that adds held-out tasks, which justifies the full
+  374-task run on the larger GPU credit.
 - **Verified search: mechanism confirmed, exact 20/30 is split-specific.**
   On 541-570, base greedy **16/30** → **18/30** with 6 samples; LoRA v2
   greedy **11/30** → **18/30** with 6 samples → **20/30 (66.7%)** with one
@@ -359,6 +360,14 @@ current credit/result is clear.
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
 - Tests: root VM **1983 passed / 20/20** (release run).
+- **OVH AI Training: credit active, creation blocked by 402.** The Public
+  Cloud project has an active **$200 FREETRIAL credit** (remaining $200,
+  valid to 2027-01-02). AI Training offers `a100-1-gpu` at **$3.35/h** and
+  `h100-1-gpu` at **$3.39/h**; the form is configured for
+  `streamft-14b-a100`. Clicking **Create the job** returns **HTTP 402 Payment
+  Required** — the credit exists, but OVH wants a saved payment method or an
+  activation step. This is a user-only billing action. Once resolved, the
+  same form can run the 14B Streamft benchmark or the full v4 job.
 
 ## 2. Streamft (separate product)
 

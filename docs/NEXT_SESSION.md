@@ -144,9 +144,15 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   (42 base, 23 v1, 6 v2, 2 repair-only), 673 replay-heavy rows. Held-out
   541-570 **14/30 pass@1, 15/30 pass@2**; 571-600 **9/30, 13/30**; fresh
   **4/6 / 4/6**. Stand-alone hold, but **three unique wins** on 571-600
-  (572, 593, 596): 4-model portfolio **14 → 17/30**; combined pool
-  **18 → 19/30**. No unique win on 541-570. This justifies the full 374-task
-  run on the larger GPU credit.
+  (572, 593, 596). Confirmed 5-model greedy portfolio: **16/30** (572, 593);
+  **17/30** with v4's repair for 596. Combined pool **18 → 19/30**. No unique
+  win on 541-570. This justifies the full 374-task run on the larger GPU
+  credit.
+- **OVH AI Training blocked by 402:** $200 FREETRIAL credit is active
+  (remaining $200, valid to 2027-01-02); `a100-1-gpu` is $3.35/h and
+  `h100-1-gpu` $3.39/h. Creating `streamft-14b-a100` returns **402 Payment
+  Required**, so OVH needs a saved payment method or credit activation. The
+  full 374 v4 is running on Modal A100 meanwhile.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the
