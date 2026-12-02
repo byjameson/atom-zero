@@ -12,6 +12,12 @@ story has to lead with that, while keeping the honest current state.
 
 **A small model that learns to improve itself, then learns new domains.**
 
+For the 2026-12-02 direction check and the concrete skill-acquisition +
+retention demo, see `docs/CONTINUAL_LEARNING_DEMO.md`. The short version:
+position as a **local self-evolving AI**, keep the execution-verified
+portfolio as the stability mechanism, and prove one new skill on held-out
+tasks with teacher/RAG off and old-skill retention reported.
+
 - **Phase 1 — agentic software loop.** The controller reads a task and the
   local code, proposes a patch or a new tool, runs the tests in a disposable
   worktree, reads the failure and retries. Only a passing patch is kept.

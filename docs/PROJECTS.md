@@ -370,6 +370,14 @@ current credit/result is clear.
   `CS17285984`** was opened (State **New**, priority 4 Low) with the CPU/GPU
   evidence, payment method and $200 FREETRIAL details; waiting for OVH to
   grant AI Training GPU quota.
+- **External trend check (2026-12-02):** Hugging Face Fall 2026 reports
+  agent-tagged clients created ~**1 in 7** new repos in September and
+  agents/MCP are ~**20%** of new Spaces; arXiv **2610.25858** shows
+  self-evolving agents trade plasticity for stability (the same forgetting
+  pattern as v1-v4). The adopted direction is **Local Self-Evolving AI /
+  Autonomous Continual Learning**, with a measured skill-acquisition +
+  retention demo; see `docs/CONTINUAL_LEARNING_DEMO.md`. This is a plan, not
+  a new capability claim.
 
 ## 2. Streamft (separate product)
 
