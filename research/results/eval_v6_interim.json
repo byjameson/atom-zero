@@ -5,44 +5,12 @@
   "windows": 64,
   "seq": 512,
   "results": [
-    {
-      "label": "v6_1p5b_step3500",
-      "step": 3500,
-      "seen": 114688000,
-      "bpb": 1.5126360791916003,
-      "loss": 3.3412922620773315,
-      "ppl": 28.25561678500043
-    },
-    {
-      "label": "v6_1p5b_step5000",
-      "step": 5000,
-      "seen": 163840000,
-      "bpb": 1.4509426824429699,
-      "loss": 3.205016477033496,
-      "ppl": 24.655906269302786
-    },
-    {
-      "label": "v6_1p5b_step8500",
-      "step": 8500,
-      "seen": 278528000,
-      "bpb": 1.3811903557219276,
-      "loss": 3.0509391594678164,
-      "ppl": 21.135184413170492
-    },
-    {
-      "label": "v6_1p5b_step14500",
-      "step": 14500,
-      "seen": 475136000,
-      "bpb": 1.3112078663740598,
-      "loss": 2.896353431046009,
-      "ppl": 18.10799278346179
-    },
-    {
-      "label": "4.1.0_general_ref",
-      "bpb": 1.4737730136992693,
-      "loss": 3.2554468549788,
-      "ppl": 25.931199430993804
-    }
+    {"label": "v6_1p5b_step3500", "step": 3500, "seen": 114688000, "bpb": 1.5126360791916003, "loss": 3.3412922620773315, "ppl": 28.25561678500043},
+    {"label": "v6_1p5b_step5000", "step": 5000, "seen": 163840000, "bpb": 1.4509426824429699, "loss": 3.205016477033496, "ppl": 24.655906269302786},
+    {"label": "v6_1p5b_step8500", "step": 8500, "seen": 278528000, "bpb": 1.3811903557219276, "loss": 3.0509391594678164, "ppl": 21.135184413170492},
+    {"label": "v6_1p5b_step14500", "step": 14500, "seen": 475136000, "bpb": 1.3112078663740598, "loss": 2.896353431046009, "ppl": 18.10799278346179},
+    {"label": "v6_1p5b_step15000", "step": 15000, "seen": 491520000, "bpb": 1.3098648093347935, "loss": 2.8933867253363132, "ppl": 18.05435130646109},
+    {"label": "4.1.0_general_ref", "bpb": 1.4737730136992693, "loss": 3.2554468549788, "ppl": 25.931199430993804}
   ],
-  "note": "At 475.1M tokens (31.7% of the 1.5B budget) the v6 base bpb is 1.3112, 11.0% below the 4.1.0 general path (1.4738) on the same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
+  "note": "At 491.5M tokens (32.8% of the 1.5B budget) the v6 base bpb is 1.30986, 11.1% below the 4.1.0 general path (1.4738) on the same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
 }
