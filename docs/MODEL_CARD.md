@@ -11,11 +11,11 @@ tags:
 
 # Atom Zero 63M model card
 
-Version: model weights `1.5.0`; standalone `atomzero 3.7.0` (63M tiny tier)<br>
+Version: model weights `1.5.0`; standalone `atomzero 4.1.0` (63M tiny tier)<br>
 Last updated: 2026-12-01
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> 3.7.0 is the current package release; the **routed 300M** and the
+> 4.1.0 is the current package release; the **routed 300M** and the
 > **safety-routed 150M tier** are covered separately. This card covers the 63M
 > **tiny** tier; for the 300M pilot see
 > [`MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md),

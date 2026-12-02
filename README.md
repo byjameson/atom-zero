@@ -1,9 +1,11 @@
 # Atom Zero — a small model learning to improve itself
 
-Atom Zero is a local, self-improving agent under construction. The long-term
-target is a system that can develop expertise in new domains: software first,
-then research domains such as chemistry and drug discovery. The current
-controller is a 300M three-path model; the 63M tier is the CPU demo.
+Atom Zero is a local AI under construction. The released **4.1.0**
+chat/copy tier is a **300M three-path routed model**; the 63M tier is the CPU
+demo; the 1.5B bridge is the stronger chat tier and the research controller for
+the closed coding loop. The long-term target is a system that can develop
+expertise in new domains: software first, then research domains such as
+chemistry and drug discovery.
 
 ## The loop we are building
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "atomzero"
 version = "4.1.0"
-description = "Atom Zero: a local, source-cited assistant with a 63M tiny tier and a 1.5B bridge tier (RAG, documents, evidence, constrained tools)."
+description = "Atom Zero: a local AI with a three-path routed 300M chat/copy tier, a verified coding loop and source-cited answers (RAG, documents, evidence, constrained tools)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

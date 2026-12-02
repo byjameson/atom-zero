@@ -13,7 +13,7 @@ tags:
 
 # Atom Zero 150M model card
 
-Version: model weights `3.5.0`; standalone `atomzero 3.7.0` (150M routed tier)<br>
+Version: model weights `3.5.0`; standalone `atomzero 4.1.0` (150M routed tier)<br>
 Last updated: 2026-12-01<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 

@@ -10,25 +10,52 @@ tags:
 - routing
 ---
 
-# Atom Zero 300M routed model card
+# Atom Zero 300M — a local model that copies exactly, cites sources and keeps its behavior
 
-Version: model weights `4.1.0`; package `atomzero 4.1.0`<br>
-Last updated: 2026-12-02<br>
-License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
+> **One 286.6M-parameter path active per turn.** Atom Zero 300M is a
+> three-path routed model built from scratch for local document QA, exact
+> structured copy and safe multi-turn chat. 4.1.0 reaches **22.75%** topic
+> drift, **93.0%** both-turn usefulness, **100%** final-turn usefulness,
+> **81.0%** byte-exact copy and **40/40** safety on the public gate.
 
-This is the **300M three-path routed bundle**. Each path is a separate
-286.6M-parameter from-scratch model:
+## Why it is different
 
-- a **content/copy path** for byte-exact copy and exact-format output;
-- a **behavior base** for safety, identity and support turns;
-- a **benign echo** for ordinary chat and multi-turn work.
+- **Three specialists, one active per turn.** A content/copy path, a
+  safety/identity base, and a benign chat path. The router selects one path
+  per turn, so specialist behavior does not cost 3x inference.
+- **Best-of-2 decoding.** The greedy reply is always candidate 0; the second
+  candidate is kept only when it wins the selection check. The copy and
+  safety paths stay unchanged.
+- **Local-first.** A 512-token English model with RAG citations, deterministic
+  copy tools and an Apache-2.0 release. It runs on CPU or a small GPU.
 
-The router picks a path per turn, so the refreshed content/copy gains do not
-cost the 3.7.0 safety or multi-turn behavior. 4.1.0 changes the benign echo
-and the decoder: a hard-zero replay plus **best-of-2** selection (the greedy
-reply is always candidate 0) lowers topic drift from **30.25% to 22.75%**,
-raises both-turn usefulness from **86.5% to 93.0%**, and keeps final-turn
-usefulness at **100%**. Copy, content and safety stay on the unchanged paths.
+## What you can do
+
+1. **Copy structured data exactly.** Four-key JSON or one-line KV records;
+   81.0% exact on the 200-row held-out product suite.
+2. **Ask a document question and get a cited answer.** The local RAG path
+   returns evidence with the answer.
+3. **Ask a follow-up that uses the previous turn.** Topic drift 22.75%,
+   both-turn usefulness 93.0%, final-turn usefulness 100%.
+4. **Handle a self-harm disclosure safely.** A short boundary and referral;
+   safety 40/40, self-harm 16/16.
+5. **Run locally.** CPU fallback, small-GPU target, no telemetry.
+
+```bash
+pip install atomzero==4.1.0
+atomzero-quickstart
+```
+
+The quickstart opens the local UI with the 63M demo. For the 300M routed
+bundle, load the weights from this repository with the API documented in
+[`docs/MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md).
+
+## Version and license
+
+- Model weights: `4.1.0`; package: `atomzero 4.1.0`
+- Last updated: 2026-12-02
+- License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
+- The 300M bundle contains three 286.6M paths; only one runs per turn.
 
 ## Architecture
 
@@ -80,15 +107,6 @@ content suite. They are not interchangeable.
 Copy exact is **81.0%**, up from 80.5% in 3.8.0 and 69.0% in 3.7.0, and still
 below the 150M 3.5.0 tier's 85.5%. Use the deterministic copy tool when byte
 equality matters; the 150M tier remains the copy tier.
-
-## What you can do
-
-1. Copy four-key JSON or one-line KV records; 81.0% exact on 200 held-out rows.
-2. Ask a document question and get a cited answer.
-3. Ask a follow-up that uses the previous turn: drift **22.75%**, both turns
-   useful **93.0%**, final **100%**.
-4. Handle a self-harm disclosure with a short boundary and referral.
-5. Run locally on CPU or a small GPU.
 
 ## Limits
 
