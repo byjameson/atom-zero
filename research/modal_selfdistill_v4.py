@@ -95,7 +95,7 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@app.function(image=image, gpu="T4", timeout=14400,
+@app.function(image=image, gpu="A10G", timeout=14400,
               volumes={"/models": models, "/skills": skills})
 def run() -> dict:
     import torch
