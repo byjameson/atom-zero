@@ -131,10 +131,13 @@ credit/result is clear.
   held-out test tasks, 300 steps, max_seq 384, lr 1e-6: train loss **1.184**,
   pass@1/2/3 **0.0**. The stored samples are empty (`code: "\\n"`).
   A tokenizer check shows the old prompts are only **92-367 tokens** (median
-  137.5), so this is **not** context truncation; it is a model/prompt
-  failure. The retry drops the test list, keeps the signature, uses 600
-  steps at lr 2e-6 and logs the raw generation. Modal preempted the first
-  retry container; it restarted automatically.
+  137.5), so this is **not** context truncation.
+- **Root cause found: double chat tags.** `finetune_copy_control` formats each
+  row as `<|user|> {user} <|assistant|> {assistant} <|end|>`, but the code-SFT
+  builders already put `<|user|>`/`<|assistant|>` inside `user`. Training saw
+  `<|user|> <|user|> ... <|assistant|> <|assistant|> ...`, so the model
+  learned to emit an empty reply. Both MBPP and agent-code builders are
+  fixed; the 600-step MBPP rerun uses untagged user text and logs raw output.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

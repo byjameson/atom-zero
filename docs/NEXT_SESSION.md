@@ -88,9 +88,12 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **MBPP code SFT: first run negative.** 374 train rows, 30 held-out test
   tasks, 300 steps, max_seq 384, lr 1e-6: train loss **1.184**, pass@1/2/3
   **0.0**; samples empty. Tokenizer check: old prompts are **92-367 tokens**
-  (median 137.5), so it is not context truncation. Retry drops tests, keeps
-  the signature, 600 steps at lr 2e-6, logs raw text. Modal preempted the
-  first retry and restarted it.
+  (median 137.5), so it is not context truncation.
+- **Root cause: double chat tags.** The trainer's `fmt` adds
+  `<|user|>`/`<|assistant|>`, but the builders also included them, so training
+  saw duplicated tags and learned empty replies. MBPP and agent-code builders
+  are fixed; the 600-step MBPP rerun uses untagged user text and logs raw
+  output.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
