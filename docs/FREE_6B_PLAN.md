@@ -140,5 +140,9 @@ passes.
 - Kaggle home showed no active events after the smoke kernel was deleted.
 - Adapters are staged privately in
   `byjameson/atom-zero-coding-portfolio` (private HF, 14 files).
+- **Session B prepared:** `kaggle/v6_6b_b` mirrors A with
+  `kernel_sources: ["gkhanava/atom-zero-v6-6b-a"]`; it will mount A's output
+  checkpoint and resume. Push it only after A completes and its checkpoint is
+  verified.
 - 6B stays blocked until a GPU worker is assigned. Revisit when a Kaggle
   GPU session or the OVH quota is available.
