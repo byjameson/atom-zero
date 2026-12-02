@@ -436,10 +436,11 @@ current credit/result is clear.
   **1.4738** for the 4.1.0 general path (same 64 v6 chunks; 2.6% behind at
   7.6% of the token budget). Gate: final val loss/bpb vs the 4.1.0 general
   path; product gates need SFT.
-- **6B Kaggle session queued:** `gkhanava/atom-zero-v6-6b-a`, 10.5 h,
-  2×T4 DDP (batch 8 / accum 4, save every 200). DDP smoke saved a 3.44 GB
-  checkpoint at **9,343 tok/s**; 6B needs ~4 quota sessions. Checkpoint is
-  resumable across sessions.
+- **6B Kaggle session running:** `gkhanava/atom-zero-v6-6b-a`, 10.5 h, 2×T4
+  DDP (batch 8 / accum 4, save every 200). DDP smoke saved a 3.44 GB
+  checkpoint at **9,343 tok/s**; the batch session left QUEUED and is now
+  RUNNING. Checkpoint `/kaggle/working/ckpt/model.pt`, output committed at
+  completion. 6B needs ~4 quota sessions; checkpoint is resumable.
 - **6B-token pretrain runbook ready; GPU scheduler blocked:** corpus v6 is
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab

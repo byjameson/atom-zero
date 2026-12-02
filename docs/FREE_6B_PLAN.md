@@ -86,10 +86,13 @@ passes.
 - The Kaggle GPU smoke completed on **2× Tesla T4** (`cuda True count 2`).
 - A 20-step DDP smoke trained the 300M model with `torchrun --nproc_per_node=2`,
   saved a **3.44 GB** checkpoint, and measured **9,343 tok/s**.
-- The first **6B staged session** `gkhanava/atom-zero-v6-6b-a` was pushed:
-  10.5 h, batch 8 / accum 4 per rank, save every 200 steps, DDP, resume.
+- The first **6B staged session** `gkhanava/atom-zero-v6-6b-a` left
+  `QUEUED` and is **RUNNING** on 2×T4: 10.5 h, batch 8 / accum 4 per rank,
+  save every 200 steps, DDP, resume. Checkpoints are written to
+  `/kaggle/working/ckpt/model.pt`; the output is committed when the version
+  completes.
 - At 9.3k tok/s, 6B is ~179 h, so the 45 h/week quota needs ~4 sessions. The
-  checkpoint is the unit of progress; the session is queued for a T4 worker.
+  checkpoint is the unit of progress.
 
 ## 2026-12-02 1.5B v6 de-risk run (running)
 
