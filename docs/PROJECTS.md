@@ -424,12 +424,12 @@ current credit/result is clear.
   `research/portfolio_runner.py`). Agent gate: train **3/3**, holdout **3/3**,
   fresh **6/6** at pass@1 and pass@k. External A **22/30** vs Qwen 18/30;
   6-model B **18/30** with repair. Adapters are not publicly released.
-- **6B-token pretrain runbook ready; free path parked:** corpus v6 is
-  **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
-  ~**$27.5** on Vast or ~**$136** on OVH A100. The free staged plan
-  (`docs/FREE_6B_PLAN.md`) is parked: Kaggle GPU smoke stayed **QUEUED** for
-  ~40 min, so 2×T4 and the DDP path are unproven. 6B remains blocked on OVH
-  quota.
+- **6B-token pretrain runbook ready; free path scheduler-pending:** corpus v6
+  is **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is
+  ~40.6 h, ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h**
+  GPU + Colab quota, **0 used**, phone verified, but the GPU smoke is still
+  `QUEUED` (scheduler, not quota); Colab needs the user's Google login. At
+  ~73 h on 2×T4, 6B needs ~two quota cycles. See `docs/FREE_6B_PLAN.md`.
 
 ## 2. Streamft (separate product)
 

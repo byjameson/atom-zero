@@ -1,9 +1,14 @@
 # 6B pretrain on free GPUs — feasibility and staged plan
 
-Status 2026-12-02 21:00: **parked.** The Kaggle GPU smoke
-(`gkhanava/atom-zero-v6-smoke`) stayed `QUEUED` for ~40 minutes, so 2×T4 could
-not be confirmed and the DDP path was not started. The free staged plan is
-unproven; 6B remains blocked on OVH quota (ticket CS17285984, jobs 402).
+Status 2026-12-02 21:15: **quota confirmed, scheduler pending.** The Kaggle
+account has **45 h** of Kaggle GPU + Colab quota, **0 used**, and phone
+verification is complete (user-provided). The GPU smoke
+(`gkhanava/atom-zero-v6-smoke`) is still `QUEUED`, so this is a scheduling
+queue, not a quota block. Colab is not logged in in the browser; it needs the
+user's Google login. The 6B run is not launched yet.
+
+At ~73 h on 2×T4, 6B needs about **two 45 h cycles**; it cannot finish in one
+week on this quota.
 
 ## Compute math
 
@@ -78,9 +83,12 @@ passes.
 
 ## 2026-12-02 result
 
-- Smoke kernel pushed, status stayed `KernelWorkerStatus.QUEUED` for ~40 min;
-  no GPU worker and no `nvidia-smi` output.
-- 2×T4 availability is therefore unproven; the DDP wrapper and session 1 were
+- Kaggle quota confirmed: **45 h** GPU + Colab, **0 used**, phone verified.
+- Smoke kernel pushed, status stayed `KernelWorkerStatus.QUEUED`; no GPU
+  worker and no `nvidia-smi` output. This is a scheduler queue, not quota.
+- Colab was checked; the browser session is logged out, so Colab needs the
+  user's Google login.
+- 2×T4 availability is still unproven; the DDP wrapper and session 1 were
   **not** started.
-- 6B stays blocked on OVH. Revisit the free path only if Kaggle assigns a GPU
-  or the quota is confirmed.
+- 6B stays blocked until a GPU worker is assigned. Revisit when the smoke
+  leaves `QUEUED`.
