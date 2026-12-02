@@ -119,14 +119,18 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   The 24/30 was memorization; v2 is not promoted.
 - **Clean 30 benchmark done:** base 1.5B **16/30** pass@1, v1 **13/30**, v2
   **11/30**; pass@2 17/13/11. LoRA SFT currently hurts held-out coding.
-- **Best-of-N verified search running:** base and v2 on clean 30, greedy + 6
-  temperature samples checked by executing MBPP tests, plus one feedback
-  repair on total failures.
-- **Fresh agent holdout running:** six never-trained tasks (dedupe_preserve,
-  run_length_encode, roman_to_int, balanced_brackets, matrix_transpose,
-  safe_divide), base / v1 / v2 with 2 attempts.
-  `examples/agent_loop_fresh`; `research/check_fresh_tasks.py` verified buggy
-  code fails and the reference fix passes on all six.
+- **Best-of-6 + repair on clean 30 (done):** base greedy **16/30** → **18/30**
+  with 6 verified samples; LoRA v2 greedy **11/30** → **18/30** with 6
+  samples → **20/30 (66.7%)** with one feedback repair. v2-only sampling wins:
+  549, 555, 558, 562, 564, 567, 568; repair-only: 544, 550. This is the
+  strongest clean result so far.
+- **Execution-verified portfolio (done):** greedy base+v1+v2 on clean 30 =
+  **19/30** (base 16, v1 13, v2 11); fresh six = **6/6** (base 4, v1 5, v2 4).
+  v1 supplies the only unique wins; v2 adds none greedily.
+- **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
+  **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
+  `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the
+  cleanest capability-transfer signal.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict

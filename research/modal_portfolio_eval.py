@@ -77,7 +77,7 @@ def _run_one(code: str, row: dict, workdir: Path) -> tuple[bool, str]:
 
 @app.function(image=image, gpu="T4", timeout=7200,
               volumes={"/models": models, "/skills": skills})
-def run() -> dict:
+def run(start: int = 30) -> dict:
     import torch
     from datasets import load_dataset
     from peft import PeftModel
@@ -94,7 +94,7 @@ def run() -> dict:
     sys.path.insert(0, str(repo))
     from research import agent_coding_loop, agent_loop_suite
 
-    rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[30:60]
+    rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[start:start + 30]
     fresh_tasks = agent_loop_suite._fresh_tasks()
     mbpp = {row["task_id"]: {} for row in rows}
     fresh = {task.name: {} for task in fresh_tasks}
@@ -178,15 +178,16 @@ def run() -> dict:
 
     labels = [label for label, _ in CANDIDATES]
     report = {
+        "split": f"validation[{start}:{start + 30}]",
         "mbpp_clean30": {"summary": summarize(mbpp, labels), "tasks": mbpp},
         "agent_fresh": {"summary": summarize(fresh, labels), "tasks": fresh},
     }
-    (Path("/skills") / "portfolio_eval.json").write_text(
+    (Path("/skills") / f"portfolio_eval_{start}_{start + 30}.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     skills.commit()
     return {key: report[key]["summary"] for key in report}
 
 
 @app.local_entrypoint()
-def main():
-    print(json.dumps(run.remote(), indent=2)[:20000])
+def main(start: int = 30):
+    print(json.dumps(run.remote(start), indent=2)[:20000])

@@ -189,20 +189,32 @@ current credit/result is clear.
 - **Skill archive:** Modal Volume `atom-zero-skills` has
   `mbpp_lora30/successes.jsonl`, `mbpp_lora30/failures.jsonl`,
   `agent_lora/` (chunk_list, normalize_whitespace, count_vowels,
-  flatten_once), `agent_lora_failures.jsonl` and `gate_lora30.json`.
-  Next iteration should mine the **17 MBPP failures** and the two agent
-  failures (`merge_intervals`, `parse_bool`).
-- **Hard-example LoRA v2 (invalidated).** 862 base rows + 17 MBPP failures
-  x5 + 13 success replays + 2 agent failures x10; 500 steps. It memorized
-  the dev-30 (24/30) but fell to 11/30 on clean 30, below v1 and base.
-- **Clean 30 benchmark (done).** Base **16/30** pass@1, v1 **13/30**, v2
-  **11/30** on MBPP `validation[30:60]` (never trained on). The LoRA path
-  currently hurts held-out coding; v2 is not promoted. Results in
-  `atom-zero-skills/clean30/`.
-- **Best-of-N verified search (running).** Base and v2 on clean 30: greedy
-  plus 6 temperature samples, each checked by executing the MBPP tests, then
-  one feedback repair on total failures. This measures whether self-verifying
-  test-time search can solve tasks the model misses on the first try.
+  flatten_once), `agent_lora_failures.jsonl`, `gate_lora30.json`,
+  `clean30/`, `fresh_eval.json` and the portfolio outputs. Mining the 17
+  MBPP failures into v2 **did not generalize**, so the next loop is
+  execution-verified portfolio selection + a new data recipe, not another
+  same-split SFT run.
+- **Fresh agent suite (never trained on): specialist transfer.** Six new
+  tasks with verified buggy/reference pairs. Base **4/6 pass@1** (fails
+  `run_length_encode`, `roman_to_int`); LoRA v1 **5/6 pass@1** (solves both,
+  but loses `balanced_brackets`); LoRA v2 **4/6 pass@1, 5/6 pass@k** (repairs
+  `dedupe_preserve` on attempt 2). This is the first clean evidence that MBPP
+  training gave the model skills the base lacked, but it also shows the
+  forgetting trade-off. Details in `atom-zero-skills/fresh_eval.json`.
+- **Execution-verified portfolio (done).** Base + v1 + v2, greedy, tests pick
+  the first passing candidate. Clean 30: base **16/30**, v1 **13/30**, v2
+  **11/30**, portfolio **19/30 (63.3%)** (+3 over base, +8 over v2). Fresh
+  six: base **4/6**, v1 **5/6**, v2 **4/6**, portfolio **6/6 (100%)**. v1 is
+  the only source of unique wins (550, 562, 563; RLE and Roman on fresh);
+  v2 adds no unique greedy win, so the useful portfolio is base + v1.
+- **Best-of-6 + repair (done, strongest clean result).** On clean 30, base:
+  greedy **16/30**, greedy + 6 samples **18/30 (60%)**. LoRA v2: greedy
+  **11/30**, greedy + 6 samples **18/30**, plus one feedback repair **20/30
+  (66.7%)**. Seven tasks pass only with sampling (549, 555, 558, 562, 564,
+  567, 568) and two only after repair (544, 550). Test execution is the
+  verifier; no human labels or ground-truth code are used at eval time.
+  This is the first clean case where the fine-tuned model solves tasks the
+  base (and its own greedy decode) cannot.
 - **Fresh agent holdout (ready).** `examples/agent_loop_fresh` has six new
   tasks (dedupe_preserve, run_length_encode, roman_to_int,
   balanced_brackets, matrix_transpose, safe_divide) never used in LoRA
