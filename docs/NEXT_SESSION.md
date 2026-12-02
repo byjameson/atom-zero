@@ -189,9 +189,13 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   34/60**.
 - **1.5B v6 de-risk pretrain (running):** Modal A100, 300M, batch 32 /
   accum 2, no gradient checkpointing, **45,777 steps = 1.5B tokens**.
-  Benchmark **59,014 tok/s**; live ~53–54k. ETA ~7.7 h, ~**$17.0** of the
-  Modal credit. Checkpoint `/models/atom-zero-300m-v6-1p5b`. Gate: val
-  loss/bpb vs the 4.1.0 general path; no product gate until SFT.
+  Benchmark **59,014 tok/s**; live ~55.9k. ETA ~7 h, ~**$16** of the Modal
+  credit. Checkpoint `/models/atom-zero-300m-v6-1p5b`. Gate: val loss/bpb vs
+  the 4.1.0 general path; no product gate until SFT.
+- **6B Kaggle session queued:** `gkhanava/atom-zero-v6-6b-a`, 10.5 h, 2×T4
+  DDP (batch 8 / accum 4, save every 200). DDP smoke saved a 3.44 GB
+  checkpoint at **9,343 tok/s**; 6B needs ~4 quota sessions. Checkpoint is
+  resumable across sessions.
 - **6B-token pretrain runbook:** corpus v6 **6,000,003,750 tokens**, ~40.6 h,
   ~$27.5 Vast or ~$136 OVH A100; see `docs/6B_PRETRAIN_RUNBOOK.md` and the
   free staged plan `docs/FREE_6B_PLAN.md`. Next base improvement once GPU

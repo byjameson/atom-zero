@@ -81,6 +81,16 @@ Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
 
+## 2026-12-02 Kaggle 2×T4 path
+
+- The Kaggle GPU smoke completed on **2× Tesla T4** (`cuda True count 2`).
+- A 20-step DDP smoke trained the 300M model with `torchrun --nproc_per_node=2`,
+  saved a **3.44 GB** checkpoint, and measured **9,343 tok/s**.
+- The first **6B staged session** `gkhanava/atom-zero-v6-6b-a` was pushed:
+  10.5 h, batch 8 / accum 4 per rank, save every 200 steps, DDP, resume.
+- At 9.3k tok/s, 6B is ~179 h, so the 45 h/week quota needs ~4 sessions. The
+  checkpoint is the unit of progress; the session is queued for a T4 worker.
+
 ## 2026-12-02 1.5B v6 de-risk run (running)
 
 - GPU: Modal **A100-40GB**, batch 32 / grad-accum 2, gradient checkpointing
