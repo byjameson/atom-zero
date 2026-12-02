@@ -210,13 +210,19 @@ current credit/result is clear.
   **4/6**, v3 **4/6**, portfolio **6/6 (100%)**. This is the strongest
   system-level evidence: a specialist that is worse overall can still add a
   unique skill, and the verifier extracts it.
-- **v4 self-distillation pilot (running).** 100 MBPP train tasks; base + v1 +
-  v2 best-of-3 + repair. **73/100** tasks got at least one verified solution:
-  **42 base**, **23 v1**, **6 v2**, 2 repair-only; 27 unsolved. The generator
-  mix is contaminated for v1/v2 because they saw MBPP train, so the source
-  counts are reported; a clean follow-up should use base-only or unseen tasks.
-  Corpus: **673 rows**, replay-heavy (~74% ground-truth/replay). Training a
-  rank-8 adapter (400 steps, lr 5e-5); gate on 541-570, 571-600 and fresh.
+- **v4 self-distillation pilot: SPECIALIST, not promotable.** 100 MBPP train
+  tasks; base + v1 + v2 best-of-3 + repair. **73/100** tasks got a verified
+  solution (42 base, 23 v1, 6 v2, 2 repair-only; 27 unsolved); 673
+  replay-heavy rows. Note: v1/v2 saw MBPP train during their training, so
+  their rows are contaminated; base rows are preferred. Held-out: 541-570
+  **14/30 pass@1, 15/30 pass@2**; 571-600 **9/30 pass@1, 13/30 pass@2**;
+  fresh **4/6 pass@1, 4/6 pass@k**. Stand-alone gate is **hold**, but it adds
+  **three unique wins** on 571-600 — **572, 593, 596** — so the decision is
+  **specialist**. Adding it to the 4-model portfolio lifts 571-600 from
+  **14/30 to 17/30**; the combined search+portfolio pool goes from **18/30 to
+  19/30** on that split. 541-570 has no unique v4 win (portfolio stays 19/30).
+  This is the first weak self-distilled specialist that adds held-out tasks,
+  which justifies the full 374-task run on the larger GPU credit.
 - **Verified search: mechanism confirmed, exact 20/30 is split-specific.**
   On 541-570, base greedy **16/30** → **18/30** with 6 samples; LoRA v2
   greedy **11/30** → **18/30** with 6 samples → **20/30 (66.7%)** with one
@@ -367,6 +373,12 @@ current credit/result is clear.
 - Links: PyPI `https://pypi.org/project/streamft/1.2.0/`, GitHub
   `https://github.com/byjameson/stream-finetune/releases/tag/v1.2.0`, dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/streamft-120-resumable-lm-shard-training-on-a-6-gb-gpu-314e`,
+- **7B on A10G benchmark (2026-12-02):** Qwen2.5-7B-Instruct NF4, 28/28
+  blocks resident, **6.245 GB peak**, **0.657 s/step** at 512 tokens,
+  CE 1.93965 -> 1.80424 over 5 steps. Reference 6 GB RTX 3050 is 5.51 GB /
+  1.55 s/step, so the A10G is ~2.4x faster at a similar footprint. Next:
+  14B on A100-40GB, where the streaming path is actually required. See
+  `docs/STREAMFT_A10G_7B.md` in the stream-finetune repo.
   X `https://x.com/aigokhan/status/2127914803674907125`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533680694393401344/`.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to

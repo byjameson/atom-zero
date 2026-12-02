@@ -140,10 +140,13 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   541-570 (v3 adds nothing) and **14/30** on 571-600 (v3 wins 573); fresh
   6/6. This is the first verified case where a weak specialist improves the
   system by one unique task.
-- **v4 self-distillation pilot (running):** 100 MBPP train tasks, 73 solved
-  (42 base, 23 v1, 6 v2, 2 repair-only; 27 unsolved), 673 replay-heavy rows.
-  Note v1/v2 saw MBPP train, so their rows are contaminated; base rows are
-  preferred. Rank-8 adapter training/gate is in progress.
+- **v4 self-distillation pilot: SPECIALIST.** 100 train tasks, 73 solved
+  (42 base, 23 v1, 6 v2, 2 repair-only), 673 replay-heavy rows. Held-out
+  541-570 **14/30 pass@1, 15/30 pass@2**; 571-600 **9/30, 13/30**; fresh
+  **4/6 / 4/6**. Stand-alone hold, but **three unique wins** on 571-600
+  (572, 593, 596): 4-model portfolio **14 → 17/30**; combined pool
+  **18 → 19/30**. No unique win on 541-570. This justifies the full 374-task
+  run on the larger GPU credit.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the
