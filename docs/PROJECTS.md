@@ -50,6 +50,9 @@ credit/result is clear.
   `drift_regressed`). Echo-first variant was **0.3075**; echo-all hit **0.305**
   but final fell to **0.99**. 3.9.0 stays the release; the turn-aware branch is
   kept as a negative result.
+- **v4ov overlap-aware identity: negative.** 900-step prefix/replay SFT kept
+  copy but degraded non-short identity answers; identity subset multi drift
+  stayed **0.725**, so it was not bundled.
 - **Previous: 3.8.0 released.** Three paths: 3.7 behavior base (safety/identity), 3.7
   benign echo, and v4bc copy/content. Gate: copy **0.805**, benign
   **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,

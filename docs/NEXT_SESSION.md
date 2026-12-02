@@ -34,6 +34,8 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   identity variant drift **0.31** (strict reject), copy 0.81, content 0.2962,
   benign 0.9667, final 1.0. Echo-first 0.3075; echo-all 0.305 but final 0.99.
   3.9.0 remains the release; no 4.0.0 tag or post.
+- `v4ov` overlap-aware identity SFT (900 steps) kept copy but degraded
+  non-short identity answers; identity subset drift stayed 0.725. Not bundled.
 
 ## Previous: 3.8.0 (three-path routed 300M)
 
