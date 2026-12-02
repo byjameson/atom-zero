@@ -39,6 +39,26 @@ credit/result is clear.
   X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
   Medium skipped.
+- **Sponsor appeal (urgent).** Vast credit ~**$4.80**, no instance running.
+  Posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
+  X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent
+  activity, GitHub issue `https://github.com/byjameson/atom-zero/issues/1`.
+  Sponsors goal text now says the credit is nearly exhausted. ModelScope
+  profile fixed to 4.0.0 through the users/info API.
+- **4.1 hard-zero echo: negative.** Mined 224 multi-turn train prompts;
+  52 zero-overlap replies, of which 20 greeting rows are unfixable by content
+  overlap. ChatGPT rewrote the 32 non-greeting prompts; all 32 targets have
+  overlap (mean 2.34). Mix `data/sft_300m_hardzero_mix/train.jsonl`: 128
+  targeted, 120 high-overlap, 80 multi replay, 40 benign. 300-step SFT from
+  the 4.0 echo (`checkpoints/atom-zero-300m-hardzero-sft`) gave drift
+  **0.300**, both **0.865**, turn **0.93**, but final **0.99**. Final
+  regressed from 1.0, so 4.1 is not releasable and no v4.1 tag was made.
+- **Cheap probe calibration:** 8-token prefix probe on the same 200 eval rows
+  gave zero-overlap **0.550** for 4.0 and **0.545** for 4.1; only **1/200**
+  prompts changed (v22 miss to v23 hit), so the 0.0025 full-suite gain is
+  noise. Use the prefix probe only to reject clear losers; it cannot certify
+  sub-1pp gains. Full eval stays authoritative.
 - **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
   rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
 - **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior

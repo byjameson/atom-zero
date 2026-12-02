@@ -1,6 +1,20 @@
-# Atom Zero 4.0.0 — a routed 300M bundle and a safety-routed 150M tier
+# Atom Zero — ask your documents, on your own machine
 
-Atom Zero is a local, source-cited assistant with four tiers:
+Atom Zero is a local, source-cited document assistant. Point it at your PDFs,
+Markdown, HTML, DOCX or text files, ask a question, and get an answer with a
+source and a page/section citation. No API key, no telemetry, Apache-2.0.
+
+**Try it locally**
+
+```bash
+pip install atomzero==4.0.0
+atomzero-quickstart
+```
+
+That downloads the 63M tiny tier, seeds a small demo corpus and opens a local
+chat in your browser. For stronger answers, use the 150M or 300M tier.
+
+## Tiers
 
 - **300M routed tier (4.0.0)** — three 286.6M from-scratch paths, 1.5B pretrain
   tokens, benign 96.67%, multi both 86.5%, safety 40/40; ~3.57 GB. Copy exact
