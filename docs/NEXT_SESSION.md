@@ -1,32 +1,43 @@
-﻿# Next session - Atom Zero 3.8.0 (three-path routed 300M)
+﻿# Next session - Atom Zero 3.9.0 (three-path routed 300M)
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 Web3 is paused and kept as a research archive.
 
-Snapshot: 2026-12-02, **3.8.0 is released** with the three-path routed 300M
-bundle (weights `3.8.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
+Snapshot: 2026-12-02, **3.9.0 is released** with the three-path routed 300M
+bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 2.1.0.
 
-## Released: 3.8.0 (three-path routed 300M)
+## Released: 3.9.0 (three-path routed 300M)
+
+- Candidate `checkpoints/atom-zero-300m-routed-v15`: **v4copy3** content/copy
+  path + 3.7 behavior base + 3.7 benign echo; `model.pt`
+  **3,565,484,823 bytes**, SHA-256 `0dc4e35ba839...`.
+- Gate: copy product **81.0%**, triage **90%**, key **90%**, content
+  **0.293043**, benign **96.67%**, multi both **86.5%**, final **100%**, drift
+  **30.5%**, safety **40/40**, self-harm **16/16**, product_ok.
+- Strict checker: **release_ok true** (exit 0), improvements copy_exact,
+  copy_key and content_loss, ties on benign/multi/drift.
+- Live on PyPI, HF, ModelScope, GitHub and tag `v3.9.0`; `verify_release.py`
+  **0 failures**; VM **1980 passed / 20/20**.
+- Posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-390-sharper-copy-and-content-without-changing-behavior-1805`,
+  X `https://x.com/aigokhan/status/2127938738345144732`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7533704627716825088/`.
+- Model card: `docs/MODEL_CARD_300M.md`; notes:
+  `docs/RELEASE_ATOMZERO_3.9.0.md`.
+- Medium skipped (editor still cannot save). GitHub Sponsors profile edit
+  needs user sudo/2FA; other profiles and the ModelScope Studio title are
+  updated.
+- Negative branch kept: `v4id` fixed single-turn identity and triage 0.95,
+  but multi-identity drift 0.725; not bundled.
+
+## Previous: 3.8.0 (three-path routed 300M)
 
 - Candidate `checkpoints/atom-zero-300m-routed-v13`: v4bc content/copy path +
   3.7 behavior base + 3.7 benign echo; `model.pt` **3,565,484,823 bytes**.
 - Gate: copy **80.5%** (product suite), copy key **90%** (triage), content
   **0.3038**, benign **96.67%**, multi both **86.5%**, final **100%**, drift
   **30.5%**, safety **40/40**, self-harm **16/16**, product_ok.
-- Strict `check_3_8`: **release_ok true** (exit 0), improvements copy_exact
-  and content_loss, ties on benign/multi/drift.
-- Live on PyPI, HF, ModelScope, GitHub and tag `v3.8.0`; `verify_release.py`
-  **0 failures**; VM **1980 passed / 20/20**.
-- Posts: dev.to
-  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-380-a-300m-three-path-model-that-recovered-copy-without-losing-safety-1hkf`,
-  X `https://x.com/aigokhan/status/2127905382270210302`, LinkedIn
-  `https://www.linkedin.com/feed/update/urn:li:activity:7533671300817666048/`.
-- Model card: `docs/MODEL_CARD_300M.md`; notes:
-  `docs/RELEASE_ATOMZERO_3.8.0.md`.
-- Medium skipped (editor still cannot save). GitHub Sponsors profile edit
-  needs user sudo/2FA; other profiles and the ModelScope Studio title are
-  updated.
 
 ## Previous: 3.7.0 (routed 300M bundle)
 
