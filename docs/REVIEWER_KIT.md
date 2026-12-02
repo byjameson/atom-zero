@@ -21,7 +21,7 @@ only what passes.
    when byte equality matters).
 3. **Verified coding loop.** A failing `parse_duration` test → partial patch
    fails → retry passes → the verified code, test and provenance are saved as
-   a skill.
+   a skill. Transcript: `docs/DEMO_TRANSCRIPT.md`.
 
 ## Numbers (4.1.0, public gate)
 
