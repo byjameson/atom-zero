@@ -97,8 +97,8 @@ passes.
 ## 2026-12-02 1.5B v6 de-risk run (running)
 
 - **Interim eval:** at 114.7M tokens the v6 base bpb was **1.5126**; at
-  **163.8M tokens it crossed below the 4.1.0 general path**; at **278.5M
-  tokens (18.6% of budget) it is 1.3812, 6.3% better than 1.4738** on the
+  **163.8M tokens it crossed below the 4.1.0 general path**; at **475.1M
+  tokens (31.7% of budget) it is 1.3112, 11.0% better than 1.4738** on the
   same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a
   clean base; the final 1.5B checkpoint is the real gate.
 - Reference repo: `byjameson/atom-zero-300m-base-ref` (public; the 4.1.0

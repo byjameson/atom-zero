@@ -432,10 +432,10 @@ current credit/result is clear.
   model, batch 32 / accum 2, no gradient checkpointing, **45,777 steps =
   1.5B tokens**, cosine schedule. Benchmark **59,014 tok/s**; live ~55.9k.
   ETA ~7 h, cost ~**$16** of the remaining Modal credit. Checkpoint
-  `/models/atom-zero-300m-v6-1p5b`. Interim bpb: **1.5126** at 114.7M
-  tokens, **1.4509** at 163.8M, **1.3812** at 278.5M (18.6% of budget,
-  6.3% better than the 4.1.0 general path's **1.4738**). Final val/bpb is
-  the real gate; product gates need SFT.
+  `/models/atom-zero-300m-v6-1p5b`. Interim bpb: **1.5126** at 114.7M,
+  **1.4509** at 163.8M, **1.3812** at 278.5M, **1.3112** at 475.1M
+  (31.7% of budget; **11.0% better** than the 4.1.0 general path's
+  **1.4738**). Final val/bpb is the real gate; product gates need SFT.
 - **6B Kaggle session running:** `gkhanava/atom-zero-v6-6b-a`, 10.5 h, 2×T4
   DDP (batch 8 / accum 4, save every 200). DDP smoke saved a 3.44 GB
   checkpoint at **9,343 tok/s**; the batch session left QUEUED and is now

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "status": "interim; final 1.5B checkpoint pending",
   "corpus": "data/scratch_corpus_v6/tokens.bin",
   "windows": 64,
@@ -30,11 +30,19 @@
       "ppl": 21.135184413170492
     },
     {
+      "label": "v6_1p5b_step14500",
+      "step": 14500,
+      "seen": 475136000,
+      "bpb": 1.3112078663740598,
+      "loss": 2.896353431046009,
+      "ppl": 18.10799278346179
+    },
+    {
       "label": "4.1.0_general_ref",
       "bpb": 1.4737730136992693,
       "loss": 3.2554468549788,
       "ppl": 25.931199430993804
     }
   ],
-  "note": "At 278.5M tokens (18.6% of the 1.5B budget) the v6 base bpb is 1.3812, 6.3% below the 4.1.0 general path (1.4738) on the same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
+  "note": "At 475.1M tokens (31.7% of the 1.5B budget) the v6 base bpb is 1.3112, 11.0% below the 4.1.0 general path (1.4738) on the same 64 v6 held-out chunks. The 4.1.0 general path is an SFT path, not a clean base. Final 1.5B checkpoint is the real gate."
 }
