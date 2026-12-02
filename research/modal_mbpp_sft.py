@@ -27,13 +27,16 @@ def _signature(code: str) -> str:
     return ""
 
 
-def _prompt(row: dict) -> str:
+def _instruction(row: dict) -> str:
     return (
-        "<|user|> Write a Python function for this task.\n"
+        "Write a Python function for this task.\n"
         f"{row.get('text', '').strip()}\n"
         f"Signature: {_signature(row.get('code', ''))}\n"
-        "Return only the complete function code in one Python code block.\n"
-        "<|assistant|>")
+        "Return only the complete function code in one Python code block.")
+
+
+def _inference_prompt(row: dict) -> str:
+    return f"<|user|> {_instruction(row)} <|assistant|>"
 
 
 def _extract_code(text: str) -> str:
@@ -81,7 +84,7 @@ def run() -> dict:
     eval_rows = list(data["test"])[:30]
     sft = []
     for row in train_rows:
-        sft.append({"user": _prompt(row), "assistant": row["code"]})
+        sft.append({"user": _instruction(row), "assistant": row["code"]})
     sft_path = repo / "data/mbpp_sft/train.jsonl"
     sft_path.parent.mkdir(parents=True, exist_ok=True)
     sft_path.write_text(
@@ -140,7 +143,7 @@ def run() -> dict:
     passes = [0, 0, 0]
     samples = []
     for index, row in enumerate(eval_rows, 1):
-        prompt = _prompt(row)
+        prompt = _inference_prompt(row)
         outcomes = []
         for attempt in range(3):
             if attempt == 0:

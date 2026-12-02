@@ -13,10 +13,10 @@ REPEAT = 10
 
 def prompt_for(name: str, buggy: str) -> str:
     return (
-        "<|user|> Fix this Python file so the tests pass. Return only the "
+        "Fix this Python file so the tests pass. Return only the "
         "complete fixed file in one Python code block.\n\n"
         f"File: buggy.py\n{buggy}\n\n"
-        "Test failure:\nnone\n<|assistant|>")
+        "Test failure:\nnone")
 
 
 def main() -> int:
