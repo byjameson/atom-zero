@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "vm": "Ubuntu CPU, 192.168.121.128",
+  "pytest": "1996 passed in 53.56s",
+  "benchmark": "20/20 checks passed",
+  "new_tests": [
+    "tests/test_coding_portfolio_config.py (3 checks: candidates, agent gate, parser)"
+  ],
+  "note": "Full release-candidate package suite after syncing configs to the VM."
+}

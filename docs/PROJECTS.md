@@ -426,7 +426,8 @@ current credit/result is clear.
   6-model B **18/30** with repair. Runner smoke on fresh `run_length_encode`:
   base 0/0, LoRA v1 **1/1**, verified fix returned. Model card:
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
-  `docs/QUICKSTART_CODING_PORTFOLIO.md`. Not publicly released.
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **1996 passed**,
+  benchmark **20/20**. Not publicly released.
 - **6B-token pretrain runbook ready; GPU scheduler blocked:** corpus v6 is
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab

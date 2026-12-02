@@ -50,6 +50,9 @@ tests, safety-critical code, or claims of autonomous self-improvement.
 
 Artifact: `research/results/portfolio_agent_gate.json`.
 
+VM package tests: **1996 passed** and the self-improvement benchmark **20/20**
+(Ubuntu CPU).
+
 ### MBPP external split (541–570, two attempts + test feedback)
 
 | Candidate | pass@1 | pass@2 |

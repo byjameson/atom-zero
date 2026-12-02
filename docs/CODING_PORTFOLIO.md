@@ -91,5 +91,6 @@ End-to-end runner smoke (fresh `run_length_encode`): base **0/0**, LoRA v1
 - [x] Model card: `docs/MODEL_CARD_CODING_PORTFOLIO.md`.
 - [x] Adapters staged privately: `byjameson/atom-zero-coding-portfolio`
   (private HF repo, 14 files).
+- [x] VM package tests: **1996 passed / 20/20** benchmark.
+- [x] Quickstart: `docs/QUICKSTART_CODING_PORTFOLIO.md`.
 - [ ] Decide whether to make the adapters public.
-- [ ] VM package tests and a clean quickstart.
