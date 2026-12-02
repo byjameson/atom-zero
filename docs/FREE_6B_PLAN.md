@@ -1,11 +1,10 @@
 # 6B pretrain on free GPUs — feasibility and staged plan
 
-Status 2026-12-02 21:15: **quota confirmed, scheduler pending.** The Kaggle
-account has **45 h** of Kaggle GPU + Colab quota, **0 used**, and phone
-verification is complete (user-provided). The GPU smoke
-(`gkhanava/atom-zero-v6-smoke`) is still `QUEUED`, so this is a scheduling
-queue, not a quota block. Colab is not logged in in the browser; it needs the
-user's Google login. The 6B run is not launched yet.
+Status 2026-12-03 01:53: **both training paths are active.** The 1.5B v6
+pretrain is at step 25,151 / 45,777 (824.1M tokens, 54.9%) on Modal A100;
+the 6B Kaggle session `atom-zero-v6-6b-a` is **RUNNING** on 2×T4 with
+checkpoints every 200 steps. The final 1.5B eval and the 6B checkpoint
+verification are pending.
 
 At ~73 h on 2×T4, 6B needs about **two 45 h cycles**; it cannot finish in one
 week on this quota.
