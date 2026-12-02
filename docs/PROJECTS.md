@@ -34,6 +34,11 @@ credit/result is clear.
   `https://github.com/byjameson/atom-zero/releases/tag/v4.0.0`, HF
   `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
   `https://modelscope.cn/models/byjameson/atom-zero-300m`.
+- **4.0.0 posts:** dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-400-lower-multi-turn-drift-without-giving-up-copy-or-safety-4dk8`,
+  X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
+  Medium skipped.
 - **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
   rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
 - **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior

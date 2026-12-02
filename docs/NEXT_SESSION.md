@@ -23,6 +23,11 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   **0 failures**; VM **1983 passed / 20/20**.
 - Model card: `docs/MODEL_CARD_300M.md`; notes:
   `docs/RELEASE_ATOMZERO_4.0.0.md`.
+- Posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-400-lower-multi-turn-drift-without-giving-up-copy-or-safety-4dk8`,
+  X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
+- Sponsors profile/goal and ModelScope Studio title/description are 4.0.0.
 
 ## Previous: 3.9.0 (three-path routed 300M)
 
