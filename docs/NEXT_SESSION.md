@@ -117,6 +117,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   holdout **2/3** pass@k. Gate pass@1 and agent passed; pass@2 missed 0.50, so
   decision **hold**. `atom-zero-skills` has 13 MBPP successes, 17 failures,
   4 agent skills, `agent_lora_failures.jsonl` and `gate_lora30.json`.
+- **Hard-example LoRA v2 (running):** 862 base + 17 failures x5 + 13 success
+  replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4. Reruns the
+  30-task feedback gate and the 3+3 agent loop with adapter v2.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict

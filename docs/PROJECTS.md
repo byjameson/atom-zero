@@ -182,6 +182,10 @@ current credit/result is clear.
   flatten_once), `agent_lora_failures.jsonl` and `gate_lora30.json`.
   Next iteration should mine the **17 MBPP failures** and the two agent
   failures (`merge_intervals`, `parse_bool`).
+- **Hard-example LoRA v2 (running).** 862 base rows + 17 MBPP failures x5 +
+  13 success replays + 2 agent failures x10; 500 steps, seq 384, lr 1e-4.
+  The rerun saves adapter v2 and reruns the 30-task feedback gate plus the
+  3+3 agent loop.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
