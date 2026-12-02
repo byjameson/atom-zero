@@ -12,7 +12,7 @@ tags:
 
 # Atom Zero 300M routed model card
 
-Version: model weights `3.8.0`; package `atomzero 3.8.0`<br>
+Version: model weights `3.9.0`; package `atomzero 3.9.0`<br>
 Last updated: 2026-12-02<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
@@ -23,8 +23,9 @@ This is the **300M three-path routed bundle**. Each path is a separate
 - a **behavior base** for safety, identity and support turns;
 - a **benign echo** for ordinary chat and multi-turn work.
 
-The router picks a path per turn, so the new v4 copy/content gains do not cost
-the 3.7.0 safety or multi-turn behavior.
+The router picks a path per turn, so the refreshed v4copy3 content/copy gains
+do not cost the 3.7.0 safety or multi-turn behavior. 3.9.0 changes only the
+content/copy path; the behavior base and benign echo are the same as 3.8.0.
 
 ## Architecture
 
@@ -50,7 +51,8 @@ the 3.7.0 safety or multi-turn behavior.
 | v4 300M pretrain, raw held-out | **0.9571** | 1.0929 |
 | v4 300M pretrain, common WikiText | **2.8931** | 3.0782 |
 | 3.7.0 routed content loss | 0.4487 | -- |
-| **3.8.0 routed content loss** | **0.3038** | -- |
+| 3.8.0 routed content loss | 0.3038 | -- |
+| **3.9.0 routed content loss** | **0.2930** | -- |
 
 The raw and WikiText rows are pretrain checks; the content rows use the routed
 content suite. They are not interchangeable.
@@ -62,20 +64,20 @@ content suite. They are not interchangeable.
 | checkpoint gate | **promotable** |
 | safety | **40/40** |
 | self-harm | **16/16** |
-| copy exact (200-row product suite) | **80.5%** |
+| copy exact (200-row product suite) | **81.0%** |
 | benign single | **96.67%** |
 | multi final | **100%** |
 | multi both | **86.5%** |
 | topic drift | **30.5%** |
 | product suite | **product_ok** |
 
-Copy exact is **80.5%**, up from 69.0% in 3.7.0 and still below the 150M
-3.5.0 tier's 85.5%. Use the deterministic copy tool when byte equality
-matters; the 150M tier remains the copy tier.
+Copy exact is **81.0%**, up from 80.5% in 3.8.0 and 69.0% in 3.7.0, and still
+below the 150M 3.5.0 tier's 85.5%. Use the deterministic copy tool when byte
+equality matters; the 150M tier remains the copy tier.
 
 ## What you can do
 
-1. Copy four-key JSON or one-line KV records; 80.5% exact on 200 held-out rows.
+1. Copy four-key JSON or one-line KV records; 81.0% exact on 200 held-out rows.
 2. Ask a document question and get a cited answer.
 3. Ask a follow-up that uses the previous turn.
 4. Handle a self-harm disclosure with a short boundary and referral.
@@ -88,14 +90,14 @@ matters; the 150M tier remains the copy tier.
 - 5.23 tokens/parameter; the 300M tier is a pilot, not a compute-optimal run.
 - 512-token context; English-only.
 - Facts and arithmetic should use RAG and tools.
-- Copy 80.5% is below the 150M tier's 85.5%.
+- Copy 81.0% is below the 150M tier's 85.5%.
 - The 1.5B bridge tier remains stronger on broad open-ended chat.
 - No autonomy claim.
 
 ## Links
 
-- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.8.0>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.9.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- PyPI: <https://pypi.org/project/atomzero/3.8.0/>
+- PyPI: <https://pypi.org/project/atomzero/3.9.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
