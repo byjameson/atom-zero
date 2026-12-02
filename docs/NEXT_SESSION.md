@@ -140,11 +140,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   541-570 (v3 adds nothing) and **14/30** on 571-600 (v3 wins 573); fresh
   6/6. This is the first verified case where a weak specialist improves the
   system by one unique task.
-- **Next data recipe (v4): self-distillation at scale.** Generate verified
-  best-of-6 + repair solutions with base/v1/v2 on 100-374 MBPP train tasks;
-  mix 70% replay + 30% self-generated hard examples; light rank-8 adapter.
-  Gate on both clean splits and require a unique portfolio win. Full run
-  needs the incoming GPU credit; pilot is possible on Modal T4.
+- **v4 self-distillation pilot (running):** 100 MBPP train tasks, 73 solved
+  (42 base, 23 v1, 6 v2, 2 repair-only; 27 unsolved), 673 replay-heavy rows.
+  Note v1/v2 saw MBPP train, so their rows are contaminated; base rows are
+  preferred. Rank-8 adapter training/gate is in progress.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the

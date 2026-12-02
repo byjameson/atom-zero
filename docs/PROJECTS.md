@@ -210,14 +210,13 @@ current credit/result is clear.
   **4/6**, v3 **4/6**, portfolio **6/6 (100%)**. This is the strongest
   system-level evidence: a specialist that is worse overall can still add a
   unique skill, and the verifier extracts it.
-- **Next controller recipe (v4): self-distillation at scale.** v3's bottleneck
-  was data: the 7B teacher verified only **6/17** dev failures and the adapter
-  trained on **144 rows**. v4 should generate verified solutions with the
-  model family itself (base + v1 + v2, best-of-6 + repair) on **100-374 MBPP
-  train tasks**, mix **70% replay** (base/general code) with 30% self-generated
-  hard examples, and train a light rank-8 adapter. Gate on both clean splits
-  and require a unique portfolio win; otherwise record the negative. The full
-  run needs the incoming GPU credit; a 100-task pilot can run on Modal T4.
+- **v4 self-distillation pilot (running).** 100 MBPP train tasks; base + v1 +
+  v2 best-of-3 + repair. **73/100** tasks got at least one verified solution:
+  **42 base**, **23 v1**, **6 v2**, 2 repair-only; 27 unsolved. The generator
+  mix is contaminated for v1/v2 because they saw MBPP train, so the source
+  counts are reported; a clean follow-up should use base-only or unseen tasks.
+  Corpus: **673 rows**, replay-heavy (~74% ground-truth/replay). Training a
+  rank-8 adapter (400 steps, lr 5e-5); gate on 541-570, 571-600 and fresh.
 - **Verified search: mechanism confirmed, exact 20/30 is split-specific.**
   On 541-570, base greedy **16/30** → **18/30** with 6 samples; LoRA v2
   greedy **11/30** → **18/30** with 6 samples → **20/30 (66.7%)** with one
