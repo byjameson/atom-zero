@@ -39,6 +39,8 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 - `v4gid` genuine multi-turn identity SFT (1200 steps) kept copy (cross
   0.245) but identity subset drift stayed 0.700; non-short answers still
   degraded. Not bundled.
+- `v7gid` v7-based identity SFT (800 steps) gave identity subset drift 0.65,
+  both 0.55; non-short answers still degraded. No 4.0.0.
 
 ## Previous: 3.8.0 (three-path routed 300M)
 

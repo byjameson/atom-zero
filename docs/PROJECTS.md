@@ -57,6 +57,9 @@ credit/result is clear.
   v4id on the genuine identity/multi-turn train rows kept copy (cross 0.245)
   but non-short identity answers remained degraded; identity subset drift
   **0.700**. 3.9.0 remains the release.
+- **v7gid v7-based identity: negative.** 800-step low-LR SFT from v7 on the
+  same genuine rows: identity subset drift **0.65**, both 0.55; non-short
+  answers still degraded. Not bundled; no 4.0.0.
 - **Previous: 3.8.0 released.** Three paths: 3.7 behavior base (safety/identity), 3.7
   benign echo, and v4bc copy/content. Gate: copy **0.805**, benign
   **0.966667**, multi both **0.865**, drift **0.305**, content **0.3038**,
