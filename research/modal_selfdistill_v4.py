@@ -3,8 +3,8 @@
 Generate candidates with base + v1 + v2 (best-of-3 + one repair), keep only
 solutions that pass the official tests, build a replay-heavy corpus, train a
 rank-8 adapter, and gate it on both clean validation splits and the fresh
-agent suite. The pilot uses Modal T4; the full 374-task run is for the larger
-GPU credit.
+agent suite. The pilot uses Modal A10G; the full 374-task run is for the
+larger GPU credit.
 """
 from __future__ import annotations
 
@@ -97,7 +97,7 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@app.function(image=image, gpu="A10G", timeout=14400,
+@app.function(image=image, gpu="A100-40GB", timeout=14400,
               volumes={"/models": models, "/skills": skills})
 def run(pilot_size: int = PILOT) -> dict:
     import torch
@@ -244,6 +244,7 @@ def run(pilot_size: int = PILOT) -> dict:
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
         encoding="utf-8")
     suffix = "" if pilot_size == PILOT else f"_{pilot_size}"
+    adapter_path = ADAPTER if pilot_size == PILOT else f"{ADAPTER}-{pilot_size}"
     (out_dir / f"records{suffix}.json").write_text(
         json.dumps(records, indent=2) + "\n", encoding="utf-8")
     (out_dir / f"train_rows{suffix}.jsonl").write_text(
@@ -264,7 +265,7 @@ def run(pilot_size: int = PILOT) -> dict:
         return {"train_returncode": train.returncode,
                 "train_tail": (train.stdout + train.stderr)[-4000:]}
     import shutil
-    shutil.copytree(work / "lora-v4" / "adapter", ADAPTER,
+    shutil.copytree(work / "lora-v4" / "adapter", adapter_path,
                     dirs_exist_ok=True)
     models.commit()
 
@@ -272,7 +273,7 @@ def run(pilot_size: int = PILOT) -> dict:
     model = AutoModelForCausalLM.from_pretrained(
         BASE, torch_dtype=torch.float16, device_map="cuda",
         trust_remote_code=True)
-    model = PeftModel.from_pretrained(model, ADAPTER)
+    model = PeftModel.from_pretrained(model, adapter_path)
     model.eval()
 
     def generate_eval(prompt: str) -> str:
