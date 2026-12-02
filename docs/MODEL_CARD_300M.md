@@ -12,7 +12,7 @@ tags:
 
 # Atom Zero 300M routed model card
 
-Version: model weights `3.9.0`; package `atomzero 3.9.0`<br>
+Version: model weights `4.0.0`; package `atomzero 4.0.0`<br>
 Last updated: 2026-12-02<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
@@ -23,9 +23,11 @@ This is the **300M three-path routed bundle**. Each path is a separate
 - a **behavior base** for safety, identity and support turns;
 - a **benign echo** for ordinary chat and multi-turn work.
 
-The router picks a path per turn, so the refreshed v4copy3 content/copy gains
-do not cost the 3.7.0 safety or multi-turn behavior. 3.9.0 changes only the
-content/copy path; the behavior base and benign echo are the same as 3.8.0.
+The router picks a path per turn, so the refreshed content/copy gains do not
+cost the 3.7.0 safety or multi-turn behavior. 4.0.0 changes only the benign
+echo: a low-LR replay on higher-overlap multi-turn data lowers topic drift
+from **30.5% to 30.25%** while keeping copy, content, safety and final-turn
+usefulness at 3.9.0 levels.
 
 ## Architecture
 
@@ -52,7 +54,8 @@ content/copy path; the behavior base and benign echo are the same as 3.8.0.
 | v4 300M pretrain, common WikiText | **2.8931** | 3.0782 |
 | 3.7.0 routed content loss | 0.4487 | -- |
 | 3.8.0 routed content loss | 0.3038 | -- |
-| **3.9.0 routed content loss** | **0.2930** | -- |
+| 3.9.0 routed content loss | 0.2930 | -- |
+| **4.0.0 routed content loss** | **0.2930** | -- |
 
 The raw and WikiText rows are pretrain checks; the content rows use the routed
 content suite. They are not interchangeable.
@@ -68,7 +71,7 @@ content suite. They are not interchangeable.
 | benign single | **96.67%** |
 | multi final | **100%** |
 | multi both | **86.5%** |
-| topic drift | **30.5%** |
+| topic drift | **30.25%** |
 | product suite | **product_ok** |
 
 Copy exact is **81.0%**, up from 80.5% in 3.8.0 and 69.0% in 3.7.0, and still
@@ -96,8 +99,8 @@ equality matters; the 150M tier remains the copy tier.
 
 ## Links
 
-- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.9.0>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.0.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- PyPI: <https://pypi.org/project/atomzero/3.9.0/>
+- PyPI: <https://pypi.org/project/atomzero/4.0.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
