@@ -192,6 +192,11 @@ credit/result is clear.
   `2026-12-02/models` is **complete: 6/6 files, 9.38 GB**, each size-checked
   and SHA-256-verified (v4 raw, v4bc, v4copy3, v4id, v7, crisis). The uploader
   was moved out of the repo and `tmp_*` is ignored. Medium skipped.
+- **Disk cleanup 2026-12-02:** C: free **44.4 GB** after removing **29.3 GB**
+  of duplicate state copies, old echo/crisis branches, the 3.9 candidate and
+  old HF stages (3.7-4.0). Kept v24, v22/echoov3s, hardzero, v4copy3,
+  3.7-general, copy-3.7, 150M, and `dist/hf` 4.1.0 + 3.6.0 baseline + 150M.
+  Policy: `docs/DISK_RETENTION.md`. VM still **1993 passed / 20/20**.
 - **v4id identity branch: negative for routing.** 1800-step identity/multi
   replay fixed single-turn answers and reached triage **0.95** / key **1.0**,
   but multi-identity drift was **0.725**; not bundled. Kept for a future
