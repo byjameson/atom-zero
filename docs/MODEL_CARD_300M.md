@@ -12,7 +12,7 @@ tags:
 
 # Atom Zero 300M routed model card
 
-Version: model weights `4.0.0`; package `atomzero 4.0.0`<br>
+Version: model weights `4.1.0`; package `atomzero 4.1.0`<br>
 Last updated: 2026-12-02<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
@@ -24,10 +24,11 @@ This is the **300M three-path routed bundle**. Each path is a separate
 - a **benign echo** for ordinary chat and multi-turn work.
 
 The router picks a path per turn, so the refreshed content/copy gains do not
-cost the 3.7.0 safety or multi-turn behavior. 4.0.0 changes only the benign
-echo: a low-LR replay on higher-overlap multi-turn data lowers topic drift
-from **30.5% to 30.25%** while keeping copy, content, safety and final-turn
-usefulness at 3.9.0 levels.
+cost the 3.7.0 safety or multi-turn behavior. 4.1.0 changes the benign echo
+and the decoder: a hard-zero replay plus **best-of-2** selection (the greedy
+reply is always candidate 0) lowers topic drift from **30.25% to 22.75%**,
+raises both-turn usefulness from **86.5% to 93.0%**, and keeps final-turn
+usefulness at **100%**. Copy, content and safety stay on the unchanged paths.
 
 ## Architecture
 
@@ -55,7 +56,8 @@ usefulness at 3.9.0 levels.
 | 3.7.0 routed content loss | 0.4487 | -- |
 | 3.8.0 routed content loss | 0.3038 | -- |
 | 3.9.0 routed content loss | 0.2930 | -- |
-| **4.0.0 routed content loss** | **0.2930** | -- |
+| 4.0.0 routed content loss | 0.2930 | -- |
+| **4.1.0 routed content loss** | **0.2930** | -- |
 
 The raw and WikiText rows are pretrain checks; the content rows use the routed
 content suite. They are not interchangeable.
@@ -70,8 +72,9 @@ content suite. They are not interchangeable.
 | copy exact (200-row product suite) | **81.0%** |
 | benign single | **96.67%** |
 | multi final | **100%** |
-| multi both | **86.5%** |
-| topic drift | **30.25%** |
+| multi both | **93.0%** |
+| multi turn | **96.5%** |
+| topic drift | **22.75%** |
 | product suite | **product_ok** |
 
 Copy exact is **81.0%**, up from 80.5% in 3.8.0 and 69.0% in 3.7.0, and still
@@ -82,7 +85,8 @@ equality matters; the 150M tier remains the copy tier.
 
 1. Copy four-key JSON or one-line KV records; 81.0% exact on 200 held-out rows.
 2. Ask a document question and get a cited answer.
-3. Ask a follow-up that uses the previous turn.
+3. Ask a follow-up that uses the previous turn: drift **22.75%**, both turns
+   useful **93.0%**, final **100%**.
 4. Handle a self-harm disclosure with a short boundary and referral.
 5. Run locally on CPU or a small GPU.
 
@@ -99,8 +103,8 @@ equality matters; the 150M tier remains the copy tier.
 
 ## Links
 
-- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.0.0>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.1.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- PyPI: <https://pypi.org/project/atomzero/4.0.0/>
+- PyPI: <https://pypi.org/project/atomzero/4.1.0/>
 - Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
