@@ -2,9 +2,9 @@
 
 Date: 2026-12-02 09:30 local
 
-Two active arms: **Atom Zero** and **Streamft**. Web3 is a paused research
-archive. They share the rule: **no live money without a gate**, and no new Vast
-spend on the Atom Zero line until the current credit/result is clear.
+Two active arms: **Atom Zero** and **Streamft**. They share the rule: **no live
+money without a gate**, and no new Vast spend on the Atom Zero line until the
+current credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
@@ -170,11 +170,18 @@ spend on the Atom Zero line until the current credit/result is clear.
   **2/3**; holdout pass@1 **2/3**, pass@k **2/3** (base 1.5B holdout was 1/3
   pass@1). `chunk_list`, `normalize_whitespace`, `count_vowels` and
   `flatten_once` pass; `merge_intervals` and `parse_bool` still fail.
-- **30-task LoRA gate (running).** MBPP **validation** 30 tasks (not in the
-  LoRA train set), 2 feedback attempts, plus the 3+3 agent loop with the
-  persisted adapter. Verified successes/failures and skills are written to
-  Modal Volume `atom-zero-skills`; gate thresholds are mbpp pass@1 >= 0.40,
-  pass@2 >= 0.50, train/holdout pass@k >= 2.
+- **30-task LoRA gate: HOLD.** MBPP **validation** 30 tasks (held out from
+  LoRA training), 2 feedback attempts: pass@1 **12/30 (40.0%)**, pass@2
+  feedback **13/30 (43.3%)**; feedback repaired only one task. Agent loop:
+  train **2/3**, holdout **2/3** pass@k. Gate thresholds were pass@1 >= 0.40
+  (met), pass@2 >= 0.50 (missed), train/holdout pass@k >= 2 (met), so the
+  decision is **hold**.
+- **Skill archive:** Modal Volume `atom-zero-skills` has
+  `mbpp_lora30/successes.jsonl`, `mbpp_lora30/failures.jsonl`,
+  `agent_lora/` (chunk_list, normalize_whitespace, count_vowels,
+  flatten_once), `agent_lora_failures.jsonl` and `gate_lora30.json`.
+  Next iteration should mine the 18 MBPP failures and the two agent failures
+  (`merge_intervals`, `parse_bool`).
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
@@ -299,71 +306,10 @@ spend on the Atom Zero line until the current credit/result is clear.
 - Keep it as a separate folder/repo arm; a new version needs its own dev.to
   article.
 
-## 3. Web3 (PAUSED)
-
-### Web3 — PAUSED
-
-- **Paused by user request on 2026-12-01.** No collectors, monitors or price
-  loops are running. The code and negative results are kept as a research
-  archive; do not add new web3 strategies unless the user reopens it.
-- `web3/` has Uniswap v2/v3 quotes, cross-DEX v2 arbitrage scanner, gas model,
-  token allowlist, BSC PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap connectors, a
-  Solana Jupiter quote, GoPlus security, a paper gate and a trailing-stop
-  backtest.
-- **87 tests passed** locally and on the VM.
-- Research loop: trending + new-pool sources, GoPlus security, non-overlapping
-  walk-forward, candidate registry, forward paper book. New-pool scan found 2
-  screened candidates and rejected both (few_holders). Entry-mode branch:
-  momentum/mean-reversion produce big initial FIGHT returns (+25.5%/+27.1%) but
-  non-overlap medians are -0.005%/-0.055%; the momentum mean (+2.13%) is driven
-  by one +29.3% window. No robust edge, no paper candidate.
-- Sub-minute collector: BSC V2, PancakeSwap V3 and Infinity CL Swap logs,
-  10s bars. Live: WBNB/USDT 211 swaps -> 46 bars; ARK/USDT 355 -> 46; ONE/WBNB
-  2,110 swaps in ~150s -> 16; FIGHT Infinity/IDOL V3 46 bars. 10s forward
-  loop: 4 pools (FIGHT/RIVER Infinity, IDOL V3, WBNB/USDT V2), 1,000-block
-  backfill FIGHT 904 / RIVER 545 / WBNB-USDT 191 swaps, 0 errors, 46 bars
-  each, validation every 5 min with a 90-bar window. First full 10s validation:
-  all 4 rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
-  3 windows each; 0 paper). Adaptive out-of-sample (train 60, test 30): FIGHT
-  1/6 positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007; WBNB 0/6,
-  -0.164; all failed. Cross-venue RIVER (Infinity 0.007% vs Pancake V3 0.25%):
-  44 common 10s bars, mean 0.73 bps, median 1.01 bps, max 43.1 bps; 50 bps
-  costs -> net -23.31 bps at the best print; not passed. Short 10s samples are
-  negative after costs, so longer forward collection is required.
-- Live BSC scan and a live Solana Jupiter quote verified; continuous BSC
-  read-only monitor is running and logging snapshots. 3-venue first 76
-  snapshots: **0 profitable**, best net -$0.3209, 0 RPC errors.
-- Live token safety via GoPlus: WBNB no honeypot, 0% tax, 9M holders, no flags.
-- Live triangular scans: single-DEX best -$0.447; multi-venue best -$0.466; no
-  cycle after gas. Router `getAmountsOut` matched pool math (1 WBNB -> 559.415
-  USDT). Five-venue cross-DEX scan best -$0.334 at 0.1 WBNB.
-- Trending trailing scan (last 30%, 50 bps fees): RIVER safe **+12.48%**
-  (2 trades), FIGHT safe **+26.97%** (3 trades), ARIA safe **-0.27%**; JCT/COAI
-  proxy, EVAA/LIGHT/BASED/PIEVERSE mintable -> rejected. Multi-split validation:
-  RIVER **4/4 positive**, 9 trades, median +11.92%, worst DD 2.17%; FIGHT
-  **4/4 positive**, 13 trades, median +26.66%, worst DD 1.84%. Daily timeframe
-  fails: RIVER 0 trades, FIGHT 12 trades median -2.46%. Non-overlapping
-  250-bar walk-forward also fails: RIVER 1/4 positive, median -1.06%; FIGHT
-  2/4 positive, median -0.37%. IDOL initial pass **+2.33%**, 9 trades, PF 1.41,
-  but non-overlap fails: 4 positive windows, 24 trades, median -0.86%. AGT
-  initial **+2.96%**, 8 trades, but non-overlap fails: 2 positive, 33 trades,
-  median -1.24%. With 3-page history: RIVER median -1.01%, FIGHT -0.10%; all
-  rejected for live. 5-venue monitor: 110 snapshots, 0 profitable, best
-  -$0.3024. Persistent paper book historical replay (AGT/RIVER/FIGHT, 3 pages,
-  50 bps): **10k -> 7,533**, 76 trades, negative; forward state initialized at
-  10k and flat. No fixed profit cap; exits trailing/hard.
-- Live BSC snapshot: WBNB/USDT reserves 13,372 WBNB / 7,502,248 USDT; 1 WBNB
-  quote ~559.6 USDT. BSC Pancake/BiSwap/MDEX best arb snapshot
-  **-$0.349** at 0.1 WBNB (gas $0.09) -> no arb at that moment.
-- Live Solana Jupiter quote: 1 SOL -> ~73.22 USDC.
-- **No wallet keys, no signing, no live orders.**
-- Next: BSC multi-venue continuous monitoring, then fork/paper simulation;
-  Solana Raydium/Orca account adapter only after a real quote-edge test.
-
 ## Cross-project rules
 
 1. Atom Zero model releases require the full gate and VM evidence.
-2. Web3 never gets live funds without paper + small-live + kill switch.
+2. No live money without paper + small-live + kill switch.
 3. Vast is only for jobs the host cannot run; one Atom Zero instance at a time.
 4. Every new 0.1 release gets new posts, profile updates and a sponsor update.
 5. Keep negative results; they are part of the registry.

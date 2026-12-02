@@ -1,7 +1,6 @@
 ﻿# Next session - Atom Zero 4.1.0 (best-of-2 routed 300M)
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
-Web3 is paused and kept as a research archive.
 
 Snapshot: 2026-12-02, **4.1.0 is released** with the best-of-2 decoded
 three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
@@ -284,45 +283,6 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   deferred (~$27.5); its corpus build/upload is free and can continue.
 - **Release bar:** `docs/RELEASE_3.8_CRITERIA.md` defines the hard bars against
   3.7.0. A raw-loss win alone is not a release.
-- **Web3 research arm (PAUSED):** **paused by user request on 2026-12-01**;
-  all collectors, monitors and 10s price loops are stopped. The code and
-  negative results are kept as an archive. `web3/` has read-only Uniswap v2/v3
-  quotes, cross-DEX and single/multi-venue triangular scanners, router
-  `getAmountsOut`, gas model, token allowlist, GoPlus security checks, a paper
-  execution gate, a trailing-stop backtest, a research loop with trending and
-  new-pool sources, a candidate registry, a forward paper book and a
-  risk-adjusted portfolio allocator. **87 tests
-  passed** locally and on the VM; live BSC
-  PancakeSwap/BiSwap/MDEX/ApeSwap/BakerySwap WBNB/USDT scan, WBNB GoPlus
-  safety, triangular scans, a 20-pool trending screener, new-pool discovery,
-  a sub-minute on-chain trade collector (V2 + V3 + Infinity CL, 10s bars),
-  a 10s forward loop and
-  a live Solana Jupiter quote verified. Trending: 5/20 pass liquidity/volume/
-  age; RIVER/ARIA/AKE/IDOL/FIGHT safe, JCT/COAI proxy, EVAA/LIGHT/BASED/PIEVERSE
-  mintable. Trend trailing scan: AGT initial +2.96% (8 trades) but
-  non-overlapping walk-forward rejects it (2 positive, 33 trades, median
-  -1.24%); RIVER (2 positive, -1.01%), FIGHT (5 positive, -0.10%). Entry-mode
-  branch: momentum FIGHT +25.54% (10 trades), RIVER +7.25%; FIGHT walk-forward
-  6/12 positive but median -0.005%, mean +2.13% driven by one +29.29% window;
-  RIVER median -1.69%; mean-reversion FIGHT +27.08% then 3 positive, median
-  -0.055%. All rejected. New-pool scan: 2 screened candidates, both
-  `few_holders`. Registry: 14 candidates, 0 paper. Persistent paper book replay:
-  **10k -> 7,533**, 76 trades, negative; forward state initialized flat at 10k.
-  Sub-minute collector: WBNB/USDT V2 211 swaps -> 46 10s bars, ARK/USDT 355 ->
-  46, ONE/WBNB 2,110 in ~150s -> 16, FIGHT Infinity CL 46; short 10s samples
-  are negative after costs. 10s forward loop: 4 pools (FIGHT/RIVER Infinity,
-  IDOL V3, WBNB-USDT V2), 1,000-block backfill FIGHT 904 / RIVER 545 /
-  WBNB-USDT 191 swaps, 0 errors, 46 bars each and `collecting` until the
-  90-bar window; validation every 5 min. First full 10s validation: all 4
-  rejected (WBNB -1.07%, RIVER -0.20%, FIGHT -0.97%, IDOL -0.19% median;
-  3 windows each). Adaptive out-of-sample (train 60, test 30): FIGHT 1/6
-  positive, median -0.025; RIVER 1/6, -0.169; IDOL 1/5, -0.007; WBNB 0/6,
-  -0.164; all failed. Cross-venue RIVER (Infinity 0.007% vs Pancake V3 0.25%):
-  44 common 10s bars, mean spread 0.73 bps, median 1.01 bps, max 43.1 bps;
-  costs 50 bps -> net -23.31 bps at the best print; not passed. No live candidate. 5-venue monitor: **110 snapshots, 0 profitable**, best net
-  -$0.3024, 0 RPC errors. Five-venue cross-DEX best -$0.334 at 0.1 WBNB;
-  triangular best -$0.466; no arb. No wallet keys, signing or live orders.
-  Notes: `web3/README.md`.
 
 ## Released: 3.5.0 (packaged routing fix + lower drift)
 
