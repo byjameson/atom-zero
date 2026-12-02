@@ -12,7 +12,7 @@ app = modal.App("atom-zero-code-sft")
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
-    .pip_install("torch", "huggingface_hub", "pytest", "numpy")
+    .pip_install("torch", "huggingface_hub", "pytest", "numpy", "tokenizers")
 )
 
 
