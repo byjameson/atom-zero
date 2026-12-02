@@ -180,8 +180,8 @@ current credit/result is clear.
   `mbpp_lora30/successes.jsonl`, `mbpp_lora30/failures.jsonl`,
   `agent_lora/` (chunk_list, normalize_whitespace, count_vowels,
   flatten_once), `agent_lora_failures.jsonl` and `gate_lora30.json`.
-  Next iteration should mine the 18 MBPP failures and the two agent failures
-  (`merge_intervals`, `parse_bool`).
+  Next iteration should mine the **17 MBPP failures** and the two agent
+  failures (`merge_intervals`, `parse_bool`).
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
