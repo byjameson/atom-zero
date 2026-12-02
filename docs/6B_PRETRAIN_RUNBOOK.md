@@ -15,7 +15,10 @@ before changing model size.
 - Corpus: `data/scratch_corpus_v6/tokens.bin` — **12,000,007,500 bytes**,
   **6,000,003,750 uint16 tokens**, EOF = VDL = path size, manifest consistent,
   tail sample 0 invalid tokens.
-- HF upload is still pending; do it before renting so the instance downloads
+- **HF dataset upload complete:** `byjameson/atom-zero-corpus-v6`
+  (`tokens.bin` **12,000,007,500 bytes**, `manifest.json` 1,743 bytes,
+  dataset sha `b3a510beb6cc4fdc99064fee20680ca2733b37c1`). Use
+  `--hf-corpus-repo byjameson/atom-zero-corpus-v6` so the instance downloads
   instead of uploading.
 - Training script: `scripts/vastai/pretrain_300m.sh`.
 - Model: dim 1280, 14 layers, 16 heads, ff 5120, seq 512.
