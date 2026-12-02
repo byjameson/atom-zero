@@ -62,7 +62,8 @@ def _extract_code(text: str) -> str:
     return text.strip() + "\n"
 
 
-def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256):
+def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
+                adapter: str = ""):
     """Proposer backed by a Hugging Face chat model (the 1.5B bridge)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -72,6 +73,10 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256):
     model = AutoModelForCausalLM.from_pretrained(
         model_name, torch_dtype=torch.float16, device_map=device,
         trust_remote_code=True)
+    if adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, adapter)
     model.eval()
 
     def propose(task: CodingTask, current: str, last_error: str) -> str:
