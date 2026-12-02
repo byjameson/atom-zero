@@ -165,8 +165,12 @@ credit/result is clear.
 - **1.5B MBPP LoRA: 6/12 pass@1.** 300 steps, rank-16, seq 384, lr 1e-4,
   862 train rows; train loss **0.3796**. Same 12-task feedback loop: pass@1
   **50.0%** (6/12), pass@2-feedback **50.0%**; all six passes are first-try.
-  Zero-shot feedback was 4/12. The rerun persists the adapter to Modal Volume
-  `/models/atom-zero-mbpp-lora-15b` and runs the 3+3 agent loop.
+  Zero-shot feedback was 4/12. The adapter is persisted in Modal Volume
+  `/models/atom-zero-mbpp-lora-15b`.
+- **LoRA agent loop: holdout improves to 2/3.** Train pass@1 **2/3**, pass@k
+  **2/3**; holdout pass@1 **2/3**, pass@k **2/3** (base 1.5B holdout was 1/3
+  pass@1). `chunk_list`, `normalize_whitespace`, `count_vowels` and
+  `flatten_once` pass; `merge_intervals` and `parse_bool` still fail.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
