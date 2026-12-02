@@ -84,11 +84,13 @@ passes.
 ## 2026-12-02 result
 
 - Kaggle quota confirmed: **45 h** GPU + Colab, **0 used**, phone verified.
-- Smoke kernel pushed, status stayed `KernelWorkerStatus.QUEUED`; no GPU
-  worker and no `nvidia-smi` output. This is a scheduler queue, not quota.
-- Colab was checked; the browser session is logged out, so Colab needs the
-  user's Google login.
-- 2×T4 availability is still unproven; the DDP wrapper and session 1 were
-  **not** started.
-- 6B stays blocked until a GPU worker is assigned. Revisit when the smoke
-  leaves `QUEUED`.
+- Batch smoke kernel (version 2) is still `QUEUED`; no GPU worker.
+- Interactive Kaggle notebook has **GPU T4 x2 selected**, but the session
+  stayed “Starting” for several minutes; still no worker.
+- Colab browser runtime connected **CPU only** (`cuda False`, no
+  `nvidia-smi`); the runtime dialog has no GPU accelerator. The Colab CLI is
+  Linux/macOS only, so Windows would need WSL or the Ubuntu VM plus OAuth.
+- Adapters are staged privately in
+  `byjameson/atom-zero-coding-portfolio` (private HF, 14 files).
+- 6B stays blocked until a GPU worker is assigned. Revisit when the Kaggle
+  smoke leaves `QUEUED`.

@@ -196,9 +196,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   Required**. This is a GPU quota/eligibility restriction; **ticket
   CS17285984** is open (New, priority 4 Low) requesting the GPU quota. The
   full 374 v4 completed on Modal A100 (specialist; see above). Kaggle quota is
-  **45 h**, 0 used, phone verified, but the GPU smoke is still `QUEUED`
-  (scheduler); Colab needs the user's Google login. See
-  `docs/FREE_6B_PLAN.md`.
+  **45 h**, 0 used, phone verified, but the batch smoke is still `QUEUED` and
+  the interactive **GPU T4×2** session stayed “Starting”; Colab is CPU-only in
+  the browser. Adapters are staged privately in
+  `byjameson/atom-zero-coding-portfolio`. See `docs/FREE_6B_PLAN.md`.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the

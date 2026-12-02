@@ -87,6 +87,9 @@ End-to-end runner smoke (fresh `run_length_encode`): base **0/0**, LoRA v1
 
 - [x] Agent train/holdout/fresh gate: 12/12.
 - [x] External A 22/30 and B 18/30 with repair.
-- [ ] Decide adapter hosting (private HF vs public research release).
-- [ ] Model card and reviewer kit update for the packaged portfolio.
+- [x] Runner end-to-end smoke: base 0/0, v1 1/1, verified fix returned.
+- [x] Model card: `docs/MODEL_CARD_CODING_PORTFOLIO.md`.
+- [x] Adapters staged privately: `byjameson/atom-zero-coding-portfolio`
+  (private HF repo, 14 files).
+- [ ] Decide whether to make the adapters public.
 - [ ] VM package tests and a clean quickstart.

@@ -427,12 +427,13 @@ current credit/result is clear.
   base 0/0, LoRA v1 **1/1**, verified fix returned. Model card:
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Not
   publicly released.
-- **6B-token pretrain runbook ready; free path scheduler-pending:** corpus v6
-  is **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is
-  ~40.6 h, ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h**
-  GPU + Colab quota, **0 used**, phone verified, but the GPU smoke is still
-  `QUEUED` (scheduler, not quota); Colab needs the user's Google login. At
-  ~73 h on 2×T4, 6B needs ~two quota cycles. See `docs/FREE_6B_PLAN.md`.
+- **6B-token pretrain runbook ready; GPU scheduler blocked:** corpus v6 is
+  **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
+  ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab
+  quota, **0 used**, phone verified, but the batch smoke is still `QUEUED` and
+  the interactive notebook with **GPU T4×2** stayed “Starting”. Colab connects
+  **CPU only** in the browser; its CLI is Linux/macOS only. At ~73 h on 2×T4,
+  6B needs ~two quota cycles. See `docs/FREE_6B_PLAN.md`.
 
 ## 2. Streamft (separate product)
 
