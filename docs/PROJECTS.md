@@ -225,12 +225,17 @@ current credit/result is clear.
   **16/30** and **7/30**. This is an oracle union over candidates that all
   passed the same tests, not a single-model score; compute is higher. It is
   the strongest clean system-level result so far.
-- **Teacher-distilled v3 (running).** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
-  repairs the MBPP `validation[:30]` failures; its verified solutions plus
-  the student's own verified dev solutions and 100 general rows train a light
-  rank-8 adapter (250 steps, lr 5e-5). v3 is evaluated on both clean splits
-  and the fresh six; gate: clean30 pass@1 >= 16, pass@2 >= 18, second split
-  >= 7, fresh pass@k >= 4.
+- **Teacher-distilled v3: gate HOLD.** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
+  verified only **6/17** dev failures; 144 training rows; rank-8 adapter, 250
+  steps, lr 5e-5. Held-out: 541-570 **10/30 pass@1, 13/30 pass@2**; 571-600
+  **9/30 / 9/30**; fresh **4/6 pass@1, 5/6 pass@k**. Gate thresholds were
+  16 / 18 / 7 / 4, so the decision is **hold**. It adds exactly one unique
+  win, **573**, on 571-600 (portfolio 13 → 14); it adds nothing on 541-570
+  and nothing on fresh. v3 is kept only as an optional low-priority
+  specialist; it is not promoted as a controller.
+- **4-model portfolio (running).** Base + v1 + v2 + v3, greedy, tests pick
+  the first passing candidate, on both clean splits and the fresh six. This
+  confirms the 13 → 14 gain and checks for regressions.
 - **Fresh agent holdout (ready).** `examples/agent_loop_fresh` has six new
   tasks (dedupe_preserve, run_length_encode, roman_to_int,
   balanced_brackets, matrix_transpose, safe_divide) never used in LoRA

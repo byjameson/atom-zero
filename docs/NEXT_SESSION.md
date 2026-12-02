@@ -131,10 +131,12 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   base **4/6**, v1 **5/6**, v2 **4/6**, portfolio **6/6**. The portfolio
   beats base on both held-out splits; v1 and v2 each supply unique wins on a
   different split, so they are complementary rather than redundant.
-- **Teacher-distilled v3 (running):** Qwen2.5-Coder-7B-Instruct (4-bit, T4)
-  repairs validation[:30] failures; verified teacher solutions + student
-  replay + 100 general rows train a rank-8 adapter (250 steps, lr 5e-5).
-  Gate on 541-570 pass@1 >= 16 / pass@2 >= 18, 571-600 >= 7, fresh >= 4.
+- **Teacher-distilled v3: HOLD.** Teacher verified 6/17 dev failures; 144
+  rows; rank-8, 250 steps. Held-out 541-570 **10/30 pass@1, 13/30 pass@2**;
+  571-600 **9/30**; fresh **4/6 / 5/6 pass@k**. It adds one unique win (573),
+  so the 4-model portfolio may reach 14/30 on 571-600; not promoted alone.
+- **4-model portfolio (running):** base + v1 + v2 + v3 on both clean splits
+  and fresh, to confirm 13 → 14 and check regressions.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the
