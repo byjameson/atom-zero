@@ -28,12 +28,10 @@ def _signature(code: str) -> str:
 
 
 def _prompt(row: dict) -> str:
-    tests = "\n".join(str(item) for item in row.get("test_list", []))
     return (
         "<|user|> Write a Python function for this task.\n"
         f"{row.get('text', '').strip()}\n"
         f"Signature: {_signature(row.get('code', ''))}\n"
-        f"Tests:\n{tests}\n"
         "Return only the complete function code in one Python code block.\n"
         "<|assistant|>")
 
@@ -121,7 +119,7 @@ def run() -> dict:
         [sys.executable, "research/finetune_copy_control.py",
          "--base", str(echo), "--train", str(sft_path),
          "--eval", str(eval_path), "--out", str(work / "mbpp-sft"),
-         "--steps", "300", "--lr", "1e-6", "--batch-size", "1",
+         "--steps", "600", "--lr", "2e-6", "--batch-size", "1",
          "--max-seq", "384", "--content-weight", "2.0", "--seed", "47",
          "--freeze", "first-half", "--device", "cuda",
          "--result", str(work / "mbpp_sft_result.json"),
@@ -156,6 +154,7 @@ def run() -> dict:
             outcomes.append(ok)
             if attempt == 0 and len(samples) < 3:
                 samples.append({"task_id": row["task_id"],
+                                "raw": text[:800],
                                 "code": code[:800],
                                 "output": output[:500]})
         for k in range(3):
