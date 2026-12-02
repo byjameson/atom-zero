@@ -360,14 +360,14 @@ current credit/result is clear.
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
 - Tests: root VM **1983 passed / 20/20** (release run).
-- **OVH AI Training: credit active, creation blocked by 402.** The Public
-  Cloud project has an active **$200 FREETRIAL credit** (remaining $200,
-  valid to 2027-01-02). AI Training offers `a100-1-gpu` at **$3.35/h** and
-  `h100-1-gpu` at **$3.39/h**; the form is configured for
-  `streamft-14b-a100`. Clicking **Create the job** returns **HTTP 402 Payment
-  Required** — the credit exists, but OVH wants a saved payment method or an
-  activation step. This is a user-only billing action. Once resolved, the
-  same form can run the 14B Streamft benchmark or the full v4 job.
+- **OVH AI Training: CPU works, GPU blocked by 402.** The Public Cloud
+  project has an active **$200 FREETRIAL credit** (remaining $200, valid to
+  2027-01-02) and a confirmed VISA 6812 default payment method. A CPU
+  `ai1-1-cpu` job was created successfully (then deleted), but every GPU
+  flavor — `a100-1-gpu` ($3.35/h), `l4-1-gpu` ($0.91/h), etc. — returns
+  **HTTP 402 Payment Required**. This is a GPU quota/eligibility restriction
+  on the project, not a missing payment method. A support ticket/quota grant
+  is required before AI Training GPU jobs can run.
 
 ## 2. Streamft (separate product)
 
