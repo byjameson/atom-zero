@@ -186,7 +186,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   but every GPU flavor (A100 $3.35/h, L4 $0.91/h) returns **402 Payment
   Required**. This is a GPU quota/eligibility restriction; **ticket
   CS17285984** is open (New, priority 4 Low) requesting the GPU quota. The
-  full 374 v4 completed on Modal A100 (specialist; see above).
+  full 374 v4 completed on Modal A100 (specialist; see above). A free-GPU
+  attempt is parked: the Kaggle smoke stayed **QUEUED** for ~40 min, so 2×T4
+  and DDP were not confirmed; see `docs/FREE_6B_PLAN.md`.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
   `roman_to_int`, both solved by v1; v1 loses `balanced_brackets`. This is the

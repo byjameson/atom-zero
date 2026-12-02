@@ -1,9 +1,9 @@
 # 6B pretrain on free GPUs — feasibility and staged plan
 
-Status 2026-12-02: **feasible, but not in one session.** The run is ~25–30 h of
-A100-40GB time. The free pool is smaller than that in any single week, so the
-only honest path is a resumable, multi-session run. The trainer already
-supports this.
+Status 2026-12-02 21:00: **parked.** The Kaggle GPU smoke
+(`gkhanava/atom-zero-v6-smoke`) stayed `QUEUED` for ~40 minutes, so 2×T4 could
+not be confirmed and the DDP path was not started. The free staged plan is
+unproven; 6B remains blocked on OVH quota (ticket CS17285984, jobs 402).
 
 ## Compute math
 
@@ -75,3 +75,12 @@ kernel output (20 GB limit) and HF.
 Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
+
+## 2026-12-02 result
+
+- Smoke kernel pushed, status stayed `KernelWorkerStatus.QUEUED` for ~40 min;
+  no GPU worker and no `nvidia-smi` output.
+- 2×T4 availability is therefore unproven; the DDP wrapper and session 1 were
+  **not** started.
+- 6B stays blocked on OVH. Revisit the free path only if Kaggle assigns a GPU
+  or the quota is confirmed.

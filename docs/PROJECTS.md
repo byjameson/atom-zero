@@ -419,12 +419,12 @@ current credit/result is clear.
   portfolio: 541–570 **19/30**; 571–600 **16/30 greedy / 18/30 with repair**;
   fresh **6/6**. Not promoted; no 4.2.0. Artifact:
   `research/results/gate_v4_374.json`.
-- **6B-token pretrain runbook ready:** corpus v6 is **6,000,003,750 tokens**
-  (12 GB, validated, now public on HF); the run is ~40.6 h, ~**$27.5** on Vast
-  or ~**$136** on OVH A100. A staged free-GPU plan is in
-  `docs/FREE_6B_PLAN.md` (~2 weeks with Kaggle T4×2 + Modal credit). This is
-  the next base-model improvement; it needs the OVH GPU quota or the staged
-  free run.
+- **6B-token pretrain runbook ready; free path parked:** corpus v6 is
+  **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
+  ~**$27.5** on Vast or ~**$136** on OVH A100. The free staged plan
+  (`docs/FREE_6B_PLAN.md`) is parked: Kaggle GPU smoke stayed **QUEUED** for
+  ~40 min, so 2×T4 and the DDP path are unproven. 6B remains blocked on OVH
+  quota.
 
 ## 2. Streamft (separate product)
 
