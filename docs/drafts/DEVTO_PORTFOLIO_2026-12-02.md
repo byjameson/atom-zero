@@ -79,15 +79,15 @@ and let the tests choose:
 | LoRA v2 only | 11/30 | 11/30 | 4/6 |
 | **Base + v1 + v2, verified** | **19/30** | **13/30** | **6/6** |
 | **+ v3 specialist, verified** | **19/30** | **14/30** | **6/6** |
-| **+ v4 specialist, verified** | **19/30** | **17/30** | **6/6** |
+| **+ v4 specialist, verified** | **19/30** | **16/30** (17 with repair) | **6/6** |
 | **+ verified search, best pool** | **22/30** | **19/30** | — |
 
-The portfolio beats the base on both clean splits (+3 and +10 tasks). v1, v2,
+The portfolio beats the base on both clean splits (+3 and +9 tasks). v1, v2,
 v3 and v4 each contribute unique wins on a different split; they are
 complementary, not redundant. v3 is much worse alone (10/30 and 9/30) but wins
-task 573; v4 is worse alone (14/30 and 9/30) but wins 572, 593 and 596. On six
-fresh agent tasks, no single model solves all six, but the verified portfolio
-does.
+task 573; v4 is worse alone (14/30 and 9/30) but wins 572 and 593 greedily,
+and 596 after a repair. On six fresh agent tasks, no single model solves all
+six, but the verified portfolio does.
 
 The combined pool (greedy portfolio + verified search) reaches **22/30 (73.3%)**
 on split A and **19/30 (63.3%)** on split B. This is an oracle union over
@@ -107,8 +107,8 @@ as a controller.
 This is the same pattern: a narrow fine-tune does not become a better general
 coder. Keep it only if it adds a skill the portfolio lacks. The v4
 self-distillation specialist (14/30 and 9/30 stand-alone) is the clearest
-example: it adds tasks 572, 593 and 596 on split B, lifting the 5-model
-portfolio from 14 to 17.
+example: it adds tasks 572 and 593 greedily (and 596 after a repair),
+lifting the 5-model greedy portfolio from 14 to 16 (17 with repair).
 
 ## What this means
 
