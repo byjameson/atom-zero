@@ -1,0 +1,38 @@
+{
+  "name": "atom-zero-coding-portfolio-1.5b",
+  "version": "rc-2026-12-02",
+  "base": "byjameson/atom-zero-1.5b",
+  "selection": "Greedy proposal per candidate; run the task tests in a sandbox; return the first passing patch. An optional second attempt receives the failure output.",
+  "candidates": [
+    {"label": "base", "adapter": null, "role": "general base"},
+    {"label": "lora_v1", "adapter": "/models/atom-zero-mbpp-lora-15b", "role": "MBPP specialist"},
+    {"label": "lora_v2", "adapter": "/models/atom-zero-mbpp-lora-15b-v2", "role": "hard-example specialist"},
+    {"label": "distill_v3", "adapter": "/models/atom-zero-distill-v3", "role": "teacher-distilled specialist"},
+    {"label": "distill_v4_pilot", "adapter": "/models/atom-zero-selfdistill-v4", "role": "100-task self-distilled specialist"},
+    {"label": "distill_v4_full", "adapter": "/models/atom-zero-selfdistill-v4-374", "role": "374-task self-distilled specialist"}
+  ],
+  "measured": {
+    "external_mbpp_541_570": {
+      "base": {"pass_at_1": 16, "pass_at_2": 17},
+      "lora_v1": {"pass_at_1": 13, "pass_at_2": 14},
+      "lora_v2": {"pass_at_1": 11, "pass_at_2": 12},
+      "distill_v3": {"pass_at_1": 10, "pass_at_2": 13},
+      "distill_v4_pilot": {"pass_at_1": 14, "pass_at_2": 17},
+      "distill_v4_full": {"pass_at_1": 13, "pass_at_2": 18},
+      "portfolio_pass_at_2": 22,
+      "qwen2_5_1_5b_pass_at_2": 18,
+      "note": "two attempts per candidate with test feedback; tests available at selection time"
+    },
+    "six_model_clean30": {"greedy": 19, "with_v4_repair": 19},
+    "six_model_second30": {"greedy": 16, "with_v4_repair": 18},
+    "agent_fresh": {"greedy": 6, "repair": 6, "tasks": 6},
+    "agent_gate": "pending"
+  },
+  "limits": [
+    "Not a single model: the verifier selects among candidates, so compute is about 6x.",
+    "MBPP validation 541-600 was used to gate v1/v3/v4; treat specialist rows as selection-aware.",
+    "The adapters are research artifacts and are not publicly released.",
+    "No autonomous self-improvement claim; the loop is human-gated."
+  ],
+  "status": "release candidate; adapters not public"
+}
