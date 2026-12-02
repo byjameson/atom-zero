@@ -97,7 +97,7 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@app.function(image=image, gpu="A100-40GB", timeout=14400,
+@app.function(image=image, gpu="A100-40GB", timeout=21600,
               volumes={"/models": models, "/skills": skills})
 def run(pilot_size: int = PILOT) -> dict:
     import torch
@@ -127,9 +127,33 @@ def run(pilot_size: int = PILOT) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     workdir = Path(tempfile.mkdtemp(prefix="v4-"))
 
+    suffix = "" if pilot_size == PILOT else f"_{pilot_size}"
+    partial_path = out_dir / f"records{suffix}.partial.json"
     records = {row["task_id"]: {"row": row, "candidates": []}
                for row in pilot}
+    if partial_path.is_file():
+        try:
+            saved = json.loads(partial_path.read_text(encoding="utf-8"))
+            for key, value in saved.items():
+                task_id = int(key)
+                if task_id in records:
+                    records[task_id]["candidates"] = value.get("candidates", [])
+            print("resumed", sum(1 for record in records.values()
+                                 if record["candidates"]), flush=True)
+        except Exception as exc:
+            print("resume failed", exc, flush=True)
+
+    def model_done(label: str, task_id: int) -> bool:
+        return any(item.get("model") in (label, label + "_repair")
+                   for item in records[task_id]["candidates"])
+
+    generated = 0
     for label, adapter in CANDIDATES:
+        pending = [row for row in pilot
+                   if not model_done(label, row["task_id"])]
+        if not pending:
+            print("skip model", label, "complete", flush=True)
+            continue
         if adapter and not Path(adapter).exists():
             print("missing", label, flush=True)
             continue
@@ -155,7 +179,7 @@ def run(pilot_size: int = PILOT) -> dict:
                 output[0][inputs["input_ids"].shape[1]:],
                 skip_special_tokens=True)
 
-        for row in pilot:
+        for row in pending:
             prompt = tokenizer.apply_chat_template(
                 [{"role": "user", "content": _instruction(row)}],
                 tokenize=False, add_generation_prompt=True)
@@ -189,6 +213,13 @@ def run(pilot_size: int = PILOT) -> dict:
                 if ok:
                     verified = code
             print("gen", label, row["task_id"], bool(verified), flush=True)
+            generated += 1
+            partial_path.write_text(
+                json.dumps(records, ensure_ascii=False) + "\n",
+                encoding="utf-8")
+            if generated % 10 == 0:
+                skills.commit()
+        skills.commit()
         del model
         gc.collect()
         torch.cuda.empty_cache()
@@ -243,7 +274,6 @@ def run(pilot_size: int = PILOT) -> dict:
     data_path.write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
         encoding="utf-8")
-    suffix = "" if pilot_size == PILOT else f"_{pilot_size}"
     adapter_path = ADAPTER if pilot_size == PILOT else f"{ADAPTER}-{pilot_size}"
     (out_dir / f"records{suffix}.json").write_text(
         json.dumps(records, indent=2) + "\n", encoding="utf-8")
