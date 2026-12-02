@@ -65,7 +65,7 @@ def _run_one(code: str, row: dict, workdir: Path) -> tuple[bool, str]:
         return False, "timeout"
 
 
-@app.function(image=image, gpu="T4", timeout=5400)
+@app.function(image=image, gpu="T4", timeout=7200)
 def run() -> dict:
     from datasets import load_dataset
     from huggingface_hub import hf_hub_download
@@ -80,8 +80,8 @@ def run() -> dict:
     repo = work / "atom-zero"
 
     data = load_dataset("google-research-datasets/mbpp", "full")
-    train_rows = list(data["train"])
     eval_rows = list(data["test"])[:30]
+    train_rows = list(data["train"]) + list(data["test"])[30:]
     sft = []
     for row in train_rows:
         sft.append({"user": _instruction(row), "assistant": row["code"]})
@@ -122,9 +122,9 @@ def run() -> dict:
         [sys.executable, "research/finetune_copy_control.py",
          "--base", str(echo), "--train", str(sft_path),
          "--eval", str(eval_path), "--out", str(work / "mbpp-sft"),
-         "--steps", "600", "--lr", "2e-6", "--batch-size", "1",
+         "--steps", "1200", "--lr", "1e-6", "--batch-size", "1",
          "--max-seq", "384", "--content-weight", "2.0", "--seed", "47",
-         "--freeze", "first-half", "--device", "cuda",
+         "--freeze", "none", "--device", "cuda",
          "--result", str(work / "mbpp_sft_result.json"),
          "--comparison", str(work / "mbpp_sft_compare.json")],
         cwd=repo, capture_output=True, text=True,
