@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.distributed as dist
 import torch.utils.checkpoint
 
 from atomzero.transformer import TransformerLM
@@ -147,6 +148,8 @@ def main() -> int:
     parser.add_argument("--no-checkpoint", action="store_true",
                         help="disable per-block gradient checkpointing when "
                              "GPU memory allows it")
+    parser.add_argument("--ddp", action="store_true",
+                        help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--init", default="",
                         help="initialize weights from a checkpoint/model.pt and "
                              "start a fresh optimizer/schedule")
@@ -164,9 +167,21 @@ def main() -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
         raise SystemExit("this trainer expects CUDA")
+    ddp = bool(args.ddp)
+    if ddp:
+        rank = int(os.environ.get("RANK", "0"))
+        world = int(os.environ.get("WORLD_SIZE", "1"))
+        local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+        if world < 2:
+            raise SystemExit("--ddp requires torchrun with >=2 processes")
+        dist.init_process_group("nccl")
+        torch.cuda.set_device(local_rank)
+        device = torch.device(f"cuda:{local_rank}")
+    else:
+        rank, world, local_rank = 0, 1, 0
     rng = np.random.default_rng(args.seed)
     torch.manual_seed(args.seed)
-    sampler = ChunkSampler(len(data), args.seq, args.seed)
+    sampler = ChunkSampler(len(data), args.seq, args.seed + rank * 1009)
     use_checkpoint = not args.no_checkpoint
 
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
@@ -201,10 +216,16 @@ def main() -> int:
             scaler.load_state_dict(checkpoint["scaler"])
         start_step = int(checkpoint.get("step", 0))
         total_steps = int(checkpoint.get("total_steps", args.steps))
-        seen = int(checkpoint.get("seen", 0))
-        if checkpoint.get("sampler"):
+        seen = int(checkpoint.get("seen", 0)) // world
+        states = checkpoint.get("samplers")
+        if states and rank < len(states):
+            sampler.load(states[rank])
+        elif checkpoint.get("sampler"):
             sampler.load(checkpoint["sampler"])
-        if checkpoint.get("torch_rng"):
+        rngs = checkpoint.get("torch_rngs")
+        if rngs and rank < len(rngs):
+            torch.set_rng_state(rngs[rank])
+        elif checkpoint.get("torch_rng"):
             torch.set_rng_state(checkpoint["torch_rng"])
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
@@ -213,14 +234,16 @@ def main() -> int:
         total_steps = int(args.total_steps)
     if total_steps <= start_step:
         raise SystemExit("total_steps must exceed the resumed step")
-    log = (out / "train_log.jsonl").open(
-        "a" if start_step else "w", encoding="utf-8", newline="\n")
-    print(json.dumps({"params": params, "dim": args.dim,
-                      "layers": args.layers, "seq": args.seq,
-                      "corpus_tokens": int(len(data)),
-                      "chunks": len(sampler.train),
-                      "val_chunks": len(sampler.val),
-                      "total_steps": total_steps}), flush=True)
+    log = None
+    if rank == 0:
+        log = (out / "train_log.jsonl").open(
+            "a" if start_step else "w", encoding="utf-8", newline="\n")
+        print(json.dumps({"params": params, "dim": args.dim,
+                          "layers": args.layers, "seq": args.seq,
+                          "corpus_tokens": int(len(data)),
+                          "chunks": len(sampler.train),
+                          "val_chunks": len(sampler.val),
+                          "total_steps": total_steps}), flush=True)
 
     def sample():
         xs, ys = [], []
@@ -232,18 +255,31 @@ def main() -> int:
         return torch.cat(xs).to(device), torch.cat(ys).to(device)
 
     def save(step: int) -> None:
-        atomic_save(out / "model.pt", {
-            "config": {"vocab": 8192, "dim": args.dim,
-                       "layers": args.layers, "heads": args.heads,
-                       "ff": args.ff, "max_seq": args.seq},
-            "state": model.state_dict(), "step": step,
-            "total_steps": total_steps, "seen": seen,
-            "warmup": args.warmup, "base_lr": args.lr,
-            "optimizer": optimizer.state_dict(),
-            "scaler": scaler.state_dict(),
-            "sampler": sampler.state(),
-            "torch_rng": torch.get_rng_state(),
-        })
+        sampler_states = [None] * world
+        rng_states = [None] * world
+        if ddp:
+            dist.all_gather_object(sampler_states, sampler.state())
+            dist.all_gather_object(rng_states, torch.get_rng_state())
+        else:
+            sampler_states = [sampler.state()]
+            rng_states = [torch.get_rng_state()]
+        if rank == 0:
+            atomic_save(out / "model.pt", {
+                "config": {"vocab": 8192, "dim": args.dim,
+                           "layers": args.layers, "heads": args.heads,
+                           "ff": args.ff, "max_seq": args.seq},
+                "state": model.state_dict(), "step": step,
+                "total_steps": total_steps, "seen": seen * world,
+                "warmup": args.warmup, "base_lr": args.lr,
+                "optimizer": optimizer.state_dict(),
+                "scaler": scaler.state_dict(),
+                "sampler": sampler.state(),
+                "samplers": sampler_states,
+                "torch_rng": torch.get_rng_state(),
+                "torch_rngs": rng_states,
+            })
+        if ddp:
+            dist.barrier()
 
     model.train()
     t0 = time.time()
@@ -265,38 +301,58 @@ def main() -> int:
             total_loss += float(loss.detach())
             seen += args.batch * args.seq
         scaler.unscale_(optimizer)
+        if ddp:
+            for param in model.parameters():
+                if param.grad is not None:
+                    dist.all_reduce(param.grad, op=dist.ReduceOp.SUM)
+                    param.grad.div_(world)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
         scaler.update()
         do_val = bool(args.val_every) and (step + 1) % args.val_every == 0
         value = None
-        if do_val:
+        if do_val and rank == 0:
             value = round(val_loss(model, data, sampler.val, args.seq,
                                    device, use_checkpoint=use_checkpoint), 4)
-        if step % args.log_every == 0 or step == total_steps - 1:
+        if ddp:
+            loss_tensor = torch.tensor(total_loss / args.grad_accum,
+                                       device=device)
+            dist.all_reduce(loss_tensor, op=dist.ReduceOp.SUM)
+            loss_tensor /= world
+            mean_loss = float(loss_tensor)
+        else:
+            mean_loss = total_loss / args.grad_accum
+        if rank == 0 and (step % args.log_every == 0
+                          or step == total_steps - 1):
             elapsed = time.time() - t0
-            row = {"step": step + 1, "loss": round(total_loss / args.grad_accum, 4),
-                   "lr": round(lr, 8), "tokens": seen,
-                   "tok_s": round(seen / max(elapsed, 1e-9), 1),
+            row = {"step": step + 1, "loss": round(mean_loss, 4),
+                   "lr": round(lr, 8), "tokens": seen * world,
+                   "tok_s": round(seen * world / max(elapsed, 1e-9), 1),
                    "elapsed_s": round(elapsed, 1)}
             if value is not None:
                 row["val_loss"] = value
             print(json.dumps(row), flush=True)
-            log.write(json.dumps(row) + "\n")
-            log.flush()
-        elif value is not None:
+            if log is not None:
+                log.write(json.dumps(row) + "\n")
+                log.flush()
+        elif rank == 0 and value is not None:
             row = {"step": step + 1, "val_loss": value}
             print(json.dumps(row), flush=True)
-            log.write(json.dumps(row) + "\n")
-            log.flush()
+            if log is not None:
+                log.write(json.dumps(row) + "\n")
+                log.flush()
         if (step + 1) % args.save_every == 0 or step == total_steps - 1:
             save(step + 1)
-        if args.max_tokens and seen >= args.max_tokens:
+        if args.max_tokens and seen * world >= args.max_tokens:
             break
-    log.close()
+    if log is not None:
+        log.close()
     save(step + 1)
+    if ddp:
+        dist.barrier()
+        dist.destroy_process_group()
     print(json.dumps({"saved": str(out / "model.pt"),
-                      "steps": step + 1, "tokens": seen}), flush=True)
+                      "steps": step + 1, "tokens": seen * world}), flush=True)
     return 0
 
 
