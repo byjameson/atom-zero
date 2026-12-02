@@ -28,6 +28,10 @@ bundle (weights `3.9.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
 - Medium skipped (editor still cannot save). GitHub Sponsors profile edit
   needs user sudo/2FA; other profiles and the ModelScope Studio title are
   updated.
+- ChatGPT side tab unavailable: the OpenCode browser is stuck at `about:blank`
+  (loading=true) after every navigation; shell HTTP to chatgpt.com/example.com
+  is 200. Needed for the higher-overlap multi-turn set; reopen/restart the
+  desktop app and log in.
 - Negative branch kept: `v4id` fixed single-turn identity and triage 0.95,
   but multi-identity drift 0.725; not bundled.
 - 4.0 turn-aware router: v16 4-path bf16 gate drift **0.3325**; v17 short
