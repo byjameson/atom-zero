@@ -116,8 +116,15 @@ credit/result is clear.
 - **Local 300M coding pass@k: 0/3.** The routed v24 controller was run on
   `chunk_list`, `normalize_whitespace` and `merge_intervals` with 2 attempts
   each; all three failed at attempt 1 and 2. The harness is proven; the
-  bottleneck is the controller's coding capability. Next branch: teacher-
-  generated verified patches -> coding SFT -> held-out pass@k.
+  bottleneck is the controller's coding capability.
+- **Modal T4 code-SFT: negative.** A 60-step SFT on 30 rows (3 tasks x 10)
+  reached train loss **0.151** and 33.3% exact match on the 30-row eval, but
+  the agent loop still scored **0/3 train and 0/3 holdout**. A tiny task set
+  teaches memorization, not code repair. Next: a larger public coding corpus
+  (MBPP/HumanEval) and a stronger extraction/prompt, not more toy SFT.
+- **Free GPU stack works.** Modal T4 built the image, downloaded the 4.1
+  bundle, extracted the echo path, trained and evaluated; Kaggle 45 h GPU +
+  20 h TPU and Colab Pro are available as fallbacks.
 - VM **1993 passed / 20/20** after the 4.1 release changes.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
   drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.

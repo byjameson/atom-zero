@@ -76,8 +76,14 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   skill saved under `data/agent_skills/parse_duration`.
 - **Local 300M coding pass@k: 0/3.** `chunk_list`, `normalize_whitespace` and
   `merge_intervals` all failed both attempts. The harness works; the
-  controller cannot code yet. Next: teacher-generated verified patches ->
-  coding SFT -> held-out pass@k.
+  controller cannot code yet.
+- **Modal T4 code-SFT: negative.** 60 steps on 30 rows reached train loss
+  **0.151** and 33.3% exact match, but the agent loop still scored **0/3 train
+  and 0/3 holdout**. Tiny SFT memorizes rows; it does not teach repair. Next:
+  MBPP/HumanEval-scale code SFT and a stronger extraction/prompt.
+- **Free GPU stack:** Kaggle 45 h GPU + 20 h TPU, Colab Pro, Modal
+  `gokhancava` ($30/month); Modal T4 proved the full download -> extract ->
+  train -> eval path.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
   checker `release_ok: true`; routed drift **0.2275**, final **1.0**, both
   **0.93**, turn **0.965**. VM 1993 passed / 20/20.
