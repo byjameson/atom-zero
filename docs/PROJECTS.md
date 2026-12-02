@@ -425,8 +425,8 @@ current credit/result is clear.
   fresh **6/6** at pass@1 and pass@k. External A **22/30** vs Qwen 18/30;
   6-model B **18/30** with repair. Runner smoke on fresh `run_length_encode`:
   base 0/0, LoRA v1 **1/1**, verified fix returned. Model card:
-  `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Not
-  publicly released.
+  `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. Not publicly released.
 - **6B-token pretrain runbook ready; GPU scheduler blocked:** corpus v6 is
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab

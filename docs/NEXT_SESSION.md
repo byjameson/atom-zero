@@ -162,7 +162,8 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   6/6** (pass@1 and pass@k). External A **22/30** vs Qwen 18/30; 6-model B
   **18/30** with repair. Runner smoke on fresh `run_length_encode`: base 0/0,
   LoRA v1 **1/1**, verified fix returned. Model card:
-  `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Artifact:
+  `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. Artifact:
   `research/results/portfolio_agent_gate.json`,
   `research/results/portfolio_runner_smoke.json`.
 - **RLE skill demo (measured):** base **5/20**, v1 **5/20**, v2 **20/20**,
