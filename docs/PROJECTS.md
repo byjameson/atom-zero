@@ -428,6 +428,12 @@ current credit/result is clear.
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
   `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **1996 passed**,
   benchmark **20/20**. Not publicly released.
+- **1.5B v6 de-risk pretrain (running 2026-12-02):** Modal A100-40GB, 300M
+  model, batch 32 / accum 2, no gradient checkpointing, **45,777 steps =
+  1.5B tokens**, cosine schedule. Benchmark **59,014 tok/s**; live ~53–54k.
+  ETA ~7.7 h, cost ~**$17.0** of the remaining Modal credit. Checkpoint
+  `/models/atom-zero-300m-v6-1p5b`. Gate: final val loss/bpb vs the 4.1.0
+  general path; product gates need SFT.
 - **6B-token pretrain runbook ready; GPU scheduler blocked:** corpus v6 is
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab

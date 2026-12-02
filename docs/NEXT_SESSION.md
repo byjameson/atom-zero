@@ -187,6 +187,11 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   `research/results/external_portfolio.json`. Second split done: portfolio
   **16/30** (18 with repair) vs Qwen2.5-1.5B **16/30**; combined **37/60 vs
   34/60**.
+- **1.5B v6 de-risk pretrain (running):** Modal A100, 300M, batch 32 /
+  accum 2, no gradient checkpointing, **45,777 steps = 1.5B tokens**.
+  Benchmark **59,014 tok/s**; live ~53–54k. ETA ~7.7 h, ~**$17.0** of the
+  Modal credit. Checkpoint `/models/atom-zero-300m-v6-1p5b`. Gate: val
+  loss/bpb vs the 4.1.0 general path; no product gate until SFT.
 - **6B-token pretrain runbook:** corpus v6 **6,000,003,750 tokens**, ~40.6 h,
   ~$27.5 Vast or ~$136 OVH A100; see `docs/6B_PRETRAIN_RUNBOOK.md` and the
   free staged plan `docs/FREE_6B_PLAN.md`. Next base improvement once GPU

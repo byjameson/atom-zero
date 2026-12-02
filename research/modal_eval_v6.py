@@ -1,0 +1,51 @@
+"""Gate the 1.5B v6 base against the 4.1.0 general path on v6 held-out chunks."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import modal
+
+app = modal.App("atom-zero-eval-v6")
+image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .apt_install("git")
+    .pip_install("torch", "numpy", "sentencepiece")
+)
+models = modal.Volume.from_name("atom-zero-models", create_if_missing=True)
+
+
+@app.function(image=image, gpu="A10G", timeout=3600,
+              volumes={"/models": models})
+def run() -> dict:
+    repo = Path("/root/atom-zero")
+    if not repo.exists():
+        subprocess.run(["git", "clone", "--depth", "1",
+                        "https://github.com/byjameson/atom-zero.git",
+                        str(repo)], check=True)
+    env = {**os.environ, "PYTHONPATH": f"{repo}:{repo / 'src'}"}
+    out = Path("/tmp/eval_v6.json")
+    command = [
+        sys.executable, "research/eval_pretrain.py",
+        "--checkpoint", "/models/atom-zero-300m-v6-1p5b",
+        "--checkpoint", "/models/atom-zero-300m-3.7-general",
+        "--corpus", "/models/corpus_v6/tokens.bin",
+        "--tokenizer", "/models/atom-zero-300m-3.7-general/chat_en_bpe8k.json",
+        "--windows", "64", "--device", "cuda", "--out", str(out),
+    ]
+    result = subprocess.run(command, cwd=repo, env=env, capture_output=True,
+                            text=True, encoding="utf-8", errors="replace")
+    report = None
+    if out.exists():
+        report = json.loads(out.read_text(encoding="utf-8"))
+    return {"returncode": result.returncode,
+            "tail": (result.stdout + result.stderr)[-5000:],
+            "report": report}
+
+
+@app.local_entrypoint()
+def main():
+    print(json.dumps(run.remote(), indent=2)[:20000])

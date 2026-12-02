@@ -81,16 +81,30 @@ Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
 
+## 2026-12-02 1.5B v6 de-risk run (running)
+
+- GPU: Modal **A100-40GB**, batch 32 / grad-accum 2, gradient checkpointing
+  off.
+- Benchmark: **59,014 tok/s** (10 optimizer steps); the run is holding
+  ~53–54k tok/s.
+- Schedule: **45,777 steps × 32,768 tokens = 1.500B tokens** with a cosine
+  schedule ending at the budget.
+- ETA ~7.7 h; estimated cost ~**$17.0** of the $18.24 Modal credit.
+- Checkpoint: `/models/atom-zero-300m-v6-1p5b`; log `train_log.jsonl`.
+- This is the corpus de-risking run, not the 6B run. 6B remains pending on OVH
+  quota or a Kaggle GPU worker.
+
 ## 2026-12-02 result
 
 - Kaggle quota confirmed: **45 h** GPU + Colab, **0 used**, phone verified.
-- Batch smoke kernel (version 2) is still `QUEUED`; no GPU worker.
-- Interactive Kaggle notebook has **GPU T4 x2 selected**, but the session
-  stayed “Starting” for several minutes; still no worker.
+- Batch smoke kernel (version 2) stayed `QUEUED`; no GPU worker.
+- Interactive Kaggle notebook had **GPU T4 x2 selected**, but the session
+  stayed “Starting”; the smoke kernel was then deleted and the tab closed.
 - Colab browser runtime connected **CPU only** (`cuda False`, no
-  `nvidia-smi`); the runtime dialog has no GPU accelerator. The Colab CLI is
-  Linux/macOS only, so Windows would need WSL or the Ubuntu VM plus OAuth.
+  `nvidia-smi`); the runtime dialog has no GPU accelerator. The Colab session
+  was terminated from “Manage sessions”; no active Colab sessions remain.
+- Kaggle home showed no active events after the smoke kernel was deleted.
 - Adapters are staged privately in
   `byjameson/atom-zero-coding-portfolio` (private HF, 14 files).
-- 6B stays blocked until a GPU worker is assigned. Revisit when the Kaggle
-  smoke leaves `QUEUED`.
+- 6B stays blocked until a GPU worker is assigned. Revisit when a Kaggle
+  GPU session or the OVH quota is available.
