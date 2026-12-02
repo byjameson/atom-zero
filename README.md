@@ -1,10 +1,39 @@
-# Atom Zero — ask your documents, on your own machine
+# Atom Zero — a small model learning to improve itself
 
-Atom Zero is a local, source-cited document assistant. Point it at your PDFs,
-Markdown, HTML, DOCX or text files, ask a question, and get an answer with a
-source and a page/section citation. No API key, no telemetry, Apache-2.0.
+Atom Zero is a local, self-improving agent under construction. The long-term
+target is a system that can develop expertise in new domains: software first,
+then research domains such as chemistry and drug discovery. The current
+controller is a 300M three-path model; the 63M tier is the CPU demo.
 
-**Try it locally**
+## The loop we are building
+
+1. Read a task and the local code.
+2. Propose a patch or a new tool.
+3. Run the tests in a disposable worktree.
+4. Read the failure, retry, and keep only what passes.
+5. Store the verified skill; the model loop proposes, trains, gates and
+   records the next candidate.
+
+## What exists today
+
+- A sandboxed worktree runner (`atomzero.sandbox`, `atomzero.agent_runner`).
+- A declarative skill library (`atomzero.skills`).
+- A self-code audit that produces human-gated patch packets.
+- A self-feeding model loop that has shipped **4.0.0**: propose -> train ->
+  route -> gate -> registry, with rejected candidates kept.
+- A 63M CPU demo and 150M/300M/1.5B tiers.
+
+## What is next
+
+A first closed coding loop now exists: `research/agent_coding_loop.py` copies
+a demo package into a disposable sandbox, asks a proposer for a patch, runs
+the tests, reads the failure and retries. The harness demo turns a failing
+`parse_duration` test into a passing patch on attempt 2. The next step is to
+plug the local controller in and measure pass@k on real tasks. No autonomous
+merge or publish. Document QA is one skill in the library, not the
+destination.
+
+## One skill you can try now: documents
 
 ```bash
 pip install atomzero==4.0.0

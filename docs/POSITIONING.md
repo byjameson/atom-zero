@@ -2,69 +2,78 @@
 
 Date: 2026-12-02
 
-## The problem with the current story
+## The correction
 
-The project currently leads with architecture and gate numbers: three paths,
-286.6M parameters, copy 81.0%, drift 30.25%. Engineers can respect that, but a
-new visitor cannot answer three questions in ten seconds:
+The document-QA story was a demo, not the destination. The destination is a
+self-improving agent that can develop expertise in new domains. The public
+story has to lead with that, while keeping the honest current state.
 
-1. What does this do for me?
-2. Why should I care that it is local?
-3. How do I try it without reading a 3,000-word model card?
+## The vision
 
-Metrics are proof, not a hook. The hook has to be a job the model does.
+**A small model that learns to improve itself, then learns new domains.**
 
-## The wedge
+- **Phase 1 — agentic software loop.** The controller reads a task and the
+  local code, proposes a patch or a new tool, runs the tests in a disposable
+  worktree, reads the failure and retries. Only a passing patch is kept.
+- **Phase 2 — skill library.** A verified patch becomes a reusable skill:
+  trigger, inputs, code, tests, provenance and a rollback point.
+- **Phase 3 — domain tools.** The same loop learns to drive tools in a new
+  field. Chemistry is the first concrete target: RDKit, property prediction,
+  reaction search and a sandboxed notebook. Drug discovery is a direction,
+  not a current claim.
+- **Phase 4 — autonomous research.** The agent proposes its own tasks,
+  allocates a bounded budget, verifies results and records negative branches.
+  Human approval remains on merge, publish and any real-world action.
 
-**Ask your own documents on your own machine, and get a citation.**
+The 300M routed controller is the current model. The 63M and 150M tiers are
+the CPU and low-VRAM steps. The 1.5B bridge is the stronger chat tier.
 
-Not "another small LLM". Not "ASI". A bounded, useful, private tool:
+## What exists today
 
-- Point it at a PDF, Markdown, HTML, DOCX or text file.
-- Ask a question.
-- Get an answer with a source and a page/section citation.
-- Nothing leaves the laptop. No API key, no telemetry, Apache-2.0.
-- When byte-exact copy matters, a deterministic copy tool handles it.
-
-The 63M and 150M tiers make this credible on a CPU. The 300M routed tier is
-the quality step-up for a small GPU. The 1.5B bridge is for users who already
-have a 6 GB GPU.
+- A sandboxed worktree runner (`atomzero.sandbox`, `atomzero.agent_runner`).
+- A declarative skill library (`atomzero.skills`).
+- A self-code audit that produces human-gated patch packets.
+- A self-feeding model loop that shipped **4.0.0** and keeps rejected
+  candidates in the registry.
+- Document QA as one working skill, not the product identity.
 
 ## Proof points that belong above the fold
 
-- One command to install; one command to ingest and ask.
-- A 60-second demo with a real document and a visible citation.
-- Runs offline after the model download.
-- Four tiers from 63M to 1.5B; the tiny tier is CPU-first.
-- Every release is gated; failures are published too.
+- The self-feeding loop has shipped 4.0.0 and rejected 4.1 in public.
+- Every release is gated; negative branches are recorded.
+- The sandbox runs a patch and its tests in a disposable worktree with
+  credentials removed.
+- Document QA is one command and one citation, but it is not the endpoint.
 - 4.0.0 numbers: copy 81.0%, content 0.2930, safety 40/40, self-harm 16/16,
   benign 96.67%, multi both 86.5%, final 100%, drift 30.25%.
 
 ## What to build first
 
-1. `examples/atomzero_demo/app.py`: a small Gradio app with a sample document
-   and three questions. One command: `python examples/atomzero_demo/app.py`.
-   Use the 63M tier by default; a `--tier 150m` flag for better answers.
-2. A 60-second screen recording: install, ingest, ask, citation, offline.
-3. A README hero rewrite: one sentence, one demo GIF, one install command.
-   Move the architecture and gate tables below "What you can do".
-4. A "Try it" section in the model card and the GitHub release notes.
+1. `research/agent_coding_loop.py`: a closed loop that takes a task and a test
+   command, asks a pluggable proposer for a patch, applies it in a disposable
+   worktree, runs the tests, feeds the failure back, retries, and records the
+   verified patch. The proposer can be the local controller or a teacher; the
+   interface is the same.
+2. A small demo repo with one failing test (for example a buggy `parse_duration`
+   function). Run the loop end to end and publish the transcript, including a
+   failed attempt if that is what happened.
+3. A skill-library entry for the verified patch: trigger, inputs, code, test,
+   provenance and rollback point.
+4. Keep the document demo as a secondary skill, not the headline.
 
 ## Launch sequence
 
-1. **Show HN**: "Show HN: A local document assistant that runs on a laptop CPU".
-   Link the demo GIF and the GitHub repo. Be present in the comments; answer
-   the hard questions about quality and hallucinations.
-2. **dev.to technical post**: "Why I built a three-path 300M bundle instead of
-   fine-tuning a 7B model" — the router, the gate, the failures. This is the
-   post engineers share.
-3. **LinkedIn**: the privacy/offline angle for teams that cannot upload
-   documents. Short, with the demo GIF.
-4. **X**: the 60-second GIF and one number. No metric dumps.
-5. **Hugging Face / ModelScope**: a Space/Studio that actually runs the 300M
-   tier, not only the 63M demo. Pin it.
-6. **Newsletter outreach**: local-first AI and privacy newsletters; offer a
-   short exclusive demo, not a press release.
+1. **dev.to technical post**: "From a 300M model to a self-improving coding
+   loop" — the sandbox, the patch, the test, the failure, the retry, the
+   verified result. This is the post engineers share.
+2. **X/LinkedIn**: the loop transcript or a 60-second recording. Lead with
+   what the agent did, not with a PDF upload.
+3. **Show HN**: "Show HN: A small model that fixes failing tests and keeps the
+   skill" once the loop works end to end. Link the transcript and the repo.
+4. **Hugging Face / ModelScope**: a demo of the coding loop, plus the 300M
+   tier. Pin it.
+5. **Newsletter outreach**: local-first AI and agent-engineering newsletters;
+   offer a short exclusive demo, not a press release.
 
 Reddit is listed as unusable in the README because its filters removed posts;
 do not spend the launch on it unless a human moderator approves.
@@ -74,10 +83,12 @@ do not spend the launch on it unless a human moderator approves.
 Sponsorship has to buy something concrete. Put this on the Sponsors page:
 
 - **$27.5 one-time** — one v6 6B-token pretrain run at current GPU rates.
-- **$100/month** — one full candidate gate (safety, copy, content, multi).
-- **$500/month** — a week of rented GPU time for SFT and evaluation.
-- **$1,000/month** — a month of the release cadence: two candidates, one gate,
-  one public report.
+- **$100/month** — one full coding-loop evaluation cycle (sandbox runs, test
+  retries, a public transcript) or one model gate.
+- **$500/month** — a week of rented GPU time for agent rollouts, SFT and
+  evaluation.
+- **$1,000/month** — a month of the combined cadence: two model candidates,
+  one coding-loop milestone and one public report.
 
 Deliverables for sponsors: early access to candidate reports, a sponsor wall in
 the release notes, and a monthly roadmap call. Sponsors do not get to weaken
@@ -97,10 +108,10 @@ Model metrics are already public; do not use them as the only success metric.
 
 ## 30-day target
 
+- 1 working coding-loop transcript: failing test -> patch -> pass.
 - 100 new GitHub stars.
-- 500 demo runs.
 - 3 real sponsor conversations.
-- 1 technical post with 1,000+ reads.
-- 1 live demo of the 300M tier.
+- 1 agent technical post with 1,000+ reads.
+- 1 live demo of the 300M tier or the coding loop.
 
 If those do not move, the problem is distribution, not another 0.25% drift.

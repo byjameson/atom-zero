@@ -1,0 +1,25 @@
+{
+  "task": "parse_duration",
+  "success": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "returncode": 1,
+      "tests_passed": 1,
+      "tests_failed": 1,
+      "passed": false,
+      "output": "                                                                  [100%]\n================================== FAILURES ===================================\n___________________________ test_hours_and_minutes ____________________________\n\n    def test_hours_and_minutes():\n>       assert parse_duration(\"1h 30m\") == 90\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\n..\\..\\..\\..\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\examples\\agent_loop_demo\\test_buggy.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = '1h 30m'\n\n    def parse_duration(text: str) -> int:\n        \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n>       return int(text[:-1])\n               ^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1h 30'\n\nbuggy.py:3: ValueError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_hours_and_minutes - ValueError: invalid literal fo...\n1 failed, 1 passed in 0.05s\n",
+      "proposal_sha256": "306faa482965e0cfdfb5fe24f536c6d2e7bbbfc43a9748c5f2eb4727ee27641c"
+    },
+    {
+      "attempt": 2,
+      "returncode": 0,
+      "tests_passed": 2,
+      "tests_failed": 0,
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "proposal_sha256": "b11fb58f7c9ab8a270a9001a75bad78a2db04716304c7bde7a116580c4fc13f1"
+    }
+  ],
+  "workdir": null
+}

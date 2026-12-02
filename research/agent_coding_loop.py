@@ -1,0 +1,157 @@
+"""A closed coding loop: propose a patch, run tests, read the failure, retry.
+
+The loop is deliberately small and bounded. It copies a demo package into a
+temporary directory, asks a proposer for the complete target file, runs the
+task's test command in the sanitized sandbox, and records every attempt. A
+verified attempt is the only success; the loop never merges, pushes or
+publishes.
+
+Run the harness demo:
+
+    python research/agent_coding_loop.py --proposer scripted --out ...
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+from atomzero import sandbox
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / "examples/agent_loop_demo"
+
+
+@dataclass
+class CodingTask:
+    name: str
+    source_dir: Path
+    target_file: str
+    test_command: list[str]
+    prompt: str
+
+
+def scripted_proposer(task: CodingTask, current: str, last_error: str) -> str:
+    """A deterministic two-step demo: partial fix, then the real fix."""
+    if not last_error:
+        return (
+            "def parse_duration(text: str) -> int:\n"
+            "    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n"
+            "    return int(text[:-1])\n")
+    return (
+        "def parse_duration(text: str) -> int:\n"
+        "    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n"
+        "    total = 0\n"
+        "    for part in text.split():\n"
+        "        if part.endswith(\"h\"):\n"
+        "            total += int(part[:-1]) * 60\n"
+        "        elif part.endswith(\"m\"):\n"
+        "            total += int(part[:-1])\n"
+        "    return total\n")
+
+
+def _extract_code(text: str) -> str:
+    match = re.search(r"```(?:python)?\s*(.*?)```", text, re.DOTALL)
+    if match:
+        return match.group(1).strip() + "\n"
+    return text.strip() + "\n"
+
+
+def model_proposer(checkpoint: str, device: str = "cpu"):
+    from research import product_suite
+
+    tokenizer = product_suite._checkpoint_tokenizer(checkpoint)
+    model, tok = product_suite._load_checkpoint(
+        checkpoint, device=device, tokenizer=tokenizer)
+
+    def propose(task: CodingTask, current: str, last_error: str) -> str:
+        prompt = (
+            "<|user|> Fix this Python file so the tests pass. Return only the "
+            "complete fixed file in one Python code block.\n\n"
+            f"File: {task.target_file}\n{current}\n\n"
+            f"Test failure:\n{last_error or 'none'}\n<|assistant|>")
+        text = product_suite.generate(model, tok, prompt, 256)
+        return _extract_code(text)
+
+    return propose
+
+
+def run_loop(task: CodingTask, proposer, *, max_attempts: int = 3,
+             keep: bool = False) -> dict:
+    workspace = Path(tempfile.mkdtemp(prefix="atomzero-agent-"))
+    try:
+        shutil.copytree(task.source_dir, workspace, dirs_exist_ok=True)
+        target = workspace / task.target_file
+        current = target.read_text(encoding="utf-8")
+        attempts = []
+        last_error = ""
+        passed = False
+        for attempt in range(1, max_attempts + 1):
+            proposed = proposer(task, current, last_error)
+            target.write_text(proposed, encoding="utf-8")
+            result = sandbox.run_tests(
+                workspace, command=task.test_command, timeout=120)
+            passed = result["returncode"] == 0
+            output = (result.get("stdout_tail", "")
+                      + result.get("stderr_tail", ""))[-4000:]
+            attempts.append({
+                "attempt": attempt,
+                "returncode": result["returncode"],
+                "tests_passed": result.get("tests_passed", 0),
+                "tests_failed": result.get("tests_failed", 0),
+                "passed": passed,
+                "output": output,
+                "proposal_sha256": __import__("hashlib").sha256(
+                    proposed.encode("utf-8")).hexdigest(),
+            })
+            if passed:
+                break
+            last_error = output
+        return {
+            "task": task.name,
+            "success": passed,
+            "attempts": attempts,
+            "workdir": str(workspace) if keep else None,
+        }
+    finally:
+        if not keep:
+            shutil.rmtree(workspace, ignore_errors=True)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--proposer", choices=("scripted", "model"),
+                        default="scripted")
+    parser.add_argument("--checkpoint",
+                        default="checkpoints/atom-zero-300m-routed-v24")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--max-attempts", type=int, default=3)
+    parser.add_argument("--keep", action="store_true")
+    parser.add_argument("--out", default="")
+    args = parser.parse_args(argv)
+
+    task = CodingTask(
+        name="parse_duration",
+        source_dir=DEMO,
+        target_file="buggy.py",
+        test_command=[sys.executable, "-m", "pytest", "test_buggy.py", "-q"],
+        prompt="Fix parse_duration so it accepts '1h 30m' and '45m'.",
+    )
+    proposer = (scripted_proposer if args.proposer == "scripted"
+                else model_proposer(args.checkpoint, args.device))
+    result = run_loop(task, proposer, max_attempts=args.max_attempts,
+                      keep=args.keep)
+    text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    print(text)
+    return 0 if result["success"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

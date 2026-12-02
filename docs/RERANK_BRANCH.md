@@ -1,6 +1,6 @@
 # Structural branch: best-of-N multi-turn reranking
 
-Status: pilot passed; full 200-row evaluation running.
+Status: full 200-row evaluation passed; candidate gate next.
 
 ## Why this branch
 
@@ -36,6 +36,23 @@ failure. A hard-zero SFT attacked the wrong target and regressed final from
 | drift | 0.4 | **0.2** |
 
 The sample is too small to certify anything; it only shows the hook works.
+
+## Full result
+
+200 rows, 400 turns, `--samples 2`, seed 44, checkpoint
+`checkpoints/atom-zero-300m-hardzero-sft`:
+
+| metric | greedy (v23) | best-of-2 |
+|---|---:|---:|
+| drift | 0.300 | **0.2275** |
+| final | 0.99 | **1.0** |
+| both | 0.865 | **0.96** |
+| turn | 0.93 | **0.98** |
+
+This clears every acceptance bar in the table below. The improvement is
+**7.25 pp drift**, **+9.5 pp both**, **+5 pp turn**, with final restored to 1.0.
+It is a decoding/serving change, not a weight change: the weights are the
+4.1 hard-zero echo, and candidate 0 is the greedy reply.
 
 ## Acceptance for a 4.1 serving branch
 
