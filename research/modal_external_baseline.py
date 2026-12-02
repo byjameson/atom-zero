@@ -87,7 +87,17 @@ def run() -> dict:
     rows = list(load_dataset("google-research-datasets/mbpp", "full")["validation"])[30:60]
     workdir = Path(tempfile.mkdtemp(prefix="external-"))
     report = {}
+    partial_path = Path("/skills/external_baseline.partial.json")
+    if partial_path.is_file():
+        try:
+            report = json.loads(partial_path.read_text(encoding="utf-8"))
+            print("resumed", sorted(report), flush=True)
+        except Exception as exc:
+            print("resume failed", exc, flush=True)
     for label, base_id, adapter in MODELS:
+        if label in report and "pass_at_1" in report[label]:
+            print("skip done", label, flush=True)
+            continue
         if adapter and not Path(adapter).exists():
             report[label] = {"status": "missing_adapter"}
             continue
@@ -139,6 +149,9 @@ def run() -> dict:
             print(label, row["task_id"], outcomes, flush=True)
         report[label] = {"tasks": len(rows), "pass_at_1": pass1,
                          "pass_at_2": pass2, "records": records}
+        partial_path.write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        skills.commit()
         print("summary", label, pass1, pass2, flush=True)
         del model
         torch.cuda.empty_cache()
