@@ -127,6 +127,9 @@ credit/result is clear.
   GPU + 20 h TPU**; the duplicate code-SFT kernel was deleted to save quota.
   Colab Pro is logged in but could not assign a T4 backend at this moment;
   retry later. Modal is the primary GPU path.
+- **MBPP code SFT (running).** Modal T4, 374 MBPP train rows, 30 held-out
+  test tasks, 300 steps, max_seq 384, lr 1e-6, pass@1/2/3 with real test
+  execution. This is the first non-toy coding measurement; result pending.
 - VM **1993 passed / 20/20** after the 4.1 release changes.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
   drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.

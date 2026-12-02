@@ -85,6 +85,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   download -> extract -> train -> eval path on T4. Kaggle has 45 h GPU + 20 h
   TPU; the duplicate code-SFT kernel was deleted. Colab Pro is logged in but
   could not assign a T4 backend right now.
+- **MBPP code SFT (running):** 374 train rows, 30 held-out test tasks, 300
+  steps, max_seq 384, lr 1e-6; pass@1/2/3 with real test execution. This is
+  the first non-toy coding measurement.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
   checker `release_ok: true`; routed drift **0.2275**, final **1.0**, both
   **0.93**, turn **0.965**. VM 1993 passed / 20/20.
