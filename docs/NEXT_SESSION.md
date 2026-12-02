@@ -1,13 +1,32 @@
-﻿# Next session - Atom Zero 4.0.0 (three-path routed 300M)
+﻿# Next session - Atom Zero 4.1.0 (best-of-2 routed 300M)
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 Web3 is paused and kept as a research archive.
 
-Snapshot: 2026-12-02, **4.0.0 is released** with the three-path routed 300M
-bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
-2.1.0.
+Snapshot: 2026-12-02, **4.1.0 is released** with the best-of-2 decoded
+three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
+1.5.0; 1.5B at 2.1.0.
 
-## Released: 4.0.0 (three-path routed 300M)
+## Released: 4.1.0 (best-of-2 routed 300M)
+
+- Candidate `checkpoints/atom-zero-300m-routed-v24`: base v7 + hard-zero echo +
+  v4copy3 content, **best-of-2** decoding; `model.pt` **3,565,484,823 bytes**.
+- Multi: drift **0.2275**, final **1.0**, both **0.93**, turn **0.965**.
+  Copy **0.810**, key **0.845**, content **0.293043**, benign **0.966667**,
+  safety **40/40**, self-harm **16/16**.
+- Checkpoint **promotable**, product_ok, strict checker **release_ok true**.
+- Live on PyPI, HF, ModelScope, GitHub and tag `v4.1.0`; `verify_release.py`
+  **0 failures**; VM **1993 passed / 20/20**.
+- Posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-410-best-of-2-decoding-cuts-multi-turn-drift-ol8`,
+  X `https://x.com/aigokhan/status/2128052031315476858`, LinkedIn recent
+  activity. GitHub/profile/X/LinkedIn/ModelScope bios and Studio title are
+  4.1.0; GitHub Sponsors edit is blocked by sudo/2FA.
+- **Free GPU stack:** Kaggle 45 h GPU + 20 h TPU, Colab Pro, Modal
+  (`gokhancava`, $30/month). Kaggle CLI installed; code-SFT kernel queued.
+  Modal coding-SFT run is starting.
+
+## Previous: 4.0.0 (three-path routed 300M)
 
 - Candidate `checkpoints/atom-zero-300m-routed-v22`: 3.9 behavior base +
   **high-overlap multi-turn echo** + v4copy3 content; `model.pt`
@@ -32,11 +51,12 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
   X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent
   activity, GitHub issue `https://github.com/byjameson/atom-zero/issues/1`.
-- **4.1 candidate: rejected.** 32 ChatGPT-rewritten hard-zero prompts + 120
-  high-overlap + 80 multi replay + 40 benign; 300-step echo SFT from 4.0.
-  Drift **0.300**, both **0.865**, turn **0.93**, final **0.99**; final
-  regressed from 1.0, so no release. Registry row `4e9b0576d665`. The routed
-  v23 bundle was deleted; the echo checkpoint remains.
+- **Hard-zero fine-tune without the decoder: rejected.** 32 ChatGPT-rewritten
+  hard-zero prompts + 120 high-overlap + 80 multi replay + 40 benign; 300-step
+  echo SFT from 4.0. Drift **0.300**, both **0.865**, turn **0.93**, final
+  **0.99**; final regressed from 1.0. Registry row `4e9b0576d665`; the routed
+  v23 bundle was deleted. Best-of-2 decoding later restored final 1.0 and
+  became 4.1.0.
 - **Launch/demo:** README hero + cited-answer screenshot; dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
   X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent

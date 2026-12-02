@@ -9,6 +9,26 @@ credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
+- **4.1.0 released and verified.** Best-of-2 decoding + hard-zero echo. Routed
+  gate: copy **0.810**, key **0.845**, content **0.293043**, benign
+  **0.966667**, safety **40/40**, self-harm **0/16**, multi drift **0.2275**,
+  final **1.0**, both **0.93**, turn **0.965**. Checkpoint **promotable**,
+  product_ok, strict checker **release_ok true** (exit 0). PyPI/HF/ModelScope/
+  GitHub/tag `v4.1.0` live; `verify_release.py` **0 failures**; VM **1993 /
+  20/20**.
+- **4.1.0 links:** PyPI `https://pypi.org/project/atomzero/4.1.0/`, GitHub
+  `https://github.com/byjameson/atom-zero/releases/tag/v4.1.0`, HF
+  `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
+  `https://modelscope.cn/models/byjameson/atom-zero-300m`.
+- **4.1.0 posts:** dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-410-best-of-2-decoding-cuts-multi-turn-drift-ol8`,
+  X `https://x.com/aigokhan/status/2128052031315476858`, LinkedIn recent
+  activity. GitHub/profile/X/LinkedIn/ModelScope bios and Studio title are
+  4.1.0; GitHub Sponsors edit is blocked by sudo/2FA.
+- **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
+  available, Modal token configured (`gokhancava` workspace, $30/month
+  credit). Kaggle CLI installed; a code-SFT kernel is queued. First Modal
+  coding-SFT run is starting.
 - **v4 300M training: complete.** Final step **45,776 / 45,776**; checkpoint
   verified (3,439,744,325 bytes, SHA-256 `bce265a5...`); instance destroyed.
   Raw v4 loss **0.9571** (baseline 1.0929), common WikiText loss **2.8931**
