@@ -111,12 +111,12 @@ def run() -> dict:
         best_pass = {}
         first = 0
         samples = []
-        for index in range(3):
-            inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
+        current_prompt = prompt
+        for index in range(2):
+            inputs = tokenizer(current_prompt, return_tensors="pt").to("cuda")
             with torch.inference_mode():
                 output = model.generate(
-                    **inputs, max_new_tokens=256, do_sample=True,
-                    temperature=0.8, top_p=0.95,
+                    **inputs, max_new_tokens=256, do_sample=False,
                     pad_token_id=tokenizer.eos_token_id)
             code = _extract(tokenizer.decode(
                 output[0][inputs["input_ids"].shape[1]:],
@@ -131,6 +131,12 @@ def run() -> dict:
             for case, ok in passed.items():
                 if ok:
                     all_passes[case].append(label)
+            if count == len(CASES):
+                break
+            current_prompt = (
+                prompt + "\n\nPrevious attempt:\n" + code
+                + "\n\nThis code failed the tests. Fix it. Return only the "
+                  "complete function code.")
         report[label] = {
             "first_sample_cases": first,
             "best_sample_cases": best,
