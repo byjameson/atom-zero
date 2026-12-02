@@ -87,6 +87,25 @@ Otherwise record the negative result and change the data recipe.
   suites; this probe does not retrain.
 - Output: `atom-zero-skills/rle_demo.json`.
 
+**Measured 2026-12-02 (greedy + one repair, 20 held-out cases):**
+
+| Model | First attempt | Best of 2 |
+|---|---:|---:|
+| Base 1.5B | 1/20 | 5/20 |
+| LoRA v1 | 0/20 | 5/20 |
+| LoRA v2 | 0/20 | **20/20** |
+| Distill v3 | **20/20** | **20/20** |
+| Distill v4 pilot | 1/20 | 1/20 |
+| **Portfolio (verifier)** | — | **20/20** |
+
+Retention from the already-measured suites: base **16/30** clean and **4/6**
+fresh; portfolio **19/30** clean and **6/6** fresh.
+
+Interpretation: specialists are not interchangeable — v2 and v3 acquire RLE,
+v1 and v4 do not. The portfolio wins because the verifier selects per case.
+This is a **skill-transfer/system-level continual-learning** demo, not a new
+weight update and not autonomous self-improvement.
+
 This is a **skill-transfer** demo, not a new gradient update. The full v4 run
 is the weight-update counterpart.
 

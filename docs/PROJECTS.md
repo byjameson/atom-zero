@@ -379,6 +379,15 @@ current credit/result is clear.
   retention demo; see `docs/CONTINUAL_LEARNING_DEMO.md`. This is a plan, not
   a new capability claim.
 
+- **RLE skill demo (measured 2026-12-02):** base **5/20**, LoRA v1 **5/20**,
+  v2 **20/20**, distill v3 **20/20**, v4 pilot **1/20**; the verifier portfolio
+  **20/20**. Retention from the existing suites: portfolio **19/30** clean and
+  **6/6** fresh vs base **16/30** and **4/6**. This is a system-level
+  skill-transfer result: one specialist acquires RLE, the portfolio keeps the
+  old skills, and the verifier picks per case. It is not autonomous
+  self-improvement and not a new weight update. Artifact:
+  `atom-zero-skills/rle_demo.json`.
+
 ## 2. Streamft (separate product)
 
 - Released **1.2.0** (resumable **LM-shard** training: sampler RNG, shard

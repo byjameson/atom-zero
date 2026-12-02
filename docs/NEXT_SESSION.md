@@ -148,6 +148,11 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **17/30** with v4's repair for 596. Combined pool **18 → 19/30**. No unique
   win on 541-570. This justifies the full 374-task run on the larger GPU
   credit.
+- **RLE skill demo (measured):** base **5/20**, v1 **5/20**, v2 **20/20**,
+  v3 **20/20**, v4-pilot **1/20**; portfolio **20/20**. Retention: portfolio
+  **19/30** clean and **6/6** fresh vs base **16/30** and **4/6**. Specialist
+  skills are not interchangeable; the verifier portfolio is the stability
+  mechanism. Artifact: `atom-zero-skills/rle_demo.json`.
 - **OVH AI Training blocked by GPU quota:** $200 FREETRIAL credit is active
   (remaining $200, valid to 2027-01-02) and VISA 6812 is a confirmed default
   payment method. A CPU `ai1-1-cpu` job was created and deleted successfully,
