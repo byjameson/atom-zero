@@ -94,9 +94,12 @@ credit/result is clear.
   `tests/test_agent_coding_loop.py` covers the retry and the max-attempt
   failure. VM **1992 passed / 20/20** after the package reranker tests.
 - **Best-of-2 reranking result (echo):** 200 rows, 400 turns, seed 44:
-  drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**. This is a
-  decoding branch, not a weight change. The routed v24 evaluation is running;
-  the package helper is `src/atomzero/rerank.py`.
+  drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.
+- **Routed v24 result:** drift **0.2275**, final **1.0**, both **0.93**, turn
+  **0.965**. This clears every 4.1 acceptance bar. Checkpoint/product gates are
+  running. The package helper is `src/atomzero/rerank.py`; the server accepts
+  `best_of` per request and has a `--best-of` default. A 49M HTTP smoke test
+  returned `stop: best_of` on `/generate`.
 - **4.0.0 data:** echo SFT used 210 ChatGPT high-overlap rows + 217
   rejection-sampled rows + genuine/copy/safety replay, 300 steps, lr 1e-7.
 - **Previous: 3.9.0 released.** Content/copy path refreshed with **v4copy3**; behavior

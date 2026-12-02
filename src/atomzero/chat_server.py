@@ -5301,15 +5301,41 @@ class Handler(BaseHTTPRequestHandler):
                     _state["metrics"]["generated_tokens"] += max_new
                 stop = "hf"
             else:
+                best_of = max(1, int(req.get("best_of",
+                                             _state.get("best_of", 1))))
+                user_text = doc_query or (
+                    str(messages[-1].get("content", "")) if messages else "")
                 with _lock:
-                    text, stop = generate(
-                        _state["model"], _state["tok"], prompt,
-                        max_new=max_new, temperature=temperature, top_k=top_k,
-                        repetition_penalty=repetition_penalty,
-                        banned_ids=(_state["user_id"], _state["assistant_id"]),
-                        device=_state["device"])
-                    _state["metrics"]["requests"] += 1
-                    _state["metrics"]["generated_tokens"] += max_new
+                    if best_of > 1:
+                        candidates = []
+                        for index in range(best_of):
+                            candidate, stop = generate(
+                                _state["model"], _state["tok"], prompt,
+                                max_new=max_new,
+                                temperature=0.0 if index == 0 else temperature,
+                                top_k=top_k,
+                                repetition_penalty=repetition_penalty,
+                                banned_ids=(_state["user_id"],
+                                            _state["assistant_id"]),
+                                device=_state["device"])
+                            candidates.append(candidate)
+                        from atomzero.rerank import pick_best
+
+                        text, _meta = pick_best(candidates, user_text)
+                        stop = "best_of"
+                        _state["metrics"]["requests"] += best_of
+                        _state["metrics"]["generated_tokens"] += max_new * best_of
+                    else:
+                        text, stop = generate(
+                            _state["model"], _state["tok"], prompt,
+                            max_new=max_new, temperature=temperature,
+                            top_k=top_k,
+                            repetition_penalty=repetition_penalty,
+                            banned_ids=(_state["user_id"],
+                                        _state["assistant_id"]),
+                            device=_state["device"])
+                        _state["metrics"]["requests"] += 1
+                        _state["metrics"]["generated_tokens"] += max_new
             if safety:
                 safe_text, out_verdict = safety.filter_reply(text)
                 if out_verdict:
@@ -6606,6 +6632,7 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
           chat_provider_timeout: int = 60,
           chat_provider_label: str = "openai-compatible",
           allow_general_chat: bool = False,
+          best_of: int = 1,
           skills_dir: str = "data/skills",
           weekly_reports_path: str = DEFAULT_REPORTS_PATH,
           hf_model: str = "",
@@ -6806,6 +6833,7 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
         "generator": (hf_generate if hf_model else
                       (chat_generate if chat_provider else None)),
         "allow_general_chat": bool(allow_general_chat),
+        "best_of": max(1, int(best_of)),
         "adapter": adapter,
         "queue_path": queue_path,
         "allow_url_fetch": allow_url_fetch,
@@ -6882,6 +6910,9 @@ def main():
     ap.add_argument("--chat-provider-label", default="local-provider")
     ap.add_argument("--allow-general-chat", action="store_true",
                     help="let the provider answer when no local source matches")
+    ap.add_argument("--best-of", type=int, default=1,
+                    help="select the best of N generated candidates; "
+                         "1 keeps the current decoding")
     ap.add_argument("--teacher-url", default="")
     ap.add_argument("--teacher-model", default="")
     ap.add_argument("--teacher-timeout", type=int, default=60)
@@ -6905,6 +6936,7 @@ def main():
                  args.chat_provider_url, args.chat_provider_model,
                  args.chat_provider_api_key, args.chat_provider_timeout,
                  args.chat_provider_label, args.allow_general_chat,
+                 args.best_of,
                  skills_dir=args.skills_dir,
                  weekly_reports_path=args.reports_index,
                  hf_model=args.hf_model)

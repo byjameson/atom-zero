@@ -54,6 +54,11 @@ This clears every acceptance bar in the table below. The improvement is
 It is a decoding/serving change, not a weight change: the weights are the
 4.1 hard-zero echo, and candidate 0 is the greedy reply.
 
+The routed v24 bundle (base + hard-zero echo + content) gives drift
+**0.2275**, final **1.0**, both **0.93**, turn **0.965** on the same 200 rows.
+The router costs 3 pp of both and 1.5 pp of turn versus the echo-only run, but
+still clears every bar. Checkpoint/product gates are next.
+
 ## Acceptance for a 4.1 serving branch
 
 Full 200-row suite, not the prefix probe:

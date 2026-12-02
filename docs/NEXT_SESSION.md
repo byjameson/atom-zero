@@ -43,8 +43,10 @@ bundle (weights `4.0.0`). The 150M tier stays at 3.5.0; 63M at 1.5.0; 1.5B at
   activity. Local demo at `127.0.0.1:8013`. Show HN blocked (not logged in).
 - **Structural branch: best-of-N reranking.** Echo checkpoint, 200 rows,
   `--samples 2`: drift **0.2275**, final **1.0**, both **0.96**, turn **0.98**.
-  A 7.25 pp drift gain with final restored. The routed v24 evaluation is
-  running. Package helper: `src/atomzero/rerank.py`.
+  Routed v24: drift **0.2275**, final **1.0**, both **0.93**, turn **0.965**.
+  A 7.25 pp drift gain with final restored. Checkpoint/product gates running.
+  Package helper: `src/atomzero/rerank.py`; server accepts `--best-of` or
+  `best_of` per request.
 - **Agent-first pivot.** README now leads with a self-improving agent and the
   closed coding loop; document QA is one skill. `docs/POSITIONING.md` has the
   four phases (software loop, skill library, chemistry tools, bounded
