@@ -96,10 +96,11 @@ passes.
 
 ## 2026-12-02 1.5B v6 de-risk run (running)
 
-- **Interim eval (step 3500, 114.7M tokens):** v6 base bpb **1.5126**
-  (loss 3.3413) vs the 4.1.0 general path bpb **1.4738** (loss 3.2554) on the
-  same 64 v6 held-out chunks. The v6 base is only 2.6% behind at 7.6% of the
-  token budget; the final 1.5B checkpoint is the real gate.
+- **Interim eval:** at 114.7M tokens the v6 base bpb was **1.5126**; at
+  **163.8M tokens (step 5000, 10.9% of budget) it crossed below the 4.1.0
+  general path: bpb 1.4509 vs 1.4738** (same 64 v6 held-out chunks). The
+  4.1.0 general path is an SFT path, not a clean base; the final 1.5B
+  checkpoint is the real gate.
 - Reference repo: `byjameson/atom-zero-300m-base-ref` (public; the 4.1.0
   general path, an SFT path rather than a clean base).
 - Eval app: `research/modal_eval_v6.py` (tokenizers + HF reference).

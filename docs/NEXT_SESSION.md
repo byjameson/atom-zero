@@ -190,10 +190,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **1.5B v6 de-risk pretrain (running):** Modal A100, 300M, batch 32 /
   accum 2, no gradient checkpointing, **45,777 steps = 1.5B tokens**.
   Benchmark **59,014 tok/s**; live ~55.9k. ETA ~7 h, ~**$16** of the Modal
-  credit. Checkpoint `/models/atom-zero-300m-v6-1p5b`. Interim bpb at step
-  3500: **1.5126** vs **1.4738** for the 4.1.0 general path (same 64 v6
-  chunks; 2.6% behind at 7.6% of the token budget). Gate: final val loss/bpb
-  vs the 4.1.0 general path; no product gate until SFT.
+  credit. Checkpoint `/models/atom-zero-300m-v6-1p5b`. Interim bpb:
+  **1.5126** at 114.7M tokens, then **1.4509 at 163.8M tokens**, below the
+  4.1.0 general path's **1.4738** on the same 64 v6 chunks. Gate: final
+  val/bpb vs 4.1.0; no product gate until SFT.
 - **6B Kaggle session running:** `gkhanava/atom-zero-v6-6b-a`, 10.5 h, 2×T4
   DDP (batch 8 / accum 4, save every 200). DDP smoke saved a 3.44 GB
   checkpoint at **9,343 tok/s**; the batch session left QUEUED and is now
