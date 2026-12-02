@@ -225,7 +225,7 @@ def main() -> int:
         rngs = checkpoint.get("torch_rngs")
         if rngs and rank < len(rngs):
             torch.set_rng_state(rngs[rank])
-        elif checkpoint.get("torch_rng"):
+        elif checkpoint.get("torch_rng") is not None:
             torch.set_rng_state(checkpoint["torch_rng"])
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
