@@ -157,6 +157,9 @@ credit/result is clear.
     `count_vowels` pass@k; `parse_bool` fails).
   The 300M controller was 0/3 on the same tasks. The 1.5B is the first
   controller that actually closes the coding loop.
+- **1.5B MBPP feedback loop (running).** 12 held-out MBPP tasks, 2 greedy
+  attempts: generate, execute tests, feed the failure back, retry. Measures
+  pass@1 and pass@2-with-feedback on real problems.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
