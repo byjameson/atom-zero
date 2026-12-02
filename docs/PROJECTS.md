@@ -145,9 +145,13 @@ credit/result is clear.
   1200 steps, lr 1e-6, train loss **0.813**. Held-out 30: pass@1 **0.0**,
   pass@2 **0.0**, pass@3 **0.0333** (1 task). Nonzero, but far below a usable
   coding controller.
-- **1.5B zero-shot MBPP (running):** Qwen2 1.5B bridge, 30 held-out tasks,
-  3 samples each, real test execution. If it beats the 300M, the next branch
-  is 1.5B LoRA on MBPP; if not, teacher-distilled coding data.
+- **1.5B zero-shot MBPP: clearly stronger.** Qwen2 1.5B bridge, 30 held-out
+  tasks, 3 samples each, real test execution: pass@1 **5/30 (16.7%)**, pass@2
+  **9/30 (30.0%)**, pass@3 **11/30 (36.7%)**. Samples show correct `remove_Occ`
+  code; the 300M full fine-tune was 0/0/1 of 30.
+- **1.5B coding agent loop (running):** the same 3 train + 3 holdout tasks with
+  `agent_coding_loop.hf_proposer`; first pass@1/pass@k measurement for the
+  stronger controller.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.
