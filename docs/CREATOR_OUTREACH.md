@@ -21,10 +21,9 @@ Do not claim AGI, autonomous self-improvement, or frontier-model parity.
 Hi [Name],
 
 I’m building Atom Zero, an open-source local AI. The released 4.1.0 is a
-three-path routed 300M chat/copy model; the 1.5B bridge is the research
-controller for a verified coding loop. The loop proposes a patch, runs the
-tests in a disposable sandbox, reads the failure, retries, and keeps only
-what passes.
+three-path routed 300M chat/copy model; the 1.5B bridge is the base for the
+research coding controller. The loop proposes a patch, runs the tests in a
+disposable sandbox, reads the failure, retries, and keeps only what passes.
 
 What might be interesting for your audience:
 

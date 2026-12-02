@@ -7,10 +7,10 @@ research preview, not AGI and not a claim of autonomous self-improvement.
 
 Atom Zero is a **local, open-source AI** with two released pieces: a
 **three-path routed 300M chat/copy model** (4.1.0) and a **1.5B chat bridge**
-that is also the research controller for a **verified coding loop**. The
-300M tier is built from scratch and runs on CPU or a small GPU. The coding
-loop proposes a patch, runs the tests in a disposable sandbox, reads the
-failure, retries, and keeps only what passes.
+that is the base for the **research coding controller**. The 300M tier is built
+from scratch and runs on CPU or a small GPU. The coding loop proposes a patch,
+runs the tests in a disposable sandbox, reads the failure, retries, and keeps
+only what passes.
 
 ## Three things to show
 
