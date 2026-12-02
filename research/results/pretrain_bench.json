@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "batch_tokens": 32768,
+  "results": {
+    "a100_b8_accum8": {"tok_s": 42985.6, "hours_1p5b": 9.69},
+    "a100_b16_accum4": {"tok_s": 46102.7, "hours_1p5b": 9.04},
+    "a100_b32_accum2": {"tok_s": 47430.4, "hours_1p5b": 8.78},
+    "a100_b32_accum2_no_checkpoint": {"tok_s": 59014.1, "hours_1p5b": 7.06},
+    "a10g_b8_accum8": {"tok_s": 14934.0, "hours_1p5b": 27.9}
+  },
+  "credit_before_usd": 18.24,
+  "chosen": "A100 b32/accum2, no gradient checkpointing",
+  "estimated_cost_usd": 15.46,
+  "note": "Benchmark used 10 optimizer steps of random tokens with the real model and the training forward path."
+}

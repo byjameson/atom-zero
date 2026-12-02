@@ -100,7 +100,8 @@ def atomic_save(path: Path, payload: dict) -> None:
     os.replace(tmp, path)
 
 
-def val_loss(model, data, starts, seq: int, device, limit: int = 16) -> float:
+def val_loss(model, data, starts, seq: int, device, limit: int = 16,
+             use_checkpoint: bool = True) -> float:
     model.eval()
     total, count = 0.0, 0
     with torch.no_grad():
@@ -109,7 +110,8 @@ def val_loss(model, data, starts, seq: int, device, limit: int = 16) -> float:
             x = torch.from_numpy(ids[:-1]).unsqueeze(0).to(device)
             y = torch.from_numpy(ids[1:]).unsqueeze(0).to(device)
             with torch.amp.autocast("cuda", dtype=torch.float16):
-                logits = forward_checkpointed(model, x)
+                logits = (forward_checkpointed(model, x) if use_checkpoint
+                          else model(x))
                 loss = torch.nn.functional.cross_entropy(
                     logits.reshape(-1, logits.size(-1)), y.reshape(-1))
             total += float(loss)
@@ -142,6 +144,9 @@ def main() -> int:
                         help="stop after this many sampled tokens (0 = steps)")
     parser.add_argument("--resume", action="store_true",
                         help="resume from <out>/model.pt if it exists")
+    parser.add_argument("--no-checkpoint", action="store_true",
+                        help="disable per-block gradient checkpointing when "
+                             "GPU memory allows it")
     parser.add_argument("--init", default="",
                         help="initialize weights from a checkpoint/model.pt and "
                              "start a fresh optimizer/schedule")
@@ -162,6 +167,7 @@ def main() -> int:
     rng = np.random.default_rng(args.seed)
     torch.manual_seed(args.seed)
     sampler = ChunkSampler(len(data), args.seq, args.seed)
+    use_checkpoint = not args.no_checkpoint
 
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
                           max_seq=args.seq).to(device)
@@ -251,7 +257,8 @@ def main() -> int:
         for _ in range(args.grad_accum):
             x, y = sample()
             with torch.amp.autocast("cuda", dtype=torch.float16):
-                logits = forward_checkpointed(model, x)
+                logits = (forward_checkpointed(model, x) if use_checkpoint
+                          else model(x))
                 loss = torch.nn.functional.cross_entropy(
                     logits.reshape(-1, logits.size(-1)), y.reshape(-1))
             scaler.scale(loss / args.grad_accum).backward()
@@ -265,7 +272,7 @@ def main() -> int:
         value = None
         if do_val:
             value = round(val_loss(model, data, sampler.val, args.seq,
-                                   device), 4)
+                                   device, use_checkpoint=use_checkpoint), 4)
         if step % args.log_every == 0 or step == total_steps - 1:
             elapsed = time.time() - t0
             row = {"step": step + 1, "loss": round(total_loss / args.grad_accum, 4),
