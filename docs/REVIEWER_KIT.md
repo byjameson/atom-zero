@@ -113,8 +113,9 @@ Marginal contributions: base 17, v1 adds three (541, 550, 562), v2 adds one
 (547), v3 and v4-pilot add none on this split. The portfolio is **21/30 vs
 18/30 for Qwen2.5-1.5B** at roughly 5× inference cost, with the tests
 available to select a passing candidate. That is a system-level win, not a
-better base model; v1/v2 are selection-aware on this split. Artifact:
-`research/results/external_portfolio.json`.
+better base model; v1/v2 are selection-aware on this split. On 30 tasks a +3
+edge is directional, not significant (exact McNemar p≈0.45; 5 portfolio-only
+tasks vs 2 Qwen-only). Artifact: `research/results/external_portfolio.json`.
 
 ## What it is not
 
