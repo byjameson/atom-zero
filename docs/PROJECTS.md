@@ -141,8 +141,13 @@ credit/result is clear.
   pass@1/2/3 **0.0**; raw samples now show real Python (`def remove_Occ...`,
   `def sort_matrix...`) that is plausible but wrong. The 300M model can
   format code, not solve MBPP at this scale.
-- **Next MBPP branch (running):** 844 train rows (374 train + 470 non-eval
-  test), full-model fine-tune, 1200 steps, lr 1e-6, same 30 held-out tasks.
+- **Full 300M MBPP fine-tune: 1/30 at pass@3.** 844 train rows, full model,
+  1200 steps, lr 1e-6, train loss **0.813**. Held-out 30: pass@1 **0.0**,
+  pass@2 **0.0**, pass@3 **0.0333** (1 task). Nonzero, but far below a usable
+  coding controller.
+- **1.5B zero-shot MBPP (running):** Qwen2 1.5B bridge, 30 held-out tasks,
+  3 samples each, real test execution. If it beats the 300M, the next branch
+  is 1.5B LoRA on MBPP; if not, teacher-distilled coding data.
 - **CI fixed: green.** GitHub Actions run `46853937560` (`3fb52c1`)
   **success**. Root cause: `research/` had no `__init__.py` and
   `research/relevance_audit.py` was untracked, so CI could not import it.

@@ -96,8 +96,10 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
 - **Corrected MBPP: non-empty but 0/30.** Train loss **0.919**, pass@1/2/3
   **0.0**; raw samples show real but wrong Python. The 300M model formats code
   but does not solve MBPP at this scale.
-- **Next MBPP branch (running):** 844 train rows, full fine-tune, 1200 steps,
-  lr 1e-6, 30 held-out tasks.
+- **Full 300M MBPP fine-tune:** 844 rows, full model, 1200 steps, lr 1e-6,
+  train loss **0.813**; held-out 30: pass@1/2/3 **0.0/0.0/0.0333** (1 task).
+- **1.5B zero-shot MBPP (running):** Qwen2 1.5B bridge, 30 tasks, 3 samples,
+  real test execution. Next branch depends on whether it beats the 300M.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
 - **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
