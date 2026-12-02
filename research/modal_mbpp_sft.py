@@ -129,6 +129,8 @@ def run() -> dict:
         cwd=repo, capture_output=True, text=True,
         env={**os.environ, "PYTHONPATH": "src:."})
 
+    sys.path.insert(0, str(repo / "src"))
+    sys.path.insert(0, str(repo))
     from atomzero.transformer import generate as sample_generate
     from research import product_suite
     ckpt = work / "mbpp-sft"
