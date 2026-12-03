@@ -40,6 +40,22 @@ End-to-end evidence: `research/results/human_gate_e2e.json` — status
 `auto_merged: false`. Ubuntu VM suite: **2020 passed, 1 skipped**, benchmark
 **20/20**.
 
+## Tool-use SFT gate (pre-specified 2026-12-04)
+
+Training set: MBPP task IDs **41–70** only. Evaluation is held out:
+
+- fresh six (`examples/agent_loop_fresh`), never in training;
+- MBPP task IDs **11–40**, disjoint from training.
+
+A tool-use sample is **clean** when the task has at least one executed tool
+call, the first call is `read_file`, and there are no parse errors. The
+controller is not claimed as capable unless:
+
+- fresh: at least **5/6** clean tool tasks;
+- MBPP: at least **24/30** clean tool tasks;
+- success is reported separately; valid tool calls are the gate, test passes
+  are the capability signal.
+
 ## Measured results
 
 ### Pipeline controller (model patch + deterministic tool sequence)
