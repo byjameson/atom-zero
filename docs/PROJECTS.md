@@ -28,7 +28,7 @@ current credit/result is clear.
   ~55k tok/s, ETA ~3 h to step 45,777. Final bpb gate pending. Kaggle 6B
   session A completed 10.5 h but is **invalid** (`val_loss NaN` at step
   10,000); DDP scaler ordering fixed in `10cd6cc`. Host SFT smoke passed on the
-  RTX 3050 6 GB; full 4.2.0 SFT is ready to run locally. VM **1996 passed /
+  RTX 3050 6 GB; full 4.2.0 SFT is ready to run locally. VM **2006 passed /
   20/20** after the fix.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
   available, Modal token configured (`gokhancava` workspace, $30/month
@@ -432,7 +432,7 @@ current credit/result is clear.
   6-model B **18/30** with repair. Runner smoke on fresh `run_length_encode`:
   base 0/0, LoRA v1 **1/1**, verified fix returned. Model card:
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
-  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **1996 passed**,
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **2006 passed**,
   benchmark **20/20**. Not publicly released.
 - **1.5B v6 de-risk pretrain (running 2026-12-02):** Modal A100-40GB, 300M
   model, batch 32 / accum 2, no gradient checkpointing, **45,777 steps =
