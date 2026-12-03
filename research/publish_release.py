@@ -258,7 +258,26 @@ def _verify_plan(plan_path: Path, args, stage: Path, notes: Path) -> None:
     if not candidate_path.is_file():
         raise SystemExit("candidate JSON missing")
     candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
-    if args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0"}:
+    if args.version == "4.2.0":
+        from research.release_4_2_check import check as check_4_2
+        from research.release_4_2_check import reference_4_1
+        eval_report = None
+        base_eval = plan.get("base_eval")
+        if base_eval:
+            eval_path = Path(base_eval)
+            if not eval_path.is_absolute():
+                eval_path = ROOT / eval_path
+            if not eval_path.is_file():
+                raise SystemExit(f"base eval missing: {eval_path}")
+            eval_report = json.loads(eval_path.read_text(encoding="utf-8"))
+        strict = check_4_2(candidate, reference=reference_4_1(),
+                           eval_report=eval_report,
+                           require_improvement=True)
+        if not strict.get("release_ok"):
+            raise SystemExit(
+                f"candidate re-check failed: {strict.get('reasons')}")
+        reasons = []
+    elif args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0"}:
         from research.release_3_8_check import check_3_8
         strict = check_3_8(candidate)
         if not strict.get("release_ok"):

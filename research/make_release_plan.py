@@ -28,6 +28,8 @@ def main() -> int:
     parser.add_argument("--parent-final", type=float, default=0.0)
     parser.add_argument("--min-both", type=float, default=0.80)
     parser.add_argument("--max-drift", type=float, default=0.35)
+    parser.add_argument("--base-eval", default="",
+                        help="eval_pretrain JSON for the 4.2.0 base bpb")
     parser.add_argument("--stage-dir", required=True)
     parser.add_argument("--card", required=True)
     parser.add_argument("--notes", required=True)
@@ -43,7 +45,27 @@ def main() -> int:
         candidate, parent_both=args.parent_both,
         parent_drift=args.parent_drift, parent_final=args.parent_final,
         min_both=args.min_both, max_drift=args.max_drift)
-    if args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0", "4.2.0"}:
+    if args.version == "4.2.0":
+        from research.release_4_2_check import check as check_4_2
+        from research.release_4_2_check import reference_4_1
+        eval_report = None
+        if args.base_eval:
+            eval_path = Path(args.base_eval)
+            if not eval_path.is_absolute():
+                eval_path = ROOT / eval_path
+            if not eval_path.is_file():
+                raise SystemExit(f"base eval missing: {eval_path}")
+            eval_report = json.loads(eval_path.read_text(encoding="utf-8"))
+        strict = check_4_2(candidate, reference=reference_4_1(),
+                           eval_report=eval_report,
+                           require_improvement=True)
+        if not strict.get("release_ok"):
+            print(json.dumps(strict, indent=2, sort_keys=True))
+            return 3
+        decision = {"release_ok": True, "reasons": [],
+                    "metrics": strict.get("metrics", {}),
+                    "strict": strict}
+    elif args.version in {"3.8.0", "3.9.0", "4.0.0", "4.1.0"}:
         strict = check_3_8(candidate)
         if not strict.get("release_ok"):
             print(json.dumps(strict, indent=2, sort_keys=True))
@@ -86,6 +108,7 @@ def main() -> int:
         "parent_final": args.parent_final,
         "min_both": args.min_both,
         "max_drift": args.max_drift,
+        "base_eval": args.base_eval,
         "card": args.card,
         "notes": args.notes,
         "stage_dir": str(stage),

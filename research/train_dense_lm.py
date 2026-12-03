@@ -266,6 +266,15 @@ def main() -> int:
         if ddp:
             dist.all_gather_object(sampler_states, sampler.state())
             dist.all_gather_object(rng_states, torch.get_rng_state())
+            scale = torch.tensor([scaler.get_scale()], device=device)
+            low, high = scale.clone(), scale.clone()
+            dist.all_reduce(low, op=dist.ReduceOp.MIN)
+            dist.all_reduce(high, op=dist.ReduceOp.MAX)
+            if float(low) != float(high):
+                print(json.dumps({"abort": "scaler_scale_mismatch",
+                                  "min": float(low), "max": float(high),
+                                  "step": step}), flush=True)
+                raise SystemExit(2)
         else:
             sampler_states = [sampler.state()]
             rng_states = [torch.get_rng_state()]
@@ -324,9 +333,20 @@ def main() -> int:
         scaler.update()
         do_val = bool(args.val_every) and (step + 1) % args.val_every == 0
         value = None
-        if do_val and rank == 0:
-            value = round(val_loss(model, data, sampler.val, args.seq,
-                                   device, use_checkpoint=use_checkpoint), 4)
+        if do_val:
+            if rank == 0:
+                value = round(val_loss(model, data, sampler.val, args.seq,
+                                       device, use_checkpoint=use_checkpoint), 4)
+            bad_val = torch.tensor(
+                [0 if value is None or math.isfinite(value) else 1],
+                device=device)
+            if ddp:
+                dist.all_reduce(bad_val, op=dist.ReduceOp.MAX)
+            if bool(bad_val.item()):
+                print(json.dumps({"abort": "non_finite_val_loss",
+                                  "step": step + 1, "val_loss": value}),
+                      flush=True)
+                raise SystemExit(2)
         if ddp:
             loss_tensor = torch.tensor(total_loss / args.grad_accum,
                                        device=device)
@@ -335,6 +355,15 @@ def main() -> int:
             mean_loss = float(loss_tensor)
         else:
             mean_loss = total_loss / args.grad_accum
+        bad_loss = torch.tensor(
+            [0 if math.isfinite(mean_loss) else 1], device=device)
+        if ddp:
+            dist.all_reduce(bad_loss, op=dist.ReduceOp.MAX)
+        if bool(bad_loss.item()):
+            print(json.dumps({"abort": "non_finite_train_loss",
+                              "step": step + 1, "loss": mean_loss}),
+                  flush=True)
+            raise SystemExit(2)
         if rank == 0 and (step % args.log_every == 0
                           or step == total_steps - 1):
             elapsed = time.time() - t0
@@ -365,7 +394,8 @@ def main() -> int:
             break
     if log is not None:
         log.close()
-    save(step + 1)
+    if (step + 1) % args.save_every != 0 and step != total_steps - 1:
+        save(step + 1)
     if ddp:
         dist.barrier()
         dist.destroy_process_group()
