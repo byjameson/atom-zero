@@ -100,7 +100,29 @@ not preserve code quality (`research/results/structured_hf_eval_tool_sft_v2.json
 Conclusion: LoRA tool-use SFT reliably teaches **the JSON tool protocol** but
 overwrites much of the 1.5B model's code behavior. The next design is a
 two-model controller (tool-SFT model chooses calls, v1 model supplies the
-patch) or a much smaller tool-only adapter; neither is claimed yet.
+patch) or a much smaller tool-only adapter.
+
+## Two-model controller (2026-12-04)
+
+`controller_eval --policy two` loads the tool-SFT v1 adapter for tool choice
+and the v1 code adapter for `apply_patch` content. The tool model still owns
+`read_file`, `run_tests` and `finish`; `Controller.patch_provider` substitutes
+the code model's patch only when `apply_patch` is chosen.
+
+| split | success | clean tool tasks | valid calls | first `read_file` | tasks with a patch |
+|---|---:|---:|---:|---:|---:|
+| fresh six | **4/6** | **5/6** | 6/6 | 6/6 | 5/6 |
+| MBPP 11–40 | **11/30** | **29/30** | 30/30 | 30/30 | 30/30 |
+
+The pre-specified tool gate **passes** (fresh 5/6, MBPP 29/30). This is better
+than tool-SFT alone (2/6, 9/30) and matches the v1 code pipeline on MBPP
+(11/30), but it is still below the v1 pipeline on fresh (4/6 vs 6/6). Artifact:
+`research/results/two_model_eval_v1.json`.
+
+Failures: `balanced_brackets` never called `apply_patch` (read, read, tests,
+finish); `run_length_encode` chose `apply_patch` but the code model's patch
+failed. Next: force an apply attempt before `run_tests` and improve the code
+prompt; then rerun. No recursive self-improvement claim.
 
 ### Zero-shot tool selection (negative)
 

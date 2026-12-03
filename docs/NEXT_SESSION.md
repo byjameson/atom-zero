@@ -67,10 +67,18 @@
   6/6 and 30/30, clean 3/6 and 26/30; the pre-specified gate fails. Starting
   from the code adapter did not preserve code quality.
   Artifact: `research/results/structured_hf_eval_tool_sft_v2.json`.
-- **Conclusion:** LoRA tool-use SFT teaches the JSON protocol but overwrites
-  code behavior. Next: a two-model controller (tool-SFT model chooses calls,
-  v1 model supplies patches) or a much smaller tool-only adapter. Do not claim
-  controller capability from v1/v2.
+- **Two-model controller v1 (2026-12-04):** tool-SFT adapter chooses
+  `read_file`/`apply_patch`/`run_tests`/`finish`; the v1 code adapter supplies
+  the patch. Held-out: fresh **4/6**, MBPP **11/30**; valid tool gate **passes**
+  (fresh clean 5/6, MBPP clean 29/30; first `read_file` 6/6 and 30/30;
+  patched 5/6 and 30/30). This beats tool-SFT alone (2/6, 9/30) and matches
+  the v1 pipeline on MBPP, but is below 6/6 on fresh.
+  Artifact: `research/results/two_model_eval_v1.json`.
+- **Failure modes:** `balanced_brackets` never called `apply_patch`;
+  `run_length_encode` applied a bad code patch. Next: force an apply attempt
+  before `run_tests` and improve the code prompt, then rerun.
+- **Conclusion:** the JSON protocol + two-model patch path works, but complete
+  controller capability and recursive self-improvement are not demonstrated.
 - **Next:** run true pass@k across the fresh-six (done: 0.667 / 0.833 / 1.000)
   and improve tool selection before adding the structured controller to the
   product path.
