@@ -15,8 +15,8 @@ current credit/result is clear.
   **20.15%** (baseline 100 / 91.4 / 95.7 / 20.35). Seed 17 also passes
   (100 / 91.1 / 95.55 / 20.15), so the pre-specified **2-of-3** rule is met;
   seed 23 is a near-miss (both 90.8%, floor 90.9%). Seed 29 is selected on the
-  both-turn tie-break. 4.2.0 is published; ModelScope weight shards and the
-  Studio rebuild are in progress.
+  both-turn tie-break. 4.2.0 is published; ModelScope shards and the 4.2.0
+  Studio are live.
 - **4.2.0 links:** PyPI `https://pypi.org/project/atomzero/4.2.0/`,
   GitHub `https://github.com/byjameson/atom-zero/releases/tag/v4.2.0`, HF
   `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope

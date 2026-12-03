@@ -10,7 +10,8 @@
 - **Seed rule met:** seeds 29 and 17 pass the pre-specified **2-of-3** rule.
   Seed 29 (100 / 91.4 / 95.7 / 20.15) is selected on the both-turn tie-break;
   seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a near-miss (both 90.8%,
-  floor 90.9%). 4.2.0 is published; ModelScope and Studio finishing.
+  floor 90.9%). 4.2.0 is live on all surfaces, including ModelScope and the
+  4.2.0 Studio; `verify_release.py` reports 0 failures.
 - **Published 2026-12-03:** PyPI, HF, GitHub release/tag `v4.2.0`, dev.to, X
   and LinkedIn are live. ModelScope weight shards are uploading; the Studio
   rebuild is running. Medium was skipped because the account shows a
