@@ -40,18 +40,18 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from atomzero import agent_bridge, agent_runner, sandbox  # noqa: E402
 
-TOOL_SYSTEM = """You are a coding controller. Work in small steps.
-Return exactly one JSON object per step, with no prose:
-{"tool":"read_file","args":{"path":"buggy.py"}}
-{"tool":"search","args":{"pattern":"needle","glob":"*.py"}}
-{"tool":"apply_patch","args":{"path":"buggy.py","content":"<complete file>"}}
-{"tool":"apply_patch","args":{"path":"buggy.py","find":"old","replace":"new"}}
-{"tool":"run_tests","args":{"command":"python -m pytest test_buggy.py -q"}}
-{"tool":"finish","args":{"summary":"done"}}
+TOOL_SYSTEM = """You are a coding controller. Reply with exactly one JSON
+object per step and no prose.
 
-Read the file and tests first. Patch only the target file. Run the tests. If
-they fail, read the failure and patch again. Call finish only after a passing
-test run or when you are out of ideas."""
+Tools:
+- read_file: {"tool":"read_file","args":{"path":"buggy.py"}}
+- search: {"tool":"search","args":{"pattern":"needle","glob":"*.py"}}
+- apply_patch: {"tool":"apply_patch","args":{"path":"buggy.py","content":"<complete file>"}} or find/replace
+- run_tests: {"tool":"run_tests","args":{"command":"python -m pytest test_buggy.py -q"}}
+- finish: {"tool":"finish","args":{"summary":"done"}}
+
+Read the target and tests, patch only buggy.py, run the tests, and call finish
+only after a passing test run."""
 
 _TOOLS = ("read_file", "search", "apply_patch", "run_tests", "finish")
 

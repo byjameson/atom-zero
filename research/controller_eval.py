@@ -76,10 +76,36 @@ def _run_one(model, tokenizer, source: Path, target: str, test_command: str,
         "success": result["success"],
         "steps": result["steps"],
         "trace_tools": [item["tool"] for item in result["trace"]],
+        "first_tool": "read_file",
+        "parse_errors": 0,
         "final_tests": result["final_tests"]["passed"],
         "packet_requires_human": packet["requires_human"] is True,
         "packet_sha256": sc.packet_digest(packet),
         "generated_bytes": len(code),
+    }
+
+
+def _run_hf(policy, source: Path, target: str, test_command: str,
+            spec: str) -> dict:
+    controller = sc.Controller(
+        policy, max_steps=8, target_file=target,
+        test_command=test_command)
+    result = controller.run(source, spec=spec)
+    packet = sc._packet(
+        {"name": source.name, "spec": spec, "repository": "."},
+        allowed_files=[target], checks=["pytest:test_buggy.py"])
+    tools = [item["tool"] for item in result["trace"]]
+    return {
+        "name": source.name,
+        "success": result["success"],
+        "steps": result["steps"],
+        "trace_tools": tools,
+        "first_tool": tools[0] if tools else "",
+        "parse_errors": len(result.get("parse_errors", [])),
+        "final_tests": result["final_tests"]["passed"],
+        "packet_requires_human": packet["requires_human"] is True,
+        "packet_sha256": sc.packet_digest(packet),
+        "generated_bytes": len(result.get("final_code", "")),
     }
 
 
@@ -97,6 +123,10 @@ def main(argv=None) -> int:
     parser.add_argument("--mbpp-count", type=int, default=10)
     parser.add_argument("--skip-fresh", action="store_true")
     parser.add_argument("--skip-mbpp", action="store_true")
+    parser.add_argument("--policy", choices=["pipeline", "hf"],
+                        default="pipeline",
+                        help="pipeline uses the deterministic tool sequence; "
+                             "hf lets the model choose every tool call")
     parser.add_argument("--base", default="byjameson/atom-zero-1.5b")
     parser.add_argument("--adapter", default="dist/portfolio/adapters/v1")
     parser.add_argument("--device", default="cuda")
@@ -113,12 +143,18 @@ def main(argv=None) -> int:
 
     if not args.skip_fresh:
         for source in _fresh_tasks(Path(args.fresh_root), args.limit_fresh):
-            row = _run_one(
-                policy.model, policy.tokenizer, source, "buggy.py",
-                "python -m pytest test_buggy.py -q", "", args.base,
-                args.adapter, args.device, args.max_new)
+            if args.policy == "hf":
+                row = _run_hf(
+                    policy, source, "buggy.py",
+                    "python -m pytest test_buggy.py -q", "")
+            else:
+                row = _run_one(
+                    policy.model, policy.tokenizer, source, "buggy.py",
+                    "python -m pytest test_buggy.py -q", "", args.base,
+                    args.adapter, args.device, args.max_new)
             report["fresh"].append(row)
-            print("fresh", row["name"], row["success"], flush=True)
+            print("fresh", row["name"], row["success"],
+                  row.get("first_tool"), row.get("parse_errors"), flush=True)
 
     if not args.skip_mbpp:
         from datasets import load_dataset
@@ -131,22 +167,40 @@ def main(argv=None) -> int:
                 source, target, spec = _mbpp_task(row, root)
             except ValueError:
                 continue
-            result = _run_one(
-                policy.model, policy.tokenizer, source, target,
-                "python -m pytest test_buggy.py -q", spec, args.base,
-                args.adapter, args.device, args.max_new)
+            if args.policy == "hf":
+                result = _run_hf(
+                    policy, source, target,
+                    "python -m pytest test_buggy.py -q", spec)
+            else:
+                result = _run_one(
+                    policy.model, policy.tokenizer, source, target,
+                    "python -m pytest test_buggy.py -q", spec, args.base,
+                    args.adapter, args.device, args.max_new)
             report["mbpp"].append(result)
-            print("mbpp", result["name"], result["success"], flush=True)
+            print("mbpp", result["name"], result["success"],
+                  result.get("first_tool"), result.get("parse_errors"),
+                  flush=True)
 
     for split in ("fresh", "mbpp"):
         rows = report[split]
         report[f"{split}_passed"] = sum(int(r["success"]) for r in rows)
         report[f"{split}_examples"] = len(rows)
+        report[f"{split}_valid_tool_tasks"] = sum(
+            int(r.get("steps", 0) > 0) for r in rows)
+        report[f"{split}_clean_tool_tasks"] = sum(
+            int(r.get("steps", 0) > 0 and r.get("parse_errors", 1) == 0)
+            for r in rows)
+        report[f"{split}_first_read_tasks"] = sum(
+            int(r.get("first_tool") == "read_file") for r in rows)
     Path(args.out).write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "fresh": f"{report['fresh_passed']}/{report['fresh_examples']}",
         "mbpp": f"{report['mbpp_passed']}/{report['mbpp_examples']}",
+        "fresh_valid": f"{report['fresh_valid_tool_tasks']}/{report['fresh_examples']}",
+        "mbpp_valid": f"{report['mbpp_valid_tool_tasks']}/{report['mbpp_examples']}",
+        "fresh_clean": f"{report['fresh_clean_tool_tasks']}/{report['fresh_examples']}",
+        "mbpp_clean": f"{report['mbpp_clean_tool_tasks']}/{report['mbpp_examples']}",
         "out": args.out,
     }, indent=2))
     return 0
