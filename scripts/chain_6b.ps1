@@ -1,0 +1,68 @@
+$ErrorActionPreference = 'Continue'
+$root = 'C:\Users\biris\Desktop\opencode\ai gelistir\atom-zero-clean'
+$statePath = Join-Path $root 'tmp\chain_6b_state.json'
+$logPath = Join-Path $root 'tmp\chain_6b.log'
+$stopPath = Join-Path $root 'tmp\chain_6b_stop'
+
+function Log([string]$msg) {
+    $line = "$(Get-Date -Format o) $msg"
+    Add-Content -Path $logPath -Value $line
+    Write-Output $line
+}
+
+if (Test-Path $stopPath) { Log 'stop marker present'; exit 0 }
+if (Test-Path $statePath) {
+    $state = Get-Content $statePath -Raw | ConvertFrom-Json
+} else {
+    $state = [pscustomobject]@{ prev = 'gkhanava/atom-zero-v6-6b-c'; next = 'd' }
+    $state | ConvertTo-Json | Set-Content $statePath
+}
+
+$status = (kaggle kernels status $state.prev 2>&1 | Out-String).Trim()
+Log "prev=$($state.prev) status=$status"
+if ($status -match 'ERROR|CANCEL') {
+    Log 'previous session failed; chain stopped'
+    Set-Content $stopPath 'failed'
+    exit 1
+}
+if ($status -notmatch 'COMPLETE') { exit 0 }
+
+$logDir = Join-Path $root ("tmp\chain_logs\" + ($state.prev -replace '[/\\]', '_'))
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+kaggle kernels output $state.prev -p $logDir --file-pattern 'train_log.jsonl' 2>&1 | Out-Null
+$logs = @(Get-ChildItem -Path $logDir -Recurse -Filter 'train_log.jsonl' -ErrorAction SilentlyContinue)
+if ($logs.Count -eq 0) {
+    Log 'no train_log.jsonl in completed output; not chaining'
+    exit 1
+}
+$logFile = $logs | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$lines = @(Get-Content $logFile.FullName | Where-Object { $_.Trim() })
+$last = $lines[-1] | ConvertFrom-Json
+$step = [int]$last.step
+Log "last step=$step tokens=$($last.tokens)"
+if ($step -ge 183105) {
+    Log '6B schedule complete; chain stopped'
+    Set-Content $stopPath 'done'
+    exit 0
+}
+
+$next = $state.next
+$nextId = "gkhanava/atom-zero-v6-6b-$next"
+$nextDir = Join-Path $root "kaggle\v6_6b_$next"
+$pushDir = Join-Path $env:TEMP "chain_6b_$next"
+Remove-Item $pushDir -Recurse -Force -ErrorAction SilentlyContinue
+Copy-Item $nextDir $pushDir -Recurse
+$metaPath = Join-Path $pushDir 'kernel-metadata.json'
+$meta = Get-Content $metaPath -Raw | ConvertFrom-Json
+$meta.kernel_sources = @($state.prev)
+$meta | ConvertTo-Json -Depth 6 | Set-Content $metaPath
+$push = kaggle kernels push -p $pushDir 2>&1 | Out-String
+Log "push $nextId from $($state.prev): $($push.Trim())"
+if ($push -notmatch 'successfully pushed') {
+    Log 'push failed; will retry next hour'
+    exit 1
+}
+$state.prev = $nextId
+$state.next = if ($next -eq 'd') { 'e' } else { 'd' }
+$state | ConvertTo-Json | Set-Content $statePath
+Log "state advanced: prev=$($state.prev) next=$($state.next)"
