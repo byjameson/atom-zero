@@ -98,6 +98,9 @@ passes.
 - **Persistence requirement:** use an OVH block volume (or equivalent) for
   `ckpt/model.pt`; do not rely on the notebook disk. The 6B job should resume
   from the last committed checkpoint after any restart.
+- **Launch gate:** start the 6B OVH run only after the 1.5B final bpb clears
+  **1.4738**; the 1.5B run is the recipe de-risk, so a failed final eval must
+  not burn $100 of OVH credit.
 - **Launch script:** `scripts/ovh_v6_6b.sh` (bash syntax checked on the VM).
   Set `CKPT_DIR` to the mounted persistent volume and run it inside an
   A100-40GB OVH notebook/job; it downloads the 12 GB corpus, verifies its
