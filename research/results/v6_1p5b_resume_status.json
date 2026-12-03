@@ -1,9 +1,9 @@
 {
-  "step": 27601,
+  "step": 28601,
   "step_target": 45777,
-  "loss": 2.3027,
-  "val_loss": 2.9688,
-  "interval_tok_s": 55769.0,
-  "eta_hours": 2.97,
-  "checked_utc": "2026-12-03T10:01:33.518053+00:00"
+  "loss": 2.2498,
+  "val_loss": 2.9553,
+  "interval_tok_s": 55725.0,
+  "eta_hours": 2.81,
+  "checked_utc": "2026-12-03T10:12:50.019633+00:00"
 }
