@@ -1,0 +1,67 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "dist/portfolio/adapters/v1",
+  "protocol": [
+    "read_file",
+    "read_file",
+    "apply_patch",
+    "run_tests",
+    "finish"
+  ],
+  "fresh": [
+    {
+      "name": "balanced_brackets",
+      "success": true,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "final_tests": true,
+      "packet_requires_human": true,
+      "packet_sha256": "2863636243be7395cd77d95e2ba6cdf88929ac90f04c19842f755f8afd790d8e",
+      "generated_bytes": 520
+    }
+  ],
+  "mbpp": [
+    {
+      "name": "mbpp_11",
+      "success": true,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "final_tests": true,
+      "packet_requires_human": true,
+      "packet_sha256": "3f4ac3083c886d392951dccedb0c0c0793c5099d737972b82f73496529264448",
+      "generated_bytes": 180
+    },
+    {
+      "name": "mbpp_12",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "551fb437881ce5b5c742e44e1d8f695e64b693ef6d61530ab430b8c0d96638f4",
+      "generated_bytes": 132
+    }
+  ],
+  "fresh_passed": 1,
+  "fresh_examples": 1,
+  "mbpp_passed": 1,
+  "mbpp_examples": 2
+}

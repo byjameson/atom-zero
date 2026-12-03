@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from research import structured_controller as sc
+
+
+def _task(tmp_path: Path) -> Path:
+    task = tmp_path / "task"
+    task.mkdir()
+    (task / "buggy.py").write_text(
+        "def add(a, b):\n    return a - b\n", encoding="utf-8")
+    (task / "test_buggy.py").write_text(
+        "from buggy import add\n\n\ndef test_add():\n"
+        "    assert add(2, 3) == 5\n", encoding="utf-8")
+    return task
+
+
+def test_parse_tool_call_json_and_code_fallback():
+    call = sc.parse_tool_call('{"tool":"read_file","args":{"path":"buggy.py"}}')
+    assert call["tool"] == "read_file"
+    assert call["args"]["path"] == "buggy.py"
+    fallback = sc.parse_tool_call("```python\ndef add(a, b):\n    return a + b\n```")
+    assert fallback["tool"] == "apply_patch"
+    assert "return a + b" in fallback["args"]["content"]
+
+
+def test_tool_session_read_search_patch_finish(tmp_path):
+    session = sc.ToolSession(_task(tmp_path))
+    assert "return a - b" in session.read_file("buggy.py")["content"]
+    assert session.search("def add")["hits"]
+    session.apply_patch("buggy.py", find="a - b", replace="a + b")
+    assert "a + b" in session.read_file("buggy.py")["content"]
+    assert session.finish("done")["finished"] is True
+
+
+def test_controller_scripted_success(tmp_path):
+    source = _task(tmp_path)
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "read_file", "args": {"path": "test_buggy.py"}},
+        {"tool": "apply_patch", "args": {
+            "path": "buggy.py",
+            "content": "def add(a, b):\n    return a + b\n",
+        }},
+        {"tool": "run_tests", "args": {"command": "python -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "fixed"}},
+    ]
+    controller = sc.Controller(sc.ScriptedPolicy(calls), max_steps=6)
+    result = controller.run(source)
+    assert result["success"] is True
+    assert result["error"] == ""
+    assert result["steps"] == 5
+    assert result["final_tests"]["tests_passed"] == 1
+
+
+def test_approval_rejects_missing_or_tampered(tmp_path):
+    packet = sc._packet(
+        {"name": "task", "spec": "fix add", "repository": "."},
+        allowed_files=["buggy.py"], checks=["pytest:test_buggy.py"])
+    approval = tmp_path / "approval.json"
+    with pytest.raises(sc.ToolError):
+        sc.verify_approval(packet, approval)
+    sc.write_approval(packet, approval)
+    assert sc.verify_approval(packet, approval)["decision"] == "approve"
+    data = json.loads(approval.read_text(encoding="utf-8"))
+    data["packet_sha256"] = "0" * 64
+    approval.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(sc.ToolError):
+        sc.verify_approval(packet, approval)
+
+
+def test_apply_gated_requires_approval_and_copies_only_allowed(
+        monkeypatch, tmp_path):
+    source = _task(tmp_path)
+    result = {"workspace": str(tmp_path), "success": True}
+    # The simulated controller wrote the fixed file into its workspace.
+    (tmp_path / "buggy.py").write_text(
+        "def add(a, b):\n    return a + b\n", encoding="utf-8")
+    packet = sc._packet(
+        {"name": "task", "spec": "fix add", "repository": "."},
+        allowed_files=["buggy.py"], checks=["pytest:test_buggy.py"])
+    worktree = tmp_path / "wt"
+    seen = {}
+
+    def fake_prepare(packet, *, repo_root, worktree_root=None):
+        worktree.mkdir()
+        return {"worktree": str(worktree), "status": "prepared"}
+
+    def fake_verify(packet, *, worktree):
+        seen["worktree"] = Path(worktree)
+        return {"status": "verified", "changed": ["buggy.py"]}
+
+    monkeypatch.setattr(sc.agent_runner, "prepare", fake_prepare)
+    monkeypatch.setattr(sc.agent_runner, "verify", fake_verify)
+    with pytest.raises(sc.ToolError):
+        sc.apply_gated(packet, tmp_path / "missing.json",
+                       repo=tmp_path, result=result)
+    approval = tmp_path / "approval.json"
+    sc.write_approval(packet, approval)
+    applied = sc.apply_gated(packet, approval, repo=tmp_path, result=result)
+    assert applied["auto_merged"] is False
+    assert (worktree / "buggy.py").read_text(encoding="utf-8").endswith("a + b\n")
+    assert seen["worktree"] == worktree
