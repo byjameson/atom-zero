@@ -27,6 +27,16 @@
 - **No ASI claim.** 4.2.0 is being published after the seed rule, product
   gate, strict checker and `verify_release.py` pass.
 
+## Next after 4.2.0
+
+- Move to the **1.5B coding controller**: verified propose -> patch -> test ->
+  retry loop, with the existing sandbox and human gate. The 300M product branch
+  is settled.
+- The 6B corpus-v6 run still needs OVH/Kaggle quota or sponsor credit; do not
+  start it on the $2.90 Vast balance.
+- Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
+  product candidate.
+
 ## Earlier 2026-12-03 resume (pre-v26)
 
 - **1.5B v6 pretrain COMPLETE 2026-12-03 15:59.** Final step **45,777 /

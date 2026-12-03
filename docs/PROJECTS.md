@@ -25,8 +25,10 @@ current credit/result is clear.
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj`,
   X `https://x.com/aigokhan/status/2128582155832070237`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/`.
-  Medium was skipped: the account shows a rules-investigation notice. GitHub,
-  X, LinkedIn, Sponsors and the Studio are updated to 4.2.0.
+  Medium was skipped: the account shows a rules-investigation notice. Replied
+  on X to a local-LLM post; the dev.to comment box was blocked by a persistent
+  Twitch billboard. GitHub, X, LinkedIn, Sponsors and the Studio are updated
+  to 4.2.0.
 - **4.1.0 remains the fallback release.** Best-of-2 decoding + hard-zero echo.
   Routed gate: copy **0.810**, key **0.845**, content **0.293043**, benign
   **0.966667**, safety **40/40**, self-harm **16/16**, multi drift **0.2275**,
