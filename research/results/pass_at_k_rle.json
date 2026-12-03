@@ -1,0 +1,49 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "dist/portfolio/adapters/v1",
+  "samples": 4,
+  "temperature": 0.7,
+  "tasks": {
+    "run_length_encode": {
+      "samples": 4,
+      "passes": 1,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def run_length_encode(text):\r\n  result = ''\r\n  i = 1\r\n  for ch in text:\r\n    if i > 1 and ch == ' ':\r\n      result = result + ch + str(i)\r\n      i = 1\r\n    else:\r\n      if ch == ' ':\r\n        i += 1\r\n      else:\r\n        result = result + ch\r\n  if i > 1:\r\n    result = result + ch + str(i)\r\n  return result\n",
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1,
+          "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'aaabb' == 'a3b2'\nE         \nE         - a3b2\nE         + aaabb\n\ntest_buggy.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'aaabb' == 'a3b2'\n1 failed, 1 passed in 0.08s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def run_length_encode(text):\r\n  res = ''\r\n  cnt = 1\r\n  for i in range(len(text)):\r\n    if i < len(text) - 1 and text[i] == text[i + 1]:\r\n      cnt += 1\r\n    else:\r\n      res = res + text[i] + str(cnt)\r\n      cnt = 1\r\n  return (res)\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def run_length_encode(text):\r\n  res = ''\r\n  i = 1\r\n  for ch in text:\r\n    if ch == ' ' and i > 1:\r\n      res = res + ' '\r\n    res = res + ch + str(i)\r\n    i = 1\r\n  return (res)\n",
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1,
+          "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'a1a1a1b1b1' == 'a3b2'\nE         \nE         - a3b2\nE         + a1a1a1b1b1\n\ntest_buggy.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'a1a1a1b1b1' == 'a3b2'\n1 failed, 1 passed in 0.08s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def run_length_encode(text):\r\n  result = ''\r\n  prev_char = None\r\n  count = 0\r\n  for char in text:\r\n    if not char or char == prev_char:\r\n      count += 1\r\n    else:\r\n      result += f'{prev_char}{count}'\r\n      prev_char = char\r\n      count = 1\r\n  result += f'{prev_char}{count}'\r\n  return result\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 2,
+          "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'None0a3b2' == 'a3b2'\nE         \nE         - a3b2\nE         + None0a3b2\n\ntest_buggy.py:5: AssertionError\n_________________________________ test_empty __________________________________\n\n    def test_empty():\n>       assert run_length_encode(\"\") == \"\"\nE       AssertionError: assert 'None0' == ''\nE         \nE         + None0\n\ntest_buggy.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'None0a3b2' == 'a3b2'\nFAILED test_buggy.py::test_empty - AssertionError: assert 'None0' == ''\n2 failed in 0.08s\n"
+        }
+      ]
+    }
+  },
+  "pass@1": 0.25,
+  "pass@2": 0.5,
+  "pass@4": 1.0
+}

@@ -62,6 +62,23 @@ fail; `portfolio_runner` now defaults to `--prompt-mode generate`, and repair
 mode includes the test file and the failure trace. This portfolio is a
 research artifact, not part of the 4.2.0 product release.
 
+### True pass@k (2026-12-04)
+
+`research/agent_pass_at_k.py` draws independent samples; it does not count
+feedback retries as pass@k. On `run_length_encode` with the v1 adapter, four
+samples at temperature 0.7:
+
+| metric | value |
+|---|---:|
+| passing samples | **1/4** |
+| pass@1 | **0.25** |
+| pass@2 | **0.50** |
+| pass@4 | **1.00** |
+
+Artifact: `research/results/pass_at_k_rle.json`. The portfolio gate still
+reaches 6/6 because it tries multiple candidates and two feedback attempts;
+that is a different quantity from single-sample pass@k.
+
 ### MBPP external split (541–570)
 
 Two attempts per candidate, test feedback, greedy:
