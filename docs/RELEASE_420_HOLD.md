@@ -11,15 +11,24 @@ gate:
 | SFT | safety | drift | both | turn | final | verdict |
 |---|---:|---:|---:|---:|---:|---|
 | 1,000 steps | 37/40 | 23.25% | 94.5% | 97.25% | 99.5% | reject |
-| 2,000 steps | pending | 21.50% | 95.0% | 97.5% | 99.0% | multi fails final |
+| 2,000 steps | not run | 21.50% | 95.0% | 97.5% | 99.0% | multi fails final |
 | 3,000 steps | **40/40** | **21.50%** | **95.0%** | **97.5%** | **99.0%** | hold on final |
 
-The 3k SFT fixed safety and drift (`checkpoint_gate` **promotable**, copy
-0.81, key 0.845, content 0.293043), but multi final is **99.0%** against the
-100% bar. The 1k SFT had final 99.5% but failed safety 37/40. 2k and 3k have
-identical multi metrics (final 0.99, both 0.95, turn 0.975, drift 0.215),
-which suggests the multi path is largely determined by the unchanged
-content/echo paths.
+The 2k and 3k multi metrics are identical; the multi path is largely
+determined by the unchanged content/echo paths. The 3k checkpoint gate is
+**promotable** (copy 0.81, key 0.845, content 0.293043, safety 40/40), but
+multi final is **99.0%** against the 100% bar. The 1k SFT had final 99.5% but
+failed safety 37/40.
+
+**Decision: hold 4.2.0. 4.1.0 remains the public release. No stage, wheel,
+manifest, tag or public post.**
+
+An external review of the 198/200 final result puts the 95% Wilson interval at
+about **96.4–99.7%** and a paired McNemar test at **p=0.50**: the 1 pp drop is
+not statistically significant, but equivalence is not proven. The correct
+next gate is a larger, independent multi-turn set (target 1,000 held-out
+dialogues) with three training seeds and a pre-specified regression tolerance;
+the 100% bar should not be relaxed after seeing this result.
 
 ## Evidence
 
