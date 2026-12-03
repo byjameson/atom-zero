@@ -14,8 +14,9 @@ current credit/result is clear.
   non-inferiority check: final **100%**, both **91.4%**, turn **95.7%**, drift
   **20.15%** (baseline 100 / 91.4 / 95.7 / 20.35). Seed 17 also passes
   (100 / 91.1 / 95.55 / 20.15), so the pre-specified **2-of-3** rule is met;
-  seed 23 is a third replication. Seed 29 is selected on the both-turn
-  tie-break. Publishing 4.2.0 now.
+  seed 23 is a near-miss (both 90.8%, floor 90.9%). Seed 29 is selected on the
+  both-turn tie-break. 4.2.0 is published; ModelScope weight shards and the
+  Studio rebuild are in progress.
 - **4.1.0 remains the public release.** Best-of-2 decoding + hard-zero echo.
   Routed gate: copy **0.810**, key **0.845**, content **0.293043**, benign
   **0.966667**, safety **40/40**, self-harm **16/16**, multi drift **0.2275**,

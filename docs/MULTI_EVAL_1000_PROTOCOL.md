@@ -58,11 +58,14 @@ rule:
 |---|---:|---:|---:|---:|---|
 | 29 | 100.0% | 91.4% | 95.7% | 20.15% | yes |
 | 17 | 100.0% | 91.1% | 95.55% | 20.15% | yes |
-| 23 | pending | pending | pending | pending | pending |
+| 23 | 100.0% | 90.8% | 95.4% | 20.00% | no (both -0.6 pp) |
 
 Seed 29 is selected: the two eligible seeds tie on final and drift, and seed
-29 has the higher both-turn rate. Seed 29's product gate, self-harm probe,
-strict checker and the VM suite pass. Per-row files and paired statistics are
-in `research/results/eval1000_v26_rows.jsonl`,
-`research/results/eval1000_v26_s17_rows.jsonl` and the matching `*.json`
+29 has the higher both-turn rate. Seed 23 is a genuine near-miss: its both-turn
+rate is 0.1 pp below the 90.9% floor, so it is recorded as a fail rather than
+rounded into the release. Seed 29's product gate, self-harm probe, strict
+checker and the VM suite pass. Per-row files and paired statistics are in
+`research/results/eval1000_v26_rows.jsonl`,
+`research/results/eval1000_v26_s17_rows.jsonl`,
+`research/results/eval1000_v26_s23_rows.jsonl` and the matching `*.json`
 files.

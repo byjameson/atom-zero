@@ -39,12 +39,13 @@ The pre-specified protocol requires **2 of 3** SFT seeds to pass. The same
 |---|---:|---:|---:|---:|---|
 | 29 | 100.0% | 91.4% | 95.7% | 20.15% | **yes** |
 | 17 | 100.0% | 91.1% | 95.55% | 20.15% | **yes** |
-| 23 | pending | pending | pending | pending | pending |
+| 23 | 100.0% | 90.8% | 95.4% | 20.00% | no (both -0.6 pp) |
 
 **2 of 3 met** with seeds 29 and 17. Seed 29 is selected: both eligible seeds
 tie on final (100%) and drift (20.15%); seed 29 has the higher both-turn rate
-(91.4% vs 91.1%). Seed 29's product gate, self-harm probe and strict checker
-already pass. Seed 23 is still running as a third replication.
+(91.4% vs 91.1%). Seed 23 missed the both-turn margin by 0.1 pp (90.8% vs the
+90.9% floor) but improved drift. Seed 29's product gate, self-harm probe and
+strict checker already pass.
 
 ## 200-row product gate
 

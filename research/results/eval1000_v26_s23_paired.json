@@ -1,0 +1,24 @@
+{
+  "baseline": "research\\results\\eval1000_v24_rows.jsonl",
+  "baseline_both_rate": 0.914,
+  "baseline_drift_rate": 0.2035,
+  "baseline_final_rate": 1.0,
+  "candidates": {
+    "eval1000_v26_s23_rows.jsonl": {
+      "both_delta": -0.006,
+      "both_rate": 0.908,
+      "drift_delta": -0.0034999999999999754,
+      "drift_rate": 0.2,
+      "final_delta": 0.0,
+      "final_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "final_rate": 1.0,
+      "mcnemar_b": 0,
+      "mcnemar_c": 0,
+      "mcnemar_p": 1.0
+    }
+  },
+  "examples": 1000
+}

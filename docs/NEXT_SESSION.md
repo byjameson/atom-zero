@@ -9,8 +9,8 @@
   100 / 91.4 / 95.7 / 20.35.
 - **Seed rule met:** seeds 29 and 17 pass the pre-specified **2-of-3** rule.
   Seed 29 (100 / 91.4 / 95.7 / 20.15) is selected on the both-turn tie-break;
-  seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a third replication.
-  Publishing 4.2.0.
+  seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a near-miss (both 90.8%,
+  floor 90.9%). 4.2.0 is published; ModelScope and Studio finishing.
 - **Packaged router fixed:** `src/atomzero/routed.py` now sends safety,
   factual and identity turns to the identity path, matching
   `research/routed_model.py`; a regression test keeps them in sync. Wheel
