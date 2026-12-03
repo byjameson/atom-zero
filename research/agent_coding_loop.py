@@ -108,11 +108,9 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
         if prompt_mode == "generate" and not last_error:
             doc, signature = _task_spec(task, current)
             instruction = (
-                "Write the complete Python file for this task. The tests below "
-                "are the specification.\n"
+                "Write a Python function for this task.\n"
                 f"{doc}\n"
                 f"Signature: {signature}\n"
-                f"Tests:\n{test_text or 'not available'}\n"
                 "Return only the complete function code in one Python code block.")
         else:
             instruction = (
