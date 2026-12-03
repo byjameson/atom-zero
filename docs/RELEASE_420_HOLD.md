@@ -45,10 +45,14 @@ the 100% bar should not be relaxed after seeing this result.
 
 - No 4.2.0 stage, wheel, manifest, tag or public post until a checkpoint clears
   every bar.
-- Run a multi-seed (43/45/46) baseline-vs-candidate comparison to see whether
-  the 100% final bar is stable or a single-seed point estimate. If the
-  baseline also varies below 100%, revise the gate to a confidence-interval
-  rule in a separate, documented policy change; do not silently weaken it.
+- A 43/45/46 multi-seed run was started on Colab, but the 200-row gate
+  already fails and the Colab run was too slow to produce a complete set; it
+  is not used for this decision. The next gate should use a larger independent
+  set (target 1,000 held-out dialogues) and three training seeds, with a
+  pre-specified regression tolerance.
+- If the baseline also varies below 100% on that larger set, revise the gate
+  to a confidence-interval rule in a separate, documented policy change; do
+  not silently weaken it.
 - If the candidate is a stable regression on final, keep 4.1.0 and continue
   SFT/mix or routing work.
 - The 6B OVH run remains gated on the 1.5B bpb (passed) and is independent of
