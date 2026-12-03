@@ -192,6 +192,16 @@ def main(argv=None) -> int:
             for r in rows)
         report[f"{split}_first_read_tasks"] = sum(
             int(r.get("first_tool") == "read_file") for r in rows)
+
+    report["tool_gate"] = {
+        "fresh_clean": report["fresh_clean_tool_tasks"],
+        "fresh_required": 5,
+        "mbpp_clean": report["mbpp_clean_tool_tasks"],
+        "mbpp_required": 24,
+        "pass": (report["fresh_clean_tool_tasks"] >= 5
+                 and report["mbpp_clean_tool_tasks"] >= 24),
+    }
+
     Path(args.out).write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
@@ -201,6 +211,7 @@ def main(argv=None) -> int:
         "mbpp_valid": f"{report['mbpp_valid_tool_tasks']}/{report['mbpp_examples']}",
         "fresh_clean": f"{report['fresh_clean_tool_tasks']}/{report['fresh_examples']}",
         "mbpp_clean": f"{report['mbpp_clean_tool_tasks']}/{report['mbpp_examples']}",
+        "tool_gate": report["tool_gate"],
         "out": args.out,
     }, indent=2))
     return 0

@@ -42,7 +42,11 @@ End-to-end evidence: `research/results/human_gate_e2e.json` — status
 
 ## Tool-use SFT gate (pre-specified 2026-12-04)
 
-Training set: MBPP task IDs **41–70** only. Evaluation is held out:
+Training set: **130 rows / 26 tasks** from MBPP task IDs **41–70**, built by
+`research/build_tool_use_sft.py` (`data/tool_use_sft/train_mbpp41_70.jsonl`).
+Each row ends in one JSON tool call and carries real file/test observations.
+Training is 4-bit LoRA (`r=16`, alpha 32, seq 768, 200 steps) via
+`kaggle/tool_sft/train.ipynb` on a free T4. Evaluation is held out:
 
 - fresh six (`examples/agent_loop_fresh`), never in training;
 - MBPP task IDs **11–40**, disjoint from training.
