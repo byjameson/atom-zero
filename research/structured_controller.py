@@ -248,12 +248,16 @@ class Controller:
     def __init__(self, policy, *, max_steps: int = 8,
                  target_file: str = "buggy.py",
                  test_command: str = "python -m pytest test_buggy.py -q",
-                 keep: bool = False):
+                 keep: bool = False, patch_provider=None):
         self.policy = policy
         self.max_steps = max_steps
         self.target_file = target_file
         self.test_command = test_command
         self.keep = keep
+        # Optional callback (target, current_code, spec) -> code. The tool
+        # model chooses apply_patch; this lets a second code model supply the
+        # actual patch without changing the tool protocol.
+        self.patch_provider = patch_provider
 
     def run(self, source_dir: Path, *, spec: str = "") -> dict:
         workspace = Path(tempfile.mkdtemp(prefix="atomzero-controller-"))
@@ -288,6 +292,19 @@ class Controller:
                 messages.append({"role": "assistant", "content": output})
                 try:
                     call = parse_tool_call(output)
+                    if (call.get("tool") == "apply_patch"
+                            and self.patch_provider is not None):
+                        provider_call = dict(call)
+                        provider_args = dict(provider_call.get("args") or {})
+                        provider_args.pop("find", None)
+                        provider_args.pop("replace", None)
+                        provider_args["content"] = self.patch_provider(
+                            self.target_file,
+                            target.read_text(encoding="utf-8")
+                            if target.is_file() else "",
+                            spec)
+                        provider_call["args"] = provider_args
+                        call = provider_call
                     result = session.execute(call)
                 except ToolError as exc:
                     error = str(exc)

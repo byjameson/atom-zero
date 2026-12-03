@@ -63,6 +63,27 @@ def test_controller_scripted_success(tmp_path):
     assert result["final_tests"]["tests_passed"] == 1
 
 
+def test_patch_provider_supplies_two_model_content(tmp_path):
+    source = _task(tmp_path)
+    python = Path(sys.executable).as_posix()
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "apply_patch", "args": {
+            "path": "buggy.py", "content": "def add(a, b):\n    return 0\n"}},
+        {"tool": "run_tests", "args": {
+            "command": f"{python} -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=5,
+        test_command=f"{python} -m pytest test_buggy.py -q",
+        patch_provider=lambda target, current, spec: (
+            "def add(a, b):\n    return a + b\n"))
+    result = controller.run(source)
+    assert result["success"] is True
+    assert result["final_code"].strip().endswith("return a + b")
+
+
 def test_approval_rejects_missing_or_tampered(tmp_path):
     packet = sc._packet(
         {"name": "task", "spec": "fix add", "repository": "."},

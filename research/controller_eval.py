@@ -78,6 +78,8 @@ def _run_one(model, tokenizer, source: Path, target: str, test_command: str,
         "trace_tools": [item["tool"] for item in result["trace"]],
         "first_tool": "read_file",
         "parse_errors": 0,
+        "patch_calls": sum(
+            int(item["tool"] == "apply_patch") for item in result["trace"]),
         "final_tests": result["final_tests"]["passed"],
         "packet_requires_human": packet["requires_human"] is True,
         "packet_sha256": sc.packet_digest(packet),
@@ -102,6 +104,38 @@ def _run_hf(policy, source: Path, target: str, test_command: str,
         "trace_tools": tools,
         "first_tool": tools[0] if tools else "",
         "parse_errors": len(result.get("parse_errors", [])),
+        "patch_calls": sum(int(t == "apply_patch") for t in tools),
+        "final_tests": result["final_tests"]["passed"],
+        "packet_requires_human": packet["requires_human"] is True,
+        "packet_sha256": sc.packet_digest(packet),
+        "generated_bytes": len(result.get("final_code", "")),
+    }
+
+
+def _run_two(tool_policy, code_proposer, source: Path, target: str,
+             test_command: str, spec: str) -> dict:
+    def provider(target_file: str, current: str, task_spec: str) -> str:
+        task = coding.CodingTask(
+            name=source.name, source_dir=source, target_file=target_file,
+            test_command=[], prompt=task_spec)
+        return code_proposer(task, current, "")
+
+    controller = sc.Controller(
+        tool_policy, max_steps=8, target_file=target,
+        test_command=test_command, patch_provider=provider)
+    result = controller.run(source, spec=spec)
+    packet = sc._packet(
+        {"name": source.name, "spec": spec, "repository": "."},
+        allowed_files=[target], checks=["pytest:test_buggy.py"])
+    tools = [item["tool"] for item in result["trace"]]
+    return {
+        "name": source.name,
+        "success": result["success"],
+        "steps": result["steps"],
+        "trace_tools": tools,
+        "first_tool": tools[0] if tools else "",
+        "parse_errors": len(result.get("parse_errors", [])),
+        "patch_calls": sum(int(t == "apply_patch") for t in tools),
         "final_tests": result["final_tests"]["passed"],
         "packet_requires_human": packet["requires_human"] is True,
         "packet_sha256": sc.packet_digest(packet),
@@ -123,27 +157,53 @@ def main(argv=None) -> int:
     parser.add_argument("--mbpp-count", type=int, default=10)
     parser.add_argument("--skip-fresh", action="store_true")
     parser.add_argument("--skip-mbpp", action="store_true")
-    parser.add_argument("--policy", choices=["pipeline", "hf"],
+    parser.add_argument("--policy", choices=["pipeline", "hf", "two"],
                         default="pipeline",
                         help="pipeline uses the deterministic tool sequence; "
-                             "hf lets the model choose every tool call")
+                             "hf lets one model choose every tool call; two "
+                             "uses the tool adapter for calls and the code "
+                             "adapter for apply_patch content")
     parser.add_argument("--base", default="byjameson/atom-zero-1.5b")
     parser.add_argument("--adapter", default="dist/portfolio/adapters/v1")
+    parser.add_argument("--tool-adapter", default="")
+    parser.add_argument("--code-adapter", default="dist/portfolio/adapters/v1")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=256)
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
-    policy = sc.HFPolicy(args.base, args.adapter, args.device, args.max_new)
+    tool_policy = None
+    code_proposer = None
+    if args.policy == "two":
+        tool_adapter = args.tool_adapter or args.adapter
+        tool_policy = sc.HFPolicy(
+            args.base, tool_adapter, args.device, args.max_new)
+        code_policy = sc.HFPolicy(
+            args.base, args.code_adapter, args.device, args.max_new)
+        code_proposer = coding.hf_proposer(
+            args.base, args.device, max_new=args.max_new,
+            adapter=args.code_adapter, prompt_mode="generate",
+            model=code_policy.model, tokenizer=code_policy.tokenizer)
+        policy = tool_policy
+    else:
+        tool_adapter = ""
+        policy = sc.HFPolicy(args.base, args.adapter, args.device, args.max_new)
     report = {
         "base": args.base, "adapter": args.adapter,
+        "tool_adapter": args.tool_adapter,
+        "code_adapter": args.code_adapter,
+        "policy": args.policy,
         "protocol": ["read_file", "read_file", "apply_patch", "run_tests", "finish"],
         "fresh": [], "mbpp": [],
     }
 
     if not args.skip_fresh:
         for source in _fresh_tasks(Path(args.fresh_root), args.limit_fresh):
-            if args.policy == "hf":
+            if args.policy == "two":
+                row = _run_two(
+                    tool_policy, code_proposer, source, "buggy.py",
+                    "python -m pytest test_buggy.py -q", "")
+            elif args.policy == "hf":
                 row = _run_hf(
                     policy, source, "buggy.py",
                     "python -m pytest test_buggy.py -q", "")
@@ -167,7 +227,11 @@ def main(argv=None) -> int:
                 source, target, spec = _mbpp_task(row, root)
             except ValueError:
                 continue
-            if args.policy == "hf":
+            if args.policy == "two":
+                result = _run_two(
+                    tool_policy, code_proposer, source, target,
+                    "python -m pytest test_buggy.py -q", spec)
+            elif args.policy == "hf":
                 result = _run_hf(
                     policy, source, target,
                     "python -m pytest test_buggy.py -q", spec)
@@ -192,6 +256,8 @@ def main(argv=None) -> int:
             for r in rows)
         report[f"{split}_first_read_tasks"] = sum(
             int(r.get("first_tool") == "read_file") for r in rows)
+        report[f"{split}_patch_tasks"] = sum(
+            int(r.get("patch_calls", 0) > 0) for r in rows)
 
     report["tool_gate"] = {
         "fresh_clean": report["fresh_clean_tool_tasks"],
@@ -211,6 +277,8 @@ def main(argv=None) -> int:
         "mbpp_valid": f"{report['mbpp_valid_tool_tasks']}/{report['mbpp_examples']}",
         "fresh_clean": f"{report['fresh_clean_tool_tasks']}/{report['fresh_examples']}",
         "mbpp_clean": f"{report['mbpp_clean_tool_tasks']}/{report['mbpp_examples']}",
+        "fresh_patch": f"{report['fresh_patch_tasks']}/{report['fresh_examples']}",
+        "mbpp_patch": f"{report['mbpp_patch_tasks']}/{report['mbpp_examples']}",
         "tool_gate": report["tool_gate"],
         "out": args.out,
     }, indent=2))
