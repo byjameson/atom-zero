@@ -1,11 +1,15 @@
 # 300M @ 6B tokens — pretrain runbook
 
 Status: **running on Kaggle 2x T4 (session C).** OVH AI Training still returns
-402/quota exceeded (ticket `CS17285984`); the $200 FREETRIAL credit is active
-but unused. Kaggle kernel `gkhanava/atom-zero-v6-6b-c` started fresh on
-2026-12-04 with the DDP scaler fix, `--grad-accum 4` (6B tokens on 2 GPUs) and
-a 10.5 h timeout; it saves `ckpt/model.pt` every 200 steps. Session A is
-invalid (NaN at step 10,000) and is never resumed.
+402/quota exceeded (ticket `CS17285984`); on 2026-12-04 the create form accepted
+`a100-1-gpu` ($3.35/h) but the submit call returned `Request failed with status
+code 402`, so the $200 FREETRIAL credit remains unusable. Kaggle kernel
+`gkhanava/atom-zero-v6-6b-c` started fresh on 2026-12-04 with the DDP scaler
+fix, `--grad-accum 4` (6B tokens on 2 GPUs) and a 10.5 h timeout; it saves
+`ckpt/model.pt` every 200 steps and streams `train_log.jsonl` to the log page.
+Measured **12.2k tokens/s**, so a full 6B pass needs ~136 GPU-hours and will be
+chained across sessions. Session A is invalid (NaN at step 10,000) and is
+never resumed.
 
 ## Why this run
 

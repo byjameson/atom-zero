@@ -71,19 +71,24 @@
   `read_file`/`apply_patch`/`run_tests`/`finish`; the v1 code adapter supplies
   the patch. Held-out: fresh **4/6**, MBPP **11/30**; valid tool gate **passes**
   (fresh clean 5/6, MBPP clean 29/30; first `read_file` 6/6 and 30/30;
-  patched 5/6 and 30/30). This beats tool-SFT alone (2/6, 9/30) and matches
-  the v1 pipeline on MBPP, but is below 6/6 on fresh.
-  Artifact: `research/results/two_model_eval_v1.json`.
-- **Failure modes:** `balanced_brackets` never called `apply_patch`;
-  `run_length_encode` applied a bad code patch. Next: force an apply attempt
-  before `run_tests` and improve the code prompt, then rerun.
+  patched 5/6 and 30/30). Artifact: `research/results/two_model_eval_v1.json`.
+- **Two-model v2 (2026-12-04):** if the tool model calls `run_tests` before any
+  patch, the controller forces one code-model `apply_patch`. Held-out: fresh
+  **5/6**, MBPP **11/30**, clean 5/6 and 29/30, patched 6/6 and 30/30, gate
+  passes. `balanced_brackets` is fixed; the only fresh failure is
+  `run_length_encode` (the code model's patch fails the tests). This matches
+  the v1 pipeline on MBPP and is one task short on fresh.
+  Artifact: `research/results/two_model_eval_v2.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
-- **Next:** run true pass@k across the fresh-six (done: 0.667 / 0.833 / 1.000)
-  and improve tool selection before adding the structured controller to the
-  product path.
-- The 6B corpus-v6 run still needs OVH/Kaggle quota or sponsor credit; do not
-  start it on the $2.90 Vast balance.
+- **Next:** improve patch quality on the last fresh failure and run true
+  pass@k on the two-model policy before adding it to the product path.
+- **6B session C is running on Kaggle 2x T4** (`atom-zero-v6-6b-c`, fresh
+  start, DDP scaler fix, 6B-token steps, streaming log). Measured ~12.2k
+  tok/s, so a full pass is ~136 GPU-hours; it will be chained across 10.5 h
+  sessions. OVH AI Training still returns **402 Payment Required** on
+  `a100-1-gpu` (confirmed 2026-12-04), so the $200 credit remains unusable
+  until support enables the GPU quota. Do not start on the $2.90 Vast balance.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 
