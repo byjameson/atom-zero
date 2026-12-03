@@ -1,8 +1,7 @@
 # Atom Zero 4.2.0 evidence — v26
 
-Status: **release candidate; 2-of-3 seed replication in progress**
-(2026-12-03). This supersedes the earlier v25 hold only after the seed rule
-passes.
+Status: **released and verified 2026-12-03.** The 2-of-3 seed rule passed
+(seeds 29 and 17). This supersedes the earlier v25 hold.
 
 ## What changed
 
@@ -87,6 +86,22 @@ router is covered by a regression test against the research router.
 - `research/results/gate_v26_candidate.json` (candidate registry entry).
 - `research/results/release_4_2_check.json` (strict checker).
 - Private HF: `byjameson/atom-zero-300m-4.2.0-v26`.
+
+## Publication
+
+- PyPI `atomzero 4.2.0`, HF `byjameson/atom-zero-300m` (public, 4.75 GB
+  model.pt), GitHub release/tag `v4.2.0` with wheel/sdist assets, ModelScope
+  `byjameson/atom-zero-300m` (567 shards + numeric-order join), and the 63M
+  Studio at 4.2.0 are live.
+- `scripts/verify_release.py --version 4.2.0 --require-manifest
+  --require-weights --devto-url ...` returns **0 failures**.
+- New posts: dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj`,
+  X `https://x.com/aigokhan/status/2128582155832070237`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/`.
+  Medium was skipped because the account shows a rules-investigation notice.
+- GitHub repo description, profile bio, Sponsors profile, X bio, LinkedIn
+  headline, HF/ModelScope cards and the Studio title are 4.2.0.
 
 ## Decision
 
