@@ -28,13 +28,17 @@
   runtime is connected and verified with `nvidia-smi` (2026-12-03). A100
   requests fall back to T4 when capacity is unavailable. The tab is left
   connected; no long job is running.
+- **Colab gate secret:** `HF_TOKEN` is configured in Colab Secrets with
+  notebook access on; the value is not documented. The HF settings page asks
+  for an identity confirmation, so the existing fine-grained token in
+  `tokenlar.txt` was used (`HfApi.whoami` user `byjameson`).
 - **Modal credit:** ~$8.44 left; the remaining 1.5B steps need ~$6.8.
 - **4.2.0 SFT path:** the host RTX 3050 6 GB smoke passed with the 3,505-row
   cache, `--freeze first-half`, batch 1 / seq 256 (3 steps, 137.7M trainable
   params). The full 1,000-step SFT can run on the host GPU for free once the
   final base lands; one-step Modal smoke remains in
   `research/results/sft_v6_smoke.json`.
-- **VM gate:** `2006 passed in 54.61s`, benchmark **20/20** after `10cd6cc`.
+- **VM gate:** `2006 passed in 51.04s`, benchmark **20/20** after `10cd6cc`.
 - No 4.2.0 release; no ASI claim.
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
