@@ -98,6 +98,10 @@ passes.
 - **Persistence requirement:** use an OVH block volume (or equivalent) for
   `ckpt/model.pt`; do not rely on the notebook disk. The 6B job should resume
   from the last committed checkpoint after any restart.
+- **Launch script:** `scripts/ovh_v6_6b.sh` (bash syntax checked on the VM).
+  Set `CKPT_DIR` to the mounted persistent volume and run it inside an
+  A100-40GB OVH notebook/job; it downloads the 12 GB corpus, verifies its
+  size, and resumes from `$CKPT_DIR/model.pt`.
 - **Colab Pro is active on `gokhancava@gmail.com`** (corrected 2026-12-03).
   The earlier CPU-only check was made on the wrong Google account. The
   current runtime is a **Tesla T4 15 GB** (`nvidia-smi` verified, CUDA 13.0).
