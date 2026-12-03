@@ -124,8 +124,8 @@ current credit/result is clear.
 - **Free GPU stack works.** Modal T4 built the image, downloaded the 4.1
   bundle, extracted the echo path, trained and evaluated. Kaggle has **45 h
   GPU + 20 h TPU**; the duplicate code-SFT kernel was deleted to save quota.
-  Colab Pro is logged in but could not assign a T4 backend at this moment;
-  retry later. Modal is the primary GPU path.
+  Colab Pro is active on `gokhancava@gmail.com`; a Tesla T4 is verified
+  (A100 is demand-based and falls back to T4). Modal is the primary GPU path.
 - **MBPP code SFT: first run negative.** Modal T4, 374 MBPP train rows, 30
   held-out test tasks, 300 steps, max_seq 384, lr 1e-6: train loss **1.184**,
   pass@1/2/3 **0.0**. The stored samples are empty (`code: "\\n"`).
@@ -445,8 +445,10 @@ current credit/result is clear.
   **6,000,003,750 tokens** (12 GB, validated, public on HF); the run is ~40.6 h,
   ~**$27.5** on Vast or ~**$136** on OVH A100. Kaggle has **45 h** GPU + Colab
   quota, **0 used**, phone verified, but the batch smoke is still `QUEUED` and
-  the interactive notebook with **GPU T4×2** stayed “Starting”. Colab connects
-  **CPU only** in the browser; its CLI is Linux/macOS only. At ~73 h on 2×T4,
+  the interactive notebook with **GPU T4×2** stayed “Starting”. Colab now
+  verifies a **T4 GPU** on the active Pro account (`gokhancava@gmail.com`);
+  A100 is demand-based and falls back to T4. Its CLI is Linux/macOS only. At
+  ~73 h on 2×T4,
   6B needs ~two quota cycles. See `docs/FREE_6B_PLAN.md`.
 
 ## 2. Streamft (separate product)

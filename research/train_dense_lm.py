@@ -306,12 +306,17 @@ def main() -> int:
             scaler.scale(loss / args.grad_accum).backward()
             total_loss += float(loss.detach())
             seen += args.batch * args.seq
-        scaler.unscale_(optimizer)
         if ddp:
+            # Average scaled gradients before unscaling so every rank sees the
+            # same values and makes the same inf/NaN decision inside
+            # scaler.step(). Doing this after unscale_ let one rank skip while
+            # another stepped, which diverged the shards and produced NaN
+            # weights in the 2xT4 run (step 10,000).
             for param in model.parameters():
                 if param.grad is not None:
                     dist.all_reduce(param.grad, op=dist.ReduceOp.SUM)
                     param.grad.div_(world)
+        scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
         scaler.update()

@@ -6,7 +6,8 @@ stopped cleanly at step 25,851 / 45,777; the last committed checkpoint is
 `research/modal_pretrain_v6.py --gpu a100` (the script uses `--resume`).
 The 6B Kaggle session `atom-zero-v6-6b-a` is **RUNNING in the cloud** and
 continues after the PC shutdown; it writes `ckpt/model.pt` every 200 steps.
-Session B is prepared at `kaggle/v6_6b_b`. No Colab sessions.
+Session B is prepared at `kaggle/v6_6b_b`. Colab Pro (`gokhancava@gmail.com`)
+has a verified **Tesla T4 15 GB** runtime; A100 falls back to T4 when busy.
 
 At ~73 h on 2×T4, 6B needs about **two 45 h cycles**; it cannot finish in one
 week on this quota.
@@ -27,7 +28,7 @@ week on this quota.
 |---|---|---:|
 | Modal free credit | ~$19.6 left → ~9 h A100 | ~1.6–1.8B tokens |
 | Kaggle GPU | 30 h/week, T4×2 | ~2.4B tokens/week |
-| Colab free | a few T4 hours, unreliable | marginal |
+| Colab Pro (active) | T4 15 GB verified; A100 demand-based | a few T4 hours/day |
 | OVH | $200 credit, GPU jobs 402 | blocked |
 
 So: **Modal (~1.8B) + one week of Kaggle (~2.4B) + a second Kaggle week
@@ -93,10 +94,12 @@ passes.
   is still quota-blocked.
 - No instance was created, so no OVH charge. CPU notebooks remain available;
   GPU waits on OVH support/quota.
-- **Colab (same check):** Runtime → Change runtime type still offers only
-  Python 3 / R / Julia + High-RAM; there is **no T4/A100 accelerator**. A100
-  is behind the paid “Upgrade to Google AI Ultra”. No Colab session was left
-  running.
+- **Colab Pro is active on `gokhancava@gmail.com`** (corrected 2026-12-03).
+  The earlier CPU-only check was made on the wrong Google account. The
+  current runtime is a **Tesla T4 15 GB** (`nvidia-smi` verified, CUDA 13.0).
+  Requesting A100 shows “The selected GPU type was not available. You are now
+  connected to a T4.” A100 is demand-based on Pro; keep T4 as the reliable
+  fallback.
 
 ## 2026-12-03 status
 
@@ -123,6 +126,20 @@ passes.
   completes.
 - At 9.3k tok/s, 6B is ~179 h, so the 45 h/week quota needs ~4 sessions. The
   checkpoint is the unit of progress.
+
+## 2026-12-03 Kaggle 6B session A result — invalid (NaN)
+
+- `gkhanava/atom-zero-v6-6b-a` finished **COMPLETE** after **37,928.6 s**
+  (10.5 h) on **2×T4**, output 6.9 GB.
+- It reached **step 11,651** (382M tokens, ~10.4k tok/s) but **diverged at
+  step 10,000**: `{"step": 10000, "val_loss": NaN}` and every logged loss
+  after that is `NaN`. The saved checkpoint is unusable.
+- Likely cause: the manual-gradient DDP path averaged gradients **after**
+  `scaler.unscale_`, so one rank could skip an inf step while the other
+  stepped, diverging the shards. Fixed in `research/train_dense_lm.py` by
+  averaging the **scaled** gradients before unscaling.
+- Session B stays unpushed until the fix is validated; do not resume from
+  A's checkpoint. The 6B path remains ~179 h on 2×T4 even without NaN.
 
 ## 2026-12-02 1.5B v6 de-risk run (running)
 
@@ -152,8 +169,9 @@ passes.
 - Interactive Kaggle notebook had **GPU T4 x2 selected**, but the session
   stayed “Starting”; the smoke kernel was then deleted and the tab closed.
 - Colab browser runtime connected **CPU only** (`cuda False`, no
-  `nvidia-smi`); the runtime dialog has no GPU accelerator. The Colab session
-  was terminated from “Manage sessions”; no active Colab sessions remain.
+  `nvidia-smi`) on the wrong Google account; the runtime dialog had no GPU
+  accelerator. (Corrected 2026-12-03: Pro is active on `gokhancava@gmail.com`;
+  **Tesla T4 15 GB verified**.) That session was terminated; no long job runs.
 - Kaggle home showed no active events after the smoke kernel was deleted.
 - Adapters are staged privately in
   `byjameson/atom-zero-coding-portfolio` (private HF, 14 files).

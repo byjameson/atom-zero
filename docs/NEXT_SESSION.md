@@ -28,7 +28,10 @@
   ```
   Session B is prepared at `kaggle/v6_6b_b` (`kernel_sources` = A); push it
   after A completes and its checkpoint is verified.
-- **Colab:** no active sessions; CPU-only account.
+- **Colab:** Pro **is active on `gokhancava@gmail.com`**; a Tesla T4 15 GB
+  runtime is connected and verified with `nvidia-smi` (2026-12-03). A100
+  requests fall back to T4 when capacity is unavailable. The tab is left
+  connected; no long job is running.
 - **Modal credit:** ~$10.9 left after the stop; enough for the remaining
   1.5B steps + final eval, not the full SFT.
 - **4.2.0 SFT path:** one-step smoke passed (`research/results/sft_v6_smoke.json`);
@@ -246,8 +249,9 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   CS17285984** is open (New, priority 4 Low) requesting the GPU quota. The
   full 374 v4 completed on Modal A100 (specialist; see above). Kaggle quota is
   **45 h**, 0 used, phone verified, but the batch smoke is still `QUEUED` and
-  the interactive **GPU T4×2** session stayed “Starting”; Colab is CPU-only in
-  the browser. Adapters are staged privately in
+  the interactive **GPU T4×2** session stayed “Starting”; Colab looked CPU-only
+  in the browser (later corrected: Pro was active on the other Google account;
+  a T4 is verified). Adapters are staged privately in
   `byjameson/atom-zero-coding-portfolio`. See `docs/FREE_6B_PLAN.md`.
 - **Fresh agent holdout (done):** six never-trained tasks; base **4/6**, v1
   **5/6**, v2 **4/6 pass@1 / 5/6 pass@k**. Base fails `run_length_encode` and
