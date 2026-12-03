@@ -17,7 +17,17 @@ current credit/result is clear.
   seed 23 is a near-miss (both 90.8%, floor 90.9%). Seed 29 is selected on the
   both-turn tie-break. 4.2.0 is published; ModelScope weight shards and the
   Studio rebuild are in progress.
-- **4.1.0 remains the public release.** Best-of-2 decoding + hard-zero echo.
+- **4.2.0 links:** PyPI `https://pypi.org/project/atomzero/4.2.0/`,
+  GitHub `https://github.com/byjameson/atom-zero/releases/tag/v4.2.0`, HF
+  `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
+  `https://modelscope.cn/models/byjameson/atom-zero-300m` (shards uploading).
+- **4.2.0 posts:** dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj`,
+  X `https://x.com/aigokhan/status/2128582155832070237`, LinkedIn
+  `https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/`.
+  Medium was skipped: the account shows a rules-investigation notice. GitHub,
+  X, LinkedIn, Sponsors and the Studio are updated to 4.2.0.
+- **4.1.0 remains the fallback release.** Best-of-2 decoding + hard-zero echo.
   Routed gate: copy **0.810**, key **0.845**, content **0.293043**, benign
   **0.966667**, safety **40/40**, self-harm **16/16**, multi drift **0.2275**,
   final **1.0**, both **0.93**, turn **0.965**. PyPI/HF/ModelScope/GitHub/tag
@@ -68,8 +78,8 @@ current credit/result is clear.
   X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
   Medium skipped.
-- **Sponsor appeal (urgent).** Vast credit ~**$3.44**; one 4090 is running the
-  1,000-row seed evals and will be destroyed immediately after.
+- **Sponsor appeal (urgent).** Vast credit ~**$2.90**, no instance running.
+  The 1,000-row seed evals are complete and the instance was destroyed.
   Posts: dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
   X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent

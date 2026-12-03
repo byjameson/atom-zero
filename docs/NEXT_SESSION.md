@@ -11,6 +11,10 @@
   Seed 29 (100 / 91.4 / 95.7 / 20.15) is selected on the both-turn tie-break;
   seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a near-miss (both 90.8%,
   floor 90.9%). 4.2.0 is published; ModelScope and Studio finishing.
+- **Published 2026-12-03:** PyPI, HF, GitHub release/tag `v4.2.0`, dev.to, X
+  and LinkedIn are live. ModelScope weight shards are uploading; the Studio
+  rebuild is running. Medium was skipped because the account shows a
+  rules-investigation notice.
 - **Packaged router fixed:** `src/atomzero/routed.py` now sends safety,
   factual and identity turns to the identity path, matching
   `research/routed_model.py`; a regression test keeps them in sync. Wheel
