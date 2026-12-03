@@ -30,9 +30,22 @@
 
 ## Next after 4.2.0
 
-- Move to the **1.5B coding controller**: verified propose -> patch -> test ->
-  retry loop, with the existing sandbox and human gate. The 300M product branch
-  is settled.
+- **1.5B coding controller, local first result.** The host RTX 3050 reproduces
+  the fresh-six portfolio gate with generation prompts: base **3/6**, 6-model
+  portfolio **6/6**. The v1 adapter solves `run_length_encode`,
+  `roman_to_int` and `balanced_brackets`; base solves `dedupe_preserve`,
+  `matrix_transpose` and `safe_divide`.
+- **Prompt-mode fix:** the adapters were trained on "write a Python function"
+  prompts; the old "fix this file" prompt made both base and v1 fail.
+  `portfolio_runner --prompt-mode generate` is now the default; repair mode
+  includes the test file and failure trace.
+- **True pass@k:** on `run_length_encode` with v1, four independent samples at
+  T=0.7 give **1/4**, pass@1 **0.25**, pass@2 **0.50**, pass@4 **1.00**
+  (`research/results/pass_at_k_rle.json`). This is independent sampling, not
+  feedback retries.
+- **Next:** run true pass@k across the fresh-six, then add the structured tool
+  protocol (`read_file`, `search`, `apply_patch`, `run_tests`, `finish`) and a
+  human-gated packet path before calling it a controller.
 - The 6B corpus-v6 run still needs OVH/Kaggle quota or sponsor credit; do not
   start it on the $2.90 Vast balance.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
