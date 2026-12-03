@@ -75,26 +75,29 @@ def _task_spec(task: CodingTask, current: str) -> tuple[str, str]:
 
 
 def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
-                adapter: str = "", prompt_mode: str = "repair"):
+                adapter: str = "", prompt_mode: str = "repair",
+                model=None, tokenizer=None):
     """Proposer backed by a Hugging Face chat model (the 1.5B bridge)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(
-        model_name, trust_remote_code=True)
-    # Load through CPU with low_cpu_mem_usage instead of passing a CUDA
-    # device_map. On Windows the latter can hit the page-file limit while
-    # safetensors is mmapped (OSError 1455) before the weights reach the GPU.
-    dtype = torch.float32 if device == "cpu" else torch.float16
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name, dtype=dtype, low_cpu_mem_usage=True,
-        trust_remote_code=True)
-    if adapter:
-        from peft import PeftModel
+    if tokenizer is None:
+        tokenizer = AutoTokenizer.from_pretrained(
+            model_name, trust_remote_code=True)
+    if model is None:
+        # Load through CPU with low_cpu_mem_usage instead of passing a CUDA
+        # device_map. On Windows the latter can hit the page-file limit while
+        # safetensors is mmapped (OSError 1455) before the weights reach the GPU.
+        dtype = torch.float32 if device == "cpu" else torch.float16
+        model = AutoModelForCausalLM.from_pretrained(
+            model_name, dtype=dtype, low_cpu_mem_usage=True,
+            trust_remote_code=True)
+        if adapter:
+            from peft import PeftModel
 
-        model = PeftModel.from_pretrained(model, adapter)
-    model.to(device)
-    model.eval()
+            model = PeftModel.from_pretrained(model, adapter)
+        model.to(device)
+        model.eval()
 
     def propose(task: CodingTask, current: str, last_error: str) -> str:
         if prompt_mode == "generate" and not last_error:
