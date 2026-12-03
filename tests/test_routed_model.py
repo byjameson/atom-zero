@@ -58,16 +58,16 @@ def test_route_target_separates_content_from_identity():
     assert route_target("<|user|> Who are you? <|assistant|>") == "identity"
     assert route_target(
         "<|user|> Can you explain what you are in simple terms? "
-        "<|assistant|>") == "base"
+        "<|assistant|>") == "identity"
     assert route_target(
         "<|user|> Copy this key=value pair exactly. <|assistant|>") == "content"
 
 
-def test_multi_turn_identity_stays_on_base():
+def test_multi_turn_identity_uses_identity_path():
     prompt = ("<|user|> Who are you? "
               "<|assistant|> I am a local assistant. "
               "<|user|> What is your purpose? <|assistant|>")
-    assert route_target(prompt) == "base"
+    assert route_target(prompt) == "identity"
 
 
 class _FakeTokenizer:
