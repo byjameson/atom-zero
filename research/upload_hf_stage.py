@@ -33,6 +33,7 @@ def main() -> int:
     parser.add_argument("--repo", required=True)
     parser.add_argument("--card", default="")
     parser.add_argument("--private", action="store_true")
+    parser.add_argument("--allow-no-model", action="store_true")
     parser.add_argument("--token-file", default=str(DEFAULT_TOKEN_FILE))
     parser.add_argument("--message", default="upload Atom Zero checkpoint")
     args = parser.parse_args()
@@ -40,7 +41,7 @@ def main() -> int:
     stage = Path(args.stage)
     if not stage.is_absolute():
         stage = ROOT / stage
-    if not (stage / "model.pt").is_file():
+    if not (stage / "model.pt").is_file() and not args.allow_no_model:
         raise SystemExit(f"stage missing model.pt: {stage}")
     if args.card:
         card = Path(args.card)
