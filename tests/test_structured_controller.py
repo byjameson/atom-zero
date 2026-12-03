@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from research import controller_eval as ce
 from research import structured_controller as sc
 
 
@@ -82,6 +83,35 @@ def test_patch_provider_supplies_two_model_content(tmp_path):
     result = controller.run(source)
     assert result["success"] is True
     assert result["final_code"].strip().endswith("return a + b")
+
+
+def test_two_model_path_uses_code_proposer(tmp_path):
+    source = _task(tmp_path)
+    python = Path(sys.executable).as_posix()
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "apply_patch", "args": {
+            "path": "buggy.py", "content": "def add(a, b):\n    return 0\n"}},
+        {"tool": "run_tests", "args": {
+            "command": f"{python} -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+
+    class FakeTool:
+        def __init__(self):
+            self.i = 0
+
+        def __call__(self, messages):
+            call = calls[min(self.i, len(calls) - 1)]
+            self.i += 1
+            return json.dumps(call)
+
+    result = ce._run_two(
+        FakeTool(), lambda task, current, error: "def add(a, b):\n    return a + b\n",
+        source, "buggy.py", f"{python} -m pytest test_buggy.py -q", "")
+    assert result["success"] is True
+    assert result["patch_calls"] == 1
+    assert "apply_patch" in result["trace_tools"]
 
 
 def test_approval_rejects_missing_or_tampered(tmp_path):
