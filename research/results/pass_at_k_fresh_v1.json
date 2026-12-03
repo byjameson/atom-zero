@@ -1,0 +1,239 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "dist/portfolio/adapters/v1",
+  "samples": 4,
+  "temperature": 0.7,
+  "tasks": {
+    "balanced_brackets": {
+      "samples": 4,
+      "passes": 3,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def balanced_brackets(text):\r\n  stack = []\r\n  pairs = {')': '(', ']': '[', '}': '{'}\r\n  for ch in text:\r\n    if ch in pairs.values():\r\n      stack.append(ch)\r\n    elif ch in pairs:\r\n      if stack.pop() != pairs[ch]:\r\n        return False\r\n    else:\r\n      return False\r\n  return not stack\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def balanced_brackets(text): \r\n    stack = []\r\n    for char in text: \r\n        if char in ['(','{','[']: \r\n            stack.append(char) \r\n        else: \r\n            if not stack: \r\n                return False\r\n            current_char = stack.pop()\r\n            if current_char == '(' and char != ')': \r\n                return False\r\n            if current_char == '{' and char != '}': \r\n                return False\r\n            if current_char == '[' and char != ']': \r\n                return False\r\n    if stack: \r\n        return False\r\n    return True\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def balanced_brackets(text):\r\n    stack = []\r\n    opening = set('([{')\r\n    closing = set(')]]')\r\n    mapping = dict(zip(opening, closing))\r\n\r\n    for char in text:\r\n        if char in opening:\r\n            stack.append(char)\r\n        elif char in closing:\r\n            if not stack or mapping[stack.pop()] != char:\r\n                return False\r\n    return not stack\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 2,
+          "output": "s ________________________\n\n    def test_wrong_nesting_and_counts():\n>       assert balanced_brackets(\"([)]\") is False\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_buggy.py:10: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = '([)]'\n\n    def balanced_brackets(text):\n    \n        stack = []\n    \n        opening = set('([{')\n    \n        closing = set(')]]')\n    \n        mapping = dict(zip(opening, closing))\n    \n    \n    \n        for char in text:\n    \n            if char in opening:\n    \n                stack.append(char)\n    \n            elif char in closing:\n    \n>               if not stack or mapping[stack.pop()] != char:\n                                ^^^^^^^^^^^^^^^^^^^^\nE               KeyError: '['\n\nbuggy.py:21: KeyError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_balanced - KeyError: '['\nFAILED test_buggy.py::test_wrong_nesting_and_counts - KeyError: '['\n2 failed in 0.08s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def balanced_brackets(text):\r\n  stack = []\r\n  opening = set(['(', '[', '{'])\r\n  closing = set([')', ']', '}'])\r\n  for c in text:\r\n    if c in opening:\r\n        stack.append(c)\r\n    elif c in closing:\r\n        if len(stack) == 0:\r\n            return False\r\n        else:\r\n            last_open = stack.pop()\r\n            if not matches(last_open, c):\r\n                return False\r\n  return len(stack) == 0\r\n \r\ndef matches(open, close):\r\n    opens = '([{'\r\n    closers = ')]}'\r\n    return opens.index(open) == closers.index(close)\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        }
+      ]
+    },
+    "dedupe_preserve": {
+      "samples": 4,
+      "passes": 1,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "from collections import OrderedDict\r\ndef dedupe_preserve(items):\r\n    result = OrderedDict()\r\n    for k in list(items):\r\n        if not result:\r\n            result[k] = True\r\n        else:\r\n            result[k] = False\r\n    return result.items()\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 2,
+          "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_keeps_first_order ____________________________\n\n    def test_keeps_first_order():\n>       assert dedupe_preserve([3, 1, 3, 2, 1]) == [3, 1, 2]\nE       assert odict_items([..., (2, False)]) == [3, 1, 2]\nE         \nE         Use -v to get more diff\n\ntest_buggy.py:5: AssertionError\n____________________________ test_empty_and_unique ____________________________\n\n    def test_empty_and_unique():\n>       assert dedupe_preserve([]) == []\nE       assert odict_items([]) == []\nE         \nE         Use -v to get more diff\n\ntest_buggy.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_keeps_first_order - assert odict_items([..., (2, F...\nFAILED test_buggy.py::test_empty_and_unique - assert odict_items([]) == []\n2 failed in 0.08s\n"
+        },
+        {
+          "sample": 1,
+          "code": "from itertools import groupby\r\ndef dedupe_preserve(items):\r\n    return [key for key, group in groupby(items)]\n",
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1,
+          "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_keeps_first_order ____________________________\n\n    def test_keeps_first_order():\n>       assert dedupe_preserve([3, 1, 3, 2, 1]) == [3, 1, 2]\nE       assert [3, 1, 3, 2, 1] == [3, 1, 2]\nE         \nE         At index 2 diff: 3 != 2\nE         Left contains 2 more items, first extra item: 2\nE         Use -v to get more diff\n\ntest_buggy.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_keeps_first_order - assert [3, 1, 3, 2, 1] == [3, ...\n1 failed, 1 passed in 0.08s\n"
+        },
+        {
+          "sample": 2,
+          "code": "from collections import OrderedDict\r\ndef dedupe_preserve(items):\r\n    return list(OrderedDict.fromkeys(items))\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 3,
+          "code": "from collections import OrderedDict\r\n\r\ndef dedupe_preserve(items):\r\n    result = OrderedDict()\r\n    for k in items:\r\n        if k not in result:\r\n            result[k] = 0\r\n        result[k] += 1\r\n    return result\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 2,
+          "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_keeps_first_order ____________________________\n\n    def test_keeps_first_order():\n>       assert dedupe_preserve([3, 1, 3, 2, 1]) == [3, 1, 2]\nE       assert OrderedDict([..., 2), (2, 1)]) == [3, 1, 2]\nE         \nE         Use -v to get more diff\n\ntest_buggy.py:5: AssertionError\n____________________________ test_empty_and_unique ____________________________\n\n    def test_empty_and_unique():\n>       assert dedupe_preserve([]) == []\nE       assert OrderedDict() == []\nE         \nE         Use -v to get more diff\n\ntest_buggy.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_keeps_first_order - assert OrderedDict([..., 2), (...\nFAILED test_buggy.py::test_empty_and_unique - assert OrderedDict() == []\n2 failed in 0.08s\n"
+        }
+      ]
+    },
+    "matrix_transpose": {
+      "samples": 4,
+      "passes": 4,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def matrix_transpose(matrix):\r\n  transposed = [[matrix[j][i] for j in range(len(matrix))] for i in range(len(matrix[0]))]\r\n  return transposed\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def matrix_transpose(matrix):\r\n  result = [[matrix[j][i] for j in range(len(matrix))] for i in range(len(matrix[0]))]\r\n  return result\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def matrix_transpose(matrix):\r\n  return [list(x) for x in zip(*matrix)]\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def matrix_transpose(matrix):\r\n  result = [[0 for col in range(len(matrix))] \r\n               for row in range(len(matrix[0]))] \r\n  for i in range(len(matrix)):\r\n      for j in range(len(matrix[0])):\r\n          result[j][i] = matrix[i][j] \r\n  return result\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        }
+      ]
+    },
+    "roman_to_int": {
+      "samples": 4,
+      "passes": 3,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def roman_to_int(text):\r\n        rom_val = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\r\n        int_val = 0\r\n        for i in range(len(text)):\r\n            if i > 0 and rom_val[text[i]] > rom_val[text[i - 1]]:\r\n                int_val += rom_val[text[i]] - 2 * \\\r\n                    rom_val[text[i - 1]]\r\n            else:\r\n                int_val += rom_val[text[i]]\r\n        return int_val\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 1,
+          "output": "le_name)\n..\\..\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1204: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_buggy.py:1: in <module>\n    from buggy import roman_to_int\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\atomzero-passk-kor4j32m\\buggy.py\", line 12\nE       \nE       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_buggy.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.20s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def roman_to_int(text):\r\n    roman = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\r\n    result = 0\r\n    for i in range(len(text)):\r\n        if i > 0 and roman[text[i]] > roman[text[i - 1]]:\r\n            result += roman[text[i]] - 2 * roman[text[i - 1]]\r\n        else:\r\n            result += roman[text[i]]\r\n    return result\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def roman_to_int(text):\r\n    rom_val = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\r\n    int_val = 0\r\n    for i in range(len(text)):\r\n        if i > 0 and rom_val[text[i]] > rom_val[text[i - 1]]:\r\n            int_val += rom_val[text[i]] - 2 * rom_val[text[i - 1]]\r\n        else:\r\n            int_val += rom_val[text[i]]\r\n    return int_val\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def roman_to_int(text):\r\n    roman = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\r\n    result = 0\r\n    i = 0\r\n    while i < len(text):\r\n        if (i + 1) < len(text) and roman[text[i]] < roman[text[i + 1]]:\r\n            result -= roman[text[i]]\r\n        else:\r\n            result += roman[text[i]]\r\n        i += 1\r\n    return result\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        }
+      ]
+    },
+    "run_length_encode": {
+      "samples": 4,
+      "passes": 1,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def run_length_encode(text):\r\n  result = ''\r\n  i = 1\r\n  for ch in text:\r\n    if i > 1 and ch == ' ':\r\n      result = result + ch + str(i)\r\n      i = 1\r\n    else:\r\n      if ch == ' ':\r\n        i += 1\r\n      else:\r\n        result = result + ch\r\n  if i > 1:\r\n    result = result + ch + str(i)\r\n  return result\n",
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1,
+          "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'aaabb' == 'a3b2'\nE         \nE         - a3b2\nE         + aaabb\n\ntest_buggy.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'aaabb' == 'a3b2'\n1 failed, 1 passed in 0.06s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def run_length_encode(text):\r\n  res = ''\r\n  cnt = 1\r\n  for i in range(len(text)):\r\n    if i < len(text) - 1 and text[i] == text[i + 1]:\r\n      cnt += 1\r\n    else:\r\n      res = res + text[i] + str(cnt)\r\n      cnt = 1\r\n  return (res)\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.01s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def run_length_encode(text):\r\n  res = ''\r\n  i = 1\r\n  for ch in text:\r\n    if ch == ' ' and i > 1:\r\n      res = res + ' '\r\n    res = res + ch + str(i)\r\n    i = 1\r\n  return (res)\n",
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1,
+          "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'a1a1a1b1b1' == 'a3b2'\nE         \nE         - a3b2\nE         + a1a1a1b1b1\n\ntest_buggy.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'a1a1a1b1b1' == 'a3b2'\n1 failed, 1 passed in 0.07s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def run_length_encode(text):\r\n  result = ''\r\n  prev_char = None\r\n  count = 0\r\n  for char in text:\r\n    if not char or char == prev_char:\r\n      count += 1\r\n    else:\r\n      result += f'{prev_char}{count}'\r\n      prev_char = char\r\n      count = 1\r\n  result += f'{prev_char}{count}'\r\n  return result\n",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_failed": 2,
+          "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n__________________________________ test_runs __________________________________\n\n    def test_runs():\n>       assert run_length_encode(\"aaabb\") == \"a3b2\"\nE       AssertionError: assert 'None0a3b2' == 'a3b2'\nE         \nE         - a3b2\nE         + None0a3b2\n\ntest_buggy.py:5: AssertionError\n_________________________________ test_empty __________________________________\n\n    def test_empty():\n>       assert run_length_encode(\"\") == \"\"\nE       AssertionError: assert 'None0' == ''\nE         \nE         + None0\n\ntest_buggy.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_buggy.py::test_runs - AssertionError: assert 'None0a3b2' == 'a3b2'\nFAILED test_buggy.py::test_empty - AssertionError: assert 'None0' == ''\n2 failed in 0.07s\n"
+        }
+      ]
+    },
+    "safe_divide": {
+      "samples": 4,
+      "passes": 4,
+      "rows": [
+        {
+          "sample": 0,
+          "code": "def safe_divide(a, b):\r\n  return None if b == 0 else a / b\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 1,
+          "code": "def safe_divide(a, b):\r\n  if b == 0:\r\n    return None\r\n  else:\r\n    return a / b\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+        },
+        {
+          "sample": 2,
+          "code": "def safe_divide(a, b):\r\n  if b == 0:\r\n    return None\r\n  else:\r\n    return a / b\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+        },
+        {
+          "sample": 3,
+          "code": "def safe_divide(a, b):\r\n    if b == 0:\r\n        return None\r\n    return a / b\n",
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0,
+          "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+        }
+      ]
+    }
+  },
+  "pass@1": 0.6666666666666666,
+  "pass@2": 0.8333333333333334,
+  "pass@4": 1.0
+}

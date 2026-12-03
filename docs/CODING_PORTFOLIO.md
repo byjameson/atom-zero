@@ -79,6 +79,20 @@ Artifact: `research/results/pass_at_k_rle.json`. The portfolio gate still
 reaches 6/6 because it tries multiple candidates and two feedback attempts;
 that is a different quantity from single-sample pass@k.
 
+Across the six fresh tasks with v1, four independent samples each:
+
+| task | passing samples |
+|---|---:|
+| balanced_brackets | 3/4 |
+| dedupe_preserve | 1/4 |
+| matrix_transpose | 4/4 |
+| roman_to_int | 3/4 |
+| run_length_encode | 1/4 |
+| safe_divide | 4/4 |
+| **aggregate** | **pass@1 0.667, pass@2 0.833, pass@4 1.000** |
+
+Artifact: `research/results/pass_at_k_fresh_v1.json`.
+
 ### MBPP external split (541–570)
 
 Two attempts per candidate, test feedback, greedy:
