@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -39,6 +40,7 @@ def test_tool_session_read_search_patch_finish(tmp_path):
 
 def test_controller_scripted_success(tmp_path):
     source = _task(tmp_path)
+    python = Path(sys.executable).as_posix()
     calls = [
         {"tool": "read_file", "args": {"path": "buggy.py"}},
         {"tool": "read_file", "args": {"path": "test_buggy.py"}},
@@ -46,10 +48,14 @@ def test_controller_scripted_success(tmp_path):
             "path": "buggy.py",
             "content": "def add(a, b):\n    return a + b\n",
         }},
-        {"tool": "run_tests", "args": {"command": "python -m pytest test_buggy.py -q"}},
+        {"tool": "run_tests", "args": {
+            "command": f"{python} -m pytest test_buggy.py -q",
+        }},
         {"tool": "finish", "args": {"summary": "fixed"}},
     ]
-    controller = sc.Controller(sc.ScriptedPolicy(calls), max_steps=6)
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=6,
+        test_command=f"{python} -m pytest test_buggy.py -q")
     result = controller.run(source)
     assert result["success"] is True
     assert result["error"] == ""
@@ -86,11 +92,11 @@ def test_apply_gated_requires_approval_and_copies_only_allowed(
     worktree = tmp_path / "wt"
     seen = {}
 
-    def fake_prepare(packet, *, repo_root, worktree_root=None):
+    def fake_prepare(packet, *, repo_root, base="main", worktree_root=None):
         worktree.mkdir()
         return {"worktree": str(worktree), "status": "prepared"}
 
-    def fake_verify(packet, *, worktree):
+    def fake_verify(packet, *, worktree, base="main"):
         seen["worktree"] = Path(worktree)
         return {"status": "verified", "changed": ["buggy.py"]}
 

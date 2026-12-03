@@ -1,0 +1,52 @@
+{
+  "approval": {
+    "packet_sha256": "3fcb6193fd51460de8683f34612da4b49aa5efcfe942e848aec1b6a1111460c1",
+    "decision": "approve",
+    "approved_by": "human",
+    "approved_at": "2026-12-04T00:00:00Z"
+  },
+  "prepared": {
+    "status": "prepared",
+    "worktree": "C:\\Users\\biris\\AppData\\Local\\Temp\\atomzero-gate-95xh02w9\\wt",
+    "branch": "agent/controller-add",
+    "packet_path": "C:\\Users\\biris\\AppData\\Local\\Temp\\atomzero-gate-95xh02w9\\wt\\.agent-task.json",
+    "auto_applied": false
+  },
+  "verified": {
+    "status": "verified",
+    "worktree": "C:\\Users\\biris\\AppData\\Local\\Temp\\atomzero-gate-95xh02w9\\wt",
+    "changed_files": [
+      "buggy.py"
+    ],
+    "out_of_scope": [],
+    "gate": {
+      "checks": [
+        {
+          "name": "test_buggy.py",
+          "kind": "pytest",
+          "target": "test_buggy.py",
+          "ok": true,
+          "status": "pass",
+          "exit_code": 0,
+          "duration_ms": 1187,
+          "output": ".                                                                        [100%]\n1 passed in 0.02s"
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "manual_required": 0
+      },
+      "ok": true,
+      "auto_apply": false,
+      "weights_changed": false,
+      "method": "allowlisted_evaluation_gate_v1"
+    },
+    "ok": true,
+    "auto_merge": false,
+    "auto_apply": false,
+    "weights_changed": false
+  },
+  "auto_merged": false
+}

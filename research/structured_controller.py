@@ -366,11 +366,12 @@ def verify_approval(packet: dict, approval_file: Path) -> dict:
 
 
 def apply_gated(packet: dict, approval_file: Path, *, repo: Path,
-                result: dict, worktree_root: Path | None = None) -> dict:
+                result: dict, worktree_root: Path | None = None,
+                base: str = "main") -> dict:
     """Verify approval, prepare a worktree and copy the verified file(s)."""
     approval = verify_approval(packet, approval_file)
     prepared = agent_runner.prepare(
-        packet, repo_root=repo, worktree_root=worktree_root)
+        packet, repo_root=repo, base=base, worktree_root=worktree_root)
     worktree = Path(prepared["worktree"])
     for name in packet["allowed_files"]:
         source = Path(result["workspace"]) / name
@@ -379,7 +380,7 @@ def apply_gated(packet: dict, approval_file: Path, *, repo: Path,
         target = worktree / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    verified = agent_runner.verify(packet, worktree=worktree)
+    verified = agent_runner.verify(packet, worktree=worktree, base=base)
     return {
         "approval": approval,
         "prepared": prepared,
