@@ -1,0 +1,92 @@
+# Structured coding controller (research prototype)
+
+Status 2026-12-04: **prototype, not part of 4.2.0.** The tool protocol and the
+human-gated packet path work; the 1.5B model's zero-shot tool selection does
+not yet work. The measured pipeline uses the model to generate the patch and a
+deterministic controller to execute the tools.
+
+## Protocol
+
+The model or policy emits one JSON object per step:
+
+| tool | arguments | purpose |
+|---|---|---|
+| `read_file` | `path` | read the target or test file |
+| `search` | `pattern`, `glob` | find lines across the workspace |
+| `apply_patch` | `path`, `content` or `find`/`replace` | write a complete file or one exact replacement |
+| `run_tests` | `command` | run the sandboxed tests |
+| `finish` | `summary` | stop and report |
+
+The executor rejects absolute paths, `..`, unknown tools and unexpected
+arguments. The step budget is bounded (default 8). A failing test is returned
+as an observation; the policy may patch and retry, but a test pass is decided
+only by the test command.
+
+## Human-gated packet path
+
+1. The controller builds an `agentzero.agent_bridge` packet with
+   `requires_human: true`, `auto_start: false` and only the allowed file
+   (`buggy.py`) plus the allowlisted check (`pytest:test_buggy.py`).
+2. A human must write an approval file containing the packet SHA-256,
+   `decision: "approve"` and the approver name.
+3. `apply_gated` refuses a missing/tampered approval, prepares an isolated
+   `agent_runner` worktree, copies only the allowed files, and runs
+   `agent_runner.verify` (scope check + allowlisted pytest gate).
+4. It never merges, pushes, tags or publishes. `auto_merged` is always
+   `false` in the result.
+
+End-to-end evidence: `research/results/human_gate_e2e.json` — status
+`verified`, changed file `buggy.py`, out-of-scope `[]`, gate `1/1` passed,
+`auto_merged: false`.
+
+## Measured results
+
+### Pipeline controller (model patch + deterministic tool sequence)
+
+`read_file` target, `read_file` tests, `apply_patch`, `run_tests`, `finish`:
+
+| split | result | artifact |
+|---|---:|---|
+| fresh six | **6/6** | `research/results/structured_controller_eval.json` |
+| MBPP test 11–40 | **11/30** | same |
+
+The fresh tasks all pass with the v1 adapter. MBPP uses one greedy generation
+per task with the generation prompt; it is not pass@k and not a repair loop.
+
+### Zero-shot tool selection (negative)
+
+The 1.5B model with the tool schema does not reliably choose tools. On
+`run_length_encode` it repeated the schema examples, then called `run_tests`
+seven times without reading or patching. Result: failure after 7 steps
+(`research/results/structured_controller_hf_rle.json`). This is the next
+capability gap, not a harness failure.
+
+## Commands
+
+```powershell
+$env:PYTHONPATH="src;."
+$env:HF_HUB_OFFLINE="1"
+
+# scripted protocol check (no model)
+python research/structured_controller.py `
+  --task-dir examples/agent_loop_fresh/run_length_encode `
+  --policy scripted --script tmp/controller_script.json `
+  --out research/results/structured_controller_rle.json `
+  --packet-out tmp/structured_packet.json
+
+# model patch through the tool pipeline
+python research/controller_eval.py `
+  --fresh-root examples/agent_loop_fresh --mbpp-count 30 `
+  --base byjameson/atom-zero-1.5b --adapter dist/portfolio/adapters/v1 `
+  --out research/results/structured_controller_eval.json
+```
+
+## Limits
+
+- The 1.5B model is not yet a tool-using controller; the pipeline is a
+  scaffold. Calling this recursive self-improvement would be false.
+- MBPP 11/30 is one sample per task, not pass@k; the earlier v1 pass@1 was
+  13/30 on a different split.
+- The human gate is a real approval-file check, but the human UI is still a
+  JSON file, not a product workflow.
+- The sandbox is the existing Python/process sandbox, not OS-level isolation.

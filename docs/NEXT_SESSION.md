@@ -43,9 +43,21 @@
   T=0.7 give **1/4**, pass@1 **0.25**, pass@2 **0.50**, pass@4 **1.00**
   (`research/results/pass_at_k_rle.json`). This is independent sampling, not
   feedback retries.
-- **Next:** run true pass@k across the fresh-six, then add the structured tool
-  protocol (`read_file`, `search`, `apply_patch`, `run_tests`, `finish`) and a
-  human-gated packet path before calling it a controller.
+- **Structured controller implemented (2026-12-04).** `research/structured_controller.py`
+  provides `read_file`, `search`, `apply_patch`, `run_tests` and `finish`; the
+  human gate is an `agent_bridge` packet plus a packet-hash approval, then an
+  isolated `agent_runner` worktree and scope/test verify. End-to-end gate:
+  `research/results/human_gate_e2e.json` (verified, 1/1 check, no merge).
+- **Structured evaluation:** fresh six **6/6**, MBPP test 11–40 **11/30**
+  (`research/results/structured_controller_eval.json`). This uses the model's
+  generated patch through the deterministic tool pipeline.
+- **Negative tool-selection result:** the 1.5B model does not zero-shot choose
+  tools; it repeats the schema and calls `run_tests` without reading/patching
+  (`research/results/structured_controller_hf_rle.json`). Next: few-shot/tool
+  SFT or a stronger controller; do not call this recursive self-improvement.
+- **Next:** run true pass@k across the fresh-six (done: 0.667 / 0.833 / 1.000)
+  and improve tool selection before adding the structured controller to the
+  product path.
 - The 6B corpus-v6 run still needs OVH/Kaggle quota or sponsor credit; do not
   start it on the $2.90 Vast balance.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future

@@ -93,6 +93,11 @@ Across the six fresh tasks with v1, four independent samples each:
 
 Artifact: `research/results/pass_at_k_fresh_v1.json`.
 
+The structured tool controller and its human-gated packet path are documented
+in [`STRUCTURED_CONTROLLER.md`](STRUCTURED_CONTROLLER.md): fresh six **6/6**,
+MBPP 11–40 **11/30**, with a separate negative result for zero-shot tool
+selection.
+
 ### MBPP external split (541–570)
 
 Two attempts per candidate, test feedback, greedy:
