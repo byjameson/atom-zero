@@ -47,9 +47,14 @@ def run() -> dict:
     report = None
     if out.exists():
         report = json.loads(out.read_text(encoding="utf-8"))
+        saved = Path("/models/atom-zero-300m-v6-1p5b/eval_v6_final.json")
+        saved.write_text(json.dumps(report, indent=2) + "\n",
+                         encoding="utf-8")
+        models.commit()
     return {"returncode": result.returncode,
             "tail": (result.stdout + result.stderr)[-5000:],
-            "report": report}
+            "report": report,
+            "report_path": "/models/atom-zero-300m-v6-1p5b/eval_v6_final.json"}
 
 
 @app.local_entrypoint()
