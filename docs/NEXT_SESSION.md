@@ -2,22 +2,25 @@
 
 ## Resume 2026-12-03 (after overnight shutdown)
 
-- **1.5B v6 pretrain resumed 2026-12-03 12:39 on Modal A100.** It resumed
-  from the step 25,500 checkpoint at ~55k tok/s; at step 27,001 the loss is
-  2.31 and the val loss 2.97. Checkpoint:
-  `/models/atom-zero-300m-v6-1p5b/model.pt`; log `train_log.jsonl` on the
-  `atom-zero-models` volume. ETA to 45,777 is ~3.1 h. RNG resume fixes
-  `4ed3e28` / `acd52de` are live on GitHub.
-  Check progress:
-  ```powershell
-  python -m modal app list
-  python -m modal volume get atom-zero-models /atom-zero-300m-v6-1p5b/train_log.jsonl research\results\v6_1p5b_train_log.jsonl --force
-  ```
-  Then run the final eval:
-  ```powershell
-  python -m modal run --detach research/modal_eval_v6.py
-  ```
-  Latest verified bpb: **1.3099** at 491.5M tokens vs 4.1.0 general 1.4738.
+- **1.5B v6 pretrain COMPLETE 2026-12-03 15:59.** Final step **45,777 /
+  45,777**, loss **2.0638**, **1,500,020,736 tokens**, returncode 0. Final
+  bpb **1.1717** vs 4.1.0 general **1.4738** (**-20.5%**), loss 2.5882 vs
+  3.2554, ppl 13.31 vs 25.93 on 64 held-out v6 chunks. Report:
+  `research/results/eval_v6_final.json`.
+- **Base stripped and uploaded:** 594,267,967 bytes, SHA-256
+  `97813f7d64cee008024c876d1d5118c3d631158c7b0aa730ea2dcce69d5244aa`, step
+  45,777. Private HF `byjameson/atom-zero-300m-v6-base` contains model,
+  tokenizer, config, eval, log and manifests.
+- **Host SFT complete:** 1,000 steps in **6.9 min** on the RTX 3050. Eval loss
+  **2.9346 → 2.5563** (-12.9%), content loss **3.2443 → 2.9446**, exact
+  **0 → 0.005** (1/200). Checkpoint `checkpoints/atom-zero-300m-v6-sft`;
+  artifacts `research/results/sft300_v6base.json` and `_compare.json`.
+- **4.2.0 RC bundle built:** `checkpoints/atom-zero-300m-routed-v25`,
+  3,565,484,823 bytes, router version **4.2.0**, base = v6 SFT, content/echo =
+  4.1.0 paths. Private HF `byjameson/atom-zero-300m-4.2.0-rc`.
+- **4.2.0 gate running on Colab T4** via `colab/gate_420.ipynb` (best-of-2
+  multi, product suite with `--min-copy-exact 0.81`, candidate gate, strict
+  checker).
 - **6B Kaggle `atom-zero-v6-6b-a` COMPLETE but INVALID.** It ran 10.5 h on
   2×T4 and reached step 11,651, but `val_loss` became `NaN` at step 10,000 and
   every later loss is `NaN`; the saved checkpoint is unusable. Do **not**
@@ -26,18 +29,13 @@
   before unscaling so all ranks agree on inf. The 6B path remains ~179 h.
 - **Colab:** Pro **is active on `gokhancava@gmail.com`**; a Tesla T4 15 GB
   runtime is connected and verified with `nvidia-smi` (2026-12-03). A100
-  requests fall back to T4 when capacity is unavailable. The tab is left
-  connected; no long job is running.
+  requests fall back to T4 when capacity is unavailable.
 - **Colab gate secret:** `HF_TOKEN` is configured in Colab Secrets with
   notebook access on; the value is not documented. The HF settings page asks
   for an identity confirmation, so the existing fine-grained token in
   `tokenlar.txt` was used (`HfApi.whoami` user `byjameson`).
-- **Modal credit:** ~$8.44 left; the remaining 1.5B steps need ~$6.8.
-- **4.2.0 SFT path:** the host RTX 3050 6 GB smoke passed with the 3,505-row
-  cache, `--freeze first-half`, batch 1 / seq 256 (3 steps, 137.7M trainable
-  params). The full 1,000-step SFT can run on the host GPU for free once the
-  final base lands; one-step Modal smoke remains in
-  `research/results/sft_v6_smoke.json`.
+- **Modal credit:** ~$2.0 left after the final eval and strip; the training
+  run itself completed. OVH remains untouched.
 - **VM gate:** `2006 passed in 51.04s`, benchmark **20/20** after `10cd6cc`.
 - No 4.2.0 release; no ASI claim.
 

@@ -1,0 +1,45 @@
+[
+  {
+    "bpb": 1.1716904648614703,
+    "bytes": 104425,
+    "checkpoint": "/models/atom-zero-300m-v6-1p5b",
+    "config": {
+      "dim": 1280,
+      "ff": 5120,
+      "heads": 16,
+      "layers": 14,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 2.588170636445284,
+    "params": 286627840,
+    "ppl": 13.30540889575104,
+    "seen": 1500020736,
+    "seq": 512,
+    "step": 45777,
+    "tokens": 32768,
+    "windows": 64
+  },
+  {
+    "bpb": 1.4737730136992693,
+    "bytes": 104425,
+    "checkpoint": "/tmp/ref300m",
+    "config": {
+      "arch": "transformer",
+      "dim": 1280,
+      "ff": 5120,
+      "heads": 16,
+      "layers": 14,
+      "max_seq": 512,
+      "vocab": 8192
+    },
+    "loss": 3.2554468549788,
+    "params": 286627840,
+    "ppl": 25.931199430993804,
+    "seen": null,
+    "seq": 512,
+    "step": null,
+    "tokens": 32768,
+    "windows": 64
+  }
+]

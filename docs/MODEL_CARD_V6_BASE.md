@@ -29,11 +29,12 @@ tags:
 |---|---:|---:|
 | 4.1.0 general path (SFT, not a clean base) | 1.4738 | -- |
 | v6 base, 491.5M tokens (interim) | 1.3099 | -11.1% |
-| **v6 base, 1.5B tokens (final)** | **TBD** | TBD |
+| **v6 base, 1.5B tokens (final, step 45,777)** | **1.1717** | **-20.5%** |
 
-The final row is filled by `research/modal_eval_v6.py` after the run. The
-comparison is directional: the 4.1.0 reference is an SFT path, not a clean
-base.
+The final row is the v6 base on the same 64 held-out v6 chunks as the
+reference (seq 512, 327,680 scored tokens): loss **2.5882**, ppl **13.31**,
+vs reference loss 3.2554 / ppl 25.93. The comparison is directional: the
+4.1.0 reference is an SFT path, not a clean base.
 
 ## Training
 
