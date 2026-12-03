@@ -114,6 +114,26 @@ def test_two_model_path_uses_code_proposer(tmp_path):
     assert "apply_patch" in result["trace_tools"]
 
 
+def test_controller_forces_patch_before_tests(tmp_path):
+    source = _task(tmp_path)
+    python = Path(sys.executable).as_posix()
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "run_tests", "args": {
+            "command": f"{python} -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=5,
+        test_command=f"{python} -m pytest test_buggy.py -q",
+        patch_provider=lambda target, current, spec: (
+            "def add(a, b):\n    return a + b\n"))
+    result = controller.run(source)
+    tools = [item["tool"] for item in result["trace"]]
+    assert tools[:2] == ["read_file", "apply_patch"]
+    assert result["success"] is True
+
+
 def test_approval_rejects_missing_or_tampered(tmp_path):
     packet = sc._packet(
         {"name": "task", "spec": "fix add", "repository": "."},

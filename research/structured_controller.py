@@ -292,6 +292,32 @@ class Controller:
                 messages.append({"role": "assistant", "content": output})
                 try:
                     call = parse_tool_call(output)
+                    if (call.get("tool") == "run_tests"
+                            and not any(item["tool"] == "apply_patch"
+                                        for item in session.trace)):
+                        if self.patch_provider is None:
+                            raise ToolError(
+                                "run_tests requires apply_patch first; "
+                                "patch the target file, then run tests")
+                        auto_patch = {
+                            "tool": "apply_patch",
+                            "args": {
+                                "path": self.target_file,
+                                "content": self.patch_provider(
+                                    self.target_file,
+                                    target.read_text(encoding="utf-8")
+                                    if target.is_file() else "",
+                                    spec),
+                            },
+                        }
+                        auto_result = session.execute(auto_patch)
+                        messages.append({
+                            "role": "user",
+                            "content": (
+                                "Automatic apply_patch before the first test "
+                                "run:\n" + json.dumps(
+                                    auto_result, ensure_ascii=False)[:2000]),
+                        })
                     if (call.get("tool") == "apply_patch"
                             and self.patch_provider is not None):
                         provider_call = dict(call)

@@ -100,19 +100,21 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
         model.eval()
 
     def propose(task: CodingTask, current: str, last_error: str) -> str:
+        test_text = ""
+        test_path = next(
+            iter(sorted(task.source_dir.glob("test_*.py"))), None)
+        if test_path is not None:
+            test_text = test_path.read_text(encoding="utf-8")[:4000]
         if prompt_mode == "generate" and not last_error:
             doc, signature = _task_spec(task, current)
             instruction = (
-                "Write a Python function for this task.\n"
+                "Write the complete Python file for this task. The tests below "
+                "are the specification.\n"
                 f"{doc}\n"
                 f"Signature: {signature}\n"
+                f"Tests:\n{test_text or 'not available'}\n"
                 "Return only the complete function code in one Python code block.")
         else:
-            test_text = ""
-            test_path = next(
-                iter(sorted(task.source_dir.glob("test_*.py"))), None)
-            if test_path is not None:
-                test_text = test_path.read_text(encoding="utf-8")[:4000]
             instruction = (
                 "Fix this Python file so the tests pass. Return only the "
                 "complete fixed file in one Python code block.\n\n"
