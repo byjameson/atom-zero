@@ -2,40 +2,39 @@
 
 ## Resume 2026-12-03 (after overnight shutdown)
 
-- **1.5B v6 pretrain stopped cleanly at step 25,851 / 45,777.** Last
-  checkpoint is on the Modal volume at
-  `/models/atom-zero-300m-v6-1p5b/model.pt` (save at step 25,500, committed).
-  **This was a hard stop, not a pause:** all Modal apps are `stopped` with 0
-  tasks; no GPU instance is running. A resume attempt failed immediately at
-  checkpoint load (`torch_rng` Tensor truthiness) and was fixed in commit
-  `4ed3e28`; the resume command below is safe.
-  Resume with:
+- **1.5B v6 pretrain resumed 2026-12-03 12:39 on Modal A100.** It resumed
+  from the step 25,500 checkpoint at ~55k tok/s; at step 27,001 the loss is
+  2.31 and the val loss 2.97. Checkpoint:
+  `/models/atom-zero-300m-v6-1p5b/model.pt`; log `train_log.jsonl` on the
+  `atom-zero-models` volume. ETA to 45,777 is ~3.1 h. RNG resume fixes
+  `4ed3e28` / `acd52de` are live on GitHub.
+  Check progress:
   ```powershell
-  python -m modal run --detach research/modal_pretrain_v6.py --gpu a100
+  python -m modal app list
+  python -m modal volume get atom-zero-models /atom-zero-300m-v6-1p5b/train_log.jsonl research\results\v6_1p5b_train_log.jsonl --force
   ```
-  The script uses `--resume`; it continues the same cosine schedule to 45,777
-  (~19,900 steps, ~3.1 h, ~$6.8). Then run the final eval:
+  Then run the final eval:
   ```powershell
   python -m modal run --detach research/modal_eval_v6.py
   ```
   Latest verified bpb: **1.3099** at 491.5M tokens vs 4.1.0 general 1.4738.
-- **6B Kaggle `atom-zero-v6-6b-a` is RUNNING in the cloud**, independent of
-  the PC; it continues after shutdown and writes `ckpt/model.pt` every 200
-  steps. Check tomorrow:
-  ```powershell
-  kaggle kernels status gkhanava/atom-zero-v6-6b-a
-  kaggle kernels output gkhanava/atom-zero-v6-6b-a -p kaggle\v6_6b_out
-  ```
-  Session B is prepared at `kaggle/v6_6b_b` (`kernel_sources` = A); push it
-  after A completes and its checkpoint is verified.
+- **6B Kaggle `atom-zero-v6-6b-a` COMPLETE but INVALID.** It ran 10.5 h on
+  2×T4 and reached step 11,651, but `val_loss` became `NaN` at step 10,000 and
+  every later loss is `NaN`; the saved checkpoint is unusable. Do **not**
+  push session B or resume from it. Cause/fix: manual DDP averaged gradients
+  after `scaler.unscale_`; commit `10cd6cc` averages the **scaled** gradients
+  before unscaling so all ranks agree on inf. The 6B path remains ~179 h.
 - **Colab:** Pro **is active on `gokhancava@gmail.com`**; a Tesla T4 15 GB
   runtime is connected and verified with `nvidia-smi` (2026-12-03). A100
   requests fall back to T4 when capacity is unavailable. The tab is left
   connected; no long job is running.
-- **Modal credit:** ~$10.9 left after the stop; enough for the remaining
-  1.5B steps + final eval, not the full SFT.
-- **4.2.0 SFT path:** one-step smoke passed (`research/results/sft_v6_smoke.json`);
-  full SFT waits for the final base and the next credit/Kaggle GPU.
+- **Modal credit:** ~$8.44 left; the remaining 1.5B steps need ~$6.8.
+- **4.2.0 SFT path:** the host RTX 3050 6 GB smoke passed with the 3,505-row
+  cache, `--freeze first-half`, batch 1 / seq 256 (3 steps, 137.7M trainable
+  params). The full 1,000-step SFT can run on the host GPU for free once the
+  final base lands; one-step Modal smoke remains in
+  `research/results/sft_v6_smoke.json`.
+- **VM gate:** `1996 passed in 54.61s`, benchmark **20/20** after `10cd6cc`.
 - No 4.2.0 release; no ASI claim.
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
