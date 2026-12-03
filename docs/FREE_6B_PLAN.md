@@ -82,6 +82,18 @@ Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
 
+## OVH status 2026-12-03
+
+- Ticket **CS17285984** (`AI Training GPU quota: 402 Payment Required`,
+  created 02/12/2026) is still **Open** in the account's recent-tickets
+  widget; no reply.
+- AI Notebooks → Create a notebook with **ai1-1-gpu** selected shows the
+  alert **“quota exceeded, please contact us”**. The GPU flavors are listed
+  (a100-1-gpu $3.35/h, ai1-1-gpu $2.16/h, l4-1-gpu $0.91/h, …) but creation
+  is still quota-blocked.
+- No instance was created, so no OVH charge. CPU notebooks remain available;
+  GPU waits on OVH support/quota.
+
 ## 2026-12-03 status
 
 - 1.5B v6 at **step 18,801 / 45,777** (616.1M tokens, 41.1%); loss 2.40–2.55,
