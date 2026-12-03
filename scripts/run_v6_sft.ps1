@@ -3,6 +3,7 @@ param(
   [string]$Out = "checkpoints/atom-zero-300m-v6-sft",
   [int]$Steps = 1000,
   [string]$Device = "cuda",
+  [int]$Seed = 23,
   [string]$Result = "research/results/sft300_v6base.json",
   [string]$Comparison = "research/results/sft300_v6base_compare.json"
 )
@@ -29,7 +30,7 @@ python research/finetune_copy_control.py `
   --eval data/sft_300m_v4/eval_heldout.jsonl `
   --out $Out `
   --steps $Steps --lr 2e-6 --batch-size 1 --max-seq 256 `
-  --content-weight 2.0 --seed 23 --freeze first-half `
+  --content-weight 2.0 --seed $Seed --freeze first-half `
   --cache-dir data/pretok/sft_v4 --device $Device `
   --result $Result `
   --comparison $Comparison
