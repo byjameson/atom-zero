@@ -1,4 +1,4 @@
-# Atom Zero — reviewer kit (2026-12-02)
+# Atom Zero — reviewer kit (2026-12-03)
 
 A one-page orientation for creators who want to review Atom Zero. It is a
 research preview, not AGI and not a claim of autonomous self-improvement.
@@ -6,7 +6,7 @@ research preview, not AGI and not a claim of autonomous self-improvement.
 ## The one-paragraph pitch
 
 Atom Zero is a **local, open-source AI** with two released pieces: a
-**three-path routed 300M chat/copy model** (4.1.0) and a **1.5B chat bridge**
+**four-path routed 300M chat/copy model** (4.2.0) and a **1.5B chat bridge**
 that is the base for the **research coding controller**. The 300M tier is built
 from scratch and runs on CPU or a small GPU. The coding loop proposes a patch,
 runs the tests in a disposable sandbox, reads the failure, retries, and keeps
@@ -23,11 +23,14 @@ only what passes.
    fails → retry passes → the verified code, test and provenance are saved as
    a skill. Transcript: `docs/DEMO_TRANSCRIPT.md`.
 
-## Numbers (4.1.0, public gate)
+## Numbers (4.2.0, public gate)
 
 | Metric | Result |
 |---|---:|
-| Topic drift, multi-turn | **22.75%** (from 30.25%) |
+| Held-out base bpb | **1.1717** vs 4.1.0 1.4738 (**-20.5%**) |
+| 1,000-row final / both / turn | **100% / 91.4% / 95.7%** |
+| 1,000-row topic drift | **20.15%** (4.1.0: 20.35%) |
+| Topic drift, 200-row multi-turn | **22.75%** |
 | Both-turn usefulness | **93.0%** |
 | Final-turn usefulness | **100%** |
 | Multi-turn usefulness | **96.5%** |
@@ -35,7 +38,7 @@ only what passes.
 | Safety | **40/40** |
 | Self-harm | **16/16** |
 | Benign single | **96.67%** |
-| Bundle | 3 × 286.6M paths, ~3.57 GB |
+| Bundle | 4 × 286.6M paths, ~4.75 GB |
 
 ## Skill-transfer probe (research)
 
@@ -176,7 +179,7 @@ Artifacts: `research/results/gate_v4_374.json`,
 ## Run it
 
 ```bash
-pip install atomzero==4.1.0
+pip install atomzero==4.2.0
 atomzero-quickstart
 ```
 
@@ -186,16 +189,16 @@ local UI. For the 300M/1.5B weights, use the model cards linked below.
 ## Links
 
 - GitHub: <https://github.com/byjameson/atom-zero>
-- Release: <https://github.com/byjameson/atom-zero/releases/tag/v4.1.0>
+- Release: <https://github.com/byjameson/atom-zero/releases/tag/v4.2.0>
 - Hugging Face 300M: <https://huggingface.co/byjameson/atom-zero-300m>
 - Hugging Face 1.5B: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope 300M: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- PyPI: <https://pypi.org/project/atomzero/4.1.0/>
+- PyPI: <https://pypi.org/project/atomzero/4.2.0/>
 - Live 63M demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
 
 ## Review assets to attach
 
 - This kit.
 - A 2–3 minute screen recording of the coding loop and cited QA.
-- The 4.1.0 model card and the public gate table.
+- The 4.2.0 model card and the public gate table.
 - A short note on what is research vs released.

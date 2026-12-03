@@ -1,6 +1,14 @@
 # 4.2.0 hold — 2026-12-03
 
-**Status: not released. 4.1.0 remains the public release.**
+**Status: hold lifted 2026-12-03 for the v26 4-path candidate.** The v25
+3-path candidate was held. The v26 4-path candidate (v6 base + 4.1.0
+identity/content/echo) met the pre-specified **2-of-3** seed rule: seed 29
+(100 / 91.4 / 95.7 / 20.15) and seed 17 (100 / 91.1 / 95.55 / 20.15) pass.
+Seed 29 is selected; its product gate and strict checker pass. See
+`docs/RELEASE_420_EVIDENCE.md`.
+
+**4.1.0 remains the public release until the 4.2.0 publish and
+`verify_release.py` complete.**
 
 ## Why
 

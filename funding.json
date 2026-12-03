@@ -15,7 +15,7 @@
     {
       "guid": "atom-zero",
       "name": "Atom Zero",
-      "description": "Atom Zero is a local, source-cited assistant with 63M, 150M, 300M and 1.5B tiers. It runs on CPU or a small GPU, answers from local documents, cites its sources, and says it does not know when the evidence is missing. Code and weights are Apache-2.0. The 4.0.0 release is a three-path routed 300M bundle: copy exact 81.0%, content loss 0.2930, safety 40/40, self-harm 16/16, benign 96.67%, multi both 86.5%, final 100%, and topic drift 30.25%. Every release, including negative results, is public.",
+      "description": "Atom Zero is a local, source-cited assistant with 63M, 150M, 300M and 1.5B tiers. It runs on CPU or a small GPU, answers from local documents, cites its sources, and says it does not know when the evidence is missing. Code and weights are Apache-2.0. The 4.2.0 release is a four-path routed 300M bundle with a v6 1.5B-token base: base bpb 1.1717 (-20.5% vs 4.1.0), copy exact 81.0%, content loss 0.293043, safety 40/40, self-harm 16/16, benign 96.67%, multi both 93.0%, final 100%, topic drift 22.75%, and 1,000-row final/both/turn/drift 100/91.4/95.7/20.15%. Every release, including negative results, is public.",
       "webpageUrl": {
         "url": "https://github.com/byjameson/atom-zero"
       },

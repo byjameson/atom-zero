@@ -1,6 +1,29 @@
-﻿# Next session - Atom Zero 4.1.0 (best-of-2 routed 300M)
+﻿# Next session - Atom Zero 4.2.0 candidate (v6 base + 4.1.0 behavior)
 
-## Resume 2026-12-03 (after overnight shutdown)
+## Current 2026-12-03 evening
+
+- **4.2.0 is not public yet.** The v26 4-path bundle keeps the v6 300M SFT
+  base for support/general and adds the 4.1.0 identity path for safety,
+  factual and identity turns. Seed 29 passed the 1,000-row check:
+  final **100%**, both **91.4%**, turn **95.7%**, drift **20.15%** vs baseline
+  100 / 91.4 / 95.7 / 20.35.
+- **Seed rule met:** seeds 29 and 17 pass the pre-specified **2-of-3** rule.
+  Seed 29 (100 / 91.4 / 95.7 / 20.15) is selected on the both-turn tie-break;
+  seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a third replication.
+  Publishing 4.2.0.
+- **Packaged router fixed:** `src/atomzero/routed.py` now sends safety,
+  factual and identity turns to the identity path, matching
+  `research/routed_model.py`; a regression test keeps them in sync. Wheel
+  rebuilt and checked.
+- **ModelScope shard join fixed:** `join_parts.py` now sorts parts numerically.
+  The fixed file is already uploaded to the 4.1.0 ModelScope repo.
+- **VM:** 2014 passed, 1 skipped / 20/20. Local: **2015 passed**.
+- **Vast:** the 1,000-row v24/v26 rerun is on a 4090; v24 reproduced
+  100 / 91.4 / 95.7 / 20.35. Destroy after the seed evals.
+- **No ASI claim.** 4.2.0 is being published after the seed rule, product
+  gate, strict checker and `verify_release.py` pass.
+
+## Earlier 2026-12-03 resume (pre-v26)
 
 - **1.5B v6 pretrain COMPLETE 2026-12-03 15:59.** Final step **45,777 /
   45,777**, loss **2.0638**, **1,500,020,736 tokens**, returncode 0. Final

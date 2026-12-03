@@ -28,14 +28,14 @@ Do not claim AGI, autonomous self-improvement, or frontier-model parity.
 
 - `A 300M local model with a verified coding loop (open source)`
 - `Small local AI that fixes failing tests — review copy`
-- `Atom Zero 4.1.0: 300M routed model + verified coding loop`
+- `Atom Zero 4.2.0: 300M routed model + verified coding loop`
 
 ## English email (short)
 
 Hi [Name],
 
-I’m building Atom Zero, an open-source local AI. The released 4.1.0 is a
-three-path routed 300M chat/copy model; the 1.5B bridge is the base for the
+I’m building Atom Zero, an open-source local AI. The released 4.2.0 is a
+four-path routed 300M chat/copy model; the 1.5B bridge is the base for the
 research coding controller. The loop proposes a patch, runs the tests in a
 disposable sandbox, reads the failure, retries, and keeps only what passes.
 
@@ -60,8 +60,8 @@ Gökhan
 
 Merhaba [İsim],
 
-Atom Zero adında açık kaynak, yerel bir AI geliştiriyorum. Yayınlanan 4.1.0,
-üç yollu 300M chat/copy modeli; 1.5B bridge ise test-doğrulamalı coding
+Atom Zero adında açık kaynak, yerel bir AI geliştiriyorum. Yayınlanan 4.2.0,
+dört yollu 300M chat/copy modeli; 1.5B bridge ise test-doğrulamalı coding
 loop’un araştırma kontrolcüsü. Loop patch üretir, testleri sandbox’ta çalıştırır,
 hatayı okur, tekrar dener ve sadece geçeni saklar.
 

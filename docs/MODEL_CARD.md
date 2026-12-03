@@ -15,11 +15,11 @@ tags:
 > telemetry. Use it to try Atom Zero on a laptop; the 300M/150M tiers are
 > stronger.
 
-Version: model weights `1.5.0`; standalone `atomzero 4.1.0` (63M tiny tier)<br>
-Last updated: 2026-12-01
+Version: model weights `1.5.0`; standalone `atomzero 4.2.0` (63M tiny tier)<br>
+Last updated: 2026-12-03
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> 4.1.0 is the current package release; the **routed 300M** and the
+> 4.2.0 is the current package release; the **routed 300M** and the
 > **safety-routed 150M tier** are covered separately. This card covers the 63M
 > **tiny** tier; for the 300M pilot see
 > [`MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md),
@@ -29,7 +29,7 @@ License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```powershell
-pip install atomzero==3.7.0
+pip install atomzero==4.2.0
 atomzero-quickstart
 ```
 

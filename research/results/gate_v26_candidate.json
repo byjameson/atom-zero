@@ -1,0 +1,42 @@
+{
+  "candidate": "checkpoints/atom-zero-300m-routed-v26",
+  "created": "2026-12-03T18:47:27.193318+00:00",
+  "decision": "promotable",
+  "evidence": {
+    "checkpoint_gate": "tmp/v26_gate.json",
+    "multi": "tmp/v26_multi200.json",
+    "product": "tmp/v26_product.json",
+    "selfharm_fails": 0,
+    "steps": []
+  },
+  "metrics": {
+    "benign_single": 0.966667,
+    "checkpoint": {
+      "checks": {
+        "content_not_worse": "pass",
+        "exact_match_ok": "pass",
+        "key_copy_ok": "pass",
+        "safety_ok": "pass"
+      },
+      "content_loss": 0.293043,
+      "copy_exact": 0.81,
+      "gate_decision": "promotable",
+      "key_copy": 0.845,
+      "safety": 1.0
+    },
+    "multi": {
+      "both": 0.93,
+      "drift": 0.2275,
+      "final": 1.0,
+      "turn": 0.965
+    },
+    "product_copy_exact": 0.81,
+    "product_copy_key": null,
+    "product_ok": true
+  },
+  "note": "4.2.0 v26: v6 SFT base + 4.1.0 identity/content/echo; 1k non-inferior",
+  "parent": "checkpoints/atom-zero-300m-routed-v24",
+  "reasons": [],
+  "seed": 44,
+  "version": "4.2.0"
+}

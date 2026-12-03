@@ -32,7 +32,10 @@ ModelScope single-file upload is slow, so {name} ships as
 """
 from pathlib import Path
 
-parts = sorted(Path(".").glob("{name}.part*"))
+parts = sorted(
+    Path(".").glob("{name}.part*"),
+    key=lambda path: int(path.name.rsplit("part", 1)[1]),
+)
 if not parts:
     raise SystemExit("no {name}.part* files here")
 out = Path("{name}")

@@ -19,20 +19,24 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 
 ## What the next $10k funds
 
-- **3.7.0 300M routed bundle:** two 286.6M from-scratch paths, copy 69.0% and
-  multi both 86.5% in one gated checkpoint.
+- **4.2.0 four-path 300M bundle:** the v6 base at 1.5B pretrain tokens plus the
+  4.1.0 identity/content/echo paths, verified non-inferior on 1,000 held-out
+  multi-turn rows.
 - **Safety and retention gates:** 40-row safety, 16-row self-harm, copy,
-  benign and 200-row multi/drift on every candidate.
-- **Compute-optimal 300M and corpus v4:** more code/math/dialogue and the
-  token budget the pilot did not have.
+  benign and 1,000-row multi/drift on every candidate.
+- **The 6B-token v6 run:** the base budget the 1.5B pilot did not have, on
+  rented GPUs.
+- **The 1.5B coding controller:** a verified coding agent that can run the
+  propose -> patch -> test loop.
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **3.7.0** is a routed 300M bundle. Two 286.6M from-scratch
-paths share one checkpoint: a copy/safety path and a general path. It passes
-safety **40/40**, self-harm **16/16**, product_ok, benign **96.67%**, multi both
-**86.5%**, final **100%**, drift **30.5%**, and copy exact **69.0%** (up from
-52.0%). The 150M 3.5.0 tier remains the copy path.
+Recent progress: **4.2.0** adds a v6 300M base trained on 1.5B tokens. Held-out
+bpb falls from **1.4738** to **1.1717** (**-20.5%**). Identity, safety, factual,
+copy and benign turns stay on the proven 4.1.0 paths, so the 1,000-row
+multi-turn check ties 4.1.0 on final **100%**, both **91.4%** and turn
+**95.7%**, and improves drift to **20.15%**. Safety is **40/40**, self-harm
+**16/16**, copy exact **81.0%**, product gate **product_ok**.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option

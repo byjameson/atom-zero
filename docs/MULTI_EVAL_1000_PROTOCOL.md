@@ -48,3 +48,21 @@ comparison against 4.1.0 on the same rows.
 This is a measurement correction, not a claim that 4.2.0 is better. If fewer
 than two seeds meet the margins, 4.2.0 stays on hold and 4.1.0 remains the
 release.
+
+## Outcome (2026-12-03)
+
+The v26 4-path architecture (v6 base + 4.1.0 identity/content/echo) met the
+rule:
+
+| seed | final | both | turn | drift | eligible |
+|---|---:|---:|---:|---:|---|
+| 29 | 100.0% | 91.4% | 95.7% | 20.15% | yes |
+| 17 | 100.0% | 91.1% | 95.55% | 20.15% | yes |
+| 23 | pending | pending | pending | pending | pending |
+
+Seed 29 is selected: the two eligible seeds tie on final and drift, and seed
+29 has the higher both-turn rate. Seed 29's product gate, self-harm probe,
+strict checker and the VM suite pass. Per-row files and paired statistics are
+in `research/results/eval1000_v26_rows.jsonl`,
+`research/results/eval1000_v26_s17_rows.jsonl` and the matching `*.json`
+files.

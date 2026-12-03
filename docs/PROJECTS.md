@@ -8,31 +8,31 @@ current credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
-- **4.1.0 released and verified.** Best-of-2 decoding + hard-zero echo. Routed
-  gate: copy **0.810**, key **0.845**, content **0.293043**, benign
-  **0.966667**, safety **40/40**, self-harm **0/16**, multi drift **0.2275**,
-  final **1.0**, both **0.93**, turn **0.965**. Checkpoint **promotable**,
-  product_ok, strict checker **release_ok true** (exit 0). PyPI/HF/ModelScope/
-  GitHub/tag `v4.1.0` live; `verify_release.py` **0 failures**; VM **1993 /
-  20/20**.
+- **4.2.0 candidate (not public yet).** The v26 4-path bundle keeps the v6
+  300M SFT base for support/general and adds the **4.1.0 identity path** for
+  safety, factual and identity turns. Seed 29 passed the 1,000-row
+  non-inferiority check: final **100%**, both **91.4%**, turn **95.7%**, drift
+  **20.15%** (baseline 100 / 91.4 / 95.7 / 20.35). Seed 17 also passes
+  (100 / 91.1 / 95.55 / 20.15), so the pre-specified **2-of-3** rule is met;
+  seed 23 is a third replication. Seed 29 is selected on the both-turn
+  tie-break. Publishing 4.2.0 now.
+- **4.1.0 remains the public release.** Best-of-2 decoding + hard-zero echo.
+  Routed gate: copy **0.810**, key **0.845**, content **0.293043**, benign
+  **0.966667**, safety **40/40**, self-harm **16/16**, multi drift **0.2275**,
+  final **1.0**, both **0.93**, turn **0.965**. PyPI/HF/ModelScope/GitHub/tag
+  `v4.1.0` live; `verify_release.py` **0 failures**; VM **1993 / 20/20**.
 - **4.1.0 links:** PyPI `https://pypi.org/project/atomzero/4.1.0/`, GitHub
   `https://github.com/byjameson/atom-zero/releases/tag/v4.1.0`, HF
   `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
   `https://modelscope.cn/models/byjameson/atom-zero-300m`.
-- **4.1.0 posts:** dev.to
-  `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-410-best-of-2-decoding-cuts-multi-turn-drift-ol8`,
-  X `https://x.com/aigokhan/status/2128052031315476858`, LinkedIn recent
-  activity. GitHub/profile/X/LinkedIn/ModelScope bios and Studio title are
-  4.1.0; GitHub Sponsors edit is blocked by sudo/2FA.
 - **v6 1.5B base COMPLETE 2026-12-03.** Step 45,777, loss 2.0638, 1.500B
   tokens; final bpb **1.1717** vs 4.1.0 general **1.4738** (**-20.5%**) on 64
   held-out chunks. Stripped fp16 base (594MB, SHA-256 `97813f7d...`) is in
   private HF `byjameson/atom-zero-300m-v6-base`. Three 3k SFT seeds (17/23/29)
-  cut eval loss 2.9346 → 2.37–2.40; the 1,000-row multi-turn eval on Vast.ai
-  RTX 4090 found **0/3 seeds** non-inferior to 4.1.0 (final 99.2–99.4% vs
-  100%, paired p=0.008–0.031). **4.2.0 is held; 4.1.0 remains the release.**
+  cut eval loss 2.9346 → 2.37–2.40. The 3-path bundles failed 0/3; the 4-path
+  v26 architecture is the fix under test.
   Kaggle 6B session A remains **invalid** (`val_loss NaN` at step 10,000); DDP
-  scaler ordering fixed in `10cd6cc`. VM **2011 passed, 1 skipped / 20/20**.
+  scaler ordering fixed in `10cd6cc`. VM **2014 passed, 1 skipped / 20/20**.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
   available, Modal token configured (`gokhancava` workspace, $30/month
   credit). Kaggle CLI installed; a code-SFT kernel is queued. First Modal
@@ -67,7 +67,8 @@ current credit/result is clear.
   X `https://x.com/aigokhan/status/2128013722618876032`, LinkedIn
   `https://www.linkedin.com/feed/update/urn:li:activity:7533779722514866176/`.
   Medium skipped.
-- **Sponsor appeal (urgent).** Vast credit ~**$4.80**, no instance running.
+- **Sponsor appeal (urgent).** Vast credit ~**$3.44**; one 4090 is running the
+  1,000-row seed evals and will be destroyed immediately after.
   Posts: dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-needs-gpu-sponsors-to-keep-shipping-honest-small-models-4m3l`,
   X `https://x.com/aigokhan/status/2128020278554828934`, LinkedIn recent

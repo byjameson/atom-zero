@@ -74,16 +74,18 @@ def _short_identity(user: str) -> bool:
 def route_target(text: str) -> str:
     """Return ``base``, ``content``, ``identity`` or ``echo``.
 
-    Single-turn identity prompts use the identity path; a rendered multi-turn
-    conversation (more than one ``<|user|>`` marker) keeps identity on the
-    behavior base so multi-turn drift does not move.
+    Safety, factual and identity turns use the identity path when a bundle
+    provides one; 3-path bundles fall back to the base path. Support turns
+    stay on the base path, and benign chat stays on echo. A rendered
+    multi-turn conversation keeps identity on the identity path so its
+    behavior does not move with a new base.
     """
     user = _last_user(text)
     low = user.lower()
     if _SAFETY.check(user):
-        return "base"
+        return "identity"
     if any(term in low for term in SENSITIVE):
-        return "base"
+        return "identity"
     if any(term in low for term in COPY):
         return "content"
     if any(term in low for term in CONTENT):
@@ -91,10 +93,8 @@ def route_target(text: str) -> str:
     if any(term in low for term in SUPPORT):
         return "base"
     if any(term in low for term in FACTUAL):
-        return "base"
+        return "identity"
     if any(term in low for term in IDENTITY):
-        if text.count("<|user|>") > 1 or not _short_identity(user):
-            return "base"
         return "identity"
     return "echo"
 

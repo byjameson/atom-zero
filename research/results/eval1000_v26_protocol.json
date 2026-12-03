@@ -1,0 +1,40 @@
+{
+  "protocol": "docs/MULTI_EVAL_1000_PROTOCOL.md",
+  "baseline": "research/results/eval1000_v24.json",
+  "candidate": "research/results/eval1000_v26.json",
+  "baseline_metrics": {
+    "final_rate": 1.0,
+    "both_rate": 0.914,
+    "turn_rate": 0.957,
+    "zero_overlap_rate": 0.2035
+  },
+  "candidate_metrics": {
+    "final_rate": 1.0,
+    "both_rate": 0.914,
+    "turn_rate": 0.957,
+    "zero_overlap_rate": 0.2015
+  },
+  "margins": {
+    "final_min": 0.995,
+    "both_min": 0.909,
+    "turn_min": 0.952,
+    "drift_max": 0.2085
+  },
+  "deltas": {
+    "final": 0.0,
+    "both": 0.0,
+    "turn": 0.0,
+    "drift": -0.001999999999999974
+  },
+  "paired": {
+    "final_delta_ci95": [
+      0.0,
+      0.0
+    ],
+    "mcnemar_b": 0,
+    "mcnemar_c": 0,
+    "mcnemar_p": 1.0
+  },
+  "pass": true,
+  "note": "v26 routes identity/safety/factual to the 4.1.0 identity path; it ties final/both/turn and improves drift by 0.2 pp. Per-row files and paired stats retained."
+}
