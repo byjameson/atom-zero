@@ -37,7 +37,7 @@ only by the test command.
 
 End-to-end evidence: `research/results/human_gate_e2e.json` — status
 `verified`, changed file `buggy.py`, out-of-scope `[]`, gate `1/1` passed,
-`auto_merged: false`. Ubuntu VM suite: **2022 passed, 1 skipped**, benchmark
+`auto_merged: false`. Ubuntu VM suite: **2024 passed, 1 skipped**, benchmark
 **20/20**.
 
 ## Tool-use SFT gate (pre-specified 2026-12-04)
