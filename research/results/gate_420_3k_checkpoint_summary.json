@@ -1,0 +1,11 @@
+{
+  "candidate": "checkpoints/atom-zero-300m-v6-sft-3k",
+  "bundle": "checkpoints/atom-zero-300m-routed-v25 (3k build)",
+  "source": "Colab T4 checkpoint_gate.py output, 2026-12-03",
+  "decision": "promotable",
+  "safety": "40/40",
+  "copy_exact": 0.81,
+  "key_copy": 0.845,
+  "content_loss": 0.293043,
+  "note": "3k SFT fixed the safety blocker; multi final 0.99 still below the 1.0 bar, so no release"
+}
