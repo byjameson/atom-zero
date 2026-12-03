@@ -101,6 +101,39 @@ def atomic_save(path: Path, payload: dict) -> None:
     os.replace(tmp, path)
 
 
+def hf_download_checkpoint(out: Path, repo: str) -> bool:
+    """Fetch the latest checkpoint from a private HF repo into `out`."""
+    from huggingface_hub import hf_hub_download
+    target = out / "model.pt"
+    if target.exists():
+        return False
+    try:
+        path = hf_hub_download(repo_id=repo, filename="model.pt",
+                               repo_type="model", local_dir=str(out))
+    except Exception as exc:  # noqa: BLE001 - first run may have no ckpt yet
+        print(json.dumps({"hf_resume": "none", "repo": repo,
+                          "detail": type(exc).__name__}), flush=True)
+        return False
+    print(json.dumps({"hf_resume": str(path), "repo": repo}), flush=True)
+    return True
+
+
+def hf_upload_checkpoint(out: Path, repo: str, step: int) -> None:
+    """Best-effort upload of model.pt and the log after a local save."""
+    from huggingface_hub import HfApi
+    api = HfApi()
+    api.create_repo(repo_id=repo, repo_type="model", private=True,
+                    exist_ok=True)
+    for name in ("model.pt", "train_log.jsonl"):
+        path = out / name
+        if not path.exists():
+            continue
+        api.upload_file(path_or_fileobj=str(path), path_in_repo=name,
+                        repo_id=repo, repo_type="model",
+                        commit_message=f"step {step}: {name}")
+
+
+
 def val_loss(model, data, starts, seq: int, device, limit: int = 16,
              use_checkpoint: bool = True) -> float:
     model.eval()
@@ -153,6 +186,10 @@ def main() -> int:
     parser.add_argument("--init", default="",
                         help="initialize weights from a checkpoint/model.pt and "
                              "start a fresh optimizer/schedule")
+    parser.add_argument("--hf-ckpt-repo", default="",
+                        help="private HF model repo for checkpoint sync; "
+                             "downloads model.pt on resume and uploads after "
+                             "every save (requires HF_TOKEN)")
     parser.add_argument("--total-steps", type=int, default=0,
                         help="override the total schedule length (0 = steps or "
                              "the resumed checkpoint value)")
@@ -206,6 +243,12 @@ def main() -> int:
         print(json.dumps({"initialized": str(init_path),
                           "source_step": checkpoint.get("step"),
                           "source_tokens": checkpoint.get("seen")}), flush=True)
+    if (args.hf_ckpt_repo and args.resume
+            and not (out / "model.pt").exists()):
+        if rank == 0:
+            hf_download_checkpoint(out, args.hf_ckpt_repo)
+        if ddp:
+            dist.barrier()
     if args.resume and (out / "model.pt").exists():
         checkpoint = torch.load(out / "model.pt", map_location=device,
                                 weights_only=False)
@@ -293,6 +336,13 @@ def main() -> int:
                 "torch_rng": torch.get_rng_state(),
                 "torch_rngs": rng_states,
             })
+            if args.hf_ckpt_repo:
+                try:
+                    hf_upload_checkpoint(out, args.hf_ckpt_repo, step)
+                except Exception as exc:  # noqa: BLE001 - keep training
+                    print(json.dumps({"hf_upload_error":
+                                      type(exc).__name__, "step": step}),
+                          flush=True)
         if ddp:
             dist.barrier()
 
