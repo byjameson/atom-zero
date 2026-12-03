@@ -8,6 +8,10 @@ Medium policy: if a release cannot be posted because of the 24-hour story
 limit, do **not** backfill it later. Post the current version when the limit
 allows; past versions are not reposted.
 
+PyPI metadata is immutable per version. A README-only correction ships with
+the next version; it is not retroactively applied to an already-uploaded
+release.
+
 Current batch: **4.2.0 is released. Next: the 1.5B coding controller.**
 4.2.0 is the gated four-path 300M release: base bpb **1.1717** (-20.5%),
 1,000-row final/both/turn/drift **100 / 91.4 / 95.7 / 20.15**, copy 81.0%,

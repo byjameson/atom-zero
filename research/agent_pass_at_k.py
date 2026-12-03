@@ -74,14 +74,17 @@ def _generate(model, tokenizer, prompt: str, device: str, *,
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
+    kwargs = {
+        "max_new_tokens": max_new,
+        "repetition_penalty": 1.05,
+        "pad_token_id": tokenizer.eos_token_id,
+    }
+    if temperature > 0:
+        kwargs.update(do_sample=True, temperature=temperature, top_p=0.95)
+    else:
+        kwargs.update(do_sample=False)
     with torch.inference_mode():
-        output = model.generate(
-            **inputs, max_new_tokens=max_new,
-            do_sample=temperature > 0,
-            temperature=temperature if temperature > 0 else None,
-            top_p=0.95 if temperature > 0 else None,
-            repetition_penalty=1.05,
-            pad_token_id=tokenizer.eos_token_id)
+        output = model.generate(**inputs, **kwargs)
     text = tokenizer.decode(
         output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     return loop._extract_code(text)
