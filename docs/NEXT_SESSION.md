@@ -21,7 +21,7 @@
   rebuilt and checked.
 - **ModelScope shard join fixed:** `join_parts.py` now sorts parts numerically.
   The fixed file is live in the 4.2.0 ModelScope repo.
-- **VM:** 2020 passed, 1 skipped / 20/20 after the structured-controller tests
+- **VM:** 2022 passed, 1 skipped / 20/20 after the structured-controller tests
   (the 4.2.0 release gate was 2014 passed, 1 skipped).
 - **Vast:** the 1,000-row v24/v26/seed rerun completed on a 4090; v24
   reproduced 100 / 91.4 / 95.7 / 20.35. The instance was destroyed; credit
