@@ -55,12 +55,17 @@
 - **Negative tool-selection result:** the 1.5B model does not zero-shot choose
   tools; it repeats the schema and calls `run_tests` without reading/patching
   (`research/results/structured_controller_hf_rle.json`).
-- **Tool-use SFT prepared (2026-12-04):** `data/tool_use_sft/train_mbpp41_70.jsonl`
-  has 130 rows / 26 tasks from MBPP 41–70, disjoint from the MBPP 11–40 eval
-  and the fresh six. Training is a 4-bit LoRA on the Kaggle T4
-  (`kaggle/tool_sft/train.ipynb`); the adapter is then evaluated on the held-out
-  fresh six and MBPP 11–40 with valid-tool-call metrics. Pre-specified gate:
-  >=5/6 fresh and >=24/30 MBPP clean tool tasks; success is reported separately.
+- **Tool-use SFT v1 (2026-12-04):** 130 rows / 26 tasks from MBPP 41–70,
+  disjoint from the MBPP 11–40 eval and fresh six. 4-bit LoRA on a Kaggle T4.
+  Held-out result: **valid-call gate passes** (fresh 5/6 clean, MBPP 29/30
+  clean; first tool `read_file` 6/6 and 30/30), but success is only **2/6**
+  fresh and **9/30** MBPP, below the v1 pipeline (6/6, 11/30). Training loss
+  collapsed to 0.0. This is tool-format learning, not controller capability.
+  Artifact: `research/results/structured_hf_eval_tool_sft_v1.json`.
+- **Tool-use SFT v2 running:** start from the v1 code adapter merged into the
+  base, 80 steps at 5e-5, to keep code quality. Evaluate held-out fresh/MBPP;
+  do not claim success unless the valid-call gate and a success improvement
+  both hold.
 - **Next:** run true pass@k across the fresh-six (done: 0.667 / 0.833 / 1.000)
   and improve tool selection before adding the structured controller to the
   product path.

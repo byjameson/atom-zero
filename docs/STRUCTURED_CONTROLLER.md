@@ -74,6 +74,24 @@ controller is not claimed as capable unless:
 The fresh tasks all pass with the v1 adapter. MBPP uses one greedy generation
 per task with the generation prompt; it is not pass@k and not a repair loop.
 
+### Tool-use SFT v1 (partial; no capability claim)
+
+Trained from the base on MBPP 41–70, 200 steps, 4-bit LoRA. Training loss
+collapsed to 0.0. Held-out evaluation:
+
+| split | success | clean tool tasks | valid calls | first read_file |
+|---|---:|---:|---:|---:|
+| fresh six | **2/6** | **5/6** | 6/6 | 6/6 |
+| MBPP 11–40 | **9/30** | **29/30** | 30/30 | 30/30 |
+
+The pre-specified **valid-call** gate passes (5/6 fresh, 29/30 MBPP), but task
+success regressed versus the v1 pipeline (6/6 and 11/30). The adapter learned
+the JSON tool format and forgot code quality; this is **not** controller
+capability. Artifact: `research/results/structured_hf_eval_tool_sft_v1.json`.
+
+A second run starts from the v1 code adapter merged into the base, 80 steps at
+5e-5, to keep code quality while learning tools.
+
 ### Zero-shot tool selection (negative)
 
 The 1.5B model with the tool schema does not reliably choose tools. On
