@@ -134,6 +134,32 @@ def test_controller_forces_patch_before_tests(tmp_path):
     assert result["success"] is True
 
 
+def test_controller_repairs_a_failed_patch(tmp_path):
+    source = _task(tmp_path)
+    python = Path(sys.executable).as_posix()
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "apply_patch", "args": {
+            "path": "buggy.py", "content": "def add(a, b):\n    return 0\n"}},
+        {"tool": "run_tests", "args": {
+            "command": f"{python} -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=6,
+        test_command=f"{python} -m pytest test_buggy.py -q",
+        patch_provider=lambda target, current, spec: (
+            "def add(a, b):\n    return 0\n"),
+        repair_provider=lambda target, current, spec, error: (
+            "def add(a, b):\n    return a + b\n"),
+        repair_attempts=1)
+    result = controller.run(source)
+    tools = [item["tool"] for item in result["trace"]]
+    assert tools.count("apply_patch") == 2
+    assert tools.count("run_tests") == 2
+    assert result["success"] is True
+
+
 def test_approval_rejects_missing_or_tampered(tmp_path):
     packet = sc._packet(
         {"name": "task", "spec": "fix add", "repository": "."},

@@ -120,9 +120,17 @@ def _run_two(tool_policy, code_proposer, source: Path, target: str,
             test_command=[], prompt=task_spec)
         return code_proposer(task, current, "")
 
+    def repair(target_file: str, current: str, task_spec: str,
+               test_output: str) -> str:
+        task = coding.CodingTask(
+            name=source.name, source_dir=source, target_file=target_file,
+            test_command=[], prompt=task_spec)
+        return code_proposer(task, current, test_output)
+
     controller = sc.Controller(
         tool_policy, max_steps=8, target_file=target,
-        test_command=test_command, patch_provider=provider)
+        test_command=test_command, patch_provider=provider,
+        repair_provider=repair, repair_attempts=1)
     result = controller.run(source, spec=spec)
     packet = sc._packet(
         {"name": source.name, "spec": spec, "repository": "."},

@@ -248,7 +248,8 @@ class Controller:
     def __init__(self, policy, *, max_steps: int = 8,
                  target_file: str = "buggy.py",
                  test_command: str = "python -m pytest test_buggy.py -q",
-                 keep: bool = False, patch_provider=None):
+                 keep: bool = False, patch_provider=None,
+                 repair_provider=None, repair_attempts: int = 0):
         self.policy = policy
         self.max_steps = max_steps
         self.target_file = target_file
@@ -258,6 +259,11 @@ class Controller:
         # model chooses apply_patch; this lets a second code model supply the
         # actual patch without changing the tool protocol.
         self.patch_provider = patch_provider
+        # Optional callback (target, current_code, spec, test_output) -> code.
+        # After a failed test run, the controller can ask the code model for
+        # one verified repair; the tests still decide whether it is accepted.
+        self.repair_provider = repair_provider
+        self.repair_attempts = repair_attempts
 
     def run(self, source_dir: Path, *, spec: str = "") -> dict:
         workspace = Path(tempfile.mkdtemp(prefix="atomzero-controller-"))
@@ -282,6 +288,7 @@ class Controller:
         })
         error = ""
         parse_errors = []
+        repairs_left = self.repair_attempts
         try:
             for step in range(1, self.max_steps + 1):
                 try:
@@ -332,6 +339,32 @@ class Controller:
                         provider_call["args"] = provider_args
                         call = provider_call
                     result = session.execute(call)
+                    if (call.get("tool") == "run_tests"
+                            and not result.get("passed", True)
+                            and self.repair_provider is not None
+                            and repairs_left > 0):
+                        repairs_left -= 1
+                        repair_call = {
+                            "tool": "apply_patch",
+                            "args": {
+                                "path": self.target_file,
+                                "content": self.repair_provider(
+                                    self.target_file,
+                                    target.read_text(encoding="utf-8")
+                                    if target.is_file() else "",
+                                    spec,
+                                    str(result.get("stdout", ""))[-4000:]),
+                            },
+                        }
+                        repair_result = session.execute(repair_call)
+                        messages.append({
+                            "role": "user",
+                            "content": (
+                                "Automatic repair patch after the failed test "
+                                "run:\n" + json.dumps(
+                                    repair_result, ensure_ascii=False)[:2000]),
+                        })
+                        result = session.execute(call)
                 except ToolError as exc:
                     error = str(exc)
                     parse_errors.append({"step": step, "error": error,
