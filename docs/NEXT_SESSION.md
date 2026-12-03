@@ -62,10 +62,15 @@
   fresh and **9/30** MBPP, below the v1 pipeline (6/6, 11/30). Training loss
   collapsed to 0.0. This is tool-format learning, not controller capability.
   Artifact: `research/results/structured_hf_eval_tool_sft_v1.json`.
-- **Tool-use SFT v2 running:** start from the v1 code adapter merged into the
-  base, 80 steps at 5e-5, to keep code quality. Evaluate held-out fresh/MBPP;
-  do not claim success unless the valid-call gate and a success improvement
-  both hold.
+- **Tool-use SFT v2 negative:** start from the v1 code adapter merged into the
+  base, 80 steps at 5e-5. Held out: fresh **0/6**, MBPP **5/30**; valid calls
+  6/6 and 30/30, clean 3/6 and 26/30; the pre-specified gate fails. Starting
+  from the code adapter did not preserve code quality.
+  Artifact: `research/results/structured_hf_eval_tool_sft_v2.json`.
+- **Conclusion:** LoRA tool-use SFT teaches the JSON protocol but overwrites
+  code behavior. Next: a two-model controller (tool-SFT model chooses calls,
+  v1 model supplies patches) or a much smaller tool-only adapter. Do not claim
+  controller capability from v1/v2.
 - **Next:** run true pass@k across the fresh-six (done: 0.667 / 0.833 / 1.000)
   and improve tool selection before adding the structured controller to the
   product path.

@@ -90,7 +90,15 @@ the JSON tool format and forgot code quality; this is **not** controller
 capability. Artifact: `research/results/structured_hf_eval_tool_sft_v1.json`.
 
 A second run starts from the v1 code adapter merged into the base, 80 steps at
-5e-5, to keep code quality while learning tools.
+5e-5, to keep code quality while learning tools. **v2 result:** fresh
+**0/6**, MBPP **5/30**; valid calls 6/6 and 30/30; clean 3/6 and 26/30; the
+pre-specified gate **fails** (fresh 3 < 5). Starting from the code adapter did
+not preserve code quality (`research/results/structured_hf_eval_tool_sft_v2.json`).
+
+Conclusion: LoRA tool-use SFT reliably teaches **the JSON tool protocol** but
+overwrites much of the 1.5B model's code behavior. The next design is a
+two-model controller (tool-SFT model chooses calls, v1 model supplies the
+patch) or a much smaller tool-only adapter; neither is claimed yet.
 
 ### Zero-shot tool selection (negative)
 
