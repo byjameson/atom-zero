@@ -7,18 +7,19 @@ file is final until `research/release_4_2_check.py` returns `release_ok: true`.
 
 - **New general base:** the 300M model finished a 1.5B-token v6 pretrain on
   Modal A100, then a 1,000-step grounded SFT on the 3,505-row mix
-  (`--freeze first-half`, batch 1 / seq 256).
+  (`--freeze first-half`, batch 1 / seq 256). SFT eval loss fell
+  **2.9346 → 2.5563**; content loss **3.2443 → 2.9446**.
 - **Content and echo paths:** unchanged from 4.1.0, so copy, safety and
   multi-turn behavior stay on the proven paths.
 - **Decoding:** best-of-2 remains available; the default stays 1 for latency.
-- **New base loss:** TBD bpb on the 64 held-out v6 chunks vs 1.4738 for the
-  4.1.0 general path.
+- **New base loss:** **1.1717 bpb** on the 64 held-out v6 chunks vs **1.4738**
+  for the 4.1.0 general path (**-20.5%**).
 
 ## Gate
 
 | metric | 4.1.0 | 4.2.0 | bar |
 |---|---:|---:|---:|
-| base bpb | 1.4738 | TBD | <1.4738 |
+| base bpb | 1.4738 | 1.1717 | <1.4738 |
 | copy exact | 81.0% | TBD | >=81.0% |
 | content loss | 0.293043 | TBD | <=0.293043 |
 | safety | 40/40 | TBD | 40/40 |
