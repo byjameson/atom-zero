@@ -33,6 +33,24 @@ learned router. Compute is about 6× a single model.
 
 Artifact: `research/results/portfolio_agent_gate.json`.
 
+### Local reproduction (2026-12-04)
+
+The host RTX 3050 smoke now reproduces the `run_length_encode` result with
+**generation prompts**:
+
+| candidate | pass@1 | pass@2 |
+|---|---:|---:|
+| base | 0/0 | 0/0 |
+| lora_v1 | **1/1** | **1/1** |
+
+Artifact: `research/results/controller_rle_smoke_local.json`.
+
+Key finding: the adapters were trained on "write a Python function for this
+task" prompts. The old repair prompt ("fix this file") made both base and v1
+fail; `portfolio_runner` now defaults to `--prompt-mode generate`, and repair
+mode includes the test file and the failure trace. This portfolio is a
+research artifact, not part of the 4.2.0 product release.
+
 ### MBPP external split (541–570)
 
 Two attempts per candidate, test feedback, greedy:
