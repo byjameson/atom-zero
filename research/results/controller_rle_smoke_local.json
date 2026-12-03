@@ -1,0 +1,42 @@
+{
+  "source": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\examples\\agent_loop_fresh\\run_length_encode",
+  "base": "byjameson/atom-zero-1.5b",
+  "test_command": "python -m pytest test_buggy.py -q",
+  "candidates": [
+    {
+      "label": "base",
+      "adapter": "",
+      "pass_at_1": false,
+      "pass_at_k": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1
+        },
+        {
+          "attempt": 2,
+          "passed": false,
+          "tests_passed": 1,
+          "tests_failed": 1
+        }
+      ]
+    },
+    {
+      "label": "lora_v1",
+      "adapter": "dist/portfolio/adapters/v1",
+      "pass_at_1": true,
+      "pass_at_k": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "passed": true,
+          "tests_passed": 2,
+          "tests_failed": 0
+        }
+      ]
+    }
+  ],
+  "winner": "lora_v1"
+}

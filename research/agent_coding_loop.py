@@ -62,8 +62,20 @@ def _extract_code(text: str) -> str:
     return text.strip() + "\n"
 
 
+def _task_spec(task: CodingTask, current: str) -> tuple[str, str]:
+    """Extract the docstring specification and signature from the buggy file."""
+    doc = task.prompt.strip()
+    if not doc:
+        match = re.search(r'"""(.*?)"""', current, re.DOTALL)
+        doc = match.group(1).strip() if match else ""
+    signature = next(
+        (line.strip() for line in current.splitlines()
+         if line.lstrip().startswith("def ")), "")
+    return doc, signature
+
+
 def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
-                adapter: str = ""):
+                adapter: str = "", prompt_mode: str = "repair"):
     """Proposer backed by a Hugging Face chat model (the 1.5B bridge)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -85,11 +97,25 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
     model.eval()
 
     def propose(task: CodingTask, current: str, last_error: str) -> str:
-        instruction = (
-            "Fix this Python file so the tests pass. Return only the "
-            "complete fixed file in one Python code block.\n\n"
-            f"File: {task.target_file}\n{current}\n\n"
-            f"Test failure:\n{last_error or 'none'}")
+        if prompt_mode == "generate" and not last_error:
+            doc, signature = _task_spec(task, current)
+            instruction = (
+                "Write a Python function for this task.\n"
+                f"{doc}\n"
+                f"Signature: {signature}\n"
+                "Return only the complete function code in one Python code block.")
+        else:
+            test_text = ""
+            test_path = next(
+                iter(sorted(task.source_dir.glob("test_*.py"))), None)
+            if test_path is not None:
+                test_text = test_path.read_text(encoding="utf-8")[:4000]
+            instruction = (
+                "Fix this Python file so the tests pass. Return only the "
+                "complete fixed file in one Python code block.\n\n"
+                f"File: {task.target_file}\n{current}\n\n"
+                f"Tests:\n{test_text or 'not available'}\n\n"
+                f"Test failure:\n{last_error or 'none'}")
         prompt = tokenizer.apply_chat_template(
             [{"role": "user", "content": instruction}],
             tokenize=False, add_generation_prompt=True)
@@ -114,10 +140,15 @@ def model_proposer(checkpoint: str, device: str = "cpu"):
         checkpoint, device=device, tokenizer=tokenizer)
 
     def propose(task: CodingTask, current: str, last_error: str) -> str:
+        test_text = ""
+        test_path = next(iter(sorted(task.source_dir.glob("test_*.py"))), None)
+        if test_path is not None:
+            test_text = test_path.read_text(encoding="utf-8")[:4000]
         prompt = (
             "<|user|> Fix this Python file so the tests pass. Return only the "
             "complete fixed file in one Python code block.\n\n"
             f"File: {task.target_file}\n{current}\n\n"
+            f"Tests:\n{test_text or 'not available'}\n\n"
             f"Test failure:\n{last_error or 'none'}\n<|assistant|>")
         text = product_suite.generate(model, tok, prompt, 256)
         return _extract_code(text)

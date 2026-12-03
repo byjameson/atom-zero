@@ -52,6 +52,10 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="portfolio_fix.py")
     parser.add_argument("--report", default="portfolio_run.json")
     parser.add_argument("--max-new", type=int, default=256)
+    parser.add_argument("--prompt-mode", choices=["repair", "generate"],
+                        default="generate",
+                        help="generate uses the task docstring/signature; "
+                             "repair uses the current file and test failure")
     args = parser.parse_args(argv)
 
     source = Path(args.source_dir).resolve()
@@ -73,7 +77,8 @@ def main(argv=None) -> int:
                 {"label": label, "adapter": adapter, "status": "missing"})
             continue
         proposer = agent_coding_loop.hf_proposer(
-            args.base, args.device, max_new=args.max_new, adapter=adapter)
+            args.base, args.device, max_new=args.max_new, adapter=adapter,
+            prompt_mode=args.prompt_mode)
         task = agent_coding_loop.CodingTask(
             name=source.name,
             source_dir=source,
