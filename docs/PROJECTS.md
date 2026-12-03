@@ -27,11 +27,12 @@ current credit/result is clear.
 - **v6 1.5B base COMPLETE 2026-12-03.** Step 45,777, loss 2.0638, 1.500B
   tokens; final bpb **1.1717** vs 4.1.0 general **1.4738** (**-20.5%**) on 64
   held-out chunks. Stripped fp16 base (594MB, SHA-256 `97813f7d...`) is in
-  private HF `byjameson/atom-zero-300m-v6-base`. Host SFT (1,000 steps, 6.9
-  min) cut eval loss 2.9346 → 2.5563 and content loss 3.2443 → 2.9446. The
-  4.2.0 RC bundle is built and gating on Colab T4. Kaggle 6B session A remains
-  **invalid** (`val_loss NaN` at step 10,000); DDP scaler ordering fixed in
-  `10cd6cc`. VM **2011 passed, 1 skipped / 20/20** after the fix.
+  private HF `byjameson/atom-zero-300m-v6-base`. Three 3k SFT seeds (17/23/29)
+  cut eval loss 2.9346 → 2.37–2.40; the 1,000-row multi-turn eval on Vast.ai
+  RTX 4090 found **0/3 seeds** non-inferior to 4.1.0 (final 99.2–99.4% vs
+  100%, paired p=0.008–0.031). **4.2.0 is held; 4.1.0 remains the release.**
+  Kaggle 6B session A remains **invalid** (`val_loss NaN` at step 10,000); DDP
+  scaler ordering fixed in `10cd6cc`. VM **2011 passed, 1 skipped / 20/20**.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
   available, Modal token configured (`gokhancava` workspace, $30/month
   credit). Kaggle CLI installed; a code-SFT kernel is queued. First Modal

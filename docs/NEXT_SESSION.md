@@ -11,16 +11,18 @@
   `97813f7d64cee008024c876d1d5118c3d631158c7b0aa730ea2dcce69d5244aa`, step
   45,777. Private HF `byjameson/atom-zero-300m-v6-base` contains model,
   tokenizer, config, eval, log and manifests.
-- **Host SFT complete:** 1,000 steps in **6.9 min** on the RTX 3050. Eval loss
-  **2.9346 → 2.5563** (-12.9%), content loss **3.2443 → 2.9446**, exact
-  **0 → 0.005** (1/200). Checkpoint `checkpoints/atom-zero-300m-v6-sft`;
-  artifacts `research/results/sft300_v6base.json` and `_compare.json`.
-- **4.2.0 RC bundle built:** `checkpoints/atom-zero-300m-routed-v25`,
-  3,565,484,823 bytes, router version **4.2.0**, base = v6 SFT, content/echo =
-  4.1.0 paths. Private HF `byjameson/atom-zero-300m-4.2.0-rc`.
-- **4.2.0 gate running on Colab T4** via `colab/gate_420.ipynb` (best-of-2
-  multi, product suite with `--min-copy-exact 0.81`, candidate gate, strict
-  checker).
+- **Three 3k SFT seeds complete:** seed 17/23/29 on the host RTX 3050, eval
+  loss 2.9346 → **2.3721 / 2.3894 / 2.3963**; content 3.2443 → **2.7057 /
+  2.7233 / 2.7307**. Checkpoints `checkpoints/atom-zero-300m-v6-sft-3k*`.
+- **Seed bundles uploaded:** private HF
+  `byjameson/atom-zero-300m-4.2.0-s17/s23/s29`.
+- **1,000-row multi-turn eval completed on Vast.ai RTX 4090.** Baseline 4.1.0:
+  final **100.0%**, both 91.4%, turn 95.7%, drift 20.35%. Seeds: final
+  99.2/99.2/99.4%, both 90.3/90.3/91.1%, turn 95.05/95.05/95.4%, drift
+  20.6/22.15/21.7%. Paired McNemar p=0.0078/0.0078/0.031. **0/3 seeds passed
+  the pre-specified non-inferiority margins; 4.2.0 is held.** Protocol
+  `docs/MULTI_EVAL_1000_PROTOCOL.md`; stats
+  `research/results/eval1000_paired.json`. Vast.ai instance destroyed.
 - **6B Kaggle `atom-zero-v6-6b-a` COMPLETE but INVALID.** It ran 10.5 h on
   2×T4 and reached step 11,651, but `val_loss` became `NaN` at step 10,000 and
   every later loss is `NaN`; the saved checkpoint is unusable. Do **not**
@@ -34,9 +36,9 @@
   notebook access on; the value is not documented. The HF settings page asks
   for an identity confirmation, so the existing fine-grained token in
   `tokenlar.txt` was used (`HfApi.whoami` user `byjameson`).
-- **Modal credit:** ~$2.0 left after the final eval and strip; the training
-  run itself completed. OVH remains untouched.
-- **VM gate:** `2011 passed, 1 skipped in 51.04s`, benchmark **20/20** after `10cd6cc`.
+- **Credits:** Modal ~$2.0; Vast **$3.86** (instance destroyed); OVH $200
+  untouched (GPU quota still “quota exceeded”).
+- **VM gate:** `2011 passed, 1 skipped in 50.52s`, benchmark **20/20** after `10cd6cc`.
 - No 4.2.0 release; no ASI claim.
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
