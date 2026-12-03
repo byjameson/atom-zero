@@ -83,17 +83,21 @@ Start the free staged run now; keep the OVH ticket open as the fast path.
 Do not claim a 6B model until `model.pt` reaches step 183105 and the SFT gate
 passes.
 
-## OVH status 2026-12-03
+## OVH status 2026-12-03 (updated)
 
-- Ticket **CS17285984** (`AI Training GPU quota: 402 Payment Required`,
-  created 02/12/2026) is still **Open** in the account's recent-tickets
-  widget; no reply.
-- AI Notebooks → Create a notebook with **ai1-1-gpu** selected shows the
-  alert **“quota exceeded, please contact us”**. The GPU flavors are listed
-  (a100-1-gpu $3.35/h, ai1-1-gpu $2.16/h, l4-1-gpu $0.91/h, …) but creation
-  is still quota-blocked.
-- No instance was created, so no OVH charge. CPU notebooks remain available;
-  GPU waits on OVH support/quota.
+- Ticket **CS17285984** (`AI Training GPU quota: 402 Payment Required`) was
+  the original blocker.
+- **Quota now appears open:** the AI Notebooks create page lists the GPU
+  flavors and selecting **a100-1-gpu ($3.35/h)** no longer shows the
+  “quota exceeded” alert. The user confirmed OVH may be used when needed.
+  No OVH instance has been created yet; creation is the remaining check.
+- **6B cost math on one A100-40GB:** 183,105 steps × 32,768 tokens; at the
+  measured Modal 56k tok/s this is ~29.8 h. At $3.35/h that is **~$100**
+  (33 h / $111 if it holds 50k tok/s; 37 h / $124 at 45k). Setup/restart
+  overhead of 10% keeps it **under $150**, i.e. inside the $200 credit.
+- **Persistence requirement:** use an OVH block volume (or equivalent) for
+  `ckpt/model.pt`; do not rely on the notebook disk. The 6B job should resume
+  from the last committed checkpoint after any restart.
 - **Colab Pro is active on `gokhancava@gmail.com`** (corrected 2026-12-03).
   The earlier CPU-only check was made on the wrong Google account. The
   current runtime is a **Tesla T4 15 GB** (`nvidia-smi` verified, CUDA 13.0).
