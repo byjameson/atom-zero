@@ -45,6 +45,17 @@ The host RTX 3050 smoke now reproduces the `run_length_encode` result with
 
 Artifact: `research/results/controller_rle_smoke_local.json`.
 
+The full fresh-six local gate with the same prompt mode:
+
+| candidate set | fresh pass@1 / pass@2 |
+|---|---:|
+| base | **3/6** |
+| 6-model portfolio | **6/6** |
+
+Winners: base on `dedupe_preserve`, `matrix_transpose`, `safe_divide`; v1 on
+`run_length_encode`, `roman_to_int`, `balanced_brackets`. Artifact:
+`research/results/portfolio_agent_gate_local.json`.
+
 Key finding: the adapters were trained on "write a Python function for this
 task" prompts. The old repair prompt ("fix this file") made both base and v1
 fail; `portfolio_runner` now defaults to `--prompt-mode generate`, and repair

@@ -1,0 +1,100 @@
+{
+  "tasks": [
+    {
+      "task": "dedupe_preserve",
+      "base_pass": true,
+      "portfolio_pass": true,
+      "winner": "base",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    {
+      "task": "run_length_encode",
+      "base_pass": false,
+      "portfolio_pass": true,
+      "winner": "lora_v1",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "label": "lora_v1",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    {
+      "task": "roman_to_int",
+      "base_pass": false,
+      "portfolio_pass": true,
+      "winner": "lora_v1",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "label": "lora_v1",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    {
+      "task": "balanced_brackets",
+      "base_pass": false,
+      "portfolio_pass": true,
+      "winner": "lora_v1",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": false,
+          "pass_at_k": false
+        },
+        {
+          "label": "lora_v1",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    {
+      "task": "matrix_transpose",
+      "base_pass": true,
+      "portfolio_pass": true,
+      "winner": "base",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": true,
+          "pass_at_k": true
+        }
+      ]
+    },
+    {
+      "task": "safe_divide",
+      "base_pass": true,
+      "portfolio_pass": true,
+      "winner": "base",
+      "candidates": [
+        {
+          "label": "base",
+          "pass_at_1": false,
+          "pass_at_k": true
+        }
+      ]
+    }
+  ],
+  "base_passes": 3,
+  "portfolio_passes": 6,
+  "examples": 6
+}
