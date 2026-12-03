@@ -1,0 +1,46 @@
+# 4.2.0 hold — 2026-12-03
+
+**Status: not released. 4.1.0 remains the public release.**
+
+## Why
+
+The v6 base is materially better on held-out loss (bpb **1.1717** vs 4.1.0
+general **1.4738**, -20.5%), but the routed product did not clear the 4.2.0
+gate:
+
+| SFT | safety | drift | both | turn | final | verdict |
+|---|---:|---:|---:|---:|---:|---|
+| 1,000 steps | 37/40 | 23.25% | 94.5% | 97.25% | 99.5% | reject |
+| 2,000 steps | pending | 21.50% | 95.0% | 97.5% | 99.0% | multi fails final |
+| 3,000 steps | **40/40** | **21.50%** | **95.0%** | **97.5%** | **99.0%** | hold on final |
+
+The 3k SFT fixed safety and drift (`checkpoint_gate` **promotable**, copy
+0.81, key 0.845, content 0.293043), but multi final is **99.0%** against the
+100% bar. The 1k SFT had final 99.5% but failed safety 37/40. 2k and 3k have
+identical multi metrics (final 0.99, both 0.95, turn 0.975, drift 0.215),
+which suggests the multi path is largely determined by the unchanged
+content/echo paths.
+
+## Evidence
+
+- `research/results/gate_420_negative_gate.json` — 1k checkpoint gate, safety
+  37/40.
+- `research/results/gate_420_negative_product.json` — product_ok, copy 0.81,
+  key 0.845.
+- `research/results/gate_420_negative_multi.json` — 1k multi 99.5/94.5/23.25.
+- `research/results/gate_420_negative_summary.json` — decision summary.
+- `research/results/gate_420_3k_checkpoint_summary.json` — 3k safety 40/40.
+- `research/results/sft300_v6base.json`, `_2k.json`, `_3k.json` — SFT sweeps.
+
+## Decision rule
+
+- No 4.2.0 stage, wheel, manifest, tag or public post until a checkpoint clears
+  every bar.
+- Run a multi-seed (43/45/46) baseline-vs-candidate comparison to see whether
+  the 100% final bar is stable or a single-seed point estimate. If the
+  baseline also varies below 100%, revise the gate to a confidence-interval
+  rule in a separate, documented policy change; do not silently weaken it.
+- If the candidate is a stable regression on final, keep 4.1.0 and continue
+  SFT/mix or routing work.
+- The 6B OVH run remains gated on the 1.5B bpb (passed) and is independent of
+  this product hold.
