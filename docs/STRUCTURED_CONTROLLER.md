@@ -88,6 +88,8 @@ The pre-specified **valid-call** gate passes (5/6 fresh, 29/30 MBPP), but task
 success regressed versus the v1 pipeline (6/6 and 11/30). The adapter learned
 the JSON tool format and forgot code quality; this is **not** controller
 capability. Artifact: `research/results/structured_hf_eval_tool_sft_v1.json`.
+Adapter: private HF `byjameson/atom-zero-1.5b-tool-use-v1` (research artifact,
+not a product release).
 
 A second run starts from the v1 code adapter merged into the base, 80 steps at
 5e-5, to keep code quality while learning tools. **v2 result:** fresh
