@@ -1,7 +1,11 @@
 # 300M @ 6B tokens — pretrain runbook
 
-Status: **ready, blocked on GPU budget.** The OVH AI Training GPU quota ticket
-is `CS17285984`; the $200 FREETRIAL credit is active but GPU jobs return 402.
+Status: **running on Kaggle 2x T4 (session C).** OVH AI Training still returns
+402/quota exceeded (ticket `CS17285984`); the $200 FREETRIAL credit is active
+but unused. Kaggle kernel `gkhanava/atom-zero-v6-6b-c` started fresh on
+2026-12-04 with the DDP scaler fix, `--grad-accum 4` (6B tokens on 2 GPUs) and
+a 10.5 h timeout; it saves `ckpt/model.pt` every 200 steps. Session A is
+invalid (NaN at step 10,000) and is never resumed.
 
 ## Why this run
 
@@ -26,9 +30,9 @@ before changing model size.
 ## Run
 
 ```bash
-# 6B / (batch 8 * grad_accum 8 * seq 512) ~= 183,105 steps
+# 6B / (batch 8 * grad_accum 4 * seq 512 * 2 GPUs) = 183,105 steps
 STEPS=183105 \
-BATCH=8 GRAD_ACCUM=8 SEQ=512 LR=3e-4 \
+BATCH=8 GRAD_ACCUM=4 SEQ=512 LR=3e-4 \
 RUN_NAME=atom-zero-300m-v6 \
 bash scripts/vastai/pretrain_300m.sh
 ```
