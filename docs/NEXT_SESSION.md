@@ -36,7 +36,7 @@
   `tokenlar.txt` was used (`HfApi.whoami` user `byjameson`).
 - **Modal credit:** ~$2.0 left after the final eval and strip; the training
   run itself completed. OVH remains untouched.
-- **VM gate:** `2006 passed in 51.04s`, benchmark **20/20** after `10cd6cc`.
+- **VM gate:** `2008 passed in 51.04s`, benchmark **20/20** after `10cd6cc`.
 - No 4.2.0 release; no ASI claim.
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
@@ -202,7 +202,7 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   **18/30** with repair. Runner smoke on fresh `run_length_encode`: base 0/0,
   LoRA v1 **1/1**, verified fix returned. Model card:
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
-  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM tests: **2006 passed**, benchmark
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM tests: **2008 passed**, benchmark
   **20/20**. Artifact:
   `research/results/portfolio_agent_gate.json`,
   `research/results/portfolio_runner_smoke.json`.

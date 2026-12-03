@@ -41,7 +41,7 @@ PYTHONPATH=src .venv/bin/python benchmarks/self_improvement_regression.py
 ## Current VM evidence
 
 ```text
-pytest tests -q:  2006 passed in 51.04s
+pytest tests -q:  2008 passed in 51.04s
 benchmark:        20/20
 resources:        8 vCPU, 16 GB RAM, 40 GB disk (26 GB free)
 ```

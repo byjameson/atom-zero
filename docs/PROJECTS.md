@@ -31,7 +31,7 @@ current credit/result is clear.
   min) cut eval loss 2.9346 → 2.5563 and content loss 3.2443 → 2.9446. The
   4.2.0 RC bundle is built and gating on Colab T4. Kaggle 6B session A remains
   **invalid** (`val_loss NaN` at step 10,000); DDP scaler ordering fixed in
-  `10cd6cc`. VM **2006 passed / 20/20** after the fix.
+  `10cd6cc`. VM **2008 passed / 20/20** after the fix.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
   available, Modal token configured (`gokhancava` workspace, $30/month
   credit). Kaggle CLI installed; a code-SFT kernel is queued. First Modal
@@ -434,7 +434,7 @@ current credit/result is clear.
   6-model B **18/30** with repair. Runner smoke on fresh `run_length_encode`:
   base 0/0, LoRA v1 **1/1**, verified fix returned. Model card:
   `docs/MODEL_CARD_CODING_PORTFOLIO.md`; adapters staged privately. Quickstart:
-  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **2006 passed**,
+  `docs/QUICKSTART_CODING_PORTFOLIO.md`. VM package tests: **2008 passed**,
   benchmark **20/20**. Not publicly released.
 - **1.5B v6 de-risk pretrain (running 2026-12-02):** Modal A100-40GB, 300M
   model, batch 32 / accum 2, no gradient checkpointing, **45,777 steps =
