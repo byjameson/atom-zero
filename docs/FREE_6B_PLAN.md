@@ -93,6 +93,10 @@ passes.
   is still quota-blocked.
 - No instance was created, so no OVH charge. CPU notebooks remain available;
   GPU waits on OVH support/quota.
+- **Colab (same check):** Runtime → Change runtime type still offers only
+  Python 3 / R / Julia + High-RAM; there is **no T4/A100 accelerator**. A100
+  is behind the paid “Upgrade to Google AI Ultra”. No Colab session was left
+  running.
 
 ## 2026-12-03 status
 
