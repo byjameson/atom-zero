@@ -25,8 +25,8 @@
 - **Vast:** the 1,000-row v24/v26/seed rerun completed on a 4090; v24
   reproduced 100 / 91.4 / 95.7 / 20.35. The instance was destroyed; credit
   **$2.90**.
-- **No ASI claim.** 4.2.0 is being published after the seed rule, product
-  gate, strict checker and `verify_release.py` pass.
+- **No ASI claim.** 4.2.0 is published after the seed rule, product gate,
+  strict checker and `verify_release.py` pass.
 
 ## Next after 4.2.0
 
@@ -77,13 +77,13 @@
 - **Credits:** Modal ~$2.0; Vast **$3.86** (instance destroyed); OVH $200
   untouched (GPU quota still “quota exceeded”).
 - **VM gate:** `2011 passed, 1 skipped in 50.52s`, benchmark **20/20** after `10cd6cc`.
-- No 4.2.0 release; no ASI claim.
+- At that time: no 4.2.0 release; no ASI claim.
 
 Dashboard for the active arms (Atom Zero + Streamft): `docs/PROJECTS.md`.
 
-Snapshot: 2026-12-02, **4.1.0 is released** with the best-of-2 decoded
-three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
-1.5.0; 1.5B at 2.1.0.
+Previous snapshot: 2026-12-02, **4.1.0 was released** with the best-of-2
+decoded three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0;
+63M at 1.5.0; 1.5B at 2.1.0.
 
 ## Released: 4.1.0 (best-of-2 routed 300M)
 
@@ -300,7 +300,7 @@ three-path 300M bundle (weights `4.1.0`). The 150M tier stays at 3.5.0; 63M at
   cleanest capability-transfer signal.
 - **CI green:** run `46853937560` (`3fb52c1`) success after adding
   `research/__init__.py` and committing `research/relevance_audit.py`.
-- **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 0/16, strict
+- **4.1.0 gate:** checkpoint promotable, product_ok, self-harm 16/16, strict
   checker `release_ok: true`; routed drift **0.2275**, final **1.0**, both
   **0.93**, turn **0.965**. VM 1993 passed / 20/20.
 

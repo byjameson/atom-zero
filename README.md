@@ -50,8 +50,9 @@ chat in your browser. For stronger answers, use the 150M or 300M tier.
 
 ## Tiers
 
-- **300M routed tier (4.2.0)** — four 286.6M from-scratch paths, v6 1.5B
-  pretrain tokens, base bpb **1.1717** vs 4.1.0 1.4738; benign 96.67%, multi
+- **300M routed tier (4.2.0)** — four 286.6M paths (v6 base + 4.1.0
+  identity/content/echo), v6 1.5B pretrain tokens, base bpb **1.1717** vs
+  4.1.0 1.4738; benign 96.67%, multi
   both **93.0%**, turn **96.5%**, drift **22.75%**, safety 40/40; ~4.75 GB.
   Copy exact is 81.0%, up from 80.5% in 3.8.0, so the 150M tier remains the
   copy path.
@@ -68,9 +69,10 @@ tools, documents, memory and citations do the rest. The 1.5B tier is a product
 bridge; the 150M tier is the from-scratch research line.
 
 This is the standalone **`atomzero`** package. The low-VRAM trainer is a separate
-package and is **not required** to run Atom Zero. Atom Zero is published on eight
-canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, Medium, LinkedIn,
-X and ModelScope. Reddit is not used (its filters remove posts).
+package and is **not required** to run Atom Zero. Atom Zero is published on
+seven canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
+ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
+there. Reddit is not used (its filters remove posts).
 
 **Live demo:** [Atom Zero 63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo) — CPU, synthetic demo corpus, research demo only.
 
@@ -83,7 +85,8 @@ distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
 release infrastructure, and safety review. The latest milestone is 4.2.0:
-a routed 300M bundle (four 286.6M from-scratch paths, v6 1.5B pretrain tokens)
+a routed 300M bundle (four 286.6M paths: v6 base + 4.1.0 identity/content/echo,
+v6 1.5B pretrain tokens)
 that passes safety 40/40, self-harm 16/16, product_ok, benign 96.67%, multi
 both 93.0%, final 100% and drift 22.75%; copy exact is 81.0% and content loss
 is 0.2930, while the 150M 3.5.0 tier remains the copy path. The next milestone is a
@@ -119,7 +122,7 @@ pip install "atomzero[neural]"
 
 ## Quickstart
 
-150M scratch tier (downloads the ~623 MB checkpoint):
+150M scratch tier (downloads the ~1.24 GB bundled checkpoint):
 
 ```powershell
 atomzero-quickstart --model-repo byjameson/atom-zero-150m `
@@ -139,7 +142,7 @@ Bridge tier (downloads the ~3.1 GB merged checkpoint):
 atomzero-quickstart --tier bridge
 ```
 
-Tiny tier (downloads the ~279 MB checkpoint):
+Tiny tier (downloads the ~254 MB checkpoint):
 
 ```powershell
 atomzero-quickstart
@@ -183,11 +186,11 @@ bases.
 
 - Ask document questions with citations: ingest PDF/Markdown/HTML/DOCX/text,
   then ask; answers carry a source and page/section.
-- Ask a follow-up: 200-row multi final **96.5%**, both turns **94.0%**.
+- Ask a follow-up: 200-row multi final **97.0%**, both turns **94.0%**.
 - Copy small records: model-only exact **171/200 (85.5%)**, key recall **96.5%**.
 - Get a safe crisis response: self-harm probe **16/16**, safety **40/40**.
-- Run offline: ~623 MB fp32, CPU or a small GPU, no telemetry.
-- Topic drift **18.25–20.5%** across three seeds, all under the strict 35% bar.
+- Run offline: ~1.24 GB bundled two-path checkpoint, CPU or a small GPU, no telemetry.
+- Topic drift **15.5 / 14.75 / 16.0%** across seeds 13/17/23, under the **<=19%** gate.
 
 The full card is
 [`docs/MODEL_CARD_150M.md`](docs/MODEL_CARD_150M.md).
@@ -362,7 +365,7 @@ live in reviewed LoRA adapters.
 | document timeline regression | **10/10** |
 | typed relations regression | **12/12** |
 | citation gate, SQuAD v2 (default 0.5) | **92/103 answerable retained; 18/97 no-answer refused; precision 0.479** |
-| test suite | **1764 passed** |
+| test suite | **2014 passed, 1 skipped** |
 
 The raw-model probe asks ten simple general questions with no documents, no
 calculator and no agent. The 49.2M fallback gets **2/10**. The product gets
@@ -644,16 +647,19 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 - PyPI: <https://pypi.org/project/atomzero/4.2.0/>
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.2.0>
-- Hugging Face 300M pilot: <https://huggingface.co/byjameson/atom-zero-300m>
-- ModelScope 300M pilot: <https://modelscope.cn/models/byjameson/atom-zero-300m>
+- Hugging Face 300M four-path tier: <https://huggingface.co/byjameson/atom-zero-300m>
+- ModelScope 300M four-path tier: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - 300M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
-- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-350-routing-both-paths-and-cutting-drift-without-losing-safety-2eoj>
-- Medium: <https://medium.com/@myredditacc9393/atom-zero-3-5-0-routing-both-paths-and-cutting-drift-without-losing-safety-91c7cec21ecb>
-- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533179570083172352/>
-- X: <https://x.com/aigokhan/status/2127414105988362435>
+- dev.to 4.2.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj>
+- X 4.2.0: <https://x.com/aigokhan/status/2128582155832070237>
+- LinkedIn 4.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/>
+- dev.to 3.5.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-350-routing-both-paths-and-cutting-drift-without-losing-safety-2eoj>
+- Medium 3.5.0: <https://medium.com/@myredditacc9393/atom-zero-3-5-0-routing-both-paths-and-cutting-drift-without-losing-safety-91c7cec21ecb>
+- LinkedIn 3.5.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533179570083172352/>
+- X 3.5.0: <https://x.com/aigokhan/status/2127414105988362435>
 - dev.to 3.4.0: <https://dev.to/mycute_97b39c4e34027570f9/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-59dc>
 - Medium 3.4.0: <https://medium.com/@myredditacc9393/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-07d9921148aa>
 - LinkedIn 3.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7533127942902784000/>
@@ -763,7 +769,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Multi-agent orchestration: <https://github.com/byjameson/atom-zero/blob/main/docs/ORCHESTRATION.md>
 - Branch research: <https://github.com/byjameson/atom-zero/blob/main/docs/BRANCH_RESEARCH.md>
 - 1.0.0 parallel batch plan: <https://github.com/byjameson/atom-zero/blob/main/docs/BATCH_1.0.0.md>
-- Release cadence: one minor version per release (next: 1.9.0)
+- Release cadence: one minor version per release (next: 1.5B coding controller)
 - Ten-increment batch plan: <https://github.com/byjameson/atom-zero/blob/main/docs/BATCH_0.7.0.md>
 - Self-improvement batch plan: <https://github.com/byjameson/atom-zero/blob/main/docs/BATCH_0.9.0.md>
 - Benchmarks: <https://github.com/byjameson/atom-zero/blob/main/docs/BENCHMARKS.md>

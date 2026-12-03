@@ -31,14 +31,14 @@ The `identity` category is **100%** final, up from 94% in the 3-path seed;
 the earlier final regression is gone.
 
 The pre-specified protocol requires **2 of 3** SFT seeds to pass. The same
-4-path bundle is being built for seeds 17 and 23 and evaluated on the same
-1,000 rows. The release is not final until that replication is recorded here.
+4-path bundle was built for seeds 17 and 23 and evaluated on the same 1,000
+rows; the replication is recorded below.
 
 | seed | final | both | turn | drift | eligible |
 |---|---:|---:|---:|---:|---|
 | 29 | 100.0% | 91.4% | 95.7% | 20.15% | **yes** |
 | 17 | 100.0% | 91.1% | 95.55% | 20.15% | **yes** |
-| 23 | 100.0% | 90.8% | 95.4% | 20.00% | no (both -0.6 pp) |
+| 23 | 100.0% | 90.8% | 95.4% | 20.00% | no (0.1 pp below floor; -0.6 pp vs baseline) |
 
 **2 of 3 met** with seeds 29 and 17. Seed 29 is selected: both eligible seeds
 tie on final (100%) and drift (20.15%); seed 29 has the higher both-turn rate
@@ -107,5 +107,5 @@ router is covered by a regression test against the research router.
 
 **2 of 3 seeds passed** (29 and 17). Seed 29 is selected on the both-turn
 tie-break. Its product gate, self-harm probe, strict checker and the Ubuntu VM
-suite pass. Proceed to stage, manifest, wheel/sdist, release plan and publish
-4.2.0; the public release is not final until `verify_release.py` passes.
+suite pass. The release was staged, built and published; `verify_release.py`
+reports **0 failures**.

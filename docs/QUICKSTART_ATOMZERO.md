@@ -3,7 +3,7 @@
 ## Requirements
 
 - Python 3.10+
-- ~197 MB free disk for the checkpoint/tokenizer
+- ~254 MB free disk for the checkpoint/tokenizer
 - Optional: Ollama + `llama3.2:3b` for the teacher/curiosity flow and provider mode
 - Optional: `models/all-MiniLM-L6-v2` for neural retrieval
 - `pypdf` and `python-docx` are installed with the package for PDF/DOCX ingestion
@@ -11,7 +11,7 @@
 ## Run
 
 ```powershell
-pip install atomzero==0.6.0
+pip install atomzero==4.2.0
 atomzero-quickstart
 ```
 

@@ -36,7 +36,9 @@ comparison against 4.1.0 on the same rows.
   - content loss **<=0.293043**
 - Seed rule: at least **2 of 3** independent 3k SFT seeds (17/23/29) must meet
   all margins. Select the eligible seed with the best final rate, then the
-  lowest drift. Run the full product gate on that seed.
+  lowest drift. If both criteria still tie, the higher both-turn rate breaks
+  the tie; that secondary criterion is recorded after the fact and did not
+  change which seeds were eligible. Run the full product gate on that seed.
 - Statistics: paired McNemar on final outcomes and a paired bootstrap 95% CI
   for the final-rate delta. The 0.5 pp margin is the decision rule; the CI is
   reported, not used to move the margin.

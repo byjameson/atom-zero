@@ -42,8 +42,9 @@ current credit/result is clear.
   tokens; final bpb **1.1717** vs 4.1.0 general **1.4738** (**-20.5%**) on 64
   held-out chunks. Stripped fp16 base (594MB, SHA-256 `97813f7d...`) is in
   private HF `byjameson/atom-zero-300m-v6-base`. Three 3k SFT seeds (17/23/29)
-  cut eval loss 2.9346 → 2.37–2.40. The 3-path bundles failed 0/3; the 4-path
-  v26 architecture is the fix under test.
+  cut eval loss 2.9346 → 2.37–2.40. The 3-path bundles failed 0/3; the released
+  4.2.0 uses the 4-path v26 architecture (seeds 29 and 17 pass the 1,000-row
+  non-inferiority check).
   Kaggle 6B session A remains **invalid** (`val_loss NaN` at step 10,000); DDP
   scaler ordering fixed in `10cd6cc`. VM **2014 passed, 1 skipped / 20/20**.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
@@ -376,11 +377,12 @@ current credit/result is clear.
   manifest/VDL consistent, validation 0 failures. Uploaded to private
   `byjameson/atom-zero-corpus-v6`; remote sizes match and SHA-256
   `76503c41...` matches the local file.
-- **4.0.0 is the released model** (copy 81.0, benign 96.67, multi both 86.5,
-  drift 30.25, content 0.2930). Release bar:
+- **Historical: 4.0.0 was the release at this point** (copy 81.0, benign
+  96.67, multi both 86.5, drift 30.25, content 0.2930). Release bar:
   `docs/RELEASE_3.8_CRITERIA.md`.
-- 3.9.0 remains the previous release (copy 81.0, content 0.2930, drift 30.5);
-  3.8.0 before that (copy 80.5, content 0.3038).
+- Historical: 3.9.0 was the previous release (copy 81.0, content 0.2930,
+  drift 30.5); 3.8.0 before that (copy 80.5, content 0.3038). Current:
+  **4.2.0**; previous: 4.1.0.
 - Budget policy: `docs/BUDGET.md`. v6 training (~$27.5) is deferred until
   sponsor credit.
 - Tests: root VM **1983 passed / 20/20** (release run).
