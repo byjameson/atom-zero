@@ -31,13 +31,22 @@ $logDir = Join-Path $root ("tmp\chain_logs\" + ($state.prev -replace '[/\\]', '_
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 kaggle kernels output $state.prev -p $logDir --file-pattern 'train_log.jsonl' 2>&1 | Out-Null
 $logs = @(Get-ChildItem -Path $logDir -Recurse -Filter 'train_log.jsonl' -ErrorAction SilentlyContinue)
+$ckptLogs = @($logs | Where-Object { $_.FullName -match '\\ckpt\\' })
+if ($ckptLogs.Count -gt 0) { $logs = $ckptLogs }
 if ($logs.Count -eq 0) {
     Log 'no train_log.jsonl in completed output; not chaining'
     exit 1
 }
 $logFile = $logs | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $lines = @(Get-Content $logFile.FullName | Where-Object { $_.Trim() })
-$last = $lines[-1] | ConvertFrom-Json
+$last = $null
+for ($i = $lines.Count - 1; $i -ge 0; $i--) {
+    try { $last = $lines[$i] | ConvertFrom-Json; break } catch { }
+}
+if ($null -eq $last -or $null -eq $last.step) {
+    Log 'could not parse a step from train_log.jsonl; not chaining'
+    exit 1
+}
 $step = [int]$last.step
 Log "last step=$step tokens=$($last.tokens)"
 if ($step -ge 183105) {
