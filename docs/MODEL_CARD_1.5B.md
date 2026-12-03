@@ -8,7 +8,7 @@ language: en
 
 > The released **300M routed** model handles exact copy, citations and safe
 > multi-turn chat. The **1.5B bridge** is the stronger everyday chat tier and
-> the research controller for the closed coding loop. The package is 4.1.0;
+> the research controller for the closed coding loop. The package is 4.2.0;
 > these 1.5B weights remain 2.1.0.
 
 **What you get**
@@ -22,7 +22,7 @@ language: en
   2.1.0 chat weights.
 
 ```bash
-pip install "atomzero[hf]==4.1.0"
+pip install "atomzero[hf]==4.2.0"
 atomzero-quickstart --hf-model byjameson/atom-zero-1.5b
 ```
 

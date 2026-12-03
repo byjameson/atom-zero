@@ -1,6 +1,6 @@
 # Project dashboard
 
-Date: 2026-12-03 13:10 local
+Date: 2026-12-03 evening local
 
 Two active arms: **Atom Zero** and **Streamft**. They share the rule: **no live
 money without a gate**, and no new Vast spend on the Atom Zero line until the
@@ -8,8 +8,8 @@ current credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
-- **4.2.0 candidate (not public yet).** The v26 4-path bundle keeps the v6
-  300M SFT base for support/general and adds the **4.1.0 identity path** for
+- **4.2.0 released 2026-12-03.** The v26 4-path bundle keeps the v6 300M SFT
+  base for support/general and adds the **4.1.0 identity path** for
   safety, factual and identity turns. Seed 29 passed the 1,000-row
   non-inferiority check: final **100%**, both **91.4%**, turn **95.7%**, drift
   **20.15%** (baseline 100 / 91.4 / 95.7 / 20.35). Seed 17 also passes
@@ -20,7 +20,7 @@ current credit/result is clear.
 - **4.2.0 links:** PyPI `https://pypi.org/project/atomzero/4.2.0/`,
   GitHub `https://github.com/byjameson/atom-zero/releases/tag/v4.2.0`, HF
   `https://huggingface.co/byjameson/atom-zero-300m`, ModelScope
-  `https://modelscope.cn/models/byjameson/atom-zero-300m` (shards uploading).
+  `https://modelscope.cn/models/byjameson/atom-zero-300m`.
 - **4.2.0 posts:** dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj`,
   X `https://x.com/aigokhan/status/2128582155832070237`, LinkedIn

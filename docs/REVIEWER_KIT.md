@@ -21,7 +21,9 @@ only what passes.
    when byte equality matters).
 3. **Verified coding loop.** A failing `parse_duration` test → partial patch
    fails → retry passes → the verified code, test and provenance are saved as
-   a skill. Transcript: `docs/DEMO_TRANSCRIPT.md`.
+   a skill. Transcript: `docs/DEMO_TRANSCRIPT.md`. The `parse_duration`
+   transcript uses a **scripted proposer** to demonstrate the harness;
+   model-backed MBPP/agent results are separate research artifacts.
 
 ## Numbers (4.2.0, public gate)
 

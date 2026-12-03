@@ -1,5 +1,9 @@
 # Atom Zero handoff - 2026-11-27
 
+> **Superseded 2026-12-03.** 4.2.0 is the current release; this 1.8.0 handoff
+> is kept for history. See `docs/NEXT_SESSION.md` and
+> `docs/RELEASE_420_EVIDENCE.md`.
+
 ## Current state (1.8.0)
 
 - Release boundary: `1.8.0` — the first 7B-teacher promotion. Canonical

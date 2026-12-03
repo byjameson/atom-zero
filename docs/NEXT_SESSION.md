@@ -1,9 +1,9 @@
-﻿# Next session - Atom Zero 4.2.0 candidate (v6 base + 4.1.0 behavior)
+﻿# Next session - Atom Zero 4.2.0 released (v6 base + 4.1.0 behavior)
 
 ## Current 2026-12-03 evening
 
-- **4.2.0 is not public yet.** The v26 4-path bundle keeps the v6 300M SFT
-  base for support/general and adds the 4.1.0 identity path for safety,
+- **4.2.0 is public and verified.** The v26 4-path bundle keeps the v6 300M
+  SFT base for support/general and adds the 4.1.0 identity path for safety,
   factual and identity turns. Seed 29 passed the 1,000-row check:
   final **100%**, both **91.4%**, turn **95.7%**, drift **20.15%** vs baseline
   100 / 91.4 / 95.7 / 20.35.
@@ -12,19 +12,19 @@
   seed 17 is 100 / 91.1 / 95.55 / 20.15. Seed 23 is a near-miss (both 90.8%,
   floor 90.9%). 4.2.0 is live on all surfaces, including ModelScope and the
   4.2.0 Studio; `verify_release.py` reports 0 failures.
-- **Published 2026-12-03:** PyPI, HF, GitHub release/tag `v4.2.0`, dev.to, X
-  and LinkedIn are live. ModelScope weight shards are uploading; the Studio
-  rebuild is running. Medium was skipped because the account shows a
-  rules-investigation notice.
+- **Published 2026-12-03:** PyPI, HF, ModelScope, GitHub release/tag
+  `v4.2.0`, the 4.2.0 Studio, dev.to, X and LinkedIn are live. Medium was
+  skipped because the account shows a rules-investigation notice.
 - **Packaged router fixed:** `src/atomzero/routed.py` now sends safety,
   factual and identity turns to the identity path, matching
   `research/routed_model.py`; a regression test keeps them in sync. Wheel
   rebuilt and checked.
 - **ModelScope shard join fixed:** `join_parts.py` now sorts parts numerically.
-  The fixed file is already uploaded to the 4.1.0 ModelScope repo.
+  The fixed file is live in the 4.2.0 ModelScope repo.
 - **VM:** 2014 passed, 1 skipped / 20/20. Local: **2015 passed**.
-- **Vast:** the 1,000-row v24/v26 rerun is on a 4090; v24 reproduced
-  100 / 91.4 / 95.7 / 20.35. Destroy after the seed evals.
+- **Vast:** the 1,000-row v24/v26/seed rerun completed on a 4090; v24
+  reproduced 100 / 91.4 / 95.7 / 20.35. The instance was destroyed; credit
+  **$2.90**.
 - **No ASI claim.** 4.2.0 is being published after the seed rule, product
   gate, strict checker and `verify_release.py` pass.
 
