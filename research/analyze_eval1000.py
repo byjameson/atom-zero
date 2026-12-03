@@ -22,8 +22,8 @@ def _final(row: dict) -> int:
     turns = row.get("turns") or []
     if not turns:
         return 0
-    last = turns[-1]
-    return int(bool(last.get("useful"))) if isinstance(last, dict) else int(bool(last))
+    first = turns[0]
+    return int(bool(first.get("useful"))) if isinstance(first, dict) else int(bool(first))
 
 
 def _rate(rows: list[dict], key: str) -> float:

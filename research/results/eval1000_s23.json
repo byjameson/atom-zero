@@ -1,0 +1,87 @@
+{
+  "both_rate": 0.903,
+  "both_useful": 903,
+  "categories": {
+    "coding": {
+      "both": 100,
+      "both_rate": 1.0,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "cooking": {
+      "both": 100,
+      "both_rate": 1.0,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "explanation": {
+      "both": 86,
+      "both_rate": 0.86,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "general_knowledge": {
+      "both": 98,
+      "both_rate": 0.98,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "identity": {
+      "both": 61,
+      "both_rate": 0.61,
+      "examples": 100,
+      "final": 92,
+      "final_rate": 0.92
+    },
+    "planning": {
+      "both": 85,
+      "both_rate": 0.85,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "productivity": {
+      "both": 100,
+      "both_rate": 1.0,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "shopping": {
+      "both": 98,
+      "both_rate": 0.98,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "support": {
+      "both": 75,
+      "both_rate": 0.75,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    },
+    "travel": {
+      "both": 100,
+      "both_rate": 1.0,
+      "examples": 100,
+      "final": 100,
+      "final_rate": 1.0
+    }
+  },
+  "checkpoint": "checkpoints/atom-zero-300m-routed-s23",
+  "eval": "data/multi_turn_v4/eval_1000.jsonl",
+  "examples": 1000,
+  "final_rate": 0.992,
+  "final_useful": 992,
+  "model_replies": 2000,
+  "turn_examples": 2000,
+  "turn_rate": 0.9505,
+  "turn_useful": 1901,
+  "zero_overlap": 443,
+  "zero_overlap_rate": 0.2215
+}

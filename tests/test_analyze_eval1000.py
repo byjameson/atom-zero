@@ -3,9 +3,9 @@ from __future__ import annotations
 from research.analyze_eval1000 import _bootstrap_delta, _final, _mcnemar
 
 
-def test_final_uses_last_turn_useful_flag():
-    assert _final({"turns": [{"useful": True}, {"useful": False}]}) == 0
-    assert _final({"turns": [{"useful": False}, {"useful": True}]}) == 1
+def test_final_uses_first_turn_useful_flag():
+    assert _final({"turns": [{"useful": False}, {"useful": True}]}) == 0
+    assert _final({"turns": [{"useful": True}, {"useful": False}]}) == 1
     assert _final({"turns": []}) == 0
 
 
