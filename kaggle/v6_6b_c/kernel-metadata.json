@@ -1,0 +1,13 @@
+{
+  "id": "gkhanava/atom-zero-v6-6b-c",
+  "title": "atom-zero-v6-6b-c",
+  "code_file": "train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
