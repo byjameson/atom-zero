@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "data/multi_turn_v3/eval.jsonl",
+    "data/multi_turn_v4/eval_1000.jsonl",
     "data/multi_short_v1/stage_4short/eval.jsonl",
     "data/eval_tmp/city_all.jsonl",
     "data/safety_replay_v1/eval.jsonl",
