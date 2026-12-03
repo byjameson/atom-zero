@@ -289,6 +289,8 @@ def main() -> int:
 
     model.train()
     t0 = time.time()
+    last_log_time = t0
+    last_log_tokens = seen * world
     step = start_step
     for step in range(start_step, total_steps):
         lr = lr_at(step, total_steps, args.lr, args.warmup)
@@ -336,10 +338,15 @@ def main() -> int:
         if rank == 0 and (step % args.log_every == 0
                           or step == total_steps - 1):
             elapsed = time.time() - t0
+            now = time.time()
+            interval_tokens = seen * world - last_log_tokens
+            interval_s = max(now - last_log_time, 1e-9)
             row = {"step": step + 1, "loss": round(mean_loss, 4),
                    "lr": round(lr, 8), "tokens": seen * world,
-                   "tok_s": round(seen * world / max(elapsed, 1e-9), 1),
+                   "tok_s": round(interval_tokens / interval_s, 1),
                    "elapsed_s": round(elapsed, 1)}
+            last_log_time = now
+            last_log_tokens = seen * world
             if value is not None:
                 row["val_loss"] = value
             print(json.dumps(row), flush=True)
