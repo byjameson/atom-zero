@@ -7,8 +7,8 @@ identity/content/echo) met the pre-specified **2-of-3** seed rule: seed 29
 Seed 29 is selected; its product gate and strict checker pass. See
 `docs/RELEASE_420_EVIDENCE.md`.
 
-**4.1.0 remains the public release until the 4.2.0 publish and
-`verify_release.py` complete.**
+**4.2.0 is live on PyPI, HF, ModelScope, GitHub and the Studio;
+`verify_release.py` reports 0 failures. This hold is closed.**
 
 ## Why
 
