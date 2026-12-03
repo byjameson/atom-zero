@@ -24,12 +24,14 @@ current credit/result is clear.
   X `https://x.com/aigokhan/status/2128052031315476858`, LinkedIn recent
   activity. GitHub/profile/X/LinkedIn/ModelScope bios and Studio title are
   4.1.0; GitHub Sponsors edit is blocked by sudo/2FA.
-- **v6 1.5B run resumed 2026-12-03.** Modal A100, step 27,001 at loss 2.31,
-  ~55k tok/s, ETA ~3 h to step 45,777. Final bpb gate pending. Kaggle 6B
-  session A completed 10.5 h but is **invalid** (`val_loss NaN` at step
-  10,000); DDP scaler ordering fixed in `10cd6cc`. Host SFT smoke passed on the
-  RTX 3050 6 GB; full 4.2.0 SFT is ready to run locally. VM **2006 passed /
-  20/20** after the fix.
+- **v6 1.5B base COMPLETE 2026-12-03.** Step 45,777, loss 2.0638, 1.500B
+  tokens; final bpb **1.1717** vs 4.1.0 general **1.4738** (**-20.5%**) on 64
+  held-out chunks. Stripped fp16 base (594MB, SHA-256 `97813f7d...`) is in
+  private HF `byjameson/atom-zero-300m-v6-base`. Host SFT (1,000 steps, 6.9
+  min) cut eval loss 2.9346 → 2.5563 and content loss 3.2443 → 2.9446. The
+  4.2.0 RC bundle is built and gating on Colab T4. Kaggle 6B session A remains
+  **invalid** (`val_loss NaN` at step 10,000); DDP scaler ordering fixed in
+  `10cd6cc`. VM **2006 passed / 20/20** after the fix.
 - **Free GPU stack:** Kaggle **45 h GPU + 20 h TPU** remaining, Colab Pro
   available, Modal token configured (`gokhancava` workspace, $30/month
   credit). Kaggle CLI installed; a code-SFT kernel is queued. First Modal
