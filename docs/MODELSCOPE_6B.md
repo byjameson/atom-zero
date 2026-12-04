@@ -158,5 +158,5 @@ the resumed log and heartbeat.
 - Kaggle eval v2: queued in the global T4 pool (D was deleted).
 
 No ASI or recursive-self-improvement claim: this is a 300M-parameter
-model at roughly 1.4B of its 6B-token schedule (C + this run), still a
-base checkpoint, not a released model.
+model at **~659M tokens seen (~11% of 6B)** — C's 416M plus ~243M in this
+run — still a base checkpoint, not a released model.
