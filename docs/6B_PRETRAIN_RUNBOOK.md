@@ -97,10 +97,11 @@ eval is after SFT.
 
 **SFT data:** `data/agent_code_sft/train.jsonl` is only a 3-task smoke set.
 A real pilot corpus is now built at `data/mbpp_code_sft` from MBPP train
-601–974 and validation 511–540: **404 tasks** (363 train / 41 eval), excluding
-the controller eval 11–40, tool-SFT 41–70, generalization 71–100 and
-portfolio 541–600. This is enough for a 6B code SFT pilot, not for a final
-coding claim. Builder: `research/build_mbpp_code_sft.py`; tests 2 passed.
+601–974, validation 511–540 and test 101–510: **814 tasks** (732 train / 82
+eval), excluding the controller eval 11–40, tool-SFT 41–70, generalization
+71–100 and portfolio 541–600. This is enough for a 6B code SFT pilot, not for
+a final coding claim. Builder: `research/build_mbpp_code_sft.py`; tests 2
+passed.
 
 ### Dense SFT pilot (2026-12-04)
 

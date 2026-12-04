@@ -116,14 +116,14 @@
   the pre-specified 11–40; the 11/30 is split-specific, not a fixed MBPP
   rate. No pass@k here yet.
   Artifact: `research/results/two_model_eval_mbpp71.json`.
-- **SFT data + pilot:** `data/agent_code_sft` is only a 3-task smoke set. A
-  404-task pilot corpus is at `data/mbpp_code_sft` (363 train / 41 eval;
-  MBPP 601–974 + validation 511–540, excluding eval 11–40, tool-SFT 41–70,
-  generalization 71–100, portfolio 541–600). Full-finetune pilot on the 300M
-  v6 base (100 steps): eval loss 1.909→1.026, syntax loss 1.867→0.816, but
-  exact match 0/41 and controller fresh 0/6. Pipeline works; the corpus/steps
-  are too small for program synthesis. Artifacts:
-  `research/results/dense_sft_pilot_*.json`.
+- **SFT data + pilot:** `data/agent_code_sft` is only a 3-task smoke set. An
+  814-task pilot corpus is at `data/mbpp_code_sft` (732 train / 82 eval;
+  MBPP 601–974 + validation 511–540 + test 101–510, excluding eval 11–40,
+  tool-SFT 41–70, generalization 71–100, portfolio 541–600). The first
+  404-task/100-step full-finetune pilot on the 300M v6 base reduced eval loss
+  1.909→1.026 and syntax loss 1.867→0.816, but exact match stayed 0/41 and
+  controller fresh 0/6. Larger corpus/steps are needed; a 200-step rerun is
+  prepared. Artifacts: `research/results/dense_sft_pilot_*.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve the code model (the 6B base is the intended lever) and

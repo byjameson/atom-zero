@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = set(range(11, 101)) | set(range(541, 601))
-TEST_RANGES = ((601, 974), (511, 540))
+TEST_RANGES = ((601, 974), (511, 540), (101, 510))
 
 
 def select_rows(rows: list[dict]) -> list[dict]:
@@ -59,7 +59,7 @@ def main(argv=None) -> int:
     from datasets import load_dataset
 
     rows = []
-    for split in ("train", "validation"):
+    for split in ("train", "validation", "test"):
         rows.extend(list(load_dataset(
             "google-research-datasets/mbpp", "full", split=split)))
     selected = select_rows(rows)
