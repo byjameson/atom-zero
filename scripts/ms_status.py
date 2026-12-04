@@ -11,6 +11,7 @@ os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 from huggingface_hub import HfApi, hf_hub_download
 
 REPO = "byjameson/atom-zero-6b-v6-ms"
+CKPT_REPO = "byjameson/atom-zero-6b-v6-ms-clean"
 
 
 def _token() -> str:
@@ -32,6 +33,7 @@ def _token() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=REPO)
+    parser.add_argument("--ckpt-repo", default=CKPT_REPO)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     token = _token()
@@ -48,15 +50,27 @@ def main() -> int:
     if not rows:
         raise SystemExit("train_log.jsonl has no JSON rows")
     last = rows[-1]
-    manifest_path = hf_hub_download(
-        args.repo, "manifest.json", repo_type="model", token=token,
-        force_download=True)
-    manifest = json.loads(
-        Path(manifest_path).read_text(encoding="utf-8"))
+    manifest_repo = args.ckpt_repo or args.repo
+    try:
+        manifest_path = hf_hub_download(
+            manifest_repo, "manifest.json", repo_type="model", token=token,
+            force_download=True)
+        manifest = json.loads(
+            Path(manifest_path).read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - status should still print
+        manifest_repo = args.repo
+        manifest_path = hf_hub_download(
+            manifest_repo, "manifest.json", repo_type="model", token=token,
+            force_download=True)
+        manifest = json.loads(
+            Path(manifest_path).read_text(encoding="utf-8"))
+        print(f"warning: clean checkpoint manifest missing ({exc}); "
+              f"falling back to {manifest_repo}", flush=True)
     info = HfApi(token=token).model_info(
         args.repo, files_metadata=True)
     result = {
         "repo": args.repo,
+        "checkpoint_repo": manifest_repo,
         "step": last.get("step"),
         "loss": last.get("loss"),
         "tokens": last.get("tokens"),
@@ -72,6 +86,7 @@ def main() -> int:
         print(json.dumps(result, indent=2))
     else:
         print(f"repo      {result['repo']}")
+        print(f"ckpt repo {result['checkpoint_repo']}")
         print(f"step      {result['step']}")
         print(f"loss      {result['loss']}")
         print(f"tokens    {result['tokens']}")

@@ -8,14 +8,20 @@ if [ -z "${HF_TOKEN:-}" ]; then
   exit 1
 fi
 
+# The shared status repo (atom-zero-6b-v6-ms) accumulated stale same-size
+# parts from an interrupted upload, so the join SHA did not match. The clean
+# repo contains one consistent snapshot and its manifest.
+CKPT_REPO="${CKPT_REPO:-byjameson/atom-zero-6b-v6-ms-clean}"
+
 cd /content
 rm -rf atom-zero sft_base sft_run tool_adapter
 git clone --depth 1 https://github.com/byjameson/atom-zero.git
 cd atom-zero
 pip install -q -U transformers peft accelerate datasets tokenizers
 
+echo "checkpoint repo: $CKPT_REPO"
 python scripts/join_parts.py \
-  --repo byjameson/atom-zero-6b-v6-ms \
+  --repo "$CKPT_REPO" \
   --out /content/sft_base/model.pt \
   --token "$HF_TOKEN"
 

@@ -100,7 +100,7 @@ def load_model(base: str | Path, adapter: str | Path = "",
                              identity=identity_model)
         return routed, tok
     checkpoint = torch.load(base_dir / "model.pt", map_location="cpu",
-                            weights_only=False)
+                            weights_only=False, mmap=True)
     config = checkpoint["config"]
     if checkpoint.get("base_state") is not None:
         try:
@@ -151,7 +151,7 @@ def load_model(base: str | Path, adapter: str | Path = "",
         full_checkpoint = adapter_dir / "model.pt"
         if full_checkpoint.is_file():
             full = torch.load(full_checkpoint, map_location="cpu",
-                              weights_only=False)
+                              weights_only=False, mmap=True)
             model.load_state_dict(full["state"])
         else:
             apply_adapter(model, adapter_dir)
