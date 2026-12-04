@@ -35,6 +35,11 @@ before the step-21,000 validation could OOM the trainer. Partial result:
 eval runs after the 10 h cap with the GPU to itself and the training then
 resumes.
 
+The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
+NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
+`pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
+and returned **500 rows**.
+
 ## Scripts
 
 - `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
