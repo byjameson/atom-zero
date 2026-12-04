@@ -121,17 +121,18 @@ baseline, not a capability claim.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
   Colab quota; there is no idle T4 session.
-- **Kaggle** — all kernels are `COMPLETE`; the hourly "6B Kaggle chain"
-  automation was **paused** so it cannot spend quota while the chain stop
-  marker is set. The ~14 h remaining quota is reserved for the final 6B
-  eval/SFT, not an intermediate duplicate.
+- **Kaggle** - all kernels are `COMPLETE`; the hourly "6B Kaggle chain"
+  automation (`aut_23e4de1f90013NHtzMNS4yCUQk`) was **paused** so it cannot
+  spend quota while the chain stop marker is set. The ~14 h remaining quota
+  is reserved for the final 6B eval/SFT, not an intermediate duplicate.
 - **Modal** — an A100 throughput probe (`modal/atom_zero_probe.py`) is
   running to size a paid continuation. It only measures tokens/s and VRAM
   for the exact 300M architecture; it does not touch the live checkpoint.
 
 ## Scripts
 
-- `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
+- `colab/ms_train_6b.sh` - resume training (local corpus, b32/a2, total
+  190,600 steps = 32,768 tokens/step).
 - `colab/ms_restart_6b.sh` — idempotent restart: copies the corpus to
   `/tmp` if missing, starts training and the status heartbeat.
 - `colab/ms_status_upload.sh` — uploads only `train_log.jsonl` to HF every
@@ -177,12 +178,16 @@ bash colab/ms_restart_6b.sh
 heartbeat and uploads. The corpus in `/tmp` is re-copied automatically
 from the persistent NAS copy.
 
-A one-off automation `aut_241cab67d001QewmUDI39WU7Sy` is scheduled for
+A one-off automation `aut_2421be32e0012fVsXh52vlQPng` is scheduled for
 2026-12-04 22:40 Europe/Istanbul. It reads `scripts/ms_status.py`, starts
-the instance if needed, stops the trainer if it is still running, runs
+the instance if needed, stops the trainer with the bracket-safe
+`pkill -TERM -f '[r]esearch/train_dense_lm.py'`, runs
 `colab/ms_eval_6b.sh` with the GPU to itself, uploads the dense controller
 JSON to the HF status repo, then runs `colab/ms_restart_6b.sh` and verifies
-the resumed log and heartbeat.
+the resumed log (`--grad-accum 2 --total-steps 190600`) and heartbeat.
+The previous cap automation `aut_241cab67d001QewmUDI39WU7Sy` was replaced
+because its bare `pkill -f research/train_dense_lm.py` could match the
+shell running the command.
 
 ## Checks
 
