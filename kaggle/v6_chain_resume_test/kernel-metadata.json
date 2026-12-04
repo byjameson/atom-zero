@@ -1,0 +1,15 @@
+{
+  "id": "gkhanava/atom-zero-v6-chain-resume-test",
+  "title": "atom-zero-v6-chain-resume-test",
+  "code_file": "resume.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "gkhanava/atom-zero-v6-chain-fixture"
+  ]
+}
