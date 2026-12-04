@@ -51,8 +51,8 @@ streamft train --model-dir checkpoints/az15b_nf4 --sft \
 
 - 100/100 steps, wall **171.9 s**, median **1.64 s/step**, peak VRAM **2.06 GB**
 - adapter **r=8, alpha=16, attn**, 2,179,072 trainable params (8.8 MB)
-- 82 of 130 rows kept; 48 dropped because the prompt is not an exact templated
-  prefix (the dataset stores 26 tasks as 1-5-turn stages)
+- 82 of 130 rows kept; the 48 dropped at seq 512 are **truncation** (measured
+  later: 46 fit at 768, 2 at 1024), not a template mismatch
 - loss min/median/max **3.5e-5 / 2.6e-4 / 0.99**, final 6.6e-5; many rows are
   already predictable tool JSON, so the low loss is partly memorisation
 - `checkpoints/az15b_tool_qlora/adapter.pt` sha256
@@ -81,6 +81,36 @@ The model emits complete `apply_patch` JSON but escapes single quotes as
 `\'`, which is invalid JSON and made every patch unparseable. `parse_tool_call`
 now retries after repairing that escape (tests still decide whether a patch is
 accepted). `tests/test_structured_controller.py`: **10 passed**.
+
+### Seq sweep and 6-task A/B (2026-12-05 01:10 UTC)
+
+With the real tokenizer, 48/130 rows need more than 512 tokens (46 fit at 768,
+2 at 1024). Re-running the pilot at seq 1024 kept **130/130 rows**
+(`sft_skipped: 0`, 227.8 s, 1.72 s/step median, 2.20 GB peak, adapter sha256
+`04759828...c56b1fb`).
+
+Full 6-task fresh controller probe (`--max-new 512`, no MBPP):
+
+| adapter | rows | valid | clean | patch | passed | protocol |
+|---|---|---|---|---|---|---|
+| seq 512, 100 steps | 82/130 | 6/6 | 6/6 | 6/6 | **1/6** | 3 tasks loop patch/test to 8 steps |
+| seq 1024, 130 steps | 130/130 | 6/6 | 6/6 | 6/6 | 0/6 | `read,read,patch,test,finish` on all 6 |
+
+Both have 0 parse errors (with the `\'` repair). The seq-1024 adapter is the
+cleaner tool policy: the exact 5-step protocol on every task, no loops. But its
+patch body is the literal `"<complete file>"` placeholder from the system
+prompt (15-byte files), so no test passes. The seq-512 adapter writes real code
+and solves `dedupe_preserve`, but repeats patch/test until the step budget in
+three tasks.
+
+Conclusion: seq 1024 fixed row coverage and protocol reliability; code content
+needs the dedicated code model (as in the two-model eval) or more SFT. The 1.5B
+pilot remains a protocol study, not a capability claim.
+
+Streamft 1.2.0+diagnostic (commit `f7acbc5`) now reports why rows are dropped:
+`longer_than_seq=48` at seq 512 and 0 at seq 1024, and suggests a larger
+`--seq`. `tests/test_streamft_drop_reasons.py` + `test_streamft_105.py`:
+**10 passed**.
 
 The local 3.1 GB `model.safetensors` download was stalling at the HF CDN, so a
 resumable `curl -C -` download is used for the base; `prepare` then runs from
