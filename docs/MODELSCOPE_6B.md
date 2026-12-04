@@ -16,8 +16,9 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 16:08 UTC the log was step **13,801**, tokens **432,553,984**,
-  loss 2.7259, ~16.6k tok/s on the last interval (steady-state 19.3k).
+- At 16:15 UTC the HF heartbeat was step **14,151**, tokens
+  **438,288,384**, loss **2.6472**, **19,254 tok/s**. The local API reader
+  `python scripts/ms_status.py` prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
