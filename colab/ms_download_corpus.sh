@@ -9,7 +9,7 @@ export HF_HOME=/mnt/workspace/hf
 export HF_ENDPOINT=https://hf-mirror.com
 export HF_HUB_DISABLE_XET=1
 
-rm -rf /mnt/workspace/corpus_v6_mirror
+# Keep any partial file so an interrupted legacy LFS download resumes.
 hf download byjameson/atom-zero-corpus-v6 tokens.bin \
   --repo-type dataset --local-dir /mnt/workspace/corpus_v6_mirror
 ls -lh /mnt/workspace/corpus_v6_mirror/tokens.bin
