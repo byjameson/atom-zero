@@ -116,6 +116,10 @@
   the pre-specified 11–40; the 11/30 is split-specific, not a fixed MBPP
   rate. No pass@k here yet.
   Artifact: `research/results/two_model_eval_mbpp71.json`.
+- **SFT data gap:** `data/agent_code_sft/train.jsonl` has 30 rows but only
+  **3 unique tasks**; the portfolio adds ~30 tasks. This is far too small for
+  a 6B code SFT. The 6B raw base eval is a baseline; a real code SFT corpus is
+  required before any 6B coding-capability claim.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve the code model (the 6B base is the intended lever) and

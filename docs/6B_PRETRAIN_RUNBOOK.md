@@ -95,6 +95,13 @@ completes (alongside `v6_verify` and D). The raw base is **zero-shot** (not
 SFT'd), so its score is a baseline, not a capability claim; the meaningful
 eval is after SFT.
 
+**SFT data gap:** `data/agent_code_sft/train.jsonl` has 30 rows but only
+**3 unique tasks** (`chunk_list`, `merge_intervals`,
+`normalize_whitespace`). The portfolio adds ~30 tasks; this is far too small
+for a 6B code SFT. The raw 6B dense eval is therefore only a baseline; a real
+code SFT corpus is required before any coding-capability claim on the 6B
+line.
+
 ### Dense backend smoke test (2026-12-04)
 
 The dense backend was run end-to-end on the completed 4.2.0 300M v6 base
