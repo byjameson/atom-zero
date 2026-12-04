@@ -156,22 +156,26 @@ both splits. The v1 portfolio adapter is the stronger code model for the
 controller; the earlier clean-30 base advantage does not transfer to this
 harness. Artifact: `research/results/two_model_eval_base.json`.
 
-### Verified code-model portfolio (v1 + base)
+### Verified code-model portfolio (v1 + base + v2)
 
 `research/code_model_portfolio.py` unions the deterministic per-task results
-of the v1 code adapter and the plain 1.5B base; tests decide, so this is the
-same as "try v1, run the base only if the tests fail."
+of the v1 adapter, the plain 1.5B base and the v2 adapter; tests decide, so
+this is the same as "try v1, then base, then v2 only if the tests fail."
 
 | code model(s) | fresh | MBPP 11–40 |
 |---|---:|---:|
 | v1 adapter only | 5/6 | 11/30 |
 | base only | 4/6 | 7/30 |
-| **v1, then base on failure** | **5/6** | **14/30** |
+| v2 adapter only | 3/6 | 12/30 |
+| **v1 → base → v2 on failure** | **5/6** | **18/30** |
 
-The base adds three MBPP tasks the adapter misses (`mbpp_14`, `mbpp_20`,
-`mbpp_25`); the adapter adds seven the base misses. The portfolio matches the
-v1 pass@4 result (14/30) without sampling, using deterministic models.
-Artifact: `research/results/two_model_code_portfolio.json`.
+Unique MBPP tasks: v1 adds 3 (`mbpp_11`, `mbpp_12`, `mbpp_40`), base adds 2
+(`mbpp_14`, `mbpp_20`), v2 adds 4 (`mbpp_16`, `mbpp_22`, `mbpp_32`,
+`mbpp_38`). The union is **18/30** vs 11/30 for v1 alone; fresh stays 5/6
+because `run_length_encode` is unsolved by all three. The portfolio matches
+the earlier clean-split portfolio (~19/30) on the pre-specified MBPP split,
+with deterministic models and at most three verified attempts per task.
+Artifact: `research/results/two_model_code_portfolio_v2.json`.
 
 ### True pass@k on the fresh six
 

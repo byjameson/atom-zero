@@ -103,10 +103,13 @@
   vs the v1 adapter's **5/6, 11/30** (both tool gates pass). Removing the
   adapter is worse; keep v1. Artifact:
   `research/results/two_model_eval_base.json`.
-- **Verified code-model portfolio:** v1 then base-on-failure scores fresh
-  **5/6**, MBPP **14/30**; base adds `mbpp_14`, `mbpp_20`, `mbpp_25`. This
-  matches v1 pass@4 (14/30) with deterministic models and tests deciding.
-  Artifact: `research/results/two_model_code_portfolio.json`.
+- **Verified code-model portfolio:** v1 → base → v2 on failure scores fresh
+  **5/6**, MBPP **18/30** (v1 11, base 7, v2 12; unique adds v1 3, base 2,
+  v2 4). v2 alone is 3/6 fresh but complements on MBPP. This is the best
+  controller result so far and matches the clean-split portfolio (~19/30)
+  with deterministic models and tests deciding. Artifacts:
+  `research/results/two_model_code_portfolio_v2.json`,
+  `research/results/two_model_eval_code_v2.json`.
 - **Generalization split (MBPP 71–100, 2026-12-04):** one-shot two-model
   scores fresh **5/6**, MBPP **15/30**, clean 29/30, gate passes. This split
   is disjoint from the code adapter's portfolio 541–600, tool-SFT 41–70 and

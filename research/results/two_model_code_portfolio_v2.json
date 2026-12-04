@@ -1,0 +1,78 @@
+{
+  "runs": [
+    "v1",
+    "base",
+    "v2"
+  ],
+  "splits": {
+    "fresh": {
+      "tasks": 6,
+      "successes": {
+        "v1": 5,
+        "base": 4,
+        "v2": 3
+      },
+      "union_successes": 5,
+      "union_rate": 0.8333333333333334,
+      "union_tasks": [
+        "balanced_brackets",
+        "dedupe_preserve",
+        "matrix_transpose",
+        "roman_to_int",
+        "safe_divide"
+      ],
+      "only_tasks": {
+        "v1": [],
+        "base": [],
+        "v2": []
+      }
+    },
+    "mbpp": {
+      "tasks": 30,
+      "successes": {
+        "v1": 11,
+        "base": 7,
+        "v2": 12
+      },
+      "union_successes": 18,
+      "union_rate": 0.6,
+      "union_tasks": [
+        "mbpp_11",
+        "mbpp_12",
+        "mbpp_14",
+        "mbpp_15",
+        "mbpp_16",
+        "mbpp_17",
+        "mbpp_20",
+        "mbpp_21",
+        "mbpp_22",
+        "mbpp_23",
+        "mbpp_25",
+        "mbpp_26",
+        "mbpp_28",
+        "mbpp_29",
+        "mbpp_32",
+        "mbpp_35",
+        "mbpp_38",
+        "mbpp_40"
+      ],
+      "only_tasks": {
+        "v1": [
+          "mbpp_11",
+          "mbpp_12",
+          "mbpp_40"
+        ],
+        "base": [
+          "mbpp_14",
+          "mbpp_20"
+        ],
+        "v2": [
+          "mbpp_16",
+          "mbpp_22",
+          "mbpp_32",
+          "mbpp_38"
+        ]
+      }
+    }
+  }
+}
