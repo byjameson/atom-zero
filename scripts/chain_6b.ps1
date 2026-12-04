@@ -39,6 +39,11 @@ if ($logs.Count -eq 0) {
 }
 $logFile = $logs | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $lines = @(Get-Content $logFile.FullName | Where-Object { $_.Trim() })
+if ($lines.Count -eq 0 -or $lines[-1] -match 'nan') {
+    Log 'last log line is empty or NaN; chain stopped'
+    Set-Content $stopPath 'nan'
+    exit 1
+}
 $last = $null
 for ($i = $lines.Count - 1; $i -ge 0; $i--) {
     try { $last = $lines[$i] | ConvertFrom-Json; break } catch { }
