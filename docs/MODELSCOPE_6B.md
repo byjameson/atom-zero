@@ -122,6 +122,23 @@ The full two-model controller evaluation ran on the step-24,000 checkpoint
 The raw base at ~10% of the 6B schedule is not a code model; this is a
 baseline, not a capability claim.
 
+### Step-31,200 dense eval (2026-12-04 21:30)
+
+Colab T4 ran the fixed pipeline (`chat_template.jinja`, tolerant tool JSON,
+`max_new=128`) on `byjameson/atom-zero-6b-v6-ms-31200`:
+
+- fresh **0/6**, MBPP **0/30**
+- valid tool tasks **6/6** and **30/30** (parser works; this is a real eval,
+  unlike the invalid 20:14 run with 0 tool steps)
+- clean **5/6** and **22/30**; patch **3/6** and **26/30**
+- tool gate: **fail** (MBPP clean 22 < required 24)
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b_step31200.json`
+  (local copy `tmp/two_model_eval_6b_step31200.json`)
+
+So the protocol still parses reliably at 31,200, but clean-tool behaviour on
+MBPP regressed versus the step-24,000 baseline (28/30). The step-24,000 eval
+remains the canonical baseline; the gate is not met at 31,200.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
