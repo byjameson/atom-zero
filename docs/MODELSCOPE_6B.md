@@ -32,6 +32,17 @@ without conflicts. `bash -n colab/ms_eval_6b.sh` and
 `parse_error_samples` are present on the instance. So the 03:44 UTC
 eval+restart does not depend on a last-minute pull.
 
+Eval pre-flight on the same instance:
+
+```text
+transformers 4.46.3 | peft 0.22.0 | datasets 2.19.2 | pyarrow 16.1.0
+/root/.cache/huggingface 2.9G, includes atom-zero-1.5b and the tool adapter
+python -c "import research.controller_eval" -> CE_IMPORT_OK
+```
+
+The eval dependencies, base model and tool adapter are already in place, so
+the cap eval starts without installs or downloads.
+
 ## Current run
 
 - Corpus: `/mnt/workspace/corpus_v6_mirror/tokens.bin`, exactly
