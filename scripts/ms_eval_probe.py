@@ -19,7 +19,8 @@ def main() -> int:
         line for line in ps.splitlines()
         if any(key in line for key in
                ("controller_eval", "ms_eval_6b", "train_dense_lm",
-                "ms_status_upload"))
+                "ms_status_upload", "restart_after_eval",
+                "ms_restart_6b"))
     ]
     gpu = subprocess.run(
         ["nvidia-smi", "--query-gpu=memory.used,memory.free",
