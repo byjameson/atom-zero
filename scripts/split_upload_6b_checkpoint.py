@@ -22,13 +22,18 @@ CHUNK = 256 * 1024 * 1024
 
 
 def _token() -> str:
+    env = os.environ.get("HF_TOKEN", "").strip()
+    if env.startswith("hf_"):
+        return env
     path = Path.home() / "Desktop" / "tokenlar.txt"
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-        name, _, value = line.partition(":")
-        if name.strip().lower() == "hugging face":
-            token = value.strip()
-            if token.startswith("hf_"):
-                return token
+    if path.is_file():
+        for line in path.read_text(
+                encoding="utf-8", errors="replace").splitlines():
+            name, _, value = line.partition(":")
+            if name.strip().lower() == "hugging face":
+                token = value.strip()
+                if token.startswith("hf_"):
+                    return token
     raise SystemExit("HF token not found")
 
 
