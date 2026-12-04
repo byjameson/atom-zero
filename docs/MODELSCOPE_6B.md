@@ -60,9 +60,13 @@ and returned **500 rows**.
   `/tmp` if missing, starts training and the status heartbeat.
 - `colab/ms_status_upload.sh` — uploads only `train_log.jsonl` to HF every
   5 minutes (the lightweight status API).
-- `colab/ms_upload_checkpoint.sh` — snapshot, split into 13 parts, and
+- `colab/ms_upload_checkpoint.sh` - snapshot, split into 13 parts, and
   upload the checkpoint to HF.
-- `scripts/ms_status.py` — reads the latest HF heartbeat and prints
+- `colab/colab_sft_6b.sh` - 100-step SFT pilot on the 6B status
+  checkpoint + 814-task corpus and fresh-six eval; uploads
+  `sft_pilot/*.json` to HF. Needs a GPU-visible Colab T4 or the A10 after
+  the cap.
+- `scripts/ms_status.py` - reads the latest HF heartbeat and prints
   step/loss/tokens/tok_s/checkpoint manifest without browser screenshots.
 
 ## HF checkpoint and status repo
@@ -101,10 +105,9 @@ the resumed log and heartbeat.
 ## Checks
 
 - Local status: `python scripts/ms_status.py`
-- Kaggle fallback: `kaggle kernels status gkhanava/atom-zero-v6-6b-d`
-- The dense 6B-base eval kernel failed early with
-  `missing tokenizer or dense checkpoint`; it must be fixed before it can
-  produce a controller baseline. It is not a capability result.
+- Dense eval: `two_model_eval_6b.json` on HF; fresh 0/6, MBPP 0/30;
+  raw-base baseline, not a capability result.
+- Kaggle eval v2: queued in the global T4 pool (D was deleted).
 
 No ASI or recursive-self-improvement claim: this is a 300M-parameter
 model at roughly 1.4B of its 6B-token schedule (C + this run), still a
