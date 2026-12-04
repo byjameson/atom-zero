@@ -11,11 +11,13 @@ cd /mnt/workspace/atom-zero
 # The uploader reuses same-size parts, so a stale parts directory from an
 # earlier snapshot would silently corrupt the join again. Start clean.
 rm -rf /tmp/ckpt_clean.pt /tmp/ms_parts_clean
+REPO="${REPO:-byjameson/atom-zero-6b-v6-ms-clean}"
+
 cp -f /mnt/workspace/ckpt/model.pt /tmp/ckpt_clean.pt
 python scripts/split_upload_6b_checkpoint.py \
   --checkpoint /tmp/ckpt_clean.pt \
-  --repo byjameson/atom-zero-6b-v6-ms-clean \
+  --repo "$REPO" \
   --parts-dir /tmp/ms_parts_clean \
   --train-log /mnt/workspace/ckpt/train_log.jsonl \
-  > /mnt/workspace/ms_upload_clean.log 2>&1
+  > "/mnt/workspace/ms_upload_clean_${REPO##*/}.log" 2>&1
 rm -f /tmp/ckpt_clean.pt

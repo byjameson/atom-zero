@@ -39,7 +39,13 @@ CONFIG = {
 }
 
 
-def _prepare() -> None:
+def _ckpt_path(repo: str):
+    from pathlib import Path
+
+    return Path("/vol/ckpt") / repo.rsplit("/", 1)[-1] / "model.pt"
+
+
+def _prepare(ckpt_repo: str) -> None:
     import os
     import subprocess
     import sys
@@ -60,13 +66,13 @@ def _prepare() -> None:
             repo_type="dataset", local_dir="/vol/corpus", token=token)
         print("corpus ready", corpus.stat().st_size, flush=True)
 
-    checkpoint = Path("/vol/ckpt/model.pt")
+    checkpoint = _ckpt_path(ckpt_repo)
     if not checkpoint.exists():
-        Path("/vol/ckpt").mkdir(parents=True, exist_ok=True)
-        print("joining clean checkpoint", flush=True)
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        print("joining checkpoint", ckpt_repo, flush=True)
         subprocess.run([
             sys.executable, "/root/scripts/join_parts.py",
-            "--repo", "byjameson/atom-zero-6b-v6-ms-clean",
+            "--repo", ckpt_repo,
             "--out", str(checkpoint), "--token", token,
         ], check=True)
         print("checkpoint ready", checkpoint.stat().st_size, flush=True)
@@ -77,6 +83,7 @@ def _prepare() -> None:
     volumes={"/vol": volume}, secrets=[hf_secret])
 def train(steps: int = 200, batch: int = 64, grad_accum: int = 1,
           save_every: int = 2000, run_name: str = "val1",
+          ckpt_repo: str = "byjameson/atom-zero-6b-v6-ms-clean",
           upload: bool = True) -> dict:
     import json
     import os
@@ -86,8 +93,9 @@ def train(steps: int = 200, batch: int = 64, grad_accum: int = 1,
 
     import torch
 
-    _prepare()
-    payload = torch.load("/vol/ckpt/model.pt", map_location="cpu",
+    _prepare(ckpt_repo)
+    checkpoint = _ckpt_path(ckpt_repo)
+    payload = torch.load(str(checkpoint), map_location="cpu",
                          weights_only=False)
     start_step = int(payload.get("step", 0))
     seen = int(payload.get("seen", 0))
@@ -98,7 +106,7 @@ def train(steps: int = 200, batch: int = 64, grad_accum: int = 1,
     run_dir = Path("/vol/runs") / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
     if not (run_dir / "model.pt").exists():
-        os.link("/vol/ckpt/model.pt", run_dir / "model.pt")
+        os.link(str(checkpoint), run_dir / "model.pt")
 
     cmd = [
         sys.executable, "/root/research/train_dense_lm.py",
@@ -151,6 +159,9 @@ def train(steps: int = 200, batch: int = 64, grad_accum: int = 1,
 
 @app.local_entrypoint()
 def main(steps: int = 200, batch: int = 64, grad_accum: int = 1,
-         run_name: str = "val1", upload: bool = True):
+         run_name: str = "val1",
+         ckpt_repo: str = "byjameson/atom-zero-6b-v6-ms-clean",
+         upload: bool = True):
     print(train.remote(steps=steps, batch=batch, grad_accum=grad_accum,
-                       run_name=run_name, upload=upload))
+                       run_name=run_name, ckpt_repo=ckpt_repo,
+                       upload=upload))
