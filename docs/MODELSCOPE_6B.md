@@ -16,9 +16,9 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 20:10 UTC the training was resumed at step 24,000 after the dense eval;
-  the HF heartbeat was step **24,251**, tokens **603,766,784**, loss
-  **2.5092**, **19.1k tok/s**. The local API reader
+- At 20:18 UTC the training was resumed at step 24,000 after the dense eval;
+  the HF heartbeat was step **24,601**, tokens **609,501,184**, loss
+  **2.5786**, steady **~19.3k tok/s**. The local API reader
   `python scripts/ms_status.py` prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
