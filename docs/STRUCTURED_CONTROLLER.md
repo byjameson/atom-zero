@@ -156,6 +156,23 @@ both splits. The v1 portfolio adapter is the stronger code model for the
 controller; the earlier clean-30 base advantage does not transfer to this
 harness. Artifact: `research/results/two_model_eval_base.json`.
 
+### Verified code-model portfolio (v1 + base)
+
+`research/code_model_portfolio.py` unions the deterministic per-task results
+of the v1 code adapter and the plain 1.5B base; tests decide, so this is the
+same as "try v1, run the base only if the tests fail."
+
+| code model(s) | fresh | MBPP 11–40 |
+|---|---:|---:|
+| v1 adapter only | 5/6 | 11/30 |
+| base only | 4/6 | 7/30 |
+| **v1, then base on failure** | **5/6** | **14/30** |
+
+The base adds three MBPP tasks the adapter misses (`mbpp_14`, `mbpp_20`,
+`mbpp_25`); the adapter adds seven the base misses. The portfolio matches the
+v1 pass@4 result (14/30) without sampling, using deterministic models.
+Artifact: `research/results/two_model_code_portfolio.json`.
+
 ### True pass@k on the fresh six
 
 `research/two_model_passk.py` keeps the tool-SFT model greedy and samples the

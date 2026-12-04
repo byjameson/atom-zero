@@ -1,0 +1,71 @@
+{
+  "runs": [
+    "v1",
+    "base"
+  ],
+  "splits": {
+    "fresh": {
+      "tasks": 6,
+      "successes": {
+        "v1": 5,
+        "base": 4
+      },
+      "union_successes": 5,
+      "union_rate": 0.8333333333333334,
+      "union_tasks": [
+        "balanced_brackets",
+        "dedupe_preserve",
+        "matrix_transpose",
+        "roman_to_int",
+        "safe_divide"
+      ],
+      "only_tasks": {
+        "v1": [
+          "roman_to_int"
+        ],
+        "base": []
+      }
+    },
+    "mbpp": {
+      "tasks": 30,
+      "successes": {
+        "v1": 11,
+        "base": 7
+      },
+      "union_successes": 14,
+      "union_rate": 0.4666666666666667,
+      "union_tasks": [
+        "mbpp_11",
+        "mbpp_12",
+        "mbpp_14",
+        "mbpp_15",
+        "mbpp_17",
+        "mbpp_20",
+        "mbpp_21",
+        "mbpp_23",
+        "mbpp_25",
+        "mbpp_26",
+        "mbpp_28",
+        "mbpp_29",
+        "mbpp_35",
+        "mbpp_40"
+      ],
+      "only_tasks": {
+        "v1": [
+          "mbpp_11",
+          "mbpp_12",
+          "mbpp_15",
+          "mbpp_26",
+          "mbpp_28",
+          "mbpp_35",
+          "mbpp_40"
+        ],
+        "base": [
+          "mbpp_14",
+          "mbpp_20",
+          "mbpp_25"
+        ]
+      }
+    }
+  }
+}
