@@ -202,8 +202,17 @@ the 03:44 automation was still pending:
 
 This run includes the `\'` parser repair and the tagged output path. MBPP
 clean improved from 22/30 at step 31,200 to **23/30**, so the gate is one task
-away; the remaining failures are code correctness/repair-budget, not parse
-errors.
+away.
+
+The 7 non-clean MBPP tasks were not bad tool decisions: every sample is an
+`apply_patch` whose full-file `content` string was cut off by `--max-new 128`
+(e.g. `"content": "import unittest...` ends mid-file, so the JSON never
+closes). In the two-model protocol the code model supplies that body anyway.
+`parse_tool_call(..., allow_truncated_patch=True)` now recovers the
+`apply_patch` decision and path when the JSON is truncated, and only
+`_run_two` enables it; the code proposer fills the content and the tests still
+decide. `tests/test_structured_controller.py`: **11 passed** (commit
+`bb10a8a`). The 03:44 eval will use this on the newer checkpoint.
 
 The script's upload block had inherited `HF_ENDPOINT=hf-mirror.com` and
 returned "Repository Not Found"; the JSON was uploaded manually with
@@ -217,7 +226,8 @@ still expected `CORPUS_BYTES=120000007500` (120 GB) while the corpus is
 **12,000,007,500 bytes** (12 GB). Fixed in `5a530ba`; the trainer resumed at
 step 40,400 with `--causal-sdpa --grad-accum 2 --total-steps 190600`.
 Heartbeat after the restart: step **40,451**, 1,053,523,968 tokens,
-**24,550 tok/s**, exactly 32,768 tokens/step.
+**24,550 tok/s**, exactly 32,768 tokens/step. The instance repo was then
+pulled to `bb10a8a` while training continued (pid 65114, GPU 100%).
 
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
