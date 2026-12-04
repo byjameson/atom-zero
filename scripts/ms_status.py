@@ -1,0 +1,84 @@
+"""Read the ModelScope 6B run status from the HF heartbeat (no screenshots)."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO = "byjameson/atom-zero-6b-v6-ms"
+
+
+def _token() -> str:
+    env = os.environ.get("HF_TOKEN", "").strip()
+    if env.startswith("hf_"):
+        return env
+    path = Path.home() / "Desktop" / "tokenlar.txt"
+    if path.is_file():
+        for line in path.read_text(
+                encoding="utf-8", errors="replace").splitlines():
+            name, _, value = line.partition(":")
+            if name.strip().lower() == "hugging face":
+                token = value.strip()
+                if token.startswith("hf_"):
+                    return token
+    raise SystemExit("HF token not found")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", default=REPO)
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    token = _token()
+    log_path = hf_hub_download(
+        args.repo, "train_log.jsonl", repo_type="model", token=token,
+        force_download=True)
+    rows = []
+    for line in Path(log_path).read_text(
+            encoding="utf-8", errors="replace").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    if not rows:
+        raise SystemExit("train_log.jsonl has no JSON rows")
+    last = rows[-1]
+    manifest_path = hf_hub_download(
+        args.repo, "manifest.json", repo_type="model", token=token,
+        force_download=True)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    info = HfApi(token=token).model_info(
+        args.repo, files_metadata=True)
+    result = {
+        "repo": args.repo,
+        "step": last.get("step"),
+        "loss": last.get("loss"),
+        "tokens": last.get("tokens"),
+        "tok_s": last.get("tok_s"),
+        "elapsed_s": last.get("elapsed_s"),
+        "checkpoint_bytes": manifest.get("bytes"),
+        "checkpoint_sha256": manifest.get("sha256"),
+        "parts": len(manifest.get("parts", [])),
+        "remote_files": len(info.siblings),
+        "recent": rows[-3:],
+    }
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f"repo      {result['repo']}")
+        print(f"step      {result['step']}")
+        print(f"loss      {result['loss']}")
+        print(f"tokens    {result['tokens']}")
+        print(f"tok/s     {result['tok_s']}")
+        print(f"elapsed   {result['elapsed_s']} s")
+        print(f"ckpt      {result['checkpoint_bytes']} bytes, "
+              f"{result['parts']} parts")
+        print(f"sha256    {result['checkpoint_sha256']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
