@@ -9,7 +9,8 @@ if [ -z "${HF_TOKEN:-}" ]; then
   exit 1
 fi
 CKPT_REPO="${CKPT_REPO:-byjameson/atom-zero-6b-v6-ms-31200}"
-OUT="${OUT:-/content/two_model_eval_6b_step31200.json}"
+OUT="${OUT:-/content/two_model_eval_6b_step31200_parserfix.json}"
+OUT_NAME="${OUT_NAME:-two_model_eval_6b_step31200_parserfix.json}"
 
 cd /content
 rm -rf atom-zero eval_base eval_tools
@@ -65,9 +66,9 @@ from huggingface_hub import HfApi
 api = HfApi(token=os.environ["HF_TOKEN"])
 api.upload_file(
     path_or_fileobj="$OUT",
-    path_in_repo="two_model_eval_6b_step31200.json",
+    path_in_repo="$OUT_NAME",
     repo_id="byjameson/atom-zero-6b-v6-ms",
     repo_type="model",
-    commit_message="dense eval step 31200 with chat-template/raw_decode fixes")
+    commit_message="dense eval step 31200 with parser fixes")
 print(open("$OUT", encoding="utf-8").read()[:3000])
 PY
