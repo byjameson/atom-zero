@@ -6,6 +6,8 @@ set -e
 if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
   export HF_TOKEN="$(cat /mnt/workspace/.hf_token)"
 fi
+# Public base/adapter downloads are much faster through the China mirror.
+export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 
 cd /mnt/workspace/atom-zero
 pip install -q -U transformers peft accelerate datasets tokenizers
