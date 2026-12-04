@@ -159,6 +159,22 @@ Per task: `matrix_transpose` 4/4, `roman_to_int` 4/4,
 `run_length_encode` is a genuine code-model wall, not sampling variance or a
 tool-selection failure. Artifact: `research/results/two_model_passk_fresh.json`.
 
+### True pass@k on MBPP 11–40
+
+Same protocol, 4 code samples at T=0.8 on the 30 held-out MBPP tasks:
+
+| k | pass@k |
+|---:|---:|
+| 1 | **0.267** |
+| 2 | **0.383** |
+| 4 | **0.467** |
+
+At least one of four samples passes **14/30** tasks; **16/30** never pass.
+Sampled pass@1 (8/30) is lower than the greedy one-shot eval (11/30), while
+best-of-4 reaches 14/30. Verified search buys +3 tasks over one-shot greedy,
+but the remaining MBPP gap is code-model capability, not the tool protocol.
+Artifact: `research/results/two_model_passk_mbpp.json`.
+
 ### Zero-shot tool selection (negative)
 
 The 1.5B model with the tool schema does not reliably choose tools. On

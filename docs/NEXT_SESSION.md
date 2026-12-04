@@ -93,6 +93,11 @@
   other task is at least 2/4. This is a code-model capability wall, not
   sampling variance or tool selection.
   Artifact: `research/results/two_model_passk_fresh.json`.
+- **True pass@k (MBPP 11–40, same protocol):** pass@1 **0.267**, pass@2
+  **0.383**, pass@4 **0.467**. Best-of-4 passes **14/30**; **16/30** never pass.
+  Sampled pass@1 (8/30) is below the greedy one-shot 11/30, while best-of-4
+  gains +3 tasks. Verified search helps modestly; the rest is code-model
+  capability. Artifact: `research/results/two_model_passk_mbpp.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve the code model (the 6B base is the intended lever) and

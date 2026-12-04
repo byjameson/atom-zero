@@ -1,0 +1,349 @@
+{
+  "split": "mbpp",
+  "base": "byjameson/atom-zero-1.5b",
+  "tool_adapter": "/kaggle/input/datasets/gkhanava/atom-zero-tool-sft-v1",
+  "code_adapter": "/kaggle/input/datasets/gkhanava/atom-zero-portfolio-v1",
+  "samples": 4,
+  "temperature": 0.8,
+  "tasks": [
+    "mbpp_11",
+    "mbpp_12",
+    "mbpp_13",
+    "mbpp_14",
+    "mbpp_15",
+    "mbpp_16",
+    "mbpp_17",
+    "mbpp_18",
+    "mbpp_19",
+    "mbpp_20",
+    "mbpp_21",
+    "mbpp_22",
+    "mbpp_23",
+    "mbpp_24",
+    "mbpp_25",
+    "mbpp_26",
+    "mbpp_27",
+    "mbpp_28",
+    "mbpp_29",
+    "mbpp_30",
+    "mbpp_31",
+    "mbpp_32",
+    "mbpp_33",
+    "mbpp_34",
+    "mbpp_35",
+    "mbpp_36",
+    "mbpp_37",
+    "mbpp_38",
+    "mbpp_39",
+    "mbpp_40"
+  ],
+  "per_task": [
+    {
+      "name": "mbpp_11",
+      "flags": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "passes": 2
+    },
+    {
+      "name": "mbpp_12",
+      "flags": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "passes": 2
+    },
+    {
+      "name": "mbpp_13",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_14",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_15",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_16",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_17",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passes": 4
+    },
+    {
+      "name": "mbpp_18",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_19",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_20",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "passes": 2
+    },
+    {
+      "name": "mbpp_21",
+      "flags": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "passes": 1
+    },
+    {
+      "name": "mbpp_22",
+      "flags": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "passes": 2
+    },
+    {
+      "name": "mbpp_23",
+      "flags": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "passes": 3
+    },
+    {
+      "name": "mbpp_24",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_25",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_26",
+      "flags": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "passes": 2
+    },
+    {
+      "name": "mbpp_27",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_28",
+      "flags": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "passes": 3
+    },
+    {
+      "name": "mbpp_29",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passes": 4
+    },
+    {
+      "name": "mbpp_30",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_31",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_32",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_33",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_34",
+      "flags": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "passes": 1
+    },
+    {
+      "name": "mbpp_35",
+      "flags": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "passes": 3
+    },
+    {
+      "name": "mbpp_36",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_37",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_38",
+      "flags": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "passes": 1
+    },
+    {
+      "name": "mbpp_39",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "mbpp_40",
+      "flags": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "passes": 2
+    }
+  ],
+  "pass_at_k": {
+    "1": 0.26666666666666666,
+    "2": 0.38333333333333336,
+    "4": 0.4666666666666667
+  },
+  "task_success_at_1": 0.2,
+  "any_success": 0.4666666666666667
+}
