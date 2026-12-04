@@ -223,7 +223,7 @@ class HFPolicy:
             base, trust_remote_code=True)
         dtype = torch.float32 if device == "cpu" else torch.float16
         self.model = AutoModelForCausalLM.from_pretrained(
-            base, dtype=dtype, low_cpu_mem_usage=True,
+            base, torch_dtype=dtype, low_cpu_mem_usage=True,
             trust_remote_code=True)
         if adapter:
             from peft import PeftModel

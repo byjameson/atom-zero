@@ -91,7 +91,7 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
         # safetensors is mmapped (OSError 1455) before the weights reach the GPU.
         dtype = torch.float32 if device == "cpu" else torch.float16
         model = AutoModelForCausalLM.from_pretrained(
-            model_name, dtype=dtype, low_cpu_mem_usage=True,
+            model_name, torch_dtype=dtype, low_cpu_mem_usage=True,
             trust_remote_code=True)
         if adapter:
             from peft import PeftModel
