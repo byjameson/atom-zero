@@ -173,8 +173,8 @@ The latest A10 snapshot is
 
 - `byjameson/atom-zero-6b-v6-ms-snapshot` (private)
 - 3,439,752,147 bytes, sha256
-  `81f2f00c0b9998e8...` (full value in `manifest.json`), 13 parts,
-  `bad_parts` empty; `train_log.jsonl` last row step **30,251**,
+  `81f2f00c0b9998e8a97d22773986da386b24876c0f168ab2656b24462a9ea9fb`,
+  13 parts, `bad_parts` empty; `train_log.jsonl` last row step **30,251**,
   **719,290,368 tokens**
 
 The A10 cap automation was paused, and the bounded A100 block was started:
@@ -185,10 +185,18 @@ modal run modal/atom_zero_train.py --steps 80000 --batch 64 \
   --ckpt-repo byjameson/atom-zero-6b-v6-ms-snapshot
 ```
 
-At 86k tok/s, 80,000 steps = **2.62B tokens** (~9 h, about $20). The target
-is step ~110,200 / ~3.34B tokens (~56% of 6B). The A10 keeps running until
-its 10 h cap but is not the lineage for this block; the Modal run will
-upload `...-modal-<step>` at the end and the A10 will be restarted from it.
+The run started from the snapshot checkpoint at step **30,000**
+(`seen` 711,065,600), target step **110,000**, `max_tokens`
+**3,332,505,600**. Steady throughput was **78,818 tok/s** at step 30,151
+(loss 2.3386), about **4x** the A10. At that rate 80,000 steps = **2.62B
+tokens** (~9 h, about $20). The target is step 110,000 / ~3.34B tokens
+(~56% of 6B). The A10 keeps running until its 10 h cap but is not the
+lineage for this block; the Modal run will upload `...-modal-<step>` at the
+end and the A10 will be restarted from it.
+
+A one-off automation `aut_2422d78ad001mRIvMXeft5fboL` (2026-12-04 23:00
+Europe/Istanbul) checks that the A10 instance really stopped at the cap and
+that the Modal app is still advancing; it does not restart the A10.
 - **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
