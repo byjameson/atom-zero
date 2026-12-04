@@ -43,6 +43,12 @@ python -c "import research.controller_eval" -> CE_IMPORT_OK
 The eval dependencies, base model and tool adapter are already in place, so
 the cap eval starts without installs or downloads.
 
+At 22:34 UTC a clean HF backup of the live checkpoint was started with
+`bash colab/ms_upload_checkpoint_clean.sh` (pid 49840). It finished with 13
+parts, 3,439,752,147 bytes, `bad_parts: []`, sha256 `63dead35...bf05c7e3`,
+while training continued (step 39,551 at 22:36 UTC). The live `model.pt` is
+still newer and is what the cap eval will use.
+
 ## Current run
 
 - Corpus: `/mnt/workspace/corpus_v6_mirror/tokens.bin`, exactly
@@ -345,8 +351,11 @@ The A10 branch was also backed up at step **31,200** to the private repo
 - `byjameson/atom-zero-6b-v6-ms-clean` (private): the authoritative
   checkpoint. One consistent snapshot: 13 parts, `manifest.json`,
   `join_parts.py`, `train_log.jsonl`.
-- Latest backed-up checkpoint: step **27,200**, 3,439,752,147 bytes,
-  sha256 `d48a2da662b0adf0ebadc35269f3cd838a510743f1465774e4e6bcc2eee8b53d`.
+- Latest backed-up checkpoint: live snapshot at 2026-12-04 22:34 UTC
+  (~step **39,500**; the uploaded log reaches step 39,551), 3,439,752,147
+  bytes, sha256 `63dead358e938710d94984b1a4fa9d93905746e4335cc20def648fc9bf05c7e3`,
+  13 parts, `bad_parts` empty. The previous snapshot in this repo was step
+  27,200 (`d48a2da6...`); 31,200 remains in its own repo.
 - Restore on another GPU:
   `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms-clean
   --out ckpt/model.pt --token "$HF_TOKEN"`.
