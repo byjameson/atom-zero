@@ -2,7 +2,13 @@
 # Dense 6B-base controller eval on the ModelScope A10, using the latest
 # checkpoint in /mnt/workspace/ckpt. Run after the 10h training cap stops,
 # or concurrently if enough VRAM is free.
+#
+# EVAL_OUT_NAME lets a newer checkpoint keep its own JSON instead of
+# overwriting the canonical two_model_eval_6b.json:
+#   EVAL_OUT_NAME=two_model_eval_6b_step52000.json bash colab/ms_eval_6b.sh
 set -e
+
+OUT_NAME="${EVAL_OUT_NAME:-two_model_eval_6b.json}"
 
 if [ -f /mnt/workspace/.hf_token ]; then
   export HF_TOKEN="$(cat /mnt/workspace/.hf_token)"
@@ -37,20 +43,21 @@ python research/controller_eval.py \
   --code-tokenizer /mnt/workspace/eval_tools/chat_en_bpe8k.json \
   --fresh-root examples/agent_loop_fresh \
   --mbpp-count 30 --max-new 128 \
-  --out /mnt/workspace/two_model_eval_6b.json
+  --out "/mnt/workspace/${OUT_NAME}"
 
 python - <<'PY'
 import json
 import os
 from huggingface_hub import HfApi
 
-path = "/mnt/workspace/two_model_eval_6b.json"
+name = os.environ.get("EVAL_OUT_NAME", "two_model_eval_6b.json")
+path = f"/mnt/workspace/{name}"
 api = HfApi(token=os.environ["HF_TOKEN"])
 api.upload_file(
     path_or_fileobj=path,
-    path_in_repo="two_model_eval_6b.json",
+    path_in_repo=name,
     repo_id="byjameson/atom-zero-6b-v6-ms",
     repo_type="model",
-    commit_message="dense 6B-base controller eval")
+    commit_message=f"dense 6B-base controller eval ({name})")
 print(open(path, encoding="utf-8").read()[:3000])
 PY
