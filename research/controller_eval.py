@@ -104,6 +104,9 @@ def _run_hf(policy, source: Path, target: str, test_command: str,
         "trace_tools": tools,
         "first_tool": tools[0] if tools else "",
         "parse_errors": len(result.get("parse_errors", [])),
+        "parse_error_samples": [
+            {"error": item.get("error", ""), "raw": str(item.get("raw", ""))[:300]}
+            for item in result.get("parse_errors", [])[:3]],
         "patch_calls": sum(int(t == "apply_patch") for t in tools),
         "final_tests": result["final_tests"]["passed"],
         "packet_requires_human": packet["requires_human"] is True,
@@ -145,6 +148,9 @@ def _run_two(tool_policy, code_proposer, source: Path, target: str,
         "trace_tools": tools,
         "first_tool": tools[0] if tools else "",
         "parse_errors": len(result.get("parse_errors", [])),
+        "parse_error_samples": [
+            {"error": item.get("error", ""), "raw": str(item.get("raw", ""))[:300]}
+            for item in result.get("parse_errors", [])[:3]],
         "patch_calls": sum(int(t == "apply_patch") for t in tools),
         "final_tests": result["final_tests"]["passed"],
         "packet_requires_human": packet["requires_human"] is True,
