@@ -116,7 +116,11 @@ baseline, not a capability claim.
 
 - **ModelScope A10** — primary trainer. At step **31,951** the live log showed
   **774,995,968 tokens**, loss **2.5195**, **19,928 tok/s**. The corrected
-  schedule is 32,768 tokens/step with `total_steps=190600`.
+  schedule is 32,768 tokens/step with `total_steps=190600`. Validation on the
+  A10 corpus is improving: **3.3099** at step 13k, **3.1712** at 28k,
+  **3.0627** at 32k (the step-12.6k **2.5693** was C's different split and is
+  not comparable). `ms_status.py` now separates validation rows from training
+  metrics.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
   Colab quota; there is no idle T4 session.
