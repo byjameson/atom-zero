@@ -135,7 +135,7 @@ def _run_two(tool_policy, code_proposer, source: Path, target: str,
         tool_policy, max_steps=8, target_file=target,
         test_command=test_command, test_timeout=test_timeout,
         patch_provider=provider, repair_provider=repair,
-        repair_attempts=1)
+        repair_attempts=1, allow_truncated_patch=True)
     result = controller.run(source, spec=spec)
     packet = sc._packet(
         {"name": source.name, "spec": spec, "repository": "."},

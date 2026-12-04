@@ -170,8 +170,13 @@ class ToolSession:
         return result
 
 
-def parse_tool_call(text: str) -> dict:
-    """Parse a JSON tool call; tolerate a fenced code answer as a patch."""
+def parse_tool_call(text: str, allow_truncated_patch: bool = False) -> dict:
+    """Parse a JSON tool call; tolerate a fenced code answer as a patch.
+
+    ``allow_truncated_patch`` is for the two-model eval only: the tool model
+    picks the action, but the code model supplies the patch body, so a
+    ``generate`` cap that cuts the body off must not discard the decision.
+    """
     raw = str(text or "").strip()
     fenced = re.search(r"```(?:json)?\s*(.*?)```", raw, re.DOTALL)
     if fenced:
@@ -205,6 +210,13 @@ def parse_tool_call(text: str) -> dict:
     if code.lstrip().startswith(("def ", "class ", "import ", "from ")):
         return {"tool": "apply_patch",
                 "args": {"path": "buggy.py", "content": code + "\n"}}
+    if (allow_truncated_patch and "apply_patch" in raw
+            and '"path"' in raw):
+        match = re.search(r'"path"\s*:\s*"([^"]+)"', raw)
+        if match:
+            # The code proposer fills this in; the tests still decide.
+            return {"tool": "apply_patch",
+                    "args": {"path": match.group(1), "content": ""}}
     raise ToolError("no JSON tool call and no Python code answer")
 
 
@@ -279,12 +291,14 @@ class Controller:
                  test_command: str = "python -m pytest test_buggy.py -q",
                  keep: bool = False, patch_provider=None,
                  repair_provider=None, repair_attempts: int = 0,
-                 test_timeout: int = 120):
+                 test_timeout: int = 120,
+                 allow_truncated_patch: bool = False):
         self.policy = policy
         self.max_steps = max_steps
         self.target_file = target_file
         self.test_command = test_command
         self.test_timeout = test_timeout
+        self.allow_truncated_patch = allow_truncated_patch
         self.keep = keep
         # Optional callback (target, current_code, spec) -> code. The tool
         # model chooses apply_patch; this lets a second code model supply the
@@ -330,7 +344,9 @@ class Controller:
                     break
                 messages.append({"role": "assistant", "content": output})
                 try:
-                    call = parse_tool_call(output)
+                    call = parse_tool_call(
+                        output,
+                        allow_truncated_patch=self.allow_truncated_patch)
                     if (call.get("tool") == "run_tests"
                             and not any(item["tool"] == "apply_patch"
                                         for item in session.trace)):
