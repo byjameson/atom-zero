@@ -18,6 +18,20 @@ and a second run resumed at step 1 and saved step 2. The test artifacts were
 deleted from the repo afterward, so the next real run starts clean. Use
 `--total-steps` when resuming with a larger target than the checkpoint stores.
 
+## 2x T4 throughput probe (2026-12-04)
+
+30-step probe on Kaggle 2x T4, 286M model, seq 512, 32,768 tokens/step:
+
+| config | steady tok/s | 30-step mean |
+|---|---:|---:|
+| gradient checkpointing, batch 8 / accum 4 (session C) | ~10.0k | 10.6k |
+| no checkpointing, batch 8 / accum 4 | ~12.0k | 11.5k |
+| no checkpointing, batch 16 / accum 2 | **~12.3k** | **11.6k** |
+
+All three complete without OOM. Chain sessions D/E therefore use batch 16 /
+accum 2 with `--no-checkpoint` (same global 32,768 tokens/step and LR
+schedule), for roughly a 10% wall-time reduction over session C.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
