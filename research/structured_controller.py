@@ -178,12 +178,20 @@ def parse_tool_call(text: str) -> dict:
         raw = fenced.group(1).strip()
     start = raw.find("{")
     if start >= 0:
+        candidate = raw[start:]
         try:
             # raw_decode stops at the first complete object, so a stray
             # trailing brace from the model does not invalidate the call.
-            data, _ = json.JSONDecoder().raw_decode(raw[start:])
+            data, _ = json.JSONDecoder().raw_decode(candidate)
         except json.JSONDecodeError:
-            data = None
+            # Small tool models often escape single quotes (\\') even though
+            # JSON forbids that escape. Retry with those escapes repaired;
+            # the controller still runs the tests before accepting a patch.
+            try:
+                data, _ = json.JSONDecoder().raw_decode(
+                    candidate.replace("\\'", "'"))
+            except json.JSONDecodeError:
+                data = None
         if isinstance(data, dict):
             if "tool" in data or "name" in data:
                 return data

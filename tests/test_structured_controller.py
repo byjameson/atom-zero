@@ -30,6 +30,14 @@ def test_parse_tool_call_json_and_code_fallback():
     assert "return a + b" in fallback["args"]["content"]
 
 
+def test_parse_tool_call_repairs_invalid_single_quote_escape():
+    raw = ('{"tool": "apply_patch", "args": {"path": "buggy.py", '
+           '"content": "x = \\\'a\\\'\\n"}}')
+    call = sc.parse_tool_call(raw)
+    assert call["tool"] == "apply_patch"
+    assert call["args"]["content"] == "x = 'a'\n"
+
+
 def test_tool_session_read_search_patch_finish(tmp_path):
     session = sc.ToolSession(_task(tmp_path))
     assert "return a - b" in session.read_file("buggy.py")["content"]
