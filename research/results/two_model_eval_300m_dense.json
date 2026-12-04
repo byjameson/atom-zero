@@ -1,0 +1,164 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "dist/portfolio/adapters/v1",
+  "tool_adapter": "/kaggle/input/datasets/gkhanava/atom-zero-tool-sft-v1",
+  "code_adapter": "dist/portfolio/adapters/v1",
+  "code_backend": "dense",
+  "code_checkpoint": "/kaggle/input/datasets/gkhanava/atom-zero-300m-v6-base-ckpt/model.pt",
+  "policy": "two",
+  "protocol": [
+    "read_file",
+    "read_file",
+    "apply_patch",
+    "run_tests",
+    "finish"
+  ],
+  "fresh": [
+    {
+      "name": "balanced_brackets",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 2,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "2863636243be7395cd77d95e2ba6cdf88929ac90f04c19842f755f8afd790d8e",
+      "generated_bytes": 65
+    },
+    {
+      "name": "dedupe_preserve",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "1549d0b0e95da495436a1e482294626900e74c98ee5404fac1cfba9ad5f0340d",
+      "generated_bytes": 269
+    },
+    {
+      "name": "matrix_transpose",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "148c7e11f1275bd10d933ed7a7fdc82049195c6331b23570d7fe7677c3af2790",
+      "generated_bytes": 65
+    },
+    {
+      "name": "roman_to_int",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "9d36c52823ce77cc8594bdae00c3da2de5a2dd40d4747258d05ead06ca5a4be0",
+      "generated_bytes": 65
+    },
+    {
+      "name": "run_length_encode",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 1,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "0b07d373d783a237b4056bf2df0c78453cb3de0193a72a23cb8a7181d8e20a23",
+      "generated_bytes": 65
+    },
+    {
+      "name": "safe_divide",
+      "success": false,
+      "steps": 7,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 2,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "711216a4b836ec7106875e4cd6419409e935f804028191292b28fea64c3e1e67",
+      "generated_bytes": 244
+    }
+  ],
+  "mbpp": [],
+  "fresh_passed": 0,
+  "fresh_examples": 6,
+  "fresh_valid_tool_tasks": 6,
+  "fresh_clean_tool_tasks": 4,
+  "fresh_first_read_tasks": 6,
+  "fresh_patch_tasks": 6,
+  "mbpp_passed": 0,
+  "mbpp_examples": 0,
+  "mbpp_valid_tool_tasks": 0,
+  "mbpp_clean_tool_tasks": 0,
+  "mbpp_first_read_tasks": 0,
+  "mbpp_patch_tasks": 0,
+  "tool_gate": {
+    "fresh_clean": 4,
+    "fresh_required": 5,
+    "mbpp_clean": 0,
+    "mbpp_required": 24,
+    "pass": false
+  }
+}

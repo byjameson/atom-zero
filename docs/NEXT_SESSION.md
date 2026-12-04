@@ -153,6 +153,10 @@
   `gkhanava/atom-zero-tokenizer-v6`. `kaggle/two_model_eval_6b_base` is ready
   with `kernel_sources: atom-zero-v6-6b-c`; push after C completes. Raw base
   is zero-shot baseline only.
+- **Dense smoke test:** the 4.2.0 300M v6 base zero-shot scores **0/6 fresh**
+  (4/6 clean, 6/6 patched); the harness runs, but the un-SFT'd base is not a
+  code model. Artifact: `research/results/two_model_eval_300m_dense.json`.
+  The 6B raw-base eval is a baseline; SFT is required before any claim.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 

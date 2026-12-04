@@ -94,6 +94,16 @@ The 8k tokenizer is private Kaggle dataset `gkhanava/atom-zero-tokenizer-v6`.
 base is **zero-shot** (not SFT'd), so its score is a baseline, not a
 capability claim; the meaningful eval is after SFT.
 
+### Dense backend smoke test (2026-12-04)
+
+The dense backend was run end-to-end on the completed 4.2.0 300M v6 base
+checkpoint (zero-shot, 6 fresh tasks, 64 new tokens): **0/6 success**,
+4/6 clean tool tasks (2 parse errors), 6/6 tasks patched. The tool protocol
+works and the dense code model is wired correctly, but the un-SFT'd base is
+not a code model. This sets the baseline for the 6B raw base; do not claim
+coding capability from it. Artifact:
+`research/results/two_model_eval_300m_dense.json`.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
