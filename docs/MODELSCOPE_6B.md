@@ -49,6 +49,15 @@ parts, 3,439,752,147 bytes, `bad_parts: []`, sha256 `63dead35...bf05c7e3`,
 while training continued (step 39,551 at 22:36 UTC). The live `model.pt` is
 still newer and is what the cap eval will use.
 
+A full restore test on the instance joined the 13 uploaded parts to
+`/tmp/restore_test/model.pt` and reproduced **3,439,752,147 bytes** and sha256
+`63dead35...bf05c7e3` exactly, so the backup is verified restorable (the
+3.3 GB test copy was deleted afterwards).
+
+Validation loss is still declining slowly, not diverging: 30k **3.0821**,
+33k 3.0422, 36k 3.0215, **39k 2.9999**. Training steps at 39.4-39.5k run at
+2.27-2.51 loss and 21.8-23.9k tok/s.
+
 ## Current run
 
 - Corpus: `/mnt/workspace/corpus_v6_mirror/tokens.bin`, exactly
