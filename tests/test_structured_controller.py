@@ -145,18 +145,24 @@ def test_controller_repairs_a_failed_patch(tmp_path):
             "command": f"{python} -m pytest test_buggy.py -q"}},
         {"tool": "finish", "args": {"summary": "done"}},
     ]
+    seen = []
+
+    def repair(target, current, spec, error):
+        seen.append(error)
+        return "def add(a, b):\n    return a + b\n"
+
     controller = sc.Controller(
         sc.ScriptedPolicy(calls), max_steps=6,
         test_command=f"{python} -m pytest test_buggy.py -q",
         patch_provider=lambda target, current, spec: (
             "def add(a, b):\n    return 0\n"),
-        repair_provider=lambda target, current, spec, error: (
-            "def add(a, b):\n    return a + b\n"),
+        repair_provider=repair,
         repair_attempts=1)
     result = controller.run(source)
     tools = [item["tool"] for item in result["trace"]]
     assert tools.count("apply_patch") == 2
     assert tools.count("run_tests") == 2
+    assert seen and "assert" in seen[0].lower()
     assert result["success"] is True
 
 

@@ -353,7 +353,7 @@ class Controller:
                                     target.read_text(encoding="utf-8")
                                     if target.is_file() else "",
                                     spec,
-                                    str(result.get("stdout", ""))[-4000:]),
+                                    str(result.get("output", ""))[-4000:]),
                             },
                         }
                         repair_result = session.execute(repair_call)
