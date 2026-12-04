@@ -1,0 +1,13 @@
+{
+  "id": "gkhanava/atom-zero-v6-speedtest",
+  "title": "atom-zero-v6-speedtest",
+  "code_file": "speedtest.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
