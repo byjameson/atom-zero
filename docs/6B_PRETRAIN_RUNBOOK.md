@@ -46,7 +46,12 @@ VM suite **2026 passed, 1 skipped**, benchmark **20/20**.
 The hourly chain also pushes `kaggle/v6_verify` once, immediately after the
 first completed session (C). That CPU-only kernel mounts C's output,
 downloads the 12 GB corpus, and writes `v6_c_verify.json` with the structural
-and val-loss checks; no GPU quota is used.
+and val-loss checks; no GPU quota is used. Kernel-source outputs mount under
+`/kaggle/input/notebooks/<owner>/<slug>/...`, so both the verifier and the D/E
+resume notebooks use a recursive `**/ckpt/model.pt` glob. This was validated
+on session A's real 3.4 GB checkpoint: the verifier found step 12,200, the
+expected NaN in `tok.weight`/`head.weight`, and exited 1 while still writing
+the JSON.
 
 ## Why this run
 
