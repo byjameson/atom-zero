@@ -177,6 +177,12 @@ def main(argv=None) -> int:
     parser.add_argument("--adapter", default="dist/portfolio/adapters/v1")
     parser.add_argument("--tool-adapter", default="")
     parser.add_argument("--code-adapter", default="dist/portfolio/adapters/v1")
+    parser.add_argument("--code-backend", choices=["hf", "dense"],
+                        default="hf",
+                        help="hf = adapter/base chat model; dense = "
+                             "atomzero.transformer checkpoint + BPE tokenizer")
+    parser.add_argument("--code-checkpoint", default="")
+    parser.add_argument("--code-tokenizer", default="")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=256)
     parser.add_argument("--out", required=True)
@@ -188,12 +194,24 @@ def main(argv=None) -> int:
         tool_adapter = args.tool_adapter or args.adapter
         tool_policy = sc.HFPolicy(
             args.base, tool_adapter, args.device, args.max_new)
-        code_policy = sc.HFPolicy(
-            args.base, args.code_adapter, args.device, args.max_new)
-        code_proposer = coding.hf_proposer(
-            args.base, args.device, max_new=args.max_new,
-            adapter=args.code_adapter, prompt_mode="generate",
-            model=code_policy.model, tokenizer=code_policy.tokenizer)
+        code_policy = None
+        if args.code_backend == "dense":
+            if not args.code_checkpoint or not args.code_tokenizer:
+                raise SystemExit(
+                    "--code-backend dense needs --code-checkpoint and "
+                    "--code-tokenizer")
+            from research.dense_proposer import DenseProposer
+
+            code_proposer = DenseProposer(
+                args.code_checkpoint, args.code_tokenizer, args.device,
+                args.max_new).propose
+        else:
+            code_policy = sc.HFPolicy(
+                args.base, args.code_adapter, args.device, args.max_new)
+            code_proposer = coding.hf_proposer(
+                args.base, args.device, max_new=args.max_new,
+                adapter=args.code_adapter, prompt_mode="generate",
+                model=code_policy.model, tokenizer=code_policy.tokenizer)
         policy = tool_policy
     else:
         tool_adapter = ""
@@ -202,6 +220,8 @@ def main(argv=None) -> int:
         "base": args.base, "adapter": args.adapter,
         "tool_adapter": args.tool_adapter,
         "code_adapter": args.code_adapter,
+        "code_backend": args.code_backend,
+        "code_checkpoint": args.code_checkpoint,
         "policy": args.policy,
         "protocol": ["read_file", "read_file", "apply_patch", "run_tests", "finish"],
         "fresh": [], "mbpp": [],
