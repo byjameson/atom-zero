@@ -299,7 +299,7 @@ def main(argv=None) -> int:
     }
 
     Path(args.out).write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
     print(json.dumps({
         "fresh": f"{report['fresh_passed']}/{report['fresh_examples']}",
         "mbpp": f"{report['mbpp_passed']}/{report['mbpp_examples']}",
@@ -311,7 +311,7 @@ def main(argv=None) -> int:
         "mbpp_patch": f"{report['mbpp_patch_tasks']}/{report['mbpp_examples']}",
         "tool_gate": report["tool_gate"],
         "out": args.out,
-    }, indent=2))
+    }, indent=2, default=str))
     return 0
 
 
