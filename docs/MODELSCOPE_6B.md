@@ -210,6 +210,12 @@ without OOM:
 - eval loss **1.9154 -> 1.1708** (delta **-0.7445**)
 - artifact: `tmp/local_sft_smoke.json`
 
+A longer 500-step run on the same released base (`tmp/local_sft_500.json`)
+finished with train loss **0.6198** and eval loss **1.9154 -> 0.7877**
+(delta **-1.1276**; content **1.7321 -> 1.3513**, syntax **1.8805 ->
+0.6334**). Exact match stayed **0/82**; this is a local SFT capacity
+baseline, not a capability result and not the 6B checkpoint.
+
 The A10 branch was also backed up at step **31,200** to the private repo
 `byjameson/atom-zero-6b-v6-ms-31200`: 13 parts, `bad_parts` empty, sha256
 `371d85dae4e8f94652d48efcf160cd63a4a3081cf25c5d23dc7c17ce3a796172`.
