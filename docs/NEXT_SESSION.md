@@ -143,6 +143,10 @@
   params, finite, val loss 9.2441 / bpb 13.3364 over 2 chunks, `rc 0`.
   Confirms the auto-verify C kernel's full-size CPU forward. Artifact:
   `research/results/v6_verify_scale_random.json`.
+- **C trajectory check:** at step 5,000 / 163.9M tokens C val **3.5145**;
+  the validated 4.2.0 300M v6 base had **3.5026** at the same token count and
+  finished at **2.8331** at 1.46B tokens. C matches the validated curve.
+  Artifact: `research/results/v6_c_trajectory_check.json`.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 

@@ -65,6 +65,15 @@ The verifier's full-size path was tested on a random 286M checkpoint on CPU:
 kernel can run the same forward on C's real checkpoint without a GPU. Artifact:
 `research/results/v6_verify_scale_random.json`.
 
+## Live trajectory check (2026-12-04)
+
+At step 5,000 / **163.9M tokens**, session C has val loss **3.5145**. The
+validated 4.2.0 300M v6 base (1.5B tokens) had val loss **3.5026** at
+step 5,000 / 163.8M tokens and finished at **2.8331** at 1.46B tokens. The
+two curves match at the same token count, so C is following the validated
+recipe rather than diverging. This is a trajectory check, not a release gate.
+Artifact: `research/results/v6_c_trajectory_check.json`.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).

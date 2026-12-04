@@ -1,0 +1,20 @@
+{
+  "session_c": {
+    "step": 5000,
+    "tokens": 163872768,
+    "val_loss": 3.5145,
+    "source": "live kaggle log, 2026-12-04"
+  },
+  "baseline_300m_v6_base": {
+    "step": 5000,
+    "tokens": 163840000,
+    "val_loss": 3.5026,
+    "source": "checkpoints/atom-zero-300m-v6-base/train_log.jsonl"
+  },
+  "baseline_300m_v6_base_final": {
+    "step": 44500,
+    "tokens": 1458176000,
+    "val_loss": 2.8331
+  },
+  "note": "At the same token count the 6B session C and the validated 4.2.0 300M v6 base are on the same loss trajectory."
+}
