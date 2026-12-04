@@ -113,6 +113,22 @@ The protocol survives the pilot, but 100 SFT steps on a checkpoint with
 only ~10% of the 6B schedule does not produce a code model. This is a
 baseline, not a capability claim.
 
+## Compute allocation (2026-12-04 17:30 UTC)
+
+- **ModelScope A10** — primary trainer. At step **29,651** the heartbeat showed
+  **699,629,568 tokens**, loss **2.5266**, **19,942 tok/s**. The corrected
+  schedule is 32,768 tokens/step with `total_steps=190600`.
+- **Colab T4** — the 100-step SFT pilot finished and its three JSON files
+  were uploaded. The runtime was then disconnected/deleted to protect the
+  Colab quota; there is no idle T4 session.
+- **Kaggle** — all kernels are `COMPLETE`; the hourly "6B Kaggle chain"
+  automation was **paused** so it cannot spend quota while the chain stop
+  marker is set. The ~14 h remaining quota is reserved for the final 6B
+  eval/SFT, not an intermediate duplicate.
+- **Modal** — an A100 throughput probe (`modal/atom_zero_probe.py`) is
+  running to size a paid continuation. It only measures tokens/s and VRAM
+  for the exact 300M architecture; it does not touch the live checkpoint.
+
 ## Scripts
 
 - `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
