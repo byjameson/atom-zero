@@ -17,10 +17,9 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
 - At 20:18 UTC the training was resumed at step 24,000 after the dense eval.
-  At 17:10 UTC the heartbeat was step **27,601**, tokens **658,653,184**,
-  loss **2.7171**, **~16.5k tok/s** (the dip is the concurrent 3.4 GB
-  checkpoint snapshot/upload). The local API reader `python scripts/ms_status.py`
-  prints this without opening the browser.
+  At 17:55 UTC the heartbeat was step **29,851**, tokens **706,183,168**,
+  loss **2.3785**, **19,960 tok/s**. The local API reader
+  `python scripts/ms_status.py` prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
@@ -115,8 +114,8 @@ baseline, not a capability claim.
 
 ## Compute allocation (2026-12-04 17:30 UTC)
 
-- **ModelScope A10** — primary trainer. At step **29,651** the heartbeat showed
-  **699,629,568 tokens**, loss **2.5266**, **19,942 tok/s**. The corrected
+- **ModelScope A10** — primary trainer. At step **29,851** the heartbeat showed
+  **706,183,168 tokens**, loss **2.3785**, **19,960 tok/s**. The corrected
   schedule is 32,768 tokens/step with `total_steps=190600`.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
@@ -134,6 +133,12 @@ baseline, not a capability claim.
   proves the corpus/checkpoint/upload path.
   The A10 restart script now also passes `--causal-sdpa` (same state dict,
   fused attention kernel) for the same speedup on the next session.
+
+  The first 200-step validation reached the corpus (12,000,007,500 bytes)
+  and the clean checkpoint (sha `d48a2da6...`) but failed when it tried to
+  hardlink the checkpoint into the run directory: Modal volumes do not
+  support hardlinks. The app now uses `shutil.copyfile` and the validation
+  was rerun without re-downloading either file.
 
 ### Planned Modal handoff (only after the validation passes)
 
