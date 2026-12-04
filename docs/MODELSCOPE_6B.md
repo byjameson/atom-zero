@@ -16,9 +16,9 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 16:58 UTC the HF heartbeat was step **17,201**, tokens
-  **488,259,584**, loss **2.625**, steady **~19.3k tok/s** (the last
-  interval was 15.8k while the checkpoint upload ran). The local API reader
+- At 17:28 UTC the HF heartbeat was step **19,251**, tokens
+  **521,846,784**, loss **2.7466**, steady **~19.3k tok/s** (the last
+  interval was 17.1k while the checkpoint upload ran). The local API reader
   `python scripts/ms_status.py` prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
@@ -40,8 +40,8 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
 
 - `byjameson/atom-zero-6b-v6-ms` (private): 13 parts, `manifest.json`,
   `join_parts.py`, `train_log.jsonl`.
-- Latest backed-up checkpoint: step **~17,000**, 3,439,752,147 bytes,
-  sha256 `897c90e721d7422b0695c090a1c7dc180eec61cfe737563a4621ba88545c15e4`.
+- Latest backed-up checkpoint: step **~19,000**, 3,439,752,147 bytes,
+  sha256 `b42586d3c92dab9203adfa18335239385b84f6d9f560e85064f5175afb29b7a9`.
 - Restore on another GPU:
   `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms
   --out ckpt/model.pt --token "$HF_TOKEN"`.
@@ -62,9 +62,11 @@ bash colab/ms_restart_6b.sh
 heartbeat and uploads. The corpus in `/tmp` is re-copied automatically
 from the persistent NAS copy.
 
-A one-off automation `aut_2414fc020001StHwDOUaQT7Gjt` is scheduled for
-2026-12-04 22:35 Europe/Istanbul (after the current 10 h cap). It reads
-`scripts/ms_status.py`, restarts the instance if the heartbeat is stale,
+A one-off automation `aut_24172699c001cGXXmQXdnRVAtI` is scheduled for
+2026-12-04 22:40 Europe/Istanbul (after the current 10 h cap). It reads
+`scripts/ms_status.py`, starts the instance if needed, runs
+`colab/ms_eval_6b.sh` on the latest checkpoint, uploads the dense
+controller JSON to the HF status repo, then runs `colab/ms_restart_6b.sh`
 and verifies the resumed log and heartbeat.
 
 ## Checks
