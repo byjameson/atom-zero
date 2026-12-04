@@ -114,8 +114,8 @@ baseline, not a capability claim.
 
 ## Compute allocation (2026-12-04 17:30 UTC)
 
-- **ModelScope A10** — primary trainer. At step **30,901** the heartbeat showed
-  **740,589,568 tokens**, loss **2.4752**, **19,916 tok/s**. The corrected
+- **ModelScope A10** — primary trainer. At step **31,101** the heartbeat showed
+  **747,143,168 tokens**, loss **2.4651**, **19,931 tok/s**. The corrected
   schedule is 32,768 tokens/step with `total_steps=190600`.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
@@ -170,15 +170,16 @@ the Modal workspace was **disabled at the $30 usage limit**:
 
 Recovery:
 
-- the A10 continues to its 10 h cap (~19:45 UTC) and is not interrupted
-- `aut_2422d78ad001mRIvMXeft5fboL` (23:00 Istanbul) checks the A10 really
-  stopped
-- the replacement `aut_2423a8ea4001t84pBeKx5cm4UR` (23:30 Istanbul) starts
-  the instance, runs the full dense eval on the latest A10 checkpoint, and
-  restarts training with SDPA
+- the A10 continues to its 10 h cap (~19:45 UTC) and is not interrupted;
+  the last heartbeat was step **31,101** / **747,143,168 tokens** /
+  **19,931 tok/s**
+- `aut_2423a8ea4001t84pBeKx5cm4UR` (23:30 Istanbul / 20:30 UTC) is active:
+  it starts the instance after the cap, runs the full dense eval on the
+  latest A10 checkpoint, and restarts training with SDPA
 - no further Modal runs until the credit resets or the user raises the
-  $30 limit; Vast has **$2.886** credit and no running instances, and is a
-  fallback only
+  $30 limit; a trial Vast A100 instance was created for a fallback and
+  **destroyed immediately** (`vastai show instances` is empty). The Vast
+  credit is ~$2.83 and no instance is billing.
 
 `colab/ms_resume_from_hf.sh` remains ready for a future verified
 checkpoint; its syntax was checked with Git Bash `bash -n`.
