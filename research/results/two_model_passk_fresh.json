@@ -1,0 +1,84 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "tool_adapter": "/kaggle/input/datasets/gkhanava/atom-zero-tool-sft-v1",
+  "code_adapter": "/kaggle/input/datasets/gkhanava/atom-zero-portfolio-v1",
+  "samples": 4,
+  "temperature": 0.8,
+  "tasks": [
+    "balanced_brackets",
+    "dedupe_preserve",
+    "matrix_transpose",
+    "roman_to_int",
+    "run_length_encode",
+    "safe_divide"
+  ],
+  "per_task": [
+    {
+      "name": "balanced_brackets",
+      "flags": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "passes": 3
+    },
+    {
+      "name": "dedupe_preserve",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "passes": 2
+    },
+    {
+      "name": "matrix_transpose",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passes": 4
+    },
+    {
+      "name": "roman_to_int",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passes": 4
+    },
+    {
+      "name": "run_length_encode",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passes": 0
+    },
+    {
+      "name": "safe_divide",
+      "flags": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "passes": 3
+    }
+  ],
+  "pass_at_k": {
+    "1": 0.6666666666666666,
+    "2": 0.8055555555555555,
+    "4": 0.8333333333333334
+  },
+  "task_success_at_1": 0.8333333333333334,
+  "any_success": 0.8333333333333334
+}

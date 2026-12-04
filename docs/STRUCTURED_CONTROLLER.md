@@ -133,6 +133,32 @@ patch, tests, patch, tests, finish). The repair patch still fails, so v3 does
 not improve the score. The remaining gap is code quality on one task, not the
 tool protocol or a missing retry. No recursive self-improvement claim.
 
+**V4 (repair channel fix):** the controller originally passed `result["stdout"]`
+to the repair prompt, but `run_tests` stores the combined output under
+`result["output"]`, so every repair was blind. V4 passes the real pytest
+failure text and re-tests the repair. The score is still **5/6 fresh,
+11/30 MBPP** (gate passes); `run_length_encode` remains the only fresh
+failure. Artifact: `research/results/two_model_eval_v4.json`. This rules out
+a blind-repair plumbing bug as the cause.
+
+### True pass@k on the fresh six
+
+`research/two_model_passk.py` keeps the tool-SFT model greedy and samples the
+code model 4 times per task at temperature 0.8; each sample runs the full
+controller and the tests decide pass/fail. Unbiased estimator:
+
+| k | pass@k |
+|---:|---:|
+| 1 | **0.667** |
+| 2 | **0.806** |
+| 4 | **0.833** |
+
+Per task: `matrix_transpose` 4/4, `roman_to_int` 4/4,
+`balanced_brackets` 3/4, `safe_divide` 3/4, `dedupe_preserve` 2/4,
+`run_length_encode` **0/4**. The first sampled attempt also solves 5/6.
+`run_length_encode` is a genuine code-model wall, not sampling variance or a
+tool-selection failure. Artifact: `research/results/two_model_passk_fresh.json`.
+
 ### Zero-shot tool selection (negative)
 
 The 1.5B model with the tool schema does not reliably choose tools. On

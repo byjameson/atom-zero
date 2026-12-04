@@ -82,13 +82,22 @@
 - **Two-model v3 (2026-12-04):** one automatic verified repair after a failed
   test run (the code model receives the test output; the patch is re-tested).
   Result unchanged: fresh **5/6**, MBPP **11/30**, clean 5/6 and 29/30, gate
-  passes. `run_length_encode` now has patch → tests → repair patch → tests and
-  still fails, so the remaining gap is code quality, not retry plumbing.
-  Artifact: `research/results/two_model_eval_v3.json`.
+  passes. Artifact: `research/results/two_model_eval_v3.json`.
+- **Two-model v4 (2026-12-04):** fixed the repair observation channel; the
+  controller was passing the nonexistent `result["stdout"]` instead of
+  `result["output"]`, so repairs were blind. With the real pytest text the
+  score is still **5/6 fresh, 11/30 MBPP**. `run_length_encode` remains the
+  only fresh failure. Artifact: `research/results/two_model_eval_v4.json`.
+- **True pass@k (fresh six, 4 code samples at T=0.8):** pass@1 **0.667**,
+  pass@2 **0.806**, pass@4 **0.833**. `run_length_encode` is **0/4**; every
+  other task is at least 2/4. This is a code-model capability wall, not
+  sampling variance or tool selection.
+  Artifact: `research/results/two_model_passk_fresh.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
-- **Next:** improve patch quality on the last fresh failure and run true
-  pass@k on the two-model policy before adding it to the product path.
+- **Next:** improve the code model (the 6B base is the intended lever) and
+  re-run the two-model eval/pass@k when it is available; do not add the
+  controller to the product path yet.
 - **6B session C is running on Kaggle 2x T4** (`atom-zero-v6-6b-c`, fresh
   start, DDP scaler fix, 6B-token steps, streaming log). Measured ~12.2k
   tok/s, so a full pass is ~136 GPU-hours; it will be chained across 10.5 h
