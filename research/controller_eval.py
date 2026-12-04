@@ -88,10 +88,10 @@ def _run_one(model, tokenizer, source: Path, target: str, test_command: str,
 
 
 def _run_hf(policy, source: Path, target: str, test_command: str,
-            spec: str) -> dict:
+            spec: str, test_timeout: int = 120) -> dict:
     controller = sc.Controller(
         policy, max_steps=8, target_file=target,
-        test_command=test_command)
+        test_command=test_command, test_timeout=test_timeout)
     result = controller.run(source, spec=spec)
     packet = sc._packet(
         {"name": source.name, "spec": spec, "repository": "."},
@@ -113,7 +113,8 @@ def _run_hf(policy, source: Path, target: str, test_command: str,
 
 
 def _run_two(tool_policy, code_proposer, source: Path, target: str,
-             test_command: str, spec: str) -> dict:
+             test_command: str, spec: str,
+             test_timeout: int = 120) -> dict:
     def provider(target_file: str, current: str, task_spec: str) -> str:
         task = coding.CodingTask(
             name=source.name, source_dir=source, target_file=target_file,
@@ -129,8 +130,9 @@ def _run_two(tool_policy, code_proposer, source: Path, target: str,
 
     controller = sc.Controller(
         tool_policy, max_steps=8, target_file=target,
-        test_command=test_command, patch_provider=provider,
-        repair_provider=repair, repair_attempts=1)
+        test_command=test_command, test_timeout=test_timeout,
+        patch_provider=provider, repair_provider=repair,
+        repair_attempts=1)
     result = controller.run(source, spec=spec)
     packet = sc._packet(
         {"name": source.name, "spec": spec, "repository": "."},
@@ -185,6 +187,7 @@ def main(argv=None) -> int:
     parser.add_argument("--code-tokenizer", default="")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=256)
+    parser.add_argument("--test-timeout", type=int, default=120)
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
@@ -232,11 +235,13 @@ def main(argv=None) -> int:
             if args.policy == "two":
                 row = _run_two(
                     tool_policy, code_proposer, source, "buggy.py",
-                    "python -m pytest test_buggy.py -q", "")
+                    "python -m pytest test_buggy.py -q", "",
+                    test_timeout=args.test_timeout)
             elif args.policy == "hf":
                 row = _run_hf(
                     policy, source, "buggy.py",
-                    "python -m pytest test_buggy.py -q", "")
+                    "python -m pytest test_buggy.py -q", "",
+                    test_timeout=args.test_timeout)
             else:
                 row = _run_one(
                     policy.model, policy.tokenizer, source, "buggy.py",
@@ -260,11 +265,13 @@ def main(argv=None) -> int:
             if args.policy == "two":
                 result = _run_two(
                     tool_policy, code_proposer, source, target,
-                    "python -m pytest test_buggy.py -q", spec)
+                    "python -m pytest test_buggy.py -q", spec,
+                    test_timeout=args.test_timeout)
             elif args.policy == "hf":
                 result = _run_hf(
                     policy, source, target,
-                    "python -m pytest test_buggy.py -q", spec)
+                    "python -m pytest test_buggy.py -q", spec,
+                    test_timeout=args.test_timeout)
             else:
                 result = _run_one(
                     policy.model, policy.tokenizer, source, target,

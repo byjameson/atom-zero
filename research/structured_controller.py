@@ -73,9 +73,11 @@ def _safe(root: Path, value: str) -> Path:
 class ToolSession:
     """Execute bounded tools inside one workspace."""
 
-    def __init__(self, workspace: Path, target_file: str = "buggy.py"):
+    def __init__(self, workspace: Path, target_file: str = "buggy.py",
+                 test_timeout: int = 120):
         self.root = workspace.resolve()
         self.target_file = target_file
+        self.test_timeout = test_timeout
         self.trace: list[dict] = []
         self.finished = False
 
@@ -129,7 +131,8 @@ class ToolSession:
 
     def run_tests(self, command: str = "python -m pytest test_buggy.py -q") -> dict:
         result = sandbox.run_tests(
-            self.root, command=shlex.split(command), timeout=120)
+            self.root, command=shlex.split(command),
+            timeout=self.test_timeout)
         return {
             "passed": result["returncode"] == 0,
             "returncode": result["returncode"],
@@ -267,11 +270,13 @@ class Controller:
                  target_file: str = "buggy.py",
                  test_command: str = "python -m pytest test_buggy.py -q",
                  keep: bool = False, patch_provider=None,
-                 repair_provider=None, repair_attempts: int = 0):
+                 repair_provider=None, repair_attempts: int = 0,
+                 test_timeout: int = 120):
         self.policy = policy
         self.max_steps = max_steps
         self.target_file = target_file
         self.test_command = test_command
+        self.test_timeout = test_timeout
         self.keep = keep
         # Optional callback (target, current_code, spec) -> code. The tool
         # model chooses apply_patch; this lets a second code model supply the
@@ -286,7 +291,8 @@ class Controller:
     def run(self, source_dir: Path, *, spec: str = "") -> dict:
         workspace = Path(tempfile.mkdtemp(prefix="atomzero-controller-"))
         shutil.copytree(source_dir, workspace, dirs_exist_ok=True)
-        session = ToolSession(workspace, self.target_file)
+        session = ToolSession(workspace, self.target_file,
+                              test_timeout=self.test_timeout)
         target = workspace / self.target_file
         current = target.read_text(encoding="utf-8") if target.is_file() else ""
         files = sorted(p.name for p in workspace.iterdir() if p.is_file())
