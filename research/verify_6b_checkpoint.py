@@ -29,9 +29,15 @@ def inspect(payload: dict) -> dict:
     config = payload["config"]
     state = payload["state"]
     nonfinite = []
-    params = 0
+    params_state = 0
+    params_unique = 0
+    seen_ptrs = set()
     for name, tensor in state.items():
-        params += int(tensor.numel())
+        params_state += int(tensor.numel())
+        ptr = int(tensor.data_ptr())
+        if ptr not in seen_ptrs:
+            seen_ptrs.add(ptr)
+            params_unique += int(tensor.numel())
         if tensor.is_floating_point() and not bool(torch.isfinite(tensor).all()):
             nonfinite.append(name)
     return {
@@ -39,7 +45,8 @@ def inspect(payload: dict) -> dict:
         "step": int(payload.get("step", -1)),
         "total_steps": int(payload.get("total_steps", -1)),
         "seen_tokens": int(payload.get("seen", -1)),
-        "params": params,
+        "params": params_unique,
+        "params_state": params_state,
         "has_optimizer": bool(payload.get("optimizer")),
         "has_scaler": bool(payload.get("scaler")),
         "nonfinite_tensors": nonfinite,

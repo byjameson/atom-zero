@@ -20,6 +20,7 @@ def test_inspect_finite_and_nan(tmp_path):
     good = verify.inspect(_checkpoint(tmp_path))
     assert good["finite"] is True
     assert good["params"] > 0
+    assert good["params"] <= good["params_state"]
     assert good["step"] == 3
     bad = verify.inspect(_checkpoint(tmp_path, nan=True))
     assert bad["finite"] is False
