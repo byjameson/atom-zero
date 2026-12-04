@@ -100,6 +100,13 @@ completes (alongside `v6_verify` and D). The raw base is **zero-shot** (not
 SFT'd), so its score is a baseline, not a capability claim; the meaningful
 eval is after SFT.
 
+Eval v1 (2026-12-04) failed with `missing tokenizer or dense checkpoint`.
+The log showed both the C checkpoint and the tool adapter mounted, but the
+tokenizer glob `/kaggle/input/atom-zero-tokenizer-v6/...` was empty because
+Kaggle mounts the dataset under `/kaggle/input/datasets/...`. Eval v2 uses
+`glob('/kaggle/input/**/chat_en_bpe8k.json', recursive=True)` and is queued
+behind D. It evaluates the C segment (416M tokens), an early baseline.
+
 **SFT data:** `data/agent_code_sft/train.jsonl` is only a 3-task smoke set.
 A real pilot corpus is now built at `data/mbpp_code_sft` from MBPP train
 601–974, validation 511–540 and test 101–510: **814 tasks** (732 train / 82
