@@ -4,7 +4,7 @@
 # or concurrently if enough VRAM is free.
 set -e
 
-if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
+if [ -f /mnt/workspace/.hf_token ]; then
   export HF_TOKEN="$(cat /mnt/workspace/.hf_token)"
 fi
 

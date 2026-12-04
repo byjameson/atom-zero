@@ -38,9 +38,25 @@ def main() -> int:
             train_log.read_text(encoding="utf-8", errors="replace")[-2500:]
             if train_log.is_file() else ""),
     }
+    api = HfApi(token=token)
+    eval_json = Path("/mnt/workspace/two_model_eval_6b.json")
+    if eval_json.is_file():
+        data = json.loads(eval_json.read_text(encoding="utf-8"))
+        fresh = data.get("fresh", [])
+        mbpp = data.get("mbpp", [])
+        payload["eval_counts"] = {
+            "fresh": f"{sum(1 for r in fresh if r.get('success'))}/{len(fresh)}",
+            "mbpp": f"{sum(1 for r in mbpp if r.get('success'))}/{len(mbpp)}",
+        }
+        api.upload_file(
+            path_or_fileobj=str(eval_json),
+            path_in_repo="two_model_eval_6b.json",
+            repo_id=REPO, repo_type="model",
+            commit_message="dense 6B-base controller eval")
+        payload["eval_json_uploaded"] = True
     path = Path("/mnt/workspace/eval_probe.json")
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    HfApi(token=token).upload_file(
+    api.upload_file(
         path_or_fileobj=str(path), path_in_repo="eval_probe.json",
         repo_id=REPO, repo_type="model",
         commit_message="eval process/GPU probe")
