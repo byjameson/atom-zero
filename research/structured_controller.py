@@ -221,6 +221,22 @@ class HFPolicy:
         self.max_new = max_new
         self.tokenizer = AutoTokenizer.from_pretrained(
             base, trust_remote_code=True)
+        # The base repos ship chat_template.jinja as a separate file, which
+        # AutoTokenizer does not attach.  Without it apply_chat_template
+        # raises and the controller records zero tool steps.
+        if not getattr(self.tokenizer, "chat_template", None):
+            from pathlib import Path
+
+            template = None
+            local = Path(base) / "chat_template.jinja"
+            if local.is_file():
+                template = local
+            else:
+                from huggingface_hub import hf_hub_download
+
+                template = Path(hf_hub_download(base, "chat_template.jinja"))
+            self.tokenizer.chat_template = template.read_text(
+                encoding="utf-8")
         dtype = torch.float32 if device == "cpu" else torch.float16
         self.model = AutoModelForCausalLM.from_pretrained(
             base, torch_dtype=dtype, low_cpu_mem_usage=True,
