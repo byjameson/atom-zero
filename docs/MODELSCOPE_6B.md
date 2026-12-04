@@ -125,9 +125,18 @@ baseline, not a capability claim.
   automation (`aut_23e4de1f90013NHtzMNS4yCUQk`) was **paused** so it cannot
   spend quota while the chain stop marker is set. The ~14 h remaining quota
   is reserved for the final 6B eval/SFT, not an intermediate duplicate.
-- **Modal** — an A100 throughput probe (`modal/atom_zero_probe.py`) is
-  running to size a paid continuation. It only measures tokens/s and VRAM
-  for the exact 300M architecture; it does not touch the live checkpoint.
+- **Modal** — the A100 probe finished. On an **A100-SXM4-40GB** the exact
+  300M architecture reached **82,049 tok/s** at batch 64 / seq 512 with
+  `causal_sdpa=True` (26.74 GB peak), **76,321 tok/s** at batch 32, and
+  61,662 tok/s without SDPA. Batch 128 OOMs on 40 GB. That is **4.1x** the
+  A10's 19.9k tok/s. A 200-step validation run
+  (`modal/atom_zero_train.py`) is next; no long paid block starts until it
+  proves the corpus/checkpoint/upload path.
+  The A10 restart script now also passes `--causal-sdpa` (same state dict,
+  fused attention kernel) for the same speedup on the next session.
+- **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
+  currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
+  It stays reserved for 300M-only tests; no local 6B job is queued.
 
 ## Scripts
 
