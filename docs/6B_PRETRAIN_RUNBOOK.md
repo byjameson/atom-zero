@@ -90,9 +90,10 @@ python research/controller_eval.py --policy two `
 
 The 8k tokenizer is private Kaggle dataset `gkhanava/atom-zero-tokenizer-v6`.
 `kaggle/two_model_eval_6b_base` is a ready GPU kernel with
-`kernel_sources: atom-zero-v6-6b-c`; push it only after C completes. The raw
-base is **zero-shot** (not SFT'd), so its score is a baseline, not a
-capability claim; the meaningful eval is after SFT.
+`kernel_sources: atom-zero-v6-6b-c`; the hourly chain pushes it once after C
+completes (alongside `v6_verify` and D). The raw base is **zero-shot** (not
+SFT'd), so its score is a baseline, not a capability claim; the meaningful
+eval is after SFT.
 
 ### Dense backend smoke test (2026-12-04)
 
