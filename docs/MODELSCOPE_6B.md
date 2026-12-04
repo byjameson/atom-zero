@@ -1,0 +1,73 @@
+# ModelScope A10 — 6B continuation
+
+Status 2026-12-04 16:10 UTC. The ModelScope free GPU is an **NVIDIA A10
+24 GB** (8 vCPU, 32 GB RAM) on PAI-DSW. Quota is **36 h**, but a single
+workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
+`/tmp` is cleared when the instance stops.
+
+## Current run
+
+- Corpus: `/mnt/workspace/corpus_v6_mirror/tokens.bin`, exactly
+  **12,000,007,500 bytes** (6B uint16 tokens).
+- Local copy: `/tmp/corpus_v6/tokens.bin` (12 GB). Reading the corpus from
+  the NAS volume capped training at **~12.3k tok/s**; the local disk copy
+  (87 MB/s) restores **~19.3k tok/s**.
+- Checkpoint: C, 3,439,755,922 bytes, sha256
+  `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
+  resumed at step **12,600** / 183,105.
+- Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
+- At 16:08 UTC the log was step **13,801**, tokens **432,553,984**,
+  loss 2.7259, ~16.6k tok/s on the last interval (steady-state 19.3k).
+- 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
+  roughly **2.9B of 6B**. The rest needs another quota window, a second
+  instance, or Kaggle.
+
+## Scripts
+
+- `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
+- `colab/ms_restart_6b.sh` — idempotent restart: copies the corpus to
+  `/tmp` if missing, starts training and the status heartbeat.
+- `colab/ms_status_upload.sh` — uploads only `train_log.jsonl` to HF every
+  5 minutes (the lightweight status API).
+- `colab/ms_upload_checkpoint.sh` — snapshot, split into 13 parts, and
+  upload the checkpoint to HF.
+- `scripts/ms_status.py` — reads the latest HF heartbeat and prints
+  step/loss/tokens/tok_s/checkpoint manifest without browser screenshots.
+
+## HF checkpoint and status repo
+
+- `byjameson/atom-zero-6b-v6-ms` (private): 13 parts, `manifest.json`,
+  `join_parts.py`, `train_log.jsonl`.
+- Latest backed-up checkpoint: step **13,400**, 3,439,752,147 bytes,
+  sha256 `caf7e56692ab7cb75a16fb60d9a14c51354325913645c6d32035716de7d33961`.
+- Restore on another GPU:
+  `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms
+  --out ckpt/model.pt --token "$HF_TOKEN"`.
+
+## Restart after the 10 h cap
+
+The workspace session duration was 06:18 at 16:00 UTC, so the current
+process will stop before the 36 h quota is exhausted. After restarting
+the instance:
+
+```bash
+cd /mnt/workspace/atom-zero
+git pull
+bash colab/ms_restart_6b.sh
+```
+
+`/mnt/workspace/.hf_token` (mode 600) supplies `HF_TOKEN` for the
+heartbeat and uploads. The corpus in `/tmp` is re-copied automatically
+from the persistent NAS copy.
+
+## Checks
+
+- Local status: `python scripts/ms_status.py`
+- Kaggle fallback: `kaggle kernels status gkhanava/atom-zero-v6-6b-d`
+- The dense 6B-base eval kernel failed early with
+  `missing tokenizer or dense checkpoint`; it must be fixed before it can
+  produce a controller baseline. It is not a capability result.
+
+No ASI or recursive-self-improvement claim: this is a 300M-parameter
+model at roughly 1.4B of its 6B-token schedule (C + this run), still a
+base checkpoint, not a released model.
