@@ -104,8 +104,15 @@ Eval v1 (2026-12-04) failed with `missing tokenizer or dense checkpoint`.
 The log showed both the C checkpoint and the tool adapter mounted, but the
 tokenizer glob `/kaggle/input/atom-zero-tokenizer-v6/...` was empty because
 Kaggle mounts the dataset under `/kaggle/input/datasets/...`. Eval v2 uses
-`glob('/kaggle/input/**/chat_en_bpe8k.json', recursive=True)` and is queued
-behind D. It evaluates the C segment (416M tokens), an early baseline.
+`glob('/kaggle/input/**/chat_en_bpe8k.json', recursive=True)` and remains
+queued in the global T4 pool.
+
+The full dense eval ran on the ModelScope A10 with the GPU to itself on the
+step-24,000 checkpoint (600.5M tokens): fresh **0/6**, MBPP **0/30**; valid
+6/6 and 30/30; clean 5/6 and 28/30; patch 6/6 and 30/30; tool gate pass.
+JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b.json`. The raw base at
+~10% of the 6B schedule is not a code model; this is a baseline, not a
+capability claim.
 
 **SFT data:** `data/agent_code_sft/train.jsonl` is only a 3-task smoke set.
 A real pilot corpus is now built at `data/mbpp_code_sft` from MBPP train

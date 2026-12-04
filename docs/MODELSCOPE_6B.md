@@ -16,10 +16,10 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 19:03 UTC the HF heartbeat was step **23,601**, tokens
-  **593,117,184**, loss **2.861**, steady **~19.3k tok/s**. The local API
-  reader `python scripts/ms_status.py` prints this without opening the
-  browser.
+- At 20:10 UTC the training was resumed at step 24,000 after the dense eval;
+  the HF heartbeat was step **24,251**, tokens **603,766,784**, loss
+  **2.5092**, **19.1k tok/s**. The local API reader
+  `python scripts/ms_status.py` prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
@@ -31,9 +31,22 @@ loaded the 1.5B tool policy and the dense checkpoint, but the two processes
 used **22,664 of 24,576 MiB**, leaving **51 MiB** free. It was stopped
 before the step-21,000 validation could OOM the trainer. Partial result:
 `fresh balanced_brackets false`, `dedupe_preserve false`,
-`matrix_transpose false`; the raw base is not a code model. The full dense
-eval runs after the 10 h cap with the GPU to itself and the training then
-resumes.
+`matrix_transpose false`; the raw base is not a code model. A full eval was
+then run with the GPU to itself on the step-24,000 checkpoint and the
+training resumed.
+
+### Full dense eval (2026-12-04 20:00)
+
+The full two-model controller evaluation ran on the step-24,000 checkpoint
+(600.5M tokens):
+
+- fresh **0/6**, MBPP **0/30**
+- valid 6/6 and 30/30; clean 5/6 and 28/30; patch 6/6 and 30/30
+- tool gate: **pass**
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b.json`
+
+The raw base at ~10% of the 6B schedule is not a code model; this is a
+baseline, not a capability claim.
 
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
@@ -78,12 +91,12 @@ bash colab/ms_restart_6b.sh
 heartbeat and uploads. The corpus in `/tmp` is re-copied automatically
 from the persistent NAS copy.
 
-A one-off automation `aut_24172699c001cGXXmQXdnRVAtI` is scheduled for
-2026-12-04 22:40 Europe/Istanbul (after the current 10 h cap). It reads
-`scripts/ms_status.py`, starts the instance if needed, runs
-`colab/ms_eval_6b.sh` on the latest checkpoint, uploads the dense
-controller JSON to the HF status repo, then runs `colab/ms_restart_6b.sh`
-and verifies the resumed log and heartbeat.
+A one-off automation `aut_241cab67d001QewmUDI39WU7Sy` is scheduled for
+2026-12-04 22:40 Europe/Istanbul. It reads `scripts/ms_status.py`, starts
+the instance if needed, stops the trainer if it is still running, runs
+`colab/ms_eval_6b.sh` with the GPU to itself, uploads the dense controller
+JSON to the HF status repo, then runs `colab/ms_restart_6b.sh` and verifies
+the resumed log and heartbeat.
 
 ## Checks
 
