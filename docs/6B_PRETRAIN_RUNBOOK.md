@@ -51,7 +51,7 @@ and val-loss checks; no GPU quota is used. Kernel-source outputs mount under
 resume notebooks use a recursive `**/ckpt/model.pt` glob. This was validated
 on session A's real 3.4 GB checkpoint: the verifier found step 12,200, the
 expected NaN in `tok.weight`/`head.weight`, and exited 1 while still writing
-the JSON.
+the JSON. Artifact: `research/results/v6_verify_session_a.json`.
 
 ## Why this run
 
