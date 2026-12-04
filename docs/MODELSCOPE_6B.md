@@ -159,6 +159,36 @@ baseline, not a capability claim.
 
 The block is deliberately bounded: no open-ended paid run, and the A10
 remains the source of truth for the token schedule.
+
+### Modal handoff executed (2026-12-04 18:20 UTC)
+
+The 200-step validation passed:
+
+- resumed the clean checkpoint at step **27,200** (`seen` 652,083,200)
+- last log row step **27,351**, loss **2.5749**, **86,543 tok/s**
+- checkpoint saved at step **27,400**; 13 parts, manifest, `bad_parts` empty
+- repo: `byjameson/atom-zero-6b-v6-modal-27351` (3,439,751,748 bytes)
+
+The latest A10 snapshot is
+
+- `byjameson/atom-zero-6b-v6-ms-snapshot` (private)
+- 3,439,752,147 bytes, sha256
+  `81f2f00c0b9998e8...` (full value in `manifest.json`), 13 parts,
+  `bad_parts` empty; `train_log.jsonl` last row step **30,251**,
+  **719,290,368 tokens**
+
+The A10 cap automation was paused, and the bounded A100 block was started:
+
+```text
+modal run modal/atom_zero_train.py --steps 80000 --batch 64 \
+  --run-name a100-snapshot \
+  --ckpt-repo byjameson/atom-zero-6b-v6-ms-snapshot
+```
+
+At 86k tok/s, 80,000 steps = **2.62B tokens** (~9 h, about $20). The target
+is step ~110,200 / ~3.34B tokens (~56% of 6B). The A10 keeps running until
+its 10 h cap but is not the lineage for this block; the Modal run will
+upload `...-modal-<step>` at the end and the A10 will be restarted from it.
 - **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
