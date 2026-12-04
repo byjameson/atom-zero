@@ -1,0 +1,4 @@
+# Streamft version for the local GPU pilot.
+# 0.2.0 was installed earlier and is obsolete; 1.2.0 fixes HF model-id
+# resolution and adds resumable SFT/LM checkpoints.
+streamft==1.2.0
