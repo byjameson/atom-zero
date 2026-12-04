@@ -79,6 +79,12 @@
   `run_length_encode` (the code model's patch fails the tests). This matches
   the v1 pipeline on MBPP and is one task short on fresh.
   Artifact: `research/results/two_model_eval_v2.json`.
+- **Two-model v3 (2026-12-04):** one automatic verified repair after a failed
+  test run (the code model receives the test output; the patch is re-tested).
+  Result unchanged: fresh **5/6**, MBPP **11/30**, clean 5/6 and 29/30, gate
+  passes. `run_length_encode` now has patch → tests → repair patch → tests and
+  still fails, so the remaining gap is code quality, not retry plumbing.
+  Artifact: `research/results/two_model_eval_v3.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve patch quality on the last fresh failure and run true

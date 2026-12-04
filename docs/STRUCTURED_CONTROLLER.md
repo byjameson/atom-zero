@@ -115,20 +115,23 @@ unmodified bug.
 | run | fresh success | MBPP 11–40 | clean fresh | clean MBPP | tasks patched (fresh / MBPP) |
 |---|---:|---:|---:|---:|---:|
 | v1 | 4/6 | 11/30 | 5/6 | 29/30 | 5/6 · 30/30 |
-| **v2 (forced patch)** | **5/6** | **11/30** | **5/6** | **29/30** | **6/6 · 30/30** |
+| v2 (forced patch) | 5/6 | 11/30 | 5/6 | 29/30 | 6/6 · 30/30 |
+| **v3 (+ one verified repair)** | **5/6** | **11/30** | **5/6** | **29/30** | **6/6 · 30/30** |
 
-Both runs pass the pre-specified tool gate (fresh 5/6, MBPP 29/30). V2 is
-better than tool-SFT alone (2/6, 9/30) and matches the v1 code pipeline on
-MBPP (11/30), but remains one task short of the pipeline on fresh (5/6 vs
-6/6). Artifacts: `research/results/two_model_eval_v1.json` and
-`two_model_eval_v2.json`.
+All runs pass the pre-specified tool gate (fresh 5/6, MBPP 29/30). V2/v3
+beat tool-SFT alone (2/6, 9/30) and match the v1 code pipeline on MBPP
+(11/30), but remain one task short of the pipeline on fresh (5/6 vs 6/6).
+Artifacts: `research/results/two_model_eval_v1.json`,
+`two_model_eval_v2.json`, `two_model_eval_v3.json`.
 
 V1 failures: `balanced_brackets` never called `apply_patch`; `run_length_encode`
 chose `apply_patch` but the code model's patch failed. V2 fixes the first
-(`balanced_brackets` now reads, reads, patches, tests, finishes) but
-`run_length_encode` still fails because the code model's patch does not pass
-the tests. The remaining gap is code quality on one task, not the tool
-protocol. No recursive self-improvement claim.
+(`balanced_brackets` now reads, reads, patches, tests, finishes). V3 adds one
+automatic repair: after a failed test run, the code model gets the failing
+test output and its patch is re-tested (`run_length_encode` trace: read, read,
+patch, tests, patch, tests, finish). The repair patch still fails, so v3 does
+not improve the score. The remaining gap is code quality on one task, not the
+tool protocol or a missing retry. No recursive self-improvement claim.
 
 ### Zero-shot tool selection (negative)
 
