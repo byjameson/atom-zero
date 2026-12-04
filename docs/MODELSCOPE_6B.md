@@ -7,6 +7,31 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
 the 19:27 cap; it reported ~7 h 58 m remaining and ~27 h 56 m account quota
 before the restart.
 
+### Live instance verification (2026-12-04 22:25 UTC)
+
+The ModelScope GPU workspace (`My Notebook -> View`) gives a terminal into
+`/mnt/workspace`. Direct checks while training continued:
+
+```text
+ps:   python research/train_dense_lm.py --corpus /tmp/corpus_v6/tokens.bin
+      --out /mnt/workspace/ckpt --dim 1280 --layers 14 --heads 16 --ff 5120
+      --seq 512 --batch 32 --grad-accum 2 --steps 183105 --total-steps 190600
+      --lr 3e-4 --warmup 300 --save-every 200 --val-every 1000 --log-every 50
+      --causal-sdpa --no-checkpoint --resume
+log:  step 38,951  loss 2.2165  tokens 1,004,371,968  tok/s 23,920
+      step 39,000  val_loss 2.9999
+      step 39,001  loss 2.5132  tokens 1,006,010,368  tok/s 21,709
+ckpt: model.pt 3.3G written 22:24 UTC, model.prev.pt 22:19 UTC
+corpus /tmp/corpus_v6/tokens.bin = 12,000,007,500 bytes
+quota 25h 11m left; session remaining 05:08 at 22:26 UTC (~03:34 cap)
+```
+
+The instance repo was clean and pulled from `b6c83a5` to **`aab268f`**
+without conflicts. `bash -n colab/ms_eval_6b.sh` and
+`py_compile research/controller_eval.py` both pass; `EVAL_OUT_NAME` and
+`parse_error_samples` are present on the instance. So the 03:44 UTC
+eval+restart does not depend on a last-minute pull.
+
 ## Current run
 
 - Corpus: `/mnt/workspace/corpus_v6_mirror/tokens.bin`, exactly
