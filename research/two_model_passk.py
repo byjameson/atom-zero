@@ -1,9 +1,13 @@
-"""True pass@k for the two-model controller on the fresh-six tasks.
+"""True pass@k for the two-model controller.
 
 The tool-SFT model chooses tools greedily; the code model samples K independent
 patches per task. Each sample runs the full controller (read, patch, test,
 optional repair) and tests decide pass/fail. pass@k is the unbiased estimator
 1 - C(n-c, k) / C(n, k) over independent samples, not feedback retries.
+
+Splits:
+  fresh  examples/agent_loop_fresh (six tasks)
+  mbpp   MBPP test rows 0-29 (task IDs 11-40), disjoint from the tool-SFT 41-70
 """
 from __future__ import annotations
 
@@ -11,6 +15,7 @@ import argparse
 import json
 import math
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,9 +35,45 @@ def pass_at_k(n: int, c: int, k: int) -> float | None:
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
+def _fresh_tasks(args) -> list[tuple[Path, str, str]]:
+    root = Path(args.fresh_root)
+    tasks = sorted(
+        p for p in root.iterdir()
+        if p.is_dir() and (p / "buggy.py").is_file())
+    if args.tasks:
+        wanted = set(args.tasks)
+        tasks = [p for p in tasks if p.name in wanted]
+    if args.limit:
+        tasks = tasks[:args.limit]
+    return [(p, "buggy.py", "") for p in tasks]
+
+
+def _mbpp_tasks(args) -> list[tuple[Path, str, str]]:
+    from datasets import load_dataset
+
+    rows = list(load_dataset(
+        "google-research-datasets/mbpp", "full", split="test"))
+    rows = rows[args.mbpp_offset:args.mbpp_offset + args.mbpp_count]
+    root = Path(tempfile.mkdtemp(prefix="atomzero-passk-mbpp-"))
+    tasks = []
+    for row in rows:
+        try:
+            source, target, spec = ce._mbpp_task(row, root)
+        except ValueError:
+            continue
+        tasks.append((source, target, spec))
+    if args.tasks:
+        wanted = set(args.tasks)
+        tasks = [t for t in tasks if t[0].name in wanted]
+    return tasks
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", choices=["fresh", "mbpp"], default="fresh")
     parser.add_argument("--fresh-root", default="examples/agent_loop_fresh")
+    parser.add_argument("--mbpp-count", type=int, default=30)
+    parser.add_argument("--mbpp-offset", type=int, default=0)
     parser.add_argument("--tasks", nargs="*", default=[])
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--samples", type=int, default=4)
@@ -44,18 +85,10 @@ def main(argv=None) -> int:
     parser.add_argument("--code-adapter", default="dist/portfolio/adapters/v1")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=256)
-    parser.add_argument("--out", default="research/results/two_model_passk_fresh.json")
+    parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
-    root = Path(args.fresh_root)
-    tasks = sorted(
-        p for p in root.iterdir()
-        if p.is_dir() and (p / "buggy.py").is_file())
-    if args.tasks:
-        wanted = set(args.tasks)
-        tasks = [p for p in tasks if p.name in wanted]
-    if args.limit:
-        tasks = tasks[:args.limit]
+    tasks = _fresh_tasks(args) if args.split == "fresh" else _mbpp_tasks(args)
     if not tasks:
         raise SystemExit("no tasks found")
 
@@ -66,7 +99,7 @@ def main(argv=None) -> int:
     test_command = "python -m pytest test_buggy.py -q"
 
     rows = []
-    for task in tasks:
+    for source, target, spec in tasks:
         flags = []
         for sample in range(args.samples):
             proposer = coding.hf_proposer(
@@ -75,14 +108,15 @@ def main(argv=None) -> int:
                 model=code_policy.model, tokenizer=code_policy.tokenizer,
                 temperature=args.temperature, seed=args.seed + sample)
             result = ce._run_two(
-                tool_policy, proposer, task, "buggy.py", test_command, "")
+                tool_policy, proposer, source, target, test_command, spec)
             flags.append(bool(result["success"]))
         c = sum(flags)
-        rows.append({"name": task.name, "flags": flags, "passes": c})
-        print(json.dumps({"task": task.name, "flags": flags}), flush=True)
+        rows.append({"name": source.name, "flags": flags, "passes": c})
+        print(json.dumps({"task": source.name, "flags": flags}), flush=True)
 
     keys = [k for k in args.k if k <= args.samples]
     report = {
+        "split": args.split,
         "base": args.base,
         "tool_adapter": args.tool_adapter,
         "code_adapter": args.code_adapter,
