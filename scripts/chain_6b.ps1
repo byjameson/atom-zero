@@ -82,6 +82,20 @@ if (-not $densePushed) {
         Log 'dense 6b eval push failed; will retry next hour'
     }
 }
+$verifyDPushed = $false
+if ($state.PSObject.Properties.Name -contains 'verify_d_pushed') {
+    $verifyDPushed = [bool]$state.verify_d_pushed
+}
+if (-not $verifyDPushed -and $state.prev -like '*-d') {
+    $dv = kaggle kernels push -p (Join-Path $root 'kaggle\v6_verify_d') 2>&1 | Out-String
+    Log "verify D push: $($dv.Trim())"
+    if ($dv -match 'successfully pushed') {
+        $state | Add-Member -NotePropertyName verify_d_pushed -NotePropertyValue $true -Force
+        $state | ConvertTo-Json | Set-Content $statePath
+    } else {
+        Log 'verify D push failed; will retry next hour'
+    }
+}
 if ($step -ge 183105) {
     Log '6B schedule complete; chain stopped'
     Set-Content $stopPath 'done'

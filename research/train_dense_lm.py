@@ -187,6 +187,9 @@ def main() -> int:
                              "dict, faster attention kernel when available")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
+    parser.add_argument("--grad-bucket", action="store_true",
+                        help="all-reduce one flattened gradient buffer instead "
+                             "of one NCCL call per parameter")
     parser.add_argument("--init", default="",
                         help="initialize weights from a checkpoint/model.pt and "
                              "start a fresh optimizer/schedule")
@@ -378,10 +381,22 @@ def main() -> int:
             # scaler.step(). Doing this after unscale_ let one rank skip while
             # another stepped, which diverged the shards and produced NaN
             # weights in the 2xT4 run (step 10,000).
-            for param in model.parameters():
-                if param.grad is not None:
-                    dist.all_reduce(param.grad, op=dist.ReduceOp.SUM)
-                    param.grad.div_(world)
+            if args.grad_bucket:
+                grads = [p.grad for p in model.parameters()
+                         if p.grad is not None]
+                flat = torch._utils._flatten_dense_tensors(grads)
+                dist.all_reduce(flat, op=dist.ReduceOp.SUM)
+                flat.div_(world)
+                for grad, synced in zip(
+                        grads,
+                        torch._utils._unflatten_dense_tensors(flat, grads)):
+                    grad.copy_(synced)
+                del flat, grads
+            else:
+                for param in model.parameters():
+                    if param.grad is not None:
+                        dist.all_reduce(param.grad, op=dist.ReduceOp.SUM)
+                        param.grad.div_(world)
         scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
