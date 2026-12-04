@@ -1,0 +1,30 @@
+{
+  "session": "atom-zero-v6-6b-c",
+  "status": "COMPLETE",
+  "final_log": {
+    "step": 12701,
+    "loss": 2.6957,
+    "lr": 0.00029695,
+    "tokens": 416186368,
+    "tok_s": 11150.8,
+    "elapsed_s": 37740.3
+  },
+  "checkpoint_step": 12600,
+  "checkpoint_tokens": 412876800,
+  "verify": {
+    "finite": true,
+    "params": 286627840,
+    "params_state": 297113600,
+    "has_optimizer": true,
+    "has_scaler": true,
+    "nonfinite_tensors": [],
+    "val": {
+      "val_loss": 2.5693208649754524,
+      "bpb": 3.7067464703526274,
+      "chunks": 16,
+      "seq": 512
+    }
+  },
+  "d_resumed_step": 12600,
+  "note": "C is 416.2M/6B tokens (6.94%); D resumed from the verified 12,600-step checkpoint. This is not the final 6B model."
+}

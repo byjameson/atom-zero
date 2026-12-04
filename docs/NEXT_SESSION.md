@@ -131,12 +131,17 @@
 - **Next:** improve the code model (the 6B base is the intended lever) and
   re-run the two-model eval/pass@k when it is available; do not add the
   controller to the product path yet.
-- **6B session C is running on Kaggle 2x T4** (`atom-zero-v6-6b-c`, fresh
-  start, DDP scaler fix, 6B-token steps, streaming log). Measured ~11.1k
-  tok/s; it will be chained across 10.5 h sessions. OVH AI Training still
-  returns **402 Payment Required** on `a100-1-gpu` (confirmed 2026-12-04),
-  so the $200 credit remains unusable until support enables the GPU quota.
-  Do not start on the $2.90 Vast balance.
+- **6B session C COMPLETE and verified; D running (2026-12-04).** C final
+  step **12,701 / 416,186,368 tokens** (10.48 h). Checkpoint **12,600**
+  (3,439,755,922 bytes) is finite: 286,627,840 unique params, optimizer and
+  scaler present, val loss **2.5693** / bpb **3.7067** on 16 corpus chunks.
+  D resumed from step 12,600 and is training (batch 16 / accum 2,
+  no-checkpoint, ~11.2k tok/s). This is **6.94% of 6B**; ~13–14 sessions
+  remain. Artifacts: `research/results/v6_c_train_log.jsonl`,
+  `v6_c_verify.json`, `v6_c_handoff.json`.
+  OVH AI Training still returns **402 Payment Required** on `a100-1-gpu`
+  (confirmed 2026-12-04), so the $200 credit remains unusable until support
+  enables the GPU quota. Do not start on the $2.90 Vast balance.
 - **2x T4 probe (2026-12-04):** no-checkpoint batch 16 / accum 2 runs at
   **12.3k tok/s** vs ~10.0k for the checkpointed batch 8 / accum 4, and fits.
   Sessions D/E use it (same 32,768 tokens/step).
@@ -167,9 +172,10 @@
 - **Dense 6B-base eval ready:** `research/dense_proposer.py` +
   `controller_eval --code-backend dense` use the 8k BPE tokenizer and an
   `atomzero.transformer` checkpoint as the code model. Tokenizer dataset:
-  `gkhanava/atom-zero-tokenizer-v6`. `kaggle/two_model_eval_6b_base` is ready;
-  the hourly chain auto-pushes it once after C, alongside `v6_verify` and D.
-  Raw base is zero-shot baseline only.
+  `gkhanava/atom-zero-tokenizer-v6`. The chain pushed
+  `kaggle/two_model_eval_6b_base` with source C; it is queued behind D. It
+  evaluates the **12,600-step C segment** (416M tokens), an early baseline,
+  not the final 6B. Raw base is zero-shot only.
 - **Dense smoke test:** the 4.2.0 300M v6 base zero-shot scores **0/6 fresh**
   (4/6 clean, 6/6 patched); the harness runs, but the un-SFT'd base is not a
   code model. Artifact: `research/results/two_model_eval_300m_dense.json`.

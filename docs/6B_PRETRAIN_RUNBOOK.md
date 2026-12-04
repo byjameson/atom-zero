@@ -1,15 +1,20 @@
 # 300M @ 6B tokens — pretrain runbook
 
-Status: **running on Kaggle 2x T4 (session C).** OVH AI Training still returns
-402/quota exceeded (ticket `CS17285984`); on 2026-12-04 the create form accepted
-`a100-1-gpu` ($3.35/h) but the submit call returned `Request failed with status
-code 402`, so the $200 FREETRIAL credit remains unusable. Kaggle kernel
-`gkhanava/atom-zero-v6-6b-c` started fresh on 2026-12-04 with the DDP scaler
-fix, `--grad-accum 4` (6B tokens on 2 GPUs) and a 10.5 h timeout; it saves
-`ckpt/model.pt` every 200 steps and streams `train_log.jsonl` to the log page.
-Measured **12.2k tokens/s**, so a full 6B pass needs ~136 GPU-hours and will be
-chained across sessions. Session A is invalid (NaN at step 10,000) and is
-never resumed.
+Status: **C complete; D running (2026-12-04).** Session C finished at
+step **12,701 / 416,186,368 tokens** after 10.48 h. The saved **12,600**
+checkpoint (3,439,755,922 bytes) verified finite: 286,627,840 unique
+parameters (297,113,600 state entries), optimizer and scaler present, no
+non-finite tensors; val loss **2.5693** / bpb **3.7067** on the last 16
+corpus chunks. Session D resumed from that checkpoint at step 12,600 and is
+training with batch 16 / accum 2 and `--no-checkpoint`. This is **6.94% of
+the 6B schedule**; the full run still needs roughly 13–14 sessions.
+
+OVH AI Training still returns 402/quota exceeded (ticket `CS17285984`); the
+create form accepts `a100-1-gpu` ($3.35/h) but the submit call returned
+`Request failed with status code 402`, so the $200 FREETRIAL credit remains
+unusable. Session A is invalid (NaN at step 10,000) and is never resumed.
+Artifacts: `research/results/v6_c_train_log.jsonl`,
+`research/results/v6_c_verify.json`, `research/results/v6_c_handoff.json`.
 
 Checkpoint sync to the private HF repo `byjameson/atom-zero-6b-v6-ckpt` was
 verified end-to-end on 2026-12-04 with a tiny 1-step run: `model.pt` and

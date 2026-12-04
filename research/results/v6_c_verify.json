@@ -1,0 +1,27 @@
+{
+  "config": {
+    "vocab": 8192,
+    "dim": 1280,
+    "layers": 14,
+    "heads": 16,
+    "ff": 5120,
+    "max_seq": 512
+  },
+  "step": 12600,
+  "total_steps": 183105,
+  "seen_tokens": 412876800,
+  "params": 286627840,
+  "params_state": 297113600,
+  "has_optimizer": true,
+  "has_scaler": true,
+  "nonfinite_tensors": [],
+  "finite": true,
+  "checkpoint": "/kaggle/input/notebooks/gkhanava/atom-zero-v6-6b-c/ckpt/model.pt",
+  "device": "cpu",
+  "val": {
+    "val_loss": 2.5693208649754524,
+    "bpb": 3.7067464703526274,
+    "chunks": 16,
+    "seq": 512
+  }
+}
