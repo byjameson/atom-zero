@@ -95,12 +95,12 @@ completes (alongside `v6_verify` and D). The raw base is **zero-shot** (not
 SFT'd), so its score is a baseline, not a capability claim; the meaningful
 eval is after SFT.
 
-**SFT data gap:** `data/agent_code_sft/train.jsonl` has 30 rows but only
-**3 unique tasks** (`chunk_list`, `merge_intervals`,
-`normalize_whitespace`). The portfolio adds ~30 tasks; this is far too small
-for a 6B code SFT. The raw 6B dense eval is therefore only a baseline; a real
-code SFT corpus is required before any coding-capability claim on the 6B
-line.
+**SFT data:** `data/agent_code_sft/train.jsonl` is only a 3-task smoke set.
+A real pilot corpus is now built at `data/mbpp_code_sft` from MBPP train
+601–974 and validation 511–540: **404 tasks** (363 train / 41 eval), excluding
+the controller eval 11–40, tool-SFT 41–70, generalization 71–100 and
+portfolio 541–600. This is enough for a 6B code SFT pilot, not for a final
+coding claim. Builder: `research/build_mbpp_code_sft.py`; tests 2 passed.
 
 ### Dense backend smoke test (2026-12-04)
 
