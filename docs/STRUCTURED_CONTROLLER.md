@@ -141,6 +141,21 @@ failure text and re-tests the repair. The score is still **5/6 fresh,
 failure. Artifact: `research/results/two_model_eval_v4.json`. This rules out
 a blind-repair plumbing bug as the cause.
 
+### Code-adapter ablation (negative)
+
+Tool adapter fixed at tool-SFT v1; the code model is either the v1 portfolio
+adapter or the plain 1.5B base:
+
+| code model | fresh | MBPP 11–40 | clean fresh / MBPP |
+|---|---:|---:|---:|
+| **v1 adapter** | **5/6** | **11/30** | 5/6 · 29/30 |
+| base 1.5B, no adapter | 4/6 | 7/30 | 5/6 · 29/30 |
+
+Both pass the tool gate, but removing the code adapter lowers success on
+both splits. The v1 portfolio adapter is the stronger code model for the
+controller; the earlier clean-30 base advantage does not transfer to this
+harness. Artifact: `research/results/two_model_eval_base.json`.
+
 ### True pass@k on the fresh six
 
 `research/two_model_passk.py` keeps the tool-SFT model greedy and samples the

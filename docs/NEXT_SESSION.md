@@ -98,6 +98,11 @@
   Sampled pass@1 (8/30) is below the greedy one-shot 11/30, while best-of-4
   gains +3 tasks. Verified search helps modestly; the rest is code-model
   capability. Artifact: `research/results/two_model_passk_mbpp.json`.
+- **Code-adapter ablation (negative, 2026-12-04):** with the tool adapter
+  fixed, the plain 1.5B base as code model scores fresh **4/6**, MBPP **7/30**
+  vs the v1 adapter's **5/6, 11/30** (both tool gates pass). Removing the
+  adapter is worse; keep v1. Artifact:
+  `research/results/two_model_eval_base.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve the code model (the 6B base is the intended lever) and
