@@ -190,6 +190,20 @@ best-of-4 reaches 14/30. Verified search buys +3 tasks over one-shot greedy,
 but the remaining MBPP gap is code-model capability, not the tool protocol.
 Artifact: `research/results/two_model_passk_mbpp.json`.
 
+### Generalization split: MBPP 71–100
+
+One-shot two-model eval on MBPP task IDs 71–100 (30 tasks, disjoint from the
+tool-SFT set 41–70 and the pre-specified 11–40):
+
+| split | success | clean tool tasks | gate |
+|---|---:|---:|---|
+| fresh six | **5/6** | 5/6 | passes |
+| MBPP 71–100 | **15/30** | 29/30 | passes |
+
+The 11/30 on 11–40 is split-specific: the controller is roughly 43–50% on
+MBPP depending on the split, not a fixed 37%. No pass@k has been run on
+71–100 yet. Artifact: `research/results/two_model_eval_mbpp71.json`.
+
 ### Zero-shot tool selection (negative)
 
 The 1.5B model with the tool schema does not reliably choose tools. On

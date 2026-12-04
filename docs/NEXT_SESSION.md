@@ -103,6 +103,11 @@
   vs the v1 adapter's **5/6, 11/30** (both tool gates pass). Removing the
   adapter is worse; keep v1. Artifact:
   `research/results/two_model_eval_base.json`.
+- **Generalization split (MBPP 71–100, 2026-12-04):** one-shot two-model
+  scores fresh **5/6**, MBPP **15/30**, clean 29/30, gate passes. This split
+  is disjoint from tool-SFT 41–70 and the pre-specified 11–40; the 11/30 is
+  split-specific, not a fixed MBPP rate. No pass@k here yet.
+  Artifact: `research/results/two_model_eval_mbpp71.json`.
 - **Conclusion:** the JSON protocol + two-model patch path works, but complete
   controller capability and recursive self-improvement are not demonstrated.
 - **Next:** improve the code model (the 6B base is the intended lever) and
