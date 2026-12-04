@@ -1,9 +1,11 @@
 # ModelScope A10 — 6B continuation
 
-Status 2026-12-04 17:10 UTC. The ModelScope free GPU is an **NVIDIA A10
+Status 2026-12-04 20:25 UTC. The ModelScope free GPU is an **NVIDIA A10
 24 GB** (8 vCPU, 32 GB RAM) on PAI-DSW. Quota is **36 h**, but a single
 workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
-`/tmp` is cleared when the instance stops.
+`/tmp` is cleared when the instance stops. A fresh session was started after
+the 19:27 cap; it reported ~7 h 58 m remaining and ~27 h 56 m account quota
+before the restart.
 
 ## Current run
 
@@ -23,6 +25,39 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
+
+### Post-cap eval and restart (2026-12-04 20:25)
+
+The 19:35 restart automation started a fresh A10 session. The first eval
+attempt failed on a transformers/peft mismatch (`HybridCache`, then
+`alora_invocation_tokens`); after pinning `transformers==4.46.3` and
+`peft==0.22.0`, the eval uploaded at 20:14 but returned **zero tool steps**
+for all 42 tasks (fresh 0/6 and MBPP 0/30, `valid` 0, `patch` 0). That is an
+eval-pipeline result, **not** a model result: the tool policy emitted no tool
+calls. The invalid upload is commit `b907af2e`; the valid step-24,000
+baseline was restored to `two_model_eval_6b.json` and preserved as
+`two_model_eval_6b_step24000.json` (fresh 0/6, valid 6/6, clean 5/6, MBPP
+0/30, valid 30/30, clean 28/30, tool gate pass). Fix the adapter prompt/load
+before the final eval.
+
+Two concurrent restart scripts also raced the corpus copy: the trainer
+started on a 1.64B-token partial file. It was stopped; the full
+**12,000,007,500-byte** corpus was copied, and training restarted from step
+**33,800** with `corpus_tokens=6,000,003,750`.
+
+The restart is healthy and SDPA is active:
+
+```text
+step      34001
+tokens    842170368
+loss      2.3886
+tok/s     21748.7
+```
+
+The 150-step delta from step 33,851 is **4,915,200 = 150 x 32,768**, so the
+correct token rate is confirmed. `colab/ms_restart_6b.sh` now takes a
+`flock` restart lock and refuses to start unless the corpus is exactly
+12,000,007,500 bytes.
 
 ### Token-rate correction (2026-12-04 17:20)
 
