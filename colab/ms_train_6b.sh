@@ -6,7 +6,7 @@ cd /mnt/workspace/atom-zero
 export PYTHONPATH=/mnt/workspace/atom-zero:/mnt/workspace/atom-zero/src
 
 python research/train_dense_lm.py \
-  --corpus /mnt/workspace/corpus_v6_mirror/tokens.bin \
+  --corpus /tmp/corpus_v6/tokens.bin \
   --out /mnt/workspace/ckpt \
   --dim 1280 --layers 14 --heads 16 --ff 5120 --seq 512 \
   --batch 32 --grad-accum 1 \
