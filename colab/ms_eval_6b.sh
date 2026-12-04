@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Dense 6B-base controller eval on the ModelScope A10, using the latest
+# checkpoint in /mnt/workspace/ckpt. Run after the 10h training cap stops.
+set -e
+
+if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
+  export HF_TOKEN="$(cat /mnt/workspace/.hf_token)"
+fi
+
+cd /mnt/workspace/atom-zero
+pip install -q -U transformers peft accelerate datasets tokenizers
+
+python - <<'PY'
+from huggingface_hub import snapshot_download
+snapshot_download(
+    "byjameson/atom-zero-1.5b-tool-use-v1",
+    local_dir="/mnt/workspace/eval_tools")
+PY
+
+export PYTHONPATH=/mnt/workspace/atom-zero:/mnt/workspace/atom-zero/src
+python research/controller_eval.py \
+  --policy two \
+  --base byjameson/atom-zero-1.5b \
+  --tool-adapter /mnt/workspace/eval_tools/adapter \
+  --code-backend dense \
+  --code-checkpoint /mnt/workspace/ckpt/model.pt \
+  --code-tokenizer /mnt/workspace/eval_tools/chat_en_bpe8k.json \
+  --fresh-root examples/agent_loop_fresh \
+  --mbpp-count 30 --max-new 128 \
+  --out /mnt/workspace/two_model_eval_6b.json
+
+python - <<'PY'
+import json
+import os
+from huggingface_hub import HfApi
+
+path = "/mnt/workspace/two_model_eval_6b.json"
+api = HfApi(token=os.environ["HF_TOKEN"])
+api.upload_file(
+    path_or_fileobj=path,
+    path_in_repo="two_model_eval_6b.json",
+    repo_id="byjameson/atom-zero-6b-v6-ms",
+    repo_type="model",
+    commit_message="dense 6B-base controller eval")
+print(open(path, encoding="utf-8").read()[:3000])
+PY
