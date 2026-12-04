@@ -17,6 +17,7 @@ cd /content
 rm -rf atom-zero sft_base sft_run tool_adapter
 git clone --depth 1 https://github.com/byjameson/atom-zero.git
 cd atom-zero
+export PYTHONPATH="/content/atom-zero:/content/atom-zero/src${PYTHONPATH:+:$PYTHONPATH}"
 pip install -q -U transformers peft accelerate datasets tokenizers
 
 echo "checkpoint repo: $CKPT_REPO"
