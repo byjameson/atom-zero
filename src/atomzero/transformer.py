@@ -6,17 +6,42 @@ import torch.nn as nn
 
 
 class Block(nn.Module):
-    def __init__(self, dim: int, heads: int, ff: int):
+    def __init__(self, dim: int, heads: int, ff: int,
+                 causal_sdpa: bool = False):
         super().__init__()
         self.ln1 = nn.LayerNorm(dim)
         self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)
         self.ln2 = nn.LayerNorm(dim)
         self.mlp = nn.Sequential(
             nn.Linear(dim, ff), nn.GELU(), nn.Linear(ff, dim))
+        self.causal_sdpa = causal_sdpa
+        self.heads = heads
+        self.head_dim = dim // heads
 
-    def forward(self, x, mask):
+    def _causal_attention(self, h):
+        """Causal SDPA using the MultiheadAttention parameter layout.
+
+        Keeping ``self.attn`` as the parameter owner preserves the checkpoint
+        keys; this only swaps the attention kernel.
+        """
+        b, t, dim = h.shape
+        qkv = torch.nn.functional.linear(
+            h, self.attn.in_proj_weight, self.attn.in_proj_bias)
+        q, k, v = qkv.chunk(3, dim=-1)
+        q, k, v = (
+            z.view(b, t, self.heads, self.head_dim).transpose(1, 2)
+            for z in (q, k, v))
+        a = torch.nn.functional.scaled_dot_product_attention(
+            q, k, v, is_causal=True)
+        a = a.transpose(1, 2).contiguous().view(b, t, dim)
+        return self.attn.out_proj(a)
+
+    def forward(self, x, mask=None):
         h = self.ln1(x)
-        a, _ = self.attn(h, h, h, attn_mask=mask, need_weights=False)
+        if self.causal_sdpa:
+            a = self._causal_attention(h)
+        else:
+            a, _ = self.attn(h, h, h, attn_mask=mask, need_weights=False)
         x = x + a
         x = x + self.mlp(self.ln2(x))
         return x
@@ -24,14 +49,16 @@ class Block(nn.Module):
 
 class TransformerLM(nn.Module):
     def __init__(self, vocab: int, dim: int = 512, layers: int = 5,
-                 heads: int = 8, ff: int = 2048, max_seq: int = 512):
+                 heads: int = 8, ff: int = 2048, max_seq: int = 512,
+                 causal_sdpa: bool = False):
         super().__init__()
         self.vocab = vocab
         self.max_seq = max_seq
+        self.causal_sdpa = causal_sdpa
         self.tok = nn.Embedding(vocab, dim)
         self.pos = nn.Embedding(max_seq, dim)
         self.blocks = nn.ModuleList(
-            [Block(dim, heads, ff) for _ in range(layers)])
+            [Block(dim, heads, ff, causal_sdpa) for _ in range(layers)])
         self.ln = nn.LayerNorm(dim)
         self.head = nn.Linear(dim, vocab, bias=False)
         self.head.weight = self.tok.weight
@@ -50,9 +77,11 @@ class TransformerLM(nn.Module):
         b, t = x.shape
         pos = torch.arange(t, device=x.device)
         h = self.tok(x) + self.pos(pos)[None, :, :]
-        mask = torch.triu(
-            torch.full((t, t), float("-inf"), device=x.device,
-                       dtype=h.dtype), diagonal=1)
+        mask = None
+        if not self.causal_sdpa:
+            mask = torch.triu(
+                torch.full((t, t), float("-inf"), device=x.device,
+                           dtype=h.dtype), diagonal=1)
         for block in self.blocks:
             h = block(h, mask)
         return self.head(self.ln(h))

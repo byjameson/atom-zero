@@ -181,6 +181,10 @@ def main() -> int:
     parser.add_argument("--no-checkpoint", action="store_true",
                         help="disable per-block gradient checkpointing when "
                              "GPU memory allows it")
+    parser.add_argument("--causal-sdpa", action="store_true",
+                        help="use MultiheadAttention is_causal=True instead of "
+                             "materializing a float causal mask; same state "
+                             "dict, faster attention kernel when available")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--init", default="",
@@ -222,7 +226,8 @@ def main() -> int:
     use_checkpoint = not args.no_checkpoint
 
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
-                          max_seq=args.seq).to(device)
+                          max_seq=args.seq,
+                          causal_sdpa=args.causal_sdpa).to(device)
     params = sum(p.numel() for p in model.parameters())
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, betas=(0.9, 0.95),
