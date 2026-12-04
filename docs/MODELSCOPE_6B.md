@@ -190,6 +190,35 @@ So the protocol still parses reliably at 31,200, but clean-tool behaviour on
 MBPP regressed versus the step-24,000 baseline (28/30). The step-24,000 eval
 remains the canonical baseline; the gate is not met at 31,200.
 
+### Step-40,400 dense eval (2026-12-04 23:20)
+
+The fallback ran the eval manually on the live checkpoint (step 40,400) while
+the 03:44 automation was still pending:
+
+- fresh **0/6**, MBPP **0/30**
+- valid 6/6 and 30/30; clean **5/6** and **23/30**; patch 3/6 and 26/30
+- tool gate: **fail by one** (MBPP clean 23 < 24)
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b_step40400.json`
+
+This run includes the `\'` parser repair and the tagged output path. MBPP
+clean improved from 22/30 at step 31,200 to **23/30**, so the gate is one task
+away; the remaining failures are code correctness/repair-budget, not parse
+errors.
+
+The script's upload block had inherited `HF_ENDPOINT=hf-mirror.com` and
+returned "Repository Not Found"; the JSON was uploaded manually with
+`HF_ENDPOINT=https://huggingface.co`. `colab/ms_eval_6b.sh` now forces the
+real endpoint for the upload (commit `4031ae4`).
+
+### Restart after the manual eval
+
+The watcher ran `ms_restart_6b.sh`, which refused to start because the script
+still expected `CORPUS_BYTES=120000007500` (120 GB) while the corpus is
+**12,000,007,500 bytes** (12 GB). Fixed in `5a530ba`; the trainer resumed at
+step 40,400 with `--causal-sdpa --grad-accum 2 --total-steps 190600`.
+Heartbeat after the restart: step **40,451**, 1,053,523,968 tokens,
+**24,550 tok/s**, exactly 32,768 tokens/step.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
