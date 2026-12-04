@@ -1,0 +1,18 @@
+{
+  "id": "gkhanava/atom-zero-two-model-eval-6b-base",
+  "title": "atom-zero-two-model-eval-6b-base",
+  "code_file": "eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-tokenizer-v6",
+    "gkhanava/atom-zero-tool-sft-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "gkhanava/atom-zero-v6-6b-c"
+  ]
+}
