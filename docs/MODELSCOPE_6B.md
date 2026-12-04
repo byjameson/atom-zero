@@ -16,8 +16,8 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 18:38 UTC the HF heartbeat was step **21,901**, tokens
-  **565,264,384**, loss **2.475**, steady **~19.3k tok/s**. The local API
+- At 19:03 UTC the HF heartbeat was step **23,601**, tokens
+  **593,117,184**, loss **2.861**, steady **~19.3k tok/s**. The local API
   reader `python scripts/ms_status.py` prints this without opening the
   browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
@@ -56,8 +56,8 @@ and returned **500 rows**.
 
 - `byjameson/atom-zero-6b-v6-ms` (private): 13 parts, `manifest.json`,
   `join_parts.py`, `train_log.jsonl`.
-- Latest backed-up checkpoint: step **~21,800**, 3,439,752,147 bytes,
-  sha256 `b9aac2dd2d2042e96b773a80535be45b0665565b83b108cd52fe9053bac2b253`.
+- Latest backed-up checkpoint: step **~23,400**, 3,439,752,147 bytes,
+  sha256 `6d8a8dcf6641c8e78f552938bd8f0fb5ba7c93182739ab7b379dbb2f34eb81bf`.
 - Restore on another GPU:
   `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms
   --out ckpt/model.pt --token "$HF_TOKEN"`.
