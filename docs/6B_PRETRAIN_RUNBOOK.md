@@ -41,7 +41,7 @@ non-finite tensors, and optional validation loss/bpb on the last corpus
 chunks. A checkpoint with a NaN weight exits 1 (tested with session A's
 step 12,201 shape). Use it on the downloaded `ckpt/model.pt` before chaining
 or promotion. Tests: `tests/test_verify_6b_checkpoint.py` (2 passed); Ubuntu
-VM suite **2026 passed, 1 skipped**, benchmark **20/20**.
+VM suite **2027 passed, 1 skipped**, benchmark **20/20**.
 
 The hourly chain also pushes `kaggle/v6_verify` once, immediately after the
 first completed session (C). That CPU-only kernel mounts C's output,
@@ -73,6 +73,26 @@ step 5,000 / 163.8M tokens and finished at **2.8331** at 1.46B tokens. The
 two curves match at the same token count, so C is following the validated
 recipe rather than diverging. This is a trajectory check, not a release gate.
 Artifact: `research/results/v6_c_trajectory_check.json`.
+
+## Post-6B controller eval (ready)
+
+`research/dense_proposer.py` lets the two-model controller use an
+`atomzero.transformer` checkpoint as the code model:
+
+```powershell
+python research/controller_eval.py --policy two `
+  --base byjameson/atom-zero-1.5b --tool-adapter <tool-sft> `
+  --code-backend dense --code-checkpoint <ckpt/model.pt> `
+  --code-tokenizer <chat_en_bpe8k.json> `
+  --fresh-root examples/agent_loop_fresh --mbpp-count 30 --max-new 128 `
+  --out research/results/two_model_eval_6b_base.json
+```
+
+The 8k tokenizer is private Kaggle dataset `gkhanava/atom-zero-tokenizer-v6`.
+`kaggle/two_model_eval_6b_base` is a ready GPU kernel with
+`kernel_sources: atom-zero-v6-6b-c`; push it only after C completes. The raw
+base is **zero-shot** (not SFT'd), so its score is a baseline, not a
+capability claim; the meaningful eval is after SFT.
 
 ## Why this run
 

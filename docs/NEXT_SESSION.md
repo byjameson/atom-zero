@@ -21,7 +21,7 @@
   rebuilt and checked.
 - **ModelScope shard join fixed:** `join_parts.py` now sorts parts numerically.
   The fixed file is live in the 4.2.0 ModelScope repo.
-- **VM:** 2026 passed, 1 skipped / 20/20 after the structured-controller tests
+- **VM:** 2027 passed, 1 skipped / 20/20 after the structured-controller tests
   (the 4.2.0 release gate was 2014 passed, 1 skipped).
 - **Vast:** the 1,000-row v24/v26/seed rerun completed on a 4090; v24
   reproduced 100 / 91.4 / 95.7 / 20.35. The instance was destroyed; credit
@@ -125,7 +125,7 @@
   Sessions D/E use it (same 32,768 tokens/step).
 - **Checkpoint verifier ready:** `research/verify_6b_checkpoint.py` checks
   config/step/seen/finite weights/optimizer and computes val loss/bpb; a NaN
-  checkpoint exits 1. Tests 2 passed; VM **2026 passed, 1 skipped / 20/20**.
+  checkpoint exits 1. Tests 2 passed; VM **2027 passed, 1 skipped / 20/20**.
   The hourly chain pushes `kaggle/v6_verify` (CPU) once after C completes; it
   mounts C's checkpoint and writes `v6_c_verify.json` without GPU quota.
 - **Kernel-source mount fix (critical):** kernel outputs mount at
@@ -147,6 +147,12 @@
   the validated 4.2.0 300M v6 base had **3.5026** at the same token count and
   finished at **2.8331** at 1.46B tokens. C matches the validated curve.
   Artifact: `research/results/v6_c_trajectory_check.json`.
+- **Dense 6B-base eval ready:** `research/dense_proposer.py` +
+  `controller_eval --code-backend dense` use the 8k BPE tokenizer and an
+  `atomzero.transformer` checkpoint as the code model. Tokenizer dataset:
+  `gkhanava/atom-zero-tokenizer-v6`. `kaggle/two_model_eval_6b_base` is ready
+  with `kernel_sources: atom-zero-v6-6b-c`; push after C completes. Raw base
+  is zero-shot baseline only.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 
