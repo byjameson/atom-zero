@@ -114,8 +114,8 @@ baseline, not a capability claim.
 
 ## Compute allocation (2026-12-04 17:30 UTC)
 
-- **ModelScope A10** — primary trainer. At step **29,851** the heartbeat showed
-  **706,183,168 tokens**, loss **2.3785**, **19,960 tok/s**. The corrected
+- **ModelScope A10** — primary trainer. At step **30,901** the heartbeat showed
+  **740,589,568 tokens**, loss **2.4752**, **19,916 tok/s**. The corrected
   schedule is 32,768 tokens/step with `total_steps=190600`.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
@@ -124,43 +124,14 @@ baseline, not a capability claim.
   automation (`aut_23e4de1f90013NHtzMNS4yCUQk`) was **paused** so it cannot
   spend quota while the chain stop marker is set. The ~14 h remaining quota
   is reserved for the final 6B eval/SFT, not an intermediate duplicate.
-- **Modal** — the A100 probe finished. On an **A100-SXM4-40GB** the exact
-  300M architecture reached **82,049 tok/s** at batch 64 / seq 512 with
-  `causal_sdpa=True` (26.74 GB peak), **76,321 tok/s** at batch 32, and
-  61,662 tok/s without SDPA. Batch 128 OOMs on 40 GB. That is **4.1x** the
-  A10's 19.9k tok/s. A 200-step validation run
-  (`modal/atom_zero_train.py`) is next; no long paid block starts until it
-  proves the corpus/checkpoint/upload path.
-  The A10 restart script now also passes `--causal-sdpa` (same state dict,
-  fused attention kernel) for the same speedup on the next session.
+- **Modal** — the A100 probe measured **82,049 tok/s** at batch 64 / seq 512
+  with `causal_sdpa=True` (26.74 GB peak), **4.1x** the A10. The 200-step
+  validation passed at **86,543 tok/s**, but the long block was then
+  **disabled at the $30 usage limit** (see below). No further Modal runs
+  until the credit resets or the user raises the limit. The A10 restart
+  script still passes `--causal-sdpa` for the next free session.
 
-  The first 200-step validation reached the corpus (12,000,007,500 bytes)
-  and the clean checkpoint (sha `d48a2da6...`) but failed when it tried to
-  hardlink the checkpoint into the run directory: Modal volumes do not
-  support hardlinks. The app now uses `shutil.copyfile` and the validation
-  was rerun without re-downloading either file.
-
-### Planned Modal handoff (only after the validation passes)
-
-1. Upload a fresh A10 snapshot to a step-tagged private repo
-   (`byjameson/atom-zero-6b-v6-ms-snapshot-<UTC>`), using
-   `REPO=... bash colab/ms_upload_checkpoint_clean.sh`.
-2. Pause the A10 cap automation so it cannot restart the A10 while the
-   A100 block is running.
-3. Stop the A10 trainer and the instance to freeze the remaining free quota.
-4. Run a bounded block from the snapshot:
-   `modal run modal/atom_zero_train.py --steps 80000 --batch 64
-   --ckpt-repo <snapshot> --run-name a100-<step>`.
-   At 82k tok/s this is ~2.62B tokens, ~9 h, about $20 of the $30
-   monthly Modal credit. The function stops itself at the step budget and
-   uploads the final checkpoint to a new `...-modal-<step>` repo.
-5. Verify the uploaded checkpoint and resume the A10 from it; recreate the
-   cap automation only after the Modal block is finished.
-
-The block is deliberately bounded: no open-ended paid run, and the A10
-remains the source of truth for the token schedule.
-
-### Modal handoff executed (2026-12-04 18:20 UTC)
+### Modal handoff attempted, then disabled at the $30 limit
 
 The 200-step validation passed:
 
@@ -187,19 +158,30 @@ modal run modal/atom_zero_train.py --steps 80000 --batch 64 \
 
 The run started from the snapshot checkpoint at step **30,000**
 (`seen` 711,065,600), target step **110,000**, `max_tokens`
-**3,332,505,600**. Steady throughput was **78,818 tok/s** at step 30,151
-(loss 2.3386), about **4x** the A10. At that rate 80,000 steps = **2.62B
-tokens** (~9 h, about $20). The target is step 110,000 / ~3.34B tokens
-(~56% of 6B). The A10 keeps running until its 10 h cap but is not the
-lineage for this block; the Modal run will upload `...-modal-<step>` at the
-end and the A10 will be restarted from it.
+**3,332,505,600**. Steady throughput was **78,818 tok/s**, but at 18:01 UTC
+the Modal workspace was **disabled at the $30 usage limit**:
 
-A one-off automation `aut_2422d78ad001mRIvMXeft5fboL` (2026-12-04 23:00
-Europe/Istanbul) checks that the A10 instance really stopped at the cap and
-that the Modal app is still advancing; it does not restart the A10.
-`colab/ms_resume_from_hf.sh` is ready for the post-Modal resume; its syntax
-was checked with Git Bash `bash -n` and it will be run only after the
-uploaded `...-modal-<step>` repo's manifest and parts are verified.
+- app stopped at step **31,801** (~13 min), no checkpoint saved after step
+  30,000 (`--save-every 2000` would have saved at 32,000)
+- billing: **$30.06 usage / $30.00 credits**; the CLI returns
+  `ConflictError: workspace ... is disabled`
+- the Modal volume keeps the step-30,000 checkpoint, but the A10 branch on
+  `/mnt/workspace` is newer and remains the authoritative lineage
+
+Recovery:
+
+- the A10 continues to its 10 h cap (~19:45 UTC) and is not interrupted
+- `aut_2422d78ad001mRIvMXeft5fboL` (23:00 Istanbul) checks the A10 really
+  stopped
+- the replacement `aut_2423a8ea4001t84pBeKx5cm4UR` (23:30 Istanbul) starts
+  the instance, runs the full dense eval on the latest A10 checkpoint, and
+  restarts training with SDPA
+- no further Modal runs until the credit resets or the user raises the
+  $30 limit; Vast has **$2.886** credit and no running instances, and is a
+  fallback only
+
+`colab/ms_resume_from_hf.sh` remains ready for a future verified
+checkpoint; its syntax was checked with Git Bash `bash -n`.
 - **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
