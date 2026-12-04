@@ -59,6 +59,12 @@ found the nested mount, read the source log, copied `model.pt`, resumed at
 step 1, trained steps 2–3 and saved step 3 (`rc 0`). Log:
 `research/results/v6_chain_resume_test.log`.
 
+The verifier's full-size path was tested on a random 286M checkpoint on CPU:
+286.6M unique parameters (297.1M state total), finite weights, val loss
+9.2441 / bpb 13.3364 over 2 chunks, `rc 0`. This confirms the auto-verify
+kernel can run the same forward on C's real checkpoint without a GPU. Artifact:
+`research/results/v6_verify_scale_random.json`.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).

@@ -1,0 +1,27 @@
+{
+  "config": {
+    "vocab": 8192,
+    "dim": 1280,
+    "layers": 14,
+    "heads": 16,
+    "ff": 5120,
+    "max_seq": 512
+  },
+  "step": 1,
+  "total_steps": 183105,
+  "seen_tokens": 32768,
+  "params": 286627840,
+  "params_state": 297113600,
+  "has_optimizer": false,
+  "has_scaler": false,
+  "nonfinite_tensors": [],
+  "finite": true,
+  "checkpoint": "/kaggle/working/ckpt/model.pt",
+  "device": "cpu",
+  "val": {
+    "val_loss": 9.24411916732788,
+    "bpb": 13.336444880090548,
+    "chunks": 2,
+    "seq": 512
+  }
+}
