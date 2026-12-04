@@ -61,6 +61,11 @@ bash colab/ms_restart_6b.sh
 heartbeat and uploads. The corpus in `/tmp` is re-copied automatically
 from the persistent NAS copy.
 
+A one-off automation `aut_2414fc020001StHwDOUaQT7Gjt` is scheduled for
+2026-12-04 22:35 Europe/Istanbul (after the current 10 h cap). It reads
+`scripts/ms_status.py`, restarts the instance if the heartbeat is stale,
+and verifies the resumed log and heartbeat.
+
 ## Checks
 
 - Local status: `python scripts/ms_status.py`
