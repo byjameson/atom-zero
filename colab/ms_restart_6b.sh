@@ -8,6 +8,7 @@ if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
 fi
 
 cd /mnt/workspace/atom-zero
+GIT_TERMINAL_PROMPT=0 git pull --rebase || true
 
 if [ ! -f /tmp/corpus_v6/tokens.bin ]; then
   mkdir -p /tmp/corpus_v6

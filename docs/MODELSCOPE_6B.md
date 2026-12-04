@@ -1,6 +1,6 @@
 # ModelScope A10 — 6B continuation
 
-Status 2026-12-04 16:10 UTC. The ModelScope free GPU is an **NVIDIA A10
+Status 2026-12-04 17:10 UTC. The ModelScope free GPU is an **NVIDIA A10
 24 GB** (8 vCPU, 32 GB RAM) on PAI-DSW. Quota is **36 h**, but a single
 workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
 `/tmp` is cleared when the instance stops.
@@ -16,13 +16,28 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   `8096b8cb6dfbfae5ee4c7d9ea84b2882fa137613f2ce7be7735537c0a4e78ea2`,
   resumed at step **12,600** / 183,105.
 - Config: `--batch 32 --grad-accum 1 --no-checkpoint`, local corpus.
-- At 20:18 UTC the training was resumed at step 24,000 after the dense eval;
-  the HF heartbeat was step **24,601**, tokens **609,501,184**, loss
-  **2.5786**, steady **~19.3k tok/s**. The local API reader
-  `python scripts/ms_status.py` prints this without opening the browser.
+- At 20:18 UTC the training was resumed at step 24,000 after the dense eval.
+  At 17:10 UTC the heartbeat was step **27,601**, tokens **658,653,184**,
+  loss **2.7171**, **~16.5k tok/s** (the dip is the concurrent 3.4 GB
+  checkpoint snapshot/upload). The local API reader `python scripts/ms_status.py`
+  prints this without opening the browser.
 - 36 h at 19.3k tok/s is ~2.5B tokens; with C's 0.42B this run can reach
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
+
+### Token-rate correction (2026-12-04 17:20)
+
+The 183,105-step schedule assumes **32,768 tokens per optimizer step**
+(6.0B / 183,105). The A10 resume used batch 32 / accum 1 = **16,384
+tokens/step**, so at step 183,105 it would have stopped at roughly
+**3.2B tokens**, not 6B. The step-27,200 checkpoint stores
+`seen = 652,083,200`; the heartbeat advances by exactly 16,384 per step.
+
+The restart script now uses `--grad-accum 2` (32,768 tokens/step, matching
+session C) and `--total-steps 190600` to compensate for the steps already
+run at half rate. At that total the run reaches approximately **6.0B
+tokens**. The trainer's `seen` counter is cumulative, so the next
+checkpoint/heartbeat will show the corrected target in `total_steps`.
 
 ### Concurrent eval attempt (2026-12-04 18:00)
 
@@ -53,6 +68,33 @@ NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
 and returned **500 rows**.
 
+### Clean checkpoint repo and SFT pilot (2026-12-04 17:00)
+
+The shared status repo accumulated stale same-size parts from an
+interrupted upload. A join on the Colab T4 produced
+`caf7e566...` while its manifest still said `6d8a8dcf...`; the SFT script
+correctly aborted before training.
+
+A fresh snapshot of the step-**27,200** checkpoint was uploaded to the
+private repo `byjameson/atom-zero-6b-v6-ms-clean`:
+
+- 3,439,752,147 bytes, 13 parts, sha256
+  `d48a2da662b0adf0ebadc35269f3cd838a510743f1465774e4e6bcc2eee8b53d`
+- manifest and part sizes verified against the remote; `bad_parts` empty
+- Colab joined the parts and reproduced the same sha before training
+
+SFT pilot on the T4 (100 steps, batch 1, seq 512, 732 MBPP tasks):
+
+- loss 1.9697 at step 50, **0.6422** at step 100; train mean **0.7990**
+- fresh **0/6**, valid tool tasks **6/6**, clean **4/6**, patch **6/6**
+- tool gate **fail** (4 clean fresh tasks, needs 5); MBPP skipped in this
+  pilot (the A10 dense eval covers 30 MBPP tasks separately)
+- JSON: `byjameson/atom-zero-6b-v6-ms/sft_pilot/{sft_result,sft_compare,dense_sft_eval}.json`
+
+The protocol survives the pilot, but 100 SFT steps on a checkpoint with
+only ~10% of the 6B schedule does not produce a code model. This is a
+baseline, not a capability claim.
+
 ## Scripts
 
 - `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
@@ -62,21 +104,27 @@ and returned **500 rows**.
   5 minutes (the lightweight status API).
 - `colab/ms_upload_checkpoint.sh` - snapshot, split into 13 parts, and
   upload the checkpoint to HF.
-- `colab/colab_sft_6b.sh` - 100-step SFT pilot on the 6B status
-  checkpoint + 814-task corpus and fresh-six eval; uploads
-  `sft_pilot/*.json` to HF. Needs a GPU-visible Colab T4 or the A10 after
-  the cap.
+- `colab/ms_upload_checkpoint_clean.sh` - the same upload into the clean
+  repo after removing stale local parts. Use this one for SFT/restores.
+- `colab/colab_sft_6b.sh` - 100-step SFT pilot on the clean 6B checkpoint
+  + 814-task corpus and fresh-six eval; uploads `sft_pilot/*.json` to HF.
+  It reads `CKPT_REPO` (default `byjameson/atom-zero-6b-v6-ms-clean`) and
+  sets `PYTHONPATH` for the `research`/`atomzero` imports.
 - `scripts/ms_status.py` - reads the latest HF heartbeat and prints
   step/loss/tokens/tok_s/checkpoint manifest without browser screenshots.
 
 ## HF checkpoint and status repo
 
-- `byjameson/atom-zero-6b-v6-ms` (private): 13 parts, `manifest.json`,
+- `byjameson/atom-zero-6b-v6-ms` (private): heartbeat `train_log.jsonl`,
+  eval JSON and `sft_pilot/*.json`. Its `model.pt.part*` files are **stale**
+  and must not be used for a restore.
+- `byjameson/atom-zero-6b-v6-ms-clean` (private): the authoritative
+  checkpoint. One consistent snapshot: 13 parts, `manifest.json`,
   `join_parts.py`, `train_log.jsonl`.
-- Latest backed-up checkpoint: step **~23,400**, 3,439,752,147 bytes,
-  sha256 `6d8a8dcf6641c8e78f552938bd8f0fb5ba7c93182739ab7b379dbb2f34eb81bf`.
+- Latest backed-up checkpoint: step **27,200**, 3,439,752,147 bytes,
+  sha256 `d48a2da662b0adf0ebadc35269f3cd838a510743f1465774e4e6bcc2eee8b53d`.
 - Restore on another GPU:
-  `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms
+  `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms-clean
   --out ckpt/model.pt --token "$HF_TOKEN"`.
 
 ## Restart after the 10 h cap
