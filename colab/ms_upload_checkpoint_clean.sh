@@ -8,6 +8,9 @@ if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
 fi
 cd /mnt/workspace/atom-zero
 
+# The uploader reuses same-size parts, so a stale parts directory from an
+# earlier snapshot would silently corrupt the join again. Start clean.
+rm -rf /tmp/ckpt_clean.pt /tmp/ms_parts_clean
 cp -f /mnt/workspace/ckpt/model.pt /tmp/ckpt_clean.pt
 python scripts/split_upload_6b_checkpoint.py \
   --checkpoint /tmp/ckpt_clean.pt \
