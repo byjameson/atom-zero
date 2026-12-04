@@ -1,0 +1,17 @@
+{
+  "id": "gkhanava/atom-zero-dense-code-sft-pilot",
+  "title": "atom-zero-dense-code-sft-pilot",
+  "code_file": "sft.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-tokenizer-v6",
+    "gkhanava/atom-zero-tool-sft-v1",
+    "gkhanava/atom-zero-300m-v6-base-ckpt"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
