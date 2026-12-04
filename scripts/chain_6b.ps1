@@ -54,6 +54,20 @@ if ($null -eq $last -or $null -eq $last.step) {
 }
 $step = [int]$last.step
 Log "last step=$step tokens=$($last.tokens)"
+$verifyPushed = $false
+if ($state.PSObject.Properties.Name -contains 'verify_pushed') {
+    $verifyPushed = [bool]$state.verify_pushed
+}
+if (-not $verifyPushed) {
+    $vpush = kaggle kernels push -p (Join-Path $root 'kaggle\v6_verify') 2>&1 | Out-String
+    Log "verify push: $($vpush.Trim())"
+    if ($vpush -match 'successfully pushed') {
+        $state | Add-Member -NotePropertyName verify_pushed -NotePropertyValue $true -Force
+        $state | ConvertTo-Json | Set-Content $statePath
+    } else {
+        Log 'verify push failed; will retry next hour'
+    }
+}
 if ($step -ge 183105) {
     Log '6B schedule complete; chain stopped'
     Set-Content $stopPath 'done'
