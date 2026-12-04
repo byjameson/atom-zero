@@ -163,6 +163,8 @@ def main(argv=None) -> int:
     parser.add_argument("--fresh-root", default="examples/agent_loop_fresh")
     parser.add_argument("--limit-fresh", type=int, default=0)
     parser.add_argument("--mbpp-count", type=int, default=10)
+    parser.add_argument("--mbpp-offset", type=int, default=0,
+                        help="skip this many MBPP test rows (0 = task IDs 11-40)")
     parser.add_argument("--skip-fresh", action="store_true")
     parser.add_argument("--skip-mbpp", action="store_true")
     parser.add_argument("--policy", choices=["pipeline", "hf", "two"],
@@ -230,7 +232,7 @@ def main(argv=None) -> int:
         rows = list(load_dataset(
             "google-research-datasets/mbpp", "full", split="test"))
         root = Path(tempfile.mkdtemp(prefix="atomzero-mbpp-"))
-        for row in rows[:args.mbpp_count]:
+        for row in rows[args.mbpp_offset:args.mbpp_offset + args.mbpp_count]:
             try:
                 source, target, spec = _mbpp_task(row, root)
             except ValueError:
