@@ -9,7 +9,10 @@ if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
 fi
 
 cd /mnt/workspace/atom-zero
-pip install -q -U transformers peft accelerate datasets tokenizers
+# The A10 image ships NumPy 1.26; latest pyarrow/datasets require NumPy 2.
+# Pin a compatible pair so the MBPP load works without touching the trainer.
+pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
+  transformers peft accelerate tokenizers
 
 # The tool-adapter repo is private; download it directly from HF with the
 # token. The public base model is downloaded through the China mirror later.
