@@ -128,6 +128,11 @@
   `**/ckpt/model.pt` globs. Validated on session A's real 3.4 GB checkpoint:
   step 12,200, NaN in `tok.weight`/`head.weight`, `verify_rc 1`, JSON written.
   Tied weights are counted once (286.6M unique vs 297.1M state total).
+- **Chain resume end-to-end test:** a CPU fixture saved a tiny step-1
+  checkpoint; a GPU kernel with `kernel_sources` found the nested mount,
+  read the source log, copied `model.pt`, resumed at step 1, trained steps
+  2–3 and saved step 3 (`rc 0`). Log:
+  `research/results/v6_chain_resume_test.log`.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 

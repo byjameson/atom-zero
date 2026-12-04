@@ -53,6 +53,12 @@ on session A's real 3.4 GB checkpoint: the verifier found step 12,200, the
 expected NaN in `tok.weight`/`head.weight`, and exited 1 while still writing
 the JSON. Artifact: `research/results/v6_verify_session_a.json`.
 
+The D/E resume path was also tested end-to-end with a tiny fixture: a CPU
+kernel saved a step-1 checkpoint, then a GPU kernel with `kernel_sources`
+found the nested mount, read the source log, copied `model.pt`, resumed at
+step 1, trained steps 2–3 and saved step 3 (`rc 0`). Log:
+`research/results/v6_chain_resume_test.log`.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
