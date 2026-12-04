@@ -16,7 +16,7 @@ cd /mnt/workspace/atom-zero
 GIT_TERMINAL_PROMPT=0 git pull --rebase || true
 
 CORPUS=/tmp/corpus_v6/tokens.bin
-CORPUS_BYTES=120000007500
+CORPUS_BYTES=12000007500
 if [ ! -f "$CORPUS" ] || [ "$(stat -c %s "$CORPUS")" != "$CORPUS_BYTES" ]; then
   rm -f "$CORPUS"
   mkdir -p /tmp/corpus_v6
