@@ -24,6 +24,17 @@ workspace run is capped at **10 h**; `/mnt/workspace` is persistent and
   roughly **2.9B of 6B**. The rest needs another quota window, a second
   instance, or Kaggle.
 
+### Concurrent eval attempt (2026-12-04 18:00)
+
+`colab/ms_eval_6b.sh` was started on the A10 while training continued. It
+loaded the 1.5B tool policy and the dense checkpoint, but the two processes
+used **22,664 of 24,576 MiB**, leaving **51 MiB** free. It was stopped
+before the step-21,000 validation could OOM the trainer. Partial result:
+`fresh balanced_brackets false`, `dedupe_preserve false`,
+`matrix_transpose false`; the raw base is not a code model. The full dense
+eval runs after the 10 h cap with the GPU to itself and the training then
+resumes.
+
 ## Scripts
 
 - `colab/ms_train_6b.sh` — resume training (local corpus, b32/a1).
