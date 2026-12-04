@@ -18,6 +18,11 @@ SAVE_EVERY="${SAVE_EVERY:-1000}"
 VAL_EVERY="${VAL_EVERY:-1000}"
 export REPO_DIR CORPUS_DIR CORPUS CKPT_DIR HF_CKPT_REPO
 
+# Accept the HF token as $1 so the OVH command needs no shell quoting.
+if [ -n "${1:-}" ]; then
+  HF_TOKEN="$1"
+fi
+export HF_TOKEN
 if [ -z "${HF_TOKEN:-}" ]; then
   echo "HF_TOKEN is required for checkpoint sync" >&2
   exit 2
