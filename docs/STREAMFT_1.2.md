@@ -32,8 +32,13 @@ site-packages              -> streamft/ + streamft-1.2.0.dist-info (0.2.0 remove
 streamft prepare --model byjameson/atom-zero-1.5b \
   --save-quant checkpoints/az15b_nf4
 streamft train --model-dir checkpoints/az15b_nf4 \
-  --sft --steps 30 --seq 512 --tag az15b_tool_pilot
+  --sft --dataset data/tool_use_sft/train_mbpp41_70.jsonl \
+  --steps 100 --seq 512 --save checkpoints/az15b_tool_qlora \
+  --save-every 50 --tag az15b_tool_pilot
 ```
+
+`data/tool_use_sft/train_mbpp41_70.jsonl` is already in the OpenAI
+`{"messages": [...]}` shape that 1.2.0 accepts; no conversion is needed.
 
 The local 3.1 GB `model.safetensors` download was stalling at the HF CDN, so a
 resumable `curl -C -` download is used for the base; `prepare` then runs from
