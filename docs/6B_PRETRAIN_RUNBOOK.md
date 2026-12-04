@@ -122,6 +122,14 @@ larger teacher/code corpus and more steps before any coding-capability claim.
 Artifacts: `research/results/dense_sft_pilot_result.json`,
 `dense_sft_pilot_compare.json`, `dense_sft_pilot_eval.json`.
 
+**Extended 814-task pilot (2026-12-04):** 732 train / 82 eval, same 100 full
+fine-tune steps: eval loss 1.915→**1.073**, syntax loss 1.881→**0.879**,
+exact match **0/82**, dense controller fresh **0/6**. Doubling the MBPP corpus
+still does not produce passing programs; the bottleneck is data
+scale/quality and the training objective, not just 404 vs 814 tasks. Artifacts:
+`research/results/dense_sft_pilot_814_result.json`,
+`dense_sft_pilot_814_compare.json`, `dense_sft_pilot_814_eval.json`.
+
 ### Dense backend smoke test (2026-12-04)
 
 The dense backend was run end-to-end on the completed 4.2.0 300M v6 base
