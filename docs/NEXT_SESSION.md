@@ -21,7 +21,7 @@
   rebuilt and checked.
 - **ModelScope shard join fixed:** `join_parts.py` now sorts parts numerically.
   The fixed file is live in the 4.2.0 ModelScope repo.
-- **VM:** 2024 passed, 1 skipped / 20/20 after the structured-controller tests
+- **VM:** 2026 passed, 1 skipped / 20/20 after the structured-controller tests
   (the 4.2.0 release gate was 2014 passed, 1 skipped).
 - **Vast:** the 1,000-row v24/v26/seed rerun completed on a 4090; v24
   reproduced 100 / 91.4 / 95.7 / 20.35. The instance was destroyed; credit
@@ -104,11 +104,19 @@
   re-run the two-model eval/pass@k when it is available; do not add the
   controller to the product path yet.
 - **6B session C is running on Kaggle 2x T4** (`atom-zero-v6-6b-c`, fresh
-  start, DDP scaler fix, 6B-token steps, streaming log). Measured ~12.2k
-  tok/s, so a full pass is ~136 GPU-hours; it will be chained across 10.5 h
-  sessions. OVH AI Training still returns **402 Payment Required** on
-  `a100-1-gpu` (confirmed 2026-12-04), so the $200 credit remains unusable
-  until support enables the GPU quota. Do not start on the $2.90 Vast balance.
+  start, DDP scaler fix, 6B-token steps, streaming log). Measured ~11.1k
+  tok/s; it will be chained across 10.5 h sessions. OVH AI Training still
+  returns **402 Payment Required** on `a100-1-gpu` (confirmed 2026-12-04),
+  so the $200 credit remains unusable until support enables the GPU quota.
+  Do not start on the $2.90 Vast balance.
+- **2x T4 probe (2026-12-04):** no-checkpoint batch 16 / accum 2 runs at
+  **12.3k tok/s** vs ~10.0k for the checkpointed batch 8 / accum 4, and fits.
+  Sessions D/E use it (same 32,768 tokens/step).
+- **Checkpoint verifier ready:** `research/verify_6b_checkpoint.py` checks
+  config/step/seen/finite weights/optimizer and computes val loss/bpb; a NaN
+  checkpoint exits 1. Tests 2 passed; VM **2026 passed, 1 skipped / 20/20**.
+  The hourly chain pushes `kaggle/v6_verify` (CPU) once after C completes; it
+  mounts C's checkpoint and writes `v6_c_verify.json` without GPU quota.
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 

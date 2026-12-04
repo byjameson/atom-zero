@@ -32,6 +32,22 @@ All three complete without OOM. Chain sessions D/E therefore use batch 16 /
 accum 2 with `--no-checkpoint` (same global 32,768 tokens/step and LR
 schedule), for roughly a 10% wall-time reduction over session C.
 
+## Checkpoint verification
+
+`research/verify_6b_checkpoint.py --checkpoint <model.pt> --corpus
+data/scratch_corpus_v6/tokens.bin --val-chunks 16` reports config, step,
+total steps, seen tokens, parameter count, optimizer/scaler presence,
+non-finite tensors, and optional validation loss/bpb on the last corpus
+chunks. A checkpoint with a NaN weight exits 1 (tested with session A's
+step 12,201 shape). Use it on the downloaded `ckpt/model.pt` before chaining
+or promotion. Tests: `tests/test_verify_6b_checkpoint.py` (2 passed); Ubuntu
+VM suite **2026 passed, 1 skipped**, benchmark **20/20**.
+
+The hourly chain also pushes `kaggle/v6_verify` once, immediately after the
+first completed session (C). That CPU-only kernel mounts C's output,
+downloads the 12 GB corpus, and writes `v6_c_verify.json` with the structural
+and val-loss checks; no GPU quota is used.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
