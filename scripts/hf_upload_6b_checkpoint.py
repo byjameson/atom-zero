@@ -3,7 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
+
+# The 3.4 GB checkpoint upload failed with a Rust MemoryError when Xet was
+# enabled on a host with ~4 GB of free commit charge. The legacy LFS
+# uploader streams the file and stays well under that limit.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 from huggingface_hub import HfApi
 

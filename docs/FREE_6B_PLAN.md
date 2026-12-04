@@ -12,6 +12,41 @@ has a verified **Tesla T4 15 GB** runtime; A100 falls back to T4 when busy.
 At ~73 h on 2×T4, 6B needs about **two 45 h cycles**; it cannot finish in one
 week on this quota.
 
+## 2026-12-04 — can the 6B run be parallelized?
+
+Not the same sequential run. The chain is one cosine-schedule trajectory:
+two disconnected Kaggle kernels either duplicate the same steps or diverge
+into branches that must be averaged (a different model), and this account
+currently runs one GPU session at a time — the dense eval sits `QUEUED`
+behind session D. A second Kaggle account can run evals/SFT in parallel,
+but it cannot merge into the main 6B trajectory.
+
+What actually shortens wall-clock:
+
+- **Faster GPU per step.** The Modal 1.5B run measured **126,207 tok/s** on
+  one A100. The remaining 5.58B tokens would take **~12.3 h ≈ $27** at
+  $2.19/h (A100-40GB). Modal's Dec 1–31 cycle is **97% used** ($29.04 of
+  $30.00; $0.96 left), so this needs the next monthly credit (2027-01-01)
+  or a fresh workspace. It is the single biggest lever.
+- **OVH A100.** The $200 credit is still blocked by **402 Payment Required**
+  (ticket `CS17285984`). If support unblocks it, the same 12–14 h at
+  $3.35/h (~$40) fits easily inside the credit.
+- **Vast.** $2.89 buys ~2 h of A100 (~0.7B tokens), and the 3.4GB checkpoint
+  transfer each way eats into that. Keep it for short evals, not the chain.
+- **Host / Colab.** The host is an RTX 3050 6GB laptop (slower than 2×T4);
+  Colab Pro A100 is demand-based and currently falls back to T4. Neither is
+  a pretrain speedup.
+- **Throughput.** 2×T4 batch 16 / accum 2 measures ~12.3k steady (~15% MFU).
+  `colab/speed_probe_t4.py` tests batch 32 / accum 1 and causal SDPA on a T4;
+  apply a change to session E only if it wins at the same 32,768
+  tokens/step.
+
+The C checkpoint upload to `byjameson/atom-zero-6b-v6-ckpt` first failed with
+a Rust `MemoryError` under Xet. Disabling Xet makes the legacy LFS uploader
+stream the 3.4GB file (measured ~2.4MB/s) instead of buffering it; the fix is
+in `scripts/hf_upload_6b_checkpoint.py`. That checkpoint is the transfer
+point for any faster GPU.
+
 ## Compute math
 
 `6 × 286.6M params × 6B tokens ≈ 1.03e19` FLOPs.
