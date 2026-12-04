@@ -95,6 +95,15 @@ Full 6-task fresh controller probe (`--max-new 512`, no MBPP):
 |---|---|---|---|---|---|---|
 | seq 512, 100 steps | 82/130 | 6/6 | 6/6 | 6/6 | **1/6** | 3 tasks loop patch/test to 8 steps |
 | seq 1024, 130 steps | 130/130 | 6/6 | 6/6 | 6/6 | 0/6 | `read,read,patch,test,finish` on all 6 |
+| seq 1024, 260 steps (resume) | 130/130 | 6/6 | 6/6 | 6/6 | 0/6 | identical 5-step protocol; still `"<complete file>"` (15-byte files) |
+
+The 260-step run (`resumed_from_step: 130`, `sft_skipped: 0`, 456.1 s, adapter
+sha256 `1d344e91...5e128e`) produced exactly the same held-out behaviour as the
+130-step run: the extra epoch did not replace the copied placeholder with code.
+So the failure is the system prompt's literal `"content":"<complete file>"`
+example, not undertraining. In the two-model eval the code provider overwrites
+that field, so the tool policy can still be useful; a single-model tool+code
+adapter needs a different prompt/example or a code model.
 
 Both have 0 parse errors (with the `\'` repair). The seq-1024 adapter is the
 cleaner tool policy: the exact 5-step protocol on every task, no loops. But its
