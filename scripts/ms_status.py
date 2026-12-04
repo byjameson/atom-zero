@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
 from huggingface_hub import HfApi, hf_hub_download
 
 REPO = "byjameson/atom-zero-6b-v6-ms"
@@ -49,7 +51,8 @@ def main() -> int:
     manifest_path = hf_hub_download(
         args.repo, "manifest.json", repo_type="model", token=token,
         force_download=True)
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = json.loads(
+        Path(manifest_path).read_text(encoding="utf-8"))
     info = HfApi(token=token).model_info(
         args.repo, files_metadata=True)
     result = {
