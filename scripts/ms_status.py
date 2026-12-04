@@ -50,6 +50,11 @@ def main() -> int:
     if not rows:
         raise SystemExit("train_log.jsonl has no JSON rows")
     last = rows[-1]
+    # The log interleaves training rows with validation rows such as
+    # {"step": 32000, "val_loss": 3.0627}.  Use the last training row for
+    # loss/tokens/tok_s and keep the validation event as a separate field.
+    train = next((row for row in reversed(rows)
+                  if row.get("loss") is not None), last)
     manifest_repo = args.ckpt_repo or args.repo
     try:
         manifest_path = hf_hub_download(
@@ -71,11 +76,12 @@ def main() -> int:
     result = {
         "repo": args.repo,
         "checkpoint_repo": manifest_repo,
-        "step": last.get("step"),
-        "loss": last.get("loss"),
-        "tokens": last.get("tokens"),
-        "tok_s": last.get("tok_s"),
-        "elapsed_s": last.get("elapsed_s"),
+        "step": train.get("step", last.get("step", last.get("steps"))),
+        "loss": train.get("loss"),
+        "tokens": train.get("tokens"),
+        "tok_s": train.get("tok_s"),
+        "elapsed_s": train.get("elapsed_s"),
+        "val_loss": last.get("val_loss"),
         "checkpoint_bytes": manifest.get("bytes"),
         "checkpoint_sha256": manifest.get("sha256"),
         "parts": len(manifest.get("parts", [])),
@@ -89,6 +95,8 @@ def main() -> int:
         print(f"ckpt repo {result['checkpoint_repo']}")
         print(f"step      {result['step']}")
         print(f"loss      {result['loss']}")
+        if result["val_loss"] is not None:
+            print(f"val loss  {result['val_loss']}")
         print(f"tokens    {result['tokens']}")
         print(f"tok/s     {result['tok_s']}")
         print(f"elapsed   {result['elapsed_s']} s")
