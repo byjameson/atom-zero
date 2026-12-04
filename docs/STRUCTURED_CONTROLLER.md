@@ -192,8 +192,9 @@ Artifact: `research/results/two_model_passk_mbpp.json`.
 
 ### Generalization split: MBPP 71–100
 
-One-shot two-model eval on MBPP task IDs 71–100 (30 tasks, disjoint from the
-tool-SFT set 41–70 and the pre-specified 11–40):
+One-shot two-model eval on MBPP task IDs 71–100 (30 tasks, disjoint from
+the code adapter's portfolio 541–600, the tool-SFT set 41–70 and the
+pre-specified eval 11–40):
 
 | split | success | clean tool tasks | gate |
 |---|---:|---:|---|
