@@ -197,6 +197,9 @@ end and the A10 will be restarted from it.
 A one-off automation `aut_2422d78ad001mRIvMXeft5fboL` (2026-12-04 23:00
 Europe/Istanbul) checks that the A10 instance really stopped at the cap and
 that the Modal app is still advancing; it does not restart the A10.
+`colab/ms_resume_from_hf.sh` is ready for the post-Modal resume; its syntax
+was checked with Git Bash `bash -n` and it will be run only after the
+uploaded `...-modal-<step>` repo's manifest and parts are verified.
 - **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
@@ -205,8 +208,11 @@ that the Modal app is still advancing; it does not restart the A10.
 
 - `colab/ms_train_6b.sh` - resume training (local corpus, b32/a2, total
   190,600 steps = 32,768 tokens/step).
-- `colab/ms_restart_6b.sh` — idempotent restart: copies the corpus to
+- `colab/ms_restart_6b.sh` - idempotent restart: copies the corpus to
   `/tmp` if missing, starts training and the status heartbeat.
+- `colab/ms_resume_from_hf.sh` - join a sharded HF checkpoint (e.g. the
+  Modal A100 output) over `/mnt/workspace/ckpt/model.pt` and restart the
+  A10. Set `REPO=byjameson/atom-zero-6b-v6-modal-<step>`.
 - `colab/ms_status_upload.sh` — uploads only `train_log.jsonl` to HF every
   5 minutes (the lightweight status API).
 - `colab/ms_upload_checkpoint.sh` - snapshot, split into 13 parts, and
