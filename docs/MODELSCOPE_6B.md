@@ -37,8 +37,14 @@ eval-pipeline result, **not** a model result: the tool policy emitted no tool
 calls. The invalid upload is commit `b907af2e`; the valid step-24,000
 baseline was restored to `two_model_eval_6b.json` and preserved as
 `two_model_eval_6b_step24000.json` (fresh 0/6, valid 6/6, clean 5/6, MBPP
-0/30, valid 30/30, clean 28/30, tool gate pass). Fix the adapter prompt/load
-before the final eval.
+0/30, valid 30/30, clean 28/30, tool gate pass). The zero-step result was a
+pipeline bug, not a model result: the base tokenizer had no attached
+`chat_template` (now loaded from `chat_template.jinja`), and the adapter
+sometimes emits a stray trailing brace after its JSON tool call (now parsed
+with `JSONDecoder.raw_decode`). A one-task CPU probe returns
+`first_tool=read_file`; `max_new=32` truncates longer calls, so the full eval
+must use `max_new=128`. The invalid 20:14 upload remains only in commit
+`b907af2e`.
 
 Two concurrent restart scripts also raced the corpus copy: the trainer
 started on a 1.64B-token partial file. It was stopped; the full
@@ -48,14 +54,15 @@ started on a 1.64B-token partial file. It was stopped; the full
 The restart is healthy and SDPA is active:
 
 ```text
-step      34001
-tokens    842170368
-loss      2.3886
-tok/s     21748.7
+step      34601
+tokens    861831168
+loss      2.5837
+tok/s     21561.0
 ```
 
-The 150-step delta from step 33,851 is **4,915,200 = 150 x 32,768**, so the
-correct token rate is confirmed. `colab/ms_restart_6b.sh` now takes a
+The 150-step delta from step 33,851 is **4,915,200 = 150 x 32,768**; the
+600-step delta from step 34,001 to 34,601 is **19,660,800 = 600 x 32,768**,
+so the correct token rate is confirmed. `colab/ms_restart_6b.sh` now takes a
 `flock` restart lock and refuses to start unless the corpus is exactly
 12,000,007,500 bytes.
 
