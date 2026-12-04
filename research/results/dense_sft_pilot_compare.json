@@ -1,0 +1,69 @@
+{
+  "base": "/kaggle/working/base",
+  "data": "/kaggle/working/atom-zero/data/mbpp_code_sft/eval.jsonl",
+  "examples": 41,
+  "created": "2026-12-04T05:15:45",
+  "models": [
+    {
+      "label": "base",
+      "path": "/kaggle/working/base",
+      "metrics": {
+        "examples": 41,
+        "tokens": 4780,
+        "loss": 1.9086715139604513,
+        "ppl": 6.7441233708799135,
+        "content_loss": 1.6792684318756754,
+        "content_ppl": 5.361632136855261,
+        "content_tokens": 1697,
+        "key_loss": 4.915172953125073,
+        "key_tokens": 118,
+        "value_loss": 1.5786684884193176,
+        "value_tokens": 562,
+        "syntax_loss": 1.8673775015841894,
+        "syntax_tokens": 4100,
+        "categories": true,
+        "exact_match": {
+          "examples": 41,
+          "matches": 0,
+          "rate": 0.0,
+          "max_new": 64,
+          "families": {}
+        }
+      }
+    },
+    {
+      "label": "sft",
+      "path": "/kaggle/working/sft",
+      "metrics": {
+        "examples": 41,
+        "tokens": 4780,
+        "loss": 1.026180631246527,
+        "ppl": 2.790387935770755,
+        "content_loss": 1.6702832737566542,
+        "content_ppl": 5.313672808064031,
+        "content_tokens": 1697,
+        "key_loss": 3.7213824909985442,
+        "key_tokens": 118,
+        "value_loss": 1.9908567125684635,
+        "value_tokens": 562,
+        "syntax_loss": 0.8163801861608253,
+        "syntax_tokens": 4100,
+        "categories": true,
+        "exact_match": {
+          "examples": 41,
+          "matches": 0,
+          "rate": 0.0,
+          "max_new": 64,
+          "families": {}
+        }
+      },
+      "vs_base": {
+        "loss_delta": -0.8824908827139244,
+        "loss_relative": -0.46235870146286995,
+        "ppl_ratio": -0.5862489782112794
+      },
+      "families": {}
+    }
+  ],
+  "families": {}
+}

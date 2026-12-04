@@ -102,6 +102,25 @@ the controller eval 11–40, tool-SFT 41–70, generalization 71–100 and
 portfolio 541–600. This is enough for a 6B code SFT pilot, not for a final
 coding claim. Builder: `research/build_mbpp_code_sft.py`; tests 2 passed.
 
+### Dense SFT pilot (2026-12-04)
+
+300M v6 base, 404-task corpus, 100 full-fine-tune steps, batch 1, seq 512:
+
+| metric | base | SFT |
+|---|---:|---:|
+| eval loss | 1.909 | **1.026** |
+| eval ppl | 6.744 | **2.790** |
+| syntax loss | 1.867 | **0.816** |
+| content ppl | 5.362 | 5.314 |
+| exact match (41) | 0 | **0** |
+| dense controller fresh | 0/6 | **0/6** |
+
+The pipeline works end-to-end, but 404 tasks / 100 steps only learns surface
+syntax; it does not synthesize passing programs. The 6B line needs a much
+larger teacher/code corpus and more steps before any coding-capability claim.
+Artifacts: `research/results/dense_sft_pilot_result.json`,
+`dense_sft_pilot_compare.json`, `dense_sft_pilot_eval.json`.
+
 ### Dense backend smoke test (2026-12-04)
 
 The dense backend was run end-to-end on the completed 4.2.0 300M v6 base
