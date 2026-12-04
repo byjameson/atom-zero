@@ -48,6 +48,9 @@ python research/controller_eval.py \
 python - <<'PY'
 import json
 import os
+# The controller run above uses the China mirror; the upload API needs the
+# real endpoint or it returns "Repository Not Found / Invalid username".
+os.environ["HF_ENDPOINT"] = "https://huggingface.co"
 from huggingface_hub import HfApi
 
 name = os.environ.get("EVAL_OUT_NAME", "two_model_eval_6b.json")
