@@ -76,7 +76,8 @@ def _task_spec(task: CodingTask, current: str) -> tuple[str, str]:
 
 def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
                 adapter: str = "", prompt_mode: str = "repair",
-                model=None, tokenizer=None):
+                model=None, tokenizer=None, temperature: float = 0.0,
+                seed: int | None = None):
     """Proposer backed by a Hugging Face chat model (the 1.5B bridge)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -123,10 +124,21 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
             [{"role": "user", "content": instruction}],
             tokenize=False, add_generation_prompt=True)
         inputs = tokenizer(prompt, return_tensors="pt").to(device)
+        if seed is not None:
+            torch.manual_seed(seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
+        gen_kwargs = {
+            "max_new_tokens": max_new,
+            "pad_token_id": tokenizer.eos_token_id,
+        }
+        if temperature > 0:
+            gen_kwargs.update(do_sample=True, temperature=temperature,
+                              top_p=0.95)
+        else:
+            gen_kwargs.update(do_sample=False)
         with torch.inference_mode():
-            output = model.generate(
-                **inputs, max_new_tokens=max_new, do_sample=False,
-                pad_token_id=tokenizer.eos_token_id)
+            output = model.generate(**inputs, **gen_kwargs)
         text = tokenizer.decode(
             output[0][inputs["input_ids"].shape[1]:],
             skip_special_tokens=True)

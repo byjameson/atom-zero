@@ -1,0 +1,16 @@
+{
+  "id": "gkhanava/atom-zero-two-model-passk",
+  "title": "atom-zero-two-model-passk",
+  "code_file": "passk.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-tool-sft-v1",
+    "gkhanava/atom-zero-portfolio-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
