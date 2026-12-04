@@ -173,10 +173,12 @@ def parse_tool_call(text: str) -> dict:
     fenced = re.search(r"```(?:json)?\s*(.*?)```", raw, re.DOTALL)
     if fenced:
         raw = fenced.group(1).strip()
-    start, end = raw.find("{"), raw.rfind("}")
-    if start >= 0 and end > start:
+    start = raw.find("{")
+    if start >= 0:
         try:
-            data = json.loads(raw[start:end + 1])
+            # raw_decode stops at the first complete object, so a stray
+            # trailing brace from the model does not invalidate the call.
+            data, _ = json.JSONDecoder().raw_decode(raw[start:])
         except json.JSONDecodeError:
             data = None
         if isinstance(data, dict):
