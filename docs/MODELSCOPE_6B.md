@@ -134,6 +134,26 @@ baseline, not a capability claim.
   proves the corpus/checkpoint/upload path.
   The A10 restart script now also passes `--causal-sdpa` (same state dict,
   fused attention kernel) for the same speedup on the next session.
+
+### Planned Modal handoff (only after the validation passes)
+
+1. Upload a fresh A10 snapshot to a step-tagged private repo
+   (`byjameson/atom-zero-6b-v6-ms-snapshot-<UTC>`), using
+   `REPO=... bash colab/ms_upload_checkpoint_clean.sh`.
+2. Pause the A10 cap automation so it cannot restart the A10 while the
+   A100 block is running.
+3. Stop the A10 trainer and the instance to freeze the remaining free quota.
+4. Run a bounded block from the snapshot:
+   `modal run modal/atom_zero_train.py --steps 80000 --batch 64
+   --ckpt-repo <snapshot> --run-name a100-<step>`.
+   At 82k tok/s this is ~2.62B tokens, ~9 h, about $20 of the $30
+   monthly Modal credit. The function stops itself at the step budget and
+   uploads the final checkpoint to a new `...-modal-<step>` repo.
+5. Verify the uploaded checkpoint and resume the A10 from it; recreate the
+   cap automation only after the Modal block is finished.
+
+The block is deliberately bounded: no open-ended paid run, and the A10
+remains the source of truth for the token schedule.
 - **Local RTX 3050 (6 GB)** — not usable for the 6B checkpoint: the host
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
