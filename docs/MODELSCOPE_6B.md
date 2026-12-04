@@ -177,9 +177,11 @@ Recovery:
 - the A10 continues to its 10 h cap (~19:27 UTC; **52 min** remaining at
   18:34 UTC) and is not interrupted; the live log was step **31,951** /
   **774,995,968 tokens** / **19,928 tok/s**
-- `aut_2423a8ea4001t84pBeKx5cm4UR` (23:30 Istanbul / 20:30 UTC) is active:
-  it starts the instance after the cap, runs the full dense eval on the
-  latest A10 checkpoint, and restarts training with SDPA
+- `aut_24263fe0f0018czu08olS6iqkV` (22:35 Istanbul / 19:35 UTC) is active:
+  it starts the instance 8 minutes after the 19:27 cap, runs the full dense
+  eval on the latest A10 checkpoint, and restarts training with SDPA. The
+  previous 20:30 UTC automation was replaced because it would have left the
+  instance idle for ~63 minutes after the cap.
 - no further Modal runs until the credit resets or the user raises the
   $30 limit; a trial Vast A100 instance was created for a fallback and
   **destroyed immediately** (`vastai show instances` is empty). The Vast
