@@ -187,6 +187,27 @@ checkpoint; its syntax was checked with Git Bash `bash -n`.
   currently has only ~4 GB free RAM, while the checkpoint alone is 3.4 GB.
   It stays reserved for 300M-only tests; no local 6B job is queued.
 
+## Local GPU after suspending the Ubuntu VM (2026-12-04 18:25 UTC)
+
+The host reported only ~1 GB "free" physical RAM because the VMware Ubuntu
+VM (`vmware-vmx`) was holding **13.99 GB**. `vmrun suspend` stopped it
+gracefully (`Total running VMs: 0`), preserving its state; free physical
+RAM rose to **14.22 GB** and the RTX 3050 showed **0 MiB** used.
+
+The local 6 GB GPU cannot train the 6B checkpoint (3.4 GB checkpoint plus
+optimizer), but it can do 300M work. A 20-step SFT smoke on the released
+300M v6 base with `--freeze first-half --batch-size 1 --max-seq 512` ran
+without OOM:
+
+- trainable parameters **137,744,640 / 286,627,840**
+- train loss **1.1548**
+- eval loss **1.9154 -> 1.1708** (delta **-0.7445**)
+- artifact: `tmp/local_sft_smoke.json`
+
+The A10 branch was also backed up at step **31,200** to the private repo
+`byjameson/atom-zero-6b-v6-ms-31200`: 13 parts, `bad_parts` empty, sha256
+`371d85dae4e8f94652d48efcf160cd63a4a3081cf25c5d23dc7c17ce3a796172`.
+
 ## Scripts
 
 - `colab/ms_train_6b.sh` - resume training (local corpus, b32/a2, total
