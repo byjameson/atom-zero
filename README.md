@@ -1,5 +1,7 @@
 # Atom Zero — a small model learning to improve itself
 
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Live demo:** [63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo)
+
 Atom Zero is a local AI under construction. The released **4.2.0**
 chat/copy tier is a **300M four-path routed model**; the 63M tier is the CPU
 demo; the 1.5B bridge is the stronger chat tier and the research controller for
