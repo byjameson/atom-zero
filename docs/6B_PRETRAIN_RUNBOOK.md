@@ -11,6 +11,13 @@ Measured **12.2k tokens/s**, so a full 6B pass needs ~136 GPU-hours and will be
 chained across sessions. Session A is invalid (NaN at step 10,000) and is
 never resumed.
 
+Checkpoint sync to the private HF repo `byjameson/atom-zero-6b-v6-ckpt` was
+verified end-to-end on 2026-12-04 with a tiny 1-step run: `model.pt` and
+`train_log.jsonl` uploaded, a fresh output directory downloaded `model.pt`,
+and a second run resumed at step 1 and saved step 2. The test artifacts were
+deleted from the repo afterward, so the next real run starts clean. Use
+`--total-steps` when resuming with a larger target than the checkpoint stores.
+
 ## Why this run
 
 The 4.1.0 300M model was pretrained on **1.5B tokens** (5.2 tokens/parameter).
