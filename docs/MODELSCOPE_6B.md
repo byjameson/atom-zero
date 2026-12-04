@@ -39,6 +39,24 @@ run at half rate. At that total the run reaches approximately **6.0B
 tokens**. The trainer's `seen` counter is cumulative, so the next
 checkpoint/heartbeat will show the corrected target in `total_steps`.
 
+At 17:25 UTC the trainer was restarted from the on-disk step-**29,200**
+checkpoint. The live process and startup log confirm the correction:
+
+```text
+python research/train_dense_lm.py ... --grad-accum 2 --steps 183105 \
+  --total-steps 190600 ...
+{"resumed": ".../model.pt", "step": 29200, "total_steps": 183105, "seen": 684851200}
+{"params": 286627840, ..., "total_steps": 190600}
+{"step": 29201, "loss": 2.3721, "lr": 0.00028492,
+ "tokens": 684883968, "tok_s": 18625.8}
+```
+
+The next heartbeat confirmed the rate: step **29,301**, tokens
+**688,160,768**, **19,923.7 tok/s**; the 100-step delta is exactly
+3,276,800 = **32,768 tokens/step**. The clean HF snapshot remains step
+27,200; the live checkpoint on `/mnt/workspace` is newer and will be
+re-uploaded at the next snapshot.
+
 ### Concurrent eval attempt (2026-12-04 18:00)
 
 `colab/ms_eval_6b.sh` was started on the A10 while training continued. It
