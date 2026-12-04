@@ -26,7 +26,18 @@ def main() -> int:
         ["nvidia-smi", "--query-gpu=memory.used,memory.free",
          "--format=csv,noheader"],
         capture_output=True, text=True, check=False).stdout.strip()
-    payload = {"processes": processes, "gpu": gpu}
+    eval_log = Path("/mnt/workspace/ms_eval.nohup")
+    train_log = Path("/mnt/workspace/train_6b.log")
+    payload = {
+        "processes": processes,
+        "gpu": gpu,
+        "eval_log_tail": (
+            eval_log.read_text(encoding="utf-8", errors="replace")[-6000:]
+            if eval_log.is_file() else ""),
+        "train_log_tail": (
+            train_log.read_text(encoding="utf-8", errors="replace")[-2500:]
+            if train_log.is_file() else ""),
+    }
     path = Path("/mnt/workspace/eval_probe.json")
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     HfApi(token=token).upload_file(
