@@ -106,7 +106,9 @@ def train(steps: int = 200, batch: int = 64, grad_accum: int = 1,
     run_dir = Path("/vol/runs") / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
     if not (run_dir / "model.pt").exists():
-        os.link(str(checkpoint), run_dir / "model.pt")
+        # Modal volumes do not support hardlinks; copy once into the run dir.
+        import shutil
+        shutil.copyfile(checkpoint, run_dir / "model.pt")
 
     cmd = [
         sys.executable, "/root/research/train_dense_lm.py",
