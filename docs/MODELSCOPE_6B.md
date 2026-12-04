@@ -114,8 +114,8 @@ baseline, not a capability claim.
 
 ## Compute allocation (2026-12-04 17:30 UTC)
 
-- **ModelScope A10** — primary trainer. At step **31,101** the heartbeat showed
-  **747,143,168 tokens**, loss **2.4651**, **19,931 tok/s**. The corrected
+- **ModelScope A10** — primary trainer. At step **31,251** the heartbeat showed
+  **752,058,368 tokens**, loss **2.5017**, **19,942 tok/s**. The corrected
   schedule is 32,768 tokens/step with `total_steps=190600`.
 - **Colab T4** — the 100-step SFT pilot finished and its three JSON files
   were uploaded. The runtime was then disconnected/deleted to protect the
@@ -170,9 +170,9 @@ the Modal workspace was **disabled at the $30 usage limit**:
 
 Recovery:
 
-- the A10 continues to its 10 h cap (~19:45 UTC) and is not interrupted;
-  the last heartbeat was step **31,101** / **747,143,168 tokens** /
-  **19,931 tok/s**
+- the A10 continues to its 10 h cap (~19:27 UTC; **1:11** remaining at
+  18:16 UTC) and is not interrupted; the last heartbeat was step **31,251**
+  / **752,058,368 tokens** / **19,942 tok/s**
 - `aut_2423a8ea4001t84pBeKx5cm4UR` (23:30 Istanbul / 20:30 UTC) is active:
   it starts the instance after the cap, runs the full dense eval on the
   latest A10 checkpoint, and restarts training with SDPA
