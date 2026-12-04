@@ -1,24 +1,29 @@
 #!/usr/bin/env bash
 # Dense 6B-base controller eval on the ModelScope A10, using the latest
-# checkpoint in /mnt/workspace/ckpt. Run after the 10h training cap stops.
+# checkpoint in /mnt/workspace/ckpt. Run after the 10h training cap stops,
+# or concurrently if enough VRAM is free.
 set -e
 
 if [ -z "${HF_TOKEN:-}" ] && [ -f /mnt/workspace/.hf_token ]; then
   export HF_TOKEN="$(cat /mnt/workspace/.hf_token)"
 fi
-# Public base/adapter downloads are much faster through the China mirror.
-export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 
 cd /mnt/workspace/atom-zero
 pip install -q -U transformers peft accelerate datasets tokenizers
 
-python - <<'PY'
+# The tool-adapter repo is private; download it directly from HF with the
+# token. The public base model is downloaded through the China mirror later.
+HF_ENDPOINT=https://huggingface.co python - <<'PY'
+import os
 from huggingface_hub import snapshot_download
+
 snapshot_download(
     "byjameson/atom-zero-1.5b-tool-use-v1",
-    local_dir="/mnt/workspace/eval_tools")
+    local_dir="/mnt/workspace/eval_tools",
+    token=os.environ["HF_TOKEN"])
 PY
 
+export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 export PYTHONPATH=/mnt/workspace/atom-zero:/mnt/workspace/atom-zero/src
 python research/controller_eval.py \
   --policy two \
