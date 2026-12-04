@@ -117,6 +117,12 @@
   checkpoint exits 1. Tests 2 passed; VM **2026 passed, 1 skipped / 20/20**.
   The hourly chain pushes `kaggle/v6_verify` (CPU) once after C completes; it
   mounts C's checkpoint and writes `v6_c_verify.json` without GPU quota.
+- **Kernel-source mount fix (critical):** kernel outputs mount at
+  `/kaggle/input/notebooks/<owner>/<slug>/...`, not one level under
+  `/kaggle/input`. The verifier and D/E notebooks now use recursive
+  `**/ckpt/model.pt` globs. Validated on session A's real 3.4 GB checkpoint:
+  step 12,200, NaN in `tok.weight`/`head.weight`, `verify_rc 1`, JSON written.
+  Tied weights are counted once (286.6M unique vs 297.1M state total).
 - Keep the 2-of-3 seed rule and the 1,000-row paired check for every future
   product candidate.
 
