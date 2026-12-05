@@ -229,6 +229,21 @@ Heartbeat after the restart: step **40,451**, 1,053,523,968 tokens,
 **24,550 tok/s**, exactly 32,768 tokens/step. The instance repo was then
 pulled to `bb10a8a` while training continued (pid 65114, GPU 100%).
 
+### Step-40,800 eval: tool gate PASS (2026-12-04 23:55)
+
+The truncated-patch fallback was exercised on the next live checkpoint:
+
+- fresh **0/6**, MBPP **0/30**
+- valid 6/6 and 30/30; clean **6/6** and **29/30**; patch 3/6 and 26/30
+- tool gate: **PASS** (fresh 6 >= 5, MBPP 29 >= 24)
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b_step40800.json`
+
+MBPP clean rose from 23/30 to **29/30** when the two-model parser recovered
+the truncated `apply_patch` decisions. This is a **protocol-validity** gate,
+not a capability result: zero of the 36 tasks pass their own tests. Training
+resumed after the eval; heartbeat step **40,901**, 1,068,269,568 tokens,
+23,734 tok/s.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
