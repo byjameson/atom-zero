@@ -269,6 +269,19 @@ worked. Training resumed from step 50,000 with
 **50,101**, 1,369,735,168 tokens, **23,905 tok/s**, delta exactly 32,768
 tokens/step. Still zero task successes; this is a protocol gate only.
 
+### Step-68,800 eval: tool gate PASS (2026-12-05 19:55)
+
+- fresh **0/6**, MBPP **0/30**
+- valid 6/6 and 30/30; clean **6/6** and **29/30**; patch 3/6 and 26/30
+- tool gate: **PASS** (fresh 6/5, MBPP 29/24)
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b_step68800.json`
+- checkpoint: `byjameson/atom-zero-6b-v6-ms-68800`, 13 parts,
+  sha256 `780c89d4...adfa5e`
+
+Training resumed from step 68,800; heartbeat step **68,801**,
+1,982,496,768 tokens, **20,997 tok/s**, delta exactly 200 x 32,768.
+Zero task successes: protocol gate only.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
