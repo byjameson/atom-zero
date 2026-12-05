@@ -7,6 +7,7 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-50000` | 50,000 | 13 / 3,439,752,147 | `9af3c0562d282d4d7328f439085301de6c0e5bab0bcc6694754ce73a6f307cdf` |
 | `byjameson/atom-zero-6b-v6-ms-clean` | ~41,300 | 13 / 3,439,752,147 | `31074df2a66c39267df1626c90efa7b11a759f00c3aae09568dd2f7f1f20afdd` |
 | `byjameson/atom-zero-6b-v6-ms-31200` | 31,200 | 13 / 3,439,752,147 | (manifest in repo) |
 | `byjameson/atom-zero-6b-v6-ms-snapshot` | 30,000 | 13 / 3,439,752,147 | (manifest in repo) |
@@ -16,11 +17,9 @@ git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
 
 ## Only on ModelScope (upload pending)
 
-- Live checkpoint **step 50,001 / 1,366,458,368 tokens** at
-  `/mnt/workspace/ckpt/model.pt` on the persistent ModelScope volume.
-- Not yet on HF. The instance is currently stopped/not starting.
-- First action when it starts: upload this checkpoint to HF, then run the
-  cap eval. If the volume is lost, resume from the clean 41.3k snapshot.
+- None for the main lineage. The live 50,000 checkpoint was uploaded to
+  `byjameson/atom-zero-6b-v6-ms-50000` on 2026-12-05 10:40 UTC (13 parts,
+  3,439,752,147 bytes, sha `9af3c056...`). Training continues from it.
 
 ## Lost
 
