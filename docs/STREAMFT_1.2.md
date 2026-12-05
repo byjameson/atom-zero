@@ -121,6 +121,17 @@ Streamft 1.2.0+diagnostic (commit `f7acbc5`) now reports why rows are dropped:
 `--seq`. `tests/test_streamft_drop_reasons.py` + `test_streamft_105.py`:
 **10 passed**.
 
+## Release 1.2.1 (2026-12-05 00:30 UTC)
+
+The diagnostic shipped as **streamft 1.2.1**:
+
+- PyPI: https://pypi.org/project/streamft/1.2.1/ (uploaded 00:25 UTC)
+- GitHub: tag `v1.2.1` on `byjameson/stream-finetune`
+- Article: https://dev.to/mycute_97b39c4e34027570f9/streamft-121-why-your-sft-rows-are-silently-dropped-57j1
+
+This is a streamft patch release, not an Atom Zero model release and not a
+capability claim.
+
 The local 3.1 GB `model.safetensors` download was stalling at the HF CDN, so a
 resumable `curl -C -` download is used for the base; `prepare` then runs from
 the local directory. The 1.5B adapter (`byjameson/atom-zero-1.5b-tool-use-v1`)
