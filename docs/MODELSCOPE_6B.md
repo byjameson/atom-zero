@@ -54,6 +54,12 @@ A full restore test on the instance joined the 13 uploaded parts to
 `63dead35...bf05c7e3` exactly, so the backup is verified restorable (the
 3.3 GB test copy was deleted afterwards).
 
+At 00:13 UTC a second clean backup was taken while training continued:
+~step **41,300** (the uploaded log reaches 41,401), 3,439,752,147 bytes,
+sha256 `31074df2a66c39267df1626c90efa7b11a759f00c3aae09568dd2f7f1f20afdd`,
+13 parts, `bad_parts: []`. The clean repo is a rolling channel; this snapshot
+supersedes 39.5k.
+
 Validation loss is still declining slowly, not diverging: 30k **3.0821**,
 33k 3.0422, 36k 3.0215, **39k 2.9999**. Training steps at 39.4-39.5k run at
 2.27-2.51 loss and 21.8-23.9k tok/s.
@@ -414,11 +420,11 @@ The A10 branch was also backed up at step **31,200** to the private repo
 - `byjameson/atom-zero-6b-v6-ms-clean` (private): the authoritative
   checkpoint. One consistent snapshot: 13 parts, `manifest.json`,
   `join_parts.py`, `train_log.jsonl`.
-- Latest backed-up checkpoint: live snapshot at 2026-12-04 22:34 UTC
-  (~step **39,500**; the uploaded log reaches step 39,551), 3,439,752,147
-  bytes, sha256 `63dead358e938710d94984b1a4fa9d93905746e4335cc20def648fc9bf05c7e3`,
-  13 parts, `bad_parts` empty. The previous snapshot in this repo was step
-  27,200 (`d48a2da6...`); 31,200 remains in its own repo.
+- Latest backed-up checkpoint: live snapshot at 2026-12-05 00:13 UTC
+  (~step **41,300**; the uploaded log reaches 41,401), 3,439,752,147 bytes,
+  sha256 `31074df2a66c39267df1626c90efa7b11a759f00c3aae09568dd2f7f1f20afdd`,
+  13 parts, `bad_parts` empty. Earlier snapshots: 39.5k (`63dead35...`),
+  31,200 (separate repo), 27,200 (`d48a2da6...`).
 - Restore on another GPU:
   `python scripts/join_parts.py --repo byjameson/atom-zero-6b-v6-ms-clean
   --out ckpt/model.pt --token "$HF_TOKEN"`.
