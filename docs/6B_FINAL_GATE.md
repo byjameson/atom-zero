@@ -1,9 +1,14 @@
 # 6B final gate — not reached yet
 
-Status 2026-12-04 18:55 UTC: the A10 run is at step **32,501** /
-**793,018,368 tokens** (~13.2% of 6B). The final gate must not run until the
-schedule reaches step **190,600**. Modal is disabled at the $30 limit; the
-A10/Colab/Kaggle free capacity is the only compute for the gate.
+Status 2026-12-05 00:07 UTC: the A10 run is at step **40,901** /
+**1,068,269,568 tokens** (~21.5% of the 190,600-step schedule). The final gate
+must not run until the schedule reaches step **190,600**. Modal is disabled at
+the $30 limit; the A10/Colab/Kaggle free capacity is the only compute for the
+gate.
+
+An early diagnostic at step **40,800** passed the tool-protocol gate
+(fresh clean 6/6, MBPP clean 29/30, fresh/MBPP pass 0/6 and 0/30). That is a
+parser/protocol result, **not** a capability claim and not the final gate.
 
 ## Preconditions
 
@@ -54,6 +59,10 @@ satisfy this gate.
 
 ## Current next action
 
-Wait for the A10 cap and let `aut_24263fe0f0018czu08olS6iqkV` (19:35 UTC)
-start the instance, run the dense eval, and resume training with
-`--causal-sdpa`. No final eval/SFT before step 190,600.
+Keep the A10 run advancing. `aut_2431bc843001rczqmPQKuPvaOR` (03:44 UTC) starts
+the GPU workspace, runs the tagged dense eval on the newest live checkpoint
+(`EVAL_OUT_NAME=two_model_eval_6b_step<N>.json`) with the truncated-patch
+fallback and the huggingface.co upload endpoint, reports fresh/MBPP/clean/
+tool_gate, then resumes training with `--causal-sdpa --grad-accum 2` and
+verifies the 32,768-token/step heartbeat. No final eval/SFT before step
+190,600.
