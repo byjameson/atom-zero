@@ -38,6 +38,22 @@ The shortlist is a guide; prices change.
 
 ## Start
 
+One-command launch once Vast is funded (token/repo stay in env, never in git):
+
+```bash
+export HF_TOKEN=...                      # private HF token
+export CKPT_REPO=byjameson/atom-zero-6b-v6-ms-<step>
+vastai create instance <OFFER_ID> \
+  --image pytorch/pytorch:2.4.0-cuda12.1-cudnn9-devel \
+  --disk 30 --ssh --direct --label atom-zero-6b \
+  --env "-e HF_TOKEN=$HF_TOKEN -e CKPT_REPO=$CKPT_REPO" \
+  --onstart-cmd "wget -qO /workspace/run_6b.sh https://raw.githubusercontent.com/byjameson/atom-zero/main/vast/run_6b.sh && bash /workspace/run_6b.sh"
+```
+
+`run_6b.sh` clones the repo, joins the checkpoint, downloads the corpus, trains
+and uploads to `byjameson/atom-zero-6b-v6-ms-vast`. Use `--ssh` to watch the
+log; destroy the instance when done.
+
 1. Add ~$15-20 to Vast. Create an instance from a PyTorch CUDA 12 image
    (e.g. `pytorch/pytorch:2.4.0-cuda12.1-cudnn9-devel`) with 30GB disk.
 2. Pass the HF token and the checkpoint repo as environment variables (do not
