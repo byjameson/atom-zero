@@ -29,6 +29,10 @@ git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
   the volume data is gone.
 - This does not block training continuity: 30k, 31.2k and 41.3k are newer and
   safe. It is lost for audit, exact reproduction and any seed-diversity claim.
+- A **reconstruction** is possible from the 27,200 snapshot in HF git history
+  (revision `27ea5af15`, sha `d48a2da6...`) with
+  `vast/reconstruct_27351.sh`; it is not bit-identical and must be labelled
+  "reconstructed".
 - Modal app code (`modal/atom_zero_train.py`) and scripts are in git, safe.
 
 ## Policy

@@ -22,6 +22,8 @@ def main() -> int:
     parser.add_argument("--parts-dir", default=".")
     parser.add_argument("--out", default="model.pt")
     parser.add_argument("--token", default="")
+    parser.add_argument("--revision", default=None,
+                        help="HF git revision (commit) to read the manifest/parts from")
     args = parser.parse_args()
 
     if args.repo:
@@ -29,12 +31,12 @@ def main() -> int:
 
         manifest_path = Path(hf_hub_download(
             args.repo, "manifest.json", repo_type="model",
-            token=args.token or None))
+            token=args.token or None, revision=args.revision))
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         part_paths = [
             Path(hf_hub_download(
                 args.repo, part["name"], repo_type="model",
-                token=args.token or None))
+                token=args.token or None, revision=args.revision))
             for part in manifest["parts"]
         ]
     else:
