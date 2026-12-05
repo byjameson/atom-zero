@@ -1,7 +1,7 @@
 # 6B final gate — not reached yet
 
-Status 2026-12-05 00:07 UTC: the A10 run is at step **40,901** /
-**1,068,269,568 tokens** (~21.5% of the 190,600-step schedule). The final gate
+Status 2026-12-05 00:18 UTC: the A10 run is at step **41,401** /
+**1,084,653,568 tokens** (~21.7% of the 190,600-step schedule). The final gate
 must not run until the schedule reaches step **190,600**. Modal is disabled at
 the $30 limit; the A10/Colab/Kaggle free capacity is the only compute for the
 gate.
@@ -37,8 +37,14 @@ base:
 
 - build the MBPP code SFT corpus, full fine-tune (or a documented LoRA) for
   a pre-registered step count such as 2,000 steps;
+- the committed corpus is `data/mbpp_code_sft/train.jsonl` (**732 rows**) and
+  `eval.jsonl` (**82 rows**), `{"user","assistant","task"}` format, built by
+  `research/build_mbpp_code_sft.py`;
+- the trainer is `research/finetune_copy_control.py` (full fine-tune). On the
+  24 GB A10, record the `--freeze` choice (none/embeddings/first-half) and the
+  peak VRAM; a partial freeze must be stated in the gate result;
 - evaluate the SFT checkpoint on fresh six and MBPP 30 with the same
-  controller;
+  controller (`--code-backend dense --code-checkpoint <sft>/model.pt`);
 - compare base vs SFT; do not claim coding capability if exact/tool gates do
   not improve;
 - upload the SFT JSON and checkpoint metadata under `final_sft/`.
