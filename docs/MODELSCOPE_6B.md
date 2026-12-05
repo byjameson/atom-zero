@@ -250,6 +250,25 @@ not a capability result: zero of the 36 tasks pass their own tests. Training
 resumed after the eval; heartbeat step **40,901**, 1,068,269,568 tokens,
 23,734 tok/s.
 
+### Step-50,000 eval: tool gate PASS (2026-12-05 11:00)
+
+The 03:44 cap automation fired (`runs=1`) but did not run the eval; the
+fallback was executed manually on the resumed instance:
+
+- fresh **0/6**, MBPP **0/30**
+- valid 6/6 and 30/30; clean **5/6** and **29/30**; patch 3/6 and 26/30
+- tool gate: **PASS** (fresh 5 >= 5, MBPP 29 >= 24)
+- JSON: `byjameson/atom-zero-6b-v6-ms/two_model_eval_6b_step50000.json`
+- checkpoint: `byjameson/atom-zero-6b-v6-ms-50000`, 13 parts,
+  3,439,752,147 bytes, sha256 `9af3c056...307cdf`
+
+The eval's first attempt failed because `HF_ENDPOINT=hf-mirror.com` could not
+serve the 1.5B base; re-running with `HF_ENDPOINT=https://huggingface.co`
+worked. Training resumed from step 50,000 with
+`--causal-sdpa --grad-accum 2 --total-steps 190600`; heartbeat step
+**50,101**, 1,369,735,168 tokens, **23,905 tok/s**, delta exactly 32,768
+tokens/step. Still zero task successes; this is a protocol gate only.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance
