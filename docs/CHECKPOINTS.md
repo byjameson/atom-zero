@@ -11,6 +11,7 @@ Kaggle sessions) are ephemeral.
 | `byjameson/atom-zero-6b-v6-ms-clean` | ~41,300 | 13 / 3,439,752,147 | `31074df2a66c39267df1626c90efa7b11a759f00c3aae09568dd2f7f1f20afdd` |
 | `byjameson/atom-zero-6b-v6-ms-31200` | 31,200 | 13 / 3,439,752,147 | (manifest in repo) |
 | `byjameson/atom-zero-6b-v6-ms-snapshot` | 30,000 | 13 / 3,439,752,147 | (manifest in repo) |
+| `byjameson/atom-zero-6b-v6-modal-27351` | 27,400 (last log 27,351) | 13 / 3,439,751,748 | `23a6dbb42a9523651ad79d52825982c09b18136ab56fbcb17f416290a634b21c` |
 
 The clean repo is a rolling channel; overwritten parts remain reachable in
 git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
@@ -21,22 +22,18 @@ git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
   `byjameson/atom-zero-6b-v6-ms-50000` on 2026-12-05 10:40 UTC (13 parts,
   3,439,752,147 bytes, sha `9af3c056...`). Training continues from it.
 
-## Lost
+## Recovered: Modal 27,351
 
-- **Modal 27,351 validation checkpoint**: the HF repo
-  `byjameson/atom-zero-6b-v6-ms-modal-27351` returns 404 and there is no
-  `modal`/`27351` file in the status repo. The Modal account was closed, so
-  the volume data is gone.
-- This does not block training continuity: 30k, 31.2k and 41.3k are newer and
-  safe. It is lost for audit, exact reproduction and any seed-diversity claim.
-- A **reconstruction** is possible from the 27,200 snapshot in HF git history
-  (revision `27ea5af15`, sha `d48a2da6...`) with
-  `vast/reconstruct_27351.sh`; it is not bit-identical and must be labelled
-  "reconstructed".
-- Modal app code (`modal/atom_zero_train.py`) and scripts are in git, safe.
+The Modal account/volume is gone, but the HF mirror is safe under the correct
+name **`byjameson/atom-zero-6b-v6-modal-27351`** (the earlier 404 used a wrong
+`-ms-modal-` prefix). 13 parts, 3,439,751,748 bytes, sha256
+`23a6dbb4...a634b21c`; saved at step **27,400**, last log row **27,351**.
+
+No reconstruction is needed. The 27,200 -> 27,351 reconstruction kernel was
+deleted; the exact Modal checkpoint is available on HF.
 
 ## Policy
 
 - Upload a checkpoint to HF before relying on a provider's volume.
 - Never claim a checkpoint is available unless its HF parts + manifest exist.
-- Recovery order: latest HF snapshot (41.3k) -> 31.2k -> 30k.
+- Recovery order: latest HF snapshot (50k/41.3k) -> 31.2k -> 30k -> Modal 27.4k.

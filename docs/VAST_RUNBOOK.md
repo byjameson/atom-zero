@@ -15,23 +15,13 @@ cap automation uploads it to `byjameson/atom-zero-6b-v6-ms-<step>`).
   At 55-65k tok/s: **18-21 hours**, **$7-10**; budget **$10-12** with buffer.
   From step 50k: ~4.6B, 20-24h, $8-11.
 
-## Reconstruct the lost Modal 27,351 (optional, cheap)
+## Reconstruct the lost Modal 27,351 (NOT NEEDED)
 
-The exact Modal 27,351 weights/optimizer/logs are gone. A usable replacement
-can be rebuilt from the 27,200 snapshot that is still in HF git history:
-
-```text
-repo      byjameson/atom-zero-6b-v6-ms-clean
-revision  27ea5af15   (2026-12-04 16:48 UTC)
-manifest  sha d48a2da662b0adf0ebadc35269f3cd838a510743f1465774e4e6bcc2eee8b53d
-```
-
-Run `bash vast/reconstruct_27351.sh`: it joins that revision, runs 151 steps
-(27,200 -> 27,351, ~5M tokens / ~2 minutes on a 4090) and uploads
-`byjameson/atom-zero-6b-v6-ms-27351-reconstructed`. This is a
-**reconstruction**, not a bit-identical recovery: the Modal optimizer/RNG and
-logs are not available, so label it as such and do not use it for an exact
-reproduction claim.
+The Modal account/volume is gone, but the exact checkpoint is safe on HF:
+`byjameson/atom-zero-6b-v6-modal-27351` (13 parts, 3,439,751,748 bytes, sha
+`23a6dbb4...`, saved at step 27,400 / last log 27,351). The earlier 404 was a
+wrong `-ms-modal-` repo name. `vast/reconstruct_27351.sh` is obsolete and
+should not be run.
 
 ## Start
 

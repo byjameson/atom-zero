@@ -9,12 +9,10 @@
 3. Resume the main 6B run from the newest HF `-ms-<step>` checkpoint with
    `vast/run_6b.sh`; checkpoints upload to
    `byjameson/atom-zero-6b-v6-ms-vast`.
-4. **Do not forget the Modal reconstruction**: in the same Vast session run
-   `vast/reconstruct_27351.sh` (about 2-3 minutes after the checkpoint and
-   corpus are already local). It rebuilds ~27,351 from the 27,200 snapshot at
-   HF revision `27ea5af15` (sha `d48a2da6...`) and uploads
-   `byjameson/atom-zero-6b-v6-ms-27351-reconstructed`. Label it
-   **reconstructed**; it is not bit-identical to the lost Modal checkpoint.
+4. The Modal 27,351 is **safe on HF** in
+   `byjameson/atom-zero-6b-v6-modal-27351` (13 parts, 3,439,751,748 bytes,
+   sha `23a6dbb4...`). No reconstruction is needed; the earlier rebuild plan
+   is cancelled.
 5. Destroy the Vast instance after the upload; verify the HF manifest and
    sha256, then update `docs/CHECKPOINTS.md`.
 
