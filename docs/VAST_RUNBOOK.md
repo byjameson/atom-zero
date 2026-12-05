@@ -23,6 +23,19 @@ The Modal account/volume is gone, but the exact checkpoint is safe on HF:
 wrong `-ms-modal-` repo name. `vast/reconstruct_27351.sh` is obsolete and
 should not be run.
 
+## Live 4090 offers (2026-12-05 20:20 UTC)
+
+| Host ID | Price/h | Net down | Reliability | RAM / VRAM | Note |
+|---|---|---|---|---|---|
+| 57970553 (US) | $0.4046 | 845 Mbps | 99.1% | 42.9GB / 24.6GB | best reliability |
+| 64131901 (DE) | $0.3913 | 889 Mbps | 97.3% | 24GB / 24.6GB | good value/network |
+| 61962169 (CN) | $0.3527 | 667 Mbps | 99.9% | 32GB / 24.6GB | cheapest; HF access from China may be slow |
+| 155088 (TR) | $0.4014 | 181 Mbps | 99.0% | 32GB / 24.6GB | avoid: slow download |
+
+Verify the host's real HF download speed with a quick test before starting the
+run; destroy and switch if the 3.4GB checkpoint takes more than a few minutes.
+The shortlist is a guide; prices change.
+
 ## Start
 
 1. Add ~$15-20 to Vast. Create an instance from a PyTorch CUDA 12 image
