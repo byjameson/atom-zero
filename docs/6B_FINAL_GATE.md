@@ -96,12 +96,17 @@ remains public until then. The current release plan lists the 1.5B coding
 controller as the next batch; the 6B base is the intended lever for that code
 model, so 4.3.0 can carry it only if the code gate improves.
 
-## Current next action
+## Current next action (2026-12-06)
 
-Keep the A10 run advancing. `aut_2431bc843001rczqmPQKuPvaOR` (03:44 UTC) starts
-the GPU workspace, runs the tagged dense eval on the newest live checkpoint
-(`EVAL_OUT_NAME=two_model_eval_6b_step<N>.json`) with the truncated-patch
-fallback and the huggingface.co upload endpoint, reports fresh/MBPP/clean/
-tool_gate, then resumes training with `--causal-sdpa --grad-accum 2` and
-verifies the 32,768-token/step heartbeat. No final eval/SFT before step
-190,600.
+The 6B run is on Vast; the server-side watchdog uploads/verifies the final
+`-vast-190600` checkpoint and destroys the instance. Post-run is free-first:
+
+- **01:30 UTC** — prepare the private Kaggle dataset
+  `gkhanava/atom-zero-6b-final-190600` (`aut_24d3117510011iMjhfPMlBUH4v`).
+- **03:00 UTC** — Gate 1 dense eval on Kaggle T4
+  (`kaggle/final_eval_6b`, `aut_24d3172490015OwjRUbp0WNcKo`); Vast
+  `vast/run_eval_6b.sh` is the fallback.
+- **06:00 UTC** — Gate 2 SFT + eval on Kaggle T4
+  (`kaggle/final_sft_6b`, `aut_24d317250001wStwRxhfO42Fto`); Vast
+  `vast/run_sft_6b.sh` is the fallback.
+- No release until Gate 1 and Gate 2 are recorded; no ASI/RSI claim.
