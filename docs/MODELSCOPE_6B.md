@@ -282,6 +282,26 @@ Training resumed from step 68,800; heartbeat step **68,801**,
 1,982,496,768 tokens, **20,997 tok/s**, delta exactly 200 x 32,768.
 Zero task successes: protocol gate only.
 
+### Final single-run checkpoint at step 87,000 (2026-12-06 03:19 UTC)
+
+The A10 reached the **8 h single-run cap** (warning showed ~18 min left at
+03:10 UTC). The trainer was stopped cleanly at step **87,000**
+(`seen` 2,578,841,600 tokens); the last heartbeat was 86,751 due to upload
+lag, while the local log reached 87,051. The live `model.pt` was 3.3 GB,
+written 03:12 UTC.
+
+Uploaded without restart:
+
+- repo `byjameson/atom-zero-6b-v6-ms-87000`
+- 13 parts, 3,439,752,147 bytes, manifest sha256
+  `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd`
+- verified: 13 HF parts, byte total matches manifest
+
+No eval was run for 87,000; the next session must run the dense eval before
+resuming training. The account still showed ~4 h of quota, but the current
+single-run cap ended. Resume from 87,000 in a fresh ModelScope session or on
+Vast.
+
 The A10 image has NumPy 1.26, while the latest `datasets`/`pyarrow` need
 NumPy 2. `colab/ms_eval_6b.sh` pins `datasets==2.19.2` and
 `pyarrow==16.1.0`; loading the MBPP test split was verified on the instance

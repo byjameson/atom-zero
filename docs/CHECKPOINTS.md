@@ -1,4 +1,4 @@
-# Checkpoint inventory (2026-12-05 08:20 UTC)
+# Checkpoint inventory (2026-12-06 03:19 UTC)
 
 HF is the source of truth. Provider volumes (Modal, ModelScope `/tmp`,
 Kaggle sessions) are ephemeral.
@@ -7,6 +7,7 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-87000` | 87,000 | 13 / 3,439,752,147 | `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd` |
 | `byjameson/atom-zero-6b-v6-ms-68800` | 68,800 | 13 / 3,439,752,147 | `780c89d461667f295a2ddc165222343ce3c6e51989c3b3d4c28b5ca08aadfa5e` |
 | `byjameson/atom-zero-6b-v6-ms-65600` | 65,600 | 13 / 3,439,752,147 | `cb2c1cd559c6b53283afb47097737b8b5739e498b2edfdbc492ca6fcadcde286` |
 | `byjameson/atom-zero-6b-v6-ms-50000` | 50,000 | 13 / 3,439,752,147 | `9af3c0562d282d4d7328f439085301de6c0e5bab0bcc6694754ce73a6f307cdf` |
@@ -20,9 +21,11 @@ git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
 
 ## Only on ModelScope (upload pending)
 
-- None for the main lineage. The live 50,000 checkpoint was uploaded to
-  `byjameson/atom-zero-6b-v6-ms-50000` on 2026-12-05 10:40 UTC (13 parts,
-  3,439,752,147 bytes, sha `9af3c056...`). Training continues from it.
+- None for the main lineage. The final live checkpoint at step **87,000**
+  (2,578,841,600 tokens) was uploaded to
+  `byjameson/atom-zero-6b-v6-ms-87000` on 2026-12-06 03:19 UTC (13 parts,
+  3,439,752,147 bytes, sha `d9153144...`). The trainer was stopped before the
+  single-run cap; no newer checkpoint exists.
 
 ## Recovered: Modal 27,351
 
