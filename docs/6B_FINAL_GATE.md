@@ -86,6 +86,14 @@ smoke, 2,000-step full fine-tune, upload the SFT checkpoint/results, run the
 Gate 2 controller eval, then destroy. It must not run until Gate 1 is
 recorded.
 
+## Checkpoint restore test (2026-12-06)
+
+The sharded `-vast-163951` backup was downloaded, joined and loaded on the PC:
+3,439,751,748 bytes, sha256 `4556b9c2...` (manifest match), internal step
+**163,800**, seen **5,095,424,000**, params **297,113,600**, 173 state
+tensors, first tensor finite. This satisfies the manifest/restore precondition
+for the final `-vast-190600` gate.
+
 ## Version decision (2026-12-06)
 
 The 6B run finishing is **not** a release. By the 0.1 cadence the next
