@@ -23,7 +23,7 @@ def credentials() -> tuple[str, str, str]:
     lines = CREDENTIALS.read_text(encoding="utf-8").splitlines()
     host = lines[0].strip()
     user = lines[1].split(":", 1)[1].strip()
-    password = lines[2].split(":", 1)[1].strip()
+    password = lines[2].split(":", 1)[1].strip().strip('"').strip("'")
     return host, user, password
 
 

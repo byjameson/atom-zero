@@ -37,15 +37,18 @@ def main() -> int:
     parser.add_argument("--repo", default="byjameson/atom-zero-6b-v6-ms-vast-190600")
     parser.add_argument("--work", default=str(ROOT / "tmp" / "kaggle_final"))
     parser.add_argument("--expected-step", type=int, default=190600)
+    parser.add_argument("--dataset-id", default=DATASET_ID)
     args = parser.parse_args()
 
     work = Path(args.work)
     if work.exists():
         shutil.rmtree(work)
-    (work / "ckpt").mkdir(parents=True)
+    # Keep model.pt at the dataset root: the Kaggle CLI skips directories by
+    # default, so a ckpt/ subfolder would silently be omitted from the upload.
+    work.mkdir(parents=True)
 
     env = {**os.environ, "HF_TOKEN": token()}
-    checkpoint = work / "ckpt" / "model.pt"
+    checkpoint = work / "model.pt"
     subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "join_parts.py"),
          "--repo", args.repo, "--out", str(checkpoint)],
@@ -72,38 +75,39 @@ def main() -> int:
     del checkpoint_data
 
     metadata = {
-        "title": "atom-zero-6b-final-190600",
-        "id": DATASET_ID,
+        "title": args.dataset_id.split("/")[-1],
+        "id": args.dataset_id,
         "licenses": [{"name": "CC0-1.0"}],
     }
     (work / "dataset-metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
-    print("uploading", DATASET_ID, "bytes", checkpoint.stat().st_size, flush=True)
+    print("uploading", args.dataset_id, "bytes", checkpoint.stat().st_size,
+          flush=True)
     result = subprocess.run(
         ["kaggle", "datasets", "create", "-p", str(work)],
-        check=False, text=True, capture_output=True,
+        check=False, text=True, capture_output=True, encoding="utf-8", errors="replace",
     )
-    print(result.stdout[-4000:], flush=True)
-    print(result.stderr[-2000:], flush=True)
+    print((result.stdout or "")[-4000:], flush=True)
+    print((result.stderr or "")[-2000:], flush=True)
     if result.returncode != 0:
         print("create failed; trying version", flush=True)
         result = subprocess.run(
             ["kaggle", "datasets", "version", "-p", str(work),
              "-m", "final 6B checkpoint"],
-            check=False, text=True, capture_output=True,
+            check=False, text=True, capture_output=True, encoding="utf-8", errors="replace",
         )
-        print(result.stdout[-4000:], flush=True)
-        print(result.stderr[-2000:], flush=True)
+        print((result.stdout or "")[-4000:], flush=True)
+        print((result.stderr or "")[-2000:], flush=True)
         if result.returncode != 0:
             return result.returncode
 
     verify = subprocess.run(
-        ["kaggle", "datasets", "files", DATASET_ID],
-        check=False, text=True, capture_output=True,
+        ["kaggle", "datasets", "files", args.dataset_id],
+        check=False, text=True, capture_output=True, encoding="utf-8", errors="replace",
     )
-    print(verify.stdout[-3000:], flush=True)
-    print(verify.stderr[-1000:], flush=True)
+    print((verify.stdout or "")[-3000:], flush=True)
+    print((verify.stderr or "")[-1000:], flush=True)
     return 0 if verify.returncode == 0 else verify.returncode
 
 
