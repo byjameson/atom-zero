@@ -3,14 +3,17 @@
 ## Status
 
 - **Vast 4090 is live**: instance `64364835`, `$0.4015/h`, balance `$11.77`.
-- At 21:46 UTC the run was at **174,751 / 190,600** (5,454,266,368 tokens),
-  **~58.5k tok/s**, GPU 100%, 70°C.
-- Remaining ~15,850 steps ≈ 519M tokens → **~2.5 hours**, **~$1.2 more**.
+- At 22:28 UTC the run was at **179,151 / 190,600** (5,598,445,568 tokens),
+  **~58.6k tok/s**, GPU 100%, 70°C.
+- Remaining ~11,450 steps ≈ 375M tokens → **~1.8 hours**, **~$0.9 more**.
 - Latest verified safety upload: `-vast-174551`, 13 parts / 3,439,751,748
   bytes, sha `a3a3a67b...`. The pruner keeps the latest three.
 - Kaggle T4 eval path validated on the earlier 6B-base kernel: fresh 0/6,
   MBPP 0/30, valid 6/30, clean 5/28, patch 6/30, tool_gate **pass**. This is
   a mid-run protocol check, not the final checkpoint result.
+- The first SFT smoke exposed a missing-data bug: `data/mbpp_code_sft` was
+  gitignored. The 446KB rows are now committed (`1e82ce6`); the corrected
+  Kaggle T4 smoke is queued.
 - A server-side watchdog uploads/verifies the final `-vast-190600` checkpoint
   and destroys the instance; a failed final upload stops the instance instead.
 - 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,

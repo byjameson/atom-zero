@@ -81,6 +81,11 @@ This validates loading, training, checkpointing and the compare path; it is
 `Path.write_text(..., encoding="utf-8")`, not PowerShell
 `Set-Content -Encoding utf8`.
 
+The first Kaggle T4 SFT smoke failed because `data/mbpp_code_sft` was excluded
+by the repository's `data/` gitignore rule; the cloned kernel had no rows. The
+446KB train/eval/manifest/README set is now force-added (commit `1e82ce6`), so
+Kaggle and Vast clones have the data. The corrected T4 smoke is queued.
+
 `vast/run_sft_6b.sh` is prepared for the final 6B checkpoint: join, 1-step
 smoke, 2,000-step full fine-tune, upload the SFT checkpoint/results, run the
 Gate 2 controller eval, then destroy. It must not run until Gate 1 is
