@@ -1,4 +1,4 @@
-# Checkpoint inventory (2026-12-06 11:10 UTC)
+# Checkpoint inventory (2026-12-06 12:45 UTC)
 
 HF is the source of truth. Provider volumes (Modal, ModelScope `/tmp`,
 Kaggle sessions) are ephemeral.
@@ -7,6 +7,7 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-vast-111151` | 111,151 | 13 / 3,439,751,748 | `49ac59083eeb514768563e32750b8a42bad925626a66ef51eb82612dd5fd0a78` |
 | `byjameson/atom-zero-6b-v6-ms-vast-100601` | 100,601 | 13 / 3,439,751,748 | `61479865018a0e1804a43e375632958ff13cd19726da4da0ac869813fe056967` |
 | `byjameson/atom-zero-6b-v6-ms-vast-90051` | 90,051 | 13 / 3,439,751,748 | `1d4da5076e18e94c3500c097c55ed494770838e48f9be2787670aaf47a89a43a` |
 | `byjameson/atom-zero-6b-v6-ms-87000` | 87,000 | 13 / 3,439,752,147 | `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd` |

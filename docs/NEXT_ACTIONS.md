@@ -1,16 +1,18 @@
-# Next actions (2026-12-06 07:50 UTC)
+# Next actions (2026-12-06 12:45 UTC)
 
 ## Status
 
 - **Vast 4090 is live**: instance `64364835`, host 259493 (Ontario, CA),
-  `$0.4015/h`, balance `$17.84`.
-- Resumed the verified **87,000** checkpoint at 07:41 UTC; by 10:12 UTC the
-  run was at **102,501 / 3,086,778,368 tokens**, **52-58k tok/s**, GPU 95%.
-- Remaining 88,099 steps ≈ 2.89B tokens → **~14-15 hours**, **~$5-6 more**
-  (balance `$16.42` at 10:12 UTC).
-- Safety uploads verified: `-vast-87951`, `-vast-90051`, `-vast-100601`, all
-  13 parts / 3,439,751,748 bytes; next every 10,000 steps. Live log at
+  `$0.4015/h`, balance `$15.36`.
+- Resumed the verified **87,000** checkpoint at 07:41 UTC; by 12:44 UTC the
+  run was at **118,301 / 3,604,512,768 tokens**, **52-59k tok/s**, GPU 96%.
+- Remaining 72,299 steps ≈ 2.37B tokens → **~11-12 hours**, **~$4.5-5 more**.
+- Latest verified safety upload: `-vast-111151`, 13 parts / 3,439,751,748
+  bytes, sha `49ac5908...`; next every 10,000 steps. Live log at
   `byjameson/atom-zero-6b-v6-ms-vast/train_log.jsonl`.
+- The in-instance pruner keeps the latest three `-vast-<step>` repos.
+- HF private storage is back to ~34GB after the cleanup; the Storage Box has
+  the Modal 27.4k archive and is finishing the 50k archive.
 - A server-side watchdog runs inside the instance. It waits for the trainer,
   verifies the final `-vast-190600` checkpoint on HF (13 parts + manifest),
   then **destroys** the instance; if the final upload is missing it **stops**
