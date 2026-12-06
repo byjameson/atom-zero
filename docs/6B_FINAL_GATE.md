@@ -63,6 +63,11 @@ satisfy this gate.
   LinkedIn/X only then, and keep claims limited to measured results.
 - Record the compute used and any failed/negative results.
 
+`scripts/release_6b_gate.py` implements this checklist. It was tested on the
+68.8k JSON: tool gates pass, task pass **0 → 0**, and it prints
+**CANDIDATE ONLY** with “coding_capability_claim: NOT SUPPORTED” and the
+2-of-3 seed rule unmet. It is not an automatic release.
+
 ## Gate 2 pipeline smoke (2026-12-06)
 
 The SFT data/trainer path was smoke-tested on the public 63M balanced model
