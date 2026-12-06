@@ -52,6 +52,33 @@ The archive tool verifies every remote file size before deleting anything; an
 independent SFTP recursive listing after the run matched the upload report
 exactly. `ARCHIVE_LINEAGE=0`.
 
+## 2026-12-06 HF private-storage cleanup
+
+Hugging Face warned that private storage reached **90% of 100GB**. The Vast
+run adds a 3.4GB checkpoint every 10,000 steps, so action was required.
+
+Deleted as superseded/redundant (~35GB):
+
+- 6B: `-ms-snapshot` (30k), `-ms-31200`, `-ms-clean` (41.3k), `-ms-colab`,
+  `-6b-v6-ckpt`, `-vast-87951`.
+- 4.2.0 private candidates: `-4.2.0-rc`, `-s17`, `-s23`, `-s29`.
+- Kept: `-ms-65600`, `-ms-68800`, `-ms-87000`, `-vast-90051`,
+  `-vast-100601`, public 4.2.0 and the selected `v26`.
+
+Private file total after cleanup: **~34.4GB**. The Vast uploader now creates
+one `-vast-<step>` repo per 10k steps, and an in-instance pruner keeps only
+the latest three.
+
+Archived to the Storage Box:
+
+- `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-modal-27351`:
+  16 files, 3,439,755,736 bytes; verified; HF copy deleted.
+- `ms-50000`: SFTP upload resumed after a 2h timeout; HF copy remains until
+  all 16 files verify.
+
+The archive script now strips surrounding quotes from the password line in
+`Desktop/storage box.txt`; the file stores the password with quotes.
+
 ## Active tokenizer
 
 The lineage archive removed `checkpoints/atom-zero-150m-crisis-topup-v1`, which
