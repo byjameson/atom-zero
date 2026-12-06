@@ -14,6 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import torch
+
 ROOT = Path(__file__).resolve().parents[1]
 DATASET_ID = "gkhanava/atom-zero-6b-final-190600"
 
@@ -34,6 +36,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="byjameson/atom-zero-6b-v6-ms-vast-190600")
     parser.add_argument("--work", default=str(ROOT / "tmp" / "kaggle_final"))
+    parser.add_argument("--expected-step", type=int, default=190600)
     args = parser.parse_args()
 
     work = Path(args.work)
@@ -50,6 +53,23 @@ def main() -> int:
     )
     shutil.copy(ROOT / "data" / "chat_en_bpe8k.json",
                 work / "chat_en_bpe8k.json")
+
+    checkpoint_data = torch.load(checkpoint, map_location="cpu",
+                                 weights_only=False)
+    step = checkpoint_data.get("step")
+    state = checkpoint_data["state"]
+    params = sum(value.numel() for value in state.values())
+    bad = [name for name, value in state.items()
+           if not bool(torch.isfinite(value).all())]
+    print("step", step, "seen", checkpoint_data.get("seen"),
+          "params", params, "tensors", len(state),
+          "nonfinite", len(bad), flush=True)
+    if step != args.expected_step:
+        raise SystemExit(
+            f"checkpoint step {step} != expected {args.expected_step}")
+    if bad:
+        raise SystemExit(f"non-finite state tensors: {bad[:5]}")
+    del checkpoint_data
 
     metadata = {
         "title": "atom-zero-6b-final-190600",
