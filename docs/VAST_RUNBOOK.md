@@ -1,8 +1,18 @@
 # Vast.ai 4090 runbook — resume the 6B run
 
-Status 2026-12-05. Use this when the ModelScope quota/session ends and Vast
-credit is topped up. The latest checkpoint must be on HF first (the 18:35 UTC
-cap automation uploads it to `byjameson/atom-zero-6b-v6-ms-<step>`).
+Status 2026-12-06 07:50 UTC: **live on Vast**. Instance `64364835`, host
+259493 (Ontario, CA), RTX 4090 24GB, `$0.4015/h`, balance `$17.84`.
+Resumed the verified `-ms-87000` checkpoint at 07:41 UTC; first steady
+heartbeats are **52-58k tok/s** (GPU 99%, 18.8/24.6GB, 424W). ETA for the
+remaining 103,600 steps is **~17-19 hours**, cost **~$7-9**; destroy after
+the final upload.
+
+The live run uses the new `vast/run_6b.sh`: training saves locally every 200
+steps, a separate uploader pushes a unique `-vast-<step>` checkpoint every
+10,000 steps (not every save), and a status uploader pushes
+`train_log.jsonl` to `byjameson/atom-zero-6b-v6-ms-vast`. The old
+`--hf-ckpt-repo` per-save upload was removed because it would have pushed
+3.4GB every 200 steps.
 
 ## Target
 

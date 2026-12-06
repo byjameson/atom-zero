@@ -19,6 +19,15 @@ Kaggle sessions) are ephemeral.
 The clean repo is a rolling channel; overwritten parts remain reachable in
 git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
 
+## Live Vast run (2026-12-06 07:50 UTC)
+
+Instance `64364835` (RTX 4090, Ontario CA) resumed `-ms-87000` at 07:41 UTC
+and runs at 52-58k tok/s. A separate uploader snapshots a unique
+`byjameson/atom-zero-6b-v6-ms-vast-<step>` repo every 10,000 steps (first at
+97,000); the live log goes to `byjameson/atom-zero-6b-v6-ms-vast`. Verify
+each new repo's 13 parts and manifest sha before trusting it. Destroy the
+instance after the final `-vast-190600` upload.
+
 ## Only on ModelScope (upload pending)
 
 - None for the main lineage. The final live checkpoint at step **87,000**

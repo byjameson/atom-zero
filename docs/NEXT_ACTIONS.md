@@ -1,50 +1,47 @@
-# Next actions (2026-12-06 03:25 UTC)
+# Next actions (2026-12-06 07:50 UTC)
 
 ## Status
 
-- The A10 hit the **8 h single-run cap** at 03:28 UTC. The trainer was stopped
-  cleanly at step **87,000** (`seen` 2,578,841,600 tokens).
-- Final checkpoint is safe on HF:
-  `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts, 3,439,752,147 bytes,
-  sha256 `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd`.
-- The account showed **~3 h of free quota left**; the current run ended only
-  because of the single-run cap.
-- No eval at 87,000 yet; no completed 6B, no SFT, no release, no ASI claim.
+- **Vast 4090 is live**: instance `64364835`, host 259493 (Ontario, CA),
+  `$0.4015/h`, balance `$17.84`.
+- Resumed the verified **87,000** checkpoint at 07:41 UTC; steady throughput
+  **52-58k tok/s** (GPU 99%, 18.8/24.6GB, 424W).
+- Remaining 103,600 steps ≈ 3.39B tokens → **~17-19 hours**, **~$7-9**.
+- Safety uploads: unique `byjameson/atom-zero-6b-v6-ms-vast-<step>` repos
+  every 10,000 steps; live log to
+  `byjameson/atom-zero-6b-v6-ms-vast/train_log.jsonl`.
+- 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,
+  3,439,752,147 bytes, sha `d9153144...`.
+- No 6B-complete claim, no final SFT, no release, no ASI claim.
 
-## Immediate: start a fresh A10 session (free quota)
+## Immediate: monitor the Vast run
 
-1. On ModelScope `My Notebook`, click **Start** on the GPU row. If a captcha
-   appears, STOP and let the user solve it; never solve a captcha.
-2. When Running, open `View` -> terminal; `cd /mnt/workspace/atom-zero &&
-   git pull --rebase`.
-3. Verify the persistent checkpoint is still step **87,000**:
-   `python -c "import torch; d=torch.load('/mnt/workspace/ckpt/model.pt',map_location='cpu',weights_only=False); print(d.get('step'), d.get('seen'))"`.
-4. Run the dense eval with the real HF endpoint:
-   `HF_ENDPOINT=https://huggingface.co EVAL_OUT_NAME=two_model_eval_6b_step87000.json bash colab/ms_eval_6b.sh`
-   and verify the JSON (fresh/MBPP/valid/clean/patch/tool_gate). Protocol only;
-   zero task successes is the expected result so far.
-5. Restart training: `bash colab/ms_restart_6b.sh`; verify
-   `--causal-sdpa --grad-accum 2 --total-steps 190600` and a 32,768-token/step
-   heartbeat at ~20k tok/s.
-6. Near the end of the quota, upload the newest live checkpoint before the
-   instance stops. Do not restart after the final upload.
+1. Every 2-3 h: `vastai show instances` + SSH to the instance and check
+   `tail -n 6 /workspace/train_vast.log`; the step must advance and tok/s stay
+   in the 45-60k range.
+2. Confirm the periodic backup appears on HF around step 97,000, then every
+   10,000 steps; verify 13 parts, byte total, and manifest sha.
+3. If loss is NaN/Inf, throughput collapses, or the instance stops: upload the
+   newest local checkpoint, then destroy the instance.
+4. When step 190,600 is reached: verify the final `-vast-190600` checkpoint,
+   download/join-test one copy, then **destroy instance 64364835**.
+5. Do not start the ModelScope A10 again; the Vast run is the main trajectory.
 
-## After the free quota is fully exhausted -> Vast
+## After 6B
 
-1. Top up Vast by ~$15-20 (the remaining credit is not enough for the
-   remaining ~3.4B tokens).
-2. Pick a 24GB GPU (4090/3090) with `inet_down >= 500 Mbps`,
-   reliability >= 0.98 and `dph_total <= $0.50/h`; test the HF download speed
-   and destroy/switch if it is slow.
-3. Resume from the newest HF checkpoint with `vast/run_6b.sh`; checkpoints
-   upload to `byjameson/atom-zero-6b-v6-ms-vast`.
-4. Destroy the Vast instance after the upload; verify the HF manifest and
-   sha256, then update `docs/CHECKPOINTS.md`.
+1. Dense eval on the final base (fresh + MBPP, real
+   `HF_ENDPOINT=https://huggingface.co`); report fresh/MBPP/valid/clean/patch
+   and the tool gate. Protocol-only until tasks actually pass.
+2. Final SFT, then the release gates and the 0.1 release; no ASI/RSI claim
+   until demonstrated.
+3. Update `docs/CHECKPOINTS.md`, model cards, HF/PyPI/GitHub/ModelScope and the
+   dev.to article for the release.
 
 ## Notes
 
 - The Modal 27,351 is **safe on HF** in
   `byjameson/atom-zero-6b-v6-modal-27351` (13 parts, 3,439,751,748 bytes,
   sha `23a6dbb4...`). No reconstruction is needed.
-- 68,800 and 87,000 both have HF checkpoints; the 87,000 branch is the newest.
-- The stale 02:30/03:00 upload automations already fired; delete them.
+- 68,800 and 87,000 both have HF checkpoints; 87,000 is the resume point.
+- The 87,000 checkpoint was restore-tested on Vast: joined 13 parts,
+  3,439,752,147 bytes, sha `d9153144...` exactly.
