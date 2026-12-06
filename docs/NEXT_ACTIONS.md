@@ -23,7 +23,10 @@
 | 06:00 | Gate 2 SFT + eval on Kaggle T4; upload; Vast fallback | `aut_24d317250001wStwRxhfO42Fto` |
 
 - Kaggle kernels: `kaggle/final_eval_6b`, `kaggle/final_sft_6b` (private T4,
-  dataset-mounted checkpoint).
+  dataset-mounted checkpoint). The earlier T4 controller kernel
+  `gkhanava/atom-zero-two-model-eval-6b-base` is **COMPLETE**, so the Kaggle
+  T4 eval path is validated; the final kernel only swaps in the final
+  checkpoint dataset.
 - Dataset prep: `scripts/prepare_kaggle_final.py`.
 - Vast fallback scripts: `vast/run_eval_6b.sh`, `vast/run_sft_6b.sh`.
 - Gate 2 must follow Gate 1; no release/ASI claim.
