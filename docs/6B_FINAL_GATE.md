@@ -84,7 +84,11 @@ This validates loading, training, checkpointing and the compare path; it is
 The first Kaggle T4 SFT smoke failed because `data/mbpp_code_sft` was excluded
 by the repository's `data/` gitignore rule; the cloned kernel had no rows. The
 446KB train/eval/manifest/README set is now force-added (commit `1e82ce6`), so
-Kaggle and Vast clones have the data. The corrected T4 smoke is queued.
+Kaggle and Vast clones have the data. A fresh `git clone` of the repo contains
+all four files; a 1-step 63M CPU SFT from that clone completed:
+base loss **7.5330**, control **7.2371**, exact 0/82; the checkpoint was
+written. This exercises the exact path the Kaggle/Vast clones use. The
+corrected T4 smoke is still queued.
 
 `vast/run_sft_6b.sh` is prepared for the final 6B checkpoint: join, 1-step
 smoke, 2,000-step full fine-tune, upload the SFT checkpoint/results, run the

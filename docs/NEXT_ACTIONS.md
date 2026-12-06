@@ -12,8 +12,9 @@
   MBPP 0/30, valid 6/30, clean 5/28, patch 6/30, tool_gate **pass**. This is
   a mid-run protocol check, not the final checkpoint result.
 - The first SFT smoke exposed a missing-data bug: `data/mbpp_code_sft` was
-  gitignored. The 446KB rows are now committed (`1e82ce6`); the corrected
-  Kaggle T4 smoke is queued.
+  gitignored. The 446KB rows are now committed (`1e82ce6`); a fresh clone
+  contains them and a 1-step 63M CPU SFT from that clone passed (base 7.5330
+  → control 7.2371, exact 0/82). The corrected Kaggle T4 smoke is queued.
 - A server-side watchdog uploads/verifies the final `-vast-190600` checkpoint
   and destroys the instance; a failed final upload stops the instance instead.
 - 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,
