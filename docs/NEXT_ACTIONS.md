@@ -27,7 +27,11 @@
   `gkhanava/atom-zero-two-model-eval-6b-base` is **COMPLETE**, so the Kaggle
   T4 eval path is validated; the final kernel only swaps in the final
   checkpoint dataset.
-- Dataset prep: `scripts/prepare_kaggle_final.py`.
+- Dataset prep: `scripts/prepare_kaggle_final.py`. The Kaggle CLI **skips
+  directories** by default, so the script puts `model.pt` at the dataset root
+  and the kernels glob `**/model.pt`. An end-to-end smoke with a synthetic
+  step-190600 checkpoint passed: the private test dataset listed both
+  `model.pt` and `chat_en_bpe8k.json`, then was deleted.
 - Vast fallback scripts: `vast/run_eval_6b.sh`, `vast/run_sft_6b.sh`.
 - Gate 2 must follow Gate 1; no release/ASI claim.
 
