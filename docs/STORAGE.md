@@ -73,8 +73,8 @@ Archived to the Storage Box:
 
 - `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-modal-27351`:
   16 files, 3,439,755,736 bytes; verified; HF copy deleted.
-- `ms-50000`: SFTP upload resumed after a 2h timeout; HF copy remains until
-  all 16 files verify.
+- `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-ms-50000`:
+  16 files, 3,439,841,956 bytes; verified; HF copy deleted.
 
 The archive script now strips surrounding quotes from the password line in
 `Desktop/storage box.txt`; the file stores the password with quotes.

@@ -1,4 +1,4 @@
-# Checkpoint inventory (2026-12-06 12:45 UTC)
+# Checkpoint inventory (2026-12-06 13:40 UTC)
 
 HF is the source of truth. Provider volumes (Modal, ModelScope `/tmp`,
 Kaggle sessions) are ephemeral.
@@ -7,9 +7,9 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-vast-121701` | 121,701 | 13 / 3,439,751,748 | `e670c08f136826369f96b7b706e0ecef353138790dae4c6bafeb15dfc7334f26` |
 | `byjameson/atom-zero-6b-v6-ms-vast-111151` | 111,151 | 13 / 3,439,751,748 | `49ac59083eeb514768563e32750b8a42bad925626a66ef51eb82612dd5fd0a78` |
 | `byjameson/atom-zero-6b-v6-ms-vast-100601` | 100,601 | 13 / 3,439,751,748 | `61479865018a0e1804a43e375632958ff13cd19726da4da0ac869813fe056967` |
-| `byjameson/atom-zero-6b-v6-ms-vast-90051` | 90,051 | 13 / 3,439,751,748 | `1d4da5076e18e94c3500c097c55ed494770838e48f9be2787670aaf47a89a43a` |
 | `byjameson/atom-zero-6b-v6-ms-87000` | 87,000 | 13 / 3,439,752,147 | `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd` |
 | `byjameson/atom-zero-6b-v6-ms-68800` | 68,800 | 13 / 3,439,752,147 | `780c89d461667f295a2ddc165222343ce3c6e51989c3b3d4c28b5ca08aadfa5e` |
 | `byjameson/atom-zero-6b-v6-ms-65600` | 65,600 | 13 / 3,439,752,147 | `cb2c1cd559c6b53283afb47097737b8b5739e498b2edfdbc492ca6fcadcde286` |
@@ -25,9 +25,9 @@ up to 199 lower. The manifest sha/bytes are authoritative.
 - `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-modal-27351`:
   16 files, 3,439,755,736 bytes; SFTP size verification passed; the HF repo
   was deleted after the archive.
-- `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-ms-50000`: upload was
-  interrupted at 7/16 files (1,165,594,086 bytes); resumed from the local
-  copy. The HF repo stays until the full verification passes.
+- `/atomzero-archive/2026-12-06/hf-6b/atom-zero-6b-v6-ms-50000`:
+  16 files, 3,439,841,956 bytes; SFTP size verification passed; the HF repo
+  was deleted after the archive. Both 2026-12-06 archives are now complete.
 
 ## Deleted during the HF cleanup (2026-12-06)
 

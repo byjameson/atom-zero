@@ -1,15 +1,17 @@
-# Next actions (2026-12-06 12:45 UTC)
+# Next actions (2026-12-06 13:40 UTC)
 
 ## Status
 
 - **Vast 4090 is live**: instance `64364835`, host 259493 (Ontario, CA),
-  `$0.4015/h`, balance `$15.36`.
-- Resumed the verified **87,000** checkpoint at 07:41 UTC; by 12:44 UTC the
-  run was at **118,301 / 3,604,512,768 tokens**, **52-59k tok/s**, GPU 96%.
-- Remaining 72,299 steps ≈ 2.37B tokens → **~11-12 hours**, **~$4.5-5 more**.
-- Latest verified safety upload: `-vast-111151`, 13 parts / 3,439,751,748
-  bytes, sha `49ac5908...`; next every 10,000 steps. Live log at
+  `$0.4015/h`, balance `$14.95`.
+- Resumed the verified **87,000** checkpoint at 07:41 UTC; by 13:36 UTC the
+  run was at **123,701 / 3,781,459,968 tokens**, **~58.6k tok/s**, GPU 100%.
+- Remaining 66,899 steps ≈ 2.19B tokens → **~10-11 hours**, **~$4 more**.
+- Latest verified safety upload: `-vast-121701`, 13 parts / 3,439,751,748
+  bytes, sha `e670c08f...`; next every 10,000 steps. Live log at
   `byjameson/atom-zero-6b-v6-ms-vast/train_log.jsonl`.
+- The pruner kept the latest three (`100601`, `111151`, `121701`) and deleted
+  `-vast-90051`.
 - The in-instance pruner keeps the latest three `-vast-<step>` repos.
 - HF private storage is back to ~34GB after the cleanup; the Storage Box has
   the Modal 27.4k archive and is finishing the 50k archive.
