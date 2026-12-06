@@ -14,10 +14,11 @@
 - The first SFT smoke exposed a missing-data bug: `data/mbpp_code_sft` was
   gitignored. The 446KB rows are now committed (`1e82ce6`); a fresh clone
   contains them and a 1-step 63M CPU SFT from that clone passed (base 7.5330
-  → control 7.2371, exact 0/82). The corrected T4 smoke stayed queued >45
-  minutes and was deleted with its private dataset to avoid blocking the 03:00
-  Gate 1 T4 queue; the 06:00 final SFT is the real T4 attempt, with Vast
-  fallback.
+  → control 7.2371, exact 0/82). A local RTX 3050 CUDA smoke also passed:
+  device cuda, base 8.235844 → control 8.040035, exact 0/2, checkpoint
+  278,746,975 bytes. The corrected T4 smoke stayed queued >45 minutes and was
+  deleted with its private dataset to avoid blocking the 03:00 Gate 1 T4
+  queue; the 06:00 final SFT is the real T4 attempt, with Vast fallback.
 - A server-side watchdog uploads/verifies the final `-vast-190600` checkpoint
   and destroys the instance; a failed final upload stops the instance instead.
 - 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,

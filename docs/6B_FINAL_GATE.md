@@ -92,10 +92,13 @@ by the repository's `data/` gitignore rule; the cloned kernel had no rows. The
 Kaggle and Vast clones have the data. A fresh `git clone` of the repo contains
 all four files; a 1-step 63M CPU SFT from that clone completed:
 base loss **7.5330**, control **7.2371**, exact 0/82; the checkpoint was
-written. This exercises the exact path the Kaggle/Vast clones use. The
-corrected T4 smoke stayed queued for >45 minutes and was deleted together with
-its private dataset so it could not block the 03:00 Gate 1 T4 queue. The
-06:00 final SFT is the first full T4 SFT attempt; `vast/run_sft_6b.sh` is the
+written. This exercises the exact path the Kaggle/Vast clones use. A CUDA
+smoke on the local RTX 3050 6GB also completed 1 step (`device: cuda`):
+base loss **8.235844**, control **8.040035**, exact 0/2, checkpoint
+278,746,975 bytes. The CUDA trainer path works; the T4 has 16GB. The corrected
+T4 smoke stayed queued for >45 minutes and was deleted together with its
+private dataset so it could not block the 03:00 Gate 1 T4 queue. The 06:00
+final SFT is the first full T4 SFT attempt; `vast/run_sft_6b.sh` is the
 fallback.
 
 `vast/run_sft_6b.sh` is prepared for the final 6B checkpoint: join, 1-step
