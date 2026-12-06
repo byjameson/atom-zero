@@ -10,6 +10,11 @@
 - Safety uploads: unique `byjameson/atom-zero-6b-v6-ms-vast-<step>` repos
   every 10,000 steps; live log to
   `byjameson/atom-zero-6b-v6-ms-vast/train_log.jsonl`.
+- A server-side watchdog runs inside the instance. It waits for the trainer,
+  verifies the final `-vast-190600` checkpoint on HF (13 parts + manifest),
+  then **destroys** the instance; if the final upload is missing it **stops**
+  the instance (disk preserved, GPU billing stops). The local PC can be shut
+  down; the 3-hour local monitor is optional and only runs when the PC is on.
 - 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,
   3,439,752,147 bytes, sha `d9153144...`.
 - No 6B-complete claim, no final SFT, no release, no ASI claim.
