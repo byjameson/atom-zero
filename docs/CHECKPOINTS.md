@@ -7,6 +7,9 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-vast-100601` | 100,601 | 13 / 3,439,751,748 | `61479865018a0e1804a43e375632958ff13cd19726da4da0ac869813fe056967` |
+| `byjameson/atom-zero-6b-v6-ms-vast-90051` | 90,051 | 13 / 3,439,751,748 | `1d4da5076e18e94c3500c097c55ed494770838e48f9be2787670aaf47a89a43a` |
+| `byjameson/atom-zero-6b-v6-ms-vast-87951` | 87,951 | 13 / 3,439,751,748 | `89811134512fbf24263dfc6351e40ed845a72d064fecdca76a4816f3a70f4aae` |
 | `byjameson/atom-zero-6b-v6-ms-87000` | 87,000 | 13 / 3,439,752,147 | `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd` |
 | `byjameson/atom-zero-6b-v6-ms-68800` | 68,800 | 13 / 3,439,752,147 | `780c89d461667f295a2ddc165222343ce3c6e51989c3b3d4c28b5ca08aadfa5e` |
 | `byjameson/atom-zero-6b-v6-ms-65600` | 65,600 | 13 / 3,439,752,147 | `cb2c1cd559c6b53283afb47097737b8b5739e498b2edfdbc492ca6fcadcde286` |
@@ -18,6 +21,9 @@ Kaggle sessions) are ephemeral.
 
 The clean repo is a rolling channel; overwritten parts remain reachable in
 git history. Status/eval/SFT JSONs and the 1.5B tool adapters are also on HF.
+The `-vast-<step>` repo name is the **log step at upload time**; the checkpoint
+inside is the last local save (every 200 steps), so its internal step can be
+up to 199 lower. The manifest sha/bytes are authoritative.
 
 ## Live Vast run (2026-12-06 07:50 UTC)
 

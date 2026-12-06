@@ -4,11 +4,12 @@
 
 - **Vast 4090 is live**: instance `64364835`, host 259493 (Ontario, CA),
   `$0.4015/h`, balance `$17.84`.
-- Resumed the verified **87,000** checkpoint at 07:41 UTC; steady throughput
-  **52-58k tok/s** (GPU 99%, 18.8/24.6GB, 424W).
-- Remaining 103,600 steps ≈ 3.39B tokens → **~17-19 hours**, **~$7-9**.
-- Safety uploads: unique `byjameson/atom-zero-6b-v6-ms-vast-<step>` repos
-  every 10,000 steps; live log to
+- Resumed the verified **87,000** checkpoint at 07:41 UTC; by 10:12 UTC the
+  run was at **102,501 / 3,086,778,368 tokens**, **52-58k tok/s**, GPU 95%.
+- Remaining 88,099 steps ≈ 2.89B tokens → **~14-15 hours**, **~$5-6 more**
+  (balance `$16.42` at 10:12 UTC).
+- Safety uploads verified: `-vast-87951`, `-vast-90051`, `-vast-100601`, all
+  13 parts / 3,439,751,748 bytes; next every 10,000 steps. Live log at
   `byjameson/atom-zero-6b-v6-ms-vast/train_log.jsonl`.
 - A server-side watchdog runs inside the instance. It waits for the trainer,
   verifies the final `-vast-190600` checkpoint on HF (13 parts + manifest),

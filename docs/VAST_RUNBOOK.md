@@ -46,6 +46,27 @@ Verify the host's real HF download speed with a quick test before starting the
 run; destroy and switch if the 3.4GB checkpoint takes more than a few minutes.
 The shortlist is a guide; prices change.
 
+## If Vast credit runs out: RTX 3050 6GB options
+
+The 3050 does **not** fit the A10 config (18.8GB peak) because of optimizer
+state and activations, not the weights. It can be made to fit, at a large
+speed cost:
+
+- fp16 weights are only ~0.57GB; Adam fp32 state is ~2.3GB and gradients
+  ~0.57GB. Offload the optimizer/gradients to CPU RAM with DeepSpeed
+  ZeRO-Offload, FSDP CPU offload, or 8-bit Adam (bitsandbytes).
+- Use gradient checkpointing, batch 1-2 and gradient accumulation 16-32 to
+  keep the effective 32,768 tokens/step. This is a different, much slower
+  schedule than the A10/4090 run.
+- SSD/NVMe offload (ZeRO-Infinity) can hold what RAM cannot, but PCIe/SSD
+  bandwidth becomes the bottleneck.
+- Even when it fits, the 3050 is roughly 1/8-1/10 of a 4090. The remaining
+  ~2.9B tokens would take **~5-17 days** of continuous laptop training, with
+  thermal throttling and reboots. Not practical for the main pretrain.
+- Better uses for the 3050: SFT/LoRA, dense evals, data prep, small pilots.
+  For the 6B pretrain, prefer Kaggle 2xT4 (free, ~3 weeks) or a small Vast
+  top-up (~$5-6 finishes the current run).
+
 ## Start
 
 One-command launch once Vast is funded (token/repo stay in env, never in git):
