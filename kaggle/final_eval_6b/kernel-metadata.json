@@ -1,0 +1,17 @@
+{
+  "id": "gkhanava/atom-zero-final-eval-6b",
+  "title": "atom-zero-final-eval-6b",
+  "code_file": "eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-tokenizer-v6",
+    "gkhanava/atom-zero-tool-sft-v1",
+    "gkhanava/atom-zero-6b-final-190600"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
