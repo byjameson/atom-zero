@@ -63,6 +63,29 @@ satisfy this gate.
   LinkedIn/X only then, and keep claims limited to measured results.
 - Record the compute used and any failed/negative results.
 
+## Gate 2 pipeline smoke (2026-12-06)
+
+The SFT data/trainer path was smoke-tested on the public 63M balanced model
+with the MBPP code corpus (`data/mbpp_code_sft/train.jsonl`, 732 rows; two
+held-out eval rows):
+
+```text
+base loss      8.2358
+control loss   8.0400  (1 step, lr 1e-5, batch 1, seq 128, CPU)
+checkpoint     tmp/sft_smoke_63m/model.pt  253,581,027 bytes
+```
+
+This validates loading, training, checkpointing and the compare path; it is
+**not** a capability result. The eval subset must be UTF-8 **without BOM**;
+`read_rows` rejects a BOM (`Unexpected UTF-8 BOM`). Use Python
+`Path.write_text(..., encoding="utf-8")`, not PowerShell
+`Set-Content -Encoding utf8`.
+
+`vast/run_sft_6b.sh` is prepared for the final 6B checkpoint: join, 1-step
+smoke, 2,000-step full fine-tune, upload the SFT checkpoint/results, run the
+Gate 2 controller eval, then destroy. It must not run until Gate 1 is
+recorded.
+
 ## Version decision (2026-12-06)
 
 The 6B run finishing is **not** a release. By the 0.1 cadence the next
