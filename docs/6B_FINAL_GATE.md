@@ -86,6 +86,13 @@ smoke, 2,000-step full fine-tune, upload the SFT checkpoint/results, run the
 Gate 2 controller eval, then destroy. It must not run until Gate 1 is
 recorded.
 
+## Kaggle T4 pipeline validation (2026-12-06)
+
+The earlier 6B-base controller eval kernel completed on a Kaggle T4:
+fresh **0/6**, MBPP **0/30**, valid 6/30, clean **5/28**, patch 6/30, tool
+gate **pass**. This validates the free-first T4 eval path; it is a mid-run
+protocol check, not the final checkpoint result.
+
 ## Checkpoint restore test (2026-12-06)
 
 The sharded `-vast-163951` backup was downloaded, joined and loaded on the PC:

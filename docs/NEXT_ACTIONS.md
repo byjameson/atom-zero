@@ -3,11 +3,14 @@
 ## Status
 
 - **Vast 4090 is live**: instance `64364835`, `$0.4015/h`, balance `$11.77`.
-- At 21:00 UTC the run was at **170,151 / 190,600** (5,303,533,568 tokens),
-  **~58.5k tok/s**, GPU 100%, 71°C.
-- Remaining ~20,450 steps ≈ 670M tokens → **~3 hours**, **~$1.5 more**.
-- Latest verified safety upload: `-vast-163951`, 13 parts / 3,439,751,748
-  bytes, sha `4556b9c2...`. The pruner keeps the latest three.
+- At 21:46 UTC the run was at **174,751 / 190,600** (5,454,266,368 tokens),
+  **~58.5k tok/s**, GPU 100%, 70°C.
+- Remaining ~15,850 steps ≈ 519M tokens → **~2.5 hours**, **~$1.2 more**.
+- Latest verified safety upload: `-vast-174551`, 13 parts / 3,439,751,748
+  bytes, sha `a3a3a67b...`. The pruner keeps the latest three.
+- Kaggle T4 eval path validated on the earlier 6B-base kernel: fresh 0/6,
+  MBPP 0/30, valid 6/30, clean 5/28, patch 6/30, tool_gate **pass**. This is
+  a mid-run protocol check, not the final checkpoint result.
 - A server-side watchdog uploads/verifies the final `-vast-190600` checkpoint
   and destroys the instance; a failed final upload stops the instance instead.
 - 87,000 is safe: `byjameson/atom-zero-6b-v6-ms-87000`, 13 parts,
