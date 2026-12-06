@@ -3,11 +3,12 @@
 ## Status
 
 - **Vast 4090 is live**: instance `64364835`, `$0.4015/h`, balance `$11.77`.
-- At 22:39 UTC the run was at **180,351 / 190,600** (5,637,767,168 tokens),
+- At 23:24 UTC the run was at **185,001 / 190,600** (5,790,138,368 tokens),
   **~58.6k tok/s**, GPU 100%, 70°C.
-- Remaining ~10,250 steps ≈ 336M tokens → **~1.6 hours**, **~$0.8 more**.
-- Latest verified safety upload: `-vast-174551`, 13 parts / 3,439,751,748
-  bytes, sha `a3a3a67b...`. The pruner keeps the latest three.
+- Remaining ~5,600 steps ≈ 184M tokens → **~50 minutes**, **~$0.4 more**.
+- Manual safety upload `-vast-185051` verified: 13 parts / 3,439,751,748
+  bytes, sha `6a4fd12e...`. The scheduled uploader also started
+  `-vast-185101`; the pruner keeps the latest three.
 - Kaggle T4 eval path validated on the earlier 6B-base kernel: fresh 0/6,
   MBPP 0/30, valid 6/30, clean 5/28, patch 6/30, tool_gate **pass**. This is
   a mid-run protocol check, not the final checkpoint result.

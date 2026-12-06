@@ -1,4 +1,4 @@
-# Checkpoint inventory (2026-12-06 21:46 UTC)
+# Checkpoint inventory (2026-12-06 23:28 UTC)
 
 HF is the source of truth. Provider volumes (Modal, ModelScope `/tmp`,
 Kaggle sessions) are ephemeral.
@@ -7,9 +7,9 @@ Kaggle sessions) are ephemeral.
 
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
+| `byjameson/atom-zero-6b-v6-ms-vast-185051` | 185,051 | 13 / 3,439,751,748 | `6a4fd12e7dbb60a0e016a7af4919b45eaf78aa3e85951fadfcb321f92106b5d4` |
 | `byjameson/atom-zero-6b-v6-ms-vast-174551` | 174,551 | 13 / 3,439,751,748 | `a3a3a67bceccb6bad7ff14f3eb9ed585d73443a30cd8eb8006a5ec6e9d64e331` |
 | `byjameson/atom-zero-6b-v6-ms-vast-163951` | 163,951 (internal 163,800) | 13 / 3,439,751,748 | `4556b9c24fb064652f7010aef054e8b711736055c704f9adec07426abef7df48` |
-| `byjameson/atom-zero-6b-v6-ms-vast-153401` | 153,401 | 13 / 3,439,751,748 | `fac6706801cd7086f0bcdd9bad10044837b4d7605c3fbb7d436f1c3c7b2ea669` |
 | `byjameson/atom-zero-6b-v6-ms-87000` | 87,000 | 13 / 3,439,752,147 | `d915314460cec58f20ff68f213ec71135371ac912543f8bea0fb86a4c6405cfd` |
 | `byjameson/atom-zero-6b-v6-ms-68800` | 68,800 | 13 / 3,439,752,147 | `780c89d461667f295a2ddc165222343ce3c6e51989c3b3d4c28b5ca08aadfa5e` |
 | `byjameson/atom-zero-6b-v6-ms-65600` | 65,600 | 13 / 3,439,752,147 | `cb2c1cd559c6b53283afb47097737b8b5739e498b2edfdbc492ca6fcadcde286` |
@@ -36,6 +36,8 @@ finite         true
 ```
 
 This verifies the sharded HF backups are restorable before the final gate.
+The scheduled uploader also started `-vast-185101` while the manual
+`-vast-185051` backup completed; the pruner will keep the latest three.
 
 ## Storage Box archive (2026-12-06)
 
