@@ -63,6 +63,16 @@ satisfy this gate.
   LinkedIn/X only then, and keep claims limited to measured results.
 - Record the compute used and any failed/negative results.
 
+## Version decision (2026-12-06)
+
+The 6B run finishing is **not** a release. By the 0.1 cadence the next
+candidate is **4.3.0**, but it ships only after Gate 1 and Gate 2 are recorded
+and the 2-of-3 seed rule passes. If the 6B base is promoted as a new base
+line, a major version (5.0.0) is also defensible; decide at the gate. 4.2.0
+remains public until then. The current release plan lists the 1.5B coding
+controller as the next batch; the 6B base is the intended lever for that code
+model, so 4.3.0 can carry it only if the code gate improves.
+
 ## Current next action
 
 Keep the A10 run advancing. `aut_2431bc843001rczqmPQKuPvaOR` (03:44 UTC) starts
