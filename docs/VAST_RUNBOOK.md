@@ -1,11 +1,11 @@
 # Vast.ai 4090 runbook — resume the 6B run
 
-Status 2026-12-06 07:50 UTC: **live on Vast**. Instance `64364835`, host
-259493 (Ontario, CA), RTX 4090 24GB, `$0.4015/h`, balance `$17.84`.
-Resumed the verified `-ms-87000` checkpoint at 07:41 UTC; first steady
-heartbeats are **52-58k tok/s** (GPU 99%, 18.8/24.6GB, 424W). ETA for the
-remaining 103,600 steps is **~17-19 hours**, cost **~$7-9**; destroy after
-the final upload.
+Status 2026-12-07 00:30 UTC: **completed**. Instance `64364835` reached
+**190,600 / 190,600** at ~00:15 UTC and the watchdog destroyed it
+(`vastai show instances` returns `NO_INSTANCES`). Final checkpoint:
+`byjameson/atom-zero-6b-v6-ms-vast-190600`, 13 parts / 3,439,751,748 bytes,
+sha `9dcdd178...`, internal step 190,600, finite. The run averaged
+**52-58k tok/s** and cost roughly **$8-9** of the balance.
 
 The live run uses the new `vast/run_6b.sh`: training saves locally every 200
 steps, a separate uploader pushes a unique `-vast-<step>` checkpoint every

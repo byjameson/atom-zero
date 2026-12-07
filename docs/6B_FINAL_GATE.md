@@ -18,7 +18,26 @@ parser/protocol result, **not** a capability claim and not the final gate.
    validation row.
 4. Heartbeat/train log agree on the step and 32,768-token/step schedule.
 
-## Gate 1 — full dense controller eval
+## Final checkpoint verified (2026-12-07 00:30 UTC)
+
+`-vast-190600` is on HF and was joined/loaded locally:
+
+```text
+step           190,600 / 190,600
+seen           5,973,606,400
+total_steps    190,600
+config         14 layers, dim 1280, 16 heads, ff 5120, seq 512
+params         297,113,600
+state tensors  173
+nonfinite      0
+bytes          3,439,751,748
+sha256         9dcdd178... (manifest match)
+Vast instance  NO_INSTANCES (watchdog destroyed it)
+```
+
+Preconditions 1-4 for the final gate are satisfied. Gate 1 is next.
+
+## Gate 1 - full dense controller eval
 
 Run `colab/ms_eval_6b.sh` with the GPU to itself (no trainer):
 
@@ -131,13 +150,14 @@ remains public until then. The current release plan lists the 1.5B coding
 controller as the next batch; the 6B base is the intended lever for that code
 model, so 4.3.0 can carry it only if the code gate improves.
 
-## Current next action (2026-12-06)
+## Current next action (2026-12-07)
 
-The 6B run is on Vast; the server-side watchdog uploads/verifies the final
-`-vast-190600` checkpoint and destroys the instance. Post-run is free-first:
+The final `-vast-190600` checkpoint is verified and the Vast instance is
+destroyed. Post-run is free-first:
 
-- **01:30 UTC** — prepare the private Kaggle dataset
-  `gkhanava/atom-zero-6b-final-190600` (`aut_24d3117510011iMjhfPMlBUH4v`).
+- **now** — the private Kaggle dataset
+  `gkhanava/atom-zero-6b-final-190600` is being created from the final
+  checkpoint; the 01:30 prep automation was removed to avoid a duplicate.
 - **03:00 UTC** — Gate 1 dense eval on Kaggle T4
   (`kaggle/final_eval_6b`, `aut_24d3172490015OwjRUbp0WNcKo`); Vast
   `vast/run_eval_6b.sh` is the fallback.
