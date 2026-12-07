@@ -109,6 +109,21 @@ def main() -> int:
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(args.base, trust_remote_code=True)
+    if not getattr(tokenizer, "chat_template", None):
+        template = None
+        local = Path(args.base) / "chat_template.jinja"
+        if local.is_file():
+            template = local.read_text(encoding="utf-8")
+        else:
+            try:
+                from huggingface_hub import hf_hub_download
+                template = Path(hf_hub_download(
+                    args.base, "chat_template.jinja")).read_text(
+                        encoding="utf-8")
+            except Exception:
+                template = None
+        if template:
+            tokenizer.chat_template = template
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     pad_id = tokenizer.pad_token_id
