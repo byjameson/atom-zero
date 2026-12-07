@@ -49,6 +49,26 @@ Run `colab/ms_eval_6b.sh` with the GPU to itself (no trainer):
 Gate 1 is diagnostic: passing it is necessary before a capability statement,
 not sufficient for a release.
 
+### Gate 1 result (2026-12-07 04:15 UTC) - PASS (protocol only)
+
+Run on Vast 4090 instance 64504437 from the verified `-vast-190600`
+checkpoint; JSON is `research/results/two_model_eval_6b_final.json`
+(sha256 `30300519...`) and is uploaded as
+`two_model_eval_6b_step190600.json` to `byjameson/atom-zero-6b-v6-ms-vast`.
+
+```text
+fresh  pass 0/6   valid 6   clean 6   patch 3
+mbpp   pass 0/30  valid 30  clean 29  patch 26
+tool_gate  fresh_clean 6/5, mbpp_clean 29/24 -> pass
+report_6b_eval.py --require-tool-gate exit 0
+instance   64504437 destroyed by the script
+```
+
+The protocol/tool gate passes, but exact task passes are **0/6 and 0/30**,
+identical to the raw-base baseline. This is a parser/protocol result, not a
+coding-capability claim; the 6B pretrain did not improve task solving on its
+own.
+
 ## Gate 2 — real SFT
 
 Only after Gate 1. Use the completed 6B checkpoint, not the 300M released
@@ -150,18 +170,17 @@ remains public until then. The current release plan lists the 1.5B coding
 controller as the next batch; the 6B base is the intended lever for that code
 model, so 4.3.0 can carry it only if the code gate improves.
 
-## Current next action (2026-12-07)
+## Current next action (2026-12-07 04:20 UTC)
 
-The final `-vast-190600` checkpoint is verified and the Vast instance is
-destroyed. Post-run is free-first:
+Gate 1 is recorded (protocol pass, 0/6 and 0/30 exact). The final
+`-vast-190600` checkpoint and the Gate 1 JSON are on HF. Gate 2 is running:
 
-- **now** — the private Kaggle dataset
-  `gkhanava/atom-zero-6b-final-190600` is being created from the final
-  checkpoint; the 01:30 prep automation was removed to avoid a duplicate.
-- **03:00 UTC** — Gate 1 dense eval on Kaggle T4
-  (`kaggle/final_eval_6b`, `aut_24d3172490015OwjRUbp0WNcKo`); Vast
-  `vast/run_eval_6b.sh` is the fallback.
-- **06:00 UTC** — Gate 2 SFT + eval on Kaggle T4
-  (`kaggle/final_sft_6b`, `aut_24d317250001wStwRxhfO42Fto`); Vast
-  `vast/run_sft_6b.sh` is the fallback.
+- **now** — Gate 2 SFT + eval on Vast instance **64509291**
+  (`vast/run_sft_6b.sh`, known-good 4090 host): 1-step smoke, 2,000-step
+  full fine-tune, upload to `atom-zero-6b-v6-ms-vast-sft-2000`, controller
+  eval, JSON upload, self-destroy.
+- **05:30 UTC** — automation `aut_24eb74ac40012pYKesU3mLLkqj` checks the SFT
+  checkpoint/JSON and runs `scripts/release_6b_gate.py` if both gates exist.
+- Kaggle T4 kernels are still QUEUED; they remain the free fallback and were
+  not duplicated.
 - No release until Gate 1 and Gate 2 are recorded; no ASI/RSI claim.
