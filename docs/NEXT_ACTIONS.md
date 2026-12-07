@@ -82,6 +82,15 @@
   container after 15 minutes; destroyed it (`INSTANCES 0`). The OOD controller
   eval is deferred until a host with a cached image or Nebius L40S capacity is
   available. Local repair/soup evaluations do not depend on it.
+- **Nebius L40S OOD eval (2026-12-07 12:49 UTC)**: after fixing the image's
+  torch/CUDA mismatch (torch 2.7.0+cu128), the 8k SFT checkpoint gave fresh
+  **0/6**, MBPP **0/30**, valid 6/30, clean 6/29, patch 3/28, tool gate
+  **pass**. Raising `--max-new` from 128 to 512 did not produce an OOD task
+  pass; Gate 2 still has no coding-capability improvement.
+  `research/results/two_model_eval_6b_sft_v2_512.json`.
+- The repair checkpoint (`atom-zero-6b-v6-ms-vast-sft-repair-3k`) is being
+  uploaded for the same Nebius controller eval; the local 72-task repair A/B
+  is generating in parallel.
 - Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
   `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
   `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
