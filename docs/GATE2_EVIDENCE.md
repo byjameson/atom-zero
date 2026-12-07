@@ -29,7 +29,7 @@ evidence table, not a release approval.
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
 | 1.5B zero-shot code backend | - | - | 0/30 | pass |
 | 1.5B code LoRA, 600 steps | - | - | 0/30 | pass |
-| 1.5B code LoRA, 2.5k steps | - | - | pending | - |
+| 1.5B code LoRA, 2.5k steps | - | - | 0/30 | pass |
 
 Every OOD run has valid 30/30 and clean 29-30/30, patch 28; the protocol is
 healthy, the task solving is not.
@@ -42,8 +42,10 @@ healthy, the task solving is not.
 - The repair model is the only paired held-out functional gain (7 -> 13 of 72)
   and it is in-distribution; the soup is the best single 287M in-distribution
   result (8/82). Neither transfers to the OOD MBPP 11-40 split.
-- The 1.5B zero-shot and 600-step LoRA also fail OOD, so the current evidence
-  points at capacity/data-distribution rather than a single SFT bug.
+- The 1.5B zero-shot and both code LoRAs (600 and 2.5k steps) also fail OOD, so
+  the current evidence points at capacity/data-distribution rather than a
+  single SFT bug. The 2.5k run trained 2 epochs (3.9M tokens) and still got
+  0/30; it is not an under-training artifact.
 
 ## What would change the verdict
 

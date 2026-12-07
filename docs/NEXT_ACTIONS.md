@@ -120,6 +120,17 @@
   (~0.5 epoch, 1.1M tokens) does not change OOD task solving. A 2,500-step
   run (~2 epochs) is training on the same L40S; `two_model_eval_15b_lora2k_512.json`
   is the next result.
+- **2.5k LoRA result (2026-12-07 15:46 UTC)**: 2 epochs (3.9M tokens, loss
+  ~0.11-0.18), merged, then the same OOD eval: fresh 0/6, MBPP **0/30**,
+  valid 30/30, clean 30/30, patch 28, tool gate pass. Training length is not
+  the blocker. Nebius instance deleted; `INSTANCES 0`.
+- **Conclusion (2026-12-07 15:50 UTC)**: every available variant (287M old,
+  8k, repair, soup; 1.5B zero-shot, 600-step and 2.5k-step code LoRA) is
+  **0/30 on OOD MBPP 11-40**. The current line cannot support a Gate 2
+  capability claim or 4.3.0. Next options: (a) use a code-specialized base
+  (e.g. a code-pretrained 1.5B/7B) as a reality check/teacher and distill into
+  Atom Zero, or (b) a larger code-focused pretrain with a code-aware
+  tokenizer. Both are new branches, not incremental SFT.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
