@@ -65,6 +65,14 @@
   produced from 730 variants (`data/repair_sft`, mixed 50/50 with the 732
   MBPP rows). A 3,000-step repair fine-tune from the old 7/82 SFT is running
   locally (`tmp/sft_repair_3k`).
+- **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
+  mutated the same way; the VM kept 72 that fail with real errors
+  (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
+  repair checkpoint will both generate on these 72 prompts at fixed 512
+  tokens and run the MBPP tests, giving a direct repair pass delta.
+- Cloud recheck relaunched on Vast **64571427** (host 7517081, Ireland,
+  `runtime` image) after the first host stalled in image pull; same
+  `max-new 512` MBPP 11-40 + fresh-6 protocol.
 - Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
   `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
   `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
