@@ -92,6 +92,29 @@ The local 500-step 300M run (`tmp/local_sft_500.json`, eval loss
 1.9154 -> 0.7877, exact match 0/82) is a capacity baseline only and does not
 satisfy this gate.
 
+### Gate 2 checkpoint verified (2026-12-07 06:10 UTC)
+
+The 2,000-step SFT finished on Vast 4090 instance 64512675 and was uploaded
+to `byjameson/atom-zero-6b-v6-ms-vast-sft-2000`:
+
+```text
+model.pt       1,188,495,487 bytes
+sha256         e408318c... (local download)
+tensors        173
+params         297,113,600 (286,627,840 trainable; tied embedding excluded)
+nonfinite      0
+config         14 layers, dim 1280, 16 heads, ff 5120, seq 512
+freeze         none (full fine-tune)
+steps          2,000, seed 13, lr 2e-6, batch 1, max-seq 256
+train loss     0.4681
+eval loss      1.723819 -> 0.572330 (base -> SFT)
+eval ppl       5.6059 -> 1.7724
+exact match    0/82 -> 0/82 (max-new 64)
+```
+
+The loss/ppl improve but exact match does not; the dense controller eval is
+running to record fresh/MBPP pass and the tool gate.
+
 ## Gate 3 — claim/release discipline
 
 - Apply the existing **2-of-3 seed** rule to any capability claim.

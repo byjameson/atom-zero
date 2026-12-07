@@ -10,16 +10,20 @@
   is on HF; fresh pass **0/6**, MBPP pass **0/30**, valid 6/30, clean 6/29,
   patch 3/26, tool gate **pass** (`report_6b_eval.py` exit 0). This equals
   the raw-base baseline and is **not** a capability claim.
-- Next: Gate 2 SFT + eval is running on Vast instance **64509291**
-  (`vast/run_sft_6b.sh`); the 05:30 UTC automation
-  `aut_24eb74ac40012pYKesU3mLLkqj` checks the uploads.
+- **Gate 2 SFT trained and checkpoint verified**: `atom-zero-6b-v6-ms-vast-sft-2000/model.pt`,
+  1,188,495,487 bytes, sha256 `e408318c...`, 173 tensors, 297,113,600 params,
+  **0 nonfinite**, full fine-tune 2,000 steps (loss 0.4681); eval loss
+  1.7238 -> 0.5723, exact match 0/82 -> 0/82. The dense controller eval is
+  running on instance **64512675**; JSON upload follows.
+- Next: the 06:30 UTC automation `aut_24f07cb0b0015uOL2Fi3Wge17F` verifies
+  the SFT JSON and runs the Gate 3 report.
 - No release/ASI claim yet.
 
 ## Post-run (free-first)
 
 | UTC | Job | Automation |
 |---|---|---|
-| 05:30 | Gate 2 SFT result check; Gate 3 report if both JSONs exist | `aut_24eb74ac40012pYKesU3mLLkqj` |
+| 06:30 | Gate 2 SFT JSON check; Gate 3 report if both JSONs exist | `aut_24f07cb0b0015uOL2Fi3Wge17F` |
 
 - Kaggle kernels: `kaggle/final_eval_6b`, `kaggle/final_sft_6b` (private T4,
   dataset-mounted checkpoint). Both were still QUEUED after hours, so the
