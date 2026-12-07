@@ -19,6 +19,9 @@ fi
 export HF_TOKEN
 export HF_ENDPOINT=https://huggingface.co
 export HF_HUB_DISABLE_XET=1
+# hf_transfer parallelizes large uploads; the default HTTP path on some Vast
+# hosts is ~0.5-1 MB/s. Keep it optional so a missing wheel cannot fail the run.
+export HF_HUB_ENABLE_HF_TRANSFER=1
 export PYTHONPATH=/workspace/atom-zero:/workspace/atom-zero/src
 
 trap 'echo "SFT failed; stopping the instance"; command -v vastai >/dev/null 2>&1 && vastai stop instance "$CID" --api-key "$KEY" || true' ERR
@@ -30,7 +33,7 @@ cd atom-zero
 
 pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.13.2" accelerate tokenizers \
-  "huggingface_hub>=0.23" "numpy<2" vastai
+  "huggingface_hub>=0.23" "numpy<2" hf_transfer vastai
 pip uninstall -y torchvision || true
 
 python scripts/join_parts.py --repo "$CKPT_REPO" --out /workspace/sft_base/model.pt
