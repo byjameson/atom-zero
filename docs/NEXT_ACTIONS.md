@@ -131,6 +131,13 @@
   (e.g. a code-pretrained 1.5B/7B) as a reality check/teacher and distill into
   Atom Zero, or (b) a larger code-focused pretrain with a code-aware
   tokenizer. Both are new branches, not incremental SFT.
+- **Code reality check (2026-12-07 15:55 UTC)**: a Nebius H100 runs
+  **Qwen2.5-Coder-1.5B-Instruct** as the code backend with the same tool
+  policy and MBPP 11-40 + fresh-6 protocol (`nebius/run_code_reality.sh`,
+  output `two_model_eval_qwen25coder15b_512.json`). If it passes, the task and
+  protocol are solvable and the model can act as a verifier-filtered teacher
+  for distillation into Atom Zero; if it also gets 0/30, the harness/prompt
+  needs fixing before any model conclusion.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
