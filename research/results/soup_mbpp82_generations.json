@@ -1,0 +1,586 @@
+{
+ "checkpoint": "tmp\\sft_soup",
+ "data": "data\\mbpp_code_sft\\eval.jsonl",
+ "examples": 82,
+ "max_new": 512,
+ "exact_match": 0,
+ "compile_ok": 80,
+ "def_ok": 82,
+ "elapsed_seconds": 489.5,
+ "records": [
+  {
+   "task": "mbpp_601",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def __init__(self, a, b): \r\n    self.a = a \r\n    self.b = b \r\n    self.longest_chain = None \r\n    self.last_chain = None \r\n    self.chain = None \r\n    self.last_chain = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length = None \r\n    self.chain_length"
+  },
+  {
+   "task": "mbpp_611",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def max_of_nth(test_list, N):\r\n  res = [0 for i in range(N)]\r\n  for i in range(N):\r\n    res[i] = max(res[i - 1], res[i])\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_621",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def increment_numerics(test_list, K):\r\n  res = [i for i in test_list if i > K]\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_631",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "import re\r\ndef replace_spaces(text):\r\n  return re.sub('[^a-zA-Z0-9]', '', text)"
+  },
+  {
+   "task": "mbpp_641",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def is_nonagonal(n): \r\n    if (n == 0): \r\n        return False\r\n    else: \r\n        return True"
+  },
+  {
+   "task": "mbpp_651",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_subset(test_tup1, test_tup2):\r\n  res = all(test_tup1 == test_tup2 for test_tup1, test_tup2 in zip(test_tup1, test_tup2))\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_661",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def max_sum_of_three_consecutive(arr, n): \r\n    max_sum = 0\r\n    for i in range(n): \r\n        if arr[i] > arr[i + 1]: \r\n            max_sum = max(max_sum, arr[i]) \r\n    return max_sum"
+  },
+  {
+   "task": "mbpp_671",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def get_Pos_Of_Right_most_Set_Bit(n): \r\n    if n == 0: \r\n        return 0\r\n    else: \r\n        return n - 1"
+  },
+  {
+   "task": "mbpp_681",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def smallest_Divisor(n): \r\n    if n == 1: \r\n        return 1\r\n    else: \r\n        return n - 1"
+  },
+  {
+   "task": "mbpp_691",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def group_element(test_list):\r\n  res = tuple(sorted(test_list))\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_701",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def equilibrium_index(arr):\r\n    arr.sort()\r\n    return arr[0]"
+  },
+  {
+   "task": "mbpp_711",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def product_Equal(n): \r\n    if n % 2 == 0: \r\n        return True\r\n    else: \r\n        return False"
+  },
+  {
+   "task": "mbpp_721",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def maxAverageOfPath(cost, N):\r\n    if cost < 0:\r\n        return -1\r\n    else:\r\n        return max(cost, N)"
+  },
+  {
+   "task": "mbpp_731",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def lateralsurface_cone(r,h):\r\n  lateralsurface_area = 2 * r * r * h\r\n  return lateralsurface_area"
+  },
+  {
+   "task": "mbpp_741",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def all_Characters_Same(s):\r\n    return all(char == s[i] for i in range(len(s)))"
+  },
+  {
+   "task": "mbpp_751",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_min_heap(arr, i):\r\n    if arr[i] < arr[i - 1]:\r\n        return False\r\n    return True"
+  },
+  {
+   "task": "mbpp_761",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def arc_length(d,a):\r\n    return (d*a) / (2*a)"
+  },
+  {
+   "task": "mbpp_771",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_expression(exp): \r\n    if (exp == 0): \r\n        return True\r\n    else: \r\n        return False"
+  },
+  {
+   "task": "mbpp_781",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def count_Divisors(n): \r\n    divisors = [1] * (n + 1) \r\n    for i in range(2, n + 1): \r\n        if (i % i == 0): \r\n            divisors[i] += 1\r\n    return divisors"
+  },
+  {
+   "task": "mbpp_791",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def remove_nested(test_tup):\r\n  res = tuple(sorted(test_tup))\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_801",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def test_three_equal(x,y,z):\r\n    if (x == y):\r\n        return 1\r\n    else:\r\n        return 0"
+  },
+  {
+   "task": "mbpp_811",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_identical(test_list1, test_list2):\r\n  res = all(test_list1 == test_list2)\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_821",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def merge_dictionaries(dict1,dict2):\r\n    result = dict1.copy()\r\n    result.update(dict2)\r\n    return result"
+  },
+  {
+   "task": "mbpp_831",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def count_Pairs(arr,n): \r\n    count = 0\r\n    for i in range(n): \r\n        for j in range(i + 1,n): \r\n            if arr[i] == arr[j]: \r\n                count += 1\r\n    return count"
+  },
+  {
+   "task": "mbpp_841",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def get_inv_count(arr, n): \r\n    count = 0\r\n    for i in range(n): \r\n        for j in range(i): \r\n            if arr[i] == arr[j]: \r\n                count += 1\r\n    return count"
+  },
+  {
+   "task": "mbpp_851",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def Sum_of_Inverse_Divisors(N,Sum): \r\n    sum = Sum / N \r\n    return sum"
+  },
+  {
+   "task": "mbpp_861",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "import re\r\ndef anagram_lambda(texts,str):\r\n    return [lambda x: x[0] == str[0] for x in texts]"
+  },
+  {
+   "task": "mbpp_871",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def are_Rotations(string1,string2):\r\n    if (string1 == string2):\r\n        return True\r\n    else:\r\n        return False"
+  },
+  {
+   "task": "mbpp_881",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def sum_even_odd(list1):\r\n  sum = 0\r\n  for i in list1:\r\n    sum += i\r\n  return sum"
+  },
+  {
+   "task": "mbpp_891",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def same_Length(A,B):\r\n    if (A == B):\r\n        return True\r\n    else:\r\n        return False"
+  },
+  {
+   "task": "mbpp_901",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def smallest_multiple(n): \r\n    if n < 2: \r\n        return 1\r\n    else: \r\n        return n // 2"
+  },
+  {
+   "task": "mbpp_911",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def maximum_product(nums):\r\n    max_product = 0\r\n    for num in nums:\r\n        if num > max_product:\r\n            max_product = num\r\n    return max_product"
+  },
+  {
+   "task": "mbpp_921",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def chunk_tuples(test_tup, N):\r\n  res = []\r\n  for i in range(0, N):\r\n    res.append(test_tup[i])\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_931",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def sum_series(number):\r\n  sum = 0\r\n  for i in range(1, number+1):\r\n    sum += i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i*i"
+  },
+  {
+   "task": "mbpp_941",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def count_elim(num):\r\n    result = [tuple(ele) for ele in num]\r\n    return result"
+  },
+  {
+   "task": "mbpp_951",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def max_similar_indices(test_list1, test_list2):\r\n  res = [(i, j) for i, j in zip(test_list1, test_list2)]\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_961",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def roman_to_int(s):\r\n    roman_num = int(s)\r\n    return roman_num"
+  },
+  {
+   "task": "mbpp_971",
+   "match": false,
+   "compile_ok": false,
+   "def_ok": true,
+   "generated": "def maximum_segments(n, a, b, c): \r\n    if (n == 0): \r\n        return 0\r\n    if (n == 1): \r\n        return 1\r\n    if (n == 2): \r\n        return 2 \r\n    if (n == 3): \r\n        return 3 \r\n    if (n == 4): \r\n        return 4 \r\n    if (n == 5): \r\n        return 5 \r\n    if (n == 6): \r\n        return 6 \r\n    if (n == 7): \r\n        return 7 \r\n    if (n == 8): \r\n        return 8 \r\n    if (n == 9): \r\n        return 9 \r\n    if (n == 10): \r\n        return 10 \r\n    if (n == 11): \r\n        return 11 \r\n    if (n == 12): \r\n        return 12 \r\n    if (n == 13): \r\n        return 13 \r\n    if (n == 14): \r\n        return 14 \r\n    if (n == 15): \r\n        return 15 \r\n    if (n == 16): \r\n        return 16 \r\n    if (n == 17): \r\n        return 17 \r\n    if (n == 18): \r\n        return 18 \r\n    if (n == 19): \r\n        return 19 \r\n    if (n == 20):"
+  },
+  {
+   "task": "mbpp_517",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def largest_pos(list1):\r\n    max_num = 0\r\n    for num in list1:\r\n        if num > max_num:\r\n            max_num = num\r\n    return max_num"
+  },
+  {
+   "task": "mbpp_527",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def get_pairs_count(arr, n, sum):\r\n    count = 0\r\n    for i in range(n):\r\n        for j in range(i + 1, n):\r\n            if arr[i] + arr[j] == sum:\r\n                count += 1\r\n    return count"
+  },
+  {
+   "task": "mbpp_537",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def first_repeated_word(str1):\r\n    return str1[0] + str1[1:]"
+  },
+  {
+   "task": "mbpp_107",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def count_Hexadecimal(L,R):\r\n    count = 0\r\n    for i in range(L):\r\n        if (i % 2 == 0):\r\n            count += 1\r\n    return count"
+  },
+  {
+   "task": "mbpp_117",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def list_to_float(test_list):\r\n  res = list(map(float, test_list))\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_127",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def multiply_int(x, y):\r\n    result = x * y\r\n    return result"
+  },
+  {
+   "task": "mbpp_137",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def zero_count(nums):\r\n    result = 0\r\n    for num in nums:\r\n        result = result * num\r\n    return result"
+  },
+  {
+   "task": "mbpp_147",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def max_path_sum(tri, m, n): \r\n    max_path = 0\r\n    for i in range(m, n + 1): \r\n        if tri[i] > 0: \r\n            max_path = max(max_path, tri[i]) \r\n    return max_path"
+  },
+  {
+   "task": "mbpp_157",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def encode_list(list1):\r\n    return list1[:len(list1)]"
+  },
+  {
+   "task": "mbpp_167",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def next_Power_Of_2(n): \r\n    if n < 2: \r\n        return 1\r\n    return next(i for i in range(2, n + 1))"
+  },
+  {
+   "task": "mbpp_177",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def answer(L,R):\r\n    if (L == 0):\r\n        return 1\r\n    else:\r\n        return (L * (R - 1))"
+  },
+  {
+   "task": "mbpp_187",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def longest_common_subsequence(X, Y, m, n):\r\n    if (X == Y):\r\n        return m\r\n    else:\r\n        return longest_common_subsequence(X, Y, m, n - 1)"
+  },
+  {
+   "task": "mbpp_197",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def find_exponentio(test_tup1, test_tup2):\r\n  res = tuple(map(lambda x: x * x, test_tup1, test_tup2))\r\n  return (res)"
+  },
+  {
+   "task": "mbpp_207",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def find_longest_repeating_subseq(str):\r\n    str = str.replace(' ','')\r\n    str = str.replace('\\n','')\r\n    str = str.replace('\\r','')\r\n    str = str.replace('\\n','')\r\n    return str"
+  },
+  {
+   "task": "mbpp_217",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def first_Repeated_Char(str):\r\n    str = str.replace(' ','')\r\n    return str"
+  },
+  {
+   "task": "mbpp_227",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def min_of_three(a,b,c): \r\n    if (a == b == c): \r\n        return a \r\n    else: \r\n        return min(a,b,c)"
+  },
+  {
+   "task": "mbpp_237",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_occurences(test_list):\r\n    result = set()\r\n    for test_list in test_list:\r\n        for test_num in test_list:\r\n            if test_num in result:\r\n                result.add(test_num)\r\n    return result"
+  },
+  {
+   "task": "mbpp_247",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def lps(str):\r\n    lps = [''.join(e for e in str if e.isalnum()), ''.join(e for e in str if e.isspace())]\r\n    return lps"
+  },
+  {
+   "task": "mbpp_257",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def swap_numbers(a,b): \r\n    a = a \r\n    b = b \r\n    a = a \r\n    b = b \r\n    a = a \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    a = b \r\n    b = b \r\n    b = b \r\n    a"
+  },
+  {
+   "task": "mbpp_267",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def square_Sum(n): \r\n    sum = 0\r\n    for i in range(1,n+1): \r\n        sum += i * i"
+  },
+  {
+   "task": "mbpp_277",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def dict_filter(dict,n):\r\n    return dict.filter(dict.values(n))"
+  },
+  {
+   "task": "mbpp_287",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def square_Sum(n): \r\n    sum = 0\r\n    for i in range(1,n+1): \r\n        sum += i*i*i*i*i*i"
+  },
+  {
+   "task": "mbpp_297",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def flatten_list(list1):\r\n    result = []\r\n    for item in list1:\r\n        result.append(item)\r\n    return result"
+  },
+  {
+   "task": "mbpp_307",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def colon_tuplex(tuplex,m,n):\r\n    return tuplex[:m] + tuplex[m:n]"
+  },
+  {
+   "task": "mbpp_317",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def modified_encode(alist):\r\n    return [x[0] for x in alist]"
+  },
+  {
+   "task": "mbpp_327",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def check_isosceles(x,y,z):\r\n    if (x == y):\r\n        return True\r\n    else:\r\n        return False"
+  },
+  {
+   "task": "mbpp_337",
+   "match": false,
+   "compile_ok": false,
+   "def_ok": true,
+   "generated": "import re\r\ndef text_match_word(text):"
+  },
+  {
+   "task": "mbpp_347",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def count_Squares(m,n): \r\n    if (m == 0): \r\n        return 1\r\n    else: \r\n        return (m * n)"
+  },
+  {
+   "task": "mbpp_357",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def find_max(test_list):\r\n  max_val = max(test_list)\r\n  return max_val"
+  },
+  {
+   "task": "mbpp_367",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def __init__(self, data):\r\n    self.data = data \r\n    self.left = None \r\n    self.right = None \r\n    self.is_balanced = False \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.data = data \r\n    self.left = None \r\n    self.right = None \r\n    self.is_balanced = False \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.data = data \r\n    self.left = None \r\n    self.right = None \r\n    self.is_balanced = False \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True \r\n    self.is_balanced = True"
+  },
+  {
+   "task": "mbpp_377",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def remove_Char(s,c): \r\n    return s[:c]"
+  },
+  {
+   "task": "mbpp_387",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def even_or_odd(N): \r\n    if (N % 2 == 0): \r\n        return True\r\n    else: \r\n        return False"
+  },
+  {
+   "task": "mbpp_397",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def median_numbers(a,b,c): \r\n    if (a == b): \r\n        return c \r\n    else: \r\n        return a + b"
+  },
+  {
+   "task": "mbpp_407",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def rearrange_bigger(n): \r\n    result = 0\r\n    for i in range(n): \r\n        result = result * i \r\n    return result"
+  },
+  {
+   "task": "mbpp_417",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def group_tuples(Input): \r\n    result = [] \r\n    for i in Input: \r\n        result.append(i) \r\n    return result"
+  },
+  {
+   "task": "mbpp_427",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "import re\r\ndef change_date_format(dt):\r\n    return re.sub('[-+]', '', dt)"
+  },
+  {
+   "task": "mbpp_437",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def remove_odd(str1):\r\n    str2 = str1.replace(' ','')\r\n    return str2"
+  },
+  {
+   "task": "mbpp_447",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def cube_nums(nums):\r\n    result = [x**2 for x in nums]\r\n    return result"
+  },
+  {
+   "task": "mbpp_457",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def Find_Min(lst): \r\n    min_length = min(len(x) for x in lst) \r\n    return min_length"
+  },
+  {
+   "task": "mbpp_467",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def decimal_to_Octal(deciNum):\r\n    return (deciNum * 10)"
+  },
+  {
+   "task": "mbpp_477",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def is_lower(string):\r\n    return string.lower() == ''\r\ndef convert_to_lower(string):\r\n    return convert_to_lower(string)"
+  },
+  {
+   "task": "mbpp_487",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def sort_tuple(tup):\r\n    result = tuple(sorted(tup))\r\n    return result"
+  },
+  {
+   "task": "mbpp_497",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def surfacearea_cone(r,h):\r\n  surfacearea=2*r*h\r\n  return surfacearea"
+  },
+  {
+   "task": "mbpp_507",
+   "match": false,
+   "compile_ok": true,
+   "def_ok": true,
+   "generated": "def remove_words(list1, removewords):\r\n    result = list(filter(lambda x: x not in removewords, list1))\r\n    return result"
+  }
+ ]
+}

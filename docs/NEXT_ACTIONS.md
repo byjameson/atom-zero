@@ -98,6 +98,11 @@
   `two_model_eval_15b_hf_512.json`. If zero-shot is non-zero, the next step is
   a code LoRA on the 1.5B (`research/train_sft_lora.py`) and a fused
   controller eval.
+- **Model soup (2026-12-07 13:30 UTC)**: averaging the old MBPP-only SFT and
+  the 8k SFT 50/50 gives **8/82 pass** (compile 80/82), the best single 287M
+  result (old 7/82, new 5/82; oracle union 10/82). Evidence:
+  `research/results/soup_mbpp82_*`. This is an in-distribution ensemble
+  result, not an OOD/Gate 2 claim.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
