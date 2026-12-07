@@ -1,0 +1,39 @@
+{
+ "old_passes": [
+  "mbpp_127",
+  "mbpp_397",
+  "mbpp_457",
+  "mbpp_477",
+  "mbpp_517",
+  "mbpp_527",
+  "mbpp_811"
+ ],
+ "new_passes": [
+  "mbpp_127",
+  "mbpp_377",
+  "mbpp_741",
+  "mbpp_811",
+  "mbpp_821"
+ ],
+ "union": [
+  "mbpp_127",
+  "mbpp_377",
+  "mbpp_397",
+  "mbpp_457",
+  "mbpp_477",
+  "mbpp_517",
+  "mbpp_527",
+  "mbpp_741",
+  "mbpp_811",
+  "mbpp_821"
+ ],
+ "intersection": [
+  "mbpp_127",
+  "mbpp_811"
+ ],
+ "old_count": 7,
+ "new_count": 5,
+ "union_count": 10,
+ "examples": 82,
+ "note": "oracle test-verified best-of-2, not a single-model claim"
+}
