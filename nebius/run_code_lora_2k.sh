@@ -6,6 +6,7 @@ set -a
 . /workspace/hf.env
 set +a
 source /workspace/venv/bin/activate
+pip install -q pytest
 export PYTHONPATH=/workspace/atom-zero:/workspace/atom-zero/src
 
 python research/train_sft_lora.py \

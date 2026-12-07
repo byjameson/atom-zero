@@ -7,6 +7,7 @@ set -a
 . /workspace/hf.env
 set +a
 source /workspace/venv/bin/activate
+pip install -q pytest
 export PYTHONPATH=/workspace/atom-zero:/workspace/atom-zero/src
 
 while [ ! -f /workspace/OLD_EVAL_DONE ]; do
