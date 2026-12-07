@@ -13,17 +13,24 @@
 - **Gate 2 SFT trained and checkpoint verified**: `atom-zero-6b-v6-ms-vast-sft-2000/model.pt`,
   1,188,495,487 bytes, sha256 `e408318c...`, 173 tensors, 297,113,600 params,
   **0 nonfinite**, full fine-tune 2,000 steps (loss 0.4681); eval loss
-  1.7238 -> 0.5723, exact match 0/82 -> 0/82. The dense controller eval is
-  running on instance **64512675**; JSON upload follows.
-- Next: the 06:30 UTC automation `aut_24f07cb0b0015uOL2Fi3Wge17F` verifies
-  the SFT JSON and runs the Gate 3 report.
-- No release/ASI claim yet.
+  1.7238 -> 0.5723, exact match 0/82 -> 0/82.
+- **Gate 2 eval complete (protocol only)**: `two_model_eval_6b_sft.json`
+  (sha256 `9bd7b4dc...`) matches Gate 1 exactly: fresh 0/6, MBPP 0/30,
+  valid 6/30, clean 6/29, patch 3/26, tool gate pass. The eval instance
+  64512675 destroyed itself; `vastai show instances` -> `NO_INSTANCES`.
+- `release_6b_gate.py`: task pass delta **0**,
+  `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
+  **No 4.3.0 release; no ASI/RSI claim.**
+- Next options: (a) keep 4.2.0 as public and diagnose why valid clean
+  patches fail tests (raise max-new / inspect generated patches),
+  (b) run SFT seeds 17 and 23 for the 2-of-3 rule before any claim.
+  The 6B base remains a new base line but has not shown coding skill.
 
 ## Post-run (free-first)
 
 | UTC | Job | Automation |
 |---|---|---|
-| 06:30 | Gate 2 SFT JSON check; Gate 3 report if both JSONs exist | `aut_24f07cb0b0015uOL2Fi3Wge17F` |
+| 06:30 | Gate 2 SFT JSON check; Gate 3 report if both JSONs exist | `aut_24f07cb0b0015uOL2Fi3Wge17F` (fired) |
 
 - Kaggle kernels: `kaggle/final_eval_6b`, `kaggle/final_sft_6b` (private T4,
   dataset-mounted checkpoint). Both were still QUEUED after hours, so the

@@ -8,6 +8,7 @@ Kaggle sessions) are ephemeral.
 | Repo | Step | Parts / bytes | SHA-256 |
 |---|---|---|---|
 | `byjameson/atom-zero-6b-v6-ms-vast-190600` | **190,600** | 13 / 3,439,751,748 | `9dcdd178830b838e60ede240c51ee3cd8964351967e09a28933c65531a06c54b` |
+| `byjameson/atom-zero-6b-v6-ms-vast-sft-2000` | 2,000 SFT | 1 / 1,188,495,487 | `e408318cb19d1eab4eadf9e726d1772d603df44ad7279214d9814594820fd701` |
 | `byjameson/atom-zero-6b-v6-ms-vast-185051` | 185,051 | 13 / 3,439,751,748 | `6a4fd12e7dbb60a0e016a7af4919b45eaf78aa3e85951fadfcb321f92106b5d4` |
 | `byjameson/atom-zero-6b-v6-ms-vast-174551` | 174,551 | 13 / 3,439,751,748 | `a3a3a67bceccb6bad7ff14f3eb9ed585d73443a30cd8eb8006a5ec6e9d64e331` |
 | `byjameson/atom-zero-6b-v6-ms-vast-163951` | 163,951 (internal 163,800) | 13 / 3,439,751,748 | `4556b9c24fb064652f7010aef054e8b711736055c704f9adec07426abef7df48` |

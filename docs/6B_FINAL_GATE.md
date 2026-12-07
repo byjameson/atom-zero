@@ -115,6 +115,34 @@ exact match    0/82 -> 0/82 (max-new 64)
 The loss/ppl improve but exact match does not; the dense controller eval is
 running to record fresh/MBPP pass and the tool gate.
 
+### Gate 2 result (2026-12-07 06:36 UTC) - PASS (protocol only)
+
+The controller eval ran on Vast instance 64512675 from the verified SFT
+checkpoint and uploaded `two_model_eval_6b_sft.json`; the instance then
+destroyed itself (`vastai show instances` -> `NO_INSTANCES`).
+
+```text
+sft fresh  pass 0/6   valid 6   clean 6   patch 3
+sft mbpp   pass 0/30  valid 30  clean 29  patch 26
+sft tool_gate  fresh_clean 6/5, mbpp_clean 29/24 -> pass
+report_6b_eval.py --require-tool-gate exit 0
+local evidence  research/results/two_model_eval_6b_sft.json
+sha256          9bd7b4dc...
+```
+
+The SFT counts are **identical to Gate 1** (0/6, 0/30; same valid/clean/patch).
+`release_6b_gate.py` therefore reports:
+
+```text
+tool_gate_pass True True
+task_pass base 0 sft 0 delta 0
+coding_capability_claim: NOT SUPPORTED (no task-pass improvement)
+CANDIDATE ONLY: human release decision required; no ASI/RSI claim
+```
+
+The 2-of-3 seed rule is also unmet (one SFT seed). 4.3.0 is **not** released;
+the SFT is a protocol/data-pipeline result, not a coding-capability gain.
+
 ## Gate 3 — claim/release discipline
 
 - Apply the existing **2-of-3 seed** rule to any capability claim.
