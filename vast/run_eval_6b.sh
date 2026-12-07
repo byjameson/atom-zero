@@ -14,6 +14,8 @@ if [ -z "$CID" ] || [ -z "$KEY" ]; then
   exit 1
 fi
 
+trap 'echo "eval failed; stopping the instance"; command -v vastai >/dev/null 2>&1 && vastai stop instance "$CID" --api-key "$KEY" || true' ERR
+
 export HF_TOKEN
 export HF_ENDPOINT=https://huggingface.co
 export HF_HUB_DISABLE_XET=1
