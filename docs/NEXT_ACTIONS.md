@@ -90,6 +90,14 @@
   failures) and fine-tune on that. This is the closest match to the agent
   loop; capacity/model-scale work is the fallback if self-repair also fails
   OOD.
+- **1.5B branch (2026-12-07 13:20 UTC)**: the 287M model is capacity-limited
+  on OOD MBPP (0/30 for three SFT variants). The controller already supports
+  `--code-backend hf`; a Nebius L40S instance
+  (`computeinstance-e00n8q9jsgjcq9kv2p`, IP 89.169.112.222) is running the
+  **zero-shot 1.5B** as the code backend at max-new 512, output
+  `two_model_eval_15b_hf_512.json`. If zero-shot is non-zero, the next step is
+  a code LoRA on the 1.5B (`research/train_sft_lora.py`) and a fused
+  controller eval.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
