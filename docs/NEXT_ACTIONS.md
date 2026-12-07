@@ -65,6 +65,11 @@
   produced from 730 variants (`data/repair_sft`, mixed 50/50 with the 732
   MBPP rows). A 3,000-step repair fine-tune from the old 7/82 SFT is running
   locally (`tmp/sft_repair_3k`).
+- **Repair training result (2026-12-07 12:44 UTC)**: 3,000/3,000 steps,
+  valid repair exact **1/16 -> 8/16** (+0.4375), loss 0.2168 -> 0.0656.
+  Checkpoint `tmp/sft_repair_3k/model.pt`: 173 tensors, 297,113,600 params,
+  **0 nonfinite**. The held-out 72-task repair A/B (old SFT vs repair) is
+  generating now; this is a repair-set result, not yet a Gate 2 claim.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
@@ -73,6 +78,10 @@
 - Cloud recheck relaunched on Vast **64571427** (host 7517081, Ireland,
   `runtime` image) after the first host stalled in image pull; same
   `max-new 512` MBPP 11-40 + fresh-6 protocol.
+- **Vast image-pull stall (2026-12-07 12:17 UTC)**: 64571427 never created a
+  container after 15 minutes; destroyed it (`INSTANCES 0`). The OOD controller
+  eval is deferred until a host with a cached image or Nebius L40S capacity is
+  available. Local repair/soup evaluations do not depend on it.
 - Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
   `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
   `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
