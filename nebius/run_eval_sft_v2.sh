@@ -31,6 +31,7 @@ pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.13.2" accelerate tokenizers \
   "huggingface_hub>=0.23" "numpy<2"
 pip uninstall -y torchvision || true
+pip install -q pytest
 
 git clone --depth 1 https://github.com/byjameson/atom-zero.git
 cd atom-zero

@@ -34,6 +34,7 @@ pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
 # which breaks the transformers Qwen2 import with torchvision::nms missing.
 # The controller eval has no vision path, so remove it.
 pip uninstall -y torchvision || true
+pip install -q pytest
 
 python scripts/join_parts.py --repo "$CKPT_REPO" --out /workspace/ckpt/model.pt
 
