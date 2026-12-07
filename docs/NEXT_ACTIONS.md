@@ -40,6 +40,11 @@
   checkpoint, 8,000 steps, lr 5e-6, seq 512, batch 1 on the local RTX 3050
   (free); output `tmp/sft_v2_8k`. The 1-step smoke passed (base loss 0.5844 ->
   control 0.5771 on the 24-row valid set).
+- **Training result (2026-12-07 11:20 UTC)**: 8,000/8,000 steps, train loss
+  0.6267 (last logged 0.3605), valid loss **0.5844 -> 0.3271**; checkpoint
+  `tmp/sft_v2_8k/model.pt` is 1,188,495,487 bytes, 173 tensors,
+  297,113,600 params, **0 nonfinite**. Exact match on the 24-row valid sample
+  is still 0 (not the metric that matters).
 - After training: exact-match on the held-out MBPP 82 with a **fixed**
   512-token generation (not `expected+4`), then the dense controller eval on
   a cloud GPU only if exact/pass improves.
