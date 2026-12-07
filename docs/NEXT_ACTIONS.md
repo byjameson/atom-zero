@@ -57,6 +57,14 @@
   improved (74 -> 77). The 5/82 is not a capability gain. Evidence:
   `research/results/sft_old_2000_mbpp82_*` vs
   `research/results/sft_v2_8k_mbpp*`.
+- **Repair branch (2026-12-07 12:00 UTC)**: the SFT prompts always say
+  `Test failure: none`, while the dense controller shows the real last error.
+  `research/build_mutation_repairs.py` makes compiling-but-wrong MBPP
+  variants; `research/run_mutation_tests.py` runs them in the VM and writes
+  `(buggy + tests + failure) -> canonical` rows. 685 real-failure rows were
+  produced from 730 variants (`data/repair_sft`, mixed 50/50 with the 732
+  MBPP rows). A 3,000-step repair fine-tune from the old 7/82 SFT is running
+  locally (`tmp/sft_repair_3k`).
 - Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
   `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
   `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
