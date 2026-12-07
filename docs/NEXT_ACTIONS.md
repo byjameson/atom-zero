@@ -29,10 +29,11 @@
   dataset root and verifies step=190,600 + finite state before upload; the
   kernels glob `**/model.pt`. The Kaggle CLI skips directories by default.
 - Vast fallback scripts: `vast/run_eval_6b.sh`, `vast/run_sft_6b.sh`.
-- The first Vast Gate 1 attempt (64490333) failed on the image's broken
-  torchvision (`operator torchvision::nms does not exist`). The scripts now
-  uninstall torchvision before the controller eval (`a402eeb`); the corrected
-  instance is **64492841** and is running.
+- Vast Gate 1 had two image issues: broken torchvision
+  (`torchvision::nms`) and `peft==0.22.0` requiring `torch.distributed.tensor`
+  on torch 2.4. The scripts now uninstall torchvision (`a402eeb`) and pin
+  `peft==0.13.2` (`a50074f`). Gate 1 is running on instance **64499777**;
+  the 03:30 UTC automation checks the JSON.
 - Gate 2 must follow Gate 1; no release/ASI claim.
 
 ## Notes
