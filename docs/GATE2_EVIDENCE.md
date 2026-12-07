@@ -1,5 +1,27 @@
 # Gate 2 evidence (2026-12-07)
 
+> **Protocol correction (2026-12-07 16:50 UTC):** the OOD 0/30 rows below were
+> produced with the **two-model controller** (`--policy two`). A direct probe
+> showed that its tool policy (`byjameson/atom-zero-1.5b` + tool adapter) can
+> finish without calling `apply_patch`/`run_tests`, so the code backend is not
+> always invoked. Those OOD rows are **protocol-confounded** and are being
+> re-tested with the deterministic `--policy pipeline` (scripted
+> read/patch/test). The in-distribution 82 and repair 72 rows used the direct
+> code-model evaluator (`eval_code_sft_fixed.py`), not the two-model
+> controller, and are not affected by this confound. Do not use the OOD 0/30
+> rows alone for a capacity conclusion until the pipeline re-test is recorded.
+>
+> **Root cause found (2026-12-07 16:55 UTC):** every GPU eval script installed
+> transformers/peft/datasets but **not pytest**. The controller's test command
+> `python -m pytest test_buggy.py -q` therefore failed on every task with
+> `No module named pytest`. The OOD **pass counts (0/30) are invalid**; the
+> protocol checks (valid/clean/patch) still passed because they do not run
+> pytest. After `pip install pytest`, a pipeline workspace with the correct
+> Qwen `freq_element` gives `1 passed`. The in-distribution 82 and repair 72
+> functional numbers came from the VM runner, which executes the assertions
+> directly without pytest, so they are unaffected. All OOD evals are being
+> re-run with pytest; do not use the old OOD 0/30 rows.
+
 This file consolidates the coding-capability evidence for the final 6B
 checkpoint, the SFT/repair/soup variants and the 1.5B bridge tier. It is an
 evidence table, not a release approval.
