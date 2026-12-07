@@ -145,11 +145,17 @@
   72 results used the VM runner (direct assertions, no pytest) and stand.
   `pytest` was added to all eval scripts (`1f5bf4d`, `f8cb315`); a pipeline
   workspace with the correct Qwen `freq_element` now gives `1 passed`.
-- **Corrected re-tests running (2026-12-07 17:00 UTC)**: Qwen2.5-Coder-1.5B
-  `--policy pipeline` on the H100 (harness control), and the 287M
-  old/8k/repair/soup checkpoints with `--policy dense-pipeline` (30 MBPP tasks,
-  local RTX 3050). The corrected OOD numbers and 2-of-3 seeds are required
-  before any release.
+- **Corrected re-tests (2026-12-07 17:15 UTC)**: Qwen2.5-Coder-1.5B
+  `--policy pipeline` gives fresh 5/6, MBPP 8/30 (harness valid). The 287M
+  `--policy dense-pipeline` re-tests give old **1/30**, 8k **1/30**, repair
+  **0/30**, soup **2/30**; the earlier 0/30 rows were the missing-pytest
+  artifact. The soup is the best single 287M but the delta is small; no
+  release and no 2-of-3 claim.
+- **Teacher distillation started (2026-12-07 17:20 UTC)**: a Nebius H100
+  (`computeinstance-e00fz9s3j0rq5401k1`, 89.169.127.49) runs Qwen2.5-Coder-1.5B
+  on the 732 MBPP train prompts with 4 samples each (`teacher_generate.py`,
+  `--max-new 512`). Next: VM verifier filter, `build_distill_sft.py`, 3,000-step
+  287M fine-tune, then the corrected OOD dense-pipeline eval and 2-of-3 seeds.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
