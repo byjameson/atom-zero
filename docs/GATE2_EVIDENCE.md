@@ -22,6 +22,14 @@
 > directly without pytest, so they are unaffected. All OOD evals are being
 > re-run with pytest; do not use the old OOD 0/30 rows.
 
+**Corrected harness control (2026-12-07 16:57 UTC):** Qwen2.5-Coder-1.5B
+with `--policy pipeline` and pytest installed gives fresh **5/6**, MBPP
+**8/30**, valid 30/30, clean 30/30, patch 30/30, tool gate pass. The harness
+and task/protocol are valid at 1.5B scale. The missing pytest was the cause
+of the earlier 0/30 pass counts. The 287M checkpoints are being re-tested with
+`--policy dense-pipeline`; their corrected OOD pass counts are the next
+evidence.
+
 This file consolidates the coding-capability evidence for the final 6B
 checkpoint, the SFT/repair/soup variants and the 1.5B bridge tier. It is an
 evidence table, not a release approval.
