@@ -115,6 +115,11 @@
   MBPP 11-40 + fresh-6 controller eval at max-new 512. Output
   `two_model_eval_15b_lora_512.json`; the instance is deleted only after the
   upload.
+- **600-step LoRA result (2026-12-07 14:35 UTC)**: fresh 0/6, MBPP **0/30**,
+  valid 30/30, clean 30/30, patch 28, tool gate pass. The 600-step adapter
+  (~0.5 epoch, 1.1M tokens) does not change OOD task solving. A 2,500-step
+  run (~2 epochs) is training on the same L40S; `two_model_eval_15b_lora2k_512.json`
+  is the next result.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
