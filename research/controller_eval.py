@@ -191,6 +191,9 @@ def main(argv=None) -> int:
                              "atomzero.transformer checkpoint + BPE tokenizer")
     parser.add_argument("--code-checkpoint", default="")
     parser.add_argument("--code-tokenizer", default="")
+    parser.add_argument(
+        "--code-base", default="",
+        help="optional separate HF base for the hf code backend")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=256)
     parser.add_argument("--test-timeout", type=int, default=120)
@@ -215,10 +218,11 @@ def main(argv=None) -> int:
                 args.code_checkpoint, args.code_tokenizer, args.device,
                 args.max_new).propose
         else:
+            code_base = args.code_base or args.base
             code_policy = sc.HFPolicy(
-                args.base, args.code_adapter, args.device, args.max_new)
+                code_base, args.code_adapter, args.device, args.max_new)
             code_proposer = coding.hf_proposer(
-                args.base, args.device, max_new=args.max_new,
+                code_base, args.device, max_new=args.max_new,
                 adapter=args.code_adapter, prompt_mode="generate",
                 model=code_policy.model, tokenizer=code_policy.tokenizer)
         policy = tool_policy
@@ -230,6 +234,7 @@ def main(argv=None) -> int:
         "tool_adapter": args.tool_adapter,
         "code_adapter": args.code_adapter,
         "code_backend": args.code_backend,
+        "code_base": args.code_base,
         "code_checkpoint": args.code_checkpoint,
         "policy": args.policy,
         "protocol": ["read_file", "read_file", "apply_patch", "run_tests", "finish"],
