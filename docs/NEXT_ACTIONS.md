@@ -56,6 +56,13 @@
 - The old SFT checkpoint is being re-run through the same fixed-512 +
   VM-test pipeline to confirm the delta; no release claim until that is done
   and the 2-of-3 seed rule is met.
+- Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
+  `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
+  `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
+  test) and the fresh six, uploads
+  `two_model_eval_6b_sft_v2_512.json`, then destroys the instance. The 5/82
+  local passes are held-out rows from the same task ranges; only the cloud
+  MBPP 11-40 eval can support a Gate 2 improvement claim.
 
 ## Post-run (free-first)
 
