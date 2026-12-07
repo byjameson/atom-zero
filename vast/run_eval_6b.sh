@@ -30,6 +30,10 @@ cd atom-zero
 pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.22.0" accelerate tokenizers \
   huggingface_hub vastai
+# The Vast PyTorch image can ship a torchvision built for a different torch,
+# which breaks the transformers Qwen2 import with torchvision::nms missing.
+# The controller eval has no vision path, so remove it.
+pip uninstall -y torchvision || true
 
 python scripts/join_parts.py --repo "$CKPT_REPO" --out /workspace/ckpt/model.pt
 

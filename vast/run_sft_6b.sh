@@ -31,6 +31,7 @@ cd atom-zero
 pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.22.0" accelerate tokenizers \
   "huggingface_hub>=0.23" "numpy<2" vastai
+pip uninstall -y torchvision || true
 
 python scripts/join_parts.py --repo "$CKPT_REPO" --out /workspace/sft_base/model.pt
 cp data/chat_en_bpe8k.json /workspace/sft_base/chat_en_bpe8k.json
