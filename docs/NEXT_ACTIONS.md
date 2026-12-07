@@ -138,6 +138,18 @@
   protocol are solvable and the model can act as a verifier-filtered teacher
   for distillation into Atom Zero; if it also gets 0/30, the harness/prompt
   needs fixing before any model conclusion.
+- **Pytest root cause (2026-12-07 16:55 UTC)**: every GPU eval script omitted
+  `pytest`, so the controller's `python -m pytest test_buggy.py -q` failed on
+  every task; all OOD **pass counts (0/30) are invalid**. valid/clean/patch
+  still passed because they do not run pytest. In-distribution 82 and repair
+  72 results used the VM runner (direct assertions, no pytest) and stand.
+  `pytest` was added to all eval scripts (`1f5bf4d`, `f8cb315`); a pipeline
+  workspace with the correct Qwen `freq_element` now gives `1 passed`.
+- **Corrected re-tests running (2026-12-07 17:00 UTC)**: Qwen2.5-Coder-1.5B
+  `--policy pipeline` on the H100 (harness control), and the 287M
+  old/8k/repair/soup checkpoints with `--policy dense-pipeline` (30 MBPP tasks,
+  local RTX 3050). The corrected OOD numbers and 2-of-3 seeds are required
+  before any release.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
