@@ -31,6 +31,18 @@
 - Next options: (a) retry Nebius L40S later / use H100 for the 256-token
   agent eval, (b) skip further eval and work on real capability (data,
   model size, or SFT objective), since exact match is 0 at both 64 and 256.
+- **Chosen next branch (2026-12-07 12:10 UTC)**: a broader Python code SFT
+  corpus. `research/build_code_sft_v2.py` mixes 7,800 filtered CodeFeedback
+  Python instruction/code pairs with the 732 MBPP rows -> `data/code_sft_v2`
+  (8,532 train / 200 valid). The model's failure is not truncation: at a fixed
+  512-token budget it writes complete but logically wrong functions.
+- Training: full fine-tune from the verified `tmp/final_6b` pretrain
+  checkpoint, 8,000 steps, lr 5e-6, seq 512, batch 1 on the local RTX 3050
+  (free); output `tmp/sft_v2_8k`. The 1-step smoke passed (base loss 0.5844 ->
+  control 0.5771 on the 24-row valid set).
+- After training: exact-match on the held-out MBPP 82 with a **fixed**
+  512-token generation (not `expected+4`), then the dense controller eval on
+  a cloud GPU only if exact/pass improves.
 
 ## Post-run (free-first)
 
