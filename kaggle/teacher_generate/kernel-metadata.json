@@ -1,0 +1,13 @@
+{
+  "id": "gkhanava/atom-zero-teacher-generate",
+  "title": "atom-zero-teacher-generate",
+  "code_file": "teacher_generate.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
