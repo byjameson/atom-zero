@@ -103,6 +103,18 @@
   result (old 7/82, new 5/82; oracle union 10/82). Evidence:
   `research/results/soup_mbpp82_*`. This is an in-distribution ensemble
   result, not an OOD/Gate 2 claim.
+- **1.5B zero-shot result (2026-12-07 14:04 UTC)**: fresh 0/6, MBPP **0/30**,
+  valid 30/30, clean 30/30, patch 28, tool gate pass. The base 1.5B is not a
+  code model; zero-shot does not solve OOD MBPP.
+  `research/results/two_model_eval_15b_hf_512.json`.
+- **1.5B code LoRA (2026-12-07 14:20 UTC)**: `--code-base` was added to the
+  controller so the tool policy (1.5B + tool adapter) and the code policy
+  (merged 1.5B code model) can differ. The LoRA trains on the combined 9,949
+  code+repair rows (18.46M trainable params, ~1.4k tok/s on the L40S, 600
+  steps ~13 min), merges to `/workspace/code_15b_merged`, then runs the
+  MBPP 11-40 + fresh-6 controller eval at max-new 512. Output
+  `two_model_eval_15b_lora_512.json`; the instance is deleted only after the
+  upload.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
