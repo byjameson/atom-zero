@@ -19,7 +19,7 @@ import re
 import time
 from pathlib import Path
 
-from research.adapter_runtime import load_model, read_rows
+from research.adapter_runtime import load_model
 from research.compare_adapters import (
     _default_generator,
     answers_match,
@@ -40,6 +40,18 @@ def code_of(text: str) -> str:
     return max(fences, key=len).strip() if fences else (text or "").strip()
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    """Read user/assistant rows without dropping labels such as ``task``."""
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if isinstance(row, dict) and row.get("user") and row.get("assistant"):
+            rows.append(row)
+    return rows
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
@@ -51,7 +63,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="tmp/code_sft_fixed_eval.json")
     args = parser.parse_args(argv)
 
-    rows = read_rows(ROOT / args.data)
+    rows = read_jsonl(ROOT / args.data)
     if args.limit:
         rows = rows[: args.limit]
     model, tok = load_model(

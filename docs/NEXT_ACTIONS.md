@@ -45,9 +45,17 @@
   `tmp/sft_v2_8k/model.pt` is 1,188,495,487 bytes, 173 tensors,
   297,113,600 params, **0 nonfinite**. Exact match on the 24-row valid sample
   is still 0 (not the metric that matters).
-- After training: exact-match on the held-out MBPP 82 with a **fixed**
-  512-token generation (not `expected+4`), then the dense controller eval on
-  a cloud GPU only if exact/pass improves.
+- **First functional signal (2026-12-07 12:35 UTC)**: the 8k CodeFeedback
+  checkpoint generated 82 MBPP answers at fixed 512 tokens: exact 0,
+  compile 77/82, expected function 82/82. Running the real MBPP assertions in
+  the VMware Ubuntu sandbox gives **5/82 pass** (`mbpp_741, 811, 821, 127,
+  377`), 5 syntax failures, 72 semantic failures. The previous SFT checkpoint
+  was 0/30 on the controller MBPP-30. Evidence:
+  `research/results/sft_v2_8k_mbpp82_generations.json` and
+  `..._mbpp_tests.json`.
+- The old SFT checkpoint is being re-run through the same fixed-512 +
+  VM-test pipeline to confirm the delta; no release claim until that is done
+  and the 2-of-3 seed rule is met.
 
 ## Post-run (free-first)
 
