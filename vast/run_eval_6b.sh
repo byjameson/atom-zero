@@ -47,6 +47,20 @@ snapshot_download(
 )
 PY
 
+python - <<'PY'
+import json
+from pathlib import Path
+path = Path("/workspace/eval_tools/adapter/adapter_config.json")
+data = json.loads(path.read_text(encoding="utf-8"))
+keep = {key: data[key] for key in (
+    "peft_type", "task_type", "base_model_name_or_path", "r",
+    "lora_alpha", "target_modules", "lora_dropout", "bias",
+    "fan_in_fan_out", "inference_mode",
+) if key in data}
+path.write_text(json.dumps(keep, indent=2) + "\n", encoding="utf-8")
+print("minimal adapter config", keep, flush=True)
+PY
+
 export PYTHONPATH=/workspace/atom-zero:/workspace/atom-zero/src
 python research/controller_eval.py \
   --policy two \
