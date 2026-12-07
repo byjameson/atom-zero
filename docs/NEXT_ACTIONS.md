@@ -49,13 +49,14 @@
   checkpoint generated 82 MBPP answers at fixed 512 tokens: exact 0,
   compile 77/82, expected function 82/82. Running the real MBPP assertions in
   the VMware Ubuntu sandbox gives **5/82 pass** (`mbpp_741, 811, 821, 127,
-  377`), 5 syntax failures, 72 semantic failures. The previous SFT checkpoint
-  was 0/30 on the controller MBPP-30. Evidence:
-  `research/results/sft_v2_8k_mbpp82_generations.json` and
-  `..._mbpp_tests.json`.
-- The old SFT checkpoint is being re-run through the same fixed-512 +
-  VM-test pipeline to confirm the delta; no release claim until that is done
-  and the 2-of-3 seed rule is met.
+  377`), 5 syntax failures, 72 semantic failures.
+- **Paired baseline (2026-12-07 12:55 UTC)**: the old MBPP-only SFT
+  checkpoint through the identical fixed-512 + VM-test pipeline is
+  **7/82 pass** (compile 74/82, 8 syntax). So the broader CodeFeedback corpus
+  did **not** improve task pass; it slightly regressed (7 -> 5) while compile
+  improved (74 -> 77). The 5/82 is not a capability gain. Evidence:
+  `research/results/sft_old_2000_mbpp82_*` vs
+  `research/results/sft_v2_8k_mbpp*`.
 - Cloud recheck prepared: `vast/run_eval_sft_v2.sh` downloads the uploaded
   `atom-zero-6b-v6-ms-vast-sft-v2-8k` checkpoint, runs the controller eval at
   `--max-new 512` on the excluded MBPP 11-40 split (the true out-of-distribution
