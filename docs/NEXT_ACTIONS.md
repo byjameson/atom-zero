@@ -77,6 +77,19 @@
   Evidence: `research/results/repair_72_*` and `old_repair_72_*`. This is the
   first paired held-out functional gain, on repair prompts; the OOD agent-loop
   controller eval is the next test.
+- **Repair OOD result (2026-12-07 13:10 UTC)**: the Nebius L40S controller
+  eval at `--max-new 512` on MBPP 11-40 gives **0/30 for all three**
+  checkpoints: old SFT, 8k SFT and repair SFT (valid 30/30, clean 30/30,
+  patch 28, tool gate pass). The 13/72 synthetic-repair gain does **not**
+  transfer to the agent-loop OOD task. `release_6b_gate.py` on the repair
+  JSON: task pass delta 0, `coding_capability_claim: NOT SUPPORTED`; 2-of-3
+  seed rule unmet. Nebius instance deleted; `INSTANCES 0`.
+- Next branch: the repair data is synthetic mutations, while the controller
+  feeds back the model's **own** errors. Build a self-repair set from the
+  model's wrong MBPP-train solutions (generate, test in the VM, keep the real
+  failures) and fine-tune on that. This is the closest match to the agent
+  loop; capacity/model-scale work is the fallback if self-repair also fails
+  OOD.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
