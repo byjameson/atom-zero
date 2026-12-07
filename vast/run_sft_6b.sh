@@ -34,7 +34,21 @@ pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
 pip uninstall -y torchvision || true
 
 python scripts/join_parts.py --repo "$CKPT_REPO" --out /workspace/sft_base/model.pt
-cp data/chat_en_bpe8k.json /workspace/sft_base/chat_en_bpe8k.json
+
+python - <<'PY'
+import os, shutil
+from huggingface_hub import snapshot_download
+snapshot_download(
+    "byjameson/atom-zero-1.5b-tool-use-v1",
+    local_dir="/workspace/eval_tools",
+    token=os.environ["HF_TOKEN"],
+)
+shutil.copy(
+    "/workspace/eval_tools/chat_en_bpe8k.json",
+    "/workspace/sft_base/chat_en_bpe8k.json",
+)
+print("tokenizer copied from the tool-use snapshot", flush=True)
+PY
 
 echo "1-step SFT smoke on the joined checkpoint"
 python research/finetune_copy_control.py \
@@ -73,16 +87,6 @@ api.upload_folder(
     commit_message="Gate 2 SFT checkpoint and result",
 )
 print("uploaded", repo, flush=True)
-PY
-
-python - <<'PY'
-import os
-from huggingface_hub import snapshot_download
-snapshot_download(
-    "byjameson/atom-zero-1.5b-tool-use-v1",
-    local_dir="/workspace/eval_tools",
-    token=os.environ["HF_TOKEN"],
-)
 PY
 
 python - <<'PY'
