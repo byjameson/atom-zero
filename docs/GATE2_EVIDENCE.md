@@ -26,10 +26,9 @@
 with `--policy pipeline` and pytest installed gives fresh **5/6**, MBPP
 **8/30**, valid 30/30, clean 30/30, patch 30/30, tool gate pass. The harness
 and task/protocol are valid at 1.5B scale. The missing pytest was the cause
-of the earlier 0/30 pass counts. The 287M checkpoints are being re-tested with
-`--policy dense-pipeline`; the old MBPP-only SFT is **1/30** so far
-(`mbpp_17`), so the corrected number is non-zero. New8k, repair and soup are
-still running; the corrected OOD rows are the next evidence.
+of the earlier 0/30 pass counts. The 287M dense-pipeline re-tests are complete:
+old **1/30**, 8k **1/30**, repair **0/30**, soup **2/30**; the corrected OOD
+rows are in the table below.
 
 This file consolidates the coding-capability evidence for the final 6B
 checkpoint, the SFT/repair/soup variants and the 1.5B bridge tier. It is an
@@ -49,34 +48,38 @@ evidence table, not a release approval.
 
 ## Results
 
-| Model / run | In-dist 82 (512) | Repair 72 (512) | OOD MBPP 30 (512) | Tool gate |
+| Model / run | In-dist 82 (512) | Repair 72 (512) | OOD MBPP 30 (corrected) | Tool gate |
 |---|---|---|---|---|
-| 6B base (Gate 1, 128) | - | - | 0/30 | pass |
-| old MBPP SFT, seed 13 (128) | - | - | 0/30 | pass |
-| old MBPP SFT, seed 13 (512) | 7/82 (compile 74) | 7/72 (compile 60) | 0/30 | pass |
-| 8k CodeFeedback SFT, seed 13 | 5/82 (compile 77) | - | 0/30 | pass |
-| repair SFT, seed 13 | - | **13/72** (compile 66) | 0/30 | pass |
-| model soup (old + 8k) | **8/82** (compile 80) | - | not run | - |
+| 6B base (Gate 1, 128) | - | - | not re-tested | pass |
+| old MBPP SFT, seed 13 (512) | 7/82 (compile 74) | 7/72 (compile 60) | **1/30** (`mbpp_17`) | pass |
+| 8k CodeFeedback SFT, seed 13 | 5/82 (compile 77) | - | **1/30** (`mbpp_17`) | pass |
+| repair SFT, seed 13 | - | **13/72** (compile 66) | **0/30** | pass |
+| model soup (old + 8k) | **8/82** (compile 80) | - | **2/30** (`mbpp_17`, `mbpp_22`) | pass |
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
-| 1.5B zero-shot code backend | - | - | 0/30 | pass |
-| 1.5B code LoRA, 600 steps | - | - | 0/30 | pass |
-| 1.5B code LoRA, 2.5k steps | - | - | 0/30 | pass |
+| Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
+| 1.5B zero-shot / 600 / 2.5k LoRA | - | - | pending pipeline re-test | - |
 
-Every OOD run has valid 30/30 and clean 29-30/30, patch 28; the protocol is
-healthy, the task solving is not.
+The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
+read/patch/test, pytest installed); the Qwen control uses `--policy pipeline`.
+The earlier `0/30` rows are invalid (missing pytest) and are not evidence.
+Every corrected OOD run still has valid 30/30 and clean 30/30, patch 30/30;
+the protocol is healthy, the task solving is weak.
 
 ## Verdict
 
-- `release_6b_gate.py`: task-pass delta **0**, `coding_capability_claim:
-  NOT SUPPORTED`; 2-of-3 seed rule unmet.
+- Corrected OOD: old **1/30**, 8k **1/30**, repair **0/30**, soup **2/30**;
+  the soup is the best single 287M but the delta is within noise.
+- The code-specialized Qwen2.5-Coder-1.5B control gets **8/30**, so the
+  harness and task are solvable; the 287M gap is capacity/data, not a parser
+  bug and not the missing-pytest artifact alone.
+- `release_6b_gate.py`: no task-pass gain that repeats on 2-of-3 seeds;
+  `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
 - **No 4.3.0 release; no ASI/RSI claim.**
 - The repair model is the only paired held-out functional gain (7 -> 13 of 72)
-  and it is in-distribution; the soup is the best single 287M in-distribution
-  result (8/82). Neither transfers to the OOD MBPP 11-40 split.
-- The 1.5B zero-shot and both code LoRAs (600 and 2.5k steps) also fail OOD, so
-  the current evidence points at capacity/data-distribution rather than a
-  single SFT bug. The 2.5k run trained 2 epochs (3.9M tokens) and still got
-  0/30; it is not an under-training artifact.
+  and it is in-distribution; it does not transfer to OOD.
+- Next: verifier-filtered teacher distillation from the code-specialized
+  control/teacher, then a corrected OOD re-test and 2-of-3 seeds before any
+  release.
 
 ## What would change the verdict
 
