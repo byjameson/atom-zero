@@ -143,6 +143,22 @@ CANDIDATE ONLY: human release decision required; no ASI/RSI claim
 The 2-of-3 seed rule is also unmet (one SFT seed). 4.3.0 is **not** released;
 the SFT is a protocol/data-pipeline result, not a coding-capability gain.
 
+### 256-token recheck (2026-12-07 11:49 UTC)
+
+The 64-token exact-match cap was a possible confounder: the eval answers have
+median 90 and p75 152 tokens. Re-running the SFT checkpoint locally on the
+RTX 3050 with `--exact-match-max-new 256` gives:
+
+```text
+loss 0.5723   ppl 1.7724
+exact match 0/82
+evidence research/results/sft_6b_exact256.json (sha256 8a075c4d...)
+```
+
+So 0/82 is **not** a truncation artifact; the SFT checkpoint does not produce
+an exact solution on any of the 82 eval rows. The Gate 2 verdict stands:
+protocol pass, no task-solving improvement, no coding-capability claim.
+
 ## Gate 3 — claim/release discipline
 
 - Apply the existing **2-of-3 seed** rule to any capability claim.

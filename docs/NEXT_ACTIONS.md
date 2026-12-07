@@ -21,10 +21,16 @@
 - `release_6b_gate.py`: task pass delta **0**,
   `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
   **No 4.3.0 release; no ASI/RSI claim.**
-- Next options: (a) keep 4.2.0 as public and diagnose why valid clean
-  patches fail tests (raise max-new / inspect generated patches),
-  (b) run SFT seeds 17 and 23 for the 2-of-3 rule before any claim.
-  The 6B base remains a new base line but has not shown coding skill.
+- **256-token recheck**: the SFT checkpoint at `max_new=256` is still
+  **0/82 exact** (loss 0.5723, ppl 1.7724; `research/results/sft_6b_exact256.json`).
+  The 64-token cap was not the reason for 0; the model cannot solve the eval.
+- Nebius: the $25 Builder promo is active, an authorized key is configured
+  (`~/.nebius/private.pem`, SDK auth verified), network/subnet and a custom
+  security group exist. L40S quota is 8, but on-demand capacity is currently
+  `RESOURCE_EXHAUSTED`; all Nebius instances are deleted, so no charge runs.
+- Next options: (a) retry Nebius L40S later / use H100 for the 256-token
+  agent eval, (b) skip further eval and work on real capability (data,
+  model size, or SFT objective), since exact match is 0 at both 64 and 256.
 
 ## Post-run (free-first)
 
