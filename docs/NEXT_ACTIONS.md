@@ -70,6 +70,13 @@
   Checkpoint `tmp/sft_repair_3k/model.pt`: 173 tensors, 297,113,600 params,
   **0 nonfinite**. The held-out 72-task repair A/B (old SFT vs repair) is
   generating now; this is a repair-set result, not yet a Gate 2 claim.
+- **Repair A/B result (2026-12-07 13:02 UTC)**: on 72 held-out MBPP tasks
+  mutated to real failures, the repair model passes **13/72** vs **7/72** for
+  the old SFT (+6; compile 66 vs 60, syntax 6 vs 12). It gains 8 tasks
+  (`287, 377, 477, 497, 517, 821, 831, 941`) and loses 2 (`107, 257`).
+  Evidence: `research/results/repair_72_*` and `old_repair_72_*`. This is the
+  first paired held-out functional gain, on repair prompts; the OOD agent-loop
+  controller eval is the next test.
 - **Repair-specific A/B (2026-12-07 12:05 UTC)**: 82 held-out eval tasks were
   mutated the same way; the VM kept 72 that fail with real errors
   (`tmp/repair_eval_prompts.jsonl`). After training, the old SFT and the
