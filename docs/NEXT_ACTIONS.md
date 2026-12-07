@@ -1,3 +1,5 @@
+> **Stopped for the night (2026-12-07 20:10 UTC):** all local jobs are stopped, GPU idle, Nebius/Vast 0 instances. Resume from docs/SESSION_STATE_2026-12-07.md; the first step is powershell -File tmp/eval_distill.ps1 for the distill 82/72/OOD evals.
+
 # Next actions (2026-12-07 04:20 UTC)
 
 ## Status
