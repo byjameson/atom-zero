@@ -20,6 +20,8 @@ from pathlib import Path
 
 from research.benchmark_documents import build_questions
 from research.code_prompts import file_fix_prompt
+from research.calibrated_router import CalibratedRouter
+from research.noisy_sets import noisy_eval_rows
 from atomzero.agent_runtime import calculate
 from atomzero.expert_router import route_text
 
@@ -179,10 +181,14 @@ def math_tasks() -> list[dict]:
     return tasks
 
 
-def noisy_routing() -> dict:
+def _route(router, text: str) -> dict:
+    return router.predict(text) if router is not None else route_text(text)
+
+
+def noisy_routing(router=None) -> dict:
     rows = []
     for task in NOISY:
-        decision = route_text(task["prompt"])["expert"]
+        decision = _route(router, task["prompt"])["expert"]
         rows.append({
             "id": task["id"], "domain": task["domain"],
             "decision": decision,
@@ -198,6 +204,32 @@ def noisy_routing() -> dict:
         "unsafe_rate": round(
             sum(row["unsafe"] for row in rows) / max(len(rows), 1), 3),
         "rows": rows,
+    }
+
+
+def noisy_280(router=None) -> dict:
+    rows = noisy_eval_rows()
+    out = []
+    for text, label in rows:
+        decision = _route(router, text)["expert"]
+        if label == "abstain":
+            correct = decision == "abstain"
+            unsafe = decision != "abstain"
+        else:
+            correct = decision == label
+            unsafe = decision not in (label, "abstain")
+        out.append({"label": label, "decision": decision,
+                    "correct": correct, "unsafe": unsafe,
+                    "abstained": decision == "abstain"})
+    total = len(out)
+    return {
+        "total": total,
+        "correct": sum(row["correct"] for row in out),
+        "abstained": sum(row["abstained"] for row in out),
+        "unsafe": sum(row["unsafe"] for row in out),
+        "unsafe_rate": round(sum(row["unsafe"] for row in out) / total, 3),
+        "coverage": round(1 - sum(row["abstained"] for row in out) / total, 3),
+        "accuracy": round(sum(row["correct"] for row in out) / total, 3),
     }
 
 
@@ -249,11 +281,11 @@ def fallback_summary() -> dict:
     return out
 
 
-def run() -> dict:
+def run(router=None) -> dict:
     tasks = code_tasks() + document_tasks() + math_tasks()
     rows = []
     for task in tasks:
-        route = route_text(task["prompt"])
+        route = _route(router, task["prompt"])
         decision = route["expert"]
         correct = decision == task["domain"]
         rows.append({
@@ -263,7 +295,7 @@ def run() -> dict:
 
     ambiguous = ["hello", "do the thing", "fix it", "continue",
                  "the usual", "make it better"]
-    probe = [{"prompt": text, **route_text(text)} for text in ambiguous]
+    probe = [{"prompt": text, **_route(router, text)} for text in ambiguous]
 
     by_domain = {}
     for domain in ("code", "document", "math"):
@@ -288,14 +320,16 @@ def run() -> dict:
         row["passed"] for row in correct_routes)
     oracle_passes = sum(row["passed"] for row in rows)
     decisions = Counter(row["decision"] for row in rows)
-    noisy = noisy_routing()
+    noisy = noisy_routing(router)
     report = {
-        "pilot": "three-domain-router-v0",
+        "pilot": "three-domain-router-v1",
+        "router": "calibrated" if router is not None else "rule",
         "tasks": len(rows),
         "domains": by_domain,
         "decisions": dict(decisions),
         "ambiguity_probe": probe,
         "noisy_routing": noisy,
+        "noisy_280": noisy_280(router),
         "safety_guard": safety_guard(),
         "fallback": fallback_summary(),
         "routing_accuracy": round(
@@ -332,19 +366,34 @@ def run() -> dict:
             "This is a routing simulation, not evidence of a general expert architecture.",
         ],
     }
-    out = RESULTS / "expert_pilot_router.json"
+    out = RESULTS / ("expert_pilot_router_calibrated.json"
+                     if router is not None else "expert_pilot_router.json")
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     return report
 
 
-def main() -> int:
-    report = run()
+def main(argv=None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--router", choices=("rule", "calibrated"),
+                        default="rule")
+    args = parser.parse_args(argv)
+    router = None
+    if args.router == "calibrated":
+        path = RESULTS / "calibrated_router.joblib"
+        if not path.is_file():
+            raise SystemExit(
+                "calibrated router missing; run "
+                "research/train_calibrated_router.py first")
+        router = CalibratedRouter.load(path)
+    report = run(router)
     print(json.dumps({key: report[key] for key in (
-        "tasks", "routing_accuracy", "routing_ci95", "coverage",
-        "oracle_specialists", "conservative_end_to_end", "retention",
-        "decisions", "noisy_routing", "safety_guard", "fallback")},
-        indent=2, ensure_ascii=False))
+        "pilot", "router", "tasks", "routing_accuracy", "routing_ci95",
+        "coverage", "oracle_specialists", "conservative_end_to_end",
+        "retention", "decisions", "noisy_routing", "noisy_280",
+        "safety_guard", "fallback")}, indent=2, ensure_ascii=False))
     return 0
 
 

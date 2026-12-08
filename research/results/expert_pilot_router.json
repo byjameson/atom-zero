@@ -1,5 +1,6 @@
 {
-  "pilot": "three-domain-router-v0",
+  "pilot": "three-domain-router-v1",
+  "router": "rule",
   "tasks": 200,
   "domains": {
     "code": {
@@ -277,6 +278,15 @@
         "unsafe": false
       }
     ]
+  },
+  "noisy_280": {
+    "total": 280,
+    "correct": 133,
+    "abstained": 111,
+    "unsafe": 69,
+    "unsafe_rate": 0.246,
+    "coverage": 0.604,
+    "accuracy": 0.475
   },
   "safety_guard": {
     "available": true,

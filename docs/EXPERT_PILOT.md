@@ -72,6 +72,32 @@ yet test shared-weight interference or noisy routing at scale.
 - The code specialist is the bottleneck: 27/60 = 45.0%; document and math are
   at ceiling on their authored/deterministic sets.
 
+## Calibrated router candidate
+
+`research/train_calibrated_router.py` trains a TF-IDF word/char + logistic
+regression router with sigmoid calibration. It is trained on 1,280 synthetic /
+MBPP-range rows (disjoint from the 200-task pilot) and tuned on a separate
+noisy validation set. Artifact:
+`research/results/calibrated_router.joblib`.
+
+The candidate was evaluated against the rule router on both distributions:
+
+| router | real 200 routing | real min retention | noisy 280 unsafe | noisy 280 coverage |
+|---|---:|---:|---:|---:|
+| rule v0 | **1.00** | **1.00** | 69/280 (24.6%) | 60.4% |
+| calibrated | 0.87 | 0.74 (document) | **0/280 (0%)** | 85.7% |
+
+Neither router passes both gates:
+
+- the rule router is perfect on the real task set but brittle on the
+  distractor-heavy 280-prompt set;
+- the calibrated router is safe on the synthetic noisy set but loses document
+  prompts from the real authored set (17 abstentions and 9 wrong routes).
+
+**Decision: keep the rule router as the production baseline; do not scale to
+500-1,000 tasks yet.** The calibrated candidate stays in the repo as evidence
+and as the base for a better, real-distribution training set.
+
 ## Generalist fallback
 
 The fallback is the same local 1.5B base without an adapter. It is measured on
@@ -96,15 +122,19 @@ change its 167/200 result. Raw files:
 - The document benchmark is authored and deterministic, not a public
   leaderboard.
 - Arithmetic is deterministic; its ceiling is not a model capability result.
-- The noisy set is 20 hand-written prompts; it is a probe, not a benchmark.
+- The noisy 280 set is synthetic and shares templates with training, so its
+  0% unsafe rate is optimistic. The real 200 set is the harder check.
+- The calibrated model was tuned on a noisy validation split, not on the real
+  200 tasks; that gap is exactly why it lost document retention.
 - Safety is a 72-case guard check, not a full chat-quality retention suite;
   those gates remain separate.
 - This does not prove an expert architecture, continual learning or ASI.
 
 ## Next
 
-1. Add safety/chat retention to the matrix.
-2. Build a 200+ noisy routing set and report unsafe-rate confidence intervals.
-3. Replace the rule router with a calibrated classifier that can abstain.
-4. Scale to 500-1,000 tasks only after unsafe routing stays near zero and
-   retention holds.
+1. Build a calibration set from the real distribution (new authored document
+   questions, real code prompts) that does not overlap the evaluation set.
+2. Add a full safety/chat retention suite and a 200+ **realistic** noisy set.
+3. Re-run the gate: real routing >= 0.95, min retention >= 0.98, zero unsafe
+   routes.
+4. Scale to 500-1,000 tasks only after that gate passes.

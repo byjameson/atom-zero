@@ -63,8 +63,19 @@
   document tasks: 2/10 code, 18/20 math, 1/20 document; combined 21/50
   (42.0%, 95% CI 29.4-55.8%). It is a safety net, not a specialist
   replacement. See `research/results/fallback_base_*.json`.
-- **Next expert step**: add safety/chat retention, a larger noisy routing set,
-  and a calibrated classifier router before scaling to 500-1,000 tasks.
+- **Calibrated router candidate**: TF-IDF word/char + logistic regression +
+  sigmoid calibration, 1,280 train / 530 validation rows and a 280-prompt
+  noisy test. Gate result: **no candidate passes**. Rule is 100% on the real
+  200 but 69/280 unsafe on the synthetic noisy set; calibrated is 0/280 unsafe
+  there but falls to 87% real routing and 0.74 document retention. Production
+  remains the rule router; 500-1,000 scaling is blocked until a router passes
+  both real retention and noisy safety. Artifacts:
+  `research/results/calibrated_router.joblib`,
+  `research/results/expert_pilot_router_calibrated.json`;
+  gate: `scripts/expert_router_gate.py`.
+- **Next router step**: build a real-distribution calibration set (fresh
+  authored document questions + real code prompts), add chat-quality
+  retention, then re-run the gate.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.
