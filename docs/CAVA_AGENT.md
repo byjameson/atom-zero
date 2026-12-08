@@ -32,10 +32,16 @@ context compiler only returns the current state.
 
 - `CavaAgent` is the stable product facade; `AgentSession` remains the model /
   tool executor.
-- `ConversationMemory` is standalone and CPU-only (8 tests).
-- `CavaAgent` adds the name and the memory-backed context API (2 tests).
-- Full wiring into `AgentSession` waits for the flat-transcript vs typed-memory
-  comparison on held-out multi-turn scenarios.
+- Normal turns are delegated to `AgentSession.chat`; the user turn and the
+  agent reply are recorded in memory.
+- Cancel / revoke / permit transitions short-circuit the model: the state
+  change is reported deterministically instead of asking a small model to
+  regenerate it.
+- `ConversationMemory` is standalone and CPU-only (9 tests).
+- `CavaAgent` adds the name, delegation and memory-backed context API
+  (4 tests).
+- Full context injection into the model prompt waits for the
+  flat-transcript vs typed-memory model-in-the-loop comparison.
 
 ## Why no learned category network
 

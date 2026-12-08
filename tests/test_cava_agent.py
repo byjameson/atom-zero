@@ -17,3 +17,32 @@ def test_observe_and_compile_context() -> None:
     assert "ACTIVE CONSTRAINTS" not in context
     assert "DECISIONS" in context
     agent.close()
+
+
+class FakeSession:
+    def __init__(self) -> None:
+        self.seen: list[str] = []
+
+    def chat(self, text: str) -> dict:
+        self.seen.append(text)
+        return {"reply": "ok", "tool_calls": [], "sources": []}
+
+
+def test_respond_delegates_normal_turn() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    result = agent.respond("merhaba")
+    assert result["reply"] == "ok"
+    assert fake.seen == ["merhaba"]
+    assert len(agent.memory.export("default")["events"]) == 2
+    agent.close()
+
+
+def test_respond_short_circuits_state_change() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    agent.observe("user", "seed 23'ü çalıştır")
+    result = agent.respond("seed 23'ü iptal et")
+    assert "state transition" in result["reply"]
+    assert fake.seen == []
+    agent.close()

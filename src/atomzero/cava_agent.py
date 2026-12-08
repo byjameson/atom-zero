@@ -31,6 +31,35 @@ class CavaAgent:
         source = source or ("user" if role == "user" else "agent")
         return self.memory.add_turn(session_id, role, text, source=source)
 
+    def respond(self, text: str, *, session_id: str = "default") -> dict:
+        """Record the turn, apply state transitions, then call the session.
+
+        Deterministic transitions (cancel/revoke/permit) short-circuit the
+        model: the state change is reported without asking a small model to
+        regenerate it. Normal turns are delegated to ``AgentSession.chat``.
+        """
+        result = self.observe("user", text, session_id=session_id)
+        if result["transitions"]:
+            count = len(result["transitions"])
+            return {
+                "reply": f"Memory updated ({count} state transition).",
+                "tool_calls": [], "sources": [],
+                "memory": result,
+            }
+        if self.session is None:
+            return {
+                "reply": self.context(text, session_id=session_id),
+                "tool_calls": [], "sources": [],
+                "memory": result,
+            }
+        answer = self.session.chat(text)
+        reply_text = str(answer.get("reply", ""))
+        if reply_text:
+            self.observe("assistant", reply_text,
+                         session_id=session_id, source="agent")
+        answer["memory"] = result
+        return answer
+
     def context(self, query: str = "", *,
                 session_id: str = "default", max_chars: int = 4000) -> str:
         """Compile the small working set for the next model call."""
