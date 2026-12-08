@@ -40,6 +40,21 @@ JSON). Raw files:
 - `research/results/pipeline_15b_lora_s13_ood_b.json`
 - `research/results/pipeline_15b_lora_s13_ood_b.meta.json`
 
+## 287M small-model check (OOD-B)
+
+Same OOD-B split, `--policy dense-pipeline`, file-fix prompt, pytest:
+
+| 287M model | OOD-B 41-70 | successes |
+|---|---:|---|
+| 6B pretrain base | 0/30 | - |
+| mix + teacher | 1/30 | `mbpp_62` |
+| soup | 0/30 | - |
+| teacher distill | **2/30** | `mbpp_54`, `mbpp_66` |
+
+The 287M ceiling is real: best OOD-A is 1/30 (mix) and best OOD-B is 2/30
+(distill), against the 1.5B 4.3.0 adapter's **10/30** on OOD-B. Raw files:
+`research/results/dense_{base,mix,soup,distill}_ood_b.json`.
+
 ## Rules
 
 - Same prompt, same pytest, same deterministic pipeline as 4.3.0.

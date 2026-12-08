@@ -1,0 +1,611 @@
+{
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "dist/portfolio/adapters/v1",
+  "tool_adapter": "",
+  "code_adapter": "dist/portfolio/adapters/v1",
+  "code_backend": "hf",
+  "code_base": "",
+  "code_checkpoint": "tmp\\sft_soup\\model.pt",
+  "policy": "dense-pipeline",
+  "mbpp_offset": 30,
+  "mbpp_count": 30,
+  "protocol": [
+    "read_file",
+    "read_file",
+    "apply_patch",
+    "run_tests",
+    "finish"
+  ],
+  "fresh": [],
+  "mbpp": [
+    {
+      "name": "mbpp_41",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "a937c3ba5ed910f21abe0613a27a66610b7e562dc403dffcf08c72156da2f75d",
+      "generated_bytes": 77
+    },
+    {
+      "name": "mbpp_42",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "d5c9aba629a1fb1e8a222bac5b4d43714125580bea7427155d0c36906dfe3b8a",
+      "generated_bytes": 824
+    },
+    {
+      "name": "mbpp_43",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "630b85c1a9afff7baabf9d732d71b448840afe9abf8026510e10a67c1d021a74",
+      "generated_bytes": 72
+    },
+    {
+      "name": "mbpp_44",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "240abfb8834967860232dc2571d64e7c8beed8607c7f855226b41c2847075753",
+      "generated_bytes": 1377
+    },
+    {
+      "name": "mbpp_45",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "0c6a6db9cf1d6a9d8f30ae519eb8238045c1859e01a8aa7e18baba4d16392ae3",
+      "generated_bytes": 47
+    },
+    {
+      "name": "mbpp_46",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "c27d9ddf6502b536f5aabe82d5f06e0023e1e9a6ba589a46ca7e0976efa5750d",
+      "generated_bytes": 1141
+    },
+    {
+      "name": "mbpp_47",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "f9e7fed666830a67a068d83cc93ea0bb750009f43907b52a6cac0ae84d320b24",
+      "generated_bytes": 95
+    },
+    {
+      "name": "mbpp_48",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "24ef241487d5d3a95fa29eafac772753f4569df9ab3dc75842adb4ec750bacf3",
+      "generated_bytes": 46
+    },
+    {
+      "name": "mbpp_49",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "7a163f2307bed69c1323b92bca1bd8b91191ef21819bc652d0f6c105161bced4",
+      "generated_bytes": 1149
+    },
+    {
+      "name": "mbpp_50",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "8fa3ca67de3027dbea81d98daafaf3bad26320dc6e455758095a801471c48260",
+      "generated_bytes": 74
+    },
+    {
+      "name": "mbpp_51",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "7539502952ba309752253659a042ad6585e60050abf2b8379262ff3c50e95db3",
+      "generated_bytes": 68
+    },
+    {
+      "name": "mbpp_52",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "f82550e04f8f6ede552859eaa7fe0854a7064c50bb26eca642917b2c668ef0b6",
+      "generated_bytes": 65
+    },
+    {
+      "name": "mbpp_53",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "c5498c2161a9762cef8ca05f8e4ebd41b99d063f358988e829922f71368683ca",
+      "generated_bytes": 102
+    },
+    {
+      "name": "mbpp_54",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "e60efcd552b021e84efe39553f93b8d317179d85d3cf57ecb03bec291d87df02",
+      "generated_bytes": 70
+    },
+    {
+      "name": "mbpp_55",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "d9151da052d8404a5f95903f13678fc4da12bd6eeb26559cbdb9ec11e76a4fb2",
+      "generated_bytes": 43
+    },
+    {
+      "name": "mbpp_56",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "f205bb7af0f0cae521bb9a02de29971ad6deb00de93ff0b2489df236b531978a",
+      "generated_bytes": 53
+    },
+    {
+      "name": "mbpp_57",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "efa1ffd4137638013edc8e244bf68171094152c7a41ffcb831a55ea2fb454d6f",
+      "generated_bytes": 41
+    },
+    {
+      "name": "mbpp_58",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "3dde4f6ad7ddee03524e32f843ea83f137c49742b0c390f83f02e1e2b078632f",
+      "generated_bytes": 51
+    },
+    {
+      "name": "mbpp_59",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "6bd4193e3654610f5058a7f49b3632bd40bfea6d7ce0eb6c738f5dfeebc2cd79",
+      "generated_bytes": 160
+    },
+    {
+      "name": "mbpp_60",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "e64fd14f7c8f93044b637cb49fde1029506dff04dc75cc1e0093d004939beae1",
+      "generated_bytes": 337
+    },
+    {
+      "name": "mbpp_61",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "5912333dc4748527abb238af34259d183b6333dea8937d569c51477c0df012d1",
+      "generated_bytes": 64
+    },
+    {
+      "name": "mbpp_62",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "bef0051234e56f3ee010af8aa71885de1c139b2499cc62024b04c68228a00a55",
+      "generated_bytes": 51
+    },
+    {
+      "name": "mbpp_63",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "242dfb5eebbc89343a297ac99106f4c9adb162353bdf9ddee604e285f5a7dd7a",
+      "generated_bytes": 108
+    },
+    {
+      "name": "mbpp_64",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "2094925fd1cdb6078554cb75ffc1c5c0362e58dd520d0ffbabe76e98ac890e23",
+      "generated_bytes": 65
+    },
+    {
+      "name": "mbpp_65",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "f1263aeb829e385d2c5328e5873f63916d1d716bf8cf4780c4c7983f7816728a",
+      "generated_bytes": 1343
+    },
+    {
+      "name": "mbpp_66",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "5d34613c46ded74410b49c76e843ba11f6316703e400685e74ea5f3c0cb863c3",
+      "generated_bytes": 47
+    },
+    {
+      "name": "mbpp_67",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "c35f4dd0f44494a45c6cb42f62e01c0f475b76dd923e8656085d52af6cedb87e",
+      "generated_bytes": 1167
+    },
+    {
+      "name": "mbpp_68",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "68b561a2f25e910a2175831d49a68b44a07df633c6bb94a3e7ff427ee799206c",
+      "generated_bytes": 1096
+    },
+    {
+      "name": "mbpp_69",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "b515f0a31a2f711ba521ad1a118e40eda77b3604b27e729c7b672a6216ae8ad9",
+      "generated_bytes": 69
+    },
+    {
+      "name": "mbpp_70",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "4656cfb30187d54671d84d245bb9a3b8a3be67866fe9a8ac491c60a27c32d6d4",
+      "generated_bytes": 73
+    }
+  ],
+  "fresh_passed": 0,
+  "fresh_examples": 0,
+  "fresh_valid_tool_tasks": 0,
+  "fresh_clean_tool_tasks": 0,
+  "fresh_first_read_tasks": 0,
+  "fresh_patch_tasks": 0,
+  "mbpp_passed": 0,
+  "mbpp_examples": 30,
+  "mbpp_valid_tool_tasks": 30,
+  "mbpp_clean_tool_tasks": 30,
+  "mbpp_first_read_tasks": 30,
+  "mbpp_patch_tasks": 30,
+  "tool_gate": {
+    "fresh_clean": 0,
+    "fresh_required": 5,
+    "mbpp_clean": 30,
+    "mbpp_required": 24,
+    "pass": false
+  }
+}

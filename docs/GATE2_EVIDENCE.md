@@ -111,6 +111,8 @@ the protocol is healthy, the task solving is weak.
   Fresh six was skipped for this exploratory baseline; tool gate therefore
   reports false in that JSON. This strengthens, but does not replace, the
   pre-specified 11-40 evidence.
+- **287M OOD-B**: base **0/30**, mix **1/30**, soup **0/30**, teacher distill
+  **2/30**; the 287M ceiling holds on the second split too.
 - **4.3.0 was released 2026-12-08** on PyPI, GitHub, HF, ModelScope, dev.to,
   X and LinkedIn. The released adapter is seed 13; seeds 17/23 are merge
   replications. No ASI/RSI claim.

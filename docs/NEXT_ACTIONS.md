@@ -16,7 +16,8 @@
   5/30**; fresh 4/6, 4/6, 5/6; valid/clean/patch 30/30 on all three; tool
   gate pass on all three. Raw JSONs in `research/results/`.
 - **287M corrected OOD**: base 0/30, old 0/30, 8k 0/30, repair 0/30, soup
-  0/30, mix 1/30. The 287M line is exhausted for OOD.
+  0/30, mix 1/30 on 11-40; on OOD-B (41-70) base 0/30, mix 1/30, soup 0/30,
+  distill **2/30**. The 287M line is exhausted for OOD.
 - **Harness fixes**: pytest in GPU eval scripts, single prompt source
   (`research/code_prompts.py`), task-preserving JSONL reader, platform-aware
   `shlex`, deterministic pipeline policies. Full VM suite: **2042 passed,
