@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shlex
 import shutil
@@ -131,7 +132,8 @@ class ToolSession:
 
     def run_tests(self, command: str = "python -m pytest test_buggy.py -q") -> dict:
         result = sandbox.run_tests(
-            self.root, command=shlex.split(command),
+            self.root,
+            command=shlex.split(command, posix=(os.name != "nt")),
             timeout=self.test_timeout)
         return {
             "passed": result["returncode"] == 0,
