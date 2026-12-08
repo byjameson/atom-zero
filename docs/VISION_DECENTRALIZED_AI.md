@@ -211,8 +211,9 @@ Do not design the token before the marketplace has revenue.
 
 ## 9. What to build next in Atom Zero
 
-1. **Expert manifest + registry client** (`atomzero.experts`): base hash,
-   adapter hash, license, eval card, hardware.
+1. **Expert manifest + registry client** — implemented as
+   `atomzero.experts` (`docs/EXPERTS.md`): base hash, adapter hash, license,
+   eval card, hardware.
 2. **Job spec + verification receipt** (`atomzero.jobs`): deterministic
    command, artifact hashes, provider signature, redundancy policy.
 3. **Cava Agent context provider** with model-in-the-loop evaluation.

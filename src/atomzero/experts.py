@@ -1,0 +1,158 @@
+"""Verifiable expert-adapter manifests and a local registry.
+
+An expert adapter is only useful if a user can answer: which base model, which
+license, which data statement, which evaluation, and does the downloaded file
+still match the published hash?
+
+This is the first slice of the decentralized expert registry described in
+``docs/VISION_DECENTRALIZED_AI.md``. It is deliberately local and dependency
+free: no token, no network, no signature authority yet.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+from dataclasses import dataclass, field, asdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,79}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _canonical(payload: dict) -> bytes:
+    return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+
+
+@dataclass
+class ExpertManifest:
+    name: str
+    version: str
+    base: str
+    base_sha256: str
+    adapter_sha256: str
+    license: str
+    data_statement: str
+    evals: dict = field(default_factory=dict)
+    hardware: dict = field(default_factory=dict)
+    author: str = ""
+    signature: str = ""
+    created_at: str = ""
+
+    def validate(self) -> list[str]:
+        errors: list[str] = []
+        if not NAME_RE.match(self.name or ""):
+            errors.append("name must be a lowercase slug")
+        if not (self.version or "").strip():
+            errors.append("version is required")
+        if not (self.base or "").strip():
+            errors.append("base is required")
+        for label, value in (("base_sha256", self.base_sha256),
+                             ("adapter_sha256", self.adapter_sha256)):
+            if not HEX64_RE.match((value or "").lower()):
+                errors.append(f"{label} must be 64 lowercase hex chars")
+        if not (self.license or "").strip():
+            errors.append("license is required")
+        if not (self.data_statement or "").strip():
+            errors.append("data_statement is required")
+        if not self.created_at:
+            self.created_at = datetime.now(timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ")
+        return errors
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, payload: dict) -> "ExpertManifest":
+        allowed = {f.name for f in cls.__dataclass_fields__.values()}
+        return cls(**{key: value for key, value in payload.items()
+                      if key in allowed})
+
+    def digest(self) -> str:
+        payload = self.to_dict()
+        payload.pop("signature", None)
+        return hashlib.sha256(_canonical(payload)).hexdigest()
+
+
+class RegistryError(ValueError):
+    pass
+
+
+class LocalRegistry:
+    """A directory of ``<name>/<version>/manifest.json`` + adapter file."""
+
+    def __init__(self, root: str | Path):
+        self.root = Path(root).expanduser()
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def _dir(self, name: str, version: str) -> Path:
+        return self.root / name / version
+
+    def publish(self, manifest: ExpertManifest, adapter_path: str | Path,
+                *, overwrite: bool = False) -> Path:
+        errors = manifest.validate()
+        if errors:
+            raise RegistryError("; ".join(errors))
+        adapter = Path(adapter_path)
+        if not adapter.is_file():
+            raise RegistryError(f"adapter not found: {adapter}")
+        actual = sha256_file(adapter)
+        if actual != manifest.adapter_sha256.lower():
+            raise RegistryError(
+                f"adapter hash mismatch: {actual} != {manifest.adapter_sha256}")
+        target = self._dir(manifest.name, manifest.version)
+        if target.exists() and not overwrite:
+            raise RegistryError(f"already published: {manifest.name}/{manifest.version}")
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(adapter, target / "adapter.safetensors")
+        (target / "manifest.json").write_text(
+            json.dumps(manifest.to_dict(), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8")
+        (target / "manifest.sha256").write_text(
+            manifest.digest() + "\n", encoding="utf-8")
+        return target
+
+    def list(self) -> list[dict]:
+        rows = []
+        for path in sorted(self.root.glob("*/*/manifest.json")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            rows.append({"name": payload.get("name"),
+                         "version": payload.get("version"),
+                         "license": payload.get("license"),
+                         "path": str(path.parent)})
+        return rows
+
+    def get(self, name: str, version: str) -> ExpertManifest:
+        path = self._dir(name, version) / "manifest.json"
+        if not path.is_file():
+            raise RegistryError(f"manifest not found: {name}/{version}")
+        return ExpertManifest.from_dict(
+            json.loads(path.read_text(encoding="utf-8")))
+
+    def verify(self, name: str, version: str) -> dict:
+        directory = self._dir(name, version)
+        manifest = self.get(name, version)
+        adapter = directory / "adapter.safetensors"
+        problems = []
+        if not adapter.is_file():
+            problems.append("adapter.safetensors missing")
+        elif sha256_file(adapter) != manifest.adapter_sha256.lower():
+            problems.append("adapter hash mismatch")
+        digest_path = directory / "manifest.sha256"
+        if not digest_path.is_file():
+            problems.append("manifest.sha256 missing")
+        elif digest_path.read_text(encoding="utf-8").strip() != manifest.digest():
+            problems.append("manifest digest mismatch")
+        return {"name": name, "version": version,
+                "ok": not problems, "problems": problems}
