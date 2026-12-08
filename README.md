@@ -666,6 +666,12 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
 - Hugging Face 1.5B code LoRA v2: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
 - ModelScope 1.5B code LoRA v2: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
+- dev.to 4.4.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>
+- X 4.4.0: <https://x.com/aigokhan/status/2130419338439954438>
+- LinkedIn 4.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>
+- Reddit r/LocalLLM 4.4.0: <https://www.reddit.com/r/LocalLLM/comments/1yg9dq7/atom_zero_440_rank32_15b_code_lora_33_seed_clean/>
+- Reddit r/Qwen_AI 4.4.0: <https://www.reddit.com/r/Qwen_AI/comments/1yg9e89/atom_zero_440_rank32_code_lora_on_a_qwen2family/>
+- Reddit r/LLMDevs 4.4.0: <https://www.reddit.com/r/LLMDevs/comments/1yg9eoz/atom_zero_440_33_seed_clean_gate_for_a_15b_code/>
 - Hugging Face 1.5B code LoRA (4.3.0): <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
 - ModelScope 1.5B code LoRA (4.3.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
 - Hugging Face 300M four-path tier: <https://huggingface.co/byjameson/atom-zero-300m>

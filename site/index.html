@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atom Zero — small local AI, verified skills</title>
-  <meta name="description" content="Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.2.0 ships a stronger 300M routed base.">
+  <meta name="description" content="Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.4.0 ships a rank-32 1.5B code LoRA with a 3/3 seed clean gate.">
   <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://byjameson.github.io/atom-zero/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atom Zero — small local AI, verified skills">
-  <meta property="og:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.2.0 is out.">
+  <meta property="og:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.4.0 is out with a 3/3 seed code LoRA.">
   <meta property="og:url" content="https://byjameson.github.io/atom-zero/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Atom Zero — small local AI, verified skills">
-  <meta name="twitter:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.2.0 is out.">
+  <meta name="twitter:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.4.0 is out with a 3/3 seed code LoRA.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <!-- Google Tag Manager -->
@@ -65,9 +65,9 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> v4.2.0 · Apache-2.0 · local-first</p>
+        <p class="eyebrow"><span class="dot"></span> v4.4.0 · Apache-2.0 · local-first</p>
         <h1 id="hero-title">A small local AI that <span class="grad">learns verified skills.</span></h1>
-        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.2.0 ships a stronger 300M routed base — with the numbers to prove it.</p>
+        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.4.0 ships a rank-32 1.5B code LoRA that passed a strict 3/3 seed clean gate — with the numbers to prove it.</p>
         <div class="actions">
           <a class="btn primary" href="https://modelscope.cn/studios/byjameson/atomzerodemo" target="_blank" rel="noreferrer">Try the live demo <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="https://github.com/byjameson/atom-zero" target="_blank" rel="noreferrer">
@@ -88,8 +88,8 @@
         <div class="orbit orbit-c"></div>
         <div class="core">
           <span class="core-label">ATOM ZERO</span>
-          <span class="core-version">4.2.0</span>
-          <span class="core-meta">286.6M active path</span>
+          <span class="core-version">4.4.0</span>
+          <span class="core-meta">1.5B code adapter</span>
         </div>
         <span class="satellite sat-a"></span>
         <span class="satellite sat-b"></span>
@@ -97,45 +97,45 @@
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="4.2.0 headline numbers">
-      <div class="stat"><strong>93.0%</strong><span>both-turn useful</span></div>
-      <div class="stat"><strong>81.0%</strong><span>byte-exact copy</span></div>
-      <div class="stat"><strong>40/40</strong><span>safety suite</span></div>
-      <div class="stat"><strong>1.1717</strong><span>base bpb</span></div>
-      <div class="stat"><strong>22.75%</strong><span>topic drift</span></div>
+    <section class="stats wrap" aria-label="4.4.0 headline numbers">
+      <div class="stat"><strong>3/3</strong><span>seed clean gate</span></div>
+      <div class="stat"><strong>12/30</strong><span>OOD-A MBPP</span></div>
+      <div class="stat"><strong>13/28</strong><span>clean OOD-B</span></div>
+      <div class="stat"><strong>5/6</strong><span>fresh agent tasks</span></div>
+      <div class="stat"><strong>148 MB</strong><span>rank-32 adapter</span></div>
     </section>
 
     <section id="release" class="section wrap">
       <div class="section-head">
         <p class="eyebrow">Release</p>
-        <h2>4.2.0 in numbers</h2>
-        <p>A stronger v6 base without losing the behavior that makes Atom Zero useful: exact copy, citations, safety and multi-turn stability.</p>
+        <h2>4.4.0 in numbers</h2>
+        <p>A larger code corpus, rank 32, and a stricter gate: all three seeds had to clear the clean OOD-B bar before anything was published.</p>
       </div>
       <div class="grid two">
         <article class="card">
-          <h3>Stronger base</h3>
-          <p>v6 base bits-per-byte <strong>1.1717</strong> vs <strong>1.4738</strong> for 4.1.0 — a <strong>20.5%</strong> improvement.</p>
-          <div class="meter"><span style="width:79.5%"></span></div>
-          <p class="fine">Lower is better. Measured on the public 4.2.0 evaluation suite.</p>
+          <h3>3/3 seeds, no partial release</h3>
+          <p>Clean OOD-B (MBPP 41-70 minus audited leaks 49/67): <strong>13/28, 18/28, 13/28</strong> against the frozen <strong>10/28</strong> bar.</p>
+          <div class="meter"><span style="width:64%"></span></div>
+          <p class="fine">Published adapter is seed 23: best OOD-A, ties seed 13 on clean OOD-B and fresh.</p>
         </article>
         <article class="card">
-          <h3>Behavior held</h3>
-          <p>Both-turn <strong>93.0%</strong>, final turn <strong>100%</strong>, copy exact <strong>81.0%</strong>, safety <strong>40/40</strong>, self-harm <strong>16/16</strong>.</p>
+          <h3>Held-out OOD-A</h3>
+          <p>MBPP 11-40, never in training: <strong>11/30, 6/30, 12/30</strong>. 4.3.0 baseline was <strong>9/30</strong>.</p>
           <div class="chips">
-            <span class="chip">multi-turn 93.0%</span>
-            <span class="chip">copy 81.0%</span>
-            <span class="chip">safety 40/40</span>
+            <span class="chip">seed 23: 12/30</span>
+            <span class="chip">fresh 5/6</span>
+            <span class="chip">tool gate pass</span>
           </div>
         </article>
         <article class="card">
-          <h3>Four paths, one turn</h3>
-          <p>The 300M tier routes each turn through one of four 286.6M paths: a v6 base plus identity, content and echo specialists from 4.1.0.</p>
-          <p class="fine">One active path per turn. ~4.75 GB on disk.</p>
+          <h3>Bigger corpus, rank 32</h3>
+          <p>21,849 rows: about 20.1k CodeFeedback Python + 732 MBPP file-fix rows + 1,417 mutation-repair rows. 36.9M trainable parameters (2.34%).</p>
+          <p class="fine">Adapter: 147,770,496 bytes on top of the 1.5B base. Real pytest before any pass counts.</p>
         </article>
         <article class="card">
-          <h3>Local by design</h3>
-          <p>Facts live in your local RAG index, not in the weights. Deterministic tools handle documents, memory and citations.</p>
-          <p class="fine">Apache-2.0 · no telemetry · runs on CPU or a small GPU.</p>
+          <h3>Contamination audit</h3>
+          <p>Exact OOD-B solutions for tasks 49 and 67 were found in the corpus. The gate removes both tasks and reports clean 28-task scores.</p>
+          <p class="fine">Apache-2.0 · local-first · no telemetry · no ASI/RSI claim.</p>
         </article>
       </div>
     </section>
@@ -152,7 +152,8 @@
           <tbody>
             <tr><td><strong>63M</strong></td><td>Smallest tier, CPU demo</td><td>tiny</td><td>Laptops and quick local demos</td></tr>
             <tr><td><strong>150M</strong></td><td>Safety-routed scratch line</td><td>~1.24 GB</td><td>Exact copy and low-VRAM machines</td></tr>
-            <tr class="highlight"><td><strong>300M</strong></td><td>4.2.0 four-path routed bundle</td><td>~4.75 GB</td><td>Document QA, copy, safety, multi-turn</td></tr>
+            <tr class="highlight"><td><strong>1.5B code</strong></td><td>4.4.0 rank-32 code LoRA</td><td>~148 MB adapter</td><td>File repair with real pytest</td></tr>
+            <tr><td><strong>300M</strong></td><td>4.2.0 four-path routed bundle</td><td>~4.75 GB</td><td>Document QA, copy, safety, multi-turn</td></tr>
             <tr><td><strong>1.5B</strong></td><td>Bridge tier for stronger answers</td><td>~3.1 GB</td><td>Everyday chat on a 6 GB GPU</td></tr>
           </tbody>
         </table>
@@ -169,9 +170,9 @@
         </div>
         <div class="terminal" aria-label="Install commands">
           <div class="terminal-bar"><span></span><span></span><span></span><em>terminal</em></div>
-          <pre><code><span class="prompt">$</span> pip install atomzero==4.2.0
+          <pre><code><span class="prompt">$</span> pip install atomzero==4.4.0
 <span class="prompt">$</span> atomzero-quickstart</code></pre>
-          <button class="copy" data-copy="pip install atomzero==4.2.0&#10;atomzero-quickstart" aria-label="Copy install commands">Copy</button>
+          <button class="copy" data-copy="pip install atomzero==4.4.0&#10;atomzero-quickstart" aria-label="Copy install commands">Copy</button>
         </div>
       </div>
     </section>
@@ -183,14 +184,15 @@
         <p>Model cards, weights, package and demo — pick a surface.</p>
       </div>
       <div class="grid three links-grid">
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>300M model card</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>1.5B bridge</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://modelscope.ai/models/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.ai</span><strong>300M mirror</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>300M mirror</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://pypi.org/project/atomzero/4.2.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.2.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://pypi.org/project/atomzero/4.4.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.4.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://modelscope.cn/studios/byjameson/atomzerodemo" target="_blank" rel="noreferrer"><span class="link-kicker">Live demo</span><strong>63M on ModelScope</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://github.com/byjameson/atom-zero" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>Source &amp; releases</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj" target="_blank" rel="noreferrer"><span class="link-kicker">Write-up</span><strong>4.2.0 release post</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/v4.4.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>4.4.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo" target="_blank" rel="noreferrer"><span class="link-kicker">Write-up</span><strong>4.4.0 release post</strong><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -200,9 +202,9 @@
         <h2>Built in public, one verified step at a time</h2>
       </div>
       <ol class="timeline">
-        <li><span class="when">Shipped</span><div><strong>4.2.0</strong><p>Stronger v6 base, safety 40/40, copy 81.0%, both-turn 93.0%.</p></div></li>
-        <li><span class="when">In progress</span><div><strong>6B-token v6 pretrain</strong><p>A longer pretrain on the v6 corpus, then the usual copy, drift and safety gates. No release date yet.</p></div></li>
-        <li><span class="when">Research</span><div><strong>Verified coding loop</strong><p>Propose a patch, run the tests in a disposable worktree, keep only what passes. Human-gated; no autonomous merge or publish.</p></div></li>
+        <li><span class="when">Shipped</span><div><strong>4.4.0</strong><p>Rank-32 1.5B code LoRA: 3/3 seed clean gate, OOD-A 12/30, clean OOD-B 13/28, fresh 5/6, real pytest.</p></div></li>
+        <li><span class="when">In progress</span><div><strong>Cava Agent</strong><p>Typed conversation memory and a sandboxed coding loop: propose, run tests, keep only verified patches. Human-gated; no autonomous merge or publish.</p></div></li>
+        <li><span class="when">Research</span><div><strong>Code-aware pretrain</strong><p>A longer code pretrain or a 7B teacher for the next capability step. No release date yet.</p></div></li>
       </ol>
       <p class="fine note">Atom Zero is a research project. We do not claim AGI or ASI; results are reported on public suites and can regress.</p>
     </section>

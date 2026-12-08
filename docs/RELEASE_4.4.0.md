@@ -1,6 +1,7 @@
 # Atom Zero 4.4.0 - 1.5B Code LoRA v2
 
-Status: **released (3/3 gate passed); publishing across surfaces.**
+Status: **released and published across PyPI, GitHub, HF, ModelScope, dev.to,
+X, LinkedIn and Reddit; Medium skipped after a save error.**
 
 ## Summary
 
@@ -62,6 +63,20 @@ seed  OOD-B raw  OOD-B clean   OOD-A
 GATE PASS: all 3 seeds met the frozen bar
 ```
 
+## Surfaces
+
+- PyPI: <https://pypi.org/project/atomzero/4.4.0/>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
+- Hugging Face: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
+- ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>
+- X: <https://x.com/aigokhan/status/2130419338439954438>
+- LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>
+- Reddit r/LocalLLM: <https://www.reddit.com/r/LocalLLM/comments/1yg9dq7/atom_zero_440_rank32_15b_code_lora_33_seed_clean/>
+- Reddit r/Qwen_AI: <https://www.reddit.com/r/Qwen_AI/comments/1yg9e89/atom_zero_440_rank32_code_lora_on_a_qwen2family/>
+- Reddit r/LLMDevs: <https://www.reddit.com/r/LLMDevs/comments/1yg9eoz/atom_zero_440_33_seed_clean_gate_for_a_15b_code/>
+- Medium: skipped; the editor returned "cannot save your story" and per policy a restricted release is not forced.
+
 ## Release checklist
 
 - [x] seed 13 clean gate pass
@@ -69,4 +84,7 @@ GATE PASS: all 3 seeds met the frozen bar
 - [x] seed 23 clean gate pass
 - [x] final `release_440_gate.py` 3/3
 - [x] HF adapter `atom-zero-1.5b-code-lora-v2` upload
-- [ ] version bump, model cards, PyPI, GitHub, ModelScope, dev.to/social
+- [x] version bump and model cards
+- [x] PyPI, GitHub release, ModelScope
+- [x] dev.to, X, LinkedIn, Reddit
+- [ ] Medium (blocked by save error; skipped per policy)

@@ -10,7 +10,14 @@
 
 - **4.4.0 released**: `pip install atomzero==4.4.0`; GitHub
   <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>; HF adapter
-  <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>.
+  <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>; ModelScope
+  <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>.
+- **4.4.0 posts**: dev.to
+  <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>,
+  X <https://x.com/aigokhan/status/2130419338439954438>, LinkedIn
+  <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>,
+  Reddit r/LocalLLM / r/Qwen_AI / r/LLMDevs. Medium skipped after a save
+  error (per policy, no forced post).
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.
