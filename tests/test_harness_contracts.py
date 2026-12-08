@@ -194,3 +194,38 @@ def test_release_gate_blocks_equal_passes(tmp_path: Path) -> None:
     assert proc.returncode == 0
     assert "NOT SUPPORTED" in proc.stdout
     assert "CANDIDATE ONLY" in proc.stdout
+
+
+def test_job_runners_upload_before_delete() -> None:
+    cases = (
+        ("nebius/job_runner.sh", "compute instance delete"),
+        ("vast/job_runner.sh", "destroy instance"),
+    )
+    for name, delete in cases:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert "upload_status.py" in text, name
+        assert "timeout 600" in text, name
+        assert delete in text, name
+        assert text.index("upload_status.py") < text.index(delete), name
+
+
+def test_reaper_selects_only_stale_atom_zero() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "reap_instances", ROOT / "scripts" / "reap_instances.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    now = 1_000_000.0
+    rows = [
+        {"id": "old", "name": "atom-zero-old",
+         "created_epoch": now - 7 * 3600},
+        {"id": "young", "name": "atom-zero-young",
+         "created_epoch": now - 1 * 3600},
+        {"id": "other", "name": "other-old",
+         "created_epoch": now - 7 * 3600},
+        {"id": "unknown", "name": "atom-zero-unknown",
+         "created_epoch": None},
+    ]
+    stale = module.select_stale(rows, 6, "atom-zero", now=now)
+    assert [row["id"] for row in stale] == ["old"]
