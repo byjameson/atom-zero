@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "scenarios": 6,
+    "typed_pass": 6,
+    "flat_pass": 1,
+    "typed_avg_chars": 86.5,
+    "flat_avg_chars": 170.0
+  },
+  "rows": [
+    {
+      "name": "constraint_after_distractors",
+      "typed_ok": true,
+      "flat_ok": false,
+      "typed_chars": 118,
+      "flat_chars": 170
+    },
+    {
+      "name": "task_after_distractors",
+      "typed_ok": true,
+      "flat_ok": false,
+      "typed_chars": 52,
+      "flat_chars": 170
+    },
+    {
+      "name": "cancelled_task_is_gone",
+      "typed_ok": true,
+      "flat_ok": true,
+      "typed_chars": 0,
+      "flat_chars": 170
+    },
+    {
+      "name": "permission_supersedes_constraint",
+      "typed_ok": true,
+      "flat_ok": false,
+      "typed_chars": 113,
+      "flat_chars": 170
+    },
+    {
+      "name": "user_constraint_beats_agent_status",
+      "typed_ok": true,
+      "flat_ok": false,
+      "typed_chars": 118,
+      "flat_chars": 170
+    },
+    {
+      "name": "duplicate_constraint_single",
+      "typed_ok": true,
+      "flat_ok": false,
+      "typed_chars": 118,
+      "flat_chars": 170
+    }
+  ]
+}

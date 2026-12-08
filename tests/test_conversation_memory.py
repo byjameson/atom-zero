@@ -77,3 +77,12 @@ def test_context_respects_char_budget() -> None:
     context = memory.context("s", max_chars=200)
     assert len(context) <= 240
     assert context.endswith("[truncated]")
+
+
+def test_search_excludes_unrelated_fact() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    memory.add_turn("s", "assistant", "seed 23 çalışıyor", source="agent")
+    hits = memory.search("s", "GPU")
+    assert hits
+    assert all("GPU" in row["value"] for row in hits)

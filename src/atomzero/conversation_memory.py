@@ -334,8 +334,9 @@ class ConversationMemory:
         match = " OR ".join(words)
         try:
             rows = self.db.execute(
-                "SELECT r.* FROM records_fts f JOIN records r"
-                " ON r.id=f.record_id WHERE f MATCH ? AND r.session_id=?"
+                "SELECT r.* FROM records_fts JOIN records r"
+                " ON r.id=records_fts.record_id"
+                " WHERE records_fts MATCH ? AND r.session_id=?"
                 " ORDER BY bm25(records_fts) LIMIT ?",
                 (match, session_id, limit)).fetchall()
         except sqlite3.OperationalError:

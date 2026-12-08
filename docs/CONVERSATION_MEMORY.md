@@ -63,6 +63,23 @@ contains only the current state.
 - **Context compiler, not full replay.** Only active constraints, open tasks,
   recent decisions/preferences and query-relevant records enter the prompt.
 
+## Synthetic comparison
+
+`research/eval_conversation_memory.py` runs six deterministic multi-turn
+scenarios (constraint after distractors, task after distractors, cancelled
+task, permission supersede, user constraint vs agent status, duplicate
+constraint). The flat baseline keeps the last six turns (800-char cap); the
+typed context is compiled with the same cap.
+
+| context | correct scenarios | avg chars |
+|---|---:|---:|
+| flat transcript (last 6 turns) | 1/6 | 170.0 |
+| typed memory + compiler | **6/6** | 86.5 |
+
+This is a synthetic context-budget benchmark, not a model evaluation. It shows
+that the compiler keeps the active constraint/task while using fewer
+characters; the next step is a model-in-the-loop comparison.
+
 ## Tests
 
 `tests/test_conversation_memory.py` — 8 tests:
