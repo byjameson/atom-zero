@@ -2,14 +2,15 @@
 
 **Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Live demo:** [63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo)
 
-Atom Zero is a local AI under construction. The released **4.3.0**
-chat/copy tier is a **300M four-path routed model**; the 63M tier is the CPU
-demo; the 1.5B bridge is the stronger chat tier and the research controller for
-the closed coding loop. **4.3.0 also ships the first replicated OOD coding
-gain**: a 1.5B code LoRA that passes 5-11 of 30 held-out MBPP tasks across
-three seeds with real pytest execution. The long-term target is a system that
-can develop expertise in new domains: software first, then research domains
-such as chemistry and drug discovery.
+Atom Zero is a local AI under construction. The released **4.4.0** adds the
+second code LoRA on the 1.5B bridge: rank 32, 21,849 code/repair rows, and a
+**3/3 seed clean gate**. The chat/copy tier is a **300M four-path routed
+model**; the 63M tier is the CPU demo; the 1.5B bridge is the stronger chat
+tier and the research controller for the closed coding loop. **4.4.0 ships
+replicated OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and
+clean OOD-B passes 13-18 of 28, across three seeds with real pytest execution.
+The long-term target is a system that can develop expertise in new domains:
+software first, then research domains such as chemistry and drug discovery.
 
 ## The loop we are building
 
@@ -25,7 +26,7 @@ such as chemistry and drug discovery.
 - A sandboxed worktree runner (`atomzero.sandbox`, `atomzero.agent_runner`).
 - A declarative skill library (`atomzero.skills`).
 - A self-code audit that produces human-gated patch packets.
-- A self-feeding model loop that has shipped **4.3.0**: propose -> train ->
+- A self-feeding model loop that has shipped **4.4.0**: propose -> train ->
   route -> gate -> registry, with rejected candidates kept.
 - A 63M CPU demo and 150M/300M/1.5B tiers.
 
@@ -46,7 +47,7 @@ library, not the destination.
 ## One skill you can try now: documents
 
 ```bash
-pip install atomzero==4.3.0
+pip install atomzero==4.4.0
 atomzero-quickstart
 ```
 
@@ -63,11 +64,12 @@ chat in your browser. For stronger answers, use the 150M or 300M tier.
   both **93.0%**, turn **96.5%**, drift **22.75%**, safety 40/40; ~4.75 GB.
   Copy exact is 81.0%, up from 80.5% in 3.8.0, so the 150M tier remains the
   copy path.
-- **1.5B code LoRA (4.3.0)** — a rank-16 adapter on the 1.5B bridge for
+- **1.5B code LoRA (4.4.0)** — a rank-32 adapter on the 1.5B bridge for
   file-fix coding with real pytest verification. Held-out MBPP 11-40
-  (excluded from training): **9/30, 11/30, 5/30** across seeds 13/17/23;
-  fresh agent tasks 4/6, 4/6, 5/6; tool gate pass on all three. Adapter is
-  ~74 MB on top of the ~3.1 GB base.
+  (excluded from training): **11/30, 6/30, 12/30** across seeds 13/17/23;
+  clean OOD-B (41-70 minus audited leaks 49/67): **13/28, 18/28, 13/28**;
+  fresh agent tasks 5/6, 4/6, 5/6; tool gate pass. Adapter is ~148 MB on top
+  of the ~3.1 GB base; seed 23 is the published adapter.
 - **150M safety-routed tier** — the from-scratch main line with a base
   safety path and a benign self-edit path; ~1.24 GB, runs on CPU or a small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
@@ -97,9 +99,9 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. The latest milestone is 4.3.0:
-a **1.5B code LoRA with replicated OOD coding gains** (MBPP 11-40: 9/30,
-11/30, 5/30 across three seeds; tool gate pass on all three) on top of the
+release infrastructure, and safety review. The latest milestone is 4.4.0:
+a **rank-32 1.5B code LoRA with a 3/3 seed clean gate** (OOD-A 11/30, 6/30,
+12/30; clean OOD-B 13/28, 18/28, 13/28; tool gate pass) on top of the
 4.2.0 routed 300M bundle (four 286.6M paths: v6 base + 4.1.0
 identity/content/echo, v6 1.5B pretrain tokens), which passes safety 40/40,
 self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100% and
@@ -114,7 +116,7 @@ too.
 150M scratch tier:
 
 ```powershell
-pip install atomzero==4.3.0
+pip install atomzero==4.4.0
 ```
 
 Bridge tier:
@@ -126,7 +128,7 @@ pip install "atomzero[hf]==4.3.0"
 Tiny tier (63M):
 
 ```powershell
-pip install atomzero==4.3.0
+pip install atomzero==4.4.0
 ```
 
 Optional local MiniLM reranker:
@@ -660,10 +662,12 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/4.3.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>
-- Hugging Face 1.5B code LoRA: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
-- ModelScope 1.5B code LoRA: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
+- PyPI: <https://pypi.org/project/atomzero/4.4.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
+- Hugging Face 1.5B code LoRA v2: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
+- ModelScope 1.5B code LoRA v2: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
+- Hugging Face 1.5B code LoRA (4.3.0): <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
+- ModelScope 1.5B code LoRA (4.3.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
 - Hugging Face 300M four-path tier: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope 300M four-path tier: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - 300M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md>

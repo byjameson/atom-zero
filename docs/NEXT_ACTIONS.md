@@ -1,54 +1,36 @@
-> **Released 2026-12-08:** Atom Zero **4.3.0** (PyPI, GitHub v4.3.0, HF adapter
-> `byjameson/atom-zero-1.5b-code-lora`, ModelScope, dev.to, X, LinkedIn). The
-> 1.5B code LoRA passed held-out MBPP 11-40 with **9/30, 11/30, 5/30** across
-> seeds 13/17/23 (3/3 seed rule), fresh 4/6, 4/6, 5/6, tool gate pass. Nebius
-> instance deleted; Kaggle code-LoRA kernel remains QUEUED (free). No ASI/RSI
-> claim.
+> **Released 2026-12-09:** Atom Zero **4.4.0** (PyPI, GitHub v4.4.0, HF
+> `byjameson/atom-zero-1.5b-code-lora-v2`, ModelScope, dev.to, X, LinkedIn).
+> The rank-32 1.5B code LoRA passed the clean OOD-B bar on **3/3 seeds**
+> (13/28, 18/28, 13/28); OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool
+> gate pass. Seed 23 is the published adapter. No ASI/RSI claim.
 
-# Next actions (2026-12-08)
+# Next actions (2026-12-09)
 
 ## Current status
 
-- **4.3.0 released**: `pip install atomzero==4.3.0`; GitHub
-  <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>; HF adapter
-  <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>.
-- **Code LoRA evidence**: seeds 13/17/23 OOD MBPP 11-40 = **9/30, 11/30,
-  5/30**; fresh 4/6, 4/6, 5/6; valid/clean/patch 30/30 on all three; tool
-  gate pass on all three. Raw JSONs in `research/results/`.
+- **4.4.0 released**: `pip install atomzero==4.4.0`; GitHub
+  <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>; HF adapter
+  <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>.
+- **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
+  frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
+  pass. Raw JSONs in `research/results/`.
+- **Contamination audit**: exact OOD-B solutions 49/67 found in CodeFeedback;
+  clean scores exclude them.
+- **Local seed 23**: 1,200 steps on an RTX 3050 (~196 tok/s). The merge step
+  crashed after the adapter was saved; evaluation and release use base +
+  adapter directly.
 - **287M corrected OOD**: base 0/30, old 0/30, 8k 0/30, repair 0/30, soup
   0/30, mix 1/30 on 11-40; on OOD-B (41-70) base 0/30, mix 1/30, soup 0/30,
   distill **2/30**. The 287M line is exhausted for OOD.
 - **Harness fixes**: pytest in GPU eval scripts, single prompt source
   (`research/code_prompts.py`), task-preserving JSONL reader, platform-aware
-  `shlex`, deterministic pipeline policies. Full VM suite: **2042 passed,
-  4 skipped, 0 failed**.
+  `shlex`, deterministic pipeline policies. Local suite: **2087 passed**.
 - **Kaggle v1** `gkhanava/atom-zero-code-lora-15b`: **COMPLETE**, output
   downloaded and verified (`code_15b_merged`: config + 3,087,466,808-byte
-  safetensors). Eval intentionally **skipped**: it is a duplicate of the 4.3.0
-  recipe and those results already exist.
-- **Kaggle v2** `gkhanava/atom-zero-code-lora-15b-v2`: **ERROR** — the dataset
-  mount was missing (`/kaggle/input/.../train.jsonl`). The notebook now has a
-  glob + HF fallback, but the kernel was **deleted** as a duplicate of the Vast
-  seed-13 run. No gate impact; do not rerun.
-- **4.4.0 started**: 20,000-row CodeFeedback v2 dataset built
-  (`data/code_sft_v2_20k`, 20,432 train / 300 valid); 21,849-row Kaggle
-  dataset `gkhanava/atom-zero-code-sft-v2-20k` created; v2 kernel
-  `gkhanava/atom-zero-code-lora-15b-v2` **QUEUED** (rank 32, 1,200 steps,
-  OOD-A + OOD-B). A 5-step local smoke passed (21,815 usable rows, rank 32,
-  loss 0.2887 -> 0.2798). Seed 17/23 kernels are prepared but Kaggle currently
-  rejects a third GPU session ("Maximum batch GPU session count of 2"); push
-  them as soon as v1 or v2 finishes. The 4.3.0 seed-13 baseline on OOD-B
-  (MBPP 41-70) is **10/30**, so the v2 bar is frozen at 10/30 for 2-of-3
-  seeds.
-- **ModelScope complete**: README, tokenizer/config and the 73,911,112-byte
-  seed-13 adapter weight are on
-  `byjameson/atom-zero-1.5b-code-lora`; `verify_release.py` reports
-  **0 failure(s)** across PyPI, HF, ModelScope, GitHub and README.
-- **4.4.0 release policy**: no partial releases. All 3 planned seeds must
-  finish and meet the clean 10/28 OOD-B bar; publish with the maximum seed
-  count, not 2/2 or 2/3.
-- **Next technical step**: code-aware pretrain or a 7B teacher; do not
-  iterate the 287M SFT line further.
+  safetensors). Eval intentionally **skipped**: duplicate of the 4.3.0 recipe.
+- **Kaggle v2** kernel **deleted** as a duplicate of the Vast seed-13 run.
+- **Next technical step**: code-aware pretrain or a 7B teacher; do not iterate
+  the 287M SFT line further.
 
 ## Historical: Gate 1/2 (2026-12-07)
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## atomzero 4.4.0 - 2026-12-09
+
+- **Second code-LoRA iteration, 3/3 seed gate passed.** A rank-32, 1,200-step LoRA on the 1.5B bridge, trained on 21,849 Python code/repair rows (20k CodeFeedback + MBPP 101-974 + mutation repair). Adapter: `byjameson/atom-zero-1.5b-code-lora-v2`, 147,770,496 bytes.
+- **Clean OOD-B gate:** seed 13 **13/28**, seed 17 **18/28**, seed 23 **13/28** against the frozen 10/28 bar (raw 14/19/15 of 30). OOD-A: **11/30**, 6/30, **12/30**. 4.3.0 baseline: OOD-A 9/30, OOD-B clean 10/28.
+- **Seed 23 is published:** best OOD-A (12/30), ties seed 13 on clean OOD-B and fresh (5/6), tool gate pass. Seed 17 has stronger OOD-B but regresses OOD-A.
+- **Contamination audit:** exact OOD-B solutions 49/67 found in CodeFeedback; the gate now excludes them and reports clean 28-task scores (`docs/OOD_CONTAMINATION.md`). Release policy requires all three seeds; no partial release.
+- **Local training:** seed 23 trained on an RTX 3050 (~196 tok/s). The Windows merge crashed after the adapter was saved, so evaluation and release ship base + PEFT adapter directly.
+- **Verification:** `release_440_gate.py` 3/3; 52 Cava Agent tests and 26 Streamft tests pass; PyPI/GitHub/HF/ModelScope release.
+
 ## atomzero 3.7.0 - 2026-12-01
 
 - **300M routed bundle.** Two 286.6M from-scratch paths in one checkpoint: a copy/safety path and a general path. The router picks a path per turn, so copy improves without giving up multi-turn quality. Bundle ~2.38 GB.

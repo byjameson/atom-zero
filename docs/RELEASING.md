@@ -1,8 +1,9 @@
 # Releasing Atom Zero
 
 Canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
-ModelScope; Medium is used when the account allows. Reddit is **not used**;
-its filters remove posts, so do not post or reply there.
+ModelScope; Medium is used when the account allows. Reddit is used for
+release posts where the account is not restricted; r/LocalLLaMA and
+r/huggingface currently block this account.
 
 Medium policy: if a release cannot be posted because of the 24-hour story
 limit, do **not** backfill it later. Post the current version when the limit
@@ -12,12 +13,11 @@ PyPI metadata is immutable per version. A README-only correction ships with
 the next version; it is not retroactively applied to an already-uploaded
 release.
 
-Current batch: **4.2.0 is released. Next: the 1.5B coding controller.**
-4.2.0 is the gated four-path 300M release: base bpb **1.1717** (-20.5%),
-1,000-row final/both/turn/drift **100 / 91.4 / 95.7 / 20.15**, copy 81.0%,
-safety 40/40, self-harm 16/16, product_ok. `verify_release.py` reports zero
-failures; the VM runs **2014 passed, 1 skipped** and benchmark 20/20. Reddit
-is not a surface.
+Current batch: **4.4.0 is released.** 4.4.0 is the rank-32 1.5B code LoRA
+with a **3/3 seed clean gate**: OOD-A **11/30, 6/30, 12/30**, clean OOD-B
+**13/28, 18/28, 13/28**, fresh **5/6, 4/6, 5/6**, tool gate pass. The published
+adapter is seed 23 (`byjameson/atom-zero-1.5b-code-lora-v2`). `verify_release.py`
+reports zero failures; the local suite runs **2087 passed**.
 
 ## Release cadence
 
