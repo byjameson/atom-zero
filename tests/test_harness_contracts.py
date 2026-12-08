@@ -249,3 +249,25 @@ def test_440_gate_requires_two_of_three(tmp_path: Path) -> None:
     failed = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     assert failed.returncode == 1
     assert "GATE FAIL" in failed.stdout
+
+
+def test_finished_job_reaper_selects_matching_instance() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "reap_finished_jobs",
+        ROOT / "scripts" / "reap_finished_jobs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    now = 1_000_000.0
+    rows = [
+        {"id": "123", "label": "atom-zero-v2-s23",
+         "actual_status": "running"},
+        {"id": "999", "label": "other", "actual_status": "running"},
+    ]
+    status = {"instance_id": "123", "status": "ok",
+              "finished_epoch": now - 60}
+    assert [row["id"] for row in module.select_finished(
+        rows, status, 3600, now=now)] == ["123"]
+    status["status"] = "running"
+    assert module.select_finished(rows, status, 3600, now=now) == []
