@@ -6,6 +6,7 @@ set -euo pipefail
 export HF_TOKEN HF_HUB_DISABLE_XET=1 HF_ENDPOINT=https://huggingface.co
 
 cd /workspace/atom-zero
+python -m pip install -q "torch==2.7.0" --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -q --upgrade pip
 python -m pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.13.2" accelerate tokenizers \
