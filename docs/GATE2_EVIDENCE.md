@@ -70,7 +70,10 @@ evidence table, not a release approval.
 | Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
 | distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
 | mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
-| 1.5B zero-shot / 600 / 2.5k LoRA | - | - | pending pipeline re-test | - |
+| 1.5B Atom Zero code LoRA, seed 13 (file-fix) | fresh 4/6 | - | **9/30** | pass |
+| 1.5B Atom Zero code LoRA, seed 17 (file-fix) | fresh 4/6 | - | **11/30** | pass |
+| 1.5B Atom Zero code LoRA, seed 23 | pending | - | pending | - |
+| 1.5B zero-shot / old 600 / 2.5k LoRA | - | - | superseded (pre-fix) | - |
 
 `*` measured with the pre-fix dense prompt; re-testing with the file-fix
 prompt. The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
@@ -97,6 +100,12 @@ the protocol is healthy, the task solving is weak.
   code-specialized Qwen-1.5B control is 8/30, so the next free-first branch
   is a 1.5B Atom Zero code LoRA (Kaggle T4) evaluated with the deterministic
   pipeline, not more 287M SFT.
+- **1.5B Atom Zero code LoRA is the first replicated OOD gain**: seed 13
+  **9/30**, seed 17 **11/30**, fresh **4/6** on both, tool gate **pass** on
+  both. Two seeds exceed the 287M best (1/30) and the Qwen control (8/30).
+  Seed 23 is the third seed. `release_6b_gate.py`: task-pass delta **+15**,
+  tool gate pass, **CANDIDATE ONLY — human release decision required**.
+  No ASI/RSI claim.
 - `release_6b_gate.py`: no task-pass gain that repeats on 2-of-3 seeds;
   `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
 - **No 4.3.0 release; no ASI/RSI claim.**
