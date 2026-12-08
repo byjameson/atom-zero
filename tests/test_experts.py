@@ -83,3 +83,104 @@ def test_duplicate_publish_requires_overwrite(tmp_path: Path) -> None:
     with pytest.raises(RegistryError):
         registry.publish(item, adapter)
     registry.publish(item, adapter, overwrite=True)
+
+
+def test_manifest_from_dict_rejects_malformed_payloads() -> None:
+    with pytest.raises(TypeError):
+        ExpertManifest.from_dict(["not", "an", "object"])  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="missing required"):
+        ExpertManifest.from_dict({"name": "tr-legal-qa"})
+
+
+def test_manifest_digest_is_canonical_and_ignores_signature(
+        tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    item = manifest(adapter)
+    first = item.digest()
+    item.evals = {"safety": "pass", "heldout": 0.61}
+    item.signature = "f" * 64
+    assert item.digest() == first
+
+
+def test_manifest_rejects_non_json_evals(tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    item = manifest(adapter, evals={"heldout": float("nan")})
+    assert any(error.startswith("evals") for error in item.validate())
+    with pytest.raises(ValueError):
+        item.digest()
+
+
+def test_registry_rejects_unsafe_path_components(tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "registry")
+    item = manifest(adapter, version="../../escape")
+    assert any("version" in error for error in item.validate())
+    with pytest.raises(RegistryError):
+        registry.publish(item, adapter)
+    with pytest.raises(RegistryError):
+        registry.get("../escape", "1.0.0")
+    with pytest.raises(RegistryError):
+        registry.get("tr-legal-qa", "..")
+    assert not (tmp_path / "escape").exists()
+
+
+def test_get_rejects_manifest_with_missing_fields(tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "registry")
+    target = registry.publish(manifest(adapter), adapter)
+    payload = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+    del payload["base_sha256"]
+    (target / "manifest.json").write_text(
+        json.dumps(payload), encoding="utf-8")
+    with pytest.raises(RegistryError, match="missing required"):
+        registry.get("tr-legal-qa", "1.0.0")
+
+
+def test_list_reports_malformed_manifest_without_crashing(
+        tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "registry")
+    target = registry.publish(manifest(adapter), adapter)
+    (target / "manifest.json").write_text("{not json", encoding="utf-8")
+    rows = registry.list()
+    assert len(rows) == 1
+    assert rows[0]["error"] == "malformed manifest"
+    assert rows[0]["name"] == "tr-legal-qa"
+    with pytest.raises(RegistryError, match="invalid manifest"):
+        registry.get("tr-legal-qa", "1.0.0")
+
+
+def test_verify_detects_tampered_manifest_digest(tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "registry")
+    target = registry.publish(manifest(adapter), adapter)
+    payload = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+    payload["license"] = "GPL-3.0"
+    (target / "manifest.json").write_text(
+        json.dumps(payload), encoding="utf-8")
+    result = registry.verify("tr-legal-qa", "1.0.0")
+    assert not result["ok"]
+    assert "manifest digest mismatch" in result["problems"]
+
+
+def test_verify_checks_manifest_name_binding(tmp_path: Path) -> None:
+    adapter = tmp_path / "adapter.safetensors"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "registry")
+    target = registry.publish(manifest(adapter), adapter)
+    payload = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+    payload["name"] = "other-expert"
+    tampered = ExpertManifest.from_dict(payload)
+    (target / "manifest.json").write_text(
+        json.dumps(tampered.to_dict()), encoding="utf-8")
+    (target / "manifest.sha256").write_text(
+        tampered.digest() + "\n", encoding="utf-8")
+    result = registry.verify("tr-legal-qa", "1.0.0")
+    assert not result["ok"]
+    assert "manifest name mismatch" in result["problems"]

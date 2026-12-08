@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import shutil
 from dataclasses import dataclass, field, asdict
@@ -19,7 +20,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,79}$")
+VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+_REQUIRED_FIELDS = ("name", "version", "base", "base_sha256",
+                    "adapter_sha256", "license", "data_statement")
 
 
 def sha256_file(path: str | Path) -> str:
@@ -31,7 +36,22 @@ def sha256_file(path: str | Path) -> str:
 
 
 def _canonical(payload: dict) -> bytes:
-    return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode()
+
+
+def _json_safe(value: object) -> bool:
+    """True if ``value`` round-trips as strict, deterministic JSON."""
+    if value is None or isinstance(value, (str, bool, int)):
+        return True
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, (list, tuple)):
+        return all(_json_safe(item) for item in value)
+    if isinstance(value, dict):
+        return all(isinstance(key, str) and _json_safe(item)
+                   for key, item in value.items())
+    return False
 
 
 @dataclass
@@ -51,20 +71,28 @@ class ExpertManifest:
 
     def validate(self) -> list[str]:
         errors: list[str] = []
-        if not NAME_RE.match(self.name or ""):
+        if not isinstance(self.name, str) or not NAME_RE.match(self.name):
             errors.append("name must be a lowercase slug")
-        if not (self.version or "").strip():
+        if not isinstance(self.version, str) or not self.version.strip():
             errors.append("version is required")
-        if not (self.base or "").strip():
+        elif not VERSION_RE.match(self.version):
+            errors.append("version must be a safe path identifier")
+        if not isinstance(self.base, str) or not self.base.strip():
             errors.append("base is required")
         for label, value in (("base_sha256", self.base_sha256),
                              ("adapter_sha256", self.adapter_sha256)):
-            if not HEX64_RE.match((value or "").lower()):
+            if not isinstance(value, str) or not HEX64_RE.match(value.lower()):
                 errors.append(f"{label} must be 64 lowercase hex chars")
-        if not (self.license or "").strip():
+        if not isinstance(self.license, str) or not self.license.strip():
             errors.append("license is required")
-        if not (self.data_statement or "").strip():
+        if not isinstance(self.data_statement, str) or not self.data_statement.strip():
             errors.append("data_statement is required")
+        for label, value in (("evals", self.evals), ("hardware", self.hardware)):
+            if not isinstance(value, dict) or not _json_safe(value):
+                errors.append(f"{label} must be a JSON-serializable object")
+        for label in ("author", "signature", "created_at"):
+            if not isinstance(getattr(self, label), str):
+                errors.append(f"{label} must be a string")
         if not self.created_at:
             self.created_at = datetime.now(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")
@@ -75,9 +103,16 @@ class ExpertManifest:
 
     @classmethod
     def from_dict(cls, payload: dict) -> "ExpertManifest":
+        if not isinstance(payload, dict):
+            raise TypeError("manifest payload must be a JSON object")
         allowed = {f.name for f in cls.__dataclass_fields__.values()}
-        return cls(**{key: value for key, value in payload.items()
-                      if key in allowed})
+        values = {key: value for key, value in payload.items()
+                  if key in allowed}
+        missing = [name for name in _REQUIRED_FIELDS if name not in values]
+        if missing:
+            raise ValueError(
+                "manifest missing required field(s): " + ", ".join(missing))
+        return cls(**values)
 
     def digest(self) -> str:
         payload = self.to_dict()
@@ -97,6 +132,12 @@ class LocalRegistry:
         self.root.mkdir(parents=True, exist_ok=True)
 
     def _dir(self, name: str, version: str) -> Path:
+        # Names and versions become path segments; reject anything that could
+        # escape the registry root (``..``, separators, drive paths, ...).
+        if not isinstance(name, str) or not NAME_RE.match(name):
+            raise RegistryError(f"invalid expert name: {name!r}")
+        if not isinstance(version, str) or not VERSION_RE.match(version):
+            raise RegistryError(f"invalid expert version: {version!r}")
         return self.root / name / version
 
     def publish(self, manifest: ExpertManifest, adapter_path: str | Path,
@@ -126,33 +167,79 @@ class LocalRegistry:
     def list(self) -> list[dict]:
         rows = []
         for path in sorted(self.root.glob("*/*/manifest.json")):
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            rows.append({"name": payload.get("name"),
-                         "version": payload.get("version"),
-                         "license": payload.get("license"),
-                         "path": str(path.parent)})
+            row = {"name": path.parent.parent.name,
+                   "version": path.parent.name,
+                   "license": None,
+                   "path": str(path.parent)}
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("manifest must be a JSON object")
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError,
+                    ValueError):
+                row["error"] = "malformed manifest"
+                rows.append(row)
+                continue
+            row["name"] = payload.get("name")
+            row["version"] = payload.get("version")
+            row["license"] = payload.get("license")
+            rows.append(row)
         return rows
 
     def get(self, name: str, version: str) -> ExpertManifest:
         path = self._dir(name, version) / "manifest.json"
         if not path.is_file():
             raise RegistryError(f"manifest not found: {name}/{version}")
-        return ExpertManifest.from_dict(
-            json.loads(path.read_text(encoding="utf-8")))
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise RegistryError(
+                f"invalid manifest: {name}/{version}: {exc}") from exc
+        try:
+            return ExpertManifest.from_dict(payload)
+        except (TypeError, ValueError) as exc:
+            raise RegistryError(
+                f"invalid manifest: {name}/{version}: {exc}") from exc
 
     def verify(self, name: str, version: str) -> dict:
         directory = self._dir(name, version)
         manifest = self.get(name, version)
         adapter = directory / "adapter.safetensors"
         problems = []
+        if manifest.name != name:
+            problems.append("manifest name mismatch")
+        if manifest.version != version:
+            problems.append("manifest version mismatch")
+        # Compute the digest before validate() fills in a missing timestamp.
+        try:
+            expected_digest = manifest.digest()
+        except (TypeError, ValueError) as exc:
+            problems.append(f"manifest digest invalid: {exc}")
+            expected_digest = None
+        problems.extend(f"manifest: {error}" for error in manifest.validate())
         if not adapter.is_file():
             problems.append("adapter.safetensors missing")
-        elif sha256_file(adapter) != manifest.adapter_sha256.lower():
-            problems.append("adapter hash mismatch")
+        else:
+            try:
+                actual = sha256_file(adapter)
+            except OSError:
+                problems.append("adapter unreadable")
+            else:
+                expected_adapter = manifest.adapter_sha256
+                if not isinstance(expected_adapter, str) or \
+                        actual != expected_adapter.lower():
+                    problems.append("adapter hash mismatch")
         digest_path = directory / "manifest.sha256"
         if not digest_path.is_file():
             problems.append("manifest.sha256 missing")
-        elif digest_path.read_text(encoding="utf-8").strip() != manifest.digest():
-            problems.append("manifest digest mismatch")
+        else:
+            try:
+                stored_digest = digest_path.read_text(
+                    encoding="utf-8").strip()
+            except (OSError, UnicodeDecodeError):
+                problems.append("manifest.sha256 unreadable")
+            else:
+                if expected_digest is not None and stored_digest != expected_digest:
+                    problems.append("manifest digest mismatch")
         return {"name": name, "version": version,
                 "ok": not problems, "problems": problems}

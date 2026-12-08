@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -79,3 +79,104 @@ def test_failed_command_is_reported(tmp_path: Path) -> None:
     receipt = run_job(item, tmp_path)
     assert receipt.status == "failed"
     assert receipt.returncode == 3
+
+
+def test_from_dict_rejects_malformed_payloads() -> None:
+    with pytest.raises(TypeError):
+        JobSpec.from_dict("not-an-object")  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="missing required"):
+        JobSpec.from_dict({"job_id": "eval-1"})
+    with pytest.raises(TypeError):
+        JobReceipt.from_dict([])  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="missing required"):
+        JobReceipt.from_dict({"job_id": "eval-1"})
+
+
+@pytest.mark.parametrize("name", [
+    "../secret.txt",
+    "..\\secret.txt",
+    "/etc/passwd",
+    "C:/secret.txt",
+    "a/../../b",
+    "a//b",
+    "",
+])
+def test_spec_rejects_unsafe_relative_paths(tmp_path: Path, name: str) -> None:
+    assert spec(tmp_path, inputs={name: "a" * 64}).validate()
+    assert spec(tmp_path, outputs=[name]).validate()
+
+
+def test_spec_rejects_duplicate_outputs_and_bad_command(
+        tmp_path: Path) -> None:
+    duplicate = spec(tmp_path, outputs=["out.txt", "out.txt"])
+    assert "duplicate output: out.txt" in duplicate.validate()
+    bad_command = spec(tmp_path, command=[sys.executable, ""])
+    assert "command entries must be non-empty strings" in bad_command.validate()
+
+
+def test_spec_digest_is_canonical(tmp_path: Path) -> None:
+    first = spec(tmp_path, inputs={"b.txt": "b" * 64, "a.txt": "a" * 64},
+                 env={"B": "2", "A": "1"})
+    second = spec(tmp_path, inputs={"a.txt": "a" * 64, "b.txt": "b" * 64},
+                  env={"A": "1", "B": "2"})
+    assert first.digest() == second.digest()
+    again = JobSpec.from_dict(json.loads(json.dumps(first.to_dict())))
+    assert again.digest() == first.digest()
+
+
+def test_receipt_rejects_status_returncode_mismatch(tmp_path: Path) -> None:
+    item = spec(tmp_path)
+    receipt = JobReceipt(job_id=item.job_id, spec_digest=item.digest(),
+                         provider="provider-1", status="ok", returncode=1)
+    assert "status ok requires returncode 0" in receipt.validate()
+
+
+def test_receipt_rejects_unsafe_output_path(tmp_path: Path) -> None:
+    item = spec(tmp_path)
+    receipt = JobReceipt(job_id=item.job_id, spec_digest=item.digest(),
+                         provider="provider-1", status="ok", returncode=0,
+                         outputs={"../outside.txt": "a" * 64})
+    assert any("output path" in error for error in receipt.validate())
+
+
+def test_verify_receipt_rejects_missing_output_hash(tmp_path: Path) -> None:
+    item = spec(tmp_path)
+    receipt = run_job(item, tmp_path)
+    receipt.outputs.pop("out.txt")
+    result = verify_receipt(item, receipt, {"out.txt": tmp_path / "out.txt"})
+    assert not result["ok"]
+    assert "missing output hash: out.txt" in result["problems"]
+
+
+def test_verify_receipt_rejects_tampered_status(tmp_path: Path) -> None:
+    item = spec(tmp_path)
+    receipt = run_job(item, tmp_path)
+    receipt.returncode = 3
+    result = verify_receipt(item, receipt, {"out.txt": tmp_path / "out.txt"})
+    assert not result["ok"]
+    assert "receipt: status ok requires returncode 0" in result["problems"]
+
+
+def test_verify_receipt_rejects_changed_spec(tmp_path: Path) -> None:
+    item = spec(tmp_path)
+    receipt = run_job(item, tmp_path)
+    other = spec(tmp_path, command=[sys.executable, "-c",
+                                    "open('out.txt','w').write('bye')"])
+    result = verify_receipt(other, receipt, {"out.txt": tmp_path / "out.txt"})
+    assert not result["ok"]
+    assert "spec digest mismatch" in result["problems"]
+
+
+def test_run_job_refuses_unsafe_input_path(tmp_path: Path) -> None:
+    secret = tmp_path / "secret.txt"
+    secret.write_text("secret", encoding="utf-8")
+    workdir = tmp_path / "work"
+    item = spec(
+        tmp_path,
+        inputs={"../secret.txt": sha256_file(secret)},
+        command=[sys.executable, "-c", "open('ran.txt','w').write('x')"],
+        outputs=["ran.txt"],
+    )
+    with pytest.raises(ValueError, match="safe relative path"):
+        run_job(item, workdir)
+    assert not (workdir / "ran.txt").exists()
