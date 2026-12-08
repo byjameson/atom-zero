@@ -47,12 +47,11 @@ class DenseProposer:
         if test_path is not None:
             test_text = test_path.read_text(encoding="utf-8")[:2000]
         if not last_error:
-            doc, signature = _task_spec(task, current)
             instruction = (
-                "Write a Python function for this task.\n"
-                f"{doc}\n"
-                f"Signature: {signature}\n"
-                "Return only the complete function code in one Python code block.")
+                "Fix this Python file so the tests pass. Return only the "
+                "complete fixed file in one Python code block.\n\n"
+                f"File: {task.target_file}\n{self._trim(current, 1800)}\n\n"
+                "Test failure:\nnone")
         else:
             instruction = (
                 "Fix this Python file so the tests pass. Return only the "
