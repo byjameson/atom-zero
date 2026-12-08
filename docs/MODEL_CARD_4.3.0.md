@@ -35,6 +35,11 @@ agent tasks.
 The published adapter is seed 13 (9/30). Seeds 17 and 23 were trained with
 identical settings and evaluated as merged checkpoints to test replication.
 
+Post-release generalization check on **MBPP 41-70**, a split never used for
+training or recipe selection: seed 13 scores **10/30**
+(`mbpp_43,44,51,52,53,58,62,64,65,66`), mbpp clean/patch **30/30**. It is
+reported separately because it was run after 4.3.0 shipped.
+
 The 287M 6B-pretrain SFT line scores 0-1/30 on the same OOD split; the
 code-specialized 1.5B control scores 8/30. All three seeds exceed the 287M
 baseline and pass the tool gate; two also exceed the Qwen control. That is the
@@ -56,6 +61,13 @@ model = PeftModel.from_pretrained(model, adapter, subfolder="adapter")
 
 Use the file-fix prompt shape and run the tests; do not trust generated code
 without executing it.
+
+## Release
+
+- PyPI: <https://pypi.org/project/atomzero/4.3.0/>
+- GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-430-the-first-coding-gain-that-survived-three-seeds-2n1m>
+- ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
 
 ## Limitations
 
