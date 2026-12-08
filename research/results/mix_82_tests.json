@@ -1,0 +1,419 @@
+{
+ "examples": 82,
+ "passed": 12,
+ "compile_ok": 71,
+ "max_new": 512,
+ "checkpoint": "tmp\\sft_mix_3k",
+ "rows": [
+  {
+   "task": "mbpp_601",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpp4xt2_c8.py\", line 10, in <module>\n    print(longest_chain(*[(1, 2), (3, 4), (5, 6)]))  # Should print the complete list\n          ^^^^^^^^^^^^^\nNameError: name 'longest_chain' is not defined\n"
+  },
+  {
+   "task": "mbpp_611",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpzwf9x5mo.py\", line 5, in <module>\n    assert max_of_nth([(5, 6, 7), (1, 3, 5), (8, 9, 19)], 2) == 19\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpzwf9x5mo.py\", line 3, in max_of_nth\n    res = max(test_list, N)\nTypeError: '>' not supported between instances of 'int' and 'list'\n"
+  },
+  {
+   "task": "mbpp_621",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp7ujcvmws.py\", line 5, in <module>\n    assert increment_numerics([\"MSM\", \"234\", \"is\", \"98\", \"123\", \"best\", \"4\"] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_631",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpliut025x.py\", line 7, in <module>\n    assert replace_spaces('Jumanji The Jungle') == 'Jumanji_The_Jungle'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_641",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpevoa173_.py\", line 5, in <module>\n    assert is_nonagonal(10) == 325\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_651",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp7is4wzpj.py\", line 10, in <module>\n    assert check_subset((1, 2, 3, 4), (5, 6)) == False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_661",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpf0k83qf5.py\", line 8, in <module>\n    assert max_sum_of_three_consecutive([100, 1000, 100, 1000, 1], 5) == 2101\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpf0k83qf5.py\", line 5, in max_sum_of_three_consecutive\n    if (arr[i] > arr[i + 1]):\n                 ~~~^^^^^^^\nIndexError: list index out of range\n"
+  },
+  {
+   "task": "mbpp_671",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpiz4yps06.py\", line 7, in <module>\n    assert set_Right_most_Unset_Bit(21) == 23\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'set_Right_most_Unset_Bit' is not defined\n"
+  },
+  {
+   "task": "mbpp_681",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmph_0ux4c_.py\", line 13, in <module>\n    assert smallest_Divisor(10) == 2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_691",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmps_trj8oi.py\", line 5, in <module>\n    assert group_element([(6, 5), (2, 7), (2, 5), (8, 7), (9, 8), (3, 7)]) == {5: [6, 2], 7: [2, 8, 3], 8: [9]}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_701",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmptcws0xrk.py\", line 10, in <module>\n    assert equilibrium_index([1, 2, 3, 4, 1, 2, 3]) == 3\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptcws0xrk.py\", line 6, in equilibrium_index\n    if arr[i] > temp[i]:\n                ~~~~^^^\nTypeError: 'int' object is not subscriptable\n"
+  },
+  {
+   "task": "mbpp_711",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmptn1xgelf.py\", line 7, in <module>\n    assert product_Equal(2841) == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_721",
+   "status": "fail",
+   "detail": "aceback (most recent call last):\n  File \"/tmp/tmp_j4g4ylo.py\", line 7, in <module>\n    assert maxAverageOfPath([[1, 2, 3], [6, 5, 4], [7, 3, 9]], 3) == 5.2\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp_j4g4ylo.py\", line 3, in maxAverageOfPath\n    if (cost >= 0 and cost <= n):\n        ^^^^^^^^^\nTypeError: '>=' not supported between instances of 'list' and 'int'\n"
+  },
+  {
+   "task": "mbpp_731",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpf_sjv85k.py\", line 6, in <module>\n    assert lateralsurface_cone(5,12)==204.20352248333654\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_741",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_751",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp4axw1ouv.py\", line 14, in <module>\n    assert check_min_heap([2, 10, 4, 5, 3, 15], 0) == False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_761",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpdzsbanq3.py\", line 4, in <module>\n    assert arc_length(9,45)==3.5357142857142856\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_771",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp8dg_qkl9.py\", line 13, in <module>\n    assert check_expression(\"{()}[{}]\") == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_781",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp8x63f783.py\", line 7, in <module>\n    assert count_Divisors(10) == \"Even\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_791",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpze7vx95c.py\", line 5, in <module>\n    assert remove_nested((1, 5, 7, (4, 6), 10)) == (1, 5, 7, 10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_801",
+   "status": "syntax",
+   "detail": "'(' was never closed (<generated>, line 45)"
+  },
+  {
+   "task": "mbpp_811",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_821",
+   "status": "fail",
+   "detail": " \"G\": \"Green\", \"W\": \"White\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White'}\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpv0wqs2lr.py\", line 8, in merge_dictionaries\n    result[key] = merge_dictionaries(dict1[key], dict2[key])\n                                                 ~~~~~^^^^^\nKeyError: 'R'\n"
+  },
+  {
+   "task": "mbpp_831",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_841",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpo4j5cz46.py\", line 11, in <module>\n    assert get_inv_count([8, 4, 2, 1], 4) == 6\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_851",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_861",
+   "status": "fail",
+   "detail": "\", line 9, in <module>\n    assert anagram_lambda([\"bcda\", \"abce\", \"cbda\", \"cbea\", \"adcb\"],\"abcd\")==['bcda', 'cbda', 'adcb']\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpgr4dsa8l.py\", line 3, in anagram_lambda\n    result = [0 for i in range(len(text))]\n                                   ^^^^\nNameError: name 'text' is not defined. Did you mean: 'texts'?\n"
+  },
+  {
+   "task": "mbpp_871",
+   "status": "syntax",
+   "detail": "expected ':' (<generated>, line 4)"
+  },
+  {
+   "task": "mbpp_881",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpz2eun2z_.py\", line 8, in <module>\n    assert sum_even_odd([1,3,5,7,4,1,6,8])==5\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_891",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpxq7pk_3u.py\", line 6, in <module>\n    assert same_Length(12,1) == False\n           ~~~~~~~~~~~^^^^^^\n  File \"/tmp/tmpxq7pk_3u.py\", line 3, in same_Length\n    if (A[0] != B[0]) or (A[1] != B[1]):\n        ~^^^\nTypeError: 'int' object is not subscriptable\n"
+  },
+  {
+   "task": "mbpp_901",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpk_tfif5i.py\", line 7, in <module>\n    assert smallest_multiple(13)==360360\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_911",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp5jwm4csp.py\", line 5, in <module>\n    assert maximum_product( [12, 74, 9, 50, 61, 41])==225700\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_921",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp_4r4znq6.py\", line 7, in <module>\n    assert chunk_tuples((10, 4, 5, 6, 7, 6, 8, 3, 4), 3) == [(10, 4, 5), (6, 7, 6), (8, 3, 4)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_931",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpd1zyhuas.py\", line 5, in <module>\n    assert sum_series(7)==784\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_941",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpnqiftreh.py\", line 5, in <module>\n    assert count_elim([10,20,30,(10,20),40])==3\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpnqiftreh.py\", line 3, in count_elim\n    result = [tuple(ele) for ele in num]\n              ~~~~~^^^^^\nTypeError: 'int' object is not iterable\n"
+  },
+  {
+   "task": "mbpp_951",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp3_ubfpw4.py\", line 5, in <module>\n    assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_961",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_971",
+   "status": "syntax",
+   "detail": "expected an indented block after 'if' statement on line 44 (<generated>, line 44)"
+  },
+  {
+   "task": "mbpp_517",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_527",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp43p0ssc3.py\", line 9, in <module>\n    assert get_pairs_count([1, 5, 7, -1, 5], 5, 6) == 3\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp43p0ssc3.py\", line 6, in get_pairs_count\n    if (sum - i) % i == 0:\n       ~~~~~~~~~~^~~\nZeroDivisionError: division by zero\n"
+  },
+  {
+   "task": "mbpp_537",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_107",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpvu69x4jj.py\", line 8, in <module>\n    assert count_Hexadecimal(10,15) == 6\n           ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/tmp/tmpvu69x4jj.py\", line 5, in count_Hexadecimal\n    if ((L[i] >= 0 and L[i+1] >= 0) and (R[i+1] >= 0 and R[i+1] >= 0)):\n         ~^^^\nTypeError: 'int' object is not subscriptable\n"
+  },
+  {
+   "task": "mbpp_117",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp03qutu94.py\", line 5, in <module>\n    assert list_to_float( [(\"3\", \"4\"), (\"1\", \"26.45\"), (\"7.32\", \"8\"), (\"4\", \"8\")] ) == '[(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_127",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_137",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpe55bxj6r.py\", line 11, in <module>\n    assert zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.15\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_147",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpftj_0q6_.py\", line 7, in <module>\n    assert max_path_sum([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2) == 14\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpftj_0q6_.py\", line 3, in max_path_sum\n    if tri[0] > tri[-1] + m:\n                ~~~~~~~~^~~\nTypeError: can only concatenate list (not \"int\") to list\n"
+  },
+  {
+   "task": "mbpp_157",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpdoj3fl9g.py\", line 4, in <module>\n    assert encode_list([1,1,2,3,4,4.3,5,1])==[[2, 1], [1, 2], [1, 3], [1, 4], [1, 4.3], [1, 5], [1, 1]]\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpdoj3fl9g.py\", line 3, in encode_list\n    return [x[len(x)+1:] for x in list1]\n              ~~~^^^\nTypeError: object of type 'int' has no len()\n"
+  },
+  {
+   "task": "mbpp_167",
+   "status": "fail",
+   "detail": "- 1)\n               ~~~~~~~~~~~~~~~^^^^^^^\n  File \"/tmp/tmpokcdkcwu.py\", line 6, in next_Power_Of_2\n    return 2 * next_Power_Of_2(n - 1)\n               ~~~~~~~~~~~~~~~^^^^^^^\n  File \"/tmp/tmpokcdkcwu.py\", line 6, in next_Power_Of_2\n    return 2 * next_Power_Of_2(n - 1)\n               ~~~~~~~~~~~~~~~^^^^^^^\n  [Previous line repeated 996 more times]\nRecursionError: maximum recursion depth exceeded\n"
+  },
+  {
+   "task": "mbpp_177",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_187",
+   "status": "fail",
+   "detail": "est_common_subsequence\n    return longest_common_subsequence(X, Y, m, n)\n  File \"/tmp/tmpz19q1p1f.py\", line 6, in longest_common_subsequence\n    return longest_common_subsequence(X, Y, m, n)\n  File \"/tmp/tmpz19q1p1f.py\", line 6, in longest_common_subsequence\n    return longest_common_subsequence(X, Y, m, n)\n  [Previous line repeated 996 more times]\nRecursionError: maximum recursion depth exceeded\n"
+  },
+  {
+   "task": "mbpp_197",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpgq_feula.py\", line 5, in <module>\n    assert find_exponentio((10, 4, 5, 6), (5, 6, 7, 5)) == (100000, 4096, 78125, 7776)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_207",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpi782hsax.py\", line 8, in <module>\n    assert find_longest_repeating_subseq(\"AABEBCDD\") == 3\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/tmp/tmpi782hsax.py\", line 6, in find_longest_repeating_subseq\n    str = max(str, str.split(' '))\nTypeError: '>' not supported between instances of 'list' and 'str'\n"
+  },
+  {
+   "task": "mbpp_217",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpb_n_kdrp.py\", line 16, in <module>\n    assert first_Repeated_Char(\"Google\") == \"o\"\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/tmp/tmpb_n_kdrp.py\", line 12, in first_Repeated_Char\n    if char in char_count[char]:\n               ~~~~~~~~~~^^^^^^\nKeyError: 1\n"
+  },
+  {
+   "task": "mbpp_227",
+   "status": "syntax",
+   "detail": "'(' was never closed (<generated>, line 41)"
+  },
+  {
+   "task": "mbpp_237",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp09sycdmd.py\", line 10, in <module>\n    assert check_occurences([(3, 1), (1, 3), (2, 5), (5, 2), (6, 3)] ) == {(1, 3): 2, (2, 5): 2, (3, 6): 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_247",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_257",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpa8w5220q.py\", line 7, in <module>\n    assert swap_numbers(10, 20) == 10\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_267",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_277",
+   "status": "fail",
+   "detail": "dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmplt3neu8u.py\", line 3, in dict_filter\n    dict = dict.fromkeys(n)\nTypeError: 'int' object is not iterable\n"
+  },
+  {
+   "task": "mbpp_287",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp28n_ps1x.py\", line 5, in <module>\n    assert square_Sum(2) == 20\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_297",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpicott4r2.py\", line 7, in <module>\n    assert flatten_list([0, 10, [20, 30], 40, 50, [60, 70, 80], [90, 100, 110, 120]])==[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_307",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpmwna4fa4.py\", line 8, in <module>\n    assert colon_tuplex((\"HELLO\", 5, [], True) ,2,50)==(\"HELLO\", 5, [50], True)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpmwna4fa4.py\", line 5, in colon_tuplex\n    if tuplex[i][j] == m and tuplex[i][j] == n:\n       ~~~~~~~~~^^^\nIndexError: string index out of range\n"
+  },
+  {
+   "task": "mbpp_317",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpev8unck1.py\", line 4, in <module>\n    assert modified_encode([1,1,2,3,4,4,5,1])==[[2, 1], 2, 3, [2, 4], 5, 1]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_327",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_337",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp7w180r0x.py\", line 11, in <module>\n    assert text_match_word(\"  lang  .\")==('Not matched!')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_347",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp8lebapto.py\", line 7, in <module>\n    assert count_Squares(4,3) == 20\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_357",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmprn6ja4rg.py\", line 5, in <module>\n    assert find_max([(2, 4), (6, 7), (5, 1), (6, 10), (8, 7)]) == 10\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_367",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpvhyreglz.py\", line 1, in <module>\n    root = Node(1)\n           ^^^^\nNameError: name 'Node' is not defined. Did you mean: 'None'?\n"
+  },
+  {
+   "task": "mbpp_377",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpt1k5_ua8.py\", line 7, in <module>\n    assert remove_Char(\"aba\",'a') == \"b\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_387",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmph56wsxpv.py\", line 15, in <module>\n    assert even_or_odd(\"AB3454D\") ==\"Odd\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_397",
+   "status": "syntax",
+   "detail": "expected '(' (<generated>, line 41)"
+  },
+  {
+   "task": "mbpp_407",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp_a2jpnhm.py\", line 10, in <module>\n    assert rearrange_bigger(12)==21\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_417",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpqqx5kjur.py\", line 5, in <module>\n    assert group_tuples([('x', 'y'), ('x', 'z'), ('w', 't')]) == [('x', 'y', 'z'), ('w', 't')]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_427",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpxm4uckwe.py\", line 7, in <module>\n    assert change_date_format(\"2026-01-02\") == '02-01-2026'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_437",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpeb7jw8sk.py\", line 5, in <module>\n    assert remove_odd(\"python\")==(\"yhn\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_447",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_457",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_467",
+   "status": "syntax",
+   "detail": "expected an indented block after function definition on line 1 (<generated>, line 1)"
+  },
+  {
+   "task": "mbpp_477",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_487",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "task": "mbpp_497",
+   "status": "fail",
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp9bdlia0v.py\", line 5, in <module>\n    assert surfacearea_cone(5,12)==282.7433388230814\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "mbpp_507",
+   "status": "pass",
+   "detail": ""
+  }
+ ]
+}

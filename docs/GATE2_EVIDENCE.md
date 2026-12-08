@@ -58,6 +58,7 @@ evidence table, not a release approval.
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
 | Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
 | distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30** | mbpp clean 30/30 |
+| mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **0/30** | mbpp clean 30/30 |
 | 1.5B zero-shot / 600 / 2.5k LoRA | - | - | pending pipeline re-test | - |
 
 The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
@@ -78,6 +79,11 @@ the protocol is healthy, the task solving is weak.
   Qwen-1.5B teacher rows are too few/stylistically narrow; the next attempts
   must mix them with the original corpus, scale the teacher (7B/30B, more
   samples), or move to a code-aware pretrain.
+- The mix (soup + 774 teacher + 732 MBPP) reaches **12/82 in-distribution**
+  (best 287M) but still **0/30 OOD**; the 287M ceiling is clear. The
+  code-specialized Qwen-1.5B control is 8/30, so the next free-first branch
+  is a 1.5B Atom Zero code LoRA (Kaggle T4) evaluated with the deterministic
+  pipeline, not more 287M SFT.
 - `release_6b_gate.py`: no task-pass gain that repeats on 2-of-3 seeds;
   `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
 - **No 4.3.0 release; no ASI/RSI claim.**
