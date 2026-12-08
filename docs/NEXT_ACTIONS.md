@@ -38,6 +38,20 @@
 - **Kaggle v2** kernel **deleted** as a duplicate of the Vast seed-13 run.
 - **Next technical step**: code-aware pretrain or a 7B teacher; do not iterate
   the 287M SFT line further.
+- **Cava Agent memory wired**: `AgentSession` has an opt-in
+  `context_provider`; `CavaAgent.wire_session_context()` attaches typed memory.
+  Model-in-the-loop comparison: typed context **6/6**, flat transcript **2/6**
+  on six state-tracking cases with the local 1.5B model (mean prompt tokens
+  95.5 vs 103.7). Raw JSON:
+  `research/results/memory_model_compare.json`.
+- **Memory bugs fixed**: constraint sentences no longer also become tasks or
+  decisions; "Cancel that rule" resolves to the latest constraint. Context
+  omits internal IDs and duplicate `RELEVANT` rows for model prompts.
+- **Ecosystem contracts hardened**: expert manifests and job receipts now
+  reject path traversal, NaN/Infinity, malformed JSON, duplicate outputs and
+  unsafe paths; receipts verify spec/output hashes. 37 contract tests.
+- **Streamft**: fail-soft CPU SFT row handling fixed, README version links
+  corrected; local 1.2.2 patch release is next.
 
 ## Historical: Gate 1/2 (2026-12-07)
 
