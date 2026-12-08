@@ -1,0 +1,15 @@
+{
+  "id": "gkhanava/atom-zero-code-lora-15b-v2-s17",
+  "title": "atom-zero-code-lora-15b-v2-s17",
+  "code_file": "code_lora_15b_v2_s17.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-code-sft-v2-20k"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
