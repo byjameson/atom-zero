@@ -57,6 +57,7 @@ evidence table, not a release approval.
 | model soup (old + 8k) | **8/82** (compile 80) | - | **2/30** (`mbpp_17`, `mbpp_22`) | pass |
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
 | Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
+| distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30** | mbpp clean 30/30 |
 | 1.5B zero-shot / 600 / 2.5k LoRA | - | - | pending pipeline re-test | - |
 
 The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
@@ -72,6 +73,11 @@ the protocol is healthy, the task solving is weak.
 - The code-specialized Qwen2.5-Coder-1.5B control gets **8/30**, so the
   harness and task are solvable; the 287M gap is capacity/data, not a parser
   bug and not the missing-pytest artifact alone.
+- The 774-row teacher-distill pilot **regressed** (82 6/82, repair 6/72,
+  OOD 0/30) versus the soup (8/82, 2/30) and old SFT (7/82, 7/72). The
+  Qwen-1.5B teacher rows are too few/stylistically narrow; the next attempts
+  must mix them with the original corpus, scale the teacher (7B/30B, more
+  samples), or move to a code-aware pretrain.
 - `release_6b_gate.py`: no task-pass gain that repeats on 2-of-3 seeds;
   `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
 - **No 4.3.0 release; no ASI/RSI claim.**
