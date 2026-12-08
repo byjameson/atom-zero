@@ -78,7 +78,49 @@ typed context is compiled with the same cap.
 
 This is a synthetic context-budget benchmark, not a model evaluation. It shows
 that the compiler keeps the active constraint/task while using fewer
-characters; the next step is a model-in-the-loop comparison.
+characters.
+
+## Model-in-the-loop comparison (2026-12-09)
+
+`research/eval_memory_model.py` asks the same six state questions twice to a
+real local model: once with the full flat transcript and once with the
+compiled typed context. Greedy decoding, 48 new tokens, local
+`byjameson/atom-zero-1.5b` (Qwen2-family 1.5B base). The score requires the
+current value to be present and the stale value to be absent.
+
+| context | correct | mean prompt tokens |
+|---|---:|---:|
+| flat transcript | 2/6 | 103.7 |
+| typed memory + compiler | **6/6** | **95.5** |
+
+The typed context won on cancelled tasks, revoked rules and permit-then-new-
+constraint cases. Raw JSON: `research/results/memory_model_compare.json`.
+Caveats: six hand-written cases, one 1.5B model, one prompt template and a
+single greedy run. This is evidence that the compiler helps state tracking,
+not a broad memory benchmark and not a claim of general superiority.
+
+Two real bugs surfaced while building this comparison and are fixed: a
+constraint sentence such as "Never use paid GPUs" was also stored as a
+decision/task because of broad verb matching, and "Cancel that rule" could
+not resolve a pronoun reference to the latest constraint. Both now have
+regression tests.
+
+## Agent integration
+
+`AgentSession` accepts an opt-in `context_provider`: a callable that receives
+the user text and returns a compiled context string. Normal chat turns prepend
+it to the model prompt; deterministic tool commands never call it, and a
+provider failure falls back to the plain prompt. `CavaAgent` exposes
+`wire_session_context()` to connect its typed memory to an attached session:
+
+```python
+agent = CavaAgent(session=session)
+agent.wire_session_context()
+```
+
+The model-facing context omits internal record IDs and duplicate
+`RELEVANT` entries; IDs remain available through `memory.context(...,
+include_ids=True)` for tooling.
 
 ## Dynamic layer (AI-proposed categories)
 
@@ -116,7 +158,7 @@ print(memory.context("s", "release"))
 
 ## Tests
 
-`tests/test_conversation_memory.py` - 13 tests:
+`tests/test_conversation_memory.py` - 15 tests:
 
 - constraint extraction and context;
 - task cancellation leaves no open task;
@@ -125,11 +167,6 @@ print(memory.context("s", "release"))
 - duplicate constraint merge;
 - FTS search;
 - invalid transition rejected;
-- context character budget.
-
-## Not yet wired into the agent
-
-This slice is standalone and CPU-only; `agent_runtime` still uses its existing
-session memory. The next step is an opt-in context provider in `AgentSession`
-after a flat-transcript vs typed-memory comparison on held-out multi-turn
-scenarios (constraint recall, stale-state errors, token count, latency).
+- context character budget;
+- constraint text is not duplicated as a task/decision;
+- "Cancel that rule" revokes the latest constraint.

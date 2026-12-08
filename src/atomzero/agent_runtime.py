@@ -152,7 +152,8 @@ class AgentSession:
                  model=None, tokenizer=None, device=None, docs=None,
                  wiki_lang: str = "en", gap_store=None, safety=None,
                  generator=None, allow_general_chat=False, skills=None,
-                 weekly_reports_path: str = DEFAULT_REPORTS_PATH):
+                 weekly_reports_path: str = DEFAULT_REPORTS_PATH,
+                 context_provider=None, context_max_chars: int = 1200):
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session_id):
             raise ValueError("invalid session id")
         self.id = session_id
@@ -161,6 +162,8 @@ class AgentSession:
         self.gap_store = gap_store
         self.safety = safety
         self.skills = skills
+        self.context_provider = context_provider
+        self.context_max_chars = int(context_max_chars)
         self.weekly_reports_path = str(
             weekly_reports_path or DEFAULT_REPORTS_PATH)
         self.pending_plan = None
@@ -1611,6 +1614,26 @@ class AgentSession:
                 result = {**result, "reply": safe, "safety": verdict}
         return result
 
+    def _prompt_with_context(self, text: str) -> str:
+        """Prepend optional typed-memory context to a normal chat prompt.
+
+        Deterministic commands never reach this path. A provider failure is
+        ignored so memory cannot take the conversation down.
+        """
+        if self.context_provider is None:
+            return text
+        try:
+            context = self.context_provider(text)
+        except Exception:
+            return text
+        context = str(context or "").strip()
+        if not context:
+            return text
+        limit = max(0, int(self.context_max_chars))
+        if limit:
+            context = context[:limit]
+        return f"Conversation memory:\n{context}\n\nUser: {text}"
+
     def _chat(self, text: str) -> dict:
         low = text.lower().strip()
         if low in ("what time is it", "what time is it?", "time"):
@@ -2088,7 +2111,7 @@ class AgentSession:
             skill = self.skills.match(text)
             if skill is not None:
                 return self._run_skill(skill, text)
-        reply = self.human.respond(text)
+        reply = self.human.respond(self._prompt_with_context(text))
         refused = bool(getattr(self.human, "last_refused", False))
         return {"reply": reply, "tool_calls": [],
                 "sources": [] if refused else list(

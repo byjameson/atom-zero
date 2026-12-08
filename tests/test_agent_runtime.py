@@ -1280,3 +1280,31 @@ def test_agent_research_tool_uses_sources(tmp_path, monkeypatch):
     alias = agent.chat("look up Ankara")
     assert alias["sources"][0]["title"] == "X"
     docs.close()
+
+
+def test_agent_context_provider_is_opt_in(tmp_path):
+    captured = []
+    agent = AgentSession("ctx", tmp_path / "memory.json")
+    agent.human.respond = lambda text: captured.append(text) or "ok"
+
+    assert agent.chat("hello")["reply"] == "ok"
+    assert captured[-1] == "hello"
+
+    agent.context_provider = lambda query: "Open tasks: 1"
+    agent.chat("what next?")
+    assert "Conversation memory:" in captured[-1]
+    assert "Open tasks: 1" in captured[-1]
+    assert captured[-1].endswith("User: what next?")
+
+    def broken(query):
+        raise RuntimeError("memory unavailable")
+
+    agent.context_provider = broken
+    agent.chat("fallback")
+    assert captured[-1] == "fallback"
+
+    calls = []
+    agent.context_provider = lambda query: calls.append(query) or "ctx"
+    agent.chat("what time is it")
+    assert calls == []
+

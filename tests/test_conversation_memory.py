@@ -146,3 +146,25 @@ def test_classifier_proposes_tags_then_consolidates() -> None:
     clusters = memory.clusters("s")
     assert clusters and clusters[0]["name"] == "nebius"
     assert "nebius" in clusters[0]["summary"]
+
+
+def test_constraint_is_not_duplicated_as_task_or_decision() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Never use paid GPUs.")
+    assert len(memory.records("s", "constraint", "active")) == 1
+    assert memory.records("s", "task") == []
+    assert memory.records("s", "decision") == []
+    memory.add_turn("s", "user", "Always run the tests before publishing.")
+    assert len(memory.records("s", "constraint", "active")) == 2
+    assert memory.records("s", "task") == []
+
+
+def test_pronoun_rule_cancels_latest_constraint() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Always run the tests before publishing.")
+    memory.add_turn("s", "user", "Never use paid GPUs.")
+    memory.add_turn("s", "user", "Cancel that rule.")
+    active = memory.records("s", "constraint", "active")
+    assert len(active) == 1
+    assert "tests" in active[0]["value"]
+    assert "GPU" not in active[0]["value"]

@@ -67,3 +67,26 @@ def test_memory_summary_query() -> None:
     assert "Open tasks: 1" in result["reply"]
     assert fake.seen == []
     agent.close()
+
+
+def test_wire_session_context_is_opt_in() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    agent.observe("user", "Asla ücretli GPU açma")
+    assert not hasattr(fake, "context_provider")
+    agent.wire_session_context()
+    context = fake.context_provider("GPU")
+    assert "CONSTRAINTS" in context
+    assert "ücretli GPU" in context
+    agent.close()
+
+
+def test_wire_session_context_requires_session() -> None:
+    agent = CavaAgent()
+    try:
+        agent.wire_session_context()
+    except ValueError as exc:
+        assert "no agent session" in str(exc)
+    else:
+        raise AssertionError("expected ValueError")
+    agent.close()

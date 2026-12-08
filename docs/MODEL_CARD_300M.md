@@ -12,6 +12,11 @@ tags:
 
 # Atom Zero 4.2.0 — a local model that copies exactly, cites sources and keeps its behavior
 
+> **Package note (2026-12-09):** these 300M weights are still the 4.2.0 bundle.
+> The current `atomzero` package is **4.4.0**; the 4.4.0 model release is the
+> separate [`atom-zero-1.5b-code-lora-v2`](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2)
+> adapter. Install 4.4.0 to use this 300M tier.
+
 > **One 286.6M-parameter path active per turn.** Atom Zero 300M is a
 > four-path routed model built from scratch for local document QA, exact
 > structured copy and safe multi-turn chat. 4.2.0 keeps the 4.1.0 behavior on
@@ -49,7 +54,7 @@ tags:
 5. **Run locally.** CPU fallback, small-GPU target, no telemetry.
 
 ```bash
-pip install atomzero==4.2.0
+pip install atomzero==4.4.0
 atomzero-quickstart
 ```
 
@@ -59,8 +64,8 @@ bundle, load the weights from this repository with the API documented in
 
 ## Version and license
 
-- Model weights: `4.2.0`; package: `atomzero 4.2.0`
-- Last updated: 2026-12-03
+- Model weights: `4.2.0`; package: `atomzero 4.4.0`
+- Last updated: 2026-12-09 (package note); weights 2026-12-03
 - License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 - The 300M bundle contains four 286.6M paths; only one runs per turn.
 

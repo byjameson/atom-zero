@@ -80,7 +80,15 @@ class CavaAgent:
                 session_id: str = "default", max_chars: int = 4000) -> str:
         """Compile the small working set for the next model call."""
         return self.memory.context(
-            session_id, query=query, max_chars=max_chars)
+            session_id, query=query, max_chars=max_chars, include_ids=False)
+
+    def wire_session_context(self, *, session_id: str = "default"):
+        """Opt in: make the attached AgentSession use typed memory context."""
+        if self.session is None:
+            raise ValueError("no agent session attached")
+        self.session.context_provider = (
+            lambda query: self.context(query, session_id=session_id))
+        return self.session
 
     def records(self, session_id: str = "default", type: str | None = None,
                 state: str | None = None) -> list[dict]:

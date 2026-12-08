@@ -136,7 +136,7 @@ TASK_RE = re.compile(
     r"todo|task|next|run|start|finish|send|upload|check|eval)\b")
 DECISION_RE = re.compile(
     r"(?i)\b(karar|yapacağız|kullanacağız|seç|kararlaştır|"
-    r"decided|we will|let's|choose|use)\b")
+    r"decided|we will|we'll|let's|i will|i'll|choose)\b")
 PREF_RE = re.compile(
     r"(?i)\b(tercih|istiyorum|seviyorum|prefer|want|like|would rather)\b")
 CANCEL_RE = re.compile(
@@ -325,21 +325,22 @@ class ConversationMemory:
                     session_id, "constraint", _key(text), text,
                     state="active", source_event=event_id,
                     evidence=[event_id], tags=["rule"]))
-            if TASK_RE.search(text):
-                created.append(self.add_record(
-                    session_id, "task", _key(text), text,
-                    state="open", source_event=event_id,
-                    evidence=[event_id], tags=["task"]))
-            if DECISION_RE.search(text):
-                created.append(self.add_record(
-                    session_id, "decision", _key(text), text,
-                    state="active", source_event=event_id,
-                    evidence=[event_id], tags=["decision"]))
-            if PREF_RE.search(text):
-                created.append(self.add_record(
-                    session_id, "preference", _key(text), text,
-                    state="active", source_event=event_id,
-                    evidence=[event_id], tags=["preference"]))
+            else:
+                if TASK_RE.search(text):
+                    created.append(self.add_record(
+                        session_id, "task", _key(text), text,
+                        state="open", source_event=event_id,
+                        evidence=[event_id], tags=["task"]))
+                if DECISION_RE.search(text):
+                    created.append(self.add_record(
+                        session_id, "decision", _key(text), text,
+                        state="active", source_event=event_id,
+                        evidence=[event_id], tags=["decision"]))
+                if PREF_RE.search(text):
+                    created.append(self.add_record(
+                        session_id, "preference", _key(text), text,
+                        state="active", source_event=event_id,
+                        evidence=[event_id], tags=["preference"]))
         elif STATUS_RE.search(text):
             created.append(self.add_record(
                 session_id, "fact", _key(text), text,
@@ -369,7 +370,7 @@ class ConversationMemory:
         words = _stems(text)
         candidates = self.db.execute(
             "SELECT * FROM records WHERE session_id=? AND valid_to IS NULL"
-            " AND type IN (%s) ORDER BY valid_from DESC" %
+            " AND type IN (%s) ORDER BY valid_from DESC, rowid DESC" %
             ",".join("?" * len(types)), (session_id, *types)).fetchall()
         best = None
         best_score = 0.0
@@ -378,6 +379,17 @@ class ConversationMemory:
             score = len(words & cw) / max(len(words | cw), 1)
             if score > best_score:
                 best, best_score = row, score
+        if best_score < 0.12:
+            low = text.lower()
+            explicit = None
+            if re.search(r"\b(rule|constraint|policy)\b", low):
+                explicit = "constraint"
+            elif re.search(r"\btask\b", low):
+                explicit = "task"
+            if explicit in types:
+                for row in candidates:
+                    if row["type"] == explicit:
+                        return row
         return best if best_score >= 0.12 else None
 
     # ------------------------------------------------------------------ search
@@ -532,7 +544,7 @@ class ConversationMemory:
 
     # ----------------------------------------------------------------- context
     def context(self, session_id: str, query: str = "",
-                max_chars: int = 4000) -> str:
+                max_chars: int = 4000, include_ids: bool = True) -> str:
         active_constraints = self.records(session_id, "constraint", "active")
         open_tasks = [r for r in self.records(session_id, "task")
                       if r["state"] in ("open", "in_progress", "blocked")]
@@ -540,8 +552,10 @@ class ConversationMemory:
         prefs = self.records(session_id, "preference", "active")[:3]
         summaries = (self.search_clusters(session_id, query, 3) if query
                      else self.clusters(session_id)[:3])
+        included = {row["id"] for row in
+                    [*active_constraints, *open_tasks, *decisions, *prefs]}
         relevant = [r for r in self.search(session_id, query, 8)
-                    if r["valid_to"] is None and r not in open_tasks]
+                    if r["valid_to"] is None and r["id"] not in included]
 
         lines: list[str] = []
         def block(title: str, rows: list[dict]) -> None:
@@ -549,7 +563,10 @@ class ConversationMemory:
                 return
             lines.append(title)
             for row in rows:
-                lines.append(f"- [{row['id']}] {row['value']}")
+                if include_ids:
+                    lines.append(f"- [{row['id']}] {row['value']}")
+                else:
+                    lines.append(f"- {row['value']}")
             lines.append("")
 
         block("ACTIVE CONSTRAINTS", active_constraints)

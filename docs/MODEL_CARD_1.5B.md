@@ -8,7 +8,7 @@ language: en
 
 > The released **300M routed** model handles exact copy, citations and safe
 > multi-turn chat. The **1.5B bridge** is the stronger everyday chat tier and
-> the research controller for the closed coding loop. The package is 4.2.0;
+> the research controller for the closed coding loop. The package is 4.4.0;
 > these 1.5B weights remain 2.1.0.
 
 **What you get**
@@ -17,12 +17,16 @@ language: en
 - Qwen2.5-1.5B-Instruct + Atom Zero behavior from local QLoRA: instruction
   following, identity, copy/format, safety and self-harm refusals.
 - Runs on a 6 GB laptop GPU or CPU (slower).
+- **Latest code adapter:** `byjameson/atom-zero-1.5b-code-lora-v2` (4.4.0),
+  rank 32, released under a 3/3 seed clean gate: OOD-A 12/30, clean OOD-B
+  13/28, fresh 5/6. It is a separate PEFT adapter on top of this base, not part
+  of the 2.1.0 chat weights.
 - **Research controller:** 1.5B + LoRA coding adapters and the verified coding
   loop live in the repo. Those adapters are research artifacts, not part of the
   2.1.0 chat weights.
 
 ```bash
-pip install "atomzero[hf]==4.2.0"
+pip install "atomzero[hf]==4.4.0"
 atomzero-quickstart --hf-model byjameson/atom-zero-1.5b
 ```
 

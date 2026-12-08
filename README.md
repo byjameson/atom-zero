@@ -122,7 +122,7 @@ pip install atomzero==4.4.0
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==4.3.0"
+pip install "atomzero[hf]==4.4.0"
 ```
 
 Tiny tier (63M):
