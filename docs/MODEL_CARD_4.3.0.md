@@ -33,8 +33,9 @@ agent tasks.
 | 23 | 5/30 | 5/6 | 30/30, 30/30, 30/30 | pass |
 
 The 287M 6B-pretrain SFT line scores 0-1/30 on the same OOD split; the
-code-specialized 1.5B control scores 8/30. Two seeds of this adapter exceed
-both baselines, which is the basis for the 4.3.0 candidate.
+code-specialized 1.5B control scores 8/30. All three seeds exceed the 287M
+baseline and pass the tool gate; two also exceed the Qwen control. That is the
+basis for 4.3.0.
 
 ## Usage
 
@@ -55,7 +56,8 @@ without executing it.
 
 ## Limitations
 
-- 9-11 of 30 OOD MBPP tasks; this is a small, benchmark-specific gain.
+- 5-11 of 30 OOD MBPP tasks across three seeds; this is a small,
+  benchmark-specific gain.
 - 1.5B capacity, 512-token generation; long or multi-file programs are out of
   scope.
 - Trained on public Python code/instructions; license and provenance of the

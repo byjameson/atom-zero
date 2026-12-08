@@ -5,9 +5,9 @@ Status: released 2026-12-08.
 
 ## Summary
 
-4.3.0 is the first Atom Zero release candidate with a **replicated OOD coding
-gain**. The candidate is a code LoRA on the 1.5B bridge model, evaluated with
-a deterministic file-fix pipeline and real pytest execution:
+4.3.0 is the first Atom Zero release with a **replicated OOD coding gain**.
+The release is a code LoRA on the 1.5B bridge model, evaluated with a
+deterministic file-fix pipeline and real pytest execution:
 
 | Seed | MBPP 11-40 OOD | Fresh | Tool gate |
 |---|---|---|---|
@@ -16,8 +16,9 @@ a deterministic file-fix pipeline and real pytest execution:
 | 23 | **5/30** | 5/6 | pass |
 
 The 287M 6B-pretrain SFT line scores 0-1/30 on the same split; the
-code-specialized Qwen2.5-Coder-1.5B control scores 8/30. All three seeds exceed the 287M baseline and
-pass the tool gate, satisfying the 2-of-3 rule (3/3).
+code-specialized Qwen2.5-Coder-1.5B control scores 8/30. All three seeds exceed
+the 287M baseline and pass the tool gate, satisfying the 2-of-3 seed rule
+(3/3).
 
 ## What changed
 
@@ -46,7 +47,7 @@ it.
 
 ## Limitations
 
-- 9-11/30 OOD MBPP; benchmark-specific and small.
+- 5-11/30 OOD MBPP across three seeds; benchmark-specific and small.
 - The 287M line remains 0-1/30; 4.3.0 is the 1.5B code adapter, not a 6B
   coding claim.
 - No ASI/RSI claim; no recursive self-improvement evidence.
