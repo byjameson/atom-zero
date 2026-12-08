@@ -1,0 +1,45 @@
+# Cava Agent
+
+**Cava Agent** is the name of the Atom Zero agent. It sits on three layers:
+
+```text
+Cava Agent
+├── harness      research/structured_controller.py
+│                 read_file / search / apply_patch / run_tests / finish
+├── runtime      src/atomzero/agent_runtime.py
+│                 sandboxed worktree, human-gated patches, skills
+└── memory       src/atomzero/cava_agent.py
+                  src/atomzero/conversation_memory.py
+                  typed records, state transitions, context compiler
+```
+
+## Memory-backed API
+
+```python
+from atomzero.cava_agent import CavaAgent
+
+agent = CavaAgent()
+agent.observe("user", "3. seed bitmeden yayınlama")
+agent.observe("user", "artık yayınlayabilirsin")
+print(agent.context("yayın"))
+```
+
+The first turn creates an active `constraint`; the second supersedes it and
+creates an active `decision`. The raw events remain for provenance, but the
+context compiler only returns the current state.
+
+## Status
+
+- `CavaAgent` is the stable product facade; `AgentSession` remains the model /
+  tool executor.
+- `ConversationMemory` is standalone and CPU-only (8 tests).
+- `CavaAgent` adds the name and the memory-backed context API (2 tests).
+- Full wiring into `AgentSession` waits for the flat-transcript vs typed-memory
+  comparison on held-out multi-turn scenarios.
+
+## Why no learned category network
+
+The record types are a closed set (`task`, `constraint`, `decision`,
+`preference`, `fact`) with open tags. State transitions are deterministic and
+auditable. Semantic matching (FTS5, later embeddings) only chooses which
+record a sentence refers to; it does not silently invent categories.
