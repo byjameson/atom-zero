@@ -81,8 +81,9 @@ the protocol is healthy, the task solving is weak.
 
 ## Verdict
 
-- Corrected OOD: old **1/30**, 8k **1/30**, repair **0/30**, soup **2/30**;
-  the soup is the best single 287M but the delta is within noise.
+- Corrected OOD with the file-fix prompt: mix **1/30**; soup **0/30**
+  (the earlier 2/30 was the wrong prompt). The old/new/repair rows are being
+  re-run; the 287M OOD ceiling is ~0-1/30.
 - The code-specialized Qwen2.5-Coder-1.5B control gets **8/30**, so the
   harness and task are solvable; the 287M gap is capacity/data, not a parser
   bug and not the missing-pytest artifact alone.
