@@ -1,0 +1,113 @@
+{
+  "pilot": "two-domain-router-v0",
+  "tasks": 160,
+  "domains": {
+    "code": {
+      "total": 60,
+      "specialist_passes": 27,
+      "routed": 60,
+      "routed_passes": 27,
+      "abstained": 0,
+      "misrouted": 0
+    },
+    "document": {
+      "total": 100,
+      "specialist_passes": 100,
+      "routed": 100,
+      "routed_passes": 100,
+      "abstained": 0,
+      "misrouted": 0
+    }
+  },
+  "decisions": {
+    "code": 60,
+    "document": 100
+  },
+  "ambiguity_probe": [
+    {
+      "prompt": "hello",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    },
+    {
+      "prompt": "do the thing",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    },
+    {
+      "prompt": "fix it",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    },
+    {
+      "prompt": "continue",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    },
+    {
+      "prompt": "the usual",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    },
+    {
+      "prompt": "make it better",
+      "expert": "abstain",
+      "confidence": 0.0,
+      "scores": {
+        "code": 0,
+        "doc": 0
+      }
+    }
+  ],
+  "routing_accuracy": 1.0,
+  "coverage": 1.0,
+  "oracle_specialists": {
+    "passed": 127,
+    "total": 160,
+    "rate": 0.794
+  },
+  "conservative_end_to_end": {
+    "passed": 127,
+    "total": 160,
+    "rate": 0.794,
+    "note": "misroutes and abstentions count as zero; no fallback model"
+  },
+  "retention": {
+    "code": {
+      "specialist_passes": 27,
+      "retained_passes": 27,
+      "retention": 1.0
+    },
+    "document": {
+      "specialist_passes": 100,
+      "retained_passes": 100,
+      "retention": 1.0
+    }
+  },
+  "notes": [
+    "Code outcomes are the real 4.4.0 seed-23 OOD-A/B per-task rows.",
+    "Document outcomes are the authored 100-question benchmark.",
+    "No fallback generalist was run; abstention is counted as zero.",
+    "This is a routing simulation, not evidence of a general expert architecture."
+  ]
+}

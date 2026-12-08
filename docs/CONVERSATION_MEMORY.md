@@ -142,6 +142,24 @@ proposals = agent.propose_records("Asla ücretli GPU açma")
 This is the hybrid boundary: AI proposes categories and records, deterministic
 code owns state transitions and validation.
 
+## Task importance
+
+`src/atomzero/priority.py` gives tasks a deterministic importance score from
+explicit signals, not a model guess:
+
+- `priority:critical` 4.0, `priority:high` 3.0, `priority:normal` 2.0,
+  `priority:low` 1.0;
+- `+0.5` for `blocked` or `in_progress`;
+- up to `+1.0` for age (30 days);
+- `due:YYYY-MM-DD` tags add urgency (`+2.0` overdue, `+1.5` within a day,
+  `+1.0` within three days, `+0.5` within a week).
+
+`add_turn` attaches a priority tag when the user says "kritik", "acil",
+"high priority" and similar. `CavaAgent.ranked_tasks()` returns sorted copies
+with `score` and `reasons`; `memory_answer("öncelik sırası")` prints the same
+ranking without a model call. Ties break by oldest record, then id. The input
+records are never mutated.
+
 ## Dynamic layer (AI-proposed categories)
 
 The core types stay closed, but records can carry open tags and be grouped

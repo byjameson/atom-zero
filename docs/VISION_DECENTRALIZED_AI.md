@@ -217,10 +217,14 @@ Do not design the token before the marketplace has revenue.
 2. **Job spec + verification receipt** — implemented as `atomzero.jobs`
    (`docs/JOBS.md`): deterministic command, artifact hashes, timeout,
    redundancy policy; provider signatures are the next slice.
-3. **Cava Agent context provider** with model-in-the-loop evaluation.
-4. **Reproducible eval runner** for adapters, so marketplace quality is
+3. **Cava Agent context provider** with model-in-the-loop evaluation —
+   implemented; typed context 6/6 vs flat transcript 2/6 on six state-tracking
+   cases.
+4. **Two-domain expert pilot** — router v0 over 160 tasks, 100% routing
+   accuracy, retention 1.00 for both specialists; see `docs/EXPERT_PILOT.md`.
+5. **Reproducible eval runner** for adapters, so marketplace quality is
    measurable, not claimed.
-5. **No token** until there is real demand, revenue and legal review.
+6. **No token** until there is real demand, revenue and legal review.
 
 ## 10. Verdict
 

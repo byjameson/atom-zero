@@ -38,15 +38,26 @@ context compiler only returns the current state.
   change is reported deterministically instead of asking a small model to
   regenerate it.
 - Deterministic memory questions (`kısıtlar neler?`, `açık görevler`,
-  `durum`) are answered from the state views without a model call.
-- `ConversationMemory` is standalone and CPU-only (13 tests), including the
-  dynamic tag/cluster/summary layer and the optional classifier hook.
+  `durum`, `öncelik sırası`) are answered from the state views without a model
+  call.
+- `AgentSession` accepts an opt-in `context_provider`;
+  `wire_session_context()` connects typed memory to the model prompt.
+  Deterministic commands do not call the provider, and provider failures fall
+  back to the plain prompt.
+- Model-in-the-loop comparison on six state-tracking cases: typed context
+  **6/6**, flat transcript **2/6** with the local 1.5B model. Small,
+  prompt-specific evidence, not a general memory claim.
+- `MemoryExtractor` lets the model propose typed records under a closed JSON
+  schema; proposals are validated, capped and never written or transitioned
+  automatically.
+- `priority.py` ranks tasks deterministically from explicit priority tags,
+  state, age and due tags; `CavaAgent.ranked_tasks()` and the `öncelik` query
+  expose the score and its reasons. The model may propose a priority, but the
+  score is rule-based and auditable.
+- `ConversationMemory` is standalone and CPU-only, including the dynamic
+  tag/cluster/summary layer and the optional classifier hook.
 - `TagClassifier` is a deterministic lexical baseline for proposing tags
-  without a GPU (4 tests). An embedding/model classifier is the next step.
-- `CavaAgent` adds the name, delegation, memory-backed context API, dynamic
-  cluster helpers and deterministic memory queries (6 tests).
-- Full context injection into the model prompt waits for the
-  flat-transcript vs typed-memory model-in-the-loop comparison.
+  without a GPU. An embedding/model classifier is a later step.
 
 ## Why no learned category network
 

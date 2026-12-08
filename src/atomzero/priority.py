@@ -1,0 +1,123 @@
+"""Deterministic task importance for Cava Agent.
+
+The model may suggest priority, but this module only reads explicit tags and
+state. Scores are explainable and stable: same records, same order. No hidden
+model judgement.
+
+    rank_tasks(memory.records("s", "task"))
+    # [{"value": ..., "score": 4.5, "reasons": ["priority:critical", ...]}]
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+
+PRIORITY_TAGS = {
+    "priority:critical": 4.0,
+    "priority:high": 3.0,
+    "priority:normal": 2.0,
+    "priority:low": 1.0,
+}
+
+_PRIORITY_RE = re.compile(
+    r"(?i)\b(kritik|critical|acil|urgent|asap|"
+    r"yüksek öncelik|high priority|"
+    r"düşük öncelik|low priority)\b")
+
+
+def priority_tag(text: str) -> str | None:
+    """Map explicit wording to one closed priority tag, or None."""
+    low = (text or "").lower()
+    if re.search(r"\b(kritik|critical)\b", low):
+        return "priority:critical"
+    if re.search(r"\b(acil|urgent|asap|yüksek öncelik|high priority)\b", low):
+        return "priority:high"
+    if re.search(r"\b(düşük öncelik|low priority)\b", low):
+        return "priority:low"
+    return None
+
+
+def _tags(record: dict) -> set[str]:
+    raw = record.get("tags") or []
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            raw = []
+    if not isinstance(raw, (list, tuple, set)):
+        return set()
+    return {str(tag) for tag in raw if tag}
+
+
+def _age_days(record: dict, now: datetime) -> float:
+    raw = str(record.get("valid_from") or "")
+    try:
+        then = datetime.strptime(raw, "%Y-%m-%dT%H:%M:%S").replace(
+            tzinfo=timezone.utc)
+    except ValueError:
+        return 0.0
+    return max(0.0, (now - then).total_seconds() / 86400.0)
+
+
+def _due_bonus(record: dict, now: datetime) -> tuple[float, str | None]:
+    for tag in _tags(record):
+        if not str(tag).startswith("due:"):
+            continue
+        raw = str(tag)[4:]
+        try:
+            due = datetime.strptime(raw, "%Y-%m-%d").replace(
+                tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        days = (due - now).total_seconds() / 86400.0
+        if days < 0:
+            return 2.0, f"overdue:{raw}"
+        if days <= 1:
+            return 1.5, f"due:{raw}"
+        if days <= 3:
+            return 1.0, f"due:{raw}"
+        if days <= 7:
+            return 0.5, f"due:{raw}"
+    return 0.0, None
+
+
+def score_task(record: dict, *, now: datetime | None = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    tags = _tags(record)
+    reasons: list[str] = []
+    score = 2.0
+    for tag, value in PRIORITY_TAGS.items():
+        if tag in tags:
+            score = value
+            reasons.append(tag)
+            break
+    state = str(record.get("state") or "open")
+    if state == "blocked":
+        score += 0.5
+        reasons.append("blocked")
+    elif state == "in_progress":
+        score += 0.5
+        reasons.append("in_progress")
+    age = min(1.0, _age_days(record, now) / 30.0)
+    if age > 0:
+        score += age
+        reasons.append("age")
+    bonus, due_reason = _due_bonus(record, now)
+    if bonus:
+        score += bonus
+        reasons.append(due_reason or "due")
+    return {"score": round(score, 2), "reasons": reasons}
+
+
+def rank_tasks(records: list[dict], *,
+               now: datetime | None = None) -> list[dict]:
+    """Return tasks sorted by score, then oldest first, then id. No mutation."""
+    scored = []
+    for record in records:
+        row = dict(record)
+        row.update(score_task(record, now=now))
+        scored.append(row)
+    scored.sort(key=lambda row: (
+        -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+    return scored

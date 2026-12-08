@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 
 from atomzero.conversation_memory import ConversationMemory
+from atomzero.priority import rank_tasks
 
 AGENT_NAME = "Cava Agent"
 
@@ -24,6 +25,7 @@ _MEMORY_QUERIES = (
     ("decisions", re.compile(r"(?i)\b(karar\w*|decision\w*|decided)\b")),
     ("constraints", re.compile(r"(?i)\b(kısıt\w*|constraint\w*|yasak\w*|yapılmayacak\w*|rule\w*)\b")),
     ("todo", re.compile(r"(?i)\b(yapılacak\w*|açık görev\w*|todo\w*|open task\w*|next)\b")),
+    ("priority", re.compile(r"(?i)\b(öncelik\w*|priority|importance|important)\b")),
     ("summary", re.compile(r"(?i)\b(özet\w*|summary|durum\w*|status)\b")),
 )
 
@@ -105,6 +107,10 @@ class CavaAgent:
         """Explicit to-do / done / cancelled / not-to-do views."""
         return self.memory.views(session_id)
 
+    def ranked_tasks(self, session_id: str = "default") -> list[dict]:
+        """Open tasks ordered by deterministic importance, not model guess."""
+        return rank_tasks(self.records(session_id, "task"))
+
     def memory_answer(self, text: str, *,
                       session_id: str = "default") -> dict | None:
         """Answer a state question without calling the model."""
@@ -116,6 +122,21 @@ class CavaAgent:
         if kind is None:
             return None
         views = self.views(session_id)
+        if kind == "priority":
+            ranked = self.ranked_tasks(session_id)
+            if ranked:
+                lines = [
+                    f"- {row['value']} (score {row['score']}: "
+                    f"{', '.join(row['reasons']) or 'default'})"
+                    for row in ranked]
+                reply = "Tasks by priority:\n" + "\n".join(lines)
+            else:
+                reply = "Tasks by priority: none."
+            return {
+                "reply": reply,
+                "tool_calls": [{"name": "memory", "view": "priority"}],
+                "sources": [], "memory": views,
+            }
         if kind == "blocked":
             rows = [row for row in views["todo"] if row["state"] == "blocked"]
             title = "Blocked tasks"

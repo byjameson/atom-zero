@@ -1,0 +1,33 @@
+"""Deterministic two-expert router tests."""
+from __future__ import annotations
+
+from atomzero.expert_router import route_text
+from research.code_prompts import file_fix_prompt
+
+
+def test_code_file_fix_routes_to_code() -> None:
+    prompt = file_fix_prompt(
+        "mbpp_11.py", "def f(x):\n    return x + 1",
+        "assert f(1) == 2")
+    assert route_text(prompt)["expert"] == "code"
+
+
+def test_document_question_routes_to_document() -> None:
+    route = route_text("Which code authorizes the Orion launch?")
+    assert route["expert"] == "document"
+    assert route["scores"]["doc"] > route["scores"]["code"]
+
+
+def test_plain_question_without_keywords_routes_to_document() -> None:
+    assert route_text("How often does the launch code rotate?")["expert"] == "document"
+
+
+def test_vague_request_abstains() -> None:
+    for text in ("hello", "do the thing", "fix it", "continue"):
+        assert route_text(text)["expert"] == "abstain"
+
+
+def test_question_about_code_still_prefers_code_markers() -> None:
+    prompt = ("How do I fix this Python file? Tests:\n"
+              "assert f(1) == 2\nTest failure: AssertionError")
+    assert route_text(prompt)["expert"] == "code"

@@ -327,10 +327,16 @@ class ConversationMemory:
                     evidence=[event_id], tags=["rule"]))
             else:
                 if TASK_RE.search(text):
-                    created.append(self.add_record(
+                    record_id = self.add_record(
                         session_id, "task", _key(text), text,
                         state="open", source_event=event_id,
-                        evidence=[event_id], tags=["task"]))
+                        evidence=[event_id], tags=["task"])
+                    created.append(record_id)
+                    from atomzero.priority import priority_tag
+                    tag = priority_tag(text)
+                    if tag:
+                        self.add_tag(record_id, tag, confidence=0.9,
+                                     source="rule")
                 if DECISION_RE.search(text):
                     created.append(self.add_record(
                         session_id, "decision", _key(text), text,
