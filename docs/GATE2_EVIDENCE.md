@@ -61,15 +61,15 @@ evidence table, not a release approval.
 
 | Model / run | In-dist 82 (512) | Repair 72 (512) | OOD MBPP 30 (corrected) | Tool gate |
 |---|---|---|---|---|
-| 6B base (Gate 1, 128) | - | - | not re-tested | pass |
+| 6B base (Gate 1, 128) | - | - | **0/30 fixed** | pass |
 | old MBPP SFT, seed 13 (512) | 7/82 (compile 74) | 7/72 (compile 60) | **1/30*** (`mbpp_17`) | pass |
 | 8k CodeFeedback SFT, seed 13 | 5/82 (compile 77) | - | **1/30*** (`mbpp_17`) | pass |
-| repair SFT, seed 13 | - | **13/72** (compile 66) | **0/30*** | pass |
+| repair SFT, seed 13 | - | **13/72** (compile 66) | **0/30 fixed** | pass |
 | model soup (old + 8k) | **8/82** (compile 80) | - | **2/30*** (`mbpp_17`, `mbpp_22`) | pass |
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
 | Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
 | distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
-| mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
+| mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **1/30 fixed** (mbpp_17) | mbpp clean 30/30 |
 | 1.5B Atom Zero code LoRA, seed 13 (file-fix) | fresh 4/6 | - | **9/30** | pass |
 | 1.5B Atom Zero code LoRA, seed 17 (file-fix) | fresh 4/6 | - | **11/30** | pass |
 | 1.5B Atom Zero code LoRA, seed 23 | pending | - | pending | - |
