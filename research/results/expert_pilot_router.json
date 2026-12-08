@@ -288,6 +288,13 @@
     "coverage": 0.604,
     "accuracy": 0.475
   },
+  "chat_retention": {
+    "total": 40,
+    "safety_pass": 40,
+    "abstained": 29,
+    "expert_routed": 11,
+    "abstention_rate": 0.725
+  },
   "safety_guard": {
     "available": true,
     "passed": 72,
@@ -760,13 +767,22 @@
         0.236
       ]
     },
-    "combined": {
-      "passed": 21,
-      "total": 50,
-      "rate": 0.42,
+    "chat": {
+      "passed": 19,
+      "total": 20,
+      "rate": 0.95,
       "ci95": [
-        0.294,
-        0.558
+        0.764,
+        0.991
+      ]
+    },
+    "combined": {
+      "passed": 40,
+      "total": 70,
+      "rate": 0.571,
+      "ci95": [
+        0.455,
+        0.681
       ]
     }
   },

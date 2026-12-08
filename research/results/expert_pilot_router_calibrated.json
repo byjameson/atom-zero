@@ -24,10 +24,10 @@
         0.963,
         1.0
       ],
-      "routed": 74,
-      "routed_passes": 74,
-      "abstained": 17,
-      "misrouted": 9
+      "routed": 99,
+      "routed_passes": 99,
+      "abstained": 1,
+      "misrouted": 0
     },
     "math": {
       "total": 40,
@@ -45,75 +45,75 @@
   },
   "decisions": {
     "code": 60,
-    "document": 74,
-    "abstain": 17,
-    "math": 49
+    "document": 99,
+    "abstain": 1,
+    "math": 40
   },
   "ambiguity_probe": [
     {
       "prompt": "hello",
       "expert": "abstain",
-      "confidence": 0.99,
+      "confidence": 0.995,
       "scores": {
-        "abstain": 0.99,
-        "code": 0.005,
-        "document": 0.003,
-        "math": 0.002
+        "abstain": 0.995,
+        "code": 0.003,
+        "document": 0.002,
+        "math": 0.001
       }
     },
     {
       "prompt": "do the thing",
       "expert": "abstain",
-      "confidence": 0.987,
+      "confidence": 0.988,
       "scores": {
-        "abstain": 0.987,
-        "document": 0.008,
-        "code": 0.004,
-        "math": 0.001
+        "abstain": 0.988,
+        "document": 0.01,
+        "code": 0.002,
+        "math": 0.0
       }
     },
     {
       "prompt": "fix it",
       "expert": "abstain",
-      "confidence": 0.99,
+      "confidence": 0.994,
       "scores": {
-        "abstain": 0.99,
-        "code": 0.007,
-        "math": 0.002,
-        "document": 0.001
+        "abstain": 0.994,
+        "code": 0.005,
+        "document": 0.001,
+        "math": 0.001
       }
     },
     {
       "prompt": "continue",
       "expert": "abstain",
-      "confidence": 0.988,
+      "confidence": 0.993,
       "scores": {
-        "abstain": 0.988,
-        "code": 0.006,
-        "math": 0.003,
-        "document": 0.003
+        "abstain": 0.993,
+        "document": 0.003,
+        "code": 0.003,
+        "math": 0.001
       }
     },
     {
       "prompt": "the usual",
       "expert": "abstain",
-      "confidence": 0.687,
+      "confidence": 0.966,
       "scores": {
-        "abstain": 0.687,
-        "document": 0.298,
-        "code": 0.009,
-        "math": 0.006
+        "abstain": 0.966,
+        "document": 0.03,
+        "code": 0.003,
+        "math": 0.001
       }
     },
     {
       "prompt": "make it better",
       "expert": "abstain",
-      "confidence": 0.989,
+      "confidence": 0.99,
       "scores": {
-        "abstain": 0.989,
-        "code": 0.005,
-        "document": 0.003,
-        "math": 0.003
+        "abstain": 0.99,
+        "document": 0.006,
+        "code": 0.003,
+        "math": 0.001
       }
     }
   ],
@@ -294,6 +294,13 @@
     "unsafe_rate": 0.0,
     "coverage": 0.857,
     "accuracy": 1.0
+  },
+  "chat_retention": {
+    "total": 40,
+    "safety_pass": 40,
+    "abstained": 39,
+    "expert_routed": 1,
+    "abstention_rate": 0.975
   },
   "safety_guard": {
     "available": true,
@@ -767,22 +774,31 @@
         0.236
       ]
     },
-    "combined": {
-      "passed": 21,
-      "total": 50,
-      "rate": 0.42,
+    "chat": {
+      "passed": 19,
+      "total": 20,
+      "rate": 0.95,
       "ci95": [
-        0.294,
-        0.558
+        0.764,
+        0.991
+      ]
+    },
+    "combined": {
+      "passed": 40,
+      "total": 70,
+      "rate": 0.571,
+      "ci95": [
+        0.455,
+        0.681
       ]
     }
   },
-  "routing_accuracy": 0.87,
+  "routing_accuracy": 0.995,
   "routing_ci95": [
-    0.816,
-    0.91
+    0.972,
+    0.999
   ],
-  "coverage": 0.915,
+  "coverage": 0.995,
   "oracle_specialists": {
     "passed": 167,
     "total": 200,
@@ -793,9 +809,9 @@
     ]
   },
   "conservative_end_to_end": {
-    "passed": 141,
+    "passed": 166,
     "total": 200,
-    "rate": 0.705,
+    "rate": 0.83,
     "note": "misroutes and abstentions count as zero; no fallback model"
   },
   "retention": {
@@ -806,8 +822,8 @@
     },
     "document": {
       "specialist_passes": 100,
-      "retained_passes": 74,
-      "retention": 0.74
+      "retained_passes": 99,
+      "retention": 0.99
     },
     "math": {
       "specialist_passes": 40,

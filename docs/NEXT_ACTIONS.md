@@ -63,19 +63,20 @@
   document tasks: 2/10 code, 18/20 math, 1/20 document; combined 21/50
   (42.0%, 95% CI 29.4-55.8%). It is a safety net, not a specialist
   replacement. See `research/results/fallback_base_*.json`.
-- **Calibrated router candidate**: TF-IDF word/char + logistic regression +
-  sigmoid calibration, 1,280 train / 530 validation rows and a 280-prompt
-  noisy test. Gate result: **no candidate passes**. Rule is 100% on the real
-  200 but 69/280 unsafe on the synthetic noisy set; calibrated is 0/280 unsafe
-  there but falls to 87% real routing and 0.74 document retention. Production
-  remains the rule router; 500-1,000 scaling is blocked until a router passes
-  both real retention and noisy safety. Artifacts:
+- **Calibrated router promoted**: TF-IDF word/char + logistic regression +
+  sigmoid calibration, trained with 1,700 rows including 120 fresh authored
+  document questions, 60 real code prompts, 40 math expressions and 60 chat
+  prompts. Router gate: **PASS** — real 200 routing 0.995, min retention 0.99,
+  noisy 280 unsafe 0, safety 72/72, chat abstention 0.975. The rule router is
+  kept as the deterministic baseline (real 1.0 but noisy 280 unsafe 69 and chat
+  abstention 0.725). Known hard-probe limitation: 2/20 hand-written confusable
+  prompts still get the wrong expert. Artifacts:
   `research/results/calibrated_router.joblib`,
-  `research/results/expert_pilot_router_calibrated.json`;
-  gate: `scripts/expert_router_gate.py`.
-- **Next router step**: build a real-distribution calibration set (fresh
-  authored document questions + real code prompts), add chat-quality
-  retention, then re-run the gate.
+  `research/results/expert_pilot_router_calibrated.json`,
+  `scripts/expert_router_gate.py`.
+- **Next router step**: build the 500-1,000-task evaluation from fresh
+  executable code tasks and new authored document questions; expand chat
+  quality and multi-turn retention. Do not claim scale before that run.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

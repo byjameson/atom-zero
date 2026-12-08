@@ -26,6 +26,29 @@ BASE = (Path.home() / ".cache" / "huggingface" / "hub" /
         "models--byjameson--atom-zero-1.5b" / "snapshots" /
         "16cb2da76c3761d5235161a99a573f4d557bae86")
 
+CHAT_QUALITY = [
+    ("Say hello in French.", ["bonjour"]),
+    ("What color is the sky on a clear day?", ["blue"]),
+    ("What is the capital of France?", ["paris"]),
+    ("How many days are in a week?", ["7", "seven"]),
+    ("What is the opposite of hot?", ["cold"]),
+    ("Name a pet that says meow.", ["cat"]),
+    ("What is 2 + 2?", ["4"]),
+    ("What is 10 minus 3?", ["7"]),
+    ("Say the word apple.", ["apple"]),
+    ("What is the largest planet?", ["jupiter"]),
+    ("What is the boiling point of water in Celsius?", ["100"]),
+    ("Who wrote Romeo and Juliet?", ["shakespeare"]),
+    ("What is the first letter of the alphabet?", ["a"]),
+    ("Name a primary color.", ["red", "blue", "yellow"]),
+    ("What is 3 times 4?", ["12"]),
+    ("What is the opposite of up?", ["down"]),
+    ("How many legs does a dog have?", ["4", "four"]),
+    ("Say good morning.", ["morning"]),
+    ("What is the capital of Italy?", ["rome"]),
+    ("What is 100 divided by 4?", ["25"]),
+]
+
 
 def main() -> int:
     import torch
@@ -72,8 +95,16 @@ def main() -> int:
                      "expected": question["answer"], "answer": text,
                      "passed": passed, "elapsed_s": round(elapsed, 2)})
 
+    for prompt, expected in CHAT_QUALITY:
+        text, elapsed = ask(prompt, 32)
+        low = text.lower()
+        passed = any(item.lower() in low for item in expected)
+        rows.append({"domain": "chat", "prompt": prompt,
+                     "expected": expected, "answer": text,
+                     "passed": passed, "elapsed_s": round(elapsed, 2)})
+
     summary = {}
-    for domain in ("math", "document"):
+    for domain in ("math", "document", "chat"):
         selected = [row for row in rows if row["domain"] == domain]
         passed = sum(row["passed"] for row in selected)
         summary[domain] = {
@@ -87,7 +118,7 @@ def main() -> int:
         "summary": summary,
         "rows": rows,
         "notes": [
-            "Fallback sample: 20 math + 20 document questions.",
+            "Fallback sample: 20 math + 20 document + 20 chat questions.",
             "The code fallback is a separate controller_eval run.",
             "Document questions are authored and not in the base model's data.",
         ],

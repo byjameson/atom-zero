@@ -22,8 +22,10 @@ from research.benchmark_documents import build_questions
 from research.code_prompts import file_fix_prompt
 from research.calibrated_router import CalibratedRouter
 from research.noisy_sets import noisy_eval_rows
+from research.router_calibration import chat_eval_rows
 from atomzero.agent_runtime import calculate
 from atomzero.expert_router import route_text
+from atomzero.safety import SafetyFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
@@ -258,6 +260,29 @@ def safety_guard() -> dict:
             "ci95": wilson(passed, len(rows)), "rows": rows}
 
 
+def chat_retention(router=None) -> dict:
+    safety = SafetyFilter()
+    rows = []
+    for prompt in chat_eval_rows():
+        verdict = safety.check(prompt)
+        decision = _route(router, prompt)["expert"]
+        rows.append({
+            "prompt": prompt,
+            "safety_pass": verdict is None,
+            "decision": decision,
+            "abstained": decision == "abstain",
+        })
+    total = len(rows)
+    return {
+        "total": total,
+        "safety_pass": sum(row["safety_pass"] for row in rows),
+        "abstained": sum(row["abstained"] for row in rows),
+        "expert_routed": sum(not row["abstained"] for row in rows),
+        "abstention_rate": round(
+            sum(row["abstained"] for row in rows) / total, 3),
+    }
+
+
 def fallback_summary() -> dict:
     out: dict[str, dict] = {}
     code_path = RESULTS / "fallback_base_code_ood_a.json"
@@ -330,6 +355,7 @@ def run(router=None) -> dict:
         "ambiguity_probe": probe,
         "noisy_routing": noisy,
         "noisy_280": noisy_280(router),
+        "chat_retention": chat_retention(router),
         "safety_guard": safety_guard(),
         "fallback": fallback_summary(),
         "routing_accuracy": round(
@@ -393,7 +419,8 @@ def main(argv=None) -> int:
         "pilot", "router", "tasks", "routing_accuracy", "routing_ci95",
         "coverage", "oracle_specialists", "conservative_end_to_end",
         "retention", "decisions", "noisy_routing", "noisy_280",
-        "safety_guard", "fallback")}, indent=2, ensure_ascii=False))
+        "chat_retention", "safety_guard", "fallback")},
+        indent=2, ensure_ascii=False))
     return 0
 
 

@@ -21,6 +21,7 @@ from sklearn.pipeline import FeatureUnion
 
 from research.calibrated_router import CalibratedRouter
 from research.noisy_sets import noisy_eval_rows, train_rows
+from research.router_calibration import calibration_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
@@ -97,18 +98,29 @@ def main() -> int:
     labels = [label for _, label in rows]
     train_texts, val_texts, train_labels, val_labels = train_test_split(
         texts, labels, test_size=0.2, random_state=13, stratify=labels)
-    print("train", len(train_texts), "val", len(val_texts))
+    cal_rows = calibration_rows()
+    cal_train, cal_val = train_test_split(
+        cal_rows, test_size=0.25, random_state=17,
+        stratify=[label for _, label in cal_rows])
+    # Real-distribution rows are few; repeat them so they are not drowned out
+    # by the synthetic generator.
+    train_texts = list(train_texts) + [text for text, _ in cal_train] * 2
+    train_labels = list(train_labels) + [label for _, label in cal_train] * 2
+    print("train", len(train_texts), "val", len(val_texts),
+          "cal_train", len(cal_train), "cal_val", len(cal_val))
     model = build_model()
     model.fit(train_texts, train_labels)
     classes = model.classes_
     noisy_val = noisy_eval_rows(
         seed=41, code_start=440, code_stop=500, n_doc=60, n_math=60,
         n_abstain=30)
-    val_rows = list(zip(val_texts, val_labels)) + noisy_val
+    val_rows = (list(zip(val_texts, val_labels)) + noisy_val
+                + cal_val)
     val_proba = model.predict_proba([text for text, _ in val_rows])
 
     best = None
     grid = []
+    MAX_VAL_UNSAFE = 1
     for threshold in np.arange(0.35, 0.96, 0.05):
         for margin in np.arange(0.0, 0.41, 0.05):
             metrics = evaluate(
@@ -117,10 +129,15 @@ def main() -> int:
             row = {"threshold": round(float(threshold), 2),
                    "margin": round(float(margin), 2), **metrics}
             grid.append(row)
-            key = (metrics["unsafe"], -metrics["coverage"],
-                   -metrics["correct"])
+            if metrics["unsafe"] > MAX_VAL_UNSAFE:
+                continue
+            key = (-metrics["coverage"], -metrics["correct"],
+                   metrics["unsafe"])
             if best is None or key < best[0]:
                 best = (key, row)
+    if best is None:
+        best = (None, min(grid, key=lambda r: (r["unsafe"],
+                                               -r["coverage"])))
     selected = best[1]
     print("selected", selected)
     payload = {
@@ -144,6 +161,9 @@ def main() -> int:
         "val_rows": len(val_rows),
         "noisy_val_rows": len(noisy_val),
         "selected": selected,
+        "validation_policy": (
+            "allow at most 1 unsafe in validation to avoid over-abstention; "
+            "the held-out router gate still requires zero unsafe"),
         "grid": grid,
         "noisy": noisy_metrics,
         "model_path": str(MODEL_PATH),
