@@ -39,6 +39,8 @@ context compiler only returns the current state.
   regenerate it.
 - `ConversationMemory` is standalone and CPU-only (13 tests), including the
   dynamic tag/cluster/summary layer and the optional classifier hook.
+- `TagClassifier` is a deterministic lexical baseline for proposing tags
+  without a GPU (4 tests). An embedding/model classifier is the next step.
 - `CavaAgent` adds the name, delegation, memory-backed context API and dynamic
   cluster helpers (4 tests).
 - Full context injection into the model prompt waits for the
