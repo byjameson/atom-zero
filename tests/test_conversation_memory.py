@@ -86,3 +86,19 @@ def test_search_excludes_unrelated_fact() -> None:
     hits = memory.search("s", "GPU")
     assert hits
     assert all("GPU" in row["value"] for row in hits)
+
+
+def test_views_split_todo_done_cancelled() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "seed 23'ü çalıştır")
+    memory.add_turn("s", "user", "raporu gönder")
+    memory.add_turn("s", "user", "eski deneyi kontrol et")
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    tasks = {row["key"]: row for row in memory.records("s", "task")}
+    memory.transition(tasks["seed 23 ü çalıştır"]["id"], "done")
+    memory.transition(tasks["eski deneyi kontrol et"]["id"], "cancelled")
+    views = memory.views("s")
+    assert len(views["todo"]) == 1
+    assert len(views["done"]) == 1
+    assert len(views["cancelled"]) == 1
+    assert len(views["constraints"]) == 1

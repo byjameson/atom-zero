@@ -360,6 +360,19 @@ class ConversationMemory:
         sql += " ORDER BY valid_from DESC"
         return [dict(r) for r in self.db.execute(sql, params).fetchall()]
 
+    def views(self, session_id: str) -> dict[str, list[dict]]:
+        """Explicit to-do / done / cancelled / not-to-do views."""
+        tasks = self.records(session_id, "task")
+        return {
+            "todo": [t for t in tasks
+                     if t["state"] in ("open", "in_progress", "blocked")],
+            "done": [t for t in tasks if t["state"] == "done"],
+            "cancelled": [t for t in tasks if t["state"] == "cancelled"],
+            "constraints": self.records(session_id, "constraint", "active"),
+            "decisions": self.records(session_id, "decision", "active"),
+            "preferences": self.records(session_id, "preference", "active"),
+        }
+
     # ----------------------------------------------------------------- context
     def context(self, session_id: str, query: str = "",
                 max_chars: int = 4000) -> str:

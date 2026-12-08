@@ -70,6 +70,10 @@ class CavaAgent:
                 state: str | None = None) -> list[dict]:
         return self.memory.records(session_id, type=type, state=state)
 
+    def views(self, session_id: str = "default") -> dict[str, list[dict]]:
+        """Explicit to-do / done / cancelled / not-to-do views."""
+        return self.memory.views(session_id)
+
     def search(self, query: str, *, session_id: str = "default",
                limit: int = 10) -> list[dict]:
         return self.memory.search(session_id, query, limit=limit)
