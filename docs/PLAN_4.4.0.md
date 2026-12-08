@@ -78,7 +78,8 @@ the same job. The external reaper (`scripts/reap_instances.py`) deletes
 ## Deliverables
 
 - `data/code_sft_v2_20k` and `data/code_sft_15b_v2`
-- `kaggle/code_lora_15b_v2/` kernel + metadata
+- `kaggle/code_lora_15b_v2/` kernel + metadata (pushed; QUEUED)
+- Kaggle dataset `gkhanava/atom-zero-code-sft-v2-20k` (21,849 train rows)
 - OOD-A/B/C eval JSONs per seed in `research/results/`
 - `docs/RELEASE_440_EVIDENCE.md` only if the gate passes
 - No ASI/RSI claim at any point
