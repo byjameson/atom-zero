@@ -51,7 +51,12 @@
   reject path traversal, NaN/Infinity, malformed JSON, duplicate outputs and
   unsafe paths; receipts verify spec/output hashes. 37 contract tests.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
-  corrected; local 1.2.2 patch release is next.
+  corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
+  posts.
+- **Profiles refreshed**: GitHub bio and social link, LinkedIn headline and
+  X bio now say 4.4.0 / code LoRA. HF and ModelScope model cards were audited;
+  stale package pins in the 300M/1.5B/150M cards were updated. The GitHub
+  Sponsors dashboard could not be edited because GitHub demanded sudo/2FA.
 
 ## Historical: Gate 1/2 (2026-12-07)
 

@@ -32,11 +32,12 @@ class CavaAgent:
     name = AGENT_NAME
 
     def __init__(self, memory: ConversationMemory | None = None,
-                 session=None, classifier=None):
+                 session=None, classifier=None, extractor=None):
         self.memory = memory or ConversationMemory(":memory:")
         if classifier is not None:
             self.memory.set_classifier(classifier)
         self.session = session
+        self.extractor = extractor
 
     def observe(self, role: str, text: str, *,
                 session_id: str = "default", source: str | None = None) -> dict:
@@ -89,6 +90,12 @@ class CavaAgent:
         self.session.context_provider = (
             lambda query: self.context(query, session_id=session_id))
         return self.session
+
+    def propose_records(self, text: str) -> list[dict]:
+        """Ask the optional extractor for proposals; never write them."""
+        if self.extractor is None:
+            return []
+        return self.extractor.propose(text)
 
     def records(self, session_id: str = "default", type: str | None = None,
                 state: str | None = None) -> list[dict]:

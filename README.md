@@ -86,8 +86,8 @@ This is the standalone **`atomzero`** package. The low-VRAM trainer is a separat
 package and is **not required** to run Atom Zero. Atom Zero is published on
 seven canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
 ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
-there. Reddit is used for the 4.3.0 post in r/LocalLLM; some older posts were
-removed by Reddit filters.
+there. Reddit is used for the 4.3.0 and 4.4.0 posts in r/LocalLLM, r/Qwen_AI
+and r/LLMDevs; some older posts were removed by Reddit filters.
 
 **Live demo:** [Atom Zero 63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo) — CPU, synthetic demo corpus, research demo only.
 

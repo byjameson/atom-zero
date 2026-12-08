@@ -122,6 +122,26 @@ The model-facing context omits internal record IDs and duplicate
 `RELEVANT` entries; IDs remain available through `memory.context(...,
 include_ids=True)` for tooling.
 
+## Model-assisted proposals
+
+`src/atomzero/memory_extractor.py` lets a local model *propose* typed records
+without giving it write access. The model must return a JSON array of
+`{type, value, confidence}` objects; the parser accepts only the five closed
+core types, clamps confidence, deduplicates, caps the list, and fails closed on
+malformed output. Any `id`, `state`, timestamp or transition field is ignored.
+
+```python
+from atomzero.cava_agent import CavaAgent
+from atomzero.memory_extractor import MemoryExtractor
+
+agent = CavaAgent(extractor=MemoryExtractor(generator=local_model))
+proposals = agent.propose_records("Asla ücretli GPU açma")
+# nothing is written; a human or a deterministic rule decides what to keep
+```
+
+This is the hybrid boundary: AI proposes categories and records, deterministic
+code owns state transitions and validation.
+
 ## Dynamic layer (AI-proposed categories)
 
 The core types stay closed, but records can carry open tags and be grouped
