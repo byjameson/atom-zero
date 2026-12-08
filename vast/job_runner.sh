@@ -58,13 +58,16 @@ for attempt in 1 2 3; do
 done
 echo "job_runner(vast): upload_ok=$UPLOAD_OK"
 
+if [ -z "${VAST_API_KEY:-}" ]; then
+  VAST_API_KEY="$(tr '\0' '\n' < /proc/1/environ 2>/dev/null | sed -n 's/^VAST_API_KEY=//p' | head -1)"
+fi
 if [ -n "${VAST_API_KEY:-}" ]; then
   if ! command -v vastai >/dev/null 2>&1; then
     python -m pip install -q vastai || true
   fi
   vastai set api-key "$VAST_API_KEY" >/dev/null 2>&1 || true
 fi
-vastai destroy instance "$INSTANCE_ID" || true
+vastai destroy instance "$INSTANCE_ID" -y --api-key "${VAST_API_KEY:-}" || true
 
 # If destroy failed, stop the container so the external reaper sees it idle.
 echo "job_runner(vast): delete requested; stopping"
