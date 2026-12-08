@@ -60,8 +60,10 @@ Held-out MBPP task IDs 11-40 (excluded from training), deterministic
 python scripts/report_6b_eval.py research/results/two_model_eval_15b_lora_s17.json --require-tool-gate
   fresh pass 4/6, MBPP pass 11/30, valid 30, clean 30, patch 30, tool_gate pass
 python scripts/verify_release.py --version 4.3.0 \
-  --hf-repo byjameson/atom-zero-1.5b-code-lora
-  PyPI 4.3.0, HF card 4.3.0, GitHub v4.3.0 with wheel/sdist, README 4.3.0
+  --hf-repo byjameson/atom-zero-1.5b-code-lora \
+  --modelscope-repo byjameson/atom-zero-1.5b-code-lora
+  PyPI 4.3.0, HF card 4.3.0, ModelScope card 4.3.0, GitHub v4.3.0 with
+  wheel/sdist, README 4.3.0, summary: 0 failure(s)
 ```
 
 ## Limits
