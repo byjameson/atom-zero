@@ -10,6 +10,9 @@ python -m pip install -q --upgrade pip
 python -m pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
   "transformers==4.46.3" "peft==0.13.2" accelerate tokenizers \
   "huggingface_hub>=0.23" "numpy<2" pytest
+# The Vast PyTorch image can ship a torchvision built for another torch;
+# transformers does not need it for text models.
+python -m pip uninstall -y torchvision >/dev/null 2>&1 || true
 
 wget -q -O /workspace/train.jsonl \
   https://huggingface.co/datasets/byjameson/atom-zero-code-sft-v2-20k/resolve/main/train.jsonl
