@@ -55,6 +55,22 @@ The 287M ceiling is real: best OOD-A is 1/30 (mix) and best OOD-B is 2/30
 (distill), against the 1.5B 4.3.0 adapter's **10/30** on OOD-B. Raw files:
 `research/results/dense_{base,mix,soup,distill}_ood_b.json`.
 
+## 4.4.0 v2 seed 17
+
+The first v2 seed (20k CodeFeedback + MBPP + repair, rank 32, 1,200 steps)
+finished on a Vast RTX 4090:
+
+| split | pass |
+|---|---:|
+| OOD-A 11-40 | 6/30 |
+| OOD-B 41-70 | **19/30** |
+| fresh 6 | 4/6 |
+| tool gate | pass |
+
+OOD-B clears the frozen 10/30 bar, but OOD-A regressed from the 4.3.0
+adapter's 9/30. `release_440_gate.py` reports **1/3 passing seeds**; seed 23
+is the second run.
+
 ## Rules
 
 - Same prompt, same pytest, same deterministic pipeline as 4.3.0.
