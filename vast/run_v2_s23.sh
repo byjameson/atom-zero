@@ -15,8 +15,15 @@ python -m pip install -q "datasets==2.19.2" "pyarrow==16.1.0" \
 # transformers does not need it for text models.
 python -m pip uninstall -y torchvision >/dev/null 2>&1 || true
 
-wget -q -O /workspace/train.jsonl \
-  https://huggingface.co/datasets/byjameson/atom-zero-code-sft-v2-20k/resolve/main/train.jsonl
+python - <<'PY'
+import os
+from huggingface_hub import hf_hub_download
+path = hf_hub_download(
+    "byjameson/atom-zero-code-sft-v2-20k", "train.jsonl",
+    repo_type="dataset", token=os.environ["HF_TOKEN"])
+os.replace(path, "/workspace/train.jsonl")
+PY
+test "$(wc -c < /workspace/train.jsonl)" -gt 1000000
 echo "rows $(wc -l < /workspace/train.jsonl)"
 
 python research/train_sft_lora.py \
