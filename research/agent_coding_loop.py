@@ -23,6 +23,11 @@ from pathlib import Path
 
 from atomzero import sandbox
 
+try:
+    from research.code_prompts import file_fix_prompt, generate_prompt
+except ImportError:  # direct script import
+    from code_prompts import file_fix_prompt, generate_prompt
+
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples/agent_loop_demo"
 
@@ -106,20 +111,12 @@ def hf_proposer(model_name: str, device: str = "cuda", max_new: int = 256,
             iter(sorted(task.source_dir.glob("test_*.py"))), None)
         if test_path is not None:
             test_text = test_path.read_text(encoding="utf-8")[:4000]
-        if prompt_mode == "generate" and not last_error:
-            doc, signature = _task_spec(task, current)
-            instruction = (
-                "Write a Python function for this task.\n"
-                f"{doc}\n"
-                f"Signature: {signature}\n"
-                "Return only the complete function code in one Python code block.")
+        if prompt_mode == "file-fix" or last_error:
+            instruction = file_fix_prompt(
+                task.target_file, current, test_text, last_error or "none")
         else:
-            instruction = (
-                "Fix this Python file so the tests pass. Return only the "
-                "complete fixed file in one Python code block.\n\n"
-                f"File: {task.target_file}\n{current}\n\n"
-                f"Tests:\n{test_text or 'not available'}\n\n"
-                f"Test failure:\n{last_error or 'none'}")
+            doc, signature = _task_spec(task, current)
+            instruction = generate_prompt(doc, signature)
         prompt = tokenizer.apply_chat_template(
             [{"role": "user", "content": instruction}],
             tokenize=False, add_generation_prompt=True)

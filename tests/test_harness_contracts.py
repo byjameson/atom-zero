@@ -1,0 +1,187 @@
+"""Contract tests for the evaluation/training harness.
+
+These catch the bug classes that already cost us runs:
+
+- prompt-format drift between SFT training and evaluation;
+- a patch/test path that cannot pass a correct patch;
+- missing pytest in the GPU eval environment;
+- OOD MBPP 11-40 leaking into training;
+- metric/release parsing mistakes.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+from research.code_prompts import file_fix_prompt, generate_prompt  # noqa: E402
+from research.compare_adapters import generation_prompt  # noqa: E402
+
+
+def test_file_fix_prompt_contract() -> None:
+    prompt = file_fix_prompt(
+        "buggy.py", "def f():\n    raise NotImplementedError\n")
+    assert prompt.startswith("Fix this Python file so the tests pass.")
+    assert "File: buggy.py" in prompt
+    assert "Tests:\nnot available" in prompt
+    assert prompt.endswith("Test failure:\nnone")
+
+
+def test_generate_prompt_contract() -> None:
+    prompt = generate_prompt("Return one.", "def f():")
+    assert prompt.startswith("Write a Python function for this task.")
+    assert "Signature: def f():" in prompt
+    assert "complete function code" in prompt
+
+
+def test_dense_instruction_uses_file_fix() -> None:
+    from research.dense_proposer import DenseProposer
+
+    obj = object.__new__(DenseProposer)
+    obj._trim = lambda text, limit: text[:limit]
+    task = SimpleNamespace(target_file="buggy.py", source_dir=ROOT,
+                           prompt="spec")
+    first = obj.instruction(
+        task, "def f():\n    raise NotImplementedError\n", "")
+    assert "Fix this Python file" in first
+    assert "File: buggy.py" in first
+    assert "Test failure:\nnone" in first
+    repair = obj.instruction(task, "def f():\n    return 1\n",
+                             "AssertionError: 1 != 2")
+    assert "Tests:" in repair
+    assert "AssertionError: 1 != 2" in repair
+
+
+def test_eval_generation_prompt_is_the_raw_user_row() -> None:
+    assert generation_prompt({"user": "U"}) == "<|user|> U <|assistant|>"
+
+
+def _controller_run(tmp_path: Path, code: str):
+    import research.structured_controller as sc
+
+    source = tmp_path / "src"
+    source.mkdir()
+    (source / "buggy.py").write_text(
+        "def f():\n    raise NotImplementedError\n", encoding="utf-8")
+    (source / "test_buggy.py").write_text(
+        "from buggy import f\n\n\ndef test_f():\n    assert f() == 1\n",
+        encoding="utf-8")
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "apply_patch",
+         "args": {"path": "buggy.py", "content": code}},
+        {"tool": "run_tests",
+         "args": {"command": "python -m pytest test_buggy.py -q"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=4, target_file="buggy.py",
+        test_command="python -m pytest test_buggy.py -q", test_timeout=30)
+    return controller.run(source, spec="")
+
+
+def test_scripted_correct_patch_passes(tmp_path: Path) -> None:
+    result = _controller_run(tmp_path, "def f():\n    return 1\n")
+    assert result["success"] is True
+    assert result["final_tests"]["passed"] is True
+
+
+def test_scripted_wrong_patch_fails(tmp_path: Path) -> None:
+    result = _controller_run(tmp_path, "def f():\n    return 2\n")
+    assert result["success"] is False
+    assert result["final_tests"]["passed"] is False
+
+
+def test_report_summary_reads_counts(tmp_path: Path) -> None:
+    from scripts.report_6b_eval import summary
+
+    data = {
+        "fresh_passed": 1, "fresh_examples": 6,
+        "fresh_valid_tool_tasks": 6, "fresh_clean_tool_tasks": 5,
+        "fresh_patch_tasks": 3,
+        "mbpp_passed": 2, "mbpp_examples": 30,
+        "mbpp_valid_tool_tasks": 30, "mbpp_clean_tool_tasks": 28,
+        "mbpp_patch_tasks": 26,
+        "tool_gate": {"pass": True},
+    }
+    path = tmp_path / "eval.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = summary(path)
+    assert out["fresh"]["passed"] == 1
+    assert out["mbpp"]["passed"] == 2
+    assert out["mbpp"]["clean"] == 28
+    assert out["tool_gate"]["pass"] is True
+
+
+def _task_id(task: str) -> int | None:
+    if not task or not str(task).startswith("mbpp_"):
+        return None
+    try:
+        return int(str(task).rsplit("_", 1)[1])
+    except ValueError:
+        return None
+
+
+def test_ood_11_40_is_excluded_from_training() -> None:
+    for name in ("data/mbpp_code_sft/train.jsonl",
+                 "data/mbpp_code_sft/eval.jsonl",
+                 "data/code_sft_v2/train.jsonl",
+                 "data/repair_sft/train.jsonl"):
+        rows = [json.loads(line) for line in
+                (ROOT / name).read_text(encoding="utf-8").splitlines()
+                if line.strip()]
+        ids = [tid for tid in (_task_id(row.get("task")) for row in rows)
+               if tid is not None]
+        leaked = [tid for tid in ids if 11 <= tid <= 40]
+        assert not leaked, (name, leaked[:5])
+
+
+def test_train_eval_tasks_are_disjoint() -> None:
+    def tasks(name: str) -> set[str]:
+        rows = [json.loads(line) for line in
+                (ROOT / name).read_text(encoding="utf-8").splitlines()
+                if line.strip()]
+        return {str(row.get("task")) for row in rows if row.get("task")}
+
+    assert not (tasks("data/mbpp_code_sft/train.jsonl")
+                & tasks("data/mbpp_code_sft/eval.jsonl"))
+
+
+def test_gpu_eval_scripts_install_pytest() -> None:
+    names = [
+        "vast/run_eval_6b.sh", "vast/run_sft_6b.sh",
+        "vast/run_eval_sft_v2.sh", "nebius/run_eval_sft_v2.sh",
+        "nebius/run_eval_15b_hf.sh", "nebius/run_code_reality.sh",
+    ]
+    for name in names:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert "pytest" in text, name
+
+
+def test_release_gate_blocks_equal_passes(tmp_path: Path) -> None:
+    payload = {
+        "fresh_passed": 0, "fresh_examples": 6,
+        "fresh_valid_tool_tasks": 6, "fresh_clean_tool_tasks": 6,
+        "fresh_patch_tasks": 3,
+        "mbpp_passed": 0, "mbpp_examples": 30,
+        "mbpp_valid_tool_tasks": 30, "mbpp_clean_tool_tasks": 29,
+        "mbpp_patch_tasks": 26,
+        "tool_gate": {"pass": True},
+    }
+    base = tmp_path / "base.json"
+    sft = tmp_path / "sft.json"
+    base.write_text(json.dumps(payload), encoding="utf-8")
+    sft.write_text(json.dumps(payload), encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "scripts/release_6b_gate.py",
+         "--base-json", str(base), "--sft-json", str(sft)],
+        cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 0
+    assert "NOT SUPPORTED" in proc.stdout
+    assert "CANDIDATE ONLY" in proc.stdout

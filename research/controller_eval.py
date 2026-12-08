@@ -48,10 +48,10 @@ def _mbpp_task(row: dict, root: Path) -> tuple[Path, str, str]:
 
 def _run_one(model, tokenizer, source: Path, target: str, test_command: str,
              spec: str, base: str, adapter: str, device: str,
-             max_new: int) -> dict:
+             max_new: int, prompt_mode: str = "file-fix") -> dict:
     proposer = coding.hf_proposer(
         base, device, max_new=max_new, adapter=adapter,
-        prompt_mode="generate", model=model, tokenizer=tokenizer)
+        prompt_mode=prompt_mode, model=model, tokenizer=tokenizer)
     task = coding.CodingTask(
         name=source.name, source_dir=source, target_file=target,
         test_command=test_command.split(), prompt=spec)
@@ -67,6 +67,46 @@ def _run_one(model, tokenizer, source: Path, target: str, test_command: str,
     controller = sc.Controller(
         sc.ScriptedPolicy(calls), max_steps=6, target_file=target,
         test_command=test_command)
+    result = controller.run(source, spec=spec)
+    packet = sc._packet(
+        {"name": source.name, "spec": spec, "repository": "."},
+        allowed_files=[target], checks=["pytest:test_buggy.py"])
+    return {
+        "name": source.name,
+        "success": result["success"],
+        "steps": result["steps"],
+        "trace_tools": [item["tool"] for item in result["trace"]],
+        "first_tool": "read_file",
+        "parse_errors": 0,
+        "patch_calls": sum(
+            int(item["tool"] == "apply_patch") for item in result["trace"]),
+        "final_tests": result["final_tests"]["passed"],
+        "packet_requires_human": packet["requires_human"] is True,
+        "packet_sha256": sc.packet_digest(packet),
+        "generated_bytes": len(code),
+    }
+
+
+def _run_dense(proposer, source: Path, target: str, test_command: str,
+               spec: str, test_timeout: int = 120) -> dict:
+    """Deterministic pipeline with the custom dense code checkpoint."""
+    import research.agent_coding_loop as coding
+
+    task = coding.CodingTask(
+        name=source.name, source_dir=source, target_file=target,
+        test_command=[], prompt=spec)
+    current = (source / target).read_text(encoding="utf-8")
+    code = proposer(task, current, "")
+    calls = [
+        {"tool": "read_file", "args": {"path": target}},
+        {"tool": "read_file", "args": {"path": "test_buggy.py"}},
+        {"tool": "apply_patch", "args": {"path": target, "content": code}},
+        {"tool": "run_tests", "args": {"command": test_command}},
+        {"tool": "finish", "args": {"summary": "dense pipeline complete"}},
+    ]
+    controller = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=6, target_file=target,
+        test_command=test_command, test_timeout=test_timeout)
     result = controller.run(source, spec=spec)
     packet = sc._packet(
         {"name": source.name, "spec": spec, "repository": "."},
@@ -175,7 +215,8 @@ def main(argv=None) -> int:
                         help="skip this many MBPP test rows (0 = task IDs 11-40)")
     parser.add_argument("--skip-fresh", action="store_true")
     parser.add_argument("--skip-mbpp", action="store_true")
-    parser.add_argument("--policy", choices=["pipeline", "hf", "two"],
+    parser.add_argument("--policy",
+                        choices=["pipeline", "hf", "two", "dense-pipeline"],
                         default="pipeline",
                         help="pipeline uses the deterministic tool sequence; "
                              "hf lets one model choose every tool call; two "
@@ -202,6 +243,7 @@ def main(argv=None) -> int:
 
     tool_policy = None
     code_proposer = None
+    dense_proposer = None
     if args.policy == "two":
         tool_adapter = args.tool_adapter or args.adapter
         tool_policy = sc.HFPolicy(
@@ -223,9 +265,19 @@ def main(argv=None) -> int:
                 code_base, args.code_adapter, args.device, args.max_new)
             code_proposer = coding.hf_proposer(
                 code_base, args.device, max_new=args.max_new,
-                adapter=args.code_adapter, prompt_mode="generate",
+                adapter=args.code_adapter, prompt_mode="file-fix",
                 model=code_policy.model, tokenizer=code_policy.tokenizer)
         policy = tool_policy
+    elif args.policy == "dense-pipeline":
+        if not args.code_checkpoint or not args.code_tokenizer:
+            raise SystemExit(
+                "dense-pipeline needs --code-checkpoint and --code-tokenizer")
+        from research.dense_proposer import DenseProposer
+
+        dense_proposer = DenseProposer(
+            args.code_checkpoint, args.code_tokenizer, args.device,
+            args.max_new).propose
+        policy = None
     else:
         tool_adapter = ""
         policy = sc.HFPolicy(args.base, args.adapter, args.device, args.max_new)
@@ -251,6 +303,11 @@ def main(argv=None) -> int:
             elif args.policy == "hf":
                 row = _run_hf(
                     policy, source, "buggy.py",
+                    "python -m pytest test_buggy.py -q", "",
+                    test_timeout=args.test_timeout)
+            elif args.policy == "dense-pipeline":
+                row = _run_dense(
+                    dense_proposer, source, "buggy.py",
                     "python -m pytest test_buggy.py -q", "",
                     test_timeout=args.test_timeout)
             else:
@@ -281,6 +338,11 @@ def main(argv=None) -> int:
             elif args.policy == "hf":
                 result = _run_hf(
                     policy, source, target,
+                    "python -m pytest test_buggy.py -q", spec,
+                    test_timeout=args.test_timeout)
+            elif args.policy == "dense-pipeline":
+                result = _run_dense(
+                    dense_proposer, source, target,
                     "python -m pytest test_buggy.py -q", spec,
                     test_timeout=args.test_timeout)
             else:

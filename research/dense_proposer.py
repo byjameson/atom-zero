@@ -14,7 +14,8 @@ import torch
 from tokenizers import Tokenizer
 
 from atomzero.transformer import TransformerLM, generate
-from research.agent_coding_loop import _extract_code, _task_spec
+from research.agent_coding_loop import _extract_code
+from research.code_prompts import file_fix_prompt
 
 
 class DenseProposer:
@@ -40,25 +41,18 @@ class DenseProposer:
         text = str(text or "")
         return text if len(text) <= limit else text[-limit:]
 
-    def propose(self, task, current: str, last_error: str) -> str:
+    def instruction(self, task, current: str, last_error: str) -> str:
         test_text = ""
         test_path = next(
             iter(sorted(task.source_dir.glob("test_*.py"))), None)
         if test_path is not None:
             test_text = test_path.read_text(encoding="utf-8")[:2000]
-        if not last_error:
-            instruction = (
-                "Fix this Python file so the tests pass. Return only the "
-                "complete fixed file in one Python code block.\n\n"
-                f"File: {task.target_file}\n{self._trim(current, 1800)}\n\n"
-                "Test failure:\nnone")
-        else:
-            instruction = (
-                "Fix this Python file so the tests pass. Return only the "
-                "complete fixed file in one Python code block.\n\n"
-                f"File: {task.target_file}\n{self._trim(current, 1800)}\n\n"
-                f"Tests:\n{test_text or 'not available'}\n\n"
-                f"Test failure:\n{self._trim(last_error, 900)}")
+        return file_fix_prompt(
+            task.target_file, self._trim(current, 1800), test_text,
+            self._trim(last_error, 900) if last_error else "none")
+
+    def propose(self, task, current: str, last_error: str) -> str:
+        instruction = self.instruction(task, current, last_error)
         limit = max(400, self.model.max_seq * 3 - 80)
         instruction = instruction[:limit]
         prompt = f"<|user|> {instruction}\n<|assistant|>"
