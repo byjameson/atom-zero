@@ -229,3 +229,23 @@ def test_reaper_selects_only_stale_atom_zero() -> None:
     ]
     stale = module.select_stale(rows, 6, "atom-zero", now=now)
     assert [row["id"] for row in stale] == ["old"]
+
+
+def test_440_gate_requires_two_of_three(tmp_path: Path) -> None:
+    for seed, score in ((13, 10), (17, 11), (23, 9)):
+        (tmp_path / f"pipeline_15b_lora_v2_s{seed}_ood_b.json").write_text(
+            json.dumps({"mbpp_passed": score, "mbpp_examples": 30}),
+            encoding="utf-8")
+    cmd = [sys.executable, "scripts/release_440_gate.py",
+           "--results-dir", str(tmp_path), "--bar", "10"]
+    passed = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    assert passed.returncode == 0
+    assert "GATE PASS" in passed.stdout
+    assert "2/3" in passed.stdout
+
+    (tmp_path / "pipeline_15b_lora_v2_s17_ood_b.json").write_text(
+        json.dumps({"mbpp_passed": 4, "mbpp_examples": 30}),
+        encoding="utf-8")
+    failed = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    assert failed.returncode == 1
+    assert "GATE FAIL" in failed.stdout
