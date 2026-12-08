@@ -39,6 +39,9 @@
   seed-13 adapter weight are on
   `byjameson/atom-zero-1.5b-code-lora`; `verify_release.py` reports
   **0 failure(s)** across PyPI, HF, ModelScope, GitHub and README.
+- **4.4.0 release policy**: no partial releases. All 3 planned seeds must
+  finish and meet the clean 10/28 OOD-B bar; publish with the maximum seed
+  count, not 2/2 or 2/3.
 - **Next technical step**: code-aware pretrain or a 7B teacher; do not
   iterate the 287M SFT line further.
 

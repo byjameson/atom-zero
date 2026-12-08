@@ -61,12 +61,13 @@ Built by `research/build_code_sft_v2.py`:
 ## Decision rule
 
 - Baseline: the 4.3.0 seed-13 adapter scores **10/30** on OOD-B.
-- Run seed 13 of v2 first as exploratory. Freeze the OOD-B bar at
-  **10/30** before running seeds 17/23 (match or beat 4.3.0 on the unseen
-  split).
-- 4.4.0 candidate requires: 2-of-3 seeds at or above **10/30** on OOD-B,
+- Run all **3 seeds** (13/17/23). No partial release: 2/3 is not enough, even
+  if both finished seeds pass.
+- 4.4.0 candidate requires: **all 3 seeds at or above 10/28 clean OOD-B**,
   non-zero on OOD-A, tool gate pass on all three, no safety regression in the
   product suite.
+- If a seed is below the bar, do not release; diagnose or run the next
+  planned seed.
 - If seed 13 is below 5/30 on OOD-B, stop the SFT-v2 branch and move to
   code-aware pretrain instead of more SFT.
 

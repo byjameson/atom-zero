@@ -72,7 +72,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", default="research/results")
     parser.add_argument("--bar", type=int, default=DEFAULT_BAR)
-    parser.add_argument("--min-seeds", type=int, default=2)
+    parser.add_argument("--min-seeds", type=int, default=3)
     args = parser.parse_args(argv)
 
     rows = load_seeds(Path(args.results_dir))
@@ -93,9 +93,9 @@ def main(argv=None) -> int:
     print(f"bar={args.bar}/{clean_examples} (clean, leaked 49/67 removed) "
           f"passing_seeds={passing} ({len(passing)}/{len(rows)})")
     if ok:
-        print("GATE PASS: 2-of-3 OOD-B rule satisfied")
+        print(f"GATE PASS: all {args.min_seeds} seeds met the frozen bar")
         return 0
-    print("GATE FAIL: fewer than 2 seeds met the frozen bar")
+    print(f"GATE FAIL: fewer than {args.min_seeds} seeds met the frozen bar")
     return 1
 
 
