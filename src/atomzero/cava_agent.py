@@ -12,9 +12,20 @@ vs typed-memory evaluation is still running.
 """
 from __future__ import annotations
 
+import re
+
 from atomzero.conversation_memory import ConversationMemory
 
 AGENT_NAME = "Cava Agent"
+
+_MEMORY_QUERIES = (
+    ("blocked", re.compile(r"(?i)\b(blok\w*|blocked|takıl\w*|bekliyor)\b")),
+    ("done", re.compile(r"(?i)\b(yapılan\w*|tamamlan\w*|biten\w*|done|completed)\b")),
+    ("decisions", re.compile(r"(?i)\b(karar\w*|decision\w*|decided)\b")),
+    ("constraints", re.compile(r"(?i)\b(kısıt\w*|constraint\w*|yasak\w*|yapılmayacak\w*|rule\w*)\b")),
+    ("todo", re.compile(r"(?i)\b(yapılacak\w*|açık görev\w*|todo\w*|open task\w*|next)\b")),
+    ("summary", re.compile(r"(?i)\b(özet\w*|summary|durum\w*|status)\b")),
+)
 
 
 class CavaAgent:
@@ -48,6 +59,9 @@ class CavaAgent:
                 "tool_calls": [], "sources": [],
                 "memory": result,
             }
+        memory_reply = self.memory_answer(text, session_id=session_id)
+        if memory_reply is not None:
+            return memory_reply
         if self.session is None:
             return {
                 "reply": self.context(text, session_id=session_id),
@@ -75,6 +89,51 @@ class CavaAgent:
     def views(self, session_id: str = "default") -> dict[str, list[dict]]:
         """Explicit to-do / done / cancelled / not-to-do views."""
         return self.memory.views(session_id)
+
+    def memory_answer(self, text: str, *,
+                      session_id: str = "default") -> dict | None:
+        """Answer a state question without calling the model."""
+        kind = None
+        for name, pattern in _MEMORY_QUERIES:
+            if pattern.search(text):
+                kind = name
+                break
+        if kind is None:
+            return None
+        views = self.views(session_id)
+        if kind == "blocked":
+            rows = [row for row in views["todo"] if row["state"] == "blocked"]
+            title = "Blocked tasks"
+        elif kind == "summary":
+            rows = []
+            title = "State summary"
+        else:
+            rows = views.get(kind, [])
+            title = {
+                "done": "Done tasks",
+                "decisions": "Active decisions",
+                "constraints": "Active constraints",
+                "todo": "Open tasks",
+            }[kind]
+        if kind == "summary":
+            reply = (
+                f"Open tasks: {len(views['todo'])}; "
+                f"constraints: {len(views['constraints'])}; "
+                f"decisions: {len(views['decisions'])}; "
+                f"done: {len(views['done'])}; "
+                f"cancelled: {len(views['cancelled'])}; "
+                f"clusters: {len(views.get('clusters', []))}.")
+        elif rows:
+            reply = title + ":\n" + "\n".join(
+                f"- {row['value']}" for row in rows)
+        else:
+            reply = f"{title}: none."
+        return {
+            "reply": reply,
+            "tool_calls": [{"name": "memory", "view": kind}],
+            "sources": [],
+            "memory": views,
+        }
 
     def search(self, query: str, *, session_id: str = "default",
                limit: int = 10) -> list[dict]:

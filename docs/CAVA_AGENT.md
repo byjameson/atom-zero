@@ -37,12 +37,14 @@ context compiler only returns the current state.
 - Cancel / revoke / permit transitions short-circuit the model: the state
   change is reported deterministically instead of asking a small model to
   regenerate it.
+- Deterministic memory questions (`kısıtlar neler?`, `açık görevler`,
+  `durum`) are answered from the state views without a model call.
 - `ConversationMemory` is standalone and CPU-only (13 tests), including the
   dynamic tag/cluster/summary layer and the optional classifier hook.
 - `TagClassifier` is a deterministic lexical baseline for proposing tags
   without a GPU (4 tests). An embedding/model classifier is the next step.
-- `CavaAgent` adds the name, delegation, memory-backed context API and dynamic
-  cluster helpers (4 tests).
+- `CavaAgent` adds the name, delegation, memory-backed context API, dynamic
+  cluster helpers and deterministic memory queries (6 tests).
 - Full context injection into the model prompt waits for the
   flat-transcript vs typed-memory model-in-the-loop comparison.
 

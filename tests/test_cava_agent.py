@@ -46,3 +46,24 @@ def test_respond_short_circuits_state_change() -> None:
     assert "state transition" in result["reply"]
     assert fake.seen == []
     agent.close()
+
+
+def test_memory_constraint_query_without_model() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    agent.observe("user", "Asla ücretli GPU açma")
+    result = agent.respond("kısıtlar neler?")
+    assert "Active constraints" in result["reply"]
+    assert "ücretli GPU" in result["reply"]
+    assert fake.seen == []
+    agent.close()
+
+
+def test_memory_summary_query() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    agent.observe("user", "seed 23'ü çalıştır")
+    result = agent.respond("durum")
+    assert "Open tasks: 1" in result["reply"]
+    assert fake.seen == []
+    agent.close()
