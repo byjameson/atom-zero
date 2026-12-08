@@ -24,6 +24,14 @@
 - **Kaggle** `gkhanava/atom-zero-code-lora-15b`: **QUEUED** (free T4); leave
   it. If it completes, evaluate its merged model with the same pipeline and
   compare to 9/30.
+- **4.4.0 started**: 20,000-row CodeFeedback v2 dataset built
+  (`data/code_sft_v2_20k`, 20,432 train / 300 valid); 21,849-row Kaggle
+  dataset `gkhanava/atom-zero-code-sft-v2-20k` created; v2 kernel
+  `gkhanava/atom-zero-code-lora-15b-v2` **QUEUED** (rank 32, 1,200 steps,
+  OOD-A + OOD-B). Baseline OOD-B (MBPP 41-70) eval of the 4.3.0 seed-13
+  adapter is running on the local RTX 3050.
+- **ModelScope**: the 74 MB adapter weight is re-uploading in a dedicated
+  2-hour window after two 20-minute timeouts; small files upload separately.
 - **Next technical step**: code-aware pretrain or a 7B teacher; do not
   iterate the 287M SFT line further.
 
