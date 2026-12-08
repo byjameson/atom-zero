@@ -665,6 +665,9 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- dev.to 4.3.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-430-the-first-coding-gain-that-survived-three-seeds-2n1m>
+- X 4.3.0: <https://x.com/aigokhan/status/2130271066282971547>
+- LinkedIn 4.3.0: <https://www.linkedin.com/feed/update/urn:li:share:7534166135324413954/>
 - dev.to 4.2.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj>
 - X 4.2.0: <https://x.com/aigokhan/status/2128582155832070237>
 - LinkedIn 4.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/>

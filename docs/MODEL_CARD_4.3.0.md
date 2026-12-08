@@ -6,7 +6,7 @@ research/product candidate, not a general coding model and not an ASI claim.
 ## Base and adapter
 
 - Base: `byjameson/atom-zero-1.5b`
-- Adapter: this repository (rank 16, alpha 32, 600 steps)
+- Adapter: this repository (seed 13, rank 16, alpha 32, 600 steps)
 - Architecture: Qwen2-family 1.5B, 8k/32k tokenizer as shipped with the base
 
 ## Training
@@ -31,6 +31,9 @@ agent tasks.
 | 13 | 9/30 | 4/6 | 30/30, 30/30, 30/30 | pass |
 | 17 | 11/30 | 4/6 | 30/30, 30/30, 30/30 | pass |
 | 23 | 5/30 | 5/6 | 30/30, 30/30, 30/30 | pass |
+
+The published adapter is seed 13 (9/30). Seeds 17 and 23 were trained with
+identical settings and evaluated as merged checkpoints to test replication.
 
 The 287M 6B-pretrain SFT line scores 0-1/30 on the same OOD split; the
 code-specialized 1.5B control scores 8/30. All three seeds exceed the 287M

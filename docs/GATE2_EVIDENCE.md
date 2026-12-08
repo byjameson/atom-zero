@@ -84,9 +84,9 @@ the protocol is healthy, the task solving is weak.
 
 ## Verdict
 
-- Corrected OOD with the file-fix prompt: mix **1/30**; soup **0/30**
-  (the earlier 2/30 was the wrong prompt). The old/new/repair rows are being
-  re-run; the 287M OOD ceiling is ~0-1/30.
+- Corrected OOD with the file-fix prompt: base **0/30**, old **0/30**,
+  new8k **0/30**, repair **0/30**, soup **0/30**, mix **1/30**. The 287M OOD
+  ceiling is 0-1/30.
 - The code-specialized Qwen2.5-Coder-1.5B control gets **8/30**, so the
   harness and task are solvable; the 287M gap is capacity/data, not a parser
   bug and not the missing-pytest artifact alone.
@@ -101,26 +101,24 @@ the protocol is healthy, the task solving is weak.
   is a 1.5B Atom Zero code LoRA (Kaggle T4) evaluated with the deterministic
   pipeline, not more 287M SFT.
 - **1.5B Atom Zero code LoRA is the first replicated OOD gain**: seed 13
-  **9/30**, seed 17 **11/30**, fresh **4/6** on both, tool gate **pass** on
-  both. Two seeds exceed the 287M best (1/30) and the Qwen control (8/30).
-  Seed 23 is the third seed. `release_6b_gate.py`: task-pass delta **+15**,
-  tool gate pass, **CANDIDATE ONLY — human release decision required**.
-  No ASI/RSI claim.
-- `release_6b_gate.py`: no task-pass gain that repeats on 2-of-3 seeds;
-  `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
-- **No 4.3.0 release; no ASI/RSI claim.**
+  **9/30**, seed 17 **11/30**, seed 23 **5/30**; fresh **4/6, 4/6, 5/6**;
+  tool gate **pass** on all three. All three seeds exceed the 287M best
+  (1/30); two exceed the Qwen control (8/30). The 2-of-3 rule is satisfied
+  **3/3**. `release_6b_gate.py`: task-pass delta **+15**, tool gate pass.
+- **4.3.0 was released 2026-12-08** on PyPI, GitHub, HF, ModelScope, dev.to,
+  X and LinkedIn. The released adapter is seed 13; seeds 17/23 are merge
+  replications. No ASI/RSI claim.
 - The repair model is the only paired held-out functional gain (7 -> 13 of 72)
   and it is in-distribution; it does not transfer to OOD.
-- Next: verifier-filtered teacher distillation from the code-specialized
-  control/teacher, then a corrected OOD re-test and 2-of-3 seeds before any
-  release.
+- Next: a code-aware pretrain or a 7B teacher, not more 287M SFT.
 
 ## What would change the verdict
 
-1. A non-zero OOD MBPP 11-40 pass that repeats on 2-of-3 seeds (same protocol).
-2. A code-specialized/larger backend that solves OOD tasks, with the tool
-   protocol still passing.
-3. A documented repair/agent-loop gain on OOD tasks, not only on the synthetic
+1. A larger, independently replicated OOD gain (more MBPP tasks or a second
+   benchmark), not just the 30-task split.
+2. A code-specialized/larger backend with the tool protocol still passing.
+3. A documented agent-loop/repair gain on OOD tasks, not only the synthetic
    repair split.
 
-Until one of these is recorded, 4.2.0 remains the public release.
+The 4.3.0 claim is limited to the recorded 1.5B code-LoRA evidence; it is not
+a 6B coding claim and not an ASI/RSI claim.

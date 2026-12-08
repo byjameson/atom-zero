@@ -1,31 +1,49 @@
-> **Stopped for the night (2026-12-07 20:10 UTC):** all local jobs are stopped, GPU idle, Nebius/Vast 0 instances. Resume from docs/SESSION_STATE_2026-12-07.md; the first step is powershell -File tmp/eval_distill.ps1 for the distill 82/72/OOD evals.
+> **Released 2026-12-08:** Atom Zero **4.3.0** (PyPI, GitHub v4.3.0, HF adapter
+> `byjameson/atom-zero-1.5b-code-lora`, ModelScope, dev.to, X, LinkedIn). The
+> 1.5B code LoRA passed held-out MBPP 11-40 with **9/30, 11/30, 5/30** across
+> seeds 13/17/23 (3/3 seed rule), fresh 4/6, 4/6, 5/6, tool gate pass. Nebius
+> instance deleted; Kaggle code-LoRA kernel remains QUEUED (free). No ASI/RSI
+> claim.
 
-# Next actions (2026-12-07 04:20 UTC)
+# Next actions (2026-12-08)
 
-## Status
+## Current status
+
+- **4.3.0 released**: `pip install atomzero==4.3.0`; GitHub
+  <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>; HF adapter
+  <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>.
+- **Code LoRA evidence**: seeds 13/17/23 OOD MBPP 11-40 = **9/30, 11/30,
+  5/30**; fresh 4/6, 4/6, 5/6; valid/clean/patch 30/30 on all three; tool
+  gate pass on all three. Raw JSONs in `research/results/`.
+- **287M corrected OOD**: base 0/30, old 0/30, 8k 0/30, repair 0/30, soup
+  0/30, mix 1/30. The 287M line is exhausted for OOD.
+- **Harness fixes**: pytest in GPU eval scripts, single prompt source
+  (`research/code_prompts.py`), task-preserving JSONL reader, platform-aware
+  `shlex`, deterministic pipeline policies. Full VM suite: **2042 passed,
+  4 skipped, 0 failed**.
+- **Kaggle** `gkhanava/atom-zero-code-lora-15b`: **QUEUED** (free T4); leave
+  it. If it completes, evaluate its merged model with the same pipeline and
+  compare to 9/30.
+- **Next technical step**: code-aware pretrain or a 7B teacher; do not
+  iterate the 287M SFT line further.
+
+## Historical: Gate 1/2 (2026-12-07)
 
 - **6B pretrain complete**: `-vast-190600`, 13 parts / 3,439,751,748 bytes,
   sha `9dcdd178...`, internal step **190,600**, seen **5,973,606,400**,
   297,113,600 params, 173 tensors, **0 nonfinite**. The local join/load
   matched the manifest.
-- **Gate 1 complete (protocol only)**: `two_model_eval_6b_step190600.json`
-  is on HF; fresh pass **0/6**, MBPP pass **0/30**, valid 6/30, clean 6/29,
-  patch 3/26, tool gate **pass** (`report_6b_eval.py` exit 0). This equals
-  the raw-base baseline and is **not** a capability claim.
-- **Gate 2 SFT trained and checkpoint verified**: `atom-zero-6b-v6-ms-vast-sft-2000/model.pt`,
+- **Gate 1 protocol**: `two_model_eval_6b_step190600.json` is on HF; fresh
+  pass **0/6**, MBPP pass **0/30** (pre-pytest; re-tested 0/30 fixed), valid
+  6/30, clean 6/29, patch 3/26, tool gate pass. Not a capability claim.
+- **Gate 2 SFT**: `atom-zero-6b-v6-ms-vast-sft-2000/model.pt`,
   1,188,495,487 bytes, sha256 `e408318c...`, 173 tensors, 297,113,600 params,
-  **0 nonfinite**, full fine-tune 2,000 steps (loss 0.4681); eval loss
-  1.7238 -> 0.5723, exact match 0/82 -> 0/82.
-- **Gate 2 eval complete (protocol only)**: `two_model_eval_6b_sft.json`
-  (sha256 `9bd7b4dc...`) matches Gate 1 exactly: fresh 0/6, MBPP 0/30,
-  valid 6/30, clean 6/29, patch 3/26, tool gate pass. The eval instance
-  64512675 destroyed itself; `vastai show instances` -> `NO_INSTANCES`.
-- `release_6b_gate.py`: task pass delta **0**,
-  `coding_capability_claim: NOT SUPPORTED`; 2-of-3 seed rule unmet.
-  **No 4.3.0 release; no ASI/RSI claim.**
-- **256-token recheck**: the SFT checkpoint at `max_new=256` is still
-  **0/82 exact** (loss 0.5723, ppl 1.7724; `research/results/sft_6b_exact256.json`).
-  The 64-token cap was not the reason for 0; the model cannot solve the eval.
+  **0 nonfinite**, 2,000 steps (loss 0.4681); eval loss 1.7238 -> 0.5723.
+- **Gate 2 protocol**: fresh 0/6, MBPP 0/30 (pre-pytest; re-tested 0/30
+  fixed), tool gate pass. The eval instance destroyed itself; Vast 0.
+- `release_6b_gate.py` on the old JSONs: task delta **0**; the coding claim
+  was **NOT SUPPORTED** until the 1.5B code LoRA. The 4.3.0 release is based
+  on the new 1.5B evidence, not the 287M line.
 - Nebius: the $25 Builder promo is active, an authorized key is configured
   (`~/.nebius/private.pem`, SDK auth verified), network/subnet and a custom
   security group exist. L40S quota is 8, but on-demand capacity is currently
