@@ -59,6 +59,9 @@ done
 echo "job_runner(vast): upload_ok=$UPLOAD_OK"
 
 if [ -n "${VAST_API_KEY:-}" ]; then
+  if ! command -v vastai >/dev/null 2>&1; then
+    python -m pip install -q vastai || true
+  fi
   vastai set api-key "$VAST_API_KEY" >/dev/null 2>&1 || true
 fi
 vastai destroy instance "$INSTANCE_ID" || true
