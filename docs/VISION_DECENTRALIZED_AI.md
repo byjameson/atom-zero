@@ -214,8 +214,9 @@ Do not design the token before the marketplace has revenue.
 1. **Expert manifest + registry client** — implemented as
    `atomzero.experts` (`docs/EXPERTS.md`): base hash, adapter hash, license,
    eval card, hardware.
-2. **Job spec + verification receipt** (`atomzero.jobs`): deterministic
-   command, artifact hashes, provider signature, redundancy policy.
+2. **Job spec + verification receipt** — implemented as `atomzero.jobs`
+   (`docs/JOBS.md`): deterministic command, artifact hashes, timeout,
+   redundancy policy; provider signatures are the next slice.
 3. **Cava Agent context provider** with model-in-the-loop evaluation.
 4. **Reproducible eval runner** for adapters, so marketplace quality is
    measurable, not claimed.
