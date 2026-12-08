@@ -168,14 +168,19 @@ def _key(text: str, limit: int = 8) -> str:
 
 
 class ConversationMemory:
-    def __init__(self, path: str | Path = ":memory:"):
+    def __init__(self, path: str | Path = ":memory:", classifier=None):
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self.classifier = classifier
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         self.db.commit()
+
+    def set_classifier(self, classifier) -> None:
+        """Install an optional tag proposer: ``callable(text) -> list[str]``."""
+        self.classifier = classifier
 
     def close(self) -> None:
         self.db.close()
@@ -311,6 +316,7 @@ class ConversationMemory:
                         session_id, "decision", _key(text), text,
                         state="active", source_event=event_id,
                         evidence=[event_id], tags=["permission"]))
+                    self._apply_classifier(text, created)
                     return {"event": event_id, "records": created,
                             "transitions": transitions}
 
@@ -340,8 +346,23 @@ class ConversationMemory:
                 state="active", confidence=0.5, source_event=event_id,
                 evidence=[event_id], tags=["status", source]))
 
+        self._apply_classifier(text, created)
         return {"event": event_id, "records": created,
                 "transitions": transitions}
+
+    def _apply_classifier(self, text: str, created: list[str]) -> None:
+        """Let an optional classifier propose tags; it cannot change state."""
+        if not self.classifier or not created:
+            return
+        try:
+            tags = self.classifier(text) or []
+        except Exception:
+            return
+        for record_id in created:
+            for tag in tags:
+                if str(tag).strip():
+                    self.add_tag(record_id, str(tag).strip(),
+                                 source="classifier")
 
     def _match_active(self, session_id: str, text: str,
                       types: tuple[str, ...] = ("task", "constraint")):

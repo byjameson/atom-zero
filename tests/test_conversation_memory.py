@@ -133,3 +133,16 @@ def test_consolidate_groups_tagged_records_without_deleting() -> None:
     edges = memory.db.execute(
         "SELECT COUNT(*) FROM edges WHERE kind='part_of'").fetchone()[0]
     assert edges == 3
+
+
+def test_classifier_proposes_tags_then_consolidates() -> None:
+    memory = ConversationMemory(
+        ":memory:", classifier=lambda text: (
+            ["nebius"] if "nebius" in text.lower() else []))
+    for i in range(3):
+        memory.add_turn("s", "user", f"nebius kontrol et {i}")
+    created = memory.consolidate("s", min_size=3)
+    assert len(created) == 1
+    clusters = memory.clusters("s")
+    assert clusters and clusters[0]["name"] == "nebius"
+    assert "nebius" in clusters[0]["summary"]

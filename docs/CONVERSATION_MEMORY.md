@@ -98,6 +98,14 @@ edges        record part_of cluster
 groups records sharing a non-generic tag and creates an extractive summary.
 Raw records are never deleted.
 
+An optional classifier can tag records automatically:
+
+```python
+memory = ConversationMemory(classifier=lambda text: ["release"] if "yayın" in text else [])
+memory.add_turn("s", "user", "yayınlamayı bekle")
+memory.consolidate("s", min_size=3)
+```
+
 ```python
 record = memory.add_record("s", "constraint", "release", "all seeds first")
 memory.add_tag(record, "release")
@@ -108,7 +116,7 @@ print(memory.context("s", "release"))
 
 ## Tests
 
-`tests/test_conversation_memory.py` - 12 tests:
+`tests/test_conversation_memory.py` - 13 tests:
 
 - constraint extraction and context;
 - task cancellation leaves no open task;

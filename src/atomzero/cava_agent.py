@@ -21,8 +21,10 @@ class CavaAgent:
     name = AGENT_NAME
 
     def __init__(self, memory: ConversationMemory | None = None,
-                 session=None):
+                 session=None, classifier=None):
         self.memory = memory or ConversationMemory(":memory:")
+        if classifier is not None:
+            self.memory.set_classifier(classifier)
         self.session = session
 
     def observe(self, role: str, text: str, *,
