@@ -61,6 +61,8 @@ the pre-specified gate.
 - X: <https://x.com/aigokhan/status/2130271066282971547>
 - LinkedIn:
   <https://www.linkedin.com/feed/update/urn:li:share:7534166135324413954/>
+- Reddit r/LocalLLM:
+  <https://www.reddit.com/r/LocalLLM/comments/1yg7ot6/atom_zero_430_a_15b_code_lora_passes_91130/>
 
 ## Verification
 

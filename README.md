@@ -84,7 +84,8 @@ This is the standalone **`atomzero`** package. The low-VRAM trainer is a separat
 package and is **not required** to run Atom Zero. Atom Zero is published on
 seven canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
 ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
-there. Reddit is not used (its filters remove posts).
+there. Reddit is used for the 4.3.0 post in r/LocalLLM; some older posts were
+removed by Reddit filters.
 
 **Live demo:** [Atom Zero 63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo) — CPU, synthetic demo corpus, research demo only.
 
@@ -672,6 +673,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - dev.to 4.3.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-430-the-first-coding-gain-that-survived-three-seeds-2n1m>
 - X 4.3.0: <https://x.com/aigokhan/status/2130271066282971547>
 - LinkedIn 4.3.0: <https://www.linkedin.com/feed/update/urn:li:share:7534166135324413954/>
+- Reddit 4.3.0: <https://www.reddit.com/r/LocalLLM/comments/1yg7ot6/atom_zero_430_a_15b_code_lora_passes_91130/>
 - dev.to 4.2.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj>
 - X 4.2.0: <https://x.com/aigokhan/status/2128582155832070237>
 - LinkedIn 4.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/>
