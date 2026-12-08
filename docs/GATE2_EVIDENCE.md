@@ -22,6 +22,17 @@
 > directly without pytest, so they are unaffected. All OOD evals are being
 > re-run with pytest; do not use the old OOD 0/30 rows.
 
+> **Dense prompt bug (2026-12-08 09:00 UTC):** the 287M `DenseProposer`
+> used a "Write a Python function..." prompt for the first patch, while the
+> SFT data and the 82-row evaluator use the "Fix this Python file... File:
+> buggy.py ... Test failure: none" format. The dense-pipeline OOD rows taken
+> before this fix are **prompt-confounded** and are superseded. The prompt is
+> now built in one place (`research/code_prompts.py`) and covered by
+> `tests/test_harness_contracts.py` (11 tests). Corrected mix result: **1/30**
+> (was 0/30); old/new/repair/soup are being re-run with the fixed prompt.
+> The Qwen control used the chat-model prompt and remains a valid harness
+> control, not a 287M comparison.
+
 **Corrected harness control (2026-12-07 16:57 UTC):** Qwen2.5-Coder-1.5B
 with `--policy pipeline` and pytest installed gives fresh **5/6**, MBPP
 **8/30**, valid 30/30, clean 30/30, patch 30/30, tool gate pass. The harness
@@ -51,17 +62,18 @@ evidence table, not a release approval.
 | Model / run | In-dist 82 (512) | Repair 72 (512) | OOD MBPP 30 (corrected) | Tool gate |
 |---|---|---|---|---|
 | 6B base (Gate 1, 128) | - | - | not re-tested | pass |
-| old MBPP SFT, seed 13 (512) | 7/82 (compile 74) | 7/72 (compile 60) | **1/30** (`mbpp_17`) | pass |
-| 8k CodeFeedback SFT, seed 13 | 5/82 (compile 77) | - | **1/30** (`mbpp_17`) | pass |
-| repair SFT, seed 13 | - | **13/72** (compile 66) | **0/30** | pass |
-| model soup (old + 8k) | **8/82** (compile 80) | - | **2/30** (`mbpp_17`, `mbpp_22`) | pass |
+| old MBPP SFT, seed 13 (512) | 7/82 (compile 74) | 7/72 (compile 60) | **1/30*** (`mbpp_17`) | pass |
+| 8k CodeFeedback SFT, seed 13 | 5/82 (compile 77) | - | **1/30*** (`mbpp_17`) | pass |
+| repair SFT, seed 13 | - | **13/72** (compile 66) | **0/30*** | pass |
+| model soup (old + 8k) | **8/82** (compile 80) | - | **2/30*** (`mbpp_17`, `mbpp_22`) | pass |
 | oracle best-of-2 (old + 8k) | 10/82 | - | - | - |
 | Qwen2.5-Coder-1.5B pipeline (control, not Atom Zero) | - | - | **8/30** | pass |
-| distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30** | mbpp clean 30/30 |
-| mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **0/30** | mbpp clean 30/30 |
+| distill SFT (774 teacher rows, 3k steps) | **6/82** (compile 81) | **6/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
+| mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **0/30* -> 1/30 fixed** | mbpp clean 30/30 |
 | 1.5B zero-shot / 600 / 2.5k LoRA | - | - | pending pipeline re-test | - |
 
-The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
+`*` measured with the pre-fix dense prompt; re-testing with the file-fix
+prompt. The corrected 287M OOD rows use `--policy dense-pipeline` (scripted
 read/patch/test, pytest installed); the Qwen control uses `--policy pipeline`.
 The earlier `0/30` rows are invalid (missing pytest) and are not evidence.
 Every corrected OOD run still has valid 30/30 and clean 30/30, patch 30/30;
