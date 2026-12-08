@@ -28,6 +28,8 @@ software first, then research domains such as chemistry and drug discovery.
 - A self-code audit that produces human-gated patch packets.
 - A self-feeding model loop that has shipped **4.4.0**: propose -> train ->
   route -> gate -> registry, with rejected candidates kept.
+- A two-domain expert router pilot (code repair + document QA) with a
+  160-task routing/retention matrix (`docs/EXPERT_PILOT.md`).
 - A 63M CPU demo and 150M/300M/1.5B tiers.
 
 ## What is next
