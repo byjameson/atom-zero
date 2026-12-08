@@ -22,13 +22,14 @@
   (`research/code_prompts.py`), task-preserving JSONL reader, platform-aware
   `shlex`, deterministic pipeline policies. Full VM suite: **2042 passed,
   4 skipped, 0 failed**.
-- **Kaggle v1** `gkhanava/atom-zero-code-lora-15b`: **COMPLETE**. Output is
-  downloading to `tmp/kaggle_code_lora`; evaluate its merged model on OOD-B
-  after the local seed-23 run frees the GPU. This is the 4.3.0 recipe
-  replication (600 steps, 9.9k rows), compared to 10/30.
-- **Kaggle v2** `gkhanava/atom-zero-code-lora-15b-v2`: **QUEUED**, with a
-  10-minute watcher that exits when it leaves QUEUED/RUNNING (no manual email
-  check). Do not remove this watcher.
+- **Kaggle v1** `gkhanava/atom-zero-code-lora-15b`: **COMPLETE**, output
+  downloaded and verified (`code_15b_merged`: config + 3,087,466,808-byte
+  safetensors). Eval intentionally **skipped**: it is a duplicate of the 4.3.0
+  recipe and those results already exist.
+- **Kaggle v2** `gkhanava/atom-zero-code-lora-15b-v2`: **ERROR** — the dataset
+  mount was missing (`/kaggle/input/.../train.jsonl`). The notebook now has a
+  glob + HF fallback, but the kernel was **deleted** as a duplicate of the Vast
+  seed-13 run. No gate impact; do not rerun.
 - **4.4.0 started**: 20,000-row CodeFeedback v2 dataset built
   (`data/code_sft_v2_20k`, 20,432 train / 300 valid); 21,849-row Kaggle
   dataset `gkhanava/atom-zero-code-sft-v2-20k` created; v2 kernel
