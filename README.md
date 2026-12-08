@@ -35,7 +35,10 @@ A first closed coding loop now exists: `research/agent_coding_loop.py` copies
 a demo package into a disposable sandbox, asks a proposer for a patch, runs
 the tests, reads the failure and retries. The harness demo turns a failing
 `parse_duration` test into a passing patch on attempt 2, then saves the
-verified code, test and provenance under `data/agent_skills/parse_duration`.
+verified code, test and provenance under `data/agent_skills/parse_duration`. The agent runtime is **Cava Agent**
+(`src/atomzero/cava_agent.py`): a named facade over the sandboxed runtime and a
+typed conversation memory that tracks tasks, constraints, decisions and their
+state transitions. See [`docs/CAVA_AGENT.md`](docs/CAVA_AGENT.md).
 The next step is to plug the local controller in and measure pass@k on real
 tasks. No autonomous merge or publish. Document QA is one skill in the
 library, not the destination.
