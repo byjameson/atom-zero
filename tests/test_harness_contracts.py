@@ -271,3 +271,18 @@ def test_finished_job_reaper_selects_matching_instance() -> None:
         rows, status, 3600, now=now)] == ["123"]
     status["status"] = "running"
     assert module.select_finished(rows, status, 3600, now=now) == []
+
+
+def test_440_gate_excludes_leaked_ood_b_tasks() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "release_440_gate", ROOT / "scripts" / "release_440_gate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    rows = [{"name": f"mbpp_{task}", "success": task in {41, 49, 67}}
+            for task in range(41, 71)]
+    clean, examples = module.clean_ood_b(
+        {"mbpp_passed": 3, "mbpp_examples": 30, "mbpp": rows})
+    assert clean == 1
+    assert examples == 28
