@@ -102,3 +102,34 @@ def test_views_split_todo_done_cancelled() -> None:
     assert len(views["done"]) == 1
     assert len(views["cancelled"]) == 1
     assert len(views["constraints"]) == 1
+
+
+def test_cluster_summary_is_used_in_context() -> None:
+    memory = make()
+    record_id = memory.add_record(
+        "s", "constraint", "yayın kuralı", "3. seed bitmeden yayınlama")
+    memory.add_tag(record_id, "release", source="classifier")
+    cluster_id = memory.propose_cluster(
+        "s", "release-policy", [record_id],
+        summary="Release only after all seeds finish.", source="classifier")
+    assert cluster_id
+    context = memory.context("s", "release")
+    assert "TOPIC SUMMARIES" in context
+    assert "Release only after all seeds finish." in context
+    assert len(memory.views("s")["clusters"]) == 1
+
+
+def test_consolidate_groups_tagged_records_without_deleting() -> None:
+    memory = make()
+    ids = [
+        memory.add_record("s", "fact", f"nebius {i}", f"nebius fact {i}",
+                          tags=["nebius"])
+        for i in range(3)
+    ]
+    created = memory.consolidate("s", min_size=3)
+    assert len(created) == 1
+    assert len(memory.clusters("s")) == 1
+    assert len(memory.records("s")) == len(ids)
+    edges = memory.db.execute(
+        "SELECT COUNT(*) FROM edges WHERE kind='part_of'").fetchone()[0]
+    assert edges == 3

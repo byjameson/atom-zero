@@ -80,9 +80,35 @@ This is a synthetic context-budget benchmark, not a model evaluation. It shows
 that the compiler keeps the active constraint/task while using fewer
 characters; the next step is a model-in-the-loop comparison.
 
+## Dynamic layer (AI-proposed categories)
+
+The core types stay closed, but records can carry open tags and be grouped
+into clusters with a summary:
+
+```text
+records      typed core (task/constraint/decision/preference/fact)
+tags         open topic labels, e.g. "release", "nebius", "seed-23"
+clusters     name + summary + confidence + source
+members      cluster_id <-> record_id
+edges        record part_of cluster
+```
+
+`propose_cluster(..., source="classifier")` lets a classifier or the model
+*propose* a category; it does not change core state. `consolidate(min_size=3)`
+groups records sharing a non-generic tag and creates an extractive summary.
+Raw records are never deleted.
+
+```python
+record = memory.add_record("s", "constraint", "release", "all seeds first")
+memory.add_tag(record, "release")
+memory.propose_cluster("s", "release-policy", [record],
+                       summary="Release only after all seeds finish.")
+print(memory.context("s", "release"))
+```
+
 ## Tests
 
-`tests/test_conversation_memory.py` — 8 tests:
+`tests/test_conversation_memory.py` - 12 tests:
 
 - constraint extraction and context;
 - task cancellation leaves no open task;

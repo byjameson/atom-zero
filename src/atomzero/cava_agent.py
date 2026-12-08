@@ -78,5 +78,25 @@ class CavaAgent:
                limit: int = 10) -> list[dict]:
         return self.memory.search(session_id, query, limit=limit)
 
+    def add_tag(self, record_id: str, tag: str, *,
+                confidence: float = 0.6, source: str = "user") -> dict:
+        return self.memory.add_tag(
+            record_id, tag, confidence=confidence, source=source)
+
+    def propose_cluster(self, name: str, record_ids, *,
+                        session_id: str = "default", summary: str = "",
+                        confidence: float = 0.5,
+                        source: str = "classifier") -> str:
+        return self.memory.propose_cluster(
+            session_id, name, record_ids, summary=summary,
+            confidence=confidence, source=source)
+
+    def consolidate(self, *, session_id: str = "default",
+                    min_size: int = 3) -> list[str]:
+        return self.memory.consolidate(session_id, min_size=min_size)
+
+    def clusters(self, session_id: str = "default") -> list[dict]:
+        return self.memory.clusters(session_id)
+
     def close(self) -> None:
         self.memory.close()

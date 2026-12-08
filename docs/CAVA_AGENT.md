@@ -37,9 +37,10 @@ context compiler only returns the current state.
 - Cancel / revoke / permit transitions short-circuit the model: the state
   change is reported deterministically instead of asking a small model to
   regenerate it.
-- `ConversationMemory` is standalone and CPU-only (9 tests).
-- `CavaAgent` adds the name, delegation and memory-backed context API
-  (4 tests).
+- `ConversationMemory` is standalone and CPU-only (12 tests), including the
+  dynamic tag/cluster/summary layer.
+- `CavaAgent` adds the name, delegation, memory-backed context API and dynamic
+  cluster helpers (4 tests).
 - Full context injection into the model prompt waits for the
   flat-transcript vs typed-memory model-in-the-loop comparison.
 

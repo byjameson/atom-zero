@@ -64,11 +64,32 @@ CREATE TABLE IF NOT EXISTS edges (
     weight REAL NOT NULL DEFAULT 1.0,
     PRIMARY KEY (src, dst, kind)
 );
+CREATE TABLE IF NOT EXISTS clusters (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    confidence REAL NOT NULL DEFAULT 0.5,
+    source TEXT NOT NULL DEFAULT 'extractive',
+    valid_from TEXT NOT NULL,
+    valid_to TEXT,
+    tags TEXT NOT NULL DEFAULT '[]'
+);
+CREATE TABLE IF NOT EXISTS cluster_members (
+    cluster_id TEXT NOT NULL,
+    record_id TEXT NOT NULL,
+    weight REAL NOT NULL DEFAULT 1.0,
+    PRIMARY KEY (cluster_id, record_id)
+);
 CREATE VIRTUAL TABLE IF NOT EXISTS records_fts USING fts5(
     record_id UNINDEXED, key, value, tags
 );
+CREATE VIRTUAL TABLE IF NOT EXISTS clusters_fts USING fts5(
+    cluster_id UNINDEXED, name, summary, tags
+);
 CREATE INDEX IF NOT EXISTS records_session ON records(session_id);
 CREATE INDEX IF NOT EXISTS events_session ON events(session_id);
+CREATE INDEX IF NOT EXISTS clusters_session ON clusters(session_id);
 """
 
 TERMINAL = {
@@ -249,6 +270,18 @@ class ConversationMemory:
         except sqlite3.OperationalError:
             pass
 
+    def _fts_replace(self, key: str, value: str, tags: Iterable[str],
+                     record_id: str) -> None:
+        try:
+            self.db.execute(
+                "DELETE FROM records_fts WHERE record_id=?", (record_id,))
+            self.db.execute(
+                "INSERT INTO records_fts(record_id, key, value, tags)"
+                " VALUES (?,?,?,?)",
+                (record_id, key, value, " ".join(tags)))
+        except sqlite3.OperationalError:
+            pass
+
     # -------------------------------------------------------------- turn logic
     def add_turn(self, session_id: str, role: str, text: str,
                  source: str = "user") -> dict:
@@ -347,6 +380,108 @@ class ConversationMemory:
                 " LIMIT ?", (session_id, limit)).fetchall()
         return [dict(r) for r in rows]
 
+    # ------------------------------------------------------------ dynamic layer
+    def add_tag(self, record_id: str, tag: str, *,
+                confidence: float = 0.6, source: str = "user") -> dict:
+        row = self.db.execute(
+            "SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
+        if row is None:
+            raise KeyError(record_id)
+        tags = json.loads(row["tags"])
+        if tag not in tags:
+            tags.append(str(tag)[:80])
+            self.db.execute("UPDATE records SET tags=? WHERE id=?",
+                            (json.dumps(tags), record_id))
+            self._fts_replace(row["key"], row["value"], tags, record_id)
+            self.db.commit()
+        return dict(self.db.execute(
+            "SELECT * FROM records WHERE id=?", (record_id,)).fetchone())
+
+    def propose_cluster(self, session_id: str, name: str,
+                        record_ids: Iterable[str], *,
+                        summary: str = "", confidence: float = 0.5,
+                        source: str = "classifier") -> str:
+        ids = [str(x) for x in record_ids]
+        if not ids:
+            raise ValueError("cluster needs at least one record")
+        placeholders = ",".join("?" * len(ids))
+        rows = self.db.execute(
+            f"SELECT * FROM records WHERE session_id=? AND id IN ({placeholders})",
+            (session_id, *ids)).fetchall()
+        if not rows:
+            raise ValueError("no matching records")
+        if not summary:
+            summary = "; ".join(dict.fromkeys(r["value"] for r in rows))[:600]
+        cluster_id = "c_" + uuid.uuid4().hex[:16]
+        self.db.execute(
+            "INSERT INTO clusters(id, session_id, name, summary, confidence,"
+            " source, valid_from, tags) VALUES (?,?,?,?,?,?,?,?)",
+            (cluster_id, session_id, name[:120], summary, confidence,
+             source, _now(), json.dumps([name])))
+        for row in rows:
+            self.db.execute(
+                "INSERT OR IGNORE INTO cluster_members(cluster_id, record_id)"
+                " VALUES (?,?)", (cluster_id, row["id"]))
+            self.db.execute(
+                "INSERT OR IGNORE INTO edges(src, dst, kind) VALUES (?,?,?)",
+                (row["id"], cluster_id, "part_of"))
+        try:
+            self.db.execute(
+                "INSERT INTO clusters_fts(cluster_id, name, summary, tags)"
+                " VALUES (?,?,?,?)",
+                (cluster_id, name, summary, name))
+        except sqlite3.OperationalError:
+            pass
+        self.db.commit()
+        return cluster_id
+
+    def clusters(self, session_id: str) -> list[dict]:
+        return [dict(r) for r in self.db.execute(
+            "SELECT * FROM clusters WHERE session_id=? AND valid_to IS NULL"
+            " ORDER BY valid_from DESC", (session_id,)).fetchall()]
+
+    def search_clusters(self, session_id: str, query: str,
+                        limit: int = 5) -> list[dict]:
+        words = _tokens(query)
+        if not words:
+            return []
+        match = " OR ".join(words)
+        try:
+            rows = self.db.execute(
+                "SELECT c.* FROM clusters_fts JOIN clusters c"
+                " ON c.id=clusters_fts.cluster_id"
+                " WHERE clusters_fts MATCH ? AND c.session_id=?"
+                " AND c.valid_to IS NULL"
+                " ORDER BY bm25(clusters_fts) LIMIT ?",
+                (match, session_id, limit)).fetchall()
+        except sqlite3.OperationalError:
+            rows = []
+        return [dict(r) for r in rows]
+
+    def consolidate(self, session_id: str, *, min_size: int = 3) -> list[str]:
+        """Merge records that share a non-generic tag into a summary cluster."""
+        generic = {"rule", "task", "decision", "preference", "status",
+                   "user", "agent", "tool"}
+        rows = [row for row in self.db.execute(
+            "SELECT * FROM records WHERE session_id=? AND valid_to IS NULL",
+            (session_id,)).fetchall()]
+        groups: dict[str, list[str]] = {}
+        for row in rows:
+            tags = [str(t) for t in json.loads(row["tags"]) if str(t) not in generic]
+            if not tags:
+                words = _key(row["key"]).split()
+                tags = [words[0]] if words else ["misc"]
+            for tag in tags:
+                groups.setdefault(tag, []).append(row["id"])
+        existing = {c["name"] for c in self.clusters(session_id)}
+        created: list[str] = []
+        for name, ids in groups.items():
+            if len(ids) < min_size or name in existing:
+                continue
+            created.append(self.propose_cluster(
+                session_id, name, ids, source="extractive"))
+        return created
+
     def records(self, session_id: str, type: str | None = None,
                 state: str | None = None) -> list[dict]:
         sql = "SELECT * FROM records WHERE session_id=?"
@@ -371,6 +506,7 @@ class ConversationMemory:
             "constraints": self.records(session_id, "constraint", "active"),
             "decisions": self.records(session_id, "decision", "active"),
             "preferences": self.records(session_id, "preference", "active"),
+            "clusters": self.clusters(session_id),
         }
 
     # ----------------------------------------------------------------- context
@@ -381,6 +517,8 @@ class ConversationMemory:
                       if r["state"] in ("open", "in_progress", "blocked")]
         decisions = self.records(session_id, "decision", "active")[:5]
         prefs = self.records(session_id, "preference", "active")[:3]
+        summaries = (self.search_clusters(session_id, query, 3) if query
+                     else self.clusters(session_id)[:3])
         relevant = [r for r in self.search(session_id, query, 8)
                     if r["valid_to"] is None and r not in open_tasks]
 
@@ -397,6 +535,11 @@ class ConversationMemory:
         block("OPEN TASKS", open_tasks)
         block("DECISIONS", decisions)
         block("PREFERENCES", prefs)
+        if summaries:
+            lines.append("TOPIC SUMMARIES")
+            for cluster in summaries:
+                lines.append(f"- {cluster['name']}: {cluster['summary']}")
+            lines.append("")
         block("RELEVANT", relevant)
         text = "\n".join(lines).strip()
         if len(text) <= max_chars:
@@ -409,4 +552,5 @@ class ConversationMemory:
                 "SELECT * FROM events WHERE session_id=? ORDER BY ts",
                 (session_id,)).fetchall()],
             "records": self.records(session_id),
+            "clusters": self.clusters(session_id),
         }
