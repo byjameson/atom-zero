@@ -72,7 +72,7 @@ evidence table, not a release approval.
 | mix distill (soup + 774 teacher + 732 MBPP) | **12/82** (compile 71) | **8/72** (compile 61) | **1/30 fixed** (mbpp_17) | mbpp clean 30/30 |
 | 1.5B Atom Zero code LoRA, seed 13 (file-fix) | fresh 4/6 | - | **9/30** | pass |
 | 1.5B Atom Zero code LoRA, seed 17 (file-fix) | fresh 4/6 | - | **11/30** | pass |
-| 1.5B Atom Zero code LoRA, seed 23 | pending | - | pending | - |
+| 1.5B Atom Zero code LoRA, seed 23 (file-fix) | fresh 5/6 | - | **5/30** | pass |
 | 1.5B zero-shot / old 600 / 2.5k LoRA | - | - | superseded (pre-fix) | - |
 
 `*` measured with the pre-fix dense prompt; re-testing with the file-fix
