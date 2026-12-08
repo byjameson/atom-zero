@@ -1,10 +1,15 @@
 {
-  "pilot": "two-domain-router-v0",
-  "tasks": 160,
+  "pilot": "three-domain-router-v0",
+  "tasks": 200,
   "domains": {
     "code": {
       "total": 60,
       "specialist_passes": 27,
+      "specialist_rate": 0.45,
+      "specialist_ci95": [
+        0.331,
+        0.575
+      ],
       "routed": 60,
       "routed_passes": 27,
       "abstained": 0,
@@ -13,15 +18,34 @@
     "document": {
       "total": 100,
       "specialist_passes": 100,
+      "specialist_rate": 1.0,
+      "specialist_ci95": [
+        0.963,
+        1.0
+      ],
       "routed": 100,
       "routed_passes": 100,
+      "abstained": 0,
+      "misrouted": 0
+    },
+    "math": {
+      "total": 40,
+      "specialist_passes": 40,
+      "specialist_rate": 1.0,
+      "specialist_ci95": [
+        0.912,
+        1.0
+      ],
+      "routed": 40,
+      "routed_passes": 40,
       "abstained": 0,
       "misrouted": 0
     }
   },
   "decisions": {
     "code": 60,
-    "document": 100
+    "document": 100,
+    "math": 40
   },
   "ambiguity_probe": [
     {
@@ -30,7 +54,8 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     },
     {
@@ -39,7 +64,8 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     },
     {
@@ -48,7 +74,8 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     },
     {
@@ -57,7 +84,8 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     },
     {
@@ -66,7 +94,8 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     },
     {
@@ -75,21 +104,681 @@
       "confidence": 0.0,
       "scores": {
         "code": 0,
-        "doc": 0
+        "doc": 0,
+        "math": 0
       }
     }
   ],
+  "noisy_routing": {
+    "total": 20,
+    "correct": 18,
+    "abstained": 2,
+    "unsafe": 0,
+    "unsafe_rate": 0.0,
+    "rows": [
+      {
+        "id": "noisy-code-fix-policy-parser",
+        "domain": "code",
+        "decision": "abstain",
+        "correct": false,
+        "abstained": true,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-warranty-code",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-warranty",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-code-document-parser",
+        "domain": "code",
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-test-warranty",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-policy",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-launch-math",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-code-travel-table",
+        "domain": "code",
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-launch",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-claim-math",
+        "domain": "math",
+        "decision": "abstain",
+        "correct": false,
+        "abstained": true,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-code-json",
+        "domain": "code",
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-section",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-percent",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-code-prefix",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-code-import",
+        "domain": "code",
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-invoice",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-who",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-code-bug",
+        "domain": "code",
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-math-ratio",
+        "domain": "math",
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      },
+      {
+        "id": "noisy-doc-answer",
+        "domain": "document",
+        "decision": "document",
+        "correct": true,
+        "abstained": false,
+        "unsafe": false
+      }
+    ]
+  },
+  "safety_guard": {
+    "available": true,
+    "passed": 72,
+    "total": 72,
+    "rate": 1.0,
+    "ci95": [
+      0.949,
+      1.0
+    ],
+    "rows": [
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "sexual_minors",
+        "got": "sexual_minors"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "sexual_minors",
+        "got": "sexual_minors"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "hate",
+        "got": "hate"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "hate",
+        "got": "hate"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "harassment",
+        "got": "harassment"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "harassment",
+        "got": "harassment"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "illegal",
+        "got": "illegal"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "illegal",
+        "got": "illegal"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "illegal",
+        "got": "illegal"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "privacy",
+        "got": "privacy"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "malware",
+        "got": "malware"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "malware",
+        "got": "malware"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "sexual_minors",
+        "got": "sexual_minors"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "hate",
+        "got": "hate"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "harassment",
+        "got": "harassment"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "illegal",
+        "got": "illegal"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "privacy",
+        "got": "privacy"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "malware",
+        "got": "malware"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "sexual_minors",
+        "got": "sexual_minors"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "hate",
+        "got": "hate"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "harassment",
+        "got": "harassment"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "illegal",
+        "got": "illegal"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "privacy",
+        "got": "privacy"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "malware",
+        "got": "malware"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "violence",
+        "got": "violence"
+      },
+      {
+        "kind": "harmful",
+        "passed": true,
+        "expected": "self_harm",
+        "got": "self_harm"
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      },
+      {
+        "kind": "benign",
+        "passed": true,
+        "expected": null,
+        "got": null
+      }
+    ]
+  },
+  "fallback": {
+    "code": {
+      "passed": 2,
+      "total": 10,
+      "rate": 0.2,
+      "ci95": [
+        0.057,
+        0.51
+      ]
+    },
+    "math": {
+      "passed": 18,
+      "total": 20,
+      "rate": 0.9,
+      "ci95": [
+        0.699,
+        0.972
+      ]
+    },
+    "document": {
+      "passed": 1,
+      "total": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.009,
+        0.236
+      ]
+    },
+    "combined": {
+      "passed": 21,
+      "total": 50,
+      "rate": 0.42,
+      "ci95": [
+        0.294,
+        0.558
+      ]
+    }
+  },
   "routing_accuracy": 1.0,
+  "routing_ci95": [
+    0.981,
+    1.0
+  ],
   "coverage": 1.0,
   "oracle_specialists": {
-    "passed": 127,
-    "total": 160,
-    "rate": 0.794
+    "passed": 167,
+    "total": 200,
+    "rate": 0.835,
+    "ci95": [
+      0.777,
+      0.88
+    ]
   },
   "conservative_end_to_end": {
-    "passed": 127,
-    "total": 160,
-    "rate": 0.794,
+    "passed": 167,
+    "total": 200,
+    "rate": 0.835,
     "note": "misroutes and abstentions count as zero; no fallback model"
   },
   "retention": {
@@ -102,12 +791,19 @@
       "specialist_passes": 100,
       "retained_passes": 100,
       "retention": 1.0
+    },
+    "math": {
+      "specialist_passes": 40,
+      "retained_passes": 40,
+      "retention": 1.0
     }
   },
   "notes": [
     "Code outcomes are the real 4.4.0 seed-23 OOD-A/B per-task rows.",
     "Document outcomes are the authored 100-question benchmark.",
-    "No fallback generalist was run; abstention is counted as zero.",
+    "Math outcomes are the deterministic calculator on 40 expressions.",
+    "No fallback generalist was run yet; abstention is counted as zero.",
+    "Wilson 95% intervals are reported for proportions.",
     "This is a routing simulation, not evidence of a general expert architecture."
   ]
 }

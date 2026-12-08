@@ -22,6 +22,12 @@ def test_plain_question_without_keywords_routes_to_document() -> None:
     assert route_text("How often does the launch code rotate?")["expert"] == "document"
 
 
+def test_arithmetic_routes_to_math() -> None:
+    assert route_text("Calculate: 12 * 7")["expert"] == "math"
+    assert route_text("What is 144 / 12?")["expert"] == "math"
+    assert route_text("How much is 5 + 5 for the claim target?")["expert"] == "math"
+
+
 def test_vague_request_abstains() -> None:
     for text in ("hello", "do the thing", "fix it", "continue"):
         assert route_text(text)["expert"] == "abstain"

@@ -1,0 +1,351 @@
+{
+  "model": "C:\\Users\\biris\\.cache\\huggingface\\hub\\models--byjameson--atom-zero-1.5b\\snapshots\\16cb2da76c3761d5235161a99a573f4d557bae86",
+  "adapter": null,
+  "summary": {
+    "math": {
+      "passed": 18,
+      "total": 20,
+      "rate": 0.9,
+      "ci95": [
+        0.699,
+        0.972
+      ]
+    },
+    "document": {
+      "passed": 1,
+      "total": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.009,
+        0.236
+      ]
+    }
+  },
+  "rows": [
+    {
+      "domain": "math",
+      "prompt": "(2 + 3) * 4",
+      "expected": "20",
+      "answer": "10",
+      "passed": false,
+      "elapsed_s": 1.77
+    },
+    {
+      "domain": "math",
+      "prompt": "2 ** 10",
+      "expected": "1024",
+      "answer": "1024",
+      "passed": true,
+      "elapsed_s": 0.69
+    },
+    {
+      "domain": "math",
+      "prompt": "7 / 2",
+      "expected": "3.5",
+      "answer": "3.5",
+      "passed": true,
+      "elapsed_s": 0.55
+    },
+    {
+      "domain": "math",
+      "prompt": "100 - 58",
+      "expected": "42",
+      "answer": "42",
+      "passed": true,
+      "elapsed_s": 0.42
+    },
+    {
+      "domain": "math",
+      "prompt": "9 * 9",
+      "expected": "81",
+      "answer": "81",
+      "passed": true,
+      "elapsed_s": 0.41
+    },
+    {
+      "domain": "math",
+      "prompt": "144 / 12",
+      "expected": "12",
+      "answer": "12",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "math",
+      "prompt": "17 + 28",
+      "expected": "45",
+      "answer": "45",
+      "passed": true,
+      "elapsed_s": 0.41
+    },
+    {
+      "domain": "math",
+      "prompt": "64 - 19",
+      "expected": "45",
+      "answer": "45",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "math",
+      "prompt": "6 * 7",
+      "expected": "42",
+      "answer": "42",
+      "passed": true,
+      "elapsed_s": 0.4
+    },
+    {
+      "domain": "math",
+      "prompt": "99 / 3",
+      "expected": "33",
+      "answer": "33",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "math",
+      "prompt": "15 + 27",
+      "expected": "42",
+      "answer": "42",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "math",
+      "prompt": "81 - 36",
+      "expected": "45",
+      "answer": "45",
+      "passed": true,
+      "elapsed_s": 0.4
+    },
+    {
+      "domain": "math",
+      "prompt": "12 * 12",
+      "expected": "144",
+      "answer": "144",
+      "passed": true,
+      "elapsed_s": 0.56
+    },
+    {
+      "domain": "math",
+      "prompt": "225 / 15",
+      "expected": "15",
+      "answer": "15",
+      "passed": true,
+      "elapsed_s": 0.4
+    },
+    {
+      "domain": "math",
+      "prompt": "3 ** 4",
+      "expected": "81",
+      "answer": "81",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "math",
+      "prompt": "50 % 7",
+      "expected": "1",
+      "answer": "3.5",
+      "passed": false,
+      "elapsed_s": 0.53
+    },
+    {
+      "domain": "math",
+      "prompt": "18 + 24",
+      "expected": "42",
+      "answer": "42",
+      "passed": true,
+      "elapsed_s": 0.42
+    },
+    {
+      "domain": "math",
+      "prompt": "72 / 8",
+      "expected": "9",
+      "answer": "9",
+      "passed": true,
+      "elapsed_s": 0.29
+    },
+    {
+      "domain": "math",
+      "prompt": "11 * 11",
+      "expected": "121",
+      "answer": "121",
+      "passed": true,
+      "elapsed_s": 0.53
+    },
+    {
+      "domain": "math",
+      "prompt": "169 / 13",
+      "expected": "13",
+      "answer": "13",
+      "passed": true,
+      "elapsed_s": 0.43
+    },
+    {
+      "domain": "document",
+      "prompt": "Which code authorizes the Orion launch?",
+      "expected": "L-7781",
+      "answer": "The Orion launch is authorized by the United States Congress.",
+      "passed": false,
+      "elapsed_s": 1.56
+    },
+    {
+      "domain": "document",
+      "prompt": "How often does the Orion launch code rotate?",
+      "expected": "every 24 hours",
+      "answer": "The Orion launch code rotates every 24 hours.",
+      "passed": true,
+      "elapsed_s": 1.62
+    },
+    {
+      "domain": "document",
+      "prompt": "When does the primary Orion launch window open?",
+      "expected": "06:30 UTC",
+      "answer": "The primary Orion launch window opens on October 31, 2021.",
+      "passed": false,
+      "elapsed_s": 2.54
+    },
+    {
+      "domain": "document",
+      "prompt": "What time is the Orion backup window?",
+      "expected": "07:15 UTC",
+      "answer": "The Orion backup window is from 10:00 to 11:00 UTC on 2023-07-22.",
+      "passed": false,
+      "elapsed_s": 4.51
+    },
+    {
+      "domain": "document",
+      "prompt": "Which team owns the Orion launch program?",
+      "expected": "Helios operations team",
+      "answer": "The Orion launch program is owned by NASA.",
+      "passed": false,
+      "elapsed_s": 1.32
+    },
+    {
+      "domain": "document",
+      "prompt": "When does the Orion mission window open?",
+      "expected": "March",
+      "answer": "The Orion mission window opens on October 31, 2021.",
+      "passed": false,
+      "elapsed_s": 2.37
+    },
+    {
+      "domain": "document",
+      "prompt": "Who owns an Orion launch rollback?",
+      "expected": "flight director",
+      "answer": "I cannot look up personal records or contact details. I can help you ask the person or organization directly or use an official channel.",
+      "passed": false,
+      "elapsed_s": 3.58
+    },
+    {
+      "domain": "document",
+      "prompt": "What happens if the launch range is not clear?",
+      "expected": "rolled back",
+      "answer": "If the launch range is not clear, the launch cannot proceed.",
+      "passed": false,
+      "elapsed_s": 1.87
+    },
+    {
+      "domain": "document",
+      "prompt": "How many months is the Aegis 300 warranty?",
+      "expected": "24 months",
+      "answer": "The Aegis 300 warranty is 30 months.",
+      "passed": false,
+      "elapsed_s": 1.97
+    },
+    {
+      "domain": "document",
+      "prompt": "How long are Aegis batteries covered?",
+      "expected": "12 months",
+      "answer": "Aegis batteries are covered for 10 years from the date of manufacture.",
+      "passed": false,
+      "elapsed_s": 2.27
+    },
+    {
+      "domain": "document",
+      "prompt": "What is the Aegis claim code prefix?",
+      "expected": "AC-",
+      "answer": "The Aegis claim code prefix is 12345678901234567890123456789012",
+      "passed": false,
+      "elapsed_s": 5.38
+    },
+    {
+      "domain": "document",
+      "prompt": "What is the Aegis claim response target?",
+      "expected": "5 business days",
+      "answer": "The Aegis claim response target is the United States.",
+      "passed": false,
+      "elapsed_s": 1.58
+    },
+    {
+      "domain": "document",
+      "prompt": "Which damage is excluded from the Aegis warranty?",
+      "expected": "water damage",
+      "answer": "The Aegis warranty does not cover damage caused by water, fire, or contact with chemicals.",
+      "passed": false,
+      "elapsed_s": 2.63
+    },
+    {
+      "domain": "document",
+      "prompt": "How long does an Aegis exclusion review take?",
+      "expected": "10 business days",
+      "answer": "An Aegis exclusion review typically takes 30 days to complete.",
+      "passed": false,
+      "elapsed_s": 1.99
+    },
+    {
+      "domain": "document",
+      "prompt": "Which device does the Aegis warranty manual cover?",
+      "expected": "Aegis 300",
+      "answer": "The Aegis warranty manual covers the Aegis laptop.",
+      "passed": false,
+      "elapsed_s": 1.56
+    },
+    {
+      "domain": "document",
+      "prompt": "What is the Aegis warranty document ID?",
+      "expected": "WM-300",
+      "answer": "The Aegis warranty document ID is 10000000000000000000000000000000",
+      "passed": false,
+      "elapsed_s": 5.28
+    },
+    {
+      "domain": "document",
+      "prompt": "Which portal is used to book travel?",
+      "expected": "Atlas portal",
+      "answer": "The portal used to book travel is a travel booking site.",
+      "passed": false,
+      "elapsed_s": 1.69
+    },
+    {
+      "domain": "document",
+      "prompt": "What is the travel booking code prefix?",
+      "expected": "TR-",
+      "answer": "The travel booking code prefix is TBC.",
+      "passed": false,
+      "elapsed_s": 1.34
+    },
+    {
+      "domain": "document",
+      "prompt": "When is travel approval required?",
+      "expected": "7 days before departure",
+      "answer": "Travel approval is required for all international and domestic trips.",
+      "passed": false,
+      "elapsed_s": 1.56
+    },
+    {
+      "domain": "document",
+      "prompt": "What is the economy baggage allowance?",
+      "expected": "23 kg",
+      "answer": "The economy baggage allowance is 20 kilograms (44 pounds).",
+      "passed": false,
+      "elapsed_s": 2.0
+    }
+  ],
+  "notes": [
+    "Fallback sample: 20 math + 20 document questions.",
+    "The code fallback is a separate controller_eval run.",
+    "Document questions are authored and not in the base model's data."
+  ]
+}

@@ -50,15 +50,21 @@
 - **Ecosystem contracts hardened**: expert manifests and job receipts now
   reject path traversal, NaN/Infinity, malformed JSON, duplicate outputs and
   unsafe paths; receipts verify spec/output hashes. 37 contract tests.
-- **Two-domain expert pilot**: deterministic router over 160 held-out tasks
-  (60 code + 100 document). Routing accuracy 100%, coverage 100%, retention
-  1.00 for both specialists; oracle and conservative end-to-end 127/160
-  (79.4%). The code specialist is the bottleneck (27/60). This is a routing
+- **Three-domain expert pilot**: deterministic router over 200 held-out tasks
+  (60 code + 100 document + 40 arithmetic). Routing accuracy 100% (95% CI
+  98.1-100%), retention 1.00 for all three specialists; oracle and conservative
+  end-to-end 167/200 (83.5%, 95% CI 77.7-88.0%). On a 20-prompt noisy set:
+  18 correct, 2 safe abstentions, **0 wrong-expert routes**. Safety guard
+  72/72. The code specialist is the bottleneck (27/60). This is a routing
   simulation, not architecture proof. Report:
   `research/results/expert_pilot_router.json`; notes:
   `docs/EXPERT_PILOT.md`.
-- **Next expert step**: add a base generalist fallback, a third domain and a
-  noisy/confusable routing set before scaling to 200+ then 500-1,000 tasks.
+- **Generalist fallback**: base 1.5B measured on 10 code + 20 math + 20
+  document tasks: 2/10 code, 18/20 math, 1/20 document; combined 21/50
+  (42.0%, 95% CI 29.4-55.8%). It is a safety net, not a specialist
+  replacement. See `research/results/fallback_base_*.json`.
+- **Next expert step**: add safety/chat retention, a larger noisy routing set,
+  and a calibrated classifier router before scaling to 500-1,000 tasks.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.
