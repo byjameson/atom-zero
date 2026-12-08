@@ -29,6 +29,17 @@ The v2 Kaggle kernel runs OOD-A and OOD-B in the same job:
 kaggle/code_lora_15b_v2/code_lora_15b_v2.ipynb
 ```
 
+## Baseline result (2026-12-08)
+
+The released 4.3.0 seed-13 adapter scores **10/30** on OOD-B
+(`mbpp_43,44,51,52,53,58,62,64,65,66`), with mbpp clean/patch 30/30.
+This split was never used for training or recipe selection; the run was
+post-release and exploratory (`--skip-fresh`, so tool_gate is false in the
+JSON). Raw files:
+
+- `research/results/pipeline_15b_lora_s13_ood_b.json`
+- `research/results/pipeline_15b_lora_s13_ood_b.meta.json`
+
 ## Rules
 
 - Same prompt, same pytest, same deterministic pipeline as 4.3.0.

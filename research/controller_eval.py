@@ -289,6 +289,8 @@ def main(argv=None) -> int:
         "code_base": args.code_base,
         "code_checkpoint": args.code_checkpoint,
         "policy": args.policy,
+        "mbpp_offset": args.mbpp_offset,
+        "mbpp_count": args.mbpp_count,
         "protocol": ["read_file", "read_file", "apply_patch", "run_tests", "finish"],
         "fresh": [], "mbpp": [],
     }

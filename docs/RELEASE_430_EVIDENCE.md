@@ -22,6 +22,12 @@ Held-out MBPP task IDs 11-40 (excluded from training), deterministic
   17 exceed it, seed 23 does not.
 - The released adapter is seed 13; seeds 17/23 are merge replications.
 
+Post-release generalization check on **MBPP 41-70**, a split never used for
+training or recipe selection: seed 13 scores **10/30**
+(`mbpp_43,44,51,52,53,58,62,64,65,66`), mbpp clean/patch **30/30**. This is
+reported separately because it was run after 4.3.0 shipped; it is not part of
+the pre-specified gate.
+
 `scripts/release_6b_gate.py` on Gate 1 + seed 17:
 `task_pass base 0 sft 15 delta 15`, `tool_gate_pass True True`.
 

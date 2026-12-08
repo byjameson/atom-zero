@@ -1,0 +1,18 @@
+{
+  "eval": "pipeline_15b_lora_s13_ood_b.json",
+  "model": "4.3.0 seed-13 adapter",
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "tmp/ms_adapter/adapter",
+  "policy": "pipeline",
+  "mbpp_split": "test",
+  "mbpp_offset": 30,
+  "mbpp_count": 30,
+  "mbpp_ids": "41-70",
+  "mbpp_passed": 10,
+  "mbpp_examples": 30,
+  "successes": ["mbpp_43", "mbpp_44", "mbpp_51", "mbpp_52", "mbpp_53",
+                "mbpp_58", "mbpp_62", "mbpp_64", "mbpp_65", "mbpp_66"],
+  "fresh": "skipped (exploratory baseline)",
+  "tool_gate": "not applicable without fresh six; mbpp clean 30/30",
+  "note": "post-release generalization check on a split never used in training or recipe selection"
+}

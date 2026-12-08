@@ -105,6 +105,12 @@ the protocol is healthy, the task solving is weak.
   tool gate **pass** on all three. All three seeds exceed the 287M best
   (1/30); two exceed the Qwen control (8/30). The 2-of-3 rule is satisfied
   **3/3**. `release_6b_gate.py`: task-pass delta **+15**, tool gate pass.
+- **Post-release OOD-B (MBPP 41-70)**: the 4.3.0 seed-13 adapter scores
+  **10/30** on a split never used for training or recipe selection
+  (`mbpp_43,44,51,52,53,58,62,64,65,66`), mbpp clean/patch **30/30**.
+  Fresh six was skipped for this exploratory baseline; tool gate therefore
+  reports false in that JSON. This strengthens, but does not replace, the
+  pre-specified 11-40 evidence.
 - **4.3.0 was released 2026-12-08** on PyPI, GitHub, HF, ModelScope, dev.to,
   X and LinkedIn. The released adapter is seed 13; seeds 17/23 are merge
   replications. No ASI/RSI claim.
