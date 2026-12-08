@@ -1,0 +1,398 @@
+"""Typed, source-aware conversation memory for the Atom Zero agent.
+
+The raw transcript is append-only. On top of it, the module keeps typed
+records (task / constraint / decision / preference / fact) with explicit state
+transitions, provenance and a small FTS5 index. ``context()`` compiles only the
+records relevant to the current request.
+
+Design rules:
+- no deletion: terminal states keep ``valid_to`` and a transition history;
+- user, agent and tool statements are different sources;
+- categories are a closed set; free-form tags are allowed;
+- only deterministic transitions; semantic matching chooses the candidate.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+import time
+import uuid
+from pathlib import Path
+from typing import Iterable
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS events (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    ts TEXT NOT NULL,
+    source TEXT NOT NULL,
+    role TEXT NOT NULL,
+    text TEXT NOT NULL,
+    hash TEXT NOT NULL,
+    meta TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS records (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    type TEXT NOT NULL,
+    key TEXT NOT NULL,
+    value TEXT NOT NULL,
+    state TEXT NOT NULL,
+    confidence REAL NOT NULL DEFAULT 0.5,
+    source_event TEXT,
+    supersedes TEXT,
+    valid_from TEXT NOT NULL,
+    valid_to TEXT,
+    evidence TEXT NOT NULL DEFAULT '[]',
+    tags TEXT NOT NULL DEFAULT '[]'
+);
+CREATE TABLE IF NOT EXISTS transitions (
+    id TEXT PRIMARY KEY,
+    record_id TEXT NOT NULL,
+    from_state TEXT NOT NULL,
+    to_state TEXT NOT NULL,
+    event_id TEXT,
+    ts TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS edges (
+    src TEXT NOT NULL,
+    dst TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    weight REAL NOT NULL DEFAULT 1.0,
+    PRIMARY KEY (src, dst, kind)
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS records_fts USING fts5(
+    record_id UNINDEXED, key, value, tags
+);
+CREATE INDEX IF NOT EXISTS records_session ON records(session_id);
+CREATE INDEX IF NOT EXISTS events_session ON events(session_id);
+"""
+
+TERMINAL = {
+    "task": {"done", "cancelled"},
+    "constraint": {"superseded", "revoked"},
+    "decision": {"superseded"},
+    "preference": {"superseded"},
+    "fact": {"superseded"},
+}
+
+ALLOWED = {
+    "task": {
+        "open": {"in_progress", "done", "blocked", "cancelled"},
+        "in_progress": {"done", "blocked", "cancelled"},
+        "blocked": {"in_progress", "cancelled", "done"},
+        "done": set(),
+        "cancelled": set(),
+    },
+    "constraint": {
+        "active": {"superseded", "revoked"},
+        "superseded": set(),
+        "revoked": set(),
+    },
+    "decision": {
+        "active": {"superseded"},
+        "superseded": set(),
+    },
+    "preference": {
+        "active": {"superseded"},
+        "superseded": set(),
+    },
+    "fact": {
+        "active": {"superseded"},
+        "superseded": set(),
+    },
+}
+
+CONSTRAINT_RE = re.compile(
+    r"(?i)\b(asla|sakın|yapma|etme|kullanma|açma|ölçme|yayınlama|"
+    r"çalıştırma|gönderme|silme|dokunma|bitmeden|gerek yok|"
+    r"never|don't|do not|must not|avoid|without|no paid|always|must)\b")
+TASK_RE = re.compile(
+    r"(?i)\b(yap|çalıştır|başlat|bitir|gönder|yükle|dene|kontrol et|"
+    r"todo|task|next|run|start|finish|send|upload|check|eval)\b")
+DECISION_RE = re.compile(
+    r"(?i)\b(karar|yapacağız|kullanacağız|seç|kararlaştır|"
+    r"decided|we will|let's|choose|use)\b")
+PREF_RE = re.compile(
+    r"(?i)\b(tercih|istiyorum|seviyorum|prefer|want|like|would rather)\b")
+CANCEL_RE = re.compile(
+    r"(?i)\b(iptal|vazgeç|gerek yok|artık gerek yok|dur|"
+    r"cancel|stop|don't do|no longer)\b")
+PERMIT_RE = re.compile(
+    r"(?i)\b(artık .*(yapabilirsin|yayınlayabilirsin|serbest|tamam)|"
+    r"you (can|may) now|go ahead|allowed now)\b")
+STATUS_RE = re.compile(
+    r"(?i)\b(bitti|tamamlandı|çalışıyor|yüklendi|geçti|"
+    r"done|finished|running|uploaded|passed|failed)\b")
+WORD_RE = re.compile(r"[a-z0-9çğıöşü_]+")
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def _tokens(text: str) -> list[str]:
+    return WORD_RE.findall((text or "").lower())
+
+
+def _stems(text: str) -> set[str]:
+    return {tok[:5] for tok in _tokens(text) if len(tok) >= 4}
+
+
+def _key(text: str, limit: int = 8) -> str:
+    return " ".join(_tokens(text)[:limit])
+
+
+class ConversationMemory:
+    def __init__(self, path: str | Path = ":memory:"):
+        self.path = str(path)
+        if self.path != ":memory:":
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(self.path, check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+        self.db.commit()
+
+    def close(self) -> None:
+        self.db.close()
+
+    # ------------------------------------------------------------------ events
+    def add_event(self, session_id: str, source: str, role: str,
+                  text: str, meta: dict | None = None) -> str:
+        event_id = "e_" + uuid.uuid4().hex[:16]
+        text = str(text)
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        self.db.execute(
+            "INSERT INTO events(id, session_id, ts, source, role, text, hash, meta)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (event_id, session_id, _now(), source, role, text, digest,
+             json.dumps(meta or {}, ensure_ascii=False)))
+        self.db.commit()
+        return event_id
+
+    # ----------------------------------------------------------------- records
+    def add_record(self, session_id: str, type: str, key: str, value: str,
+                   *, state: str = "active", confidence: float = 0.6,
+                   source_event: str = "", supersedes: str = "",
+                   evidence: Iterable[str] = (), tags: Iterable[str] = ()) -> str:
+        if type not in ALLOWED:
+            raise ValueError(f"unknown record type: {type}")
+        if state not in ALLOWED[type]:
+            raise ValueError(f"invalid {type} state: {state}")
+        existing = self._active_by_key(session_id, type, key)
+        if existing is not None:
+            ev = json.loads(existing["evidence"])
+            ev.extend(x for x in evidence if x and x not in ev)
+            self.db.execute(
+                "UPDATE records SET evidence=?, confidence=? WHERE id=?",
+                (json.dumps(ev), max(confidence, existing["confidence"]),
+                 existing["id"]))
+            self.db.commit()
+            return existing["id"]
+        record_id = "m_" + uuid.uuid4().hex[:16]
+        now = _now()
+        self.db.execute(
+            "INSERT INTO records(id, session_id, type, key, value, state,"
+            " confidence, source_event, supersedes, valid_from, evidence, tags)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (record_id, session_id, type, key, value, state, confidence,
+             source_event, supersedes, now, json.dumps(list(evidence)),
+             json.dumps(list(tags))))
+        if supersedes:
+            self.db.execute(
+                "INSERT OR IGNORE INTO edges(src, dst, kind) VALUES (?,?,?)",
+                (record_id, supersedes, "supersedes"))
+        self._fts_insert(record_id, key, value, tags)
+        self.db.commit()
+        return record_id
+
+    def transition(self, record_id: str, state: str, *,
+                   event_id: str = "", reason: str = "") -> dict:
+        row = self.db.execute(
+            "SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
+        if row is None:
+            raise KeyError(record_id)
+        current = row["state"]
+        if state not in ALLOWED[row["type"]].get(current, set()):
+            raise ValueError(
+                f"invalid transition {row['type']}: {current} -> {state}")
+        now = _now()
+        valid_to = now if state in TERMINAL[row["type"]] else None
+        self.db.execute(
+            "UPDATE records SET state=?, valid_to=? WHERE id=?",
+            (state, valid_to, record_id))
+        self.db.execute(
+            "INSERT INTO transitions(id, record_id, from_state, to_state,"
+            " event_id, ts, reason) VALUES (?,?,?,?,?,?,?)",
+            ("t_" + uuid.uuid4().hex[:16], record_id, current, state,
+             event_id, now, reason))
+        self.db.commit()
+        return dict(self.db.execute(
+            "SELECT * FROM records WHERE id=?", (record_id,)).fetchone())
+
+    def _active_by_key(self, session_id: str, type: str, key: str):
+        return self.db.execute(
+            "SELECT * FROM records WHERE session_id=? AND type=? AND key=?"
+            " AND valid_to IS NULL ORDER BY valid_from DESC LIMIT 1",
+            (session_id, type, key)).fetchone()
+
+    def _fts_insert(self, record_id: str, key: str, value: str,
+                    tags: Iterable[str]) -> None:
+        try:
+            self.db.execute(
+                "INSERT INTO records_fts(record_id, key, value, tags)"
+                " VALUES (?,?,?,?)",
+                (record_id, key, value, " ".join(tags)))
+        except sqlite3.OperationalError:
+            pass
+
+    # -------------------------------------------------------------- turn logic
+    def add_turn(self, session_id: str, role: str, text: str,
+                 source: str = "user") -> dict:
+        event_id = self.add_event(session_id, source, role, text)
+        text = str(text)
+        created: list[str] = []
+        transitions: list[dict] = []
+
+        if role == "user":
+            if CANCEL_RE.search(text):
+                target = self._match_active(session_id, text)
+                if target is not None:
+                    new_state = "cancelled" if target["type"] == "task" else "revoked"
+                    transitions.append(self.transition(
+                        target["id"], new_state, event_id=event_id,
+                        reason="user cancelled"))
+                    return {"event": event_id, "records": created,
+                            "transitions": transitions}
+            if PERMIT_RE.search(text):
+                target = self._match_active(session_id, text,
+                                            types=("constraint",))
+                if target is not None:
+                    transitions.append(self.transition(
+                        target["id"], "superseded", event_id=event_id,
+                        reason="user permitted"))
+                    created.append(self.add_record(
+                        session_id, "decision", _key(text), text,
+                        state="active", source_event=event_id,
+                        evidence=[event_id], tags=["permission"]))
+                    return {"event": event_id, "records": created,
+                            "transitions": transitions}
+
+            if CONSTRAINT_RE.search(text):
+                created.append(self.add_record(
+                    session_id, "constraint", _key(text), text,
+                    state="active", source_event=event_id,
+                    evidence=[event_id], tags=["rule"]))
+            if TASK_RE.search(text):
+                created.append(self.add_record(
+                    session_id, "task", _key(text), text,
+                    state="open", source_event=event_id,
+                    evidence=[event_id], tags=["task"]))
+            if DECISION_RE.search(text):
+                created.append(self.add_record(
+                    session_id, "decision", _key(text), text,
+                    state="active", source_event=event_id,
+                    evidence=[event_id], tags=["decision"]))
+            if PREF_RE.search(text):
+                created.append(self.add_record(
+                    session_id, "preference", _key(text), text,
+                    state="active", source_event=event_id,
+                    evidence=[event_id], tags=["preference"]))
+        elif STATUS_RE.search(text):
+            created.append(self.add_record(
+                session_id, "fact", _key(text), text,
+                state="active", confidence=0.5, source_event=event_id,
+                evidence=[event_id], tags=["status", source]))
+
+        return {"event": event_id, "records": created,
+                "transitions": transitions}
+
+    def _match_active(self, session_id: str, text: str,
+                      types: tuple[str, ...] = ("task", "constraint")):
+        words = _stems(text)
+        candidates = self.db.execute(
+            "SELECT * FROM records WHERE session_id=? AND valid_to IS NULL"
+            " AND type IN (%s) ORDER BY valid_from DESC" %
+            ",".join("?" * len(types)), (session_id, *types)).fetchall()
+        best = None
+        best_score = 0.0
+        for row in candidates:
+            cw = _stems(row["key"] + " " + row["value"])
+            score = len(words & cw) / max(len(words | cw), 1)
+            if score > best_score:
+                best, best_score = row, score
+        return best if best_score >= 0.12 else None
+
+    # ------------------------------------------------------------------ search
+    def search(self, session_id: str, query: str, limit: int = 10) -> list[dict]:
+        words = _tokens(query)
+        if not words:
+            return []
+        match = " OR ".join(words)
+        try:
+            rows = self.db.execute(
+                "SELECT r.* FROM records_fts f JOIN records r"
+                " ON r.id=f.record_id WHERE f MATCH ? AND r.session_id=?"
+                " ORDER BY bm25(records_fts) LIMIT ?",
+                (match, session_id, limit)).fetchall()
+        except sqlite3.OperationalError:
+            rows = []
+        if not rows:
+            rows = self.db.execute(
+                "SELECT * FROM records WHERE session_id=? ORDER BY valid_from DESC"
+                " LIMIT ?", (session_id, limit)).fetchall()
+        return [dict(r) for r in rows]
+
+    def records(self, session_id: str, type: str | None = None,
+                state: str | None = None) -> list[dict]:
+        sql = "SELECT * FROM records WHERE session_id=?"
+        params: list = [session_id]
+        if type:
+            sql += " AND type=?"
+            params.append(type)
+        if state:
+            sql += " AND state=?"
+            params.append(state)
+        sql += " ORDER BY valid_from DESC"
+        return [dict(r) for r in self.db.execute(sql, params).fetchall()]
+
+    # ----------------------------------------------------------------- context
+    def context(self, session_id: str, query: str = "",
+                max_chars: int = 4000) -> str:
+        active_constraints = self.records(session_id, "constraint", "active")
+        open_tasks = [r for r in self.records(session_id, "task")
+                      if r["state"] in ("open", "in_progress", "blocked")]
+        decisions = self.records(session_id, "decision", "active")[:5]
+        prefs = self.records(session_id, "preference", "active")[:3]
+        relevant = [r for r in self.search(session_id, query, 8)
+                    if r["valid_to"] is None and r not in open_tasks]
+
+        lines: list[str] = []
+        def block(title: str, rows: list[dict]) -> None:
+            if not rows:
+                return
+            lines.append(title)
+            for row in rows:
+                lines.append(f"- [{row['id']}] {row['value']}")
+            lines.append("")
+
+        block("ACTIVE CONSTRAINTS", active_constraints)
+        block("OPEN TASKS", open_tasks)
+        block("DECISIONS", decisions)
+        block("PREFERENCES", prefs)
+        block("RELEVANT", relevant)
+        text = "\n".join(lines).strip()
+        if len(text) <= max_chars:
+            return text
+        return text[:max_chars].rsplit("\n", 1)[0] + "\n[truncated]"
+
+    def export(self, session_id: str) -> dict:
+        return {
+            "events": [dict(r) for r in self.db.execute(
+                "SELECT * FROM events WHERE session_id=? ORDER BY ts",
+                (session_id,)).fetchall()],
+            "records": self.records(session_id),
+        }

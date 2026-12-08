@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import pytest
+
+from atomzero.conversation_memory import ConversationMemory
+
+
+def make() -> ConversationMemory:
+    return ConversationMemory(":memory:")
+
+
+def test_constraint_is_compiled_into_context() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    context = memory.context("s")
+    assert "ACTIVE CONSTRAINTS" in context
+    assert "ücretli GPU" in context
+
+
+def test_cancelled_task_leaves_open_tasks() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "seed 23'ü çalıştır")
+    assert len(memory.records("s", "task", "open")) == 1
+    memory.add_turn("s", "user", "seed 23'ü iptal et")
+    assert len(memory.records("s", "task", "open")) == 0
+    assert len(memory.records("s", "task", "cancelled")) == 1
+    assert "OPEN TASKS" not in memory.context("s")
+
+
+def test_permission_supersedes_constraint() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "3. seed bitmeden yayınlama")
+    assert len(memory.records("s", "constraint", "active")) == 1
+    memory.add_turn("s", "user", "artık yayınlayabilirsin")
+    assert len(memory.records("s", "constraint", "active")) == 0
+    assert len(memory.records("s", "decision", "active")) == 1
+
+
+def test_user_and_agent_sources_are_separate() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    memory.add_turn("s", "assistant", "seed 23 çalışıyor", source="agent")
+    facts = memory.records("s", "fact")
+    assert facts and facts[0]["value"] == "seed 23 çalışıyor"
+    assert facts[0]["source_event"]
+    assert len(memory.records("s", "constraint", "active")) == 1
+
+
+def test_duplicate_constraint_is_merged() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    rows = memory.records("s", "constraint", "active")
+    assert len(rows) == 1
+    assert len(memory.export("s")["records"]) == 1
+
+
+def test_search_finds_constraint() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla ücretli GPU açma")
+    hits = memory.search("s", "GPU")
+    assert hits and "GPU" in hits[0]["value"]
+
+
+def test_invalid_transition_is_rejected() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "seed 23'ü çalıştır")
+    task = memory.records("s", "task", "open")[0]
+    memory.transition(task["id"], "cancelled")
+    with pytest.raises(ValueError):
+        memory.transition(task["id"], "in_progress")
+
+
+def test_context_respects_char_budget() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Asla " + ("çok uzun kural " * 40))
+    context = memory.context("s", max_chars=200)
+    assert len(context) <= 240
+    assert context.endswith("[truncated]")
