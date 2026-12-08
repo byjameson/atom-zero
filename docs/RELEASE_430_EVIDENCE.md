@@ -50,6 +50,8 @@ the pre-specified gate.
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>
 - HF adapter: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
+  (README, tokenizer/config and the 73,911,112-byte seed-13 adapter weight;
+  `verify_release.py` reports 0 failures across all surfaces).
 - Base: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - Evidence JSONs: `research/results/two_model_eval_15b_lora_s13.json`,
   `s17`, `s23`; corrected 287M rows in

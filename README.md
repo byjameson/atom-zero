@@ -659,6 +659,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - PyPI: <https://pypi.org/project/atomzero/4.3.0/>
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.3.0>
 - Hugging Face 1.5B code LoRA: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
+- ModelScope 1.5B code LoRA: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
 - Hugging Face 300M four-path tier: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope 300M four-path tier: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - 300M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md>

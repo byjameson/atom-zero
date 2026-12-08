@@ -34,9 +34,10 @@
   them as soon as v1 or v2 finishes. The 4.3.0 seed-13 baseline on OOD-B
   (MBPP 41-70) is **10/30**, so the v2 bar is frozen at 10/30 for 2-of-3
   seeds.
-- **ModelScope**: small files + README uploaded and verified; the 74 MB
-  safetensors is uploading in a dedicated 2.5-hour window (24% at the last
-  check).
+- **ModelScope complete**: README, tokenizer/config and the 73,911,112-byte
+  seed-13 adapter weight are on
+  `byjameson/atom-zero-1.5b-code-lora`; `verify_release.py` reports
+  **0 failure(s)** across PyPI, HF, ModelScope, GitHub and README.
 - **Next technical step**: code-aware pretrain or a 7B teacher; do not
   iterate the 287M SFT line further.
 
