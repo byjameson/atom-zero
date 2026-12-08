@@ -28,10 +28,15 @@
   (`data/code_sft_v2_20k`, 20,432 train / 300 valid); 21,849-row Kaggle
   dataset `gkhanava/atom-zero-code-sft-v2-20k` created; v2 kernel
   `gkhanava/atom-zero-code-lora-15b-v2` **QUEUED** (rank 32, 1,200 steps,
-  OOD-A + OOD-B). The 4.3.0 seed-13 baseline on OOD-B (MBPP 41-70) is
-  **10/30**, so the v2 bar is frozen at 10/30 for 2-of-3 seeds.
-- **ModelScope**: the 74 MB adapter weight is re-uploading in a dedicated
-  2-hour window after two 20-minute timeouts; small files upload separately.
+  OOD-A + OOD-B). A 5-step local smoke passed (21,815 usable rows, rank 32,
+  loss 0.2887 -> 0.2798). Seed 17/23 kernels are prepared but Kaggle currently
+  rejects a third GPU session ("Maximum batch GPU session count of 2"); push
+  them as soon as v1 or v2 finishes. The 4.3.0 seed-13 baseline on OOD-B
+  (MBPP 41-70) is **10/30**, so the v2 bar is frozen at 10/30 for 2-of-3
+  seeds.
+- **ModelScope**: small files + README uploaded and verified; the 74 MB
+  safetensors is uploading in a dedicated 2.5-hour window (24% at the last
+  check).
 - **Next technical step**: code-aware pretrain or a 7B teacher; do not
   iterate the 287M SFT line further.
 
