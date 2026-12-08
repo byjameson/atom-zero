@@ -63,6 +63,10 @@ the pre-specified gate.
   <https://www.linkedin.com/feed/update/urn:li:share:7534166135324413954/>
 - Reddit r/LocalLLM:
   <https://www.reddit.com/r/LocalLLM/comments/1yg7ot6/atom_zero_430_a_15b_code_lora_passes_91130/>
+- Reddit r/Qwen_AI:
+  <https://www.reddit.com/r/Qwen_AI/comments/1yg7ucd/atom_zero_430_code_lora_on_a_qwen2family_15b_base/>
+- Reddit r/LLMDevs:
+  <https://www.reddit.com/r/LLMDevs/comments/1yg7w48/atom_zero_430_15b_code_lora_the_five_harness_bugs/>
 
 ## Verification
 
