@@ -35,7 +35,27 @@ No variant passes the gate (new >= 6/10 and retention >= 3/10):
 ```
 
 Replay restores the new-skill score to the baseline, but does not preserve the
-MBPP retention pass list; the gate rejects every variant.
+MBPP retention pass list; the gate rejects every training variant.
+
+## Adapter interpolation candidate
+
+A weight-space interpolation of the baseline rank-32 adapter and the exact
+replay rank-32 adapter (0.5 / 0.5) was evaluated on the same gate:
+
+| variant | new skill | retention | gate |
+|---|---:|---:|---|
+| baseline | 6/10 | 3/10 | reference |
+| interpolation 0.5 | **8/10** | **3/10** | **PASS** |
+
+```json
+{"verdict": "candidate", "gate": {"passed": true}}
+```
+
+This is a **small candidate**, not a continual-learning claim:
+
+- only 10 held-out HumanEval and 10 MBPP tasks;
+- interpolation is a weight-space operation, not an online learner;
+- no multi-update sequence or independent long-horizon retention yet.
 
 ## Interpretation
 

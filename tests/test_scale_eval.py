@@ -88,3 +88,17 @@ def test_continual_replay_variants_are_rejected() -> None:
     assert report["variants"]["replay_30"]["new"]["passed"] == 6
     assert report["variants"]["replay_30"]["retention"]["passed"] == 2
 
+
+def test_interpolated_adapter_is_a_candidate() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_interp_report.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "candidate"
+    assert report["gate"]["passed"] is True
+    assert report["interpolated"]["new"]["passed"] == 8
+    assert report["interpolated"]["retention"]["passed"] == 3
+

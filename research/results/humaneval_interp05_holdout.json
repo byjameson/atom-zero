@@ -1,0 +1,91 @@
+{
+  "benchmark": "humaneval-filefix-v1",
+  "model": "byjameson/atom-zero-1.5b + code-lora-v2-seed23",
+  "limit": 10,
+  "max_new": 512,
+  "passed": 8,
+  "examples": 10,
+  "pass_rate": 0.8,
+  "results": [
+    {
+      "task_id": "HumanEval/50",
+      "entry_point": "decode_shift",
+      "success": false,
+      "elapsed_s": 7.33,
+      "generated_bytes": 209,
+      "error": "(candidate):\n        from random import randint, choice\n        import copy\n        import string\n    \n        letters = string.ascii_lowercase\n        for _ in range(100):\n            str = ''.join(choice(letters) for i in range(randint(10, 20)))\n>           encoded_str = encode_shift(str)\n                          ^^^^^^^^^^^^\nE           NameError: name 'encode_shift' is not defined\n\ntest_solution.py:16: NameError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - NameError: name 'encode_shift' is no...\n1 failed in 0.10s\n"
+    },
+    {
+      "task_id": "HumanEval/51",
+      "entry_point": "remove_vowels",
+      "success": true,
+      "elapsed_s": 13.76,
+      "generated_bytes": 471,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/52",
+      "entry_point": "below_threshold",
+      "success": true,
+      "elapsed_s": 8.26,
+      "generated_bytes": 255,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/53",
+      "entry_point": "add",
+      "success": true,
+      "elapsed_s": 1.47,
+      "generated_bytes": 41,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/54",
+      "entry_point": "same_chars",
+      "success": false,
+      "elapsed_s": 14.34,
+      "generated_bytes": 464,
+      "error": ":19: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function same_chars at 0x000001D5C7A1E700>\n\n    def check(candidate):\n>       assert candidate('eabcdzzzz', 'dddzzzzzzzddeddabc') == True\nE       AssertionError: assert False == True\nE        +  where False = <function same_chars at 0x000001D5C7A1E700>('eabcdzzzz', 'dddzzzzzzzddeddabc')\n\ntest_solution.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert False == True\n1 failed in 0.09s\n"
+    },
+    {
+      "task_id": "HumanEval/55",
+      "entry_point": "fib",
+      "success": true,
+      "elapsed_s": 9.01,
+      "generated_bytes": 242,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/56",
+      "entry_point": "correct_bracketing",
+      "success": true,
+      "elapsed_s": 11.17,
+      "generated_bytes": 591,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/57",
+      "entry_point": "monotonic",
+      "success": true,
+      "elapsed_s": 9.74,
+      "generated_bytes": 330,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/58",
+      "entry_point": "common",
+      "success": true,
+      "elapsed_s": 16.73,
+      "generated_bytes": 268,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/59",
+      "entry_point": "largest_prime_factor",
+      "success": true,
+      "elapsed_s": 14.85,
+      "generated_bytes": 431,
+      "error": ""
+    }
+  ]
+}

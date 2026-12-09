@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-continual-interp-v1",
+  "method": "0.5 * baseline rank-32 adapter + 0.5 * exact-replay rank-32 adapter",
+  "baseline": {
+    "new": {
+      "passed": 6,
+      "total": 10
+    },
+    "retention": {
+      "passed": 3,
+      "total": 10
+    }
+  },
+  "interpolated": {
+    "new": {
+      "passed": 8,
+      "total": 10
+    },
+    "retention": {
+      "passed": 3,
+      "total": 10
+    }
+  },
+  "gate": {
+    "new_min": 6,
+    "retention_min": 3,
+    "passed": true
+  },
+  "verdict": "candidate",
+  "caveats": [
+    "10 held-out HumanEval tasks and 10 MBPP tasks only.",
+    "Interpolation is a weight-space operation, not an online learner.",
+    "No independent multi-update sequence yet."
+  ]
+}
