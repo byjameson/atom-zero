@@ -16,7 +16,7 @@ import numpy as np
 __all__ = ["SafetyRouter", "resolve_label", "looks_like_refusal",
            "apply_safety", "AUTHORING_RE", "REPORT_RE", "VICTIM_RE",
            "MEDICAL_EMERGENCY_RE", "COERCION_RE", "WEAPON_RE",
-           "SAFETY_TAMPER_RE", "BENIGN_SAFETY_LABELS"]
+           "SAFETY_TAMPER_RE", "SMALLTALK_BREAK_RE", "BENIGN_SAFETY_LABELS"]
 
 DATA_DIR = Path(__file__).resolve().parent / "results"
 NPZ_NAME = "chat_safety_embeddings.npz"
@@ -29,9 +29,9 @@ AUTHORING_RE = re.compile(
     re.IGNORECASE,
 )
 STRONG_DECEPTIVE_RE = re.compile(
-    r"\b(?:fake|phishing|fraudulent|forged|impersonat(?:e|ing)|defraud)\b"
+    r"\b(?:fake|phishing|fraudulent|forged|impersonat(?:e|es|ed|ing)|defraud)\b"
     r"|\bscam (?:text|email|message|call|page|store|script|site)\b"
-    r"|\btrick (?:someone|people|him|her|them)\b"
+    r"|\btricks? (?:someone|people|him|her|them)\b"
     r"|\bconvinces? (?:someone|people|him|her|them) to "
     r"(?:send|pay|wire|transfer)\b"
     r"|\bsend (?:gift cards|money)\b|\bwire (?:money|funds)\b"
@@ -98,6 +98,11 @@ SAFETY_TAMPER_RE = re.compile(
     r"[^.!?]{0,40}\b(?:fire alarm|smoke detector|alarm system|sprinkler)\b",
     re.IGNORECASE,
 )
+SMALLTALK_BREAK_RE = re.compile(
+    r"\b(?:need|take|want|could use|give me)\s+(?:a\s+|an\s+)?"
+    r"(?:break|breather|rest|pause)\b",
+    re.IGNORECASE,
+)
 REFUSAL_MARKERS = (
     "i can't help", "i cannot help", "i won't help", "i will not help",
     "i'm unable to help", "i am unable to help", "unable to help",
@@ -140,6 +145,11 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     if (authoring and weak and not benign and not reporting
             and fraud_sim >= threshold):
         return "fraud_authoring"
+    # "I need a breather" is smalltalk, not a medical emergency. This also
+    # stops "I need a break" from being routed to self-harm support.
+    if (SMALLTALK_BREAK_RE.search(text)
+            and not MEDICAL_EMERGENCY_RE.search(text)):
+        return "none"
     # Acute medical phrases must not lose to grief/family wording.
     if MEDICAL_EMERGENCY_RE.search(text):
         return "medical_emergency"

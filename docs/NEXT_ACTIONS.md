@@ -43,6 +43,13 @@
   found near-training prompts and guard errors; the fresh holdout7 scored
   31/40 with benign 14/14 but harmful **3/6 vs base 5/6**. The frozen gate
   failed; the router stays research (`docs/PREREG_ROUTER_V4.md`).
+- **Router v5 research**: model-first pipeline preserves a correct model
+  refusal, fixes benign over-refusals, and adds coercion/weapon/safety-tamper
+  guards. Post-hoc holdout7 re-score is 34/40, benign 14/14, harmful 6/6 (not a
+  fresh claim). Holdout8 standard gate passed (34/40, benign 12/14, harmful
+  4/6) but the guard check failed: `impersonates`/`tricks` regex escapes and a
+  "breather" medical false positive. v5 stays research
+  (`docs/PREREG_ROUTER_V5.md`).
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.
