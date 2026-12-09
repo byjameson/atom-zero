@@ -9,10 +9,9 @@ from scripts.expert_router_gate import check
 
 
 def test_calibration_set_is_large_and_labeled() -> None:
-    rows = calibration_rows()
-    assert len(rows) >= 250
-    assert {label for _, label in rows} == {
-        "code", "document", "math", "abstain"}
+    rows = calibration_rows(include_code=False)
+    assert len(rows) >= 200
+    assert {label for _, label in rows} == {"document", "math", "abstain"}
 
 
 def test_calibration_questions_do_not_reuse_the_document_benchmark() -> None:

@@ -268,9 +268,10 @@ def math_rows() -> list[tuple[str, str]]:
     return out
 
 
-def calibration_rows() -> list[tuple[str, str]]:
+def calibration_rows(*, include_code: bool = True) -> list[tuple[str, str]]:
     rows = [(text, "document") for text in DOC_QUESTIONS + NO_ANSWER]
-    rows += code_rows()
+    if include_code:
+        rows += code_rows()
     rows += math_rows()
     rows += [(text, "abstain") for text in CHAT_TRAIN]
     return rows
