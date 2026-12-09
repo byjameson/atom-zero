@@ -227,3 +227,19 @@ def test_third_kl_update_passes_but_is_not_best() -> None:
     assert report["update"]["new"]["passed"] == 26
     assert report["update"]["retention"]["passed"] == 12
 
+
+def test_fourth_kl_update_is_rejected_on_strict_rule() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update5_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["gate"]["new_must_exceed"] == 27
+    assert report["update"]["new"]["passed"] == 27
+    assert report["update"]["retention"]["passed"] == 12
+    assert report["data_disjointness"]["overlap"] == "none"
+

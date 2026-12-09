@@ -140,9 +140,20 @@
   set is now a dev set; the holdout is the cleaner check. Reports:
   `research/results/real_noisy_{rule,calibrated}.json`,
   `research/results/real_noisy_holdout.json`; notes: `docs/EXPERT_PILOT.md`.
-- **Next continual-learning step**: test a fourth update only if it can beat
-  27/50 without retention loss; expand live/noisy traffic beyond authored
-  prompts and raise chat answer quality above 27/40. No RSI/ASI claim.
+- **Fourth KL update (rejected)**: from the beta-2.0 candidate, HumanEval 0–19
+  + **MBPP 100–119** clean replay (disjoint from the gate), 10 steps, beta 2.0.
+  HumanEval **27/50** (= parent) and MBPP **12/30** (=); strict rule requires
+  >27/50, so the gate rejects. Removing the earlier MBPP 0–29 overlap did not
+  change retention. Sequence: `25/12 -> 26/12 -> 27/12 -> 26/12 -> 27/12`.
+  Report: `research/results/continual_kl_update5_50x30.json`.
+- **Retention overlap found**: updates 2–4 replayed MBPP 0–29 against an MBPP
+  11–40 gate, so 19/30 retention rows were in training. The HumanEval holdout
+  is clean; the MBPP retention gate is not fully independent. The fourth update
+  fixes the direct overlap, but the parent inherited it.
+- **Next continual-learning step**: change the update objective/data instead of
+  repeating KL steps; add a fully clean MBPP 41–70 baseline/retention check.
+  Expand live/noisy traffic and raise chat answer quality above 27/40. No
+  RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

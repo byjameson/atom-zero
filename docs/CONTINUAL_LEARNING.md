@@ -219,6 +219,53 @@ The third update passes the gate but does not beat the second. The best
 promoted candidate remains KL update 2; this is still narrow, verifier-gated
 continual learning, not ASI/RSI evidence.
 
+### Fourth KL update
+
+The fourth update started again from the beta-2.0 candidate and used slices
+that are disjoint from the gate: **HumanEval 0–19** for new skill and
+**MBPP 100–119** for replay. Ten steps, KL beta 2.0, lr 3e-6.
+
+| slice | parent | fourth KL |
+|---|---:|---:|
+| HumanEval 50–99 | 27/50 | **27/50** (=) |
+| MBPP 11–40 | 12/30 | **12/30** (=) |
+
+```json
+{"gate": {"new_must_exceed": 27, "retention_min": 12, "passed": false},
+ "verdict": "rejected"}
+```
+
+The strict promotion rule requires **more than 27/50** plus no retention loss.
+The fourth update ties the parent on both slices, so it is rejected. The
+sequence plateaus:
+
+```text
+baseline       25/50, 12/30
+KL update 1    26/50, 12/30
+KL update 2    27/50, 12/30   ← best candidate
+KL update 3    26/50, 12/30
+KL update 4    27/50, 12/30   ← rejected, no gain
+```
+
+The clean-replay result is useful: removing the MBPP 0–29 overlap did not
+change retention (12/30), and the new HumanEval 0–19 slice produced no
+holdout gain. More of the same KL recipe is not moving the capability.
+
+### Retention-set overlap caveat
+
+The MBPP retention gate is tasks **11–40**. Updates 2, 3 and 4 replayed
+`mbpp.select(range(30))`, which is MBPP **0–29**. That means **19 of the 30
+retention tasks (11–29) were in the training data**. The MBPP retention numbers
+for those updates are therefore **not independent**, even though the pytest
+execution is independent. The HumanEval 50–99 holdout is genuinely disjoint
+from all training slices.
+
+The fourth update below replays MBPP **100–119** to remove the direct overlap.
+Because the parent adapter already saw MBPP 0–29 during earlier updates, the
+11–40 gate is still contaminated by inheritance. A fully clean retention check
+needs a fresh MBPP 41–70 (or 100–129) baseline and update evaluation; that is
+not done yet.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair
@@ -230,10 +277,14 @@ continual learning, not ASI/RSI evidence.
 
 ## What would be needed
 
-1. Replay old verified examples during the update.
+1. Replay old verified examples during the update, from a slice **disjoint from
+   the retention gate** (the first updates replayed MBPP 0–29 against an MBPP
+   11–40 gate).
 2. Lower learning rate / fewer steps / LoRA rank or layer targeting.
 3. Train on verified **self-generated** solutions, not only canonical ones.
 4. Gate on both new-skill and retention sets before promotion.
 5. Only then test a sequence of updates and measure backwards/forwards transfer.
+6. If repeated KL updates plateau, change the update objective or data rather
+   than adding more steps.
 
 No continual-learning, RSI or ASI claim is made.
