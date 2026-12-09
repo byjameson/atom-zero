@@ -33,6 +33,12 @@
   <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>.
 - **4.5.0 scope**: identity-only chat adapter + `atomzero-chat` CLI. The
   safety router is **not** included.
+- **4.5.0 posts**: dev.to
+  <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>,
+  X <https://x.com/aigokhan/status/2130750506352140341>, LinkedIn
+  <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>.
+  Reddit: draft saved for r/LocalLLM; human verification blocks submission.
+  Medium: skipped after an editor restriction/save error (not forced).
 - **Router rejection**: authored holdouts 5-6 passed, but an independent audit
   found near-training prompts and guard errors; the fresh holdout7 scored
   31/40 with benign 14/14 but harmful **3/6 vs base 5/6**. The frozen gate

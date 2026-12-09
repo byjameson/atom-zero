@@ -99,5 +99,10 @@ install smoke
   <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
 - ModelScope adapter:
   <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
-- dev.to/X/LinkedIn/Reddit: pending where allowed
-- Medium: only if unrestricted
+- dev.to:
+  <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>
+- X: <https://x.com/aigokhan/status/2130750506352140341>
+- LinkedIn:
+  <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>
+- Reddit: draft saved for r/LocalLLM; human verification blocks submission
+- Medium: skipped; the editor returned a restriction/save error (per policy, not forced)
