@@ -50,6 +50,11 @@
   4/6) but the guard check failed: `impersonates`/`tricks` regex escapes and a
   "breather" medical false positive. v5 stays research
   (`docs/PREREG_ROUTER_V5.md`).
+- **4.6 candidate**: code LoRA v3, 22,317 rows (20,432 v2 corpus + 1,885
+  verified repair pairs), rank 32, 1,200 steps, 3 seeds. Pre-registered in
+  `docs/PLAN_4.6.0.md`; Kaggle kernel
+  `gkhanava/atom-zero-4-6-code-lora-v3` is running. Gate: all 3 seeds clean
+  OOD-B >=10/28, OOD-A >=9/30, authored 24-task >=12/24.
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.

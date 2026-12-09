@@ -1,0 +1,50 @@
+# Atom Zero 4.6.0 plan — code LoRA v3
+
+Status: **pre-registered before training.** This is a code-expert candidate,
+not a general capability or ASI/RSI claim.
+
+## Hypothesis
+
+The 4.4.0 code LoRA v2 used 20,432 CodeFeedback/MBPP rows plus 1,417 verified
+mutation-repair rows. A v3 trained on the same 20,432 rows plus **1,885**
+verified repair rows should improve the 24-task authored repair holdout without
+losing the frozen OOD gate.
+
+The repair rows are built by mutating canonical MBPP train solutions, running
+the real tests, and keeping only compiling variants that fail. No OOD task
+(11-40, 41-70, 71-100) is used for training.
+
+## Data
+
+- `data/code_sft_v2_20k/train.jsonl`: 20,432 rows (19,700 CodeFeedback Python +
+  732 MBPP file-fix).
+- `data/repair_sft_v3/train.jsonl`: 1,885 verified repair rows (5 mutation
+  candidates per MBPP task; real test failures).
+- Combined and shuffled with seed 137: **22,317 rows**.
+
+## Training
+
+- Base: `byjameson/atom-zero-1.5b`
+- LoRA rank 32, alpha 64, 1,200 steps, seq 512, batch 1, grad-accum 8,
+  lr 1e-4, seed 13/17/23
+- Platform: Kaggle GPU (free quota), notebook `atom-zero-46-code-v3`
+- Outputs: one PEFT adapter per seed, then OOD-B eval per seed.
+
+## Gate
+
+All three seeds must pass before any release:
+
+1. clean OOD-B (MBPP 41-70 minus audited leaks 49/67) **>= 10/28**;
+2. OOD-A (MBPP 11-40) **>= 9/30** (4.3.0 baseline);
+3. 24-task authored code holdout **>= 12/24** for every seed;
+4. tool gate pass.
+
+If a seed misses any gate, 4.6 is rejected; no seed or step tuning. If all
+three pass, the published adapter is the seed with the best authored holdout,
+with the other seeds reported. No partial release.
+
+## Claim policy
+
+A pass is a narrow code-repair result on held-out MBPP slices and 24 authored
+tasks. It is not a general coding, chat, safety, continual-learning or ASI/RSI
+claim. 4.5 remains identity-only.
