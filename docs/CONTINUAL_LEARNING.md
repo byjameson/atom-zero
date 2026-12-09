@@ -191,6 +191,34 @@ This is a genuine **two-update sequence** with independent pytest verification,
 but the gain is small (+2 tasks), the set is 50+30, and there is no evidence of
 open-ended improvement or ASI/RSI.
 
+### Third KL update
+
+A third update used verified self-generated HumanEval 40–49 + MBPP replay from
+the beta-2.0 candidate:
+
+| slice | baseline | third KL |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **26/50** (+1) |
+| MBPP 11–40 | 12/30 | **12/30** (=) |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": true},
+ "verdict": "candidate"}
+```
+
+The sequence is **not monotonic**:
+
+```text
+baseline       25/50, 12/30
+KL update 1    26/50, 12/30
+KL update 2    27/50, 12/30   ← best candidate
+KL update 3    26/50, 12/30
+```
+
+The third update passes the gate but does not beat the second. The best
+promoted candidate remains KL update 2; this is still narrow, verifier-gated
+continual learning, not ASI/RSI evidence.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

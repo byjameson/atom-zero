@@ -125,8 +125,13 @@
   MBPP **12/30** (=): gate **PASS**. Two-step KL sequence:
   `25/12 -> 26/12 -> 27/12`. Report:
   `research/results/continual_kl_update3_b2_50x30.json`.
-- **Next continual-learning step**: test a third KL update and then expand the
-  real noisy/chat-retention suites. No RSI/ASI claim.
+- **Third KL update (candidate, not best)**: self-generated HumanEval 40–49 +
+  MBPP replay from the beta-2.0 candidate, 10 steps. HumanEval **26/50** (+1),
+  MBPP **12/30** (=); gate PASS but below the second update. Sequence:
+  `25/12 -> 26/12 -> 27/12 -> 26/12`. Best candidate remains KL update 2.
+  Report: `research/results/continual_kl_update4_50x30.json`.
+- **Next continual-learning step**: expand chat/noisy sets and test a fourth
+  update only if it can beat 27/50 without retention loss. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-kl-update4-50x30",
+  "method": "KL beta 2.0 to second KL candidate, self-generated HumanEval 40-49 + MBPP 11-40 replay, 10 steps",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "update": {
+    "new": {
+      "passed": 26,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": true
+  },
+  "verdict": "candidate",
+  "notes": [
+    "Third update passes the gate but is below the second KL update.",
+    "Sequence: 25/12 -> 26/12 -> 27/12 -> 26/12.",
+    "Best candidate remains the second KL update."
+  ]
+}

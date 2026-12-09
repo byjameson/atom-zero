@@ -213,3 +213,17 @@ def test_kl_beta2_two_step_sequence_passes() -> None:
     assert report["update"]["new"]["passed"] == 27
     assert report["update"]["retention"]["passed"] == 12
 
+
+def test_third_kl_update_passes_but_is_not_best() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update4_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "candidate"
+    assert report["gate"]["passed"] is True
+    assert report["update"]["new"]["passed"] == 26
+    assert report["update"]["retention"]["passed"] == 12
+
