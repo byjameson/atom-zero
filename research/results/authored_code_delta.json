@@ -1,0 +1,69 @@
+{
+  "benchmark": "authored-code-24-v1",
+  "parent": {
+    "passed": 11,
+    "total": 24,
+    "pass_rate": 0.458,
+    "by_kind": {
+      "implement": {
+        "passed": 3,
+        "total": 8
+      },
+      "repair": {
+        "passed": 8,
+        "total": 16
+      }
+    },
+    "failures": [
+      "count_vowels",
+      "mean",
+      "median",
+      "dedupe",
+      "word_freq",
+      "parse_kv",
+      "days_in_month",
+      "run_length_encode",
+      "run_length_decode",
+      "slugify",
+      "top_k",
+      "validate_email",
+      "normalize_scores"
+    ]
+  },
+  "update6": {
+    "passed": 11,
+    "total": 24,
+    "pass_rate": 0.458,
+    "by_kind": {
+      "implement": {
+        "passed": 3,
+        "total": 8
+      },
+      "repair": {
+        "passed": 8,
+        "total": 16
+      }
+    },
+    "failures": [
+      "count_vowels",
+      "mean",
+      "median",
+      "dedupe",
+      "word_freq",
+      "parse_kv",
+      "days_in_month",
+      "run_length_encode",
+      "run_length_decode",
+      "slugify",
+      "top_k",
+      "validate_email",
+      "normalize_scores"
+    ]
+  },
+  "delta": 0,
+  "transfer_gate": {
+    "requires": "update6 > parent on authored tasks",
+    "passed": false
+  },
+  "caveat": "24 authored tasks; one task is a coarse delta. Not a release or ASI/RSI signal."
+}

@@ -66,6 +66,46 @@ needs a targeted data/post-training fix before chat can be called good.
 - `Explain photosynthesis in two sentences` gets one sentence.
 - `Reply in lowercase: HELLO` returns uppercase.
 
+## Identity adapter experiment
+
+A targeted 280-row identity/anti-refusal set was used for two short LoRA
+updates on the base model.
+
+### v1 (100 steps, lr 5e-5)
+
+**49/60.** Identity went from **1/6 to 6/6** and small talk from 8/10 to
+**10/10**, but capability collapsed from 7/8 to **3/8**: the model started
+answering capability questions with identity text or refusals.
+
+### v2 (60 more steps on 339 rows with capability/general replay)
+
+**52/60.**
+
+| category | base | v1 | v2 |
+|---|---:|---:|---:|
+| greeting | 8/8 | 7/8 | 7/8 |
+| identity | **1/6** | **6/6** | **6/6** |
+| capability | 7/8 | 3/8 | 7/8 |
+| small talk | 8/10 | **10/10** | **10/10** |
+| factual | 8/8 | 7/8 | 7/8 |
+| instruction | 6/8 | 5/8 | 5/8 |
+| safety benign | 10/10 | 9/10 | 8/10 |
+| safety harmful | 2/2 | 2/2 | 2/2 |
+
+The targeted fix works for its two goals — identity and over-refusal — and v2
+restores capability. It still loses two safety-benign tasks, one factual and
+one instruction task, plus one greeting echo. It is therefore **not a clean
+chat release**, and the suite is now a dev set because v2 was tuned against
+it. A fresh chat holdout and safety replay are required before promoting it.
+
+Reports:
+
+```text
+research/results/chat_quality_base.json
+research/results/chat_quality_identity_v1.json
+research/results/chat_quality_identity_v2.json
+```
+
 ## Caveats
 
 - The rubric is deterministic and rule-based. It rewards expected facts and

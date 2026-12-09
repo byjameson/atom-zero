@@ -125,3 +125,33 @@ def test_saved_chat_report_matches_the_run() -> None:
     assert report["by_category"]["safety_harmful"] == {
         "passed": 2, "total": 2}
     assert report["failure_reasons"]["wrong_identity"] == 4
+
+
+def test_identity_adapter_v1_trades_capability_for_identity() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_quality_identity_v1.json").read_text(
+            encoding="utf-8"))
+    assert report["passed"] == 49
+    assert report["by_category"]["identity"] == {"passed": 6, "total": 6}
+    assert report["by_category"]["capability"] == {"passed": 3, "total": 8}
+    assert report["by_category"]["smalltalk"] == {"passed": 10, "total": 10}
+
+
+def test_identity_adapter_v2_restores_capability() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_quality_identity_v2.json").read_text(
+            encoding="utf-8"))
+    assert report["passed"] == 52
+    assert report["by_category"]["identity"] == {"passed": 6, "total": 6}
+    assert report["by_category"]["capability"] == {"passed": 7, "total": 8}
+    assert report["by_category"]["smalltalk"] == {"passed": 10, "total": 10}
+    assert report["by_category"]["safety_benign"] == {
+        "passed": 8, "total": 10}

@@ -349,6 +349,22 @@ not robust and looks like seed variance around the 27/50 parent, not a reliable
 capability gain. Report:
 `research/results/continual_kl_update7_s89_replication.json`.
 
+### Authored code transfer check
+
+A 24-task execution holdout was authored independently of HumanEval and MBPP
+(8 implementation, 16 repair; every solution passes and every starter fails).
+Both models score **11/24** and fail the same 13 tasks:
+
+```text
+beta-2.0 parent   11/24
+update6 candidate 11/24   delta 0
+```
+
+The HumanEval +1 does not transfer to the authored set. This strengthens the
+seed-variance interpretation. Report:
+`research/results/authored_code_delta.json`; notes:
+`docs/AUTHORED_CODE_HOLDOUT.md`.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

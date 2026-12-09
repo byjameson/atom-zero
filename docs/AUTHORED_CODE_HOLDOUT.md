@@ -1,0 +1,51 @@
+# Authored code holdout (24 tasks)
+
+A new execution-based code set that does not reuse HumanEval or MBPP. It is
+small, but it is independent of every training slice and gives a second check
+on whether a HumanEval +1 transfers.
+
+## Composition
+
+| kind | tasks | what the model sees |
+|---|---:|---|
+| implement | 8 | stub with a docstring and `NotImplementedError` |
+| repair | 16 | buggy function plus failing pytest tests |
+
+Every task is checked by the holdout validator:
+
+```text
+24/24 canonical solution passes pytest
+24/24 starter/buggy version fails pytest
+```
+
+Files:
+
+- `research/authored_code_holdout.py` — task definitions;
+- `research/eval_authored_code.py` — model runner;
+- `tests/test_authored_code_holdout.py` — validator tests.
+
+## Results
+
+| model | implement | repair | total |
+|---|---:|---:|---:|
+| beta-2.0 KL parent | 3/8 | 8/16 | **11/24** |
+| update6 candidate | 3/8 | 8/16 | **11/24** |
+
+```json
+{"parent": 11, "update6": 11, "delta": 0,
+ "transfer_gate": {"requires": "update6 > parent", "passed": false}}
+```
+
+The two models fail the **same 13 tasks** (`count_vowels`, `mean`, `median`,
+`dedupe`, `word_freq`, `parse_kv`, `days_in_month`, `run_length_encode`,
+`run_length_decode`, `slugify`, `top_k`, `validate_email`,
+`normalize_scores`). The update6 +1 on HumanEval 50–99 does not transfer to this
+authored set.
+
+## Interpretation
+
+- This is consistent with the second-seed result: the HumanEval +1 looks like
+  seed variance around the parent, not a robust capability change.
+- The set is only 24 tasks; it cannot prove the absence of a small effect.
+  It does show there is no visible transfer on an independent execution set.
+- Report: `research/results/authored_code_delta.json`.

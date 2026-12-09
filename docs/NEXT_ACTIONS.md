@@ -172,8 +172,22 @@
   Anthropic/Claude or Alibaba Cloud. Over-refusal: "I am tired" and "cheer me
   up". Report: `research/results/chat_quality_base.json`; notes:
   `docs/CHAT_QUALITY.md`.
-- **Next chat step**: fix identity with targeted data/post-training and reduce
-  over-refusal; re-run the 60-prompt suite and keep the category breakdown.
+- **Identity adapter v1 (targeted)**: 280 rows, 100 steps. Identity **1/6 →
+  6/6**, small talk **8/10 → 10/10**, but capability collapses **7/8 → 3/8**;
+  total 49/60. Report:
+  `research/results/chat_quality_identity_v1.json`.
+- **Identity adapter v2 (replay)**: 339 rows, 60 more steps. Identity **6/6**,
+  capability back to **7/8**, small talk **10/10**, total **52/60 = 86.7%**.
+  But safety benign drops 10/10 → 8/10, factual 8/8 → 7/8, instruction 6/8 →
+  5/8. Not a clean chat release; the suite is now a dev set. Report:
+  `research/results/chat_quality_identity_v2.json`.
+- **Authored code holdout (24 tasks)**: independently authored, 8 implement +
+  16 repair, all solutions pass and all starters fail. beta-2.0 **11/24**,
+  update6 **11/24**, delta **0**, same 13 failures. The HumanEval +1 does not
+  transfer. Report: `research/results/authored_code_delta.json`; notes:
+  `docs/AUTHORED_CODE_HOLDOUT.md`.
+- **Next chat step**: add safety/factual/instruction replay, build a fresh
+  held-out chat set, and promote only if it beats base without safety loss.
 - **Next continual-learning step**: do not seed-shop; enlarge the evaluation or
   change the update objective. HE has only 50 clean tasks (50-99), so the next
   stronger test is a larger independently authored code holdout plus the
