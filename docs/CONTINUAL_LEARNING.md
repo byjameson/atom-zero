@@ -112,6 +112,27 @@ with the alpha-0.75 base at 0.75 / 0.25:
 The second update adds no new-skill gain and loses one retention task. It is
 **rejected**; no multi-update promotion.
 
+### L2-SP anchored update
+
+`train_sft_lora.py` now supports `--init-adapter` and `--l2sp`: start from the
+alpha-0.75 adapter and penalise drift of the trainable adapter weights from
+their initial values. Training: update-2 data, 30 steps, rank 32, lr 5e-6,
+L2-SP 0.1.
+
+| slice | baseline | L2-SP update |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **26/50** (+1) |
+| MBPP 11–40 | 12/30 | **11/30** (-1) |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": false},
+ "verdict": "rejected"}
+```
+
+L2-SP produces the first **new-skill gain** (+1), but loses one retention task.
+The strict gate rejects it. A stronger anchor / shorter update or a KL-based
+constraint is the next attempt.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

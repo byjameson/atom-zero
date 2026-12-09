@@ -157,3 +157,17 @@ def test_multi_update_from_075_is_rejected() -> None:
     assert report["gate"]["passed"] is False
     assert report["update2"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
 
+
+def test_l2sp_update_is_rejected_by_retention() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_l2sp_update2_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["l2sp"]["new"]["passed"] > report["baseline"]["new"]["passed"]
+    assert report["l2sp"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
+

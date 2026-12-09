@@ -101,6 +101,10 @@ def main() -> int:
                         help="quantize an fp16 checkpoint to NF4 at load time")
     parser.add_argument("--no-grad-checkpoint", action="store_true",
                         help="disable gradient checkpointing for speed")
+    parser.add_argument("--init-adapter", default="",
+                        help="initialise LoRA weights from this PEFT adapter")
+    parser.add_argument("--l2sp", type=float, default=0.0,
+                        help="L2-SP penalty toward the initial adapter")
     args = parser.parse_args()
 
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
@@ -155,6 +159,30 @@ def main() -> int:
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                         "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(model, config)
+    if args.init_adapter:
+        from safetensors.torch import load_file
+        state = load_file(
+            Path(args.init_adapter) / "adapter_model.safetensors")
+        import re
+        state = {
+            re.sub(r"\.lora_([AB])\.weight$",
+                   r".lora_\1.default.weight", key): value
+            for key, value in state.items()
+        }
+        loaded = model.load_state_dict(state, strict=False)
+        print(json.dumps({
+            "init_adapter": args.init_adapter,
+            "missing": len(loaded.missing_keys),
+            "unexpected": len(loaded.unexpected_keys),
+        }), flush=True)
+    reference = {}
+    if args.l2sp > 0:
+        reference = {name: param.detach().clone()
+                     for name, param in model.named_parameters()
+                     if param.requires_grad}
+        print(json.dumps({"l2sp": args.l2sp,
+                          "reference_tensors": len(reference)},
+                         ), flush=True)
     if args.no_grad_checkpoint:
         try:
             model.gradient_checkpointing_disable()
@@ -188,6 +216,12 @@ def main() -> int:
                 loss = torch.nn.functional.cross_entropy(
                     logits[:, :-1].reshape(-1, logits.size(-1)),
                     labels[:, 1:].reshape(-1), ignore_index=-100)
+                if args.l2sp > 0:
+                    penalty = sum(
+                        ((param - reference[name]) ** 2).sum()
+                        for name, param in model.named_parameters()
+                        if param.requires_grad)
+                    loss = loss + args.l2sp * penalty
             (loss / args.grad_accum).backward()
             total_loss += float(loss.detach())
             seen += int(mask.sum())
