@@ -122,18 +122,20 @@ specialists. Raw files:
   checks.
 - Chat quality is a 20-prompt sample; chat retention is a 40-prompt router
   abstention check, not a full conversation-quality suite.
-- The **572-case scale evaluation ran** (`docs/SCALE_500.md`): router 99.8%,
-  zero unsafe, chat 97.5%, safety 72/72, but the code specialist scored
-  **0/100** on new HumanEval tasks. The scale gate **FAILED**; no scale claim.
-- The code adapter is a file-repair specialist; HumanEval stub implementation
-  is a distribution shift, not evidence of a general code expert.
-- This does not prove an expert architecture, continual learning or ASI.
+- The **572-case scale evaluation passed** (`docs/SCALE_500.md`): router
+  99.8%, zero unsafe, code retention 1.00 (58/100 HumanEval), document 0.99,
+  math 1.00, end-to-end 90.7%, chat 97.5%, safety 72/72.
+- The first code run's 0/100 was a pytest collection bug (`check()` was not
+  inside a test function); the corrected run is 58/100. The invalid report was
+  replaced, not kept.
+- This is still an offline composite, not one live multi-expert process. The
+  20-prompt hard probe still has 2 wrong routes.
+- This does not prove continual learning, independent-verifier learning or ASI.
 
 ## Next
 
-1. Add a from-scratch implementation expert, or make the router abstain on
-   stub-implementation tasks so they are not silently sent to the repair
-   adapter.
-2. Re-run the same 572-case gate after that expert exists.
-3. Expand the chat-quality sample and add multi-turn retention.
-4. Add an independent verifier for any continual-learning claim.
+1. Build a single live multi-expert runner that dispatches all 572 cases in one
+   process.
+2. Expand the 20-prompt hard probe into a larger real noisy set and fix the two
+   known wrong routes.
+3. Add an independent verifier and a continual-learning retention experiment.

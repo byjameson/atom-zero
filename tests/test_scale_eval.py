@@ -19,3 +19,18 @@ def test_document_set_is_the_authored_100() -> None:
     assert len(rows) == 100
     assert all(row["domain"] == "document" for row in rows)
     assert all(row["passed"] for row in rows)
+
+
+def test_scale_report_gate_passes() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/scale_eval_500.json").read_text(
+            encoding="utf-8"))
+    assert report["gate"]["passed"] is True
+    assert report["code_pass_rate"] > 0
+    assert report["routing"]["unsafe"] == 0
+    assert report["specialists"]["code"]["retention"] == 1.0
+

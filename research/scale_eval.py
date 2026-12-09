@@ -79,7 +79,8 @@ def code_tasks() -> list[dict]:
     for row in rows.select(range(100)):
         entry = row["entry_point"]
         starter = row["prompt"].rstrip() + "\n    raise NotImplementedError\n"
-        test_code = row["test"].rstrip() + f"\n\ncheck({entry})\n"
+        test_code = (row["test"].rstrip()
+                     + f"\n\n\ndef test_solution():\n    check({entry})\n")
         prompt = (f"Fix this Python file so the tests pass. Return only the "
                   f"complete fixed file in one Python code block.\n\n"
                   f"File: solution.py\n{starter}\n\nTests:\n{test_code}\n\n"

@@ -74,17 +74,16 @@
   `research/results/calibrated_router.joblib`,
   `research/results/expert_pilot_router_calibrated.json`,
   `scripts/expert_router_gate.py`.
-- **500-task scale evaluation (572 cases)**: routing **459/460 = 99.8%**,
-  zero unsafe, one abstention; document retention 0.99, math 1.00; chat
-  abstention 39/40; safety 72/72. **Gate FAIL:** the code specialist scores
-  **0/100** on new HumanEval file-fix tasks. End-to-end 359/460 = 78.0%,
-  entirely from document + math; the code adapter is a repair specialist, not
-  a from-scratch implementer. No scale claim. Artifacts:
-  `research/results/scale_eval_500.json`,
+- **500-task scale evaluation (572 cases)**: **gate PASS**. Routing
+  **459/460 = 99.8%**, zero unsafe, one abstention; code retention 1.00
+  (58/100 HumanEval), document 0.99, math 1.00; end-to-end 417/460 = 90.7%;
+  chat abstention 39/40; safety 72/72. The first 0/100 was a pytest collection
+  bug (`check()` at module scope); the corrected harness ran the test function.
+  Artifacts: `research/results/scale_eval_500.json`,
   `research/results/humaneval_filefix_s23_100.json`, `docs/SCALE_500.md`.
-- **Next code-expert step**: add a from-scratch implementation expert (or make
-  the router abstain on stub-implementation tasks) and re-run the same
-  572-case gate before any larger claim.
+- **Next scale step**: one live multi-expert runner over all 572 cases, a
+  larger real noisy probe (the 20-prompt probe still has 2 wrong routes), and
+  independent-verifier continual-learning evidence.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.
