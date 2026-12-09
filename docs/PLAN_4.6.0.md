@@ -27,11 +27,18 @@ the real tests, and keeping only compiling variants that fail. No OOD task
 - Base: `byjameson/atom-zero-1.5b`
 - LoRA rank 32, alpha 64, 1,200 steps, seq 512, batch 1, grad-accum 8,
   lr 1e-4, seed 13/17/23
-- Platform: Kaggle GPU (T4 x2; AWS account is on the free plan and cannot
-  launch GPU instances). Notebook:
-  `gkhanava/atom-zero-4-6-code-lora-v3`,
-  <https://www.kaggle.com/code/gkhanava/atom-zero-4-6-code-lora-v3>
-- Outputs: one PEFT adapter per seed, then OOD-B eval per seed.
+- Platform: Kaggle GPU (T4 x2) was the first choice. The v2 kernel produced
+  0 B of output after 80+ minutes, so the run fell back to the pre-agreed
+  order. AWS `eu-north-1` returned `InsufficientInstanceCapacity` for
+  `g6.xlarge`, `g6.2xlarge`, `g5.xlarge`, `g4dn.xlarge` and
+  `g4dn.2xlarge` in every AZ, and the SCP denies other regions. The run
+  therefore uses three Vast.ai RTX 4090 instances, one pre-registered seed
+  each, with the identical data and training arguments below.
+- Data for the GPU job: private Hub dataset
+  `byjameson/atom-zero-code-sft-v3-22k` (`train.jsonl`, 22,317 rows),
+  checksum-verified by row count on each instance.
+- Outputs: one PEFT adapter per seed, then OOD-A (fresh + tool gate),
+  clean OOD-B, and the authored 24-task holdout per seed.
 
 ## Gate
 

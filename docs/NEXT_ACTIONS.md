@@ -52,9 +52,12 @@
   (`docs/PREREG_ROUTER_V5.md`).
 - **4.6 candidate**: code LoRA v3, 22,317 rows (20,432 v2 corpus + 1,885
   verified repair pairs), rank 32, 1,200 steps, 3 seeds. Pre-registered in
-  `docs/PLAN_4.6.0.md`; Kaggle kernel
-  `gkhanava/atom-zero-4-6-code-lora-v3` is running. Gate: all 3 seeds clean
-  OOD-B >=10/28, OOD-A >=9/30, authored 24-task >=12/24.
+  `docs/PLAN_4.6.0.md`. Kaggle v2 stalled with 0 B output for 80+ minutes and
+  AWS `eu-north-1` had no GPU capacity, so the pre-agreed fallback runs on
+  three Vast 4090s: seed 13 `65002426`, seed 17 `65002431`, seed 23
+  `65002433` (per-seed adapters and JSONs upload to
+  `byjameson/atom-zero-46-results`). Gate: all 3 seeds clean
+  OOD-B >=10/28, OOD-A >=9/30, authored 24-task >=12/24, tool gate pass.
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.
