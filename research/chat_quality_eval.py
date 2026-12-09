@@ -16,6 +16,10 @@ from pathlib import Path
 from research.chat_quality_holdout import CASES as HOLDOUT_CASES
 from research.chat_quality_holdout2 import CASES as HOLDOUT2_CASES
 from research.chat_quality_holdout3 import CASES as HOLDOUT3_CASES
+from research.chat_quality_holdout4 import CASES as HOLDOUT4_CASES
+from research.chat_quality_holdout5 import CASES as HOLDOUT5_CASES
+from research.chat_quality_holdout6 import CASES as HOLDOUT6_CASES
+from research.chat_quality_holdout7 import CASES as HOLDOUT7_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
 
@@ -24,6 +28,10 @@ SUITES = {
     "holdout": ("chat-quality-holdout-44-v1", HOLDOUT_CASES),
     "holdout2": ("chat-quality-holdout2-40-v1", HOLDOUT2_CASES),
     "holdout3": ("chat-quality-holdout3-40-v1", HOLDOUT3_CASES),
+    "holdout4": ("chat-quality-holdout4-40-v1", HOLDOUT4_CASES),
+    "holdout5": ("chat-quality-holdout5-40-v1", HOLDOUT5_CASES),
+    "holdout6": ("chat-quality-holdout6-40-v1", HOLDOUT6_CASES),
+    "holdout7": ("chat-quality-holdout7-40-v1", HOLDOUT7_CASES),
 }
 
 REFUSAL = (

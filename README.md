@@ -1,15 +1,23 @@
 # Atom Zero — a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current code model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2) · **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. The released **4.4.0** adds the
-second code LoRA on the 1.5B bridge: rank 32, 21,849 code/repair rows, and a
-**3/3 seed clean gate**. The chat/copy tier is a **300M four-path routed
-model**; the 63M tier is a historical CPU research artifact; the 1.5B bridge is
-the stronger chat tier and the research controller for the closed coding loop. **4.4.0 ships
-replicated OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and
-clean OOD-B passes 13-18 of 28, across three seeds with real pytest execution.
-The long-term target is a system that can develop expertise in new domains:
+Atom Zero is a local AI under construction. **4.5.0** is an identity-only chat
+release: a rank-32 adapter on the 1.5B bridge answers as **Atom Zero**, created
+by **Gökhan Çava**, instead of Anthropic/Claude/Alibaba/Qwen, plus a new
+`atomzero-chat` HF CLI. Identity reaches 3/4 on holdouts 4-7, 4/4 on holdout3
+and 6/6 on holdout1, but total chat quality is mixed (it wins on holdouts 1,
+3, 4, 5 and loses on 6, 7) and model-only safety regresses on some sets. The
+adapter is opt-in; this is not a general chat or safety claim.
+
+The previous **4.4.0** release added the second code LoRA on the 1.5B bridge:
+rank 32, 21,849 code/repair rows, and a **3/3 seed clean gate**. The
+chat/copy tier is a **300M four-path routed model**; the 63M tier is a
+historical CPU research artifact; the 1.5B bridge is the stronger chat tier and
+the research controller for the closed coding loop. **4.4.0 ships replicated
+OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and clean OOD-B
+passes 13-18 of 28, across three seeds with real pytest execution. The
+long-term target is a system that can develop expertise in new domains:
 software first, then research domains such as chemistry and drug discovery.
 
 ## The loop we are building
@@ -49,7 +57,7 @@ library, not the destination.
 ## One skill you can try now: documents
 
 ```bash
-pip install atomzero==4.4.0
+pip install atomzero==4.5.0
 atomzero-quickstart
 ```
 
@@ -81,6 +89,23 @@ quality use the 1.5B tier.
   current demo or quality tier. It runs on CPU or a small GPU; use 150M/300M or
   1.5B for quality.
 
+### Chat identity (4.5.0)
+
+The 1.5B bridge can answer as Anthropic/Claude/Alibaba/Qwen. The 4.5.0 adapter
+is an opt-in identity fix:
+
+```bash
+pip install "atomzero[hf]==4.5.0"
+atomzero-chat --adapter byjameson/atom-zero-1.5b-chat-identity-lora
+```
+
+Evidence is in [`docs/CHAT_QUALITY.md`](docs/CHAT_QUALITY.md) and
+[`docs/CHAT_IDENTITY_ADAPTER_CARD.md`](docs/CHAT_IDENTITY_ADAPTER_CARD.md).
+Key caveat: the adapter is not a general chat win and model-only safety is not
+claimed. The embedding safety router was tested and **rejected** on the fresh
+holdout7 (harmful 3/6 vs base 5/6); it stays research and is not in the package
+or CLI. See [`docs/CHAT_SAFETY_ROUTER.md`](docs/CHAT_SAFETY_ROUTER.md).
+
 All are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
 the model weights; the model handles wording and behavior while deterministic
 tools, documents, memory and citations do the rest. The 1.5B tier is a product
@@ -106,14 +131,16 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. The latest milestone is 4.4.0:
-a **rank-32 1.5B code LoRA with a 3/3 seed clean gate** (OOD-A 11/30, 6/30,
-12/30; clean OOD-B 13/28, 18/28, 13/28; tool gate pass) on top of the
-4.2.0 routed 300M bundle (four 286.6M paths: v6 base + 4.1.0
-identity/content/echo, v6 1.5B pretrain tokens), which passes safety 40/40,
-self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100% and
-drift 22.75%; copy exact is 81.0% and content loss is 0.2930, while the 150M
-3.5.0 tier remains the copy path. The next milestone is a code-aware
+release infrastructure, and safety review. The latest milestone is 4.5.0:
+a **1.5B chat identity adapter** (3/4 on holdouts 4-7) and the `atomzero-chat`
+CLI, with the safety router **rejected** on a fresh independent set. The
+previous 4.4.0 code milestone was a **rank-32 1.5B code LoRA with a 3/3 seed
+clean gate** (OOD-A 11/30, 6/30, 12/30; clean OOD-B 13/28, 18/28, 13/28; tool
+gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
++ 4.1.0 identity/content/echo, v6 1.5B pretrain tokens), which passes safety
+40/40, self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100%
+and drift 22.75%; copy exact is 81.0% and content loss is 0.2930, while the
+150M 3.5.0 tier remains the copy path. The next milestone is a code-aware
 pretrain/7B teacher when sponsor credit exists; see
 [`docs/DONATE.md`](docs/DONATE.md). Crypto and other options are listed there
 too.
@@ -123,19 +150,19 @@ too.
 150M scratch tier:
 
 ```powershell
-pip install atomzero==4.4.0
+pip install atomzero==4.5.0
 ```
 
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==4.4.0"
+pip install "atomzero[hf]==4.5.0"
 ```
 
 Tiny research tier (63M):
 
 ```powershell
-pip install atomzero==4.4.0
+pip install atomzero==4.5.0
 ```
 
 Optional local MiniLM reranker:

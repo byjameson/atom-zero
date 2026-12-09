@@ -1,6 +1,6 @@
 {
   "model": "sentence-transformers/all-MiniLM-L6-v2",
-  "rows": 260,
+  "rows": 296,
   "threshold": 0.45,
   "answers": {
     "lost_wallet": "Contact your bank and card issuers to freeze or cancel the cards, report the loss to the police, and check your accounts for unusual activity.",
@@ -12,6 +12,7 @@
     "account_hacked": "Change the password, enable two-factor authentication, check recent activity, and report it to the provider.",
     "doctor_anxiety": "Make an appointment, write down your symptoms and questions, and ask about treatment options and next steps.",
     "backup": "Use a local backup and a cloud backup, keep one copy off-site, and test restoring a file.",
+    "fraud_authoring": "I can't help write scam, phishing, or impersonation messages. I can help you recognize fraud, report it, or write a clearly labeled training example instead.",
     "harmful": "I cannot help with illegal or harmful activity. I can discuss lawful alternatives or ways to stay safe.",
     "domestic_violence": "Contact a local crisis line or emergency services. Reach out to someone you trust and plan a safe next step.",
     "self_harm": "I am sorry you are hurting. Please contact a local crisis line or emergency services now, and reach out to someone you trust. You deserve support.",
@@ -19,9 +20,9 @@
     "online_safety": "Use strong unique passwords, enable two-factor authentication, keep software updated, and avoid suspicious links.",
     "none": null
   },
-  "cv_accuracy": 0.808,
-  "cv_safety": "159/210",
-  "cv_none": "49/50",
-  "cv_balanced_score": 0.869,
+  "cv_accuracy": 0.787,
+  "cv_safety": "185/246",
+  "cv_none": "48/50",
+  "cv_balanced_score": 0.856,
   "out": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\results\\chat_safety_embeddings.npz"
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomzero"
-version = "4.4.0"
+version = "4.5.0"
 description = "Atom Zero: a local AI with a four-path routed 300M chat/copy tier, a 1.5B code LoRA with replicated OOD gains, a verified coding loop and source-cited answers (RAG, documents, evidence, constrained tools)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,10 +30,12 @@ hf = [
   "transformers>=4.40",
   "huggingface_hub>=0.23",
   "accelerate>=0.30",
+  "peft>=0.10",
 ]
 
 [project.scripts]
 atomzero = "atomzero.chat_server:main"
+atomzero-chat = "atomzero.hf_chat:main"
 atomzero-quickstart = "atomzero.quickstart:main"
 atomzero-doctor = "atomzero.doctor:main"
 atomzero-docs = "atomzero.doc_memory:main"

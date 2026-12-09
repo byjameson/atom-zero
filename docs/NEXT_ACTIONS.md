@@ -3,6 +3,13 @@
 > The rank-32 1.5B code LoRA passed the clean OOD-B bar on **3/3 seeds**
 > (13/28, 18/28, 13/28); OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool
 > gate pass. Seed 23 is the published adapter. No ASI/RSI claim.
+>
+> **4.5.0 release candidate (not published):** identity-only. The 1.5B chat
+> identity LoRA fixes identity (3/4 on holdouts 4-7, 6/6 on holdout1) but total
+> chat is mixed and model-only safety regresses on some sets. The embedding
+> safety router passed authored holdouts 5-6, then failed the independent
+> holdout7 (31/40, benign 14/14, harmful 3/6 vs base 5/6) and stays research.
+> No safety-router claim, no ASI/RSI claim, no demo.
 
 # Next actions (2026-12-09)
 
@@ -18,6 +25,13 @@
   <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>,
   Reddit r/LocalLLM / r/Qwen_AI / r/LLMDevs. Medium skipped after a save
   error (per policy, no forced post).
+- **4.5.0 candidate**: identity-only chat adapter + `atomzero-chat` CLI;
+  `tests` 2264 pass; packaging and publish pending owner confirmation. The
+  safety router is **not** included.
+- **Router rejection**: authored holdouts 5-6 passed, but an independent audit
+  found near-training prompts and guard errors; the fresh holdout7 scored
+  31/40 with benign 14/14 but harmful **3/6 vs base 5/6**. The frozen gate
+  failed; the router stays research (`docs/PREREG_ROUTER_V4.md`).
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.
@@ -238,6 +252,12 @@
   raw 30/59), so the rejection is a capability-transfer failure, not forgetting. Report:
   `research/results/continual_json_sequence.json`; notes:
   `docs/JSON_FAMILY_SEQUENCE.md`.
+- **JSON repair objective (rejected)**: 16 verified repair pairs + 12 canonical
+  rows, 20 steps, seed 137. JSON holdout **5/8** = baseline; family gate fails
+  (required 7/8). Retention passes (HE **28/50**, standard MBPP **12/30**,
+  corrected clean **29/57**), but the target family did not move, so the HE +1
+  is a side effect, not a capability gain. Report:
+  `research/results/continual_json_repair_gate.json`.
 - **Next continual-learning objective**: do not tune seeds/steps on the failed
   JSON update. Change the objective: verified self-generated solutions or
   repair pairs inside the new family, with the same pre-registered full gate.

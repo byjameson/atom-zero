@@ -60,8 +60,10 @@ class HFBackend:
 
     def __init__(self, model_dir: str | Path, *, device: str | None = None,
                  dtype: str = "float16", load_4bit: bool = False,
-                 max_new: int = 128, system: str = ATOMZERO_SYSTEM):
+                 max_new: int = 128, system: str = ATOMZERO_SYSTEM,
+                 adapter_dir: str | Path | None = None):
         self.model_dir = str(model_dir)
+        self.adapter_dir = str(adapter_dir) if adapter_dir else ""
         self.device = resolve_device(device)
         self.dtype = dtype
         self.load_4bit = bool(load_4bit) and self.device.startswith("cuda")
@@ -94,6 +96,15 @@ class HFBackend:
         self._tokenizer = tokenizer
         self._model = AutoModelForCausalLM.from_pretrained(
             self.model_dir, **kwargs)
+        if self.adapter_dir:
+            try:
+                from peft import PeftModel
+            except ImportError as exc:
+                raise RuntimeError(
+                    'peft is required for adapter_dir; install "atomzero[hf]"'
+                ) from exc
+            self._model = PeftModel.from_pretrained(
+                self._model, self.adapter_dir)
         if not self.load_4bit and self.device == "cpu":
             self._model.to("cpu")
         self._model.eval()

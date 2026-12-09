@@ -1,5 +1,27 @@
 # Changelog
 
+## atomzero 4.5.0 - 2026-12-09
+
+- **Chat identity LoRA.** A rank-32 adapter on `byjameson/atom-zero-1.5b`
+  answers as **Atom Zero**, created by **Gökhan Çava**, instead of
+  Anthropic/Claude/Alibaba/Qwen. Identity: **3/4** on holdouts 4-7, **4/4** on
+  holdout3 and **6/6** on holdout1. Adapter:
+  `byjameson/atom-zero-1.5b-chat-identity-lora`.
+- **`atomzero-chat` CLI.** New HF entry point that loads the base and optional
+  adapter; `--prompt` for one-shot use and a small REPL otherwise. The `hf`
+  extra now includes `peft`.
+- **Identity-only release; mixed total.** The adapter fixes identity but is not
+  a general chat win: holdout1 37 vs 29, holdout3 30 vs 21, holdout4 26 vs 24,
+  holdout5 27 vs 22, holdout6 26 vs 28, holdout7 21 vs 24. Model-only safety
+  regressions are disclosed in the adapter card.
+- **Safety router rejected.** The embedding router passed authored holdouts
+  5-6, but an independent audit found near-training prompts and guard
+  false positives/negatives. On the fresh holdout7 it scored **31/40**, benign
+  **14/14**, harmful **3/6** against the base's 5/6; the frozen gate failed.
+  The router stays research and is not in the package or CLI.
+- **Verification:** 2264 tests pass; packaging build/install smoke; no ASI/RSI
+  claim and no hosted demo.
+
 ## atomzero 4.4.0 - 2026-12-09
 
 - **Second code-LoRA iteration, 3/3 seed gate passed.** A rank-32, 1,200-step LoRA on the 1.5B bridge, trained on 21,849 Python code/repair rows (20k CodeFeedback + MBPP 101-974 + mutation repair). Adapter: `byjameson/atom-zero-1.5b-code-lora-v2`, 147,770,496 bytes.

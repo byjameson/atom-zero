@@ -80,3 +80,45 @@ def test_json_sequence_is_rejected_at_step1() -> None:
     assert retention["update1"]["clean_raw"]["passed"] == 30
     assert retention["gate"]["clean_min"] == 29
     assert retention["gate"]["passed"] is True
+
+
+def test_json_repair_objective_ties_baseline() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+
+    def load(name: str) -> dict:
+        data = json.loads(
+            (root / "research/results" / name).read_text(encoding="utf-8"))
+        return {
+            "passed": data["passed"],
+            "failures": [row["name"] for row in data["results"]
+                         if not row["success"]],
+        }
+
+    baseline = load("authored_json_baseline_kl2.json")
+    repair = load("authored_json_repair_objective.json")
+    assert baseline["passed"] == 5
+    assert repair["passed"] == 5
+    assert baseline["failures"] == repair["failures"]
+
+
+def test_json_repair_full_gate_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_json_repair_gate.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["family_gate"]["passed"] is False
+    assert report["family_gate"]["repair"]["passed"] == 5
+    assert report["family_gate"]["requires"] == 7
+    retention = report["retention"]
+    assert retention["gate"]["passed"] is True
+    assert retention["update"]["new"]["passed"] == 28
+    assert retention["update"]["retention"]["passed"] == 12
+    assert retention["update"]["clean"]["passed"] == 29
+    assert retention["update"]["clean_raw"]["passed"] == 30

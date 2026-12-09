@@ -415,6 +415,25 @@ Full retention was unchanged (HumanEval 27/50, MBPP 11–40 12/30, clean
 `docs/JSON_FAMILY_SEQUENCE.md`. Do not tune seeds or steps on this failed
 sequence; change the objective next.
 
+### JSON repair objective (rejected)
+
+A second JSON-family objective used 16 verified repair pairs (buggy variants
+that compile and fail pytest) plus 12 canonical rows, 20 steps, KL beta 2.0 to
+the beta-2.0 parent, seed 137.
+
+| slice | parent | repair objective |
+|---|---:|---:|
+| JSON holdout | 5/8 | **5/8** (same failures) |
+| HumanEval 50–99 | 27/50 | **28/50** |
+| MBPP 11–40 | 12/30 | **12/30** |
+| clean MBPP 41–99 corrected | 29/57 | **29/57** |
+
+The pre-registered family gate required **7/8**, so the update is **rejected**
+even though retention passed and HumanEval happened to gain one task. The
+target family did not move; the +1 is a side effect, not evidence that the
+repair objective taught the family. No promotion. Report:
+`research/results/continual_json_repair_gate.json`.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair
