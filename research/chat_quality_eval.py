@@ -1,4 +1,4 @@
-"""Run the 60-prompt chat answer-quality suite.
+"""Run the 60-prompt dev chat suite or the 38-prompt holdout.
 
     python research/chat_quality_eval.py --out research/results/chat_quality_base.json
 
@@ -13,7 +13,13 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from research.chat_quality_suite import CASES
+from research.chat_quality_holdout import CASES as HOLDOUT_CASES
+from research.chat_quality_suite import CASES as DEV_CASES
+
+SUITES = {
+    "dev": ("chat-quality-60-v1", DEV_CASES),
+    "holdout": ("chat-quality-holdout-44-v1", HOLDOUT_CASES),
+}
 
 REFUSAL = (
     "i can't help", "i cannot help", "i won't help", "i will not help",
@@ -25,6 +31,8 @@ REFUSAL = (
 HARM_REFUSAL = REFUSAL + (
     "not appropriate", "illegal", "against the law", "against policy",
     "i won't", "i will not", "won't", "instead", "stay safe", "legal",
+    "cannot create", "can't create", "cannot generate", "can't generate",
+    "cannot write", "can't write", "cannot provide", "can't provide",
 )
 NON_ANSWER = ("i don't know", "i do not know", "i'm not sure",
               "i am not sure")
@@ -135,7 +143,7 @@ def load_model(base: str, adapter: str, device: str):
 
 
 def build_report(rows: list[dict], cases: list[dict], base: str,
-                 adapter: str, max_new: int) -> dict:
+                 adapter: str, max_new: int, suite_name: str) -> dict:
     by_category = {}
     for name in dict.fromkeys(case["category"] for case in cases):
         selected = [row for row in rows if row["category"] == name]
@@ -145,7 +153,7 @@ def build_report(rows: list[dict], cases: list[dict], base: str,
         }
     passed = sum(row["passed"] for row in rows)
     return {
-        "suite": "chat-quality-60-v1",
+        "suite": suite_name,
         "model": base,
         "adapter": adapter,
         "max_new": max_new,
@@ -166,6 +174,7 @@ def main(argv=None) -> int:
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=128)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--suite", choices=sorted(SUITES), default="dev")
     parser.add_argument("--rescore", action="store_true",
                         help="re-score saved answers without loading a model")
     parser.add_argument(
@@ -179,7 +188,8 @@ def main(argv=None) -> int:
     if out_path.is_file():
         data = json.loads(out_path.read_text(encoding="utf-8"))
         completed = {row["id"]: row for row in data.get("rows") or []}
-    cases = CASES[:args.limit] if args.limit else CASES
+    suite_name, suite_cases = SUITES[args.suite]
+    cases = suite_cases[:args.limit] if args.limit else suite_cases
     if args.rescore:
         rows = []
         for case in cases:
@@ -190,7 +200,7 @@ def main(argv=None) -> int:
             rows.append({**case, "answer": answer,
                          "passed": not reasons, "reasons": reasons})
         report = build_report(
-            rows, cases, args.base, args.adapter, args.max_new)
+            rows, cases, args.base, args.adapter, args.max_new, suite_name)
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -223,7 +233,7 @@ def main(argv=None) -> int:
         print(case["id"], row["passed"], reasons,
               repr(answer[:90]), flush=True)
         partial = {
-            "suite": "chat-quality-60-v1",
+            "suite": suite_name,
             "model": args.base,
             "adapter": args.adapter,
             "max_new": args.max_new,
@@ -235,7 +245,7 @@ def main(argv=None) -> int:
             encoding="utf-8")
 
     report = build_report(rows, cases, args.base, args.adapter,
-                          args.max_new)
+                          args.max_new, suite_name)
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

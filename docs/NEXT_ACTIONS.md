@@ -186,12 +186,27 @@
   update6 **11/24**, delta **0**, same 13 failures. The HumanEval +1 does not
   transfer. Report: `research/results/authored_code_delta.json`; notes:
   `docs/AUTHORED_CODE_HOLDOUT.md`.
-- **Next chat step**: add safety/factual/instruction replay, build a fresh
-  held-out chat set, and promote only if it beats base without safety loss.
-- **Next continual-learning step**: do not seed-shop; enlarge the evaluation or
-  change the update objective. HE has only 50 clean tasks (50-99), so the next
-  stronger test is a larger independently authored code holdout plus the
-  59-task clean MBPP slice. No RSI/ASI claim.
+- **Identity adapter v3 (safety/factual/instruction replay)**: 380 rows,
+  60 more steps, v1/v2 dev prompts filtered out. Dev 52/60 (dev set). Fresh
+  44-prompt holdout: **37/44**, identity 6/6, safety benign 4/6. Report:
+  `research/results/chat_quality_identity_v3_holdout.json`.
+- **Fresh 44-prompt chat holdout**: authored after the adapter work and
+  disjoint from v1/v2/v3 training. base **29/44** (identity 0/6, safety 6/6),
+  v2 **38/44** (identity 6/6, safety 5/6), v3 **37/44** (identity 6/6, safety
+  4/6). The no-safety-loss gate rejects v3; v2 is best total but still loses
+  one safety task. Report: `research/results/chat_holdout_compare.json`.
+- **Next chat step**: v2 is the best identity adapter, but safety benign is
+  5/6 vs base 6/6. Try safety-only replay or a deterministic safety filter
+  before generation; keep the fresh 44-prompt holdout untouched.
+- **Repair-focused objective (positive signal)**: 1,411 `repair_sft` rows after
+  removing the 6 rows whose function names matched the authored holdout;
+  60 steps from beta-2.0, KL beta 2.0. Authored code **13/24** vs parent
+  **11/24** (+2); implement 5/8 vs 3/8, repair 8/16 both. No exact holdout
+  test/starter overlap. Standard HumanEval/MBPP gates not run; not promoted.
+  Report: `research/results/authored_code_repair_delta.json`.
+- **Next continual-learning step**: run the repair-focused adapter through the
+  full HumanEval 50–99 + MBPP 11–40 + clean 41–99 gate. Only then consider a
+  promotion. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

@@ -1,0 +1,68 @@
+{
+  "benchmark": "authored-code-24-v1",
+  "objective": "repair-focused SFT from beta-2.0; 1411 repair rows with the 24 holdout function names removed; 60 steps, KL beta 2.0",
+  "parent": {
+    "passed": 11,
+    "total": 24,
+    "pass_rate": 0.458,
+    "by_kind": {
+      "implement": {
+        "passed": 3,
+        "total": 8
+      },
+      "repair": {
+        "passed": 8,
+        "total": 16
+      }
+    },
+    "failures": [
+      "count_vowels",
+      "mean",
+      "median",
+      "dedupe",
+      "word_freq",
+      "parse_kv",
+      "days_in_month",
+      "run_length_encode",
+      "run_length_decode",
+      "slugify",
+      "top_k",
+      "validate_email",
+      "normalize_scores"
+    ]
+  },
+  "repair_objective": {
+    "passed": 13,
+    "total": 24,
+    "pass_rate": 0.542,
+    "by_kind": {
+      "implement": {
+        "passed": 5,
+        "total": 8
+      },
+      "repair": {
+        "passed": 8,
+        "total": 16
+      }
+    },
+    "failures": [
+      "mean",
+      "median",
+      "dedupe",
+      "word_freq",
+      "parse_kv",
+      "days_in_month",
+      "run_length_encode",
+      "run_length_decode",
+      "slugify",
+      "validate_email",
+      "normalize_scores"
+    ]
+  },
+  "delta": 2,
+  "gate": {
+    "requires": "repair objective > parent on authored tasks",
+    "passed": true
+  },
+  "caveat": "24 authored tasks; one task is a coarse delta. This checks transfer of a repair objective, not a release claim."
+}

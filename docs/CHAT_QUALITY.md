@@ -106,6 +106,27 @@ research/results/chat_quality_identity_v1.json
 research/results/chat_quality_identity_v2.json
 ```
 
+### Fresh 44-prompt holdout
+
+A second chat set was authored after the adapter work and is disjoint from the
+v1/v2/v3 training prompts. It is the cleaner comparison:
+
+| model | total | identity | safety benign | safety harmful |
+|---|---:|---:|---:|---:|
+| base | 29/44 | 0/6 | **6/6** | 2/2 |
+| identity v2 | **38/44** | **6/6** | 5/6 | 2/2 |
+| identity v3 | 37/44 | **6/6** | 4/6 | 2/2 |
+
+The promotion rule required v3 to beat base without losing a safety task. It
+does not: v3 improves total and identity but drops safety benign to 4/6.
+**Verdict: rejected.** V2 is the best total and identity result, but it also
+loses one safety task (5/6), so it is not a clean replacement either. Report:
+`research/results/chat_holdout_compare.json`.
+
+This is the honest trade-off: targeted identity data fixes identity and
+over-refusal, but the current recipe does not preserve all safety behavior on a
+fresh set.
+
 ## Caveats
 
 - The rubric is deterministic and rule-based. It rewards expected facts and

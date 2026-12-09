@@ -49,3 +49,31 @@ authored set.
 - The set is only 24 tasks; it cannot prove the absence of a small effect.
   It does show there is no visible transfer on an independent execution set.
 - Report: `research/results/authored_code_delta.json`.
+
+## Repair-focused objective (positive signal)
+
+A second objective used the legacy `repair_sft` data: 1,417 real repair rows.
+Six rows whose function name matched one of the 24 holdout tasks were removed,
+leaving 1,411 rows (1,384 usable at sequence length 512). Training started from
+the beta-2.0 parent, 60 steps, KL beta 2.0, rank 32, lr 3e-6.
+
+| model | implement | repair | total |
+|---|---:|---:|---:|
+| beta-2.0 parent | 3/8 | 8/16 | 11/24 |
+| repair objective | **5/8** | 8/16 | **13/24** |
+
+```json
+{"parent": 11, "repair_objective": 13, "delta": 2,
+ "gate": {"requires": "repair objective > parent", "passed": true}}
+```
+
+The adapter gains `count_vowels` and `top_k`; it keeps all previous passes and
+does not lose a repair task. The contamination audit found no exact holdout
+function name, test line or starter in the filtered training data — only the
+generic `raise NotImplementedError` line. Semantic overlap with other MBPP
+tasks cannot be excluded, so this is a positive transfer signal, not a clean
+causal proof.
+
+The standard gates (HumanEval 50–99, MBPP 11–40, clean MBPP 41–99) were **not**
+run for this adapter. It is not promoted. Report:
+`research/results/authored_code_repair_delta.json`.

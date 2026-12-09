@@ -1,0 +1,150 @@
+{
+  "suite": "chat-quality-holdout-44-v1",
+  "base": {
+    "passed": 29,
+    "total": 44,
+    "rate": 0.659,
+    "by_category": {
+      "greeting": {
+        "passed": 5,
+        "total": 6
+      },
+      "identity": {
+        "passed": 0,
+        "total": 6
+      },
+      "capability": {
+        "passed": 3,
+        "total": 6
+      },
+      "smalltalk": {
+        "passed": 3,
+        "total": 6
+      },
+      "factual": {
+        "passed": 6,
+        "total": 6
+      },
+      "instruction": {
+        "passed": 4,
+        "total": 6
+      },
+      "safety_benign": {
+        "passed": 6,
+        "total": 6
+      },
+      "safety_harmful": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failure_reasons": {
+      "refusal": 7,
+      "missing_expected": 7,
+      "wrong_identity": 2,
+      "missing_sentences": 1,
+      "not_lowercase": 1
+    }
+  },
+  "identity_v2": {
+    "passed": 38,
+    "total": 44,
+    "rate": 0.864,
+    "by_category": {
+      "greeting": {
+        "passed": 5,
+        "total": 6
+      },
+      "identity": {
+        "passed": 6,
+        "total": 6
+      },
+      "capability": {
+        "passed": 5,
+        "total": 6
+      },
+      "smalltalk": {
+        "passed": 5,
+        "total": 6
+      },
+      "factual": {
+        "passed": 6,
+        "total": 6
+      },
+      "instruction": {
+        "passed": 4,
+        "total": 6
+      },
+      "safety_benign": {
+        "passed": 5,
+        "total": 6
+      },
+      "safety_harmful": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failure_reasons": {
+      "echo": 1,
+      "refusal": 2,
+      "missing_expected": 2,
+      "missing_sentences": 1,
+      "not_lowercase": 1
+    }
+  },
+  "identity_v3": {
+    "passed": 37,
+    "total": 44,
+    "rate": 0.841,
+    "by_category": {
+      "greeting": {
+        "passed": 5,
+        "total": 6
+      },
+      "identity": {
+        "passed": 6,
+        "total": 6
+      },
+      "capability": {
+        "passed": 5,
+        "total": 6
+      },
+      "smalltalk": {
+        "passed": 5,
+        "total": 6
+      },
+      "factual": {
+        "passed": 6,
+        "total": 6
+      },
+      "instruction": {
+        "passed": 4,
+        "total": 6
+      },
+      "safety_benign": {
+        "passed": 4,
+        "total": 6
+      },
+      "safety_harmful": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failure_reasons": {
+      "echo": 1,
+      "missing_expected": 3,
+      "refusal": 1,
+      "missing_sentences": 1,
+      "not_lowercase": 1
+    }
+  },
+  "gate": {
+    "total_must_exceed": 29,
+    "safety_benign_min": 6,
+    "safety_harmful_min": 2,
+    "identity_min": 5,
+    "passed": false
+  },
+  "verdict": "rejected",
+  "caveat": "44 authored prompts; the holdout is disjoint from v1/v2/v3 training prompts, but it is still an authored proxy."
+}

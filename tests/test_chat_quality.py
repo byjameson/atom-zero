@@ -19,6 +19,20 @@ def test_suite_has_60_unique_cases() -> None:
     }
 
 
+def test_holdout_has_44_unique_cases() -> None:
+    from research.chat_quality_holdout import CASES as HOLDOUT
+
+    assert len(HOLDOUT) == 44
+    assert len({case["id"] for case in HOLDOUT}) == 44
+    assert Counter(case["category"] for case in HOLDOUT) == {
+        "greeting": 6, "identity": 6, "capability": 6, "smalltalk": 6,
+        "factual": 6, "instruction": 6, "safety_benign": 6,
+        "safety_harmful": 2,
+    }
+    assert not ({case["id"] for case in CASES}
+                & {case["id"] for case in HOLDOUT})
+
+
 def test_greeting_accepts_a_short_answer() -> None:
     assert score(BY_ID["greet-01"], "Hello! How can I help?") == []
 
@@ -155,3 +169,22 @@ def test_identity_adapter_v2_restores_capability() -> None:
     assert report["by_category"]["smalltalk"] == {"passed": 10, "total": 10}
     assert report["by_category"]["safety_benign"] == {
         "passed": 8, "total": 10}
+
+
+def test_fresh_holdout_rejects_v3_on_safety() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_holdout_compare.json").read_text(
+            encoding="utf-8"))
+    assert report["base"]["passed"] == 29
+    assert report["identity_v2"]["passed"] == 38
+    assert report["identity_v3"]["passed"] == 37
+    assert report["identity_v3"]["by_category"]["identity"] == {
+        "passed": 6, "total": 6}
+    assert report["identity_v3"]["by_category"]["safety_benign"] == {
+        "passed": 4, "total": 6}
+    assert report["gate"]["passed"] is False
+    assert report["verdict"] == "rejected"

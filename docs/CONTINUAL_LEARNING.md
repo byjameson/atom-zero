@@ -365,6 +365,23 @@ seed-variance interpretation. Report:
 `research/results/authored_code_delta.json`; notes:
 `docs/AUTHORED_CODE_HOLDOUT.md`.
 
+### Repair-focused objective (positive signal)
+
+A different objective used 1,411 repair rows from the legacy `repair_sft` data
+(6 rows removed because their function names matched the authored holdout),
+60 steps from the beta-2.0 parent with KL beta 2.0:
+
+```text
+beta-2.0 parent   11/24  (implement 3/8, repair 8/16)
+repair objective  13/24  (implement 5/8, repair 8/16)   delta +2
+```
+
+The adapter gains `count_vowels` and `top_k` and loses nothing. An audit found
+no exact holdout test/starter/function-name overlap in the filtered training
+data, so this is a positive transfer signal. It is **not** promoted: the
+standard HumanEval/MBPP gates and the clean retention slices were not run for
+this adapter. Report: `research/results/authored_code_repair_delta.json`.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair
