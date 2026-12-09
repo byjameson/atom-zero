@@ -44,6 +44,7 @@ echo "rows $ROWS"
 test "$ROWS" = "22317"
 
 OUT="/workspace/code_lora_v3_s${SEED}"
+ADAPTER="$OUT/adapter"
 python research/train_sft_lora.py \
   --base byjameson/atom-zero-1.5b \
   --data /workspace/data/train.jsonl \
@@ -51,25 +52,57 @@ python research/train_sft_lora.py \
   --steps 1200 --seq 512 --batch 1 --grad-accum 8 --lr 1e-4 \
   --rank 32 --alpha 64 --seed "$SEED"
 
+test -f "$ADAPTER/adapter_config.json"
+echo "adapter files:"; ls -l "$ADAPTER"
+
+# Preserve the trained adapter before any evaluation can fail.
+python - "$SEED" <<'PY'
+import os
+import sys
+
+from huggingface_hub import HfApi
+
+seed = sys.argv[1]
+api = HfApi(token=os.environ["HF_TOKEN"])
+repo = f"byjameson/atom-zero-1.5b-code-lora-v3-s{seed}"
+api.create_repo(repo, private=True, exist_ok=True)
+api.upload_folder(
+    folder_path=f"/workspace/code_lora_v3_s{seed}/adapter",
+    repo_id=repo,
+    commit_message=f"4.6 code LoRA v3 seed {seed} final adapter",
+)
+results = "byjameson/atom-zero-46-results"
+api.create_repo(results, private=True, exist_ok=True)
+log_path = f"/workspace/code_lora_v3_s{seed}/train_log.jsonl"
+if os.path.isfile(log_path):
+    api.upload_file(
+        path_or_fileobj=log_path,
+        path_in_repo=f"train_log_s{seed}.jsonl",
+        repo_id=results,
+        commit_message=f"train log seed {seed}",
+    )
+print("adapter uploaded before eval", flush=True)
+PY
+
 # OOD-A keeps the fresh six + tool gate in the same report.
 python research/controller_eval.py \
   --policy pipeline \
   --base byjameson/atom-zero-1.5b \
-  --adapter "$OUT" --max-new 512 \
+  --adapter "$ADAPTER" --max-new 512 \
   --mbpp-count 30 --mbpp-offset 0 \
   --out "/workspace/ood_a_s${SEED}.json"
 
 python research/controller_eval.py \
   --policy pipeline \
   --base byjameson/atom-zero-1.5b \
-  --adapter "$OUT" --max-new 512 \
+  --adapter "$ADAPTER" --max-new 512 \
   --mbpp-count 30 --mbpp-offset 30 --skip-fresh \
   --out "/workspace/ood_b_s${SEED}.json"
 
 python research/eval_authored_code.py \
   --family code --split holdout \
   --base byjameson/atom-zero-1.5b \
-  --adapter "$OUT" --max-new 512 \
+  --adapter "$ADAPTER" --max-new 512 \
   --out "/workspace/authored_s${SEED}.json"
 
 python - "$SEED" <<'PY'
@@ -110,13 +143,6 @@ from huggingface_hub import HfApi
 
 seed = sys.argv[1]
 api = HfApi(token=os.environ["HF_TOKEN"])
-adapter_repo = f"byjameson/atom-zero-1.5b-code-lora-v3-s{seed}"
-api.create_repo(adapter_repo, private=True, exist_ok=True)
-api.upload_folder(
-    folder_path=f"/workspace/code_lora_v3_s{seed}",
-    repo_id=adapter_repo,
-    commit_message=f"4.6 code LoRA v3 seed {seed}, rank 32, 1,200 steps",
-)
 results_repo = "byjameson/atom-zero-46-results"
 api.create_repo(results_repo, private=True, exist_ok=True)
 for name in (f"ood_a_s{seed}.json", f"ood_b_s{seed}.json",
