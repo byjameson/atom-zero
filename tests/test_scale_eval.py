@@ -243,3 +243,22 @@ def test_fourth_kl_update_is_rejected_on_strict_rule() -> None:
     assert report["update"]["retention"]["passed"] == 12
     assert report["data_disjointness"]["overlap"] == "none"
 
+
+def test_fifth_kl_update_passes_triple_gate() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update6_50x30_clean.json")
+        .read_text(encoding="utf-8"))
+    assert report["verdict"] == "candidate"
+    assert report["gate"]["passed"] is True
+    assert report["update"]["new"]["passed"] == 28
+    assert report["update"]["retention"]["passed"] == 12
+    assert report["clean_retention"]["base"]["passed"] == 14
+    assert report["clean_retention"]["parent"]["passed"] == 16
+    assert report["clean_retention"]["update"]["passed"] == 16
+    assert report["training_rows"]["verified_selfgen"] == 14
+    assert report["data_disjointness"]["overlap"] == "none"
+

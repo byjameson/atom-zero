@@ -150,10 +150,18 @@
   11–40 gate, so 19/30 retention rows were in training. The HumanEval holdout
   is clean; the MBPP retention gate is not fully independent. The fourth update
   fixes the direct overlap, but the parent inherited it.
-- **Next continual-learning step**: change the update objective/data instead of
-  repeating KL steps; add a fully clean MBPP 41–70 baseline/retention check.
-  Expand live/noisy traffic and raise chat answer quality above 27/40. No
-  RSI/ASI claim.
+- **Clean MBPP 41–70 baseline**: zero training overlap. Base **14/30**,
+  beta-2.0 candidate **16/30** (chunks 3/5/6 and 4/6/6). This becomes the
+  second retention gate for the self-generated update.
+- **Fifth KL update (candidate)**: verified self-generated HumanEval 100–163
+  (14/64 solved, pytest-passing only) + MBPP 100–119 replay, 34 rows, 10 steps,
+  beta 2.0. HumanEval **28/50** (+1 vs parent 27/50), standard MBPP **12/30**
+  (=), clean MBPP 41–70 **16/30** (=). Strict triple gate **PASS**. This is the
+  first update that beats the best parent while holding both retention slices.
+  Report: `research/results/continual_kl_update6_50x30_clean.json`.
+- **Next continual-learning step**: replicate the +1 on a second seed and a
+  larger HumanEval/clean-MBPP holdout; keep the triple gate. Expand live/noisy
+  traffic and raise chat answer quality above 27/40. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

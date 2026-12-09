@@ -1,0 +1,283 @@
+{
+  "benchmark": "humaneval-filefix-v1",
+  "model": "byjameson/atom-zero-1.5b + adapter",
+  "limit": 34,
+  "max_new": 512,
+  "passed": 10,
+  "examples": 34,
+  "pass_rate": 0.294,
+  "results": [
+    {
+      "task_id": "HumanEval/130",
+      "entry_point": "tri",
+      "success": false,
+      "elapsed_s": 11.98,
+      "generated_bytes": 246,
+      "error": "   \n        if n == 1:\n    \n            return [1]\n    \n        elif n == 2:\n    \n            return [1, 3]\n    \n        else:\n    \n            result = [1, 3]\n    \n            for i in range(2, n):\n    \n>               result.append(result[i-1] + result[i-2] + result[i+1])\n                                                          ^^^^^^^^^^^\nE               IndexError: list index out of range\n\nsolution.py:17: IndexError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - IndexError: list index out of range\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/131",
+      "entry_point": "digits",
+      "success": false,
+      "elapsed_s": 15.37,
+      "generated_bytes": 349,
+      "error": "  assert candidate(5) == 5\n        assert candidate(54) == 5\n        assert candidate(120) ==1\n        assert candidate(5014) == 5\n        assert candidate(98765) == 315\n        assert candidate(5576543) == 2625\n    \n        # Check some edge cases that are easy to work out by hand.\n>       assert candidate(2468) == 0\nE       assert 1 == 0\nE        +  where 1 = <function digits at 0x0000021A9474E8E0>(2468)\n\ntest_solution.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert 1 == 0\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/132",
+      "entry_point": "is_nested",
+      "success": false,
+      "elapsed_s": 7.91,
+      "generated_bytes": 257,
+      "error": "E700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate('[[]]') == True, \"This prints if this assert fails 1 (good for debugging!)\"\n        assert candidate('[]]]]]]][[[[[]') == False\n>       assert candidate('[][]') == False\nE       AssertionError: assert True == False\nE        +  where True = <function is_nested at 0x00000223B182E700>('[][]')\n\ntest_solution.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert True == False\n1 failed in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/133",
+      "entry_point": "sum_squares",
+      "success": false,
+      "elapsed_s": 25.03,
+      "generated_bytes": 527,
+      "error": "   assert candidate([1,3,5,7])==84, \"This prints if this assert fails 1 (good for debugging!)\"\n>       assert candidate([1.4,4.2,0])==29, \"This prints if this assert fails 1 (good for debugging!)\"\nE       AssertionError: This prints if this assert fails 1 (good for debugging!)\nE       assert 20 == 29\nE        +  where 20 = <function sum_squares at 0x0000024567D3E700>([1.4, 4.2, 0])\n\ntest_solution.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: This prints if this ...\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/134",
+      "entry_point": "check_if_last_char_is_a_letter",
+      "success": false,
+      "elapsed_s": 25.17,
+      "generated_bytes": 656,
+      "error": "_ _ _\n\ncandidate = <function check_if_last_char_is_a_letter at 0x000001D7F42AE8E0>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate(\"apple\") == False\n>       assert candidate(\"apple pi e\") == True\nE       AssertionError: assert False == True\nE        +  where False = <function check_if_last_char_is_a_letter at 0x000001D7F42AE8E0>('apple pi e')\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert False == True\n1 failed in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/135",
+      "entry_point": "can_arrange",
+      "success": false,
+      "elapsed_s": 5.28,
+      "generated_bytes": 122,
+      "error": "lution():\n>       check(can_arrange)\n\ntest_solution.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function can_arrange at 0x000002425682E8E0>\n\n    def check(candidate):\n    \n        # Check some simple cases\n>       assert candidate([1,2,4,3,5])==3\nE       assert 2 == 3\nE        +  where 2 = <function can_arrange at 0x000002425682E8E0>([1, 2, 4, 3, 5])\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert 2 == 3\n1 failed in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/136",
+      "entry_point": "largest_smallest_integers",
+      "success": true,
+      "elapsed_s": 11.25,
+      "generated_bytes": 257,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/137",
+      "entry_point": "compare_one",
+      "success": false,
+      "elapsed_s": 17.07,
+      "generated_bytes": 507,
+      "error": "est_solution.py:20: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function compare_one at 0x000001A00444E700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate(1, 2) == 2\n>       assert candidate(1, 2.5) == 2.5\nE       assert None == 2.5\nE        +  where None = <function compare_one at 0x000001A00444E700>(1, 2.5)\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert None == 2.5\n1 failed in 0.15s\n"
+    },
+    {
+      "task_id": "HumanEval/138",
+      "entry_point": "is_equal_to_sum_even",
+      "success": false,
+      "elapsed_s": 8.61,
+      "generated_bytes": 175,
+      "error": "  def test_solution():\n>       check(is_equal_to_sum_even)\n\ntest_solution.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function is_equal_to_sum_even at 0x000002B59F72E8E0>\n\n    def check(candidate):\n>       assert candidate(4) == False\nE       assert True == False\nE        +  where True = <function is_equal_to_sum_even at 0x000002B59F72E8E0>(4)\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert True == False\n1 failed in 0.16s\n"
+    },
+    {
+      "task_id": "HumanEval/139",
+      "entry_point": "special_factorial",
+      "success": false,
+      "elapsed_s": 5.05,
+      "generated_bytes": 113,
+      "error": "ution.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function special_factorial at 0x0000011AF82BE700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n>       assert candidate(4) == 288, \"Test 4\"\nE       AssertionError: Test 4\nE       assert 24 == 288\nE        +  where 24 = <function special_factorial at 0x0000011AF82BE700>(4)\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: Test 4\n1 failed in 0.14s\n"
+    },
+    {
+      "task_id": "HumanEval/140",
+      "entry_point": "fix_spaces",
+      "success": false,
+      "elapsed_s": 17.99,
+      "generated_bytes": 476,
+      "error": "ugging!)\"\n>       assert candidate(\"Mudasir Hanif \") == \"Mudasir_Hanif_\", \"This prints if this assert fails 2 (good for debugging!)\"\nE       AssertionError: This prints if this assert fails 2 (good for debugging!)\nE       assert 'Mudasir Hanif ' == 'Mudasir_Hanif_'\nE         \nE         - Mudasir_Hanif_\nE         ?        ^     ^\nE         + Mudasir Hanif \nE         ?        ^     ^\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: This prints if this ...\n1 failed in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/141",
+      "entry_point": "file_name_check",
+      "success": false,
+      "elapsed_s": 44.97,
+      "generated_bytes": 1139,
+      "error": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function file_name_check at 0x000001E4C6ACE700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate(\"example.txt\") == 'Yes'\n>       assert candidate(\"1example.dll\") == 'No'\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert 'Yes' == 'No'\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/142",
+      "entry_point": "sum_squares",
+      "success": false,
+      "elapsed_s": 32.72,
+      "generated_bytes": 789,
+      "error": "_solution():\n>       check(sum_squares)\n\ntest_solution.py:24: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function sum_squares at 0x000002707B63E8E0>\n\n    def check(candidate):\n    \n        # Check some simple cases\n    \n>       assert candidate([1,2,3]) == 6\nE       assert 1 == 6\nE        +  where 1 = <function sum_squares at 0x000002707B63E8E0>([1, 2, 3])\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert 1 == 6\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/143",
+      "entry_point": "words_in_sentence",
+      "success": false,
+      "elapsed_s": 40.22,
+      "generated_bytes": 911,
+      "error": " len(sentence) <= 100\n            * sentence contains only letters\n        \"\"\"\n        prime_numbers = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]\n        words = sentence.split()\n        result = []\n        for word in words:\n>           if is_prime(len(word)):\n               ^^^^^^^^\nE           NameError: name 'is_prime' is not defined\n\nsolution.py:25: NameError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - NameError: name 'is_prime' is not de...\n1 failed in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/144",
+      "entry_point": "simplify",
+      "success": false,
+      "elapsed_s": 29.23,
+      "generated_bytes": 749,
+      "error": "ify at 0x000002E18CCCE700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate(\"1/5\", \"5/1\") == True, 'test1'\n        assert candidate(\"1/6\", \"2/1\") == False, 'test2'\n>       assert candidate(\"5/1\", \"3/1\") == True, 'test3'\nE       AssertionError: test3\nE       assert False == True\nE        +  where False = <function simplify at 0x000002E18CCCE700>('5/1', '3/1')\n\ntest_solution.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: test3\n1 failed in 0.14s\n"
+    },
+    {
+      "task_id": "HumanEval/145",
+      "entry_point": "order_by_points",
+      "success": false,
+      "elapsed_s": 4.37,
+      "generated_bytes": 107,
+      "error": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function order_by_points at 0x0000021B4AC8EA20>\n\n    def check(candidate):\n    \n        # Check some simple cases\n>       assert candidate([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\nE       assert [1, -1, 11, -11, -12] == [-1, -11, 1, -12, 11]\nE         \nE         At index 0 diff: 1 != -1\nE         Use -v to get more diff\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert [1, -1, 11, -11, -12] == [-1,...\n1 failed in 0.16s\n"
+    },
+    {
+      "task_id": "HumanEval/146",
+      "entry_point": "specialFilter",
+      "success": false,
+      "elapsed_s": 7.79,
+      "generated_bytes": 171,
+      "error": "1AF0CE980>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate([5, -2, 1, -5]) == 0\n        assert candidate([15, -73, 14, -15]) == 1\n        assert candidate([33, -2, -3, 45, 21, 109]) == 2\n>       assert candidate([43, -12, 93, 125, 121, 109]) == 4\nE       assert 1 == 4\nE        +  where 1 = <function specialFilter at 0x000002A1AF0CE980>([43, -12, 93, 125, 121, 109])\n\ntest_solution.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - assert 1 == 4\n1 failed in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/147",
+      "entry_point": "get_max_triples",
+      "success": true,
+      "elapsed_s": 36.1,
+      "generated_bytes": 751,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/148",
+      "entry_point": "bf",
+      "success": true,
+      "elapsed_s": 44.94,
+      "generated_bytes": 1151,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/149",
+      "entry_point": "sorted_list_sum",
+      "success": false,
+      "elapsed_s": 28.49,
+      "generated_bytes": 845,
+      "error": "ndidate = <function sorted_list_sum at 0x0000023016BDE700>\n\n    def check(candidate):\n    \n        # Check some simple cases\n>       assert candidate([\"aa\", \"a\", \"aaa\"]) == [\"aa\"]\nE       AssertionError: assert ['a', 'aa', 'aaa'] == ['aa']\nE         \nE         At index 0 diff: 'a' != 'aa'\nE         Left contains 2 more items, first extra item: 'aa'\nE         Use -v to get more diff\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert ['a', 'aa', '...\n1 failed in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/150",
+      "entry_point": "x_or_y",
+      "success": true,
+      "elapsed_s": 7.89,
+      "generated_bytes": 169,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/151",
+      "entry_point": "double_the_difference",
+      "success": false,
+      "elapsed_s": 22.92,
+      "generated_bytes": 501,
+      "error": "5, 4]) == 25 , \"This prints if this assert fails 2 (good for debugging!)\"\n>       assert candidate([0.1, 0.2, 0.3]) == 0 , \"This prints if this assert fails 3 (good for debugging!)\"\nE       AssertionError: This prints if this assert fails 3 (good for debugging!)\nE       assert 0.14 == 0\nE        +  where 0.14 = <function double_the_difference at 0x000001D2CCEFE700>([0.1, 0.2, 0.3])\n\ntest_solution.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: This prints if this ...\n1 failed in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/152",
+      "entry_point": "compare",
+      "success": true,
+      "elapsed_s": 34.96,
+      "generated_bytes": 851,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/153",
+      "entry_point": "Strongest_Extension",
+      "success": true,
+      "elapsed_s": 49.84,
+      "generated_bytes": 1410,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/154",
+      "entry_point": "cycpattern_check",
+      "success": false,
+      "elapsed_s": 22.69,
+      "generated_bytes": 581,
+      "error": "ails 1 (good for debugging!)\"\n    \n        # Check some edge cases that are easy to work out by hand.\n        #assert True, \"This prints if this assert fails 2 (also good for debugging!)\"\n>       assert  candidate(\"xyzw\",\"xyw\") == False , \"test #0\"\nE       AssertionError: test #0\nE       assert True == False\nE        +  where True = <function cycpattern_check at 0x000001344611E700>('xyzw', 'xyw')\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: test #0\n1 failed in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/155",
+      "entry_point": "even_odd_count",
+      "success": false,
+      "elapsed_s": 8.79,
+      "generated_bytes": 188,
+      "error": "in check\n    assert candidate(-78) == (1, 1)\n           ^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nnum = -78\n\n    def even_odd_count(num):\n    \n        even = 0\n    \n        odd = 0\n    \n        for i in str(num):\n    \n>           if int(i) % 2 == 0:\n               ^^^^^^\nE           ValueError: invalid literal for int() with base 10: '-'\n\nsolution.py:9: ValueError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - ValueError: invalid literal for int(...\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/156",
+      "entry_point": "int_to_mini_roman",
+      "success": true,
+      "elapsed_s": 20.61,
+      "generated_bytes": 357,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/157",
+      "entry_point": "right_angle_triangle",
+      "success": true,
+      "elapsed_s": 22.22,
+      "generated_bytes": 518,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/158",
+      "entry_point": "find_max",
+      "success": true,
+      "elapsed_s": 26.23,
+      "generated_bytes": 769,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/159",
+      "entry_point": "eat",
+      "success": false,
+      "elapsed_s": 5.66,
+      "generated_bytes": 155,
+      "error": "s assert fails 1 (good for debugging!)\"\n        assert candidate(5, 6, 10) == [11, 4], \"Error\"\n        assert candidate(4, 8, 9) == [12, 1], \"Error\"\n        assert candidate(1, 10, 10) == [11, 0], \"Error\"\n>       assert candidate(2, 11, 5) == [7, 0], \"Error\"\nE       AssertionError: Error\nE       assert [13, 0] == [7, 0]\nE         \nE         At index 0 diff: 13 != 7\nE         Use -v to get more diff\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: Error\n1 failed in 0.15s\n"
+    },
+    {
+      "task_id": "HumanEval/160",
+      "entry_point": "do_algebra",
+      "success": false,
+      "elapsed_s": 15.94,
+      "generated_bytes": 466,
+      "error": "_ _ _ _ _\n\ncandidate = <function do_algebra at 0x000001DA71AEE8E0>\n\n    def check(candidate):\n    \n        # Check some simple cases\n        assert candidate(['**', '*', '+'], [2, 3, 4, 5]) == 37\n>       assert candidate(['+', '*', '-'], [2, 3, 4, 5]) == 9\nE       AssertionError: assert 15 == 9\nE        +  where 15 = <function do_algebra at 0x000001DA71AEE8E0>(['+', '*', '-'], [2, 3, 4, 5])\n\ntest_solution.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: assert 15 == 9\n1 failed in 0.19s\n"
+    },
+    {
+      "task_id": "HumanEval/161",
+      "entry_point": "solve",
+      "success": false,
+      "elapsed_s": 22.67,
+      "generated_bytes": 577,
+      "error": ") = \"AB\"\n    \n        solve(\"#a@C\") = \"#A@c\"\n    \n        \"\"\"\n    \n        for i in range(len(s)):\n    \n            if s[i].isalpha():\n    \n                if s[i].islower():\n    \n                    s[i] = s[i].upper()\n    \n                else:\n    \n>                   s[i] = s[i].lower()\n                    ^^^^\nE                   TypeError: 'str' object does not support item assignment\n\nsolution.py:33: TypeError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - TypeError: 'str' object does not sup...\n1 failed in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/162",
+      "entry_point": "string_to_md5",
+      "success": true,
+      "elapsed_s": 4.95,
+      "generated_bytes": 146,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/163",
+      "entry_point": "generate_integers",
+      "success": false,
+      "elapsed_s": 19.96,
+      "generated_bytes": 436,
+      "error": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncandidate = <function generate_integers at 0x000001D889B4E8E0>\n\n    def check(candidate):\n    \n        # Check some simple cases\n>       assert candidate(2, 10) == [2, 4, 6, 8], \"Test 1\"\nE       AssertionError: Test 1\nE       assert [2, 4, 6, 8, 10] == [2, 4, 6, 8]\nE         \nE         Left contains one more item: 10\nE         Use -v to get more diff\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_solution - AssertionError: Test 1\n1 failed in 0.17s\n"
+    }
+  ]
+}

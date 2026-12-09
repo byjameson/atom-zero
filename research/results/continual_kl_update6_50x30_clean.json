@@ -1,0 +1,67 @@
+{
+  "experiment": "humaneval-kl-update6-50x30-clean41x70",
+  "method": "KL beta 2.0 to beta-2.0 candidate; verified self-generated HumanEval 100-163 + MBPP 100-119 replay, 10 steps, rank 32, lr 3e-6, temp 2.0",
+  "data_disjointness": {
+    "humaneval_holdout": "50-99",
+    "humaneval_selfgen": "100-163",
+    "standard_mbpp_retention": "11-40",
+    "clean_mbpp_retention": "41-70",
+    "mbpp_replay": "100-119",
+    "overlap": "none"
+  },
+  "training_rows": {
+    "total": 34,
+    "verified_selfgen": 14
+  },
+  "original_baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "parent": {
+    "new": {
+      "passed": 27,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "update": {
+    "new": {
+      "passed": 28,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "clean_retention": {
+    "base": {
+      "passed": 14,
+      "total": 30
+    },
+    "parent": {
+      "passed": 16,
+      "total": 30
+    },
+    "update": {
+      "passed": 16,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_must_exceed": 27,
+    "standard_retention_min": 12,
+    "clean_retention_min": 16,
+    "passed": true
+  },
+  "verdict": "candidate"
+}

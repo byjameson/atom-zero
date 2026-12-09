@@ -266,6 +266,62 @@ Because the parent adapter already saw MBPP 0–29 during earlier updates, the
 needs a fresh MBPP 41–70 (or 100–129) baseline and update evaluation; that is
 not done yet.
 
+### Clean MBPP 41–70 baseline
+
+MBPP **41–70** was never used for training or for the standard gate. It gives
+a clean retention slice:
+
+| model | MBPP 41–70 | per chunk |
+|---|---:|---|
+| base 1.5B | **14/30** | 3, 5, 6 |
+| beta-2.0 KL candidate | **16/30** | 4, 6, 6 |
+
+The clean slice is small (30 tasks), but unlike the 11–40 gate it has zero
+training overlap for every update so far. It becomes a second gate for the
+self-generated update.
+
+### Fifth KL update (candidate)
+
+The fifth update changes the objective: it trains on **verified self-generated**
+solutions instead of canonical ones.
+
+- generation: the beta-2.0 candidate solved **14 of 64** HumanEval tasks
+  100–163 (4/30 on 100–129, 10/34 on 130–163), and only pytest-passing files
+  were kept;
+- data: 14 self-generated solutions + 20 MBPP 100–119 replay = **34 rows**;
+- training: 10 steps, KL beta 2.0, rank 32, lr 3e-6, from the beta-2.0
+  candidate.
+
+| slice | parent | fifth KL | gate |
+|---|---:|---:|---|
+| HumanEval 50–99 | 27/50 | **28/50** (+1) | >27 |
+| MBPP 11–40 (standard) | 12/30 | **12/30** (=) | ≥12 |
+| MBPP 41–70 (clean) | 16/30 | **16/30** (=) | ≥16 |
+
+```json
+{"gate": {"new_must_exceed": 27, "standard_retention_min": 12,
+          "clean_retention_min": 16, "passed": true},
+ "verdict": "candidate"}
+```
+
+The sequence now improves again:
+
+```text
+baseline       25/50, 12/30
+KL update 1    26/50, 12/30
+KL update 2    27/50, 12/30
+KL update 3    26/50, 12/30
+KL update 4    27/50, 12/30
+KL update 5    28/50, 12/30   ← candidate, both retention slices held
+```
+
+This is the first update that strictly beats the best parent and preserves
+both the standard and the clean retention slice. The gain is still **one task**
+on a 50-task set, the standard MBPP gate inherits the earlier 0–29 overlap, and
+the clean slice is 30 tasks. It is a candidate, not a release, long-horizon
+result, or ASI/RSI evidence. Report:
+`research/results/continual_kl_update6_50x30_clean.json`.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair
