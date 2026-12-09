@@ -701,10 +701,14 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/4.4.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
-- Hugging Face 1.5B code LoRA v2: <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
-- ModelScope 1.5B code LoRA v2: <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
+- PyPI 4.5.0: <https://pypi.org/project/atomzero/4.5.0/>
+- GitHub release 4.5.0: <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>
+- Hugging Face chat identity adapter (4.5.0): <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope chat identity adapter (4.5.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- PyPI 4.4.0: <https://pypi.org/project/atomzero/4.4.0/>
+- GitHub release 4.4.0: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
+- Hugging Face 1.5B code LoRA v2 (4.4.0): <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
+- ModelScope 1.5B code LoRA v2 (4.4.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
 - dev.to 4.4.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>
 - X 4.4.0: <https://x.com/aigokhan/status/2130419338439954438>
 - LinkedIn 4.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>

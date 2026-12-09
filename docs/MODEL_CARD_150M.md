@@ -17,11 +17,11 @@ tags:
 > small GPU. The 300M routed tier is the current chat/copy release; this 150M
 > tier remains the copy specialist.
 
-Version: model weights `3.5.0`; standalone `atomzero 4.4.0` (150M routed tier)<br>
+Version: model weights `3.5.0`; standalone `atomzero 4.5.0` (150M routed tier)<br>
 Last updated: 2026-12-09<br>
 License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 
-> This card covers the **150M routed** tier. The current 4.4.0 package ships
+> This card covers the **150M routed** tier. The current 4.5.0 package ships
 > the separate **300M four-path** tier as the main chat/copy release. The 300M card is in
 > [`MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md);
 > the 63M tiny tier is in
@@ -30,7 +30,7 @@ License: Apache-2.0 for code and weights; data attribution in `NOTICE`.
 > [`MODEL_CARD_1.5B.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_1.5B.md).
 
 ```bash
-pip install --upgrade atomzero==4.4.0
+pip install --upgrade atomzero==4.5.0
 atomzero-quickstart \
   --model-repo byjameson/atom-zero-150m \
   --cache ~/.cache/atomzero/atom-zero-150m

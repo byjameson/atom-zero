@@ -1,8 +1,9 @@
 # Atom Zero 4.5.0 plan — chat identity (identity-only)
 
-Status: **release candidate; not published.** The safety-router leg failed its
-frozen independent gate, so 4.5 ships **identity-only** and the router stays
-research. This is not a continual-learning, general-safety or ASI/RSI claim.
+Status: **released 2026-12-09 on PyPI, GitHub, Hugging Face and ModelScope.**
+The safety-router leg failed its frozen independent gate, so 4.5 shipped
+**identity-only** and the router stays research. This is not a
+continual-learning, general-safety or ASI/RSI claim.
 
 ## Why this scope
 

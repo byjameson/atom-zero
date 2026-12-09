@@ -1,8 +1,8 @@
 # Atom Zero 4.5.0 - chat identity (identity-only)
 
-Status: **release candidate; not published.** 4.5.0 is an identity-only chat
-release. The safety-router leg failed its frozen independent gate and is not
-part of this release.
+Status: **released 2026-12-09 on PyPI, GitHub, Hugging Face and ModelScope.**
+4.5.0 is an identity-only chat release. The safety-router leg failed its frozen
+independent gate and is not part of this release.
 
 ## Summary
 
@@ -93,11 +93,11 @@ install smoke
 
 ## Surfaces
 
-Pending publication. No links are claimed before upload.
-
-- PyPI: pending
-- GitHub release: pending
-- Hugging Face adapter: pending
-- ModelScope adapter: pending
+- PyPI: <https://pypi.org/project/atomzero/4.5.0/>
+- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>
+- Hugging Face adapter:
+  <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope adapter:
+  <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
 - dev.to/X/LinkedIn/Reddit: pending where allowed
 - Medium: only if unrestricted

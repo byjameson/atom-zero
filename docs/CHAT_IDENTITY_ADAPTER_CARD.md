@@ -1,6 +1,6 @@
 # Atom Zero 1.5B chat identity LoRA
 
-Status: **4.5.0 release artifact.** This is a chat identity adapter, not a code
+Status: **released in 4.5.0.** This is a chat identity adapter, not a code
 expert and not an ASI/RSI claim.
 
 ## Base and adapter

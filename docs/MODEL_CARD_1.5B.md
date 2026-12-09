@@ -8,7 +8,7 @@ language: en
 
 > The released **300M routed** model handles exact copy, citations and safe
 > multi-turn chat. The **1.5B bridge** is the stronger everyday chat tier and
-> the research controller for the closed coding loop. The package is 4.4.0;
+> the research controller for the closed coding loop. The package is 4.5.0;
 > these 1.5B weights remain 2.1.0.
 
 **What you get**
@@ -21,12 +21,16 @@ language: en
   rank 32, released under a 3/3 seed clean gate: OOD-A 12/30, clean OOD-B
   13/28, fresh 5/6. It is a separate PEFT adapter on top of this base, not part
   of the 2.1.0 chat weights.
+- **Latest chat identity adapter:** `byjameson/atom-zero-1.5b-chat-identity-lora`
+  (4.5.0), rank 32. It answers as Atom Zero / Gökhan Çava; identity is 3/4 on
+  holdouts 4-7 and 6/6 on holdout1. It is opt-in, total chat quality is mixed,
+  and model-only safety is not claimed.
 - **Research controller:** 1.5B + LoRA coding adapters and the verified coding
   loop live in the repo. Those adapters are research artifacts, not part of the
   2.1.0 chat weights.
 
 ```bash
-pip install "atomzero[hf]==4.4.0"
+pip install "atomzero[hf]==4.5.0"
 atomzero-quickstart --hf-model byjameson/atom-zero-1.5b
 ```
 

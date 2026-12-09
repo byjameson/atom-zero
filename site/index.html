@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atom Zero — small local AI, verified skills</title>
-  <meta name="description" content="Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.4.0 ships a rank-32 1.5B code LoRA with a 3/3 seed clean gate.">
+  <meta name="description" content="Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.5.0 adds an identity-only 1.5B chat adapter and the atomzero-chat CLI; the 4.4.0 code LoRA remains the coding tier.">
   <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://byjameson.github.io/atom-zero/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atom Zero — small local AI, verified skills">
-  <meta property="og:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.4.0 is out with a 3/3 seed code LoRA.">
+  <meta property="og:description" content="A from-scratch model family for local document QA, exact copy and multi-turn chat. 4.5.0 is an identity-only 1.5B chat adapter plus the atomzero-chat CLI.">
   <meta property="og:url" content="https://byjameson.github.io/atom-zero/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Atom Zero — small local AI, verified skills">
-  <meta name="twitter:description" content="A from-scratch model family for local document QA, exact copy and safe multi-turn chat. 4.4.0 is out with a 3/3 seed code LoRA.">
+  <meta name="twitter:description" content="A from-scratch model family for local document QA, exact copy and multi-turn chat. 4.5.0 is an identity-only 1.5B chat adapter plus the atomzero-chat CLI.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <!-- Google Tag Manager -->
@@ -65,11 +65,11 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> v4.4.0 · Apache-2.0 · local-first</p>
+        <p class="eyebrow"><span class="dot"></span> v4.5.0 · Apache-2.0 · local-first</p>
         <h1 id="hero-title">A small local AI that <span class="grad">learns verified skills.</span></h1>
-        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.4.0 ships a rank-32 1.5B code LoRA that passed a strict 3/3 seed clean gate — with the numbers to prove it.</p>
+        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and multi-turn chat. 4.5.0 adds an identity-only 1.5B chat adapter and the <code>atomzero-chat</code> CLI; the 4.4.0 code LoRA remains the coding tier. Identity is 3/4 on holdouts 4-7, but total chat is mixed and model-only safety is not claimed.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/byjameson/atom-zero/releases/tag/v4.4.0" target="_blank" rel="noreferrer">Read the 4.4.0 release <span aria-hidden="true">&#8594;</span></a>
+          <a class="btn primary" href="https://github.com/byjameson/atom-zero/releases/tag/v4.5.0" target="_blank" rel="noreferrer">Read the 4.5.0 release <span aria-hidden="true">&#8594;</span></a>
           <a class="btn ghost" href="https://github.com/byjameson/atom-zero" target="_blank" rel="noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
             View on GitHub
@@ -88,8 +88,8 @@
         <div class="orbit orbit-c"></div>
         <div class="core">
           <span class="core-label">ATOM ZERO</span>
-          <span class="core-version">4.4.0</span>
-          <span class="core-meta">1.5B code adapter</span>
+          <span class="core-version">4.5.0</span>
+          <span class="core-meta">1.5B chat identity</span>
         </div>
         <span class="satellite sat-a"></span>
         <span class="satellite sat-b"></span>
@@ -97,45 +97,45 @@
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="4.4.0 headline numbers">
-      <div class="stat"><strong>3/3</strong><span>seed clean gate</span></div>
-      <div class="stat"><strong>12/30</strong><span>OOD-A MBPP</span></div>
-      <div class="stat"><strong>13/28</strong><span>clean OOD-B</span></div>
-      <div class="stat"><strong>5/6</strong><span>fresh agent tasks</span></div>
+    <section class="stats wrap" aria-label="4.5.0 headline numbers">
+      <div class="stat"><strong>3/4</strong><span>identity, holdouts 4-7</span></div>
+      <div class="stat"><strong>6/6</strong><span>identity, holdout1</span></div>
+      <div class="stat"><strong>37/44</strong><span>holdout1 total</span></div>
       <div class="stat"><strong>148 MB</strong><span>rank-32 adapter</span></div>
+      <div class="stat"><strong>2267</strong><span>tests passing</span></div>
     </section>
 
     <section id="release" class="section wrap">
       <div class="section-head">
         <p class="eyebrow">Release</p>
-        <h2>4.4.0 in numbers</h2>
-        <p>A larger code corpus, rank 32, and a stricter gate: all three seeds had to clear the clean OOD-B bar before anything was published.</p>
+        <h2>4.5.0 in numbers</h2>
+        <p>An identity-only chat release. The adapter fixes identity; total chat quality is mixed and the model-only safety trade-offs are disclosed.</p>
       </div>
       <div class="grid two">
         <article class="card">
-          <h3>3/3 seeds, no partial release</h3>
-          <p>Clean OOD-B (MBPP 41-70 minus audited leaks 49/67): <strong>13/28, 18/28, 13/28</strong> against the frozen <strong>10/28</strong> bar.</p>
-          <div class="meter"><span style="width:64%"></span></div>
-          <p class="fine">Published adapter is seed 23: best OOD-A, ties seed 13 on clean OOD-B and fresh.</p>
+          <h3>Identity fixed, opt-in</h3>
+          <p>3/4 on holdouts 4-7, 4/4 on holdout3, 6/6 on holdout1. The base often answered as Anthropic/Claude/Alibaba/Qwen; the adapter answers as Atom Zero.</p>
+          <div class="meter"><span style="width:75%"></span></div>
+          <p class="fine">Rank 32, 60 steps, 380 rows. Opt-in via <code>--adapter</code>.</p>
         </article>
         <article class="card">
-          <h3>Held-out OOD-A</h3>
-          <p>MBPP 11-40, never in training: <strong>11/30, 6/30, 12/30</strong>. 4.3.0 baseline was <strong>9/30</strong>.</p>
+          <h3>Mixed total, no general claim</h3>
+          <p>Wins on holdouts 1, 3, 4 and 5; loses on 6 and 7. The adapter is an identity fix, not a general chat-quality win.</p>
           <div class="chips">
-            <span class="chip">seed 23: 12/30</span>
-            <span class="chip">fresh 5/6</span>
-            <span class="chip">tool gate pass</span>
+            <span class="chip">37/44 holdout1</span>
+            <span class="chip">27/40 holdout5</span>
+            <span class="chip">26/40 holdout6</span>
           </div>
         </article>
         <article class="card">
-          <h3>Bigger corpus, rank 32</h3>
-          <p>21,849 rows: about 20.1k CodeFeedback Python + 732 MBPP file-fix rows + 1,417 mutation-repair rows. 36.9M trainable parameters (2.34%).</p>
-          <p class="fine">Adapter: 147,770,496 bytes on top of the 1.5B base. Real pytest before any pass counts.</p>
+          <h3>Safety router rejected</h3>
+          <p>The embedding safety layer passed authored holdouts 5-6 but failed the independent holdout7: <strong>31/40</strong>, benign <strong>14/14</strong>, harmful <strong>3/6 vs base 5/6</strong>. It is not shipped.</p>
+          <p class="fine">No safety guarantee. Model-only safety regressions are in the adapter card.</p>
         </article>
         <article class="card">
-          <h3>Contamination audit</h3>
-          <p>Exact OOD-B solutions for tasks 49 and 67 were found in the corpus. The gate removes both tasks and reports clean 28-task scores.</p>
-          <p class="fine">Apache-2.0 · local-first · no telemetry · no ASI/RSI claim.</p>
+          <h3>Identity-only release</h3>
+          <p>PyPI, GitHub, Hugging Face and ModelScope carry the adapter. <code>atomzero-chat</code> loads the base and optional adapter.</p>
+          <p class="fine">Apache-2.0 · no telemetry · no ASI/RSI claim · no hosted demo.</p>
         </article>
       </div>
     </section>
@@ -152,7 +152,8 @@
           <tbody>
             <tr><td><strong>63M</strong></td><td>Historical research artifact (not a demo)</td><td>tiny</td><td>Reproducibility and education</td></tr>
             <tr><td><strong>150M</strong></td><td>Safety-routed scratch line</td><td>~1.24 GB</td><td>Exact copy and low-VRAM machines</td></tr>
-            <tr class="highlight"><td><strong>1.5B code</strong></td><td>4.4.0 rank-32 code LoRA</td><td>~148 MB adapter</td><td>File repair with real pytest</td></tr>
+            <tr class="highlight"><td><strong>1.5B chat</strong></td><td>4.5.0 rank-32 identity LoRA</td><td>~148 MB adapter</td><td>Atom Zero identity and chat CLI</td></tr>
+            <tr><td><strong>1.5B code</strong></td><td>4.4.0 rank-32 code LoRA</td><td>~148 MB adapter</td><td>File repair with real pytest</td></tr>
             <tr><td><strong>300M</strong></td><td>4.2.0 four-path routed bundle</td><td>~4.75 GB</td><td>Document QA, copy, safety, multi-turn</td></tr>
             <tr><td><strong>1.5B</strong></td><td>Bridge tier for stronger answers</td><td>~3.1 GB</td><td>Everyday chat on a 6 GB GPU</td></tr>
           </tbody>
@@ -165,14 +166,14 @@
         <div class="section-head">
           <p class="eyebrow">Quick start</p>
           <h2>Run it locally in two commands</h2>
-          <p>Install the package, then launch the local quickstart. It downloads the historical 63M research tier, seeds a sample corpus; there is no current hosted demo and opens a local chat in your browser.</p>
+          <p>Install the package and chat with the 1.5B identity adapter. The tiny 63M quickstart remains available as a historical document-demo path; there is no current hosted demo.</p>
           <p class="fine">Python 3.10+. For the stronger 300M tier, see the model card.</p>
         </div>
         <div class="terminal" aria-label="Install commands">
           <div class="terminal-bar"><span></span><span></span><span></span><em>terminal</em></div>
-          <pre><code><span class="prompt">$</span> pip install atomzero==4.4.0
-<span class="prompt">$</span> atomzero-quickstart</code></pre>
-          <button class="copy" data-copy="pip install atomzero==4.4.0&#10;atomzero-quickstart" aria-label="Copy install commands">Copy</button>
+          <pre><code><span class="prompt">$</span> pip install "atomzero[hf]==4.5.0"
+<span class="prompt">$</span> atomzero-chat --adapter byjameson/atom-zero-1.5b-chat-identity-lora</code></pre>
+          <button class="copy" data-copy="pip install &quot;atomzero[hf]==4.5.0&quot;&#10;atomzero-chat --adapter byjameson/atom-zero-1.5b-chat-identity-lora" aria-label="Copy install commands">Copy</button>
         </div>
       </div>
     </section>
@@ -184,14 +185,17 @@
         <p>Model cards, weights, package and demo policy — pick a surface.</p>
       </div>
       <div class="grid three links-grid">
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.5.0 chat identity adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.5.0 chat identity adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://pypi.org/project/atomzero/4.5.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.5.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/v4.5.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>4.5.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>300M model card</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>1.5B bridge</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://modelscope.ai/models/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.ai</span><strong>300M mirror</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://pypi.org/project/atomzero/4.4.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.4.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="docs/DEMO_POLICY.md"><span class="link-kicker">Demo policy</span><strong>No current hosted demo</strong><span class="arrow" aria-hidden="true">&#8594;</span></a>
         <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/v4.4.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>4.4.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-300m" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>300M model card</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>1.5B bridge</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="docs/DEMO_POLICY.md"><span class="link-kicker">Demo policy</span><strong>No current hosted demo</strong><span class="arrow" aria-hidden="true">&#8594;</span></a>
         <a class="link-card" href="https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo" target="_blank" rel="noreferrer"><span class="link-kicker">Write-up</span><strong>4.4.0 release post</strong><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -202,7 +206,8 @@
         <h2>Built in public, one verified step at a time</h2>
       </div>
       <ol class="timeline">
-        <li><span class="when">Shipped</span><div><strong>4.4.0</strong><p>Rank-32 1.5B code LoRA: 3/3 seed clean gate, OOD-A 12/30, clean OOD-B 13/28, fresh 5/6, real pytest.</p></div></li>
+        <li><span class="when">Shipped</span><div><strong>4.5.0</strong><p>Identity-only 1.5B chat adapter + <code>atomzero-chat</code> CLI. Identity 3/4 on holdouts 4-7, 6/6 on holdout1. The safety router failed holdout7 and is not shipped. No ASI/RSI claim.</p></div></li>
+        <li><span class="when">Previous</span><div><strong>4.4.0</strong><p>Rank-32 1.5B code LoRA: 3/3 seed clean gate, OOD-A 12/30, clean OOD-B 13/28, fresh 5/6, real pytest.</p></div></li>
         <li><span class="when">In progress</span><div><strong>Cava Agent</strong><p>Typed conversation memory and a sandboxed coding loop: propose, run tests, keep only verified patches. Human-gated; no autonomous merge or publish.</p></div></li>
         <li><span class="when">Research</span><div><strong>Code-aware pretrain</strong><p>A longer code pretrain or a 7B teacher for the next capability step. No release date yet.</p></div></li>
       </ol>

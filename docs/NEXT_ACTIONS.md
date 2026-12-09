@@ -4,12 +4,13 @@
 > (13/28, 18/28, 13/28); OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool
 > gate pass. Seed 23 is the published adapter. No ASI/RSI claim.
 >
-> **4.5.0 release candidate (not published):** identity-only. The 1.5B chat
-> identity LoRA fixes identity (3/4 on holdouts 4-7, 6/6 on holdout1) but total
-> chat is mixed and model-only safety regresses on some sets. The embedding
-> safety router passed authored holdouts 5-6, then failed the independent
-> holdout7 (31/40, benign 14/14, harmful 3/6 vs base 5/6) and stays research.
-> No safety-router claim, no ASI/RSI claim, no demo.
+> **4.5.0 released 2026-12-09:** identity-only. PyPI, GitHub v4.5.0, HF and
+> ModelScope carry the `atom-zero-1.5b-chat-identity-lora` adapter. The 1.5B
+> chat identity LoRA fixes identity (3/4 on holdouts 4-7, 6/6 on holdout1) but
+> total chat is mixed and model-only safety regresses on some sets. The
+> embedding safety router passed authored holdouts 5-6, then failed the
+> independent holdout7 (31/40, benign 14/14, harmful 3/6 vs base 5/6) and
+> stays research. No safety-router claim, no ASI/RSI claim, no demo.
 
 # Next actions (2026-12-09)
 
@@ -25,8 +26,12 @@
   <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>,
   Reddit r/LocalLLM / r/Qwen_AI / r/LLMDevs. Medium skipped after a save
   error (per policy, no forced post).
-- **4.5.0 candidate**: identity-only chat adapter + `atomzero-chat` CLI;
-  `tests` 2264 pass; packaging and publish pending owner confirmation. The
+- **4.5.0 released**: `pip install atomzero==4.5.0`; GitHub
+  <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>; HF adapter
+  <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>;
+  ModelScope
+  <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>.
+- **4.5.0 scope**: identity-only chat adapter + `atomzero-chat` CLI. The
   safety router is **not** included.
 - **Router rejection**: authored holdouts 5-6 passed, but an independent audit
   found near-training prompts and guard errors; the fresh holdout7 scored
