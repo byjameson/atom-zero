@@ -57,23 +57,23 @@ This is a **small candidate**, not a continual-learning claim:
 - interpolation is a weight-space operation, not an online learner;
 - no multi-update sequence or independent long-horizon retention yet.
 
-### Larger validation (20 HumanEval + 25 MBPP)
+### Larger validation (50 HumanEval + 30 MBPP)
 
-The candidate did **not** survive a larger slice:
+The candidate did **not** survive the full validation slice:
 
 | slice | baseline | interpolation |
 |---|---:|---:|
-| HumanEval 50–69 | 10/20 | **14/20** (+4) |
-| MBPP 11–35 | 12/25 | **9/25** (-3) |
+| HumanEval 50–99 | 25/50 | **24/50** (-1) |
+| MBPP 11–40 | 12/30 | **10/30** (-2) |
 
 ```json
-{"gate": {"new_min": 10, "retention_min": 12, "passed": false},
+{"gate": {"new_min": 25, "retention_min": 12, "passed": false},
  "verdict": "rejected"}
 ```
 
-New-skill gain is real, but retention loss grows with the larger sample. The
-interpolation candidate is therefore **rejected** at validation scale; it is
-not promoted.
+The small 10+10 pass was not stable: on 50+30 the interpolated adapter loses
+both one new-skill task and two retention tasks. It is **rejected**; no
+promotion.
 
 ## Interpretation
 
