@@ -95,14 +95,15 @@
   (60 replay rows, 30 steps, lr 5e-6) got 5/10 new and 1/10 retention. Gate
   requires new >= 6/10 and retention >= 3/10; **no variant passes**.
   Report: `research/results/continual_learning_v2.json`.
-- **Continual-learning interpolation candidate**: exact replay rank-32 adapter
-  interpolated 0.5/0.5 with the baseline. Held-out HumanEval 50-59 **8/10**
-  (baseline 6/10) and MBPP 11-20 **3/10** (baseline 3/10): **gate PASS** as a
-  small candidate. Caveats: only 10+10 tasks, weight-space interpolation, not
-  an online learner. Report: `research/results/continual_interp_report.json`.
-- **Next continual-learning step**: evaluate the interpolation on 50
-  HumanEval + 30 MBPP tasks and test a multi-update sequence; only then call it
-  continual learning. No RSI/ASI claim.
+- **Continual-learning interpolation validation**: 10+10 gate passed, but the
+  larger slice **rejected** it: HumanEval 50–69 **14/20** vs baseline 10/20
+  (+4), MBPP 11–35 **9/25** vs baseline 12/25 (-3). New-skill gain is real;
+  retention loss grows. Report:
+  `research/results/continual_interp_20x25.json`. No promotion.
+- **Next continual-learning step**: a method that explicitly protects old
+  passes (replay of exact old verified generations, lower-rank/adapter
+  scaling, or a retention-constrained update), then the same gate. No RSI/ASI
+  claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

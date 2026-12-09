@@ -1,0 +1,34 @@
+{
+  "experiment": "humaneval-interp-20x25",
+  "baseline": {
+    "new": {
+      "passed": 10,
+      "total": 20
+    },
+    "retention": {
+      "passed": 12,
+      "total": 25
+    }
+  },
+  "interpolated": {
+    "new": {
+      "passed": 14,
+      "total": 20
+    },
+    "retention": {
+      "passed": 9,
+      "total": 25
+    }
+  },
+  "gate": {
+    "new_min": 10,
+    "retention_min": 12,
+    "passed": false
+  },
+  "verdict": "rejected",
+  "notes": [
+    "Completed slice: HumanEval 50-69, MBPP 11-35.",
+    "The 50/30 validation is not complete.",
+    "New skill improved by 4; retention lost 3 tasks."
+  ]
+}

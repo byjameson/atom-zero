@@ -102,3 +102,17 @@ def test_interpolated_adapter_is_a_candidate() -> None:
     assert report["interpolated"]["new"]["passed"] == 8
     assert report["interpolated"]["retention"]["passed"] == 3
 
+
+def test_interpolation_larger_slice_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_interp_20x25.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["interpolated"]["new"]["passed"] > report["baseline"]["new"]["passed"]
+    assert report["interpolated"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
+
