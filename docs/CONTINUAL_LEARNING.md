@@ -133,6 +133,27 @@ L2-SP produces the first **new-skill gain** (+1), but loses one retention task.
 The strict gate rejects it. A stronger anchor / shorter update or a KL-based
 constraint is the next attempt.
 
+### KL-constrained update (gate PASS)
+
+`train_sft_lora.py` now supports a frozen reference adapter via `--kl-ref`,
+`--kl-beta` and `--kl-temp`. Starting from the alpha-0.75 base, update-2 was
+trained for 20 steps with a KL term to the reference (rank 32, lr 5e-6,
+beta 1.0, temp 2.0):
+
+| slice | baseline | KL update |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **26/50** (+1) |
+| MBPP 11–40 | 12/30 | **12/30** (=) |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": true},
+ "verdict": "candidate"}
+```
+
+This is the first retention-preserving update with a positive new-skill delta.
+It is a **one-task gain** on a 50-task set and has not been run as a
+multi-update sequence; it is a candidate, not continual-learning proof.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

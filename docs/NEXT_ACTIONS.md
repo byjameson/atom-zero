@@ -114,8 +114,15 @@
   steps (rank 32, lr 5e-6, L2-SP 0.1) gives HumanEval **26/50** (+1) but MBPP
   **11/30** (-1). Strict retention gate rejects it. Report:
   `research/results/continual_l2sp_update2_50x30.json`.
-- **Next continual-learning step**: stronger anchor/shorter update or a
-  KL-based constraint; gate on the same 50+30. No RSI/ASI claim.
+- **KL-constrained update (candidate)**: `train_sft_lora.py` now supports
+  `--kl-ref`/`--kl-beta`/`--kl-temp`. From alpha-0.75, update-2 with KL to the
+  reference (20 steps, beta 1.0, temp 2.0) gives HumanEval **26/50** (+1) and
+  MBPP **12/30** (=): gate **PASS**. This is a one-task gain, not yet a
+  multi-update result. Report:
+  `research/results/continual_kl_update2_50x30.json`.
+- **Next continual-learning step**: run a second KL-constrained update from
+  this candidate, gate 50+30 again, then move to chat/noisy expansion. No
+  RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

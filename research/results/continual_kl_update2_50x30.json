@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-kl-update2-50x30",
+  "method": "KL-to-reference alpha-0.75, update-2 data, 20 steps, rank 32, lr 5e-6, beta 1.0, temp 2.0",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "kl_update": {
+    "new": {
+      "passed": 26,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": true
+  },
+  "verdict": "candidate",
+  "notes": [
+    "New skill +1; retention unchanged.",
+    "First retention-preserving update with a positive new-skill delta.",
+    "One-task gain; no multi-update sequence yet."
+  ]
+}

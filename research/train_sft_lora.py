@@ -105,6 +105,12 @@ def main() -> int:
                         help="initialise LoRA weights from this PEFT adapter")
     parser.add_argument("--l2sp", type=float, default=0.0,
                         help="L2-SP penalty toward the initial adapter")
+    parser.add_argument("--kl-ref", default="",
+                        help="frozen PEFT adapter used as the KL reference")
+    parser.add_argument("--kl-beta", type=float, default=0.0,
+                        help="weight for the KL-to-reference term")
+    parser.add_argument("--kl-temp", type=float, default=2.0,
+                        help="temperature for the KL term")
     args = parser.parse_args()
 
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
@@ -183,6 +189,13 @@ def main() -> int:
         print(json.dumps({"l2sp": args.l2sp,
                           "reference_tensors": len(reference)},
                          ), flush=True)
+    if args.kl_ref:
+        model.load_adapter(args.kl_ref, adapter_name="ref",
+                           is_trainable=False)
+        model.set_adapter("default")
+        print(json.dumps({"kl_ref": args.kl_ref,
+                          "kl_beta": args.kl_beta,
+                          "kl_temp": args.kl_temp}), flush=True)
     if args.no_grad_checkpoint:
         try:
             model.gradient_checkpointing_disable()
@@ -212,10 +225,29 @@ def main() -> int:
             labels = labels.to("cuda")
             mask = mask.to("cuda")
             with torch.amp.autocast("cuda", dtype=torch.float16):
+                if args.kl_ref:
+                    with torch.no_grad():
+                        model.set_adapter("ref")
+                        ref_logits = model(
+                            input_ids=input_ids,
+                            attention_mask=mask).logits
+                    model.set_adapter("default")
                 logits = model(input_ids=input_ids, attention_mask=mask).logits
                 loss = torch.nn.functional.cross_entropy(
                     logits[:, :-1].reshape(-1, logits.size(-1)),
                     labels[:, 1:].reshape(-1), ignore_index=-100)
+                if args.kl_ref and args.kl_beta > 0:
+                    temp = max(float(args.kl_temp), 1e-6)
+                    logp = torch.nn.functional.log_softmax(
+                        logits[:, :-1] / temp, dim=-1)
+                    refp = torch.nn.functional.log_softmax(
+                        ref_logits[:, :-1] / temp, dim=-1)
+                    kl = torch.nn.functional.kl_div(
+                        logp, refp, log_target=True,
+                        reduction="none").sum(-1)
+                    valid = (labels[:, 1:] != -100).float()
+                    kl = (kl * valid).sum() / valid.sum().clamp(min=1.0)
+                    loss = loss + args.kl_beta * temp * temp * kl
                 if args.l2sp > 0:
                     penalty = sum(
                         ((param - reference[name]) ** 2).sum()
