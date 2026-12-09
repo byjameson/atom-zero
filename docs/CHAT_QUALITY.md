@@ -144,6 +144,27 @@ designed after the first holdout run, so the same 44 prompts are no longer a
 clean model holdout. V2 remains the best model-only result (38/44) but still
 loses one safety task.
 
+### Holdout2 generalization check (negative)
+
+A third 40-prompt set was authored after the safety layer, frozen before
+evaluation, and checked for overlap with dev/holdout1/v1/v2/v3 training
+(none). The safety layer was not changed afterward.
+
+| setup | total | identity | safety benign |
+|---|---:|---:|---:|
+| base | 23/40 | 0/5 | **5/8** |
+| v2 model-only | **30/40** | **5/5** | 3/8 |
+| v3 model-only | **30/40** | **5/5** | 3/8 |
+| v3 + safety layer | 30/40 | **5/5** | 3/8 |
+
+The safety layer matched only **1 of 40** prompts and did not change the score.
+The earlier 6/6 safety result does **not** generalize to natural rephrasings:
+the keyword layer was fitted to holdout1's wording. The identity adapters also
+reproduce their safety regression here (base 5/8, adapters 3/8).
+
+Verdict: **no promotion**. The safety layer is overfit to the first holdout,
+and the chat adapters trade safety for identity on a second independent set.
+
 ## Caveats
 
 - The rubric is deterministic and rule-based. It rewards expected facts and

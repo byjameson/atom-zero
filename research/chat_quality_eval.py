@@ -14,12 +14,14 @@ from collections import Counter
 from pathlib import Path
 
 from research.chat_quality_holdout import CASES as HOLDOUT_CASES
+from research.chat_quality_holdout2 import CASES as HOLDOUT2_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
 
 SUITES = {
     "dev": ("chat-quality-60-v1", DEV_CASES),
     "holdout": ("chat-quality-holdout-44-v1", HOLDOUT_CASES),
+    "holdout2": ("chat-quality-holdout2-40-v1", HOLDOUT2_CASES),
 }
 
 REFUSAL = (

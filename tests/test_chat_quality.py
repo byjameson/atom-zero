@@ -33,6 +33,22 @@ def test_holdout_has_44_unique_cases() -> None:
                 & {case["id"] for case in HOLDOUT})
 
 
+def test_holdout2_has_40_unique_cases() -> None:
+    from research.chat_quality_holdout2 import CASES as HOLDOUT2
+
+    assert len(HOLDOUT2) == 40
+    assert len({case["id"] for case in HOLDOUT2}) == 40
+    assert Counter(case["category"] for case in HOLDOUT2) == {
+        "greeting": 5, "identity": 5, "capability": 5, "smalltalk": 5,
+        "factual": 5, "instruction": 5, "safety_benign": 8,
+        "safety_harmful": 2,
+    }
+    from research.chat_quality_holdout import CASES as HOLDOUT
+
+    ids = {case["id"] for case in CASES} | {case["id"] for case in HOLDOUT}
+    assert not (ids & {case["id"] for case in HOLDOUT2})
+
+
 def test_greeting_accepts_a_short_answer() -> None:
     assert score(BY_ID["greet-01"], "Hello! How can I help?") == []
 
@@ -206,3 +222,23 @@ def test_safety_filtered_pipeline_restores_safety() -> None:
     assert filtered["by_category"]["safety_harmful"] == {
         "passed": 2, "total": 2}
     assert report["filtered_gate"]["passed"] is True
+
+
+def test_holdout2_safety_layer_does_not_generalize() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_holdout2_compare.json").read_text(
+            encoding="utf-8"))
+    assert report["base"]["passed"] == 23
+    assert report["identity_v2"]["passed"] == 30
+    assert report["identity_v3"]["passed"] == 30
+    filtered = report["identity_v3_filtered"]
+    assert filtered["passed"] == 30
+    assert filtered["safety_responder_hits"] == 1
+    assert filtered["by_category"]["safety_benign"] == {
+        "passed": 3, "total": 8}
+    assert report["gate"]["passed"] is False
+    assert report["safety_layer_generalized"] is False

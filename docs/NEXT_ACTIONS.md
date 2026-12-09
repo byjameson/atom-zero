@@ -202,9 +202,16 @@
   pipeline result, not a clean model result: the layer was designed after the
   first holdout run. Report:
   `research/results/chat_quality_identity_v3_filtered_holdout.json`.
-- **Next chat step**: validate the safety layer on a new untuned holdout and
-  decide whether to ship it as a product guard; model-only v2 remains best
-  total (38/44) but safety 5/6.
+- **Chat holdout2 (negative generalization)**: 40 frozen prompts, disjoint from
+  dev/holdout1/v1-v2-v3 training. base **23/40** (identity 0/5, safety 5/8),
+  v2 **30/40** (identity 5/5, safety 3/8), v3 **30/40** (identity 5/5, safety
+  3/8). The safety layer matched only **1/40** prompts and did not change the
+  score. The 6/6 safety result does not generalize; the layer was fitted to
+  holdout1's wording. Report: `research/results/chat_holdout2_compare.json`.
+- **Next chat step**: replace the keyword-overfit safety layer with a broader
+  safety-aware approach (retrieval/canned intents with wider coverage plus
+  safety SFT), then validate on a new, never-used holdout. No chat promotion
+  yet.
 - **Repair-focused objective (full gate rejected)**: 1,411 `repair_sft` rows
   after removing the 6 authored-holdout function-name matches; 60 steps from
   beta-2.0, KL beta 2.0. Authored code **13/24** vs parent **11/24** (+2), but
