@@ -28,7 +28,7 @@ enable the Gradio Space or whether PRO is required.
 `tmp/space_atomzero_1p5b/` contains a Gradio app for the public
 `byjameson/atom-zero-1.5b` Qwen2 checkpoint with `@spaces.GPU`, chat template,
 and a concise system prompt. It was not deployed because of the 402.
-The 63M tiny demo also works locally; the 300M routed bundle needs the
+The 63M research tier also works locally; the 300M routed bundle needs the
 `RoutedModel` loader and is a later step.
 
 ## Next step

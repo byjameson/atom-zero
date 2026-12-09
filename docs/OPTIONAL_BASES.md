@@ -1,5 +1,8 @@
 # Optional research bases
 
+> Historical research note: the 63M is a research artifact, not a current demo
+> or quality tier. There is no current hosted demo.
+
 The product default is the 49.2M `0.8.0` checkpoint. Larger research bases can
 be served without changing the default:
 

@@ -1,7 +1,8 @@
 """Standalone Atom Zero quickstart.
 
-Downloads the public 49.2M checkpoint/tokenizer, seeds a tiny local demo corpus
-and starts the local server. No streamft checkout or trainer install is needed.
+Downloads the historical 63M research checkpoint/tokenizer, seeds a small
+sample corpus and starts the local server. This is not a current hosted demo.
+No streamft checkout or trainer install is needed.
 
     atomzero-quickstart
 """
@@ -118,7 +119,7 @@ def seed_demo(docs_path: str | Path) -> int:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="atomzero-quickstart",
-        description="Download Atom Zero weights, seed a demo corpus and serve.")
+        description="Download the historical 63M research tier, seed a sample corpus and serve.")
     parser.add_argument("--version", action="version", version=f"atomzero {__version__}")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8013)

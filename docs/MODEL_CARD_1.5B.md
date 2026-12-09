@@ -133,13 +133,10 @@ question. The dataset's own reference replies score
 
 quality bar.
 
-Trade-offs: the 63M tiny tier remains the short-context multi-turn specialist
-
-(2.6.0: 96.5 / 88.0 on the same 200-row set); this bridge tier is stronger on
-
-model copy, open-ended breadth and general knowledge. It is a bridge, not a
-
-replacement for the 63M tier or the from-scratch research line.
+Trade-offs: the 63M tier is a historical research artifact, not the current
+quality tier. This bridge tier is stronger on model copy, open-ended breadth
+and general knowledge. It is a bridge, not a replacement for the from-scratch
+research line.
 
 ## Base model and attribution
 

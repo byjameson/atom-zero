@@ -1,4 +1,5 @@
-"""Atom Zero: a local, source-cited assistant with a 63M tiny tier and a 1.5B bridge tier.
+"""Atom Zero: a local, source-cited assistant with a 300M routed chat/copy tier
+and a 1.5B bridge tier. The 63M tier is a historical research artifact.
 
 This is the standalone assistant package. The streamft low-VRAM trainer lives
 in the separate `streamft` distribution.

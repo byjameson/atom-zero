@@ -61,7 +61,8 @@ tasks, memory, budget/time checks and deterministic copy.
 - **Install extra:** `pip install "atomzero[hf]"` adds `transformers`,
   `huggingface_hub` and `accelerate`.
 - **Quickstart:** `atomzero-quickstart --tier bridge` downloads and serves the
-  1.5B tier; plain `atomzero-quickstart` keeps the 63M tiny tier.
+  1.5B tier; plain `atomzero-quickstart` uses the historical 63M research tier.
+  There is no current hosted demo.
 
 ## Gate results
 

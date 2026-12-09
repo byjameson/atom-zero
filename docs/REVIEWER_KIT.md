@@ -175,8 +175,8 @@ Artifacts: `research/results/gate_v4_374.json`,
 - Not autonomous self-improvement; the coding loop is human-gated and the
   portfolio selects verified specialists.
 - Not a replacement for RAG/tools on facts and arithmetic.
-- The live ModelScope Studio is the **63M CPU demo**; the 300M/1.5B weights are
-  on Hugging Face.
+- There is **no current hosted demo**. The old 63M ModelScope Studio demo is
+  retired; the 300M/1.5B weights are on Hugging Face.
 
 ## Run it
 
@@ -185,8 +185,9 @@ pip install atomzero==4.2.0
 atomzero-quickstart
 ```
 
-The quickstart downloads the 63M demo, seeds a small corpus and opens the
-local UI. For the 300M/1.5B weights, use the model cards linked below.
+The quickstart downloads the historical 63M research tier, seeds a small
+sample corpus and opens the local UI. It is not the current quality demo; for
+the 300M/1.5B weights, use the model cards linked below.
 
 ## Links
 

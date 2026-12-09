@@ -36,9 +36,9 @@ def main() -> int:
     }, tok)
     repo = patch("https://api.github.com/repos/byjameson/atom-zero", {
         "description": ("Atom Zero 4.2.0: local, source-cited AI with a "
-                        "four-path 300M chat/copy tier, a 63M CPU demo, "
-                        "150M/1.5B tiers, exact structured copy and a "
-                        "verified coding loop. Apache-2.0."),
+                        "four-path 300M chat/copy tier, 150M/1.5B tiers, "
+                        "exact structured copy and a verified coding loop. "
+                        "Apache-2.0."),
         "homepage": "https://huggingface.co/byjameson/atom-zero-300m",
     }, tok)
     print(json.dumps({"bio": bio, "repo": repo}))

@@ -54,8 +54,9 @@ atomzero-quickstart --hf-model {args.repo}
 ```
 
 The first run downloads the ~3.1 GB merged checkpoint from Hugging Face, seeds a
-demo corpus and opens the local UI. The 63M tier stays available as the tiny
-offline option (`atomzero-quickstart` without `--hf-model`).
+sample corpus and opens the local UI. The historical 63M research tier remains
+available offline (`atomzero-quickstart` without `--hf-model`), but it is not
+a current demo.
 
 ## What this tier is
 

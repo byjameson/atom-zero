@@ -34,7 +34,7 @@ atomzero-quickstart
 ```
 
 The first run downloads the ~254 MB checkpoint/tokenizer from Hugging Face,
-seeds a demo corpus and opens the local UI.
+seeds a sample corpus and opens the local UI.
 
 ## 3.1.0 packaging (63M tiny tier)
 

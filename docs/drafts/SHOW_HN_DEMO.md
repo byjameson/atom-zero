@@ -1,4 +1,7 @@
-# Show HN draft: a local, cited document assistant
+# Show HN draft (OBSOLETE — do not publish as-is)
+
+> The 63M hosted demo is retired. This draft is kept only as history; a future
+> Show HN must feature the 1.5B/300M tiers and the demo policy.
 
 Title: Show HN: A local document assistant that runs on a laptop CPU
 

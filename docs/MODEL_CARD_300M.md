@@ -58,7 +58,8 @@ pip install atomzero==4.4.0
 atomzero-quickstart
 ```
 
-The quickstart opens the local UI with the 63M demo. For the 300M routed
+The quickstart opens the local UI with the historical 63M research tier; there
+is no current hosted demo. For the 300M routed
 bundle, load the weights from this repository with the API documented in
 [`docs/MODEL_CARD_300M.md`](https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md).
 

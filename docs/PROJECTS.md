@@ -89,10 +89,10 @@ current credit/result is clear.
   activity, GitHub issue `https://github.com/byjameson/atom-zero/issues/1`.
   Sponsors goal text now says the credit is nearly exhausted. ModelScope
   profile fixed to 4.0.0 through the users/info API.
-- **Launch/demo milestone.** README now leads with "ask your documents, on
+- **Launch milestone (historical).** README led with "ask your documents, on
   your own machine", a `pip install` + `atomzero-quickstart` block and a real
-  cited-answer screenshot (`docs/assets/atomzero-demo-63m.jpeg`). Local demo
-  verified at `127.0.0.1:8013`: "What is the launch code?" -> L-7781 with
+  cited-answer screenshot (`docs/assets/atomzero-demo-63m.jpeg`). The local
+  63M research UI was verified at `127.0.0.1:8013`: "What is the launch code?" -> L-7781 with
   `launch_policy.txt`. New posts: dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/a-local-document-assistant-you-can-run-with-one-command-3j5g`,
   X `https://x.com/aigokhan/status/2128028735454761248`, LinkedIn recent
