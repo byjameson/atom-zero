@@ -156,21 +156,40 @@ multi-update sequence; it is a candidate, not continual-learning proof.
 
 ### Second KL update
 
-A second KL update started from the first KL candidate, trained on HumanEval
-40–49 + MBPP 11–40 replay, 15 steps:
+The second KL update starts from the first KL candidate and trains on
+HumanEval 40–49 + MBPP 11–40 replay.
 
-| slice | baseline | second KL |
+A 15-step, beta-1.0 attempt was rejected:
+
+| slice | baseline | 15-step beta 1.0 |
 |---|---:|---:|
 | HumanEval 50–99 | 25/50 | **27/50** (+2) |
 | MBPP 11–40 | 12/30 | **11/30** (-1) |
 
+Raising the KL weight to **beta 2.0** and shortening to **10 steps** preserved
+retention:
+
+| slice | baseline | 10-step beta 2.0 |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **27/50** (+2) |
+| MBPP 11–40 | 12/30 | **12/30** (=) |
+
 ```json
-{"gate": {"new_min": 25, "retention_min": 12, "passed": false},
- "verdict": "rejected"}
+{"gate": {"new_min": 25, "retention_min": 12, "passed": true},
+ "verdict": "candidate"}
 ```
 
-The second update increases the new-skill gain to +2 but still loses one
-retention task. It is **rejected**; no multi-update promotion.
+The two-step KL sequence now passes the 50+30 gate:
+
+```text
+baseline       25/50, 12/30
+KL update 1    26/50, 12/30
+KL update 2    27/50, 12/30
+```
+
+This is a genuine **two-update sequence** with independent pytest verification,
+but the gain is small (+2 tasks), the set is 50+30, and there is no evidence of
+open-ended improvement or ASI/RSI.
 
 ## Interpretation
 

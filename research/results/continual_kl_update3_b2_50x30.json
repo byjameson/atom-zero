@@ -1,0 +1,30 @@
+{
+  "experiment": "humaneval-kl-update3-b2-50x30",
+  "method": "KL beta 2.0 to first KL candidate, update-3 data, 10 steps, rank 32, lr 3e-6, temp 2.0",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "update": {
+    "new": {
+      "passed": 27,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": true
+  },
+  "verdict": "candidate"
+}

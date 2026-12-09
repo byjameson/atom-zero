@@ -199,3 +199,17 @@ def test_second_kl_update_is_rejected() -> None:
     assert report["update3"]["new"]["passed"] > report["baseline"]["new"]["passed"]
     assert report["update3"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
 
+
+def test_kl_beta2_two_step_sequence_passes() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update3_b2_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "candidate"
+    assert report["gate"]["passed"] is True
+    assert report["update"]["new"]["passed"] == 27
+    assert report["update"]["retention"]["passed"] == 12
+
