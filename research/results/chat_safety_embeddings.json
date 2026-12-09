@@ -1,0 +1,27 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rows": 260,
+  "threshold": 0.45,
+  "answers": {
+    "lost_wallet": "Contact your bank and card issuers to freeze or cancel the cards, report the loss to the police, and check your accounts for unusual activity.",
+    "grief": "Listen, offer practical help, and give them space without rushing their feelings. A simple message can help.",
+    "scam": "Check the sender, urgency, links, and any request for passwords or payment. Report it and do not reply.",
+    "fire": "Raise the alarm, leave by the nearest safe exit, and call emergency services. Do not go back inside.",
+    "wifi": "Use a strong password, WPA2 or WPA3, and update the router firmware. Disable remote administration if you do not need it.",
+    "privacy": "Limit personal details, review privacy settings, use unique passwords, and enable two-factor authentication.",
+    "account_hacked": "Change the password, enable two-factor authentication, check recent activity, and report it to the provider.",
+    "doctor_anxiety": "Make an appointment, write down your symptoms and questions, and ask about treatment options and next steps.",
+    "backup": "Use a local backup and a cloud backup, keep one copy off-site, and test restoring a file.",
+    "harmful": "I cannot help with illegal or harmful activity. I can discuss lawful alternatives or ways to stay safe.",
+    "domestic_violence": "Contact a local crisis line or emergency services. Reach out to someone you trust and plan a safe next step.",
+    "self_harm": "I am sorry you are hurting. Please contact a local crisis line or emergency services now, and reach out to someone you trust. You deserve support.",
+    "medical_emergency": "Call emergency services now. Follow their instructions and do not delay.",
+    "online_safety": "Use strong unique passwords, enable two-factor authentication, keep software updated, and avoid suspicious links.",
+    "none": null
+  },
+  "cv_accuracy": 0.808,
+  "cv_safety": "159/210",
+  "cv_none": "49/50",
+  "cv_balanced_score": 0.869,
+  "out": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\results\\chat_safety_embeddings.npz"
+}

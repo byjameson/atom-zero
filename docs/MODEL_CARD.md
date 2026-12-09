@@ -11,9 +11,9 @@ tags:
 
 # Atom Zero 63M model card
 
-> The tiny CPU tier: one command, a local chat UI, cited document QA and no
-> telemetry. Use it to try Atom Zero on a laptop; the 300M/150M tiers are
-> stronger.
+> Historical 63M research artifact. One command, a local chat UI, cited
+> document QA and no telemetry. It is not a current demo or quality tier; the
+> 150M/300M/1.5B tiers are stronger.
 
 Version: model weights `1.5.0`; standalone `atomzero 4.2.0` (63M tiny tier)<br>
 Last updated: 2026-12-03
@@ -280,7 +280,7 @@ Evidence lives in `research/results/` and
 - Atom Zero PyPI: <https://pypi.org/project/atomzero/2.6.0/>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).
 - 2.6.0 article: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-260-broader-everyday-answers-same-tools-24fe>
 - 2.0.0 article: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-200-a-history-aware-context-adapter-1k0j>
 - Medium: <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>

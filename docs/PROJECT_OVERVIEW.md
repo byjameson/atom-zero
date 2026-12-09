@@ -335,7 +335,7 @@ LinkedIn, Reddit and ModelScope.
 - atomzero PyPI (standalone assistant): https://pypi.org/project/atomzero/
 - Hugging Face: https://huggingface.co/byjameson/atom-zero-63m-balanced
 - ModelScope: https://modelscope.cn/models/byjameson/atom-zero-63m-balanced
-- Live demo: https://modelscope.cn/studios/byjameson/atomzerodemo
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).
 - dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-160-teacher-data-raised-conversation-but-the-profile-still-belongs-to-the-63m-default-3jc7
 - Medium: https://medium.com/@myredditacc9393/atom-zero-1-6-0-teacher-data-raised-conversation-but-the-profile-still-belongs-to-the-63m-default-31a8766050f2
 - LinkedIn: https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/

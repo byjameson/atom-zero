@@ -161,4 +161,4 @@ the 3.5 data manifest before publishing.
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - PyPI: <https://pypi.org/project/atomzero/3.5.0/>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).

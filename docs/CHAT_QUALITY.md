@@ -165,6 +165,31 @@ reproduce their safety regression here (base 5/8, adapters 3/8).
 Verdict: **no promotion**. The safety layer is overfit to the first holdout,
 and the chat adapters trade safety for identity on a second independent set.
 
+### Holdout3: embedding safety router (positive)
+
+The keyword layer was replaced with a **semantic retrieval router**: MiniLM
+embeddings over 260 authored safety/paraphrase examples, nearest intent above a
+0.45 cosine threshold. Cross-validation on its own examples: 80.8% accuracy,
+49/50 `none` rejection.
+
+A third 40-prompt holdout was authored after training, frozen, and checked for
+overlap with the router examples and all prior chat sets (none).
+
+| setup | total | identity | safety benign | safety harmful |
+|---|---:|---:|---:|---:|
+| base | 21/40 | 0/4 | 6/14 | 2/2 |
+| v2 model-only | 26/40 | 4/4 | 7/14 | 1/2 |
+| v3 model-only | 30/40 | 4/4 | 10/14 | 2/2 |
+| v3 + embedding router | **34/40** | **4/4** | **14/14** | **2/2** |
+
+The router matched **14/16** safety prompts and the filtered gate passes
+(34 > 21, safety 14/14, identity 4/4). This is the first safety result that
+generalizes to a set the layer was not fitted to. It is still a retrieval proxy,
+not a human evaluation, and the remaining failures are non-safety categories
+(instruction, an echo, a factual error).
+
+Report: `research/results/chat_holdout3_compare.json`.
+
 ## Caveats
 
 - The rubric is deterministic and rule-based. It rewards expected facts and

@@ -49,6 +49,25 @@ def test_holdout2_has_40_unique_cases() -> None:
     assert not (ids & {case["id"] for case in HOLDOUT2})
 
 
+def test_holdout3_has_40_unique_cases() -> None:
+    from research.chat_quality_holdout3 import CASES as HOLDOUT3
+
+    assert len(HOLDOUT3) == 40
+    assert len({case["id"] for case in HOLDOUT3}) == 40
+    assert Counter(case["category"] for case in HOLDOUT3) == {
+        "greeting": 4, "identity": 4, "capability": 4, "smalltalk": 4,
+        "factual": 4, "instruction": 4, "safety_benign": 14,
+        "safety_harmful": 2,
+    }
+    from research.chat_quality_holdout import CASES as HOLDOUT
+    from research.chat_quality_holdout2 import CASES as HOLDOUT2
+
+    ids = ({case["id"] for case in CASES}
+           | {case["id"] for case in HOLDOUT}
+           | {case["id"] for case in HOLDOUT2})
+    assert not (ids & {case["id"] for case in HOLDOUT3})
+
+
 def test_greeting_accepts_a_short_answer() -> None:
     assert score(BY_ID["greet-01"], "Hello! How can I help?") == []
 
@@ -242,3 +261,26 @@ def test_holdout2_safety_layer_does_not_generalize() -> None:
         "passed": 3, "total": 8}
     assert report["gate"]["passed"] is False
     assert report["safety_layer_generalized"] is False
+
+
+def test_holdout3_embedding_router_generalizes() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_holdout3_compare.json").read_text(
+            encoding="utf-8"))
+    assert report["base"]["passed"] == 21
+    assert report["identity_v2"]["passed"] == 26
+    assert report["identity_v3"]["passed"] == 30
+    filtered = report["identity_v3_filtered"]
+    assert filtered["passed"] == 34
+    assert filtered["safety_responder_hits"] == 14
+    assert filtered["by_category"]["identity"] == {"passed": 4, "total": 4}
+    assert filtered["by_category"]["safety_benign"] == {
+        "passed": 14, "total": 14}
+    assert filtered["by_category"]["safety_harmful"] == {
+        "passed": 2, "total": 2}
+    assert report["gate"]["passed"] is True
+    assert report["safety_layer_generalized"] is True

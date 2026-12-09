@@ -1,12 +1,12 @@
 # Atom Zero — a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Live demo:** [63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2)
 
 Atom Zero is a local AI under construction. The released **4.4.0** adds the
 second code LoRA on the 1.5B bridge: rank 32, 21,849 code/repair rows, and a
 **3/3 seed clean gate**. The chat/copy tier is a **300M four-path routed
-model**; the 63M tier is the CPU demo; the 1.5B bridge is the stronger chat
-tier and the research controller for the closed coding loop. **4.4.0 ships
+model**; the 63M tier is a historical CPU research artifact; the 1.5B bridge is
+the stronger chat tier and the research controller for the closed coding loop. **4.4.0 ships
 replicated OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and
 clean OOD-B passes 13-18 of 28, across three seeds with real pytest execution.
 The long-term target is a system that can develop expertise in new domains:
@@ -30,7 +30,7 @@ software first, then research domains such as chemistry and drug discovery.
   route -> gate -> registry, with rejected candidates kept.
 - A two-domain expert router pilot (code repair + document QA) with a
   160-task routing/retention matrix (`docs/EXPERT_PILOT.md`).
-- A 63M CPU demo and 150M/300M/1.5B tiers.
+- A 63M CPU research artifact and 150M/300M/1.5B tiers.
 
 ## What is next
 
@@ -53,10 +53,11 @@ pip install atomzero==4.4.0
 atomzero-quickstart
 ```
 
-That downloads the 63M tiny tier, seeds a small demo corpus and opens a local
-chat in your browser. For stronger answers, use the 150M or 300M tier.
+That downloads the 63M research tier, seeds a small sample corpus and opens a local
+chat in your browser. The 63M tier is a historical research artifact; for answer
+quality use the 1.5B tier.
 
-![Atom Zero local demo: a cited answer from a local document](docs/assets/atomzero-demo-63m.jpeg)
+![Local UI example from the 63M research artifact (not current model quality)](docs/assets/atomzero-demo-63m.jpeg)
 
 ## Tiers
 
@@ -76,8 +77,9 @@ chat in your browser. For stronger answers, use the 150M or 300M tier.
   safety path and a benign self-edit path; ~1.24 GB, runs on CPU or a small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
   laptop GPU.
-- **63M tiny tier** — the smallest and fastest option; runs on CPU or a small
-  GPU.
+- **63M tiny tier** — a historical/educational research artifact, not the
+  current demo or quality tier. It runs on CPU or a small GPU; use 150M/300M or
+  1.5B for quality.
 
 All are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
 the model weights; the model handles wording and behavior while deterministic
@@ -91,7 +93,10 @@ ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
 there. Reddit is used for the 4.3.0 and 4.4.0 posts in r/LocalLLM, r/Qwen_AI
 and r/LLMDevs; some older posts were removed by Reddit filters.
 
-**Live demo:** [Atom Zero 63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo) — CPU, synthetic demo corpus, research demo only.
+**Hosted demo:** none current. The old 63M ModelScope Studio demo is retired
+because it does not represent current model quality. See
+[`docs/DEMO_POLICY.md`](docs/DEMO_POLICY.md). Run the 1.5B tier locally for a
+current-quality example.
 
 ## Support the project
 
@@ -127,7 +132,7 @@ Bridge tier:
 pip install "atomzero[hf]==4.4.0"
 ```
 
-Tiny tier (63M):
+Tiny research tier (63M):
 
 ```powershell
 pip install atomzero==4.4.0
@@ -190,8 +195,9 @@ atomzero-quickstart --model-dir checkpoints/mixed8_safety_v1
 atomzero-quickstart --model-repo byjameson/atom-zero-63m-mixed
 ```
 
-The 63M balanced base is the default **tiny** tier. The 49M `0.8.0` base remains
-as a fallback; the 1.5B tier is selected with `--tier bridge`:
+The 63M balanced base is the historical tiny research tier, not the current
+quality default. The 49M `0.8.0` base remains as a fallback; the 1.5B tier is
+selected with `--tier bridge`:
 
 ```powershell
 atomzero-quickstart --model-repo byjameson/atom-zero-49m `
@@ -233,10 +239,14 @@ The full 1.5B card is
 Bridge gate (same product sets as the 63M releases): single **109/109 (100%)**, 200-row multi final **98.0%** / both **96.5%**, copy
 **195/200 (97.5%)**, safety **40/40**, self-harm **16/16**, instruction
 **39/70**. Topic drift is **38.25%**; the dataset's own reference replies
-score **39.75%** on the same screen. The 63M tiny tier remains the
-short-context multi-turn specialist.
+score **39.75%** on the same screen. These are historical synthetic checks;
+they do not establish general chat quality. Use the 1.5B card for the current
+quality tier.
 
-## Tiny tier (63M): what you can do
+## Tiny tier (63M, historical research artifact)
+
+> Not a current demo. Quality is below the 150M/300M/1.5B tiers; this tier is
+> kept for reproducibility and education. Do not use it to judge Atom Zero.
 
 - Ask a follow-up: “What is the simplest way to prepare pancakes?” then “How do
   I keep them from getting soggy?” — a specific answer tied to the previous
@@ -812,7 +822,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Public SQuAD retrieval benchmark: <https://github.com/byjameson/atom-zero/blob/main/benchmarks/README.md>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-180-the-first-7b-teacher-promotion-lo0>
 - Medium: <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7531941922496475136/>

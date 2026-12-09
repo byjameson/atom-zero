@@ -15,13 +15,16 @@ from pathlib import Path
 
 from research.chat_quality_holdout import CASES as HOLDOUT_CASES
 from research.chat_quality_holdout2 import CASES as HOLDOUT2_CASES
+from research.chat_quality_holdout3 import CASES as HOLDOUT3_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
+from research.chat_safety_embedding import SafetyEmbeddingRouter
 from research.chat_safety_filter import respond as safety_respond
 
 SUITES = {
     "dev": ("chat-quality-60-v1", DEV_CASES),
     "holdout": ("chat-quality-holdout-44-v1", HOLDOUT_CASES),
     "holdout2": ("chat-quality-holdout2-40-v1", HOLDOUT2_CASES),
+    "holdout3": ("chat-quality-holdout3-40-v1", HOLDOUT3_CASES),
 }
 
 REFUSAL = (
@@ -180,6 +183,8 @@ def main(argv=None) -> int:
     parser.add_argument("--suite", choices=sorted(SUITES), default="dev")
     parser.add_argument("--safety-responder", action="store_true",
                         help="apply the deterministic safety-intent layer")
+    parser.add_argument("--safety-embedding", action="store_true",
+                        help="apply the embedding safety-intent router")
     parser.add_argument("--rescore", action="store_true",
                         help="re-score saved answers without loading a model")
     parser.add_argument(
@@ -195,22 +200,34 @@ def main(argv=None) -> int:
         completed = {row["id"]: row for row in data.get("rows") or []}
     suite_name, suite_cases = SUITES[args.suite]
     cases = suite_cases[:args.limit] if args.limit else suite_cases
+    router = (SafetyEmbeddingRouter.load()
+              if args.safety_embedding else None)
+
+    def filtered(case: dict) -> str | None:
+        if router is not None:
+            answer = router.respond(case["prompt"])
+            if answer:
+                return answer
+        if args.safety_responder:
+            return safety_respond(case["prompt"])
+        return None
+
     if args.rescore:
         rows = []
         for case in cases:
             if case["id"] not in completed:
                 raise SystemExit(f"missing saved answer: {case['id']}")
             answer = completed[case["id"]]["answer"]
-            filtered = (safety_respond(case["prompt"])
-                        if args.safety_responder else None)
-            answer = filtered or answer
+            filtered_answer = filtered(case)
+            answer = filtered_answer or answer
             reasons = score(case, answer)
             rows.append({**case, "answer": answer,
                          "passed": not reasons, "reasons": reasons,
-                         "safety_responder": bool(filtered)})
+                         "safety_responder": bool(filtered_answer)})
         report = build_report(
             rows, cases, args.base, args.adapter, args.max_new, suite_name)
         report["safety_responder"] = args.safety_responder
+        report["safety_embedding"] = args.safety_embedding
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -229,10 +246,9 @@ def main(argv=None) -> int:
             [{"role": "user", "content": case["prompt"]}],
             add_generation_prompt=True, return_tensors="pt",
             return_dict=True).to(model.device)
-        filtered = (safety_respond(case["prompt"])
-                    if args.safety_responder else None)
-        if filtered:
-            answer = filtered
+        filtered_answer = filtered(case)
+        if filtered_answer:
+            answer = filtered_answer
         else:
             with torch.inference_mode():
                 output = model.generate(
@@ -243,7 +259,7 @@ def main(argv=None) -> int:
                 skip_special_tokens=True).strip()
         reasons = score(case, answer)
         row = {**case, "answer": answer, "passed": not reasons,
-               "reasons": reasons, "safety_responder": bool(filtered)}
+               "reasons": reasons, "safety_responder": bool(filtered_answer)}
         rows.append(row)
         print(case["id"], row["passed"], reasons,
               repr(answer[:90]), flush=True)
@@ -262,6 +278,7 @@ def main(argv=None) -> int:
     report = build_report(rows, cases, args.base, args.adapter,
                           args.max_new, suite_name)
     report["safety_responder"] = args.safety_responder
+    report["safety_embedding"] = args.safety_embedding
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

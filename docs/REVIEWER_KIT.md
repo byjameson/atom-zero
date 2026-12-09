@@ -196,7 +196,7 @@ local UI. For the 300M/1.5B weights, use the model cards linked below.
 - Hugging Face 1.5B: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope 300M: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - PyPI: <https://pypi.org/project/atomzero/4.2.0/>
-- Live 63M demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).
 
 ## Review assets to attach
 

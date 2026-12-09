@@ -126,4 +126,4 @@ filtered by length/refusal/duplicate, then a 100-step full fine-tune at lr
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - PyPI: <https://pypi.org/project/atomzero/3.4.0/>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).

@@ -208,10 +208,22 @@
   3/8). The safety layer matched only **1/40** prompts and did not change the
   score. The 6/6 safety result does not generalize; the layer was fitted to
   holdout1's wording. Report: `research/results/chat_holdout2_compare.json`.
-- **Next chat step**: replace the keyword-overfit safety layer with a broader
-  safety-aware approach (retrieval/canned intents with wider coverage plus
-  safety SFT), then validate on a new, never-used holdout. No chat promotion
-  yet.
+- **Embedding safety router (positive)**: replaced keywords with MiniLM
+  semantic retrieval over 260 safety paraphrases (CV 80.8%, none 49/50). Fresh
+  holdout3 (40 prompts, disjoint): base **21/40** (safety 6/14), v2 **26/40**,
+  v3 **30/40** (safety 10/14), v3+router **34/40** with safety **14/14**,
+  harmful **2/2**, identity **4/4**. Router matched **14/16** safety prompts;
+  filtered gate PASS and generalizes. Report:
+  `research/results/chat_holdout3_compare.json`.
+- **Next chat step**: keep the embedding router; improve the remaining
+  non-safety failures (instruction, echo, factual) and validate on a new
+  never-used holdout. No chat release yet.
+- **63M demo retired**: the ModelScope Studio page is now **Stopped, Private,
+  and renamed “Retired: Atom Zero 63M research demo”**; README, model cards,
+  project overview, reviewer kit and package metadata no longer link it. A
+  `docs/DEMO_POLICY.md` now requires future demos to use the current model and
+  label their scope. The external page was stopped manually; deleting it fully
+  remains an owner decision.
 - **Repair-focused objective (full gate rejected)**: 1,411 `repair_sft` rows
   after removing the 6 authored-holdout function-name matches; 60 steps from
   beta-2.0, KL beta 2.0. Authored code **13/24** vs parent **11/24** (+2), but
