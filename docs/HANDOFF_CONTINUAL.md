@@ -79,8 +79,16 @@ python research\train_sft_lora.py --base $base `
 
 Interpolate `tmp/continual_update2_r32/adapter` with
 `tmp/interp_base_r32_05/adapter` at 0.5 into
-`tmp/interp_update2_05/adapter` (safetensors tensor-wise average), then
-evaluate the same 10+10 gate before any 50+30 claim.
+`tmp/interp_update2_05/adapter`:
+
+```powershell
+python research\interpolate_adapters.py `
+  --a tmp\interp_base_r32_05\adapter `
+  --b tmp\continual_update2_r32\adapter `
+  --alpha 0.5 --out tmp\interp_update2_05\adapter
+```
+
+Then evaluate the same 10+10 gate before any 50+30 claim.
 
 ### 4. If gates pass
 
