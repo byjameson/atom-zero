@@ -104,8 +104,14 @@
   baseline: gate **PASS**, but **no capability gain**. It is a non-regressing
   base for multi-update, not a continual-learning result. Report:
   `research/results/continual_interp075_50x30.json`.
-- **Next continual-learning step**: run the multi-update sequence from this
-  retention-safe base, then re-run 50+30. No RSI/ASI claim.
+- **Multi-update from alpha-0.75 (rejected)**: update-2 on HumanEval 20–39 +
+  MBPP 11–40 canonical, interpolated 0.75/0.25 with the retention-safe base.
+  50 HumanEval **25/50** (unchanged), MBPP **11/30** vs baseline 12/30. Gate
+  fails on retention; no promotion. Report:
+  `research/results/continual_update2_075_50x30.json`.
+- **Next continual-learning step**: a better retention-preserving update (KL /
+  gradient projection / exact replay of failing examples) and a 50+30 gate;
+  then chat quality and real noisy-set expansion. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

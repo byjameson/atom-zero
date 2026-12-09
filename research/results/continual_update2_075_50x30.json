@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-multi-update-075-50x30",
+  "method": "0.75 * alpha-0.75 retention-safe base + 0.25 * update2 adapter",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "update2": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 11,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": false
+  },
+  "verdict": "rejected",
+  "notes": [
+    "Multi-update sequence from the alpha-0.75 base.",
+    "HumanEval unchanged; MBPP retention lost one task.",
+    "No multi-update promotion."
+  ]
+}

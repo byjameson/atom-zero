@@ -144,3 +144,16 @@ def test_interp075_is_retention_safe_not_a_gain() -> None:
     assert report["interpolated"]["new"]["passed"] == report["baseline"]["new"]["passed"]
     assert report["interpolated"]["retention"]["passed"] == report["baseline"]["retention"]["passed"]
 
+
+def test_multi_update_from_075_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_update2_075_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["update2"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
+

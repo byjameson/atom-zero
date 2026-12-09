@@ -94,6 +94,24 @@ This is **non-regression, not a capability gain**. It passes the gate and can
 be used as the base for a multi-update experiment, but it is not evidence of a
 new skill or continual learning.
 
+### Multi-update from alpha 0.75
+
+Update-2 trained on HumanEval 20–39 + MBPP 11–40 canonical rows, interpolated
+with the alpha-0.75 base at 0.75 / 0.25:
+
+| slice | baseline | multi-update |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **25/50** |
+| MBPP 11–40 | 12/30 | **11/30** |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": false},
+ "verdict": "rejected"}
+```
+
+The second update adds no new-skill gain and loses one retention task. It is
+**rejected**; no multi-update promotion.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair
