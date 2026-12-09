@@ -5,6 +5,7 @@ environment/args; they are never printed.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -16,7 +17,6 @@ VAST_KEY_FILE = Path.home() / "Desktop" / "vastai.txt"
 ONSTART = ROOT / "vast" / "onstart_46_seed.sh"
 OUT = ROOT / "tmp" / "vast_46_instances.json"
 IMAGE = "pytorch/pytorch:2.4.0-cuda12.1-cudnn9-devel"
-SEEDS = ("13", "17", "23")
 QUERY = (
     "reliability > 0.98 num_gpus=1 gpu_name=RTX_4090 verified=true "
     "dph_total < 0.6 inet_down > 300 disk_space > 100 cuda_max_good > 12.0"
@@ -35,7 +35,8 @@ def run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, **kwargs)
 
 
-def offers(api_key: str) -> list[dict]:
+def offers(api_key: str, count: int,
+           exclude_machines: set[int]) -> list[dict]:
     proc = run([VASTAI, "--api-key", api_key, "search", "offers", QUERY,
                 "-o", "dph_total", "--raw"])
     if proc.returncode != 0:
@@ -46,17 +47,17 @@ def offers(api_key: str) -> list[dict]:
     rows.sort(key=lambda row: (-float(row.get("reliability", 0)),
                                float(row.get("dph_total", 999))))
     chosen: list[dict] = []
-    machines: set[int] = set()
+    machines: set[int] = set(exclude_machines)
     for row in rows:
         machine = int(row["machine_id"])
         if machine in machines:
             continue
         machines.add(machine)
         chosen.append(row)
-        if len(chosen) == len(SEEDS):
+        if len(chosen) == count:
             break
-    if len(chosen) < len(SEEDS):
-        raise SystemExit(f"need {len(SEEDS)} offers, found {len(chosen)}")
+    if len(chosen) < count:
+        raise SystemExit(f"need {count} offers, found {len(chosen)}")
     return chosen
 
 
@@ -95,15 +96,25 @@ def create(offer: dict, seed: str, api_key: str, hf_token: str) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seeds", default="13,17,23",
+                        help="comma-separated seeds to launch")
+    args = parser.parse_args()
+    seeds = tuple(part.strip() for part in args.seeds.split(",") if part.strip())
     api_key = read_secret(VAST_KEY_FILE)
     hf_token = read_secret(HF_TOKEN_FILE)
     if not ONSTART.exists():
         raise SystemExit(f"missing onstart script: {ONSTART}")
-    chosen = offers(api_key)
+    existing: list[dict] = []
+    if OUT.exists():
+        existing = json.loads(OUT.read_text(encoding="utf-8"))
+    excluded = {int(item["machine_id"]) for item in existing
+                if item.get("machine_id") and item.get("seed") not in seeds}
+    chosen = offers(api_key, len(seeds), excluded)
     print("offers", [(row["id"], row["machine_id"], row["geolocation"])
                      for row in chosen], flush=True)
-    results = []
-    for seed, offer in zip(SEEDS, chosen):
+    results = [item for item in existing if item.get("seed") not in seeds]
+    for seed, offer in zip(seeds, chosen):
         print(f"launching seed {seed} on offer {offer['id']}", flush=True)
         result = create(offer, seed, api_key, hf_token)
         results.append(result)
