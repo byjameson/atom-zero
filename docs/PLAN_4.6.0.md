@@ -27,7 +27,10 @@ the real tests, and keeping only compiling variants that fail. No OOD task
 - Base: `byjameson/atom-zero-1.5b`
 - LoRA rank 32, alpha 64, 1,200 steps, seq 512, batch 1, grad-accum 8,
   lr 1e-4, seed 13/17/23
-- Platform: Kaggle GPU (free quota), notebook `atom-zero-46-code-v3`
+- Platform: Kaggle GPU (T4 x2; AWS account is on the free plan and cannot
+  launch GPU instances). Notebook:
+  `gkhanava/atom-zero-4-6-code-lora-v3`,
+  <https://www.kaggle.com/code/gkhanava/atom-zero-4-6-code-lora-v3>
 - Outputs: one PEFT adapter per seed, then OOD-B eval per seed.
 
 ## Gate
