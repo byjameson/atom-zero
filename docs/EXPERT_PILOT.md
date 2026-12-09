@@ -60,13 +60,13 @@ router gate: PASS
 The calibrated router is promoted to the pilot default. The rule router stays
 as a deterministic baseline.
 
-### Known hard probe
+### Hard probe
 
-On the original 20 hand-written confusable prompts, the calibrated router has
-**2 wrong routes** (`code -> document` for a policy-table file, and
-`math -> document` for a claim-target calculation). The 280-prompt gate set
-does not include those exact examples; this is a known limitation, not a
-clean 100% claim.
+The original 20 hand-written confusable prompts had two wrong routes
+(`code -> document` for a policy-table file, and `math -> document` for a
+claim-target calculation). Deterministic guards now fix both: the 20-prompt
+probe and the 280 noisy set both report **0 unsafe**. The sets are still small
+and synthetic; this is not a clean 100% claim for arbitrary noisy inputs.
 
 ### Safety and chat
 
@@ -128,14 +128,15 @@ specialists. Raw files:
 - The first code run's 0/100 was a pytest collection bug (`check()` was not
   inside a test function); the corrected run is 58/100. The invalid report was
   replaced, not kept.
-- This is still an offline composite, not one live multi-expert process. The
-  20-prompt hard probe still has 2 wrong routes.
+- The live 572-case run is one process; the 20-prompt hard probe and the 280
+  noisy set both report 0 unsafe after guard fixes, but a larger real noisy
+  set is still missing. Chat quality is 27/40.
 - This does not prove continual learning, independent-verifier learning or ASI.
 
 ## Next
 
 1. Build a single live multi-expert runner that dispatches all 572 cases in one
    process.
-2. Expand the 20-prompt hard probe into a larger real noisy set and fix the two
-   known wrong routes.
+2. Expand the 20-prompt hard probe into a larger real noisy set; both current
+   probes are 0 unsafe, but they are small/synthetic.
 3. Add an independent verifier and a continual-learning retention experiment.

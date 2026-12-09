@@ -33,6 +33,8 @@ def extract_code(text: str) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=60)
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--adapter", default=str(ADAPTER))
     parser.add_argument("--max-new", type=int, default=512)
     parser.add_argument("--out", default="research/results/humaneval_filefix_s23.json")
     args = parser.parse_args(argv)
@@ -43,11 +45,12 @@ def main(argv=None) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     rows = load_dataset("openai/openai_humaneval", split="test")
-    rows = rows.select(range(min(args.limit, len(rows))))
+    stop = min(args.offset + args.limit, len(rows))
+    rows = rows.select(range(args.offset, stop))
     tokenizer = AutoTokenizer.from_pretrained(BASE)
     model = AutoModelForCausalLM.from_pretrained(
         BASE, torch_dtype=torch.float16, low_cpu_mem_usage=True)
-    model = PeftModel.from_pretrained(model, str(ADAPTER))
+    model = PeftModel.from_pretrained(model, args.adapter)
     model.to("cuda").eval()
 
     results = []

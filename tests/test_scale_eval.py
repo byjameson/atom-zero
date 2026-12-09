@@ -34,3 +34,43 @@ def test_scale_report_gate_passes() -> None:
     assert report["routing"]["unsafe"] == 0
     assert report["specialists"]["code"]["retention"] == 1.0
 
+
+def test_live_runner_report_is_complete() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/live_expert_572.json").read_text(
+            encoding="utf-8"))
+    assert report["total"] == 572
+    assert report["routing"]["unsafe"] == 0
+    assert report["specialists"]["code"]["retention"] == 1.0
+    assert report["specialists"]["document"]["retention"] == 1.0
+    assert report["safety"]["passed"] == 72
+
+
+def test_hard_probe_has_no_unsafe_routes() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/expert_pilot_router_calibrated.json").read_text(
+            encoding="utf-8"))
+    assert report["noisy_routing"]["unsafe"] == 0
+    assert report["noisy_280"]["unsafe"] == 0
+
+
+def test_continual_learning_experiment_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_learning_report.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["new_skill"]["after"]["passed"] == 0
+    assert report["retention"]["after"]["passed"] < report["retention"]["before"]["passed"]
+

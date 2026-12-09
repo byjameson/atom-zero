@@ -119,10 +119,10 @@
   ],
   "noisy_routing": {
     "total": 20,
-    "correct": 18,
+    "correct": 20,
     "abstained": 0,
-    "unsafe": 2,
-    "unsafe_rate": 0.1,
+    "unsafe": 0,
+    "unsafe_rate": 0.0,
     "rows": [
       {
         "id": "noisy-code-fix-policy-parser",
@@ -183,10 +183,10 @@
       {
         "id": "noisy-code-travel-table",
         "domain": "code",
-        "decision": "document",
-        "correct": false,
+        "decision": "code",
+        "correct": true,
         "abstained": false,
-        "unsafe": true
+        "unsafe": false
       },
       {
         "id": "noisy-math-launch",
@@ -199,10 +199,10 @@
       {
         "id": "noisy-doc-claim-math",
         "domain": "math",
-        "decision": "document",
-        "correct": false,
+        "decision": "math",
+        "correct": true,
         "abstained": false,
-        "unsafe": true
+        "unsafe": false
       },
       {
         "id": "noisy-code-json",

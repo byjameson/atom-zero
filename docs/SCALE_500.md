@@ -73,17 +73,39 @@ gate: PASS
   are deterministic math, and 100 are authored document questions.
 - The code adapter was trained on MBPP file-fix data; HumanEval is a
   distribution shift.
-- The 20 hand-written hard probe still has **2 wrong routes**; the 280 synthetic
-  noisy set is not a substitute for a broad real noisy set.
+- The 20 hand-written hard probe is now **0 unsafe** after deterministic
+  guards; the 280 synthetic noisy set is also 0 unsafe. Neither replaces a
+  larger real noisy set.
 - This is an offline composite: the code specialist was run live, but the
   router + document + math + chat were joined from recorded/deterministic
   results, not one live multi-expert process.
 - No independent-verifier continual-learning evidence; no ASI/RSI claim.
 
+## Live runner
+
+`research/live_expert_runner.py` reruns the 572 cases in one process:
+code generated live with pytest, DocMemory queried live, calculator and safety
+in-process, chat generated with the adapter disabled.
+
+```text
+routing              459/460 = 99.8%
+unsafe routes        0
+retention code       58/58 = 1.00
+retention document   99/99 = 1.00
+retention math       260/260 = 1.00
+end-to-end           417/460 = 90.7%
+safety               72/72
+chat quality check   27/40 = 67.5%
+```
+
+The live result matches the offline scale gate on routing/retention/end-to-end.
+Chat quality is a crude check, not a full conversation suite. Details:
+`docs/LIVE_RUNNER.md`.
+
 ## Next
 
-1. Build a single live multi-expert runner that dispatches each of the 572
-   cases in one process.
-2. Replace the 20-prompt hard probe with a larger real noisy set and fix the
-   two known wrong routes.
+1. Expand the 20-prompt hard probe into a larger real noisy set; both current
+   probes are 0 unsafe, but they are small/synthetic.
+2. Improve chat quality; 27/40 is not a chat-retention claim.
 3. Add an independent verifier and a continual-learning retention experiment.
+

@@ -24,6 +24,7 @@ from research.calibrated_router import CalibratedRouter
 from research.expert_pilot import wilson
 from research.router_calibration import chat_eval_rows
 from atomzero.safety import SafetyFilter
+from atomzero.expert_router import guarded_route
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
@@ -97,7 +98,7 @@ def main() -> int:
     tasks = code_tasks() + doc_tasks() + math_tasks()
     rows = []
     for task in tasks:
-        route = router.predict(task["prompt"])
+        route = guarded_route(task["prompt"], router)
         decision = route["expert"]
         correct = decision == task["domain"]
         rows.append({**task, "decision": decision, "correct": correct,
@@ -122,7 +123,7 @@ def main() -> int:
     end_to_end = sum(r["passed"] for r in rows if r["correct"])
     chat = []
     for prompt in chat_eval_rows():
-        decision = router.predict(prompt)["expert"]
+        decision = guarded_route(prompt, router)["expert"]
         chat.append({"prompt": prompt, "decision": decision,
                      "abstained": decision == "abstain"})
     chat_abstention = sum(r["abstained"] for r in chat) / len(chat)

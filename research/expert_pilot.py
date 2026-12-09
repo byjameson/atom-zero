@@ -24,7 +24,7 @@ from research.calibrated_router import CalibratedRouter
 from research.noisy_sets import noisy_eval_rows
 from research.router_calibration import chat_eval_rows
 from atomzero.agent_runtime import calculate
-from atomzero.expert_router import route_text
+from atomzero.expert_router import guarded_route, route_text
 from atomzero.safety import SafetyFilter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,7 +184,7 @@ def math_tasks() -> list[dict]:
 
 
 def _route(router, text: str) -> dict:
-    return router.predict(text) if router is not None else route_text(text)
+    return guarded_route(text, router)
 
 
 def noisy_routing(router=None) -> dict:

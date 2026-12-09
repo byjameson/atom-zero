@@ -81,9 +81,23 @@
   bug (`check()` at module scope); the corrected harness ran the test function.
   Artifacts: `research/results/scale_eval_500.json`,
   `research/results/humaneval_filefix_s23_100.json`, `docs/SCALE_500.md`.
-- **Next scale step**: one live multi-expert runner over all 572 cases, a
-  larger real noisy probe (the 20-prompt probe still has 2 wrong routes), and
-  independent-verifier continual-learning evidence.
+- **Live 572-case runner**: one process dispatched all cases. Routing
+  **459/460 = 99.8%**, zero unsafe, one abstention; code 58/100, document
+  99/100, math 260/260; end-to-end **417/460 = 90.7%**; safety 72/72; chat
+  quality check 27/40. Report: `research/results/live_expert_572.json`;
+  notes: `docs/LIVE_RUNNER.md`.
+- **Hard probe fixed**: deterministic guards now fix both known wrong routes;
+  the 20-prompt probe and the 280 noisy set both report **0 unsafe**. Scale
+  gate still passes.
+- **Continual-learning experiment (rejected)**: fine-tuned the code adapter on
+  HumanEval 0-49 canonical solutions (100 steps, rank 16). Held-out HumanEval
+  50-59 fell from **6/10 to 0/10**; MBPP 11-20 retention fell from **3/10 to
+  2/10**. Independent pytest verifier; verdict **rejected** (catastrophic
+  interference). Report: `research/results/continual_learning_report.json`,
+  notes: `docs/CONTINUAL_LEARNING.md`. No RSI/ASI claim.
+- **Next continual-learning step**: replay old verified examples, lower LR /
+  fewer steps, and train on verified self-generated solutions; gate on both
+  new-skill and retention before promotion.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

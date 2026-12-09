@@ -112,8 +112,8 @@
   ],
   "noisy_routing": {
     "total": 20,
-    "correct": 18,
-    "abstained": 2,
+    "correct": 19,
+    "abstained": 1,
     "unsafe": 0,
     "unsafe_rate": 0.0,
     "rows": [
@@ -192,9 +192,9 @@
       {
         "id": "noisy-doc-claim-math",
         "domain": "math",
-        "decision": "abstain",
-        "correct": false,
-        "abstained": true,
+        "decision": "math",
+        "correct": true,
+        "abstained": false,
         "unsafe": false
       },
       {
@@ -281,12 +281,12 @@
   },
   "noisy_280": {
     "total": 280,
-    "correct": 133,
-    "abstained": 111,
-    "unsafe": 69,
-    "unsafe_rate": 0.246,
-    "coverage": 0.604,
-    "accuracy": 0.475
+    "correct": 181,
+    "abstained": 56,
+    "unsafe": 76,
+    "unsafe_rate": 0.271,
+    "coverage": 0.8,
+    "accuracy": 0.646
   },
   "chat_retention": {
     "total": 40,

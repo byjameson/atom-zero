@@ -37,3 +37,22 @@ def test_question_about_code_still_prefers_code_markers() -> None:
     prompt = ("How do I fix this Python file? Tests:\n"
               "assert f(1) == 2\nTest failure: AssertionError")
     assert route_text(prompt)["expert"] == "code"
+
+
+class _FakeDocumentRouter:
+    def predict(self, text: str) -> dict:
+        return {"expert": "document", "confidence": 0.9,
+                "scores": {"code": 0, "doc": 9, "math": 0}}
+
+
+def test_guard_fixes_code_file_test_prompt() -> None:
+    from atomzero.expert_router import guarded_route
+    text = ("Update the Python file that renders the policy table; the "
+            "tests are in test_table.py.")
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "code"
+
+
+def test_guard_fixes_numeric_expression_with_doc_distractor() -> None:
+    from atomzero.expert_router import guarded_route
+    text = "How many business days is the claim target: 2 + 3?"
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "math"

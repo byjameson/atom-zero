@@ -1,0 +1,30 @@
+{
+  "experiment": "humaneval-continual-v1",
+  "training_rows": 50,
+  "steps": 100,
+  "rank": 16,
+  "new_skill": {
+    "name": "HumanEval 50-59",
+    "before": {
+      "passed": 6,
+      "total": 10
+    },
+    "after": {
+      "passed": 0,
+      "total": 10
+    }
+  },
+  "retention": {
+    "name": "MBPP 11-20",
+    "before": {
+      "passed": 3,
+      "total": 10
+    },
+    "after": {
+      "passed": 2,
+      "total": 10
+    }
+  },
+  "verdict": "rejected",
+  "reason": "new skill regressed and old MBPP retention dropped; catastrophic interference"
+}

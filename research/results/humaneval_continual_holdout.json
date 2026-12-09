@@ -1,0 +1,91 @@
+{
+  "benchmark": "humaneval-filefix-v1",
+  "model": "byjameson/atom-zero-1.5b + code-lora-v2-seed23",
+  "limit": 10,
+  "max_new": 512,
+  "passed": 0,
+  "examples": 10,
+  "pass_rate": 0.0,
+  "results": [
+    {
+      "task_id": "HumanEval/50",
+      "entry_point": "decode_shift",
+      "success": false,
+      "elapsed_s": 27.55,
+      "generated_bytes": 355,
+      "error": "\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-khsfgfld\\solution.py\", line 4\nE       \"\"\"    return \"\".join([chr(((ord(ch) + 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\nE              ^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n"
+    },
+    {
+      "task_id": "HumanEval/51",
+      "entry_point": "remove_vowels",
+      "success": false,
+      "elapsed_s": 38.34,
+      "generated_bytes": 437,
+      "error": "ib._bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-5rzeoqgu\\solution.py\", line 16\nE       \"\"\"    import re\nE              ^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/52",
+      "entry_point": "below_threshold",
+      "success": false,
+      "elapsed_s": 28.53,
+      "generated_bytes": 298,
+      "error": "tlib._bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-20bpcyvo\\solution.py\", line 7\nE       \"\"\"    for x in l:\nE              ^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/53",
+      "entry_point": "add",
+      "success": false,
+      "elapsed_s": 16.44,
+      "generated_bytes": 128,
+      "error": "._bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-7iyahvy9\\solution.py\", line 7\nE       \"\"\"    return x + y\nE              ^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/54",
+      "entry_point": "same_chars",
+      "success": false,
+      "elapsed_s": 47.01,
+      "generated_bytes": 520,
+      "error": ":690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-u__8oxps\\solution.py\", line 16\nE       \"\"\"    for c0, c1 in zip(s0, s1):\nE              ^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/55",
+      "entry_point": "fib",
+      "success": false,
+      "elapsed_s": 22.27,
+      "generated_bytes": 193,
+      "error": "bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-6mlgqs7e\\solution.py\", line 9\nE       \"\"\"    if n <= 1:\nE                       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/56",
+      "entry_point": "correct_bracketing",
+      "success": false,
+      "elapsed_s": 46.23,
+      "generated_bytes": 718,
+      "error": "rap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-rvethmd3\\solution.py\", line 13\nE       \"\"\"    opening = set(\"<\")\nE              ^^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.18s\n"
+    },
+    {
+      "task_id": "HumanEval/57",
+      "entry_point": "monotonic",
+      "success": false,
+      "elapsed_s": 46.79,
+      "generated_bytes": 515,
+      "error": "p>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-amo4h68i\\solution.py\", line 9\nE       \"\"\"    if len(l) < 2:\nE                           ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\n"
+    },
+    {
+      "task_id": "HumanEval/58",
+      "entry_point": "common",
+      "success": false,
+      "elapsed_s": 37.57,
+      "generated_bytes": 273,
+      "error": "_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-urh2mfwx\\solution.py\", line 8\nE       \"\"\"    return sorted(list(set(l1) & set(l2)))\nE              ^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s\n"
+    },
+    {
+      "task_id": "HumanEval/59",
+      "entry_point": "largest_prime_factor",
+      "success": false,
+      "elapsed_s": 29.62,
+      "generated_bytes": 319,
+      "error": "en importlib._bootstrap>:690: in _load_unlocked\n    ???\n..\\..\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_solution.py:1: in <module>\n    from solution import *\nE     File \"C:\\Users\\biris\\AppData\\Local\\Temp\\humaneval-r7edzcyh\\solution.py\", line 7\nE       \"\"\"    i = 2\nE              ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_solution.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\n"
+    }
+  ]
+}

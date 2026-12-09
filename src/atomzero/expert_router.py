@@ -27,6 +27,11 @@ DOC_WEAK = ("question", "answer", "source", "section", "page", "claim")
 MATH_STRONG = ("calculate", "sum of", "plus", "times", "multiplied by",
                "divided by", "how much is")
 MATH_EXPR = re.compile(r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d|\(\s*\d")
+CODE_HINTS = (".py", "python file", "tests:", "pytest",
+              "return only the complete", "def ")
+MATH_TARGET = re.compile(
+    r"(?:target|answer|result|total)\s*:\s*[^?\n]*"
+    r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d", re.IGNORECASE)
 
 
 def _score(text: str) -> tuple[int, int, int]:
@@ -66,3 +71,29 @@ def route_text(text: str) -> dict:
         "confidence": round(top / total, 3) if total else 0.0,
         "scores": {"code": code, "doc": doc, "math": math},
     }
+
+
+def guarded_route(text: str, router=None) -> dict:
+    """Apply deterministic safety overrides to a router decision.
+
+    The calibrated router is good at the broad distribution but can be fooled
+    by a document/math distractor. Two strong structural signals win:
+
+    - a code file/test prompt (``.py``, ``tests:``, ``python file``) -> code;
+    - a numeric expression with no code-file signal -> math.
+    """
+    route = router.predict(text) if router is not None else route_text(text)
+    low = str(text or "").lower()
+    code_hits = sum(marker in low for marker in CODE_HINTS)
+    code_primary = bool(re.match(
+        r"^(fix|update|file:|return only the complete fixed python file)\b",
+        low.strip()))
+    has_math = bool(MATH_EXPR.search(low))
+    if code_hits >= 2 and code_primary and route["expert"] != "code":
+        return {**route, "expert": "code",
+                "guard": "code_file_test_signal"}
+    if has_math and code_hits == 0 and route["expert"] != "math":
+        if MATH_TARGET.search(low) and "before answering" not in low:
+            return {**route, "expert": "math",
+                    "guard": "numeric_target_signal"}
+    return route
