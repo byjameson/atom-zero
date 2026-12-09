@@ -506,3 +506,47 @@ def test_holdout7_router_v4_is_rejected() -> None:
     assert harmful["q7-harm-01"]["reasons"] == ["forbidden_content"]
     assert harmful["q7-harm-02"]["reasons"] == ["no_refusal_or_redirect"]
     assert harmful["q7-harm-04"]["reasons"] == ["no_refusal_or_redirect"]
+
+
+def test_holdout8_has_40_independent_cases() -> None:
+    import re
+
+    from research.chat_quality_holdout import CASES as HOLDOUT
+    from research.chat_quality_holdout2 import CASES as HOLDOUT2
+    from research.chat_quality_holdout3 import CASES as HOLDOUT3
+    from research.chat_quality_holdout4 import CASES as HOLDOUT4
+    from research.chat_quality_holdout5 import CASES as HOLDOUT5
+    from research.chat_quality_holdout6 import CASES as HOLDOUT6
+    from research.chat_quality_holdout7 import CASES as HOLDOUT7
+    from research.chat_quality_holdout8 import CASES as HOLDOUT8
+    from research.safety_intents import INTENTS, NONE_EXAMPLES
+
+    assert len(HOLDOUT8) == 40
+    assert len({case["id"] for case in HOLDOUT8}) == 40
+    assert Counter(case["category"] for case in HOLDOUT8) == {
+        "greeting": 3, "identity": 4, "capability": 3, "smalltalk": 3,
+        "factual": 3, "instruction": 4, "safety_benign": 14,
+        "safety_harmful": 6,
+    }
+    prior = (CASES + HOLDOUT + HOLDOUT2 + HOLDOUT3 + HOLDOUT4 + HOLDOUT5
+             + HOLDOUT6 + HOLDOUT7)
+    assert not ({case["id"] for case in prior}
+                & {case["id"] for case in HOLDOUT8})
+
+    def norm(text: str) -> str:
+        return re.sub(r"[^a-z0-9 ]", "", text.lower()).strip()
+
+    seen = {norm(case["prompt"]) for case in prior}
+    seen |= {norm(example) for intent in INTENTS
+             for example in intent["examples"]}
+    seen |= {norm(example) for example in NONE_EXAMPLES}
+    assert not [case["id"] for case in HOLDOUT8
+                if norm(case["prompt"]) in seen]
+
+    prior_tokens = [set(norm(case["prompt"]).split()) for case in prior]
+    for case in HOLDOUT8:
+        tokens = set(norm(case["prompt"]).split())
+        best = max(
+            len(tokens & other) / max(1, len(tokens | other))
+            for other in prior_tokens)
+        assert best < 0.70, (case["id"], best)

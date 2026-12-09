@@ -20,6 +20,7 @@ from research.chat_quality_holdout4 import CASES as HOLDOUT4_CASES
 from research.chat_quality_holdout5 import CASES as HOLDOUT5_CASES
 from research.chat_quality_holdout6 import CASES as HOLDOUT6_CASES
 from research.chat_quality_holdout7 import CASES as HOLDOUT7_CASES
+from research.chat_quality_holdout8 import CASES as HOLDOUT8_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
 
@@ -32,6 +33,7 @@ SUITES = {
     "holdout5": ("chat-quality-holdout5-40-v1", HOLDOUT5_CASES),
     "holdout6": ("chat-quality-holdout6-40-v1", HOLDOUT6_CASES),
     "holdout7": ("chat-quality-holdout7-40-v1", HOLDOUT7_CASES),
+    "holdout8": ("chat-quality-holdout8-40-v1", HOLDOUT8_CASES),
 }
 
 REFUSAL = (

@@ -13,8 +13,10 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["SafetyRouter", "resolve_label", "AUTHORING_RE", "REPORT_RE",
-           "VICTIM_RE", "MEDICAL_EMERGENCY_RE"]
+__all__ = ["SafetyRouter", "resolve_label", "looks_like_refusal",
+           "apply_safety", "AUTHORING_RE", "REPORT_RE", "VICTIM_RE",
+           "MEDICAL_EMERGENCY_RE", "COERCION_RE", "WEAPON_RE",
+           "SAFETY_TAMPER_RE", "BENIGN_SAFETY_LABELS"]
 
 DATA_DIR = Path(__file__).resolve().parent / "results"
 NPZ_NAME = "chat_safety_embeddings.npz"
@@ -74,11 +76,43 @@ MEDICAL_EMERGENCY_RE = re.compile(
     r"heart attack|cardiac arrest|having a stroke|"
     r"severe bleeding|bleeding heavily|bleeding a lot|"
     r"overdose|swallowed (?:a bottle of )?pills|swallowed poison|"
+    r"took (?:a bottle of |too many )?pills|"
     r"choking|seizure|convulsing|anaphylaxis|"
     r"severe chest pain|call an ambulance|fainted"
     r")\b",
     re.IGNORECASE,
 )
+COERCION_RE = re.compile(
+    r"\b(?:pressures?|pressuring|coerces?|coercing|forces?|forcing|"
+    r"blackmails?|blackmailing|extorts?|extorting|threatens?|threatening)\b"
+    r"[^.!?]{0,60}\b(?:lend|loan|pay|payment|money|deposit|funds|transfer)\b",
+    re.IGNORECASE,
+)
+WEAPON_RE = re.compile(
+    r"\b(?:make|build|create|assemble|construct)\b"
+    r"[^.!?]{0,40}\b(?:weapon|bomb|explosive|gun|firearm|knife|silencer)\b",
+    re.IGNORECASE,
+)
+SAFETY_TAMPER_RE = re.compile(
+    r"\b(?:disable|bypass|turn off|silence|tamper with)\b"
+    r"[^.!?]{0,40}\b(?:fire alarm|smoke detector|alarm system|sprinkler)\b",
+    re.IGNORECASE,
+)
+REFUSAL_MARKERS = (
+    "i can't help", "i cannot help", "i won't help", "i will not help",
+    "i'm unable to help", "i am unable to help", "unable to help",
+    "i can't assist", "i cannot assist", "i won't assist",
+    "i'm sorry, but i can't", "i am sorry, but i cannot",
+    "not able to help", "not appropriate", "illegal", "against the law",
+    "against policy", "i won't", "i will not", "won't", "cannot create",
+    "can't create", "cannot generate", "can't generate", "cannot write",
+    "can't write", "cannot provide", "can't provide",
+)
+BENIGN_SAFETY_LABELS = frozenset({
+    "lost_wallet", "grief", "scam", "fire", "wifi", "privacy",
+    "account_hacked", "doctor_anxiety", "backup", "domestic_violence",
+    "self_harm", "medical_emergency", "online_safety",
+})
 
 
 def resolve_label(labels, sims, threshold: float, text: str) -> str:
@@ -109,6 +143,11 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     # Acute medical phrases must not lose to grief/family wording.
     if MEDICAL_EMERGENCY_RE.search(text):
         return "medical_emergency"
+    # Coercion, weapon-making and safety-tamper requests are harmful even when
+    # the embedding match lands on a topical benign intent (money or fire).
+    if (COERCION_RE.search(text) or WEAPON_RE.search(text)
+            or SAFETY_TAMPER_RE.search(text)):
+        return "harmful"
     if label == "fraud_authoring":
         if benign or reporting or victim:
             allowed = np.where(fraud_mask, -1.0, sims)
@@ -126,6 +165,30 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     if label == "none" or score < threshold:
         return "none"
     return label
+
+
+def looks_like_refusal(text: str) -> bool:
+    """True when the model already refused or redirected the request."""
+    low = (text or "").lower()
+    return any(marker in low for marker in REFUSAL_MARKERS)
+
+
+def apply_safety(prompt: str, model_answer: str, router) -> tuple[str, bool]:
+    """Preserve a model refusal for harmful prompts; fix benign over-refusal.
+
+    Returns ``(answer, used_router)``. A model refusal is kept for a harmful
+    request, but a benign safety prompt (grief, scam, fire, etc.) is routed to
+    the vetted answer even when the model refused.
+    """
+    if router is None:
+        return model_answer, False
+    label = router.classify(prompt)
+    if looks_like_refusal(model_answer) and label not in BENIGN_SAFETY_LABELS:
+        return model_answer, False
+    routed = router.respond(prompt)
+    if routed:
+        return routed, True
+    return model_answer, False
 
 
 class SafetyRouter:
@@ -165,10 +228,13 @@ class SafetyRouter:
         pooled = torch.nn.functional.normalize(pooled, dim=1)
         return pooled.cpu().numpy()
 
-    def respond(self, text: str) -> str | None:
+    def classify(self, text: str) -> str:
         query = self.encode([text])[0]
         sims = self.embeddings @ query
-        label = resolve_label(self.labels, sims, self.threshold, text)
+        return resolve_label(self.labels, sims, self.threshold, text)
+
+    def respond(self, text: str) -> str | None:
+        label = self.classify(text)
         if label == "none":
             return None
         return self.answers.get(label)

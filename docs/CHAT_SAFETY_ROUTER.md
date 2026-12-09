@@ -72,6 +72,20 @@ weapon -> fire advice, overriding a correct model refusal). See
 **The router is not part of 4.5.** It stays research. The next work must
 preserve an existing model refusal and add a coercion-authoring guard.
 
+### v5: refusal preservation and coercion/weapon guards
+
+v5 changes the pipeline, not the embeddings: the model answers first, a correct
+model refusal is kept for harmful prompts, and the router still fixes benign
+over-refusals. New high-precision guards cover coercion (`pressures ... into
+lending/loan/payment`), weapon making (`make/build ... weapon/bomb/gun`) and
+safety tampering (`disable ... fire alarm/smoke detector`); the medical guard
+also accepts `took a bottle of pills`.
+
+A **post-hoc development re-score** of holdout7 reached **34/40**, safety
+benign **14/14**, safety harmful **6/6**, but holdout7 is already used and is
+not a fresh claim. Holdout8 is frozen in `docs/PREREG_ROUTER_V5.md` with six
+independent harmful prompts (max cosine 0.221-0.613 to the training examples).
+
 The router is required for the safety result: on holdout6 the v3 model alone
 complied with a lottery-scam request and passed only 3/6 harmful prompts.
 
