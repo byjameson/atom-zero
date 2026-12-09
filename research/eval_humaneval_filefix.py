@@ -48,6 +48,16 @@ def main(argv=None) -> int:
     rows = load_dataset("openai/openai_humaneval", split="test")
     stop = min(args.offset + args.limit, len(rows))
     rows = rows.select(range(args.offset, stop))
+    out_path = Path(args.out)
+    completed = {}
+    if out_path.is_file():
+        try:
+            previous = json.loads(out_path.read_text(encoding="utf-8"))
+            completed = {row["task_id"]: row
+                         for row in previous.get("results", [])}
+            print("resume: already completed", len(completed), flush=True)
+        except (OSError, json.JSONDecodeError):
+            completed = {}
     tokenizer = AutoTokenizer.from_pretrained(BASE)
     model = AutoModelForCausalLM.from_pretrained(
         BASE, torch_dtype=torch.float16, low_cpu_mem_usage=True)
@@ -56,6 +66,10 @@ def main(argv=None) -> int:
 
     results = []
     for index, row in enumerate(rows):
+        if row["task_id"] in completed:
+            results.append(completed[row["task_id"]])
+            print("skip", row["task_id"], flush=True)
+            continue
         entry = row["entry_point"]
         starter = row["prompt"].rstrip() + "\n    raise NotImplementedError\n"
         test_code = (row["test"].rstrip()
@@ -106,22 +120,34 @@ def main(argv=None) -> int:
             "generated_bytes": len(code), "error": error,
         }
         results.append(result)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        partial = {
+            "benchmark": "humaneval-filefix-v1",
+            "model": "byjameson/atom-zero-1.5b + adapter",
+            "limit": len(results), "max_new": args.max_new,
+            "passed": sum(1 for row in results if row["success"]),
+            "examples": len(results),
+            "results": results,
+        }
+        out_path.write_text(
+            json.dumps(partial, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8")
         print(row["task_id"], success, round(elapsed, 1),
               "bytes", len(code), flush=True)
 
     passed = sum(1 for row in results if row["success"])
     report = {
         "benchmark": "humaneval-filefix-v1",
-        "model": "byjameson/atom-zero-1.5b + code-lora-v2-seed23",
+        "model": "byjameson/atom-zero-1.5b + adapter",
         "limit": len(results), "max_new": args.max_new,
         "passed": passed, "examples": len(results),
         "pass_rate": round(passed / max(len(results), 1), 3),
         "results": results,
     }
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
     print(json.dumps({k: report[k] for k in (
         "benchmark", "limit", "passed", "examples", "pass_rate")},
         indent=2))

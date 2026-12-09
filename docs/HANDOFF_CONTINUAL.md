@@ -27,8 +27,8 @@ python research/eval_humaneval_filefix.py `
   --out research/results/humaneval_interp05_50.json
 ```
 
-It had reached about HumanEval/80. If the process was killed, rerun the
-command; the harness writes results only at the end.
+The harness now writes a partial JSON after **every task** and resumes from
+completed task IDs in `--out`, so a restart no longer loses the whole run.
 
 ## Next commands
 
