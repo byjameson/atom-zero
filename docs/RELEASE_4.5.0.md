@@ -99,6 +99,9 @@ install smoke
   <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
 - ModelScope adapter:
   <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope.ai mirror:
+  <https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- Website: <https://byjameson.github.io/atom-zero/> (live at 4.5.0)
 - dev.to:
   <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>
 - X: <https://x.com/aigokhan/status/2130750506352140341>

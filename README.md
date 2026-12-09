@@ -705,6 +705,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - GitHub release 4.5.0: <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>
 - Hugging Face chat identity adapter (4.5.0): <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
 - ModelScope chat identity adapter (4.5.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope.ai chat identity adapter (4.5.0): <https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-identity-lora>
 - dev.to 4.5.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>
 - X 4.5.0: <https://x.com/aigokhan/status/2130750506352140341>
 - LinkedIn 4.5.0: <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>
