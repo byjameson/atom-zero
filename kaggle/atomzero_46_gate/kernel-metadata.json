@@ -1,0 +1,16 @@
+{
+  "id": "gkhanava/atom-zero-46-gate",
+  "title": "Atom Zero 4.6 full gate",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "gkhanava/atom-zero-46-code-data",
+    "gkhanava/atom-zero-46-adapters"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
