@@ -103,7 +103,7 @@ atomzero-quickstart
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v{args.version}/>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 """
     out = ROOT / args.out
     out.write_text(text, encoding="utf-8")

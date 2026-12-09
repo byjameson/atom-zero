@@ -45,7 +45,7 @@ PyPI wheel installed in a fresh venv: `atomzero.__version__ == 3.4.0`, `atomzero
   (`model.pt` **1,246,960,619 bytes**)
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
   (upload report: 155 files, 149 parts, 0 failed)
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-59dc>
 - Medium: <https://medium.com/@myredditacc9393/a-safety-router-let-the-model-edit-itself-without-losing-its-refusals-07d9921148aa>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533127942902784000/>

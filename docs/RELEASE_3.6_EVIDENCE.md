@@ -56,7 +56,7 @@ as **3.6.0** and `atomzero --version` prints `atomzero 3.6.0`.
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.6.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- ModelScope demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope sharded weights: **142/142 parts hashed, 0 mismatches**
   (`research/results/ms360_verify.log`); part bytes and joined size match the

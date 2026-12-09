@@ -37,7 +37,7 @@ def main() -> int:
         "description": ("Atom Zero 3.1: local source-cited assistant with a "
                         "63M tiny tier and a 1.5B bridge tier (RAG, "
                         "documents, citations, constrained tools)."),
-        "homepage": "https://modelscope.cn/studios/byjameson/atomzerodemo",
+        "homepage": "https://github.com/byjameson/atom-zero/blob/main/docs/DEMO_POLICY.md",
     }, tok)
     print(json.dumps({"bio": bio, "repo": repo}))
     return 0

@@ -46,7 +46,7 @@ Evidence files:
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
   (`model.pt` **623,480,847 bytes**)
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/the-model-edited-itself-atom-zero-330-331>
 - Medium: <https://medium.com/@myredditacc9393/the-model-edited-itself-atom-zero-3-3-0-96e04982da93>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533032664472358912/>

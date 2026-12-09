@@ -74,4 +74,4 @@ atomzero-quickstart \
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - PyPI: <https://pypi.org/project/atomzero/3.7.0/>
 - 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).

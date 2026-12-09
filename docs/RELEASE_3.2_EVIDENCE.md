@@ -36,7 +36,7 @@ Date: 2026-11-30. Model: `atom-zero-150m-crisis-topup-v1`, weights `3.2.0`.
 - GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v3.2.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-826>
 - Medium: <https://medium.com/@myredditacc9393/we-trained-a-150m-model-from-scratch-on-950m-tokens-here-is-what-it-can-do-b2d8d0b402f5>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7533016656663670784/>

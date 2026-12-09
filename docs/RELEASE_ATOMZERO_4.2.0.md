@@ -82,4 +82,4 @@ atomzero-quickstart \
 - Hugging Face: https://huggingface.co/byjameson/atom-zero-300m
 - ModelScope: https://modelscope.cn/models/byjameson/atom-zero-300m
 - PyPI: https://pypi.org/project/atomzero/4.2.0/
-- Live 63M CPU demo: https://modelscope.cn/studios/byjameson/atomzerodemo
+- Demo status: retired (see docs/DEMO_POLICY.md).

@@ -57,7 +57,8 @@ atomzero-quickstart \
   --cache ~/.cache/atomzero/atom-zero-300m
 ```
 
-The 63M CPU demo is still the fastest way to see the RAG and citation flow:
+The historical 63M research tier is not a current demo; this quickstart is
+kept for reproducibility, not current quality:
 
 ```bash
 pip install atomzero==4.2.0
@@ -81,4 +82,4 @@ No AGI, ASI or autonomous self-improvement claim.
 - Hugging Face: https://huggingface.co/byjameson/atom-zero-300m
 - ModelScope: https://modelscope.cn/models/byjameson/atom-zero-300m
 - PyPI: https://pypi.org/project/atomzero/4.2.0/
-- Live 63M demo: https://modelscope.cn/studios/byjameson/atomzerodemo
+- Demo status: retired (see docs/DEMO_POLICY.md).

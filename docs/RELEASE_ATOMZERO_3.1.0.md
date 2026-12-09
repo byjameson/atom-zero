@@ -79,7 +79,7 @@ atomzero-quickstart
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.1.0/>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-1.5b>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-1.5b>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-310-safer-crisis-responses-better-everyday-conversation-54mb>
 - Medium: <https://medium.com/@myredditacc9393/atom-zero-3-1-0-safer-crisis-responses-better-everyday-conversation-733eb0bec940>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532759614040477696/>

@@ -23,7 +23,7 @@ def main() -> int:
     parser.add_argument("--version", default="3.0.0")
     parser.add_argument("--hf-repo", default="byjameson/atom-zero-1.5b")
     parser.add_argument("--demo", default=(
-        "https://modelscope.cn/studios/byjameson/atomzerodemo"))
+        "https://github.com/byjameson/atom-zero/blob/main/docs/DEMO_POLICY.md"))
     parser.add_argument("--reference-zero", type=float, default=0.3975)
     parser.add_argument("--out", default="")
     args = parser.parse_args()

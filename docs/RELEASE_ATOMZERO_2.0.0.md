@@ -68,7 +68,7 @@ retention and history recall all improve.
 - GitHub: `v2.0.0`
 - Hugging Face: `byjameson/atom-zero-63m-balanced`, weights `1.2.0`
 - ModelScope: `byjameson/atom-zero-63m-balanced`
-- ModelScope Studio: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-200-a-history-aware-context-adapter-1k0j>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532210386427703296/>
 - X: <https://x.com/aigokhan/status/2126444828980371675>

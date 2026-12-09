@@ -94,5 +94,5 @@ The Studio demo and the model repositories carry the same 2.1.0 package and
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v2.1.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - 2.0.0 note: <https://github.com/byjameson/atom-zero/blob/main/docs/RELEASE_ATOMZERO_2.0.0.md>

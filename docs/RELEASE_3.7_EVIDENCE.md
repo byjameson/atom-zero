@@ -43,7 +43,7 @@ and keeps 150M as the copy tier.
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v3.7.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-300m>
-- ModelScope demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 
 ## Posts

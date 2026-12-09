@@ -102,7 +102,7 @@ The 63M tiny tier remains the default when `--model-repo` is omitted.
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - PyPI: <https://pypi.org/project/atomzero/3.5.0/>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 
 ## New posts
 

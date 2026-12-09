@@ -83,5 +83,5 @@ checks are recorded in `docs/NEXT_SESSION.md` and `verify_release.py`.
 - GitHub: <https://github.com/byjameson/atom-zero/releases/tag/v2.3.0>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - 2.2.0 note: <https://github.com/byjameson/atom-zero/blob/main/docs/RELEASE_ATOMZERO_2.2.0.md>

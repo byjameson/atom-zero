@@ -69,7 +69,7 @@ automatic score alone is not a release gate.
 - GitHub: `v1.9.0`
 - Hugging Face: `byjameson/atom-zero-63m-balanced`, weights `1.1.0`
 - ModelScope: `byjameson/atom-zero-63m-balanced` (weights mirror uploading; the Studio already runs 1.9.0)
-- ModelScope Studio: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Demo status: retired (see docs/DEMO_POLICY.md).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-190-fewer-refusals-copy-held-coherence-is-next-3abb>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7532076136877420545/>
 - X: <https://x.com/aigokhan/status/2126313696213475520>
