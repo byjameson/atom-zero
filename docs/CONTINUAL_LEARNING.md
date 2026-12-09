@@ -75,6 +75,25 @@ The small 10+10 pass was not stable: on 50+30 the interpolated adapter loses
 both one new-skill task and two retention tasks. It is **rejected**; no
 promotion.
 
+### Retention-safe interpolation (alpha 0.75)
+
+A more conservative interpolation weights the baseline 0.75 and the exact
+replay adapter 0.25:
+
+| slice | baseline | alpha 0.75 |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **25/50** |
+| MBPP 11–40 | 12/30 | **12/30** |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": true},
+ "verdict": "retention-safe candidate"}
+```
+
+This is **non-regression, not a capability gain**. It passes the gate and can
+be used as the base for a multi-update experiment, but it is not evidence of a
+new skill or continual learning.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

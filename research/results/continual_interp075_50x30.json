@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-interp-075-50x30",
+  "method": "0.75 * baseline rank-32 adapter + 0.25 * exact-replay rank-32 adapter",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "interpolated": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": true
+  },
+  "verdict": "retention-safe candidate",
+  "notes": [
+    "No new-skill gain and no retention loss on 50+30.",
+    "Weight-space interpolation, not an online learner.",
+    "The value is non-regression, not a capability improvement."
+  ]
+}

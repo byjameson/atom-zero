@@ -99,9 +99,13 @@
   **24/50 HumanEval** vs baseline 25/50 (-1) and **10/30 MBPP** vs baseline
   12/30 (-2). Strict gate fails; the small 10+10 pass was not stable.
   Report: `research/results/continual_interp_50x30.json`. No promotion.
-- **Next continual-learning step**: a method that explicitly protects old
-  passes (replay of exact old generations, lower-rank adapter scaling, or a
-  retention-constrained update), then the same 50+30 gate. No RSI/ASI claim.
+- **Retention-safe interpolation (alpha 0.75)**: 0.75 baseline + 0.25 exact
+  replay adapter. 50 HumanEval **25/50** and 30 MBPP **12/30**, exactly
+  baseline: gate **PASS**, but **no capability gain**. It is a non-regressing
+  base for multi-update, not a continual-learning result. Report:
+  `research/results/continual_interp075_50x30.json`.
+- **Next continual-learning step**: run the multi-update sequence from this
+  retention-safe base, then re-run 50+30. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.
