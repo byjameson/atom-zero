@@ -40,9 +40,9 @@ Decisions: code 100, document 99, math 260, abstain 1.
 
 ## Caveats
 
-- Chat "quality" is a crude non-empty / non-refusal check, not a full
-  conversation-quality suite. 27/40 is low and should not be presented as a
-  polished chat result.
+- Chat "quality" in this runner is the old non-empty / non-refusal check
+  (27/40), not a conversation-quality suite. A stricter 60-prompt rubric now
+  exists: **50/60**, but identity is only **1/6**. See `docs/CHAT_QUALITY.md`.
 - One document task (`incident_runbook.html:3`) abstains and is counted as a
   failure.
 - The 20-prompt hard probe is fixed by deterministic guards, but the 280 noisy

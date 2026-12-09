@@ -322,6 +322,33 @@ the clean slice is 30 tasks. It is a candidate, not a release, long-horizon
 result, or ASI/RSI evidence. Report:
 `research/results/continual_kl_update6_50x30_clean.json`.
 
+### Second-seed replication (rejected)
+
+Update6 was repeated with **seed 89**, the same 34 rows and recipe, evaluated
+on the same HumanEval holdout and a **larger clean MBPP slice 41–99** (59
+tasks, zero training overlap):
+
+| slice | update6 parent | seed 89 |
+|---|---:|---:|
+| HumanEval 50–99 | 28/50 | **26/50** |
+| MBPP 11–40 (standard) | 12/30 | **12/30** |
+| MBPP 41–70 (clean) | 16/30 | **16/30** |
+| MBPP 41–99 (clean, larger) | 30/59 | **30/59** |
+
+```json
+{"gate": {"new_must_exceed": 28, "standard_retention_min": 12,
+          "clean_41_70_min": 16, "clean_41_99_min": 30,
+          "passed": false},
+ "verdict": "rejected"}
+```
+
+The replication **fails the new-skill gate**: 26 is below the parent's 28.
+Retention is identical on every MBPP slice, including the larger 59-task clean
+slice. Two seeds of the same recipe therefore give 28/50 and 26/50: the +1 is
+not robust and looks like seed variance around the 27/50 parent, not a reliable
+capability gain. Report:
+`research/results/continual_kl_update7_s89_replication.json`.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

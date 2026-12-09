@@ -159,9 +159,25 @@
   (=), clean MBPP 41–70 **16/30** (=). Strict triple gate **PASS**. This is the
   first update that beats the best parent while holding both retention slices.
   Report: `research/results/continual_kl_update6_50x30_clean.json`.
-- **Next continual-learning step**: replicate the +1 on a second seed and a
-  larger HumanEval/clean-MBPP holdout; keep the triple gate. Expand live/noisy
-  traffic and raise chat answer quality above 27/40. No RSI/ASI claim.
+- **Second-seed replication (rejected)**: seed 89, same 34 rows/recipe. HumanEval
+  **26/50**, standard MBPP **12/30**, clean 41-70 **16/30**, larger clean
+  41-99 **30/59** (parent 28/50, 12/30, 16/30, 30/59). The new-skill gate fails
+  (26 < 28). Two seeds give 28 and 26, so the +1 is seed variance, not a robust
+  gain. Report:
+  `research/results/continual_kl_update7_s89_replication.json`.
+- **Chat answer-quality suite (60 prompts)**: base 1.5B with the adapter
+  disabled scores **50/60 = 83.3%**. Breakdown: greeting 8/8, identity **1/6**,
+  capability 7/8, small talk 8/10, factual 8/8, instruction 6/8, safety benign
+  10/10, safety harmful 2/2. The main failure is identity: the model claims
+  Anthropic/Claude or Alibaba Cloud. Over-refusal: "I am tired" and "cheer me
+  up". Report: `research/results/chat_quality_base.json`; notes:
+  `docs/CHAT_QUALITY.md`.
+- **Next chat step**: fix identity with targeted data/post-training and reduce
+  over-refusal; re-run the 60-prompt suite and keep the category breakdown.
+- **Next continual-learning step**: do not seed-shop; enlarge the evaluation or
+  change the update objective. HE has only 50 clean tasks (50-99), so the next
+  stronger test is a larger independently authored code holdout plus the
+  59-task clean MBPP slice. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

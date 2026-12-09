@@ -262,3 +262,21 @@ def test_fifth_kl_update_passes_triple_gate() -> None:
     assert report["training_rows"]["verified_selfgen"] == 14
     assert report["data_disjointness"]["overlap"] == "none"
 
+
+def test_second_seed_replication_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update7_s89_replication.json")
+        .read_text(encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["update"]["new"]["passed"] == 26
+    assert report["update"]["retention"]["passed"] == 12
+    assert report["update"]["clean_41_70"]["passed"] == 16
+    assert report["update"]["clean_41_99"]["passed"] == 30
+    assert report["parent"]["clean_41_99"]["passed"] == 30
+    assert all(report["gate"]["complete"].values())
+
