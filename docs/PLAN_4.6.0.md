@@ -40,6 +40,20 @@ the real tests, and keeping only compiling variants that fail. No OOD task
 - Outputs: one PEFT adapter per seed, then OOD-A (fresh + tool gate),
   clean OOD-B, and the authored 24-task holdout per seed.
 
+### Run log (2026-12-10 UTC)
+
+- Seeds 17 and 23 completed the 1,200-step training on the first Vast
+  attempt, but the evaluator expected `adapter_config.json` at the run
+  directory while the trainer writes it under `$OUT/adapter`. The eval
+  failed after training, the instances uploaded their logs and were
+  destroyed. Their adapters were not used.
+- Both seeds were relaunched with the identical data and arguments after
+  the runner was fixed to evaluate `$OUT/adapter` and to upload the adapter
+  before any eval runs. No seed, step or hyperparameter was changed.
+- Seed 13 completed 1,200 steps in its first run; its final adapter is
+  preserved at `byjameson/atom-zero-1.5b-code-lora-v3-s13` and its gate
+  eval is running.
+
 ## Gate
 
 All three seeds must pass before any release:
