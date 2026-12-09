@@ -17,4 +17,5 @@ else
 fi
 
 export VAST_INSTANCE_ID="${VAST_INSTANCE_ID:-${CONTAINER_ID:-}}"
-bash vast/job_runner_46.sh vast/run_46_seed.sh
+JOB_SCRIPT="${JOB_SCRIPT:-vast/run_46_seed.sh}"
+bash vast/job_runner_46.sh "$JOB_SCRIPT"
