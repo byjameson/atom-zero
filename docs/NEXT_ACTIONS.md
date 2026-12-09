@@ -120,9 +120,12 @@
   MBPP **12/30** (=): gate **PASS**. This is a one-task gain, not yet a
   multi-update result. Report:
   `research/results/continual_kl_update2_50x30.json`.
-- **Next continual-learning step**: run a second KL-constrained update from
-  this candidate, gate 50+30 again, then move to chat/noisy expansion. No
-  RSI/ASI claim.
+- **Second KL update (rejected)**: from the first KL candidate, update-3
+  (HumanEval 40–49 + MBPP replay), 15 steps, KL beta 1.0. HumanEval
+  **27/50** (+2) but MBPP **11/30** (-1). Gate fails; no promotion. Report:
+  `research/results/continual_kl_update3_50x30.json`.
+- **Next continual-learning step**: raise the KL beta or shorten the update
+  further; keep the same 50+30 gate. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

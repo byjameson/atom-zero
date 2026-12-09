@@ -1,0 +1,35 @@
+{
+  "experiment": "humaneval-kl-update3-50x30",
+  "method": "KL to first KL candidate, update-3 data (HumanEval 40-49 + MBPP 11-40 replay), 15 steps, rank 32, lr 5e-6, beta 1.0, temp 2.0",
+  "baseline": {
+    "new": {
+      "passed": 25,
+      "total": 50
+    },
+    "retention": {
+      "passed": 12,
+      "total": 30
+    }
+  },
+  "update3": {
+    "new": {
+      "passed": 27,
+      "total": 50
+    },
+    "retention": {
+      "passed": 11,
+      "total": 30
+    }
+  },
+  "gate": {
+    "new_min": 25,
+    "retention_min": 12,
+    "passed": false
+  },
+  "verdict": "rejected",
+  "notes": [
+    "Second KL update from the first KL candidate.",
+    "New skill +2; retention -1.",
+    "No multi-update promotion."
+  ]
+}

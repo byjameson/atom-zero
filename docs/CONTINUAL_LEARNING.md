@@ -154,6 +154,24 @@ This is the first retention-preserving update with a positive new-skill delta.
 It is a **one-task gain** on a 50-task set and has not been run as a
 multi-update sequence; it is a candidate, not continual-learning proof.
 
+### Second KL update
+
+A second KL update started from the first KL candidate, trained on HumanEval
+40–49 + MBPP 11–40 replay, 15 steps:
+
+| slice | baseline | second KL |
+|---|---:|---:|
+| HumanEval 50–99 | 25/50 | **27/50** (+2) |
+| MBPP 11–40 | 12/30 | **11/30** (-1) |
+
+```json
+{"gate": {"new_min": 25, "retention_min": 12, "passed": false},
+ "verdict": "rejected"}
+```
+
+The second update increases the new-skill gain to +2 but still loses one
+retention task. It is **rejected**; no multi-update promotion.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

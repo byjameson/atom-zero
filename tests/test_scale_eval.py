@@ -185,3 +185,17 @@ def test_kl_update_passes_without_retention_loss() -> None:
     assert report["kl_update"]["new"]["passed"] > report["baseline"]["new"]["passed"]
     assert report["kl_update"]["retention"]["passed"] == report["baseline"]["retention"]["passed"]
 
+
+def test_second_kl_update_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_kl_update3_50x30.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["update3"]["new"]["passed"] > report["baseline"]["new"]["passed"]
+    assert report["update3"]["retention"]["passed"] < report["baseline"]["retention"]["passed"]
+
