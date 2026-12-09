@@ -1,0 +1,60 @@
+{
+  "experiment": "humaneval-continual-v2",
+  "baseline": {
+    "new": {
+      "passed": 6,
+      "total": 10
+    },
+    "retention": {
+      "passed": 3,
+      "total": 10
+    }
+  },
+  "variants": {
+    "canonical_no_replay": {
+      "new": {
+        "passed": 0,
+        "total": 10
+      },
+      "retention": {
+        "passed": 2,
+        "total": 10
+      },
+      "passed": false
+    },
+    "replay_30": {
+      "new": {
+        "passed": 6,
+        "total": 10
+      },
+      "retention": {
+        "passed": 2,
+        "total": 10
+      },
+      "passed": false
+    },
+    "replay_60": {
+      "new": {
+        "passed": 5,
+        "total": 10
+      },
+      "retention": {
+        "passed": 1,
+        "total": 10
+      },
+      "passed": false
+    }
+  },
+  "gate": {
+    "new_min": 6,
+    "retention_min": 3,
+    "passed": false,
+    "passing": []
+  },
+  "verdict": "rejected",
+  "notes": [
+    "New skill: HumanEval 50-59, independent pytest.",
+    "Retention: MBPP 11-20, independent pytest.",
+    "replay_30/60 mix verified self-generated HumanEval 0-19 with old MBPP file-fix rows."
+  ]
+}

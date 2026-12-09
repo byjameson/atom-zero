@@ -74,3 +74,17 @@ def test_continual_learning_experiment_is_rejected() -> None:
     assert report["new_skill"]["after"]["passed"] == 0
     assert report["retention"]["after"]["passed"] < report["retention"]["before"]["passed"]
 
+
+def test_continual_replay_variants_are_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/continual_learning_v2.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["variants"]["replay_30"]["new"]["passed"] == 6
+    assert report["variants"]["replay_30"]["retention"]["passed"] == 2
+

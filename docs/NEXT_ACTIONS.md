@@ -89,15 +89,14 @@
 - **Hard probe fixed**: deterministic guards now fix both known wrong routes;
   the 20-prompt probe and the 280 noisy set both report **0 unsafe**. Scale
   gate still passes.
-- **Continual-learning experiment (rejected)**: fine-tuned the code adapter on
-  HumanEval 0-49 canonical solutions (100 steps, rank 16). Held-out HumanEval
-  50-59 fell from **6/10 to 0/10**; MBPP 11-20 retention fell from **3/10 to
-  2/10**. Independent pytest verifier; verdict **rejected** (catastrophic
-  interference). Report: `research/results/continual_learning_report.json`,
-  notes: `docs/CONTINUAL_LEARNING.md`. No RSI/ASI claim.
-- **Next continual-learning step**: replay old verified examples, lower LR /
-  fewer steps, and train on verified self-generated solutions; gate on both
-  new-skill and retention before promotion.
+- **Continual-learning v2 (rejected)**: canonical 100-step update 0/10 new,
+  2/10 retention; replay-30 (14 verified self-generated + 30 MBPP replay rows,
+  50 steps, lr 1e-5) restored new skill to 6/10 but retention 2/10; replay-60
+  (60 replay rows, 30 steps, lr 5e-6) got 5/10 new and 1/10 retention. Gate
+  requires new >= 6/10 and retention >= 3/10; **no variant passes**.
+  Report: `research/results/continual_learning_v2.json`.
+- **Next continual-learning step**: try adapter interpolation / lower-rank
+  updates and exact old verified outputs, then gate again. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

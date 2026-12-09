@@ -16,17 +16,26 @@ neither the new skill nor old retention.
 
 ## Results
 
-| set | before | after | delta |
-|---|---:|---:|---:|
-| HumanEval 50-59 (new skill) | 6/10 | **0/10** | -6 |
-| MBPP 11-20 (retention) | 3/10 | **2/10** | -1 |
+| set | before | canonical 100-step | replay-30 | replay-60 |
+|---|---:|---:|---:|---:|
+| HumanEval 50-59 (new skill) | 6/10 | **0/10** | **6/10** | 5/10 |
+| MBPP 11-20 (retention) | 3/10 | **2/10** | **2/10** | 1/10 |
+
+Replay-30: 14 verified self-generated HumanEval 0-19 solutions + 30 MBPP
+file-fix replay rows, 50 steps, rank 16, lr 1e-5.
+Replay-60: same self-generated set + 60 replay rows, 30 steps, lr 5e-6.
+
+No variant passes the gate (new >= 6/10 and retention >= 3/10):
 
 ```json
 {
-  "verdict": "rejected",
-  "reason": "new skill regressed and old MBPP retention dropped; catastrophic interference"
+  "gate": {"new_min": 6, "retention_min": 3, "passed": false},
+  "verdict": "rejected"
 }
 ```
+
+Replay restores the new-skill score to the baseline, but does not preserve the
+MBPP retention pass list; the gate rejects every variant.
 
 ## Interpretation
 

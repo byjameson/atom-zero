@@ -35,6 +35,7 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=60)
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--adapter", default=str(ADAPTER))
+    parser.add_argument("--save-dir", default="")
     parser.add_argument("--max-new", type=int, default=512)
     parser.add_argument("--out", default="research/results/humaneval_filefix_s23.json")
     args = parser.parse_args(argv)
@@ -94,6 +95,11 @@ def main(argv=None) -> int:
                     error = (run.stdout + run.stderr)[-600:]
             except subprocess.TimeoutExpired:
                 error = "timeout"
+        if success and args.save_dir:
+            save = Path(args.save_dir)
+            save.mkdir(parents=True, exist_ok=True)
+            (save / f"{row['task_id'].replace('/', '_')}.py").write_text(
+                code + "\n", encoding="utf-8")
         result = {
             "task_id": row["task_id"], "entry_point": entry,
             "success": success, "elapsed_s": round(elapsed, 2),
