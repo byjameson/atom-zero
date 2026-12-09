@@ -89,6 +89,8 @@ def test_repair_full_gate_is_rejected() -> None:
     assert report["update"]["new"]["passed"] == 25
     assert report["parent"]["retention"]["passed"] == 12
     assert report["update"]["retention"]["passed"] == 11
-    assert report["parent"]["clean_41_99"]["passed"] == 30
-    assert report["update"]["clean_41_99"]["passed"] == 30
+    assert report["parent"]["clean_41_99"]["passed"] == 29
+    assert report["update"]["clean_41_99"]["passed"] == 29
+    assert report["parent"]["clean_41_99_raw"]["passed"] == 30
+    assert report["update"]["clean_41_99_raw"]["passed"] == 30
     assert all(report["gate"]["complete"].values())

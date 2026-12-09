@@ -86,7 +86,7 @@ The adapter was then run through the same full gate as update6:
 |---|---:|---:|
 | HumanEval 50–99 | 27/50 | **25/50** |
 | MBPP 11–40 (standard) | 12/30 | **11/30** |
-| MBPP 41–99 (clean) | 30/59 | **30/59** |
+| MBPP 41-99 (corrected) | 29/57 | **29/57** |
 
 ```json
 {"gate": {"passed": false}, "verdict": "rejected"}
@@ -95,5 +95,6 @@ The adapter was then run through the same full gate as update6:
 The repair objective gains +2 on the 24 authored tasks but loses 2 HumanEval
 tasks and 1 standard-retention task. It is **rejected**; the authored gain does
 not survive the full gate. The repair training tasks are MBPP 101–974, so the
-MBPP 11–99 slices are not directly contaminated. Report:
+MBPP 11-99 slices are not directly contaminated by repair training;
+the raw 41-99 slice has two audited v2 leaks, so the corrected score is 29/57 (raw 30/59). Report:
 `research/results/repair_objective_full_gate.json`.

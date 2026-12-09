@@ -42,3 +42,17 @@ but the gate now reports the honest number.
 python research/audit_ood_contamination.py
 python scripts/release_440_gate.py --results-dir research/results --bar 10
 ```
+
+## Effect on continual-learning clean slices
+
+The two audited OOD-B leaks are **inside the 41-70 slice**: `mbpp_49` and
+`mbpp_67`. Both models pass `mbpp_49` and fail `mbpp_67`.
+
+```text
+raw 41-70      16/30  -> corrected 15/28
+raw 41-99      30/59  -> corrected 29/57
+```
+
+This applies symmetrically to the beta-2.0 parent, update6 and the second seed,
+so the reported equal-retention/regression verdicts do not change. Reports now
+carry `raw` and `corrected` fields; the gate uses the corrected slice.

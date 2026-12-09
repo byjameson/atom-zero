@@ -271,14 +271,18 @@ not done yet.
 MBPP **41–70** was never used for training or for the standard gate. It gives
 a clean retention slice:
 
-| model | MBPP 41–70 | per chunk |
+| model | raw 41-70 | corrected 28 | per chunk |
 |---|---:|---|
-| base 1.5B | **14/30** | 3, 5, 6 |
-| beta-2.0 KL candidate | **16/30** | 4, 6, 6 |
+| base 1.5B | 14/30 | **13/28** | 3, 5, 6 |
+| beta-2.0 KL candidate | 16/30 | **15/28** | 4, 6, 6 |
 
-The clean slice is small (30 tasks), but unlike the 11–40 gate it has zero
-training overlap for every update so far. It becomes a second gate for the
-self-generated update.
+Raw 41-70 is 30 tasks; the corrected 28 excludes the audited leaked solutions
+`mbpp_49` and `mbpp_67` (from `docs/OOD_CONTAMINATION.md`). Both models pass
+`mbpp_49` and fail `mbpp_67`, so the correction changes 16/30 to 15/28 for both.
+
+The raw slice is 30 tasks; the corrected 28 has no direct update overlap,
+but two audited v2 code leaks require the correction. It becomes a
+second gate for the self-generated update.
 
 ### Fifth KL update (candidate)
 
@@ -296,11 +300,11 @@ solutions instead of canonical ones.
 |---|---:|---:|---|
 | HumanEval 50–99 | 27/50 | **28/50** (+1) | >27 |
 | MBPP 11–40 (standard) | 12/30 | **12/30** (=) | ≥12 |
-| MBPP 41–70 (clean) | 16/30 | **16/30** (=) | ≥16 |
+| MBPP 41-70 (corrected) | 15/28 | **15/28** (=) | >=15 |
 
 ```json
 {"gate": {"new_must_exceed": 27, "standard_retention_min": 12,
-          "clean_retention_min": 16, "passed": true},
+          "clean_retention_min": 15, "passed": true},
  "verdict": "candidate"}
 ```
 
@@ -325,19 +329,19 @@ result, or ASI/RSI evidence. Report:
 ### Second-seed replication (rejected)
 
 Update6 was repeated with **seed 89**, the same 34 rows and recipe, evaluated
-on the same HumanEval holdout and a **larger clean MBPP slice 41–99** (59
-tasks, zero training overlap):
+on the same HumanEval holdout and a larger MBPP 41-99 slice (59 raw;
+corrected 57 excludes audited leaks mbpp_49/67):
 
 | slice | update6 parent | seed 89 |
 |---|---:|---:|
 | HumanEval 50–99 | 28/50 | **26/50** |
 | MBPP 11–40 (standard) | 12/30 | **12/30** |
-| MBPP 41–70 (clean) | 16/30 | **16/30** |
-| MBPP 41–99 (clean, larger) | 30/59 | **30/59** |
+| MBPP 41-70 (corrected) | 15/28 | **15/28** |
+| MBPP 41-99 (corrected) | 29/57 | **29/57** |
 
 ```json
 {"gate": {"new_must_exceed": 28, "standard_retention_min": 12,
-          "clean_41_70_min": 16, "clean_41_99_min": 30,
+          "clean_41_70_min": 15, "clean_41_99_min": 29,
           "passed": false},
  "verdict": "rejected"}
 ```
@@ -384,7 +388,7 @@ standard gates were run and the adapter regressed:
 ```text
 HumanEval 50-99      27/50 -> 25/50
 MBPP 11-40           12/30 -> 11/30
-MBPP 41-99 (clean)   30/59 -> 30/59
+MBPP 41-99 (corrected)   29/57 -> 29/57  (raw 30/59)
 verdict: rejected
 ```
 
@@ -406,7 +410,7 @@ update2    not run (pre-registered stop)
 ```
 
 Full retention was unchanged (HumanEval 27/50, MBPP 11–40 12/30, clean
-41–99 30/59), so the failure is capability transfer, not forgetting. Report:
+41–99 29/57 corrected (raw 30/59)), so the failure is capability transfer, not forgetting. Report:
 `research/results/continual_json_sequence.json`; notes:
 `docs/JSON_FAMILY_SEQUENCE.md`. Do not tune seeds or steps on this failed
 sequence; change the objective next.

@@ -150,18 +150,18 @@
   11–40 gate, so 19/30 retention rows were in training. The HumanEval holdout
   is clean; the MBPP retention gate is not fully independent. The fourth update
   fixes the direct overlap, but the parent inherited it.
-- **Clean MBPP 41–70 baseline**: zero training overlap. Base **14/30**,
-  beta-2.0 candidate **16/30** (chunks 3/5/6 and 4/6/6). This becomes the
+- **Clean MBPP 41-70 baseline**: no direct training overlap. Base **14/30** raw, **13/28** corrected,
+  beta-2.0 candidate **16/30** raw, **15/28** corrected (chunks 3/5/6 and 4/6/6). This becomes the
   second retention gate for the self-generated update.
 - **Fifth KL update (candidate)**: verified self-generated HumanEval 100–163
   (14/64 solved, pytest-passing only) + MBPP 100–119 replay, 34 rows, 10 steps,
   beta 2.0. HumanEval **28/50** (+1 vs parent 27/50), standard MBPP **12/30**
-  (=), clean MBPP 41–70 **16/30** (=). Strict triple gate **PASS**. This is the
+  (=), clean MBPP 41-70 **16/30** raw / **15/28** corrected (=). Strict triple gate **PASS**. This is the
   first update that beats the best parent while holding both retention slices.
   Report: `research/results/continual_kl_update6_50x30_clean.json`.
 - **Second-seed replication (rejected)**: seed 89, same 34 rows/recipe. HumanEval
-  **26/50**, standard MBPP **12/30**, clean 41-70 **16/30**, larger clean
-  41-99 **30/59** (parent 28/50, 12/30, 16/30, 30/59). The new-skill gate fails
+  **26/50**, standard MBPP **12/30**, clean 41-70 **16/30** raw / **15/28** corrected, larger clean
+  41-99 **30/59** raw / **29/57** corrected (parent 28/50, 12/30, 16/30 raw, 30/59 raw). The new-skill gate fails
   (26 < 28). Two seeds give 28 and 26, so the +1 is seed variance, not a robust
   gain. Report:
   `research/results/continual_kl_update7_s89_replication.json`.
@@ -228,14 +228,14 @@
   after removing the 6 authored-holdout function-name matches; 60 steps from
   beta-2.0, KL beta 2.0. Authored code **13/24** vs parent **11/24** (+2), but
   the full gate regresses: HumanEval **25/50** vs 27, standard MBPP **11/30**
-  vs 12, clean MBPP **30/59** = 30. Verdict **rejected**. Report:
+  vs 12, clean MBPP **30/59** raw / **29/57** corrected = 29. Verdict **rejected**. Report:
   `research/results/repair_objective_full_gate.json`.
 - **Third authored family (JSON/dict, 20 tasks)**: pre-registered two-update
   sequence (`docs/PREREG_THIRD_FAMILY.md`). Update1 (train1 six tasks, 10 steps,
   KL 2.0, seed 127) scored **5/8** on the 8-task holdout versus baseline
   **5/8**; the required +2 gate fails, so update2 was not run. Full retention is
-  unchanged (HumanEval **27/50**, standard MBPP **12/30**, clean **30/59**), so
-  the rejection is a capability-transfer failure, not forgetting. Report:
+  unchanged (HumanEval **27/50**, standard MBPP **12/30**, clean **29/57** corrected,
+  raw 30/59), so the rejection is a capability-transfer failure, not forgetting. Report:
   `research/results/continual_json_sequence.json`; notes:
   `docs/JSON_FAMILY_SEQUENCE.md`.
 - **Next continual-learning objective**: do not tune seeds/steps on the failed

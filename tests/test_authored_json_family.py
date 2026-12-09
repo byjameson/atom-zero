@@ -76,5 +76,7 @@ def test_json_sequence_is_rejected_at_step1() -> None:
     retention = report["retention"]
     assert retention["update1"]["new"]["passed"] == 27
     assert retention["update1"]["retention"]["passed"] == 12
-    assert retention["update1"]["clean"]["passed"] == 30
+    assert retention["update1"]["clean"]["passed"] == 29
+    assert retention["update1"]["clean_raw"]["passed"] == 30
+    assert retention["gate"]["clean_min"] == 29
     assert retention["gate"]["passed"] is True

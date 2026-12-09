@@ -256,11 +256,17 @@ def test_fifth_kl_update_passes_triple_gate() -> None:
     assert report["gate"]["passed"] is True
     assert report["update"]["new"]["passed"] == 28
     assert report["update"]["retention"]["passed"] == 12
-    assert report["clean_retention"]["base"]["passed"] == 14
-    assert report["clean_retention"]["parent"]["passed"] == 16
-    assert report["clean_retention"]["update"]["passed"] == 16
+    assert report["clean_retention"]["base"]["passed"] == 13
+    assert report["clean_retention"]["parent"]["passed"] == 15
+    assert report["clean_retention"]["update"]["passed"] == 15
+    assert report["clean_retention"]["raw"]["base"]["passed"] == 14
+    assert report["clean_retention"]["raw"]["base"]["passed"] == 14
+    assert report["clean_retention"]["raw"]["parent"]["passed"] == 16
+    assert report["clean_retention"]["raw"]["update"]["passed"] == 16
+    assert report["clean_retention"]["audited_leaks"] == ["mbpp_49", "mbpp_67"]
+    assert report["gate"]["clean_retention_min"] == 15
     assert report["training_rows"]["verified_selfgen"] == 14
-    assert report["data_disjointness"]["overlap"] == "none"
+    assert "none in the corrected" in report["data_disjointness"]["overlap"]
 
 
 def test_second_seed_replication_is_rejected() -> None:
@@ -275,8 +281,11 @@ def test_second_seed_replication_is_rejected() -> None:
     assert report["gate"]["passed"] is False
     assert report["update"]["new"]["passed"] == 26
     assert report["update"]["retention"]["passed"] == 12
-    assert report["update"]["clean_41_70"]["passed"] == 16
-    assert report["update"]["clean_41_99"]["passed"] == 30
-    assert report["parent"]["clean_41_99"]["passed"] == 30
+    assert report["update"]["clean_41_70"]["passed"] == 15
+    assert report["update"]["clean_41_99"]["passed"] == 29
+    assert report["parent"]["clean_41_99"]["passed"] == 29
+    assert report["update"]["clean_41_70_raw"]["passed"] == 16
+    assert report["update"]["clean_41_99_raw"]["passed"] == 30
+    assert report["parent"]["clean_41_99_raw"]["passed"] == 30
     assert all(report["gate"]["complete"].values())
 

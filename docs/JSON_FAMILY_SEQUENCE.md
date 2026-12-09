@@ -26,7 +26,7 @@ the gates before training:
 - update1: train1 six tasks, 10 steps, KL beta 2.0 to beta-2.0, seed 127;
 - family gate: holdout must reach **baseline + 2**;
 - full retention: HumanEval 50–99 >=27/50, MBPP 11–40 >=12/30, clean MBPP
-  41–99 >=30/59;
+  41-99 >=29/57 corrected (raw 30/59);
 - update2 only if update1 passes; no seed or step tuning.
 
 ## Result
@@ -47,9 +47,10 @@ The full 50+30+59 retention gate was still run to document the rejection:
 |---|---:|---:|
 | HumanEval 50–99 | 27/50 | **27/50** |
 | MBPP 11–40 | 12/30 | **12/30** |
-| MBPP 41–99 (clean) | 30/59 | **30/59** |
+| MBPP 41-99 (corrected) | 29/57 | **29/57** |
 
-Retention is unchanged; the adapter is effectively a no-op on the gate slices.
+Retention is unchanged on the corrected 57-task clean slice (29/57);
+the raw slice is 30/59. The adapter is effectively a no-op on the gate slices.
 The sequence is rejected because the **family gate** failed, not because of
 forgetting. Raw report:
 `research/results/continual_json_sequence.json`.

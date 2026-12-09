@@ -5,9 +5,9 @@
     "humaneval_holdout": "50-99",
     "humaneval_selfgen": "100-163",
     "standard_mbpp_retention": "11-40",
-    "clean_mbpp_retention": "41-70",
+    "clean_mbpp_retention": "41-70 raw (30 tasks); corrected excludes audited leaks mbpp_49 and mbpp_67 (28)",
     "mbpp_replay": "100-119",
-    "overlap": "none"
+    "overlap": "none in the corrected 28-task slice; the raw 30 contains two audited code leaks"
   },
   "training_rows": {
     "total": 34,
@@ -44,23 +44,56 @@
     }
   },
   "clean_retention": {
+    "definition": "raw MBPP 41-70 is 30 tasks; corrected excludes the audited leaked solutions mbpp_49 and mbpp_67",
+    "audited_leaks": [
+      "mbpp_49",
+      "mbpp_67"
+    ],
+    "raw": {
+      "base": {
+        "passed": 14,
+        "total": 30
+      },
+      "parent": {
+        "passed": 16,
+        "total": 30
+      },
+      "update": {
+        "passed": 16,
+        "total": 30
+      }
+    },
+    "corrected": {
+      "base": {
+        "passed": 13,
+        "total": 28
+      },
+      "parent": {
+        "passed": 15,
+        "total": 28
+      },
+      "update": {
+        "passed": 15,
+        "total": 28
+      }
+    },
     "base": {
-      "passed": 14,
-      "total": 30
+      "passed": 13,
+      "total": 28
     },
     "parent": {
-      "passed": 16,
-      "total": 30
+      "passed": 15,
+      "total": 28
     },
     "update": {
-      "passed": 16,
-      "total": 30
+      "passed": 15,
+      "total": 28
     }
   },
   "gate": {
     "new_must_exceed": 27,
     "standard_retention_min": 12,
-    "clean_retention_min": 16,
+    "clean_retention_min": 15,
     "passed": true
   },
   "verdict": "candidate"

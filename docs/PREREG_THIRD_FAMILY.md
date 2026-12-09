@@ -53,3 +53,11 @@ The full gate uses the same 50/30/59 slices as earlier releases.
 A pass is one narrow, verifier-gated result on 8 authored tasks plus the
 existing retention slices. It is not a release, a general capability claim, or
 ASI/RSI evidence.
+
+## Post-run audit addendum (2026-12-09)
+
+The two audited leaked MBPP solutions `mbpp_49` and `mbpp_67` are inside the
+41-70 slice. The raw clean scores are therefore reported as 16/30 (41-70) and
+30/59 (41-99); the corrected scores are **15/28** and **29/57** for both the
+parent and update1. The correction is symmetric, so the family-gate rejection
+and retention verdict are unchanged. See `docs/OOD_CONTAMINATION.md`.

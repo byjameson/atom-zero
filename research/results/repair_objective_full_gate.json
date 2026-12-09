@@ -4,9 +4,16 @@
   "data_disjointness": {
     "humaneval_holdout": "50-99",
     "standard_mbpp_retention": "11-40",
-    "clean_mbpp_retention": "41-99",
+    "clean_mbpp_retention": "41-99 raw (59); corrected excludes audited leaks mbpp_49 and mbpp_67 (57)",
     "repair_training_tasks": "MBPP 101-974; no task IDs 11-99",
-    "overlap": "none on MBPP 11-99"
+    "overlap": "none on MBPP 11-99; two audited code leaks in the raw 41-99 slice"
+  },
+  "clean_audit": {
+    "audited_leaks": [
+      "mbpp_49",
+      "mbpp_67"
+    ],
+    "definition": "raw 41-99 is 59 tasks; corrected excludes mbpp_49 and mbpp_67"
   },
   "parent": {
     "new": {
@@ -18,6 +25,10 @@
       "total": 30
     },
     "clean_41_99": {
+      "passed": 29,
+      "total": 57
+    },
+    "clean_41_99_raw": {
       "passed": 30,
       "total": 59
     }
@@ -32,6 +43,10 @@
       "total": 30
     },
     "clean_41_99": {
+      "passed": 29,
+      "total": 57
+    },
+    "clean_41_99_raw": {
       "passed": 30,
       "total": 59
     }
@@ -39,12 +54,12 @@
   "gate": {
     "new_min": 27,
     "retention_min": 12,
-    "clean_min": 30,
+    "clean_min": 29,
     "complete": {
       "human_eval_50": true,
       "standard_mbpp_30": true,
       "clean_41_99": true,
-      "parent_clean_59": true
+      "parent_clean_57": true
     },
     "passed": false
   },
