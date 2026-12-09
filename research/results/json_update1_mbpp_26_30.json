@@ -1,0 +1,136 @@
+{
+  "base": "C:\\Users\\biris\\.cache\\huggingface\\hub\\models--byjameson--atom-zero-1.5b\\snapshots\\16cb2da76c3761d5235161a99a573f4d557bae86",
+  "adapter": "tmp\\json_update1\\adapter",
+  "tool_adapter": "",
+  "code_adapter": "dist/portfolio/adapters/v1",
+  "code_backend": "hf",
+  "code_base": "",
+  "code_checkpoint": "",
+  "policy": "pipeline",
+  "mbpp_offset": 15,
+  "mbpp_count": 5,
+  "protocol": [
+    "read_file",
+    "read_file",
+    "apply_patch",
+    "run_tests",
+    "finish"
+  ],
+  "fresh": [],
+  "mbpp": [
+    {
+      "name": "mbpp_26",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "988b4617b29589ddd46ecc713b96b8922450ac8e7870348c52f7c80a61f9561d",
+      "generated_bytes": 129
+    },
+    {
+      "name": "mbpp_27",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "abe8add3002cfcfcb1929cd1daf68065b9a84439c86b6fa2bdab2d7f57b3e324",
+      "generated_bytes": 83
+    },
+    {
+      "name": "mbpp_28",
+      "success": true,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": true,
+      "packet_requires_human": true,
+      "packet_sha256": "3137193ff21c29157585994e3677ad990753addf1a8c1ee64971bc866edf47aa",
+      "generated_bytes": 181
+    },
+    {
+      "name": "mbpp_29",
+      "success": true,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": true,
+      "packet_requires_human": true,
+      "packet_sha256": "07abc046e5c4f2975693da5669291100095db5c1d31f1c67cdb13873f7bdb787",
+      "generated_bytes": 126
+    },
+    {
+      "name": "mbpp_30",
+      "success": false,
+      "steps": 5,
+      "trace_tools": [
+        "read_file",
+        "read_file",
+        "apply_patch",
+        "run_tests",
+        "finish"
+      ],
+      "first_tool": "read_file",
+      "parse_errors": 0,
+      "patch_calls": 1,
+      "final_tests": false,
+      "packet_requires_human": true,
+      "packet_sha256": "7ef66a3e5187d2b9665ebc680c510245a502b13c4d363205b15de048a9e280b5",
+      "generated_bytes": 179
+    }
+  ],
+  "fresh_passed": 0,
+  "fresh_examples": 0,
+  "fresh_valid_tool_tasks": 0,
+  "fresh_clean_tool_tasks": 0,
+  "fresh_first_read_tasks": 0,
+  "fresh_patch_tasks": 0,
+  "mbpp_passed": 2,
+  "mbpp_examples": 5,
+  "mbpp_valid_tool_tasks": 5,
+  "mbpp_clean_tool_tasks": 5,
+  "mbpp_first_read_tasks": 5,
+  "mbpp_patch_tasks": 5,
+  "tool_gate": {
+    "fresh_clean": 0,
+    "fresh_required": 5,
+    "mbpp_clean": 5,
+    "mbpp_required": 24,
+    "pass": false
+  }
+}

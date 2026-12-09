@@ -230,9 +230,18 @@
   the full gate regresses: HumanEval **25/50** vs 27, standard MBPP **11/30**
   vs 12, clean MBPP **30/59** = 30. Verdict **rejected**. Report:
   `research/results/repair_objective_full_gate.json`.
-- **Next continual-learning step**: the repair objective is a dead end under
-  this gate. Do not seed-shop; either increase the authored gain substantially
-  before the full gate or change the update target. No RSI/ASI claim.
+- **Third authored family (JSON/dict, 20 tasks)**: pre-registered two-update
+  sequence (`docs/PREREG_THIRD_FAMILY.md`). Update1 (train1 six tasks, 10 steps,
+  KL 2.0, seed 127) scored **5/8** on the 8-task holdout versus baseline
+  **5/8**; the required +2 gate fails, so update2 was not run. Full retention is
+  unchanged (HumanEval **27/50**, standard MBPP **12/30**, clean **30/59**), so
+  the rejection is a capability-transfer failure, not forgetting. Report:
+  `research/results/continual_json_sequence.json`; notes:
+  `docs/JSON_FAMILY_SEQUENCE.md`.
+- **Next continual-learning objective**: do not tune seeds/steps on the failed
+  JSON update. Change the objective: verified self-generated solutions or
+  repair pairs inside the new family, with the same pre-registered full gate.
+  No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

@@ -391,6 +391,26 @@ verdict: rejected
 The +2 authored gain does not survive the full gate. Report:
 `research/results/repair_objective_full_gate.json`.
 
+### Third authored family (JSON/dict, rejected at step 1)
+
+A pre-registered two-update sequence used 20 JSON/dict tasks (6 train1, 6
+train2, 8 holdout), disjoint from HumanEval, MBPP and the 24-task code
+holdout. Update1 trained on train1 for 10 steps; the family gate required
+baseline + 2.
+
+```text
+baseline   5/8
+update1    5/8   (same failures)
+required   7/8   -> FAIL
+update2    not run (pre-registered stop)
+```
+
+Full retention was unchanged (HumanEval 27/50, MBPP 11–40 12/30, clean
+41–99 30/59), so the failure is capability transfer, not forgetting. Report:
+`research/results/continual_json_sequence.json`; notes:
+`docs/JSON_FAMILY_SEQUENCE.md`. Do not tune seeds or steps on this failed
+sequence; change the objective next.
+
 ## Interpretation
 
 - Fine-tuning on 50 canonical examples for 100 steps **overwrote** the repair

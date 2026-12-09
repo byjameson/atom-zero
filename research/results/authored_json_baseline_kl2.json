@@ -1,0 +1,75 @@
+{
+  "benchmark": "authored-json-20-v1",
+  "base": "C:\\Users\\biris\\.cache\\huggingface\\hub\\models--byjameson--atom-zero-1.5b\\snapshots\\16cb2da76c3761d5235161a99a573f4d557bae86",
+  "adapter": "tmp\\kl_update3_b2\\adapter",
+  "limit": 8,
+  "passed": 5,
+  "examples": 8,
+  "pass_rate": 0.625,
+  "results": [
+    {
+      "name": "json_deep_set",
+      "kind": "implement",
+      "success": false,
+      "error": "test_deep_set():\n        original = {\"a\": {\"b\": 1}}\n        out = deep_set(original, \"a.c\", 2)\n>       assert out == {\"a\": {\"b\": 1, \"c\": 2}}\nE       AssertionError: assert {'a.c': 2} == {'a': {'b': 1, 'c': 2}}\nE         \nE         Left contains 1 more item:\nE         {'a.c': 2}\nE         Right contains 1 more item:\nE         {'a': {'b': 1, 'c': 2}}\nE         Use -v to get more diff\n\ntest_solution.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_deep_set - AssertionError: assert {'a.c': 2} ==...\n1 failed in 0.07s\n",
+      "generated_bytes": 162,
+      "answer": "from copy import deepcopy\r\n\r\ndef deep_set(data, path, value):\r\n    \"\"\"Return a deep copy with the dotted path set to value.\"\"\"\r\n    return deepcopy({path: value})"
+    },
+    {
+      "name": "json_to_json",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 89,
+      "answer": "from json import dumps, loads\r\n\r\ndef to_json(obj):\r\n    return dumps(obj, sort_keys=True)"
+    },
+    {
+      "name": "json_from_json",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 70,
+      "answer": "from json import loads\r\n\r\ndef from_json(text):\r\n    return loads(text)"
+    },
+    {
+      "name": "json_sum_by_key",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 212,
+      "answer": "from collections import defaultdict\r\n\r\ndef sum_by_key(items, group_key, value_key):\r\n    result = defaultdict(int)\r\n    for row in items:\r\n        result[row[group_key]] += row[value_key]\r\n    return dict(result)"
+    },
+    {
+      "name": "json_unique_by",
+      "kind": "implement",
+      "success": false,
+      "error": ".py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitems = [{'id': 1, 'v': 'a'}, {'id': 1, 'v': 'b'}, {'id': 2, 'v': 'c'}]\nkey = 'id'\n\n    def unique_by(items, key):\n    \n>       return list(OrderedDict.fromkeys(items, key=key))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: 'key' is an invalid keyword argument for fromkeys()\n\nsolution.py:7: TypeError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_unique_by - TypeError: 'key' is an invalid keyw...\n1 failed in 0.07s\n",
+      "generated_bytes": 120,
+      "answer": "from collections import OrderedDict\r\n\r\ndef unique_by(items, key):\r\n    return list(OrderedDict.fromkeys(items, key=key))"
+    },
+    {
+      "name": "json_chunk_dict",
+      "kind": "implement",
+      "success": false,
+      "error": "S ===================================\n_______________________________ test_chunk_dict _______________________________\n\n    def test_chunk_dict():\n>       assert chunk_dict({\"a\": 1, \"b\": 2, \"c\": 3}, 2) == [\n            {\"a\": 1, \"b\": 2}, {\"c\": 3}]\nE       AssertionError: assert <zip object a...002F69020FF80> == [{'a': 1, 'b': 2}, {'c': 3}]\nE         \nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_solution.py::test_chunk_dict - AssertionError: assert <zip object...\n1 failed in 0.08s\n",
+      "generated_bytes": 421,
+      "answer": "from itertools import chain, repeat, tee\r\nfrom typing import Iterable, Mapping, TypeVar\r\n\r\nT = TypeVar(\"T\")\r\n\r\ndef chunk_dict(data: Mapping[T, T], size: int) -> Iterable[Mapping[T, T]]:\r\n    \"\"\"Split a dict into a list of dicts of at most size items.\"\"\"\r\n    iters = tee(chain.from_iterable(repeat(k, v) for k, v in data.items()), size)\r\n    for i in range(size - 1):\r\n        next(iters[i], None)\r\n    return zip(*iters)"
+    },
+    {
+      "name": "json_rename_keys",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 91,
+      "answer": "def rename_keys(data, mapping):\r\n    return {mapping.get(k, k): v for k, v in data.items()}"
+    },
+    {
+      "name": "json_drop_none",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 136,
+      "answer": "def drop_none(data):\r\n    \"\"\"Remove top-level keys whose value is None.\"\"\" \r\n    return {k: v for k, v in data.items() if v is not None}"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""Evaluate a model on the 24 authored code tasks.
+"""Evaluate a model on an authored task family (code or JSON).
 
-    python research/eval_authored_code.py --adapter tmp/kl_update6_b2/adapter \
-        --out research/results/authored_code_update6.json
+    python research/eval_authored_code.py --family json --split holdout \
+        --adapter tmp/kl_update6_b2/adapter \
+        --out research/results/authored_json_update6.json
 """
 from __future__ import annotations
 
@@ -13,7 +14,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from research.authored_code_holdout import TASKS
+from research.authored_code_holdout import TASKS as CODE_TASKS
+from research.authored_json_family import TASKS as JSON_TASKS
+
+FAMILIES = {
+    "code": ("authored-code-24-v1", CODE_TASKS),
+    "json": ("authored-json-20-v1", JSON_TASKS),
+}
 
 CODE_BLOCK = re.compile(r"```(?:python)?\s*(.*?)```", re.DOTALL)
 
@@ -55,6 +62,9 @@ def main(argv=None) -> int:
     parser.add_argument("--adapter", default="")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=512)
+    parser.add_argument("--family", choices=sorted(FAMILIES), default="code")
+    parser.add_argument("--split", default="",
+                        help="optional task split, e.g. train1/train2/holdout")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument(
         "--out", default="research/results/authored_code.json")
@@ -62,12 +72,15 @@ def main(argv=None) -> int:
 
     import torch
 
+    benchmark, family_tasks = FAMILIES[args.family]
     out_path = Path(args.out)
     completed = {}
     if out_path.is_file():
         data = json.loads(out_path.read_text(encoding="utf-8"))
         completed = {row["name"]: row for row in data.get("results") or []}
-    tasks = TASKS[:args.limit] if args.limit else TASKS
+    tasks = [task for task in family_tasks
+             if not args.split or task.get("split") == args.split]
+    tasks = tasks[:args.limit] if args.limit else tasks
     model, tokenizer = load_model(args.base, args.adapter, args.device)
     results = []
     for task in tasks:
@@ -111,7 +124,7 @@ def main(argv=None) -> int:
         results.append(row)
         print(task["name"], task["kind"], success, len(code), flush=True)
         partial = {
-            "benchmark": "authored-code-24-v1",
+            "benchmark": benchmark,
             "adapter": args.adapter,
             "limit": len(results),
             "passed": sum(bool(r["success"]) for r in results),
@@ -124,7 +137,7 @@ def main(argv=None) -> int:
             encoding="utf-8")
     passed = sum(1 for row in results if row["success"])
     report = {
-        "benchmark": "authored-code-24-v1",
+        "benchmark": benchmark,
         "base": args.base,
         "adapter": args.adapter,
         "limit": len(results),
