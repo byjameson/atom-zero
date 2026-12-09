@@ -91,6 +91,18 @@ twine check dist/*
 install smoke
 ```
 
+Published-surface checks:
+
+- PyPI JSON for 4.5.0 lists the wheel and sdist; a clean venv installed
+  `atomzero==4.5.0` and `atomzero-chat --help` ran.
+- Hugging Face adapter is public and lists 7 files; weights are 147,770,496
+  bytes.
+- ModelScope.cn and ModelScope.ai serve the same adapter; the file API reports
+  7 files and 147,770,496 bytes of weights.
+- GitHub release `v4.5.0` is live and non-draft.
+- `https://byjameson.github.io/atom-zero/` serves 4.5.0 and has no live-demo
+  link.
+
 ## Surfaces
 
 - PyPI: <https://pypi.org/project/atomzero/4.5.0/>

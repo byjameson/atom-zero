@@ -64,3 +64,9 @@ atomzero-chat --adapter byjameson/atom-zero-1.5b-chat-identity-lora \
 - wheel/sdist built and `twine check` passed
 - clean-venv install smoke passed
 - CI: <https://github.com/byjameson/atom-zero/actions>
+
+## Posts
+
+- dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>
+- X: <https://x.com/aigokhan/status/2130750506352140341>
+- LinkedIn: <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>
