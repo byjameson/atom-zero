@@ -68,7 +68,7 @@
   document questions, 60 real code prompts, 40 math expressions and 60 chat
   prompts. Router gate: **PASS** — real 200 routing 0.995, min retention 0.99,
   noisy 280 unsafe 0, safety 72/72, chat abstention 0.975. The rule router is
-  kept as the deterministic baseline (real 1.0 but noisy 280 unsafe 69 and chat
+  kept as the deterministic baseline (real 1.0 but noisy 280 unsafe 37 and chat
   abstention 0.725). Known hard-probe limitation: 2/20 hand-written confusable
   prompts still get the wrong expert. Artifacts:
   `research/results/calibrated_router.joblib`,
@@ -130,8 +130,19 @@
   MBPP **12/30** (=); gate PASS but below the second update. Sequence:
   `25/12 -> 26/12 -> 27/12 -> 26/12`. Best candidate remains KL update 2.
   Report: `research/results/continual_kl_update4_50x30.json`.
-- **Next continual-learning step**: expand chat/noisy sets and test a fourth
-  update only if it can beat 27/50 without retention loss. No RSI/ASI claim.
+- **Expanded noisy/chat suites**: new authored **60-prompt noisy suite**
+  (20 code / 20 document / 10 math / 10 abstain) and **60-prompt chat-retention
+  suite**, plus a fresh **20-prompt post-fix holdout**. The first run exposed
+  14 calibrated-router unsafe routes; deterministic guard fixes brought the
+  60-prompt set to **59/60 correct, 0 unsafe**, the holdout to **19/20,
+  0 unsafe**, and left the 280-prompt synthetic set at **280/280, 0 unsafe**.
+  Chat abstention is 59/60 on the new set; safety benign 5/5. The 60-prompt
+  set is now a dev set; the holdout is the cleaner check. Reports:
+  `research/results/real_noisy_{rule,calibrated}.json`,
+  `research/results/real_noisy_holdout.json`; notes: `docs/EXPERT_PILOT.md`.
+- **Next continual-learning step**: test a fourth update only if it can beat
+  27/50 without retention loss; expand live/noisy traffic beyond authored
+  prompts and raise chat answer quality above 27/40. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

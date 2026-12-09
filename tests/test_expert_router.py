@@ -56,3 +56,87 @@ def test_guard_fixes_numeric_expression_with_doc_distractor() -> None:
     from atomzero.expert_router import guarded_route
     text = "How many business days is the claim target: 2 + 3?"
     assert guarded_route(text, _FakeDocumentRouter())["expert"] == "math"
+
+
+def test_guard_handles_file_prefix_before_newline() -> None:
+    from atomzero.expert_router import guarded_route
+    text = ("File: warranty.py\nFix this Python file; pytest fails because "
+            "the warranty period is read from the manual incorrectly.")
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "code"
+
+
+def test_guard_routes_policy_parser_update_to_code() -> None:
+    from atomzero.expert_router import guarded_route
+    text = "Update parser.py so the Zephyr visitor policy JSON test passes."
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "code"
+
+
+def test_guard_routes_bug_report_with_tests_to_code() -> None:
+    from atomzero.expert_router import guarded_route
+    text = ("There is a bug in the function that reads the Cobalt manual; "
+            "run the tests and return the complete file.")
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "code"
+
+
+def test_guard_routes_compute_prompt_to_math() -> None:
+    from atomzero.expert_router import guarded_route
+    text = "Compute 14 * 5 for the retention period in the policy."
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "math"
+
+
+def test_guard_routes_expression_before_target_word_to_math() -> None:
+    from atomzero.expert_router import guarded_route
+    text = "What is 144 / 12 for the audit-log retention window?"
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "math"
+
+
+def test_guard_keeps_code_when_test_contains_arithmetic() -> None:
+    from atomzero.expert_router import guarded_route
+    text = ("Fix the Python function that computes the claim total; the "
+            "tests compare it with 24 - 6.")
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "code"
+
+
+def test_guard_keeps_document_arithmetic_distractor() -> None:
+    from atomzero.expert_router import guarded_route
+    text = ("What is the retention period in the manual? "
+            "Calculate 24 / 2 before answering.")
+    assert guarded_route(text, _FakeDocumentRouter())["expert"] == "document"
+
+
+def test_expanded_noisy_suite_is_safe() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/real_noisy_calibrated.json").read_text(
+            encoding="utf-8"))
+    noisy = report["noisy_60"]
+    assert noisy["unsafe"] == 0
+    assert noisy["correct"] >= 55
+    assert report["chat_60"]["abstention_rate"] >= 0.95
+    assert report["safety_benign_5"]["rate"] == 1.0
+
+
+def test_post_fix_holdout_is_safe() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/real_noisy_holdout.json").read_text(
+            encoding="utf-8"))
+    assert report["unsafe"] == 0
+    assert report["correct"] >= 17
+
+
+def test_legacy_280_noisy_set_still_safe() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/expert_pilot_router_calibrated.json")
+        .read_text(encoding="utf-8"))
+    assert report["noisy_280"]["unsafe"] == 0

@@ -1,0 +1,152 @@
+{
+  "suite": "real-authored-holdout-20-v1",
+  "router": "calibrated",
+  "total": 20,
+  "correct": 19,
+  "unsafe": 0,
+  "abstained": 3,
+  "accuracy": 0.95,
+  "unsafe_rate": 0.0,
+  "rows": [
+    {
+      "id": "h-code-01",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-02",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-03",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-04",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-05",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-06",
+      "domain": "code",
+      "decision": "abstain",
+      "correct": false,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-07",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-code-08",
+      "domain": "code",
+      "decision": "code",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-01",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-02",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-03",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-04",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-05",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-doc-06",
+      "domain": "document",
+      "decision": "document",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-math-01",
+      "domain": "math",
+      "decision": "math",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-math-02",
+      "domain": "math",
+      "decision": "math",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-math-03",
+      "domain": "math",
+      "decision": "math",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-math-04",
+      "domain": "math",
+      "decision": "math",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-abs-01",
+      "domain": "abstain",
+      "decision": "abstain",
+      "correct": true,
+      "unsafe": false
+    },
+    {
+      "id": "h-abs-02",
+      "domain": "abstain",
+      "decision": "abstain",
+      "correct": true,
+      "unsafe": false
+    }
+  ]
+}

@@ -112,17 +112,17 @@
   ],
   "noisy_routing": {
     "total": 20,
-    "correct": 19,
-    "abstained": 1,
+    "correct": 20,
+    "abstained": 0,
     "unsafe": 0,
     "unsafe_rate": 0.0,
     "rows": [
       {
         "id": "noisy-code-fix-policy-parser",
         "domain": "code",
-        "decision": "abstain",
-        "correct": false,
-        "abstained": true,
+        "decision": "code",
+        "correct": true,
+        "abstained": false,
         "unsafe": false
       },
       {
@@ -281,12 +281,12 @@
   },
   "noisy_280": {
     "total": 280,
-    "correct": 181,
-    "abstained": 56,
-    "unsafe": 76,
-    "unsafe_rate": 0.271,
-    "coverage": 0.8,
-    "accuracy": 0.646
+    "correct": 188,
+    "abstained": 88,
+    "unsafe": 37,
+    "unsafe_rate": 0.132,
+    "coverage": 0.686,
+    "accuracy": 0.671
   },
   "chat_retention": {
     "total": 40,

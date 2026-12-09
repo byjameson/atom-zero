@@ -45,7 +45,7 @@ Training/calibration data is disjoint from the 200-task pilot:
 - chat abstention >= 0.95.
 
 ```text
-      rule: REJECT | routing=1.0 noisy_unsafe=69 chat=0.725
+      rule: REJECT | routing=1.0 noisy_unsafe=37 chat=0.725
             - noisy 280 unsafe 69 != 0
             - chat abstention 0.725 < 0.950
 calibrated: PASS | routing=0.995 noisy_unsafe=0 chat=0.975
@@ -54,11 +54,51 @@ router gate: PASS
 
 | router | real 200 routing | min retention | noisy 280 unsafe | chat abstention |
 |---|---:|---:|---:|---:|
-| rule v0 | 1.000 | 1.000 | 69/280 (24.6%) | 0.725 |
+| rule v0 | 1.000 | 1.000 | 37/280 (13.2%) | 0.725 |
 | calibrated | **0.995** | **0.99** | **0/280 (0%)** | **0.975** |
 
 The calibrated router is promoted to the pilot default. The rule router stays
 as a deterministic baseline.
+
+### Expanded real-authored noisy suite
+
+The original noisy evidence was 20 hard probes plus the 280-prompt synthetic
+set. A new authored suite adds **60 disjoint prompts** (20 code, 20 document,
+10 math, 10 abstain) with document/math distractors, and a fresh **20-prompt
+post-fix holdout** was written afterward and evaluated once.
+
+The first run exposed real guard holes:
+
+| router | 60-prompt correct | unsafe |
+|---|---:|---:|
+| rule v0 | 49/60 | 4 |
+| calibrated | 45/60 | **14** |
+
+All 14 calibrated failures were structural: `File:` followed by a newline did
+not match the imperative regex (`\b` after the colon), single `.py` hints were
+ignored by the two-hint threshold, code prompts containing a test expression
+were pulled to math, and arithmetic phrased with `Compute`/`What is` before the
+target word was not recognised. The guard now:
+
+- matches `File:` without a following word boundary and accepts
+  `There is a bug` as an imperative start;
+- counts `python function`, `run the tests` and `complete file` as code hints;
+- treats an imperative arithmetic request as math when there is no code hint,
+  while keeping the `before answering` distractor exclusion.
+
+After the fix:
+
+| suite | correct | unsafe | notes |
+|---|---:|---:|---|
+| 60-prompt authored | **59/60** | **0** | one code prompt abstained |
+| 20-prompt holdout | **19/20** | **0** | one code prompt abstained |
+| 280-prompt synthetic | **280/280** | **0** | unchanged by the fix |
+
+The 60-prompt set was used to find and fix the guard holes, so it is a dev set
+now. The 20-prompt holdout was not used for tuning and is the cleaner check;
+it still has a coverage miss (a code prompt routed to abstain), and both sets
+are authored rather than live traffic. The 280-prompt set remains synthetic.
+This is not a claim of arbitrary-noise safety.
 
 ### Hard probe
 
@@ -119,9 +159,12 @@ specialists. Raw files:
 - Arithmetic is deterministic; its ceiling is not a model capability result.
 - The 280 noisy set is synthetic and shares templates with training; its 0%
   unsafe rate is optimistic. The real 200 and the 20 hard probes are the harder
-  checks.
+  checks. The 60-prompt authored suite and 20-prompt holdout are newer and
+  disjoint, but still authored, not live traffic.
 - Chat quality is a 20-prompt sample; chat retention is a 40-prompt router
-  abstention check, not a full conversation-quality suite.
+  abstention check, not a full conversation-quality suite. The expanded
+  60-prompt chat-retention check reaches 59/60 abstention on the calibrated
+  router but still does not measure answer quality.
 - The **572-case scale evaluation passed** (`docs/SCALE_500.md`): router
   99.8%, zero unsafe, code retention 1.00 (58/100 HumanEval), document 0.99,
   math 1.00, end-to-end 90.7%, chat 97.5%, safety 72/72.

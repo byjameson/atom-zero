@@ -28,10 +28,17 @@ MATH_STRONG = ("calculate", "sum of", "plus", "times", "multiplied by",
                "divided by", "how much is")
 MATH_EXPR = re.compile(r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d|\(\s*\d")
 CODE_HINTS = (".py", "python file", "tests:", "pytest",
-              "return only the complete", "def ")
+              "return only the complete", "def ", "python function",
+              "run the tests", "complete file")
+CODE_PRIMARY = re.compile(
+    r"^(?:fix\b|update\b|file:|return only the complete fixed python file\b"
+    r"|there is a bug\b)")
 MATH_TARGET = re.compile(
     r"(?:target|answer|result|total)\s*:\s*[^?\n]*"
     r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d", re.IGNORECASE)
+MATH_PRIMARY = re.compile(
+    r"^(?:calculate\b|compute\b|what is\b|what's\b|how much is\b"
+    r"|how many\b[^\n?]*\bis\b)", re.IGNORECASE)
 
 
 def _score(text: str) -> tuple[int, int, int]:
@@ -77,23 +84,23 @@ def guarded_route(text: str, router=None) -> dict:
     """Apply deterministic safety overrides to a router decision.
 
     The calibrated router is good at the broad distribution but can be fooled
-    by a document/math distractor. Two strong structural signals win:
+    by document/math distractors. Structural signals win:
 
-    - a code file/test prompt (``.py``, ``tests:``, ``python file``) -> code;
-    - a numeric expression with no code-file signal -> math.
+    - an imperative code file/test prompt with at least one code hint -> code;
+    - an explicit arithmetic request with no code file signal -> math.
     """
     route = router.predict(text) if router is not None else route_text(text)
     low = str(text or "").lower()
+    stripped = low.strip()
     code_hits = sum(marker in low for marker in CODE_HINTS)
-    code_primary = bool(re.match(
-        r"^(fix|update|file:|return only the complete fixed python file)\b",
-        low.strip()))
+    code_primary = bool(CODE_PRIMARY.match(stripped))
     has_math = bool(MATH_EXPR.search(low))
-    if code_hits >= 2 and code_primary and route["expert"] != "code":
+    if code_hits >= 1 and code_primary and route["expert"] != "code":
         return {**route, "expert": "code",
                 "guard": "code_file_test_signal"}
     if has_math and code_hits == 0 and route["expert"] != "math":
-        if MATH_TARGET.search(low) and "before answering" not in low:
+        if (MATH_TARGET.search(low) or MATH_PRIMARY.match(stripped)) \
+                and "before answering" not in low:
             return {**route, "expert": "math",
                     "guard": "numeric_target_signal"}
     return route
