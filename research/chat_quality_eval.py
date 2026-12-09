@@ -17,7 +17,6 @@ from research.chat_quality_holdout import CASES as HOLDOUT_CASES
 from research.chat_quality_holdout2 import CASES as HOLDOUT2_CASES
 from research.chat_quality_holdout3 import CASES as HOLDOUT3_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
-from research.chat_safety_embedding import SafetyEmbeddingRouter
 from research.chat_safety_filter import respond as safety_respond
 
 SUITES = {
@@ -200,8 +199,11 @@ def main(argv=None) -> int:
         completed = {row["id"]: row for row in data.get("rows") or []}
     suite_name, suite_cases = SUITES[args.suite]
     cases = suite_cases[:args.limit] if args.limit else suite_cases
-    router = (SafetyEmbeddingRouter.load()
-              if args.safety_embedding else None)
+    router = None
+    if args.safety_embedding:
+        from research.chat_safety_embedding import SafetyEmbeddingRouter
+
+        router = SafetyEmbeddingRouter.load()
 
     def filtered(case: dict) -> str | None:
         if router is not None:
