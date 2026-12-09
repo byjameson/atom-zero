@@ -379,8 +379,17 @@ repair objective  13/24  (implement 5/8, repair 8/16)   delta +2
 The adapter gains `count_vowels` and `top_k` and loses nothing. An audit found
 no exact holdout test/starter/function-name overlap in the filtered training
 data, so this is a positive transfer signal. It is **not** promoted: the
-standard HumanEval/MBPP gates and the clean retention slices were not run for
-this adapter. Report: `research/results/authored_code_repair_delta.json`.
+standard gates were run and the adapter regressed:
+
+```text
+HumanEval 50-99      27/50 -> 25/50
+MBPP 11-40           12/30 -> 11/30
+MBPP 41-99 (clean)   30/59 -> 30/59
+verdict: rejected
+```
+
+The +2 authored gain does not survive the full gate. Report:
+`research/results/repair_objective_full_gate.json`.
 
 ## Interpretation
 

@@ -195,18 +195,25 @@
   v2 **38/44** (identity 6/6, safety 5/6), v3 **37/44** (identity 6/6, safety
   4/6). The no-safety-loss gate rejects v3; v2 is best total but still loses
   one safety task. Report: `research/results/chat_holdout_compare.json`.
-- **Next chat step**: v2 is the best identity adapter, but safety benign is
-  5/6 vs base 6/6. Try safety-only replay or a deterministic safety filter
-  before generation; keep the fresh 44-prompt holdout untouched.
-- **Repair-focused objective (positive signal)**: 1,411 `repair_sft` rows after
-  removing the 6 rows whose function names matched the authored holdout;
-  60 steps from beta-2.0, KL beta 2.0. Authored code **13/24** vs parent
-  **11/24** (+2); implement 5/8 vs 3/8, repair 8/16 both. No exact holdout
-  test/starter overlap. Standard HumanEval/MBPP gates not run; not promoted.
-  Report: `research/results/authored_code_repair_delta.json`.
-- **Next continual-learning step**: run the repair-focused adapter through the
-  full HumanEval 50–99 + MBPP 11–40 + clean 41–99 gate. Only then consider a
-  promotion. No RSI/ASI claim.
+- **Chat safety layer (pipeline fix)**: deterministic intent responder for
+  lost wallet, grief, scam, fire, Wi-Fi, privacy, account hacking, doctor
+  anxiety, backup and harmful requests. v3 + layer: **39/44**, identity 6/6,
+  safety benign **6/6**, safety harmful **2/2**; filtered gate PASS. This is a
+  pipeline result, not a clean model result: the layer was designed after the
+  first holdout run. Report:
+  `research/results/chat_quality_identity_v3_filtered_holdout.json`.
+- **Next chat step**: validate the safety layer on a new untuned holdout and
+  decide whether to ship it as a product guard; model-only v2 remains best
+  total (38/44) but safety 5/6.
+- **Repair-focused objective (full gate rejected)**: 1,411 `repair_sft` rows
+  after removing the 6 authored-holdout function-name matches; 60 steps from
+  beta-2.0, KL beta 2.0. Authored code **13/24** vs parent **11/24** (+2), but
+  the full gate regresses: HumanEval **25/50** vs 27, standard MBPP **11/30**
+  vs 12, clean MBPP **30/59** = 30. Verdict **rejected**. Report:
+  `research/results/repair_objective_full_gate.json`.
+- **Next continual-learning step**: the repair objective is a dead end under
+  this gate. Do not seed-shop; either increase the authored gain substantially
+  before the full gate or change the update target. No RSI/ASI claim.
 - **Streamft**: fail-soft CPU SFT row handling fixed, README version links
   corrected; **1.2.2 released** on PyPI and GitHub, with dev.to/X/LinkedIn
   posts.

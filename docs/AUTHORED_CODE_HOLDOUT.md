@@ -74,6 +74,26 @@ generic `raise NotImplementedError` line. Semantic overlap with other MBPP
 tasks cannot be excluded, so this is a positive transfer signal, not a clean
 causal proof.
 
-The standard gates (HumanEval 50–99, MBPP 11–40, clean MBPP 41–99) were **not**
-run for this adapter. It is not promoted. Report:
+The standard gates (HumanEval 50–99, MBPP 11–40, clean MBPP 41–99) were
+**not** run for this adapter. It is not promoted. Report:
 `research/results/authored_code_repair_delta.json`.
+
+### Full gate result (rejected)
+
+The adapter was then run through the same full gate as update6:
+
+| slice | beta-2.0 parent | repair objective |
+|---|---:|---:|
+| HumanEval 50–99 | 27/50 | **25/50** |
+| MBPP 11–40 (standard) | 12/30 | **11/30** |
+| MBPP 41–99 (clean) | 30/59 | **30/59** |
+
+```json
+{"gate": {"passed": false}, "verdict": "rejected"}
+```
+
+The repair objective gains +2 on the 24 authored tasks but loses 2 HumanEval
+tasks and 1 standard-retention task. It is **rejected**; the authored gain does
+not survive the full gate. The repair training tasks are MBPP 101–974, so the
+MBPP 11–99 slices are not directly contaminated. Report:
+`research/results/repair_objective_full_gate.json`.

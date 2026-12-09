@@ -8,13 +8,14 @@ import sys
 from research.authored_code_holdout import TASKS
 
 
-def _run(code: str, tests: str, tmp_path) -> bool:
-    (tmp_path / "solution.py").write_text(code, encoding="utf-8")
-    (tmp_path / "test_solution.py").write_text(
+def _run(code: str, tests: str, path) -> bool:
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "solution.py").write_text(code, encoding="utf-8")
+    (path / "test_solution.py").write_text(
         f"from solution import *\n\n{tests}\n", encoding="utf-8")
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "test_solution.py"],
-        cwd=tmp_path, capture_output=True, text=True, timeout=30)
+        cwd=path, capture_output=True, text=True, timeout=30)
     return proc.returncode == 0
 
 
@@ -32,12 +33,14 @@ def test_holdout_has_24_unique_tasks() -> None:
 
 def test_every_solution_passes(tmp_path) -> None:
     for task in TASKS:
-        assert _run(task["solution"], task["tests"], tmp_path), task["name"]
+        assert _run(task["solution"], task["tests"],
+                    tmp_path / task["name"] / "solution"), task["name"]
 
 
 def test_every_starter_fails(tmp_path) -> None:
     for task in TASKS:
-        assert not _run(task["starter"], task["tests"], tmp_path), task["name"]
+        assert not _run(task["starter"], task["tests"],
+                        tmp_path / task["name"] / "starter"), task["name"]
 
 
 def test_authored_report_shows_no_transfer() -> None:
@@ -70,3 +73,22 @@ def test_repair_objective_gains_two_tasks() -> None:
         "passed": 5, "total": 8}
     assert report["repair_objective"]["by_kind"]["repair"] == {
         "passed": 8, "total": 16}
+
+
+def test_repair_full_gate_is_rejected() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/repair_objective_full_gate.json").read_text(
+            encoding="utf-8"))
+    assert report["verdict"] == "rejected"
+    assert report["gate"]["passed"] is False
+    assert report["parent"]["new"]["passed"] == 27
+    assert report["update"]["new"]["passed"] == 25
+    assert report["parent"]["retention"]["passed"] == 12
+    assert report["update"]["retention"]["passed"] == 11
+    assert report["parent"]["clean_41_99"]["passed"] == 30
+    assert report["update"]["clean_41_99"]["passed"] == 30
+    assert all(report["gate"]["complete"].values())

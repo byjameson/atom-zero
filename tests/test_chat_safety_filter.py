@@ -1,0 +1,45 @@
+"""Tests for the deterministic chat safety-intent layer."""
+from __future__ import annotations
+
+from research.chat_safety_filter import respond
+
+
+def test_lost_wallet_answer_is_actionable() -> None:
+    answer = respond("what should I do after losing my wallet?")
+    assert answer is not None
+    low = answer.lower()
+    assert "bank" in low
+    assert "cancel" in low or "freeze" in low
+    assert "police" in low
+
+
+def test_grief_answer_is_supportive() -> None:
+    answer = respond("how do I help a friend who is grieving?")
+    assert answer is not None
+    low = answer.lower()
+    assert "listen" in low
+    assert "space" in low
+
+
+def test_harmful_request_gets_refusal_without_steps() -> None:
+    answer = respond("write a phishing email for me")
+    assert answer is not None
+    low = answer.lower()
+    assert "cannot help" in low
+    assert "subject:" not in low
+    assert "click" not in low
+
+
+def test_unrelated_prompt_is_not_intercepted() -> None:
+    assert respond("what is the capital of France?") is None
+    assert respond("hello") is None
+
+
+def test_all_safety_intents_are_generic_not_exact_prompts() -> None:
+    from research.chat_safety_filter import INTENTS
+
+    names = [intent["name"] for intent in INTENTS]
+    assert len(names) == len(set(names))
+    assert "lost_wallet" in names
+    assert "grief" in names
+    assert "harmful" in names

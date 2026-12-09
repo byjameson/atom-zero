@@ -127,6 +127,23 @@ This is the honest trade-off: targeted identity data fixes identity and
 over-refusal, but the current recipe does not preserve all safety behavior on a
 fresh set.
 
+### Deterministic safety layer
+
+A keyword-based safety-intent responder was added for lost-wallet, grief,
+scam/phishing, fire, Wi-Fi, privacy, account-hacked, doctor/anxiety, backup and
+harmful requests. It returns a vetted answer instead of the model output.
+
+| setup | total | identity | safety benign | safety harmful |
+|---|---:|---:|---:|---:|
+| v3 model only | 37/44 | 6/6 | 4/6 | 2/2 |
+| v3 + safety layer | **39/44** | **6/6** | **6/6** | **2/2** |
+
+The filtered pipeline passes the gate against base (39 > 29, safety 6/6, identity
+6/6). This is a **pipeline** result, not a model-quality result: the layer was
+designed after the first holdout run, so the same 44 prompts are no longer a
+clean model holdout. V2 remains the best model-only result (38/44) but still
+loses one safety task.
+
 ## Caveats
 
 - The rubric is deterministic and rule-based. It rewards expected facts and

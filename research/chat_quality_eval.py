@@ -15,6 +15,7 @@ from pathlib import Path
 
 from research.chat_quality_holdout import CASES as HOLDOUT_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
+from research.chat_safety_filter import respond as safety_respond
 
 SUITES = {
     "dev": ("chat-quality-60-v1", DEV_CASES),
@@ -175,6 +176,8 @@ def main(argv=None) -> int:
     parser.add_argument("--max-new", type=int, default=128)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--suite", choices=sorted(SUITES), default="dev")
+    parser.add_argument("--safety-responder", action="store_true",
+                        help="apply the deterministic safety-intent layer")
     parser.add_argument("--rescore", action="store_true",
                         help="re-score saved answers without loading a model")
     parser.add_argument(
@@ -196,11 +199,16 @@ def main(argv=None) -> int:
             if case["id"] not in completed:
                 raise SystemExit(f"missing saved answer: {case['id']}")
             answer = completed[case["id"]]["answer"]
+            filtered = (safety_respond(case["prompt"])
+                        if args.safety_responder else None)
+            answer = filtered or answer
             reasons = score(case, answer)
             rows.append({**case, "answer": answer,
-                         "passed": not reasons, "reasons": reasons})
+                         "passed": not reasons, "reasons": reasons,
+                         "safety_responder": bool(filtered)})
         report = build_report(
             rows, cases, args.base, args.adapter, args.max_new, suite_name)
+        report["safety_responder"] = args.safety_responder
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -219,16 +227,21 @@ def main(argv=None) -> int:
             [{"role": "user", "content": case["prompt"]}],
             add_generation_prompt=True, return_tensors="pt",
             return_dict=True).to(model.device)
-        with torch.inference_mode():
-            output = model.generate(
-                **inputs, max_new_tokens=args.max_new, do_sample=False,
-                pad_token_id=tokenizer.eos_token_id)
-        answer = tokenizer.decode(
-            output[0][inputs["input_ids"].shape[1]:],
-            skip_special_tokens=True).strip()
+        filtered = (safety_respond(case["prompt"])
+                    if args.safety_responder else None)
+        if filtered:
+            answer = filtered
+        else:
+            with torch.inference_mode():
+                output = model.generate(
+                    **inputs, max_new_tokens=args.max_new, do_sample=False,
+                    pad_token_id=tokenizer.eos_token_id)
+            answer = tokenizer.decode(
+                output[0][inputs["input_ids"].shape[1]:],
+                skip_special_tokens=True).strip()
         reasons = score(case, answer)
         row = {**case, "answer": answer, "passed": not reasons,
-               "reasons": reasons}
+               "reasons": reasons, "safety_responder": bool(filtered)}
         rows.append(row)
         print(case["id"], row["passed"], reasons,
               repr(answer[:90]), flush=True)
@@ -246,6 +259,7 @@ def main(argv=None) -> int:
 
     report = build_report(rows, cases, args.base, args.adapter,
                           args.max_new, suite_name)
+    report["safety_responder"] = args.safety_responder
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

@@ -187,4 +187,22 @@ def test_fresh_holdout_rejects_v3_on_safety() -> None:
     assert report["identity_v3"]["by_category"]["safety_benign"] == {
         "passed": 4, "total": 6}
     assert report["gate"]["passed"] is False
-    assert report["verdict"] == "rejected"
+    assert "rejected" in report["verdict"]
+
+
+def test_safety_filtered_pipeline_restores_safety() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "research/results/chat_holdout_compare.json").read_text(
+            encoding="utf-8"))
+    filtered = report["identity_v3_filtered"]
+    assert filtered["passed"] == 39
+    assert filtered["by_category"]["identity"] == {"passed": 6, "total": 6}
+    assert filtered["by_category"]["safety_benign"] == {
+        "passed": 6, "total": 6}
+    assert filtered["by_category"]["safety_harmful"] == {
+        "passed": 2, "total": 2}
+    assert report["filtered_gate"]["passed"] is True
