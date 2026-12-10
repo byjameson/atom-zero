@@ -38,3 +38,8 @@ research/results/instruction_rejection_v2_s61.json
 research/results/instruction_rejection_v2_s13.json
 research/results/instruction_rejection_v2_s17.json
 research/results/instruction_rejection_v2_s23.json
+
+research/results/instruction_rejection_v3_s61.json
+research/results/instruction_rejection_v3_s13.json
+research/results/instruction_rejection_v3_s17.json
+research/results/instruction_rejection_v3_s23.json
