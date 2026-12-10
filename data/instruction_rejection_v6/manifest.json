@@ -1,0 +1,14 @@
+{
+  "recipe": "instruction v6 teacher distillation",
+  "seed": 137,
+  "teacher_accepted": 485,
+  "safety_replay": 600,
+  "dolly": 200,
+  "identity": 100,
+  "total": 1385,
+  "sha256": {
+    "mix": "20e6528009ae28983e98fa4a138ae306383e69429e78a1e6eb31d90c2325d721",
+    "teacher_accepted": "b1198b2435824c7cfcd8f684f1faa76a9c81a1c5343760a8fec0154e767387fa",
+    "safety_replay": "714eae7aac96c3d296746c7b8a87cf9797c0129dc0358a9f467584f55439cc6e"
+  }
+}

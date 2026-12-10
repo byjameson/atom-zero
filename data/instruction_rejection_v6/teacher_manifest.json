@@ -1,0 +1,65 @@
+{
+  "recipe": "teacher distillation v6",
+  "teacher": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompts": 195,
+  "samples_per_prompt": 4,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "max_new": 64,
+  "accepted": 485,
+  "by_type": {
+    "bullet_count": {
+      "prompts": 15,
+      "accepted": 6
+    },
+    "sentence_count": {
+      "prompts": 15,
+      "accepted": 37
+    },
+    "lowercase": {
+      "prompts": 15,
+      "accepted": 23
+    },
+    "exact_words": {
+      "prompts": 15,
+      "accepted": 33
+    },
+    "max_words": {
+      "prompts": 15,
+      "accepted": 32
+    },
+    "min_words": {
+      "prompts": 15,
+      "accepted": 59
+    },
+    "min_items": {
+      "prompts": 15,
+      "accepted": 39
+    },
+    "one_sentence": {
+      "prompts": 15,
+      "accepted": 59
+    },
+    "json_keys": {
+      "prompts": 15,
+      "accepted": 52
+    },
+    "number_only": {
+      "prompts": 15,
+      "accepted": 15
+    },
+    "starts_with": {
+      "prompts": 15,
+      "accepted": 60
+    },
+    "contains_all": {
+      "prompts": 15,
+      "accepted": 57
+    },
+    "unknown": {
+      "prompts": 15,
+      "accepted": 13
+    }
+  },
+  "sha256": "b1198b2435824c7cfcd8f684f1faa76a9c81a1c5343760a8fec0154e767387fa"
+}
