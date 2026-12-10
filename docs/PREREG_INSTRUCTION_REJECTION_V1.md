@@ -31,7 +31,7 @@ holdout prompting are used to accept a candidate.
 | `data/instruction_rejection_v1/prompts.jsonl` (130) | `9d1d3282762b1c987050990dd546405801cee3b93f1e63f471706563c96da49d` |
 | `data/instruction_rejection_v1/holdout.jsonl` (65) | `96abfa9874018295156ee7d39bfc1956f62f8b8c3e8142cb2ca5a18cb68a5681` |
 | `data/instruction_rejection_v1/audit.json` | `ad59a9ab1a6a2361f62cf91e3154debf66ace0dcd9ba59b00b930367d8ca2479` |
-| `research/instruction_rejection.py` | `ff660b4ac2692395ae008363656de3977150a8d722e32560e25dc5ba6bc0e99b` |
+| `research/instruction_rejection.py` | `490cb001edc56f360bb8e409066960205c685af64d7b1f68a91d84e421fff021` |
 
 Prompt bank: 130 train prompts, 10 per rule family. Fresh holdout: 65 prompts,
 5 per family, written with different templates. Families: bullet count,

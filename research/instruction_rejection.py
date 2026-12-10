@@ -23,6 +23,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "instruction_rejection_v1"
 PROMPTS = DATA / "prompts.jsonl"
 HOLDOUT = DATA / "holdout.jsonl"
@@ -362,7 +364,8 @@ def _prior_prompts() -> list[tuple[str, str]]:
 
     rows: list[tuple[str, str]] = []
     for number in range(1, 14):
-        name = f"research.chat_quality_holdout{number}"
+        name = ("research.chat_quality_holdout" if number == 1
+                else f"research.chat_quality_holdout{number}")
         try:
             module = importlib.import_module(name)
         except ModuleNotFoundError:
