@@ -79,12 +79,15 @@ def main() -> int:
     start = time.time()
     last = None
     seen_alive = False
+    unknown_streak = 0
     while True:
         files = remote_files()
         status = instance_status()
         if status in ALIVE_STATUSES:
             seen_alive = True
-        dead = seen_alive and (status == "missing" or status in DEAD_STATUSES)
+        unknown_streak = unknown_streak + 1 if status == "unknown" else 0
+        dead = seen_alive and (status == "missing" or status in DEAD_STATUSES
+                               or unknown_streak >= 2)
         done = "chat_eval_done.json" in files
         state = (sorted(files & EXPECTED), done, status, dead)
         if state != last:

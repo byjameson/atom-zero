@@ -7,7 +7,7 @@ cd /workspace/atom-zero
 
 python -m pip install -q --upgrade pip
 python -m pip install -q torch==2.7.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip uninstall -y torchvision >/dev/null 2>&1 || true
+python -m pip uninstall -y torchvision torchaudio >/dev/null 2>&1 || true
 # Pin the Hub/HTTP stack to the versions used on the training host. Newer
 # httpx2 releases call brotli.process(..., output_buffer_limit=...) which
 # raises on the C brotli binding installed in this image.
