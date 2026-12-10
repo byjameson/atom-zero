@@ -1,0 +1,62 @@
+# Plan 4.8.0 — R48 repair-mix candidate
+
+Status: **pre-registered before training.** This is a fresh candidate, not a
+reuse of the 4.7 diagnostic runs. No adapter from 4.7 is published.
+
+## Why
+
+The 4.7 paired experiment supported the repair-mix cause: R48 improved clean
+OOD-A by +4 total (2/3 seeds positive), with clean OOD-B 43 vs 42 and authored
+42 vs 39. R48 also passed the absolute follow-up on all three diagnostic seeds
+(raw OOD-A 10/30, 12/30, 12/30). 4.8 is the fresh candidate that 4.7 was
+pre-registered to schedule.
+
+## Data and recipe
+
+- Base: `byjameson/atom-zero-1.5b`
+- Add-on: R48 = 954 canonical MBPP rows (732 + 222 deterministic repeats) +
+  858 true repair rows (658 + 200 repeats), on the same 20,425 usable base
+  rows; 22,237 usable rows total.
+- File: `byjameson/atom-zero-47-repair-mix/r48.jsonl`, SHA-256
+  `9742f47a8391b2b6d7c39b57b2790bb2eb0c1c8d7562b4881a265785bb2ff673`.
+- Rank 32, alpha 64, 1,200 steps, seq 512, batch 1, grad-accum 8, lr 1e-4,
+  warmup 20, dropout 0.05.
+- Seeds: **29, 31, 37** — a fresh pre-registered set, chosen before training
+  and not selected from any prior result.
+- Platform: three Vast 4090 instances, one seed each; identical script and
+  data hash verification.
+
+## Gate
+
+Every seed must pass:
+
+1. raw OOD-A (MBPP 11-40) **>= 9/30**;
+2. clean OOD-B (MBPP 41-70 minus 49/67) **>= 10/28**;
+3. authored 24-task code holdout **>= 12/24** (no split filter; chat template
+   from the base model);
+4. tool gate pass.
+
+Report clean OOD-A (MBPP 11-40 minus the known `mbpp_30` CodeFeedback leak)
+alongside raw OOD-A. If any seed misses a gate, 4.8 is rejected; no seed or
+step tuning, no partial release. If all three pass, 4.8 is a release
+candidate and the release is prepared only from the pre-registered evidence.
+
+## Claim policy
+
+A pass is a narrow code-repair result on held-out MBPP slices and 24 authored
+tasks. It is not a general coding, chat, safety, continual-learning or ASI/RSI
+claim. 4.5 remains the latest release until 4.8 passes.
+
+## Run (2026-12-10)
+
+Three Vast 4090s, one per seed, R48 data:
+
+| job | instance |
+|---|---|
+| r48-29 | pending |
+| r48-31 | pending |
+| r48-37 | pending |
+
+Results: `byjameson/atom-zero-48-results`; adapters:
+`byjameson/atom-zero-1.5b-code-lora-48-r48-s{seed}` (private). Gate analysis:
+`scripts/analyze_48.py` -> `research/results/atomzero_48/analysis.json`.
