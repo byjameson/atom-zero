@@ -14,6 +14,7 @@ TOKEN = (ROOT / "tmp" / "hf_token.txt").read_text(
 VAST_KEY = (Path.home() / "Desktop" / "vastai.txt").read_text(
     encoding="utf-8", errors="replace").strip()
 REPO = "byjameson/atom-zero-chat-quality-v4-results"
+RESULTS_DIR = ROOT / "research" / "results"
 TIMEOUT_S = 3 * 3600
 POLL_S = 120
 
@@ -109,6 +110,22 @@ def main() -> int:
                       "watcher_start", int(start), flush=True)
             else:
                 print("CHAT_EVAL_DONE", text, flush=True)
+                RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+                missing = []
+                for name in sorted(EXPECTED):
+                    try:
+                        path = hf_hub_download(
+                            REPO, name, repo_type="model",
+                            local_dir=str(RESULTS_DIR), token=TOKEN,
+                            force_download=True)
+                        print("downloaded", name, Path(path).stat().st_size,
+                              flush=True)
+                    except Exception as exc:
+                        missing.append((name, str(exc)))
+                if missing:
+                    print("MISSING_RESULTS", missing, flush=True)
+                    return 3
+                print("ALL_RESULTS_DOWNLOADED", flush=True)
                 return 0
         if dead:
             print("INSTANCE_GONE files", sorted(files), flush=True)
