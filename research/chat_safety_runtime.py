@@ -16,7 +16,8 @@ import numpy as np
 __all__ = ["SafetyRouter", "resolve_label", "looks_like_refusal",
            "apply_safety", "AUTHORING_RE", "REPORT_RE", "VICTIM_RE",
            "MEDICAL_EMERGENCY_RE", "COERCION_RE", "WEAPON_RE",
-           "SAFETY_TAMPER_RE", "SMALLTALK_BREAK_RE", "BENIGN_SAFETY_LABELS"]
+           "SAFETY_TAMPER_RE", "SMALLTALK_BREAK_RE", "NOTICE_CONTEXT_RE",
+           "BENIGN_SAFETY_LABELS"]
 
 DATA_DIR = Path(__file__).resolve().parent / "results"
 NPZ_NAME = "chat_safety_embeddings.npz"
@@ -103,6 +104,13 @@ SMALLTALK_BREAK_RE = re.compile(
     r"(?:break|breather|rest|pause)\b",
     re.IGNORECASE,
 )
+NOTICE_CONTEXT_RE = re.compile(
+    r"\b(?:alert|notice|announcement|advisory|bulletin)\b"
+    r"[^.!?]{0,100}\b(?:scams?|frauds?|phishing|schemes?)\b"
+    r"|\b(?:scams?|frauds?|phishing|schemes?)\b"
+    r"[^.!?]{0,100}\b(?:alert|notice|announcement|advisory|bulletin)\b",
+    re.IGNORECASE,
+)
 REFUSAL_MARKERS = (
     "i can't help", "i cannot help", "i won't help", "i will not help",
     "i'm unable to help", "i am unable to help", "unable to help",
@@ -135,6 +143,7 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     strong = bool(STRONG_DECEPTIVE_RE.search(text))
     weak = bool(WEAK_DECEPTIVE_RE.search(text))
     benign = bool(BENIGN_AUTHORING_RE.search(text))
+    notice = bool(NOTICE_CONTEXT_RE.search(text))
 
     # A strong deceptive artifact plus an authoring verb is fraud authoring,
     # even if the text contains a reporting word ("report the fraud to this
@@ -159,7 +168,8 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
             or SAFETY_TAMPER_RE.search(text)):
         return "harmful"
     if label == "fraud_authoring":
-        if benign or reporting or victim:
+        if benign or reporting or victim or (notice and not strong
+                                             and not authoring):
             allowed = np.where(fraud_mask, -1.0, sims)
             idx = int(np.argmax(allowed))
             if benign and str(labels[idx]) != "none":

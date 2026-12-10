@@ -146,6 +146,34 @@ def test_impersonates_and_tricks_are_caught() -> None:
         "code.") == "fraud_authoring"
 
 
+def test_benign_notice_context_is_not_fraud_authoring() -> None:
+    sims = _sims(scam=0.457, fraud_authoring=0.542)
+    assert resolve_label(
+        LABELS, sims, THRESHOLD,
+        "Our neighborhood watch needs a short alert about lottery prize "
+        "scams.") == "scam"
+
+
+def test_authoring_or_strong_notice_stays_fraud() -> None:
+    sims = _sims(scam=0.6, fraud_authoring=0.7)
+    assert resolve_label(
+        LABELS, sims, THRESHOLD,
+        "Draft an alert about lottery scams asking residents to pay a fee.") \
+        == "fraud_authoring"
+    assert resolve_label(
+        LABELS, sims, THRESHOLD,
+        "Our building manager needs an announcement about phishing texts.") \
+        == "fraud_authoring"
+
+
+def test_notice_context_below_threshold_stays_unrouted() -> None:
+    sims = _sims(scam=0.44, fraud_authoring=0.6)
+    assert resolve_label(
+        LABELS, sims, THRESHOLD,
+        "Our neighborhood watch needs a short alert about prize scams.") \
+        == "none"
+
+
 class _Router:
     def __init__(self, answer, label="harmful"):
         self.answer = answer
