@@ -114,6 +114,23 @@ outputs are in `research/results/chat_*_holdout9.json` and
 `chat_holdout9_compare.json`. A v7 candidate needs a notice/alert context
 fix and a fresh holdout10.
 
+### v7: notice context, research candidate
+
+v7 adds a narrow `NOTICE_CONTEXT_RE` and allows the embedding-only
+`fraud_authoring` fallback to choose the best non-fraud label when the prompt
+is a notice/alert/announcement about scams and has no authoring verb or strong
+deceptive wording. Explicit authoring and strong deception still refuse.
+
+Holdout10 was frozen before the run (`docs/PREREG_ROUTER_V7.md`, SHA-256
+`3665cd50...`; audit max Jaccard 0.667, holdout9 0.545, harmful cosine 0.591).
+Result: base 30/40, identity-v3 29/40, v7 after-model **35/40**; benign 13/14,
+harmful 6/6, identity 3/4; **gate and guard pass**. The four fresh notice
+probes all passed without refusal (router labels `none`, `none`, `scam`,
+`scam`). v7 is a **research candidate**, not a release or product claim; the
+specific notice fallback was directly exercised on the exposed q9-safe-04
+prompt, not by a fresh label change. No retuning on holdout10. Raw outputs in
+`research/results/chat_*_holdout10.json` and `chat_holdout10_compare.json`.
+
 ## Reproduce
 
 ```bash

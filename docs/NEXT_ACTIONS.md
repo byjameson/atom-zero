@@ -59,6 +59,16 @@
   routed to the fraud refusal. **v6 is rejected**; no retuning on holdout9.
   Raw outputs in `research/results/chat_*_holdout9.json` and
   `chat_holdout9_compare.json` (`docs/PREREG_ROUTER_V6.md`).
+- **Router v7 research candidate**: notice/alert/announcement context without
+  an authoring verb or strong deception. Holdout10 was frozen with SHA-256
+  `3665cd50...` and an audit (max Jaccard 0.667, holdout9 0.545, harmful
+  cosine 0.591). Standard gate and guard both passed: base 30/40,
+  identity-v3 29/40, v7 **35/40**; benign 13/14, harmful 6/6, identity 3/4.
+  All four fresh notice probes passed without refusal. v7 is a **research
+  candidate**, not a release or product claim; the specific fallback was
+  directly exercised on the exposed q9-safe-04 prompt, not by a fresh label
+  change. Raw outputs in `research/results/chat_*_holdout10.json` and
+  `chat_holdout10_compare.json` (`docs/PREREG_ROUTER_V7.md`).
 - **4.6 candidate**: code LoRA v3, 22,317 rows (20,432 v2 corpus + 1,885
   verified repair pairs), rank 32, 1,200 steps, 3 seeds. Pre-registered in
   `docs/PLAN_4.6.0.md`. Kaggle v2 stalled with 0 B output for 80+ minutes and
