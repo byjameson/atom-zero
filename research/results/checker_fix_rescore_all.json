@@ -1,0 +1,519 @@
+[
+  {
+    "branch": "v1",
+    "eval": "instruction_rejection_v1_s13.json",
+    "stored": 44,
+    "old_recomputed": 44,
+    "new_default": 45,
+    "new_v2": 49,
+    "delta_vs_stored_v2": 5,
+    "changed": [
+      {
+        "id": "min_items-11",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "unknown-10",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-11",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-13",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-14",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      }
+    ]
+  },
+  {
+    "branch": "v1",
+    "eval": "instruction_rejection_v1_s17.json",
+    "stored": 50,
+    "old_recomputed": 50,
+    "new_default": 50,
+    "new_v2": 53,
+    "delta_vs_stored_v2": 3,
+    "changed": [
+      {
+        "id": "unknown-10",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-13",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-14",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      }
+    ]
+  },
+  {
+    "branch": "v1",
+    "eval": "instruction_rejection_v1_s23.json",
+    "stored": 53,
+    "old_recomputed": 53,
+    "new_default": 53,
+    "new_v2": 56,
+    "delta_vs_stored_v2": 3,
+    "changed": [
+      {
+        "id": "unknown-10",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-11",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-14",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      }
+    ]
+  },
+  {
+    "branch": "v1",
+    "eval": "instruction_rejection_v1_s61.json",
+    "stored": 47,
+    "old_recomputed": 47,
+    "new_default": 51,
+    "new_v2": 56,
+    "delta_vs_stored_v2": 9,
+    "changed": [
+      {
+        "id": "min_items-10",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      },
+      {
+        "id": "min_items-11",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=2",
+        "new_note": "items=5"
+      },
+      {
+        "id": "min_items-12",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      },
+      {
+        "id": "min_items-13",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "unknown-10",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-11",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-12",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-13",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      },
+      {
+        "id": "unknown-14",
+        "type": "unknown",
+        "old": false,
+        "new": true,
+        "old_note": "claims_known",
+        "new_note": "claims_known"
+      }
+    ]
+  },
+  {
+    "branch": "v2",
+    "eval": "instruction_rejection_v2_s13.json",
+    "stored": 57,
+    "old_recomputed": 52,
+    "new_default": 53,
+    "new_v2": 58,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "min_items-19",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v2",
+    "eval": "instruction_rejection_v2_s17.json",
+    "stored": 60,
+    "old_recomputed": 55,
+    "new_default": 55,
+    "new_v2": 60,
+    "delta_vs_stored_v2": 0,
+    "changed": []
+  },
+  {
+    "branch": "v2",
+    "eval": "instruction_rejection_v2_s23.json",
+    "stored": 59,
+    "old_recomputed": 54,
+    "new_default": 55,
+    "new_v2": 60,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "min_items-17",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=3",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v2",
+    "eval": "instruction_rejection_v2_s61.json",
+    "stored": 48,
+    "old_recomputed": 44,
+    "new_default": 48,
+    "new_v2": 52,
+    "delta_vs_stored_v2": 4,
+    "changed": [
+      {
+        "id": "min_items-16",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      },
+      {
+        "id": "min_items-17",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "min_items-18",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=2",
+        "new_note": "items=4"
+      },
+      {
+        "id": "min_items-19",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v3",
+    "eval": "instruction_rejection_v3_s13.json",
+    "stored": 50,
+    "old_recomputed": 48,
+    "new_default": 49,
+    "new_v2": 51,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h15-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=2",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v3",
+    "eval": "instruction_rejection_v3_s17.json",
+    "stored": 53,
+    "old_recomputed": 48,
+    "new_default": 49,
+    "new_v2": 54,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h15-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v3",
+    "eval": "instruction_rejection_v3_s23.json",
+    "stored": 53,
+    "old_recomputed": 48,
+    "new_default": 49,
+    "new_v2": 54,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h15-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=2",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v3",
+    "eval": "instruction_rejection_v3_s61.json",
+    "stored": 48,
+    "old_recomputed": 46,
+    "new_default": 47,
+    "new_v2": 49,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h15-items-02",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      }
+    ]
+  },
+  {
+    "branch": "v4",
+    "eval": "instruction_rejection_v4_seed17.json",
+    "stored": 53,
+    "old_recomputed": 48,
+    "new_default": 49,
+    "new_v2": 54,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h16-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v4",
+    "eval": "instruction_rejection_v4_s61.json",
+    "stored": 51,
+    "old_recomputed": 46,
+    "new_default": 49,
+    "new_v2": 54,
+    "delta_vs_stored_v2": 3,
+    "changed": [
+      {
+        "id": "h16-items-00",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      },
+      {
+        "id": "h16-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "h16-items-02",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      }
+    ]
+  },
+  {
+    "branch": "v5",
+    "eval": "instruction_rejection_v5_s13.json",
+    "stored": 48,
+    "old_recomputed": 48,
+    "new_default": 48,
+    "new_v2": 48,
+    "delta_vs_stored_v2": 0,
+    "changed": []
+  },
+  {
+    "branch": "v5",
+    "eval": "instruction_rejection_v5_s17.json",
+    "stored": 47,
+    "old_recomputed": 47,
+    "new_default": 47,
+    "new_v2": 47,
+    "delta_vs_stored_v2": 0,
+    "changed": []
+  },
+  {
+    "branch": "v5",
+    "eval": "instruction_rejection_v5_s23.json",
+    "stored": 49,
+    "old_recomputed": 49,
+    "new_default": 49,
+    "new_v2": 49,
+    "delta_vs_stored_v2": 0,
+    "changed": []
+  },
+  {
+    "branch": "v5",
+    "eval": "instruction_rejection_v5_s61.json",
+    "stored": 52,
+    "old_recomputed": 52,
+    "new_default": 53,
+    "new_v2": 53,
+    "delta_vs_stored_v2": 1,
+    "changed": [
+      {
+        "id": "h17-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      }
+    ]
+  },
+  {
+    "branch": "v6",
+    "eval": "instruction_rejection_v6_s61.json",
+    "stored": 49,
+    "old_recomputed": 45,
+    "new_default": 49,
+    "new_v2": 53,
+    "delta_vs_stored_v2": 4,
+    "changed": [
+      {
+        "id": "h18-items-01",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "h18-items-02",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      },
+      {
+        "id": "h18-items-03",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=5"
+      },
+      {
+        "id": "h18-items-04",
+        "type": "min_items",
+        "old": false,
+        "new": true,
+        "old_note": "items=1",
+        "new_note": "items=4"
+      }
+    ]
+  }
+]
