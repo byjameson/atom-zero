@@ -33,6 +33,7 @@ import shlex
 import shutil
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -337,6 +338,7 @@ class Controller:
         error = ""
         parse_errors = []
         repairs_left = self.repair_attempts
+        final_code = ""
         try:
             for step in range(1, self.max_steps + 1):
                 try:
@@ -432,9 +434,11 @@ class Controller:
                 if call.get("tool") == "finish" or session.finished:
                     break
             final = session.run_tests(self.test_command)
+            final_code = (target.read_text(encoding="utf-8")
+                          if target.is_file() else "")
         finally:
             if not self.keep:
-                pass
+                shutil.rmtree(workspace, ignore_errors=True)
         return {
             "workspace": str(workspace),
             "success": bool(final["passed"]),
@@ -443,8 +447,7 @@ class Controller:
             "steps": len(session.trace),
             "trace": session.trace,
             "final_tests": final,
-            "final_code": target.read_text(encoding="utf-8")
-            if target.is_file() else "",
+            "final_code": final_code,
         }
 
 
@@ -472,7 +475,8 @@ def write_approval(packet: dict, path: Path, *, approved_by: str = "human") -> d
         "packet_sha256": packet_digest(packet),
         "decision": "approve",
         "approved_by": approved_by,
-        "approved_at": "2026-12-04T00:00:00Z",
+        "approved_at": datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"),
     }
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return data

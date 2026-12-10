@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -185,6 +187,31 @@ def test_controller_repairs_a_failed_patch(tmp_path):
     assert tools.count("run_tests") == 2
     assert seen and "assert" in seen[0].lower()
     assert result["success"] is True
+
+
+def test_controller_removes_workspace_unless_kept(tmp_path):
+    source = _task(tmp_path)
+    calls = [
+        {"tool": "read_file", "args": {"path": "buggy.py"}},
+        {"tool": "finish", "args": {"summary": "done"}},
+    ]
+    transient = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=2, keep=False).run(source)
+    assert not Path(transient["workspace"]).exists()
+
+    kept = sc.Controller(
+        sc.ScriptedPolicy(calls), max_steps=2, keep=True).run(source)
+    assert Path(kept["workspace"]).is_dir()
+    shutil.rmtree(kept["workspace"], ignore_errors=True)
+
+
+def test_approval_timestamp_is_not_hardcoded(tmp_path):
+    packet = sc._packet(
+        {"name": "task", "spec": "fix add", "repository": "."},
+        allowed_files=["buggy.py"], checks=["pytest:test_buggy.py"])
+    data = sc.write_approval(packet, tmp_path / "approval.json")
+    assert data["approved_at"] != "2026-12-04T00:00:00Z"
+    datetime.strptime(data["approved_at"], "%Y-%m-%dT%H:%M:%SZ")
 
 
 def test_approval_rejects_missing_or_tampered(tmp_path):
