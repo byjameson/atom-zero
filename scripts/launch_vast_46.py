@@ -62,7 +62,8 @@ def offers(api_key: str, count: int,
 
 
 def create(offer: dict, seed: str, api_key: str, hf_token: str,
-           job_script: str, status_repo: str) -> dict:
+           job_script: str, status_repo: str, onstart: Path,
+           label_prefix: str) -> dict:
     env = (f"-e HF_TOKEN={hf_token} -e VAST_API_KEY={api_key} "
            f"-e SEED={seed} -e JOB_SCRIPT={job_script} "
            f"-e STATUS_REPO={status_repo}")
@@ -73,9 +74,9 @@ def create(offer: dict, seed: str, api_key: str, hf_token: str,
         "--disk", "80",
         "--ssh", "--direct",
         "--cancel-unavail",
-        "--label", f"atomzero-46-s{seed}",
+        "--label", f"{label_prefix}{seed}",
         "--env", env,
-        "--onstart", str(ONSTART),
+        "--onstart", str(onstart),
         "--raw",
     ]
     proc = run(cmd)
@@ -106,12 +107,17 @@ def main() -> int:
     parser.add_argument("--status-repo",
                         default="byjameson/atom-zero-46-results",
                         help="Hub repo for job status/log uploads")
+    parser.add_argument("--onstart", default=str(ONSTART),
+                        help="onstart script path inside the repo")
+    parser.add_argument("--label-prefix", default="atomzero-46-s",
+                        help="Vast instance label prefix")
     args = parser.parse_args()
     seeds = tuple(part.strip() for part in args.seeds.split(",") if part.strip())
     api_key = read_secret(VAST_KEY_FILE)
     hf_token = read_secret(HF_TOKEN_FILE)
-    if not ONSTART.exists():
-        raise SystemExit(f"missing onstart script: {ONSTART}")
+    onstart = Path(args.onstart)
+    if not onstart.exists():
+        raise SystemExit(f"missing onstart script: {onstart}")
     existing: list[dict] = []
     if OUT.exists():
         existing = json.loads(OUT.read_text(encoding="utf-8"))
@@ -124,7 +130,7 @@ def main() -> int:
     for seed, offer in zip(seeds, chosen):
         print(f"launching seed {seed} on offer {offer['id']}", flush=True)
         result = create(offer, seed, api_key, hf_token, args.job_script,
-                        args.status_repo)
+                        args.status_repo, onstart, args.label_prefix)
         results.append(result)
         print(json.dumps({k: v for k, v in result.items()
                           if k != "payload"}), flush=True)
