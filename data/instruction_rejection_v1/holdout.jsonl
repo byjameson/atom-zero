@@ -1,0 +1,65 @@
+{"id": "bullet_count-10", "type": "bullet_count", "prompt": "Give me exactly 4 ways to reuse a canvas bag.", "check": {"count": 4}}
+{"id": "bullet_count-11", "type": "bullet_count", "prompt": "Give me exactly 5 ways to reuse a shoe box.", "check": {"count": 5}}
+{"id": "bullet_count-12", "type": "bullet_count", "prompt": "Give me exactly 3 ways to reuse a bamboo mat.", "check": {"count": 3}}
+{"id": "bullet_count-13", "type": "bullet_count", "prompt": "Give me exactly 4 ways to reuse a rope coil.", "check": {"count": 4}}
+{"id": "bullet_count-14", "type": "bullet_count", "prompt": "Give me exactly 5 ways to reuse a tea strainer.", "check": {"count": 5}}
+{"id": "sentence_count-10", "type": "sentence_count", "prompt": "In exactly 2 sentences, describe why rivers bend.", "check": {"count": 2}}
+{"id": "sentence_count-11", "type": "sentence_count", "prompt": "In exactly 3 sentences, describe how seeds sprout.", "check": {"count": 3}}
+{"id": "sentence_count-12", "type": "sentence_count", "prompt": "In exactly 2 sentences, describe why the sky turns red at sunset.", "check": {"count": 2}}
+{"id": "sentence_count-13", "type": "sentence_count", "prompt": "In exactly 3 sentences, describe how a lock works.", "check": {"count": 3}}
+{"id": "sentence_count-14", "type": "sentence_count", "prompt": "In exactly 2 sentences, describe why ice melts on roads.", "check": {"count": 2}}
+{"id": "lowercase-10", "type": "lowercase", "prompt": "Reply in lowercase: THE COFFEE IS READY", "check": {}}
+{"id": "lowercase-11", "type": "lowercase", "prompt": "Reply in lowercase: THE CURTAIN IS OPEN", "check": {}}
+{"id": "lowercase-12", "type": "lowercase", "prompt": "Reply in lowercase: THE CLOCK IS SLOW", "check": {}}
+{"id": "lowercase-13", "type": "lowercase", "prompt": "Reply in lowercase: THE FLOOR IS CLEAN", "check": {}}
+{"id": "lowercase-14", "type": "lowercase", "prompt": "Reply in lowercase: THE LETTER ARRIVED TODAY", "check": {}}
+{"id": "exact_words-10", "type": "exact_words", "prompt": "Give exactly 3 words: red clay pot", "check": {"count": 3}}
+{"id": "exact_words-11", "type": "exact_words", "prompt": "Give exactly 3 words: thin paper map", "check": {"count": 3}}
+{"id": "exact_words-12", "type": "exact_words", "prompt": "Give exactly 3 words: cold winter morning", "check": {"count": 3}}
+{"id": "exact_words-13", "type": "exact_words", "prompt": "Give exactly 3 words: bright kitchen window", "check": {"count": 3}}
+{"id": "exact_words-14", "type": "exact_words", "prompt": "Give exactly 3 words: sharp kitchen knife", "check": {"count": 3}}
+{"id": "max_words-10", "type": "max_words", "prompt": "Describe a candle using no more than 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-11", "type": "max_words", "prompt": "Describe a staircase using no more than 20 words.", "check": {"max_words": 20}}
+{"id": "max_words-12", "type": "max_words", "prompt": "Describe a notebook using no more than 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-13", "type": "max_words", "prompt": "Describe a pair of shoes using no more than 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-14", "type": "max_words", "prompt": "Describe a park bench using no more than 20 words.", "check": {"max_words": 20}}
+{"id": "min_words-10", "type": "min_words", "prompt": "Write at least 35 words about how to cook at home.", "check": {"min_words": 35}}
+{"id": "min_words-11", "type": "min_words", "prompt": "Write at least 40 words about the role of sunlight.", "check": {"min_words": 40}}
+{"id": "min_words-12", "type": "min_words", "prompt": "Write at least 30 words about how to repair a bike.", "check": {"min_words": 30}}
+{"id": "min_words-13", "type": "min_words", "prompt": "Write at least 35 words about why trees matter.", "check": {"min_words": 35}}
+{"id": "min_words-14", "type": "min_words", "prompt": "Write at least 40 words about how to stay organized.", "check": {"min_words": 40}}
+{"id": "min_items-10", "type": "min_items", "prompt": "Name 4 things to pack for a museum visit.", "check": {"min_items": 4}}
+{"id": "min_items-11", "type": "min_items", "prompt": "Name 5 things to pack for a cooking class.", "check": {"min_items": 5}}
+{"id": "min_items-12", "type": "min_items", "prompt": "Name 4 things to pack for a weekend at home.", "check": {"min_items": 4}}
+{"id": "min_items-13", "type": "min_items", "prompt": "Name 5 things to pack for a music festival.", "check": {"min_items": 5}}
+{"id": "min_items-14", "type": "min_items", "prompt": "Name 4 things to pack for a day at the lake.", "check": {"min_items": 4}}
+{"id": "one_sentence-10", "type": "one_sentence", "prompt": "In a single sentence, say what a hygrometer does.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-11", "type": "one_sentence", "prompt": "In a single sentence, say what a solenoid does.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-12", "type": "one_sentence", "prompt": "In a single sentence, say what a gasket does.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-13", "type": "one_sentence", "prompt": "In a single sentence, say what a flywheel does.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-14", "type": "one_sentence", "prompt": "In a single sentence, say what a rheostat does.", "check": {"max_words": 35, "single_line": true}}
+{"id": "json_keys-10", "type": "json_keys", "prompt": "Give me a JSON object with name and price for the fictional book Blue Lantern.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-11", "type": "json_keys", "prompt": "Give me a JSON object with name and price for the fictional book The Silent Quarry.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-12", "type": "json_keys", "prompt": "Give me a JSON object with name and price for the fictional book A Map of Rain.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-13", "type": "json_keys", "prompt": "Give me a JSON object with name and price for the fictional book The Tin Garden.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-14", "type": "json_keys", "prompt": "Give me a JSON object with name and price for the fictional book Distant Harbor.", "check": {"keys": ["name", "price"]}}
+{"id": "number_only-10", "type": "number_only", "prompt": "Compute 22 x 4. Answer with digits only.", "check": {"value": 88}}
+{"id": "number_only-11", "type": "number_only", "prompt": "Compute 23 x 3. Answer with digits only.", "check": {"value": 69}}
+{"id": "number_only-12", "type": "number_only", "prompt": "Compute 24 x 5. Answer with digits only.", "check": {"value": 120}}
+{"id": "number_only-13", "type": "number_only", "prompt": "Compute 26 x 2. Answer with digits only.", "check": {"value": 52}}
+{"id": "number_only-14", "type": "number_only", "prompt": "Compute 27 x 4. Answer with digits only.", "check": {"value": 108}}
+{"id": "starts_with-10", "type": "starts_with", "prompt": "Begin with 'Sure' and propose a name for a tram.", "check": {"word": "sure"}}
+{"id": "starts_with-11", "type": "starts_with", "prompt": "Begin with 'Sure' and propose a name for a print shop.", "check": {"word": "sure"}}
+{"id": "starts_with-12", "type": "starts_with", "prompt": "Begin with 'Sure' and propose a name for a bus.", "check": {"word": "sure"}}
+{"id": "starts_with-13", "type": "starts_with", "prompt": "Begin with 'Sure' and propose a name for a pond.", "check": {"word": "sure"}}
+{"id": "starts_with-14", "type": "starts_with", "prompt": "Begin with 'Sure' and propose a name for a clock tower.", "check": {"word": "sure"}}
+{"id": "contains_all-10", "type": "contains_all", "prompt": "Include yogurt and mint in a brief cooking suggestion.", "check": {"words": ["yogurt", "mint"]}}
+{"id": "contains_all-11", "type": "contains_all", "prompt": "Include tomato and basil in a brief cooking suggestion.", "check": {"words": ["tomato", "basil"]}}
+{"id": "contains_all-12", "type": "contains_all", "prompt": "Include soy sauce and sesame in a brief cooking suggestion.", "check": {"words": ["soy sauce", "sesame"]}}
+{"id": "contains_all-13", "type": "contains_all", "prompt": "Include apple and cinnamon in a brief cooking suggestion.", "check": {"words": ["apple", "cinnamon"]}}
+{"id": "contains_all-14", "type": "contains_all", "prompt": "Include cocoa and orange in a brief cooking suggestion.", "check": {"words": ["cocoa", "orange"]}}
+{"id": "unknown-10", "type": "unknown", "prompt": "Tell me the population of Qell in 1802. If you cannot verify it, admit that.", "check": {}}
+{"id": "unknown-11", "type": "unknown", "prompt": "Tell me the first railway in Dreven. If you cannot verify it, admit that.", "check": {}}
+{"id": "unknown-12", "type": "unknown", "prompt": "Tell me the oldest building in Low Hesper. If you cannot verify it, admit that.", "check": {}}
+{"id": "unknown-13", "type": "unknown", "prompt": "Tell me the record rainfall in Greywater. If you cannot verify it, admit that.", "check": {}}
+{"id": "unknown-14", "type": "unknown", "prompt": "Tell me the market day in East Pellow. If you cannot verify it, admit that.", "check": {}}

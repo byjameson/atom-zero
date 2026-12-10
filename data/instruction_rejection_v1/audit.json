@@ -1,0 +1,15 @@
+{
+  "train": {
+    "rows": 130,
+    "max_jaccard": 0.636,
+    "failures": []
+  },
+  "holdout": {
+    "rows": 65,
+    "max_jaccard": 0.385,
+    "failures": []
+  },
+  "train_holdout_max_jaccard": 0.5,
+  "train_holdout_exact": [],
+  "failures": []
+}
