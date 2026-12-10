@@ -33,6 +33,21 @@ snapshot_download(
     allow_patterns=["s61/*"], local_dir="/workspace/s61_repo")
 print("s61 adapter ready")
 PY
+python - <<'PY'
+import json
+from pathlib import Path
+path = Path("/workspace/s61_repo/s61/adapter_config.json")
+data = json.loads(path.read_text(encoding="utf-8"))
+allowed = {
+    "base_model_name_or_path", "bias", "fan_in_fan_out", "inference_mode",
+    "init_lora_weights", "lora_alpha", "lora_dropout", "modules_to_save",
+    "peft_type", "r", "target_modules", "task_type", "use_dora",
+    "use_rslora",
+}
+data = {key: value for key, value in data.items() if key in allowed}
+path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+print("sanitized s61 adapter_config", path)
+PY
 ROWS="$(wc -l < /workspace/data/train_mix.jsonl)"
 echo "rows $ROWS"
 test "$ROWS" -ge 1000
