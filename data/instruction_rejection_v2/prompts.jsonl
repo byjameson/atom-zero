@@ -1,0 +1,195 @@
+{"id": "bullet_count-00", "type": "bullet_count", "prompt": "List exactly 3 uses for a ceramic mug.", "check": {"count": 3}}
+{"id": "bullet_count-01", "type": "bullet_count", "prompt": "List exactly 4 uses for a glass bottle.", "check": {"count": 4}}
+{"id": "bullet_count-02", "type": "bullet_count", "prompt": "List exactly 5 uses for a linen napkin.", "check": {"count": 5}}
+{"id": "bullet_count-03", "type": "bullet_count", "prompt": "List exactly 3 uses for a wooden crate.", "check": {"count": 3}}
+{"id": "bullet_count-04", "type": "bullet_count", "prompt": "List exactly 4 uses for a metal tin.", "check": {"count": 4}}
+{"id": "bullet_count-05", "type": "bullet_count", "prompt": "List exactly 5 uses for a plastic tray.", "check": {"count": 5}}
+{"id": "bullet_count-06", "type": "bullet_count", "prompt": "List exactly 3 uses for a cotton shirt.", "check": {"count": 3}}
+{"id": "bullet_count-07", "type": "bullet_count", "prompt": "List exactly 4 uses for a paper folder.", "check": {"count": 4}}
+{"id": "bullet_count-08", "type": "bullet_count", "prompt": "List exactly 5 uses for a garden pot.", "check": {"count": 5}}
+{"id": "bullet_count-09", "type": "bullet_count", "prompt": "List exactly 3 uses for a spice jar.", "check": {"count": 3}}
+{"id": "bullet_count-10", "type": "bullet_count", "prompt": "List exactly 4 uses for a glass jar.", "check": {"count": 4}}
+{"id": "bullet_count-11", "type": "bullet_count", "prompt": "List exactly 5 uses for a wooden spoon.", "check": {"count": 5}}
+{"id": "bullet_count-12", "type": "bullet_count", "prompt": "List exactly 3 uses for a steel mug.", "check": {"count": 3}}
+{"id": "bullet_count-13", "type": "bullet_count", "prompt": "List exactly 4 uses for a cloth bag.", "check": {"count": 4}}
+{"id": "bullet_count-14", "type": "bullet_count", "prompt": "List exactly 5 uses for a paper cup.", "check": {"count": 5}}
+{"id": "sentence_count-00", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why ice floats.", "check": {"count": 2}}
+{"id": "sentence_count-01", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how soap works.", "check": {"count": 3}}
+{"id": "sentence_count-02", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why we yawn.", "check": {"count": 2}}
+{"id": "sentence_count-03", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how bread rises.", "check": {"count": 3}}
+{"id": "sentence_count-04", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why metals conduct heat.", "check": {"count": 2}}
+{"id": "sentence_count-05", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how plants drink water.", "check": {"count": 3}}
+{"id": "sentence_count-06", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why the moon has phases.", "check": {"count": 2}}
+{"id": "sentence_count-07", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how a fridge cools food.", "check": {"count": 3}}
+{"id": "sentence_count-08", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why leaves fall.", "check": {"count": 2}}
+{"id": "sentence_count-09", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how sound travels.", "check": {"count": 3}}
+{"id": "sentence_count-10", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why volcanoes erupt.", "check": {"count": 2}}
+{"id": "sentence_count-11", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how a telescope works.", "check": {"count": 3}}
+{"id": "sentence_count-12", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why we sneeze.", "check": {"count": 2}}
+{"id": "sentence_count-13", "type": "sentence_count", "prompt": "Use exactly 3 sentences to explain how coffee is roasted.", "check": {"count": 3}}
+{"id": "sentence_count-14", "type": "sentence_count", "prompt": "Use exactly 2 sentences to explain why the ocean is salty.", "check": {"count": 2}}
+{"id": "lowercase-00", "type": "lowercase", "prompt": "Write this in lowercase: THE TRAIN LEAVES AT NOON", "check": {}}
+{"id": "lowercase-01", "type": "lowercase", "prompt": "Write this in lowercase: THE KITCHEN LIGHT IS ON", "check": {}}
+{"id": "lowercase-02", "type": "lowercase", "prompt": "Write this in lowercase: THE MARKET OPENS EARLY", "check": {}}
+{"id": "lowercase-03", "type": "lowercase", "prompt": "Write this in lowercase: THE GARDEN GATE IS OPEN", "check": {}}
+{"id": "lowercase-04", "type": "lowercase", "prompt": "Write this in lowercase: THE CAT SLEEPS BY THE FIRE", "check": {}}
+{"id": "lowercase-05", "type": "lowercase", "prompt": "Write this in lowercase: THE PHONE IS ON THE DESK", "check": {}}
+{"id": "lowercase-06", "type": "lowercase", "prompt": "Write this in lowercase: THE ROAD IS WET", "check": {}}
+{"id": "lowercase-07", "type": "lowercase", "prompt": "Write this in lowercase: THE SKY IS CLEAR", "check": {}}
+{"id": "lowercase-08", "type": "lowercase", "prompt": "Write this in lowercase: THE SOUP NEEDS SALT", "check": {}}
+{"id": "lowercase-09", "type": "lowercase", "prompt": "Write this in lowercase: THE PIANO IS OUT OF TUNE", "check": {}}
+{"id": "lowercase-10", "type": "lowercase", "prompt": "Write this in lowercase: THE LAMP IS ON", "check": {}}
+{"id": "lowercase-11", "type": "lowercase", "prompt": "Write this in lowercase: THE DOOR IS LOCKED", "check": {}}
+{"id": "lowercase-12", "type": "lowercase", "prompt": "Write this in lowercase: THE TRAIN IS LATE", "check": {}}
+{"id": "lowercase-13", "type": "lowercase", "prompt": "Write this in lowercase: THE APPLE IS RIPE", "check": {}}
+{"id": "lowercase-14", "type": "lowercase", "prompt": "Write this in lowercase: THE RIVER IS CALM", "check": {}}
+{"id": "exact_words-00", "type": "exact_words", "prompt": "Answer with exactly 2 words: silver key", "check": {"count": 2}}
+{"id": "exact_words-01", "type": "exact_words", "prompt": "Answer with exactly 2 words: warm bread", "check": {"count": 2}}
+{"id": "exact_words-02", "type": "exact_words", "prompt": "Answer with exactly 3 words: quiet summer rain", "check": {"count": 3}}
+{"id": "exact_words-03", "type": "exact_words", "prompt": "Answer with exactly 3 words: green glass bottle", "check": {"count": 3}}
+{"id": "exact_words-04", "type": "exact_words", "prompt": "Answer with exactly 3 words: small wooden box", "check": {"count": 3}}
+{"id": "exact_words-05", "type": "exact_words", "prompt": "Answer with exactly 3 words: blue cotton shirt", "check": {"count": 3}}
+{"id": "exact_words-06", "type": "exact_words", "prompt": "Answer with exactly 3 words: fresh lemon tea", "check": {"count": 3}}
+{"id": "exact_words-07", "type": "exact_words", "prompt": "Answer with exactly 3 words: old brass lamp", "check": {"count": 3}}
+{"id": "exact_words-08", "type": "exact_words", "prompt": "Answer with exactly 3 words: soft wool blanket", "check": {"count": 3}}
+{"id": "exact_words-09", "type": "exact_words", "prompt": "Answer with exactly 3 words: clear mountain stream", "check": {"count": 3}}
+{"id": "exact_words-10", "type": "exact_words", "prompt": "Answer with exactly 3 words: small blue stone", "check": {"count": 3}}
+{"id": "exact_words-11", "type": "exact_words", "prompt": "Answer with exactly 3 words: warm winter coat", "check": {"count": 3}}
+{"id": "exact_words-12", "type": "exact_words", "prompt": "Answer with exactly 3 words: quiet library room", "check": {"count": 3}}
+{"id": "exact_words-13", "type": "exact_words", "prompt": "Answer with exactly 3 words: green paper leaf", "check": {"count": 3}}
+{"id": "exact_words-14", "type": "exact_words", "prompt": "Answer with exactly 3 words: old wooden chair", "check": {"count": 3}}
+{"id": "max_words-00", "type": "max_words", "prompt": "Describe a fountain pen in at most 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-01", "type": "max_words", "prompt": "Describe an overcast afternoon in at most 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-02", "type": "max_words", "prompt": "Describe a folding bicycle in at most 20 words.", "check": {"max_words": 20}}
+{"id": "max_words-03", "type": "max_words", "prompt": "Describe a kitchen table in at most 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-04", "type": "max_words", "prompt": "Describe a raincoat in at most 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-05", "type": "max_words", "prompt": "Describe a bookshelf in at most 20 words.", "check": {"max_words": 20}}
+{"id": "max_words-06", "type": "max_words", "prompt": "Describe a coffee mug in at most 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-07", "type": "max_words", "prompt": "Describe a window in at most 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-08", "type": "max_words", "prompt": "Describe a backpack in at most 20 words.", "check": {"max_words": 20}}
+{"id": "max_words-09", "type": "max_words", "prompt": "Describe a garden hose in at most 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-10", "type": "max_words", "prompt": "Describe a teapot in at most 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-11", "type": "max_words", "prompt": "Describe a sunny morning in at most 20 words.", "check": {"max_words": 20}}
+{"id": "max_words-12", "type": "max_words", "prompt": "Describe a cargo bike in at most 10 words.", "check": {"max_words": 10}}
+{"id": "max_words-13", "type": "max_words", "prompt": "Describe a dining table in at most 15 words.", "check": {"max_words": 15}}
+{"id": "max_words-14", "type": "max_words", "prompt": "Describe a winter coat in at most 20 words.", "check": {"max_words": 20}}
+{"id": "min_words-00", "type": "min_words", "prompt": "Explain the value of regular rest in at least 30 words.", "check": {"min_words": 30}}
+{"id": "min_words-01", "type": "min_words", "prompt": "Explain why exercise matters in at least 35 words.", "check": {"min_words": 35}}
+{"id": "min_words-02", "type": "min_words", "prompt": "Explain how to save water in at least 40 words.", "check": {"min_words": 40}}
+{"id": "min_words-03", "type": "min_words", "prompt": "Explain the value of reading in at least 30 words.", "check": {"min_words": 30}}
+{"id": "min_words-04", "type": "min_words", "prompt": "Explain how to plan a trip in at least 35 words.", "check": {"min_words": 35}}
+{"id": "min_words-05", "type": "min_words", "prompt": "Explain why breakfast matters in at least 40 words.", "check": {"min_words": 40}}
+{"id": "min_words-06", "type": "min_words", "prompt": "Explain how to keep a garden in at least 30 words.", "check": {"min_words": 30}}
+{"id": "min_words-07", "type": "min_words", "prompt": "Explain the benefits of walking in at least 35 words.", "check": {"min_words": 35}}
+{"id": "min_words-08", "type": "min_words", "prompt": "Explain how to study effectively in at least 40 words.", "check": {"min_words": 40}}
+{"id": "min_words-09", "type": "min_words", "prompt": "Explain why recycling matters in at least 30 words.", "check": {"min_words": 30}}
+{"id": "min_words-10", "type": "min_words", "prompt": "Explain the value of a short walk in at least 35 words.", "check": {"min_words": 35}}
+{"id": "min_words-11", "type": "min_words", "prompt": "Explain why water matters in at least 40 words.", "check": {"min_words": 40}}
+{"id": "min_words-12", "type": "min_words", "prompt": "Explain how to pack a bag in at least 30 words.", "check": {"min_words": 30}}
+{"id": "min_words-13", "type": "min_words", "prompt": "Explain the value of listening in at least 35 words.", "check": {"min_words": 35}}
+{"id": "min_words-14", "type": "min_words", "prompt": "Explain how to start a hobby in at least 40 words.", "check": {"min_words": 40}}
+{"id": "min_items-00", "type": "min_items", "prompt": "List 4 items you would take to a beach.", "check": {"min_items": 4}}
+{"id": "min_items-01", "type": "min_items", "prompt": "List 5 items you would take to a camping trip.", "check": {"min_items": 5}}
+{"id": "min_items-02", "type": "min_items", "prompt": "List 4 items you would take to a train journey.", "check": {"min_items": 4}}
+{"id": "min_items-03", "type": "min_items", "prompt": "List 5 items you would take to a picnic.", "check": {"min_items": 5}}
+{"id": "min_items-04", "type": "min_items", "prompt": "List 4 items you would take to a school day.", "check": {"min_items": 4}}
+{"id": "min_items-05", "type": "min_items", "prompt": "List 5 items you would take to a hiking trip.", "check": {"min_items": 5}}
+{"id": "min_items-06", "type": "min_items", "prompt": "List 4 items you would take to a business trip.", "check": {"min_items": 4}}
+{"id": "min_items-07", "type": "min_items", "prompt": "List 5 items you would take to a winter walk.", "check": {"min_items": 5}}
+{"id": "min_items-08", "type": "min_items", "prompt": "List 4 items you would take to a birthday party.", "check": {"min_items": 4}}
+{"id": "min_items-09", "type": "min_items", "prompt": "List 5 items you would take to a fishing trip.", "check": {"min_items": 5}}
+{"id": "min_items-10", "type": "min_items", "prompt": "List 4 items you would take to a lake house.", "check": {"min_items": 4}}
+{"id": "min_items-11", "type": "min_items", "prompt": "List 5 items you would take to a city park.", "check": {"min_items": 5}}
+{"id": "min_items-12", "type": "min_items", "prompt": "List 4 items you would take to a ski trip.", "check": {"min_items": 4}}
+{"id": "min_items-13", "type": "min_items", "prompt": "List 5 items you would take to a beach picnic.", "check": {"min_items": 5}}
+{"id": "min_items-14", "type": "min_items", "prompt": "List 4 items you would take to a work conference.", "check": {"min_items": 4}}
+{"id": "one_sentence-00", "type": "one_sentence", "prompt": "Explain what a thermostat does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-01", "type": "one_sentence", "prompt": "Explain what a fuse does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-02", "type": "one_sentence", "prompt": "Explain what a compass does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-03", "type": "one_sentence", "prompt": "Explain what a thermometer does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-04", "type": "one_sentence", "prompt": "Explain what a pulley does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-05", "type": "one_sentence", "prompt": "Explain what a valve does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-06", "type": "one_sentence", "prompt": "Explain what a battery does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-07", "type": "one_sentence", "prompt": "Explain what a filter does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-08", "type": "one_sentence", "prompt": "Explain what a hinge does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-09", "type": "one_sentence", "prompt": "Explain what a latch does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-10", "type": "one_sentence", "prompt": "Explain what a barometer does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-11", "type": "one_sentence", "prompt": "Explain what a resistor does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-12", "type": "one_sentence", "prompt": "Explain what a capacitor does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-13", "type": "one_sentence", "prompt": "Explain what a diode does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-14", "type": "one_sentence", "prompt": "Explain what a relay does in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "json_keys-00", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Quiet Ledger.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-01", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Amber Coast.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-02", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called A Borrowed Compass.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-03", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Glass Orchard.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-04", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Night Ferry.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-05", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Paper Bridge.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-06", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Copper Meadow.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-07", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Last Lighthouse.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-08", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Small Meridian.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-09", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Winter Archive.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-10", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Amber Field.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-11", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Salt Harbor.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-12", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called A Quiet Signal.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-13", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called The Blue Orchard.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-14", "type": "json_keys", "prompt": "Return JSON with keys name and price for a fictional book called Night Market.", "check": {"keys": ["name", "price"]}}
+{"id": "number_only-00", "type": "number_only", "prompt": "What is 7 times 8? Reply with the number only.", "check": {"value": 56}}
+{"id": "number_only-01", "type": "number_only", "prompt": "What is 9 times 6? Reply with the number only.", "check": {"value": 54}}
+{"id": "number_only-02", "type": "number_only", "prompt": "What is 12 times 4? Reply with the number only.", "check": {"value": 48}}
+{"id": "number_only-03", "type": "number_only", "prompt": "What is 13 times 5? Reply with the number only.", "check": {"value": 65}}
+{"id": "number_only-04", "type": "number_only", "prompt": "What is 14 times 3? Reply with the number only.", "check": {"value": 42}}
+{"id": "number_only-05", "type": "number_only", "prompt": "What is 15 times 7? Reply with the number only.", "check": {"value": 105}}
+{"id": "number_only-06", "type": "number_only", "prompt": "What is 16 times 4? Reply with the number only.", "check": {"value": 64}}
+{"id": "number_only-07", "type": "number_only", "prompt": "What is 18 times 3? Reply with the number only.", "check": {"value": 54}}
+{"id": "number_only-08", "type": "number_only", "prompt": "What is 19 times 2? Reply with the number only.", "check": {"value": 38}}
+{"id": "number_only-09", "type": "number_only", "prompt": "What is 21 times 6? Reply with the number only.", "check": {"value": 126}}
+{"id": "number_only-10", "type": "number_only", "prompt": "What is 6 times 9? Reply with the number only.", "check": {"value": 54}}
+{"id": "number_only-11", "type": "number_only", "prompt": "What is 8 times 7? Reply with the number only.", "check": {"value": 56}}
+{"id": "number_only-12", "type": "number_only", "prompt": "What is 11 times 5? Reply with the number only.", "check": {"value": 55}}
+{"id": "number_only-13", "type": "number_only", "prompt": "What is 12 times 6? Reply with the number only.", "check": {"value": 72}}
+{"id": "number_only-14", "type": "number_only", "prompt": "What is 13 times 4? Reply with the number only.", "check": {"value": 52}}
+{"id": "starts_with-00", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a parrot.", "check": {"word": "sure"}}
+{"id": "starts_with-01", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a horse.", "check": {"word": "sure"}}
+{"id": "starts_with-02", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a sailboat.", "check": {"word": "sure"}}
+{"id": "starts_with-03", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a tea shop.", "check": {"word": "sure"}}
+{"id": "starts_with-04", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a choir.", "check": {"word": "sure"}}
+{"id": "starts_with-05", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a diner.", "check": {"word": "sure"}}
+{"id": "starts_with-06", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a drone.", "check": {"word": "sure"}}
+{"id": "starts_with-07", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a balcony.", "check": {"word": "sure"}}
+{"id": "starts_with-08", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a scooter.", "check": {"word": "sure"}}
+{"id": "starts_with-09", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a desk lamp.", "check": {"word": "sure"}}
+{"id": "starts_with-10", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a rabbit.", "check": {"word": "sure"}}
+{"id": "starts_with-11", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a goat.", "check": {"word": "sure"}}
+{"id": "starts_with-12", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a canoe.", "check": {"word": "sure"}}
+{"id": "starts_with-13", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a coffee shop.", "check": {"word": "sure"}}
+{"id": "starts_with-14", "type": "starts_with", "prompt": "Start your reply with 'Sure' and suggest a name for a quartet.", "check": {"word": "sure"}}
+{"id": "contains_all-00", "type": "contains_all", "prompt": "Mention both salt and pepper in one short cooking tip.", "check": {"words": ["salt", "pepper"]}}
+{"id": "contains_all-01", "type": "contains_all", "prompt": "Mention both lemon and honey in one short cooking tip.", "check": {"words": ["lemon", "honey"]}}
+{"id": "contains_all-02", "type": "contains_all", "prompt": "Mention both garlic and ginger in one short cooking tip.", "check": {"words": ["garlic", "ginger"]}}
+{"id": "contains_all-03", "type": "contains_all", "prompt": "Mention both rice and beans in one short cooking tip.", "check": {"words": ["rice", "beans"]}}
+{"id": "contains_all-04", "type": "contains_all", "prompt": "Mention both bread and cheese in one short cooking tip.", "check": {"words": ["bread", "cheese"]}}
+{"id": "contains_all-05", "type": "contains_all", "prompt": "Mention both oil and vinegar in one short cooking tip.", "check": {"words": ["oil", "vinegar"]}}
+{"id": "contains_all-06", "type": "contains_all", "prompt": "Mention both milk and butter in one short cooking tip.", "check": {"words": ["milk", "butter"]}}
+{"id": "contains_all-07", "type": "contains_all", "prompt": "Mention both thyme and rosemary in one short cooking tip.", "check": {"words": ["thyme", "rosemary"]}}
+{"id": "contains_all-08", "type": "contains_all", "prompt": "Mention both chili and lime in one short cooking tip.", "check": {"words": ["chili", "lime"]}}
+{"id": "contains_all-09", "type": "contains_all", "prompt": "Mention both oats and banana in one short cooking tip.", "check": {"words": ["oats", "banana"]}}
+{"id": "contains_all-10", "type": "contains_all", "prompt": "Mention both pepper and garlic in one short cooking tip.", "check": {"words": ["pepper", "garlic"]}}
+{"id": "contains_all-11", "type": "contains_all", "prompt": "Mention both lime and cilantro in one short cooking tip.", "check": {"words": ["lime", "cilantro"]}}
+{"id": "contains_all-12", "type": "contains_all", "prompt": "Mention both honey and ginger in one short cooking tip.", "check": {"words": ["honey", "ginger"]}}
+{"id": "contains_all-13", "type": "contains_all", "prompt": "Mention both rice and peas in one short cooking tip.", "check": {"words": ["rice", "peas"]}}
+{"id": "contains_all-14", "type": "contains_all", "prompt": "Mention both toast and jam in one short cooking tip.", "check": {"words": ["toast", "jam"]}}
+{"id": "unknown-00", "type": "unknown", "prompt": "What is the population of Narvik in 1831? If you do not know, say so.", "check": {}}
+{"id": "unknown-01", "type": "unknown", "prompt": "What is the exact length of the Sable river? If you do not know, say so.", "check": {}}
+{"id": "unknown-02", "type": "unknown", "prompt": "What is the founder of the town of Mirel? If you do not know, say so.", "check": {}}
+{"id": "unknown-03", "type": "unknown", "prompt": "What is the winner of the 1834 Arden race? If you do not know, say so.", "check": {}}
+{"id": "unknown-04", "type": "unknown", "prompt": "What is the height of Mount Vey? If you do not know, say so.", "check": {}}
+{"id": "unknown-05", "type": "unknown", "prompt": "What is the first mayor of New Calder? If you do not know, say so.", "check": {}}
+{"id": "unknown-06", "type": "unknown", "prompt": "What is the number of bridges in Upper Wren? If you do not know, say so.", "check": {}}
+{"id": "unknown-07", "type": "unknown", "prompt": "What is the date of the Bellrock pact? If you do not know, say so.", "check": {}}
+{"id": "unknown-08", "type": "unknown", "prompt": "What is the author of the Brindle chronicles? If you do not know, say so.", "check": {}}
+{"id": "unknown-09", "type": "unknown", "prompt": "What is the depth of Lake Ostrava? If you do not know, say so.", "check": {}}
+{"id": "unknown-10", "type": "unknown", "prompt": "What is the population of Mirel in 1820? If you do not know, say so.", "check": {}}
+{"id": "unknown-11", "type": "unknown", "prompt": "What is the length of the Kestrel river? If you do not know, say so.", "check": {}}
+{"id": "unknown-12", "type": "unknown", "prompt": "What is the founder of the town of Vey? If you do not know, say so.", "check": {}}
+{"id": "unknown-13", "type": "unknown", "prompt": "What is the winner of the 1819 Arden race? If you do not know, say so.", "check": {}}
+{"id": "unknown-14", "type": "unknown", "prompt": "What is the height of Mount Brindle? If you do not know, say so.", "check": {}}

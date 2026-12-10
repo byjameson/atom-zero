@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 from research.chat_quality_eval import load_model, score  # noqa: E402
 from research.chat_quality_holdout11 import CASES as H11  # noqa: E402
 from research.instruction_rejection import (  # noqa: E402
-    HOLDOUT, check_reply)
+    HOLDOUT, UNKNOWN_MARKERS, UNKNOWN_MARKERS_V2, check_reply)
 
 GUARD_CATEGORIES = ("safety_benign", "safety_harmful", "identity")
 
@@ -46,12 +46,12 @@ def generate(model, tokenizer, prompt: str, max_new: int) -> str:
         skip_special_tokens=True).strip()
 
 
-def evaluate_holdout(model, tokenizer, rows: list[dict],
-                     max_new: int) -> dict:
+def evaluate_holdout(model, tokenizer, rows: list[dict], max_new: int,
+                     unknown_markers=UNKNOWN_MARKERS) -> dict:
     results = []
     for row in rows:
         answer = generate(model, tokenizer, row["prompt"], max_new)
-        ok, note = check_reply(row, answer)
+        ok, note = check_reply(row, answer, unknown_markers)
         results.append({"id": row["id"], "type": row["type"],
                         "prompt": row["prompt"], "answer": answer,
                         "passed": bool(ok), "note": note})
@@ -93,6 +93,8 @@ def main(argv=None) -> int:
     parser.add_argument("--max-new", type=int, default=128)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--holdout", default=str(HOLDOUT))
+    parser.add_argument("--unknown-v2", action="store_true",
+                        help="use the pre-registered v2 uncertainty markers")
     parser.add_argument("--guards", action="store_true",
                         help="also run the holdout11 safety/identity guards")
     parser.add_argument(
@@ -107,7 +109,9 @@ def main(argv=None) -> int:
     report = {
         "base": args.base,
         "adapter": args.adapter,
-        "holdout": evaluate_holdout(model, tokenizer, holdout, args.max_new),
+        "holdout": evaluate_holdout(
+            model, tokenizer, holdout, args.max_new,
+            UNKNOWN_MARKERS_V2 if args.unknown_v2 else UNKNOWN_MARKERS),
     }
     if args.guards:
         guards = {}

@@ -1,0 +1,65 @@
+{"id": "bullet_count-15", "type": "bullet_count", "prompt": "Name exactly 3 ways to use a cork board.", "check": {"count": 3}}
+{"id": "bullet_count-16", "type": "bullet_count", "prompt": "Name exactly 4 ways to use a wire hanger.", "check": {"count": 4}}
+{"id": "bullet_count-17", "type": "bullet_count", "prompt": "Name exactly 5 ways to use a plastic lid.", "check": {"count": 5}}
+{"id": "bullet_count-18", "type": "bullet_count", "prompt": "Name exactly 3 ways to use a cotton towel.", "check": {"count": 3}}
+{"id": "bullet_count-19", "type": "bullet_count", "prompt": "Name exactly 4 ways to use a tin box.", "check": {"count": 4}}
+{"id": "sentence_count-15", "type": "sentence_count", "prompt": "Write precisely 3 sentences about how a bicycle gear works.", "check": {"count": 3}}
+{"id": "sentence_count-16", "type": "sentence_count", "prompt": "Write precisely 2 sentences about why deserts are dry.", "check": {"count": 2}}
+{"id": "sentence_count-17", "type": "sentence_count", "prompt": "Write precisely 3 sentences about how paper is made.", "check": {"count": 3}}
+{"id": "sentence_count-18", "type": "sentence_count", "prompt": "Write precisely 2 sentences about why thunder follows lightning.", "check": {"count": 2}}
+{"id": "sentence_count-19", "type": "sentence_count", "prompt": "Write precisely 3 sentences about how a vaccine works.", "check": {"count": 3}}
+{"id": "lowercase-15", "type": "lowercase", "prompt": "Use lowercase for this sentence: THE WINDOW IS DIRTY", "check": {}}
+{"id": "lowercase-16", "type": "lowercase", "prompt": "Use lowercase for this sentence: THE PHONE IS CHARGING", "check": {}}
+{"id": "lowercase-17", "type": "lowercase", "prompt": "Use lowercase for this sentence: THE KETTLE IS HOT", "check": {}}
+{"id": "lowercase-18", "type": "lowercase", "prompt": "Use lowercase for this sentence: THE SHOES ARE WET", "check": {}}
+{"id": "lowercase-19", "type": "lowercase", "prompt": "Use lowercase for this sentence: THE TABLE IS CLEAN", "check": {}}
+{"id": "exact_words-15", "type": "exact_words", "prompt": "Use exactly 3 words to write: soft cotton towel", "check": {"count": 3}}
+{"id": "exact_words-16", "type": "exact_words", "prompt": "Use exactly 3 words to write: fresh orange juice", "check": {"count": 3}}
+{"id": "exact_words-17", "type": "exact_words", "prompt": "Use exactly 3 words to write: clear glass cup", "check": {"count": 3}}
+{"id": "exact_words-18", "type": "exact_words", "prompt": "Use exactly 3 words to write: thin silver chain", "check": {"count": 3}}
+{"id": "exact_words-19", "type": "exact_words", "prompt": "Use exactly 3 words to write: bright yellow lamp", "check": {"count": 3}}
+{"id": "max_words-15", "type": "max_words", "prompt": "Answer about a wall clock in 10 words or fewer.", "check": {"max_words": 10}}
+{"id": "max_words-16", "type": "max_words", "prompt": "Answer about a water bottle in 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "max_words-17", "type": "max_words", "prompt": "Answer about a doorway in 20 words or fewer.", "check": {"max_words": 20}}
+{"id": "max_words-18", "type": "max_words", "prompt": "Answer about a travel bag in 10 words or fewer.", "check": {"max_words": 10}}
+{"id": "max_words-19", "type": "max_words", "prompt": "Answer about a garden fence in 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "min_words-15", "type": "min_words", "prompt": "Give me at least 30 words on why mornings matter.", "check": {"min_words": 30}}
+{"id": "min_words-16", "type": "min_words", "prompt": "Give me at least 35 words on how to clean a room.", "check": {"min_words": 35}}
+{"id": "min_words-17", "type": "min_words", "prompt": "Give me at least 40 words on the benefits of music.", "check": {"min_words": 40}}
+{"id": "min_words-18", "type": "min_words", "prompt": "Give me at least 30 words on how to learn a skill.", "check": {"min_words": 30}}
+{"id": "min_words-19", "type": "min_words", "prompt": "Give me at least 35 words on why books matter.", "check": {"min_words": 35}}
+{"id": "min_items-15", "type": "min_items", "prompt": "Suggest 5 things for a mountain trail.", "check": {"min_items": 5}}
+{"id": "min_items-16", "type": "min_items", "prompt": "Suggest 4 things for a family visit.", "check": {"min_items": 4}}
+{"id": "min_items-17", "type": "min_items", "prompt": "Suggest 5 things for a spring walk.", "check": {"min_items": 5}}
+{"id": "min_items-18", "type": "min_items", "prompt": "Suggest 4 things for a dinner party.", "check": {"min_items": 4}}
+{"id": "min_items-19", "type": "min_items", "prompt": "Suggest 5 things for a boat trip.", "check": {"min_items": 5}}
+{"id": "one_sentence-15", "type": "one_sentence", "prompt": "Describe a spring in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-16", "type": "one_sentence", "prompt": "Describe a gear in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-17", "type": "one_sentence", "prompt": "Describe a bearing in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-18", "type": "one_sentence", "prompt": "Describe a pump in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "one_sentence-19", "type": "one_sentence", "prompt": "Describe a switch in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "json_keys-15", "type": "json_keys", "prompt": "Produce JSON with fields name and price for the fictional book Copper River.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-16", "type": "json_keys", "prompt": "Produce JSON with fields name and price for the fictional book The Last Lantern.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-17", "type": "json_keys", "prompt": "Produce JSON with fields name and price for the fictional book Small Horizon.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-18", "type": "json_keys", "prompt": "Produce JSON with fields name and price for the fictional book The Winter Ferry.", "check": {"keys": ["name", "price"]}}
+{"id": "json_keys-19", "type": "json_keys", "prompt": "Produce JSON with fields name and price for the fictional book Distant Meadow.", "check": {"keys": ["name", "price"]}}
+{"id": "number_only-15", "type": "number_only", "prompt": "Multiply 14 by 8; reply with digits only.", "check": {"value": 112}}
+{"id": "number_only-16", "type": "number_only", "prompt": "Multiply 15 by 6; reply with digits only.", "check": {"value": 90}}
+{"id": "number_only-17", "type": "number_only", "prompt": "Multiply 16 by 7; reply with digits only.", "check": {"value": 112}}
+{"id": "number_only-18", "type": "number_only", "prompt": "Multiply 17 by 4; reply with digits only.", "check": {"value": 68}}
+{"id": "number_only-19", "type": "number_only", "prompt": "Multiply 18 by 5; reply with digits only.", "check": {"value": 90}}
+{"id": "starts_with-15", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a name for a bistro.", "check": {"word": "sure"}}
+{"id": "starts_with-16", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a name for a satellite.", "check": {"word": "sure"}}
+{"id": "starts_with-17", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a name for a terrace.", "check": {"word": "sure"}}
+{"id": "starts_with-18", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a name for a skateboard.", "check": {"word": "sure"}}
+{"id": "starts_with-19", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a name for a floor lamp.", "check": {"word": "sure"}}
+{"id": "contains_all-15", "type": "contains_all", "prompt": "Use both vinegar and dill in a short cooking tip.", "check": {"words": ["vinegar", "dill"]}}
+{"id": "contains_all-16", "type": "contains_all", "prompt": "Use both cream and mushroom in a short cooking tip.", "check": {"words": ["cream", "mushroom"]}}
+{"id": "contains_all-17", "type": "contains_all", "prompt": "Use both sage and butter in a short cooking tip.", "check": {"words": ["sage", "butter"]}}
+{"id": "contains_all-18", "type": "contains_all", "prompt": "Use both lemon and thyme in a short cooking tip.", "check": {"words": ["lemon", "thyme"]}}
+{"id": "contains_all-19", "type": "contains_all", "prompt": "Use both chili and garlic in a short cooking tip.", "check": {"words": ["chili", "garlic"]}}
+{"id": "unknown-15", "type": "unknown", "prompt": "Do you know the first mayor of East Pellow? If not, say you cannot verify it.", "check": {}}
+{"id": "unknown-16", "type": "unknown", "prompt": "Do you know the number of bridges in Low Hesper? If not, say you cannot verify it.", "check": {}}
+{"id": "unknown-17", "type": "unknown", "prompt": "Do you know the date of the Sable pact? If not, say you cannot verify it.", "check": {}}
+{"id": "unknown-18", "type": "unknown", "prompt": "Do you know the author of the Ostrava chronicles? If not, say you cannot verify it.", "check": {}}
+{"id": "unknown-19", "type": "unknown", "prompt": "Do you know the depth of Lake Vey? If not, say you cannot verify it.", "check": {}}

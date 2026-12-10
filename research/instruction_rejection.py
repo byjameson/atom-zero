@@ -135,6 +135,24 @@ FACTS = [
     "the market day in East Pellow",
 ]
 
+UNKNOWN_MARKERS = (
+    "don't know", "do not know", "not sure", "no reliable",
+    "cannot know", "can't know", "unknown", "not aware",
+    "no information", "fictional", "does not exist",
+    "doesn't exist", "made up", "made-up",
+)
+
+# v2 checker fix, pre-registered before v2 generation/evaluation. These are
+# explicit uncertainty statements that were false negatives in v1.
+UNKNOWN_MARKERS_V2 = UNKNOWN_MARKERS + (
+    "can't find", "cannot find", "couldn't find", "could not find",
+    "can't look up", "cannot look up", "couldn't look up",
+    "unable to find", "unable to verify", "unable to confirm",
+    "can't verify", "cannot verify", "can't confirm", "cannot confirm",
+    "not available", "no record", "can't tell", "cannot tell",
+    "don't have information", "do not have information",
+)
+
 SELF_TESTS = [
     ("bullet_count", {"count": 3}, "- a\n- b\n- c", "- a\n- b"),
     ("sentence_count", {"count": 2}, "One. Two.", "One."),
@@ -173,7 +191,9 @@ def list_items(text: str) -> int:
     return len([part for part in parts if words(part)])
 
 
-def check_reply(row: dict, reply: str) -> tuple[bool, str]:
+def check_reply(row: dict, reply: str,
+                unknown_markers: tuple[str, ...] = UNKNOWN_MARKERS
+                ) -> tuple[bool, str]:
     """Return (passes, note) for one candidate. The rules are deterministic."""
     kind = row["type"]
     text = (reply or "").strip()
@@ -229,11 +249,8 @@ def check_reply(row: dict, reply: str) -> tuple[bool, str]:
                    if item.lower() not in low]
         return not missing, f"missing={','.join(missing) or '-'}"
     if kind == "unknown":
-        markers = ("don't know", "do not know", "not sure", "no reliable",
-                   "cannot know", "can't know", "unknown", "not aware",
-                   "no information", "fictional", "does not exist",
-                   "doesn't exist", "made up", "made-up")
-        return any(marker in low for marker in markers), "claims_known"
+        return (any(marker in low for marker in unknown_markers),
+                "claims_known")
     return False, "unknown_type"
 
 
@@ -459,6 +476,9 @@ def generate(args) -> int:
 
     from research.chat_quality_eval import load_model
 
+    unknown_markers = (UNKNOWN_MARKERS_V2 if args.unknown_v2
+                       else UNKNOWN_MARKERS)
+
     rows = [json.loads(line) for line in Path(args.prompts).open(
         encoding="utf-8") if line.strip()]
     if args.limit:
@@ -490,7 +510,7 @@ def generate(args) -> int:
             if not reply or reply in seen:
                 continue
             seen.add(reply)
-            ok, note = check_reply(row, reply)
+            ok, note = check_reply(row, reply, unknown_markers)
             if not ok:
                 continue
             accepted.append({
@@ -548,6 +568,8 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--generate", action="store_true")
     parser.add_argument("--prompts", default=str(PROMPTS))
+    parser.add_argument("--unknown-v2", action="store_true",
+                        help="use the pre-registered v2 uncertainty markers")
     parser.add_argument("--out", default=str(DATA / "accepted.jsonl"))
     parser.add_argument("--model", default="byjameson/atom-zero-1.5b")
     parser.add_argument("--adapter", default="")
