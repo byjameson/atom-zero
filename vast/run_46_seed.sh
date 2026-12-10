@@ -123,7 +123,7 @@ python research/controller_eval.py \
 upload_result "ood_b_s${SEED}.json"
 
 python research/eval_authored_code.py \
-  --family code --split holdout \
+  --family code \
   --base byjameson/atom-zero-1.5b \
   --adapter "$ADAPTER" --max-new 512 \
   --out "/workspace/authored_s${SEED}.json"

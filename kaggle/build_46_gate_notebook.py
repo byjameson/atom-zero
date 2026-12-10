@@ -73,7 +73,7 @@ EVAL = '''for adapter in adapters:
               flush=True)
     out = f"/kaggle/working/authored_s{seed}.json"
     cmd = [sys.executable, "research/eval_authored_code.py",
-           "--family", "code", "--split", "holdout",
+           "--family", "code",
            "--base", "byjameson/atom-zero-1.5b",
            "--adapter", adapter, "--out", out]
     print("EVAL authored", seed, flush=True)
