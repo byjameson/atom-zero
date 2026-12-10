@@ -81,6 +81,22 @@ def test_wire_session_context_is_opt_in() -> None:
     agent.close()
 
 
+def test_wire_session_context_can_use_hybrid_search() -> None:
+    fake = FakeSession()
+    agent = CavaAgent(session=fake)
+    agent.observe("assistant", "the deployment check is running")
+    for index in range(10):
+        agent.observe("assistant", f"the report {index} is done")
+    agent.memory.db.execute(
+        "UPDATE records SET valid_from=? WHERE value LIKE ?",
+        ("2020-01-01T00:00:00", "the deployment%"))
+    agent.memory.db.commit()
+    agent.wire_session_context(search_mode="hybrid")
+    context = fake.context_provider("deploymnt")
+    assert "deployment" in context
+    agent.close()
+
+
 def test_wire_session_context_requires_session() -> None:
     agent = CavaAgent()
     try:

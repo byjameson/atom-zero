@@ -87,12 +87,14 @@ class CavaAgent:
             session_id, query=query, max_chars=max_chars, include_ids=False,
             search_mode=search_mode)
 
-    def wire_session_context(self, *, session_id: str = "default"):
+    def wire_session_context(self, *, session_id: str = "default",
+                             search_mode: str = "lexical"):
         """Opt in: make the attached AgentSession use typed memory context."""
         if self.session is None:
             raise ValueError("no agent session attached")
         self.session.context_provider = (
-            lambda query: self.context(query, session_id=session_id))
+            lambda query: self.context(query, session_id=session_id,
+                                       search_mode=search_mode))
         return self.session
 
     def propose_records(self, text: str) -> list[dict]:
