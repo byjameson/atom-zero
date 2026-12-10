@@ -1,0 +1,96 @@
+{
+  "holdout": "instruction_holdout18",
+  "refs": {
+    "mix": 1385,
+    "teacher": 485
+  },
+  "max_jaccard": 0.8,
+  "failures": [
+    {
+      "id": "h18-max-03",
+      "max_jaccard": 0.8,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a kitchen table in at most 10 words."
+    },
+    {
+      "id": "h18-max-01",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a window in at most 15 words."
+    },
+    {
+      "id": "h18-max-02",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a bookshelf in at most 20 words."
+    },
+    {
+      "id": "h18-max-04",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a window in at most 15 words."
+    }
+  ],
+  "top": [
+    {
+      "id": "h18-max-03",
+      "max_jaccard": 0.8,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a kitchen table in at most 10 words."
+    },
+    {
+      "id": "h18-max-01",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a window in at most 15 words."
+    },
+    {
+      "id": "h18-max-02",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a bookshelf in at most 20 words."
+    },
+    {
+      "id": "h18-max-04",
+      "max_jaccard": 0.7,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a window in at most 15 words."
+    },
+    {
+      "id": "h18-max-00",
+      "max_jaccard": 0.636,
+      "nearest": "mix",
+      "nearest_prompt": "Describe a coffee mug in at most 10 words."
+    },
+    {
+      "id": "h18-bullet-03",
+      "max_jaccard": 0.6,
+      "nearest": "mix",
+      "nearest_prompt": "List exactly 3 uses for a wooden crate."
+    },
+    {
+      "id": "h18-exact-01",
+      "max_jaccard": 0.5,
+      "nearest": "mix",
+      "nearest_prompt": "Answer with exactly 2 words: warm bread"
+    },
+    {
+      "id": "h18-start-00",
+      "max_jaccard": 0.5,
+      "nearest": "mix",
+      "nearest_prompt": "Start your reply with 'Sure' and suggest a name for a choir."
+    },
+    {
+      "id": "h18-start-01",
+      "max_jaccard": 0.5,
+      "nearest": "mix",
+      "nearest_prompt": "Start your reply with 'Sure' and suggest a name for a choir."
+    },
+    {
+      "id": "h18-start-02",
+      "max_jaccard": 0.5,
+      "nearest": "mix",
+      "nearest_prompt": "Start your reply with 'Sure' and suggest a name for a choir."
+    }
+  ]
+}
