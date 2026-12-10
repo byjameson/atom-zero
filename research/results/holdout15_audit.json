@@ -1,0 +1,462 @@
+{
+  "rows": 65,
+  "max_jaccard": 0.556,
+  "failures": [],
+  "details": [
+    {
+      "id": "h15-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.312,
+      "nearest": "h12",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.312,
+      "nearest": "h12",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.312,
+      "nearest": "h12",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.312,
+      "nearest": "h12",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.312,
+      "nearest": "h12",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h10",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.5,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h10",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.308,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.467,
+      "nearest": "h11",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.25,
+      "nearest": "h11",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.364,
+      "nearest": "h11",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.25,
+      "nearest": "h11",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.25,
+      "nearest": "h11",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.308,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.294,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.294,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.312,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.294,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.294,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.3,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.273,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.273,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.3,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.273,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.273,
+      "nearest": "h8",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.3,
+      "nearest": "h8",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.273,
+      "nearest": "h8",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.273,
+      "nearest": "h8",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.3,
+      "nearest": "h8",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.556,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.421,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.474,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.421,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.474,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.375,
+      "nearest": "h4",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.357,
+      "nearest": "v1",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.333,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.286,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.286,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.273,
+      "nearest": "v2",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h15-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.35,
+      "nearest": "v2",
+      "exact_duplicate": false
+    }
+  ]
+}

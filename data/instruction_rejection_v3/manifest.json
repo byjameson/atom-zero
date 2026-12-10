@@ -1,0 +1,15 @@
+{
+  "recipe": "safety-anchored instruction v3",
+  "seed": 137,
+  "instruction_rows": 899,
+  "safety_rows": 600,
+  "dolly_replay": 200,
+  "identity_replay": 100,
+  "total": 1799,
+  "sha256": {
+    "safety": "714eae7aac96c3d296746c7b8a87cf9797c0129dc0358a9f467584f55439cc6e",
+    "holdout": "c731a2991d95aa7b828224bfb094828107d48782f75c67f253c1152494ba9e64",
+    "mix": "6a56366097b38980277f6be4444954fbe1474fd6359d4664dc8a1529bcac6a2a"
+  },
+  "holdout_is_not_training_data": true
+}

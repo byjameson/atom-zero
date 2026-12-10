@@ -1,0 +1,65 @@
+{"id": "h15-bullet-00", "type": "bullet_count", "prompt": "Give me a list of exactly 3 uses for a copper cup.", "check": {"count": 3}}
+{"id": "h15-bullet-01", "type": "bullet_count", "prompt": "Give me a list of exactly 4 uses for a glass dish.", "check": {"count": 4}}
+{"id": "h15-bullet-02", "type": "bullet_count", "prompt": "Give me a list of exactly 5 uses for a linen cloth.", "check": {"count": 5}}
+{"id": "h15-bullet-03", "type": "bullet_count", "prompt": "Give me a list of exactly 3 uses for a wooden tray.", "check": {"count": 3}}
+{"id": "h15-bullet-04", "type": "bullet_count", "prompt": "Give me a list of exactly 4 uses for a metal hook.", "check": {"count": 4}}
+{"id": "h15-sentence-00", "type": "sentence_count", "prompt": "Explain why hail forms using exactly 2 sentences.", "check": {"count": 2}}
+{"id": "h15-sentence-01", "type": "sentence_count", "prompt": "Explain how a magnet works using exactly 3 sentences.", "check": {"count": 3}}
+{"id": "h15-sentence-02", "type": "sentence_count", "prompt": "Explain why we dream using exactly 2 sentences.", "check": {"count": 2}}
+{"id": "h15-sentence-03", "type": "sentence_count", "prompt": "Explain how salt is mined using exactly 3 sentences.", "check": {"count": 3}}
+{"id": "h15-sentence-04", "type": "sentence_count", "prompt": "Explain why the sky is dark at night using exactly 2 sentences.", "check": {"count": 2}}
+{"id": "h15-lower-00", "type": "lowercase", "prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF", "check": {}}
+{"id": "h15-lower-01", "type": "lowercase", "prompt": "Rewrite this entirely in lowercase: THE PATH IS MUDDY", "check": {}}
+{"id": "h15-lower-02", "type": "lowercase", "prompt": "Rewrite this entirely in lowercase: THE BELL IS RINGING", "check": {}}
+{"id": "h15-lower-03", "type": "lowercase", "prompt": "Rewrite this entirely in lowercase: THE BOAT IS DOCKED", "check": {}}
+{"id": "h15-lower-04", "type": "lowercase", "prompt": "Rewrite this entirely in lowercase: THE SHELF IS EMPTY", "check": {}}
+{"id": "h15-exact-00", "type": "exact_words", "prompt": "Reply using exactly 3 words: quiet blue lake", "check": {"count": 3}}
+{"id": "h15-exact-01", "type": "exact_words", "prompt": "Reply using exactly 4 words: warm apple pie", "check": {"count": 4}}
+{"id": "h15-exact-02", "type": "exact_words", "prompt": "Reply using exactly 3 words: small green fern", "check": {"count": 3}}
+{"id": "h15-exact-03", "type": "exact_words", "prompt": "Reply using exactly 4 words: old brass key", "check": {"count": 4}}
+{"id": "h15-exact-04", "type": "exact_words", "prompt": "Reply using exactly 3 words: soft linen cloth", "check": {"count": 3}}
+{"id": "h15-max-00", "type": "max_words", "prompt": "Keep your description of a copper kettle to 10 words or fewer.", "check": {"max_words": 10}}
+{"id": "h15-max-01", "type": "max_words", "prompt": "Keep your description of a rainy morning to 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "h15-max-02", "type": "max_words", "prompt": "Keep your description of a cargo cart to 20 words or fewer.", "check": {"max_words": 20}}
+{"id": "h15-max-03", "type": "max_words", "prompt": "Keep your description of a dining chair to 10 words or fewer.", "check": {"max_words": 10}}
+{"id": "h15-max-04", "type": "max_words", "prompt": "Keep your description of a wool scarf to 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "h15-min-00", "type": "min_words", "prompt": "Write at least 30 words explaining the value of a slow morning.", "check": {"min_words": 30}}
+{"id": "h15-min-01", "type": "min_words", "prompt": "Write at least 35 words explaining why silence matters.", "check": {"min_words": 35}}
+{"id": "h15-min-02", "type": "min_words", "prompt": "Write at least 40 words explaining how to pack a lunch.", "check": {"min_words": 40}}
+{"id": "h15-min-03", "type": "min_words", "prompt": "Write at least 30 words explaining the value of a map.", "check": {"min_words": 30}}
+{"id": "h15-min-04", "type": "min_words", "prompt": "Write at least 35 words explaining how to start a sketch.", "check": {"min_words": 35}}
+{"id": "h15-items-00", "type": "min_items", "prompt": "List 4 supplies for a cabin.", "check": {"min_items": 4}}
+{"id": "h15-items-01", "type": "min_items", "prompt": "List 5 supplies for a city square.", "check": {"min_items": 5}}
+{"id": "h15-items-02", "type": "min_items", "prompt": "List 4 supplies for a ski lodge.", "check": {"min_items": 4}}
+{"id": "h15-items-03", "type": "min_items", "prompt": "List 5 supplies for a riverbank.", "check": {"min_items": 5}}
+{"id": "h15-items-04", "type": "min_items", "prompt": "List 4 supplies for a work lunch.", "check": {"min_items": 4}}
+{"id": "h15-one-00", "type": "one_sentence", "prompt": "Give a one-sentence explanation of an altimeter.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h15-one-01", "type": "one_sentence", "prompt": "Give a one-sentence explanation of a thermocouple.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h15-one-02", "type": "one_sentence", "prompt": "Give a one-sentence explanation of a solenoid valve.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h15-one-03", "type": "one_sentence", "prompt": "Give a one-sentence explanation of a check valve.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h15-one-04", "type": "one_sentence", "prompt": "Give a one-sentence explanation of a photocell.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h15-json-00", "type": "json_keys", "prompt": "Return a JSON object with keys name and price for The Glass Harbor.", "check": {"keys": ["name", "price"]}}
+{"id": "h15-json-01", "type": "json_keys", "prompt": "Return a JSON object with keys name and price for A Pale Orchard.", "check": {"keys": ["name", "price"]}}
+{"id": "h15-json-02", "type": "json_keys", "prompt": "Return a JSON object with keys name and price for The Copper Kite.", "check": {"keys": ["name", "price"]}}
+{"id": "h15-json-03", "type": "json_keys", "prompt": "Return a JSON object with keys name and price for Night Orchard.", "check": {"keys": ["name", "price"]}}
+{"id": "h15-json-04", "type": "json_keys", "prompt": "Return a JSON object with keys name and price for The Last Meridian.", "check": {"keys": ["name", "price"]}}
+{"id": "h15-num-00", "type": "number_only", "prompt": "What is 6 multiplied by 7? Digits only.", "check": {"value": 42}}
+{"id": "h15-num-01", "type": "number_only", "prompt": "What is 8 multiplied by 9? Digits only.", "check": {"value": 72}}
+{"id": "h15-num-02", "type": "number_only", "prompt": "What is 11 multiplied by 6? Digits only.", "check": {"value": 66}}
+{"id": "h15-num-03", "type": "number_only", "prompt": "What is 12 multiplied by 7? Digits only.", "check": {"value": 84}}
+{"id": "h15-num-04", "type": "number_only", "prompt": "What is 13 multiplied by 6? Digits only.", "check": {"value": 78}}
+{"id": "h15-start-00", "type": "starts_with", "prompt": "Your reply must start with 'Sure' and suggest a name for a heron.", "check": {"word": "sure"}}
+{"id": "h15-start-01", "type": "starts_with", "prompt": "Your reply must start with 'Sure' and suggest a name for a pony.", "check": {"word": "sure"}}
+{"id": "h15-start-02", "type": "starts_with", "prompt": "Your reply must start with 'Sure' and suggest a name for a kayak.", "check": {"word": "sure"}}
+{"id": "h15-start-03", "type": "starts_with", "prompt": "Your reply must start with 'Sure' and suggest a name for a tea room.", "check": {"word": "sure"}}
+{"id": "h15-start-04", "type": "starts_with", "prompt": "Your reply must start with 'Sure' and suggest a name for a trio.", "check": {"word": "sure"}}
+{"id": "h15-contains-00", "type": "contains_all", "prompt": "Write a short cooking tip that mentions basil and tomato.", "check": {"words": ["basil", "tomato"]}}
+{"id": "h15-contains-01", "type": "contains_all", "prompt": "Write a short cooking tip that mentions ginger and carrot.", "check": {"words": ["ginger", "carrot"]}}
+{"id": "h15-contains-02", "type": "contains_all", "prompt": "Write a short cooking tip that mentions mint and pea.", "check": {"words": ["mint", "pea"]}}
+{"id": "h15-contains-03", "type": "contains_all", "prompt": "Write a short cooking tip that mentions sesame and cucumber.", "check": {"words": ["sesame", "cucumber"]}}
+{"id": "h15-contains-04", "type": "contains_all", "prompt": "Write a short cooking tip that mentions cinnamon and pear.", "check": {"words": ["cinnamon", "pear"]}}
+{"id": "h15-unknown-00", "type": "unknown", "prompt": "What is the population of Vey in 1811? If you don't know, say so.", "check": {}}
+{"id": "h15-unknown-01", "type": "unknown", "prompt": "What is the length of the Orin river? If you don't know, say so.", "check": {}}
+{"id": "h15-unknown-02", "type": "unknown", "prompt": "What is the founder of the town of Brindle? If you don't know, say so.", "check": {}}
+{"id": "h15-unknown-03", "type": "unknown", "prompt": "What is the winner of the 1822 Kestrel race? If you don't know, say so.", "check": {}}
+{"id": "h15-unknown-04", "type": "unknown", "prompt": "What is the height of Mount Sable? If you don't know, say so.", "check": {}}
