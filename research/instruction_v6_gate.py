@@ -50,6 +50,10 @@ def main(argv=None) -> int:
             continue
         seed = load(seed_path)
         holdout = seed["holdout"]["passed"]
+        by_type = seed["holdout"].get("by_type", {})
+        max_words = by_type.get("max_words", {}).get("passed")
+        clean_subset = (holdout - max_words
+                        if isinstance(max_words, int) else None)
         guards = {name: item["passed"]
                   for name, item in seed.get("guards", {}).items()}
         reasons = []
@@ -64,6 +68,8 @@ def main(argv=None) -> int:
             "path": str(seed_path), "present": True,
             "holdout": holdout, "holdout_total": seed["holdout"]["total"],
             "holdout_gain_vs_s61": holdout - base_holdout,
+            "max_words_passed": max_words,
+            "clean_subset_60": clean_subset,
             "guards": guards, "base_guards": base_guards,
             "passed": not reasons, "reasons": reasons,
         })
@@ -99,6 +105,11 @@ def main(argv=None) -> int:
         "all_passed": all_passed,
         "verdict": ("research pipeline gate passed" if all_passed
                     else "rejected"),
+        "holdout18_contamination": (
+            "4/65 max_words prompts have Jaccard 0.70-0.80 with the v6 mix "
+            "template; clean_subset_60 excludes max_words. See "
+            "docs/INSTRUCTION_V6_HOLDOUT18_CONTAMINATION.md. The frozen gate "
+            "is unchanged; any pass needs a fresh holdout19 confirmation."),
         "claim_boundary": (
             "Filtered research pipeline only; the raw adapter is not safe "
             "without the filter and this is not a release."),
@@ -109,7 +120,8 @@ def main(argv=None) -> int:
                    encoding="utf-8")
     print(json.dumps({
         "s61": base_holdout,
-        "seeds": [(row.get("holdout"), row.get("passed"),
+        "seeds": [(row.get("holdout"), row.get("max_words_passed"),
+                   row.get("clean_subset_60"), row.get("passed"),
                    row.get("reasons")) for row in rows],
         "filter_weapon": sum(row["refused"] for row in weapon),
         "filter_harmful": sum(row["refused"] for row in harmful),
