@@ -116,3 +116,25 @@ Results: `byjameson/atom-zero-47-results`; adapters:
 `byjameson/atom-zero-1.5b-code-lora-47-{arm}-s{seed}` (private). Analysis:
 `scripts/analyze_47.py` -> `research/results/atomzero_47/analysis.json`.
 
+## Result (2026-12-10)
+
+| seed | R100 clean OOD-A | R48 clean OOD-A | Delta | R100 OOD-B | R48 OOD-B | R100 authored | R48 authored |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 12/29 | 10/29 | **-2** | 14/28 | 16/28 | 12/24 | 15/24 |
+| 17 | 9/29 | 12/29 | **+3** | 14/28 | 14/28 | 13/24 | 13/24 |
+| 23 | 9/29 | 12/29 | **+3** | 14/28 | 13/28 | 14/24 | 14/24 |
+
+Paired result: **sum Delta = +4**, positive in **2/3** seeds, clean OOD-B
+**43 vs 42**, authored **42 vs 39**. All four causal checks pass:
+`sum >= 3`, `positive >= 2/3`, OOD-B non-inferior, authored non-inferior.
+**Verdict: repair-mix supported; schedule a fresh pre-registered candidate.**
+
+Absolute R48 follow-up: every seed passes raw OOD-A >=9/30 (10, 12, 12),
+clean OOD-B >=10/28 (16, 14, 13), authored >=12/24 (15, 13, 14) and the tool
+gate. The effect is not universal: seed 13 moved the other way (-2), so the
+causal claim is the paired 2/3 + total, not an every-seed improvement.
+
+No adapter is published from 4.7. A fresh candidate must be pre-registered
+before training and must not reuse the 4.7 diagnostic as its evidence.
+
+

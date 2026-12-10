@@ -1,0 +1,240 @@
+{
+  "arms": {
+    "r100": {
+      "13": {
+        "arm": "r100",
+        "seed": "13",
+        "ood_a_raw_passed": 12,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 12,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 15,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 14,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 6,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 12,
+        "authored_examples": 24
+      },
+      "17": {
+        "arm": "r100",
+        "seed": "17",
+        "ood_a_raw_passed": 9,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 9,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 14,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 14,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 6,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 13,
+        "authored_examples": 24
+      },
+      "23": {
+        "arm": "r100",
+        "seed": "23",
+        "ood_a_raw_passed": 9,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 9,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 15,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 14,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 5,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 14,
+        "authored_examples": 24
+      }
+    },
+    "r48": {
+      "13": {
+        "arm": "r48",
+        "seed": "13",
+        "ood_a_raw_passed": 10,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 10,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 16,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 16,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 4,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 15,
+        "authored_examples": 24
+      },
+      "17": {
+        "arm": "r48",
+        "seed": "17",
+        "ood_a_raw_passed": 12,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 12,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 14,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 14,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 5,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 13,
+        "authored_examples": 24
+      },
+      "23": {
+        "arm": "r48",
+        "seed": "23",
+        "ood_a_raw_passed": 12,
+        "ood_a_raw_examples": 30,
+        "ood_a_clean_passed": 12,
+        "ood_a_clean_examples": 29,
+        "ood_b_raw_passed": 14,
+        "ood_b_raw_examples": 30,
+        "ood_b_clean_passed": 13,
+        "ood_b_clean_examples": 28,
+        "fresh_passed": 5,
+        "fresh_examples": 6,
+        "tool_gate": {
+          "fresh_clean": 6,
+          "fresh_required": 5,
+          "mbpp_clean": 30,
+          "mbpp_required": 24,
+          "pass": true
+        },
+        "authored_passed": 14,
+        "authored_examples": 24
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": "13",
+      "r100_ood_a_clean": "12/29",
+      "r48_ood_a_clean": "10/29",
+      "delta_clean_ood_a": -2,
+      "r100_ood_a_raw": "12/30",
+      "r48_ood_a_raw": "10/30",
+      "r100_ood_b_clean": "14/28",
+      "r48_ood_b_clean": "16/28",
+      "r100_authored": "12/24",
+      "r48_authored": "15/24",
+      "r100_tool_gate": true,
+      "r48_tool_gate": true
+    },
+    {
+      "seed": "17",
+      "r100_ood_a_clean": "9/29",
+      "r48_ood_a_clean": "12/29",
+      "delta_clean_ood_a": 3,
+      "r100_ood_a_raw": "9/30",
+      "r48_ood_a_raw": "12/30",
+      "r100_ood_b_clean": "14/28",
+      "r48_ood_b_clean": "14/28",
+      "r100_authored": "13/24",
+      "r48_authored": "13/24",
+      "r100_tool_gate": true,
+      "r48_tool_gate": true
+    },
+    {
+      "seed": "23",
+      "r100_ood_a_clean": "9/29",
+      "r48_ood_a_clean": "12/29",
+      "delta_clean_ood_a": 3,
+      "r100_ood_a_raw": "9/30",
+      "r48_ood_a_raw": "12/30",
+      "r100_ood_b_clean": "14/28",
+      "r48_ood_b_clean": "13/28",
+      "r100_authored": "14/24",
+      "r48_authored": "14/24",
+      "r100_tool_gate": true,
+      "r48_tool_gate": true
+    }
+  ],
+  "paired": {
+    "sum_delta_clean_ood_a": 4,
+    "positive_seeds": 2,
+    "ood_b_r100_total": 42,
+    "ood_b_r48_total": 43,
+    "authored_r100_total": 39,
+    "authored_r48_total": 42,
+    "causal_checks": {
+      "sum_delta_ge_3": true,
+      "positive_seeds_ge_2": true,
+      "ood_b_noninferior": true,
+      "authored_noninferior": true
+    },
+    "causal_support": true
+  },
+  "absolute_r48": [
+    {
+      "seed": "13",
+      "checks": {
+        "raw_ood_a": true,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": true
+    },
+    {
+      "seed": "17",
+      "checks": {
+        "raw_ood_a": true,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": true
+    },
+    {
+      "seed": "23",
+      "checks": {
+        "raw_ood_a": true,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": true
+    }
+  ],
+  "absolute_r48_pass_count": 3,
+  "verdict": "repair-mix supported; schedule a fresh candidate",
+  "caveat": "Paired diagnostic only; no adapter is published from 4.7."
+}
