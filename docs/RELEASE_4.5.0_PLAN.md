@@ -61,7 +61,7 @@ Before publish:
 2. Build wheel/sdist; install smoke.
 3. Upload the adapter to HF/ModelScope.
 4. PyPI + GitHub release.
-5. dev.to/X/LinkedIn posts; Reddit where allowed; Medium only if unrestricted.
+5. dev.to/X/LinkedIn posts; no Reddit (account retired); Medium only if unrestricted.
 6. Update profiles/model cards/links; never claim ASI/RSI, a hosted demo or a
    safety-router release.
 

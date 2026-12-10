@@ -1,13 +1,12 @@
-# Reddit 4.5.0 posts (ready; account blocked)
+# Reddit 4.5.0 posts (retired)
 
-Status: **not posted.** The current Reddit account `u/John_howey` is
-**permanently suspended**. The web UI and API cannot submit, and creating an
-alt account to evade the suspension would violate Reddit's rules. Do not retry
-the suspended account.
+Status: **retired 2026-12-10; not posted and will not be posted.** The Reddit
+account `u/John_howey` is **permanently suspended**. The web UI and API cannot
+submit, and creating an alt account to evade the suspension would violate
+Reddit's rules. Reddit is no longer a release surface for Atom Zero.
 
-Once a valid, established Reddit account is available (or the suspension is
-successfully appealed), post one tailored text post per relevant subreddit,
-then reply to comments without revealing internal details.
+The drafts below are archived for the record only. Do not post them from this
+or any alternate account.
 
 ## r/LocalLLM
 

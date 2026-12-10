@@ -75,7 +75,7 @@ harness: source-cited RAG, honest gaps, curiosity approval, local provider.
 
 ## Expected outcome
 
-With the current assets, a GitHub/HN/Reddit launch should get **qualified
-niche interest**, especially from local-RAG and privacy users. It will not
-compete with frontier-model launches. The strongest next lever is a visual demo
-plus a reproducible 5-minute setup, not another parameter increase.
+With the current assets, a GitHub/HN launch should get **qualified niche
+interest**, especially from local-RAG and privacy users. It will not compete
+with frontier-model launches. The strongest next lever is a visual demo plus a
+reproducible 5-minute setup, not another parameter increase.

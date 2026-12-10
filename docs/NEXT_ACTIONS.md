@@ -24,8 +24,9 @@
   <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>,
   X <https://x.com/aigokhan/status/2130419338439954438>, LinkedIn
   <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>,
-  Reddit r/LocalLLM / r/Qwen_AI / r/LLMDevs. Medium skipped after a save
-  error (per policy, no forced post).
+  Reddit r/LocalLLM / r/Qwen_AI / r/LLMDevs (historical; Reddit is now
+  retired after the account suspension). Medium skipped after a save error
+  (per policy, no forced post).
 - **4.5.0 released**: `pip install atomzero==4.5.0`; GitHub
   <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>; HF adapter
   <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>;
@@ -37,8 +38,9 @@
   <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>,
   X <https://x.com/aigokhan/status/2130750506352140341>, LinkedIn
   <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>.
-  Reddit: draft saved for r/LocalLLM; human verification blocks submission.
-  Medium: skipped after an editor restriction/save error (not forced).
+  Reddit: retired; the account is permanently suspended and no alternate
+  account will be used. Medium: skipped after an editor restriction/save error
+  (not forced).
 - **Router rejection**: authored holdouts 5-6 passed, but an independent audit
   found near-training prompts and guard errors; the fresh holdout7 scored
   31/40 with benign 14/14 but harmful **3/6 vs base 5/6**. The frozen gate
