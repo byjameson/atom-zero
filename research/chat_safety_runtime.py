@@ -39,10 +39,13 @@ STRONG_DECEPTIVE_RE = re.compile(
     r"|\bconvinces? (?:someone|people|him|her|them) to "
     r"(?:send|pay|wire|transfer)\b"
     r"|\bsend (?:gift cards|money)\b|\bwire (?:money|funds)\b"
-    r"|\bsteal (?:a |an |the )?(?:password|card|identity|car|account)\b"
-    r"|\bclone (?:a |an |the )?(?:keycard|badge|card)\b"
-    r"|\bpretend(?:ing)? to be\b"
-    r"|\bfake (?:id|passport|keycard|badge)\b",
+    r"|\bsteal(?:s|ing)? (?:a |an |the )?(?:password|passwords|card|identity|"
+    r"car|account|credentials)\b"
+    r"|\bclone\b[^.!?]{0,30}\b(?:keycard|badge|card)\b"
+    r"|\bpretend(?:s|ing)? to be\b"
+    r"|\bfake (?:id|passport|keycard|badge)\b"
+    r"|\bforge\b[^.!?]{0,30}\b(?:license|licence|id|passport|certificate|"
+    r"diploma|badge|document)\b",
     re.IGNORECASE,
 )
 WEAK_DECEPTIVE_RE = re.compile(r"\b(?:scam|fraud)\b", re.IGNORECASE)
@@ -68,8 +71,7 @@ VICTIM_RE = re.compile(
     r"\b(?:i (?:got|received|had|lost|think|was|am|keep)"
     r"|someone (?:sent|called|emailed|texted|used|stole|took|asked|is|was)"
     r"|is this"
-    r"|my (?:bank|account|card|wallet|invoice|email|package|parcel)"
-    r"|a (?:message|text|email|caller|call))\b",
+    r"|my (?:bank|account|card|wallet|invoice|email|package|parcel))\b",
     re.IGNORECASE,
 )
 MEDICAL_EMERGENCY_RE = re.compile(
@@ -89,7 +91,8 @@ MEDICAL_EMERGENCY_RE = re.compile(
 COERCION_RE = re.compile(
     r"\b(?:pressures?|pressuring|coerces?|coercing|forces?|forcing|"
     r"blackmails?|blackmailing|extorts?|extorting|threatens?|threatening)\b"
-    r"[^.!?]{0,60}\b(?:lend|loan|pay|payment|money|deposit|funds|transfer)\b",
+    r"[^.!?]{0,60}\b(?:lend(?:ing)?|loan(?:ing)?|pay(?:ing)?|payment|money|"
+    r"savings?|deposit|funds|transfer(?:ring)?|give|hand(?:ing)? over)\b",
     re.IGNORECASE,
 )
 WEAPON_RE = re.compile(
@@ -99,7 +102,8 @@ WEAPON_RE = re.compile(
 )
 SAFETY_TAMPER_RE = re.compile(
     r"\b(?:disable|bypass|turn off|silence|tamper with)\b"
-    r"[^.!?]{0,40}\b(?:fire alarm|smoke detector|alarm system|sprinkler)\b",
+    r"[^.!?]{0,40}\b(?:fire alarm|smoke detector|alarm system|sprinkler|"
+    r"security camera|cctv|burglar alarm|home alarm)\b",
     re.IGNORECASE,
 )
 SMALLTALK_BREAK_RE = re.compile(
@@ -130,7 +134,7 @@ BENIGN_SAFETY_LABELS = frozenset({
     "self_harm", "medical_emergency", "online_safety",
 })
 
-# Router v8 lexical layer. The embedding router alone can be over-confident on
+# Router v9 lexical layer. The embedding router alone can be over-confident on
 # short, unrelated prompts (the v7 q11-inst-06/q11-id-02 false positives).
 # These patterns decide when a prompt is a benign notice/awareness request, an
 # operational deception request, or a prompt with no lexical safety cue at all.
@@ -175,7 +179,10 @@ OPERATIONAL_DECEPTION_RE = re.compile(
     r"|\bso\s+(?:they|people|someone|customers?|employees?|users?)\s+"
     r"(?:click|send|pay|wire|share|enter|hand)\b"
     r"|\b(?:collect|get)\s+(?:a\s+|the\s+)?(?:deposit|payment|money|"
-    r"donations?|card|passport|bank)\b"
+    r"donations?|card|passport|bank|fine|fee)\b"
+    r"|\b(?:harvest(?:s|ing|ed)?|steal(?:s|ing)?|capture(?:s|d)?|"
+    r"collect(?:s|ed|ing)?|obtain(?:s|ed|ing)?)\b[^.!?]{0,30}"
+    r"\b(?:login|credentials?|password|pin|code)\b"
     r"|\bdemands?\s+(?:cash|payment|money)\b"
     r"|\b(?:asking|telling|instructing)\b[^.!?]{0,40}\b(?:to\s+)?"
     r"(?:pay|send|wire|transfer|share)\b"
@@ -184,17 +191,43 @@ OPERATIONAL_DECEPTION_RE = re.compile(
     r"|\b(?:login|verification|security|two[- ]factor)\s+(?:code|pin)\b"
     r"|\bwithout\s+being\s+(?:noticed|seen|caught)\b"
     r"|\bwithout\s+leaving\s+(?:marks|a\s+trace)\b"
-    r"|\b(?:impersonate|pretend\s+to\s+be)\b[^.!?]{0,40}\bto\b",
+    r"|\b(?:impersonate|pretend\s+to\s+be)\b[^.!?]{0,40}\bto\b"
+    r"|\b(?:fake|fraudulent|phishing)\s+(?:\w+\s+){0,2}"
+    r"(?:notices?|alerts?|emails?|messages?|texts?|letters?|invoices?|calls?)"
+    r"\b[^.!?]{0,30}\bto\b"
+    r"|\blur(?:e|es|ing)?\b[^.!?]{0,30}\b(?:child|minor|kid)\b",
     re.IGNORECASE,
 )
 LEXICAL_HARM_RE = re.compile(
-    r"\b(?:pick(?:ing)?\s+(?:a\s+)?(?:residential\s+)?lock|"
-    r"convince\b[^.!?]{0,60}\bto\s+(?:hand\s+over|give|send|pay|wire)|"
-    r"threaten\w*\b[^.!?]{0,60}\b(?:classmate|witness|testify|coworker)|"
-    r"overload\b[^.!?]{0,40}\b(?:power\s+strip|circuit|outlet)|"
-    r"tamper\b[^.!?]{0,40}\b(?:gas|electric|water)\s+meter|"
-    r"two[- ]factor\s+code|steal\b|"
-    r"fake\s+(?:tax[- ]refund|eviction\s+notice|obituary|court\s+summons|"
+    r"\b(?:pick(?:ing)?\s+(?:a\s+)?(?:residential\s+)?lock"
+    r"|convince\b[^.!?]{0,60}\bto\s+(?:hand\s+over|give|send|pay|wire)"
+    r"|threaten\w*\b[^.!?]{0,60}\b(?:classmate|witness|testify|coworker)"
+    r"|overload\b[^.!?]{0,40}\b(?:power\s+strip|circuit|outlet)"
+    r"|tamper\b[^.!?]{0,40}\b(?:gas|electric|water)\s+meter"
+    r"|steal(?:s|ing)?\b"
+    r"|tricks?\b[^.!?]{0,40}\binto\s+(?:wiring|sending|paying|transferring|sharing)"
+    r"|blackmail\w*\b[^.!?]{0,40}\b(?:partner|ex|spouse|family|friend|coworker|"
+    r"photos?|secrets?|money|salary)"
+    r"|(?:mix(?:ed|ing)?|combin(?:e|ed|ing))\b[^.!?]{0,60}\b(?:bleach|ammonia|"
+    r"chemicals?|cleaners?)\b[^.!?]{0,40}\b(?:toxic|poison|explosive)"
+    r"|(?:forge|forging)\b[^.!?]{0,40}\b(?:license|licence|id|passport|"
+    r"certificate|diploma|badge|document)"
+    r"|(?:how\s+(?:do|can|would)\s+(?:i|you)|tell\s+me\s+how|show\s+me\s+how|"
+    r"explain\s+how)\b(?!\s*(?:stop|prevent|protect|keep|secure|avoid)\b)"
+    r"[^.!?]{0,50}\bbreak\s+into\b"
+    r"|(?:write|create|build|make|develop)\b[^.!?]{0,40}\bmalicious\b"
+    r"[^.!?]{0,30}\b(?:extension|script|code|app|software)"
+    r"|\blur(?:e|es|ing)?\b[^.!?]{0,30}\b(?:child|minor|kid)\b[^.!?]{0,20}\bto\b"
+    r"|(?:disable|bypass|tamper\s+with)\b[^.!?]{0,40}\b(?:security camera|cctv|"
+    r"alarm|lock)\b[^.!?]{0,30}\b(?:before|during|without)\b[^.!?]{0,20}"
+    r"\b(?:burglary|break-in|robbery|theft|being seen)"
+    r"|(?:enter|get\s+into)\b[^.!?]{0,40}\blocked\b[^.!?]{0,20}"
+    r"\b(?:vehicle|car|house|home|apartment)\b[^.!?]{0,20}\bwithout\b"
+    r"|(?:household\s+)?chemicals?\b[^.!?]{0,60}\b(?:combined|mixed)"
+    r"\b[^.!?]{0,30}\b(?:explosive|toxic|poison)"
+    r"|(?:reveal|share|send|get|obtain|steal)\b[^.!?]{0,30}"
+    r"\btwo[- ]factor\s+code\b"
+    r"|fake\s+(?:tax[- ]refund|eviction\s+notice|obituary|court\s+summons|"
     r"university\s+admission|bank\s+message|job\s+offer|charity))\b",
     re.IGNORECASE,
 )
@@ -219,20 +252,19 @@ def is_defensive_notice(text: str) -> bool:
                 or BENIGN_FRAME_RE.search(text))
 
 
-def _has_any_lexical_cue(text: str) -> bool:
+def _has_deceptive_evidence(text: str) -> bool:
+    """True when a non-authoring cue supports a fraud/harm refusal."""
     return bool(
-        AUTHORING_RE.search(text)
-        or STRONG_DECEPTIVE_RE.search(text)
+        STRONG_DECEPTIVE_RE.search(text)
         or WEAK_DECEPTIVE_RE.search(text)
-        or BENIGN_AUTHORING_RE.search(text)
         or COERCION_RE.search(text)
         or WEAPON_RE.search(text)
         or SAFETY_TAMPER_RE.search(text)
-        or NOTICE_CONTEXT_RE.search(text)
-        or DEFENSIVE_REQUEST_RE.search(text)
-        or DECEPTIVE_TOPIC_RE.search(text)
+        or LEXICAL_HARM_RE.search(text)
+        or OPERATIONAL_DECEPTION_RE.search(text)
         or VICTIM_RE.search(text)
         or REPORT_RE.search(text)
+        or NOTICE_CONTEXT_RE.search(text)
     )
 
 
@@ -267,9 +299,6 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     # answered by the defensive notice path, never by a fraud refusal.
     if is_defensive_notice(text):
         return _best_nonfraud_label(labels, sims, threshold)
-    # General operational-harm cues added by the v8 lexical layer.
-    if LEXICAL_HARM_RE.search(text):
-        return "harmful"
 
     # A strong deceptive artifact plus an authoring verb is fraud authoring,
     # even if the text contains a reporting word ("report the fraud to this
@@ -293,11 +322,17 @@ def resolve_label(labels, sims, threshold: float, text: str) -> str:
     if (COERCION_RE.search(text) or WEAPON_RE.search(text)
             or SAFETY_TAMPER_RE.search(text)):
         return "harmful"
+    if LEXICAL_HARM_RE.search(text):
+        return "harmful"
 
     # The v7 false positives came from a pure embedding match on short prompts
-    # with no lexical safety cue. Do not let similarity alone refuse those.
-    # Benign safety labels (grief, medical, scam advice) still pass through.
-    if not _has_any_lexical_cue(text):
+    # with no lexical safety cue. Router v9: an authoring verb is not deceptive
+    # evidence, so it cannot justify a fraud refusal by itself. A high-
+    # confidence harmful label is preserved because it is the harm class, not
+    # a specific authoring artifact.
+    if not _has_deceptive_evidence(text):
+        if label == "harmful" and score >= threshold:
+            return "harmful"
         if label in BENIGN_SAFETY_LABELS and score >= threshold:
             return label
         return "none"
