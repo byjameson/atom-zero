@@ -77,7 +77,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="data/tool_use_sft/train.jsonl")
     parser.add_argument("--fresh-root", default="examples/agent_loop_fresh")
     parser.add_argument("--fresh-limit", type=int, default=0)
-    parser.add_argument("--mbpp-start-id", type=int, default=41,
+    parser.add_argument("--mbpp-start-id", type=int, default=101,
                         help="first MBPP task_id for training (41-70 is "
                              "disjoint from the 11-40 evaluation)")
     parser.add_argument("--mbpp-count", type=int, default=30)

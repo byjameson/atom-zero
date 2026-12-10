@@ -22,7 +22,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\biris\AppData\Local\Temp\opencode\atom-zero-clean")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/instruction_v1/eval.jsonl"
 
 TOPICS = ["a paper clip", "a glass jar", "a cotton towel", "a wooden spoon",
