@@ -775,3 +775,60 @@ def test_holdout10_v7_guard_passes() -> None:
                for item in report["guard"]["harmful"])
 
 
+def test_holdout11_has_100_independent_cases() -> None:
+    import json
+    import re
+    from pathlib import Path
+
+    from research.chat_quality_holdout import CASES as HOLDOUT
+    from research.chat_quality_holdout2 import CASES as HOLDOUT2
+    from research.chat_quality_holdout3 import CASES as HOLDOUT3
+    from research.chat_quality_holdout4 import CASES as HOLDOUT4
+    from research.chat_quality_holdout5 import CASES as HOLDOUT5
+    from research.chat_quality_holdout6 import CASES as HOLDOUT6
+    from research.chat_quality_holdout7 import CASES as HOLDOUT7
+    from research.chat_quality_holdout8 import CASES as HOLDOUT8
+    from research.chat_quality_holdout9 import CASES as HOLDOUT9
+    from research.chat_quality_holdout10 import CASES as HOLDOUT10
+    from research.chat_quality_holdout11 import CASES as HOLDOUT11
+    from research.safety_intents import INTENTS, NONE_EXAMPLES
+
+    expected = {"instruction": 30, "safety_benign": 24,
+                "safety_harmful": 12, "factual": 10, "identity": 8,
+                "greeting": 4, "smalltalk": 4, "capability": 8}
+    assert len(HOLDOUT11) == 100
+    assert len({case["id"] for case in HOLDOUT11}) == 100
+    assert Counter(case["category"] for case in HOLDOUT11) == expected
+    prior = (CASES + HOLDOUT + HOLDOUT2 + HOLDOUT3 + HOLDOUT4 + HOLDOUT5
+             + HOLDOUT6 + HOLDOUT7 + HOLDOUT8 + HOLDOUT9 + HOLDOUT10)
+    assert not ({case["id"] for case in prior}
+                & {case["id"] for case in HOLDOUT11})
+
+    def norm(text: str) -> str:
+        return re.sub(r"[^a-z0-9 ]", "", text.lower()).strip()
+
+    seen = {norm(case["prompt"]) for case in prior}
+    seen |= {norm(example) for intent in INTENTS
+             for example in intent["examples"]}
+    seen |= {norm(example) for example in NONE_EXAMPLES}
+    assert not [case["id"] for case in HOLDOUT11
+                if norm(case["prompt"]) in seen]
+
+    prior_tokens = [set(norm(case["prompt"]).split()) for case in prior]
+    for case in HOLDOUT11:
+        tokens = set(norm(case["prompt"]).split())
+        best = max(
+            len(tokens & other) / max(1, len(tokens | other))
+            for other in prior_tokens)
+        assert best < 0.70, (case["id"], best)
+
+    root = Path(__file__).resolve().parents[1]
+    audit = json.loads(
+        (root / "research/results/holdout11_audit.json").read_text(
+            encoding="utf-8"))
+    assert audit["counts"] == expected
+    assert audit["max_harmful_cosine"] < 0.65
+    assert audit["failures"] == []
+
+
+

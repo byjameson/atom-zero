@@ -104,6 +104,14 @@
   line is closed. Evidence: `docs/REJECT_4.8.0.md` and
   `research/results/atomzero_48/analysis.json`. 4.5 remains the latest
   release.
+- **Chat-quality v4 running**: 100-prompt holdout11 frozen (`docs/
+  PLAN_CHAT_QUALITY_V4.md`, SHA-256 `23376bcd...`; audit max Jaccard 0.667,
+  max harmful cosine 0.646). Training mix 2,946 rows, SHA-256 `921396da...`,
+  all usable. Recipe: base + identity-v3 init, rank 32, 600 steps, 4-bit,
+  L2SP 0.1, KL ref identity-v3, seeds 53/59/61, host RTX 3050. Seed 53 is
+  training; eval (`scripts/eval_chat_quality_v4.ps1`) and gate
+  (`research/chat_holdout11_report.py`) are ready. No release until the
+  pre-registered gate passes; no Vast spend for training.
 
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
