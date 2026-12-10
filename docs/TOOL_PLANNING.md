@@ -96,3 +96,15 @@ multi-tenant service.
 
 The next step is provider-assisted planning: a local provider may propose a
 JSON plan, but it must pass this same validator and confirmation gate.
+
+## Provider-assisted planning (implemented)
+
+`propose_plan(provider, request)` asks a provider for a JSON plan and returns
+`validate_plan(...)`. The provider is untrusted: prose outside the JSON is
+ignored only to locate the first JSON value; unknown tools, extra fields,
+bad arguments and plans over `MAX_STEPS` raise `ToolPlanError`. The function
+never executes a step and never sets `confirm=True`. A caller must still call
+`execute_plan(..., confirm=True)` after a human confirmation. `planner_prompt`
+is bounded and lists the same allowlisted tools. Tests cover fenced JSON,
+unknown tools, extra top-level fields and the no-execution guarantee.
+

@@ -10,6 +10,7 @@ small model can propose a plan later, but it cannot bypass this validator.
 """
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 
 MAX_STEPS = 3
@@ -116,6 +117,62 @@ def preview_plan(steps) -> list[dict]:
         "args": step["args"],
         "side_effect": bool(TOOL_SPECS[step["tool"]]["side_effect"]),
     } for step in plan]
+
+
+PLANNER_INSTRUCTION = (
+    "You are a constrained tool planner. Return only one JSON object with "
+    "a non-empty 'steps' list. Each step must be an object with 'tool' and "
+    "'args'. Use only these tools and arguments:\n"
+    "{tools}\n"
+    "Do not execute anything. Do not add a confirmation or prose."
+)
+
+
+def planner_prompt(request: str) -> str:
+    """Build the provider prompt; the output is still untrusted."""
+    request = _text(request, "request", 1_000)
+    tools = json.dumps(TOOL_SPECS, ensure_ascii=False, sort_keys=True)
+    return (PLANNER_INSTRUCTION.format(tools=tools)
+            + "\n\nUser request: " + request)
+
+
+def _extract_json(payload):
+    if isinstance(payload, (dict, list)):
+        return payload
+    if not isinstance(payload, str):
+        raise ToolPlanError("provider must return JSON text or an object")
+    for start, char in enumerate(payload):
+        if char not in "[{":
+            continue
+        try:
+            value, _ = json.JSONDecoder().raw_decode(payload[start:])
+            return value
+        except ValueError:
+            continue
+    raise ToolPlanError("provider did not return valid JSON")
+
+
+def propose_plan(provider, request: str) -> list[dict]:
+    """Ask a provider for a plan and validate it. Never executes the plan.
+
+    The provider is untrusted: unknown tools, arguments, extra fields and
+    overlong plans are rejected by ``validate_plan``. A caller must still use
+    ``execute_plan(..., confirm=True)`` for any side effect.
+    """
+    if not callable(provider):
+        raise ToolPlanError("provider must be callable")
+    prompt = planner_prompt(request)
+    try:
+        raw = provider(prompt)
+    except Exception as exc:
+        raise ToolPlanError(f"provider failed: {exc}") from exc
+    value = _extract_json(raw)
+    if isinstance(value, dict):
+        if set(value) != {"steps"}:
+            raise ToolPlanError("provider plan must contain only 'steps'")
+        value = value["steps"]
+    return validate_plan(value)
+
 
 
 def _check_safety(session, text: str) -> None:

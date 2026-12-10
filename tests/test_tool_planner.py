@@ -6,6 +6,8 @@ from atomzero.tool_planner import (
     MAX_STEPS,
     ToolPlanError,
     execute_plan,
+    planner_prompt,
+    propose_plan,
     validate_plan,
 )
 
@@ -101,3 +103,41 @@ def test_task_complete_updates_state(session):
     assert result["status"] == "ok"
     assert result["results"][0]["result"]["completed"] is True
     assert session.human.data["tasks"][0]["status"] == "done"
+
+
+def test_propose_plan_parses_fenced_json_and_validates():
+    def provider(prompt: str) -> str:
+        assert "task_add" in prompt
+        return '```json\n{"steps": [{"tool": "time"}]}\n```'
+
+    plan = propose_plan(provider, "what time is it?")
+    assert plan == [{"tool": "time", "args": {}}]
+
+
+def test_propose_plan_rejects_untrusted_plans():
+    def unknown(prompt: str) -> str:
+        return '{"steps": [{"tool": "shell", "args": {"cmd": "dir"}}]}'
+
+    def extra(prompt: str) -> str:
+        return '{"steps": [{"tool": "time"}], "confirm": true}'
+
+    with pytest.raises(ToolPlanError):
+        propose_plan(unknown, "run a command")
+    with pytest.raises(ToolPlanError):
+        propose_plan(extra, "what time is it?")
+
+
+def test_propose_plan_does_not_execute_side_effects(session):
+    def provider(prompt: str) -> str:
+        return '{"steps": [{"tool": "task_add", "args": {"text": "buy milk"}}]}'
+
+    plan = propose_plan(provider, "add a task")
+    assert plan[0]["tool"] == "task_add"
+    assert session.human.data["tasks"] == []
+
+
+def test_planner_prompt_is_bounded_and_lists_tools():
+    prompt = planner_prompt("add a task")
+    assert "task_add" in prompt
+    assert "Return only one JSON object" in prompt
+
