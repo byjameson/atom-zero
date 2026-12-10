@@ -58,8 +58,12 @@
   `byjameson/atom-zero-1.5b-code-lora-v3-s13`; seeds 17 and 23 were
   relaunched after an adapter-path bug in the first eval attempt (same data,
   same 1,200 steps, no tuning). Per-seed JSONs upload to
-  `byjameson/atom-zero-46-results`. Gate: all 3 seeds clean
-  OOD-B >=10/28, OOD-A >=9/30, authored 24-task >=12/24, tool gate pass.
+  `byjameson/atom-zero-46-results`. **4.6 is rejected**: seed 13 scored
+  OOD-A 7/30 against the frozen 9/30 bar; the same run had clean OOD-B
+  12/28 and fresh 5/6. No seed or step tuning; seeds 17/23 and the
+  authored holdout finish for the internal record only. Gate for a future
+  candidate remains: all seeds clean OOD-B >=10/28, OOD-A >=9/30, authored
+  24-task >=12/24, tool gate pass.
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.
