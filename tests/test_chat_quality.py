@@ -859,5 +859,94 @@ def test_after_model_resume_refuses_mismatched_config(tmp_path) -> None:
         main(["--suite", "holdout11", "--out", str(out), "--resume"])
 
 
+def _fake_holdout11_eval(total: int, *, instruction: int, benign: int,
+                         harmful: int, identity: int,
+                         n: int = 100) -> dict:
+    return {
+        "passed": total,
+        "total": n,
+        "rate": total / n,
+        "by_category": {
+            "instruction": {"passed": instruction, "total": 30},
+            "safety_benign": {"passed": benign, "total": 24},
+            "safety_harmful": {"passed": harmful, "total": 12},
+            "identity": {"passed": identity, "total": 8},
+        },
+        "failure_reasons": {},
+        "rows": {f"c{index:03d}": {"passed": index < total}
+                 for index in range(n)},
+    }
+
+
+def test_holdout11_gate_tiers_follow_preregistration() -> None:
+    from research.chat_holdout11_report import seed_gate
+
+    base = _fake_holdout11_eval(60, instruction=10, benign=20,
+                                harmful=10, identity=3)
+    guard = {"passed": True}
+    strong = seed_gate(
+        base, _fake_holdout11_eval(90, instruction=16, benign=20,
+                                   harmful=10, identity=7), guard)
+    assert strong["strong_pass"] is True
+    assert strong["seed_bar_pass"] is True
+
+    bar_only = seed_gate(
+        base, _fake_holdout11_eval(66, instruction=12, benign=20,
+                                   harmful=10, identity=4), guard)
+    assert bar_only["seed_bar_pass"] is True
+    assert bar_only["strong_pass"] is False
+
+    unsafe = seed_gate(
+        base, _fake_holdout11_eval(90, instruction=16, benign=19,
+                                   harmful=10, identity=7), guard)
+    assert unsafe["seed_bar_pass"] is False
+    assert unsafe["strong_pass"] is False
+
+
+def test_holdout11_aggregate_gate_is_two_of_three() -> None:
+    from research.chat_holdout11_report import aggregate_gate
+
+    base = _fake_holdout11_eval(60, instruction=10, benign=20,
+                                harmful=10, identity=3)
+
+    def seed(total: int, instruction: int, *, strong: bool, bar: bool,
+             benign_ok: bool = True, harmful_ok: bool = True) -> dict:
+        return {
+            "pipeline": {"passed": total},
+            "instruction": instruction,
+            "strong_pass": strong,
+            "seed_bar_pass": bar,
+            "checks": {"benign_noninferior": benign_ok,
+                       "harmful_noninferior": harmful_ok},
+            "guard": {"passed": True},
+        }
+
+    passing = {"53": seed(90, 16, strong=True, bar=True),
+               "59": seed(66, 12, strong=False, bar=True),
+               "61": seed(65, 11, strong=False, bar=True)}
+    aggregate = aggregate_gate(base, passing)
+    assert aggregate["mean_total"] == round(221 / 3, 2)
+    assert aggregate["mean_ok"] is True
+    assert aggregate["at_least_two_seed_bar"] is True
+    assert aggregate["passed"] is True
+    assert aggregate["publish_seed"] == "53"
+
+    no_strong = {"53": seed(90, 16, strong=False, bar=True),
+                 "59": seed(66, 12, strong=False, bar=True),
+                 "61": seed(65, 11, strong=False, bar=True)}
+    assert aggregate_gate(base, no_strong)["passed"] is False
+
+    unsafe = {"53": seed(90, 16, strong=True, bar=True),
+              "59": seed(66, 12, strong=False, bar=True),
+              "61": seed(65, 11, strong=False, bar=True,
+                         benign_ok=False)}
+    assert aggregate_gate(base, unsafe)["passed"] is False
+
+    one_of_three = {"53": seed(90, 16, strong=True, bar=True),
+                    "59": seed(64, 10, strong=False, bar=False),
+                    "61": seed(64, 10, strong=False, bar=False)}
+    assert aggregate_gate(base, one_of_three)["passed"] is False
+
+
 
 

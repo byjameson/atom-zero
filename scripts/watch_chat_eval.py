@@ -51,44 +51,63 @@ def remote_files() -> set[str]:
         return set()
 
 
-def instance_alive() -> bool:
+DEAD_STATUSES = {"stopped", "exited", "destroyed", "error", "failed"}
+
+
+def instance_status() -> str:
+    """Return the instance status, 'missing', or 'unknown'."""
     proc = subprocess.run(
-        ["vastai", "--api-key", VAST_KEY, "show", "instances", "--raw"],
+        ["vastai", "--api-key", VAST_KEY, "show", "instance",
+         str(INSTANCE), "--raw"],
         capture_output=True, text=True)
-    if proc.returncode != 0:
-        return True
     try:
         payload = json.loads(proc.stdout)
     except json.JSONDecodeError:
-        return True
-    rows = payload.get("instances") if isinstance(payload, dict) else payload
-    for row in rows:
-        if int(row.get("id") or 0) == INSTANCE:
-            return str(row.get("actual_status")) in (
-                "running", "loading", "creating", "scheduling")
-    return False
+        return "unknown"
+    if proc.returncode != 0:
+        rows = payload.get("instances") if isinstance(payload, dict) else None
+        return "missing" if rows is None else "unknown"
+    if not isinstance(payload, dict) or not payload:
+        return "unknown"
+    return str(payload.get("actual_status") or "unknown")
+
+
+ALIVE_STATUSES = {"created", "scheduling", "loading", "running"}
 
 
 def main() -> int:
     start = time.time()
     last = None
+    seen_alive = False
     while True:
         files = remote_files()
-        alive = instance_alive()
+        status = instance_status()
+        if status in ALIVE_STATUSES:
+            seen_alive = True
+        dead = seen_alive and (status == "missing" or status in DEAD_STATUSES)
         done = "chat_eval_done.json" in files
-        state = (sorted(files & EXPECTED), done, alive)
+        state = (sorted(files & EXPECTED), done, status, dead)
         if state != last:
-            print("files", sorted(files), "alive", alive, flush=True)
+            print("files", sorted(files), "status", status,
+                  "seen_alive", seen_alive, flush=True)
             last = state
         if done:
             path = hf_hub_download(REPO, "chat_eval_done.json",
                                    repo_type="model",
                                    local_dir=str(ROOT / "tmp" / "chat_eval"),
                                    token=TOKEN, force_download=True)
-            print("CHAT_EVAL_DONE", Path(path).read_text(encoding="utf-8"),
-                  flush=True)
-            return 0
-        if not alive:
+            text = Path(path).read_text(encoding="utf-8")
+            try:
+                finished = int(json.loads(text).get("finished_epoch") or 0)
+            except (json.JSONDecodeError, TypeError, ValueError):
+                finished = 0
+            if finished < start - 600:
+                print("STALE_DONE ignored finished", finished,
+                      "watcher_start", int(start), flush=True)
+            else:
+                print("CHAT_EVAL_DONE", text, flush=True)
+                return 0
+        if dead:
             print("INSTANCE_GONE files", sorted(files), flush=True)
             if "jobs/job_schat-eval.log" in files:
                 path = hf_hub_download(
@@ -100,7 +119,8 @@ def main() -> int:
                       flush=True)
             return 1
         if time.time() - start > TIMEOUT_S:
-            print("TIMEOUT files", sorted(files), flush=True)
+            print("TIMEOUT files", sorted(files), "status", status,
+                  flush=True)
             return 2
         time.sleep(POLL_S)
 
