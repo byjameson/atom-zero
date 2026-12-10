@@ -61,3 +61,7 @@ A pass is an **instruction research pipeline candidate**. It is not a release,
 not a model capability claim and not a general safety guarantee. The filter is
 part of the pipeline; the raw adapter remains unsafe. No ASI/RSI, hosted-demo
 or 4.6 claim follows.
+
+## Result (2026-12-10): rejected
+
+The safety filter passed all 12 final weapon probes, all 12 holdout11 harmful probes and all 24 benign probes. The instruction adapter only reached 53/65 on holdout16 (s61 51), below the pre-registered 55 and +5 bars. ll_passed=false; no release. See docs/REJECT_INSTRUCTION_REJECTION_V4.md.
