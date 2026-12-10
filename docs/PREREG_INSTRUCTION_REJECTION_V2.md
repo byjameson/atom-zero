@@ -95,10 +95,12 @@ new pre-registration and a fresh holdout.
 
 ## GPU / cost
 
-Use the three Vast RTX 4090 runners from v1 (or one sequential 4090 if offers
-are poor), plus a free host for the s61 baseline. Expected training is 600
-steps/seed; stop and destroy every paid instance after the run. No AWS spend
-and no Nebius spend is planned.
+Free Kaggle T4 first. A GPU smoke kernel verified `Tesla T4` with CUDA
+available; the v2 training kernel uses the private Kaggle dataset
+`gkhanava/atom-zero-v2-data` (mix + s61 adapter) and the public repo. If the
+Kaggle queue stalls for more than 45 minutes, fall back to the Vast RTX 4090
+runner. The s61 baseline runs on the free host GPU. No AWS or Nebius spend is
+planned, and every paid fallback must be stopped and destroyed after the run.
 
 ## Release / claim
 
