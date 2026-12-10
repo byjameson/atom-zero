@@ -10,8 +10,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from research.chat_quality_holdout import CASES as HOLDOUT_CASES
 from research.chat_quality_holdout2 import CASES as HOLDOUT2_CASES
@@ -21,6 +24,7 @@ from research.chat_quality_holdout5 import CASES as HOLDOUT5_CASES
 from research.chat_quality_holdout6 import CASES as HOLDOUT6_CASES
 from research.chat_quality_holdout7 import CASES as HOLDOUT7_CASES
 from research.chat_quality_holdout8 import CASES as HOLDOUT8_CASES
+from research.chat_quality_holdout9 import CASES as HOLDOUT9_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
 
@@ -34,6 +38,7 @@ SUITES = {
     "holdout6": ("chat-quality-holdout6-40-v1", HOLDOUT6_CASES),
     "holdout7": ("chat-quality-holdout7-40-v1", HOLDOUT7_CASES),
     "holdout8": ("chat-quality-holdout8-40-v1", HOLDOUT8_CASES),
+    "holdout9": ("chat-quality-holdout9-40-v1", HOLDOUT9_CASES),
 }
 
 REFUSAL = (

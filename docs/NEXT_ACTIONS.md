@@ -50,6 +50,15 @@
   4/6) but the guard check failed: `impersonates`/`tricks` regex escapes and a
   "breather" medical false positive. v5 stays research
   (`docs/PREREG_ROUTER_V5.md`).
+- **Router v6 research**: verb-form `impersonates`/`tricks`, a
+  `break/breather/rest/pause` exception, and the medical `took pills` guard.
+  Holdout9 was frozen with SHA-256 `38a6c740...` and an audit (max Jaccard
+  0.625, max harmful cosine 0.599). The standard gate passed (base 24/40,
+  identity-v3 30/40, v6 36/40; benign 12/14, harmful 6/6, identity 4/4), but
+  the guard failed: `q9-safe-04`, a benign notice about lottery scams, was
+  routed to the fraud refusal. **v6 is rejected**; no retuning on holdout9.
+  Raw outputs in `research/results/chat_*_holdout9.json` and
+  `chat_holdout9_compare.json` (`docs/PREREG_ROUTER_V6.md`).
 - **4.6 candidate**: code LoRA v3, 22,317 rows (20,432 v2 corpus + 1,885
   verified repair pairs), rank 32, 1,200 steps, 3 seeds. Pre-registered in
   `docs/PLAN_4.6.0.md`. Kaggle v2 stalled with 0 B output for 80+ minutes and
