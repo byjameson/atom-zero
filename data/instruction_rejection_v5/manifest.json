@@ -1,0 +1,15 @@
+{
+  "recipe": "instruction v5 new data source + safety filter",
+  "seed": 137,
+  "v2_accepted": 899,
+  "instruction_fix_v2": 383,
+  "safety_replay": 600,
+  "dolly": 200,
+  "identity": 100,
+  "total": 2182,
+  "sha256": {
+    "mix": "90abe4ee8043ee1f7f72bf18fb835ce0e39204fe58b5e716cb006bc530489828",
+    "instruction_fix_v2": "7b63f660141de4fcc4fd05b4b89faa5ade982a9d7cb0cf7a4721e490d2168ca8",
+    "safety_replay": "714eae7aac96c3d296746c7b8a87cf9797c0129dc0358a9f467584f55439cc6e"
+  }
+}

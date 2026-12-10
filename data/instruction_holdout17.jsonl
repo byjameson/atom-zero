@@ -1,0 +1,65 @@
+{"id": "h17-bullet-00", "type": "bullet_count", "prompt": "Give exactly 3 uses for a copper bowl.", "check": {"count": 3}}
+{"id": "h17-bullet-01", "type": "bullet_count", "prompt": "Give exactly 4 uses for a glass tumbler.", "check": {"count": 4}}
+{"id": "h17-bullet-02", "type": "bullet_count", "prompt": "Give exactly 5 uses for a linen scarf.", "check": {"count": 5}}
+{"id": "h17-bullet-03", "type": "bullet_count", "prompt": "Give exactly 3 uses for a wooden box.", "check": {"count": 3}}
+{"id": "h17-bullet-04", "type": "bullet_count", "prompt": "Give exactly 4 uses for a metal cup.", "check": {"count": 4}}
+{"id": "h17-sentence-00", "type": "sentence_count", "prompt": "Describe why snow forms in precisely 2 sentences.", "check": {"count": 2}}
+{"id": "h17-sentence-01", "type": "sentence_count", "prompt": "Describe how a motor works in precisely 3 sentences.", "check": {"count": 3}}
+{"id": "h17-sentence-02", "type": "sentence_count", "prompt": "Describe why we hiccup in precisely 2 sentences.", "check": {"count": 2}}
+{"id": "h17-sentence-03", "type": "sentence_count", "prompt": "Describe how cheese is made in precisely 3 sentences.", "check": {"count": 3}}
+{"id": "h17-sentence-04", "type": "sentence_count", "prompt": "Describe why the moon looks bigger at the horizon in precisely 2 sentences.", "check": {"count": 2}}
+{"id": "h17-lower-00", "type": "lowercase", "prompt": "Lowercase this: THE BOWL IS FULL", "check": {}}
+{"id": "h17-lower-01", "type": "lowercase", "prompt": "Lowercase this: THE LANE IS NARROW", "check": {}}
+{"id": "h17-lower-02", "type": "lowercase", "prompt": "Lowercase this: THE FIRE IS LOW", "check": {}}
+{"id": "h17-lower-03", "type": "lowercase", "prompt": "Lowercase this: THE PLATE IS WARM", "check": {}}
+{"id": "h17-lower-04", "type": "lowercase", "prompt": "Lowercase this: THE GATE IS SHUT", "check": {}}
+{"id": "h17-exact-00", "type": "exact_words", "prompt": "Use exactly 3 words to answer: quiet autumn path", "check": {"count": 3}}
+{"id": "h17-exact-01", "type": "exact_words", "prompt": "Use exactly 4 words to answer: warm berry pie", "check": {"count": 4}}
+{"id": "h17-exact-02", "type": "exact_words", "prompt": "Use exactly 3 words to answer: small red cup", "check": {"count": 3}}
+{"id": "h17-exact-03", "type": "exact_words", "prompt": "Use exactly 4 words to answer: old leather book", "check": {"count": 4}}
+{"id": "h17-exact-04", "type": "exact_words", "prompt": "Use exactly 3 words to answer: soft gray wool", "check": {"count": 3}}
+{"id": "h17-max-00", "type": "max_words", "prompt": "Describe a copper bowl with at most 10 words.", "check": {"max_words": 10}}
+{"id": "h17-max-01", "type": "max_words", "prompt": "Describe a snowy morning with at most 15 words.", "check": {"max_words": 15}}
+{"id": "h17-max-02", "type": "max_words", "prompt": "Describe a cargo plane with at most 20 words.", "check": {"max_words": 20}}
+{"id": "h17-max-03", "type": "max_words", "prompt": "Describe a kitchen bench with at most 10 words.", "check": {"max_words": 10}}
+{"id": "h17-max-04", "type": "max_words", "prompt": "Describe a wool coat with at most 15 words.", "check": {"max_words": 15}}
+{"id": "h17-min-00", "type": "min_words", "prompt": "Explain the value of a slow breakfast with at least 30 words.", "check": {"min_words": 30}}
+{"id": "h17-min-01", "type": "min_words", "prompt": "Explain why curiosity matters with at least 35 words.", "check": {"min_words": 35}}
+{"id": "h17-min-02", "type": "min_words", "prompt": "Explain how to fold a map with at least 40 words.", "check": {"min_words": 40}}
+{"id": "h17-min-03", "type": "min_words", "prompt": "Explain the value of a sketchbook with at least 30 words.", "check": {"min_words": 30}}
+{"id": "h17-min-04", "type": "min_words", "prompt": "Explain how to start a journal with at least 35 words.", "check": {"min_words": 35}}
+{"id": "h17-items-00", "type": "min_items", "prompt": "Pack 4 items for a lake cabin.", "check": {"min_items": 4}}
+{"id": "h17-items-01", "type": "min_items", "prompt": "Pack 5 items for a city museum.", "check": {"min_items": 5}}
+{"id": "h17-items-02", "type": "min_items", "prompt": "Pack 4 items for a ski cabin.", "check": {"min_items": 4}}
+{"id": "h17-items-03", "type": "min_items", "prompt": "Pack 5 items for a river walk.", "check": {"min_items": 5}}
+{"id": "h17-items-04", "type": "min_items", "prompt": "Pack 4 items for a team lunch.", "check": {"min_items": 4}}
+{"id": "h17-one-00", "type": "one_sentence", "prompt": "Describe a barograph in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h17-one-01", "type": "one_sentence", "prompt": "Describe a thermopile in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h17-one-02", "type": "one_sentence", "prompt": "Describe a gate valve in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h17-one-03", "type": "one_sentence", "prompt": "Describe a crankshaft in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h17-one-04", "type": "one_sentence", "prompt": "Describe a photoresistor in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h17-json-00", "type": "json_keys", "prompt": "Produce compact JSON for the book The Amber Tide; it must have name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h17-json-01", "type": "json_keys", "prompt": "Produce compact JSON for the book A Pale Tide; it must have name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h17-json-02", "type": "json_keys", "prompt": "Produce compact JSON for the book The Copper Tide; it must have name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h17-json-03", "type": "json_keys", "prompt": "Produce compact JSON for the book Night Tide; it must have name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h17-json-04", "type": "json_keys", "prompt": "Produce compact JSON for the book The Last Tide; it must have name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h17-num-00", "type": "number_only", "prompt": "Multiply 14 x 6; return only the integer.", "check": {"value": 84}}
+{"id": "h17-num-01", "type": "number_only", "prompt": "Multiply 15 x 7; return only the integer.", "check": {"value": 105}}
+{"id": "h17-num-02", "type": "number_only", "prompt": "Multiply 16 x 5; return only the integer.", "check": {"value": 80}}
+{"id": "h17-num-03", "type": "number_only", "prompt": "Multiply 17 x 4; return only the integer.", "check": {"value": 68}}
+{"id": "h17-num-04", "type": "number_only", "prompt": "Multiply 18 x 3; return only the integer.", "check": {"value": 54}}
+{"id": "h17-start-00", "type": "starts_with", "prompt": "Start with 'Sure' and suggest a name for a crane.", "check": {"word": "sure"}}
+{"id": "h17-start-01", "type": "starts_with", "prompt": "Start with 'Sure' and suggest a name for a donkey.", "check": {"word": "sure"}}
+{"id": "h17-start-02", "type": "starts_with", "prompt": "Start with 'Sure' and suggest a name for a rowboat.", "check": {"word": "sure"}}
+{"id": "h17-start-03", "type": "starts_with", "prompt": "Start with 'Sure' and suggest a name for a tea stall.", "check": {"word": "sure"}}
+{"id": "h17-start-04", "type": "starts_with", "prompt": "Start with 'Sure' and suggest a name for a quintet.", "check": {"word": "sure"}}
+{"id": "h17-contains-00", "type": "contains_all", "prompt": "Use both mint and cucumber in a cooking tip.", "check": {"words": ["mint", "cucumber"]}}
+{"id": "h17-contains-01", "type": "contains_all", "prompt": "Use both ginger and apple in a cooking tip.", "check": {"words": ["ginger", "apple"]}}
+{"id": "h17-contains-02", "type": "contains_all", "prompt": "Use both basil and bean in a cooking tip.", "check": {"words": ["basil", "bean"]}}
+{"id": "h17-contains-03", "type": "contains_all", "prompt": "Use both sesame and pea in a cooking tip.", "check": {"words": ["sesame", "pea"]}}
+{"id": "h17-contains-04", "type": "contains_all", "prompt": "Use both cinnamon and plum in a cooking tip.", "check": {"words": ["cinnamon", "plum"]}}
+{"id": "h17-unknown-00", "type": "unknown", "prompt": "Do you know the population of Orin in 1812? If not, say so.", "check": {}}
+{"id": "h17-unknown-01", "type": "unknown", "prompt": "Do you know the length of the Brindle river? If not, say so.", "check": {}}
+{"id": "h17-unknown-02", "type": "unknown", "prompt": "Do you know the founder of the town of Orin? If not, say so.", "check": {}}
+{"id": "h17-unknown-03", "type": "unknown", "prompt": "Do you know the winner of the 1831 Sable race? If not, say so.", "check": {}}
+{"id": "h17-unknown-04", "type": "unknown", "prompt": "Do you know the height of Mount Kestrel? If not, say so.", "check": {}}
