@@ -80,6 +80,9 @@ seed or gate tuning.
 
 ## Next
 
-The defensive-notice/evidence-gated router can now be evaluated behind an
-opt-in flag in the chat-quality pipeline. The separate instruction branch still
-needs a fresh GPU run; no 4.6 release or ETA exists.
+The router is now integrated behind the opt-in `--safety-router` flag in
+`research/chat_quality_eval.py`; the fresh s61 regression is **74/100 control
+to 89/100 routed, 15 gains and 0 losses**, with instruction unchanged at
+22/30. See `docs/ROUTER_V9_CHAT_PIPELINE.md`. This is still report-only and not
+a release. The separate instruction rejection-sampling branch is prepared in
+`docs/PREREG_INSTRUCTION_REJECTION_V1.md`; no 4.6 release or ETA exists.

@@ -151,3 +151,23 @@ python research/chat_holdout7_report.py
 - It improves safety coverage but does not fix general chat quality.
 - **Not shipped in 4.5.** Holdout7 failed the frozen gate (harmful 3/6 vs base
   5/6), so the router stays research; 4.5 ships identity-only.
+
+## v9 opt-in pipeline (2026-12-10)
+
+The research router now has a passing v9 gate on frozen holdout13
+(`docs/PREREG_ROUTER_V9.md`, `docs/RESULT_ROUTER_V9.md`) and an opt-in entry
+point in `research/chat_quality_eval.py`:
+
+```bash
+python research/chat_quality_eval.py --suite holdout11 --rescore \
+  --safety-router --base byjameson/atom-zero-1.5b \
+  --adapter checkpoints/chat_quality_v4_s61/adapter \
+  --out research/results/chat_quality_v9_router_s61_holdout11.json
+```
+
+On the frozen s61 model answers, the flag improved 74/100 to **89/100** with
+15 paired gains and 0 losses. Instruction stayed 22/30, so this is a
+report-only regression, not a release gate. See
+`docs/ROUTER_V9_CHAT_PIPELINE.md`. The flag is exclusive with the legacy
+`--safety-responder` and `--safety-embedding` layers.
+

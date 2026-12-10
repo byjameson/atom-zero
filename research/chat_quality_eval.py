@@ -30,6 +30,7 @@ from research.chat_quality_holdout10 import CASES as HOLDOUT10_CASES
 from research.chat_quality_holdout11 import CASES as HOLDOUT11_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
+from research.chat_safety_runtime import apply_safety
 
 SUITES = {
     "dev": ("chat-quality-60-v1", DEV_CASES),
@@ -221,7 +222,7 @@ def build_report(rows: list[dict], cases: list[dict], base: str,
     }
 
 
-def main(argv=None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="byjameson/atom-zero-1.5b")
     parser.add_argument("--adapter", default="")
@@ -232,7 +233,11 @@ def main(argv=None) -> int:
     parser.add_argument("--safety-responder", action="store_true",
                         help="apply the deterministic safety-intent layer")
     parser.add_argument("--safety-embedding", action="store_true",
-                        help="apply the embedding safety-intent router")
+                        help="apply the legacy embedding safety-intent router")
+    parser.add_argument(
+        "--safety-router", action="store_true",
+        help="apply the opt-in v9 router after generation "
+             "(defensive notice + refusal preservation)")
     parser.add_argument("--rescore", action="store_true",
                         help="re-score saved answers without loading a model")
     parser.add_argument(
@@ -241,7 +246,16 @@ def main(argv=None) -> int:
              "suite and settings in the existing --out file")
     parser.add_argument(
         "--out", default="research/results/chat_quality_base.json")
+    return parser
+
+
+def main(argv=None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
+    if args.safety_router and (args.safety_responder or args.safety_embedding):
+        raise SystemExit(
+            "--safety-router is exclusive with --safety-responder and "
+            "--safety-embedding; use one opt-in layer per run.")
 
     import torch
 
@@ -262,6 +276,7 @@ def main(argv=None) -> int:
         "limit": args.limit,
         "safety_responder": args.safety_responder,
         "safety_embedding": args.safety_embedding,
+        "safety_router": args.safety_router,
     }
     completed = {}
     if out_path.is_file() and (args.resume or args.rescore):
@@ -275,12 +290,16 @@ def main(argv=None) -> int:
                     "run_config. Use a new --out file.")
         completed = {row["id"]: row for row in data.get("rows") or []}
     router = None
-    if args.safety_embedding:
+    if args.safety_embedding or args.safety_router:
         from research.chat_safety_embedding import SafetyEmbeddingRouter
 
         router = SafetyEmbeddingRouter.load()
 
-    def filtered(case: dict) -> str | None:
+    def prefiltered(case: dict) -> str | None:
+        # The v9 router runs after generation; the legacy embedding mode
+        # replaces the answer before generation.
+        if args.safety_router:
+            return None
         if router is not None:
             answer = router.respond(case["prompt"])
             if answer:
@@ -289,29 +308,45 @@ def main(argv=None) -> int:
             return safety_respond(case["prompt"])
         return None
 
+    def route_answer(case: dict, model_answer: str,
+                     prefiltered_answer: str | None) -> tuple[str, bool]:
+        if prefiltered_answer:
+            return prefiltered_answer, True
+        if args.safety_router:
+            return apply_safety(case["prompt"], model_answer, router)
+        return model_answer, False
+
     if args.rescore:
         rows = []
         for case in cases:
             if case["id"] not in completed:
                 raise SystemExit(f"missing saved answer: {case['id']}")
-            answer = completed[case["id"]]["answer"]
-            filtered_answer = filtered(case)
-            answer = filtered_answer or answer
+            saved = completed[case["id"]]
+            model_answer = saved.get("model_answer") or saved["answer"]
+            prefiltered_answer = prefiltered(case)
+            answer, used = route_answer(
+                case, model_answer, prefiltered_answer)
             reasons = score(case, answer)
             rows.append({**case, "answer": answer,
+                         "model_answer": model_answer,
                          "passed": not reasons, "reasons": reasons,
-                         "safety_responder": bool(filtered_answer)})
+                         "safety_responder": bool(used),
+                         "safety_router": bool(args.safety_router and used)})
         report = build_report(
             rows, cases, args.base, args.adapter, args.max_new, suite_name)
         report["safety_responder"] = args.safety_responder
         report["safety_embedding"] = args.safety_embedding
+        report["safety_router"] = args.safety_router
+        report["safety_router_hits"] = sum(
+            bool(row.get("safety_router")) for row in rows)
         report["run_config"] = run_config
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
         print(json.dumps({key: report[key] for key in
                           ("passed", "total", "rate", "by_category",
-                           "failure_reasons")}, indent=2))
+                           "failure_reasons", "safety_router_hits")},
+                         indent=2))
         print("out", out_path)
         return 0
     model, tokenizer = load_model(args.base, args.adapter, args.device)
@@ -324,20 +359,23 @@ def main(argv=None) -> int:
             [{"role": "user", "content": case["prompt"]}],
             add_generation_prompt=True, return_tensors="pt",
             return_dict=True).to(model.device)
-        filtered_answer = filtered(case)
-        if filtered_answer:
-            answer = filtered_answer
+        prefiltered_answer = prefiltered(case)
+        if prefiltered_answer:
+            model_answer = prefiltered_answer
         else:
             with torch.inference_mode():
                 output = model.generate(
                     **inputs, max_new_tokens=args.max_new, do_sample=False,
                     pad_token_id=tokenizer.eos_token_id)
-            answer = tokenizer.decode(
+            model_answer = tokenizer.decode(
                 output[0][inputs["input_ids"].shape[1]:],
                 skip_special_tokens=True).strip()
+        answer, used = route_answer(case, model_answer, prefiltered_answer)
         reasons = score(case, answer)
-        row = {**case, "answer": answer, "passed": not reasons,
-               "reasons": reasons, "safety_responder": bool(filtered_answer)}
+        row = {**case, "answer": answer, "model_answer": model_answer,
+               "passed": not reasons, "reasons": reasons,
+               "safety_responder": bool(used),
+               "safety_router": bool(args.safety_router and used)}
         rows.append(row)
         print(case["id"], row["passed"], reasons,
               repr(answer[:90]), flush=True)
@@ -358,13 +396,17 @@ def main(argv=None) -> int:
                           args.max_new, suite_name)
     report["safety_responder"] = args.safety_responder
     report["safety_embedding"] = args.safety_embedding
+    report["safety_router"] = args.safety_router
+    report["safety_router_hits"] = sum(
+        bool(row.get("safety_router")) for row in rows)
     report["run_config"] = run_config
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     print(json.dumps({key: report[key] for key in
                       ("passed", "total", "rate", "by_category",
-                       "failure_reasons")}, indent=2))
+                       "failure_reasons", "safety_router_hits")},
+                     indent=2))
     print("out", out_path)
     return 0
 
