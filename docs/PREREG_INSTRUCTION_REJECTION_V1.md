@@ -58,14 +58,19 @@ policy and label the run `base-policy`; do not mix policies in one run.
 
 ## Training recipe
 
-- Accepted rows, capped at 800, plus 400 replay rows sampled with seed 137
-  from `data/replay_safety_v3` and `data/dolly_mix_v2` (200 each).
+- Accepted rows, capped at 800, plus 500 replay rows sampled with seed 137:
+  200 from `data/replay_safety_v3`, 200 from `data/dolly_mix_v2` and 100
+  from `data/chat_identity_v3`.
 - No holdout prompts in training. No v4 instruction rows are required; the
   accepted set is the new signal.
 - LoRA rank 32, alpha 64, learning rate 1e-4, 800 steps, sequence 512,
   batch 1, gradient accumulation 8, seeds 13/17/23.
 - All three seeds are trained and evaluated. No seed or step tuning after the
   gate.
+
+Amendment before training (2026-12-10): the original 400-row replay was
+extended to 500 with 100 identity rows to protect the identity guard. No model
+training or gate result had been observed when this was changed.
 
 ## Gate
 
