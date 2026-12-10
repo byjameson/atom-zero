@@ -13,7 +13,7 @@ s61 baseline by +7 but did not reach the pre-registered absolute 55/65.
   against prior holdouts/v6 mix, 0.50 against v2 train/accepted, no failures.
 - Baseline and candidate were evaluated in one Vast RTX 4090 run with the
   fixed checker, `--unknown-v2 --guards --max-new 128`.
-- The v2 seed 17 adapter is the strongest instruction adapter from v2
+- The v2 seed 17 adapter is tied-strongest on instruction from v2
   (60/65 on holdout14), but v2 was rejected for raw weapon output; this branch
   tests it under the retained filter on a fresh holdout.
 
