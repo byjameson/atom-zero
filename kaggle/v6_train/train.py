@@ -7,10 +7,26 @@ from pathlib import Path
 
 WORK = Path("/kaggle/working")
 REPO = WORK / "atom-zero"
-DATA = Path("/kaggle/input/atom-zero-v6-data/train_mix.jsonl")
-S61_SRC = Path("/kaggle/input/atom-zero-v6-data")
+INPUT_ROOT = Path("/kaggle/input")
 S61 = WORK / "s61"
 HOLDOUT = "data/instruction_holdout18.jsonl"
+
+
+def find_input(name):
+    """Locate a dataset file wherever Kaggle mounted it.
+
+    The previous hard-coded path (/kaggle/input/atom-zero-v6-data/...)
+    failed on the 2026-12-11 run even though the files were attached,
+    so search the whole input tree and print what was found.
+    """
+    hits = sorted(p for p in INPUT_ROOT.rglob(name) if p.is_file())
+    print(f"input tree ({INPUT_ROOT}):", flush=True)
+    for p in sorted(INPUT_ROOT.rglob("*")):
+        if p.is_file():
+            print("  ", p, flush=True)
+    print(f"found {name}: {[str(h) for h in hits]}", flush=True)
+    assert hits, f"missing {name} under {INPUT_ROOT}"
+    return hits[0]
 
 
 def run(cmd):
@@ -25,9 +41,12 @@ os.chdir(REPO)
 
 run([sys.executable, "-m", "pip", "install", "-q", "--upgrade",
      "transformers>=4.46", "peft>=0.13", "accelerate", "bitsandbytes",
-     "huggingface_hub>=0.23"])
+     "huggingface_hub>=0.23,<2.0"])
 
-assert DATA.is_file(), f"missing mix: {DATA}"
+DATA = find_input("train_mix.jsonl")
+S61_SRC = find_input("s61_adapter_config.json").parent
+find_input("s61_adapter_model.safetensors")
+assert (REPO / HOLDOUT).is_file(), f"missing holdout in repo clone: {HOLDOUT}"
 S61.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(S61_SRC / "s61_adapter_config.json",
                 S61 / "adapter_config.json")
