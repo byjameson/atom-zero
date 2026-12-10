@@ -80,6 +80,20 @@ counts above come from that log. An eval-only rerun of seed 13 and the
 already-running seeds 17/23 are being completed for the internal record
 only. They cannot reopen 4.6 under this pre-registration.
 
+### Seed results (2026-12-10)
+
+| seed | OOD-A 11-40 | clean OOD-B 41-70 | fresh 6 | tool gate | authored 24 |
+|---|---:|---:|---:|---|---:|
+| 13 | **7/30 fail** | 12/28 | 6/6 | pass | pending |
+| 17 | pending | pending | pending | pending | pending |
+| 23 | 13/30 | 13/28 | 4/6 | pass | pending |
+
+Seed 23 individually clears the two MBPP bars and the tool gate, but seed 13
+misses OOD-A. Under the frozen rule the candidate is rejected regardless of
+the remaining seeds. The authored rerun uses the 24-task holdout without the
+`--split` filter, which had incorrectly selected zero tasks on the first
+attempt; the measurement is being repeated for the record.
+
 ## Claim policy
 
 A pass is a narrow code-repair result on held-out MBPP slices and 24 authored

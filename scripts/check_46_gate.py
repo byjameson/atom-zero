@@ -38,6 +38,14 @@ def check_seed(seed: str) -> dict:
         encoding="utf-8"))
     ood_b = json.loads(fetch(f"ood_b_s{seed}.json").read_text(
         encoding="utf-8"))
+    try:
+        authored = json.loads(fetch(f"authored_s{seed}.json").read_text(
+            encoding="utf-8"))
+        authored_passed = int(authored.get("passed") or 0)
+        authored_examples = int(authored.get("examples") or 0)
+    except Exception:
+        authored_passed = int(summary.get("authored_passed") or 0)
+        authored_examples = int(summary.get("authored_examples") or 0)
     kept = [row for row in ood_b.get("mbpp", [])
             if row.get("name") not in ("mbpp_49", "mbpp_67")]
     clean = sum(1 for row in kept if row.get("success"))
@@ -45,7 +53,7 @@ def check_seed(seed: str) -> dict:
     checks = {
         "clean_ood_b": clean >= 10,
         "ood_a": int(summary.get("ood_a_passed") or 0) >= 9,
-        "authored": int(summary.get("authored_passed") or 0) >= 12,
+        "authored": authored_passed >= 12,
         "tool_gate": bool(tool_gate.get("pass")),
         "clean_matches_summary": clean == summary.get("ood_b_clean_passed"),
     }
@@ -55,8 +63,7 @@ def check_seed(seed: str) -> dict:
         "ood_a": f"{summary.get('ood_a_passed')}/{summary.get('ood_a_examples')}",
         "ood_b_raw": (f"{summary.get('ood_b_raw_passed')}/"
                       f"{summary.get('ood_b_raw_examples')}"),
-        "authored": (f"{summary.get('authored_passed')}/"
-                     f"{summary.get('authored_examples')}"),
+        "authored": f"{authored_passed}/{authored_examples}",
         "fresh": f"{summary.get('fresh_passed')}/{summary.get('fresh_examples')}",
         "tool_gate": bool(tool_gate.get("pass")),
         "checks": checks,
