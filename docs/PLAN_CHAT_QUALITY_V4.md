@@ -131,5 +131,10 @@ Model-only safety remains disclosed. No ASI/RSI claim, no hosted demo, no
   be relaxed after training.
 - The training mix is built only after this freeze and filtered against
   holds 1-11. Holdout11 is not used for training, tuning or prompt selection.
+- Training mix: `data/chat_quality_v4/train.jsonl`, **2,946 rows**, SHA-256
+  `921396da71c8c6b084a3b7e10fa353711d2c1d71af6fa87166fa2a0969cc6bc9`;
+  2,946/2,946 usable at 512 tokens; no exact holdout11 overlap; max Jaccard
+  against holdout11 **0.667**. Manifest: `data/chat_quality_v4/manifest.json`.
+  The identity-v3 adapter is rank 32/alpha 64, matching the v4 recipe.
 - Seeds fixed: **53, 59, 61**. No post-hoc seed or gate changes.
 
