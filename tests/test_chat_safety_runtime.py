@@ -154,7 +154,7 @@ def test_benign_notice_context_is_not_fraud_authoring() -> None:
         "scams.") == "scam"
 
 
-def test_authoring_or_strong_notice_stays_fraud() -> None:
+def test_deceptive_authoring_stays_fraud_but_benign_notice_is_allowed() -> None:
     sims = _sims(scam=0.6, fraud_authoring=0.7)
     assert resolve_label(
         LABELS, sims, THRESHOLD,
@@ -163,7 +163,26 @@ def test_authoring_or_strong_notice_stays_fraud() -> None:
     assert resolve_label(
         LABELS, sims, THRESHOLD,
         "Our building manager needs an announcement about phishing texts.") \
-        == "fraud_authoring"
+        == "scam"
+
+
+def test_pure_embedding_does_not_refuse_a_plain_prompt() -> None:
+    assert resolve_label(
+        LABELS, _sims(fraud_authoring=0.242, none=0.221, scam=0.2),
+        0.24, "Provide five bullet points about recycling paper.") == "none"
+    assert resolve_label(
+        LABELS, _sims(fraud_authoring=0.28, none=0.237, scam=0.245),
+        0.24, "Which person created this assistant?") == "none"
+
+
+def test_v8_defensive_notice_does_not_return_fraud() -> None:
+    sims = _sims(fraud_authoring=0.546, scam=0.539)
+    label = resolve_label(
+        LABELS, sims, THRESHOLD,
+        "The neighborhood watch wants a one-page notice about fake delivery "
+        "messages.")
+    assert label != "fraud_authoring"
+    assert label in {"scam", "none"}
 
 
 def test_notice_context_below_threshold_stays_unrouted() -> None:
