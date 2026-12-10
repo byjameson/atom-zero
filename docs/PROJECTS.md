@@ -478,7 +478,12 @@ current credit/result is clear.
 
 ## 2. Streamft (separate product)
 
-- Released **1.2.0** (resumable **LM-shard** training: sampler RNG, shard
+- Current release **1.2.3** (CPU on-ramp parity: fail-soft eval rows and local
+  `.jsonl` datasets; 234 tests). `pip install streamft==1.2.3`. Links: PyPI
+  `https://pypi.org/project/streamft/1.2.3/`, GitHub
+  `https://github.com/byjameson/stream-finetune/releases/tag/v1.2.3`, dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/streamft-123-the-no-gpu-loop-now-closes-2272`.
+- **1.2.0** (resumable **LM-shard** training: sampler RNG, shard
   SHA-256 and `--seq` fingerprint, atomic trainer state, top-level
   `--version`). Real 6 GB GPU smoke: interrupted at step 10/30, resumed to 30,
   **0.933 GB** peak, **0.40 s/step**; **96 tests** local + VM. PyPI, GitHub

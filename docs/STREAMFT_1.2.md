@@ -1,5 +1,10 @@
 # Streamft 1.2.0 — local GPU pilot
 
+> Status update 2026-12-10: the current release is **streamft 1.2.3**
+> (fail-soft CPU eval rows and local `.jsonl` datasets; 234 tests). The 1.2.0
+> details below are the original pilot record. Install the current pin with
+> `pip install streamft==1.2.3`.
+
 Status 2026-12-04 21:10 UTC. The PC had **streamft 0.2.0** because it was
 installed from PyPI in an earlier session and never upgraded; there was no
 version pin or auto-update. The current release is **1.2.0** (PyPI and GitHub
@@ -11,7 +16,7 @@ streamft --version        -> streamft 1.2.0
 site-packages              -> streamft/ + streamft-1.2.0.dist-info (0.2.0 removed)
 ```
 
-`requirements-streamft.txt` pins 1.2.0 for future installs.
+`requirements-streamft.txt` now pins 1.2.3 for future installs.
 
 ## What changed in 1.2.0 that matters here
 
