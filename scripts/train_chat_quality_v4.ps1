@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+$PSNativeCommandUseErrorActionPreference = $false
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $env:PYTHONIOENCODING = "utf-8"
 $seeds = @(53, 59, 61)
@@ -14,10 +14,12 @@ foreach ($seed in $seeds) {
         --warmup 20 --dropout 0.05 --rank 32 --alpha 64 --seed $seed `
         --load-4bit --init-adapter tmp/chat_identity_v3/adapter --l2sp 0.1 `
         --kl-ref tmp/chat_identity_v3/adapter --kl-beta 0.5 --kl-temp 2.0 `
-        --save-every 100 --log-every 10 2>&1 | Tee-Object -FilePath $log
+        --save-every 100 --log-every 10 *> $log
     if ($LASTEXITCODE -ne 0) {
         Write-Output "seed $seed failed with $LASTEXITCODE"
+        Get-Content $log -Tail 80
         exit $LASTEXITCODE
     }
+    Write-Output "seed $seed done"
 }
 Write-Output "CHAT_QUALITY_V4_TRAINING_DONE"
