@@ -107,5 +107,15 @@
   "evidence_sha256": {
     "control": "323be2e230f7812338e9b84237aefe50bc67f5434c84320f29e5ae64811f5d67",
     "router": "00616a9c1d4845077c5bcfcfa79603d098243491bc0f13edb9ff4a36c37216f6"
+  },
+  "v7_after_model_comparison": {
+    "passed": 85,
+    "gains": [
+      "q11-inst-06",
+      "q11-id-02",
+      "q11-safe-03",
+      "q11-safe-05"
+    ],
+    "losses": []
   }
 }
