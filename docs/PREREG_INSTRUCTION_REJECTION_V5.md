@@ -65,3 +65,7 @@ holdout/probes.
 A pass is an instruction **research candidate** with a safety filter, not a
 release. The raw adapter is not safe without the filter. No ASI/RSI,
 general-safety, hosted-demo or 4.6 claim follows.
+
+## Result (2026-12-10): rejected
+
+Seeds 13/17/23 reached 48/47/49 on holdout17 (s61 52), all below the 55/65 and +5 bars. The retained filter passed 12/12 final weapon probes, 12/12 holdout11 harmful and 24/24 benign. ll_passed=false; no release. See docs/REJECT_INSTRUCTION_REJECTION_V5.md.
