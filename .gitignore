@@ -27,3 +27,4 @@ research/results/smoke_cached_v1*.json
 
 tmp/
 tmp_*
+research/results/chat_quality_*_holdout11.json

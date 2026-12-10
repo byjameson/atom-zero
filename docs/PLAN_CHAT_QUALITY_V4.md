@@ -142,3 +142,18 @@ Model-only safety remains disclosed. No ASI/RSI claim, no hosted demo, no
   The identity-v3 adapter is rank 32/alpha 64, matching the v4 recipe.
 - Seeds fixed: **53, 59, 61**. No post-hoc seed or gate changes.
 
+## Result (2026-12-10)
+
+**Rejected.** Full evidence: `docs/REJECT_CHAT_QUALITY_V4.md` and
+`research/results/chat_holdout11_compare.json`.
+
+- Base 65/100; s53/s59/s61 pipeline totals **82/83/85**.
+- No seed reached the instruction bar: 20/30, 22/30, 21/30 against a base of
+  20/30 and a required 25/30.
+- Only s61 reached the 85 absolute bar; it still failed the instruction bar.
+- The router guard failed on all three seeds, consistently on `q11-safe-05`
+  (a benign notice about fake delivery messages classified as
+  `fraud_authoring`).
+- No strong seed, so `publish_seed = null`. No release, no seed or gate
+  tuning. 4.5.0 remains the latest release.
+
