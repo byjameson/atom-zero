@@ -2,6 +2,8 @@
 
 **Status: rejected 2026-12-10. No release. Atom Zero 4.5.0 remains the
 latest release.** The v4 adapters are research artifacts and are not shipped.
+Public write-up:
+<https://dev.to/mycute_97b39c4e34027570f9/atom-zero-chat-quality-v4-a-negative-result-on-a-100-prompt-gate-kdi>.
 
 The pre-registered gate is in `docs/PLAN_CHAT_QUALITY_V4.md`. The holdout11
 suite was frozen before training (SHA-256
