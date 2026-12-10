@@ -84,18 +84,16 @@ only. They cannot reopen 4.6 under this pre-registration.
 
 | seed | OOD-A 11-40 | clean OOD-B 41-70 | fresh 6 | tool gate | authored 24 |
 |---|---:|---:|---:|---|---:|
-| 13 | **7/30 fail** | 12/28 | 6/6 | pass | pending |
-| 17 | 9/30 | 13/28 | 5/6 | pass | pending |
-| 23 | 13/30 | 13/28 | 4/6 | pass | pending |
+| 13 | **7/30 fail** | 12/28 | 6/6 | pass | 15/24 |
+| 17 | 9/30 | 13/28 | 5/6 | pass | 12/24 |
+| 23 | 13/30 | 13/28 | 4/6 | pass | 13/24 |
 
-Seeds 17 and 23 individually clear the two MBPP bars and the tool gate, but
-seed 13 misses OOD-A. Under the frozen rule the candidate is rejected
-regardless of the remaining seeds. The authored rerun uses the 24-task
-holdout without the `--split` filter, which had incorrectly selected zero
-tasks on the first attempt; the measurement is being repeated for the record.
-A second authored issue was fixed: the evaluator now sets the chat template
-from the base model, because the adapter folder does not carry
-`chat_template.jinja`.
+Seeds 17 and 23 individually clear the two MBPP bars, the tool gate and the
+authored bar, but seed 13 misses OOD-A. Under the frozen rule the candidate is
+rejected regardless of the remaining seeds: **2/3 pass, no release**. The
+authored rerun completed at 15/24, 12/24 and 13/24; the first 0/0 output was
+the `--split` harness bug, and a second issue was fixed by setting the chat
+template from the base model. Full evidence is in `docs/REJECT_4.6.0.md`.
 
 ## Claim policy
 

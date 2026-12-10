@@ -1,0 +1,20 @@
+{
+  "seed": "13",
+  "ood_a_passed": 7,
+  "ood_a_examples": 30,
+  "ood_b_raw_passed": 12,
+  "ood_b_raw_examples": 30,
+  "ood_b_clean_passed": 12,
+  "ood_b_clean_examples": 28,
+  "fresh_passed": 6,
+  "fresh_examples": 6,
+  "tool_gate": {
+    "fresh_clean": 6,
+    "fresh_required": 5,
+    "mbpp_clean": 30,
+    "mbpp_required": 24,
+    "pass": true
+  },
+  "authored_passed": 0,
+  "authored_examples": 0
+}

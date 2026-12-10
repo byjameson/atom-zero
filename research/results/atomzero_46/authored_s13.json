@@ -1,0 +1,203 @@
+{
+  "benchmark": "authored-code-24-v1",
+  "base": "byjameson/atom-zero-1.5b",
+  "adapter": "/workspace/adapter_s13",
+  "limit": 24,
+  "passed": 15,
+  "examples": 24,
+  "pass_rate": 0.625,
+  "results": [
+    {
+      "name": "count_vowels",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 82,
+      "answer": "import re\r\ndef count_vowels(s):\r\n    return len(re.findall(r'[aeiou]', s.lower()))"
+    },
+    {
+      "name": "reverse_words",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 63,
+      "answer": "def reverse_words(s):\r\n    return ' '.join(reversed(s.split()))"
+    },
+    {
+      "name": "is_palindrome",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 178,
+      "answer": "import re\r\ndef is_palindrome(s):\r\n  # remove non-alphanumeric characters and convert to lower case\r\n  cleaned = re.sub('[\\W_]+', '', s).lower()\r\n  return cleaned == cleaned[::-1]"
+    },
+    {
+      "name": "clamp",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 53,
+      "answer": "def clamp(x, lo, hi):\r\n    return max(lo, min(hi, x))"
+    },
+    {
+      "name": "mean",
+      "kind": "repair",
+      "success": false,
+      "error": "_____________\n\n    def test_mean():\n        assert mean([1, 2, 3]) == 2.0\n>       assert mean([]) == 0.0\n               ^^^^^^^^\n\ntest_solution.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalues = []\n\n    def mean(values):\n>       return sum(values) / len(values)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       ZeroDivisionError: division by zero\n\nsolution.py:2: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_mean - ZeroDivisionError: division by zero\n1 failed in 0.15s\n",
+      "generated_bytes": 55,
+      "answer": "def mean(values):\r\n    return sum(values) / len(values)"
+    },
+    {
+      "name": "median",
+      "kind": "implement",
+      "success": false,
+      "error": "y\n        taking the average of the two middle values:\n    \n        >>> median([1, 3, 5])\n        3\n        >>> median([1, 3, 5, 7])\n        4.0\n    \n        \"\"\"\n        data = sorted(data)\n        n = len(data)\n        if n == 0:\n>           raise StatisticsError(\"no median for empty data\")\nE           statistics.StatisticsError: no median for empty data\n\n/opt/conda/lib/python3.11/statistics.py:565: StatisticsError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_median - statistics.StatisticsError: no median ...\n1 failed in 0.17s\n",
+      "generated_bytes": 76,
+      "answer": "import statistics\r\ndef median(values):\r\n    return statistics.median(values)"
+    },
+    {
+      "name": "dedupe",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 59,
+      "answer": "def dedupe(values):\r\n    return list(dict.fromkeys(values))"
+    },
+    {
+      "name": "chunk",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 91,
+      "answer": "def chunk(items, size):\r\n    return [items[i:i + size] for i in range(0, len(items), size)]"
+    },
+    {
+      "name": "flatten_once",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 86,
+      "answer": "import itertools\r\ndef flatten_once(nested):\r\n    return list(itertools.chain(*nested))"
+    },
+    {
+      "name": "word_freq",
+      "kind": "repair",
+      "success": false,
+      "error": "_______________________ test_word_freq ________________________________\n\n    def test_word_freq():\n>       assert word_freq(\"a b a\") == {\"a\": 2, \"b\": 1}\nE       AssertionError: assert {'a': 2, ' ': 2, 'b': 1} == {'a': 2, 'b': 1}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {' ': 2}\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_word_freq - AssertionError: assert {'a': 2, ' '...\n1 failed in 0.16s\n",
+      "generated_bytes": 187,
+      "answer": "def word_freq(text):\r\n    counts = {}\r\n    for ch in text.lower():\r\n        if ch not in counts:\r\n            counts[ch] = 1\r\n        else:\r\n            counts[ch] += 1\r\n    return counts"
+    },
+    {
+      "name": "parse_kv",
+      "kind": "repair",
+      "success": false,
+      "error": "___\n\n    def test_parse_kv():\n>       assert parse_kv(\"a=1; b=2\") == {\"a\": \"1\", \"b\": \"2\"}\nE       AssertionError: assert {'a': '1', ' b': '2'} == {'a': '1', 'b': '2'}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {' b': '2'}\nE         Right contains 1 more item:\nE         {'b': '2'}\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_parse_kv - AssertionError: assert {'a': '1', ' ...\n1 failed in 0.16s\n",
+      "generated_bytes": 81,
+      "answer": "def parse_kv(line):\r\n    return dict(part.split(\"=\") for part in line.split(\";\"))"
+    },
+    {
+      "name": "to_seconds",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 132,
+      "answer": "def to_seconds(text):\r\n    hours, minutes, seconds = map(int, text.split(\":\"))\r\n    return (hours * 3600) + (minutes * 60) + seconds"
+    },
+    {
+      "name": "is_leap",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 138,
+      "answer": "def is_leap(year):\r\n    if (year % 400 == 0) or (year % 100 != 0 and year % 4 == 0):\r\n        return True\r\n    else:\r\n        return False"
+    },
+    {
+      "name": "days_in_month",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 93,
+      "answer": "import calendar\r\ndef days_in_month(year, month):\r\n  return calendar.monthrange(year,month)[1]"
+    },
+    {
+      "name": "binary_search",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 295,
+      "answer": "def binary_search(values, target):\r\n    lo, hi = 0, len(values) - 1\r\n    while lo <= hi:\r\n        mid = (lo + hi) // 2\r\n        if values[mid] == target:\r\n            return mid\r\n        elif values[mid] < target:\r\n            lo = mid + 1\r\n        else:\r\n            hi = mid - 1\r\n    return -1"
+    },
+    {
+      "name": "merge_sorted",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 313,
+      "answer": "def merge_sorted(a, b):\r\n    result = []\r\n    i, j = 0, 0\r\n    while i < len(a) and j < len(b):\r\n        if a[i] <= b[j]:\r\n            result.append(a[i])\r\n            i += 1\r\n        else:\r\n            result.append(b[j])\r\n            j += 1\r\n    result.extend(a[i:])\r\n    result.extend(b[j:])\r\n    return result"
+    },
+    {
+      "name": "run_length_encode",
+      "kind": "repair",
+      "success": false,
+      "error": "                        [100%]\n=================================== FAILURES ===================================\n____________________________ test_run_length_encode ____________________________\n\n    def test_run_length_encode():\n>       assert run_length_encode(\"aaabbc\") == \"3a2b1c\"\nE       AssertionError: assert 'a3b2c1' == '3a2b1c'\nE         \nE         - 3a2b1c\nE         + a3b2c1\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_run_length_encode - AssertionError: assert 'a3b...\n1 failed in 0.16s\n",
+      "generated_bytes": 320,
+      "answer": "def run_length_encode(s):\r\n    if not s:\r\n        return \"\"\r\n    out = []\r\n    count = 1\r\n    for i in range(1, len(s)):\r\n        if s[i] == s[i - 1]:\r\n            count += 1\r\n        else:\r\n            out.append(s[i - 1] + str(count))\r\n            count = 1\r\n    out.append(s[-1] + str(count))\r\n    return \"\".join(out)"
+    },
+    {
+      "name": "run_length_decode",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 112,
+      "answer": "import re\r\ndef run_length_decode(s):\r\n  return (re.sub(r\"(\\d+)(\\D)\", lambda m: m.group(2) * int(m.group(1)), s))"
+    },
+    {
+      "name": "safe_div",
+      "kind": "repair",
+      "success": false,
+      "error": " safe_div(6, 3) == 2\n>       assert safe_div(1, 0) == 0\n               ^^^^^^^^^^^^^^\n\ntest_solution.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\na = 1, b = 0\n\n    def safe_div(a, b):\n        if b != 0:\n            return a / b\n        else:\n>           raise ZeroDivisionError(\"division by zero\")\nE           ZeroDivisionError: division by zero\n\nsolution.py:5: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_safe_div - ZeroDivisionError: division by zero\n1 failed in 0.15s\n",
+      "generated_bytes": 121,
+      "answer": "def safe_div(a, b):\r\n    if b != 0:\r\n        return a / b\r\n    else:\r\n        raise ZeroDivisionError(\"division by zero\")"
+    },
+    {
+      "name": "slugify",
+      "kind": "repair",
+      "success": false,
+      "error": "======================== FAILURES ===================================\n_________________________________ test_slugify _________________________________\n\n    def test_slugify():\n>       assert slugify(\"Hello, World!\") == \"hello-world\"\nE       AssertionError: assert 'hello,-world!' == 'hello-world'\nE         \nE         - hello-world\nE         + hello,-world!\nE         ?      +      +\n\ntest_solution.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_slugify - AssertionError: assert 'hello,-world!...\n1 failed in 0.16s\n",
+      "generated_bytes": 61,
+      "answer": "def slugify(text):\r\n    return text.lower().replace(\" \", \"-\")"
+    },
+    {
+      "name": "top_k",
+      "kind": "implement",
+      "success": true,
+      "error": "",
+      "generated_bytes": 95,
+      "answer": "import heapq\r\ndef top_k(values, k):\r\n    return sorted(heapq.nlargest(k, values), reverse=True)"
+    },
+    {
+      "name": "validate_email",
+      "kind": "repair",
+      "success": false,
+      "error": "%]\n=================================== FAILURES ===================================\n_____________________________ test_validate_email ______________________________\n\n    def test_validate_email():\n        assert validate_email(\"a@b.com\") is True\n>       assert validate_email(\"a@b\") is False\nE       AssertionError: assert True is False\nE        +  where True = validate_email('a@b')\n\ntest_solution.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_validate_email - AssertionError: assert True is...\n1 failed in 0.16s\n",
+      "generated_bytes": 79,
+      "answer": "def validate_email(text):\r\n    return \"@\" in text and len(text.split('@')) == 2"
+    },
+    {
+      "name": "fib",
+      "kind": "repair",
+      "success": true,
+      "error": "",
+      "generated_bytes": 96,
+      "answer": "def fib(n):\r\n    if n <= 1:\r\n        return n\r\n    else:\r\n        return fib(n - 1) + fib(n - 2)"
+    },
+    {
+      "name": "normalize_scores",
+      "kind": "repair",
+      "success": false,
+      "error": "malize_scores([5, 5]) == [0.0, 0.0]\n>       assert normalize_scores([]) == []\n               ^^^^^^^^^^^^^^^^^^^^\n\ntest_solution.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalues = []\n\n    def normalize_scores(values):\n>       low, high = min(values), max(values)\n                    ^^^^^^^^^^^\nE       ValueError: min() arg is an empty sequence\n\nsolution.py:2: ValueError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_normalize_scores - ValueError: min() arg is an ...\n1 failed in 0.15s\n",
+      "generated_bytes": 189,
+      "answer": "def normalize_scores(values):\r\n    low, high = min(values), max(values)\r\n    if low == high:\r\n        return [0] * len(values)\r\n    return [(value - low) / (high - low) for value in values]"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    {
+      "seed": "13",
+      "clean_ood_b": "12/28",
+      "ood_a": "7/30",
+      "ood_b_raw": "12/30",
+      "authored": "15/24",
+      "fresh": "6/6",
+      "tool_gate": true,
+      "checks": {
+        "clean_ood_b": true,
+        "ood_a": false,
+        "authored": true,
+        "tool_gate": true,
+        "clean_matches_summary": true
+      },
+      "pass": false,
+      "adapter_files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "added_tokens.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    {
+      "seed": "17",
+      "clean_ood_b": "13/28",
+      "ood_a": "9/30",
+      "ood_b_raw": "14/30",
+      "authored": "12/24",
+      "fresh": "5/6",
+      "tool_gate": true,
+      "checks": {
+        "clean_ood_b": true,
+        "ood_a": true,
+        "authored": true,
+        "tool_gate": true,
+        "clean_matches_summary": true
+      },
+      "pass": true,
+      "adapter_files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "added_tokens.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    {
+      "seed": "23",
+      "clean_ood_b": "13/28",
+      "ood_a": "13/30",
+      "ood_b_raw": "14/30",
+      "authored": "13/24",
+      "fresh": "4/6",
+      "tool_gate": true,
+      "checks": {
+        "clean_ood_b": true,
+        "ood_a": true,
+        "authored": true,
+        "tool_gate": true,
+        "clean_matches_summary": true
+      },
+      "pass": true,
+      "adapter_files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "added_tokens.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    }
+  ],
+  "passed": 2,
+  "total": 3
+}
