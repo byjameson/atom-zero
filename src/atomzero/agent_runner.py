@@ -204,9 +204,21 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
             arg.format(worktree=str(worktree),
                        packet=str(prepared["packet_path"]),
                        prompt=prompt) for arg in command]
-        completed = subprocess.run(
-            command, cwd=str(worktree), capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=timeout, check=False)
+        try:
+            completed = subprocess.run(
+                command, cwd=str(worktree), capture_output=True, text=True,
+                encoding="utf-8", errors="replace", timeout=timeout,
+                check=False)
+        except subprocess.TimeoutExpired as exc:
+            stdout = (exc.stdout.decode("utf-8", "replace")
+                      if isinstance(exc.stdout, bytes) else (exc.stdout or ""))
+            stderr = (exc.stderr.decode("utf-8", "replace")
+                      if isinstance(exc.stderr, bytes) else (exc.stderr or ""))
+            prepared["runner_returncode"] = None
+            prepared["runner_output"] = (
+                f"runner timed out after {timeout}s\n{stdout}{stderr}")[-4000:]
+            prepared["status"] = "runner_timeout"
+            return prepared
         prepared["runner_returncode"] = completed.returncode
         prepared["runner_output"] = (
             (completed.stdout or "") + (completed.stderr or ""))[-4000:]

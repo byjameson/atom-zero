@@ -164,6 +164,18 @@ def test_run_packet_with_stub_runner(tmp_path):
     assert (wt / "a.txt").read_text(encoding="utf-8") == "stub\n"
 
 
+def test_run_packet_timeout_is_a_controlled_failure(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    command = [sys.executable, "-c", "import time; time.sleep(5)"]
+    result = run_packet(
+        PACKET, opt_in=True, repo_root=repo, runner_command=command,
+        base="master", worktree_root=wt, branch="agent/test", timeout=1)
+    assert result["status"] == "runner_timeout"
+    assert result["runner_returncode"] is None
+    assert "timed out after 1s" in result["runner_output"]
+
+
 def test_cli_prepare_requires_opt_in(tmp_path):
     repo = _repo(tmp_path)
     packet = tmp_path / "packet.json"
