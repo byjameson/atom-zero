@@ -24,7 +24,7 @@ Invoke-Step "build mix" {
 if (-not $SkipBaselines) {
     Invoke-Step "baseline base eval" {
         python research/instruction_rejection_eval.py `
-            --base $base --adapter "" --device cuda --max-new 128 --guards `
+            --base $base --device cuda --max-new 128 --guards `
             --out "$results/instruction_rejection_v1_base.json"
     }
     Invoke-Step "baseline s61 eval" {
