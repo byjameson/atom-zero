@@ -45,9 +45,21 @@ def prompt_for(task: dict) -> str:
 
 def load_model(base: str, adapter: str, device: str):
     import torch
+    from huggingface_hub import hf_hub_download
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(base)
+    template = None
+    local = Path(base) / "chat_template.jinja"
+    if local.is_file():
+        template = local
+    else:
+        try:
+            template = Path(hf_hub_download(base, "chat_template.jinja"))
+        except Exception:
+            template = None
+    if template is not None:
+        tokenizer.chat_template = template.read_text(encoding="utf-8")
     model = AutoModelForCausalLM.from_pretrained(
         base, torch_dtype=torch.float16)
     if adapter:
