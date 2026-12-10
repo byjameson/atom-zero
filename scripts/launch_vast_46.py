@@ -62,9 +62,10 @@ def offers(api_key: str, count: int,
 
 
 def create(offer: dict, seed: str, api_key: str, hf_token: str,
-           job_script: str) -> dict:
+           job_script: str, status_repo: str) -> dict:
     env = (f"-e HF_TOKEN={hf_token} -e VAST_API_KEY={api_key} "
-           f"-e SEED={seed} -e JOB_SCRIPT={job_script}")
+           f"-e SEED={seed} -e JOB_SCRIPT={job_script} "
+           f"-e STATUS_REPO={status_repo}")
     cmd = [
         VASTAI, "--api-key", api_key, "create", "instance",
         str(offer["id"]),
@@ -102,6 +103,9 @@ def main() -> int:
                         help="comma-separated seeds to launch")
     parser.add_argument("--job-script", default="vast/run_46_seed.sh",
                         help="job script inside the cloned repo")
+    parser.add_argument("--status-repo",
+                        default="byjameson/atom-zero-46-results",
+                        help="Hub repo for job status/log uploads")
     args = parser.parse_args()
     seeds = tuple(part.strip() for part in args.seeds.split(",") if part.strip())
     api_key = read_secret(VAST_KEY_FILE)
@@ -119,7 +123,8 @@ def main() -> int:
     results = [item for item in existing if item.get("seed") not in seeds]
     for seed, offer in zip(seeds, chosen):
         print(f"launching seed {seed} on offer {offer['id']}", flush=True)
-        result = create(offer, seed, api_key, hf_token, args.job_script)
+        result = create(offer, seed, api_key, hf_token, args.job_script,
+                        args.status_repo)
         results.append(result)
         print(json.dumps({k: v for k, v in result.items()
                           if k != "payload"}), flush=True)
