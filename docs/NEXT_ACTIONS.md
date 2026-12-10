@@ -85,6 +85,13 @@
   Evidence: `docs/REJECT_4.6.0.md` and
   `research/results/atomzero_46/gate_summary.json`. 4.5 remains the latest
   release.
+- **4.7 diagnostic running**: pre-registered paired repair-mix control
+  (`docs/PLAN_4.7.0.md`). R100 = 4.6-style 1,812 true-repair add-on; R48 =
+  954 canonical + 858 true repair, same 22,237 usable rows and identical
+  base block. 2 arms x 3 seeds on six Vast 4090s (`65026347`, `65026349`,
+  `65026351`, `65026359`, `65026362`, `65026372`); results in
+  `byjameson/atom-zero-47-results`. No adapter will be published from 4.7.
+
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate
   pass. Raw JSONs in `research/results/`.

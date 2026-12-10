@@ -98,3 +98,21 @@ fails, 4.7 is rejected and the next attempt needs a new pre-registration.
 4.7 is a diagnostic experiment. It is not a release, not a general coding
 claim and not an ASI/RSI claim. 4.5 remains the latest release; 4.6 is
 rejected.
+
+## Run (2026-12-10)
+
+Six Vast 4090s, one per arm/seed, same script and data hashes:
+
+| job | instance |
+|---|---|
+| r100-13 | `65026347` |
+| r100-17 | `65026349` |
+| r100-23 | `65026351` |
+| r48-13 | `65026359` |
+| r48-17 | `65026362` |
+| r48-23 | `65026372` |
+
+Results: `byjameson/atom-zero-47-results`; adapters:
+`byjameson/atom-zero-1.5b-code-lora-47-{arm}-s{seed}` (private). Analysis:
+`scripts/analyze_47.py` -> `research/results/atomzero_47/analysis.json`.
+
