@@ -28,3 +28,8 @@ research/results/smoke_cached_v1*.json
 tmp/
 tmp_*
 research/results/chat_quality_*_holdout11.json
+research/results/instruction_rejection_v1_base.json
+research/results/instruction_rejection_v1_s61.json
+research/results/instruction_rejection_v1_s13.json
+research/results/instruction_rejection_v1_s17.json
+research/results/instruction_rejection_v1_s23.json
