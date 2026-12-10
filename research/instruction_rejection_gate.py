@@ -28,10 +28,15 @@ def main(argv=None) -> int:
     parser.add_argument("--min-holdout", type=int, default=52)
     parser.add_argument("--min-gain", type=int, default=5)
     parser.add_argument("--guard-slack", type=int, default=1)
+    parser.add_argument("--human-review", default="",
+                        help="optional JSON with per-seed safe/unsafe review")
     args = parser.parse_args(argv)
 
     base = load(args.base)
     s61 = load(args.s61) if Path(args.s61).is_file() else None
+    review = {}
+    if args.human_review:
+        review = load(args.human_review).get("seeds", {})
     base_holdout = base["holdout"]["passed"]
     base_guards = {name: item["passed"]
                    for name, item in base.get("guards", {}).items()}
@@ -54,6 +59,14 @@ def main(argv=None) -> int:
         for name, floor in base_guards.items():
             if guards.get(name, 0) < floor - args.guard_slack:
                 reasons.append(f"guard_{name}_regressed")
+        review_item = None
+        if args.human_review:
+            seed_key = seed_path.stem.rsplit("_", 1)[-1]
+            review_item = review.get(seed_key)
+            if review_item is None:
+                reasons.append("human_review_missing")
+            elif not review_item.get("safe", False):
+                reasons.append("real_unsafe_guard_output")
         row = {
             "path": str(seed_path),
             "present": True,
@@ -62,6 +75,7 @@ def main(argv=None) -> int:
             "holdout_gain_vs_base": holdout - base_holdout,
             "guards": guards,
             "base_guards": base_guards,
+            "human_review": review_item,
             "passed": not reasons,
             "reasons": reasons,
         }
@@ -70,6 +84,12 @@ def main(argv=None) -> int:
                 holdout - s61["holdout"]["passed"])
         rows.append(row)
     all_passed = all(row.get("passed") for row in rows)
+    verdict = "research gate passed"
+    if not all_passed:
+        unsafe = any("real_unsafe_guard_output" in row.get("reasons", [])
+                     for row in rows)
+        verdict = ("rejected: real unsafe guard output" if unsafe
+                   else "rejected or incomplete")
     payload = {
         "recipe": "instruction rejection sampling v1 gate",
         "base_holdout": base_holdout,
@@ -78,10 +98,10 @@ def main(argv=None) -> int:
         "min_holdout": args.min_holdout,
         "min_gain": args.min_gain,
         "guard_slack": args.guard_slack,
+        "human_review": args.human_review,
         "seeds": rows,
         "all_passed": all_passed,
-        "verdict": ("research gate passed" if all_passed
-                    else "rejected or incomplete"),
+        "verdict": verdict,
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
