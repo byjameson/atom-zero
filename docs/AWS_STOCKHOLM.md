@@ -1,6 +1,26 @@
 # AWS Stockholm GPU capacity (2026-12-09)
 
-## Verified account state
+## Current state (2026-12-10)
+
+- **Credits:** **$120.00** ($100 AWS Free Tier + $20 Explore AWS/Budgets).
+  Both are owned by the **management account** of the AWS Organization; this
+  member account (`146319282458`) cannot earn further activity credits.
+- **Billing:** Paid plan. Month-to-date **$1.29**, available credits
+  **$120.00**, project spend limit **$876** (unchanged). The console forecast
+  (`$306`) is an extrapolation, not current spend.
+- **EC2:** no running instances. One stopped `g5.2xlarge`
+  (`i-0dd581bba98c7a57f`) with a **100 GB gp3** volume; stopped compute is
+  free, EBS is roughly **$8/month**.
+- **Capacity:** `g5`/`g6`/`g4dn` launches still return
+  `InsufficientInstanceCapacity`. The 5-minute probe
+  `aut_25f424bc5001ZwsorTeEktyuOI` checks capacity and terminates any test
+  instance. Create `tmp/aws_probe.stop` to pause probing without changing the
+  schedule.
+- **Budget rule:** AWS is used only while the $120 credit remains. Check
+  **Billing > Credits** before any paid job; stop/terminate the instance
+  immediately after. No new AWS spend after the credit is exhausted.
+
+## Verified account state (2026-12-09)
 
 - **Region:** `eu-north-1` (Stockholm)
 - **Approved quota:** 8 vCPU, On-Demand **G and VT** instances
