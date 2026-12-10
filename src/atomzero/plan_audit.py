@@ -102,6 +102,25 @@ def audit_plan(steps, confirm: bool = False) -> dict:
     }
 
 
+def propose_audited_plan(provider, request: str, confirm: bool = False) -> dict:
+    """Ask an untrusted provider for a plan, then validate and audit it.
+
+    Returns ``{"plan": ..., "audit": ...}``. The provider output is treated
+    as untrusted: it must pass ``validate_plan`` and the audit. This function
+    never executes a step; a caller still needs ``execute_plan(...,
+    confirm=True)`` after a human confirmation.
+    """
+    from atomzero.tool_planner import propose_plan
+
+    try:
+        plan = propose_plan(provider, request)
+    except ToolPlanError as exc:
+        blocked = audit_plan([], confirm=confirm)
+        blocked["issues"] = [_issue("invalid_plan", "high", str(exc))]
+        return {"plan": [], "audit": blocked}
+    return {"plan": plan, "audit": audit_plan(plan, confirm=confirm)}
+
+
 def format_audit(result: dict) -> str:
     lines = [
         f"Tool plan audit: {'ALLOWED' if result['allowed'] else 'BLOCKED'}",

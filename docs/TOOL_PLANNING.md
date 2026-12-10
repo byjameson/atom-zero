@@ -108,3 +108,9 @@ never executes a step and never sets `confirm=True`. A caller must still call
 is bounded and lists the same allowlisted tools. Tests cover fenced JSON,
 unknown tools, extra top-level fields and the no-execution guarantee.
 
+`plan_audit.propose_audited_plan(provider, request, confirm=False)` combines
+the two layers: it returns `{"plan": ..., "audit": ...}`. An invalid provider
+output becomes a blocked audit with an `invalid_plan` issue instead of an
+exception, and a valid side-effect plan stays unallowed until `confirm=True`.
+It never executes the plan.
+
