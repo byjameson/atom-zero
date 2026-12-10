@@ -65,11 +65,15 @@ research and is excluded from the claim.
   with `--init-adapter` and `--l2sp 0.1`.
 - Rank 32, alpha 64, seq 512, batch 1, grad-accum 8, lr 5e-5, warmup 20,
   dropout 0.05, **600 steps**, `--load-4bit`.
-- Frozen optional KL anchor: `--kl-ref byjameson/atom-zero-1.5b --kl-beta 0.5
-  --kl-temp 2.0` on replay rows if enabled; the exact on/off choice is frozen
-  before training. Default: enabled if the trainer's memory allows.
+- Init adapter `tmp/chat_identity_v3/adapter` with `--init-adapter`;
+  `--l2sp 0.1`.
+- KL reference is the **initial adapter**, not the base model:
+  `--kl-ref tmp/chat_identity_v3/adapter --kl-beta 0.5 --kl-temp 2.0`.
+  The trainer loads a second frozen adapter named `ref`; the smoke test
+  confirms it fits the 6 GB host GPU (1 step, 633 tokens; the 392 adapter
+  keys load, and the 339 reported missing keys are base-model weights).
 - Seeds **53, 59, 61**, fixed before training.
-- Host RTX 3050 6 GB, 1.5-3.5 h/seed; optional Vast 4090 only if host fails.
+- Host RTX 3050 6 GB. The smoke run is a 1-step recipe check, not a result.
 - The adapter is saved under `$OUT/adapter`; evaluate and upload that path.
 
 ## Evaluation
