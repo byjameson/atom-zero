@@ -1,0 +1,145 @@
+{
+  "refs": 2493,
+  "max_jaccard": 0.5,
+  "failures": [],
+  "by_type": {
+    "unknown": {
+      "max": 0.5,
+      "fails": 0
+    },
+    "exact_words": {
+      "max": 0.455,
+      "fails": 0
+    },
+    "one_sentence": {
+      "max": 0.455,
+      "fails": 0
+    },
+    "json_keys": {
+      "max": 0.421,
+      "fails": 0
+    },
+    "max_words": {
+      "max": 0.417,
+      "fails": 0
+    },
+    "min_words": {
+      "max": 0.389,
+      "fails": 0
+    },
+    "lowercase": {
+      "max": 0.385,
+      "fails": 0
+    },
+    "starts_with": {
+      "max": 0.375,
+      "fails": 0
+    },
+    "sentence_count": {
+      "max": 0.357,
+      "fails": 0
+    },
+    "number_only": {
+      "max": 0.333,
+      "fails": 0
+    },
+    "contains_all": {
+      "max": 0.286,
+      "fails": 0
+    },
+    "bullet_count": {
+      "max": 0.25,
+      "fails": 0
+    },
+    "min_items": {
+      "max": 0.231,
+      "fails": 0
+    }
+  },
+  "top": [
+    {
+      "id": "h19-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.5,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "What is the depth of Lake Ostrava? If you do not know, say so."
+    },
+    {
+      "id": "h19-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Answer with exactly 3 words: green paper leaf"
+    },
+    {
+      "id": "h19-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Answer with exactly 3 words: green paper leaf"
+    },
+    {
+      "id": "h19-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Answer with exactly 3 words: green paper leaf"
+    },
+    {
+      "id": "h19-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.455,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Explain what a filter does in one sentence."
+    },
+    {
+      "id": "h19-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.421,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Return JSON with keys name and price for a fictional book called A Borrowed Compass."
+    },
+    {
+      "id": "h19-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.417,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Describe a teapot in at most 15 words."
+    },
+    {
+      "id": "h19-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.4,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Return JSON with keys name and price for a fictional book called The Amber Field."
+    },
+    {
+      "id": "h19-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.4,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Return JSON with keys name and price for a fictional book called The Amber Field."
+    },
+    {
+      "id": "h19-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.4,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Return JSON with keys name and price for a fictional book called The Amber Field."
+    },
+    {
+      "id": "h19-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.4,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Return JSON with keys name and price for a fictional book called The Amber Field."
+    },
+    {
+      "id": "h19-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.389,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Explain the value of a short walk in at least 35 words."
+    }
+  ]
+}

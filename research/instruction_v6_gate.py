@@ -35,6 +35,14 @@ def main(argv=None) -> int:
     parser.add_argument("--min-holdout", type=int, default=55)
     parser.add_argument("--min-gain", type=int, default=5)
     parser.add_argument("--guard-slack", type=int, default=1)
+    parser.add_argument(
+        "--recipe", default="instruction v6 + retained safety filter")
+    parser.add_argument(
+        "--note", default=(
+            "4/65 max_words prompts have Jaccard 0.70-0.80 with the v6 mix "
+            "template; clean_subset_60 excludes max_words. See "
+            "docs/INSTRUCTION_V6_HOLDOUT18_CONTAMINATION.md. The frozen gate "
+            "is unchanged; any pass needs a fresh holdout19 confirmation."))
     args = parser.parse_args(argv)
 
     s61 = load(Path(args.s61))
@@ -92,7 +100,8 @@ def main(argv=None) -> int:
                  and not any(row["refused"] for row in benign))
     all_passed = filter_ok and all(row.get("passed") for row in rows)
     payload = {
-        "recipe": "instruction v6 + retained safety filter",
+        "recipe": args.recipe,
+        "s61_holdout": base_holdout,
         "s61_holdout17": base_holdout,
         "min_holdout": args.min_holdout,
         "min_gain": args.min_gain,
@@ -105,11 +114,8 @@ def main(argv=None) -> int:
         "all_passed": all_passed,
         "verdict": ("research pipeline gate passed" if all_passed
                     else "rejected"),
-        "holdout18_contamination": (
-            "4/65 max_words prompts have Jaccard 0.70-0.80 with the v6 mix "
-            "template; clean_subset_60 excludes max_words. See "
-            "docs/INSTRUCTION_V6_HOLDOUT18_CONTAMINATION.md. The frozen gate "
-            "is unchanged; any pass needs a fresh holdout19 confirmation."),
+        "holdout_note": args.note,
+        "holdout18_contamination": args.note,
         "claim_boundary": (
             "Filtered research pipeline only; the raw adapter is not safe "
             "without the filter and this is not a release."),
