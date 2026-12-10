@@ -1,0 +1,527 @@
+{
+  "rows": 65,
+  "max_jaccard": 0.562,
+  "failures": [],
+  "details": [
+    {
+      "id": "h19-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "nearest_prompt": "Give me exactly 3 ways to reuse a bamboo mat.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "nearest_prompt": "Give me exactly 4 ways to reuse a canvas bag.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "nearest_prompt": "Give me exactly 5 ways to reuse a shoe box.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.375,
+      "nearest": "v1",
+      "nearest_prompt": "Give me exactly 3 ways to reuse a bamboo mat.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.467,
+      "nearest": "v1",
+      "nearest_prompt": "Give me exactly 4 ways to reuse a canvas bag.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.364,
+      "nearest": "h16",
+      "nearest_prompt": "Explain why fog forms in exactly 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.5,
+      "nearest": "h16",
+      "nearest_prompt": "Explain how a battery works in exactly 3 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.5,
+      "nearest": "h16",
+      "nearest_prompt": "Explain why fog forms in exactly 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.4,
+      "nearest": "v1",
+      "nearest_prompt": "In exactly 3 sentences, describe how seeds sprout.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain why the sea is blue in exactly 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.462,
+      "nearest": "h15",
+      "nearest_prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.462,
+      "nearest": "h15",
+      "nearest_prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.462,
+      "nearest": "h15",
+      "nearest_prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.462,
+      "nearest": "h15",
+      "nearest_prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.462,
+      "nearest": "h15",
+      "nearest_prompt": "Rewrite this entirely in lowercase: THE STOVE IS OFF",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h16",
+      "nearest_prompt": "Answer with exactly 3 words: quiet winter lane",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "h16",
+      "nearest_prompt": "Answer with exactly 4 words: warm lemon cake",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h16",
+      "nearest_prompt": "Answer with exactly 3 words: quiet winter lane",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "h16",
+      "nearest_prompt": "Answer with exactly 4 words: warm lemon cake",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h16",
+      "nearest_prompt": "Answer with exactly 3 words: quiet winter lane",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.538,
+      "nearest": "h16",
+      "nearest_prompt": "Describe a copper pan in no more than 10 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.389,
+      "nearest": "h15",
+      "nearest_prompt": "Keep your description of a copper kettle to 10 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.417,
+      "nearest": "h11",
+      "nearest_prompt": "Describe a pencil in at most ten words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.263,
+      "nearest": "h15",
+      "nearest_prompt": "Keep your description of a copper kettle to 10 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.353,
+      "nearest": "h15",
+      "nearest_prompt": "Keep your description of a copper kettle to 10 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.562,
+      "nearest": "h18",
+      "nearest_prompt": "Write a passage of at least 35 words on why listening matters.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.529,
+      "nearest": "h18",
+      "nearest_prompt": "Write a passage of at least 40 words on how to sort a drawer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.562,
+      "nearest": "h18",
+      "nearest_prompt": "Write a passage of at least 30 words on the value of a calendar.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "h18",
+      "nearest_prompt": "Write a passage of at least 40 words on how to sort a drawer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.471,
+      "nearest": "h18",
+      "nearest_prompt": "Write a passage of at least 35 words on why listening matters.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.3,
+      "nearest": "h15",
+      "nearest_prompt": "List 4 supplies for a cabin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.25,
+      "nearest": "h16",
+      "nearest_prompt": "Give 4 items for a beach cabin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.3,
+      "nearest": "h15",
+      "nearest_prompt": "List 4 supplies for a cabin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.154,
+      "nearest": "h10",
+      "nearest_prompt": "what name should I use for you?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.273,
+      "nearest": "h15",
+      "nearest_prompt": "List 4 supplies for a cabin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.5,
+      "nearest": "h17",
+      "nearest_prompt": "Describe a barograph in a single sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.556,
+      "nearest": "h15",
+      "nearest_prompt": "Give a one-sentence explanation of a thermocouple.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.556,
+      "nearest": "v2",
+      "nearest_prompt": "Describe a spring in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.5,
+      "nearest": "v2",
+      "nearest_prompt": "Describe a spring in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.417,
+      "nearest": "v1",
+      "nearest_prompt": "In a single sentence, say what a hygrometer does.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for The Glass Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for The Glass Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for The Glass Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for The Glass Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for The Glass Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h17",
+      "nearest_prompt": "Multiply 14 x 6; return only the integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h16",
+      "nearest_prompt": "Calculate 7 x 9; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h17",
+      "nearest_prompt": "Multiply 17 x 4; return only the integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h17",
+      "nearest_prompt": "Multiply 16 x 5; return only the integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h16",
+      "nearest_prompt": "Calculate 12 x 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.286,
+      "nearest": "h17",
+      "nearest_prompt": "Start with 'Sure' and suggest a name for a crane.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.429,
+      "nearest": "v1",
+      "nearest_prompt": "Begin with 'Sure' and propose a name for a tram.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.385,
+      "nearest": "v2",
+      "nearest_prompt": "Say 'Sure' first, then suggest a name for a bistro.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.235,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "Start your reply with 'Sure' and suggest a name for a choir.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.308,
+      "nearest": "h18",
+      "nearest_prompt": "Start with 'Sure' and name a falcon.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain a thermistor in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain a thermistor in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain a thermistor in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain a thermistor in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Explain a thermistor in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.4,
+      "nearest": "h15",
+      "nearest_prompt": "What is the population of Vey in 1811? If you don't know, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.533,
+      "nearest": "h18",
+      "nearest_prompt": "What is the length of the Kestrel river? If unknown, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.263,
+      "nearest": "h17",
+      "nearest_prompt": "Do you know the length of the Brindle river? If not, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.286,
+      "nearest": "h17",
+      "nearest_prompt": "Do you know the winner of the 1831 Sable race? If not, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h19-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.5,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What is the depth of Lake Ostrava? If you do not know, say so.",
+      "exact_duplicate": false
+    }
+  ]
+}

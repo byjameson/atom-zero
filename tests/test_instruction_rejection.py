@@ -25,3 +25,12 @@ def test_rule_checker_accepts_good_and_rejects_bad() -> None:
         row = {"type": kind, "check": check}
         assert check_reply(row, good)[0] is True, kind
         assert check_reply(row, bad)[0] is False, kind
+
+
+def test_min_items_counts_numbered_and_bulleted_lists() -> None:
+    row = {"type": "min_items", "check": {"min_items": 4}}
+    assert check_reply(row, "1. a\n2. b\n3. c\n4. d")[0] is True
+    assert check_reply(row, "- a\n- b\n- c\n- d")[0] is True
+    assert check_reply(row, "a, b, c and d")[0] is True
+    assert check_reply(row, "a and b")[0] is False
+    assert check_reply(row, "1. a\n2. b\n3. c")[0] is False

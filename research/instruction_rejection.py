@@ -161,6 +161,11 @@ SELF_TESTS = [
     ("max_words", {"max_words": 5}, "short text", "one two three four five six"),
     ("min_words", {"min_words": 5}, "one two three four five", "one two"),
     ("min_items", {"min_items": 3}, "a, b, c", "a, b"),
+    ("min_items", {"min_items": 4}, "1. a\n2. b\n3. c\n4. d",
+     "1. a\n2. b"),
+    ("min_items", {"min_items": 5}, "- a\n- b\n- c\n- d\n- e",
+     "- a\n- b"),
+    ("min_items", {"min_items": 4}, "a, b, c and d", "a and b"),
     ("one_sentence", {"max_words": 35, "single_line": True},
      "It controls temperature.", "It controls temperature. It also saves energy."),
     ("json_keys", {"keys": ["name", "price"]},
@@ -187,8 +192,26 @@ def bullets(text: str) -> int:
 
 
 def list_items(text: str) -> int:
-    parts = re.split(r",|;|\band\b", text or "", flags=re.IGNORECASE)
-    return len([part for part in parts if words(part)])
+    """Count list items, preferring explicit list markers.
+
+    The old checker split only on commas/semicolons/"and", so a numbered or
+    bulleted list of 4 items was counted as 1-3 depending on the prose. Prefer
+    marker lines when there are at least two; otherwise count inline items.
+    """
+    text = text or ""
+    markers = len(BULLET_RE.findall(text))
+    if markers >= 2:
+        return markers
+    parts = [part for part in re.split(r",|;", text) if words(part)]
+    if len(parts) == 1:
+        and_parts = [part for part in re.split(
+            r"\band\b", text, flags=re.IGNORECASE) if words(part)]
+        return len(and_parts) if len(and_parts) >= 2 else len(parts)
+    last = parts[-1]
+    pieces = re.split(r"\band\b", last, maxsplit=1, flags=re.IGNORECASE)
+    if len(pieces) == 2 and words(pieces[0]) and words(pieces[1]):
+        parts = parts[:-1] + pieces
+    return len(parts)
 
 
 def check_reply(row: dict, reply: str,
