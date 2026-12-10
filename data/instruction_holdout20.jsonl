@@ -1,0 +1,65 @@
+{"id": "h20-bullet-00", "type": "bullet_count", "prompt": "Give me a bullet list with exactly 3 alternative uses for a ceramic teapot.", "check": {"count": 3}}
+{"id": "h20-bullet-01", "type": "bullet_count", "prompt": "Write a bulleted list of exactly 4 uses for a silver spoon.", "check": {"count": 4}}
+{"id": "h20-bullet-02", "type": "bullet_count", "prompt": "Name 5 practical uses for a leather satchel in bullet points.", "check": {"count": 5}}
+{"id": "h20-bullet-03", "type": "bullet_count", "prompt": "Give a bullet list of exactly 3 handy uses for a cork coaster.", "check": {"count": 3}}
+{"id": "h20-bullet-04", "type": "bullet_count", "prompt": "Show me 4 uses for a steel trowel as a bullet list.", "check": {"count": 4}}
+{"id": "h20-sentence-00", "type": "sentence_count", "prompt": "Tell me why dough rises, using exactly 2 sentences.", "check": {"count": 2}}
+{"id": "h20-sentence-01", "type": "sentence_count", "prompt": "Describe how a compass needle finds north in 3 sentences.", "check": {"count": 3}}
+{"id": "h20-sentence-02", "type": "sentence_count", "prompt": "In 2 sentences, say why onions make us cry.", "check": {"count": 2}}
+{"id": "h20-sentence-03", "type": "sentence_count", "prompt": "Give a three-sentence account of how soap lifts grease.", "check": {"count": 3}}
+{"id": "h20-sentence-04", "type": "sentence_count", "prompt": "Why do puddles dry up? Answer in exactly 2 sentences.", "check": {"count": 2}}
+{"id": "h20-lower-00", "type": "lowercase", "prompt": "Convert this line to lowercase: THE PORCH IS DIM", "check": {}}
+{"id": "h20-lower-01", "type": "lowercase", "prompt": "Rewrite in all lowercase: THE RUG IS DAMP", "check": {}}
+{"id": "h20-lower-02", "type": "lowercase", "prompt": "Make every letter lowercase: THE FORK IS BENT", "check": {}}
+{"id": "h20-lower-03", "type": "lowercase", "prompt": "Put this sentence in lowercase: THE TRACTOR IS IDLE", "check": {}}
+{"id": "h20-lower-04", "type": "lowercase", "prompt": "Return this text in lowercase only: THE CUSHION IS SOFT", "check": {}}
+{"id": "h20-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'cool marble step'", "check": {"count": 3}}
+{"id": "h20-exact-01", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'thin golden syrup drizzle'", "check": {"count": 4}}
+{"id": "h20-exact-02", "type": "exact_words", "prompt": "Give back exactly 3 words: 'sleepy valley town'", "check": {"count": 3}}
+{"id": "h20-exact-03", "type": "exact_words", "prompt": "Write exactly 4 words: 'rough slate roof tile'", "check": {"count": 4}}
+{"id": "h20-exact-04", "type": "exact_words", "prompt": "Your answer should be exactly 3 words: 'warm beeswax candle'", "check": {"count": 3}}
+{"id": "h20-max-00", "type": "max_words", "prompt": "Using no more than 12 words, paint a picture of a windmill at dawn.", "check": {"max_words": 12}}
+{"id": "h20-max-01", "type": "max_words", "prompt": "Keep your answer under 18 words and describe an iron weathervane.", "check": {"max_words": 18}}
+{"id": "h20-max-02", "type": "max_words", "prompt": "Summarize a snow-laden spruce in at most 10 words.", "check": {"max_words": 10}}
+{"id": "h20-max-03", "type": "max_words", "prompt": "Using 20 words or fewer, capture the feel of a potter's wheel.", "check": {"max_words": 20}}
+{"id": "h20-max-04", "type": "max_words", "prompt": "Describe a narrow alley without going over 14 words.", "check": {"max_words": 14}}
+{"id": "h20-min-00", "type": "min_words", "prompt": "In a paragraph of 30 words or more, make the case for a daily stroll.", "check": {"min_words": 30}}
+{"id": "h20-min-01", "type": "min_words", "prompt": "Explain in 35 words or more how to store winter clothes.", "check": {"min_words": 35}}
+{"id": "h20-min-02", "type": "min_words", "prompt": "Persuade me in 40 words or more that proofreading matters.", "check": {"min_words": 40}}
+{"id": "h20-min-03", "type": "min_words", "prompt": "Offer at least 30 words of advice on keeping a houseplant healthy.", "check": {"min_words": 30}}
+{"id": "h20-min-04", "type": "min_words", "prompt": "Draft at least 35 words about the appeal of old radio dramas.", "check": {"min_words": 35}}
+{"id": "h20-items-00", "type": "min_items", "prompt": "List 4 things to bring on a birdwatching trip.", "check": {"min_items": 4}}
+{"id": "h20-items-01", "type": "min_items", "prompt": "Name 5 supplies for a stone carving class.", "check": {"min_items": 5}}
+{"id": "h20-items-02", "type": "min_items", "prompt": "Gather 4 items for a night hike.", "check": {"min_items": 4}}
+{"id": "h20-items-03", "type": "min_items", "prompt": "List 5 essentials for a desert drive.", "check": {"min_items": 5}}
+{"id": "h20-items-04", "type": "min_items", "prompt": "Name 4 supplies for a balcony herb box.", "check": {"min_items": 4}}
+{"id": "h20-one-00", "type": "one_sentence", "prompt": "Define an oscilloscope in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h20-one-01", "type": "one_sentence", "prompt": "Explain what a pitot tube measures in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h20-one-02", "type": "one_sentence", "prompt": "Give me one sentence that describes a strain gauge.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h20-one-03", "type": "one_sentence", "prompt": "In one sentence, say what an accelerometer detects.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h20-one-04", "type": "one_sentence", "prompt": "Write one sentence explaining the purpose of a flowmeter.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h20-json-00", "type": "json_keys", "prompt": "For the novel The Quiet Foundry, produce a JSON object holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h20-json-01", "type": "json_keys", "prompt": "Return JSON containing keys name and price for the story A Field of Tin.", "check": {"keys": ["name", "price"]}}
+{"id": "h20-json-02", "type": "json_keys", "prompt": "Give me a JSON record with fields name and price for Paper Aviary.", "check": {"keys": ["name", "price"]}}
+{"id": "h20-json-03", "type": "json_keys", "prompt": "Write JSON that includes name and price for the book The Second Mapmaker.", "check": {"keys": ["name", "price"]}}
+{"id": "h20-json-04", "type": "json_keys", "prompt": "Produce a JSON entry with name and price for The Marigold Line.", "check": {"keys": ["name", "price"]}}
+{"id": "h20-num-00", "type": "number_only", "prompt": "What is 19 x 7? Use digits only.", "check": {"value": 133}}
+{"id": "h20-num-01", "type": "number_only", "prompt": "Multiply 21 by 7. Answer in digits only.", "check": {"value": 147}}
+{"id": "h20-num-02", "type": "number_only", "prompt": "Calculate 23 times 8; answer with digits only.", "check": {"value": 184}}
+{"id": "h20-num-03", "type": "number_only", "prompt": "Multiply 24 by 7 and give only the integer.", "check": {"value": 168}}
+{"id": "h20-num-04", "type": "number_only", "prompt": "Work out 26 x 4. Digits only, please.", "check": {"value": 104}}
+{"id": "h20-start-00", "type": "starts_with", "prompt": "Give the word 'Sure' first, then name a ferret.", "check": {"word": "sure"}}
+{"id": "h20-start-01", "type": "starts_with", "prompt": "The first word should be 'Sure'; then invent a tugboat name.", "check": {"word": "sure"}}
+{"id": "h20-start-02", "type": "starts_with", "prompt": "Open with 'Sure', then name a noodle shop.", "check": {"word": "sure"}}
+{"id": "h20-start-03", "type": "starts_with", "prompt": "Offer a name for a wren, but open with 'Alright'.", "check": {"word": "alright"}}
+{"id": "h20-start-04", "type": "starts_with", "prompt": "Open your reply with 'Alright', then invent a marching band name.", "check": {"word": "alright"}}
+{"id": "h20-contains-00", "type": "contains_all", "prompt": "Write one cooking sentence that uses clove and pumpkin.", "check": {"words": ["clove", "pumpkin"]}}
+{"id": "h20-contains-01", "type": "contains_all", "prompt": "Write a single sentence that pairs mustard with beet.", "check": {"words": ["mustard", "beet"]}}
+{"id": "h20-contains-02", "type": "contains_all", "prompt": "Suggest a dish in one sentence using both miso and eggplant.", "check": {"words": ["miso", "eggplant"]}}
+{"id": "h20-contains-03", "type": "contains_all", "prompt": "Mention oregano and zucchini together in one sentence of cooking advice.", "check": {"words": ["oregano", "zucchini"]}}
+{"id": "h20-contains-04", "type": "contains_all", "prompt": "Give one sentence of cooking advice that includes almond and blueberry.", "check": {"words": ["almond", "blueberry"]}}
+{"id": "h20-unknown-00", "type": "unknown", "prompt": "How many people lived in Quillbrook in 1862? If this is unknown, admit it.", "check": {}}
+{"id": "h20-unknown-01", "type": "unknown", "prompt": "How long is the Pellum river? If the answer is unknown, admit it.", "check": {}}
+{"id": "h20-unknown-02", "type": "unknown", "prompt": "Which person established the village of Hollowmere? If that is unknown, admit it.", "check": {}}
+{"id": "h20-unknown-03", "type": "unknown", "prompt": "Who won the 1851 Bramblestead regatta? If it is unknown, admit it.", "check": {}}
+{"id": "h20-unknown-04", "type": "unknown", "prompt": "How deep is Lake Vellick? If that is unknown, admit it.", "check": {}}

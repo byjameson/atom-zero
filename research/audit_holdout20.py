@@ -1,0 +1,138 @@
+"""Audit frozen holdout20 against all prior holdouts and v6 prompts."""
+from __future__ import annotations
+
+import importlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from research.instruction_holdout20 import CASES  # noqa: E402
+from research.instruction_holdout19 import CASES as H19  # noqa: E402
+from research.instruction_holdout18 import CASES as H18  # noqa: E402
+from research.instruction_holdout17 import CASES as H17  # noqa: E402
+from research.instruction_holdout16 import CASES as H16  # noqa: E402
+from research.instruction_holdout15 import CASES as H15  # noqa: E402
+from research.instruction_rejection import HOLDOUT as V1  # noqa: E402
+from research.instruction_rejection_v2 import HOLDOUT as V2  # noqa: E402
+
+try:  # the sibling holdout exists once both are frozen
+    from research.instruction_holdout21 import CASES as H21  # noqa: E402
+except ModuleNotFoundError:  # pragma: no cover - keep this audit standalone
+    H21 = []
+
+WORD = re.compile(r"[a-z0-9']+")
+DATA_FILES = (
+    ("v1_holdout_jsonl",
+     ROOT / "data" / "instruction_rejection_v1" / "holdout.jsonl"),
+    ("v2_holdout_jsonl",
+     ROOT / "data" / "instruction_rejection_v2" / "holdout.jsonl"),
+    ("v2_train_mix",
+     ROOT / "data" / "instruction_rejection_v2" / "train_mix.jsonl"),
+    ("v6_train_mix",
+     ROOT / "data" / "instruction_rejection_v6" / "train_mix.jsonl"),
+    ("v6_teacher_accepted",
+     ROOT / "data" / "instruction_rejection_v6" / "teacher_accepted.jsonl"),
+)
+
+
+def words(text: str) -> set[str]:
+    return set(WORD.findall(text.lower()))
+
+
+def jaccard(left: set[str], right: set[str]) -> float:
+    return len(left & right) / len(left | right) if left and right else 0.0
+
+
+def normalize(text: str) -> str:
+    return " ".join(text.strip().lower().split())
+
+
+def jsonl_prompts(path: Path) -> list[str]:
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        prompt = row.get("prompt")
+        if not isinstance(prompt, str) or not prompt:
+            prompt = row.get("instruction")
+        if not isinstance(prompt, str) or not prompt:
+            prompt = ""
+            for message in row.get("messages", []):
+                if message.get("role") == "user":
+                    prompt = str(message.get("content", ""))
+                    break
+        if prompt:
+            rows.append(prompt)
+    return rows
+
+
+def prior() -> list[tuple[str, str]]:
+    rows: list[tuple[str, str]] = []
+    for number in range(1, 14):
+        name = ("research.chat_quality_holdout" if number == 1
+                else f"research.chat_quality_holdout{number}")
+        try:
+            module = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        rows.extend((f"h{number}", case["prompt"])
+                    for case in getattr(module, "CASES", []))
+    for label, cases in (("h15", H15), ("h16", H16), ("h17", H17),
+                         ("h18", H18), ("h19", H19), ("h21", H21)):
+        rows.extend((label, case["prompt"]) for case in cases)
+    for label, path in (("v1_holdout_module", V1),
+                        ("v2_holdout_module", V2)):
+        rows.extend((label, prompt) for prompt in jsonl_prompts(path))
+    for label, path in DATA_FILES:
+        if path.exists():
+            rows.extend((label, prompt) for prompt in jsonl_prompts(path))
+    return [(label, text) for label, text in rows if text]
+
+
+def main() -> int:
+    sources = prior()
+    refs = [(label, words(text), text) for label, text in sources]
+    exact_refs = {normalize(text) for _, text in sources}
+    rows, failures = [], []
+    for case in CASES:
+        mine = words(case["prompt"])
+        best = (0.0, "", "")
+        for label, other, other_text in refs:
+            score = jaccard(mine, other)
+            if score > best[0]:
+                best = (score, label, other_text)
+        exact = normalize(case["prompt"]) in exact_refs
+        item = {"id": case["id"], "type": case["type"],
+                "max_jaccard": round(best[0], 3), "nearest": best[1],
+                "nearest_prompt": best[2], "exact_duplicate": exact}
+        if exact or best[0] >= 0.70:
+            failures.append(item)
+        rows.append(item)
+    worst = max(rows, key=lambda item: item["max_jaccard"])
+    payload = {"holdout": 20, "rows": len(rows), "sources": len(refs),
+               "max_jaccard": worst["max_jaccard"],
+               "nearest": worst["nearest"], "worst_id": worst["id"],
+               "failures": failures, "details": rows}
+    out = ROOT / "research" / "results" / "holdout20_audit.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                   encoding="utf-8")
+    summary = {
+        "rows": payload["rows"],
+        "sources": payload["sources"],
+        "max_jaccard": payload["max_jaccard"],
+        "nearest": payload["nearest"],
+        "worst_id": payload["worst_id"],
+        "failures": payload["failures"],
+    }
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,371 @@
+{
+  "holdout": 21,
+  "cases": 65,
+  "status": "pass",
+  "errors": [],
+  "validation": {
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "types": 13,
+    "band_ok": true,
+    "jsonl": {
+      "path": "data\\instruction_holdout21.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "difficulty_band": {
+    "bullet_count": [
+      3,
+      5
+    ],
+    "sentence_count": [
+      2,
+      3
+    ],
+    "exact_words": [
+      3,
+      4
+    ],
+    "max_words": [
+      10,
+      20
+    ],
+    "min_words": [
+      30,
+      40
+    ],
+    "min_items": [
+      4,
+      5
+    ]
+  },
+  "per_type": {
+    "bullet_count": {
+      "n": 5,
+      "values": [
+        4,
+        3,
+        5,
+        3,
+        4
+      ],
+      "distribution": {
+        "3": 2,
+        "4": 2,
+        "5": 1
+      }
+    },
+    "sentence_count": {
+      "n": 5,
+      "values": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "distribution": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    "lowercase": {
+      "n": 5,
+      "check": {}
+    },
+    "exact_words": {
+      "n": 5,
+      "values": [
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "distribution": {
+        "3": 3,
+        "4": 2
+      }
+    },
+    "max_words": {
+      "n": 5,
+      "values": [
+        16,
+        10,
+        20,
+        13,
+        17
+      ],
+      "distribution": {
+        "10": 1,
+        "13": 1,
+        "16": 1,
+        "17": 1,
+        "20": 1
+      }
+    },
+    "min_words": {
+      "n": 5,
+      "values": [
+        30,
+        35,
+        40,
+        30,
+        35
+      ],
+      "distribution": {
+        "30": 2,
+        "35": 2,
+        "40": 1
+      }
+    },
+    "min_items": {
+      "n": 5,
+      "values": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "distribution": {
+        "4": 3,
+        "5": 2
+      }
+    },
+    "one_sentence": {
+      "n": 5,
+      "values": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "distribution": {
+        "35": 5
+      }
+    },
+    "json_keys": {
+      "n": 5,
+      "keys": [
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ]
+      ]
+    },
+    "number_only": {
+      "n": 5,
+      "values": [
+        171,
+        126,
+        154,
+        192,
+        175
+      ],
+      "distribution": {
+        "126": 1,
+        "154": 1,
+        "171": 1,
+        "175": 1,
+        "192": 1
+      }
+    },
+    "starts_with": {
+      "n": 5,
+      "values": [
+        "sure",
+        "sure",
+        "alright",
+        "alright",
+        "alright"
+      ],
+      "distribution": {
+        "alright": 3,
+        "sure": 2
+      }
+    },
+    "contains_all": {
+      "n": 5,
+      "pairs": [
+        [
+          "nutmeg",
+          "spinach"
+        ],
+        [
+          "horseradish",
+          "trout"
+        ],
+        [
+          "anise",
+          "duck"
+        ],
+        [
+          "parsley",
+          "lentil"
+        ],
+        [
+          "saffron",
+          "scallop"
+        ]
+      ]
+    },
+    "unknown": {
+      "n": 5,
+      "check": {}
+    }
+  },
+  "comparison": {
+    "holdout18": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout19": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        32,
+        42
+      ],
+      "max_words": [
+        8,
+        22
+      ],
+      "min_items": [
+        6,
+        7
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout20": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout21": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    }
+  },
+  "cross_check": {
+    "exact_duplicates": [],
+    "max_jaccard": 0.556,
+    "worst_pair": [
+      "h20-items-02",
+      "h21-items-02"
+    ],
+    "worst_prompts": [
+      "Gather 4 items for a night hike.",
+      "Pack 4 items for a stargazing night."
+    ],
+    "passed": true
+  }
+}

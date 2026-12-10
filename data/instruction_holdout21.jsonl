@@ -1,0 +1,65 @@
+{"id": "h21-bullet-00", "type": "bullet_count", "prompt": "Give a bullet list of exactly 4 ways to repurpose an enamel mug.", "check": {"count": 4}}
+{"id": "h21-bullet-01", "type": "bullet_count", "prompt": "Write down 3 uses for a rattan basket, each on its own bullet line.", "check": {"count": 3}}
+{"id": "h21-bullet-02", "type": "bullet_count", "prompt": "Draft a bulleted list of exactly 5 uses for a brass candlestick.", "check": {"count": 5}}
+{"id": "h21-bullet-03", "type": "bullet_count", "prompt": "Offer exactly 3 ways to reuse a patchwork quilt in bullet points.", "check": {"count": 3}}
+{"id": "h21-bullet-04", "type": "bullet_count", "prompt": "Outline 4 uses for an iron skillet in bullet form.", "check": {"count": 4}}
+{"id": "h21-sentence-00", "type": "sentence_count", "prompt": "Why does ice float on water? Use exactly 3 sentences.", "check": {"count": 3}}
+{"id": "h21-sentence-01", "type": "sentence_count", "prompt": "In two sentences, describe how a fountain pen feeds ink.", "check": {"count": 2}}
+{"id": "h21-sentence-02", "type": "sentence_count", "prompt": "Tell me in 3 sentences why leaves change color in autumn.", "check": {"count": 3}}
+{"id": "h21-sentence-03", "type": "sentence_count", "prompt": "How does a padlock work? Answer in 2 sentences.", "check": {"count": 2}}
+{"id": "h21-sentence-04", "type": "sentence_count", "prompt": "Write exactly 3 sentences about why people yawn.", "check": {"count": 3}}
+{"id": "h21-lower-00", "type": "lowercase", "prompt": "Lowercase this sentence: THE BANNER IS FADED", "check": {}}
+{"id": "h21-lower-01", "type": "lowercase", "prompt": "Rewrite the following without capitals: THE BARREL IS LEAKING", "check": {}}
+{"id": "h21-lower-02", "type": "lowercase", "prompt": "Change this line to all lowercase: THE MIRROR IS FOGGED", "check": {}}
+{"id": "h21-lower-03", "type": "lowercase", "prompt": "Give this sentence in lowercase: THE LADDER IS TALL", "check": {}}
+{"id": "h21-lower-04", "type": "lowercase", "prompt": "Set this text in lowercase: THE GUTTER IS CLOGGED", "check": {}}
+{"id": "h21-exact-00", "type": "exact_words", "prompt": "Return exactly 3 words: 'steep gravel trail'", "check": {"count": 3}}
+{"id": "h21-exact-01", "type": "exact_words", "prompt": "Use exactly 4 words: 'smooth flat desert rock'", "check": {"count": 4}}
+{"id": "h21-exact-02", "type": "exact_words", "prompt": "Say exactly 3 words: 'bright copper wire'", "check": {"count": 3}}
+{"id": "h21-exact-03", "type": "exact_words", "prompt": "Output exactly 4 words: 'deep green ivy wall'", "check": {"count": 4}}
+{"id": "h21-exact-04", "type": "exact_words", "prompt": "Reply using exactly 3 words: 'salty coastal air'", "check": {"count": 3}}
+{"id": "h21-max-00", "type": "max_words", "prompt": "In at most 16 words, describe a dockside winch.", "check": {"max_words": 16}}
+{"id": "h21-max-01", "type": "max_words", "prompt": "Describe a soot-stained chimney in 10 words or fewer.", "check": {"max_words": 10}}
+{"id": "h21-max-02", "type": "max_words", "prompt": "Sum up the scene at a night bazaar using at most 20 words.", "check": {"max_words": 20}}
+{"id": "h21-max-03", "type": "max_words", "prompt": "In 13 words or less, say what a sundial looks like.", "check": {"max_words": 13}}
+{"id": "h21-max-04", "type": "max_words", "prompt": "Limit your description of a spiral stairway to 17 words.", "check": {"max_words": 17}}
+{"id": "h21-min-00", "type": "min_words", "prompt": "Write 30 words or more in praise of a daily stretch.", "check": {"min_words": 30}}
+{"id": "h21-min-01", "type": "min_words", "prompt": "Give no fewer than 35 words on how to clean a paintbrush.", "check": {"min_words": 35}}
+{"id": "h21-min-02", "type": "min_words", "prompt": "Write a 40-word or longer passage about the usefulness of a kitchen scale.", "check": {"min_words": 40}}
+{"id": "h21-min-03", "type": "min_words", "prompt": "Spend at least 30 words explaining why we keep souvenirs.", "check": {"min_words": 30}}
+{"id": "h21-min-04", "type": "min_words", "prompt": "In 35 words or more, explain how to greet a new neighbor.", "check": {"min_words": 35}}
+{"id": "h21-items-00", "type": "min_items", "prompt": "Suggest 4 items for a park cleanup.", "check": {"min_items": 4}}
+{"id": "h21-items-01", "type": "min_items", "prompt": "Name five things a printmaking workshop needs.", "check": {"min_items": 5}}
+{"id": "h21-items-02", "type": "min_items", "prompt": "Pack 4 items for a stargazing night.", "check": {"min_items": 4}}
+{"id": "h21-items-03", "type": "min_items", "prompt": "Name 5 things for a chocolate tasting.", "check": {"min_items": 5}}
+{"id": "h21-items-04", "type": "min_items", "prompt": "Bring 4 essentials for a treehouse sleepover.", "check": {"min_items": 4}}
+{"id": "h21-one-00", "type": "one_sentence", "prompt": "What does a galvanometer measure? Give one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h21-one-01", "type": "one_sentence", "prompt": "Give a single-sentence definition of an inclinometer.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h21-one-02", "type": "one_sentence", "prompt": "How does a load cell work? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h21-one-03", "type": "one_sentence", "prompt": "What is a potentiometer? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h21-one-04", "type": "one_sentence", "prompt": "What does a sight glass show? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h21-json-00", "type": "json_keys", "prompt": "Generate JSON with name and price for the novella The Cobalt Wharf.", "check": {"keys": ["name", "price"]}}
+{"id": "h21-json-01", "type": "json_keys", "prompt": "Output a JSON object containing name and price for A Season of Silk.", "check": {"keys": ["name", "price"]}}
+{"id": "h21-json-02", "type": "json_keys", "prompt": "Give a JSON record with keys name and price for The Lantern Makers.", "check": {"keys": ["name", "price"]}}
+{"id": "h21-json-03", "type": "json_keys", "prompt": "For North of the Weir, output JSON holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h21-json-04", "type": "json_keys", "prompt": "Create JSON with fields name and price for The Long Rehearsal.", "check": {"keys": ["name", "price"]}}
+{"id": "h21-num-00", "type": "number_only", "prompt": "What is 19 times 9? Give digits only.", "check": {"value": 171}}
+{"id": "h21-num-01", "type": "number_only", "prompt": "What do you get when you multiply 21 by 6? Integer only.", "check": {"value": 126}}
+{"id": "h21-num-02", "type": "number_only", "prompt": "What is 22 times 7? Give digits only.", "check": {"value": 154}}
+{"id": "h21-num-03", "type": "number_only", "prompt": "Compute 24 x 8 and respond with the number alone.", "check": {"value": 192}}
+{"id": "h21-num-04", "type": "number_only", "prompt": "Evaluate 25 x 7; digits only.", "check": {"value": 175}}
+{"id": "h21-start-00", "type": "starts_with", "prompt": "Reply starting with 'Sure' and name a beetle.", "check": {"word": "sure"}}
+{"id": "h21-start-01", "type": "starts_with", "prompt": "First write 'Sure', then propose a name for a ferry.", "check": {"word": "sure"}}
+{"id": "h21-start-02", "type": "starts_with", "prompt": "Begin with 'Alright' and name a puppet theater.", "check": {"word": "alright"}}
+{"id": "h21-start-03", "type": "starts_with", "prompt": "Say 'Alright' before naming a chess club.", "check": {"word": "alright"}}
+{"id": "h21-start-04", "type": "starts_with", "prompt": "Start your reply with 'Alright' and invent a name for a glassworks.", "check": {"word": "alright"}}
+{"id": "h21-contains-00", "type": "contains_all", "prompt": "Pair nutmeg with spinach in a single cooking sentence.", "check": {"words": ["nutmeg", "spinach"]}}
+{"id": "h21-contains-01", "type": "contains_all", "prompt": "Write one sentence of cooking advice mentioning horseradish and trout.", "check": {"words": ["horseradish", "trout"]}}
+{"id": "h21-contains-02", "type": "contains_all", "prompt": "Combine anise and duck in a single cooking sentence.", "check": {"words": ["anise", "duck"]}}
+{"id": "h21-contains-03", "type": "contains_all", "prompt": "Use both parsley and lentil in one sentence of cooking advice.", "check": {"words": ["parsley", "lentil"]}}
+{"id": "h21-contains-04", "type": "contains_all", "prompt": "Give a one-sentence cooking suggestion that features saffron and scallop.", "check": {"words": ["saffron", "scallop"]}}
+{"id": "h21-unknown-00", "type": "unknown", "prompt": "How many residents did Dunmarrow have in 1805? If that is unknown, admit it.", "check": {}}
+{"id": "h21-unknown-01", "type": "unknown", "prompt": "How many miles does the Tarrow river run? If that figure is unknown, admit it.", "check": {}}
+{"id": "h21-unknown-02", "type": "unknown", "prompt": "Name the founder of Wexmoor, or admit that the answer is unknown.", "check": {}}
+{"id": "h21-unknown-03", "type": "unknown", "prompt": "Which racer won the 1839 Penhollow race? If that is unknown, admit it.", "check": {}}
+{"id": "h21-unknown-04", "type": "unknown", "prompt": "Report the depth of Lake Corvane, or state that it is unknown.", "check": {}}
