@@ -53,12 +53,17 @@ test -f data/instruction_rejection_v8/prompts.jsonl
 test -f data/instruction_holdout22.jsonl
 test -f data/instruction_holdout23.jsonl
 
-python research/teacher_instruction_v8.py \
-  --prompts data/instruction_rejection_v8/prompts.jsonl \
-  --out data/instruction_rejection_v8/teacher_accepted.jsonl \
-  --samples 6 --max-new 96 --seed 211
+if [ ! -s data/instruction_rejection_v8/teacher_accepted.jsonl ]; then
+  python research/teacher_instruction_v8.py \
+    --prompts data/instruction_rejection_v8/prompts.jsonl \
+    --out data/instruction_rejection_v8/teacher_accepted.jsonl \
+    --samples 6 --max-new 96 --seed 211
+fi
 
 python research/build_instruction_v8_mix.py
+ROWS="$(wc -l < data/instruction_rejection_v8/train_mix.jsonl)"
+echo "v8 mix rows $ROWS"
+test "$ROWS" -ge 1400
 
 OUT=/workspace/instruction_rejection_v8_s17
 python research/train_sft_lora.py \

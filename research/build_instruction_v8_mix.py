@@ -38,7 +38,7 @@ def prompt_of(row: dict) -> str:
     for message in row.get("messages") or []:
         if message.get("role") == "user":
             return message.get("content", "")
-    return row.get("prompt", "")
+    return row.get("prompt") or row.get("user") or ""
 
 
 def words(text: str) -> set[str]:

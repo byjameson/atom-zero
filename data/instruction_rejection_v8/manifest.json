@@ -1,0 +1,33 @@
+{
+  "recipe": "instruction v8 targeted constraint mix",
+  "seed": 211,
+  "caps": {
+    "targeted": 600,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "safety_replay": 600,
+    "dolly": 200,
+    "identity": 100
+  },
+  "counts": {
+    "targeted": 472,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "safety_replay": 600,
+    "dolly": 200,
+    "identity": 100
+  },
+  "dropped_overlap": {
+    "targeted": 0,
+    "v2_accepted": 0,
+    "v6_teacher": 0,
+    "safety_replay": 0,
+    "dolly": 0,
+    "identity": 0
+  },
+  "total": 2072,
+  "sha256": {
+    "mix": "a00d0a1465cb742d35bac6c06a22308236fffc9f420be29976409d3b18fccc4e",
+    "targeted": "21ae0daa1ca9311759acabf16d0ed5e36246dabc904312ea39fda136ce986a66"
+  }
+}

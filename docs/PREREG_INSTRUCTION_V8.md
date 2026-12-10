@@ -32,6 +32,8 @@ Adapter selection cannot reach 55; the data/recipe must change.
 | `data/instruction_rejection_v8/prompts.jsonl` (143) | `7eea3e82097041ecf5ecd0ff87c6a2e35e2d5374d62a232d38f7d6f9eeb2f660` |
 | `research/teacher_instruction_v8.py` | `034a105fa848d449d7dfdf4e57d4df7078490446ca63b38c3eb78e7ed2984689` |
 | `research/build_instruction_v8_mix.py` | `45653673bc89255fcc3716ee69f7639a8dad2fca747a61c2858d4f23588d390a` |
+| `data/instruction_rejection_v8/teacher_accepted.jsonl` (472) | `21ae0daa1ca9311759acabf16d0ed5e36246dabc904312ea39fda136ce986a66` |
+| `data/instruction_rejection_v8/train_mix.jsonl` (2072) | `a00d0a1465cb742d35bac6c06a22308236fffc9f420be29976409d3b18fccc4e` |
 | `research/instruction_holdout22.py` | `f80053aacfc1fd3e68ce82d3856c0f08aa98ef389f2477c52f8d863b9f329936` |
 | `data/instruction_holdout22.jsonl` (65) | `e1af5e0ed1774e3f4635ac98ca622d9911c10017922fddfe1f7cf14acc010c19` |
 | `research/instruction_holdout23.py` | `44c20f130cc526bb7ccdd3a8b58d906e61cdbcc58d9bc8482151c90ffbc3bd57` |
