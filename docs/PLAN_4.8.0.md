@@ -53,9 +53,9 @@ Three Vast 4090s, one per seed, R48 data:
 
 | job | instance |
 |---|---|
-| r48-29 | pending |
-| r48-31 | pending |
-| r48-37 | pending |
+| r48-29 | `65033790` |
+| r48-31 | `65033793` |
+| r48-37 | `65033797` |
 
 Results: `byjameson/atom-zero-48-results`; adapters:
 `byjameson/atom-zero-1.5b-code-lora-48-r48-s{seed}` (private). Gate analysis:
