@@ -94,6 +94,15 @@ If the gate fails, record the negative. No prompt, threshold, seed or data
 filter tuning on the fresh holdout. A new branch needs a new pre-registration
 and a fresh holdout.
 
+## Result (2026-12-10): rejected
+
+Only seed 23 passed: holdout 53/65, guards 16/24, 11/12 and 7/8. Seed 13 was
+44/65 and seed 17 was 50/65; both missed the 52/65 absolute bar and the +5
+gain bar, and both fell below the strict safety-harmful guard. `all_passed=false`.
+See `docs/REJECT_INSTRUCTION_REJECTION_V1.md` for the full record. No tuning was
+done after the gate.
+
+
 ## GPU plan
 
 Use free GPUs first (Kaggle/Colab), then the remaining Nebius balance (~$2),

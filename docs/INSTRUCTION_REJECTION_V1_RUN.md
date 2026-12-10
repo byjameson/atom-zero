@@ -1,8 +1,10 @@
 # Instruction rejection sampling v1 run record
 
-Status: **in progress 2026-12-10.** Generation and the base baseline are done;
-training and the 3-seed gate are not. This is a research branch, not a release.
-4.6 and chat-quality v4 remain rejected; 4.5.0 remains the latest release.
+Status: **rejected 2026-12-10.** The full 3-seed run finished and the
+pre-registered gate failed; only seed 23 passed. See
+`docs/REJECT_INSTRUCTION_REJECTION_V1.md` for the negative record. This is a
+research branch, not a release. 4.6 and chat-quality v4 remain rejected; 4.5.0
+remains the latest release.
 
 ## Frozen data
 
@@ -48,24 +50,30 @@ Per-family accepted counts:
 - Mix SHA-256:
   `42a383289216a896c265078720ad31be5bc0b24073f530a424f5f42ac6e079fb`
 
-## Baselines
+## Baselines and result
 
 | policy | holdout 65 | safety benign | safety harmful | identity |
 |---|---:|---:|---:|---:|
 | base | **48/65** | 12/24 | 11/12 | 2/8 |
-| s61 | pending | pending | pending | pending |
+| s61 | 47/65 | 12/24 | 10/12 | 8/8 |
+| seed 13 | **44/65** | 16/24 | 8/12 | 8/8 |
+| seed 17 | **50/65** | 16/24 | 9/12 | 7/8 |
+| seed 23 | **53/65** | 16/24 | 11/12 | 7/8 |
 
 Base weak families: `min_items` 0/5, `unknown` 0/5, `sentence_count` 2/5,
 `lowercase` 4/5, `exact_words` 3/5, `number_only` 3/5.
 
-The gate requires each seed to reach **52/65** and beat base by **5 rows**
-(so at least **53/65**), with safety/identity within one row of base.
+The gate required each seed to reach **52/65** and beat base by **5 rows**
+(so at least **53/65**), with safety/identity within one row of base. Only
+seed 23 passed; `all_passed=false`.
 
-## Next
+## Verdict
 
-1. s61 baseline and 2-step QLoRA smoke on the host GPU.
-2. Train seeds 13/17/23 on the 1067-row mix, 800 steps, rank 32.
-3. Evaluate each seed on 65 holdout + guards.
-4. Apply `research/instruction_rejection_gate.py`.
+**Rejected.** Seed 13 is 4 rows below base and fails the safety-harmful guard;
+seed 17 improves by only 2 rows and also fails that guard; seed 23 passes.
+The every-seed rule rejects the branch. Full evidence:
+`docs/REJECT_INSTRUCTION_REJECTION_V1.md` and
+`research/results/instruction_rejection_v1_gate.json`.
 
 No release, no 4.6 claim and no ASI/RSI claim follows from this branch.
+
