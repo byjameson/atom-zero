@@ -8,9 +8,13 @@ cd /workspace/atom-zero
 python -m pip install -q --upgrade pip
 python -m pip install -q torch==2.7.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip uninstall -y torchvision >/dev/null 2>&1 || true
+# Pin the Hub/HTTP stack to the versions used on the training host. Newer
+# httpx2 releases call brotli.process(..., output_buffer_limit=...) which
+# raises on the C brotli binding installed in this image.
 python -m pip install -q "transformers==5.19.0" "peft==0.21.2" \
-  "datasets==2.19.2" accelerate tokenizers "huggingface_hub>=0.34" \
-  jinja2 "scikit-learn" "numpy<2" pytest
+  "datasets==5.1.0" "accelerate==1.15.0" "tokenizers==0.23.3" \
+  "huggingface_hub==2.2.0" "httpx2==2.10.0" "httpx==0.27.2" \
+  "safetensors==0.8.0" jinja2 "scikit-learn==1.9.1" "numpy==2.4.6" pytest
 python - <<'PY'
 import torch
 print("torch", torch.__version__, "cuda", torch.cuda.is_available())
