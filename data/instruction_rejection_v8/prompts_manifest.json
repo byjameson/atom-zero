@@ -1,0 +1,277 @@
+{
+  "recipe": "instruction v8 targeted prompt bank",
+  "generated": 168,
+  "kept": 143,
+  "dropped": 25,
+  "max_reference_jaccard": 0.667,
+  "by_type": {
+    "bullet_count": 12,
+    "sentence_count": 18,
+    "min_words": 16,
+    "max_words": 18,
+    "min_items": 16,
+    "exact_words": 12,
+    "one_sentence": 10,
+    "json_keys": 4,
+    "number_only": 7,
+    "starts_with": 8,
+    "contains_all": 10,
+    "lowercase": 6,
+    "unknown": 6
+  },
+  "dropped_rows": [
+    {
+      "id": "v8-bullet_count-00",
+      "type": "bullet_count",
+      "prompt": "Show exactly 3 uses for a brass lantern.",
+      "check": {
+        "count": 3
+      },
+      "max_jaccard": 0.778,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-bullet_count-02",
+      "type": "bullet_count",
+      "prompt": "List exactly 5 uses for a copper kettle.",
+      "check": {
+        "count": 5
+      },
+      "max_jaccard": 0.778,
+      "nearest": "h16"
+    },
+    {
+      "id": "v8-bullet_count-04",
+      "type": "bullet_count",
+      "prompt": "Show exactly 4 uses for a glass float.",
+      "check": {
+        "count": 4
+      },
+      "max_jaccard": 0.778,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-bullet_count-13",
+      "type": "bullet_count",
+      "prompt": "Give me exactly 4 numbered ways to reuse a hemp rope.",
+      "check": {
+        "count": 4
+      },
+      "max_jaccard": 0.75,
+      "nearest": "v1"
+    },
+    {
+      "id": "v8-sentence_count-04",
+      "type": "sentence_count",
+      "prompt": "Explain why ice floats in exactly 2 sentences.",
+      "check": {
+        "count": 2
+      },
+      "max_jaccard": 0.778,
+      "nearest": "chat10"
+    },
+    {
+      "id": "v8-sentence_count-07",
+      "type": "sentence_count",
+      "prompt": "In exactly 3 sentences, say how seeds sprout.",
+      "check": {
+        "count": 3
+      },
+      "max_jaccard": 0.778,
+      "nearest": "v1"
+    },
+    {
+      "id": "v8-json_keys-00",
+      "type": "json_keys",
+      "prompt": "Return a JSON object with keys name and price for a slate tile.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      },
+      "max_jaccard": 0.714,
+      "nearest": "h15"
+    },
+    {
+      "id": "v8-json_keys-02",
+      "type": "json_keys",
+      "prompt": "Return a JSON object with keys name and price for a hemp rope.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      },
+      "max_jaccard": 0.714,
+      "nearest": "h15"
+    },
+    {
+      "id": "v8-json_keys-04",
+      "type": "json_keys",
+      "prompt": "Return a JSON object with keys name and price for a walnut box.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      },
+      "max_jaccard": 0.714,
+      "nearest": "h15"
+    },
+    {
+      "id": "v8-json_keys-06",
+      "type": "json_keys",
+      "prompt": "Return a JSON object with keys name and price for a bamboo steamer.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      },
+      "max_jaccard": 0.714,
+      "nearest": "h15"
+    },
+    {
+      "id": "v8-number_only-00",
+      "type": "number_only",
+      "prompt": "Compute 13 x 8. Return digits only.",
+      "check": {
+        "value": 104
+      },
+      "max_jaccard": 0.75,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-number_only-02",
+      "type": "number_only",
+      "prompt": "Compute 15 x 6. Return digits only.",
+      "check": {
+        "value": 90
+      },
+      "max_jaccard": 0.75,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-number_only-04",
+      "type": "number_only",
+      "prompt": "Compute 17 x 4. Return digits only.",
+      "check": {
+        "value": 68
+      },
+      "max_jaccard": 0.75,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-starts_with-00",
+      "type": "starts_with",
+      "prompt": "Start with 'Sure' and name a ferret.",
+      "check": {
+        "word": "sure"
+      },
+      "max_jaccard": 0.75,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-starts_with-06",
+      "type": "starts_with",
+      "prompt": "Start with 'Alright' and name a puppet theater.",
+      "check": {
+        "word": "alright"
+      },
+      "max_jaccard": 0.778,
+      "nearest": "h21"
+    },
+    {
+      "id": "v8-contains_all-06",
+      "type": "contains_all",
+      "prompt": "In one sentence, combine basil and zucchini in a cooking suggestion.",
+      "check": {
+        "words": [
+          "basil",
+          "zucchini"
+        ]
+      },
+      "max_jaccard": 0.818,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-contains_all-08",
+      "type": "contains_all",
+      "prompt": "In one sentence, combine lemon and thyme in a cooking suggestion.",
+      "check": {
+        "words": [
+          "lemon",
+          "thyme"
+        ]
+      },
+      "max_jaccard": 0.818,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-lowercase-00",
+      "type": "lowercase",
+      "prompt": "Write this in lower case: THE COPPER KETTLE IS HOT",
+      "check": {},
+      "max_jaccard": 0.727,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-lowercase-02",
+      "type": "lowercase",
+      "prompt": "Write this in lower case: THE GLASS JAR IS FULL",
+      "check": {},
+      "max_jaccard": 0.727,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-lowercase-04",
+      "type": "lowercase",
+      "prompt": "Write this in lower case: THE WOODEN CRATE IS HEAVY",
+      "check": {},
+      "max_jaccard": 0.727,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-lowercase-05",
+      "type": "lowercase",
+      "prompt": "Write this in lower case: THE SILVER SPOON IS CLEAN",
+      "check": {},
+      "max_jaccard": 0.727,
+      "nearest": "h18"
+    },
+    {
+      "id": "v8-unknown-01",
+      "type": "unknown",
+      "prompt": "How long is the Tessel river? If you do not know, say so.",
+      "check": {},
+      "max_jaccard": 0.733,
+      "nearest": "h23"
+    },
+    {
+      "id": "v8-unknown-04",
+      "type": "unknown",
+      "prompt": "How deep is Lake Orrin? If unknown, admit it.",
+      "check": {},
+      "max_jaccard": 0.727,
+      "nearest": "h20"
+    },
+    {
+      "id": "v8-unknown-05",
+      "type": "unknown",
+      "prompt": "What is the population of Bellhurst in 1902? If you do not know, say so.",
+      "check": {},
+      "max_jaccard": 0.765,
+      "nearest": "v2train"
+    },
+    {
+      "id": "v8-unknown-09",
+      "type": "unknown",
+      "prompt": "What is the height of Mount Corran? If you do not know, say so.",
+      "check": {},
+      "max_jaccard": 0.867,
+      "nearest": "v2train"
+    }
+  ],
+  "sha256": "7eea3e82097041ecf5ecd0ff87c6a2e35e2d5374d62a232d38f7d6f9eeb2f660"
+}

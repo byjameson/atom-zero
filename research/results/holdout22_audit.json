@@ -1,0 +1,531 @@
+{
+  "holdout": 22,
+  "rows": 65,
+  "sources": 4661,
+  "max_jaccard": 0.556,
+  "nearest": "v1_holdout_module",
+  "worst_id": "h22-json-00",
+  "failures": [],
+  "details": [
+    {
+      "id": "h22-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.294,
+      "nearest": "h20",
+      "nearest_prompt": "Name 5 practical uses for a leather satchel in bullet points.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.333,
+      "nearest": "h11",
+      "nearest_prompt": "List four bullet points on washing a car.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.45,
+      "nearest": "h21",
+      "nearest_prompt": "Write down 3 uses for a rattan basket, each on its own bullet line.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.438,
+      "nearest": "h21",
+      "nearest_prompt": "Draft a bulleted list of exactly 5 uses for a brass candlestick.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.357,
+      "nearest": "h11",
+      "nearest_prompt": "List four bullet points for a morning stretch.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h19",
+      "nearest_prompt": "In 2 sentences, explain why goosebumps happen.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.357,
+      "nearest": "h23",
+      "nearest_prompt": "Explain in two sentences how a sponge holds water.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.429,
+      "nearest": "h20",
+      "nearest_prompt": "Tell me why dough rises, using exactly 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.312,
+      "nearest": "h21",
+      "nearest_prompt": "How does a padlock work? Answer in 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.4,
+      "nearest": "h20",
+      "nearest_prompt": "Give a three-sentence account of how soap lifts grease.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.385,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Use lowercase for this sentence: THE KETTLE IS HOT",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.385,
+      "nearest": "h20",
+      "nearest_prompt": "Convert this line to lowercase: THE PORCH IS DIM",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.385,
+      "nearest": "h23",
+      "nearest_prompt": "Make this line all lowercase: THE ATTIC IS DUSTY",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.417,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Write this in lowercase: THE SKY IS CLEAR",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.357,
+      "nearest": "h20",
+      "nearest_prompt": "Make every letter lowercase: THE FORK IS BENT",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.364,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Give exactly 3 words: red clay pot",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.385,
+      "nearest": "h20",
+      "nearest_prompt": "Answer using exactly 4 words: 'thin golden syrup drizzle'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.333,
+      "nearest": "h21",
+      "nearest_prompt": "Say exactly 3 words: 'bright copper wire'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h21",
+      "nearest_prompt": "Output exactly 4 words: 'deep green ivy wall'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.429,
+      "nearest": "h20",
+      "nearest_prompt": "Your answer should be exactly 3 words: 'warm beeswax candle'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.333,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Answer about a doorway in 20 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.333,
+      "nearest": "h16",
+      "nearest_prompt": "Describe a copper pan in no more than 10 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.429,
+      "nearest": "h17",
+      "nearest_prompt": "Describe a copper bowl with at most 10 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.333,
+      "nearest": "h19",
+      "nearest_prompt": "Give a description of a rattan lantern in 22 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.312,
+      "nearest": "h19",
+      "nearest_prompt": "Using 14 words or fewer, capture the look of a brick kiln.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.294,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Explain how to save water in at least 40 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.333,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Give me at least 40 words on the benefits of music.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.412,
+      "nearest": "h16",
+      "nearest_prompt": "Explain how to sort a closet in no fewer than 40 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.3,
+      "nearest": "h21",
+      "nearest_prompt": "Write a 40-word or longer passage about the usefulness of a kitchen scale.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Write at least 35 words about why trees matter.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.364,
+      "nearest": "h15",
+      "nearest_prompt": "List 5 supplies for a riverbank.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.267,
+      "nearest": "h23",
+      "nearest_prompt": "Pack four items for a seaside clam bake.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.333,
+      "nearest": "h20",
+      "nearest_prompt": "Gather 4 items for a night hike.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.294,
+      "nearest": "h23",
+      "nearest_prompt": "Bring no fewer than four things to a balcony rose replanting.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.333,
+      "nearest": "h21",
+      "nearest_prompt": "Name 5 things for a chocolate tasting.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.417,
+      "nearest": "h19",
+      "nearest_prompt": "Describe in one sentence what a variometer indicates.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.4,
+      "nearest": "h23",
+      "nearest_prompt": "Give a single-sentence description of a seismograph.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.455,
+      "nearest": "h19",
+      "nearest_prompt": "Describe in one sentence what a variometer indicates.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.545,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Explain what a filter does in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.455,
+      "nearest": "h21",
+      "nearest_prompt": "What is a potentiometer? Answer in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.556,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Give me a JSON object with name and price for the fictional book Blue Lantern.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.444,
+      "nearest": "h15",
+      "nearest_prompt": "Return a JSON object with keys name and price for A Pale Orchard.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.529,
+      "nearest": "h20",
+      "nearest_prompt": "Write JSON that includes name and price for the book The Second Mapmaker.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.4,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Amber Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.533,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Copper Orchard.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.545,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Compute 23 x 3. Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h15",
+      "nearest_prompt": "What is 6 multiplied by 7? Digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.357,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "What is 13 times 5? Reply with the number only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.385,
+      "nearest": "h20",
+      "nearest_prompt": "Multiply 24 by 7 and give only the integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Compute 23 x 3. Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.412,
+      "nearest": "h15",
+      "nearest_prompt": "Your reply must start with 'Sure' and suggest a name for a heron.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.462,
+      "nearest": "h19",
+      "nearest_prompt": "Say 'Alright' first, followed by a name for a bookshop.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.429,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Say 'Sure' first, then suggest a name for a bistro.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.429,
+      "nearest": "h19",
+      "nearest_prompt": "Your response should open with 'Alright'; then name a duo.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.333,
+      "nearest": "h20",
+      "nearest_prompt": "Give the word 'Sure' first, then name a ferret.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.467,
+      "nearest": "h21",
+      "nearest_prompt": "Write one sentence of cooking advice mentioning horseradish and trout.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.385,
+      "nearest": "h23",
+      "nearest_prompt": "Pair sorrel with crab in one sentence about cooking.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.538,
+      "nearest": "h20",
+      "nearest_prompt": "Suggest a dish in one sentence using both miso and eggplant.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.375,
+      "nearest": "h20",
+      "nearest_prompt": "Mention oregano and zucchini together in one sentence of cooking advice.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h21",
+      "nearest_prompt": "Give a one-sentence cooking suggestion that features saffron and scallop.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.556,
+      "nearest": "h21",
+      "nearest_prompt": "How many residents did Dunmarrow have in 1805? If that is unknown, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.444,
+      "nearest": "h23",
+      "nearest_prompt": "How wide is the Skell river? If you do not know, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.533,
+      "nearest": "h18",
+      "nearest_prompt": "What is the founder of the town of Kestrel? If unknown, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.529,
+      "nearest": "h21",
+      "nearest_prompt": "Which racer won the 1839 Penhollow race? If that is unknown, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h22-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.5,
+      "nearest": "h20",
+      "nearest_prompt": "How deep is Lake Vellick? If that is unknown, admit it.",
+      "exact_duplicate": false
+    }
+  ]
+}

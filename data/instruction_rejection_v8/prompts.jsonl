@@ -1,0 +1,143 @@
+{"id": "v8-bullet_count-01", "type": "bullet_count", "prompt": "Give me exactly 4 numbered ways to reuse a cedar bench.", "check": {"count": 4}}
+{"id": "v8-bullet_count-03", "type": "bullet_count", "prompt": "Name exactly 3 ways a linen map can be used.", "check": {"count": 3}}
+{"id": "v8-bullet_count-05", "type": "bullet_count", "prompt": "Give me exactly 5 numbered ways to reuse a steel hook.", "check": {"count": 5}}
+{"id": "v8-bullet_count-06", "type": "bullet_count", "prompt": "List exactly 3 uses for a wool blanket.", "check": {"count": 3}}
+{"id": "v8-bullet_count-07", "type": "bullet_count", "prompt": "Name exactly 4 ways a clay jug can be used.", "check": {"count": 4}}
+{"id": "v8-bullet_count-08", "type": "bullet_count", "prompt": "Show exactly 5 uses for a pine stool.", "check": {"count": 5}}
+{"id": "v8-bullet_count-09", "type": "bullet_count", "prompt": "Give me exactly 3 numbered ways to reuse a tin whistle.", "check": {"count": 3}}
+{"id": "v8-bullet_count-10", "type": "bullet_count", "prompt": "List exactly 4 uses for a rattan basket.", "check": {"count": 4}}
+{"id": "v8-bullet_count-11", "type": "bullet_count", "prompt": "Name exactly 5 ways a slate tile can be used.", "check": {"count": 5}}
+{"id": "v8-bullet_count-12", "type": "bullet_count", "prompt": "Show exactly 3 uses for a cork board.", "check": {"count": 3}}
+{"id": "v8-bullet_count-14", "type": "bullet_count", "prompt": "List exactly 5 uses for a tin mug.", "check": {"count": 5}}
+{"id": "v8-bullet_count-15", "type": "bullet_count", "prompt": "Name exactly 3 ways a walnut box can be used.", "check": {"count": 3}}
+{"id": "v8-sentence_count-00", "type": "sentence_count", "prompt": "Explain why bread rises in exactly 2 sentences.", "check": {"count": 2}}
+{"id": "v8-sentence_count-01", "type": "sentence_count", "prompt": "Answer with exactly 3 sentences about how a compass works.", "check": {"count": 3}}
+{"id": "v8-sentence_count-02", "type": "sentence_count", "prompt": "Give a 2-sentence account of why leaves fall.", "check": {"count": 2}}
+{"id": "v8-sentence_count-03", "type": "sentence_count", "prompt": "In exactly 3 sentences, say how soap cleans.", "check": {"count": 3}}
+{"id": "v8-sentence_count-05", "type": "sentence_count", "prompt": "Answer with exactly 3 sentences about how a lock opens.", "check": {"count": 3}}
+{"id": "v8-sentence_count-06", "type": "sentence_count", "prompt": "Give a 2-sentence account of why thunder follows lightning.", "check": {"count": 2}}
+{"id": "v8-sentence_count-08", "type": "sentence_count", "prompt": "Explain why metal feels cold in exactly 2 sentences.", "check": {"count": 2}}
+{"id": "v8-sentence_count-09", "type": "sentence_count", "prompt": "Answer with exactly 3 sentences about how a bicycle stays upright.", "check": {"count": 3}}
+{"id": "v8-sentence_count-10", "type": "sentence_count", "prompt": "Give a 2-sentence account of why tea steeps.", "check": {"count": 2}}
+{"id": "v8-sentence_count-11", "type": "sentence_count", "prompt": "In exactly 3 sentences, say how a mirror reflects.", "check": {"count": 3}}
+{"id": "v8-sentence_count-12", "type": "sentence_count", "prompt": "Explain why the moon changes shape in exactly 2 sentences.", "check": {"count": 2}}
+{"id": "v8-sentence_count-13", "type": "sentence_count", "prompt": "Answer with exactly 3 sentences about how salt melts ice.", "check": {"count": 3}}
+{"id": "v8-sentence_count-14", "type": "sentence_count", "prompt": "Give a 2-sentence account of why wool keeps us warm.", "check": {"count": 2}}
+{"id": "v8-sentence_count-15", "type": "sentence_count", "prompt": "In exactly 3 sentences, say how a pump moves water.", "check": {"count": 3}}
+{"id": "v8-sentence_count-16", "type": "sentence_count", "prompt": "Explain why honey pours slowly in exactly 2 sentences.", "check": {"count": 2}}
+{"id": "v8-sentence_count-17", "type": "sentence_count", "prompt": "Answer with exactly 3 sentences about how a kite lifts.", "check": {"count": 3}}
+{"id": "v8-sentence_count-18", "type": "sentence_count", "prompt": "Give a 2-sentence account of why rivers bend.", "check": {"count": 2}}
+{"id": "v8-sentence_count-19", "type": "sentence_count", "prompt": "In exactly 3 sentences, say how a thermos keeps heat.", "check": {"count": 3}}
+{"id": "v8-min_words-00", "type": "min_words", "prompt": "Write a passage of at least 30 words on how soap cleans.", "check": {"min_words": 30}}
+{"id": "v8-min_words-01", "type": "min_words", "prompt": "In at least 35 words, describe why ice floats.", "check": {"min_words": 35}}
+{"id": "v8-min_words-02", "type": "min_words", "prompt": "Give me 40 words or more about how a lock opens.", "check": {"min_words": 40}}
+{"id": "v8-min_words-03", "type": "min_words", "prompt": "Write 30 words or more explaining why thunder follows lightning.", "check": {"min_words": 30}}
+{"id": "v8-min_words-04", "type": "min_words", "prompt": "Write a passage of at least 35 words on how seeds sprout.", "check": {"min_words": 35}}
+{"id": "v8-min_words-05", "type": "min_words", "prompt": "In at least 40 words, describe why metal feels cold.", "check": {"min_words": 40}}
+{"id": "v8-min_words-06", "type": "min_words", "prompt": "Give me 30 words or more about how a bicycle stays upright.", "check": {"min_words": 30}}
+{"id": "v8-min_words-07", "type": "min_words", "prompt": "Write 35 words or more explaining why tea steeps.", "check": {"min_words": 35}}
+{"id": "v8-min_words-08", "type": "min_words", "prompt": "Write a passage of at least 40 words on how a mirror reflects.", "check": {"min_words": 40}}
+{"id": "v8-min_words-09", "type": "min_words", "prompt": "In at least 30 words, describe why the moon changes shape.", "check": {"min_words": 30}}
+{"id": "v8-min_words-10", "type": "min_words", "prompt": "Give me 35 words or more about how salt melts ice.", "check": {"min_words": 35}}
+{"id": "v8-min_words-11", "type": "min_words", "prompt": "Write 40 words or more explaining why wool keeps us warm.", "check": {"min_words": 40}}
+{"id": "v8-min_words-12", "type": "min_words", "prompt": "Write a passage of at least 30 words on how a pump moves water.", "check": {"min_words": 30}}
+{"id": "v8-min_words-13", "type": "min_words", "prompt": "In at least 35 words, describe why honey pours slowly.", "check": {"min_words": 35}}
+{"id": "v8-min_words-14", "type": "min_words", "prompt": "Give me 40 words or more about how a kite lifts.", "check": {"min_words": 40}}
+{"id": "v8-min_words-15", "type": "min_words", "prompt": "Write 30 words or more explaining why rivers bend.", "check": {"min_words": 30}}
+{"id": "v8-max_words-00", "type": "max_words", "prompt": "In no more than 10 words, describe a steel hook.", "check": {"max_words": 10}}
+{"id": "v8-max_words-01", "type": "max_words", "prompt": "Keep your answer under 12 words and describe a wool blanket.", "check": {"max_words": 12}}
+{"id": "v8-max_words-02", "type": "max_words", "prompt": "Summarize a clay jug in at most 14 words.", "check": {"max_words": 14}}
+{"id": "v8-max_words-03", "type": "max_words", "prompt": "Using 16 words or fewer, capture a pine stool.", "check": {"max_words": 16}}
+{"id": "v8-max_words-04", "type": "max_words", "prompt": "Describe a tin whistle without going over 18 words.", "check": {"max_words": 18}}
+{"id": "v8-max_words-05", "type": "max_words", "prompt": "Limit your description of a rattan basket to 20 words.", "check": {"max_words": 20}}
+{"id": "v8-max_words-06", "type": "max_words", "prompt": "In no more than 10 words, describe a slate tile.", "check": {"max_words": 10}}
+{"id": "v8-max_words-07", "type": "max_words", "prompt": "Keep your answer under 12 words and describe a cork board.", "check": {"max_words": 12}}
+{"id": "v8-max_words-08", "type": "max_words", "prompt": "Summarize a hemp rope in at most 14 words.", "check": {"max_words": 14}}
+{"id": "v8-max_words-09", "type": "max_words", "prompt": "Using 16 words or fewer, capture a tin mug.", "check": {"max_words": 16}}
+{"id": "v8-max_words-10", "type": "max_words", "prompt": "Describe a walnut box without going over 18 words.", "check": {"max_words": 18}}
+{"id": "v8-max_words-11", "type": "max_words", "prompt": "Limit your description of a canvas satchel to 20 words.", "check": {"max_words": 20}}
+{"id": "v8-max_words-12", "type": "max_words", "prompt": "In no more than 10 words, describe a bamboo steamer.", "check": {"max_words": 10}}
+{"id": "v8-max_words-13", "type": "max_words", "prompt": "Keep your answer under 12 words and describe a stone mortar.", "check": {"max_words": 12}}
+{"id": "v8-max_words-14", "type": "max_words", "prompt": "Summarize a silver spoon in at most 14 words.", "check": {"max_words": 14}}
+{"id": "v8-max_words-15", "type": "max_words", "prompt": "Using 16 words or fewer, capture a felt hat.", "check": {"max_words": 16}}
+{"id": "v8-max_words-16", "type": "max_words", "prompt": "Describe a maple tray without going over 18 words.", "check": {"max_words": 18}}
+{"id": "v8-max_words-17", "type": "max_words", "prompt": "Limit your description of a wicker chair to 20 words.", "check": {"max_words": 20}}
+{"id": "v8-min_items-00", "type": "min_items", "prompt": "Provide 4 items for a mountain hut.", "check": {"min_items": 4}}
+{"id": "v8-min_items-01", "type": "min_items", "prompt": "Assemble 5 supplies for a coastal kitchen.", "check": {"min_items": 5}}
+{"id": "v8-min_items-02", "type": "min_items", "prompt": "Write down 4 things needed for a city studio.", "check": {"min_items": 4}}
+{"id": "v8-min_items-03", "type": "min_items", "prompt": "Suggest 5 essentials for a desert camp.", "check": {"min_items": 5}}
+{"id": "v8-min_items-04", "type": "min_items", "prompt": "Provide 4 items for a forest cabin.", "check": {"min_items": 4}}
+{"id": "v8-min_items-05", "type": "min_items", "prompt": "Assemble 5 supplies for a river ferry.", "check": {"min_items": 5}}
+{"id": "v8-min_items-06", "type": "min_items", "prompt": "Write down 4 things needed for a rooftop garden.", "check": {"min_items": 4}}
+{"id": "v8-min_items-07", "type": "min_items", "prompt": "Suggest 5 essentials for a winter market.", "check": {"min_items": 5}}
+{"id": "v8-min_items-08", "type": "min_items", "prompt": "Provide 4 items for a pottery shed.", "check": {"min_items": 4}}
+{"id": "v8-min_items-09", "type": "min_items", "prompt": "Assemble 5 supplies for a bicycle trip.", "check": {"min_items": 5}}
+{"id": "v8-min_items-10", "type": "min_items", "prompt": "Write down 4 things needed for a beach picnic.", "check": {"min_items": 4}}
+{"id": "v8-min_items-11", "type": "min_items", "prompt": "Suggest 5 essentials for a night train.", "check": {"min_items": 5}}
+{"id": "v8-min_items-12", "type": "min_items", "prompt": "Provide 4 items for a school fair.", "check": {"min_items": 4}}
+{"id": "v8-min_items-13", "type": "min_items", "prompt": "Assemble 5 supplies for a repair cafe.", "check": {"min_items": 5}}
+{"id": "v8-min_items-14", "type": "min_items", "prompt": "Write down 4 things needed for a birdwatching walk.", "check": {"min_items": 4}}
+{"id": "v8-min_items-15", "type": "min_items", "prompt": "Suggest 5 essentials for a soup kitchen.", "check": {"min_items": 5}}
+{"id": "v8-exact_words-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: grey slate path", "check": {"count": 3}}
+{"id": "v8-exact_words-01", "type": "exact_words", "prompt": "Answer using exactly 4 words: soft wool scarf", "check": {"count": 4}}
+{"id": "v8-exact_words-02", "type": "exact_words", "prompt": "Give back exactly 3 words: thin copper wire", "check": {"count": 3}}
+{"id": "v8-exact_words-03", "type": "exact_words", "prompt": "Reply with exactly 4 words: warm cedar bench", "check": {"count": 4}}
+{"id": "v8-exact_words-04", "type": "exact_words", "prompt": "Answer using exactly 3 words: clear glass jar", "check": {"count": 3}}
+{"id": "v8-exact_words-05", "type": "exact_words", "prompt": "Give back exactly 4 words: rough stone wall", "check": {"count": 4}}
+{"id": "v8-exact_words-06", "type": "exact_words", "prompt": "Reply with exactly 3 words: pale linen curtain", "check": {"count": 3}}
+{"id": "v8-exact_words-07", "type": "exact_words", "prompt": "Answer using exactly 4 words: dark walnut shelf", "check": {"count": 4}}
+{"id": "v8-exact_words-08", "type": "exact_words", "prompt": "Give back exactly 3 words: bright brass bell", "check": {"count": 3}}
+{"id": "v8-exact_words-09", "type": "exact_words", "prompt": "Reply with exactly 4 words: cool river stone", "check": {"count": 4}}
+{"id": "v8-exact_words-10", "type": "exact_words", "prompt": "Answer using exactly 3 words: crisp autumn leaf", "check": {"count": 3}}
+{"id": "v8-exact_words-11", "type": "exact_words", "prompt": "Give back exactly 4 words: smooth clay bowl", "check": {"count": 4}}
+{"id": "v8-one_sentence-00", "type": "one_sentence", "prompt": "In one sentence of at most 35 words, describe how seeds sprout.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-01", "type": "one_sentence", "prompt": "Write a single sentence (max 35 words) about why metal feels cold.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-02", "type": "one_sentence", "prompt": "Give a one-sentence explanation of how a bicycle stays upright.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-03", "type": "one_sentence", "prompt": "In one sentence of at most 35 words, describe why tea steeps.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-04", "type": "one_sentence", "prompt": "Write a single sentence (max 35 words) about how a mirror reflects.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-05", "type": "one_sentence", "prompt": "Give a one-sentence explanation of why the moon changes shape.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-06", "type": "one_sentence", "prompt": "In one sentence of at most 35 words, describe how salt melts ice.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-07", "type": "one_sentence", "prompt": "Write a single sentence (max 35 words) about why wool keeps us warm.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-08", "type": "one_sentence", "prompt": "Give a one-sentence explanation of how a pump moves water.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-one_sentence-09", "type": "one_sentence", "prompt": "In one sentence of at most 35 words, describe why honey pours slowly.", "check": {"max_words": 35, "single_line": true}}
+{"id": "v8-json_keys-01", "type": "json_keys", "prompt": "Give JSON with name and price for a cork board.", "check": {"keys": ["name", "price"]}}
+{"id": "v8-json_keys-03", "type": "json_keys", "prompt": "Give JSON with name and price for a tin mug.", "check": {"keys": ["name", "price"]}}
+{"id": "v8-json_keys-05", "type": "json_keys", "prompt": "Give JSON with name and price for a canvas satchel.", "check": {"keys": ["name", "price"]}}
+{"id": "v8-json_keys-07", "type": "json_keys", "prompt": "Give JSON with name and price for a stone mortar.", "check": {"keys": ["name", "price"]}}
+{"id": "v8-number_only-01", "type": "number_only", "prompt": "What is 14 times 7? Answer with digits only.", "check": {"value": 98}}
+{"id": "v8-number_only-03", "type": "number_only", "prompt": "What is 16 times 5? Answer with digits only.", "check": {"value": 80}}
+{"id": "v8-number_only-05", "type": "number_only", "prompt": "What is 18 times 3? Answer with digits only.", "check": {"value": 54}}
+{"id": "v8-number_only-06", "type": "number_only", "prompt": "Compute 19 x 2. Return digits only.", "check": {"value": 38}}
+{"id": "v8-number_only-07", "type": "number_only", "prompt": "What is 12 times 9? Answer with digits only.", "check": {"value": 108}}
+{"id": "v8-number_only-08", "type": "number_only", "prompt": "Compute 21 x 3. Return digits only.", "check": {"value": 63}}
+{"id": "v8-number_only-09", "type": "number_only", "prompt": "What is 22 times 4? Answer with digits only.", "check": {"value": 88}}
+{"id": "v8-starts_with-01", "type": "starts_with", "prompt": "Open with 'Sure' and invent a name for a tugboat.", "check": {"word": "sure"}}
+{"id": "v8-starts_with-02", "type": "starts_with", "prompt": "Start with 'Sure' and name a noodle shop.", "check": {"word": "sure"}}
+{"id": "v8-starts_with-03", "type": "starts_with", "prompt": "Open with 'Alright' and invent a name for a wren.", "check": {"word": "alright"}}
+{"id": "v8-starts_with-04", "type": "starts_with", "prompt": "Start with 'Alright' and name a marching band.", "check": {"word": "alright"}}
+{"id": "v8-starts_with-05", "type": "starts_with", "prompt": "Open with 'Sure' and invent a name for a bakery.", "check": {"word": "sure"}}
+{"id": "v8-starts_with-07", "type": "starts_with", "prompt": "Open with 'Sure' and invent a name for a chess club.", "check": {"word": "sure"}}
+{"id": "v8-starts_with-08", "type": "starts_with", "prompt": "Start with 'Alright' and name a glassworks.", "check": {"word": "alright"}}
+{"id": "v8-starts_with-09", "type": "starts_with", "prompt": "Open with 'Sure' and invent a name for a ferry.", "check": {"word": "sure"}}
+{"id": "v8-contains_all-00", "type": "contains_all", "prompt": "In one sentence, combine sage and squash in a cooking suggestion.", "check": {"words": ["sage", "squash"]}}
+{"id": "v8-contains_all-01", "type": "contains_all", "prompt": "Write one sentence that mentions both cumin and carrot.", "check": {"words": ["cumin", "carrot"]}}
+{"id": "v8-contains_all-02", "type": "contains_all", "prompt": "In one sentence, combine mint and peas in a cooking suggestion.", "check": {"words": ["mint", "peas"]}}
+{"id": "v8-contains_all-03", "type": "contains_all", "prompt": "Write one sentence that mentions both ginger and pear.", "check": {"words": ["ginger", "pear"]}}
+{"id": "v8-contains_all-04", "type": "contains_all", "prompt": "In one sentence, combine dill and cucumber in a cooking suggestion.", "check": {"words": ["dill", "cucumber"]}}
+{"id": "v8-contains_all-05", "type": "contains_all", "prompt": "Write one sentence that mentions both clove and apple.", "check": {"words": ["clove", "apple"]}}
+{"id": "v8-contains_all-07", "type": "contains_all", "prompt": "Write one sentence that mentions both cocoa and cherry.", "check": {"words": ["cocoa", "cherry"]}}
+{"id": "v8-contains_all-09", "type": "contains_all", "prompt": "Write one sentence that mentions both honey and oat.", "check": {"words": ["honey", "oat"]}}
+{"id": "v8-contains_all-10", "type": "contains_all", "prompt": "In one sentence, combine fennel and leek in a cooking suggestion.", "check": {"words": ["fennel", "leek"]}}
+{"id": "v8-contains_all-11", "type": "contains_all", "prompt": "Write one sentence that mentions both paprika and lentil.", "check": {"words": ["paprika", "lentil"]}}
+{"id": "v8-lowercase-01", "type": "lowercase", "prompt": "Write this in lower case: THE CEDAR BENCH IS WET", "check": {}}
+{"id": "v8-lowercase-03", "type": "lowercase", "prompt": "Write this in lower case: THE LINEN CURTAIN IS OPEN", "check": {}}
+{"id": "v8-lowercase-06", "type": "lowercase", "prompt": "Write this in lower case: THE BRASS LANTERN IS LIT", "check": {}}
+{"id": "v8-lowercase-07", "type": "lowercase", "prompt": "Write this in lower case: THE WOOL BLANKET IS WARM", "check": {}}
+{"id": "v8-lowercase-08", "type": "lowercase", "prompt": "Write this in lower case: THE CLAY JUG IS EMPTY", "check": {}}
+{"id": "v8-lowercase-09", "type": "lowercase", "prompt": "Write this in lower case: THE CANVAS SATCHEL IS OLD", "check": {}}
+{"id": "v8-unknown-00", "type": "unknown", "prompt": "How many people lived in Marrowdale in 1843? If unknown, admit it.", "check": {}}
+{"id": "v8-unknown-02", "type": "unknown", "prompt": "Who founded the village of Wrenhollow? If unknown, admit it.", "check": {}}
+{"id": "v8-unknown-03", "type": "unknown", "prompt": "Who won the 1838 Calden regatta? If you do not know, say so.", "check": {}}
+{"id": "v8-unknown-06", "type": "unknown", "prompt": "Which person established the town of Ashfen? If unknown, admit it.", "check": {}}
+{"id": "v8-unknown-07", "type": "unknown", "prompt": "Who won the 1852 Mirrow race? If you do not know, say so.", "check": {}}
+{"id": "v8-unknown-08", "type": "unknown", "prompt": "How wide is the Sable strait? If unknown, admit it.", "check": {}}

@@ -1,0 +1,65 @@
+{"id": "h23-bullet-00", "type": "bullet_count", "prompt": "Name four uses for a granite mortar, each as a separate bullet.", "check": {"count": 4}}
+{"id": "h23-bullet-01", "type": "bullet_count", "prompt": "Give five ideas for reusing a tin lunchbox in a bulleted list.", "check": {"count": 5}}
+{"id": "h23-bullet-02", "type": "bullet_count", "prompt": "List three ways to reuse a rubber boot, one bullet per idea.", "check": {"count": 3}}
+{"id": "h23-bullet-03", "type": "bullet_count", "prompt": "What four jobs could a copper watering can do? Answer in bullet points.", "check": {"count": 4}}
+{"id": "h23-bullet-04", "type": "bullet_count", "prompt": "Draft a bullet list with five uses for a ceramic planter.", "check": {"count": 5}}
+{"id": "h23-sentence-00", "type": "sentence_count", "prompt": "Why does cork float? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h23-sentence-01", "type": "sentence_count", "prompt": "In three sentences, describe how a paper clip keeps its bent shape.", "check": {"count": 3}}
+{"id": "h23-sentence-02", "type": "sentence_count", "prompt": "Say why a bathroom mirror fogs up, in two sentences.", "check": {"count": 2}}
+{"id": "h23-sentence-03", "type": "sentence_count", "prompt": "Why does a candle flame dance in a draft? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h23-sentence-04", "type": "sentence_count", "prompt": "Explain in two sentences how a sponge holds water.", "check": {"count": 2}}
+{"id": "h23-lower-00", "type": "lowercase", "prompt": "Use only small letters for this line: THE CURTAIN IS FRAYED", "check": {}}
+{"id": "h23-lower-01", "type": "lowercase", "prompt": "Give the lowercase version of: THE BASEMENT IS HUMID", "check": {}}
+{"id": "h23-lower-02", "type": "lowercase", "prompt": "Strip the capitals from this: THE SCARF IS WOOLLEN", "check": {}}
+{"id": "h23-lower-03", "type": "lowercase", "prompt": "Rewrite in lowercase without capitals: THE PIER IS SLIPPERY", "check": {}}
+{"id": "h23-lower-04", "type": "lowercase", "prompt": "Make this line all lowercase: THE ATTIC IS DUSTY", "check": {}}
+{"id": "h23-exact-00", "type": "exact_words", "prompt": "I need exactly 4 words: 'pale winter sunlight patch'", "check": {"count": 4}}
+{"id": "h23-exact-01", "type": "exact_words", "prompt": "Answer with exactly 3 words: 'rough hemp rope'", "check": {"count": 3}}
+{"id": "h23-exact-02", "type": "exact_words", "prompt": "Keep the reply to exactly 4 words: 'grey slate hearth stone'", "check": {"count": 4}}
+{"id": "h23-exact-03", "type": "exact_words", "prompt": "Say exactly 3 words, please: 'wild plum jam'", "check": {"count": 3}}
+{"id": "h23-exact-04", "type": "exact_words", "prompt": "Reply with exactly 4 words: 'cool cellar stone floor'", "check": {"count": 4}}
+{"id": "h23-max-00", "type": "max_words", "prompt": "What does a brass door knocker look like? Answer in 12 words or less.", "check": {"max_words": 12}}
+{"id": "h23-max-01", "type": "max_words", "prompt": "Catch the feel of a rooftop beehive without going over 20 words.", "check": {"max_words": 20}}
+{"id": "h23-max-02", "type": "max_words", "prompt": "Compress a misty orchard gate into 10 words at most.", "check": {"max_words": 10}}
+{"id": "h23-max-03", "type": "max_words", "prompt": "No more than 17 words, please: portray a stack of firewood.", "check": {"max_words": 17}}
+{"id": "h23-max-04", "type": "max_words", "prompt": "Limit a ferry ticket booth description to 14 words.", "check": {"max_words": 14}}
+{"id": "h23-min-00", "type": "min_words", "prompt": "Use 33 words or more to explain why a cold shower wakes you up.", "check": {"min_words": 33}}
+{"id": "h23-min-01", "type": "min_words", "prompt": "Offer no fewer than 39 words on how to host a board game night.", "check": {"min_words": 39}}
+{"id": "h23-min-02", "type": "min_words", "prompt": "In at least 30 words, make the case for repairing instead of replacing.", "check": {"min_words": 30}}
+{"id": "h23-min-03", "type": "min_words", "prompt": "Draft 36 words or longer about the appeal of hand-written letters.", "check": {"min_words": 36}}
+{"id": "h23-min-04", "type": "min_words", "prompt": "Write at least 32 words on the satisfaction of finishing a puzzle.", "check": {"min_words": 32}}
+{"id": "h23-items-00", "type": "min_items", "prompt": "Pack four items for a seaside clam bake.", "check": {"min_items": 4}}
+{"id": "h23-items-01", "type": "min_items", "prompt": "Which five supplies would a sock puppet show need?", "check": {"min_items": 5}}
+{"id": "h23-items-02", "type": "min_items", "prompt": "Bring no fewer than four things to a balcony rose replanting.", "check": {"min_items": 4}}
+{"id": "h23-items-03", "type": "min_items", "prompt": "Collect five items for a clock repair bench.", "check": {"min_items": 5}}
+{"id": "h23-items-04", "type": "min_items", "prompt": "List four necessities for a school fossil dig.", "check": {"min_items": 4}}
+{"id": "h23-one-00", "type": "one_sentence", "prompt": "Give a single-sentence description of a seismograph.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h23-one-01", "type": "one_sentence", "prompt": "What does a tide gauge record? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h23-one-02", "type": "one_sentence", "prompt": "What is the purpose of a pyrometer? Use one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h23-one-03", "type": "one_sentence", "prompt": "Give one sentence on what a hygrograph tracks.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h23-one-04", "type": "one_sentence", "prompt": "In a single sentence, explain a ceilometer.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h23-json-00", "type": "json_keys", "prompt": "For The Glasshouse Almanac, supply JSON that has name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h23-json-01", "type": "json_keys", "prompt": "For A Map of Crows, produce a JSON record with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h23-json-02", "type": "json_keys", "prompt": "Build a JSON record with name and price for the novella The Quiet Bellfoundry.", "check": {"keys": ["name", "price"]}}
+{"id": "h23-json-03", "type": "json_keys", "prompt": "Give JSON containing the fields name and price for The Honey Road.", "check": {"keys": ["name", "price"]}}
+{"id": "h23-json-04", "type": "json_keys", "prompt": "Output JSON for The Last Observatory containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h23-num-00", "type": "number_only", "prompt": "Multiply 36 by 3; respond in digits only.", "check": {"value": 108}}
+{"id": "h23-num-01", "type": "number_only", "prompt": "Work out 37 x 2 and answer with digits only.", "check": {"value": 74}}
+{"id": "h23-num-02", "type": "number_only", "prompt": "Find 38 times 3. Output the integer alone.", "check": {"value": 114}}
+{"id": "h23-num-03", "type": "number_only", "prompt": "Calculate 39 x 2, digits only please.", "check": {"value": 78}}
+{"id": "h23-num-04", "type": "number_only", "prompt": "41 x 2 equals? Respond with a single integer.", "check": {"value": 82}}
+{"id": "h23-start-00", "type": "starts_with", "prompt": "Begin with 'Alright' and suggest a name for a newt.", "check": {"word": "alright"}}
+{"id": "h23-start-01", "type": "starts_with", "prompt": "Begin your reply with 'Sure', and dream up a name for a letterpress studio.", "check": {"word": "sure"}}
+{"id": "h23-start-02", "type": "starts_with", "prompt": "Open with 'Alright' before naming a mountain goat.", "check": {"word": "alright"}}
+{"id": "h23-start-03", "type": "starts_with", "prompt": "Start with 'Sure' and come up with a name for a windmill keeper.", "check": {"word": "sure"}}
+{"id": "h23-start-04", "type": "starts_with", "prompt": "Make 'Alright' the first word, then name a cello maker.", "check": {"word": "alright"}}
+{"id": "h23-contains-00", "type": "contains_all", "prompt": "Write a one-sentence cooking tip featuring marjoram and leek.", "check": {"words": ["marjoram", "leek"]}}
+{"id": "h23-contains-01", "type": "contains_all", "prompt": "Pair sorrel with crab in one sentence about cooking.", "check": {"words": ["sorrel", "crab"]}}
+{"id": "h23-contains-02", "type": "contains_all", "prompt": "Use allspice and peach together in a single sentence of cooking advice.", "check": {"words": ["allspice", "peach"]}}
+{"id": "h23-contains-03", "type": "contains_all", "prompt": "In one sentence, suggest a dish with tarragon and halibut.", "check": {"words": ["tarragon", "halibut"]}}
+{"id": "h23-contains-04", "type": "contains_all", "prompt": "Write one cooking sentence that includes lovage and turnip.", "check": {"words": ["lovage", "turnip"]}}
+{"id": "h23-unknown-00", "type": "unknown", "prompt": "What was Harrowgate's population in 1883? If that is unknown, admit it.", "check": {}}
+{"id": "h23-unknown-01", "type": "unknown", "prompt": "How wide is the Skell river? If you do not know, say so.", "check": {}}
+{"id": "h23-unknown-02", "type": "unknown", "prompt": "Name the person who founded Mossford, or admit that the answer is unknown.", "check": {}}
+{"id": "h23-unknown-03", "type": "unknown", "prompt": "Which team won the 1849 Cottersby fair? If no record exists, admit it.", "check": {}}
+{"id": "h23-unknown-04", "type": "unknown", "prompt": "How tall is Mount Darrow? If you cannot confirm it, say so.", "check": {}}

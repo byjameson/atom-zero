@@ -1,0 +1,433 @@
+{
+  "holdout": 22,
+  "cases": 65,
+  "status": "pass",
+  "errors": [],
+  "validation": {
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "types": 13,
+    "band_ok": true,
+    "jsonl": {
+      "path": "data\\instruction_holdout22.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "difficulty_band": {
+    "bullet_count": [
+      3,
+      5
+    ],
+    "sentence_count": [
+      2,
+      3
+    ],
+    "exact_words": [
+      3,
+      4
+    ],
+    "max_words": [
+      10,
+      20
+    ],
+    "min_words": [
+      30,
+      40
+    ],
+    "min_items": [
+      4,
+      5
+    ]
+  },
+  "per_type": {
+    "bullet_count": {
+      "n": 5,
+      "values": [
+        3,
+        4,
+        5,
+        3,
+        4
+      ],
+      "distribution": {
+        "3": 2,
+        "4": 2,
+        "5": 1
+      }
+    },
+    "sentence_count": {
+      "n": 5,
+      "values": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "distribution": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    "lowercase": {
+      "n": 5,
+      "check": {}
+    },
+    "exact_words": {
+      "n": 5,
+      "values": [
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "distribution": {
+        "3": 3,
+        "4": 2
+      }
+    },
+    "max_words": {
+      "n": 5,
+      "values": [
+        11,
+        19,
+        10,
+        16,
+        13
+      ],
+      "distribution": {
+        "10": 1,
+        "11": 1,
+        "13": 1,
+        "16": 1,
+        "19": 1
+      }
+    },
+    "min_words": {
+      "n": 5,
+      "values": [
+        31,
+        37,
+        34,
+        40,
+        30
+      ],
+      "distribution": {
+        "30": 1,
+        "31": 1,
+        "34": 1,
+        "37": 1,
+        "40": 1
+      }
+    },
+    "min_items": {
+      "n": 5,
+      "values": [
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
+      "distribution": {
+        "4": 2,
+        "5": 3
+      }
+    },
+    "one_sentence": {
+      "n": 5,
+      "values": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "distribution": {
+        "35": 5
+      }
+    },
+    "json_keys": {
+      "n": 5,
+      "keys": [
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ]
+      ]
+    },
+    "number_only": {
+      "n": 5,
+      "values": [
+        81,
+        112,
+        145,
+        93,
+        99
+      ],
+      "distribution": {
+        "81": 1,
+        "93": 1,
+        "99": 1,
+        "112": 1,
+        "145": 1
+      }
+    },
+    "starts_with": {
+      "n": 5,
+      "values": [
+        "sure",
+        "alright",
+        "sure",
+        "alright",
+        "sure"
+      ],
+      "distribution": {
+        "alright": 2,
+        "sure": 3
+      }
+    },
+    "contains_all": {
+      "n": 5,
+      "pairs": [
+        [
+          "caraway",
+          "cabbage"
+        ],
+        [
+          "chervil",
+          "radish"
+        ],
+        [
+          "sumac",
+          "lamb"
+        ],
+        [
+          "fenugreek",
+          "yam"
+        ],
+        [
+          "juniper",
+          "venison"
+        ]
+      ]
+    },
+    "unknown": {
+      "n": 5,
+      "check": {}
+    }
+  },
+  "comparison": {
+    "holdout18": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout19": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        32,
+        42
+      ],
+      "max_words": [
+        8,
+        22
+      ],
+      "min_items": [
+        6,
+        7
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout20": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout21": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout22": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout23": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        39
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    }
+  },
+  "cross_check": {
+    "exact_duplicates": [],
+    "max_jaccard": 0.5,
+    "worst_pair": [
+      "h22-json-00",
+      "h23-json-03"
+    ],
+    "worst_prompts": [
+      "Give me JSON with fields name and price for the novel The Salt Lantern.",
+      "Give JSON containing the fields name and price for The Honey Road."
+    ],
+    "passed": true
+  }
+}
