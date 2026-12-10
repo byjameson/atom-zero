@@ -4,6 +4,9 @@
 latest release.** The v4 adapters are research artifacts and are not shipped.
 Public write-up:
 <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-chat-quality-v4-a-negative-result-on-a-100-prompt-gate-kdi>.
+X: <https://x.com/aigokhan/status/2131017564927004817>.
+LinkedIn:
+<https://www.linkedin.com/feed/update/urn:li:activity:7536783401094176768/>.
 
 The pre-registered gate is in `docs/PLAN_CHAT_QUALITY_V4.md`. The holdout11
 suite was frozen before training (SHA-256
