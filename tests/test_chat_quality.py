@@ -831,4 +831,33 @@ def test_holdout11_has_100_independent_cases() -> None:
     assert audit["failures"] == []
 
 
+def test_chat_quality_resume_refuses_mismatched_config(tmp_path) -> None:
+    import json
+
+    import pytest
+
+    from research.chat_quality_eval import main
+
+    out = tmp_path / "chat.json"
+    out.write_text(json.dumps({"run_config": {"base": "old"},
+                               "rows": []}), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        main(["--suite", "holdout11", "--out", str(out), "--resume"])
+
+
+def test_after_model_resume_refuses_mismatched_config(tmp_path) -> None:
+    import json
+
+    import pytest
+
+    from research.chat_quality_eval_after_model import main
+
+    out = tmp_path / "chat_after.json"
+    out.write_text(json.dumps({"run_config": {"base": "old"},
+                               "rows": []}), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        main(["--suite", "holdout11", "--out", str(out), "--resume"])
+
+
+
 

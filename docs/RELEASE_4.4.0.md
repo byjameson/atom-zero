@@ -20,6 +20,12 @@ All three seeds pass the frozen 10/28 clean bar. **Seed 23 is the published
 adapter** because it has the best OOD-A (12/30) and matches seed 13 on clean
 OOD-B and fresh; seed 17 has the strongest OOD-B but regresses OOD-A to 6/30.
 
+**Reporting note (2026-12-10):** raw OOD-A is 11/30, 6/30, 12/30; excluding
+the audited MBPP 30 CodeFeedback leak, the clean OOD-A scores are 11/29,
+6/29, 12/29. The 4.4 release gate was clean OOD-B 3/3; seed 17's 6/30 is a
+disclosed OOD-A regression, not a release criterion. The README summary was
+corrected to show all three seeds.
+
 ## What changed
 
 - Code SFT corpus: 20k CodeFeedback + MBPP + repair (21,849 rows).

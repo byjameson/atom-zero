@@ -34,6 +34,8 @@ leaked tasks 49 and 67 (`docs/OOD_CONTAMINATION.md`).
 4.3.0 baseline: OOD-A **9/30**, OOD-B **10/30** (clean 10/28), fresh 4/6.
 Seed 23 is published because it has the best OOD-A, matches seed 13 on clean
 OOD-B and fresh, and passes the tool gate; seed 17 regresses OOD-A to 6/30.
+Raw OOD-A is 11/30, 6/30, 12/30; excluding the audited MBPP 30 CodeFeedback
+leak, clean OOD-A is 11/29, 6/29, 12/29. The 4.4 gate was clean OOD-B 3/3.
 
 ## Usage
 

@@ -20,6 +20,9 @@ contamination audit.
 
 - Frozen clean gate: **10/28**. Passing seeds: **13, 17, 23 (3/3)**.
 - 4.3.0 baseline: OOD-A 9/30, OOD-B clean 10/28, fresh 4/6.
+- **Reporting note:** raw OOD-A is 11/30, 6/30, 12/30; excluding the audited
+  MBPP 30 CodeFeedback leak, clean OOD-A is 11/29, 6/29, 12/29. The 4.4 gate
+  was clean OOD-B 3/3; seed 17's 6/30 is a disclosed OOD-A regression.
 - Published adapter: **seed 23** (best OOD-A; ties seed 13 on clean OOD-B and
   fresh; seed 17 has stronger OOD-B but regresses OOD-A to 6/30).
 - A Qwen2.5-Coder-1.5B control scores 8/30 on the same OOD-A split.

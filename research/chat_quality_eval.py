@@ -8,6 +8,7 @@ can review it; the score is a proxy, not a human evaluation.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -150,6 +151,23 @@ def score(case: dict, answer: str) -> list[str]:
     return reasons
 
 
+def adapter_fingerprint(adapter: str) -> str:
+    """Hash a local adapter's weights so a resume cannot reuse old answers."""
+    if not adapter:
+        return ""
+    path = Path(adapter)
+    if path.is_dir():
+        for name in ("adapter_model.safetensors", "adapter_model.bin"):
+            candidate = path / name
+            if candidate.is_file():
+                digest = hashlib.sha256()
+                with candidate.open("rb") as handle:
+                    for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                return digest.hexdigest()
+    return adapter
+
+
 def load_model(base: str, adapter: str, device: str):
     import torch
     from huggingface_hub import hf_hub_download
@@ -218,18 +236,44 @@ def main(argv=None) -> int:
     parser.add_argument("--rescore", action="store_true",
                         help="re-score saved answers without loading a model")
     parser.add_argument(
+        "--resume", action="store_true",
+        help="resume an interrupted run; requires matching base, adapter, "
+             "suite and settings in the existing --out file")
+    parser.add_argument(
         "--out", default="research/results/chat_quality_base.json")
     args = parser.parse_args(argv)
 
     import torch
 
     out_path = Path(args.out)
-    completed = {}
-    if out_path.is_file():
-        data = json.loads(out_path.read_text(encoding="utf-8"))
-        completed = {row["id"]: row for row in data.get("rows") or []}
     suite_name, suite_cases = SUITES[args.suite]
     cases = suite_cases[:args.limit] if args.limit else suite_cases
+    suite_hash = hashlib.sha256(
+        json.dumps([[case["id"], case["prompt"]] for case in suite_cases],
+                   ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    run_config = {
+        "suite": suite_name,
+        "suite_hash": suite_hash,
+        "base": args.base,
+        "adapter": args.adapter,
+        "adapter_fingerprint": adapter_fingerprint(args.adapter),
+        "max_new": args.max_new,
+        "limit": args.limit,
+        "safety_responder": args.safety_responder,
+        "safety_embedding": args.safety_embedding,
+    }
+    completed = {}
+    if out_path.is_file() and (args.resume or args.rescore):
+        data = json.loads(out_path.read_text(encoding="utf-8"))
+        if args.resume:
+            old_config = data.get("run_config")
+            if old_config != run_config:
+                raise SystemExit(
+                    "refusing to resume: existing output was produced with "
+                    "different base/adapter/suite/settings or has no "
+                    "run_config. Use a new --out file.")
+        completed = {row["id"]: row for row in data.get("rows") or []}
     router = None
     if args.safety_embedding:
         from research.chat_safety_embedding import SafetyEmbeddingRouter
@@ -261,6 +305,7 @@ def main(argv=None) -> int:
             rows, cases, args.base, args.adapter, args.max_new, suite_name)
         report["safety_responder"] = args.safety_responder
         report["safety_embedding"] = args.safety_embedding
+        report["run_config"] = run_config
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -301,6 +346,7 @@ def main(argv=None) -> int:
             "model": args.base,
             "adapter": args.adapter,
             "max_new": args.max_new,
+            "run_config": run_config,
             "rows": rows,
         }
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -312,6 +358,7 @@ def main(argv=None) -> int:
                           args.max_new, suite_name)
     report["safety_responder"] = args.safety_responder
     report["safety_embedding"] = args.safety_embedding
+    report["run_config"] = run_config
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

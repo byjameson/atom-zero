@@ -11,14 +11,17 @@ and 6/6 on holdout1, but total chat quality is mixed (it wins on holdouts 1,
 adapter is opt-in; this is not a general chat or safety claim.
 
 The previous **4.4.0** release added the second code LoRA on the 1.5B bridge:
-rank 32, 21,849 code/repair rows, and a **3/3 seed clean gate**. The
+rank 32, 21,849 code/repair rows, and a **3/3 seed clean OOD-B gate**. The
 chat/copy tier is a **300M four-path routed model**; the 63M tier is a
 historical CPU research artifact; the 1.5B bridge is the stronger chat tier and
-the research controller for the closed coding loop. **4.4.0 ships replicated
-OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and clean OOD-B
-passes 13-18 of 28, across three seeds with real pytest execution. The
-long-term target is a system that can develop expertise in new domains:
-software first, then research domains such as chemistry and drug discovery.
+the research controller for the closed coding loop. **4.4.0's published
+adapter passed the clean OOD-B gate on 3/3 seeds** (clean OOD-B 13/28, 18/28,
+13/28). Raw OOD-A was **11/30, 6/30, 12/30** (clean 11/29, 6/29, 12/29 after
+excluding the audited MBPP 30 CodeFeedback leak); seed 17's OOD-A regressed to
+6/30. The 4.4 release gate was clean OOD-B, so the low OOD-A seed is disclosed
+rather than hidden. The long-term target is a system that can develop
+expertise in new domains: software first, then research domains such as
+chemistry and drug discovery.
 
 ## The loop we are building
 
@@ -77,7 +80,8 @@ quality use the 1.5B tier.
   copy path.
 - **1.5B code LoRA (4.4.0)** — a rank-32 adapter on the 1.5B bridge for
   file-fix coding with real pytest verification. Held-out MBPP 11-40
-  (excluded from training): **11/30, 6/30, 12/30** across seeds 13/17/23;
+  (excluded from training): **11/30, 6/30, 12/30** (clean 11/29, 6/29, 12/29;
+  MBPP 30 is an audited CodeFeedback leak) across seeds 13/17/23;
   clean OOD-B (41-70 minus audited leaks 49/67): **13/28, 18/28, 13/28**;
   fresh agent tasks 5/6, 4/6, 5/6; tool gate pass. Adapter is ~148 MB on top
   of the ~3.1 GB base; seed 23 is the published adapter.
@@ -135,8 +139,8 @@ release infrastructure, and safety review. The latest milestone is 4.5.0:
 a **1.5B chat identity adapter** (3/4 on holdouts 4-7) and the `atomzero-chat`
 CLI, with the safety router **rejected** on a fresh independent set. The
 previous 4.4.0 code milestone was a **rank-32 1.5B code LoRA with a 3/3 seed
-clean gate** (OOD-A 11/30, 6/30, 12/30; clean OOD-B 13/28, 18/28, 13/28; tool
-gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
+clean gate** (OOD-A raw 11/30, 6/30, 12/30, clean 11/29, 6/29, 12/29; clean
+OOD-B 13/28, 18/28, 13/28; tool gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
 + 4.1.0 identity/content/echo, v6 1.5B pretrain tokens), which passes safety
 40/40, self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100%
 and drift 22.75%; copy exact is 81.0% and content loss is 0.2930, while the
