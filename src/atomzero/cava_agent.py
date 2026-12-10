@@ -80,10 +80,12 @@ class CavaAgent:
         return answer
 
     def context(self, query: str = "", *,
-                session_id: str = "default", max_chars: int = 4000) -> str:
+                session_id: str = "default", max_chars: int = 4000,
+                search_mode: str = "lexical") -> str:
         """Compile the small working set for the next model call."""
         return self.memory.context(
-            session_id, query=query, max_chars=max_chars, include_ids=False)
+            session_id, query=query, max_chars=max_chars, include_ids=False,
+            search_mode=search_mode)
 
     def wire_session_context(self, *, session_id: str = "default"):
         """Opt in: make the attached AgentSession use typed memory context."""

@@ -591,7 +591,8 @@ class ConversationMemory:
 
     # ----------------------------------------------------------------- context
     def context(self, session_id: str, query: str = "",
-                max_chars: int = 4000, include_ids: bool = True) -> str:
+                max_chars: int = 4000, include_ids: bool = True,
+                search_mode: str = "lexical") -> str:
         active_constraints = self.records(session_id, "constraint", "active")
         open_tasks = [r for r in self.records(session_id, "task")
                       if r["state"] in ("open", "in_progress", "blocked")]
@@ -601,7 +602,8 @@ class ConversationMemory:
                      else self.clusters(session_id)[:3])
         included = {row["id"] for row in
                     [*active_constraints, *open_tasks, *decisions, *prefs]}
-        relevant = [r for r in self.search(session_id, query, 8)
+        relevant = [r for r in self.search(
+                        session_id, query, 8, mode=search_mode)
                     if r["valid_to"] is None and r["id"] not in included]
 
         lines: list[str] = []

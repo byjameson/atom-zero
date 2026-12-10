@@ -109,6 +109,23 @@ def test_hybrid_search_keeps_an_exact_match_first() -> None:
     assert hits and "GPU" in hits[0]["value"]
 
 
+def test_hybrid_context_surfaces_a_typo_fact() -> None:
+    memory = make()
+    memory.add_turn("s", "assistant",
+                    "the deployment check is running", source="agent")
+    for index in range(10):
+        memory.add_turn("s", "assistant",
+                        f"the report {index} is done", source="agent")
+    memory.db.execute(
+        "UPDATE records SET valid_from=? WHERE value LIKE ?",
+        ("2020-01-01T00:00:00", "the deployment%"))
+    memory.db.commit()
+    lexical = memory.context("s", "deploymnt")
+    assert "deployment" not in lexical
+    hybrid = memory.context("s", "deploymnt", search_mode="hybrid")
+    assert "deployment" in hybrid
+
+
 def test_search_rejects_unknown_mode() -> None:
     memory = make()
     with pytest.raises(ValueError):
