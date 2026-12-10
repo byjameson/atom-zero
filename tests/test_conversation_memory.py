@@ -88,6 +88,33 @@ def test_search_excludes_unrelated_fact() -> None:
     assert all("GPU" in row["value"] for row in hits)
 
 
+def test_hybrid_reranker_surfaces_a_typo_match() -> None:
+    rows = [
+        {"id": "deploy", "key": "deployment",
+         "value": "run the deployment check", "tags": "[]",
+         "valid_from": "2026-01-01T00:00:00"},
+        {"id": "lunch", "key": "lunch",
+         "value": "send the lunch report", "tags": "[]",
+         "valid_from": "2026-01-02T00:00:00"},
+    ]
+    ranked = ConversationMemory._hybrid_rerank("deploymnt", rows, 2)
+    assert ranked[0]["id"] == "deploy"
+
+
+def test_hybrid_search_keeps_an_exact_match_first() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Never open a paid GPU")
+    memory.add_turn("s", "user", "send the lunch report")
+    hits = memory.search("s", "GPU", mode="hybrid")
+    assert hits and "GPU" in hits[0]["value"]
+
+
+def test_search_rejects_unknown_mode() -> None:
+    memory = make()
+    with pytest.raises(ValueError):
+        memory.search("s", "GPU", mode="neural")
+
+
 def test_views_split_todo_done_cancelled() -> None:
     memory = make()
     memory.add_turn("s", "user", "seed 23'ü çalıştır")

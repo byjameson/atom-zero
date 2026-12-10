@@ -399,10 +399,23 @@ class ConversationMemory:
         return best if best_score >= 0.12 else None
 
     # ------------------------------------------------------------------ search
-    def search(self, session_id: str, query: str, limit: int = 10) -> list[dict]:
+    def search(self, session_id: str, query: str, limit: int = 10,
+               *, mode: str = "lexical") -> list[dict]:
+        """Search typed records.
+
+        ``lexical`` is the FTS5 path. ``hybrid`` reranks a wider candidate
+        pool with the deterministic hashed n-gram embedding used by document
+        memory, so typos and close paraphrases still surface. It is a
+        deterministic proxy, not a neural semantic search.
+        """
+        if mode not in ("lexical", "hybrid"):
+            raise ValueError("mode must be 'lexical' or 'hybrid'")
         words = _tokens(query)
         if not words:
             return []
+        pool = limit
+        if mode == "hybrid":
+            pool = max(limit * 5, 20)
         match = " OR ".join(words)
         try:
             rows = self.db.execute(
@@ -410,14 +423,42 @@ class ConversationMemory:
                 " ON r.id=records_fts.record_id"
                 " WHERE records_fts MATCH ? AND r.session_id=?"
                 " ORDER BY bm25(records_fts) LIMIT ?",
-                (match, session_id, limit)).fetchall()
+                (match, session_id, pool)).fetchall()
         except sqlite3.OperationalError:
             rows = []
-        if not rows:
+        if mode == "hybrid":
+            seen = {row["id"] for row in rows}
+            extra = self.db.execute(
+                "SELECT * FROM records WHERE session_id=?"
+                " ORDER BY valid_from DESC LIMIT ?",
+                (session_id, pool)).fetchall()
+            rows = list(rows) + [row for row in extra
+                                 if row["id"] not in seen]
+            rows = self._hybrid_rerank(query, rows, limit)
+        elif not rows:
             rows = self.db.execute(
                 "SELECT * FROM records WHERE session_id=? ORDER BY valid_from DESC"
                 " LIMIT ?", (session_id, limit)).fetchall()
         return [dict(r) for r in rows]
+
+    @staticmethod
+    def _hybrid_rerank(query: str, rows, limit: int):
+        from atomzero.doc_memory import embed_text
+
+        query_vector = embed_text(query)
+        query_words = set(_tokens(query))
+        scored = []
+        for row in rows:
+            tags = " ".join(json.loads(row["tags"]))
+            text = f"{row['key']} {row['value']} {tags}"
+            vector = embed_text(text)
+            cosine = sum(a * b for a, b in zip(query_vector, vector))
+            row_words = set(_tokens(text))
+            overlap = (len(query_words & row_words)
+                       / max(len(query_words | row_words), 1))
+            scored.append((0.5 * cosine + 0.5 * overlap, row))
+        scored.sort(key=lambda item: (-item[0], str(item[1]["valid_from"])))
+        return [row for _, row in scored[:limit]]
 
     # ------------------------------------------------------------ dynamic layer
     def add_tag(self, record_id: str, tag: str, *,

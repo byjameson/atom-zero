@@ -172,8 +172,8 @@ class CavaAgent:
         }
 
     def search(self, query: str, *, session_id: str = "default",
-               limit: int = 10) -> list[dict]:
-        return self.memory.search(session_id, query, limit=limit)
+               limit: int = 10, mode: str = "lexical") -> list[dict]:
+        return self.memory.search(session_id, query, limit=limit, mode=mode)
 
     def add_tag(self, record_id: str, tag: str, *,
                 confidence: float = 0.6, source: str = "user") -> dict:
