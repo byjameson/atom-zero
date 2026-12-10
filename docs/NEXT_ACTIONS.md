@@ -95,12 +95,15 @@
   (raw OOD-A 10/30, 12/30, 12/30). No adapter is published from 4.7; a
   fresh candidate must be pre-registered. Analysis:
   `research/results/atomzero_47/analysis.json`.
-- **4.8 candidate running**: fresh R48 candidate pre-registered in
-  `docs/PLAN_4.8.0.md` with a new seed set 29/31/37 and the same absolute
-  gate (raw OOD-A >=9/30, clean OOD-B >=10/28, authored >=12/24, tool gate
-  for every seed). Three Vast 4090s (`65033790`, `65033793`, `65033797`);
-  results in `byjameson/atom-zero-48-results`. No release until all three
-  pass; `scripts/analyze_48.py` computes the verdict.
+- **4.8 rejected**: fresh R48 candidate with seeds 29/31/37 (pre-registered
+  in `docs/PLAN_4.8.0.md`). Raw OOD-A: seed 29 **7/30 fail**, seed 31 9/30,
+  seed 37 **7/30 fail**; clean OOD-B 15/14/13, authored 15/15/13; tool
+  gates pass. **1/3 seeds pass**, so 4.8 is rejected; no seed or step
+  tuning, no adapter published. The 4.7 paired support on seeds 13/17/23
+  (sum +4, 2/3 positive) did not replicate on fresh seeds; the repair-mix
+  line is closed. Evidence: `docs/REJECT_4.8.0.md` and
+  `research/results/atomzero_48/analysis.json`. 4.5 remains the latest
+  release.
 
 - **Code LoRA v2 evidence**: clean OOD-B 13/28, 18/28, 13/28 against the
   frozen 10/28 bar; OOD-A 11/30, 6/30, 12/30; fresh 5/6, 4/6, 5/6; tool gate

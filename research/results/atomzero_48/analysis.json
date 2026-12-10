@@ -1,0 +1,59 @@
+{
+  "suite": "code-4.8-r48",
+  "preregistration": "docs/PLAN_4.8.0.md",
+  "seeds": [
+    {
+      "seed": "29",
+      "raw_ood_a": "7/30",
+      "clean_ood_a": "7/29",
+      "clean_ood_b": "15/28",
+      "authored": "15/24",
+      "fresh": "5/6",
+      "tool_gate": true,
+      "checks": {
+        "raw_ood_a": false,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": false
+    },
+    {
+      "seed": "31",
+      "raw_ood_a": "9/30",
+      "clean_ood_a": "9/29",
+      "clean_ood_b": "14/28",
+      "authored": "15/24",
+      "fresh": "6/6",
+      "tool_gate": true,
+      "checks": {
+        "raw_ood_a": true,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": true
+    },
+    {
+      "seed": "37",
+      "raw_ood_a": "7/30",
+      "clean_ood_a": "7/29",
+      "clean_ood_b": "13/28",
+      "authored": "13/24",
+      "fresh": "4/6",
+      "tool_gate": true,
+      "checks": {
+        "raw_ood_a": false,
+        "clean_ood_b": true,
+        "authored": true,
+        "tool_gate": true
+      },
+      "pass": false
+    }
+  ],
+  "passed": 1,
+  "total": 3,
+  "all_pass": false,
+  "verdict": "4.8 rejected; no seed or step tuning",
+  "caveat": "Narrow code-repair result, not a general capability or ASI/RSI claim."
+}

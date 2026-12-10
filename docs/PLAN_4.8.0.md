@@ -60,3 +60,21 @@ Three Vast 4090s, one per seed, R48 data:
 Results: `byjameson/atom-zero-48-results`; adapters:
 `byjameson/atom-zero-1.5b-code-lora-48-r48-s{seed}` (private). Gate analysis:
 `scripts/analyze_48.py` -> `research/results/atomzero_48/analysis.json`.
+
+## Result (2026-12-10)
+
+| seed | raw OOD-A | clean OOD-A | clean OOD-B | authored | fresh | tool gate | verdict |
+|---|---:|---:|---:|---:|---:|---|---|
+| 29 | **7/30 fail** | 7/29 | 15/28 | 15/24 | 5/6 | pass | reject |
+| 31 | 9/30 | 9/29 | 14/28 | 15/24 | 6/6 | pass | pass |
+| 37 | **7/30 fail** | 7/29 | 13/28 | 13/24 | 4/6 | pass | reject |
+
+**4.8 is rejected: 1/3 seeds pass the raw OOD-A bar.** Seeds 29 and 37
+scored 7/30, below the frozen 9/30 threshold. Under the pre-registered rule
+there is no release, no seed or step tuning, and no partial adapter.
+
+The 4.7 diagnostic had supported the R48 mix on seeds 13/17/23 (paired
+sum +4, 2/3 positive), but the fresh seed set shows the effect is not robust:
+2/3 fresh seeds fail. The repair-mix line is closed. 4.5 remains the latest
+release.
+
