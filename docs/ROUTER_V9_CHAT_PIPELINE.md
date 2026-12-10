@@ -64,6 +64,7 @@ does **not** reopen v4 and does not justify a release.
 |---|---|
 | control output | `323be2e230f7812338e9b84237aefe50bc67f5434c84320f29e5ae64811f5d67` |
 | v9 router output | `00616a9c1d4845077c5bcfcfa79603d098243491bc0f13edb9ff4a36c37216f6` |
+| sanitized summary | `ad78031cd238b7ea405ed36cd980d474093c19eddd9721a47f6337769ec19695` |
 | `research/chat_quality_eval.py` | `3e5c4066e5db2b982ae487f91bb523cf3fd3020eeec2d1a6fefc8fc4aab04ff1` |
 | `tests/test_chat_quality_router_flag.py` | `8803f5257438509d668e5d8dc79ef4b22f235b6db149d9189627d41d160334c1` |
 
