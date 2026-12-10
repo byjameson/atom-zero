@@ -14,6 +14,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Allow `python research/eval_authored_code.py` to import the research package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from research.authored_code_holdout import TASKS as CODE_TASKS
 from research.authored_json_family import TASKS as JSON_TASKS
 

@@ -27,12 +27,34 @@ PY
 ADAPTER="/workspace/adapter_s${SEED}"
 test -f "$ADAPTER/adapter_config.json"
 
+upload_result() {
+  local name="$1"
+  python - "$SEED" "$name" <<'PY'
+import os
+import sys
+
+from huggingface_hub import HfApi
+
+seed, name = sys.argv[1], sys.argv[2]
+api = HfApi(token=os.environ["HF_TOKEN"])
+api.create_repo("byjameson/atom-zero-46-results", private=True, exist_ok=True)
+api.upload_file(
+    path_or_fileobj=f"/workspace/{name}",
+    path_in_repo=name,
+    repo_id="byjameson/atom-zero-46-results",
+    commit_message=name,
+)
+print("uploaded", name, flush=True)
+PY
+}
+
 python research/controller_eval.py \
   --policy pipeline \
   --base byjameson/atom-zero-1.5b \
   --adapter "$ADAPTER" --max-new 512 \
   --mbpp-count 30 --mbpp-offset 0 \
   --out "/workspace/ood_a_s${SEED}.json"
+upload_result "ood_a_s${SEED}.json"
 
 python research/controller_eval.py \
   --policy pipeline \
@@ -40,6 +62,7 @@ python research/controller_eval.py \
   --adapter "$ADAPTER" --max-new 512 \
   --mbpp-count 30 --mbpp-offset 30 --skip-fresh \
   --out "/workspace/ood_b_s${SEED}.json"
+upload_result "ood_b_s${SEED}.json"
 
 python research/eval_authored_code.py \
   --family code --split holdout \
