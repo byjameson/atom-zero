@@ -1,2 +1,6 @@
 
 *.sh text eol=lf
+
+data/instruction_rejection_v11/*.jsonl -text
+data/instruction_holdout31.jsonl -text
+data/instruction_holdout32.jsonl -text
