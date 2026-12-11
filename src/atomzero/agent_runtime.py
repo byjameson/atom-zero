@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import copy
 import operator
 import re
 from datetime import datetime, timezone
@@ -216,6 +217,15 @@ class AgentSession:
         self.human.data["plan_runs"] = runs[-20:]
         self.human.save()
         return entry
+
+    def plan_runs(self, limit: int = 20) -> list[dict]:
+        """Return a copy of the newest plan-run audit records."""
+        limit = max(1, min(int(limit), 20))
+        runs = self.human.data.get("plan_runs") or []
+        if not isinstance(runs, list):
+            return []
+        return [copy.deepcopy(run) for run in runs[-limit:]
+                if isinstance(run, dict)]
 
     def _research(self, query: str, limit: int = 2) -> dict:
         if self.docs is None:

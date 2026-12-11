@@ -124,3 +124,17 @@ of `ChatHuman` data. `execute_plan` calls the recorder through an optional
 hook, so a plain/fake session without the method behaves exactly as before.
 Tests cover the cap, confirmation/side-effect records and reload persistence.
 
+`AgentSession.plan_runs(limit=20)` returns a copy of the newest records without
+changing session state. The same bounded history is available from the CLI:
+
+```bash
+atomzero-plan --session memory.json
+atomzero-plan --session memory.json --json --limit 5
+```
+
+The text view lists the newest first (status, confirmation flag, tool names,
+side effects, error and UTC time); `--json` emits the records for machine use.
+Tool arguments and outputs are never stored or shown. The existing
+`--file`/`--steps` audit path is unchanged and still requires `--confirm` for
+side effects.
+

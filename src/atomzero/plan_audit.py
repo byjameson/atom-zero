@@ -7,12 +7,14 @@ It is the Atom Zero side of the ``AtomZeroToolPlan`` AISC architecture spec.
 
     python -m atomzero.plan_audit --file plan.json
     python -m atomzero.plan_audit --steps '[{"tool": "time"}]' --json
+    python -m atomzero.plan_audit --session memory.json --json
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from atomzero.tool_planner import (
     MAX_STEPS, TOOL_SPECS, ToolPlanError, validate_plan)
@@ -144,15 +146,60 @@ def format_audit(result: dict) -> str:
     return "\n".join(lines)
 
 
+def load_session_plan_runs(path: str | Path, limit: int = 20) -> list[dict]:
+    """Read the bounded plan-run audit trail from a session memory file."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("session memory must be a JSON object")
+    runs = data.get("plan_runs") or []
+    if not isinstance(runs, list):
+        raise ValueError("plan_runs must be a list")
+    limit = max(1, min(int(limit), 20))
+    return [dict(run) for run in runs[-limit:] if isinstance(run, dict)]
+
+
+def format_plan_runs(runs: list[dict]) -> str:
+    """Format a plan-run audit trail without tool arguments or outputs."""
+    if not runs:
+        return "No plan runs recorded."
+    lines = [f"Plan runs (newest {len(runs)} kept):"]
+    for run in reversed(runs):
+        tools = ", ".join(str(tool) for tool in run.get("tools") or []) or "-"
+        side = ", ".join(
+            str(tool) for tool in run.get("side_effects") or []) or "-"
+        error = run.get("error")
+        error_text = str(error)[:120] if error else "-"
+        lines.append(
+            f"- {run.get('at', '?')} status={run.get('status', '?')} "
+            f"confirm={bool(run.get('confirm'))} tools={tools} "
+            f"side_effects={side} error={error_text}")
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--file", default="",
-                        help="JSON file containing a list of steps")
-    parser.add_argument("--steps", default="",
-                        help="JSON list of steps")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--file", default="",
+                       help="JSON file containing a list of steps")
+    group.add_argument("--steps", default="",
+                       help="JSON list of steps")
+    group.add_argument(
+        "--session", default="",
+        help="session memory JSON; show its recent plan-run audit trail")
+    parser.add_argument("--limit", type=int, default=20,
+                        help="history rows to show (1-20)")
     parser.add_argument("--confirm", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.session:
+        try:
+            runs = load_session_plan_runs(args.session, args.limit)
+        except (OSError, ValueError) as exc:
+            print(f"atomzero-plan: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(runs, indent=2) if args.json
+              else format_plan_runs(runs))
+        return 0
     if args.file:
         raw = json.loads(open(args.file, encoding="utf-8").read())
     elif args.steps:

@@ -1,8 +1,15 @@
+import json
+
+from atomzero.agent_runtime import AgentSession
 from atomzero.plan_audit import (
     audit_plan,
     format_audit,
+    format_plan_runs,
+    load_session_plan_runs,
     propose_audited_plan,
 )
+from atomzero.plan_audit import main as plan_main
+from atomzero.tool_planner import execute_plan
 
 
 def test_read_only_plan_is_allowed_and_low_risk():
@@ -81,3 +88,50 @@ def test_propose_audited_plan_allows_read_only_plan():
         {"tool": "calculator", "args": {"expression": "2+2"}}]
     assert result["audit"]["allowed"] is True
     assert result["audit"]["risk"] == "low"
+
+def test_plan_run_history_is_bounded_and_cli_visible(tmp_path, capsys):
+    path = tmp_path / "memory.json"
+    session = AgentSession("history", path)
+    execute_plan(session, [{"tool": "time"}])
+    execute_plan(
+        session, [{"tool": "task_add", "args": {"text": "secret milk"}}])
+    execute_plan(
+        session, [{"tool": "task_add", "args": {"text": "secret milk"}}],
+        confirm=True)
+
+    runs = session.plan_runs()
+    assert [run["status"] for run in runs] == [
+        "ok", "confirmation_required", "ok"]
+    assert all("args" not in run and "results" not in run for run in runs)
+    assert "secret milk" not in json.dumps(runs)
+    assert session.plan_runs(1) == runs[-1:]
+    assert len(session.plan_runs(99)) == 3
+
+    loaded = load_session_plan_runs(path)
+    assert loaded == runs
+    text = format_plan_runs(loaded)
+    assert "status=ok" in text
+    assert "side_effects=task_add" in text
+    assert "secret milk" not in text
+
+    assert plan_main(["--session", str(path)]) == 0
+    out = capsys.readouterr().out
+    assert "Plan runs" in out
+    assert "secret milk" not in out
+
+    assert plan_main(["--session", str(path), "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload == runs
+
+    assert plan_main(["--session", str(path), "--limit", "1", "--json"]) == 0
+    assert len(json.loads(capsys.readouterr().out)) == 1
+    runs[0]["tools"].append("mutated")
+    assert "mutated" not in session.human.data["plan_runs"][0]["tools"]
+
+
+def test_plan_run_history_missing_file_is_a_clean_error(tmp_path, capsys):
+    missing = tmp_path / "missing.json"
+    assert plan_main(["--session", str(missing)]) == 2
+    captured = capsys.readouterr()
+    assert "atomzero-plan:" in captured.err
+    assert "No plan runs recorded." not in captured.out
