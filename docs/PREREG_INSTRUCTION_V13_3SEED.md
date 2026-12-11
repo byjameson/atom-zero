@@ -1,8 +1,8 @@
 # Pre-registration: instruction v13 3-seed format expansion
 
-Status: **frozen before the v13 data build and before any v13 training.** This
-is a 3-seed research candidate gate, not a release. 4.8.0 remains the current
-public release after the v12 rejection. No ASI/RSI or general-safety claim.
+Status: **data frozen 2026-12-12; training not started.** This is a 3-seed
+research candidate gate, not a release. 4.8.0 remains the current public
+release after the v12 rejection. No ASI/RSI or general-safety claim.
 
 ## Why this branch
 
@@ -53,14 +53,26 @@ items 5, one 5, json 4, number 4, starts 4, contains 5, unknown 3.
   3117 rows, SHA `696eb835...`).
 - Add **1,600 new programmatic target rows**: 320 each for `json_keys`,
   `max_words`, `contains_all`, `bullet_count`, `starts_with`.
-- Builder: `research/build_instruction_v13_data.py`. Prompts come from
-  combinatorial templates (at least 20 templates per family) over varied
-  entities, values and word/count limits. Every answer is constructed by a
-  deterministic rule and must pass `research.instruction_rejection.check_reply`
-  for its row. No model-generated text is used.
-- No duplicate normalized prompts; no prompt may equal a holdout35/36/37/38
-  prompt or a v11 mix prompt. The builder writes a manifest with row counts
-  and SHA-256; `research/check_instruction_v13_mix.py` must PASS before training.
+- Builder: `research/build_instruction_v13_data.py` (SHA
+  `389e719b9d1430995a7f8c0dceac1823c507fdb754d574e48e8de5df9b7066c4`).
+  Prompts come from 32 templates per family over combinatorial entity pools
+  (30 x 30 combinations); every row has a unique entity and a unique answer
+  (320/320 per family). Every answer is constructed by a deterministic rule
+  and passes `research.instruction_rejection.check_reply`. No model-generated
+  text is used.
+- Frozen mix: `data/instruction_rejection_v13/train_mix.jsonl`, **4,717 rows**,
+  SHA `457de89a4e4db6b37f51c0956fd9482f9ec4ec86650fe433b6ef221fd3e05758`;
+  manifest `data/instruction_rejection_v13/manifest.json`. The v11 base rows
+  stay byte-identical.
+- `research/check_instruction_v13_mix.py` PASS; `research/audit_instruction_v13_mix.py`
+  PASS (max Jaccard 0.625, 0 exact duplicates, 0 failures).
+- No duplicate normalized prompts; each row gets a unique entity/value and a
+  unique answer (the builder requires 320 unique answers per family). No prompt
+  may equal a holdout35/36/37/38 prompt or a v11 mix prompt. The builder
+  screens candidates against the reference prompts at a **0.65** max-Jaccard
+  limit (stricter than the 0.70 audit). The builder writes a manifest with row
+  counts and SHA-256; `research/check_instruction_v13_mix.py` must PASS before
+  training.
 - The v11 base rows stay byte-identical; the new rows are tagged
   `source="v13_format"`.
 
@@ -71,7 +83,9 @@ items 5, one 5, json 4, number 4, starts 4, contains 5, unknown 3.
 - LoRA rank 32, alpha 64, dropout 0.05, 4-bit; lr **4e-5**, 800 steps, seq
   512, batch 1, grad-accum 8, warmup 20; **KL beta 0.1**, temp 2.0.
 - Seeds **13, 17, 23**, sequential on one free Kaggle T4.
-- Kernel: `kaggle/v13_3seed/train.py` (SHA frozen before launch).
+- Kernel: `kaggle/v13_3seed/train.py` (SHA
+  `c112288f13dc511d529d98b2a586970a06efa215d1b3abc7f2dd2fcb93eba463`),
+  Kaggle `gkhanava/atom-zero-v13-3seed`.
 
 The weaker KL and larger targeted share are the two deliberate changes from
 v12; no seed or step tuning is allowed after the gate.

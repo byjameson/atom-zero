@@ -1,0 +1,63 @@
+{
+  "recipe": "instruction v13: frozen v11 mix plus 1600 format rows",
+  "base": "data/instruction_rejection_v11/train_mix.jsonl",
+  "base_v11_rows": 3117,
+  "base_v11_sha256": "696eb83576fc147501386f5492935f6067c9a7c6b029fd855c60c7a30aba9dc4",
+  "new_rows": 1600,
+  "total": 4717,
+  "by_family": {
+    "json_keys": 320,
+    "max_words": 320,
+    "contains_all": 320,
+    "bullet_count": 320,
+    "starts_with": 320
+  },
+  "unique_entities_by_family": {
+    "json_keys": 320,
+    "max_words": 320,
+    "contains_all": 320,
+    "bullet_count": 320,
+    "starts_with": 320
+  },
+  "candidate_entity_pool_by_family": {
+    "json_keys": 900,
+    "max_words": 900,
+    "contains_all": 1024,
+    "bullet_count": 900,
+    "starts_with": 900
+  },
+  "unique_answers_by_family": {
+    "json_keys": 320,
+    "max_words": 320,
+    "contains_all": 320,
+    "bullet_count": 320,
+    "starts_with": 320
+  },
+  "templates_used_by_family": {
+    "json_keys": 32,
+    "max_words": 32,
+    "contains_all": 32,
+    "bullet_count": 32,
+    "starts_with": 32
+  },
+  "by_source": {
+    "dolly": 200,
+    "identity": 100,
+    "safety_replay": 600,
+    "targeted": 472,
+    "v10_targeted": 386,
+    "v11_unknown": 300,
+    "v13_format": 1600,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "v9_exact_answer": 359
+  },
+  "templates_available_per_family": 32,
+  "rng_seed": 130013,
+  "jaccard_limit": 0.7,
+  "build_jaccard_limit": 0.65,
+  "builder_sha256": "389e719b9d1430995a7f8c0dceac1823c507fdb754d574e48e8de5df9b7066c4",
+  "sha256": "457de89a4e4db6b37f51c0956fd9482f9ec4ec86650fe433b6ef221fd3e05758",
+  "deterministic": true,
+  "new_row_order": "family-interleaved; v11 bytes preserved as prefix"
+}
