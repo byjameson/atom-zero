@@ -32,8 +32,8 @@ harmful guard as tie-break). Record the adapter SHA before staging.
 
 ## Verification
 
-- [ ] Full test suite passes (4.7.0 had **2343**; the agent plan-history
-  surface is already in `main`).
+- [ ] Full test suite passes (4.7.0 had **2341**; main currently has **2343**
+  with the agent plan-history surface).
 - [ ] Packaging build and clean install smoke; `atomzero.__version__` matches
   4.8.0.
 - [ ] Adapter loads from the base + PEFT adapter with the safety layer enabled.
