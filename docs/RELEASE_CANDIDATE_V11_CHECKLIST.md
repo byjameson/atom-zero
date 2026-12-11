@@ -22,6 +22,10 @@ harmful guard as tie-break). Record the adapter SHA before staging.
 
 ## Chat / identity review
 
+Run `python scripts/chat_review_adapter.py --adapter <path> --tag v11b_s<seed>`
+for the best seed; it writes the holdout7/filtered, holdout11/raw and
+holdout11/filtered reports plus a compact summary.
+
 - [ ] Best v11 seed on chat holdout7 with `safety_embedding`: must not fall
   materially below 4.7.0's **38/40**.
 - [ ] Best v11 seed on chat holdout11: raw **>=79/100** (4.7.0: 87) and the
