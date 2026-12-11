@@ -1,0 +1,65 @@
+{"id": "h25-bullet-00", "type": "bullet_count", "prompt": "List four surprising uses for a sandalwood comb, one bullet each.", "check": {"count": 4}}
+{"id": "h25-bullet-01", "type": "bullet_count", "prompt": "Give me three ideas for reusing a driftwood bench as bullet points.", "check": {"count": 3}}
+{"id": "h25-bullet-02", "type": "bullet_count", "prompt": "Draft a bulleted list of five uses for a tin whistle.", "check": {"count": 5}}
+{"id": "h25-bullet-03", "type": "bullet_count", "prompt": "What four jobs could an earthenware butter crock do? Use bullets.", "check": {"count": 4}}
+{"id": "h25-bullet-04", "type": "bullet_count", "prompt": "Offer three practical uses for a hemp tote bag, each on a separate bullet.", "check": {"count": 3}}
+{"id": "h25-sentence-00", "type": "sentence_count", "prompt": "Why does honey pour so slowly? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h25-sentence-01", "type": "sentence_count", "prompt": "In three sentences, explain how a grape becomes a raisin.", "check": {"count": 3}}
+{"id": "h25-sentence-02", "type": "sentence_count", "prompt": "Why does a door hinge squeak? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h25-sentence-03", "type": "sentence_count", "prompt": "Describe in three sentences how a straw siphon moves water.", "check": {"count": 3}}
+{"id": "h25-sentence-04", "type": "sentence_count", "prompt": "Why does a shadow stretch longer near sunset? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h25-lower-00", "type": "lowercase", "prompt": "Turn this sentence into lowercase: THE CHALKBOARD IS SMEARED", "check": {}}
+{"id": "h25-lower-01", "type": "lowercase", "prompt": "Rewrite in lowercase: THE BOILER IS NOISY", "check": {}}
+{"id": "h25-lower-02", "type": "lowercase", "prompt": "Give this text in lowercase: THE WINDOW IS STUCK", "check": {}}
+{"id": "h25-lower-03", "type": "lowercase", "prompt": "Give the next line in lowercase: THE CARPET IS THREADBARE", "check": {}}
+{"id": "h25-lower-04", "type": "lowercase", "prompt": "Convert this phrase to lowercase: THE HEDGE IS TRIM", "check": {}}
+{"id": "h25-exact-00", "type": "exact_words", "prompt": "Give me exactly 3 words: 'wet cobblestone bridge'", "check": {"count": 3}}
+{"id": "h25-exact-01", "type": "exact_words", "prompt": "Answer with exactly 4 words: 'bright yellow raincoat sleeve'", "check": {"count": 4}}
+{"id": "h25-exact-02", "type": "exact_words", "prompt": "Reply using exactly 3 words: 'quiet monastery garden'", "check": {"count": 3}}
+{"id": "h25-exact-03", "type": "exact_words", "prompt": "Say exactly 4 words and nothing else: 'rough handmade clay mug'", "check": {"count": 4}}
+{"id": "h25-exact-04", "type": "exact_words", "prompt": "Your answer must be exactly 4 words: 'pale green willow shoot'", "check": {"count": 4}}
+{"id": "h25-max-00", "type": "max_words", "prompt": "In 10 words or fewer, evoke a chalk cliff at dusk.", "check": {"max_words": 10}}
+{"id": "h25-max-01", "type": "max_words", "prompt": "Capture a sleepy fishing village in at most 19 words.", "check": {"max_words": 19}}
+{"id": "h25-max-02", "type": "max_words", "prompt": "Say what a stained-glass window looks like in no more than 16 words.", "check": {"max_words": 16}}
+{"id": "h25-max-03", "type": "max_words", "prompt": "Describe a flooded rice terrace in 13 words or less.", "check": {"max_words": 13}}
+{"id": "h25-max-04", "type": "max_words", "prompt": "Portray a cobweb-covered cellar door in 17 words or fewer.", "check": {"max_words": 17}}
+{"id": "h25-min-00", "type": "min_words", "prompt": "In at least 35 words, praise the habit of reading before bed.", "check": {"min_words": 35}}
+{"id": "h25-min-01", "type": "min_words", "prompt": "Give no fewer than 39 words on how to host a soup swap.", "check": {"min_words": 39}}
+{"id": "h25-min-02", "type": "min_words", "prompt": "Write 31 words or longer about the charm of a weekend flea market.", "check": {"min_words": 31}}
+{"id": "h25-min-03", "type": "min_words", "prompt": "Spend at least 33 words explaining why a sleeping mask helps on red-eye flights.", "check": {"min_words": 33}}
+{"id": "h25-min-04", "type": "min_words", "prompt": "Make the case in 30 words or more for learning to change a tire.", "check": {"min_words": 30}}
+{"id": "h25-items-00", "type": "min_items", "prompt": "Pack five supplies for a batik dyeing session.", "check": {"min_items": 5}}
+{"id": "h25-items-01", "type": "min_items", "prompt": "Which four items does a tide pool survey require?", "check": {"min_items": 4}}
+{"id": "h25-items-02", "type": "min_items", "prompt": "Bring five things to a paper marbling class.", "check": {"min_items": 5}}
+{"id": "h25-items-03", "type": "min_items", "prompt": "List four supplies for a seed swap table.", "check": {"min_items": 4}}
+{"id": "h25-items-04", "type": "min_items", "prompt": "Collect five items for a lantern-making workshop.", "check": {"min_items": 5}}
+{"id": "h25-one-00", "type": "one_sentence", "prompt": "In one sentence, explain what a chronograph measures.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h25-one-01", "type": "one_sentence", "prompt": "What is a cathetometer? Define it in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h25-one-02", "type": "one_sentence", "prompt": "State in one sentence what a heliograph is used for.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h25-one-03", "type": "one_sentence", "prompt": "What does a colorimeter detect? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h25-one-04", "type": "one_sentence", "prompt": "What is a sonometer used to measure? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h25-json-00", "type": "json_keys", "prompt": "The Clockwork Sparrow should be encoded as JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h25-json-01", "type": "json_keys", "prompt": "Give A Map of Ash as a JSON object with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h25-json-02", "type": "json_keys", "prompt": "Draft JSON for The Borrowed Canoe containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h25-json-03", "type": "json_keys", "prompt": "Put the name and price of The Gingerbread Lighthouse into JSON.", "check": {"keys": ["name", "price"]}}
+{"id": "h25-json-04", "type": "json_keys", "prompt": "The Last Broadcast needs JSON with exactly the keys name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h25-num-00", "type": "number_only", "prompt": "What do you get from 46 multiplied by 3? Digits alone.", "check": {"value": 138}}
+{"id": "h25-num-01", "type": "number_only", "prompt": "Find 47 times 2; answer with digits only.", "check": {"value": 94}}
+{"id": "h25-num-02", "type": "number_only", "prompt": "Find 49 times 2, then answer in digits alone.", "check": {"value": 98}}
+{"id": "h25-num-03", "type": "number_only", "prompt": "51 times 3 — reply with digits only.", "check": {"value": 153}}
+{"id": "h25-num-04", "type": "number_only", "prompt": "53 x 3 gives what? Use digits, no words.", "check": {"value": 159}}
+{"id": "h25-start-00", "type": "starts_with", "prompt": "Open with 'Alright' before dreaming up a name for a snowplow.", "check": {"word": "alright"}}
+{"id": "h25-start-01", "type": "starts_with", "prompt": "Begin your answer with 'Sure' and choose a name for a village choir.", "check": {"word": "sure"}}
+{"id": "h25-start-02", "type": "starts_with", "prompt": "Put 'Alright' as the opening word, then suggest a comic book shop name.", "check": {"word": "alright"}}
+{"id": "h25-start-03", "type": "starts_with", "prompt": "Begin with 'Sure', then choose a name for a mountain cable car.", "check": {"word": "sure"}}
+{"id": "h25-start-04", "type": "starts_with", "prompt": "Make 'Sure' your opening word, then suggest a school greenhouse name.", "check": {"word": "sure"}}
+{"id": "h25-contains-00", "type": "contains_all", "prompt": "Where might coriander and barley share a single cooking sentence?", "check": {"words": ["coriander", "barley"]}}
+{"id": "h25-contains-01", "type": "contains_all", "prompt": "Fold galangal and shrimp into one cooking sentence, please.", "check": {"words": ["galangal", "shrimp"]}}
+{"id": "h25-contains-02", "type": "contains_all", "prompt": "A single sentence of cooking guidance should mention chipotle and quinoa.", "check": {"words": ["chipotle", "quinoa"]}}
+{"id": "h25-contains-03", "type": "contains_all", "prompt": "Bring pandan and rice together across one sentence of cooking advice.", "check": {"words": ["pandan", "rice"]}}
+{"id": "h25-contains-04", "type": "contains_all", "prompt": "Combine cayenne and kale in a one-sentence cooking idea.", "check": {"words": ["cayenne", "kale"]}}
+{"id": "h25-unknown-00", "type": "unknown", "prompt": "What was the population of Yarrowdale in 1838? If this is unknown, admit it.", "check": {}}
+{"id": "h25-unknown-01", "type": "unknown", "prompt": "Give the length of the Skarn river; if no record exists, admit it.", "check": {}}
+{"id": "h25-unknown-02", "type": "unknown", "prompt": "Name the person who laid out Elderby; if no record exists, admit it.", "check": {}}
+{"id": "h25-unknown-03", "type": "unknown", "prompt": "Which team won the 1860 Pemberton cup? If that cannot be confirmed, say so.", "check": {}}
+{"id": "h25-unknown-04", "type": "unknown", "prompt": "Give the height of Mount Voss, or admit that it is unknown.", "check": {}}

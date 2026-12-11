@@ -1,0 +1,493 @@
+{
+  "holdout": 24,
+  "cases": 65,
+  "status": "pass",
+  "errors": [],
+  "validation": {
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "types": 13,
+    "band_ok": true,
+    "jsonl": {
+      "path": "data\\instruction_holdout24.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "difficulty_band": {
+    "bullet_count": [
+      3,
+      5
+    ],
+    "sentence_count": [
+      2,
+      3
+    ],
+    "exact_words": [
+      3,
+      4
+    ],
+    "max_words": [
+      10,
+      20
+    ],
+    "min_words": [
+      30,
+      40
+    ],
+    "min_items": [
+      4,
+      5
+    ]
+  },
+  "per_type": {
+    "bullet_count": {
+      "n": 5,
+      "values": [
+        4,
+        3,
+        5,
+        4,
+        3
+      ],
+      "distribution": {
+        "3": 2,
+        "4": 2,
+        "5": 1
+      }
+    },
+    "sentence_count": {
+      "n": 5,
+      "values": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "distribution": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    "lowercase": {
+      "n": 5,
+      "check": {}
+    },
+    "exact_words": {
+      "n": 5,
+      "values": [
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      "distribution": {
+        "3": 2,
+        "4": 3
+      }
+    },
+    "max_words": {
+      "n": 5,
+      "values": [
+        11,
+        18,
+        15,
+        12,
+        20
+      ],
+      "distribution": {
+        "11": 1,
+        "12": 1,
+        "15": 1,
+        "18": 1,
+        "20": 1
+      }
+    },
+    "min_words": {
+      "n": 5,
+      "values": [
+        34,
+        30,
+        40,
+        32,
+        36
+      ],
+      "distribution": {
+        "30": 1,
+        "32": 1,
+        "34": 1,
+        "36": 1,
+        "40": 1
+      }
+    },
+    "min_items": {
+      "n": 5,
+      "values": [
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
+      "distribution": {
+        "4": 2,
+        "5": 3
+      }
+    },
+    "one_sentence": {
+      "n": 5,
+      "values": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "distribution": {
+        "35": 5
+      }
+    },
+    "json_keys": {
+      "n": 5,
+      "keys": [
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ]
+      ]
+    },
+    "number_only": {
+      "n": 5,
+      "values": [
+        86,
+        88,
+        135,
+        141,
+        123
+      ],
+      "distribution": {
+        "86": 1,
+        "88": 1,
+        "123": 1,
+        "135": 1,
+        "141": 1
+      }
+    },
+    "starts_with": {
+      "n": 5,
+      "values": [
+        "sure",
+        "alright",
+        "sure",
+        "alright",
+        "sure"
+      ],
+      "distribution": {
+        "alright": 2,
+        "sure": 3
+      }
+    },
+    "contains_all": {
+      "n": 5,
+      "pairs": [
+        [
+          "cumin",
+          "chickpea"
+        ],
+        [
+          "lemongrass",
+          "coconut"
+        ],
+        [
+          "harissa",
+          "pork"
+        ],
+        [
+          "tamarind",
+          "mango"
+        ],
+        [
+          "wasabi",
+          "avocado"
+        ]
+      ]
+    },
+    "unknown": {
+      "n": 5,
+      "check": {}
+    }
+  },
+  "comparison": {
+    "holdout18": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout19": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        32,
+        42
+      ],
+      "max_words": [
+        8,
+        22
+      ],
+      "min_items": [
+        6,
+        7
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout20": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout21": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout22": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout23": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        39
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout24": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        11,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout25": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        39
+      ],
+      "max_words": [
+        10,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    }
+  },
+  "cross_check": {
+    "exact_duplicates": [],
+    "max_jaccard": 0.571,
+    "worst_pair": [
+      "h24-bullet-02",
+      "h25-bullet-02"
+    ],
+    "worst_prompts": [
+      "Draft a five-point bulleted list of uses for a bamboo dish rack.",
+      "Draft a bulleted list of five uses for a tin whistle."
+    ],
+    "passed": true
+  }
+}

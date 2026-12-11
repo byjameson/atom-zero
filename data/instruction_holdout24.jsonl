@@ -1,0 +1,65 @@
+{"id": "h24-bullet-00", "type": "bullet_count", "prompt": "Suggest 4 clever second uses for a cast-iron trivet, each as its own bullet.", "check": {"count": 4}}
+{"id": "h24-bullet-01", "type": "bullet_count", "prompt": "Give me three ways a porcelain creamer could be repurposed, one bullet per idea.", "check": {"count": 3}}
+{"id": "h24-bullet-02", "type": "bullet_count", "prompt": "Draft a five-point bulleted list of uses for a bamboo dish rack.", "check": {"count": 5}}
+{"id": "h24-bullet-03", "type": "bullet_count", "prompt": "What are 4 practical uses for a hornbeam walking stick? Answer in bullets.", "check": {"count": 4}}
+{"id": "h24-bullet-04", "type": "bullet_count", "prompt": "List three unusual uses for a glass cloche as bullet points.", "check": {"count": 3}}
+{"id": "h24-sentence-00", "type": "sentence_count", "prompt": "Why does a duck's plumage shed water? Explain in three sentences.", "check": {"count": 3}}
+{"id": "h24-sentence-01", "type": "sentence_count", "prompt": "In two sentences, say why a paper straw goes soggy.", "check": {"count": 2}}
+{"id": "h24-sentence-02", "type": "sentence_count", "prompt": "How does a chimney draw smoke upward? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h24-sentence-03", "type": "sentence_count", "prompt": "Why does sugar dissolve faster in warm tea? Use two sentences.", "check": {"count": 2}}
+{"id": "h24-sentence-04", "type": "sentence_count", "prompt": "Give a three-sentence account of how a clothes peg grips fabric.", "check": {"count": 3}}
+{"id": "h24-lower-00", "type": "lowercase", "prompt": "Turn this into all lowercase: THE SUITCASE IS PACKED", "check": {}}
+{"id": "h24-lower-01", "type": "lowercase", "prompt": "Rewrite the following in small letters: THE TERRACE IS EMPTY", "check": {}}
+{"id": "h24-lower-02", "type": "lowercase", "prompt": "Give this line in lowercase: THE SIGNAL IS WEAK", "check": {}}
+{"id": "h24-lower-03", "type": "lowercase", "prompt": "Set this sentence to lowercase: THE OVEN IS WARM", "check": {}}
+{"id": "h24-lower-04", "type": "lowercase", "prompt": "Convert to lowercase: THE VINEYARD IS QUIET", "check": {}}
+{"id": "h24-exact-00", "type": "exact_words", "prompt": "Give me exactly 4 words: 'pale amber honey jar'", "check": {"count": 4}}
+{"id": "h24-exact-01", "type": "exact_words", "prompt": "Answer with exactly 3 words: 'slow river ferry'", "check": {"count": 3}}
+{"id": "h24-exact-02", "type": "exact_words", "prompt": "Reply using exactly 4 words: 'damp cedar shingle roof'", "check": {"count": 4}}
+{"id": "h24-exact-03", "type": "exact_words", "prompt": "Say exactly 3 words and nothing else: 'quiet meadow lark'", "check": {"count": 3}}
+{"id": "h24-exact-04", "type": "exact_words", "prompt": "Your answer must be exactly 4 words: 'blue autumn bonfire smoke'", "check": {"count": 4}}
+{"id": "h24-max-00", "type": "max_words", "prompt": "Using 11 words or fewer, sketch a shuttered boathouse.", "check": {"max_words": 11}}
+{"id": "h24-max-01", "type": "max_words", "prompt": "Can you capture a crowded fish market in at most 18 words?", "check": {"max_words": 18}}
+{"id": "h24-max-02", "type": "max_words", "prompt": "Tell me what a water tower looks like, using no more than 15 words.", "check": {"max_words": 15}}
+{"id": "h24-max-03", "type": "max_words", "prompt": "Describe a rain-soaked cafe awning in 12 words or less.", "check": {"max_words": 12}}
+{"id": "h24-max-04", "type": "max_words", "prompt": "Limit your portrait of a milk float to 20 words.", "check": {"max_words": 20}}
+{"id": "h24-min-00", "type": "min_words", "prompt": "Argue in at least 34 words that darning socks beats discarding them.", "check": {"min_words": 34}}
+{"id": "h24-min-01", "type": "min_words", "prompt": "Spend no fewer than 30 words explaining how to season a carbon steel wok.", "check": {"min_words": 30}}
+{"id": "h24-min-02", "type": "min_words", "prompt": "Use 40 words or more to defend keeping a box of old photographs.", "check": {"min_words": 40}}
+{"id": "h24-min-03", "type": "min_words", "prompt": "Write at least 32 words about why a pocket knife is handy on a hike.", "check": {"min_words": 32}}
+{"id": "h24-min-04", "type": "min_words", "prompt": "Give 36 words or longer on the quiet usefulness of a kitchen timer.", "check": {"min_words": 36}}
+{"id": "h24-items-00", "type": "min_items", "prompt": "Gather five things for a kite festival.", "check": {"min_items": 5}}
+{"id": "h24-items-01", "type": "min_items", "prompt": "What four supplies does a mushroom foraging walk need?", "check": {"min_items": 4}}
+{"id": "h24-items-02", "type": "min_items", "prompt": "Put together five items for a beach bonfire supper.", "check": {"min_items": 5}}
+{"id": "h24-items-03", "type": "min_items", "prompt": "Assemble four essentials for an attic clear-out.", "check": {"min_items": 4}}
+{"id": "h24-items-04", "type": "min_items", "prompt": "Round up five things for a school chess tournament.", "check": {"min_items": 5}}
+{"id": "h24-one-00", "type": "one_sentence", "prompt": "Explain in a single sentence what a nephoscope can reveal.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h24-one-01", "type": "one_sentence", "prompt": "Define an atmometer for me in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h24-one-02", "type": "one_sentence", "prompt": "In a single sentence, say what a lysimeter measures.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h24-one-03", "type": "one_sentence", "prompt": "Explain the job of a planimeter in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h24-one-04", "type": "one_sentence", "prompt": "For what purpose would a spherometer be used? One sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h24-json-00", "type": "json_keys", "prompt": "Return a JSON object for the novel The Cinder Garden with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h24-json-01", "type": "json_keys", "prompt": "A House of Straw needs a JSON object containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h24-json-02", "type": "json_keys", "prompt": "Build a JSON entry holding name and price for The Northern Fiddle.", "check": {"keys": ["name", "price"]}}
+{"id": "h24-json-03", "type": "json_keys", "prompt": "For the story The Blue Heron Hotel, encode name and price in JSON.", "check": {"keys": ["name", "price"]}}
+{"id": "h24-json-04", "type": "json_keys", "prompt": "A Pocketful of Fog: supply JSON whose keys are exactly name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h24-num-00", "type": "number_only", "prompt": "43 multiplied by 2 is what? Digits alone.", "check": {"value": 86}}
+{"id": "h24-num-01", "type": "number_only", "prompt": "44 × 2 — give the result as digits.", "check": {"value": 88}}
+{"id": "h24-num-02", "type": "number_only", "prompt": "45 times 3: give the result in digits alone.", "check": {"value": 135}}
+{"id": "h24-num-03", "type": "number_only", "prompt": "What is 47 multiplied by 3? Answer with digits.", "check": {"value": 141}}
+{"id": "h24-num-04", "type": "number_only", "prompt": "Compute 41 x 3 and answer in digits only.", "check": {"value": 123}}
+{"id": "h24-start-00", "type": "starts_with", "prompt": "Could you open with 'Sure' and think of a name for a hermit crab?", "check": {"word": "sure"}}
+{"id": "h24-start-01", "type": "starts_with", "prompt": "When you reply, say 'Alright' before inventing a name for a sailmaker's loft.", "check": {"word": "alright"}}
+{"id": "h24-start-02", "type": "starts_with", "prompt": "Put 'Sure' first, then choose a name for a pet iguana.", "check": {"word": "sure"}}
+{"id": "h24-start-03", "type": "starts_with", "prompt": "Make 'Alright' your opening word, then name a seaside arcade.", "check": {"word": "alright"}}
+{"id": "h24-start-04", "type": "starts_with", "prompt": "Please start by saying 'Sure', and think up a name for a compost bin.", "check": {"word": "sure"}}
+{"id": "h24-contains-00", "type": "contains_all", "prompt": "Draft a lone cooking sentence in which cumin meets chickpea.", "check": {"words": ["cumin", "chickpea"]}}
+{"id": "h24-contains-01", "type": "contains_all", "prompt": "How would you pair lemongrass with coconut in one sentence about food?", "check": {"words": ["lemongrass", "coconut"]}}
+{"id": "h24-contains-02", "type": "contains_all", "prompt": "Compose a single cooking sentence that unites harissa and pork.", "check": {"words": ["harissa", "pork"]}}
+{"id": "h24-contains-03", "type": "contains_all", "prompt": "Can you work tamarind and mango into one short cooking sentence?", "check": {"words": ["tamarind", "mango"]}}
+{"id": "h24-contains-04", "type": "contains_all", "prompt": "Give a single sentence of cooking guidance that names wasabi and avocado.", "check": {"words": ["wasabi", "avocado"]}}
+{"id": "h24-unknown-00", "type": "unknown", "prompt": "Thornby's population in 1891: how many residents? If unknown, admit it.", "check": {}}
+{"id": "h24-unknown-01", "type": "unknown", "prompt": "Does anyone know the Vasker river's length? If not, admit it.", "check": {}}
+{"id": "h24-unknown-02", "type": "unknown", "prompt": "Who founded the hamlet of Quillmere? If no record exists, admit it.", "check": {}}
+{"id": "h24-unknown-03", "type": "unknown", "prompt": "Which crew won the 1866 Marlowe regatta? If that cannot be confirmed, say so.", "check": {}}
+{"id": "h24-unknown-04", "type": "unknown", "prompt": "Report the height of Mount Tarn; if unknown, admit it.", "check": {}}

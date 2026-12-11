@@ -51,3 +51,5 @@ research/results/instruction_rejection_v5_s61.json
 research/results/instruction_rejection_v5_s13.json
 research/results/instruction_rejection_v5_s17.json
 research/results/instruction_rejection_v5_s23.json
+
+kaggle/v9_data/*.safetensors
