@@ -19,6 +19,8 @@ from atomzero.priority import rank_tasks
 
 AGENT_NAME = "Cava Agent"
 
+_OPEN_TASK_STATES = frozenset({"open", "in_progress", "blocked"})
+
 _MEMORY_QUERIES = (
     ("blocked", re.compile(r"(?i)\b(blok\w*|blocked|takıl\w*|bekliyor)\b")),
     ("done", re.compile(r"(?i)\b(yapılan\w*|tamamlan\w*|biten\w*|done|completed)\b")),
@@ -113,7 +115,11 @@ class CavaAgent:
 
     def ranked_tasks(self, session_id: str = "default") -> list[dict]:
         """Open tasks ordered by deterministic importance, not model guess."""
-        return rank_tasks(self.records(session_id, "task"))
+        tasks = [
+            task for task in self.records(session_id, "task")
+            if task.get("state") in _OPEN_TASK_STATES
+        ]
+        return rank_tasks(tasks)
 
     def memory_answer(self, text: str, *,
                       session_id: str = "default") -> dict | None:

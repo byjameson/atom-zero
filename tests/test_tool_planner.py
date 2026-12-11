@@ -74,6 +74,26 @@ def test_confirmed_side_effect_executes(session):
     assert session.human.data["tasks"][0]["text"] == "buy milk"
 
 
+@pytest.mark.parametrize("confirm", ["false", "true", 1])
+def test_side_effect_rejects_non_boolean_confirmation(session, confirm):
+    result = execute_plan(session, [{
+        "tool": "task_add", "args": {"text": "buy milk"}}], confirm=confirm)
+    assert result["status"] == "confirmation_required"
+    assert result["confirm"] is False
+    assert result["results"] == []
+    assert result["side_effects"][0]["tool"] == "task_add"
+    assert session.human.data["tasks"] == []
+
+
+def test_read_only_plan_executes_with_non_boolean_confirmation(session):
+    result = execute_plan(
+        session, [{"tool": "calculator", "args": {"expression": "2 + 3"}}],
+        confirm="false")
+    assert result["status"] == "ok"
+    assert result["results"][0]["result"]["value"] == "5"
+    assert result["confirm"] is False
+
+
 def test_read_only_plan_executes_without_confirmation(session):
     result = execute_plan(session, [
         {"tool": "calculator", "args": {"expression": "2 + 3"}},

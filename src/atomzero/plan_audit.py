@@ -36,8 +36,12 @@ def _issue(code: str, severity: str, message: str) -> dict:
 
 
 def audit_plan(steps, confirm: bool = False) -> dict:
-    """Return a structured audit for a plan without executing it."""
-    confirm = bool(confirm)
+    """Return a structured audit for a plan without executing it.
+
+    Only the literal boolean ``True`` confirms a plan; other truthy values
+    such as ``1`` or ``"false"`` are treated as unconfirmed.
+    """
+    confirm = confirm is True
     try:
         plan = validate_plan(steps)
     except ToolPlanError as exc:

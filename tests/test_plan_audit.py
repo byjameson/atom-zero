@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from atomzero.agent_runtime import AgentSession
 from atomzero.plan_audit import (
     audit_plan,
@@ -45,6 +47,38 @@ def test_confirmed_side_effect_plan_is_allowed_but_still_reported():
     assert result["requires_confirmation"] is False
     assert result["irreversible"]
     assert result["issues"] == []
+
+
+@pytest.mark.parametrize("confirm", ["false", "true", 1])
+def test_non_boolean_confirmation_does_not_allow_side_effects(confirm):
+    result = audit_plan(
+        [{"tool": "task_add", "args": {"text": "buy milk"}}], confirm=confirm)
+    assert result["ok"] is True
+    assert result["allowed"] is False
+    assert result["confirm"] is False
+    assert result["requires_confirmation"] is True
+    codes = {issue["code"] for issue in result["issues"]}
+    assert "confirmation_required" in codes
+
+
+def test_non_boolean_confirmation_keeps_read_only_plan_allowed():
+    result = audit_plan(
+        [{"tool": "calculator", "args": {"expression": "2 + 2"}}],
+        confirm="false")
+    assert result["allowed"] is True
+    assert result["confirm"] is False
+    assert result["requires_confirmation"] is False
+    assert result["issues"] == []
+
+
+def test_propose_audited_plan_rejects_non_boolean_confirmation():
+    def provider(prompt: str) -> str:
+        return '{"steps": [{"tool": "task_add", "args": {"text": "buy milk"}}]}'
+
+    result = propose_audited_plan(provider, "add a task", confirm="false")
+    assert result["audit"]["allowed"] is False
+    assert result["audit"]["confirm"] is False
+    assert result["audit"]["requires_confirmation"] is True
 
 
 def test_invalid_plan_is_blocked():

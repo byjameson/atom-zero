@@ -237,8 +237,11 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
     """Execute a validated plan; side effects require ``confirm=True``.
 
     If any step has a side effect and confirmation is missing, nothing is
-    executed. This avoids a half-applied plan.
+    executed. This avoids a half-applied plan. Only the literal boolean
+    ``True`` confirms; other truthy values such as ``1`` or ``"false"`` are
+    treated as missing confirmation.
     """
+    confirmed = confirm is True
     plan = validate_plan(steps)
     preview = [{
         "tool": step["tool"],
@@ -246,7 +249,7 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
         "side_effect": bool(TOOL_SPECS[step["tool"]]["side_effect"]),
     } for step in plan]
     side_effects = [step for step in preview if step["side_effect"]]
-    if side_effects and not confirm:
+    if side_effects and not confirmed:
         return _record_plan_run(session, {
             "status": "confirmation_required",
             "confirm": False,
@@ -261,7 +264,7 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
         except Exception as exc:
             return _record_plan_run(session, {
                 "status": "error",
-                "confirm": bool(confirm),
+                "confirm": confirmed,
                 "plan": preview,
                 "results": results,
                 "error": f"{step['tool']}: {exc}",
@@ -269,7 +272,7 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
         results.append({"tool": step["tool"], "result": value})
     return _record_plan_run(session, {
         "status": "ok",
-        "confirm": bool(confirm),
+        "confirm": confirmed,
         "plan": preview,
         "results": results,
     })

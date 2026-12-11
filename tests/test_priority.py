@@ -94,3 +94,17 @@ def test_agent_ranks_and_answers_priority_query() -> None:
     assert "Tasks by priority" in answer["reply"]
     assert answer["tool_calls"][0]["view"] == "priority"
     agent.close()
+
+
+def test_agent_priority_answer_excludes_done_tasks() -> None:
+    agent = CavaAgent()
+    result = agent.observe("user", "Kritik: upload the release gate")
+    agent.memory.transition(result["records"][0], "done")
+
+    assert agent.ranked_tasks() == []
+    answer = agent.memory_answer("öncelik sırası nedir?")
+    assert answer is not None
+    assert answer["reply"] == "Tasks by priority: none."
+    assert [row["value"] for row in agent.views()["done"]] == [
+        "Kritik: upload the release gate"]
+    agent.close()

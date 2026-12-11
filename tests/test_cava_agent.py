@@ -106,3 +106,55 @@ def test_wire_session_context_requires_session() -> None:
     else:
         raise AssertionError("expected ValueError")
     agent.close()
+
+
+def _observe_task(agent: CavaAgent, text: str) -> str:
+    result = agent.observe("user", text)
+    assert len(result["records"]) == 1
+    return result["records"][0]
+
+
+def test_ranked_tasks_skips_terminal_but_views_keep_them() -> None:
+    agent = CavaAgent()
+    done_id = _observe_task(agent, "Kritik: upload the release gate")
+    cancelled_id = _observe_task(agent, "Acil: upload the dataset")
+    blocked_id = _observe_task(agent, "Check the logs")
+    open_id = _observe_task(agent, "next report")
+    agent.memory.transition(done_id, "done")
+    agent.memory.transition(cancelled_id, "cancelled")
+    agent.memory.transition(blocked_id, "blocked")
+    agent.memory.transition(open_id, "in_progress")
+
+    ranked_ids = {row["id"] for row in agent.ranked_tasks()}
+    assert ranked_ids == {blocked_id, open_id}
+
+    views = agent.views()
+    assert [row["id"] for row in views["done"]] == [done_id]
+    assert [row["id"] for row in views["cancelled"]] == [cancelled_id]
+    assert {row["id"] for row in views["todo"]} == {blocked_id, open_id}
+
+    answer = agent.memory_answer("öncelik sırası nedir?")
+    assert answer is not None
+    assert "upload the release gate" not in answer["reply"]
+    assert "upload the dataset" not in answer["reply"]
+    assert "Check the logs" in answer["reply"]
+    assert "next report" in answer["reply"]
+    agent.close()
+
+
+def test_priority_answer_none_when_only_terminal_tasks() -> None:
+    agent = CavaAgent()
+    done_id = _observe_task(agent, "Kritik: upload the release gate")
+    cancelled_id = _observe_task(agent, "Acil: upload the dataset")
+    agent.memory.transition(done_id, "done")
+    agent.memory.transition(cancelled_id, "cancelled")
+
+    assert agent.ranked_tasks() == []
+    answer = agent.memory_answer("öncelik sırası nedir?")
+    assert answer is not None
+    assert answer["reply"] == "Tasks by priority: none."
+
+    views = agent.views()
+    assert [row["id"] for row in views["done"]] == [done_id]
+    assert [row["id"] for row in views["cancelled"]] == [cancelled_id]
+    agent.close()
