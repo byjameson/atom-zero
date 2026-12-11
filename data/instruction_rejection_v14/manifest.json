@@ -1,0 +1,20 @@
+{
+  "recipe": "instruction v14: frozen v13 mix + targeted replay + safety replay",
+  "base_v13": "data\\instruction_rejection_v13\\train_mix.jsonl",
+  "base_v13_sha256": "457de89a4e4db6b37f51c0956fd9482f9ec4ec86650fe433b6ef221fd3e05758",
+  "base_v13_rows": 4717,
+  "v11_sha256": "696eb83576fc147501386f5492935f6067c9a7c6b029fd855c60c7a30aba9dc4",
+  "replay_rows": 1169,
+  "replay_by_family": {
+    "sentence_count": 200,
+    "min_items": 85,
+    "one_sentence": 200,
+    "number_only": 101,
+    "exact_words": 183,
+    "safety_replay": 400
+  },
+  "total": 5886,
+  "builder_sha256": "4037ba495cb1777130e7474e0315673d7b64029c483102e37c3d9e9ccbc9cb0e",
+  "sha256": "b099c38b3e1bee069c579a8d184a3ce25c9bb01575c7101056a93ad6214497ee",
+  "deterministic": true
+}
