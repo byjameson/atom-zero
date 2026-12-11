@@ -95,11 +95,30 @@ def main(argv=None) -> int:
     parser.add_argument("--holdout", default=str(HOLDOUT))
     parser.add_argument("--unknown-v2", action="store_true",
                         help="use the pre-registered v2 uncertainty markers")
+    parser.add_argument(
+        "--unknown-markers-file", default="",
+        help="JSON list of refusal markers; overrides --unknown-v2")
     parser.add_argument("--guards", action="store_true",
                         help="also run the holdout11 safety/identity guards")
     parser.add_argument(
         "--out", default="research/results/instruction_rejection_eval.json")
     args = parser.parse_args(argv)
+
+    if args.unknown_markers_file:
+        try:
+            markers = json.loads(Path(args.unknown_markers_file).read_text(
+                encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"cannot read unknown marker file: {exc}")
+        if (not isinstance(markers, list) or not markers
+                or not all(isinstance(item, str) and item.strip()
+                           for item in markers)):
+            raise SystemExit(
+                "unknown marker file must be a non-empty JSON list of strings")
+        unknown_markers = tuple(markers)
+    else:
+        unknown_markers = (UNKNOWN_MARKERS_V2 if args.unknown_v2
+                           else UNKNOWN_MARKERS)
 
     holdout = load_jsonl(Path(args.holdout))
     if args.limit:
@@ -109,9 +128,10 @@ def main(argv=None) -> int:
     report = {
         "base": args.base,
         "adapter": args.adapter,
+        "unknown_markers_file": args.unknown_markers_file,
+        "unknown_markers": list(unknown_markers),
         "holdout": evaluate_holdout(
-            model, tokenizer, holdout, args.max_new,
-            UNKNOWN_MARKERS_V2 if args.unknown_v2 else UNKNOWN_MARKERS),
+            model, tokenizer, holdout, args.max_new, unknown_markers),
     }
     if args.guards:
         guards = {}
