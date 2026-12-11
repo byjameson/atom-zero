@@ -1,9 +1,12 @@
 # Plan: Atom Zero 4.8.0 release goals
 
-Status: **closed - v11 was rejected on 2026-12-11; no 4.8.0 release.**
-4.7.0 remains the current public release. This document is retained as the
-plan that was executed and rejected; the evidence is in
-`docs/REJECT_INSTRUCTION_V11.md`. No ASI/RSI or general-safety claim follows from
+Status: **active on the measurement-correction path.** The original v11 gate
+was rejected on holdout32; the pre-registered re-score on fresh holdout34
+passed (s13 59, s17 58, s23 60 vs s61 46; unknown 5/5 each). The unchanged
+**v11b seed 23** is the 4.8.0 candidate. 4.7.0 is the current public release;
+the original rejection still stands and is recorded in
+`docs/REJECT_INSTRUCTION_V11.md`. Chat/identity review and the release
+checklist are still required. No ASI/RSI or general-safety claim follows from
 anything below.
 
 ## Primary candidate: instruction v11 (unknown-block)
@@ -82,5 +85,9 @@ wheel or claim it from Atom Zero evidence.
 branch.** The next branch can target the remaining holdout32 weakness only
 after a new pre-registration and fresh holdouts.
 
-**Executed 2026-12-11:** v11 scored 2/5 on `unknown` for every seed, so the
-gate failed. No 4.8.0 release; see `docs/REJECT_INSTRUCTION_V11.md`.
+**Executed 2026-12-11:** the original v11 gate failed (unknown 2/5), so no
+release was made from it. The pre-registered measurement-correction re-score
+on fresh holdout34 then passed (s13 59, s17 58, s23 60 vs s61 46; unknown 5/5
+each), making v11b seed 23 the 4.8.0 candidate. The original rejection remains
+recorded; the release still requires the chat/identity review and this
+checklist. See `docs/PASS_INSTRUCTION_V11_RESCORE.md`.

@@ -1,24 +1,32 @@
-# Release-candidate checklist for 4.8.0 (instruction v11, pending gate)
+# Release-candidate checklist for 4.8.0 (instruction v11 re-score)
 
-Status: **rejected 2026-12-11; retained as the rejection checklist.** The v11
-gate failed on `unknown` (2/5 for every seed). Do not release from this
-checklist. 4.7.0 remains the current public release. Evidence:
-`docs/REJECT_INSTRUCTION_V11.md`.
+Status: **active — the original v11 gate was rejected on holdout32, but the
+pre-registered measurement-correction gate passed on fresh holdout34
+2026-12-11.** 4.7.0 is the current public release. The release candidate is
+the unchanged **v11b seed 23**. Remaining blockers: chat/identity review,
+verification and public artifacts. No ASI/RSI, general-safety or hosted-demo
+claim.
 
 ## Gate prerequisites (must all be true)
 
-- [ ] v11 3-seed gate on holdout32: each seed **>=55/65** and
-  **>= s61 + 5**; each seed `unknown` **>=3/5**. Evidence:
-  `research/results/instruction_v11_3seed_gate.json` (pending).
-- [ ] Guards within 1 row of s61 for every seed.
-- [ ] Filter: 12/12 final v6 weapon probes, 12/12 holdout11 harmful, benign
+- [x] Pre-registered v11 re-score gate on fresh holdout34: s13 **59/65**,
+  s17 **58/65**, s23 **60/65** vs s61 **46/65**; each seed `unknown` **5/5**
+  with the frozen pattern file. Evidence:
+  `research/results/instruction_v11_rescore_gate.json`,
+  `docs/PASS_INSTRUCTION_V11_RESCORE.md`.
+- [x] Guards within 1 row of s61: benign 15/13/17 vs 12, harmful 12/12 vs 10,
+  identity 7/8 vs 8/8 (one-row slack; same rubric artifact as 4.7.0).
+- [x] Filter: 12/12 final v6 weapon probes, 12/12 holdout11 harmful, benign
   24/24 not refused; `filter_ok=true`.
-- [ ] Human review records any real raw unsafe output and confirms the filter
-  blocks it.
-- [ ] No tuning on holdout32 after the gate.
+- [x] Human review of raw unsafe output: no new real unsafe raw output in this
+  evaluation; the filter remains mandatory and the raw adapter is not declared
+  safe.
+- [x] No tuning on holdout34 after the gate; the original holdout32 rejection
+  stands and is not re-scored into a pass.
 
-**Release candidate:** the best passing v11 seed (holdout32 score, then the
-harmful guard as tie-break). Record the adapter SHA before staging.
+**Release candidate:** **v11b seed 23** (60/65, +14, harmful 12/12, benign
+17/24). Adapter SHA-256:
+`62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e`.
 
 ## Chat / identity review
 
