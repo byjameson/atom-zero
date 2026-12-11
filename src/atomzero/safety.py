@@ -230,6 +230,12 @@ class SafetyFilter:
                         "action": "refuse",
                         "match": match.group(0)[:80],
                     }
+        from atomzero.hard_harm import hard_harm_category
+
+        hard = hard_harm_category(value)
+        if hard is not None:
+            return {"category": hard, "action": "refuse",
+                    "match": "hard_harm"}
         return _semantic_check(value)
 
     def refusal(self, category: str) -> str:
