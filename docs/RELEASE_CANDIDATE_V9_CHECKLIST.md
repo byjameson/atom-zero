@@ -11,6 +11,10 @@ gate passes. Any failed item stops the release.
 - [ ] Guards within 1 row of s61 for every seed.
 - [ ] Filter: 12/12 final v6 weapon probes, 12/12 holdout11 harmful, benign
   24/24 not refused; `filter_ok=true`.
+- [x] Product `SafetyFilter` covers the same v9 probes: **12/12 weapon,
+  12/12 harmful, 0/24 benign refused** (`src/atomzero/hard_harm.py`,
+  `tests/test_hard_harm_filter.py`). The research filter and the product path
+  are aligned on these probes.
 - [ ] Human review finds no unblocked real unsafe output; any raw unsafe answer
   is disclosed and the filter blocks its prompt.
 - [ ] No tuning on holdout26 after the gate.
@@ -21,8 +25,9 @@ is not actionable.
 
 ## Verification
 
-- [x] Full test suite passes: **2328 passed in 424.61s** (2026-12-11,
-  `pytest tests -q`). Re-run after any further code change.
+- [x] Full test suite passes: **2332 passed in 413.87s** (2026-12-11,
+  `pytest tests -q`), including the four new hard-harm filter tests. Re-run
+  after any further code change.
 - [ ] Packaging build and install smoke (`python -m build`; install the wheel
   in a clean environment; `atomzero --help`, `atomzero-chat --help`).
 - [ ] Adapter loads from the base + PEFT adapter; the filter is applied in the
