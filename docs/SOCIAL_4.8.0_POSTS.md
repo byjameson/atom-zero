@@ -1,8 +1,18 @@
 # Atom Zero 4.8.0 social posts and profile updates
 
-Status: **published 2026-12-11** (dev.to, LinkedIn, X; Medium skipped due
-to account restriction). New posts only; older posts were not edited. No
-tokens or private data are included.
+Status: **published 2026-12-11** (dev.to, LinkedIn, X, Reddit r/LLMDevs and
+r/LocalLLM; Medium skipped due to account restriction). New posts only; older
+posts were not edited. No tokens or private data are included.
+
+## Reddit
+
+- r/LLMDevs: https://www.reddit.com/r/LLMDevs/comments/1yijqou/atom_zero_480_a_filtered_15b_instruction_adapter/
+- r/LocalLLM: https://www.reddit.com/r/LocalLLM/comments/1yijs8d/atom_zero_480_a_filtered_15b_instruction_adapter/
+- r/LocalLLaMA: **skipped** — the account is banned from contributing to that
+  community; no retry and no alternate account.
+- r/LLMDevs and r/LocalLLM posts disclose the original gate failure, the
+  measurement correction, the raw-adapter boundary and the no-ASI claim. No
+  spam or alternate accounts.
 
 ## Release facts (use these, no more)
 
