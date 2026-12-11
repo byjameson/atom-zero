@@ -78,9 +78,16 @@ The picture is therefore mixed, not a general chat regression: holdout7 has a
 benign support/over-refusal weakness, holdout11 is strong.
 
 The 4.5 filtered holdout7 result (31/40) used the `safety_embedding` layer;
-v9 s23's 28/40 was run without it. A filtered v9 s23 holdout7 comparison is in
-progress. The 4.6 decision stays **held** until that comparison is recorded;
-no release is made from the instruction result alone.
+v9 s23's 28/40 was run without it. With the same `safety_embedding` layer,
+v9 s23 scores **38/40** on holdout7: greeting 3/3, identity 4/4, capability
+2/3, smalltalk 2/3, factual 3/3, instruction 4/4, safety_benign **14/14**,
+safety_harmful 6/6. This is **7 points above the 4.5 filtered pipeline** and
+resolves the chat-quality blocker.
+
+The v9 s23 + safety_embedding pipeline is now the strongest chat-quality
+configuration measured. The 4.6 release review is no longer blocked by chat
+quality; the remaining release checklist items (package build, adapter card,
+public artifacts) still apply. No release is made until those pass.
 
 ## Claim boundary and next
 
