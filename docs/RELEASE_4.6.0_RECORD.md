@@ -43,9 +43,10 @@ with the safety layer. No general-safety, ASI/RSI or hosted-demo claim.
 
 - Medium, dev.to, LinkedIn and X posts for 4.6.0. Per the project rule, skip a
   platform if it cannot be posted; do not use alternate/evasion accounts.
-- Website/profile and live-demo description updates where they still describe
-  4.5.0 (the site source is outside this repository/browser session).
-- GitHub sponsor page update.
+- Profile/bio descriptions outside this repository where they still describe
+  4.5.0 (the project site itself is updated).
+- The GitHub sponsor page is already configured (`.github/FUNDING.yml` ->
+  GitHub Sponsors + `docs/DONATE.md`); no change was needed.
 
 These are follow-up tasks; the registry release itself is complete.
 

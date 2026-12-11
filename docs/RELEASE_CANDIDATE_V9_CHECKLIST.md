@@ -58,7 +58,9 @@ artifacts) are open.
 - [x] GitHub release/tag `v4.6.0`, PyPI 4.6.0 package, ModelScope mirror.
 - [x] Project site updated to 4.6.0 (`gh-pages` 9760ec5; live page shows
   4.6.0). ModelScope/HF model cards are live.
-- [ ] GitHub sponsor page updated (pending; outside this session).
+- [x] GitHub sponsor page is already configured: `.github/FUNDING.yml`
+  points to GitHub Sponsors (`byjameson`) and `docs/DONATE.md`; no
+  version-specific change is needed.
 - [ ] Social posts/profile updates (pending; browser access unavailable; skip
   per the project rule).
 
