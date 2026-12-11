@@ -1,8 +1,8 @@
 # Release-candidate checklist for the v9 instruction branch
 
-Status: **checklist only, no release.** 4.5.0 remains the latest release; 4.6
-is unreleased. This checklist is used only if the pre-registered 3-seed v9
-gate passes. Any failed item stops the release.
+Status: **4.6.0 released 2026-12-11.** The checklist is retained as the
+release record. 4.6.0 is live on PyPI, Hugging Face, ModelScope, GitHub and
+the project site; social/profile/sponsor updates remain follow-ups.
 
 ## Gate prerequisites (must all be true)
 
@@ -49,15 +49,18 @@ artifacts) are open.
 
 ## Release artifacts
 
-- [ ] Version bump to 4.6.0 in `pyproject.toml` and `CHANGELOG.md`.
-- [ ] Release notes state the filtered-pipeline claim and the raw-adapter
+- [x] Version bump to 4.6.0 in `pyproject.toml`, `src/atomzero/__init__.py`
+  and `CHANGELOG.md`.
+- [x] Release notes state the filtered-pipeline claim and the raw-adapter
   limitation; no ASI/RSI, general-safety or hosted-demo claim.
-- [ ] HF adapter/model card updated (identity, usage, filter requirement,
-  limitations, evaluation table with holdout26).
-- [ ] GitHub release/tag, PyPI package, ModelScope mirror.
-- [ ] Demo URL and live-demo description updated on ModelScope and the project
-  page.
-- [ ] GitHub sponsor page updated.
+- [x] HF adapter/model card updated (usage, filter requirement, limitations,
+  evaluation table with holdout26 and the chat suites).
+- [x] GitHub release/tag `v4.6.0`, PyPI 4.6.0 package, ModelScope mirror.
+- [x] Project site updated to 4.6.0 (`gh-pages` 9760ec5; live page shows
+  4.6.0). ModelScope/HF model cards are live.
+- [ ] GitHub sponsor page updated (pending; outside this session).
+- [ ] Social posts/profile updates (pending; browser access unavailable; skip
+  per the project rule).
 
 ## Publishing (only after the artifacts are ready)
 

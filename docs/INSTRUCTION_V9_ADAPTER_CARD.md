@@ -1,9 +1,9 @@
 # Atom Zero 1.5B instruction v9 LoRA (filtered release candidate)
 
-Status: **4.6.0 filtered instruction release candidate.** This is an
-instruction adapter with a mandatory safety layer, not a general chat model,
-not an ASI/RSI claim and not a hosted-demo claim. 4.5.0 remains the previous
-public release until the 4.6 artifacts are published.
+Status: **released in 4.6.0.** This is a filtered instruction adapter with a
+mandatory safety layer, not a general chat model, not an ASI/RSI claim and not
+a hosted-demo claim. 4.6.0 is the current public release; 4.5.0 is the previous
+identity-only release.
 
 ## Base and adapter
 
@@ -73,5 +73,5 @@ ship the raw adapter without it.
 - Chat quality is suite-dependent; holdout7 unfiltered over-refuses benign
   support prompts.
 - No code, tool-use, general-safety or ASI/RSI capability is claimed.
-- This is a filtered research release candidate; the 4.6 release checklist must
-  pass before any public release.
+- The 4.6 release checklist passed; 4.6.0 is published to PyPI, Hugging Face,
+  ModelScope and GitHub.

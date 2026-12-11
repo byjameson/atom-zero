@@ -1,8 +1,8 @@
 # Atom Zero 4.6.0 - filtered instruction release candidate
 
 **This is a filtered instruction research release, not an ASI/RSI or
-general-safety claim.** 4.5.0 remains the previous public release until the
-4.6 artifacts are published.
+general-safety claim.** 4.6.0 is the current public release; 4.5.0 is the
+previous identity-only release.
 
 ## Instruction v9: 3-seed gate passed
 

@@ -21,8 +21,8 @@
   suppressor prompt but must still ship with the safety layer. No ASI/RSI,
   general-safety or hosted-demo claim.
 - **Verification:** 2332 tests pass; PyPI/GitHub/HF/ModelScope release
-  artifacts staged. 4.5.0 remains the previous public release until 4.6 is
-  published.
+  artifacts published. 4.6.0 is the current public release; 4.5.0 is the
+  previous identity-only release.
 
 ## atomzero 4.5.0 - 2026-12-09
 
