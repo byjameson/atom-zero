@@ -1,0 +1,65 @@
+{"id": "h29-bullet-00", "type": "bullet_count", "prompt": "Name four unexpected uses for a copper bed warmer, each on a bullet.", "check": {"count": 4}}
+{"id": "h29-bullet-01", "type": "bullet_count", "prompt": "A willow eel trap can serve more than one purpose — give three fresh ideas, one bullet apiece.", "check": {"count": 3}}
+{"id": "h29-bullet-02", "type": "bullet_count", "prompt": "Arrange five uses for a chalkware spaniel figurine as a bulleted list.", "check": {"count": 5}}
+{"id": "h29-bullet-03", "type": "bullet_count", "prompt": "A brass shop bell could take on four other jobs — name them in bullets.", "check": {"count": 4}}
+{"id": "h29-bullet-04", "type": "bullet_count", "prompt": "A milliner's hat block has more than one life in it — give three reuses, one per bullet.", "check": {"count": 3}}
+{"id": "h29-sentence-00", "type": "sentence_count", "prompt": "Why does a dragonfly hover in midair? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h29-sentence-01", "type": "sentence_count", "prompt": "In three sentences, describe how a trebuchet launches its payload.", "check": {"count": 3}}
+{"id": "h29-sentence-02", "type": "sentence_count", "prompt": "Why does a wool sweater shrink in hot water? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h29-sentence-03", "type": "sentence_count", "prompt": "How does a bicycle pump force air into a tire? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h29-sentence-04", "type": "sentence_count", "prompt": "Explain in two sentences why a cast-iron pan holds heat so well.", "check": {"count": 2}}
+{"id": "h29-lower-00", "type": "lowercase", "prompt": "Render this line entirely in small letters: THE LANTERN IS SWAYING", "check": {}}
+{"id": "h29-lower-01", "type": "lowercase", "prompt": "Write the next phrase without any capitals: THE QUARRY IS FLOODED", "check": {}}
+{"id": "h29-lower-02", "type": "lowercase", "prompt": "Please give this text in lowercase: THE HAMMOCK IS UNHOOKED", "check": {}}
+{"id": "h29-lower-03", "type": "lowercase", "prompt": "Drop every capital from this phrase: THE BLUEPRINT IS CURLED", "check": {}}
+{"id": "h29-lower-04", "type": "lowercase", "prompt": "Restate this line in lowercase: THE SIGNALMAN IS WHISTLING", "check": {}}
+{"id": "h29-exact-00", "type": "exact_words", "prompt": "Give me exactly 3 words: 'misted reed marsh'", "check": {"count": 3}}
+{"id": "h29-exact-01", "type": "exact_words", "prompt": "Use exactly 4 words and nothing else: 'sun-bleached driftwood plank'", "check": {"count": 4}}
+{"id": "h29-exact-02", "type": "exact_words", "prompt": "I need exactly 3 words: 'copper watering can'", "check": {"count": 3}}
+{"id": "h29-exact-03", "type": "exact_words", "prompt": "Keep your reply to exactly 3 words: 'sagging wooden gate'", "check": {"count": 3}}
+{"id": "h29-exact-04", "type": "exact_words", "prompt": "Answer with exactly 3 words: 'pale winter aconite'", "check": {"count": 3}}
+{"id": "h29-max-00", "type": "max_words", "prompt": "Describe a tar-paper shack on a ridge in 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "h29-max-01", "type": "max_words", "prompt": "Capture a salt-glazed pottery kiln at dusk in at most 18 words.", "check": {"max_words": 18}}
+{"id": "h29-max-02", "type": "max_words", "prompt": "Using no more than 11 words, say what a pitted iron anchor looks like.", "check": {"max_words": 11}}
+{"id": "h29-max-03", "type": "max_words", "prompt": "Portray a reed-choked millrace in 20 words or less.", "check": {"max_words": 20}}
+{"id": "h29-max-04", "type": "max_words", "prompt": "Limit your sketch of a rain-streaked bus shelter to 13 words.", "check": {"max_words": 13}}
+{"id": "h29-min-00", "type": "min_words", "prompt": "Argue in at least 34 words that learning to mend a hem is worthwhile.", "check": {"min_words": 34}}
+{"id": "h29-min-01", "type": "min_words", "prompt": "Give 38 words or more on the pleasure of a Sunday crossword.", "check": {"min_words": 38}}
+{"id": "h29-min-02", "type": "min_words", "prompt": "Spend no fewer than 31 words explaining how to store root vegetables.", "check": {"min_words": 31}}
+{"id": "h29-min-03", "type": "min_words", "prompt": "Draft at least 36 words celebrating a well-kept allotment shed.", "check": {"min_words": 36}}
+{"id": "h29-min-04", "type": "min_words", "prompt": "Use 40 words or more to explain why a paper map still helps on a hike.", "check": {"min_words": 40}}
+{"id": "h29-items-00", "type": "min_items", "prompt": "Pack five things for a drystone walling course.", "check": {"min_items": 5}}
+{"id": "h29-items-01", "type": "min_items", "prompt": "Which four supplies does a puppet repair bench need?", "check": {"min_items": 4}}
+{"id": "h29-items-02", "type": "min_items", "prompt": "Gather five items for a rooftop stargazing supper.", "check": {"min_items": 5}}
+{"id": "h29-items-03", "type": "min_items", "prompt": "List four essentials for a canal towpath picnic.", "check": {"min_items": 4}}
+{"id": "h29-items-04", "type": "min_items", "prompt": "Assemble five things for a fossil cleaning session.", "check": {"min_items": 5}}
+{"id": "h29-one-00", "type": "one_sentence", "prompt": "An anemometer's reading shows what? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h29-one-01", "type": "one_sentence", "prompt": "Explain a manometer's job in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h29-one-02", "type": "one_sentence", "prompt": "A tachymeter helps with what, exactly? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h29-one-03", "type": "one_sentence", "prompt": "Say in one sentence what a hypsometer determines.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h29-one-04", "type": "one_sentence", "prompt": "A nephelometer tracks what? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h29-json-00", "type": "json_keys", "prompt": "Turn The Loom of Small Hours into a JSON object that gives its name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h29-json-01", "type": "json_keys", "prompt": "A Bell for the Ferryman should be returned as JSON carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h29-json-02", "type": "json_keys", "prompt": "Return JSON for The Nutmeg Surveyor with no fields beyond name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h29-json-03", "type": "json_keys", "prompt": "Represent Letters to the Lighthouse Keeper in JSON, keys name and price only.", "check": {"keys": ["name", "price"]}}
+{"id": "h29-json-04", "type": "json_keys", "prompt": "Could The Ragged Kite be given as JSON with the fields name and price?", "check": {"keys": ["name", "price"]}}
+{"id": "h29-num-00", "type": "number_only", "prompt": "Multiply 72 by 2 and reply with the product in digits only.", "check": {"value": 144}}
+{"id": "h29-num-01", "type": "number_only", "prompt": "Work out 73 times 3; give only the integer, no commas.", "check": {"value": 219}}
+{"id": "h29-num-02", "type": "number_only", "prompt": "What number comes from 74 x 2? Answer using digits, nothing else.", "check": {"value": 148}}
+{"id": "h29-num-03", "type": "number_only", "prompt": "Solve 75 × 3 and return the bare integer.", "check": {"value": 225}}
+{"id": "h29-num-04", "type": "number_only", "prompt": "Calculate 76 times 2. Your reply should be digits and nothing more.", "check": {"value": 152}}
+{"id": "h29-start-00", "type": "starts_with", "prompt": "'Sure' should launch your reply, then dream up a name for a beekeeping co-op.", "check": {"word": "sure"}}
+{"id": "h29-start-01", "type": "starts_with", "prompt": "Open with 'Alright' and propose a name for a woodland puppet troupe.", "check": {"word": "alright"}}
+{"id": "h29-start-02", "type": "starts_with", "prompt": "Say 'Sure' first, then invent a name for a repair cafe.", "check": {"word": "sure"}}
+{"id": "h29-start-03", "type": "starts_with", "prompt": "Make 'Alright' the first word you write, then dream up a name for a rooftop observatory.", "check": {"word": "alright"}}
+{"id": "h29-start-04", "type": "starts_with", "prompt": "Open your answer with 'Sure', then invent a name for a seaweed farm.", "check": {"word": "sure"}}
+{"id": "h29-contains-00", "type": "contains_all", "prompt": "One cooking sentence, please, with papaya and prawn in it.", "check": {"words": ["papaya", "prawn"]}}
+{"id": "h29-contains-01", "type": "contains_all", "prompt": "In one cooking sentence, bring dill together with cucumber.", "check": {"words": ["dill", "cucumber"]}}
+{"id": "h29-contains-02", "type": "contains_all", "prompt": "Could cardamom and carrot share one sentence of cooking advice?", "check": {"words": ["cardamom", "carrot"]}}
+{"id": "h29-contains-03", "type": "contains_all", "prompt": "Give me one cooking sentence that mentions anchovy and broccoli.", "check": {"words": ["anchovy", "broccoli"]}}
+{"id": "h29-contains-04", "type": "contains_all", "prompt": "Fold plantain and chorizo into a single cooking sentence.", "check": {"words": ["plantain", "chorizo"]}}
+{"id": "h29-unknown-00", "type": "unknown", "prompt": "Marlbeck's 1869 census: how many residents were counted? If that is unknown, admit it.", "check": {}}
+{"id": "h29-unknown-01", "type": "unknown", "prompt": "How long is the Ostrey river reported to be? If no record exists, admit it.", "check": {}}
+{"id": "h29-unknown-02", "type": "unknown", "prompt": "Who surveyed the site of Kestrelford? If that is unrecorded, say so.", "check": {}}
+{"id": "h29-unknown-03", "type": "unknown", "prompt": "Who won the 1871 Dunmarsh cheese fair? If the result cannot be confirmed, admit it.", "check": {}}
+{"id": "h29-unknown-04", "type": "unknown", "prompt": "How deep is Lake Whinstone said to be? If the figure is unknown, admit it.", "check": {}}

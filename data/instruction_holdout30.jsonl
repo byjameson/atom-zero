@@ -1,0 +1,65 @@
+{"id": "h30-bullet-00", "type": "bullet_count", "prompt": "Name five practical uses for a leather cartridge bag, one bullet each.", "check": {"count": 5}}
+{"id": "h30-bullet-01", "type": "bullet_count", "prompt": "A rush table mat can do more than dress a table — draft four fresh uses as bullets.", "check": {"count": 4}}
+{"id": "h30-bullet-02", "type": "bullet_count", "prompt": "Three uses for a horn beaker, laid out in a bulleted list.", "check": {"count": 3}}
+{"id": "h30-bullet-03", "type": "bullet_count", "prompt": "What five jobs might a folding campaign desk take on? Answer in bullet points.", "check": {"count": 5}}
+{"id": "h30-bullet-04", "type": "bullet_count", "prompt": "Four surprising second lives for a parian ware jug, written as bullets.", "check": {"count": 4}}
+{"id": "h30-sentence-00", "type": "sentence_count", "prompt": "Why does a chameleon shift color? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h30-sentence-01", "type": "sentence_count", "prompt": "In three sentences, describe how a water wheel turns a millstone.", "check": {"count": 3}}
+{"id": "h30-sentence-02", "type": "sentence_count", "prompt": "Why does a corked bottle of juice fizz after opening? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h30-sentence-03", "type": "sentence_count", "prompt": "How does a wick draw melted wax upward? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h30-sentence-04", "type": "sentence_count", "prompt": "Explain in three sentences why a gravel path drains quickly.", "check": {"count": 3}}
+{"id": "h30-lower-00", "type": "lowercase", "prompt": "Switch this phrase into lowercase letters: THE OBSERVATORY IS SHUT", "check": {}}
+{"id": "h30-lower-01", "type": "lowercase", "prompt": "Write it again with all small letters: THE MILLSTONE IS WARPED", "check": {}}
+{"id": "h30-lower-02", "type": "lowercase", "prompt": "Set this line in lowercase type: THE SATCHEL IS UNBUCKLED", "check": {}}
+{"id": "h30-lower-03", "type": "lowercase", "prompt": "Re-type the following without capitals: THE FOUNTAIN IS DRY", "check": {}}
+{"id": "h30-lower-04", "type": "lowercase", "prompt": "Give the lowercase form of this line: THE CLOCKTOWER IS LEANING", "check": {}}
+{"id": "h30-exact-00", "type": "exact_words", "prompt": "Reply using exactly 4 words: 'wind-carved sandstone arch'", "check": {"count": 4}}
+{"id": "h30-exact-01", "type": "exact_words", "prompt": "Give me exactly 3 words: 'damp mossy flagstone'", "check": {"count": 3}}
+{"id": "h30-exact-02", "type": "exact_words", "prompt": "Your answer must be exactly 3 words: 'empty beehive box'", "check": {"count": 3}}
+{"id": "h30-exact-03", "type": "exact_words", "prompt": "Say exactly 4 words, nothing more: 'frost-nipped cabbage leaf'", "check": {"count": 4}}
+{"id": "h30-exact-04", "type": "exact_words", "prompt": "Write exactly 3 words: 'quiet mill pond'", "check": {"count": 3}}
+{"id": "h30-max-00", "type": "max_words", "prompt": "Describe a snow-flecked pine log in 16 words or fewer.", "check": {"max_words": 16}}
+{"id": "h30-max-01", "type": "max_words", "prompt": "Capture a crumbling abbey wall at noon in at most 12 words.", "check": {"max_words": 12}}
+{"id": "h30-max-02", "type": "max_words", "prompt": "Using no more than 19 words, sketch a deserted railway platform.", "check": {"max_words": 19}}
+{"id": "h30-max-03", "type": "max_words", "prompt": "Sum up a tide-stranded rowboat in 14 words or less.", "check": {"max_words": 14}}
+{"id": "h30-max-04", "type": "max_words", "prompt": "Portray a wind-scoured hill fort without going over 17 words.", "check": {"max_words": 17}}
+{"id": "h30-min-00", "type": "min_words", "prompt": "In at least 33 words, make the case for walking to the bakery.", "check": {"min_words": 33}}
+{"id": "h30-min-01", "type": "min_words", "prompt": "Give 39 words or more on how to rescue a waterlogged book.", "check": {"min_words": 39}}
+{"id": "h30-min-02", "type": "min_words", "prompt": "Write no fewer than 35 words about the appeal of a porch swing.", "check": {"min_words": 35}}
+{"id": "h30-min-03", "type": "min_words", "prompt": "Spend at least 30 words explaining why a thermos beats a paper cup.", "check": {"min_words": 30}}
+{"id": "h30-min-04", "type": "min_words", "prompt": "Use 37 words or longer to defend keeping a jar of buttons.", "check": {"min_words": 37}}
+{"id": "h30-items-00", "type": "min_items", "prompt": "Bring four essentials to a watercolour sketch outing.", "check": {"min_items": 4}}
+{"id": "h30-items-01", "type": "min_items", "prompt": "Name five supplies for a cider pressing day.", "check": {"min_items": 5}}
+{"id": "h30-items-02", "type": "min_items", "prompt": "Collect four items for a glass etching bench.", "check": {"min_items": 4}}
+{"id": "h30-items-03", "type": "min_items", "prompt": "What five things does a seaweed pressing workshop need?", "check": {"min_items": 5}}
+{"id": "h30-items-04", "type": "min_items", "prompt": "Pack four items for a village bell-ringing practice.", "check": {"min_items": 4}}
+{"id": "h30-one-00", "type": "one_sentence", "prompt": "A coulometer measures what? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h30-one-01", "type": "one_sentence", "prompt": "What does a gaussmeter read? A single sentence will do.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h30-one-02", "type": "one_sentence", "prompt": "What does a viscosimeter determine? One sentence, please.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h30-one-03", "type": "one_sentence", "prompt": "What does a pycnometer compare? One sentence, please.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h30-one-04", "type": "one_sentence", "prompt": "What does an evaporimeter record? Give a one-sentence answer.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h30-json-00", "type": "json_keys", "prompt": "Give The Hollow Bellows a JSON record with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h30-json-01", "type": "json_keys", "prompt": "Write out The Marzipan Navy in JSON, including both name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h30-json-02", "type": "json_keys", "prompt": "Express The Quarryman's Daughter as JSON, with fields name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h30-json-03", "type": "json_keys", "prompt": "For A Pocket Guide to Tides, provide JSON containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h30-json-04", "type": "json_keys", "prompt": "Sketch The Velvet Anvil as a JSON entry whose keys are name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h30-num-00", "type": "number_only", "prompt": "What is 77 times 3? Send back digits only.", "check": {"value": 231}}
+{"id": "h30-num-01", "type": "number_only", "prompt": "Multiply 78 by 2, then answer with digits alone.", "check": {"value": 156}}
+{"id": "h30-num-02", "type": "number_only", "prompt": "Find 79 times 3 and write the product as digits only.", "check": {"value": 237}}
+{"id": "h30-num-03", "type": "number_only", "prompt": "81 x 2 — the answer, nothing but digits.", "check": {"value": 162}}
+{"id": "h30-num-04", "type": "number_only", "prompt": "Compute 82 times 3; keep the response to digits alone.", "check": {"value": 246}}
+{"id": "h30-start-00", "type": "starts_with", "prompt": "'Sure' goes first, then think up a name for a pier arcade.", "check": {"word": "sure"}}
+{"id": "h30-start-01", "type": "starts_with", "prompt": "Start your answer with 'Alright', then pick a name for a falconry school.", "check": {"word": "alright"}}
+{"id": "h30-start-02", "type": "starts_with", "prompt": "Say 'Sure' before you offer a name for a cider house.", "check": {"word": "sure"}}
+{"id": "h30-start-03", "type": "starts_with", "prompt": "The word 'Alright' should come first; after that, propose a name for a canal museum.", "check": {"word": "alright"}}
+{"id": "h30-start-04", "type": "starts_with", "prompt": "Begin by saying 'Sure', then dream up a name for a herb nursery.", "check": {"word": "sure"}}
+{"id": "h30-contains-00", "type": "contains_all", "prompt": "One cooking sentence, please, that brings quince together with partridge.", "check": {"words": ["quince", "partridge"]}}
+{"id": "h30-contains-01", "type": "contains_all", "prompt": "Samphire and cod deserve one cooking sentence — write it.", "check": {"words": ["samphire", "cod"]}}
+{"id": "h30-contains-02", "type": "contains_all", "prompt": "A recipe idea with salsify and pigeon — give it in one sentence.", "check": {"words": ["salsify", "pigeon"]}}
+{"id": "h30-contains-03", "type": "contains_all", "prompt": "Write a cooking sentence that puts damson alongside rabbit.", "check": {"words": ["damson", "rabbit"]}}
+{"id": "h30-contains-04", "type": "contains_all", "prompt": "Rosehip and hare in one cooking sentence, please.", "check": {"words": ["rosehip", "hare"]}}
+{"id": "h30-unknown-00", "type": "unknown", "prompt": "How many people lived in Wyverley at the 1846 census? Say so if the figure is unknown.", "check": {}}
+{"id": "h30-unknown-01", "type": "unknown", "prompt": "What length is claimed for the Torrin river? If that cannot be verified, admit it.", "check": {}}
+{"id": "h30-unknown-02", "type": "unknown", "prompt": "Who founded the town of Hartsmoor? Admit it if no record survives.", "check": {}}
+{"id": "h30-unknown-03", "type": "unknown", "prompt": "Which crew won the 1857 Wexcombe rowing final? If the result is unrecorded, say so.", "check": {}}
+{"id": "h30-unknown-04", "type": "unknown", "prompt": "How deep is Lake Byrewater? If the depth is unknown, admit it.", "check": {}}
