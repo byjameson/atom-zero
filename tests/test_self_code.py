@@ -56,6 +56,41 @@ TEXT = "shell=True and eval( are just words"
         if item["path"] == "src/pkg/torch_like.py"]
 
 
+def test_tuple_form_broad_exceptions_are_flagged(tmp_path):
+    _write(tmp_path, "src/pkg/mod.py", '''\
+def broad_tuple():
+    try:
+        return 1
+    except (RuntimeError, Exception):
+        return None
+
+
+def bound_broad_tuple():
+    try:
+        return 1
+    except (BaseException, ValueError) as exc:
+        return str(exc)
+
+
+def narrow_tuple():
+    try:
+        return 1
+    except (RuntimeError, ValueError):
+        return None
+
+
+def bound_broad():
+    try:
+        return 1
+    except Exception as exc:
+        return str(exc)
+''')
+    broad = [
+        item for item in audit_tree(tmp_path)
+        if item["kind"] == "broad_exception"]
+    assert [item["line"] for item in broad] == [4, 11, 25]
+
+
 def test_audit_is_deterministic_and_bounded(tmp_path):
     body = "\n".join(
         f"def f{index}():\n    try:\n        return {index}\n"

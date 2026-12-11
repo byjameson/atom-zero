@@ -44,6 +44,26 @@ def test_state_and_due_change_score() -> None:
     assert overdue["score"] > due["score"]
 
 
+def test_multiple_due_tags_are_deterministic() -> None:
+    tags = [
+        "due:2026-12-20", "due:2026-12-05", "due:2026-12-02",
+        "due:2026-12-01", "due:not-a-date",
+    ]
+    first = score_task(record("fix", tags=tags), now=NOW)
+    assert "overdue:2026-12-01" in first["reasons"]
+    # The same record as one due tag must score identically: the earliest
+    # tag wins regardless of set iteration order.
+    assert first == score_task(
+        record("fix", tags=["due:2026-12-01"]), now=NOW)
+    for attempt in range(6):
+        reordered = list(reversed(tags)) if attempt % 2 else list(tags)
+        assert score_task(
+            record("fix", tags=reordered), now=NOW) == first
+    upcoming = score_task(
+        record("fix", tags=["due:2026-12-20", "due:2026-12-10"]), now=NOW)
+    assert upcoming["reasons"][-1] == "due:2026-12-10"
+
+
 def test_age_is_capped() -> None:
     old = score_task(
         record("old", valid_from="2026-01-01T00:00:00"), now=NOW)

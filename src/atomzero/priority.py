@@ -61,24 +61,38 @@ def _age_days(record: dict, now: datetime) -> float:
 
 
 def _due_bonus(record: dict, now: datetime) -> tuple[float, str | None]:
+    """Use the earliest valid ``due:`` tag, independent of set order.
+
+    Tags are stored in a set, so iteration order is not stable across
+    records. Collect the parseable dates, pick the earliest one (ties are
+    broken by the raw tag text) and only then apply the urgency buckets.
+    """
+    earliest: tuple[datetime, str] | None = None
     for tag in _tags(record):
-        if not str(tag).startswith("due:"):
+        text = str(tag)
+        if not text.startswith("due:"):
             continue
-        raw = str(tag)[4:]
+        raw = text[4:]
         try:
             due = datetime.strptime(raw, "%Y-%m-%d").replace(
                 tzinfo=timezone.utc)
         except ValueError:
             continue
-        days = (due - now).total_seconds() / 86400.0
-        if days < 0:
-            return 2.0, f"overdue:{raw}"
-        if days <= 1:
-            return 1.5, f"due:{raw}"
-        if days <= 3:
-            return 1.0, f"due:{raw}"
-        if days <= 7:
-            return 0.5, f"due:{raw}"
+        candidate = (due, raw)
+        if earliest is None or candidate < earliest:
+            earliest = candidate
+    if earliest is None:
+        return 0.0, None
+    due, raw = earliest
+    days = (due - now).total_seconds() / 86400.0
+    if days < 0:
+        return 2.0, f"overdue:{raw}"
+    if days <= 1:
+        return 1.5, f"due:{raw}"
+    if days <= 3:
+        return 1.0, f"due:{raw}"
+    if days <= 7:
+        return 0.5, f"due:{raw}"
     return 0.0, None
 
 

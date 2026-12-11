@@ -147,8 +147,15 @@ def _ast_code_findings(rel: str, source: str, is_test: bool = False):
                         ast.get_source_segment(source, node) or ""))
         if isinstance(node, ast.ExceptHandler):
             handler = node.type
-            name = getattr(handler, "id", None)
-            if name in _BROAD_EXCEPTIONS:
+            if isinstance(handler, ast.Tuple):
+                names = {
+                    element.id for element in handler.elts
+                    if isinstance(element, ast.Name)}
+            elif isinstance(handler, ast.Name):
+                names = {handler.id}
+            else:
+                names = set()
+            if names & _BROAD_EXCEPTIONS:
                 findings.append(_finding(
                     "broad_exception", "medium", rel, node.lineno,
                     "broad exception may hide a failure; narrow or re-raise",
