@@ -43,6 +43,11 @@ rule as holdout18-26.
   batch 1, grad-accum 8, dropout 0.05, seed **31**, 4-bit.
 - One free Kaggle T4; no Vast/AWS spend. Budget: free only.
 
+## Verification
+
+- `pytest tests -q`: **2339 passed** (including the four v10 freeze tests).
+- Holdout27/28 audits and validator exit 0; v10 mix checker failures 0.
+
 ## Gate (holdout28)
 
 1. Candidate **>=55/65** and **>= s61 + 5**.
