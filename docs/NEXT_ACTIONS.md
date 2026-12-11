@@ -98,7 +98,7 @@
   fresh candidate must be pre-registered. Analysis:
   `research/results/atomzero_47/analysis.json`.
 - **4.8 rejected**: fresh R48 candidate with seeds 29/31/37 (pre-registered
-  in `docs/PLAN_4.8.0.md`). Raw OOD-A: seed 29 **7/30 fail**, seed 31 9/30,
+  in `docs/PLAN_4.8.0_CODE_REPAIR_DIAGNOSTIC.md`). Raw OOD-A: seed 29 **7/30 fail**, seed 31 9/30,
   seed 37 **7/30 fail**; clean OOD-B 15/14/13, authored 15/15/13; tool
   gates pass. **1/3 seeds pass**, so 4.8 is rejected; no seed or step
   tuning, no adapter published. The 4.7 paired support on seeds 13/17/23

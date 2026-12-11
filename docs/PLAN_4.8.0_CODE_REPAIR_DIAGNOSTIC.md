@@ -1,7 +1,9 @@
-# Plan 4.8.0 — R48 repair-mix candidate
+# Plan 4.8.0 — R48 repair-mix candidate (internal diagnostic)
 
-Status: **pre-registered before training.** This is a fresh candidate, not a
-reuse of the 4.7 diagnostic runs. No adapter from 4.7 is published.
+Status: **internal code-repair diagnostic, rejected 2026-12-10; not the public
+4.8.0.** The public 4.8.0 release plan is
+`docs/PLAN_4.8.0_RELEASE.md`. 4.7.0 is the current public release. No adapter
+from this branch was published.
 
 ## Why
 
