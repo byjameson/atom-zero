@@ -1,9 +1,9 @@
 # Plan: Atom Zero 4.8.0 release goals
 
-Status: **goals and decision rules; no 4.8.0 release exists yet.** 4.7.0 is the
-current public release. The internal code-repair experiment once numbered 4.8
-was **rejected** and is closed (`docs/PLAN_4.8.0_CODE_REPAIR_DIAGNOSTIC.md`);
-it is not this release. No ASI/RSI or general-safety claim follows from
+Status: **closed - v11 was rejected on 2026-12-11; no 4.8.0 release.**
+4.7.0 remains the current public release. This document is retained as the
+plan that was executed and rejected; the evidence is in
+`docs/REJECT_INSTRUCTION_V11.md`. No ASI/RSI or general-safety claim follows from
 anything below.
 
 ## Primary candidate: instruction v11 (unknown-block)
@@ -81,3 +81,6 @@ wheel or claim it from Atom Zero evidence.
 4.8.0 release; publish the rejection record and move to the next pre-registered
 branch.** The next branch can target the remaining holdout32 weakness only
 after a new pre-registration and fresh holdouts.
+
+**Executed 2026-12-11:** v11 scored 2/5 on `unknown` for every seed, so the
+gate failed. No 4.8.0 release; see `docs/REJECT_INSTRUCTION_V11.md`.

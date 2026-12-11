@@ -1,9 +1,9 @@
 # Release-candidate checklist for 4.8.0 (instruction v11, pending gate)
 
-Status: **draft, not a release.** 4.7.0 is the current public release. This
-checklist becomes actionable only after the pre-registered v11 3-seed gate
-passes on holdout32. Any failed item stops the release. No ASI/RSI,
-general-safety or hosted-demo claim.
+Status: **rejected 2026-12-11; retained as the rejection checklist.** The v11
+gate failed on `unknown` (2/5 for every seed). Do not release from this
+checklist. 4.7.0 remains the current public release. Evidence:
+`docs/REJECT_INSTRUCTION_V11.md`.
 
 ## Gate prerequisites (must all be true)
 
