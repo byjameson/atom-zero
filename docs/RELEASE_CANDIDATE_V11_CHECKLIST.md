@@ -59,16 +59,17 @@ holdout11/filtered reports plus a compact summary.
 
 ## Release artifacts
 
-- [ ] Version bump to 4.8.0 in `pyproject.toml`, `src/atomzero/__init__.py` and
-  `CHANGELOG.md`; update the smoke version test.
-- [ ] Release notes state the filtered-pipeline claim, the `unknown` result and
-  the raw-adapter limitation; no ASI/RSI, general-safety or hosted-demo claim.
-- [ ] HF adapter/model card, GitHub release/tag, PyPI package, ModelScope
-  mirror, project site and sponsor page.
-- [ ] New Medium/dev.to/LinkedIn/X posts (not edits of older posts) with
-  concrete usage examples and limitations; profile bios updated only where
-  they still describe 4.7.0. Medium only if the account restriction clears.
-- [ ] No platform rejection retried with an alternate/evasion account.
+- [x] Version bump to 4.8.0 in `pyproject.toml`, `src/atomzero/__init__.py` and
+  `CHANGELOG.md`; smoke version test updated.
+- [x] Release notes state the measurement-correction context, the `unknown`
+  result and the raw-adapter limitation; no ASI/RSI, general-safety or
+  hosted-demo claim.
+- [x] HF adapter/model card, GitHub release/tag `v4.8.0`, PyPI 4.8.0, project
+  site 4.8.0 and sponsor page (no change needed).
+- [ ] ModelScope mirror upload: in progress (slow link); verify before closing.
+- [x] New dev.to/LinkedIn/X posts with concrete examples and limitations;
+  Medium skipped due to account restriction. Profile bios updated to 4.8.0.
+- [x] No platform rejection retried with an alternate/evasion account.
 
 ## Claim boundary
 

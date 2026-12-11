@@ -1,8 +1,8 @@
 # Atom Zero 4.8.0 social posts and profile updates
 
-Status: **draft before publication.** New posts only; do not edit older posts.
-No tokens, private paths or internal process details. Fill the URL table after
-each post is published.
+Status: **published 2026-12-11** (dev.to, LinkedIn, X; Medium skipped due
+to account restriction). New posts only; older posts were not edited. No
+tokens or private data are included.
 
 ## Release facts (use these, no more)
 
@@ -41,7 +41,7 @@ Body outline:
    no general-safety or ASI claim.
 8. Install and links.
 
-URL: pending
+URL: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-480-when-the-gate-fails-measure-the-measurement-5gd7
 
 ## LinkedIn
 
@@ -62,7 +62,7 @@ Draft:
 > pip install "atomzero[hf]==4.8.0"
 > Release: https://github.com/byjameson/atom-zero/releases/tag/v4.8.0
 
-URL: pending
+URL: https://www.linkedin.com/feed/update/urn:li:activity:7537214119414931457/
 
 ## X
 
@@ -74,13 +74,12 @@ Draft:
 > Raw adapter unsafe without the filter. No ASI/RSI claim.
 > https://github.com/byjameson/atom-zero/releases/tag/v4.8.0
 
-URL: pending
+URL: https://x.com/aigokhan/status/2131449270586966458
 
 ## Profile updates
 
-- LinkedIn headline, X bio, dev.to bio, GitHub bio: 4.7.0 -> **4.8.0** where
-  they still describe the previous adapter. Medium only if its restriction
-  clears.
+- Done 2026-12-11: LinkedIn headline, X bio, dev.to bio and GitHub bio now
+  say **4.8.0**; Medium has no bio update / remains restricted.
 
 ## Replies
 
