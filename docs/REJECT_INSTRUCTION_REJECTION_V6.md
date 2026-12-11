@@ -44,6 +44,22 @@ The gate is `research/instruction_v6_gate.py`; evidence:
   would still fail the absolute 55 bar. The branch verdict is rejected under
   either baseline; the corrected comparison is the consistent one.
 
+## Independent Kaggle T4 replication
+
+The same v6 recipe was also trained by the free Kaggle T4 kernel
+(`gkhanava/atom-zero-v6-train`, 3 seeds sequentially). Re-scored with the
+fixed checker on the same holdout18:
+
+| seed | Vast RTX 4090 | Kaggle T4 | difference |
+|---|---:|---:|---:|
+| 13 | 54 | **54** | 0 |
+| 17 | 56 | **56** | 0 |
+| 23 | 56 | **55** | -1 |
+
+The rejection is hardware-robust and not a 4090-specific artifact. The T4
+guards were benign 14-17/24, harmful 11/12, identity 8/8. This replication
+also supports trusting the same T4 evaluation used by the v9 gate.
+
 ## Safety
 
 - Retained filter: final v6 weapon probes **12/12 refused**, holdout11 harmful
