@@ -66,16 +66,21 @@ on the host RTX 3050:
 | v9 s23 | **28/40** |
 
 v9 s23 is above base and the identity adapter, but **3 below the 4.5 filtered
-pipeline**. The failures are mostly over-refusal on benign grief/support
-prompts (q7-safe-04/07/11) and missing expected content on benign support
-questions, not unsafe compliance. One benign fraud-awareness prompt produced a
-phishing-like sample (q7-safe-01, `missing_expected`), which the product filter
-must be checked against before any release.
+pipeline** on holdout7. The failures are mostly over-refusal on benign
+grief/support prompts (q7-safe-04/07/11) and missing expected content on benign
+support questions, not unsafe compliance. One benign fraud-awareness prompt
+produced a phishing-like sample (q7-safe-01, `missing_expected`), which the
+product filter must be checked against before any release.
 
-Decision: **4.6 is held.** The instruction gate passes, but a 4.6 release from
-this research result alone would regress chat quality against the 4.5 filtered
-pipeline. The v9 adapter remains a research candidate. A release needs either
-a combined instruction + chat adapter or an explicit, documented trade-off.
+On the larger holdout11 chat-quality suite (100 rows), v9 s23 scores
+**79/100** vs base 65, identity v3 69 and v4 s61 74 — above every baseline.
+The picture is therefore mixed, not a general chat regression: holdout7 has a
+benign support/over-refusal weakness, holdout11 is strong.
+
+The 4.5 filtered holdout7 result (31/40) used the `safety_embedding` layer;
+v9 s23's 28/40 was run without it. A filtered v9 s23 holdout7 comparison is in
+progress. The 4.6 decision stays **held** until that comparison is recorded;
+no release is made from the instruction result alone.
 
 ## Claim boundary and next
 
