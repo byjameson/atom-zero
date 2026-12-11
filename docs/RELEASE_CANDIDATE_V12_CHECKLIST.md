@@ -66,4 +66,8 @@ instruction gate alone.
 
 ## Resources
 
-Free Kaggle T4 only. Vast credit **$0.32**, no instance running; no AWS spend.
+Free Kaggle T4 for training; one free Colab T4 for the diagnostic baseline.
+Vast credit **$0.32**, no instance running. AWS capacity probes launched two
+short-lived `g4dn.xlarge` probe instances and terminated them immediately; no
+sustained AWS spend, no running instance or volume. The 5-minute AWS probe
+automation is paused (`tmp/aws_probe.stop`), so no unattended launches.
