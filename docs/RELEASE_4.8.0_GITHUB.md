@@ -53,7 +53,7 @@ These are deterministic rubric scores, not a general chat-quality claim.
 - Instruction v11b 3-seed research candidate and adapter (seed 23).
 - Fresh holdouts 33/34, the pre-registered re-score protocol and evidence.
 - Agent plan-run history surface.
-- Full test suite: **2343 passed**.
+- Full test suite: **2349 passed**.
 
 ## What this is not
 

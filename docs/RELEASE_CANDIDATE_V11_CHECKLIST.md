@@ -46,7 +46,7 @@ holdout11/filtered reports plus a compact summary.
 
 ## Verification
 
-- [ ] Full test suite passes (4.7.0 had **2341**; main currently has **2343**
+- [x] Full test suite passes: **2349 passed** (4.7.0 had 2341; +6 unknown-marker tests)
   with the agent plan-history surface).
 - [x] Packaging build and clean install smoke; `atomzero.__version__` is
   **4.8.0** (wheel/sdist built, temp venv imports 4.8.0).

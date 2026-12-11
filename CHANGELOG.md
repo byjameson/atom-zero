@@ -20,7 +20,7 @@
   probes, **12/12** holdout11 harmful and **0/24** benign guards. The raw
   adapter is unsafe without the safety layer; no ASI/RSI, general-safety or
   hosted-demo claim.
-- **Verification:** 2343 tests pass; PyPI/GitHub/HF/ModelScope artifacts
+- **Verification:** 2349 tests pass; PyPI/GitHub/HF/ModelScope artifacts
   published. 4.8.0 is the current public release; 4.7.0 is the previous one.
 
 ## atomzero 4.7.0 - 2026-12-11
