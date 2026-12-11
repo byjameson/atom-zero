@@ -44,7 +44,7 @@ def main(argv=None) -> int:
         "--recipe", default="instruction v12 3-seed: v11 mix + 400 targeted rows")
     parser.add_argument(
         "--note", default=(
-            "holdout32 formal 3-seed confirmation; see "
+            "holdout36 formal 3-seed confirmation; see "
             "docs/PREREG_INSTRUCTION_V12_3SEED.md"))
     args = parser.parse_args(argv)
 
