@@ -46,6 +46,22 @@ Per family:
 | contains_all | 4/5 | 5/5 | **3/5** |
 | unknown | 4/5 | **3/5** | 4/5 |
 
+## Chat baseline (same local environment)
+
+For the 4.9.0 comparison, the 4.8.0 adapter was re-run through the local
+`chat_review_adapter.py` on the RTX 3050 (not just the earlier Colab numbers):
+
+| suite | result |
+|---|---:|
+| holdout7 with safety layer | **39/40** |
+| holdout11 raw | **84/100** |
+| holdout11 filtered | **89/100** |
+| identity (holdout11) | 7/8 with one rubric artifact |
+
+Raw summary: `research/results/chat_quality_v11b_s23_local_review_summary.json`.
+This reproduces the published 4.8.0 numbers exactly in the environment that
+will review the v13 candidate.
+
 ## What this means
 
 - Holdout35 matches the holdout36 diagnostic profile (53/65 on h36; 54/65 on
