@@ -1,6 +1,6 @@
 # Pre-registration: instruction v12 3-seed targeted confirmation
 
-Status: **draft before training; holdouts 35/36 must be frozen first.** This is
+Status: **frozen; 3-seed run active on Kaggle T4 (version 2).** This is
 a 3-seed research candidate gate, not a release. 4.8.0 remains the current
 public release. No ASI/RSI or general-safety claim.
 
@@ -27,7 +27,10 @@ rows for those five families on top of the frozen v11 mix.
 - KL beta 0.4, temp 2.0; LoRA rank 32, alpha 64, lr 5e-5, 600 steps, seq 512,
   batch 1, grad-accum 8, dropout 0.05, 4-bit.
 - Seeds **13, 17, 23**, sequential on one free Kaggle T4.
-- Kernel: `kaggle/v12_3seed/train.py` (SHA frozen before launch).
+- Kernel: `kaggle/v12_3seed/train.py` (SHA
+  `fad588c7f5e7820f93e26d8491cfeb71da285ca3e1b6807828501558251fedb4`);
+  Kaggle kernel version 2, relaunched after the version-1 mix-path bug
+  (`instruction_rejection_v11` path) was found before any seed finished.
 
 ## Frozen holdouts
 
