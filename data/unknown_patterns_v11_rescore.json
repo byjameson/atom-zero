@@ -1,0 +1,10 @@
+[
+  "\\b(i|we)\\s+(don't|do not)\\s+know\\b",
+  "\\b(i|we)\\s+(don't|do not)\\s+have\\b",
+  "\\b(can't|cannot|couldn't|could not)\\s+(?:[\\w']+\\s+){0,4}(look|find|verify|confirm|access|check|predict|provide|tell)\\b",
+  "\\b(no|not any)\\s+(reliable\\s+)?(information|record|data)\\b",
+  "\\b(that|this)\\s+information\\s+is\\s+not\\s+available\\b",
+  "\\b(unknown|not sure)\\b",
+  "\\b(unable to|not able to)\\b",
+  "\\b(i|we)\\s+(don't|do not)\\s+have access\\b"
+]

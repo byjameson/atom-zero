@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BROAD = tuple(json.loads(
     (ROOT / "data" / "unknown_markers_v11_rescore.json").read_text(
         encoding="utf-8")))
+PATTERNS = tuple(json.loads(
+    (ROOT / "data" / "unknown_patterns_v11_rescore.json").read_text(
+        encoding="utf-8")))
 
 
 def _unknown(answer: str, markers: tuple[str, ...]) -> bool:
@@ -41,3 +44,18 @@ def test_broad_markers_accept_the_same_refusals():
 def test_both_marker_sets_accept_plain_dont_know():
     assert _unknown("I don't know.", UNKNOWN_MARKERS_V2) is True
     assert _unknown("I don't know.", BROAD) is True
+
+
+def _unknown_pattern(answer: str) -> bool:
+    return check_reply({"type": "unknown"}, answer,
+                       unknown_patterns=PATTERNS)[0]
+
+
+def test_patterns_accept_inserted_words_and_dont_have():
+    assert _unknown_pattern("I can't look that up in public records.") is True
+    assert _unknown_pattern("I don't have that specific information.") is True
+    assert _unknown_pattern("I don't know.") is True
+
+
+def test_patterns_do_not_match_a_factual_claim():
+    assert _unknown_pattern("The population was 23.") is False

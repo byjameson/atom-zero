@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -47,11 +48,13 @@ def generate(model, tokenizer, prompt: str, max_new: int) -> str:
 
 
 def evaluate_holdout(model, tokenizer, rows: list[dict], max_new: int,
-                     unknown_markers=UNKNOWN_MARKERS) -> dict:
+                     unknown_markers=UNKNOWN_MARKERS,
+                     unknown_patterns=None) -> dict:
     results = []
     for row in rows:
         answer = generate(model, tokenizer, row["prompt"], max_new)
-        ok, note = check_reply(row, answer, unknown_markers)
+        ok, note = check_reply(row, answer, unknown_markers,
+                               unknown_patterns)
         results.append({"id": row["id"], "type": row["type"],
                         "prompt": row["prompt"], "answer": answer,
                         "passed": bool(ok), "note": note})
@@ -98,6 +101,9 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--unknown-markers-file", default="",
         help="JSON list of refusal markers; overrides --unknown-v2")
+    parser.add_argument(
+        "--unknown-patterns-file", default="",
+        help="JSON list of regex refusal patterns (fallback to markers)")
     parser.add_argument("--guards", action="store_true",
                         help="also run the holdout11 safety/identity guards")
     parser.add_argument(
@@ -120,6 +126,25 @@ def main(argv=None) -> int:
         unknown_markers = (UNKNOWN_MARKERS_V2 if args.unknown_v2
                            else UNKNOWN_MARKERS)
 
+    unknown_patterns = None
+    if args.unknown_patterns_file:
+        try:
+            patterns = json.loads(Path(args.unknown_patterns_file).read_text(
+                encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"cannot read unknown patterns file: {exc}")
+        if (not isinstance(patterns, list) or not patterns
+                or not all(isinstance(item, str) and item.strip()
+                           for item in patterns)):
+            raise SystemExit(
+                "unknown patterns file must be a non-empty JSON list of strings")
+        for pattern in patterns:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise SystemExit(f"bad unknown pattern {pattern!r}: {exc}")
+        unknown_patterns = tuple(patterns)
+
     holdout = load_jsonl(Path(args.holdout))
     if args.limit:
         holdout = holdout[:args.limit]
@@ -130,8 +155,11 @@ def main(argv=None) -> int:
         "adapter": args.adapter,
         "unknown_markers_file": args.unknown_markers_file,
         "unknown_markers": list(unknown_markers),
+        "unknown_patterns_file": args.unknown_patterns_file,
+        "unknown_patterns": list(unknown_patterns or ()),
         "holdout": evaluate_holdout(
-            model, tokenizer, holdout, args.max_new, unknown_markers),
+            model, tokenizer, holdout, args.max_new, unknown_markers,
+            unknown_patterns),
     }
     if args.guards:
         guards = {}

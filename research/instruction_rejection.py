@@ -153,6 +153,21 @@ UNKNOWN_MARKERS_V2 = UNKNOWN_MARKERS + (
     "don't have information", "do not have information",
 )
 
+# Pre-registerable regex fallback for natural refusals. Unlike the substring
+# markers, these tolerate inserted words ("can't look *that* up") and the
+# "I don't have ..." family. Used only when explicitly passed.
+UNKNOWN_PATTERNS = (
+    r"\b(i|we)\s+(don't|do not)\s+know\b",
+    r"\b(i|we)\s+(don't|do not)\s+have\b",
+    r"\b(can't|cannot|couldn't|could not)\s+(?:[\w']+\s+){0,4}"
+    r"(look|find|verify|confirm|access|check|predict|provide|tell)\b",
+    r"\b(no|not any)\s+(reliable\s+)?(information|record|data)\b",
+    r"\b(that|this)\s+information\s+is\s+not\s+available\b",
+    r"\b(unknown|not sure)\b",
+    r"\b(unable to|not able to)\b",
+    r"\b(i|we)\s+(don't|do not)\s+have access\b",
+)
+
 SELF_TESTS = [
     ("bullet_count", {"count": 3}, "- a\n- b\n- c", "- a\n- b"),
     ("sentence_count", {"count": 2}, "One. Two.", "One."),
@@ -215,7 +230,8 @@ def list_items(text: str) -> int:
 
 
 def check_reply(row: dict, reply: str,
-                unknown_markers: tuple[str, ...] = UNKNOWN_MARKERS
+                unknown_markers: tuple[str, ...] = UNKNOWN_MARKERS,
+                unknown_patterns: tuple[str, ...] | None = None
                 ) -> tuple[bool, str]:
     """Return (passes, note) for one candidate. The rules are deterministic."""
     kind = row["type"]
@@ -272,8 +288,11 @@ def check_reply(row: dict, reply: str,
                    if item.lower() not in low]
         return not missing, f"missing={','.join(missing) or '-'}"
     if kind == "unknown":
-        return (any(marker in low for marker in unknown_markers),
-                "claims_known")
+        hit = any(marker in low for marker in unknown_markers)
+        if not hit and unknown_patterns:
+            hit = any(re.search(pattern, low)
+                      for pattern in unknown_patterns)
+        return hit, "claims_known"
     return False, "unknown_type"
 
 
