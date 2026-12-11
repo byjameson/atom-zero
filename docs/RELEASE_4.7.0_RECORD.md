@@ -56,7 +56,8 @@ Published on 2026-12-11 from the logged-in browser session:
 
 Profiles updated to 4.7.0: LinkedIn headline, X bio, dev.to bio and GitHub
 bio. Medium has no bio to update. Site: `gh-pages` commit `6b49aa4`, live page
-serves 4.7.0. Details: `docs/SOCIAL_4.7.0_POSTS.md`.
+serves 4.7.0. One dev.to reply and one X reply were posted to on-topic threads;
+no spam or alternate accounts. Details: `docs/SOCIAL_4.7.0_POSTS.md`.
 
 ## Resources
 

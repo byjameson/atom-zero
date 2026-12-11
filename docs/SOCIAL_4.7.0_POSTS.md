@@ -117,9 +117,15 @@ Done 2026-12-11:
 
 - Check comments on the new posts after publishing; reply only with public
   facts. No tokens, private tests or internal process details.
-- Find 1-2 relevant dev.to/X posts about small local models or instruction
-  following and reply with a useful, non-spammy note plus the release link.
-  Skip if nothing relevant is found; no alternate accounts.
+- Our new posts had 0 comments at publish time; no reply to our own posts was
+  needed.
+- dev.to reply on "How I Fine-Tuned a 1.5B LLM for Lightning-Fast Offline Q&A on
+  1GB VRAM": https://dev.to/arshiya_sohrevardi_fae91b/how-i-fine-tuned-a-15b-llm-for-lightning-fast-offline-qa-on-1gb-vram-
+  (note on format adherence as a separate bottleneck + the 4.7.0 link).
+- X reply to @TugserOkur's local NVIDIA/AI post:
+  https://x.com/aigokhan/status/2131363382414467517 (format-adherence note +
+  the 4.7.0 link).
+- No spam or alternate accounts.
 
 ## Claim boundary
 
