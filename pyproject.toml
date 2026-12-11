@@ -89,3 +89,7 @@ atomzero = ["moderation_head.json"]
 
 [tool.setuptools]
 license-files = ["LICENSE", "NOTICE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
