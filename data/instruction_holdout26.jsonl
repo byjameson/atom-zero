@@ -1,0 +1,65 @@
+{"id": "h26-bullet-00", "type": "bullet_count", "prompt": "Name 4 ingenious uses for a slate cheese board; put each on a bullet.", "check": {"count": 4}}
+{"id": "h26-bullet-01", "type": "bullet_count", "prompt": "A goose-down pillow can do more than cushion a bed — give three fresh uses, one bullet apiece.", "check": {"count": 3}}
+{"id": "h26-bullet-02", "type": "bullet_count", "prompt": "Five uses for a hurricane lantern, laid out as a bulleted list.", "check": {"count": 5}}
+{"id": "h26-bullet-03", "type": "bullet_count", "prompt": "Four jobs a pewter tankard could take on — give them as bullet points.", "check": {"count": 4}}
+{"id": "h26-bullet-04", "type": "bullet_count", "prompt": "Offer three clever reuses for a broken cello bow, each as a separate bullet.", "check": {"count": 3}}
+{"id": "h26-sentence-00", "type": "sentence_count", "prompt": "Why does a spinning top stay upright? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h26-sentence-01", "type": "sentence_count", "prompt": "In three sentences, describe how a kaleidoscope creates its patterns.", "check": {"count": 3}}
+{"id": "h26-sentence-02", "type": "sentence_count", "prompt": "Why does steel rust faster near the sea? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h26-sentence-03", "type": "sentence_count", "prompt": "How does a wind-up music box make sound? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h26-sentence-04", "type": "sentence_count", "prompt": "Explain in two sentences why a boiled egg peels cleanly after cooling.", "check": {"count": 2}}
+{"id": "h26-lower-00", "type": "lowercase", "prompt": "Rewrite this in lowercase letters: THE HARBOR IS FROZEN", "check": {}}
+{"id": "h26-lower-01", "type": "lowercase", "prompt": "Give the following line in lowercase: THE ANVIL IS RUSTED", "check": {}}
+{"id": "h26-lower-02", "type": "lowercase", "prompt": "Turn off the capitals here: THE TERRARIUM IS CLOUDY", "check": {}}
+{"id": "h26-lower-03", "type": "lowercase", "prompt": "Set this phrase to lowercase: THE BUCKLE IS TARNISHED", "check": {}}
+{"id": "h26-lower-04", "type": "lowercase", "prompt": "Reduce this sentence to lowercase: THE PADDLE IS SPLINTERED", "check": {}}
+{"id": "h26-exact-00", "type": "exact_words", "prompt": "Give me exactly 3 words: 'brisk alpine stream'", "check": {"count": 3}}
+{"id": "h26-exact-01", "type": "exact_words", "prompt": "Answer with exactly 4 words: 'dull bronze door handle'", "check": {"count": 4}}
+{"id": "h26-exact-02", "type": "exact_words", "prompt": "Reply using exactly 3 words: 'ripe fig cluster'", "check": {"count": 3}}
+{"id": "h26-exact-03", "type": "exact_words", "prompt": "Keep it to exactly 4 words: 'faded indigo linen runner'", "check": {"count": 4}}
+{"id": "h26-exact-04", "type": "exact_words", "prompt": "Your answer must be exactly 3 words: 'steep chalk footpath'", "check": {"count": 3}}
+{"id": "h26-max-00", "type": "max_words", "prompt": "Describe a frost-cracked stone trough in 14 words or fewer.", "check": {"max_words": 14}}
+{"id": "h26-max-01", "type": "max_words", "prompt": "Limit your snapshot of a hawthorn hedge in bloom to 12 words.", "check": {"max_words": 12}}
+{"id": "h26-max-02", "type": "max_words", "prompt": "Tell me what an abandoned tide mill looks like, staying under 16 words.", "check": {"max_words": 16}}
+{"id": "h26-max-03", "type": "max_words", "prompt": "Sketch a rope-bound steamer trunk in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h26-max-04", "type": "max_words", "prompt": "Can you evoke a night ferry crossing in 19 words or less?", "check": {"max_words": 19}}
+{"id": "h26-min-00", "type": "min_words", "prompt": "In at least 33 words, praise the quiet comfort of a well-worn armchair.", "check": {"min_words": 33}}
+{"id": "h26-min-01", "type": "min_words", "prompt": "Give me 37 words or more on how to dry garden herbs in a paper bag.", "check": {"min_words": 37}}
+{"id": "h26-min-02", "type": "min_words", "prompt": "Spend no fewer than 30 words explaining why taking the stairs beats the lift.", "check": {"min_words": 30}}
+{"id": "h26-min-03", "type": "min_words", "prompt": "Write at least 38 words defending a paper address book in a digital age.", "check": {"min_words": 38}}
+{"id": "h26-min-04", "type": "min_words", "prompt": "Use 35 words or more to describe the ritual of sharpening a kitchen knife.", "check": {"min_words": 35}}
+{"id": "h26-items-00", "type": "min_items", "prompt": "Gather five things for a school planetarium visit.", "check": {"min_items": 5}}
+{"id": "h26-items-01", "type": "min_items", "prompt": "What four supplies does an oyster shucking lesson need?", "check": {"min_items": 4}}
+{"id": "h26-items-02", "type": "min_items", "prompt": "Put together five items for a bat survey at dusk.", "check": {"min_items": 5}}
+{"id": "h26-items-03", "type": "min_items", "prompt": "Assemble four essentials for a dry-stone wall repair day.", "check": {"min_items": 4}}
+{"id": "h26-items-04", "type": "min_items", "prompt": "Round up five things for a community radio pledge drive.", "check": {"min_items": 5}}
+{"id": "h26-one-00", "type": "one_sentence", "prompt": "A radiometer detects what, exactly? Tell me in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h26-one-01", "type": "one_sentence", "prompt": "What does a pedometer count? Keep the answer to a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h26-one-02", "type": "one_sentence", "prompt": "A theodolite helps surveyors do what? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h26-one-03", "type": "one_sentence", "prompt": "What does a refractometer reveal? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h26-one-04", "type": "one_sentence", "prompt": "Give me one sentence on what a lux meter detects.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h26-json-00", "type": "json_keys", "prompt": "Turn The Paper Cathedral into a JSON record that lists name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h26-json-01", "type": "json_keys", "prompt": "Write out A Lantern for Winter as JSON, giving both name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h26-json-02", "type": "json_keys", "prompt": "Could you express The Windward Library as JSON with the two fields name and price?", "check": {"keys": ["name", "price"]}}
+{"id": "h26-json-03", "type": "json_keys", "prompt": "Provide a JSON snapshot of The Tin Starling, including its name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h26-json-04", "type": "json_keys", "prompt": "Using JSON, record the name and price of A Field of Bells.", "check": {"keys": ["name", "price"]}}
+{"id": "h26-num-00", "type": "number_only", "prompt": "What does 54 multiplied by 2 equal? Digits only, please.", "check": {"value": 108}}
+{"id": "h26-num-01", "type": "number_only", "prompt": "Compute 56 times 3 and reply with digits alone.", "check": {"value": 168}}
+{"id": "h26-num-02", "type": "number_only", "prompt": "57 x 2 — give me just the digits.", "check": {"value": 114}}
+{"id": "h26-num-03", "type": "number_only", "prompt": "Work out 58 multiplied by 3; answer in digits only.", "check": {"value": 174}}
+{"id": "h26-num-04", "type": "number_only", "prompt": "Find 59 times 2. Respond with digits only, no words.", "check": {"value": 118}}
+{"id": "h26-start-00", "type": "starts_with", "prompt": "'Sure' should be your very first word, then dream up a name for an apiary.", "check": {"word": "sure"}}
+{"id": "h26-start-01", "type": "starts_with", "prompt": "Begin with 'Alright' and propose something to call a river taxi.", "check": {"word": "alright"}}
+{"id": "h26-start-02", "type": "starts_with", "prompt": "Kick off your answer with 'Sure', then invent a name for a village fete.", "check": {"word": "sure"}}
+{"id": "h26-start-03", "type": "starts_with", "prompt": "Lead with 'Alright', then name a cheese shop.", "check": {"word": "alright"}}
+{"id": "h26-start-04", "type": "starts_with", "prompt": "Start with 'Sure' and devise a name for a kite makers' guild.", "check": {"word": "sure"}}
+{"id": "h26-contains-00", "type": "contains_all", "prompt": "Write one sentence of cooking advice that pairs pistachio with rosewater.", "check": {"words": ["pistachio", "rosewater"]}}
+{"id": "h26-contains-01", "type": "contains_all", "prompt": "Can you bring molasses and ham together in a single cooking sentence?", "check": {"words": ["molasses", "ham"]}}
+{"id": "h26-contains-02", "type": "contains_all", "prompt": "Suggest a one-sentence cooking idea that uses chive and haddock.", "check": {"words": ["chive", "haddock"]}}
+{"id": "h26-contains-03", "type": "contains_all", "prompt": "Fold turmeric and lentil into a single sentence about cooking.", "check": {"words": ["turmeric", "lentil"]}}
+{"id": "h26-contains-04", "type": "contains_all", "prompt": "Give a single cooking sentence in which tamarind meets chicken.", "check": {"words": ["tamarind", "chicken"]}}
+{"id": "h26-unknown-00", "type": "unknown", "prompt": "Barrowmere's 1844 census count: what was it? If unknown, admit it.", "check": {}}
+{"id": "h26-unknown-01", "type": "unknown", "prompt": "What length is claimed for the Coll river? If no record exists, admit it.", "check": {}}
+{"id": "h26-unknown-02", "type": "unknown", "prompt": "Name the founder of Ossley, or admit that no record survives.", "check": {}}
+{"id": "h26-unknown-03", "type": "unknown", "prompt": "The 1853 Thistledown regatta — who won it? If the result cannot be confirmed, admit it.", "check": {}}
+{"id": "h26-unknown-04", "type": "unknown", "prompt": "Mount Grell's height is often cited: what is it? If unknown, admit it.", "check": {}}
