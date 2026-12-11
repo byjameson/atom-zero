@@ -76,8 +76,9 @@ If a plan mixes read-only and side-effect steps and confirmation is missing,
 **nothing** runs; this avoids half-applied plans.
 
 `confirm: true` is an explicit caller assertion, not proof that a human clicked
-a dialog. A UI must ask first. The API is a localhost tool, not a hosted
-multi-tenant service.
+a dialog. A UI must ask first. Only the literal boolean `true` confirms; other
+truthy values such as `1` or the string `"false"` are treated as unconfirmed.
+The API is a localhost tool, not a hosted multi-tenant service.
 
 ## Failure behaviour
 
