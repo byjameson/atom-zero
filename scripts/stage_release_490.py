@@ -1,11 +1,11 @@
-"""Stage the 4.9.0 filtered instruction adapter (v12, selected seed).
+"""Stage the 4.9.0 filtered instruction adapter (v13, selected seed).
 
 The caller downloads the chosen Kaggle adapter first, then runs:
 
     python scripts/stage_release_490.py --seed 23 \
-        --adapter-dir tmp/kaggle_v12_3seed_adapter/instruction_rejection_v12b_s23/adapter
+        --adapter-dir tmp/kaggle_v13_3seed_adapter/instruction_rejection_v13_s23/adapter
 
-The script refuses to stage a seed that did not pass the frozen v12 gate.
+The script refuses to stage a seed that did not pass the frozen v13 gate.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / "dist" / "release_490"
-GATE = ROOT / "research" / "results" / "instruction_v12_3seed_gate.json"
+GATE = ROOT / "research" / "results" / "instruction_v13_3seed_gate.json"
 DEFAULT_CARD = ROOT / "docs" / "INSTRUCTION_V12_ADAPTER_CARD.md"
 
 ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
@@ -48,16 +48,16 @@ def sha256(path: Path) -> str:
 
 def gate_row(seed: int) -> dict:
     if not GATE.is_file():
-        raise SystemExit(f"missing v12 gate: {GATE}")
+        raise SystemExit(f"missing v13 gate: {GATE}")
     payload = json.loads(GATE.read_text(encoding="utf-8"))
     if not payload.get("all_passed"):
-        raise SystemExit("v12 gate did not pass; refusing to stage a release")
+        raise SystemExit("v13 gate did not pass; refusing to stage a release")
     for row in payload.get("seeds", []):
         if row.get("path", "").endswith(f"_s{seed}.json"):
             if not row.get("passed"):
-                raise SystemExit(f"seed {seed} did not pass the v12 gate")
+                raise SystemExit(f"seed {seed} did not pass the v13 gate")
             return row
-    raise SystemExit(f"seed {seed} is not in the v12 gate evidence")
+    raise SystemExit(f"seed {seed} is not in the v13 gate evidence")
 
 
 def stage_adapter(seed: int, source: Path, card: Path) -> Path:
@@ -66,7 +66,7 @@ def stage_adapter(seed: int, source: Path, card: Path) -> Path:
     for name in ADAPTER_FILES:
         if not (source / name).is_file():
             raise SystemExit(f"missing {name} under {source}")
-    adapter = STAGE / f"atom-zero-1.5b-instruction-v12b-s{seed}"
+    adapter = STAGE / f"atom-zero-1.5b-instruction-v13-s{seed}"
     adapter.mkdir(parents=True)
     for name in ADAPTER_FILES:
         shutil.copy2(source / name, adapter / name)
@@ -108,18 +108,18 @@ def main(argv=None) -> int:
             }
     payload = {
         "version": "4.9.0",
-        "adapter_repo": f"byjameson/atom-zero-1.5b-instruction-v12b-s{args.seed}",
+        "adapter_repo": f"byjameson/atom-zero-1.5b-instruction-v13-s{args.seed}",
         "scope": ("filtered instruction research candidate; mandatory safety "
                   "layer; no general chat/safety/ASI claim"),
         "gate": {
             "holdout": row.get("holdout"),
-            "holdout_gain_vs_s61": row.get("holdout_gain_vs_s61"),
+            "holdout_gain_vs_baseline": row.get("holdout_gain_vs_baseline"),
             "unknown_passed": row.get("unknown_passed"),
             "targeted_total": row.get("targeted_total"),
             "guards": row.get("guards"),
         },
         "evidence": {
-            "gate": "research/results/instruction_v12_3seed_gate.json",
+            "gate": "research/results/instruction_v13_3seed_gate.json",
             "adapter_card": str(card.relative_to(ROOT)),
             "release_notes": "docs/RELEASE_4.9.0_GITHUB.md",
         },
