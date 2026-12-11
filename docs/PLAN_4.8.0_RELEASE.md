@@ -37,13 +37,22 @@ Only after the 3-seed gate passes:
   dev.to/LinkedIn/X posts (Medium only if the account restriction clears);
   profile bios updated where they still say 4.7.0.
 
-## Secondary track: agent product surface
+## Secondary track: agent product surface (implemented)
 
 The plan-run audit trail already exists (`AgentSession.record_plan_run`,
-bounded to the newest 20 runs; no tool outputs or argument values). For 4.8.0,
-add one small, tested product surface for it (for example a session
-summary/CLI view of recent plan runs) **only if** it is complete before the
-release cut. It must not weaken the human-gated confirmation behavior.
+bounded to the newest 20 runs; no tool outputs or argument values). The 4.8.0
+surface is implemented:
+
+- `AgentSession.plan_runs(limit=20)` returns a deep copy of the newest records
+  without changing state.
+- `atomzero-plan --session memory.json [--json] [--limit N]` prints the bounded
+  history; tool arguments and outputs are never stored or shown.
+- The existing `--file`/`--steps` audit path and human confirmation gate are
+  unchanged.
+
+Verification: 24 targeted tests pass; the full suite is **2343 passed**
+(2026-12-11). Commit `e4f4f36`. This can ship in 4.8.0 if the v11 gate passes
+and the release is cut.
 
 ## Separate track: streamft 1.3.0 (not part of the atomzero release)
 
