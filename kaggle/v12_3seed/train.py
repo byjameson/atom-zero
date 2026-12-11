@@ -11,7 +11,7 @@ REPO = WORK / "atom-zero"
 INPUT_ROOT = Path("/kaggle/input")
 HOLDOUT_FORMAL = "data/instruction_holdout36.jsonl"
 HOLDOUT_DIAG = "data/instruction_holdout35.jsonl"
-MIX = Path("data/instruction_rejection_v11/train_mix.jsonl")
+MIX = Path("data/instruction_rejection_v12/train_mix.jsonl")
 SEEDS = (13, 17, 23)
 S23_SHA = "62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e"
 
