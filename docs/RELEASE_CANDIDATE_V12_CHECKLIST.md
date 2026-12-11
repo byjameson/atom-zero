@@ -1,9 +1,10 @@
 # Release-candidate checklist for 4.9.0 (instruction v12, pending gate)
 
-Status: **draft, not a release.** 4.8.0 is the current public release. This
-checklist becomes actionable only after the pre-registered v12 3-seed gate
-passes on holdout36. Any failed item stops the release. No ASI/RSI,
-general-safety or hosted-demo claim.
+Status: **closed as rejected on 2026-12-12.** The v12 gate failed on holdout36
+(best seed 53/65, targeted 21/25), so 4.9.0 is not released. This checklist is
+retained as the rejected-candidate record; see
+`docs/REJECT_INSTRUCTION_V12.md`. 4.8.0 remains the current public release. No
+ASI/RSI, general-safety or hosted-demo claim.
 
 ## Gate prerequisites (must all be true)
 
