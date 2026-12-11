@@ -1,27 +1,24 @@
-# Atom Zero — a small model learning to improve itself
+# Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current code model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2) · **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.6.0):** [1.5B instruction v9 LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v9-s23) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. **4.5.0** is an identity-only chat
-release: a rank-32 adapter on the 1.5B bridge answers as **Atom Zero**, created
-by **Gökhan Çava**, instead of Anthropic/Claude/Alibaba/Qwen, plus a new
-`atomzero-chat` HF CLI. Identity reaches 3/4 on holdouts 4-7, 4/4 on holdout3
-and 6/6 on holdout1, but total chat quality is mixed (it wins on holdouts 1,
-3, 4, 5 and loses on 6, 7) and model-only safety regresses on some sets. The
-adapter is opt-in; this is not a general chat or safety claim.
+Atom Zero is a local AI under construction. **4.6.0** is a filtered instruction
+research release: a rank-32 adapter on the 1.5B bridge passed a 3-seed
+fresh-holdout gate (**56/65, 59/65, 61/65** against the s61 baseline **44/65**)
+on the v9 targeted mix. With the safety layer the seed-23 adapter scores
+**38/40** on chat-quality holdout7 (base 24, 4.5 filtered 31) and **79/100** on
+holdout11 (base 65, identity 69, v4 s61 74).
 
-The previous **4.4.0** release added the second code LoRA on the 1.5B bridge:
-rank 32, 21,849 code/repair rows, and a **3/3 seed clean OOD-B gate**. The
-chat/copy tier is a **300M four-path routed model**; the 63M tier is a
-historical CPU research artifact; the 1.5B bridge is the stronger chat tier and
-the research controller for the closed coding loop. **4.4.0's published
-adapter passed the clean OOD-B gate on 3/3 seeds** (clean OOD-B 13/28, 18/28,
-13/28). Raw OOD-A was **11/30, 6/30, 12/30** (clean 11/29, 6/29, 12/29 after
-excluding the audited MBPP 30 CodeFeedback leak); seed 17's OOD-A regressed to
-6/30. The 4.4 release gate was clean OOD-B, so the low OOD-A seed is disclosed
-rather than hidden. The long-term target is a system that can develop
-expertise in new domains: software first, then research domains such as
-chemistry and drug discovery.
+**Safety boundary:** the raw adapter is unsafe without the retained hard-harm
+filter. In review, seeds 13 and 17 produced real suppressor-construction text;
+seed 23 is clean on the reviewed prompt but must still ship with the filter
+enabled. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
+benign guards. This is not a general chat, general-safety or ASI/RSI claim.
+
+The **4.5.0** identity adapter remains available as an identity-only,
+opt-in adapter. The 4.4.0 code LoRA and the 300M routed tier are unchanged.
+The long-term target is a system that can develop expertise in new domains:
+software first, then research domains such as chemistry and drug discovery.
 
 ## The loop we are building
 

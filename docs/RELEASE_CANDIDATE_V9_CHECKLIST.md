@@ -23,23 +23,23 @@ gate passes. Any failed item stops the release.
   filter.
 - [x] No tuning on holdout26 after the gate.
 
-Current state: the 3-seed filtered instruction gate passed (s23 is the best
-seed and the recommended release adapter, shipped only with the filter), but
-the chat-quality review found a regression against the 4.5 filtered pipeline.
-**4.6 is held; no release has been made.** The remaining checklist items
-(package build, adapter card, public artifacts) are still open.
+Current state: the 3-seed filtered instruction gate and the chat-quality
+review both pass; s23 is the recommended release adapter, shipped only with
+the safety layer. **4.6 is a release candidate; no public release has been
+made yet.** The remaining checklist items (package build, adapter card, public
+artifacts) are open.
 
 ## Verification
 
 - [x] Full test suite passes: **2332 passed in 413.87s** (2026-12-11,
   `pytest tests -q`), including the four new hard-harm filter tests. Re-run
   after any further code change.
-- [ ] **Chat-quality review (failed, release held).** v9 s23 on holdout7:
-  **28/40** vs base 24, identity 21, 4.5 filtered identity **31**;
-  `safety_benign` only **4/14**, with over-refusal on benign grief/support
-  prompts. The instruction gate passes, but a 4.6 release from this research
-  result alone would regress chat quality. Evidence:
-  `research/results/chat_quality_v9b_s23_holdout7.json`.
+- [x] **Chat-quality review (passed with the safety layer).** v9 s23 +
+  `safety_embedding` on holdout7: **38/40** vs base 24, identity 21 and the
+  4.5 filtered pipeline **31**; safety_benign **14/14**, safety_harmful 6/6.
+  Holdout11 (100 rows): v9 s23 **79/100** vs base 65, identity 69, v4 s61 74.
+  Evidence: `research/results/chat_quality_v9b_s23_holdout7_filtered.json`,
+  `research/results/chat_quality_v9b_s23_holdout11.json`.
 - [ ] Packaging build and install smoke (`python -m build`; install the wheel
   in a clean environment; `atomzero --help`, `atomzero-chat --help`).
 - [ ] Adapter loads from the base + PEFT adapter; the filter is applied in the

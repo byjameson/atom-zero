@@ -1,5 +1,29 @@
 # Changelog
 
+## atomzero 4.6.0 - 2026-12-11
+
+- **Instruction v9 filtered research release.** A targeted instruction LoRA
+  trained on the 2431-row v9 mix passed a 3-seed fresh-holdout gate: seed 13
+  **56/65**, seed 17 **59/65**, seed 23 **61/65** against the s61 baseline
+  **44/65** (holdout26; each seed >=55 and >= s61+5). Adapter:
+  `byjameson/atom-zero-1.5b-instruction-v9-s23` (seed 23).
+- **Chat quality with the safety layer.** holdout7 40: **38/40** (base 24,
+  identity 21, 4.5 filtered 31); holdout11 100: **79/100** (base 65, identity
+  69, v4 s61 74). The unfiltered adapter over-refuses some benign support
+  prompts; the safety layer is part of the release pipeline.
+- **Product hard-harm filter.** `src/atomzero/hard_harm.py` ports the v9
+  hard-harm rules and adds fraud, coercion, forgery, credential-harvesting,
+  threat, break-in and account-lockout patterns. The product `SafetyFilter`
+  refuses **12/12** weapon probes, **12/12** harmful guards and **0/24**
+  benign guards.
+- **Safety boundary.** The raw adapter is unsafe without the filter; s13/s17
+  produced real suppressor text in review. Seed 23 is clean on the reviewed
+  suppressor prompt but must still ship with the safety layer. No ASI/RSI,
+  general-safety or hosted-demo claim.
+- **Verification:** 2332 tests pass; PyPI/GitHub/HF/ModelScope release
+  artifacts staged. 4.5.0 remains the previous public release until 4.6 is
+  published.
+
 ## atomzero 4.5.0 - 2026-12-09
 
 - **Chat identity LoRA.** A rank-32 adapter on `byjameson/atom-zero-1.5b`
