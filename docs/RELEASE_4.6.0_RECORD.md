@@ -50,9 +50,9 @@ Published on 2026-12-11 from the logged-in browser session:
 
 Profiles updated to 4.6.0: LinkedIn headline, X bio, dev.to bio and GitHub
 bio. Medium has no bio to update. At publish time all four posts had zero
-comments; no reply was needed. No home-feed reply was posted because no
-clearly relevant instruction-tuning thread was visible; no spam replies were
-made. Details: `docs/SOCIAL_4.6.0_POSTS.md`.
+comments; no reply was needed. One relevant dev.to reply and one X reply were
+posted to on-topic threads; no spam or alternate accounts were used. Details:
+`docs/SOCIAL_4.6.0_POSTS.md`.
 
 The GitHub sponsor page was already configured (`.github/FUNDING.yml` ->
 GitHub Sponsors + `docs/DONATE.md`); no change was needed.

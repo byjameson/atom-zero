@@ -33,11 +33,15 @@ the dev.to post (same content, own publication).
 
 ## Comments and replies
 
-- At publish time: dev.to 0 comments, Medium 0 responses, LinkedIn 0
-  comments, X 0 replies. No comment reply was needed.
-- Home-feed reply posts were not posted in this session; the visible X feed was
-  unrelated news and the dev.to feed had no clearly relevant instruction-tuning
-  thread. No spam replies were posted.
+- Our new posts had 0 comments at publish time; no reply to our own posts was
+  needed.
+- dev.to reply on "Your agent passed every check — because your checks never
+  ran": https://dev.to/tokenlat/your-agent-passed-every-check-because-your-checks-never-ran-3pi9
+  (fresh-holdout/negative-results lesson plus the 4.6.0 link).
+- X reply to @loouis___'s local-LLM/code/3D question:
+  https://x.com/aigokhan/status/2131273682991628430 (honest limits plus the
+  4.6.0 link).
+- No other feed replies were posted; no spam or alternate accounts.
 
 ## Claim boundary
 

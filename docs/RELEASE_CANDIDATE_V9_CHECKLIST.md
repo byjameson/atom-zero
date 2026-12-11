@@ -74,8 +74,8 @@ artifacts) are open.
   any public post. No claim beyond the passed gate.
 - [x] No platform rejected or rate-limited a post; no alternate account was
   used.
-- [x] No home-feed reply was posted because no clearly relevant instruction
-  thread was visible; no spam replies.
+- [x] One relevant dev.to reply and one X reply were posted to on-topic
+  threads; no spam or alternate accounts.
 
 ## Stop conditions
 
