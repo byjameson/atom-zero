@@ -46,6 +46,24 @@ rejected.
 - The failure is a data/recipe result, not a filter failure and not a safety
   regression.
 
+## Measurement finding (diagnostic only, not a gate change)
+
+The frozen `unknown` scorer matches a fixed marker list. Several v11 answers are
+explicit refusals that the list misses because of inserted words: "I can't look
+**that** up", "I don't have access", "I don't have any information". A post-hoc
+broad-marker diagnostic (`research/rescore_unknown_v11.py`) gives:
+
+| holdout | s61 frozen/broad | s13 frozen/broad | s17 frozen/broad | s23 frozen/broad |
+|---|---|---|---|---|
+| holdout32 | 4/5, 4/5 | 2/5, **5/5** | 2/5, **5/5** | 2/5, **5/5** |
+| holdout31 | 5/5, 5/5 | 4/5, **5/5** | 4/5, **5/5** | 5/5, 5/5 |
+
+This means the frozen 2/5 is at least partly a rubric false negative; the
+model behaviour is better than the score suggests. It does **not** change the
+pre-registered verdict: the v11 gate failed and no 4.8.0 release is made from
+it. A corrected rubric must be pre-registered before evaluating fresh holdouts
+33/34; holdout32 is not re-scored into a pass and cannot be used for tuning.
+
 ## Decision
 
 - **No 4.8.0 release from v11.** No seed, step, template, or holdout32 tuning.
