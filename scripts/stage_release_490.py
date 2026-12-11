@@ -53,8 +53,7 @@ def gate_row(seed: int) -> dict:
     if not payload.get("all_passed"):
         raise SystemExit("v12 gate did not pass; refusing to stage a release")
     for row in payload.get("seeds", []):
-        if row.get("path", "").endswith(f"v12b_s{seed}.json") or \
-                f"s{seed}.json" in row.get("path", ""):
+        if row.get("path", "").endswith(f"_s{seed}.json"):
             if not row.get("passed"):
                 raise SystemExit(f"seed {seed} did not pass the v12 gate")
             return row
