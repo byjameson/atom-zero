@@ -33,6 +33,11 @@ training. Audits: holdout29 max Jaccard **0.625**, holdout30 max **0.615**,
 cross-check **0.562**; no failures. The audits use the same 0.70 Jaccard
 rule as holdout18-28.
 
+## Verification
+
+- `pytest tests -q`: **2341 passed** (including the holdout29/30 freeze tests).
+- Holdout29/30 audits and validator exit 0; v10 mix checker failures 0.
+
 ## Gate (holdout30)
 
 1. Each seed: **>=55/65** and **>= s61 + 5**.
