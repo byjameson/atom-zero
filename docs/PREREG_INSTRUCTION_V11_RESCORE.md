@@ -22,13 +22,19 @@ holdouts 33/34. No retraining, no tuning on holdout32.
   Evaluation uses `--unknown-v2 --unknown-patterns-file` so the frozen v2
   markers run first and the patterns catch the false negatives.
 - Holdout33 (diagnostic): `data/instruction_holdout33.jsonl` (SHA
-  `HOLDOUT33_SHA_TBD`; audit `HOLDOUT33_AUDIT_TBD`).
+  `b80bff0bba359c4b6984c261efd8479f7e49d00af6ee587214ec18cd380578eb`; audit
+  `4a44044191b0ef9ca1df23322a2599ec18a8153ae4a70e284a7b59d4d1a57612`;
+  max Jaccard 0.636, 0 failures).
 - Holdout34 (formal): `data/instruction_holdout34.jsonl` (SHA
-  `HOLDOUT34_SHA_TBD`; audit `HOLDOUT34_AUDIT_TBD`).
+  `df92652c155b6f228e965a3a33ea8adb378f7f67806d6a7c5d81b4de4ddb7887`; audit
+  `9dbae864914cdf7fa4a047500e33d84848bc0e7c73aec7598d986b7232f997cd`;
+  max Jaccard 0.588, 0 failures).
 - Eval code: `research/instruction_rejection_eval.py` with
-  `--unknown-markers-file` (code SHA to freeze before the run).
-- s61 control: the same adapter used in the v11 kernel
-  (`gkhanava/atom-zero-v9-data`).
+  `--unknown-patterns-file` (SHA
+  `c1e1eb5063126afa83e7eb4507014b2e0f44baae08330af376315d22ee5ff43b`,
+  frozen before the run).
+- s61 control adapter SHA-256:
+  `6928be3b8c8e654e68a1bf7b8760fd2c5aa2f097442478a90daa0d8fce463e85`.
 
 ## Evaluation protocol
 

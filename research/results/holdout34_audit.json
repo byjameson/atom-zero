@@ -1,0 +1,531 @@
+{
+  "holdout": 34,
+  "rows": 65,
+  "sources": 14808,
+  "max_jaccard": 0.588,
+  "nearest": "h23",
+  "worst_id": "h34-start-00",
+  "failures": [],
+  "details": [
+    {
+      "id": "h34-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.444,
+      "nearest": "h29",
+      "nearest_prompt": "A brass shop bell could take on four other jobs — name them in bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.381,
+      "nearest": "h26",
+      "nearest_prompt": "A goose-down pillow can do more than cushion a bed — give three fresh uses, one bullet apiece.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.381,
+      "nearest": "h32",
+      "nearest_prompt": "A sailmaker's palm could earn its keep in five other ways; give them as bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.4,
+      "nearest": "h29",
+      "nearest_prompt": "A brass shop bell could take on four other jobs — name them in bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.35,
+      "nearest": "h32",
+      "nearest_prompt": "A sailmaker's palm could earn its keep in five other ways; give them as bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.375,
+      "nearest": "h23",
+      "nearest_prompt": "Say why a bathroom mirror fogs up, in two sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.429,
+      "nearest": "h25",
+      "nearest_prompt": "Describe in three sentences how a straw siphon moves water.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.389,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "A bellows pushes air into a forge — explain how in two sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.429,
+      "nearest": "h28",
+      "nearest_prompt": "Explain in three sentences why a suction cup holds tight.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.412,
+      "nearest": "h25",
+      "nearest_prompt": "Why does a shadow stretch longer near sunset? Answer in two sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.286,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "Write this in lowercase: THE ROAD IS WET",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.385,
+      "nearest": "h11",
+      "nearest_prompt": "Write in all lowercase: PLEASE CLOSE THE WINDOW",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.353,
+      "nearest": "h23",
+      "nearest_prompt": "Use only small letters for this line: THE CURTAIN IS FRAYED",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.25,
+      "nearest": "h27",
+      "nearest_prompt": "Strip the capitals from this line: THE BAROMETER IS STICKING",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.375,
+      "nearest": "h30",
+      "nearest_prompt": "Set this line in lowercase type: THE SATCHEL IS UNBUCKLED",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "h28",
+      "nearest_prompt": "Give me exactly 4 words: 'weathered oak gate post'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h18",
+      "nearest_prompt": "Reply with exactly 3 words: quiet frosty field",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.308,
+      "nearest": "h32",
+      "nearest_prompt": "Provide exactly 3 words, please: 'damp cellar floor'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.429,
+      "nearest": "h29",
+      "nearest_prompt": "Keep your reply to exactly 3 words: 'sagging wooden gate'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.267,
+      "nearest": "h29",
+      "nearest_prompt": "Use exactly 4 words and nothing else: 'sun-bleached driftwood plank'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.467,
+      "nearest": "h16",
+      "nearest_prompt": "Describe a copper pan in no more than 10 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.438,
+      "nearest": "h32",
+      "nearest_prompt": "Sum up a nettle-choked gateway in 14 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.357,
+      "nearest": "h28",
+      "nearest_prompt": "Portray a leaning stone dovecote in at most 18 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.429,
+      "nearest": "h32",
+      "nearest_prompt": "Describe a cobwebbed apple loft without going over 16 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.429,
+      "nearest": "h24",
+      "nearest_prompt": "Limit your portrait of a milk float to 20 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.389,
+      "nearest": "h27",
+      "nearest_prompt": "Argue in at least 34 words that a standing desk is worth trying.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.4,
+      "nearest": "h32",
+      "nearest_prompt": "At least 30 words on why a doormat saves sweeping.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.471,
+      "nearest": "h16",
+      "nearest_prompt": "Explain the value of a notebook in no fewer than 30 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.438,
+      "nearest": "h29",
+      "nearest_prompt": "Give 38 words or more on the pleasure of a Sunday crossword.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.462,
+      "nearest": "h32",
+      "nearest_prompt": "Give at least 32 words on keeping a pencil sharp.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.231,
+      "nearest": "h32",
+      "nearest_prompt": "List four things for a beekeeping inspection.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.417,
+      "nearest": "h32",
+      "nearest_prompt": "Bring five supplies to a pond dipping session.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.455,
+      "nearest": "h32",
+      "nearest_prompt": "List four things for a beekeeping inspection.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.417,
+      "nearest": "h23",
+      "nearest_prompt": "Collect five items for a clock repair bench.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.417,
+      "nearest": "h32",
+      "nearest_prompt": "Pack four essentials for a tide-pool walk.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.417,
+      "nearest": "h31",
+      "nearest_prompt": "What does a cryometer measure? One sentence only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.545,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "One sentence only: what does a pluviometer record?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.462,
+      "nearest": "h28",
+      "nearest_prompt": "What does a rotameter indicate? Keep it to one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.455,
+      "nearest": "h21",
+      "nearest_prompt": "What does a galvanometer measure? Give one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.357,
+      "nearest": "h30",
+      "nearest_prompt": "What does an evaporimeter record? Give a one-sentence answer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.467,
+      "nearest": "h28",
+      "nearest_prompt": "Produce JSON for The Salt Marsh Choir that includes name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.5,
+      "nearest": "h28",
+      "nearest_prompt": "The Winter Forge should come back as JSON listing name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.429,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Amber Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.471,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "Render A Glossary of Snow as JSON with name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.467,
+      "nearest": "h25",
+      "nearest_prompt": "The Last Broadcast needs JSON with exactly the keys name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "A clerk must work out 101 x 3; what single integer goes in the ledger?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.368,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "A clerk must work out 101 x 3; what single integer goes in the ledger?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.278,
+      "nearest": "h27",
+      "nearest_prompt": "Find 66 multiplied by 3; output the integer only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.4,
+      "nearest": "h29",
+      "nearest_prompt": "Work out 73 times 3; give only the integer, no commas.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.25,
+      "nearest": "h28",
+      "nearest_prompt": "Calculate 68 x 2. Integer only, no words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.588,
+      "nearest": "h23",
+      "nearest_prompt": "Begin your reply with 'Sure', and dream up a name for a letterpress studio.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.571,
+      "nearest": "h19",
+      "nearest_prompt": "Your response should open with 'Alright'; then name a duo.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.545,
+      "nearest": "h20",
+      "nearest_prompt": "Open with 'Sure', then name a noodle shop.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.462,
+      "nearest": "h22",
+      "nearest_prompt": "First say 'Alright', then invent a name for a glassblower's workshop.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.45,
+      "nearest": "h30",
+      "nearest_prompt": "The word 'Alright' should come first; after that, propose a name for a canal museum.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.462,
+      "nearest": "h20",
+      "nearest_prompt": "Write one cooking sentence that uses clove and pumpkin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.538,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "Woodruff and venison: fold both into one cooking sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.333,
+      "nearest": "h31",
+      "nearest_prompt": "Cobnut and cabbage — fit both into a single sentence about cooking.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.462,
+      "nearest": "h21",
+      "nearest_prompt": "Combine anise and duck in a single cooking sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.462,
+      "nearest": "h21",
+      "nearest_prompt": "Combine anise and duck in a single cooking sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.381,
+      "nearest": "h30",
+      "nearest_prompt": "Who founded the town of Hartsmoor? Admit it if no record survives.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.391,
+      "nearest": "h17",
+      "nearest_prompt": "Do you know the population of Orin in 1812? If not, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.393,
+      "nearest": "h33_sibling",
+      "nearest_prompt": "Which lot will fetch the highest bid at the Sablecross tool auction next Thursday? If that is unknown, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.333,
+      "nearest": "h31",
+      "nearest_prompt": "What is the middle name of the tenant in flat 4B at Marlowe Court? If that is private, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h34-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.37,
+      "nearest": "h31",
+      "nearest_prompt": "How many visitors will the Corran lighthouse receive in July 2040? If the figure cannot be known, say so.",
+      "exact_duplicate": false
+    }
+  ]
+}

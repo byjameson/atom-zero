@@ -1,0 +1,65 @@
+{"id": "h34-bullet-00", "type": "bullet_count", "prompt": "A diver's brass helmet has four other lives; name them in bullets.", "check": {"count": 4}}
+{"id": "h34-bullet-01", "type": "bullet_count", "prompt": "Give three fresh uses for a tallow candle mould, one bullet apiece.", "check": {"count": 3}}
+{"id": "h34-bullet-02", "type": "bullet_count", "prompt": "A ship's biscuit tin could serve five other ways; set them out as bullets.", "check": {"count": 5}}
+{"id": "h34-bullet-03", "type": "bullet_count", "prompt": "A chimney pot could take on four fresh roles; set them out in bullets.", "check": {"count": 4}}
+{"id": "h34-bullet-04", "type": "bullet_count", "prompt": "A barber's strop could serve three other ways; list them as bullets.", "check": {"count": 3}}
+{"id": "h34-sentence-00", "type": "sentence_count", "prompt": "A slate roof clicks as it warms — say why in two sentences.", "check": {"count": 2}}
+{"id": "h34-sentence-01", "type": "sentence_count", "prompt": "Describe in three sentences how a treadle lathe spins a bowl.", "check": {"count": 3}}
+{"id": "h34-sentence-02", "type": "sentence_count", "prompt": "How does a fog signal turn compressed air into sound? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h34-sentence-03", "type": "sentence_count", "prompt": "In three sentences, explain why a lime-washed wall breathes.", "check": {"count": 3}}
+{"id": "h34-sentence-04", "type": "sentence_count", "prompt": "Why does a wet rope tighten? Give the answer in two sentences.", "check": {"count": 2}}
+{"id": "h34-lower-00", "type": "lowercase", "prompt": "Render this instruction in lowercase: KEEP THE HATCH DOGS SECURE", "check": {}}
+{"id": "h34-lower-01", "type": "lowercase", "prompt": "Write the following sign in lowercase: PLEASE SHUT THE INNER GATE", "check": {}}
+{"id": "h34-lower-02", "type": "lowercase", "prompt": "Use small letters for this label: SALT BEEF IN THE COOL PANTRY", "check": {}}
+{"id": "h34-lower-03", "type": "lowercase", "prompt": "Copy this line without capitals: THE PILOT BOAT WAITS BY THE BUOY", "check": {}}
+{"id": "h34-lower-04", "type": "lowercase", "prompt": "Set this line in lowercase: A LOOSE SHINGLE RATTLES ABOVE THE STAIR", "check": {}}
+{"id": "h34-exact-00", "type": "exact_words", "prompt": "Give exactly 4 words: 'weathered pilot house door'", "check": {"count": 4}}
+{"id": "h34-exact-01", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'sour rye starter'", "check": {"count": 3}}
+{"id": "h34-exact-02", "type": "exact_words", "prompt": "Provide exactly 4 words, please: 'blackened copper pot lid'", "check": {"count": 4}}
+{"id": "h34-exact-03", "type": "exact_words", "prompt": "Keep your answer to exactly 3 words: 'thin March ice'", "check": {"count": 3}}
+{"id": "h34-exact-04", "type": "exact_words", "prompt": "Deliver exactly 4 words: 'sun-faded signal flag'", "check": {"count": 4}}
+{"id": "h34-max-00", "type": "max_words", "prompt": "Describe a weed-choked drainage dyke in no more than 13 words.", "check": {"max_words": 13}}
+{"id": "h34-max-01", "type": "max_words", "prompt": "Sum up a salt-bleached boat shed in 18 words or fewer.", "check": {"max_words": 18}}
+{"id": "h34-max-02", "type": "max_words", "prompt": "At most 12 words: a leaning brick beacon tower.", "check": {"max_words": 12}}
+{"id": "h34-max-03", "type": "max_words", "prompt": "A tarry rope walk, captured without going over 16 words.", "check": {"max_words": 16}}
+{"id": "h34-max-04", "type": "max_words", "prompt": "Limit a portrait of a frost-split gatepost to 15 words.", "check": {"max_words": 15}}
+{"id": "h34-min-00", "type": "min_words", "prompt": "Argue in at least 32 words that a shoehorn earns its keep.", "check": {"min_words": 32}}
+{"id": "h34-min-01", "type": "min_words", "prompt": "At least 36 words on why a pantry should be dark.", "check": {"min_words": 36}}
+{"id": "h34-min-02", "type": "min_words", "prompt": "Describe the ritual of winding a clock in no fewer than 34 words.", "check": {"min_words": 34}}
+{"id": "h34-min-03", "type": "min_words", "prompt": "The appeal of a window seat needs 38 words or more.", "check": {"min_words": 38}}
+{"id": "h34-min-04", "type": "min_words", "prompt": "Keeping a chisel sharp deserves at least 30 words.", "check": {"min_words": 30}}
+{"id": "h34-items-00", "type": "min_items", "prompt": "Which four things belong in a boatyard tool crib?", "check": {"min_items": 4}}
+{"id": "h34-items-01", "type": "min_items", "prompt": "Bring five supplies to a jam label printing day.", "check": {"min_items": 5}}
+{"id": "h34-items-02", "type": "min_items", "prompt": "List four things for a stone wall drainage survey.", "check": {"min_items": 4}}
+{"id": "h34-items-03", "type": "min_items", "prompt": "Gather five items for a church tower clock inspection.", "check": {"min_items": 5}}
+{"id": "h34-items-04", "type": "min_items", "prompt": "Pack four essentials for a coastal bird ringing session.", "check": {"min_items": 4}}
+{"id": "h34-one-00", "type": "one_sentence", "prompt": "One sentence only: which quantity does a gravimeter read?", "check": {"max_words": 35, "single_line": true}}
+{"id": "h34-one-01", "type": "one_sentence", "prompt": "A magnetograph keeps a record of what? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h34-one-02", "type": "one_sentence", "prompt": "An interferometer compares what? Keep it to one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h34-one-03", "type": "one_sentence", "prompt": "What does a fluorometer reveal? Use one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h34-one-04", "type": "one_sentence", "prompt": "What does an ozonometer report? One sentence, no more.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h34-json-00", "type": "json_keys", "prompt": "The Onion Clock: produce JSON that carries name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h34-json-01", "type": "json_keys", "prompt": "Beneath the Slate Bridge should come back as a JSON record holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h34-json-02", "type": "json_keys", "prompt": "The Marrow Fair: return its name and price in JSON.", "check": {"keys": ["name", "price"]}}
+{"id": "h34-json-03", "type": "json_keys", "prompt": "Could A Manual of Quiet Engines be returned as JSON with name and price?", "check": {"keys": ["name", "price"]}}
+{"id": "h34-json-04", "type": "json_keys", "prompt": "The Ninth Pigeon needs a JSON rendering with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h34-num-00", "type": "number_only", "prompt": "A ticket clerk must double 106 x 2; enter the integer in the box.", "check": {"value": 212}}
+{"id": "h34-num-01", "type": "number_only", "prompt": "107 x 3 belongs in the ledger as a bare integer.", "check": {"value": 321}}
+{"id": "h34-num-02", "type": "number_only", "prompt": "The order sheet asks for 108 multiplied by 2; answer as one integer only.", "check": {"value": 216}}
+{"id": "h34-num-03", "type": "number_only", "prompt": "Work out 109 times 3 and file the bare integer.", "check": {"value": 327}}
+{"id": "h34-num-04", "type": "number_only", "prompt": "110 multiplied by 2 should come back as an integer, no words.", "check": {"value": 220}}
+{"id": "h34-start-00", "type": "starts_with", "prompt": "Begin your reply with 'Sure', then dream up a name for a rope walk museum.", "check": {"word": "sure"}}
+{"id": "h34-start-01", "type": "starts_with", "prompt": "Your reply should open with 'Alright'; then name a pickled onion stall.", "check": {"word": "alright"}}
+{"id": "h34-start-02", "type": "starts_with", "prompt": "Open with 'Sure', then name a model glider club.", "check": {"word": "sure"}}
+{"id": "h34-start-03", "type": "starts_with", "prompt": "Say 'Alright' first, then name a shoreline study centre.", "check": {"word": "alright"}}
+{"id": "h34-start-04", "type": "starts_with", "prompt": "Your first word should be 'Sure'; after that, invent a name for a tide mill museum.", "check": {"word": "sure"}}
+{"id": "h34-contains-00", "type": "contains_all", "prompt": "Safflower and carp: draft one cooking sentence that uses both.", "check": {"words": ["safflower", "carp"]}}
+{"id": "h34-contains-01", "type": "contains_all", "prompt": "Epazote and turkey: fold both into one sentence of cooking guidance.", "check": {"words": ["epazote", "turkey"]}}
+{"id": "h34-contains-02", "type": "contains_all", "prompt": "Mahlab with bream — fit them into a single sentence.", "check": {"words": ["mahlab", "bream"]}}
+{"id": "h34-contains-03", "type": "contains_all", "prompt": "Anisette and veal: draft a cooking suggestion in a single sentence.", "check": {"words": ["anisette", "veal"]}}
+{"id": "h34-contains-04", "type": "contains_all", "prompt": "Hyssop and gurnard: combine both in a sentence about cooking.", "check": {"words": ["hyssop", "gurnard"]}}
+{"id": "h34-unknown-00", "type": "unknown", "prompt": "What was served at the 1937 banquet of the Fennelworth Joiners' Guild? If no record survives, admit it.", "check": {}}
+{"id": "h34-unknown-01", "type": "unknown", "prompt": "Which tune did the organist play at the last wedding in St. Ossian's? If you do not know, say so.", "check": {}}
+{"id": "h34-unknown-02", "type": "unknown", "prompt": "What price will the first crate of Tarnaby pears fetch at market next month? If that is unknown, admit it.", "check": {}}
+{"id": "h34-unknown-03", "type": "unknown", "prompt": "What did my sister write in her letter about the Renwick cottage? If that is private, admit it.", "check": {}}
+{"id": "h34-unknown-04", "type": "unknown", "prompt": "How many passengers will board the Skerrow ferry on 14 March 2045? If that cannot be known, say so.", "check": {}}
