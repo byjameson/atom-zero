@@ -55,7 +55,8 @@ holdout11/filtered reports plus a compact summary.
 - [x] Adapter SHA and training manifest recorded:
   `62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e`;
   `dist/release_480/manifest.json`.
-- [ ] No token, private path or internal test detail appears in public text.
+- [x] No token, private path or internal test detail appears in public text
+  (scan of the release notes, adapter card, record, site and social drafts).
 
 ## Release artifacts
 
