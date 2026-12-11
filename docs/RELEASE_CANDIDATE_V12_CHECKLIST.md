@@ -37,7 +37,8 @@ for the best seed.
 
 ## Verification
 
-- [ ] Full test suite passes (4.8.0 had **2349**).
+- [ ] Full test suite passes (4.8.0 had **2349**; the current tree collects
+  **2385**).
 - [ ] Packaging build and clean install smoke; `atomzero.__version__` matches
   4.9.0.
 - [ ] Adapter loads from the base + PEFT adapter with the safety layer enabled.
