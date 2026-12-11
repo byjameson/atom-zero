@@ -1,7 +1,7 @@
 # Atom Zero 4.8.0 release record
 
-Status: **4.8.0 published 2026-12-11** to PyPI, Hugging Face and GitHub; the
-ModelScope mirror upload is in progress. This is a filtered instruction v11b
+Status: **4.8.0 published 2026-12-11** to PyPI, Hugging Face, ModelScope and
+GitHub. This is a filtered instruction v11b
 release based on a disclosed measurement correction. The original v11 gate
 rejection remains recorded. No ASI/RSI, general-safety or hosted-demo claim.
 
@@ -20,7 +20,7 @@ rejection remains recorded. No ASI/RSI, general-safety or hosted-demo claim.
 |---|---|---|
 | PyPI | https://pypi.org/project/atomzero/4.8.0/ | JSON shows 4.8.0 and both wheel/sdist |
 | Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23 | adapter LFS SHA matches `62e04bd9...` |
-| ModelScope | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v11b-s23 | upload in progress; verify before closing |
+| ModelScope | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v11b-s23 | adapter download SHA-256 matches 62e04bd9... |
 | GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.8.0 | release API returns v4.8.0 |
 | Site | https://byjameson.github.io/atom-zero/ | live page serves 4.8.0 and v11b adapter |
 

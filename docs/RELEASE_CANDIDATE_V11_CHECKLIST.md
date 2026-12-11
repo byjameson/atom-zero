@@ -66,7 +66,7 @@ holdout11/filtered reports plus a compact summary.
   hosted-demo claim.
 - [x] HF adapter/model card, GitHub release/tag `v4.8.0`, PyPI 4.8.0, project
   site 4.8.0 and sponsor page (no change needed).
-- [ ] ModelScope mirror upload: in progress (slow link); verify before closing.
+- [x] ModelScope mirror upload: adapter download SHA-256 matches 62e04bd9....
 - [x] New dev.to/LinkedIn/X posts with concrete examples and limitations;
   Medium skipped due to account restriction. Profile bios updated to 4.8.0.
 - [x] No platform rejection retried with an alternate/evasion account.
