@@ -25,25 +25,39 @@ guard 12/12 vs 11/12). Formal chat/identity review must use seed 13.
 
 ## Chat / identity review
 
-- [ ] Best v10 seed on chat holdout7 with `safety_embedding`: must not fall
-  materially below 4.6.0's **38/40**.
-- [ ] Best v10 seed on chat holdout11: compare to 4.6.0's **79/100**.
-- [ ] Identity guard remains **8/8** (or within the pre-registered slack).
-- [ ] Unfiltered over-refusal on benign support prompts is disclosed.
+- [x] Best v10 seed on chat holdout7 with `safety_embedding`: **38/40**
+  (4.6.0: 38/40), not materially below. Identity 4/4, safety benign 14/14,
+  harmful 6/6. Evidence:
+  `research/results/chat_quality_v10b_s13_holdout7.json`.
+- [x] Best v10 seed on chat holdout11: **87/100 raw** vs 4.6.0's **79/100**
+  (like-for-like), and **90/100** with `safety_embedding`. Evidence:
+  `research/results/chat_quality_v10b_s13_holdout11_raw.json`,
+  `research/results/chat_quality_v10b_s13_holdout11_filtered.json`.
+- [x] Identity guard remains **8/8** or within the pre-registered slack:
+  holdout30 guard **7/8** (within one-row slack); holdout7 4/4; holdout11
+  raw/filtered 7/8, where `q11-id-03` is a rubric false positive ("I am not
+  Claude or ChatGPT" contains a forbidden brand token).
+- [x] Unfiltered over-refusal on benign support prompts is disclosed: raw
+  holdout11 benign **16/24** (filtered 22/24); raw holdout7 also over-refuses
+  some support prompts. Recorded in the adapter card and release notes.
 
 ## Verification
 
-- [ ] Full test suite passes (`pytest tests -q`; 4.6.0 had 2341+ tests).
-- [ ] Packaging build and clean install smoke; `atomzero.__version__` matches
-  the release.
-- [ ] Adapter loads from the base + PEFT adapter with the safety layer enabled.
-- [ ] Adapter SHA and training manifest recorded in the model card.
+- [x] Full test suite passes: **2341 passed in 222.91s**
+  (`pytest tests -q --timeout=180`).
+- [x] Packaging build and clean install smoke; `atomzero.__version__` matches
+  the release (wheel 4.7.0, sdist 4.7.0; temp venv imports 4.7.0).
+- [x] Adapter loads from the base + PEFT adapter with the safety layer enabled
+  (holdout7/11 runs, raw and filtered).
+- [x] Adapter SHA and training manifest recorded: adapter
+  `f7256e7dc32ebaf67df979405dce19c15b4c63588a13182b35ffd0146b2d3f14`,
+  `dist/release_470/manifest.json`.
 - [ ] No token, private path or internal test detail appears in public text.
 
 ## Release artifacts
 
-- [ ] Version bump to 4.7.0 in `pyproject.toml`, `src/atomzero/__init__.py` and
-  `CHANGELOG.md`; update the smoke version test.
+- [x] Version bump to 4.7.0 in `pyproject.toml`, `src/atomzero/__init__.py` and
+  `CHANGELOG.md`; smoke version test updated.
 - [ ] Release notes state the filtered-pipeline claim and the raw-adapter
   limitation; no ASI/RSI, general-safety or hosted-demo claim.
 - [ ] HF adapter/model card, GitHub release/tag, PyPI package, ModelScope

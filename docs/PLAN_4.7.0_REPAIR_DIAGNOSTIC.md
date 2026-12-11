@@ -1,7 +1,10 @@
-# Plan 4.7.0 — repair-mix dose control (diagnostic)
+# Plan 4.7.0 — repair-mix dose control (internal diagnostic)
 
-Status: **pre-registered before training.** This is a diagnostic experiment,
-not a release candidate. No adapter from 4.7 is published.
+Status: **internal diagnostic completed 2026-12-10; no adapter from this
+branch was published.** The public 4.7.0 release is the later instruction v10
+3-seed release (`docs/PASS_INSTRUCTION_V10_3SEED.md`); this repair-mix document
+is historical evidence and is not that release. 4.6.0 is the current public
+release.
 
 ## Why
 
@@ -95,9 +98,10 @@ fails, 4.7 is rejected and the next attempt needs a new pre-registration.
 
 ## Claim policy
 
-4.7 is a diagnostic experiment. It is not a release, not a general coding
-claim and not an ASI/RSI claim. 4.5 remains the latest release; 4.6 is
-rejected.
+4.7.0 is an internal diagnostic number here; the public 4.7.0 release is the
+instruction v10 3-seed candidate. This document is not a release, not a general
+coding claim and not an ASI/RSI claim. 4.6.0 is the public release that followed
+this experiment.
 
 ## Run (2026-12-10)
 

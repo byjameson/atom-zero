@@ -88,7 +88,7 @@
   `research/results/atomzero_46/gate_summary.json`. 4.5 remains the latest
   release.
 - **4.7 diagnostic complete**: pre-registered paired repair-mix control
-  (`docs/PLAN_4.7.0.md`). R100 = 4.6-style 1,812 true-repair add-on; R48 =
+  (`docs/PLAN_4.7.0_REPAIR_DIAGNOSTIC.md`). R100 = 4.6-style 1,812 true-repair add-on; R48 =
   954 canonical + 858 true repair, same 22,237 usable rows and identical
   base block. Paired result: sum Delta clean OOD-A **+4**, positive in
   **2/3** seeds (seed 13 -2, seeds 17/23 +3); clean OOD-B 43 vs 42;

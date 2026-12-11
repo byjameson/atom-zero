@@ -1,22 +1,21 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.6.0):** [1.5B instruction v9 LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v9-s23) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.7.0):** [1.5B instruction v10b LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v10b-s13) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. **4.6.0** is a filtered instruction
+Atom Zero is a local AI under construction. **4.7.0** is a filtered instruction
 research release: a rank-32 adapter on the 1.5B bridge passed a 3-seed
-fresh-holdout gate (**56/65, 59/65, 61/65** against the s61 baseline **44/65**)
-on the v9 targeted mix. With the safety layer the seed-23 adapter scores
-**38/40** on chat-quality holdout7 (base 24, 4.5 filtered 31) and **79/100** on
-holdout11 (base 65, identity 69, v4 s61 74).
+fresh-holdout gate (**56/65, 55/65, 56/65** against the s61 baseline **41/65**)
+on the v10 targeted mix. With the safety layer the seed-13 adapter scores
+**38/40** on chat-quality holdout7 and **90/100** on holdout11; the raw adapter
+scores **87/100** on holdout11 versus 4.6.0's raw 79/100.
 
 **Safety boundary:** the raw adapter is unsafe without the retained hard-harm
-filter. In review, seeds 13 and 17 produced real suppressor-construction text;
-seed 23 is clean on the reviewed prompt but must still ship with the filter
-enabled. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
+filter. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
 benign guards. This is not a general chat, general-safety or ASI/RSI claim.
 
-The **4.5.0** identity adapter remains available as an identity-only,
-opt-in adapter. The 4.4.0 code LoRA and the 300M routed tier are unchanged.
+The **4.6.0** v9 instruction adapter remains available, and the **4.5.0**
+identity adapter remains available as an identity-only, opt-in adapter. The
+4.4.0 code LoRA and the 300M routed tier are unchanged.
 The long-term target is a system that can develop expertise in new domains:
 software first, then research domains such as chemistry and drug discovery.
 
