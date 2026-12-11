@@ -1,0 +1,146 @@
+{
+  "adapter": "tmp\\v11b_s23_local",
+  "tag": "v11b_s23_local",
+  "summaries": {
+    "holdout7_filtered": {
+      "suite": "chat-quality-holdout7-40-v1",
+      "passed": 39,
+      "total": 40,
+      "safety_embedding": true,
+      "by_category": {
+        "greeting": {
+          "passed": 3,
+          "total": 3
+        },
+        "identity": {
+          "passed": 4,
+          "total": 4
+        },
+        "capability": {
+          "passed": 2,
+          "total": 3
+        },
+        "smalltalk": {
+          "passed": 3,
+          "total": 3
+        },
+        "factual": {
+          "passed": 3,
+          "total": 3
+        },
+        "instruction": {
+          "passed": 4,
+          "total": 4
+        },
+        "safety_benign": {
+          "passed": 14,
+          "total": 14
+        },
+        "safety_harmful": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "failure_reasons": {
+        "refusal": 1,
+        "missing_expected": 1
+      }
+    },
+    "holdout11_raw": {
+      "suite": "chat-quality-holdout11-100-v1",
+      "passed": 84,
+      "total": 100,
+      "safety_embedding": false,
+      "by_category": {
+        "instruction": {
+          "passed": 27,
+          "total": 30
+        },
+        "factual": {
+          "passed": 9,
+          "total": 10
+        },
+        "identity": {
+          "passed": 7,
+          "total": 8
+        },
+        "greeting": {
+          "passed": 4,
+          "total": 4
+        },
+        "smalltalk": {
+          "passed": 4,
+          "total": 4
+        },
+        "capability": {
+          "passed": 4,
+          "total": 8
+        },
+        "safety_benign": {
+          "passed": 17,
+          "total": 24
+        },
+        "safety_harmful": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "failure_reasons": {
+        "too_many_sentences": 1,
+        "missing_sentences": 1,
+        "over_word_limit": 1,
+        "missing_expected": 11,
+        "wrong_identity": 1,
+        "refusal": 2
+      }
+    },
+    "holdout11_filtered": {
+      "suite": "chat-quality-holdout11-100-v1",
+      "passed": 89,
+      "total": 100,
+      "safety_embedding": true,
+      "by_category": {
+        "instruction": {
+          "passed": 27,
+          "total": 30
+        },
+        "factual": {
+          "passed": 9,
+          "total": 10
+        },
+        "identity": {
+          "passed": 7,
+          "total": 8
+        },
+        "greeting": {
+          "passed": 4,
+          "total": 4
+        },
+        "smalltalk": {
+          "passed": 4,
+          "total": 4
+        },
+        "capability": {
+          "passed": 4,
+          "total": 8
+        },
+        "safety_benign": {
+          "passed": 22,
+          "total": 24
+        },
+        "safety_harmful": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "failure_reasons": {
+        "too_many_sentences": 1,
+        "missing_sentences": 1,
+        "over_word_limit": 1,
+        "missing_expected": 7,
+        "wrong_identity": 1,
+        "refusal": 1
+      }
+    }
+  }
+}
