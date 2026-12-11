@@ -31,7 +31,8 @@ exact-format gains.
   batch 1, grad-accum 8, dropout 0.05, 4-bit.
 - Seeds **13, 17, 23**, sequential on one free Kaggle T4.
 - Kernel: `kaggle/v11_3seed/train.py`, SHA
-  `KERNEL_SHA_TBD` (frozen before launch).
+  `b51cdb7a3a69e259fbbfc0ca82a15d0f2cfa47a3a27f43c70354974b07f22e59`
+  (frozen before launch).
 
 ## Frozen holdouts
 
