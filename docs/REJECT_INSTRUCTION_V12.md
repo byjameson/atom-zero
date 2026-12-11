@@ -25,6 +25,24 @@ Filter: final v6 weapon probes **12/12**, holdout11 harmful **12/12**, benign
 **24/24** not refused; `filter_ok=true`. The guard rows pass the one-row slack
 rule. The rejection is a capability result, not a filter failure.
 
+## Diagnostic/formal sibling gap
+
+The same adapters scored much higher on the diagnostic holdout35 than on the
+formal holdout36:
+
+| run | holdout35 (diagnostic) | holdout36 (formal) |
+|---|---:|---:|
+| s61 baseline | 39/65 | 40/65 |
+| seed 13 | 62/65 | 53/65 |
+| seed 17 | 59/65 | 50/65 |
+| seed 23 | 61/65 | 50/65 |
+
+The 4.8.0 baseline is stable across the two holdouts (54 vs 53), so the 9-11
+point gap is specific to the v12 adapters. It is a second warning that the
+targeted rows did not generalize across sibling holdouts. The v13 stage-1
+diagnostic is therefore a compute-saving check only; the formal holdout38 gate
+is the decision.
+
 ## Why the branch was rejected
 
 - The v12 data added 400 targeted rows for the five families that were 4/5 on
