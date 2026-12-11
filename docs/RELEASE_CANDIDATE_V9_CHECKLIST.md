@@ -61,18 +61,21 @@ artifacts) are open.
 - [x] GitHub sponsor page is already configured: `.github/FUNDING.yml`
   points to GitHub Sponsors (`byjameson`) and `docs/DONATE.md`; no
   version-specific change is needed.
-- [ ] Social posts/profile updates (pending; browser access unavailable; skip
-  per the project rule).
+- [x] Social posts/profile updates published; see
+  `docs/SOCIAL_4.6.0_POSTS.md`.
 
 ## Publishing (only after the artifacts are ready)
 
-- [ ] New Medium, dev.to, LinkedIn and X posts (not edits of older posts) with
+- [x] New Medium, dev.to, LinkedIn and X posts (not edits of older posts) with
   concrete usage examples and limitations.
-- [ ] Profile/bio descriptions updated where they still describe 4.5.0.
-- [ ] No internal branch names, tokens, private tests or unpublished data in
+- [x] Profile/bio descriptions updated where they still describe 4.5.0:
+  LinkedIn headline, X bio, dev.to bio and GitHub bio.
+- [x] No internal branch names, tokens, private tests or unpublished data in
   any public post. No claim beyond the passed gate.
-- [ ] If a platform rejects or rate-limits a post, skip it; do not retry with
-  an alternate account or evasion.
+- [x] No platform rejected or rate-limited a post; no alternate account was
+  used.
+- [x] No home-feed reply was posted because no clearly relevant instruction
+  thread was visible; no spam replies.
 
 ## Stop conditions
 

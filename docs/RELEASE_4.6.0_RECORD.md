@@ -39,16 +39,23 @@ The raw adapter is unsafe without the filter; s13/s17 produced real
 suppressor text in review. s23 is clean on the reviewed prompt but still ships
 with the safety layer. No general-safety, ASI/RSI or hosted-demo claim.
 
-## Still pending (browser/profile/site access not available in this session)
+## Social posts and profiles
 
-- Medium, dev.to, LinkedIn and X posts for 4.6.0. Per the project rule, skip a
-  platform if it cannot be posted; do not use alternate/evasion accounts.
-- Profile/bio descriptions outside this repository where they still describe
-  4.5.0 (the project site itself is updated).
-- The GitHub sponsor page is already configured (`.github/FUNDING.yml` ->
-  GitHub Sponsors + `docs/DONATE.md`); no change was needed.
+Published on 2026-12-11 from the logged-in browser session:
 
-These are follow-up tasks; the registry release itself is complete.
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-460-a-filtered-15b-instruction-adapter-that-passed-a-3-seed-gate-b24
+- Medium: https://medium.com/@myredditacc9393/atom-zero-4-6-0-a-filtered-1-5b-instruction-adapter-that-passed-a-3-seed-gate-799d87a15e70
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7537037736017358848/
+- X: https://x.com/aigokhan/status/2131272164682723678
+
+Profiles updated to 4.6.0: LinkedIn headline, X bio, dev.to bio and GitHub
+bio. Medium has no bio to update. At publish time all four posts had zero
+comments; no reply was needed. No home-feed reply was posted because no
+clearly relevant instruction-tuning thread was visible; no spam replies were
+made. Details: `docs/SOCIAL_4.6.0_POSTS.md`.
+
+The GitHub sponsor page was already configured (`.github/FUNDING.yml` ->
+GitHub Sponsors + `docs/DONATE.md`); no change was needed.
 
 ## Resources
 
