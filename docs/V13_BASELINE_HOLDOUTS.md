@@ -13,8 +13,9 @@ so the next branch has a paired baseline. Holdout36 was measured earlier
 - Unknown rubric: `data/unknown_patterns_v11_rescore.json` (canonical LF SHA
   `f8bd076b...`).
 - Holdout35/37/38 frozen; holdout37/38 audit in `docs/HOLDOUTS_37_38.md`.
-- Free Colab T4 for 35/37/38; holdout35 reproduced on the local RTX 3050 with
-  the same command and matched exactly.
+- Free Colab T4 for 35/37/38; all three were reproduced on the local RTX 3050
+  with the same command and matched exactly (same totals, family and guard
+  rows). Raw JSONs: `research/results/eval{35,37,38}_v11b_s23.json`.
 
 ## Result
 
@@ -48,8 +49,8 @@ Per family:
 ## What this means
 
 - Holdout35 matches the holdout36 diagnostic profile (53/65 on h36; 54/65 on
-  h35) and confirms the local and Colab eval pipelines agree on the same
-  adapter.
+  h35). All three holdout results reproduced exactly on the local RTX 3050,
+  so the Colab and local eval pipelines agree on this adapter.
 - The next branch still needs to address `max_words`, `contains_all`,
   `json_keys`, `starts_with`, `bullet_count` and `sentence_count` depending on
   which holdout is formal. The v12 gate result will show which weaknesses the
