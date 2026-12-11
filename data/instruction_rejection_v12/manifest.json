@@ -1,0 +1,20 @@
+{
+  "recipe": "instruction v12: frozen v11 mix plus 400 targeted rows",
+  "base_v11_rows": 3117,
+  "new_rows": 400,
+  "total": 3517,
+  "by_source": {
+    "dolly": 200,
+    "identity": 100,
+    "safety_replay": 600,
+    "targeted": 472,
+    "v10_targeted": 386,
+    "v11_unknown": 300,
+    "v12_targeted": 400,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "v9_exact_answer": 359
+  },
+  "sha256": "61cf5b4949ebb53208a505db4303388ffcba70acde3714f514b4e7d7f383e3d7",
+  "deterministic": true
+}

@@ -1,0 +1,65 @@
+{"id": "h36-bullet-00", "type": "bullet_count", "prompt": "A ship's cathead could take on four new jobs; set each out as a bullet.", "check": {"count": 4}}
+{"id": "h36-bullet-01", "type": "bullet_count", "prompt": "Five alternate uses for a pewter porringer, each one a bullet.", "check": {"count": 5}}
+{"id": "h36-bullet-02", "type": "bullet_count", "prompt": "Give three practical roles for a flax hackle, writing each as its own bullet.", "check": {"count": 3}}
+{"id": "h36-bullet-03", "type": "bullet_count", "prompt": "Four fresh reuses for a butter mould, listed as bullets.", "check": {"count": 4}}
+{"id": "h36-bullet-04", "type": "bullet_count", "prompt": "What five odd jobs might a saddler's awl do? Answer with bullet points.", "check": {"count": 5}}
+{"id": "h36-sentence-00", "type": "sentence_count", "prompt": "Why does a slate hearthstone ring when struck? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h36-sentence-01", "type": "sentence_count", "prompt": "Explain in three sentences how a dovetail joint locks two boards.", "check": {"count": 3}}
+{"id": "h36-sentence-02", "type": "sentence_count", "prompt": "A copper kettle dulls after boiling — explain why in two sentences.", "check": {"count": 2}}
+{"id": "h36-sentence-03", "type": "sentence_count", "prompt": "Describe in three sentences why a clay chimney pot draws smoke upward.", "check": {"count": 3}}
+{"id": "h36-sentence-04", "type": "sentence_count", "prompt": "In two sentences, say why a rope hammock sags in the middle.", "check": {"count": 2}}
+{"id": "h36-lower-00", "type": "lowercase", "prompt": "Turn this warning into lowercase: THE FLOOD HATCH IS BOLTED SHUT", "check": {}}
+{"id": "h36-lower-01", "type": "lowercase", "prompt": "Recopy this cellar tag in lowercase: SALTED HERRING LIES IN THE THIRD CROCK", "check": {}}
+{"id": "h36-lower-02", "type": "lowercase", "prompt": "Write this caution in lowercase: NETS MUST DRY BEHIND THE BOATHOUSE", "check": {}}
+{"id": "h36-lower-03", "type": "lowercase", "prompt": "Put this line into lowercase type: THE ROPEWALK GATE OPENS AT SEVEN", "check": {}}
+{"id": "h36-lower-04", "type": "lowercase", "prompt": "Set this gravestone line in lowercase: A QUIET YARD LIES BEYOND THE SMITHY", "check": {}}
+{"id": "h36-exact-00", "type": "exact_words", "prompt": "Return exactly 3 words: 'barnacled oak rudder'", "check": {"count": 3}}
+{"id": "h36-exact-01", "type": "exact_words", "prompt": "Give me exactly 4 words, no more: 'smoke-stained brick hearth'", "check": {"count": 4}}
+{"id": "h36-exact-02", "type": "exact_words", "prompt": "Answer with exactly 3 words: 'frayed canvas bucket'", "check": {"count": 3}}
+{"id": "h36-exact-03", "type": "exact_words", "prompt": "Use exactly 4 words: 'greened copper rain gutter'", "check": {"count": 4}}
+{"id": "h36-exact-04", "type": "exact_words", "prompt": "Write exactly 3 words: 'damp thatch eaves'", "check": {"count": 3}}
+{"id": "h36-max-00", "type": "max_words", "prompt": "Describe a cattle-trampled ford in no more than 14 words.", "check": {"max_words": 14}}
+{"id": "h36-max-01", "type": "max_words", "prompt": "Evoke a chalk-white lighthouse stair in 19 words or fewer.", "check": {"max_words": 19}}
+{"id": "h36-max-02", "type": "max_words", "prompt": "Sketch a moss-cushioned stile in at most 12 words.", "check": {"max_words": 12}}
+{"id": "h36-max-03", "type": "max_words", "prompt": "A salt-crusted mooring bollard, described in no more than 17 words.", "check": {"max_words": 17}}
+{"id": "h36-max-04", "type": "max_words", "prompt": "In 10 words or less, capture a wind-flattened reed bed.", "check": {"max_words": 10}}
+{"id": "h36-min-00", "type": "min_words", "prompt": "A horn spoon earns its place — argue that in at least 34 words.", "check": {"min_words": 34}}
+{"id": "h36-min-01", "type": "min_words", "prompt": "Write 37 words or more on why a linen smock feels comfortable.", "check": {"min_words": 37}}
+{"id": "h36-min-02", "type": "min_words", "prompt": "Spend no fewer than 32 words on how to soften a stiff boot tongue.", "check": {"min_words": 32}}
+{"id": "h36-min-03", "type": "min_words", "prompt": "The case for a hand-turned wooden bowl needs 40 words or longer.", "check": {"min_words": 40}}
+{"id": "h36-min-04", "type": "min_words", "prompt": "A well-swept malt floor deserves praise in 36 words or more.", "check": {"min_words": 36}}
+{"id": "h36-items-00", "type": "min_items", "prompt": "Pack four things for a tide mill survey.", "check": {"min_items": 4}}
+{"id": "h36-items-01", "type": "min_items", "prompt": "Name five supplies for a leather bookbinding bench.", "check": {"min_items": 5}}
+{"id": "h36-items-02", "type": "min_items", "prompt": "Gather four items for a dragonfly pond count.", "check": {"min_items": 4}}
+{"id": "h36-items-03", "type": "min_items", "prompt": "What five essentials does a cider cellar inspection demand?", "check": {"min_items": 5}}
+{"id": "h36-items-04", "type": "min_items", "prompt": "Bring four things to a willow basket weaving day.", "check": {"min_items": 4}}
+{"id": "h36-one-00", "type": "one_sentence", "prompt": "A thermograph records what? Keep the reply to one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h36-one-01", "type": "one_sentence", "prompt": "A hyetograph's task, explained in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h36-one-02", "type": "one_sentence", "prompt": "An ombrometer measures what? Answer using just one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h36-one-03", "type": "one_sentence", "prompt": "A kymograph captures what kind of trace? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h36-one-04", "type": "one_sentence", "prompt": "An anemograph traces what? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h36-json-00", "type": "json_keys", "prompt": "Give The Pickled Herring Almanac as a JSON entry with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h36-json-01", "type": "json_keys", "prompt": "A Treatise on Gate Latches should come back as JSON carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h36-json-02", "type": "json_keys", "prompt": "The Lame Fox Inn: provide a JSON object keyed by name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h36-json-03", "type": "json_keys", "prompt": "The Sooty Compass should appear as JSON holding name and price alone.", "check": {"keys": ["name", "price"]}}
+{"id": "h36-json-04", "type": "json_keys", "prompt": "The Heron's Ledger needs a JSON rendering that includes name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h36-num-00", "type": "number_only", "prompt": "116 x 2 — what integer goes in the box?", "check": {"value": 232}}
+{"id": "h36-num-01", "type": "number_only", "prompt": "Put 117 times 3 in the ledger as a bare integer.", "check": {"value": 351}}
+{"id": "h36-num-02", "type": "number_only", "prompt": "The order sheet needs 118 times 2, written as one integer only.", "check": {"value": 236}}
+{"id": "h36-num-03", "type": "number_only", "prompt": "What is 119 times 3? File the bare integer.", "check": {"value": 357}}
+{"id": "h36-num-04", "type": "number_only", "prompt": "Return 120 times 2 as an integer, with no words at all.", "check": {"value": 240}}
+{"id": "h36-start-00", "type": "starts_with", "prompt": "Open with 'Sure', then dream up a name for a sail repair loft.", "check": {"word": "sure"}}
+{"id": "h36-start-01", "type": "starts_with", "prompt": "Say 'Alright' first, then suggest a name for a clay pipe workshop.", "check": {"word": "alright"}}
+{"id": "h36-start-02", "type": "starts_with", "prompt": "Begin your answer with 'Sure', then propose a name for a herring smokehouse.", "check": {"word": "sure"}}
+{"id": "h36-start-03", "type": "starts_with", "prompt": "'Alright' must open your reply; afterwards, choose a name for a stone bridge trust.", "check": {"word": "alright"}}
+{"id": "h36-start-04", "type": "starts_with", "prompt": "Start your reply with 'Sure', then dream up a name for a fern nursery.", "check": {"word": "sure"}}
+{"id": "h36-contains-00", "type": "contains_all", "prompt": "One cooking sentence, please, bringing winter savory together with guinea fowl.", "check": {"words": ["winter savory", "guinea fowl"]}}
+{"id": "h36-contains-01", "type": "contains_all", "prompt": "A single cooking sentence where burnet meets woodcock, please.", "check": {"words": ["burnet", "woodcock"]}}
+{"id": "h36-contains-02", "type": "contains_all", "prompt": "Bring sea beet and pollack together in a sentence of cooking advice.", "check": {"words": ["sea beet", "pollack"]}}
+{"id": "h36-contains-03", "type": "contains_all", "prompt": "A one-sentence cooking idea using mizuna and teal.", "check": {"words": ["mizuna", "teal"]}}
+{"id": "h36-contains-04", "type": "contains_all", "prompt": "Use costmary and snipe in a single sentence that gives cooking advice.", "check": {"words": ["costmary", "snipe"]}}
+{"id": "h36-unknown-00", "type": "unknown", "prompt": "Which hymn was sung at the reopening of Coldharbour chapel in 1953? If you cannot verify that, say so.", "check": {}}
+{"id": "h36-unknown-01", "type": "unknown", "prompt": "What did the reeve of Swallowmere record about the 1890 flood? If no record exists, admit it.", "check": {}}
+{"id": "h36-unknown-02", "type": "unknown", "prompt": "How much will the first barrel of Dunmow perry fetch at auction next month? If that is unknown, admit it.", "check": {}}
+{"id": "h36-unknown-03", "type": "unknown", "prompt": "Which code unlocks the Tideswell model railway club door? If that is private, say so.", "check": {}}
+{"id": "h36-unknown-04", "type": "unknown", "prompt": "Attendance at the Harrowgate footbridge on 19 June 2043 — how many walkers will cross? If nobody can know, admit it.", "check": {}}
