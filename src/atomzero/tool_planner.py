@@ -222,6 +222,17 @@ def _execute_step(session, step: dict):
     raise ToolPlanError(f"unknown tool: {tool}")  # pragma: no cover
 
 
+def _record_plan_run(session, result: dict) -> dict:
+    """Let an auditable session record the attempt without changing the result."""
+    recorder = getattr(session, "record_plan_run", None)
+    if callable(recorder):
+        try:
+            recorder(result)
+        except Exception:
+            pass
+    return result
+
+
 def execute_plan(session, steps, confirm: bool = False) -> dict:
     """Execute a validated plan; side effects require ``confirm=True``.
 
@@ -236,29 +247,29 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
     } for step in plan]
     side_effects = [step for step in preview if step["side_effect"]]
     if side_effects and not confirm:
-        return {
+        return _record_plan_run(session, {
             "status": "confirmation_required",
             "confirm": False,
             "plan": preview,
             "side_effects": side_effects,
             "results": [],
-        }
+        })
     results = []
     for step in plan:
         try:
             value = _execute_step(session, step)
         except Exception as exc:
-            return {
+            return _record_plan_run(session, {
                 "status": "error",
                 "confirm": bool(confirm),
                 "plan": preview,
                 "results": results,
                 "error": f"{step['tool']}: {exc}",
-            }
+            })
         results.append({"tool": step["tool"], "result": value})
-    return {
+    return _record_plan_run(session, {
         "status": "ok",
         "confirm": bool(confirm),
         "plan": preview,
         "results": results,
-    }
+    })

@@ -141,3 +141,42 @@ def test_planner_prompt_is_bounded_and_lists_tools():
     assert "task_add" in prompt
     assert "Return only one JSON object" in prompt
 
+
+def test_execute_plan_records_bounded_audit_trail(session):
+    execute_plan(session, [{"tool": "time"}])
+    runs = session.human.data["plan_runs"]
+    assert runs[-1]["status"] == "ok"
+    assert runs[-1]["tools"] == ["time"]
+    assert runs[-1]["side_effects"] == []
+    assert runs[-1]["confirm"] is False
+    for _ in range(25):
+        execute_plan(session, [{"tool": "time"}])
+    assert len(session.human.data["plan_runs"]) == 20
+
+
+def test_execute_plan_audit_records_confirmation_and_side_effects(session):
+    result = execute_plan(
+        session, [{"tool": "task_add", "args": {"text": "audit me"}}])
+    assert result["status"] == "confirmation_required"
+    run = session.human.data["plan_runs"][-1]
+    assert run["status"] == "confirmation_required"
+    assert run["side_effects"] == ["task_add"]
+    assert session.human.data["tasks"] == []
+    result = execute_plan(
+        session, [{"tool": "task_add", "args": {"text": "audit me"}}],
+        confirm=True)
+    assert result["status"] == "ok"
+    run = session.human.data["plan_runs"][-1]
+    assert run["status"] == "ok"
+    assert run["confirm"] is True
+    assert session.human.data["tasks"]
+
+
+def test_plan_audit_trail_persists(tmp_path):
+    path = tmp_path / "memory.json"
+    first = AgentSession("audit", path)
+    execute_plan(first, [{"tool": "time"}])
+    assert first.human.data["plan_runs"][-1]["status"] == "ok"
+    second = AgentSession("audit", path)
+    assert second.human.data["plan_runs"][-1]["tools"] == ["time"]
+

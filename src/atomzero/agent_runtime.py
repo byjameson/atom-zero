@@ -4,7 +4,7 @@ from __future__ import annotations
 import ast
 import operator
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from atomzero.briefing import (
@@ -191,6 +191,31 @@ class AgentSession:
 
     def import_memory(self, data: dict) -> dict:
         return self.human.import_memory(data)
+
+    def record_plan_run(self, result: dict) -> dict:
+        """Append a bounded, auditable tool-plan run to session memory.
+
+        The record contains the status, confirmation flag, tool names, side
+        effects and error (if any); it never stores the tool outputs or
+        arguments' values. The newest 20 runs are kept.
+        """
+        runs = self.human.data.setdefault("plan_runs", [])
+        steps = result.get("plan") or []
+        entry = {
+            "status": result.get("status", "unknown"),
+            "confirm": bool(result.get("confirm")),
+            "tools": [step.get("tool") for step in steps
+                      if isinstance(step, dict)],
+            "side_effects": [step.get("tool") for step in steps
+                             if isinstance(step, dict)
+                             and step.get("side_effect")],
+            "error": result.get("error"),
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        runs.append(entry)
+        self.human.data["plan_runs"] = runs[-20:]
+        self.human.save()
+        return entry
 
     def _research(self, query: str, limit: int = 2) -> dict:
         if self.docs is None:

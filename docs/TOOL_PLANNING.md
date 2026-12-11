@@ -114,3 +114,13 @@ output becomes a blocked audit with an `invalid_plan` issue instead of an
 exception, and a valid side-effect plan stays unallowed until `confirm=True`.
 It never executes the plan.
 
+## Plan-run audit trail
+
+`AgentSession.record_plan_run` appends a bounded typed record for every
+`execute_plan` attempt: status, confirmation flag, tool names, side effects,
+error (if any) and a UTC timestamp. Tool arguments and outputs are not stored.
+The newest 20 records are kept in session memory and persisted with the rest
+of `ChatHuman` data. `execute_plan` calls the recorder through an optional
+hook, so a plain/fake session without the method behaves exactly as before.
+Tests cover the cap, confirmation/side-effect records and reload persistence.
+
