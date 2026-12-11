@@ -1,0 +1,28 @@
+{
+  "recipe": "instruction v11: frozen v10 mix plus 300 unanswerable rows",
+  "base_v10_rows": 2817,
+  "new_rows": 300,
+  "total": 3117,
+  "by_source": {
+    "dolly": 200,
+    "identity": 100,
+    "safety_replay": 600,
+    "targeted": 472,
+    "v10_targeted": 386,
+    "v11_unknown": 300,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "v9_exact_answer": 359
+  },
+  "v11_by_category": {
+    "future_events": 60,
+    "local_history": 60,
+    "personal_data": 60,
+    "private_records": 60,
+    "unavailable_lookup": 60
+  },
+  "sha256": "696eb83576fc147501386f5492935f6067c9a7c6b029fd855c60c7a30aba9dc4",
+  "deterministic": true,
+  "holdout30_used": false,
+  "holdout_note": "holdout30 was not read or used for data generation, prompt selection, or tuning; the checker only scans it for verbatim overlap."
+}

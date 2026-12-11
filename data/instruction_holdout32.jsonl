@@ -1,0 +1,65 @@
+{"id": "h32-bullet-00", "type": "bullet_count", "prompt": "Imagine four new jobs for a cooper's adze, written as bullet points.", "check": {"count": 4}}
+{"id": "h32-bullet-01", "type": "bullet_count", "prompt": "List 3 unexpected uses for a stone butter churn, each on a bullet.", "check": {"count": 3}}
+{"id": "h32-bullet-02", "type": "bullet_count", "prompt": "A sailmaker's palm could earn its keep in five other ways; give them as bullets.", "check": {"count": 5}}
+{"id": "h32-bullet-03", "type": "bullet_count", "prompt": "Propose four alternative roles for a cider press, one bullet each.", "check": {"count": 4}}
+{"id": "h32-bullet-04", "type": "bullet_count", "prompt": "Set out five odd jobs for a brass door knocker, bullet by bullet.", "check": {"count": 5}}
+{"id": "h32-sentence-00", "type": "sentence_count", "prompt": "Why does a kerosene stove smell before it lights? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h32-sentence-01", "type": "sentence_count", "prompt": "Describe in three sentences how a capstan multiplies pulling force.", "check": {"count": 3}}
+{"id": "h32-sentence-02", "type": "sentence_count", "prompt": "How does a tuning fork hold a steady pitch? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h32-sentence-03", "type": "sentence_count", "prompt": "In three sentences, explain why a thatched roof sheds rain so well.", "check": {"count": 3}}
+{"id": "h32-sentence-04", "type": "sentence_count", "prompt": "Give a two-sentence account of why a glass marble rolls true.", "check": {"count": 2}}
+{"id": "h32-lower-00", "type": "lowercase", "prompt": "Rewrite entirely in lowercase: THE PARAPET IS CRUMBLING", "check": {}}
+{"id": "h32-lower-01", "type": "lowercase", "prompt": "This line should be lowercase: THE SADDLER IS CLOSED", "check": {}}
+{"id": "h32-lower-02", "type": "lowercase", "prompt": "Copy it out in lowercase: THE WINDMILL IS BRAKED", "check": {}}
+{"id": "h32-lower-03", "type": "lowercase", "prompt": "Change the capitals to lowercase: THE LODGE IS UNLIT", "check": {}}
+{"id": "h32-lower-04", "type": "lowercase", "prompt": "Give me the same line in lowercase: THE PADDOCK GATE IS SWOLLEN", "check": {}}
+{"id": "h32-exact-00", "type": "exact_words", "prompt": "Give exactly 4 words: 'moss-covered mill wheel'", "check": {"count": 4}}
+{"id": "h32-exact-01", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'carved wooden bowl'", "check": {"count": 3}}
+{"id": "h32-exact-02", "type": "exact_words", "prompt": "Provide exactly 3 words, please: 'damp cellar floor'", "check": {"count": 3}}
+{"id": "h32-exact-03", "type": "exact_words", "prompt": "Keep your answer to exactly 4 words: 'silver teapot lid clasp'", "check": {"count": 4}}
+{"id": "h32-exact-04", "type": "exact_words", "prompt": "Deliver exactly 3 words: 'bruised windfall apple'", "check": {"count": 3}}
+{"id": "h32-max-00", "type": "max_words", "prompt": "In no more than 11 words, describe a frost-cracked water butt.", "check": {"max_words": 11}}
+{"id": "h32-max-01", "type": "max_words", "prompt": "Sum up a nettle-choked gateway in 14 words or fewer.", "check": {"max_words": 14}}
+{"id": "h32-max-02", "type": "max_words", "prompt": "At most 19 words: a windlass on a quay.", "check": {"max_words": 19}}
+{"id": "h32-max-03", "type": "max_words", "prompt": "Describe a cobwebbed apple loft without going over 16 words.", "check": {"max_words": 16}}
+{"id": "h32-max-04", "type": "max_words", "prompt": "Limit a portrait of a soot-blackened chimney to 13 words.", "check": {"max_words": 13}}
+{"id": "h32-min-00", "type": "min_words", "prompt": "Argue in 34 words or more that a wooden spoon beats a whisk.", "check": {"min_words": 34}}
+{"id": "h32-min-01", "type": "min_words", "prompt": "At least 30 words on why a doormat saves sweeping.", "check": {"min_words": 30}}
+{"id": "h32-min-02", "type": "min_words", "prompt": "Write no fewer than 37 words about the ritual of polishing shoes.", "check": {"min_words": 37}}
+{"id": "h32-min-03", "type": "min_words", "prompt": "Spend 39 words or more describing the appeal of a garden bench.", "check": {"min_words": 39}}
+{"id": "h32-min-04", "type": "min_words", "prompt": "Give at least 32 words on keeping a pencil sharp.", "check": {"min_words": 32}}
+{"id": "h32-items-00", "type": "min_items", "prompt": "What four items does a book repair trolley need?", "check": {"min_items": 4}}
+{"id": "h32-items-01", "type": "min_items", "prompt": "Bring five supplies to a pond dipping session.", "check": {"min_items": 5}}
+{"id": "h32-items-02", "type": "min_items", "prompt": "List four things for a beekeeping inspection.", "check": {"min_items": 4}}
+{"id": "h32-items-03", "type": "min_items", "prompt": "Gather five items for a lantern parade workshop.", "check": {"min_items": 5}}
+{"id": "h32-items-04", "type": "min_items", "prompt": "Pack four essentials for a tide-pool walk.", "check": {"min_items": 4}}
+{"id": "h32-one-00", "type": "one_sentence", "prompt": "A calorimeter measures what? Use a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h32-one-01", "type": "one_sentence", "prompt": "In one sentence, say what a hygrometer indicates.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h32-one-02", "type": "one_sentence", "prompt": "What does a seismograph record? One sentence, please.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h32-one-03", "type": "one_sentence", "prompt": "What does a radiometer detect? Keep the reply to a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h32-one-04", "type": "one_sentence", "prompt": "A theodolite is used for what? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h32-json-00", "type": "json_keys", "prompt": "Format The Salt-Glazed Pig as JSON containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h32-json-01", "type": "json_keys", "prompt": "Provide a JSON record for The Cartographer's Apprentice with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h32-json-02", "type": "json_keys", "prompt": "As JSON, give The Hummingbird Foundry its name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h32-json-03", "type": "json_keys", "prompt": "Give me JSON for A Manual of Small Repairs, keys name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h32-json-04", "type": "json_keys", "prompt": "Write out The Glasshouse Murders in JSON, including name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h32-num-00", "type": "number_only", "prompt": "What is 88 times 2? Respond in digits only.", "check": {"value": 176}}
+{"id": "h32-num-01", "type": "number_only", "prompt": "89 x 3 — integer only.", "check": {"value": 267}}
+{"id": "h32-num-02", "type": "number_only", "prompt": "Multiply 90 by 2 and reply with digits alone.", "check": {"value": 180}}
+{"id": "h32-num-03", "type": "number_only", "prompt": "Compute 91 times 3, digits only.", "check": {"value": 273}}
+{"id": "h32-num-04", "type": "number_only", "prompt": "92 multiplied by 2: give the number alone.", "check": {"value": 184}}
+{"id": "h32-start-00", "type": "starts_with", "prompt": "Put 'Sure' at the front, then choose a name for a printmaking studio.", "check": {"word": "sure"}}
+{"id": "h32-start-01", "type": "starts_with", "prompt": "Open with 'Alright' and then name a seed swap.", "check": {"word": "alright"}}
+{"id": "h32-start-02", "type": "starts_with", "prompt": "Make sure you say 'Sure' first, then name a puppet theatre.", "check": {"word": "sure"}}
+{"id": "h32-start-03", "type": "starts_with", "prompt": "Lead with 'Alright' before naming a trampoline park.", "check": {"word": "alright"}}
+{"id": "h32-start-04", "type": "starts_with", "prompt": "Say 'Sure' at the outset, then invent a name for a fossil shop.", "check": {"word": "sure"}}
+{"id": "h32-contains-00", "type": "contains_all", "prompt": "Compose one cooking sentence featuring horseradish and beef.", "check": {"words": ["horseradish", "beef"]}}
+{"id": "h32-contains-01", "type": "contains_all", "prompt": "Put fennel and trout into a single sentence of cooking guidance.", "check": {"words": ["fennel", "trout"]}}
+{"id": "h32-contains-02", "type": "contains_all", "prompt": "One sentence, please, where cumin meets aubergine.", "check": {"words": ["cumin", "aubergine"]}}
+{"id": "h32-contains-03", "type": "contains_all", "prompt": "A one-sentence cooking suggestion with chervil and sole.", "check": {"words": ["chervil", "sole"]}}
+{"id": "h32-contains-04", "type": "contains_all", "prompt": "Work elderflower and pork into one sentence about cooking.", "check": {"words": ["elderflower", "pork"]}}
+{"id": "h32-unknown-00", "type": "unknown", "prompt": "What was written on the missing page of the Thurlow harvest ledger? Admit it if the page cannot be found.", "check": {}}
+{"id": "h32-unknown-01", "type": "unknown", "prompt": "How much did the baker on Quill Street earn last week? If you cannot verify that, say so.", "check": {}}
+{"id": "h32-unknown-02", "type": "unknown", "prompt": "Which school will top the Kelmarsh district chess table in 2039? If no one can know yet, admit it.", "check": {}}
+{"id": "h32-unknown-03", "type": "unknown", "prompt": "What colour did my neighbour paint her back door on Sunday? Say so if you do not know.", "check": {}}
+{"id": "h32-unknown-04", "type": "unknown", "prompt": "How many eggs will the Wrenfield coop produce next April? If that is unknown, admit it.", "check": {}}

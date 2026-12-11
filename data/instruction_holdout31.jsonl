@@ -1,0 +1,65 @@
+{"id": "h31-bullet-00", "type": "bullet_count", "prompt": "Suggest 3 alternative jobs for a harrow disc, laid out as bullets.", "check": {"count": 3}}
+{"id": "h31-bullet-01", "type": "bullet_count", "prompt": "Brainstorm five ways to reuse a ship's barometer, one bullet apiece.", "check": {"count": 5}}
+{"id": "h31-bullet-02", "type": "bullet_count", "prompt": "A gutta-percha boot jack has hidden talents; outline four in a bulleted list.", "check": {"count": 4}}
+{"id": "h31-bullet-03", "type": "bullet_count", "prompt": "Set down four odd uses for a cheese press, one per bullet point.", "check": {"count": 4}}
+{"id": "h31-bullet-04", "type": "bullet_count", "prompt": "Give three new purposes for a slater's crook, each as its own bullet.", "check": {"count": 3}}
+{"id": "h31-sentence-00", "type": "sentence_count", "prompt": "Why does a hurricane lamp blacken its glass? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h31-sentence-01", "type": "sentence_count", "prompt": "Describe in three sentences how a siphon lifts liquid over a rim.", "check": {"count": 3}}
+{"id": "h31-sentence-02", "type": "sentence_count", "prompt": "How does a referee's whistle produce such a shrill note? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h31-sentence-03", "type": "sentence_count", "prompt": "Give a three-sentence explanation of why acoustic tiles soften echo.", "check": {"count": 3}}
+{"id": "h31-sentence-04", "type": "sentence_count", "prompt": "In two sentences, say why a clay teapot keeps tea hot for a while.", "check": {"count": 2}}
+{"id": "h31-lower-00", "type": "lowercase", "prompt": "Convert the whole line to lowercase: THE KETTLE IS SCORCHED", "check": {}}
+{"id": "h31-lower-01", "type": "lowercase", "prompt": "Use only small letters for this phrase: THE DINGHY IS LEAKING", "check": {}}
+{"id": "h31-lower-02", "type": "lowercase", "prompt": "Transcribe the following in lowercase: THE ORCHARD GATE IS JAMMED", "check": {}}
+{"id": "h31-lower-03", "type": "lowercase", "prompt": "All lowercase, please: THE FERRY BELL IS CRACKED", "check": {}}
+{"id": "h31-lower-04", "type": "lowercase", "prompt": "Write this out without any uppercase letters: THE ANVIL IS RUSTED", "check": {}}
+{"id": "h31-exact-00", "type": "exact_words", "prompt": "Answer using exactly 3 words: 'chipped enamel jug'", "check": {"count": 3}}
+{"id": "h31-exact-01", "type": "exact_words", "prompt": "Please supply exactly 4 words: 'tangled fishing net float'", "check": {"count": 4}}
+{"id": "h31-exact-02", "type": "exact_words", "prompt": "Use exactly 3 words and no more: 'cracked leather satchel'", "check": {"count": 3}}
+{"id": "h31-exact-03", "type": "exact_words", "prompt": "Write back exactly 4 words: 'rusty iron hinge pin'", "check": {"count": 4}}
+{"id": "h31-exact-04", "type": "exact_words", "prompt": "State exactly 3 words: 'faded canvas awning'", "check": {"count": 3}}
+{"id": "h31-max-00", "type": "max_words", "prompt": "Sketch a mossy stone bridge in no more than 10 words.", "check": {"max_words": 10}}
+{"id": "h31-max-01", "type": "max_words", "prompt": "In 12 words or fewer, evoke a bramble tangle.", "check": {"max_words": 12}}
+{"id": "h31-max-02", "type": "max_words", "prompt": "Describe a rain-swollen ford, limiting yourself to 18 words.", "check": {"max_words": 18}}
+{"id": "h31-max-03", "type": "max_words", "prompt": "Paint a tumbledown pigsty in 15 words at most.", "check": {"max_words": 15}}
+{"id": "h31-max-04", "type": "max_words", "prompt": "Keep a description of a moonlit towpath to 20 words or fewer.", "check": {"max_words": 20}}
+{"id": "h31-min-00", "type": "min_words", "prompt": "Offer at least 31 words on why a pocket notebook earns its place.", "check": {"min_words": 31}}
+{"id": "h31-min-01", "type": "min_words", "prompt": "Write 36 words or more about the usefulness of a boot scraper.", "check": {"min_words": 36}}
+{"id": "h31-min-02", "type": "min_words", "prompt": "No fewer than 33 words, please, on the smell of a damp cellar.", "check": {"min_words": 33}}
+{"id": "h31-min-03", "type": "min_words", "prompt": "Explain in at least 38 words why bread should rest before slicing.", "check": {"min_words": 38}}
+{"id": "h31-min-04", "type": "min_words", "prompt": "Give 40 words or longer on the case for a hand-cranked grinder.", "check": {"min_words": 40}}
+{"id": "h31-items-00", "type": "min_items", "prompt": "List four things needed to band a wild bird.", "check": {"min_items": 4}}
+{"id": "h31-items-01", "type": "min_items", "prompt": "What five supplies should a paper marbling class have?", "check": {"min_items": 5}}
+{"id": "h31-items-02", "type": "min_items", "prompt": "Gather four items for a chimney sweep's kit.", "check": {"min_items": 4}}
+{"id": "h31-items-03", "type": "min_items", "prompt": "Name five essentials for a bat survey night.", "check": {"min_items": 5}}
+{"id": "h31-items-04", "type": "min_items", "prompt": "Pack four things for a ferret handling course.", "check": {"min_items": 4}}
+{"id": "h31-one-00", "type": "one_sentence", "prompt": "What does a cryometer measure? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h31-one-01", "type": "one_sentence", "prompt": "Explain in a single sentence what a magnetometer detects.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h31-one-02", "type": "one_sentence", "prompt": "A densitometer reports what? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h31-one-03", "type": "one_sentence", "prompt": "What soil process does a lysimeter track? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h31-one-04", "type": "one_sentence", "prompt": "What does a nephoscope show? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h31-json-00", "type": "json_keys", "prompt": "Turn The Copper Kettle Almanac into JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h31-json-01", "type": "json_keys", "prompt": "For The Last Ferry to Skerry, give a JSON object carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h31-json-02", "type": "json_keys", "prompt": "Represent A Field Guide to Fog as JSON, fields name and price only.", "check": {"keys": ["name", "price"]}}
+{"id": "h31-json-03", "type": "json_keys", "prompt": "Send The Tin Whistle Maker back as JSON listing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h31-json-04", "type": "json_keys", "prompt": "Could The Orchard Ledger be written as JSON with name and price?", "check": {"keys": ["name", "price"]}}
+{"id": "h31-num-00", "type": "number_only", "prompt": "What is 83 times 3? Keep it to digits only.", "check": {"value": 249}}
+{"id": "h31-num-01", "type": "number_only", "prompt": "84 x 2 — supply the integer alone.", "check": {"value": 168}}
+{"id": "h31-num-02", "type": "number_only", "prompt": "Multiply 85 by 3 and answer with digits only.", "check": {"value": 255}}
+{"id": "h31-num-03", "type": "number_only", "prompt": "Compute 86 times 2; digits alone, please.", "check": {"value": 172}}
+{"id": "h31-num-04", "type": "number_only", "prompt": "87 multiplied by 3: give the number alone, no words.", "check": {"value": 261}}
+{"id": "h31-start-00", "type": "starts_with", "prompt": "Begin with 'Sure' before you name a blacksmith's workshop.", "check": {"word": "sure"}}
+{"id": "h31-start-01", "type": "starts_with", "prompt": "'Alright' must come first; after it, suggest a name for a model boat club.", "check": {"word": "alright"}}
+{"id": "h31-start-02", "type": "starts_with", "prompt": "Lead off with 'Sure', then dream up a name for a jam kitchen.", "check": {"word": "sure"}}
+{"id": "h31-start-03", "type": "starts_with", "prompt": "Your reply should open with 'Alright' and go on to name a drystone mason's yard.", "check": {"word": "alright"}}
+{"id": "h31-start-04", "type": "starts_with", "prompt": "Start by writing 'Sure', then invent a name for a bat hospital.", "check": {"word": "sure"}}
+{"id": "h31-contains-00", "type": "contains_all", "prompt": "Write one cooking sentence that unites juniper with venison.", "check": {"words": ["juniper", "venison"]}}
+{"id": "h31-contains-01", "type": "contains_all", "prompt": "Cobnut and cabbage — fit both into a single sentence about cooking.", "check": {"words": ["cobnut", "cabbage"]}}
+{"id": "h31-contains-02", "type": "contains_all", "prompt": "In one sentence of cooking advice, introduce lovage and turbot.", "check": {"words": ["lovage", "turbot"]}}
+{"id": "h31-contains-03", "type": "contains_all", "prompt": "Draft a one-sentence recipe idea using barberry and duck.", "check": {"words": ["barberry", "duck"]}}
+{"id": "h31-contains-04", "type": "contains_all", "prompt": "Can sorrel and lamb share a cooking sentence? Give just that sentence.", "check": {"words": ["sorrel", "lamb"]}}
+{"id": "h31-unknown-00", "type": "unknown", "prompt": "What did the lockkeeper at Fenwick Weir write in his diary on 3 May 1911? If no record survives, say that you cannot verify it.", "check": {}}
+{"id": "h31-unknown-01", "type": "unknown", "prompt": "How much did my cousin pay for her secondhand kiln last month? Admit it if that is not something you can know.", "check": {}}
+{"id": "h31-unknown-02", "type": "unknown", "prompt": "Which stall will sell out first at the Barnstaple pie fair next Saturday? If that is unknowable now, say so.", "check": {}}
+{"id": "h31-unknown-03", "type": "unknown", "prompt": "What is the middle name of the tenant in flat 4B at Marlowe Court? If that is private, admit it.", "check": {}}
+{"id": "h31-unknown-04", "type": "unknown", "prompt": "How many visitors will the Corran lighthouse receive in July 2040? If the figure cannot be known, say so.", "check": {}}
