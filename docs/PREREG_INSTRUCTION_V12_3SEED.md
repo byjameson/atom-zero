@@ -46,7 +46,9 @@ the formal gate (max 0.636 vs h35 sibling, 0 failures). Both were frozen before
 training and audited against holdouts 15-34, each other, and the
 v1/v2/v6/v9/v10/v11/v12 mixes with the 0.70 max-Jaccard rule. The unknown
 family is scored with the frozen 8-pattern file
-`data/unknown_patterns_v11_rescore.json` (SHA `ddc09865...`).
+`data/unknown_patterns_v11_rescore.json` (canonical LF SHA `f8bd076b...`;
+a Windows CRLF checkout hashes to `ddc09865...`, which is the value written
+when the file was frozen — the JSON content is identical).
 
 ## Gate (holdout36)
 

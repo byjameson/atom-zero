@@ -10,7 +10,8 @@ current release as well as with s61.
 - Adapter: `byjameson/atom-zero-1.5b-instruction-v11b-s23` (4.8.0, SHA
   `62e04bd9...`).
 - Holdout36 (formal v12 holdout), frozen SHA `727a082e...`.
-- Unknown rubric: `data/unknown_patterns_v11_rescore.json` (SHA `ddc09865...`).
+- Unknown rubric: `data/unknown_patterns_v11_rescore.json` (canonical LF SHA
+  `f8bd076b...`; a Windows CRLF checkout hashes to `ddc09865...`).
 - Free Colab T4; same eval command as the v12 kernel.
 
 ## Result
