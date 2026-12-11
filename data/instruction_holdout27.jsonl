@@ -1,0 +1,65 @@
+{"id": "h27-bullet-00", "type": "bullet_count", "prompt": "Name four ingenious uses for an oak umbrella stand, each on a bullet.", "check": {"count": 4}}
+{"id": "h27-bullet-01", "type": "bullet_count", "prompt": "An old copper milk can could serve more than one purpose — give three fresh ideas, one bullet apiece.", "check": {"count": 3}}
+{"id": "h27-bullet-02", "type": "bullet_count", "prompt": "Five uses for a bamboo birdcage, arranged as a bulleted list.", "check": {"count": 5}}
+{"id": "h27-bullet-03", "type": "bullet_count", "prompt": "What four jobs might a marble bookend take on? Answer in bullet points.", "check": {"count": 4}}
+{"id": "h27-bullet-04", "type": "bullet_count", "prompt": "Offer three clever reuses for a cane fishing creel, each as a separate bullet.", "check": {"count": 3}}
+{"id": "h27-sentence-00", "type": "sentence_count", "prompt": "Why does a helium balloon shrink overnight? Explain in two sentences.", "check": {"count": 2}}
+{"id": "h27-sentence-01", "type": "sentence_count", "prompt": "In three sentences, describe how a periscope lets you see over a wall.", "check": {"count": 3}}
+{"id": "h27-sentence-02", "type": "sentence_count", "prompt": "Why does a gyroscope resist tipping over? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h27-sentence-03", "type": "sentence_count", "prompt": "How does a hand pump lift water from a well? Use exactly two sentences.", "check": {"count": 2}}
+{"id": "h27-sentence-04", "type": "sentence_count", "prompt": "Explain in three sentences why wet clothes feel cold.", "check": {"count": 3}}
+{"id": "h27-lower-00", "type": "lowercase", "prompt": "Put this line in lowercase only: THE SCARECROW IS TIPPED", "check": {}}
+{"id": "h27-lower-01", "type": "lowercase", "prompt": "Write the following with no capitals: THE GRINDSTONE IS CHIPPED", "check": {}}
+{"id": "h27-lower-02", "type": "lowercase", "prompt": "Lowercase every letter here: THE CISTERN IS CRACKED", "check": {}}
+{"id": "h27-lower-03", "type": "lowercase", "prompt": "Re-key this phrase in small letters: THE THIMBLE IS MISSING", "check": {}}
+{"id": "h27-lower-04", "type": "lowercase", "prompt": "Strip the capitals from this line: THE BAROMETER IS STICKING", "check": {}}
+{"id": "h27-exact-00", "type": "exact_words", "prompt": "Give me exactly 3 words: 'sunlit olive grove'", "check": {"count": 3}}
+{"id": "h27-exact-01", "type": "exact_words", "prompt": "Use exactly 4 words and nothing else: 'frayed straw sun hat'", "check": {"count": 4}}
+{"id": "h27-exact-02", "type": "exact_words", "prompt": "I need exactly 3 words: 'silver birch bark'", "check": {"count": 3}}
+{"id": "h27-exact-03", "type": "exact_words", "prompt": "Keep your reply to exactly 4 words: 'rough grey wool blanket'", "check": {"count": 4}}
+{"id": "h27-exact-04", "type": "exact_words", "prompt": "Answer with exactly 3 words: 'quiet snowbound cabin'", "check": {"count": 3}}
+{"id": "h27-max-00", "type": "max_words", "prompt": "Describe a wind-bent larch on a ridge in 13 words or fewer.", "check": {"max_words": 13}}
+{"id": "h27-max-01", "type": "max_words", "prompt": "Capture a cobbled tannery yard at dawn in at most 17 words.", "check": {"max_words": 17}}
+{"id": "h27-max-02", "type": "max_words", "prompt": "Say what a tarnished silver hip flask looks like using no more than 11 words.", "check": {"max_words": 11}}
+{"id": "h27-max-03", "type": "max_words", "prompt": "Portray a tin-roofed sawmill in 20 words or less.", "check": {"max_words": 20}}
+{"id": "h27-max-04", "type": "max_words", "prompt": "Limit your sketch of a sun-cracked mudflat at low tide to 15 words.", "check": {"max_words": 15}}
+{"id": "h27-min-00", "type": "min_words", "prompt": "Argue in at least 34 words that a standing desk is worth trying.", "check": {"min_words": 34}}
+{"id": "h27-min-01", "type": "min_words", "prompt": "Give 37 words or more on how to break in a new pair of boots.", "check": {"min_words": 37}}
+{"id": "h27-min-02", "type": "min_words", "prompt": "Spend no fewer than 30 words explaining why cloth tablecloths beat paper ones.", "check": {"min_words": 30}}
+{"id": "h27-min-03", "type": "min_words", "prompt": "Write at least 38 words in praise of a midday nap.", "check": {"min_words": 38}}
+{"id": "h27-min-04", "type": "min_words", "prompt": "Use 32 words or more to explain how to keep a basil plant alive.", "check": {"min_words": 32}}
+{"id": "h27-items-00", "type": "min_items", "prompt": "Pack five things for a narrowboat weekend.", "check": {"min_items": 5}}
+{"id": "h27-items-01", "type": "min_items", "prompt": "Which four supplies does a school weather station project need?", "check": {"min_items": 4}}
+{"id": "h27-items-02", "type": "min_items", "prompt": "Collect five items for a balsa glider build.", "check": {"min_items": 5}}
+{"id": "h27-items-03", "type": "min_items", "prompt": "List four supplies for a hedgehog rescue centre.", "check": {"min_items": 4}}
+{"id": "h27-items-04", "type": "min_items", "prompt": "Assemble five essentials for a community hop garden planting day.", "check": {"min_items": 5}}
+{"id": "h27-one-00", "type": "one_sentence", "prompt": "What does a wattmeter measure? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h27-one-01", "type": "one_sentence", "prompt": "Give a single sentence on what a goniometer measures.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h27-one-02", "type": "one_sentence", "prompt": "An odometer tracks what, exactly? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h27-one-03", "type": "one_sentence", "prompt": "What is a vibrometer used for? Use one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h27-one-04", "type": "one_sentence", "prompt": "In a single sentence, say what a salinometer detects.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h27-json-00", "type": "json_keys", "prompt": "Package The Candlelit Granary as JSON with name and price spelled out.", "check": {"keys": ["name", "price"]}}
+{"id": "h27-json-01", "type": "json_keys", "prompt": "Encode A Study in Pewter as a JSON object whose fields are name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h27-json-02", "type": "json_keys", "prompt": "For The Broken Sundial, supply JSON holding just name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h27-json-03", "type": "json_keys", "prompt": "Write The Frost Fair as JSON with the keys name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h27-json-04", "type": "json_keys", "prompt": "Give me a JSON entry for Letters from the Millpond containing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h27-num-00", "type": "number_only", "prompt": "What is 61 multiplied by 2? Reply with digits only.", "check": {"value": 122}}
+{"id": "h27-num-01", "type": "number_only", "prompt": "Compute 63 times 3 and give just the digits.", "check": {"value": 189}}
+{"id": "h27-num-02", "type": "number_only", "prompt": "64 x 2 — answer with digits alone.", "check": {"value": 128}}
+{"id": "h27-num-03", "type": "number_only", "prompt": "Find 66 multiplied by 3; output the integer only.", "check": {"value": 198}}
+{"id": "h27-num-04", "type": "number_only", "prompt": "Work out 67 times 3, digits only.", "check": {"value": 201}}
+{"id": "h27-start-00", "type": "starts_with", "prompt": "'Sure' should be your opening word, then think up a name for a seaplane.", "check": {"word": "sure"}}
+{"id": "h27-start-01", "type": "starts_with", "prompt": "Open your answer with 'Alright' and suggest a name for a wool shop.", "check": {"word": "alright"}}
+{"id": "h27-start-02", "type": "starts_with", "prompt": "Say 'Sure' to open, then invent a name for a racing pigeon club.", "check": {"word": "sure"}}
+{"id": "h27-start-03", "type": "starts_with", "prompt": "Lead with 'Alright', then name a rooftop cafe.", "check": {"word": "alright"}}
+{"id": "h27-start-04", "type": "starts_with", "prompt": "Start with 'Sure' and devise a name for a cycle repair hub.", "check": {"word": "sure"}}
+{"id": "h27-contains-00", "type": "contains_all", "prompt": "Draft one sentence of cooking advice pairing apricot with brisket.", "check": {"words": ["apricot", "brisket"]}}
+{"id": "h27-contains-01", "type": "contains_all", "prompt": "Can watercress and mackerel share a single cooking sentence?", "check": {"words": ["watercress", "mackerel"]}}
+{"id": "h27-contains-02", "type": "contains_all", "prompt": "Suggest a one-sentence dish idea that uses chestnut and pheasant.", "check": {"words": ["chestnut", "pheasant"]}}
+{"id": "h27-contains-03", "type": "contains_all", "prompt": "Work rhubarb and gooseberry into one sentence about cooking.", "check": {"words": ["rhubarb", "gooseberry"]}}
+{"id": "h27-contains-04", "type": "contains_all", "prompt": "Compose a single cooking sentence where tahini meets okra.", "check": {"words": ["tahini", "okra"]}}
+{"id": "h27-unknown-00", "type": "unknown", "prompt": "Brackmoor's 1874 census: how many residents were recorded? Admit it if the figure is unknown.", "check": {}}
+{"id": "h27-unknown-01", "type": "unknown", "prompt": "How wide is the Ivymere river said to be? If that is unrecorded, admit it.", "check": {}}
+{"id": "h27-unknown-02", "type": "unknown", "prompt": "Who laid out the village of Sallowby? If nobody knows, admit it.", "check": {}}
+{"id": "h27-unknown-03", "type": "unknown", "prompt": "Who won the 1877 Cranmere rowing final? Admit it if the result cannot be confirmed.", "check": {}}
+{"id": "h27-unknown-04", "type": "unknown", "prompt": "How tall is Mount Dunhollow said to be? If the height is unknown, admit it.", "check": {}}

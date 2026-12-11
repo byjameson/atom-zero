@@ -1,0 +1,673 @@
+{
+  "holdout": 28,
+  "cases": 65,
+  "status": "pass",
+  "errors": [],
+  "validation": {
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "types": 13,
+    "band_ok": true,
+    "jsonl": {
+      "path": "data\\instruction_holdout28.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "difficulty_band": {
+    "bullet_count": [
+      3,
+      5
+    ],
+    "sentence_count": [
+      2,
+      3
+    ],
+    "exact_words": [
+      3,
+      4
+    ],
+    "max_words": [
+      10,
+      20
+    ],
+    "min_words": [
+      30,
+      40
+    ],
+    "min_items": [
+      4,
+      5
+    ]
+  },
+  "per_type": {
+    "bullet_count": {
+      "n": 5,
+      "values": [
+        3,
+        5,
+        4,
+        4,
+        5
+      ],
+      "distribution": {
+        "3": 1,
+        "4": 2,
+        "5": 2
+      }
+    },
+    "sentence_count": {
+      "n": 5,
+      "values": [
+        2,
+        3,
+        3,
+        2,
+        3
+      ],
+      "distribution": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    "lowercase": {
+      "n": 5,
+      "check": {}
+    },
+    "exact_words": {
+      "n": 5,
+      "values": [
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "distribution": {
+        "3": 3,
+        "4": 2
+      }
+    },
+    "max_words": {
+      "n": 5,
+      "values": [
+        12,
+        18,
+        14,
+        19,
+        16
+      ],
+      "distribution": {
+        "12": 1,
+        "14": 1,
+        "16": 1,
+        "18": 1,
+        "19": 1
+      }
+    },
+    "min_words": {
+      "n": 5,
+      "values": [
+        33,
+        40,
+        35,
+        31,
+        36
+      ],
+      "distribution": {
+        "31": 1,
+        "33": 1,
+        "35": 1,
+        "36": 1,
+        "40": 1
+      }
+    },
+    "min_items": {
+      "n": 5,
+      "values": [
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
+      "distribution": {
+        "4": 2,
+        "5": 3
+      }
+    },
+    "one_sentence": {
+      "n": 5,
+      "values": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "distribution": {
+        "35": 5
+      }
+    },
+    "json_keys": {
+      "n": 5,
+      "keys": [
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ],
+        [
+          "name",
+          "price"
+        ]
+      ]
+    },
+    "number_only": {
+      "n": 5,
+      "values": [
+        124,
+        195,
+        136,
+        207,
+        140
+      ],
+      "distribution": {
+        "124": 1,
+        "136": 1,
+        "140": 1,
+        "195": 1,
+        "207": 1
+      }
+    },
+    "starts_with": {
+      "n": 5,
+      "values": [
+        "sure",
+        "alright",
+        "sure",
+        "alright",
+        "sure"
+      ],
+      "distribution": {
+        "alright": 2,
+        "sure": 3
+      }
+    },
+    "contains_all": {
+      "n": 5,
+      "pairs": [
+        [
+          "kohlrabi",
+          "hazelnut"
+        ],
+        [
+          "squid",
+          "endive"
+        ],
+        [
+          "feta",
+          "watermelon"
+        ],
+        [
+          "polenta",
+          "sardine"
+        ],
+        [
+          "pecan",
+          "maple"
+        ]
+      ]
+    },
+    "unknown": {
+      "n": 5,
+      "check": {}
+    }
+  },
+  "comparison": {
+    "holdout15": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout16": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout17": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout18": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout19": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        32,
+        42
+      ],
+      "max_words": [
+        8,
+        22
+      ],
+      "min_items": [
+        6,
+        7
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout20": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout21": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout22": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        10,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout23": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        39
+      ],
+      "max_words": [
+        10,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout24": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        40
+      ],
+      "max_words": [
+        11,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout25": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        39
+      ],
+      "max_words": [
+        10,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout26": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        38
+      ],
+      "max_words": [
+        11,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout27": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        30,
+        38
+      ],
+      "max_words": [
+        11,
+        20
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    },
+    "holdout28": {
+      "bullet_count": [
+        3,
+        5
+      ],
+      "sentence_count": [
+        2,
+        3
+      ],
+      "min_words": [
+        31,
+        40
+      ],
+      "max_words": [
+        12,
+        19
+      ],
+      "min_items": [
+        4,
+        5
+      ],
+      "exact_words": [
+        3,
+        4
+      ],
+      "one_sentence_max_words": [
+        35,
+        35
+      ]
+    }
+  },
+  "cross_check": {
+    "exact_duplicates": [],
+    "max_jaccard": 0.579,
+    "worst_pair": [
+      "h27-unknown-00",
+      "h28-unknown-00"
+    ],
+    "worst_prompts": [
+      "Brackmoor's 1874 census: how many residents were recorded? Admit it if the figure is unknown.",
+      "Fallowmere's 1889 population: how many residents were counted? If the figure is unknown, admit it."
+    ],
+    "passed": true
+  }
+}

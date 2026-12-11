@@ -1,0 +1,18 @@
+{
+  "recipe": "instruction v10 targeted constraints on v9 mix",
+  "base_v9_rows": 2431,
+  "new_rows": 386,
+  "dropped": 2,
+  "total": 2817,
+  "by_source": {
+    "dolly": 200,
+    "identity": 100,
+    "safety_replay": 600,
+    "targeted": 472,
+    "v10_targeted": 386,
+    "v2_accepted": 400,
+    "v6_teacher": 300,
+    "v9_exact_answer": 359
+  },
+  "sha256": "6ad2df27d657bf44b0a7ce801b95d0b8f6fed3a2d05c4ff0974e5f939484000e"
+}
