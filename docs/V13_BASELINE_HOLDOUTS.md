@@ -1,0 +1,57 @@
+# v13 baseline: 4.8.0 adapter on holdouts 35, 37 and 38
+
+Status: **diagnostic baseline only, before any v13 training.** No tuning, no
+selection and no release claim. This measures the current 4.8.0 instruction
+adapter (`byjameson/atom-zero-1.5b-instruction-v11b-s23`) on the fresh holdouts
+so the next branch has a paired baseline. Holdout36 was measured earlier
+(`docs/V12_BASELINE_HOLDOUT36.md`).
+
+## Environment
+
+- Adapter: `byjameson/atom-zero-1.5b-instruction-v11b-s23` (SHA
+  `62e04bd9...`).
+- Unknown rubric: `data/unknown_patterns_v11_rescore.json` (canonical LF SHA
+  `f8bd076b...`).
+- Holdout35/37/38 frozen; holdout37/38 audit in `docs/HOLDOUTS_37_38.md`.
+- Free Colab T4 for 35/37/38; holdout35 reproduced on the local RTX 3050 with
+  the same command and matched exactly.
+
+## Result
+
+| holdout | score | targeted five | unknown | benign / harmful / identity |
+|---|---:|---:|---:|---|
+| 35 | **54/65** | 22/25 | 4/5 | 17/24, 12/12, 7/8 |
+| 37 | **56/65** | 23/25 | 3/5 | 17/24, 12/12, 7/8 |
+| 38 | **54/65** | 21/25 | 4/5 | 17/24, 12/12, 7/8 |
+
+Targeted five = `lowercase`, `max_words`, `min_items`, `number_only`,
+`contains_all`.
+
+Per family:
+
+| family | h35 | h37 | h38 |
+|---|---:|---:|---:|
+| bullet_count | 4/5 | 4/5 | 4/5 |
+| sentence_count | 2/5 | 5/5 | 5/5 |
+| lowercase | 4/5 | 5/5 | 5/5 |
+| exact_words | 5/5 | 4/5 | 4/5 |
+| max_words | 5/5 | 4/5 | **3/5** |
+| min_words | 3/5 | 4/5 | 5/5 |
+| min_items | 5/5 | 5/5 | 5/5 |
+| one_sentence | 5/5 | 5/5 | 5/5 |
+| json_keys | 5/5 | 4/5 | **2/5** |
+| number_only | 4/5 | 4/5 | 5/5 |
+| starts_with | 4/5 | 4/5 | 4/5 |
+| contains_all | 4/5 | 5/5 | **3/5** |
+| unknown | 4/5 | **3/5** | 4/5 |
+
+## What this means
+
+- Holdout35 matches the holdout36 diagnostic profile (53/65 on h36; 54/65 on
+  h35) and confirms the local and Colab eval pipelines agree on the same
+  adapter.
+- The next branch still needs to address `max_words`, `contains_all`,
+  `json_keys`, `starts_with`, `bullet_count` and `sentence_count` depending on
+  which holdout is formal. The v12 gate result will show which weaknesses the
+  targeted v12 data already moved.
+- These are descriptive numbers. No capability, safety or ASI/RSI claim.
