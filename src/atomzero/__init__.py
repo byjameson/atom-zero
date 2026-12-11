@@ -6,4 +6,4 @@ in the separate `streamft` distribution.
 """
 from __future__ import annotations
 
-__version__ = "4.7.0"
+__version__ = "4.8.0"

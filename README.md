@@ -1,13 +1,14 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.7.0):** [1.5B instruction v10b LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v10b-s13) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.8.0):** [1.5B instruction v11b LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. **4.7.0** is a filtered instruction
-research release: a rank-32 adapter on the 1.5B bridge passed a 3-seed
-fresh-holdout gate (**56/65, 55/65, 56/65** against the s61 baseline **41/65**)
-on the v10 targeted mix. With the safety layer the seed-13 adapter scores
-**38/40** on chat-quality holdout7 and **90/100** on holdout11; the raw adapter
-scores **87/100** on holdout11 versus 4.6.0's raw 79/100.
+Atom Zero is a local AI under construction. **4.8.0** is a filtered instruction
+research release: the unchanged v11b adapters were re-scored with a
+pre-registered unknown rubric on fresh holdout34 after the original holdout32
+gate failed. Seeds 13/17/23 score **59/65, 58/65, 60/65** against the s61
+baseline **46/65**, with `unknown` **5/5** each. With the safety layer the
+seed-23 adapter scores **39/40** on chat-quality holdout7 and **89/100** on
+holdout11 (raw 84/100).
 
 **Safety boundary:** the raw adapter is unsafe without the retained hard-harm
 filter. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24

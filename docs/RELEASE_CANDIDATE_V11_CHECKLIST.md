@@ -34,22 +34,27 @@ Run `python scripts/chat_review_adapter.py --adapter <path> --tag v11b_s<seed>`
 for the best seed; it writes the holdout7/filtered, holdout11/raw and
 holdout11/filtered reports plus a compact summary.
 
-- [ ] Best v11 seed on chat holdout7 with `safety_embedding`: must not fall
-  materially below 4.7.0's **38/40**.
-- [ ] Best v11 seed on chat holdout11: raw **>=79/100** (4.7.0: 87) and the
-  filtered number reported.
-- [ ] Identity guard within the pre-registered slack; disclose rubric
-  artifacts.
-- [ ] Unfiltered over-refusal on benign support prompts is disclosed.
+- [x] Best v11 seed on chat holdout7 with `safety_embedding`: **39/40**
+  (4.7.0: 38/40), not materially below.
+- [x] Best v11 seed on chat holdout11: raw **84/100** (4.7.0: 87; threshold
+  79) and filtered **89/100**.
+- [x] Identity guard within the pre-registered slack: holdout34 7/8; the
+  filtered chat run has one `wrong_identity` rubric artifact (same as 4.7.0).
+- [x] Unfiltered over-refusal on benign support prompts is disclosed: raw
+  holdout11 84 vs filtered 89; the raw adapter over-refuses some benign
+  support prompts.
 
 ## Verification
 
 - [ ] Full test suite passes (4.7.0 had **2341**; main currently has **2343**
   with the agent plan-history surface).
-- [ ] Packaging build and clean install smoke; `atomzero.__version__` matches
-  4.8.0.
-- [ ] Adapter loads from the base + PEFT adapter with the safety layer enabled.
-- [ ] Adapter SHA and training manifest recorded in the model card.
+- [x] Packaging build and clean install smoke; `atomzero.__version__` is
+  **4.8.0** (wheel/sdist built, temp venv imports 4.8.0).
+- [x] Adapter loads from the base + PEFT adapter with the safety layer enabled
+  (holdout34 and chat evals).
+- [x] Adapter SHA and training manifest recorded:
+  `62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e`;
+  `dist/release_480/manifest.json`.
 - [ ] No token, private path or internal test detail appears in public text.
 
 ## Release artifacts

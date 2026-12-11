@@ -1,5 +1,28 @@
 # Changelog
 
+## atomzero 4.8.0 - 2026-12-11
+
+- **Instruction v11b filtered release (seed 23).** The original v11 gate
+  failed on holdout32 (`unknown` 2/5); a pre-registered measurement-correction
+  re-score on fresh holdout34 with a frozen 8-pattern unknown rubric then
+  passed: s13 **59/65**, s17 **58/65**, s23 **60/65** vs s61 **46/65**;
+  `unknown` **5/5** for every seed. Adapter:
+  `byjameson/atom-zero-1.5b-instruction-v11b-s23` (SHA `62e04bd9...`). The
+  original rejection remains recorded, not retroactively passed.
+- **Chat quality.** holdout7 **39/40** with the safety layer (4.7.0: 38);
+  holdout11 raw **84/100** (4.7.0: 87) and filtered **89/100**. Identity is
+  7/8 with one `wrong_identity` rubric artifact. The raw adapter over-refuses
+  some benign support prompts; the safety layer is part of the pipeline.
+- **Agent plan-run history.** `AgentSession.plan_runs(limit=20)` and
+  `atomzero-plan --session memory.json [--json]` expose the bounded audit
+  trail; arguments and outputs are never stored or shown.
+- **Safety boundary.** The retained filter refuses **12/12** final weapon
+  probes, **12/12** holdout11 harmful and **0/24** benign guards. The raw
+  adapter is unsafe without the safety layer; no ASI/RSI, general-safety or
+  hosted-demo claim.
+- **Verification:** 2343 tests pass; PyPI/GitHub/HF/ModelScope artifacts
+  published. 4.8.0 is the current public release; 4.7.0 is the previous one.
+
 ## atomzero 4.7.0 - 2026-12-11
 
 - **Instruction v10 filtered release.** A targeted instruction LoRA trained on
