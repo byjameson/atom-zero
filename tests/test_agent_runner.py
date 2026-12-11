@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from atomzero.agent_runner import RunnerError, prepare, run_packet, verify
+from atomzero.agent_runner import RunnerError, main, prepare, run_packet, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = {
@@ -62,6 +62,43 @@ def test_prepare_requires_opt_in_packet_fields(tmp_path):
                 repo_root=tmp_path)
 
 
+@pytest.mark.parametrize("check", [
+    "pytest:/tmp/escape.py",
+    "pytest:tests/../../escape.py",
+    r"pytest:C:\temp\escape.py",
+    r"pytest:\\server\share\escape.py",
+    "pytest:~/escape.py",
+    "shell:echo nope",
+    "manual:",
+])
+def test_prepare_rejects_unsafe_checks_before_worktree(tmp_path, check):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError):
+        prepare({**PACKET, "checks": [check]}, repo_root=repo, base="master",
+                worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
+
+
+def test_cli_rejects_unsafe_check_before_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    packet = tmp_path / "packet.json"
+    packet.write_text(
+        json.dumps({**PACKET, "checks": ["pytest:../escape.py"]}),
+        encoding="utf-8")
+    wt = tmp_path / "wt"
+    result = subprocess.run(
+        [sys.executable, "-m", "atomzero.agent_runner", "prepare",
+         "--packet", str(packet), "--repo", str(repo), "--base", "master",
+         "--worktree-root", str(wt), "--branch", "agent/test", "--opt-in"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+        env={"PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": "utf-8"},
+        check=False)
+    assert result.returncode == 2
+    assert "check target" in result.stderr
+    assert not wt.exists()
+
+
 def _commit(wt, path, message):
     subprocess.run(["git", "add", path], cwd=wt, check=True)
     subprocess.run(["git", "commit", "-qm", message], cwd=wt, check=True)
@@ -90,6 +127,81 @@ def test_verify_rejects_out_of_scope(tmp_path):
     result = verify(PACKET, worktree=wt, base="master")
     assert result["ok"] is False
     assert result["out_of_scope"] == ["extra.txt"]
+
+
+def test_verify_skips_gate_when_out_of_scope(tmp_path, monkeypatch):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    prepare(PACKET, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    (wt / "a.txt").write_text("changed\n", encoding="utf-8")
+    (wt / "extra.txt").write_text("leak\n", encoding="utf-8")
+
+    def boom(*args, **kwargs):
+        raise AssertionError("gate must not run for out-of-scope changes")
+
+    monkeypatch.setattr("atomzero.agent_runner.evaluate_gate", boom)
+    result = verify(PACKET, worktree=wt, base="master")
+    assert result["status"] == "failed"
+    assert result["ok"] is False
+    assert result["out_of_scope"] == ["extra.txt"]
+    assert result["gate"]["skipped"] is True
+
+
+def test_verify_handles_path_with_spaces(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / "space name.txt").write_text("base\n", encoding="utf-8")
+    _commit(repo, "space name.txt", "add spaced file")
+    wt = tmp_path / "wt"
+    packet = {**PACKET, "allowed_files": ["space name.txt"]}
+    prepare(packet, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    (wt / "space name.txt").write_text("changed\n", encoding="utf-8")
+    result = verify(packet, worktree=wt, base="master")
+    assert result["ok"] is True
+    assert result["changed_files"] == ["space name.txt"]
+    assert result["out_of_scope"] == []
+
+
+def test_verify_expands_new_file_in_new_directory(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    packet = {**PACKET, "allowed_files": ["new dir/new file.txt"]}
+    prepare(packet, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    (wt / "new dir").mkdir()
+    (wt / "new dir" / "new file.txt").write_text("new\n", encoding="utf-8")
+    result = verify(packet, worktree=wt, base="master")
+    assert result["ok"] is True
+    assert result["changed_files"] == ["new dir/new file.txt"]
+    assert result["out_of_scope"] == []
+
+
+def test_verify_tracks_both_sides_of_rename(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    packet = {**PACKET, "allowed_files": ["a.txt", "renamed a.txt"]}
+    prepare(packet, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    subprocess.run(["git", "mv", "a.txt", "renamed a.txt"], cwd=wt, check=True)
+    result = verify(packet, worktree=wt, base="master")
+    assert result["ok"] is True
+    assert result["changed_files"] == ["a.txt", "renamed a.txt"]
+    assert result["out_of_scope"] == []
+
+
+def test_verify_tracks_both_sides_of_committed_rename(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    packet = {**PACKET, "allowed_files": ["a.txt", "renamed a.txt"]}
+    prepare(packet, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    subprocess.run(["git", "mv", "a.txt", "renamed a.txt"], cwd=wt, check=True)
+    _commit(wt, "renamed a.txt", "rename")
+    result = verify(packet, worktree=wt, base="master")
+    assert result["ok"] is True
+    assert result["changed_files"] == ["a.txt", "renamed a.txt"]
+    assert result["out_of_scope"] == []
 
 
 def test_verify_includes_committed_allowed_change(tmp_path):
@@ -188,3 +300,25 @@ def test_cli_prepare_requires_opt_in(tmp_path):
         check=False)
     assert result.returncode == 2
     assert "opt-in" in result.stderr
+
+
+def test_cli_parses_repeatable_runner_args(tmp_path, monkeypatch):
+    packet = tmp_path / "packet.json"
+    packet.write_text(json.dumps(PACKET), encoding="utf-8")
+    captured = {}
+
+    def fake_run_packet(packet, **kwargs):
+        captured["packet"] = packet
+        captured.update(kwargs)
+        return {"status": "prepared"}
+
+    monkeypatch.setattr("atomzero.agent_runner.run_packet", fake_run_packet)
+    code = main([
+        "run", "--packet", str(packet), "--repo", str(tmp_path), "--opt-in",
+        "--runner", "opencode", "--runner-arg", "run",
+        "--runner-arg=--dir", "--runner-arg={worktree}",
+        "--runner-arg=implement",
+    ])
+    assert code == 0
+    assert captured["runner_command"] == [
+        "opencode", "run", "--dir", "{worktree}", "implement"]

@@ -18,17 +18,49 @@ import re
 import shlex
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from atomzero.evaluation import evaluate_gate
 
 __all__ = ["RunnerError", "prepare", "run_packet", "verify"]
 
 _BRANCH_RE = re.compile(r"\A[A-Za-z0-9._/-]{1,80}\Z")
+_CHECK_KINDS = frozenset({"pytest", "aisc", "manual"})
 
 
 class RunnerError(ValueError):
     pass
+
+
+def _repository_relative(value: str, label: str) -> None:
+    normalized = value.replace("\\", "/")
+    windows = PureWindowsPath(value)
+    if (windows.drive or windows.root or windows.is_absolute()
+            or PurePosixPath(value).is_absolute()
+            or normalized.startswith("//")):
+        raise RunnerError(f"{label} is not repository-relative: {value}")
+    parts = normalized.split("/")
+    if ".." in parts:
+        raise RunnerError(f"{label} must not contain '..': {value}")
+    if any(part.startswith("~") for part in parts):
+        raise RunnerError(f"{label} must not use '~': {value}")
+
+
+def _check_entry(value) -> dict:
+    if not isinstance(value, str) or not value.strip():
+        raise RunnerError("packet.checks entries must be non-empty strings")
+    check = value.strip()
+    kind, separator, target = check.partition(":")
+    kind = kind.strip().lower()
+    target = target.strip()
+    if not separator or not kind:
+        raise RunnerError(f"check must be kind:target: {value}")
+    if kind not in _CHECK_KINDS:
+        raise RunnerError(f"unknown check kind: {kind}")
+    if not target:
+        raise RunnerError(f"{kind} check requires a non-empty target")
+    _repository_relative(target, "check target")
+    return {"name": target, "kind": kind, "target": target, "check": check}
 
 
 def _packet(packet: dict) -> dict:
@@ -53,6 +85,8 @@ def _packet(packet: dict) -> dict:
         path = Path(str(value))
         if path.is_absolute() or ".." in path.parts or not str(path).strip():
             raise RunnerError(f"allowed file is not repository-relative: {value}")
+    for value in checks:
+        _check_entry(value)
     return packet
 
 
@@ -108,28 +142,33 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
 
 def _changed_files(worktree: Path, base: str = "main") -> list[str]:
     files = set()
-    committed = _git(["diff", "--name-only", f"{base}...HEAD"], cwd=worktree)
+
+    def add(value: str) -> None:
+        normalized = value.replace("\\", "/")
+        if normalized and normalized != ".agent-task.json":
+            files.add(normalized)
+
+    committed = _git(
+        ["diff", "--name-only", "--no-renames", "-z", f"{base}...HEAD"],
+        cwd=worktree)
     if committed.returncode != 0:
         raise RunnerError(
             "git diff failed: " + (committed.stderr or "").strip())
-    for line in committed.stdout.splitlines():
-        path = line.strip().replace("\\", "/")
-        if path and path != ".agent-task.json":
-            files.add(path)
-    completed = _git(["status", "--porcelain"], cwd=worktree)
+    for value in committed.stdout.split("\0"):
+        add(value)
+    completed = _git(["status", "--porcelain", "-z", "-uall"], cwd=worktree)
     if completed.returncode != 0:
         raise RunnerError(
             "git status failed: " + (completed.stderr or "").strip())
-    for line in completed.stdout.splitlines():
-        if not line.strip():
+    entries = iter(completed.stdout.split("\0"))
+    for entry in entries:
+        if len(entry) < 4:
             continue
-        path = line[3:].strip()
-        if " -> " in path:
-            path = path.split(" -> ", 1)[1]
-        normalized = path.replace("\\", "/")
-        if normalized == ".agent-task.json":
-            continue
-        files.add(normalized)
+        status = entry[:2]
+        add(entry[3:])
+        if "R" in status or "C" in status:
+            # Rename/copy entries carry the original path as a second field.
+            add(next(entries, ""))
     return sorted(files)
 
 
@@ -143,26 +182,34 @@ def verify(packet: dict, *, worktree, base: str = "main",
     changed = _changed_files(path, base)
     allowed = {str(value).replace("\\", "/") for value in packet["allowed_files"]}
     out_of_scope = [name for name in changed if name not in allowed]
-    checks = [{"name": item.split(":", 1)[-1], "kind": item.split(":", 1)[0],
-               "target": item.split(":", 1)[-1], "check": item}
-              for item in packet["checks"]]
-    # evaluate_gate expects kind/target, not the combined check string.
-    normalized = []
-    for item in checks:
-        normalized.append({"name": item["name"], "kind": item["kind"],
-                           "target": item["target"]})
-    try:
-        gate = evaluate_gate(
-            normalized, project_root=path, aisc_path=aisc_path, timeout=timeout)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        gate = {"ok": False, "checks": [],
+    if out_of_scope:
+        gate = {"ok": False, "skipped": True, "reason": "out_of_scope",
+                "checks": [],
                 "summary": {"total": 0, "passed": 0, "failed": 0,
                             "manual_required": 0},
-                "error": f"{type(exc).__name__}: {exc}",
                 "auto_apply": False, "weights_changed": False,
                 "method": "allowlisted_evaluation_gate_v1"}
+    else:
+        normalized = []
+        for value in packet["checks"]:
+            item = _check_entry(value)
+            # evaluate_gate expects kind/target, not the combined check string.
+            normalized.append({"name": item["name"], "kind": item["kind"],
+                               "target": item["target"]})
+        try:
+            gate = evaluate_gate(
+                normalized, project_root=path, aisc_path=aisc_path,
+                timeout=timeout)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            gate = {"ok": False, "checks": [],
+                    "summary": {"total": 0, "passed": 0, "failed": 0,
+                                "manual_required": 0},
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "auto_apply": False, "weights_changed": False,
+                    "method": "allowlisted_evaluation_gate_v1"}
     if archive is not None:
-        from atomzero.evaluation import archive_report, load_archive, write_archive
+        from atomzero.evaluation import (
+            archive_report, load_archive, write_archive)
         entries = load_archive(archive)
         entry = archive_report(gate)
         entries.append(entry)
@@ -254,6 +301,10 @@ def main(argv=None) -> int:
     parser.add_argument("--base", default="main")
     parser.add_argument("--branch", default="")
     parser.add_argument("--runner", default="")
+    parser.add_argument(
+        "--runner-arg", action="append", default=[], metavar="VALUE",
+        help="argument passed to the runner command; repeatable "
+             "(use --runner-arg=VALUE when VALUE starts with '-')")
     parser.add_argument("--aisc-path", default=os.environ.get("AISC_PATH", ""))
     parser.add_argument("--archive", default="")
     parser.add_argument("--opt-in", action="store_true")
@@ -269,9 +320,14 @@ def main(argv=None) -> int:
                 worktree_root=args.worktree_root or None,
                 branch=args.branch or None)
         elif args.command == "run":
+            runner_command = None
+            if args.runner:
+                runner_command = shlex.split(args.runner) + list(args.runner_arg)
+            elif args.runner_arg:
+                raise RunnerError("--runner-arg requires --runner")
             result = run_packet(
                 packet, opt_in=args.opt_in, repo_root=args.repo,
-                runner_command=args.runner or None, base=args.base,
+                runner_command=runner_command, base=args.base,
                 worktree_root=args.worktree_root or None,
                 branch=args.branch or None, aisc_path=args.aisc_path,
                 archive=args.archive or None)
