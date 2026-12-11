@@ -52,20 +52,24 @@ guard 12/12 vs 11/12). Formal chat/identity review must use seed 13.
 - [x] Adapter SHA and training manifest recorded: adapter
   `f7256e7dc32ebaf67df979405dce19c15b4c63588a13182b35ffd0146b2d3f14`,
   `dist/release_470/manifest.json`.
-- [ ] No token, private path or internal test detail appears in public text.
+- [x] No token, private path or internal test detail appears in public text
+  (scan of the release notes, adapter card, site and social drafts).
 
 ## Release artifacts
 
 - [x] Version bump to 4.7.0 in `pyproject.toml`, `src/atomzero/__init__.py` and
   `CHANGELOG.md`; smoke version test updated.
-- [ ] Release notes state the filtered-pipeline claim and the raw-adapter
+- [x] Release notes state the filtered-pipeline claim and the raw-adapter
   limitation; no ASI/RSI, general-safety or hosted-demo claim.
-- [ ] HF adapter/model card, GitHub release/tag, PyPI package, ModelScope
-  mirror, project site and sponsor page.
-- [ ] New Medium/dev.to/LinkedIn/X posts (not edits of older posts) with
-  concrete usage examples and limitations; profile bios updated only where
-  they still describe 4.6.0.
-- [ ] No platform rejection retried with an alternate/evasion account.
+- [x] HF adapter/model card (`byjameson/atom-zero-1.5b-instruction-v10b-s13`,
+  LFS SHA `f7256e7d...`), GitHub release/tag `v4.7.0`, PyPI 4.7.0, project
+  site 4.7.0 (`gh-pages` `6b49aa4`) and sponsor page (no change needed).
+- [ ] ModelScope mirror upload: in progress (slow link); verify before calling
+  the release complete.
+- [x] New dev.to/LinkedIn/X posts (not edits) with usage examples and
+  limitations; Medium skipped because the account shows an investigation /
+  rules violation. Profile bios updated to 4.7.0.
+- [x] No platform rejection retried with an alternate/evasion account.
 
 ## Claim boundary
 

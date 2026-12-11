@@ -8,7 +8,7 @@ hosted-demo claim.
 ## Release identity
 
 - Version: **4.7.0**
-- GitHub release: `v4.7.0`, tag object `TAG_SHA_TBD`
+- GitHub release: `v4.7.0`, tag object `734c75a7a2fd...`
 - Adapter: `byjameson/atom-zero-1.5b-instruction-v10b-s13`
 - Adapter SHA-256:
   `f7256e7dc32ebaf67df979405dce19c15b4c63588a13182b35ffd0146b2d3f14`
@@ -47,13 +47,16 @@ identity miss is a rubric false positive.
 
 Published on 2026-12-11 from the logged-in browser session:
 
-- dev.to: DEVTO_URL_TBD
-- Medium: MEDIUM_URL_TBD
-- LinkedIn: LINKEDIN_URL_TBD
-- X: X_URL_TBD
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-470-a-small-instruction-adapter-that-follows-exact-formats-3oc3
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7537126530913738752/
+- X: https://x.com/aigokhan/status/2131361950131261699
+- Medium: **skipped** - the account shows "under investigation or found in
+  violation of the Medium Rules"; per the rule, no retry and no alternate
+  account.
 
 Profiles updated to 4.7.0: LinkedIn headline, X bio, dev.to bio and GitHub
-bio. Medium has no bio to update. Details: `docs/SOCIAL_4.7.0_POSTS.md`.
+bio. Medium has no bio to update. Site: `gh-pages` commit `6b49aa4`, live page
+serves 4.7.0. Details: `docs/SOCIAL_4.7.0_POSTS.md`.
 
 ## Resources
 

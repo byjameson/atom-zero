@@ -103,6 +103,18 @@ def _strip_front_matter(text: str) -> str:
     return text
 
 
+def _modelscope_exists(repo: str) -> bool:
+    """Return True when the ModelScope model page already answers 200."""
+    try:
+        request = urllib.request.Request(
+            f"https://modelscope.cn/api/v1/models/{repo}",
+            headers={"User-Agent": "atomzero-release"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.status == 200
+    except Exception:
+        return False
+
+
 def publish_modelscope(execute: bool) -> dict:
     if not execute:
         return {"target": "modelscope", "status": "dry-run",
@@ -112,10 +124,11 @@ def publish_modelscope(execute: bool) -> dict:
 
     api = HubApi()
     api.login(modelscope_token())
-    try:
-        api.create_model(ADAPTER_REPO)
-    except Exception as exc:  # already exists is acceptable
-        print(f"modelscope create_model: {exc}")
+    if not _modelscope_exists(ADAPTER_REPO):
+        try:
+            api.create_model(ADAPTER_REPO)
+        except Exception as exc:  # already exists is acceptable
+            print(f"modelscope create_model: {exc}")
     api.upload_folder(repo_id=ADAPTER_REPO, folder_path=str(ADAPTER))
     card = ADAPTER / "README.md"
     stripped = _strip_front_matter(card.read_text(encoding="utf-8"))

@@ -1,8 +1,17 @@
 # Atom Zero 4.7.0 social posts and profile updates
 
-Status: **draft before publication.** New posts only; do not edit older posts.
-No tokens, private paths, internal test names or process details. Fill the URL
-column after each post is published.
+Status: **published 2026-12-11** (dev.to, LinkedIn, X; Medium skipped due to
+account restriction). New posts only; older posts were not edited. No tokens,
+private paths, internal test names or process details.
+
+## Published
+
+| platform | URL |
+|---|---|
+| dev.to | https://dev.to/mycute_97b39c4e34027570f9/atom-zero-470-a-small-instruction-adapter-that-follows-exact-formats-3oc3 |
+| LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7537126530913738752/ |
+| X | https://x.com/aigokhan/status/2131361950131261699 |
+| Medium | skipped: account under investigation / Medium Rules violation |
 
 ## Release facts (use these, no more)
 
@@ -43,17 +52,17 @@ Body outline:
    over-refuses and is unsafe without the filter.
 6. Try it: install command, adapter id, links.
 
-Tags: `opensource`, `ai`, `llm`, `localfirst`.
+Tags: `opensource`, `ai`, `llm`, `programming`.
 
-URL: pending
+URL: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-470-a-small-instruction-adapter-that-follows-exact-formats-3oc3
 
 ## Medium
 
-Import the dev.to article (same content) or post a shortened version with the
-same numbers and examples. Do not include private test details. If Medium
-limits the account, skip without retrying.
+**Skipped.** Medium shows "Your account is under investigation or was found in
+violation of the Medium Rules"; import is blocked. Per the rule, do not retry
+and do not use an alternate account.
 
-URL: pending
+URL: skipped
 
 ## LinkedIn
 
@@ -77,27 +86,31 @@ Draft:
 > Adapter: byjameson/atom-zero-1.5b-instruction-v10b-s13
 > Release: https://github.com/byjameson/atom-zero/releases/tag/v4.7.0
 
-URL: pending
+URL: https://www.linkedin.com/feed/update/urn:li:activity:7537126530913738752/
 
 ## X
 
-Draft (single post or 3-post thread):
+Published text:
 
-> Atom Zero 4.7.0 is out. A filtered 1.5B instruction adapter for local use.
->
-> 3-seed fresh holdout: 56/65, 55/65, 56/65 vs 41. Exact sentence counts 4/5,
-> number-only 5/5, bullets 5/5. Chat holdout7 38/40 with the safety layer.
->
-> Raw adapter is unsafe without the filter. No ASI/RSI claim.
+> Atom Zero 4.7.0: a filtered 1.5B instruction adapter for local use.
+> 3-seed fresh holdout 56/55/56 vs 41; sentence counts 4/5, number-only 5/5, bullets 5/5. Chat holdout7 38/40 with the safety layer.
+> Raw adapter unsafe without the filter. No ASI/RSI claim.
 > https://github.com/byjameson/atom-zero/releases/tag/v4.7.0
 
-URL: pending
+URL: https://x.com/aigokhan/status/2131361950131261699
 
 ## Profile updates
 
-- LinkedIn headline and X bio: change 4.6.0 -> **4.7.0** and mention the v10b
-  instruction adapter; keep the 4.5.0 identity and 4.4.0 code lines.
-- dev.to bio and GitHub bio: same version update.
+Done 2026-12-11:
+
+- LinkedIn headline: "Building Atom Zero **4.7.0**: filtered 1.5B instruction
+  adapter + 4.4.0 code LoRA..." (was 4.6.0).
+- X bio: "Building Atom Zero **4.7.0**: a filtered 1.5B instruction adapter.
+  4.5.0 identity adapter + 4.4.0 code LoRA..." (was 4.6.0).
+- dev.to bio: "Atom Zero: a local, Apache-2.0 model family. **4.7.0** is a
+  filtered 1.5B instruction adapter..." (was 4.6.0).
+- GitHub profile bio: "Building Atom Zero **4.7.0**: a filtered 1.5B
+  instruction adapter..." (was 4.6.0).
 - Medium has no bio to update.
 
 ## Replies
