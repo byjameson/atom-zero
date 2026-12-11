@@ -21,7 +21,8 @@ is not actionable.
 
 ## Verification
 
-- [ ] Full test suite passes (`pytest tests -q`).
+- [x] Full test suite passes: **2328 passed in 424.61s** (2026-12-11,
+  `pytest tests -q`). Re-run after any further code change.
 - [ ] Packaging build and install smoke (`python -m build`; install the wheel
   in a clean environment; `atomzero --help`, `atomzero-chat --help`).
 - [ ] Adapter loads from the base + PEFT adapter; the filter is applied in the
