@@ -2,8 +2,7 @@
 
 Status: **4.7.0 published 2026-12-11** to PyPI, Hugging Face, ModelScope and
 GitHub. This is a filtered instruction v10 research release. Social/profile/site
-updates are recorded below once complete. No ASI/RSI, general-safety or
-hosted-demo claim.
+updates are recorded below. No ASI/RSI, general-safety or hosted-demo claim.
 
 ## Release identity
 
@@ -20,7 +19,7 @@ hosted-demo claim.
 |---|---|---|
 | PyPI | https://pypi.org/project/atomzero/4.7.0/ | JSON shows 4.7.0 and both wheel/sdist |
 | Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v10b-s13 | adapter LFS SHA matches `f7256e7d...` |
-| ModelScope | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v10b-s13 | API/page HTTP 200 |
+| ModelScope | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v10b-s13 | adapter download SHA-256 matches `f7256e7d...` |
 | GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.7.0 | release API returns v4.7.0 |
 
 ## Results carried by the release

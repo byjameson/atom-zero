@@ -64,8 +64,8 @@ guard 12/12 vs 11/12). Formal chat/identity review must use seed 13.
 - [x] HF adapter/model card (`byjameson/atom-zero-1.5b-instruction-v10b-s13`,
   LFS SHA `f7256e7d...`), GitHub release/tag `v4.7.0`, PyPI 4.7.0, project
   site 4.7.0 (`gh-pages` `6b49aa4`) and sponsor page (no change needed).
-- [ ] ModelScope mirror upload: in progress (slow link); verify before calling
-  the release complete.
+- [x] ModelScope mirror upload: adapter and model card verified (downloaded
+  adapter SHA-256 matches `f7256e7d...`).
 - [x] New dev.to/LinkedIn/X posts (not edits) with usage examples and
   limitations; Medium skipped because the account shows an investigation /
   rules violation. Profile bios updated to 4.7.0.
