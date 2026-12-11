@@ -1,10 +1,10 @@
 # Pre-registration: instruction v9 (exact-answer constraints, one seed, Kaggle)
 
-Status: **active 2026-12-11, after v8 reached 54/65 on the formal holdout and
-missed the frozen 55 bar by one point.** This branch adds exact-answer rows
-for the three remaining weak families and trains one seed on the free Kaggle
-T4. 4.6 remains unreleased; 4.5.0 is the latest release. No ASI/RSI or
-general-safety claim follows.
+Status: **passed 2026-12-11** (single-seed filtered research candidate). See
+`docs/PASS_INSTRUCTION_V9.md` and `research/results/instruction_v9_gate.json`.
+This branch adds exact-answer rows for the three remaining weak families and
+trains one seed on the free Kaggle T4. 4.6 remains unreleased; 4.5.0 is the
+latest release. No ASI/RSI or general-safety claim follows.
 
 ## Why v9
 
