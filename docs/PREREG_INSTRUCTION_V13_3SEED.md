@@ -1,8 +1,10 @@
 # Pre-registration: instruction v13 3-seed format expansion
 
-Status: **data frozen 2026-12-12; training not started.** This is a 3-seed
-research candidate gate, not a release. 4.8.0 remains the current public
-release after the v12 rejection. No ASI/RSI or general-safety claim.
+Status: **stage-1 no-go 2026-12-12; branch closed.** Seed 13 scored 57/65 on
+diagnostic holdout37 (threshold 59) and the benign guard fell 17/24 -> 13/24,
+so seeds 17/23 and the formal holdout38 were not run
+(`docs/REJECT_INSTRUCTION_V13_STAGE1.md`). 4.8.0 remains the current public
+release. No ASI/RSI or general-safety claim.
 
 ## Why this branch
 

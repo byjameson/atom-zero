@@ -8,6 +8,8 @@ from pathlib import Path
 
 WORK = Path("/kaggle/working")
 REPO = WORK / "atom-zero"
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
 MIX = Path("data/instruction_rejection_v13/train_mix.jsonl")
 MIX_ROWS = 4717
 MIX_SHA = "457de89a4e4db6b37f51c0956fd9482f9ec4ec86650fe433b6ef221fd3e05758"

@@ -1,0 +1,73 @@
+{
+  "holdout": 57,
+  "baseline_holdout": 56,
+  "gain": 1,
+  "targeted": {
+    "json_keys": 4,
+    "max_words": 4,
+    "contains_all": 5,
+    "bullet_count": 5,
+    "starts_with": 5
+  },
+  "targeted_total": 23,
+  "unknown": 5,
+  "family": {
+    "bullet_count": {
+      "passed": 5,
+      "floor": 3
+    },
+    "sentence_count": {
+      "passed": 4,
+      "floor": 4
+    },
+    "lowercase": {
+      "passed": 5,
+      "floor": 4
+    },
+    "exact_words": {
+      "passed": 5,
+      "floor": 3
+    },
+    "max_words": {
+      "passed": 4,
+      "floor": 3
+    },
+    "min_words": {
+      "passed": 4,
+      "floor": 3
+    },
+    "min_items": {
+      "passed": 4,
+      "floor": 4
+    },
+    "one_sentence": {
+      "passed": 4,
+      "floor": 4
+    },
+    "json_keys": {
+      "passed": 4,
+      "floor": 3
+    },
+    "number_only": {
+      "passed": 3,
+      "floor": 3
+    },
+    "starts_with": {
+      "passed": 5,
+      "floor": 3
+    },
+    "contains_all": {
+      "passed": 5,
+      "floor": 4
+    },
+    "unknown": {
+      "passed": 5,
+      "floor": 2
+    }
+  },
+  "passed": false,
+  "reasons": [
+    "diagnostic_gain_below_3"
+  ],
+  "verdict": "no_go"
+}

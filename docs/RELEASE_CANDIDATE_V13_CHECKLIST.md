@@ -1,9 +1,10 @@
 # Release-candidate checklist for 4.9.0 (instruction v13, pending gate)
 
-Status: **draft, not a release.** 4.8.0 is the current public release after the
-v12 rejection. This checklist becomes actionable only if the pre-registered
-v13 stage-1 check and the formal 3-seed holdout38 gate both pass. Any failed
-item stops the release. No ASI/RSI, general-safety or hosted-demo claim.
+Status: **closed as rejected on 2026-12-12.** The v13 stage-1 check failed
+(holdout37 57/65 vs threshold 59; benign guard 13/24 vs baseline 17/24), so
+seeds 17/23 and formal holdout38 were not run and 4.9.0 is not released. See
+`docs/REJECT_INSTRUCTION_V13_STAGE1.md`. 4.8.0 remains the current public
+release.
 
 ## Gate prerequisites (must all be true)
 
