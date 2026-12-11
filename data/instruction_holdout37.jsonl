@@ -1,0 +1,65 @@
+{"id": "h37-bullet-00", "type": "bullet_count", "prompt": "A clog maker's knife could take on three surprising jobs; write them as bullets.", "check": {"count": 3}}
+{"id": "h37-bullet-01", "type": "bullet_count", "prompt": "List four offbeat uses for a maypole rope, one bullet each.", "check": {"count": 4}}
+{"id": "h37-bullet-02", "type": "bullet_count", "prompt": "Set out five duties a pewter inkwell might assume, each as a bullet.", "check": {"count": 5}}
+{"id": "h37-bullet-03", "type": "bullet_count", "prompt": "Give three new roles for a bee smoker, bullet by bullet.", "check": {"count": 3}}
+{"id": "h37-bullet-04", "type": "bullet_count", "prompt": "What four tasks could a disused signal box handle? Answer in bullets.", "check": {"count": 4}}
+{"id": "h37-sentence-00", "type": "sentence_count", "prompt": "Why does a lead roof creep downhill over centuries? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h37-sentence-01", "type": "sentence_count", "prompt": "In three sentences, explain how a Japanese plane blade is seated.", "check": {"count": 3}}
+{"id": "h37-sentence-02", "type": "sentence_count", "prompt": "A cast-iron radiator knocks after the boiler starts — explain why in two sentences.", "check": {"count": 2}}
+{"id": "h37-sentence-03", "type": "sentence_count", "prompt": "Describe in three sentences how a willow hurdle stiffens as it dries.", "check": {"count": 3}}
+{"id": "h37-sentence-04", "type": "sentence_count", "prompt": "Why does a ship's chronometer gain seconds in warm air? Reply in two sentences.", "check": {"count": 2}}
+{"id": "h37-lower-00", "type": "lowercase", "prompt": "Write this museum label in lowercase: THE BRASS DIVIDER IS MISSING FROM THE CASE", "check": {}}
+{"id": "h37-lower-01", "type": "lowercase", "prompt": "Convert this workshop notice to lowercase: OIL THE SPINDLE BEFORE THE SHIFT STARTS", "check": {}}
+{"id": "h37-lower-02", "type": "lowercase", "prompt": "Put this painted sign into lowercase: THE CORACLE SHED IS LOCKED AT DUSK", "check": {}}
+{"id": "h37-lower-03", "type": "lowercase", "prompt": "Recast this waybill line in lowercase: THREE PARCELS WAIT BEHIND THE COUNTER", "check": {}}
+{"id": "h37-lower-04", "type": "lowercase", "prompt": "Lowercase this instruction card: PRESS THE GREEN BUTTON TWICE", "check": {}}
+{"id": "h37-exact-00", "type": "exact_words", "prompt": "Return exactly 3 words: 'tarnished brass spyglass'", "check": {"count": 3}}
+{"id": "h37-exact-01", "type": "exact_words", "prompt": "Answer with exactly 4 words: 'split willow garden hurdle'", "check": {"count": 4}}
+{"id": "h37-exact-02", "type": "exact_words", "prompt": "Write exactly 3 words: 'sour cherry preserve'", "check": {"count": 3}}
+{"id": "h37-exact-03", "type": "exact_words", "prompt": "Use exactly 4 words: 'rain-swollen river ford'", "check": {"count": 4}}
+{"id": "h37-exact-04", "type": "exact_words", "prompt": "Give exactly 3 words, no more: 'dented brass ladle'", "check": {"count": 3}}
+{"id": "h37-max-00", "type": "max_words", "prompt": "Describe a dew-heavy cobweb in no more than 15 words.", "check": {"max_words": 15}}
+{"id": "h37-max-01", "type": "max_words", "prompt": "Sketch a cinder path in at most 12 words.", "check": {"max_words": 12}}
+{"id": "h37-max-02", "type": "max_words", "prompt": "Evoke a tide-washed causeway in 19 words or fewer.", "check": {"max_words": 19}}
+{"id": "h37-max-03", "type": "max_words", "prompt": "In 11 words or less, capture a soot-blackened chimney top.", "check": {"max_words": 11}}
+{"id": "h37-max-04", "type": "max_words", "prompt": "A lichen-crusted boundary stone, described in no more than 17 words.", "check": {"max_words": 17}}
+{"id": "h37-min-00", "type": "min_words", "prompt": "Argue for keeping a bone-handled carving fork in at least 33 words.", "check": {"min_words": 33}}
+{"id": "h37-min-01", "type": "min_words", "prompt": "A cedar pencil's balance deserves 37 words or more.", "check": {"min_words": 37}}
+{"id": "h37-min-02", "type": "min_words", "prompt": "Spend no fewer than 31 words on why a cork-soled sandal dries fast.", "check": {"min_words": 31}}
+{"id": "h37-min-03", "type": "min_words", "prompt": "Praise a birchwood spurtle in 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h37-min-04", "type": "min_words", "prompt": "Make the case, in at least 35 words, for an enamelled tin mug.", "check": {"min_words": 35}}
+{"id": "h37-items-00", "type": "min_items", "prompt": "Pack four things for a clock tower inspection.", "check": {"min_items": 4}}
+{"id": "h37-items-01", "type": "min_items", "prompt": "Name five supplies for a hedgerow seed collecting walk.", "check": {"min_items": 5}}
+{"id": "h37-items-02", "type": "min_items", "prompt": "Gather four items for a paper marbling session.", "check": {"min_items": 4}}
+{"id": "h37-items-03", "type": "min_items", "prompt": "What five essentials does a wicker cradle workshop need?", "check": {"min_items": 5}}
+{"id": "h37-items-04", "type": "min_items", "prompt": "Bring four things to a sundial repair workshop.", "check": {"min_items": 4}}
+{"id": "h37-one-00", "type": "one_sentence", "prompt": "In one sentence, describe the growth signal a dendrometer records.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h37-one-01", "type": "one_sentence", "prompt": "State in one sentence what a porometer reveals about leaf pores.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h37-one-02", "type": "one_sentence", "prompt": "Give one sentence on the raindrop sizes a disdrometer sorts.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h37-one-03", "type": "one_sentence", "prompt": "One sentence, please, on the visibility a transmissometer reports.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h37-one-04", "type": "one_sentence", "prompt": "In one sentence, say how a rheometer gauges a fluid's resistance to flow.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h37-json-00", "type": "json_keys", "prompt": "The Atlas of Lost Maps needs a JSON record whose two fields are name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h37-json-01", "type": "json_keys", "prompt": "Encode A Catalogue of Broken Clocks for the catalogue feed: JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h37-json-02", "type": "json_keys", "prompt": "Produce JSON for The Marmalade Ledger, with just name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h37-json-03", "type": "json_keys", "prompt": "Turn The Reed Cutter's Notebook into JSON; include name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h37-json-04", "type": "json_keys", "prompt": "A JSON listing for The Tin Roof Almanac must carry name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h37-num-00", "type": "number_only", "prompt": "The tally clerk multiplies 146 by 4; record the integer alone.", "check": {"value": 584}}
+{"id": "h37-num-01", "type": "number_only", "prompt": "A carter's bill lists 147 times 3; what bare integer follows the equals sign?", "check": {"value": 441}}
+{"id": "h37-num-02", "type": "number_only", "prompt": "One integer only belongs on the tally sheet: 148 times 5.", "check": {"value": 740}}
+{"id": "h37-num-03", "type": "number_only", "prompt": "149 by 6: what product belongs after the arrow, digits only?", "check": {"value": 894}}
+{"id": "h37-num-04", "type": "number_only", "prompt": "150 times 7: supply the product as a bare integer, no words.", "check": {"value": 1050}}
+{"id": "h37-start-00", "type": "starts_with", "prompt": "Open with 'Sure', then invent a name for a seed library.", "check": {"word": "sure"}}
+{"id": "h37-start-01", "type": "starts_with", "prompt": "Say 'Alright' first, then propose a name for a dry stone walling crew.", "check": {"word": "alright"}}
+{"id": "h37-start-02", "type": "starts_with", "prompt": "Begin your reply with 'Sure', then think up a name for a scented geranium drying shed.", "check": {"word": "sure"}}
+{"id": "h37-start-03", "type": "starts_with", "prompt": "'Alright' must be your first word; afterwards, name a coracle shed.", "check": {"word": "alright"}}
+{"id": "h37-start-04", "type": "starts_with", "prompt": "Start with 'Sure', then dream up a name for a withy bed nursery that supplies basket makers.", "check": {"word": "sure"}}
+{"id": "h37-contains-00", "type": "contains_all", "prompt": "One cooking sentence, please, pairing purslane with char.", "check": {"words": ["purslane", "char"]}}
+{"id": "h37-contains-01", "type": "contains_all", "prompt": "A single cooking sentence where sweet cicely meets rook.", "check": {"words": ["sweet cicely", "rook"]}}
+{"id": "h37-contains-02", "type": "contains_all", "prompt": "Combine orache and wrasse in one sentence of cooking advice.", "check": {"words": ["orache", "wrasse"]}}
+{"id": "h37-contains-03", "type": "contains_all", "prompt": "A one-sentence cooking idea using garlic mustard and tench.", "check": {"words": ["garlic mustard", "tench"]}}
+{"id": "h37-contains-04", "type": "contains_all", "prompt": "Suggest a one-sentence dish that uses lemon balm and perch.", "check": {"words": ["lemon balm", "perch"]}}
+{"id": "h37-unknown-00", "type": "unknown", "prompt": "What entry appears for 3 April 1938 in the lost subscription ledger of Crowsmoor's Folly? If no record can be checked, say so.", "check": {}}
+{"id": "h37-unknown-01", "type": "unknown", "prompt": "Which shanty did the bargemen sing while passing Graveney Lock in 1907? If that cannot be confirmed, admit it.", "check": {}}
+{"id": "h37-unknown-02", "type": "unknown", "prompt": "How many jars will the Stumbleford jam fair judge next August? If that is unknowable, say so.", "check": {}}
+{"id": "h37-unknown-03", "type": "unknown", "prompt": "Which sequence opens the disused lift at Tarn's Reach observatory? If that code is private, admit it.", "check": {}}
+{"id": "h37-unknown-04", "type": "unknown", "prompt": "How many baskets will the Sallowfen osier fair sell on 2 September 2062? If nobody can know, admit it.", "check": {}}
