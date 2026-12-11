@@ -63,4 +63,5 @@ no spam or alternate accounts. Details: `docs/SOCIAL_4.7.0_POSTS.md`.
 
 - Training/gates used the free Kaggle T4; chat evals used the host RTX 3050 and
   the free Colab T4 (session deleted afterwards).
-- Vast: **0 instances**, credit **$0.32**. No AWS spend.
+- Vast: **0 instances**, credit **$0.3196** (verified 2026-12-11).
+- AWS eu-north-1: **no instances, no volumes** (verified); no AWS spend.
