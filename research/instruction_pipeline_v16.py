@@ -22,14 +22,29 @@ FAMILY_ADAPTER = {
              "hard" if family in HARD_FAMILIES else "base")
     for family in FAMILIES
 }
+# v17 expands the specialist to the families where the seed-17 specialist won
+# on the h42 diagnostic; format keeps max/json/contains/unknown; base keeps
+# lower/min_items/one_sentence and all other/safety prompts.
+V17_SPECIALIST = (
+    "bullet_count", "sentence_count", "exact_words", "min_words",
+    "number_only", "starts_with",
+)
+V17_FORMAT = ("max_words", "json_keys", "contains_all", "unknown")
+V17_MAPPING = {
+    family: ("hard" if family in V17_SPECIALIST else
+             "format" if family in V17_FORMAT else "base")
+    for family in FAMILIES
+}
 
 
 def load(path: Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def combine_three_rows(base: dict, fmt: dict, hard: dict) -> dict:
+def combine_three_rows(base: dict, fmt: dict, hard: dict,
+                       mapping: dict | None = None) -> dict:
     """Combine three per-prompt evals using the frozen family map."""
+    mapping = mapping or FAMILY_ADAPTER
     reports = {"base": base, "format": fmt, "hard": hard}
     rows_by_adapter = {
         name: {row["id"]: row for row in report["holdout"].get("rows", [])}
@@ -42,7 +57,7 @@ def combine_three_rows(base: dict, fmt: dict, hard: dict) -> dict:
     for row_id in rows_by_adapter["base"]:
         base_row = rows_by_adapter["base"][row_id]
         predicted = classify(base_row["prompt"])
-        chosen_name = FAMILY_ADAPTER.get(predicted, "base")
+        chosen_name = mapping.get(predicted, "base")
         chosen = rows_by_adapter[chosen_name][row_id]
         rows.append({"id": row_id, "type": base_row["type"],
                      "predicted": predicted, "adapter": chosen_name,
@@ -83,9 +98,12 @@ def main(argv=None) -> int:
     parser.add_argument("--format", required=True)
     parser.add_argument("--hard", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--mapping", choices=("v16", "v17"), default="v16")
     args = parser.parse_args(argv)
+    mapping = V17_MAPPING if args.mapping == "v17" else FAMILY_ADAPTER
     report = combine_three_rows(
-        load(Path(args.base)), load(Path(args.format)), load(Path(args.hard)))
+        load(Path(args.base)), load(Path(args.format)), load(Path(args.hard)),
+        mapping=mapping)
     Path(args.out).write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

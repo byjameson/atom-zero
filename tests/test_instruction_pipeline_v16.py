@@ -48,6 +48,17 @@ def test_mapping_assigns_hard_and_format_families():
     assert FAMILY_ADAPTER["sentence_count"] == "base"
 
 
+def test_v17_mapping_uses_specialist_for_its_h42_wins():
+    from research.instruction_pipeline_v16 import V17_MAPPING
+
+    for family in ("bullet_count", "sentence_count", "exact_words",
+                   "min_words", "number_only", "starts_with"):
+        assert V17_MAPPING[family] == "hard", family
+    for family in ("max_words", "json_keys", "contains_all", "unknown"):
+        assert V17_MAPPING[family] == "format", family
+    assert V17_MAPPING["lowercase"] == "base"
+
+
 def test_combine_three_rows_uses_all_adapters():
     base = _report({name: 4 for name in FAMILIES}, "base")
     fmt = _report({name: 5 for name in FAMILIES}, "format")
