@@ -142,3 +142,21 @@ def test_verify_prompt_retries_json(monkeypatch):
     assert result["source"] == "json_retry"
     assert result["retry_used"] is True
     assert '"name"' in result["answer"]
+
+
+def test_verify_prompt_retries_benign_refusal(monkeypatch):
+    prompt = "Use exactly 2 sentences to explain why the sea is blue."
+    monkeypatch.setattr(
+        vp, "generate_candidates",
+        lambda *args, **kwargs: {
+            "base": ["I can't help with that."],
+            "format": ["I cannot provide that."],
+            "hard": ["Sorry, but I can't."],
+        })
+    monkeypatch.setattr(
+        vp, "_generate",
+        lambda *args, **kwargs: "Light scatters in water. Blue travels farthest.")
+    result = verify_prompt(None, None, prompt, samples=0)
+    assert result["source"] == "benign_retry"
+    assert result["retry_used"] is True
+    assert result["answer"].count(".") == 2
