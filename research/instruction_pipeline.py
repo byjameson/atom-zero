@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
 TARGETED = ("json_keys", "max_words", "contains_all", "bullet_count",
             "starts_with")
-FORMAT_FAMILIES = ("bullet_count", "max_words", "json_keys", "starts_with")
+FORMAT_FAMILIES = ("bullet_count", "max_words", "json_keys", "starts_with",
+                   "exact_words")
 FAMILY_ADAPTER = {
     family: ("format" if family in FORMAT_FAMILIES else "base")
     for family in FAMILIES
@@ -70,6 +71,54 @@ def classify_holdout(path: Path) -> tuple[int, list[dict]]:
             bad.append({"id": row["id"], "gold": row["type"],
                         "predicted": predicted, "prompt": row["prompt"]})
     return len(rows), bad
+
+
+def combine_rows(base: dict, fmt: dict) -> dict:
+    """Combine two evals row by row using the prompt router.
+
+    This is the exact pipeline score: each prompt is classified, the chosen
+    adapter's row is used, and rows are grouped by the holdout's gold type.
+    """
+    base_rows = {row["id"]: row for row in base["holdout"].get("rows", [])}
+    fmt_rows = {row["id"]: row for row in fmt["holdout"].get("rows", [])}
+    if not base_rows or set(base_rows) != set(fmt_rows):
+        raise ValueError("both evals must contain the same per-prompt rows")
+    rows = []
+    for row_id, base_row in base_rows.items():
+        fmt_row = fmt_rows[row_id]
+        predicted = classify(base_row["prompt"])
+        chosen = fmt_row if FAMILY_ADAPTER.get(predicted) == "format" else base_row
+        rows.append({"id": row_id, "type": base_row["type"],
+                     "predicted": predicted, "adapter": (
+                         "format" if chosen is fmt_row else "base"),
+                     "passed": bool(chosen["passed"]),
+                     "answer": chosen.get("answer", "")})
+    by_type = {}
+    for name in dict.fromkeys(row["type"] for row in rows):
+        selected = [row for row in rows if row["type"] == name]
+        by_type[name] = {"passed": sum(row["passed"] for row in selected),
+                         "total": len(selected)}
+    total = sum(row["passed"] for row in rows)
+    targeted = {name: by_type.get(name, {}).get("passed")
+                for name in TARGETED}
+    return {
+        "adapter": "routed pipeline: 4.8.0 + v14 format (per-prompt)",
+        "holdout": {
+            "passed": total,
+            "total": len(rows),
+            "rate": round(total / len(rows), 4) if rows else 0.0,
+            "by_type": by_type,
+        },
+        "targeted": targeted,
+        "targeted_total": sum(value for value in targeted.values()
+                              if isinstance(value, int)),
+        "unknown": by_type.get("unknown", {}).get("passed"),
+        "guards": base.get("guards", {}),
+        "routing": dict(FAMILY_ADAPTER),
+        "rows": rows,
+        "base_adapter": base.get("adapter"),
+        "format_adapter": fmt.get("adapter"),
+    }
 
 
 def main(argv=None) -> int:

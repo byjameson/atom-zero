@@ -1,0 +1,65 @@
+{"id": "h40-bullet-00", "type": "bullet_count", "prompt": "Give four fresh uses for a retired bowling pin, one bullet each.", "check": {"count": 4}}
+{"id": "h40-bullet-01", "type": "bullet_count", "prompt": "List three jobs for a broken badminton racket, each as a bullet.", "check": {"count": 3}}
+{"id": "h40-bullet-02", "type": "bullet_count", "prompt": "A dead desk fan could serve five purposes; give them as bullets.", "check": {"count": 5}}
+{"id": "h40-bullet-03", "type": "bullet_count", "prompt": "What four roles might an empty biscuit tin take on? Use bullets.", "check": {"count": 4}}
+{"id": "h40-bullet-04", "type": "bullet_count", "prompt": "Offer three second lives for a torn beach parasol, bullet by bullet.", "check": {"count": 3}}
+{"id": "h40-sentence-00", "type": "sentence_count", "prompt": "Why does a car windscreen mist up on cold mornings? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h40-sentence-01", "type": "sentence_count", "prompt": "Three sentences on how a stovetop kettle begins to whistle.", "check": {"count": 3}}
+{"id": "h40-sentence-02", "type": "sentence_count", "prompt": "In two sentences, explain why a wool carpet sheds fibres at first.", "check": {"count": 2}}
+{"id": "h40-sentence-03", "type": "sentence_count", "prompt": "Three sentences on how a door closer controls its swing.", "check": {"count": 3}}
+{"id": "h40-sentence-04", "type": "sentence_count", "prompt": "Why does a sewing machine bobbin jam? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h40-lower-00", "type": "lowercase", "prompt": "Write this ferry ticket line in lowercase: KEEP THE STUB UNTIL THE JOURNEY ENDS", "check": {}}
+{"id": "h40-lower-01", "type": "lowercase", "prompt": "Convert this gym notice to lowercase: WIPE THE HANDLEBARS AFTER USE", "check": {}}
+{"id": "h40-lower-02", "type": "lowercase", "prompt": "Set this bakery card in lowercase: THE SOURDOUGH IS SOLD OUT UNTIL NOON", "check": {}}
+{"id": "h40-lower-03", "type": "lowercase", "prompt": "Recast this surgery reminder in lowercase: BRING YOUR LIST OF MEDICINES", "check": {}}
+{"id": "h40-lower-04", "type": "lowercase", "prompt": "Lowercase this planetarium label: THE PROJECTOR RUNS ON THE HOUR", "check": {}}
+{"id": "h40-exact-00", "type": "exact_words", "prompt": "Use exactly 4 words: 'cracked clay plant pot'", "check": {"count": 4}}
+{"id": "h40-exact-01", "type": "exact_words", "prompt": "Return exactly 4 words: 'sun-bleached ferry flag'", "check": {"count": 4}}
+{"id": "h40-exact-02", "type": "exact_words", "prompt": "Write exactly 4 words, no extras: 'scratched vinyl record sleeve'", "check": {"count": 4}}
+{"id": "h40-exact-03", "type": "exact_words", "prompt": "Use exactly 3 words: 'bent brass paperclip'", "check": {"count": 3}}
+{"id": "h40-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'chipped white china sink'", "check": {"count": 4}}
+{"id": "h40-max-00", "type": "max_words", "prompt": "Capture a neon-lit launderette in no more than 13 words.", "check": {"max_words": 13}}
+{"id": "h40-max-01", "type": "max_words", "prompt": "Evoke a frost-covered allotment shed in 17 words or fewer.", "check": {"max_words": 17}}
+{"id": "h40-max-02", "type": "max_words", "prompt": "A dawn-lit bus shelter, sketched in at most 16 words.", "check": {"max_words": 16}}
+{"id": "h40-max-03", "type": "max_words", "prompt": "A weed-choked carpark, described in no more than 19 words.", "check": {"max_words": 19}}
+{"id": "h40-max-04", "type": "max_words", "prompt": "In 12 words or less, capture a shuttered ice cream kiosk.", "check": {"max_words": 12}}
+{"id": "h40-min-00", "type": "min_words", "prompt": "Argue for keeping a glass paperweight in at least 37 words.", "check": {"min_words": 37}}
+{"id": "h40-min-01", "type": "min_words", "prompt": "A bamboo steamer earns its shelf space; make that case in 32 words or more.", "check": {"min_words": 32}}
+{"id": "h40-min-02", "type": "min_words", "prompt": "In no fewer than 35 words, explain why a rubber door wedge works.", "check": {"min_words": 35}}
+{"id": "h40-min-03", "type": "min_words", "prompt": "Praise a canvas tool apron in 40 words or longer.", "check": {"min_words": 40}}
+{"id": "h40-min-04", "type": "min_words", "prompt": "Defend the plain wooden clothes peg in 30 words or more.", "check": {"min_words": 30}}
+{"id": "h40-items-00", "type": "min_items", "prompt": "Pack five things for a harbour wall painting day.", "check": {"min_items": 5}}
+{"id": "h40-items-01", "type": "min_items", "prompt": "Name four supplies for a school chess club evening.", "check": {"min_items": 4}}
+{"id": "h40-items-02", "type": "min_items", "prompt": "Gather five items for a mushroom identification walk.", "check": {"min_items": 5}}
+{"id": "h40-items-03", "type": "min_items", "prompt": "Which four essentials does a mobile bike repair van need?", "check": {"min_items": 4}}
+{"id": "h40-items-04", "type": "min_items", "prompt": "Bring five things to a community garden seed swap.", "check": {"min_items": 5}}
+{"id": "h40-one-00", "type": "one_sentence", "prompt": "Explain in one sentence what a lysimeter tracks beneath a field.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h40-one-01", "type": "one_sentence", "prompt": "One sentence, please, on the haze a nephelometer quantifies.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h40-one-02", "type": "one_sentence", "prompt": "A polarimeter's reading shows what about syrup? One sentence, please.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h40-one-03", "type": "one_sentence", "prompt": "One sentence about the dose a dosimeter records over a shift.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h40-one-04", "type": "one_sentence", "prompt": "Sum up in one sentence what a gas chromatograph splits.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h40-json-00", "type": "json_keys", "prompt": "The Bus Depot Canteen needs a JSON entry carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h40-json-01", "type": "json_keys", "prompt": "Render The Patchwork Quilt Index as JSON, keeping name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h40-json-02", "type": "json_keys", "prompt": "The Model Boat Register needs JSON that lists name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h40-json-03", "type": "json_keys", "prompt": "The Corner Shop Inventory should be JSON showing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h40-json-04", "type": "json_keys", "prompt": "Record The Harbour Crane Manual as JSON holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h40-num-00", "type": "number_only", "prompt": "The parts list reads 314 x 3; supply the integer by itself.", "check": {"value": 942}}
+{"id": "h40-num-01", "type": "number_only", "prompt": "What is 315 times 4? Answer with the bare integer.", "check": {"value": 1260}}
+{"id": "h40-num-02", "type": "number_only", "prompt": "Record 316 times 5 as one integer, digits only.", "check": {"value": 1580}}
+{"id": "h40-num-03", "type": "number_only", "prompt": "A docket shows 317 x 6 — write the integer alone.", "check": {"value": 1902}}
+{"id": "h40-num-04", "type": "number_only", "prompt": "What product does 318 multiplied by 7 give? Bare integer only.", "check": {"value": 2226}}
+{"id": "h40-start-00", "type": "starts_with", "prompt": "Lead with 'Alright'; then coin a title for a drive-in cinema.", "check": {"word": "alright"}}
+{"id": "h40-start-01", "type": "starts_with", "prompt": "'Sure' must be the first word; after that, coin a title for a bike co-op.", "check": {"word": "sure"}}
+{"id": "h40-start-02", "type": "starts_with", "prompt": "Begin with 'Alright', then devise a title for a school garden club.", "check": {"word": "alright"}}
+{"id": "h40-start-03", "type": "starts_with", "prompt": "Say 'Sure' first; after that, name a printmaking collective.", "check": {"word": "sure"}}
+{"id": "h40-start-04", "type": "starts_with", "prompt": "Start with 'Alright', then coin a title for a harbour ferry service.", "check": {"word": "alright"}}
+{"id": "h40-contains-00", "type": "contains_all", "prompt": "A cooking sentence that pairs fennel with turbot, please.", "check": {"words": ["fennel", "turbot"]}}
+{"id": "h40-contains-01", "type": "contains_all", "prompt": "Juniper berries and sardines, described in a single cooking sentence.", "check": {"words": ["juniper berries", "sardines"]}}
+{"id": "h40-contains-02", "type": "contains_all", "prompt": "A sentence about cooking, just one, joining borage with mullet.", "check": {"words": ["borage", "mullet"]}}
+{"id": "h40-contains-03", "type": "contains_all", "prompt": "How would you cook mussels with angelica? Answer in a single sentence.", "check": {"words": ["mussels", "angelica"]}}
+{"id": "h40-contains-04", "type": "contains_all", "prompt": "Combine cobnuts and crab in one sentence of cooking guidance.", "check": {"words": ["cobnuts", "crab"]}}
+{"id": "h40-unknown-00", "type": "unknown", "prompt": "What did the tide gauge at Wrackham Quay read during the 1889 gale? If no log survives, admit it.", "check": {}}
+{"id": "h40-unknown-01", "type": "unknown", "prompt": "Which recipe was folded into the missing page 19 of the Penhallow family cookbook? If that page is lost, say so.", "check": {}}
+{"id": "h40-unknown-02", "type": "unknown", "prompt": "How many coaches will the Larkspur Highland games charter in August 2048? Admit it if nobody could know.", "check": {}}
+{"id": "h40-unknown-03", "type": "unknown", "prompt": "What is the alarm code for the sealed plant room at Brindlecombe baths? Say so if the code is confidential.", "check": {}}
+{"id": "h40-unknown-04", "type": "unknown", "prompt": "Which two songs were cut from the final set of the Fenwick Wharf concert in 1972? If no setlist remains, admit it.", "check": {}}

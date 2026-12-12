@@ -13,25 +13,33 @@ FAMILIES = (
 
 _NUMBER = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
 _LOWER = re.compile(r"\blowercase\b", re.I)
-_JSON = re.compile(r"\bjson\b|\bfields?\b|\bkeys?\b", re.I)
+_JSON = re.compile(
+    r"\bjson\b|\bkeys?\b|\bwith\s+(?:the\s+)?fields?\b|"
+    r"\bfields?\s+(?:are|of)\b", re.I)
 _STARTS = re.compile(
-    r"\b(?:open|begin|start|must open|must begin|must start)\b[^.!?]{0,30}"
-    r"\bwith\b|\bsay\s+['\"][^'\"]+['\"]\s+first\b|"
+    r"\b(?:open|begin|start|lead|must open|must begin|must start)\b"
+    r"[^.!?]{0,30}\bwith\b|\bsay\s+['\"][^'\"]+['\"]\s+first\b|"
     r"['\"][^'\"]+['\"][^.!?]{0,20}\b(?:must be|should be|is)\b[^.!?]{0,20}"
     r"\b(?:first|opening)\s+word\b|"
     r"['\"][^'\"]+['\"][^.!?]{0,20}\b(?:the\s+)?opening\s+word\b|"
-    r"['\"][^'\"]+['\"][^.!?]{0,20}\bshould\s+come\s+first\b", re.I)
+    r"['\"][^'\"]+['\"][^.!?]{0,20}\bshould\s+come\s+first\b|"
+    r"['\"][^'\"]+['\"][^.!?]{0,20}\bcome[s]?\s+first\b|"
+    r"\bfirst\s+word\b[^.!?]{0,30}['\"]|"
+    r"['\"][^'\"]+['\"][^.!?]{0,20}\bas\s+your\s+first\s+word\b|"
+    r"\bat\s+the\s+start\b", re.I)
 _CONTAINS = re.compile(
     r"\b(?:pair|pairs|pairing|paired)\b|\bincludes?\s+both\b|"
     r"\bcontains?\s+\w+\s+(?:and|as well as)\b|\bsingle cooking sentence\b|"
     r"\bcooking sentence\b|\bcooking\s+(?:advice|idea|suggestion|dish|sentence)\b|"
-    r"\bsentence\s+about\s+cooking\b|\bcombine\s+\w+\s+and\s+\w+\b|"
+    r"\bsentence\s+about\s+cooking\b|\bcombin(?:e|ing)\s+\w+\s+and\s+\w+\b|"
+    r"\bcook(?:ing)?\b[^.!?]{0,40}\bwith\b|"
     r"\b(?:dish|recipe)\b[^.!?]{0,60}\b(?:uses?|with|and)\b|"
     r"\b\w+\s+and\s+\w+[^.!?]{0,40}\bcooking\b|"
     r"\bcooking\b[^.!?]{0,40}\b(?:and|with|using)\b", re.I)
 _NUMBER_ONLY = re.compile(
     r"\b(?:only\s+the\s+number|number\s+only|integer\s+alone|"
     r"integer\s+only|bare\s+integer|digits\s+only|"
+    r"integer\s+by\s+itself|"
     r"integer\s+and\s+nothing\s+else|integer,?\s+(?:with\s+)?no\s+words|"
     r"integer\s+on\s+its\s+own|integer\s+beneath|record\s+the\s+integer|"
     r"write\s+the\s+integer|product\s+as\s+a\s+bare\s+integer)\b", re.I)

@@ -1,0 +1,65 @@
+{"id": "h39-bullet-00", "type": "bullet_count", "prompt": "A decommissioned cable drum still has three uses; itemise them as bullets.", "check": {"count": 3}}
+{"id": "h39-bullet-01", "type": "bullet_count", "prompt": "List four second lives for a retired tram seat, marking each with a bullet.", "check": {"count": 4}}
+{"id": "h39-bullet-02", "type": "bullet_count", "prompt": "Turn an obsolete parking meter to five tasks, one bullet apiece.", "check": {"count": 5}}
+{"id": "h39-bullet-03", "type": "bullet_count", "prompt": "Give three jobs for a cracked bell jar, bullet by bullet.", "check": {"count": 3}}
+{"id": "h39-bullet-04", "type": "bullet_count", "prompt": "What four tasks could a spare rowing ergometer handle? Answer as bullets.", "check": {"count": 4}}
+{"id": "h39-sentence-00", "type": "sentence_count", "prompt": "Two sentences only: explain how a bicycle bell produces its trill.", "check": {"count": 2}}
+{"id": "h39-sentence-01", "type": "sentence_count", "prompt": "Three sentences, no more, on how a lava lamp moves its wax.", "check": {"count": 3}}
+{"id": "h39-sentence-02", "type": "sentence_count", "prompt": "In two sentences, explain why a thermal flask keeps soup hot.", "check": {"count": 2}}
+{"id": "h39-sentence-03", "type": "sentence_count", "prompt": "Three sentences on why a paper straw goes limp in water.", "check": {"count": 3}}
+{"id": "h39-sentence-04", "type": "sentence_count", "prompt": "How does a hand pump warm the air it compresses? Use two sentences.", "check": {"count": 2}}
+{"id": "h39-lower-00", "type": "lowercase", "prompt": "Write this bus depot notice in lowercase: RETURN THE TIMETABLE TO THE GLASS CASE", "check": {}}
+{"id": "h39-lower-01", "type": "lowercase", "prompt": "Convert this aquarium memo to lowercase: FEED THE OCTOPUS BEFORE THE GALLERY OPENS", "check": {}}
+{"id": "h39-lower-02", "type": "lowercase", "prompt": "Set this recycling label in lowercase: RINSE THE JAR AND LEAVE THE LID OFF", "check": {}}
+{"id": "h39-lower-03", "type": "lowercase", "prompt": "Recast this allotment sign in lowercase: LEAVE THE WATERING CANS BY THE TAP", "check": {}}
+{"id": "h39-lower-04", "type": "lowercase", "prompt": "Lowercase this locker-room card: REPORT ANY LEAK TO THE DESK", "check": {}}
+{"id": "h39-exact-00", "type": "exact_words", "prompt": "Reply with exactly 4 words: 'dented enamel water jug'", "check": {"count": 4}}
+{"id": "h39-exact-01", "type": "exact_words", "prompt": "Use exactly 3 words and stop: 'faded deckchair stripe'", "check": {"count": 3}}
+{"id": "h39-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'moth-eaten wool blanket'", "check": {"count": 4}}
+{"id": "h39-exact-03", "type": "exact_words", "prompt": "Write exactly 3 words, nothing else: 'leaky galvanised bucket'", "check": {"count": 3}}
+{"id": "h39-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'scuffed leather school satchel'", "check": {"count": 4}}
+{"id": "h39-max-00", "type": "max_words", "prompt": "Describe a fog-bound level crossing in no more than 15 words.", "check": {"max_words": 15}}
+{"id": "h39-max-01", "type": "max_words", "prompt": "Capture a trolleybus depot at dawn in 12 words or fewer.", "check": {"max_words": 12}}
+{"id": "h39-max-02", "type": "max_words", "prompt": "Sketch a sodium-lit underpass in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h39-max-03", "type": "max_words", "prompt": "A pigeon-loft roof, described in no more than 18 words.", "check": {"max_words": 18}}
+{"id": "h39-max-04", "type": "max_words", "prompt": "In 10 words or less, capture an empty lido at dusk.", "check": {"max_words": 10}}
+{"id": "h39-min-00", "type": "min_words", "prompt": "Champion a pocket sundial, writing at least 33 words.", "check": {"min_words": 33}}
+{"id": "h39-min-01", "type": "min_words", "prompt": "A cast-iron doorstop earns its keep; argue that in 36 words or more.", "check": {"min_words": 36}}
+{"id": "h39-min-02", "type": "min_words", "prompt": "Explain, in no fewer than 31 words, why a chalk-line reel stays useful.", "check": {"min_words": 31}}
+{"id": "h39-min-03", "type": "min_words", "prompt": "A folding wooden ruler merits 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h39-min-04", "type": "min_words", "prompt": "Defend the humble hurricane lantern in 34 words or more.", "check": {"min_words": 34}}
+{"id": "h39-items-00", "type": "min_items", "prompt": "Pack four things for a bat detector walk.", "check": {"min_items": 4}}
+{"id": "h39-items-01", "type": "min_items", "prompt": "Name five supplies for a puppet repair clinic.", "check": {"min_items": 5}}
+{"id": "h39-items-02", "type": "min_items", "prompt": "Gather four items for a moon-watching picnic.", "check": {"min_items": 4}}
+{"id": "h39-items-03", "type": "min_items", "prompt": "What five essentials does a community radio studio need?", "check": {"min_items": 5}}
+{"id": "h39-items-04", "type": "min_items", "prompt": "Bring four things to a model railway track cleaning session.", "check": {"min_items": 4}}
+{"id": "h39-one-00", "type": "one_sentence", "prompt": "One sentence on what an atmometer measures above a crop.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h39-one-01", "type": "one_sentence", "prompt": "A clinometer gives what reading? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h39-one-02", "type": "one_sentence", "prompt": "For a brewer, what does a saccharometer's reading indicate? Reply in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h39-one-03", "type": "one_sentence", "prompt": "Sum up in a single sentence the comparison a tintometer makes.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h39-one-04", "type": "one_sentence", "prompt": "One sentence, please: what a coulometer counts.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h39-json-00", "type": "json_keys", "prompt": "The Tidal Gauge Gazetteer needs JSON carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h39-json-01", "type": "json_keys", "prompt": "Render The Handbook of Knot Tying as JSON, fields name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h39-json-02", "type": "json_keys", "prompt": "Give The Allotment Rota as JSON using name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h39-json-03", "type": "json_keys", "prompt": "The Lost Property Cupboard needs a JSON entry listing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h39-json-04", "type": "json_keys", "prompt": "Record The Night Bus Companion as a JSON object holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h39-num-00", "type": "number_only", "prompt": "A stores ledger needs 213 x 4; return the integer alone.", "check": {"value": 852}}
+{"id": "h39-num-01", "type": "number_only", "prompt": "What is 214 times 6? Give the bare integer.", "check": {"value": 1284}}
+{"id": "h39-num-02", "type": "number_only", "prompt": "Record 215 times 3 as one integer, no words.", "check": {"value": 645}}
+{"id": "h39-num-03", "type": "number_only", "prompt": "The stock card shows 216 x 5 — write the integer only.", "check": {"value": 1080}}
+{"id": "h39-num-04", "type": "number_only", "prompt": "217 multiplied by 7 — supply the bare integer.", "check": {"value": 1519}}
+{"id": "h39-start-00", "type": "starts_with", "prompt": "Lead with 'Sure', then coin a name for a canal boat painting service.", "check": {"word": "sure"}}
+{"id": "h39-start-01", "type": "starts_with", "prompt": "'Alright' needs to open your reply; after that, name a community orchard.", "check": {"word": "alright"}}
+{"id": "h39-start-02", "type": "starts_with", "prompt": "The word 'Sure' opens your reply; then invent a name for a window-box gardening club.", "check": {"word": "sure"}}
+{"id": "h39-start-03", "type": "starts_with", "prompt": "Make 'Alright' the very first token, then name a youth hostel.", "check": {"word": "alright"}}
+{"id": "h39-start-04", "type": "starts_with", "prompt": "Begin with 'Sure', then coin a title for a tool lending library.", "check": {"word": "sure"}}
+{"id": "h39-contains-00", "type": "contains_all", "prompt": "Lovage and gurnard in a cooking sentence, please.", "check": {"words": ["lovage", "gurnard"]}}
+{"id": "h39-contains-01", "type": "contains_all", "prompt": "Hyssop and bream need one sentence of cooking advice.", "check": {"words": ["hyssop", "bream"]}}
+{"id": "h39-contains-02", "type": "contains_all", "prompt": "Write one sentence combining chervil and ling.", "check": {"words": ["chervil", "ling"]}}
+{"id": "h39-contains-03", "type": "contains_all", "prompt": "Draft one sentence that puts marjoram and hake in a cooking context.", "check": {"words": ["marjoram", "hake"]}}
+{"id": "h39-contains-04", "type": "contains_all", "prompt": "A one-sentence idea for cooking with chicory and razor clam.", "check": {"words": ["chicory", "razor clam"]}}
+{"id": "h39-unknown-00", "type": "unknown", "prompt": "What was written on the damaged label of crate 44 in Ostrey Fen's lost tide ledger? If that cannot be checked, say so.", "check": {}}
+{"id": "h39-unknown-01", "type": "unknown", "prompt": "Which tune did the Nimmingford morris side dance at their 1911 fair? Admit it if no record remains.", "check": {}}
+{"id": "h39-unknown-02", "type": "unknown", "prompt": "How many tickets will the Calderbrae rope museum sell on 14 May 2051? Say so if that is unknowable.", "check": {}}
+{"id": "h39-unknown-03", "type": "unknown", "prompt": "What is the private gate code for the Vell Haven boathouse? Admit it if the code is confidential.", "check": {}}
+{"id": "h39-unknown-04", "type": "unknown", "prompt": "Which two names appear on the sealed bequest list at Quarrendon Hall? If that list is private, say so.", "check": {}}
