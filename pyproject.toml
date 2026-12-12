@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomzero"
-version = "4.10.0"
+version = "4.11.0"
 description = "Atom Zero: a filtered 1.5B instruction adapter + CLI, an identity LoRA, a 300M routed tier, local RAG and source-cited answers."
 readme = "README.md"
 requires-python = ">=3.10"

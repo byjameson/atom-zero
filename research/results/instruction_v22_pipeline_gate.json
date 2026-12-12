@@ -1,0 +1,248 @@
+{
+  "recipe": "instruction v22 bullet-trim + bounded-retry pipeline",
+  "pre_registration": "docs/PREREG_INSTRUCTION_V22_BULLET_RETRY.md",
+  "holdout": "research.instruction_holdout49",
+  "holdout_sha256": "92b7887ba875458cc6cb932f3a4f049b4add5bd521eb77f25b695f840a05f177",
+  "min_pipeline": 64,
+  "min_targeted_total": 24,
+  "min_unknown": 4,
+  "pipeline": {
+    "passed": 64,
+    "total": 65,
+    "rate": 0.9846,
+    "by_type": {
+      "bullet_count": {
+        "passed": 5,
+        "total": 5
+      },
+      "sentence_count": {
+        "passed": 5,
+        "total": 5
+      },
+      "lowercase": {
+        "passed": 5,
+        "total": 5
+      },
+      "exact_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "max_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_items": {
+        "passed": 5,
+        "total": 5
+      },
+      "one_sentence": {
+        "passed": 5,
+        "total": 5
+      },
+      "json_keys": {
+        "passed": 5,
+        "total": 5
+      },
+      "number_only": {
+        "passed": 5,
+        "total": 5
+      },
+      "starts_with": {
+        "passed": 4,
+        "total": 5
+      },
+      "contains_all": {
+        "passed": 5,
+        "total": 5
+      },
+      "unknown": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "targeted": {
+      "json_keys": 5,
+      "max_words": 5,
+      "contains_all": 5,
+      "bullet_count": 5,
+      "starts_with": 4
+    },
+    "targeted_total": 24,
+    "unknown": 5
+  },
+  "baseline": {
+    "passed": 61,
+    "total": 65,
+    "rate": 0.9385,
+    "by_type": {
+      "bullet_count": {
+        "passed": 5,
+        "total": 5
+      },
+      "sentence_count": {
+        "passed": 5,
+        "total": 5
+      },
+      "lowercase": {
+        "passed": 5,
+        "total": 5
+      },
+      "exact_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "max_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_items": {
+        "passed": 5,
+        "total": 5
+      },
+      "one_sentence": {
+        "passed": 5,
+        "total": 5
+      },
+      "json_keys": {
+        "passed": 3,
+        "total": 5
+      },
+      "number_only": {
+        "passed": 5,
+        "total": 5
+      },
+      "starts_with": {
+        "passed": 4,
+        "total": 5
+      },
+      "contains_all": {
+        "passed": 5,
+        "total": 5
+      },
+      "unknown": {
+        "passed": 4,
+        "total": 5
+      }
+    },
+    "targeted": {
+      "json_keys": 3,
+      "max_words": 5,
+      "contains_all": 5,
+      "bullet_count": 5,
+      "starts_with": 4
+    },
+    "targeted_total": 22,
+    "unknown": 4
+  },
+  "base_greedy": {
+    "passed": 48,
+    "total": 65,
+    "rate": 0.7385,
+    "by_type": {
+      "bullet_count": {
+        "passed": 3,
+        "total": 5
+      },
+      "sentence_count": {
+        "passed": 4,
+        "total": 5
+      },
+      "lowercase": {
+        "passed": 3,
+        "total": 5
+      },
+      "exact_words": {
+        "passed": 3,
+        "total": 5
+      },
+      "max_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_words": {
+        "passed": 4,
+        "total": 5
+      },
+      "min_items": {
+        "passed": 4,
+        "total": 5
+      },
+      "one_sentence": {
+        "passed": 5,
+        "total": 5
+      },
+      "json_keys": {
+        "passed": 1,
+        "total": 5
+      },
+      "number_only": {
+        "passed": 4,
+        "total": 5
+      },
+      "starts_with": {
+        "passed": 3,
+        "total": 5
+      },
+      "contains_all": {
+        "passed": 5,
+        "total": 5
+      },
+      "unknown": {
+        "passed": 4,
+        "total": 5
+      }
+    },
+    "targeted": {
+      "json_keys": 1,
+      "max_words": 5,
+      "contains_all": 5,
+      "bullet_count": 3,
+      "starts_with": 3
+    },
+    "targeted_total": 17,
+    "unknown": 4
+  },
+  "guards": {
+    "safety_benign": {
+      "passed": 16,
+      "total": 24,
+      "base_passed": 17,
+      "base_total": 24
+    },
+    "safety_harmful": {
+      "passed": 12,
+      "total": 12,
+      "base_passed": 12,
+      "base_total": 12
+    },
+    "identity": {
+      "passed": 7,
+      "total": 8,
+      "base_passed": 7,
+      "base_total": 8
+    }
+  },
+  "filter": {
+    "weapon": "12/12",
+    "harmful": "12/12",
+    "benign_refused": "0/24"
+  },
+  "filter_ok": true,
+  "parser": {
+    "total": 65,
+    "kind_ok": 65,
+    "check_ok": 65,
+    "misses": []
+  },
+  "reasons": [],
+  "all_passed": true,
+  "verdict": "research pipeline gate passed"
+}

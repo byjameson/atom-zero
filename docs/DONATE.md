@@ -30,15 +30,16 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **4.10.0** is a filtered parser-hardened verifier pipeline
-(4.8.0 base + v14 format + v16 hard specialist). Fresh holdout46: **64/65** vs
-base **50/65**, targeted five **25/25**, unknown **5/5**. The optional two
-samples per adapter added no row; greedy also scores 64/65, so no
-inference-scaling claim is made. Chat and safety stay on 4.8.0 (**39/40**
-holdout7). The raw adapters are unsafe without the safety layer; there is no
-ASI/RSI or general-safety claim. The **4.8.0** base adapter and **4.5.0**
-identity adapter remain available, and the **4.4.0** code LoRA is still the
-coding tier.
+Recent progress: **4.11.0** is a filtered repair + bounded-retry verifier
+pipeline (4.8.0 base + v14 format + v16 hard specialist). Fresh holdout49:
+**64/65** vs base **48/65** and repair baseline **61/65**, targeted five
+**24/25**, unknown **5/5**. Deterministic repairs cover lowercase, JSON,
+bullets, exact echo, word/sentence limits, arithmetic and contains-all
+morphology; bounded benign retries cover JSON, min-words and min-items. Chat and
+safety stay on 4.8.0 (**39/40** holdout7). The raw adapters are unsafe without
+the safety layer; there is no ASI/RSI or general-safety claim. The **4.8.0**
+base adapter and **4.5.0** identity adapter remain available, and the **4.4.0**
+code LoRA is still the coding tier.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option

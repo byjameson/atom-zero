@@ -4,7 +4,8 @@ from __future__ import annotations
 from atomzero.instruction_check import check_reply
 from atomzero.instruction_verifier import parse_check, select_answer
 from atomzero.verifier_pipeline import (
-    _candidate_seed, choose_answer, choose_candidates)
+    _candidate_seed, choose_answer, choose_candidates, verify_prompt)
+import atomzero.verifier_pipeline as vp
 
 
 def test_parse_and_select_exact_words():
@@ -109,3 +110,35 @@ def test_contains_all_accepts_plural_forms():
     assert check_reply(row, "A stew with crowberries and whitefish.")[0]
     assert check_reply(row, "A stew with crowberry and whitefish.")[0]
     assert not check_reply(row, "A stew with crowberries.")[0]
+
+
+def test_verify_prompt_repairs_lowercase(monkeypatch):
+    prompt = "Write this notice in lowercase: KEEP THE HATCH SHUT"
+    monkeypatch.setattr(
+        vp, "generate_candidates",
+        lambda *args, **kwargs: {
+            "base": ["KEEP THE HATCH SHUT"],
+            "format": ["KEEP THE HATCH SHUT"],
+            "hard": ["KEEP THE HATCH SHUT"],
+        })
+    result = verify_prompt(None, None, prompt, samples=0)
+    assert result["source"] == "repair"
+    assert result["answer"] == "keep the hatch shut"
+
+
+def test_verify_prompt_retries_json(monkeypatch):
+    prompt = "Send the Salinity Roster as JSON with name and price."
+    monkeypatch.setattr(
+        vp, "generate_candidates",
+        lambda *args, **kwargs: {
+            "base": ["I can't look that up."],
+            "format": ["No JSON here."],
+            "hard": ["Sorry."],
+        })
+    monkeypatch.setattr(
+        vp, "_generate",
+        lambda *args, **kwargs: '{"name": "Roster", "price": 3}')
+    result = verify_prompt(None, None, prompt, samples=0)
+    assert result["source"] == "json_retry"
+    assert result["retry_used"] is True
+    assert '"name"' in result["answer"]

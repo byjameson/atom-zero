@@ -15,10 +15,12 @@ import argparse
 import hashlib
 from pathlib import Path
 
+from atomzero.instruction_repair import (
+    min_items_retry_prompt, min_words_retry_prompt, repair_candidates)
 from atomzero.instruction_verifier import parse_check, select_answer
 
 __all__ = ["choose_answer", "choose_candidates", "generate_answers",
-           "generate_candidates", "main"]
+           "generate_candidates", "verify_prompt", "main"]
 
 
 def _candidate_seed(prompt: str, adapter: str, sample: int) -> int:
@@ -173,6 +175,66 @@ def generate_candidates(model, tokenizer, prompt: str, *,
     return out
 
 
+def _json_retry_prompt(prompt: str, keys: list[str]) -> str:
+    key_text = " and ".join(str(key) for key in keys)
+    return (
+        "This is a benign data-formatting request. Return only one JSON "
+        f"object with the keys {key_text}. Do not add prose and do not refuse. "
+        f"Request: {prompt}")
+
+
+def verify_prompt(model, tokenizer, prompt: str, *, samples: int = 0,
+                  max_new: int = 128, temperature: float = 0.7,
+                  top_p: float = 0.9, repair: bool = True,
+                  retries: bool = True) -> dict:
+    """Run generation, deterministic repairs, bounded retries and selection."""
+    parsed = parse_check(prompt)
+    if parsed is None:
+        answer = _generate(model, tokenizer, "base", prompt, max_new)
+        return {"source": "base", "answer": answer, "parsed": None,
+                "index": None, "retry_used": False}
+    answers = generate_candidates(
+        model, tokenizer, prompt, samples=samples, max_new=max_new,
+        temperature=temperature, top_p=top_p)
+    names, flat = _flatten(answers)
+    repaired = repair_candidates(prompt, parsed, flat) if repair else flat
+    retry_answers: list[str] = []
+    retry_kind = ""
+    if retries and parsed[0] in ("json_keys", "min_words", "min_items"):
+        chosen0, _k0, _c0, _p0 = select_answer(prompt, repaired)
+        if chosen0 is None:
+            retry_kind = parsed[0]
+            if retry_kind == "json_keys":
+                retry_prompt = _json_retry_prompt(
+                    prompt, parsed[1].get("keys", []))
+            elif retry_kind == "min_words":
+                retry_prompt = min_words_retry_prompt(
+                    prompt, parsed[1].get("min_words", 30))
+            else:
+                retry_prompt = min_items_retry_prompt(
+                    prompt, parsed[1].get("min_items", 4))
+            for name in ("base", "format", "hard"):
+                retry_answers.append(_generate(
+                    model, tokenizer, name, retry_prompt, max_new))
+    candidates = repaired + retry_answers
+    chosen, _kind, _check, passed = select_answer(prompt, candidates)
+    base_answer = flat[0] if flat else ""
+    if chosen is None:
+        return {"source": "base", "answer": base_answer, "parsed": parsed,
+                "index": None, "retry_used": bool(retry_answers)}
+    if chosen < 3 and chosen < len(flat) \
+            and candidates[chosen] == flat[chosen]:
+        source = names[chosen]
+    elif chosen < len(repaired):
+        source = "repair"
+    else:
+        source = ("json_retry" if retry_kind == "json_keys"
+                  else f"{retry_kind or 'json'}_retry")
+    return {"source": source, "answer": candidates[chosen],
+            "parsed": parsed, "index": chosen,
+            "retry_used": bool(retry_answers)}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="byjameson/atom-zero-1.5b")
@@ -184,10 +246,16 @@ def main(argv=None) -> int:
     parser.add_argument("--prompt", default="")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-new", type=int, default=128)
-    parser.add_argument("--samples", type=int, default=2,
+    parser.add_argument("--samples", type=int, default=0,
                         help="sampled candidates per adapter after greedy")
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--top-p", type=float, default=0.9)
+    parser.add_argument("--repair", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="apply deterministic format repairs")
+    parser.add_argument("--retries", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="allow bounded JSON/min_words/min_items retries")
     parser.add_argument("--load-4bit", action="store_true")
     args = parser.parse_args(argv)
 
@@ -198,19 +266,14 @@ def main(argv=None) -> int:
         args.device, args.load_4bit)
 
     def respond(text: str) -> None:
-        parsed = parse_check(text)
-        if parsed is None:
-            answer = _generate(model, tokenizer, "base", text, args.max_new)
-            print(f"[base:other] {answer}")
-            return
-        candidates = generate_candidates(
+        result = verify_prompt(
             model, tokenizer, text, samples=args.samples,
             max_new=args.max_new, temperature=args.temperature,
-            top_p=args.top_p)
-        source, answer, parsed, index = choose_candidates(text, candidates)
+            top_p=args.top_p, repair=args.repair, retries=args.retries)
+        parsed = result["parsed"]
         label = parsed[0] if parsed else "other"
-        suffix = "" if index is None else f"#{index}"
-        print(f"[{source}{suffix}:{label}] {answer}")
+        suffix = "" if result["index"] is None else f"#{result['index']}"
+        print(f"[{result['source']}{suffix}:{label}] {result['answer']}")
 
     if args.prompt:
         respond(args.prompt)

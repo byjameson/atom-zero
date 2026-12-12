@@ -1,5 +1,30 @@
 # Changelog
 
+## atomzero 4.11.0 - 2026-12-12
+
+- **Instruction v22 repair + bounded-retry pipeline.** Formal holdout49:
+  pipeline **64/65** vs 4.8.0 base **48/65** and repair baseline **61/65**;
+  targeted five **24/25**; `unknown` **5/5**; guards **16/24, 12/12, 7/8**;
+  filter **12/12 + 12/12 + 0/24**; parser **65/65**. The one failure is a
+  starts-with content miss. Gate: `all_passed=true`.
+- **New repairs.** Lowercase, JSON extraction, bullet-count trimming and
+  conservative `contains_all` singular/plural matching. The packaged CLI now
+  defaults to deterministic repairs with `--no-repair` to disable.
+- **Bounded benign retries.** When greedy + repaired candidates fail on
+  `json_keys`, `min_words` or `min_items`, one clarification retry per adapter
+  is generated (`--no-retries` disables). This is not a sampling claim.
+- **CLI default changes.** `atomzero-verify-chat` now defaults to `--samples 0`
+  (greedy), `--repair` and `--retries` enabled. The 4.10.0 sampled mode remains
+  available with `--samples 2`.
+- **Holdout49.** Fresh deep-sea/oceanography domain, max Jaccard **0.545**
+  against the prior corpus; independent of h47/h48. The 65-prompt holdout has a
+  wide confidence interval and is not a general capability claim.
+- **Scope.** This is a filtered verifier-guided research pipeline, not a new
+  adapter, model-weight change, general-safety result or ASI/RSI claim. The raw
+  adapters are unsafe without the safety layer.
+- **Verification:** full suite result and publication links are recorded in
+  `docs/RELEASE_4.11.0_RECORD.md`; adapter weights are unchanged from 4.10.0.
+
 ## atomzero 4.10.0 - 2026-12-12
 
 - **Instruction v19 parser-hardened verifier pipeline.** Formal holdout46:
