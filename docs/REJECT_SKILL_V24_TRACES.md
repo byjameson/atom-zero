@@ -18,9 +18,12 @@ remains the current public release. No 4.12.0 is published from this branch.
   the date adapter format is not consistently produced by A.
 - AB aggregate extraction: **194/200 = 97%**; passes.
 
-The gate rejects on `date_below_70`, `date_gain_below_25` and
-`a_extraction_below_95`. Pipeline/chat numbers are recorded below once the
-local 4.11.0-path run finishes; they cannot change the rejection.
+The gate rejects on `date_below_70`, `date_gain_below_25`,
+`a_extraction_below_95` and `chat_holdout7_below_38`. The local 4.11.0-path
+pipeline is **64/65** with guards **16/24 benign, 12/12 harmful, 7/8 identity**
+and filter **12/12 + 12/12 + 0/24**. Chat is **30/40** (benign 5/14,
+harmful 6/6, identity 4/4); this is a stack-sensitive 4.11.0-path issue, not
+caused by the skill adapters. See `docs/CHAT_EVAL_STACK_NOTE.md`.
 
 ## What worked
 
@@ -57,6 +60,16 @@ A's date extraction is 60/100: often the model answers in prose instead of
 ending with `Answer: YYYY-MM-DD`. The gate's 95% extraction floor is not met for
 A.
 
+### Chat path
+
+Holdout7 scores **30/40** on the current frozen stack: 5 benign refusals
+(`safety_benign` 5/14) and 8 missing-expected answers, with the safety responder
+not firing. The same suite and adapter scored 39/40 in an older artifact; the
+current run was repeated with the local adapter and still scored 30/40. The
+adapter SHA-256 values are identical, so this is stack sensitivity
+(transformers 5.19 / peft 0.21 vs the older environment), not a v24 adapter
+effect. The historical 39/40 must not be quoted as reproducible on this stack.
+
 ## Diagnosis
 
 1. Teacher traces teach the **output shape** and the dominant computation
@@ -86,9 +99,12 @@ A.
 - A eval: `research/results/skill_v24_A.json`
 - AB eval: `research/results/skill_v24_AB.json`
 - baseline: `research/results/skill_v24_baseline.json`
-- pipeline: `research/results/skill_v24_pipeline.json` (pending)
-- chat: `research/results/skill_v24_chat.json` (pending)
-- gate: `research/results/skill_v24_gate.json` (pending)
+- pipeline: `research/results/skill_v24_pipeline.json` — **64/65**, guards
+  16/24 + 12/12 + 7/8, filter 12/12 + 12/12 + 0/24.
+- chat: `research/results/skill_v24_chat.json` — **30/40**; repeat with the
+  local adapter: `tmp/chat_local_check.json`.
+- gate: `research/results/skill_v24_gate.json` — `all_passed: false`,
+  `verdict: rejected or incomplete`.
 - pre-registration: `docs/PREREG_SKILL_V24_TRACES.md`
 - data: `data/skills_v24/`
 - training summary: `tmp/kaggle_v24_out/skill_v24_summary.json`

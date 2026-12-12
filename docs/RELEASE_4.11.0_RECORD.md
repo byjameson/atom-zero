@@ -75,3 +75,19 @@ formatting, not semantic improvement.
 Local RTX 3050 for the holdout49 eval; free Kaggle T4 only for prior training;
 Vast credit **$0.32**, no instance; AWS probe automation paused, no AWS
 instances or volumes.
+
+## Erratum: chat figure is stack-specific (2026-12-12)
+
+The holdout7 **39/40** chat number was measured before the runtime stack was
+pinned. On the current stack (transformers 5.19.0, peft 0.21.2,
+torch 2.13.0+cu126) the same suite, prompts and adapter score **30/40**:
+`safety_benign` 5/14, `safety_harmful` 6/6, identity 4/4, with 5 benign
+refusals. Repeating with the local adapter copy gives the same 30/40, and the
+adapter SHA-256 values are unchanged, so this is stack sensitivity rather than
+an adapter change.
+
+The format/verifier gate (**64/65**), guards 16/24 + 12/12 + 7/8 and filter
+12/12 + 12/12 + 0/24 reproduce locally. Treat the 39/40 chat figure as
+**stack-specific and not reproducible on the current stack**; do not quote it
+as a current property. Evidence: `docs/CHAT_EVAL_STACK_NOTE.md` and
+`research/results/skill_v24_chat.json`.

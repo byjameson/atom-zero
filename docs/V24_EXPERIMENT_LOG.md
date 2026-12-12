@@ -70,7 +70,10 @@ the pin).
 - A/AB skill evals: **A arith 86/100, date 1/100; AB arith 89/100, date
   15/100**. A extraction 158/200 (79%); AB extraction 194/200 (97%).
   Arithmetic is a large template-family gain; date arithmetic is not learned.
-  The full 4.11.0-path pipeline and chat are still running.
+- 4.11.0 path: pipeline **64/65**, guards **16/24 + 12/12 + 7/8**, filter
+  **12/12 + 12/12 + 0/24** (matches 4.11.0); chat **30/40** (benign 5/14) on
+  the current frozen stack. The historical 39/40 is not reproducible; see
+  `docs/CHAT_EVAL_STACK_NOTE.md`.
 - The gate is **rejected** already on `date_below_70`,
   `date_gain_below_25` and `a_extraction_below_95`; pipeline/chat cannot change
   that. See `docs/REJECT_SKILL_V24_TRACES.md`.
@@ -86,10 +89,12 @@ the pin).
 
 ## Gate
 
-Rejected on the date skill and A's trace extraction. The arithmetic trace gain
-is real but template-family-specific (h4 one-step template 0/7 for both A and
-AB). A rejection record is at `docs/REJECT_SKILL_V24_TRACES.md`; no 4.12.0 is
-published. Pipeline/chat evidence is appended when the local run finishes.
+**Rejected** (`all_passed: false`). Reasons: `date_below_70`,
+`date_gain_below_25`, `a_extraction_below_95`, `chat_holdout7_below_38`.
+Pipeline 64/65; guards/filter pass. The arithmetic trace gain is real but
+template-family-specific (h4 one-step 0/7). The chat failure is a
+stack-sensitive 4.11.0-path issue, not a skill-adapter effect. A rejection
+record is at `docs/REJECT_SKILL_V24_TRACES.md`; no 4.12.0 is published.
 
 ## Pre-gate corrections (2026-12-12, after review, before any skill result)
 
