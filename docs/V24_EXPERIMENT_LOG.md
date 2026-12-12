@@ -97,4 +97,6 @@ A read-only review found four issues that were fixed before the gate:
    and 54/100.
 4. **Documentation.** The log hashes now match the frozen files
    (`9e628f3b...`, `95059819...`).
+5. **Regression tests.** The full CPU suite passes with the GPU hidden:
+   **2593 passed in 258s**. The v24 subset is 18 tests.
 
