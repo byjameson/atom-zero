@@ -1,0 +1,215 @@
+"""Deterministic candidate repairs for exact-format prompts.
+
+The verifier branch keeps the first candidate that satisfies the rule parsed by
+:func:`atomzero.instruction_verifier.parse_check`.  When every sampled answer
+misses the requested format, this module derives one extra candidate per rule
+from the prompt and/or the existing answers.  It uses only the standard library
+and never calls a model.
+
+    from atomzero.instruction_repair import repair_candidates
+    from atomzero.instruction_verifier import parse_check
+
+    prompt = "Use exactly 2 sentences to explain why we sneeze."
+    parsed = parse_check(prompt)
+    answers = repair_candidates(
+        prompt, parsed, ["Sneezes clear dust. Pollen also. Colds too."])
+
+Repaired candidates are appended after the originals and the whole list is
+de-duplicated while preserving order.  ``contains_all``, ``unknown`` and any
+unrecognised kind are returned unchanged on purpose: there is no safe
+deterministic repair for them.
+
+``repair_candidates`` is pure: it does not mutate ``candidates`` and the result
+depends only on its arguments.
+"""
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+__all__ = ["normalize_starts_with", "repair_candidates"]
+
+# These regexes mirror ``atomzero.instruction_check`` so a repaired answer is
+# measured with exactly the same word/sentence rules as the verifier.
+_WORD_RE = re.compile(r"[a-z0-9']+", re.IGNORECASE)
+_SENTENCE_END_RE = re.compile(r"[.!?]+")
+
+# A single-quoted phrase in the prompt.  The lookarounds keep apostrophes
+# inside contractions (e.g. "don't") from being mistaken for quote delimiters.
+_QUOTED_PHRASE_RE = re.compile(r"(?<![\w])'([^'\n]{1,300})'(?![\w])")
+
+# Leading decoration that makes ``str.startswith`` fail before the first word.
+_LEADING_NOISE = " \t\r\n\f\v\"'`\u2018\u2019\u201c\u201d"
+_SENTENCE_CLOSERS = "\"')]}\u2019\u201d"
+_TRAILING_CLOSERS = "\"')]}\u2019\u201d"
+
+
+def normalize_starts_with(answer: str) -> str:
+    """Return ``answer`` without leading quotes, backticks or whitespace.
+
+    This is the value the ``starts_with`` rule should compare against the
+    required opening word.
+    """
+    if answer is None:
+        return ""
+    return str(answer).lstrip(_LEADING_NOISE)
+
+
+def _words(text: str) -> list[str]:
+    return _WORD_RE.findall(text or "")
+
+
+def _sentence_count(text: str) -> int:
+    return len([part for part in _SENTENCE_END_RE.split(text or "")
+                if part.strip()])
+
+
+def _has_trailing_period(text: str) -> bool:
+    return text.rstrip().rstrip(_TRAILING_CLOSERS).endswith(".")
+
+
+def _truncate_sentences(text: str, limit: int) -> str:
+    """Keep the first ``limit`` sentences, including their punctuation."""
+    if limit <= 0:
+        return ""
+    text = text or ""
+    seen = 0
+    chunk_start = 0
+    for match in _SENTENCE_END_RE.finditer(text):
+        if text[chunk_start:match.start()].strip():
+            seen += 1
+            if seen == limit:
+                end = match.end()
+                while end < len(text) and text[end] in _SENTENCE_CLOSERS:
+                    end += 1
+                return text[:end].strip()
+        chunk_start = match.end()
+    return text.strip()
+
+
+def _truncate_words(text: str, limit: int) -> str:
+    """Keep the first ``limit`` words and a trailing period when present."""
+    if limit <= 0:
+        return ""
+    text = text or ""
+    matches = list(_WORD_RE.finditer(text))
+    if len(matches) <= limit:
+        return text.strip()
+    trimmed = text[:matches[limit - 1].end()].strip()
+    if _has_trailing_period(text) and not trimmed.endswith("."):
+        trimmed += "."
+    return trimmed
+
+
+def _dedupe(values: Iterable[str]) -> list[str]:
+    seen: set[str] = set()
+    unique: list[str] = []
+    for value in values:
+        if value in seen:
+            continue
+        seen.add(value)
+        unique.append(value)
+    return unique
+
+
+def _int_value(check: dict, key: str) -> int | None:
+    value = check.get(key)
+    if isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _exact_words_candidate(prompt: str, check: dict) -> list[str]:
+    count = _int_value(check, "count")
+    if count is None or count <= 0:
+        return []
+    for match in _QUOTED_PHRASE_RE.finditer(prompt or ""):
+        phrase = " ".join(match.group(1).split())
+        if phrase and len(_words(phrase)) == count:
+            return [phrase]
+    return []
+
+
+def _sentence_repairs(answers: list[str], limit: int) -> list[str]:
+    repaired: list[str] = []
+    for answer in answers:
+        if _sentence_count(answer) > limit:
+            truncated = _truncate_sentences(answer, limit)
+            if truncated:
+                repaired.append(truncated)
+    return repaired
+
+
+def _word_repairs(answers: list[str], limit: int) -> list[str]:
+    repaired: list[str] = []
+    for answer in answers:
+        if len(_words(answer)) > limit:
+            truncated = _truncate_words(answer, limit)
+            if truncated:
+                repaired.append(truncated)
+    return repaired
+
+
+def _number_candidate(check: dict) -> list[str]:
+    value = check.get("value")
+    if isinstance(value, bool) or not isinstance(value, int):
+        return []
+    return [str(value)]
+
+
+def _starts_with_repairs(answers: list[str]) -> list[str]:
+    repaired: list[str] = []
+    for answer in answers:
+        normalized = normalize_starts_with(answer)
+        if normalized:
+            repaired.append(normalized)
+    return repaired
+
+
+def repair_candidates(prompt: str, parsed: tuple[str, dict] | None,
+                      candidates: Iterable[str | None]) -> list[str]:
+    """Return candidates plus deterministic repairs for ``parsed``.
+
+    The originals always come first in their input order.  Repairs are appended
+    afterwards, then exact duplicates are dropped while preserving first
+    occurrence.  ``parsed`` is the ``(kind, check)`` tuple returned by
+    :func:`atomzero.instruction_verifier.parse_check`; ``None`` or an
+    unsupported kind leaves the candidates unchanged.
+    """
+    if candidates is None:
+        raw: list = []
+    elif isinstance(candidates, str):
+        raw = [candidates]
+    else:
+        raw = list(candidates)
+    answers = ["" if item is None else str(item) for item in raw]
+
+    repaired: list[str] = []
+    if parsed:
+        try:
+            kind, check = parsed
+        except (TypeError, ValueError):
+            kind, check = "", {}
+        if not isinstance(check, dict):
+            check = {}
+
+        if kind == "exact_words":
+            repaired = _exact_words_candidate(prompt, check)
+        elif kind == "sentence_count":
+            limit = _int_value(check, "count")
+            if limit is not None and limit > 0:
+                repaired = _sentence_repairs(answers, limit)
+        elif kind == "max_words":
+            limit = _int_value(check, "max_words")
+            if limit is not None and limit > 0:
+                repaired = _word_repairs(answers, limit)
+        elif kind == "number_only":
+            repaired = _number_candidate(check)
+        elif kind == "starts_with":
+            repaired = _starts_with_repairs(answers)
+        # contains_all, unknown and unrecognised kinds: no repair.
+
+    return _dedupe(answers + repaired)
