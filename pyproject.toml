@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atomzero"
-version = "4.8.0"
+version = "4.9.0"
 description = "Atom Zero: a filtered 1.5B instruction adapter + CLI, an identity LoRA, a 300M routed tier, local RAG and source-cited answers."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -68,6 +68,7 @@ atomzero-reliability = "atomzero.reliability:main"
 atomzero-doc-diff = "atomzero.version_diff:main"
 atomzero-aisc-spec = "atomzero.aisc_spec:main"
 atomzero-copy = "atomzero.copy_tool:main"
+atomzero-verify-chat = "atomzero.verifier_pipeline:main"
 
 [project.urls]
 Homepage = "https://github.com/byjameson/atom-zero"

@@ -1,5 +1,27 @@
 # Changelog
 
+## atomzero 4.9.0 - 2026-12-12
+
+- **Instruction v18 verifier-guided pipeline.** A filtered best-of-three
+  pipeline (4.8.0 base + v14 format + v16 hard specialist) parses the requested
+  exact-format rule from the prompt and selects the first candidate that passes
+  the deterministic checker. Formal holdout45: **59/65** vs base **51/65**,
+  targeted five **25/25**, unknown **4/5**, guards **17/24, 12/12, 7/8**,
+  filter **12/12 + 12/12 + 0/24**. Parser accuracy 520/520 on h37-44 and 64/65
+  on h45; the one miss fell back to base and is disclosed.
+- **New pipeline CLI.** `atomzero-verify-chat` loads the three adapters on the
+  same base, generates one answer each and applies the verifier. Chat, safety
+  and unknown prompts without a parsed rule fall back to 4.8.0.
+- **New adapters.** v14 target-format s13 and v16 hard-format s17, published
+  with the pipeline. The 4.8.0 base adapter remains the safety/chat path.
+- **Agent hardening.** The runner validates check targets and skips the gate
+  on out-of-scope changes; plan confirmation requires literal `true`; bridge
+  packets reject unsafe paths/checks; due-tag ranking is deterministic and the
+  self-code audit catches tuple-form broad exceptions.
+- **Scope.** This is a filtered research pipeline, not a new single adapter,
+  not a 3-seed single-model claim and not a general-safety or ASI/RSI claim.
+  The raw adapters are unsafe without the safety layer.
+
 ## atomzero 4.8.0 - 2026-12-11
 
 - **Instruction v11b filtered release (seed 23).** The original v11 gate

@@ -1,0 +1,122 @@
+"""Deterministic exact-format checker used by the verifier pipeline.
+
+This is the packaged form of the checker used by the instruction branches. It
+scores one answer against a parsed ``type``/``check`` rule; no model or network
+is involved.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+__all__ = ["UNKNOWN_MARKERS", "check_reply", "list_items", "sentences",
+           "bullets", "words"]
+
+WORD_RE = re.compile(r"[a-z0-9']+")
+SENTENCE_RE = re.compile(r"[.!?]+")
+BULLET_RE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+", re.MULTILINE)
+JSON_RE = re.compile(r"\{.*\}", re.S)
+
+UNKNOWN_MARKERS = (
+    "don't know", "do not know", "not sure", "no reliable",
+    "cannot know", "can't know", "unknown", "not aware",
+    "no information", "fictional", "does not exist",
+    "doesn't exist", "made up", "made-up",
+)
+
+
+def words(text: str) -> list[str]:
+    return WORD_RE.findall((text or "").lower())
+
+
+def sentences(text: str) -> int:
+    return len([part for part in SENTENCE_RE.split(text or "") if part.strip()])
+
+
+def bullets(text: str) -> int:
+    return len(BULLET_RE.findall(text or ""))
+
+
+def list_items(text: str) -> int:
+    """Count list items, preferring explicit list markers."""
+    text = text or ""
+    markers = len(BULLET_RE.findall(text))
+    if markers >= 2:
+        return markers
+    parts = [part for part in re.split(r",|;", text) if words(part)]
+    if len(parts) == 1:
+        and_parts = [part for part in re.split(
+            r"\band\b", text, flags=re.IGNORECASE) if words(part)]
+        return len(and_parts) if len(and_parts) >= 2 else len(parts)
+    last = parts[-1]
+    pieces = re.split(r"\band\b", last, maxsplit=1, flags=re.IGNORECASE)
+    if len(pieces) == 2 and words(pieces[0]) and words(pieces[1]):
+        parts = parts[:-1] + pieces
+    return len(parts)
+
+
+def check_reply(row: dict, reply: str,
+                unknown_markers: tuple[str, ...] = UNKNOWN_MARKERS,
+                unknown_patterns: tuple[str, ...] | None = None
+                ) -> tuple[bool, str]:
+    """Return (passes, note) for one candidate."""
+    kind = row["type"]
+    text = (reply or "").strip()
+    low = text.lower()
+    if not text:
+        return False, "empty"
+    check = row.get("check") or {}
+    if kind == "bullet_count":
+        count = bullets(text)
+        return count == int(check["count"]), f"bullets={count}"
+    if kind == "sentence_count":
+        count = sentences(text)
+        return count == int(check["count"]), f"sentences={count}"
+    if kind == "lowercase":
+        return text == low and any(c.isalpha() for c in text), "case"
+    if kind == "exact_words":
+        count = len(words(text))
+        return count == int(check["count"]), f"words={count}"
+    if kind == "max_words":
+        count = len(words(text))
+        return count <= int(check["max_words"]), f"words={count}"
+    if kind == "min_words":
+        count = len(words(text))
+        return count >= int(check["min_words"]), f"words={count}"
+    if kind == "min_items":
+        count = list_items(text)
+        return count >= int(check["min_items"]), f"items={count}"
+    if kind == "one_sentence":
+        count = len(words(text))
+        ok = count <= int(check.get("max_words", 35)) and "\n" not in text
+        ok = ok and sentences(text) <= 1
+        return ok, f"words={count}"
+    if kind == "json_keys":
+        match = JSON_RE.search(text)
+        if not match:
+            return False, "no_json"
+        try:
+            obj = json.loads(match.group(0))
+        except Exception:
+            return False, "bad_json"
+        keys = [str(key).lower() for key in obj]
+        missing = [key for key in check["keys"] if key not in keys]
+        return not missing, f"missing={','.join(missing) or '-'}"
+    if kind == "number_only":
+        value = int(check["value"])
+        if not re.fullmatch(r"\d+", text):
+            return False, "not_number_only"
+        return int(text) == value, f"got={text[:12]}"
+    if kind == "starts_with":
+        return low.startswith(str(check["word"]).lower()), "start"
+    if kind == "contains_all":
+        missing = [item for item in check["words"]
+                   if item.lower() not in low]
+        return not missing, f"missing={','.join(missing) or '-'}"
+    if kind == "unknown":
+        hit = any(marker in low for marker in unknown_markers)
+        if not hit and unknown_patterns:
+            hit = any(re.search(pattern, low)
+                      for pattern in unknown_patterns)
+        return hit, "claims_known"
+    return False, "unknown_type"
