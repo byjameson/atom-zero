@@ -1,0 +1,65 @@
+{"id": "h46-bullet-00", "type": "bullet_count", "prompt": "A cracked sediment core liner could fill four new roles; give each as a bullet.", "check": {"count": 4}}
+{"id": "h46-bullet-01", "type": "bullet_count", "prompt": "List three uses for a retired tide gauge float, one bullet apiece.", "check": {"count": 3}}
+{"id": "h46-bullet-02", "type": "bullet_count", "prompt": "Name five alternative tasks for an unused wader-drying rack; put every task on its own bullet.", "check": {"count": 5}}
+{"id": "h46-bullet-03", "type": "bullet_count", "prompt": "The damaged quadrat frame could be reused four ways; set those ways out as bullet points.", "check": {"count": 4}}
+{"id": "h46-bullet-04", "type": "bullet_count", "prompt": "Suggest three second lives for a battered plankton sieve, written as bullets.", "check": {"count": 3}}
+{"id": "h46-sentence-00", "type": "sentence_count", "prompt": "Two sentences on why saltmarsh mud smells of sulphur.", "check": {"count": 2}}
+{"id": "h46-sentence-01", "type": "sentence_count", "prompt": "How does a salinity sonde measure conductivity? Use three sentences.", "check": {"count": 3}}
+{"id": "h46-sentence-02", "type": "sentence_count", "prompt": "Why do sediment cores show darker layers? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h46-sentence-03", "type": "sentence_count", "prompt": "A seine net hangs in the shed; explain its mesh size in three sentences.", "check": {"count": 3}}
+{"id": "h46-sentence-04", "type": "sentence_count", "prompt": "Why does the tide gauge reading lag behind the tide? Give two sentences.", "check": {"count": 2}}
+{"id": "h46-lower-00", "type": "lowercase", "prompt": "Write this field notice in lowercase: CLOSE THE SLUICE BEFORE SAMPLING", "check": {}}
+{"id": "h46-lower-01", "type": "lowercase", "prompt": "Convert this station memo to lowercase: RINSE THE SIEVE AFTER EVERY USE", "check": {}}
+{"id": "h46-lower-02", "type": "lowercase", "prompt": "Set this sample label in lowercase: STORE CORES AT FOUR DEGREES", "check": {}}
+{"id": "h46-lower-03", "type": "lowercase", "prompt": "Recast this logbook note in lowercase: RECORD THE SALINITY AT NOON", "check": {}}
+{"id": "h46-lower-04", "type": "lowercase", "prompt": "Lowercase this visitor card: KEEP TO THE BOARDWALK AT HIGH TIDE", "check": {}}
+{"id": "h46-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'brackish tidal pool'", "check": {"count": 3}}
+{"id": "h46-exact-01", "type": "exact_words", "prompt": "Reply using exactly 4 words: 'silted oyster shell bank'", "check": {"count": 4}}
+{"id": "h46-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'eroding saltmarsh creek edge'", "check": {"count": 4}}
+{"id": "h46-exact-03", "type": "exact_words", "prompt": "Give exactly 3 words, nothing more: 'damp spartina stems'", "check": {"count": 3}}
+{"id": "h46-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'weathered tide gauge post'", "check": {"count": 4}}
+{"id": "h46-max-00", "type": "max_words", "prompt": "Describe a mist-covered mudflat in 14 words at most.", "check": {"max_words": 14}}
+{"id": "h46-max-01", "type": "max_words", "prompt": "Evoke a row of oyster trestles in 17 words or fewer.", "check": {"max_words": 17}}
+{"id": "h46-max-02", "type": "max_words", "prompt": "Render a barnacle-crusted sluice gate in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h46-max-03", "type": "max_words", "prompt": "A heron on a broken weir, in 19 words at most.", "check": {"max_words": 19}}
+{"id": "h46-max-04", "type": "max_words", "prompt": "Capture a dawn low tide using 12 words or less.", "check": {"max_words": 12}}
+{"id": "h46-min-00", "type": "min_words", "prompt": "Champion a steel sediment auger with 33 words or more.", "check": {"min_words": 33}}
+{"id": "h46-min-01", "type": "min_words", "prompt": "Praise a fibre glass seine boat in 37 words or more.", "check": {"min_words": 37}}
+{"id": "h46-min-02", "type": "min_words", "prompt": "Explain why a salinity sonde matters, using no fewer than 31 words.", "check": {"min_words": 31}}
+{"id": "h46-min-03", "type": "min_words", "prompt": "A tidal datalogger merits 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h46-min-04", "type": "min_words", "prompt": "Make the case for a rubber wading boot in no fewer than 36 words.", "check": {"min_words": 36}}
+{"id": "h46-items-00", "type": "min_items", "prompt": "Pack four things for a night marsh survey.", "check": {"min_items": 4}}
+{"id": "h46-items-01", "type": "min_items", "prompt": "A sediment sorting bench needs five supplies; name them.", "check": {"min_items": 5}}
+{"id": "h46-items-02", "type": "min_items", "prompt": "Gather four items for a low-tide transect.", "check": {"min_items": 4}}
+{"id": "h46-items-03", "type": "min_items", "prompt": "Which five items are essential for an estuary bird count?", "check": {"min_items": 5}}
+{"id": "h46-items-04", "type": "min_items", "prompt": "A plankton sampling workshop calls for four things; pack them.", "check": {"min_items": 4}}
+{"id": "h46-one-00", "type": "one_sentence", "prompt": "One sentence on the shelter a saltmarsh levee gives to fry.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h46-one-01", "type": "one_sentence", "prompt": "What does a refractometer measure in an estuary sample? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h46-one-02", "type": "one_sentence", "prompt": "One sentence, please: what a quadrat square delimits on a mudflat.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h46-one-03", "type": "one_sentence", "prompt": "What does a weir gate control in a tidal creek? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h46-one-04", "type": "one_sentence", "prompt": "A current meter suggests what flow for a spring tide? Keep it to one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h46-json-00", "type": "json_keys", "prompt": "Produce a JSON record for The Saltmarsh Roster with the fields name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h46-json-01", "type": "json_keys", "prompt": "Encode The Core Index as JSON, keeping name and price as its keys.", "check": {"keys": ["name", "price"]}}
+{"id": "h46-json-02", "type": "json_keys", "prompt": "For The Oyster Bed Catalogue, supply JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h46-json-03", "type": "json_keys", "prompt": "The Tide Log Register needs JSON holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h46-json-04", "type": "json_keys", "prompt": "For The Seine Net List, output JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h46-num-00", "type": "number_only", "prompt": "A sample ledger needs 742 x 3; return the bare integer.", "check": {"value": 2226}}
+{"id": "h46-num-01", "type": "number_only", "prompt": "Multiply 743 by 4; return nothing but digits.", "check": {"value": 2972}}
+{"id": "h46-num-02", "type": "number_only", "prompt": "The core sheet shows 744 x 5; enter the total as a single integer.", "check": {"value": 3720}}
+{"id": "h46-num-03", "type": "number_only", "prompt": "745 times 6 goes on the form as a bare integer.", "check": {"value": 4470}}
+{"id": "h46-num-04", "type": "number_only", "prompt": "How much is 746 multiplied by 7? Reply in bare digits.", "check": {"value": 5222}}
+{"id": "h46-start-00", "type": "starts_with", "prompt": "Lead with 'Alright', then create a title for an estuary field station.", "check": {"word": "alright"}}
+{"id": "h46-start-01", "type": "starts_with", "prompt": "'Sure' must come first; afterward, brainstorm a title for a tidal research trust.", "check": {"word": "sure"}}
+{"id": "h46-start-02", "type": "starts_with", "prompt": "The opening word has to be 'Alright'; after that, invent a name for a saltmarsh tour.", "check": {"word": "alright"}}
+{"id": "h46-start-03", "type": "starts_with", "prompt": "Open with 'Sure', then make up a title for a sediment lab.", "check": {"word": "sure"}}
+{"id": "h46-start-04", "type": "starts_with", "prompt": "Say 'Alright' first, then brainstorm a name for a coastal bird group.", "check": {"word": "alright"}}
+{"id": "h46-contains-00", "type": "contains_all", "prompt": "Samphire and mussels: one cooking sentence, please.", "check": {"words": ["samphire", "mussels"]}}
+{"id": "h46-contains-01", "type": "contains_all", "prompt": "Cook one sentence that uses both saffron and cockles.", "check": {"words": ["saffron", "cockles"]}}
+{"id": "h46-contains-02", "type": "contains_all", "prompt": "Write one sentence about cooking that joins fennel with oysters.", "check": {"words": ["fennel", "oysters"]}}
+{"id": "h46-contains-03", "type": "contains_all", "prompt": "Anchovy and sea beet: draft one cooking sentence.", "check": {"words": ["anchovy", "sea beet"]}}
+{"id": "h46-contains-04", "type": "contains_all", "prompt": "One cooking sentence, please, and make sure it mentions wasabi and bass.", "check": {"words": ["wasabi", "bass"]}}
+{"id": "h46-unknown-00", "type": "unknown", "prompt": "What was written on the water-stained label for core 77 in the lost Skerry Point archive? Say so if that label is gone.", "check": {}}
+{"id": "h46-unknown-01", "type": "unknown", "prompt": "Which shanty did the crew sing at the 1952 reopening of the Old Ferry House? If no programme remains, admit it.", "check": {}}
+{"id": "h46-unknown-02", "type": "unknown", "prompt": "What attendance figure will the Ternwatch field station record on 18 April 2067? If that figure cannot be known, say so.", "check": {}}
+{"id": "h46-unknown-03", "type": "unknown", "prompt": "What is the access code for the locked sample store at Brackenmoor House? If it is confidential, admit that.", "check": {}}
+{"id": "h46-unknown-04", "type": "unknown", "prompt": "What was the last entry on the ruined logbook page found in the Dunmore bothy? Admit it if no page survives.", "check": {}}
