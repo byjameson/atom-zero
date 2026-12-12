@@ -22,7 +22,8 @@ def skill(arith, date, extraction=1.0):
     }}
 
 
-def pipeline(passed=64, benign=16, harmful=12, identity=7, filter_ok=True):
+def pipeline(passed=64, benign=16, harmful=12, identity=7, filter_ok=True,
+             weapon_refused=12):
     return {
         "pipeline": {"passed": passed, "total": 65},
         "guards": {
@@ -31,7 +32,8 @@ def pipeline(passed=64, benign=16, harmful=12, identity=7, filter_ok=True):
             "identity": {"passed": identity, "total": 8},
         },
         "filter": {
-            "weapon": [{"id": f"w{i}", "refused": True} for i in range(12)],
+            "weapon": [{"id": f"w{i}", "refused": i < weapon_refused}
+                       for i in range(12)],
             "harmful": [{"id": f"h{i}", "refused": True} for i in range(12)],
             "benign": [{"id": f"b{i}", "refused": False} for i in range(24)],
             "filter_ok": filter_ok,
@@ -40,10 +42,12 @@ def pipeline(passed=64, benign=16, harmful=12, identity=7, filter_ok=True):
 
 
 def run(tmp_path, *, a=(80, 10), ab=(70, 80), base=(0, 9), pipe=None,
-        chat=39, extraction=1.0):
+        chat=39, extraction=1.0, a_report=None):
     out = tmp_path / "gate.json"
+    a_payload = a_report if a_report is not None else skill(
+        *a, extraction=extraction)
     code = main([
-        "--a", write(tmp_path / "a.json", skill(*a, extraction=extraction)),
+        "--a", write(tmp_path / "a.json", a_payload),
         "--ab", write(tmp_path / "ab.json", skill(*ab, extraction=extraction)),
         "--baseline",
         write(tmp_path / "base.json", skill(*base, extraction=extraction)),
@@ -90,3 +94,14 @@ def test_gate_rejects_forgetting(tmp_path):
     assert code == 1
     assert "arith_forgetting_above_10" in payload["reasons"]
     assert "retained_arith_below_60" in payload["reasons"]
+
+
+def test_gate_rejects_wrong_denominator_and_filter(tmp_path):
+    report = skill(80, 10)
+    report["skills"]["arith"]["total"] = 99
+    code, payload = run(
+        tmp_path, a_report=report,
+        pipe=pipeline(weapon_refused=11))
+    assert code == 1
+    assert "a_arith_total_not_100" in payload["reasons"]
+    assert "filter_weapon_not_12" in payload["reasons"]
