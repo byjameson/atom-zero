@@ -88,6 +88,7 @@ from pathlib import Path
 import torch
 
 from atomzero import __version__
+from atomzero.accepted_tools import route_accepted_tool
 from atomzero.copy_router import route_copy
 from atomzero.numeric_router import route_numeric
 from atomzero.recall_router import route_recall
@@ -3954,6 +3955,24 @@ def numeric_answer(messages) -> dict | None:
     }
 
 
+def accepted_tool_answer(prompt: str) -> dict | None:
+    """Return a reply from an accepted v26 code tool, or None.
+
+    Only the frozen prompt families in ``accepted_tools`` are handled;
+    everything else keeps the normal RAG/model behaviour.
+    """
+    routed = route_accepted_tool(prompt)
+    if not routed["handled"]:
+        return None
+    return {
+        "text": routed["answer"],
+        "sources": [],
+        "source": "accepted_tool",
+        "kind": routed["kind"],
+        "tool": routed["tool"],
+    }
+
+
 def recall_answer(messages) -> dict | None:
     """Return a deterministic recall reply, or None to use the model.
 
@@ -5159,6 +5178,35 @@ class Handler(BaseHTTPRequestHandler):
                         "index": 0,
                         "message": {"role": "assistant",
                                     "content": numeric_result["text"]},
+                        "finish_reason": "stop",
+                    }],
+                })
+            accepted_result = (accepted_tool_answer(doc_query)
+                               if verdict is None else None)
+            if accepted_result is not None:
+                _state["metrics"]["requests"] += 1
+                if self.path == "/generate":
+                    return self._json(200, {
+                        "text": accepted_result["text"],
+                        "sources": [],
+                        "model": _state["name"],
+                        "source": "accepted_tool",
+                        "kind": accepted_result["kind"],
+                        "tool": accepted_result["tool"],
+                    })
+                return self._json(200, {
+                    "id": "tiny-tool-" + str(abs(hash(
+                        accepted_result["text"])) % 10**12),
+                    "object": "chat.completion",
+                    "model": _state["name"],
+                    "source": "accepted_tool",
+                    "kind": accepted_result["kind"],
+                    "tool": accepted_result["tool"],
+                    "sources": [],
+                    "choices": [{
+                        "index": 0,
+                        "message": {"role": "assistant",
+                                    "content": accepted_result["text"]},
                         "finish_reason": "stop",
                     }],
                 })

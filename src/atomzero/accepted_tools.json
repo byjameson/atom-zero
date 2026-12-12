@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "tools": [
+    {
+      "name": "time_add_minutes",
+      "function": "add_minutes",
+      "version": 2,
+      "code": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
+      "code_sha256": "83911839a73dffc32ddec38c40daf15f156a527eab0794931bf44ddd74ca36f8",
+      "provenance": {
+        "stage": "tool-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + tool-adapter-v26",
+        "holdout": "holdout17"
+      }
+    }
+  ]
+}

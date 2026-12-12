@@ -1,0 +1,171 @@
+{
+  "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "prompt_instruction": "Answer with the weekday name after 'Answer: '.",
+  "prompt_sha256": "f908684048c7cb8cea868d38f8829ec9ab4085d3264794b74f528127642c3d10",
+  "split": "date_discovery",
+  "total": 20,
+  "passed": 0,
+  "rate": 0.0,
+  "rows": [
+    {
+      "id": "date-discovery-000",
+      "prompt": "What day of the week is 1927-10-14? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Friday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-001",
+      "prompt": "What day of the week is 1976-08-29? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Sunday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-002",
+      "prompt": "What day of the week is 1951-11-28? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Wednesday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-003",
+      "prompt": "What day of the week is 2008-10-12? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Sunday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-004",
+      "prompt": "What day of the week is 1985-05-03? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Friday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-005",
+      "prompt": "What day of the week is 2078-01-31? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Monday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-006",
+      "prompt": "What day of the week is 1908-09-23? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Wednesday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-007",
+      "prompt": "What day of the week is 1913-11-01? End with 'Answer: Weekday'.",
+      "output": "Monday",
+      "final": null,
+      "expected": "Saturday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-008",
+      "prompt": "What day of the week is 1935-12-22? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Sunday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-009",
+      "prompt": "What day of the week is 2016-07-12? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Tuesday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-010",
+      "prompt": "What day of the week is 2082-08-20? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Thursday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-011",
+      "prompt": "What day of the week is 2018-07-19? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Thursday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-012",
+      "prompt": "What day of the week is 1920-06-24? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Thursday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-013",
+      "prompt": "What day of the week is 2087-08-12? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Tuesday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-014",
+      "prompt": "What day of the week is 2068-03-22? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Thursday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-015",
+      "prompt": "What day of the week is 2033-02-14? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Monday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-016",
+      "prompt": "What day of the week is 1900-04-08? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Sunday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-017",
+      "prompt": "What day of the week is 2094-08-25? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Wednesday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-018",
+      "prompt": "What day of the week is 1945-05-13? End with 'Answer: Weekday'.",
+      "output": "Friday.",
+      "final": null,
+      "expected": "Sunday",
+      "passed": false
+    },
+    {
+      "id": "date-discovery-019",
+      "prompt": "What day of the week is 2088-04-12? End with 'Answer: Weekday'.",
+      "output": "Friday",
+      "final": null,
+      "expected": "Monday",
+      "passed": false
+    }
+  ]
+}

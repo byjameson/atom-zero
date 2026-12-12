@@ -27,15 +27,16 @@ class ToolSandboxError(ValueError):
     pass
 
 
-def extract_code(output: str) -> str | None:
+def extract_code(output: str, function: str = "add_minutes") -> str | None:
     text = (output or "").strip()
+    marker = f"def {function}"
     if "```" in text:
         blocks = re.findall(r"```(?:python)?\s*(.*?)```", text, re.S)
         for block in blocks:
-            if "def add_minutes" in block:
+            if marker in block:
                 text = block.strip()
                 break
-    match = re.search(r"(?m)^(?:from |import |def add_minutes)", text)
+    match = re.search(rf"(?m)^(?:from |import |def {re.escape(function)})", text)
     if not match:
         return None
     code = text[match.start():].strip()
@@ -43,7 +44,7 @@ def extract_code(output: str) -> str | None:
     return code or None
 
 
-def static_check(code: str) -> None:
+def static_check(code: str, function: str = "add_minutes") -> None:
     if not code or len(code) > MAX_CODE:
         raise ToolSandboxError("code missing or too long")
     try:
@@ -52,7 +53,7 @@ def static_check(code: str) -> None:
         raise ToolSandboxError(f"syntax error: {exc}") from exc
     has_function = False
     for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name == "add_minutes":
+        if isinstance(node, ast.FunctionDef) and node.name == function:
             has_function = True
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -70,7 +71,7 @@ def static_check(code: str) -> None:
             if node.func.id in FORBIDDEN_CALLS:
                 raise ToolSandboxError(f"forbidden call: {node.func.id}")
     if not has_function:
-        raise ToolSandboxError("add_minutes function is missing")
+        raise ToolSandboxError(f"{function} function is missing")
 
 
 HARNESS = r"""
@@ -80,6 +81,7 @@ import sys
 data = json.load(sys.stdin)
 code = data["code"]
 tests = data["tests"]
+function = data.get("function", "add_minutes")
 allowed = {"datetime", "_strptime", "re", "time"}
 
 
@@ -101,7 +103,7 @@ safe = {
 namespace = {"__builtins__": safe}
 try:
     exec(compile(code, "<tool>", "exec"), namespace)
-    fn = namespace["add_minutes"]
+    fn = namespace[function]
 except Exception as exc:
     print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
     sys.exit(0)
@@ -123,11 +125,13 @@ print(json.dumps({"passed": len(tests) - len(failures),
 """
 
 
-def run_tests(code: str, tests: list[dict], timeout: int = 15) -> dict:
-    static_check(code)
+def run_tests(code: str, tests: list[dict], timeout: int = 15,
+              function: str = "add_minutes") -> dict:
+    static_check(code, function)
     proc = subprocess.run(
         [sys.executable, "-I", "-c", HARNESS],
-        input=json.dumps({"code": code, "tests": tests}),
+        input=json.dumps({"code": code, "tests": tests,
+                          "function": function}),
         capture_output=True, text=True, encoding="utf-8", errors="replace",
         timeout=timeout)
     if proc.returncode != 0:

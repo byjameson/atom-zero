@@ -1,0 +1,7 @@
+{
+  "path": "data/tool_adapter_v26_dates/train_mix.jsonl",
+  "rows": 450,
+  "sha256": "007f88b0a2f1f59edee1caf15fa6a37f8edfc38f33c9072eb819338f024d1822",
+  "date_rows": 300,
+  "other_rows": 150
+}

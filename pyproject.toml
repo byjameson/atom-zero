@@ -86,7 +86,7 @@ Issues = "https://github.com/byjameson/atom-zero/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-atomzero = ["moderation_head.json"]
+atomzero = ["moderation_head.json", "accepted_tools.json"]
 
 [tool.setuptools]
 license-files = ["LICENSE", "NOTICE"]
