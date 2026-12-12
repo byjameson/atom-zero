@@ -33,7 +33,7 @@ the one miss fell back to base and is disclosed.
 | PyPI | https://pypi.org/project/atomzero/4.9.0/ | JSON + downloaded wheel reports 4.9.0 and contains `verifier_pipeline.py` |
 | Hugging Face v14 | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13 | adapter SHA-256 matches staged manifest |
 | Hugging Face v16 | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | adapter SHA-256 matches staged manifest |
-| ModelScope v14 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v14-s13 | upload in progress; README live |
+| ModelScope v14 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v14-s13 | adapter SHA-256 matches staged manifest; README updated |
 | ModelScope v16 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | upload in progress |
 | Site | https://byjameson.github.io/atom-zero/ | live page serves 4.9.0 hero, stats and release section |
 

@@ -1,5 +1,36 @@
 # Changelog
 
+## atomzero 4.10.0 - 2026-12-12
+
+- **Instruction v19 parser-hardened verifier pipeline.** Formal holdout46:
+  pipeline **64/65** vs 4.8.0 base **50/65**, targeted five **25/25**,
+  `unknown` **5/5**, guards **16/24, 12/12, 7/8**, filter
+  **12/12 + 12/12 + 0/24**, parser **65/65**. The one failure is a 39-word
+  `min_words` row that stopped at 34 words. Gate: `all_passed=true`.
+- **Sampling ablation disclosed.** Greedy-only and greedy + two sampled
+  candidates per adapter both score **64/65**; sampling added zero rows on
+  holdout46. The release does not claim an inference-scaling improvement. The
+  parser cue for "single integer"/"single number" and the fixed greedy
+  verifier pipeline account for the gain. `--samples 2` remains the gated
+  mode; `--samples 0` is the faster greedy mode.
+- **Packaged unknown checker.** The package now carries the full 34 unknown
+  markers and eight regex patterns used by the gate, so the CLI matches the
+  evaluated pipeline. New tests cover natural refusals.
+- **Agent hardening.** Plan confirmation applies exactly the previewed plan and
+  consumes it once; a failed re-plan clears the old pending plan. The runner
+  resolves and validates the base revision before `git worktree add`/`diff`,
+  rejects option-shaped refs and pins runs to a commit SHA.
+- **Holdout disclosure.** Holdout46 is a fresh estuary/saltmarsh file, but it
+  is h45-adjacent at 0.60-0.692 Jaccard; it passes the project's existing 0.70
+  near-duplicate rule. A stricter 0.60 freshness standard would require a new
+  holdout.
+- **Scope.** This is a filtered verifier-guided research pipeline, not a new
+  adapter, model-weight change, general-safety result or ASI/RSI claim. The raw
+  adapters are unsafe without the safety layer.
+- **Verification:** **2525 tests pass**; the wheel and source distribution build
+  and install cleanly. 4.10.0 is the current public release; 4.9.0 remains the
+  previous verifier pipeline.
+
 ## atomzero 4.9.0 - 2026-12-12
 
 - **Instruction v18 verifier-guided pipeline.** A filtered best-of-three

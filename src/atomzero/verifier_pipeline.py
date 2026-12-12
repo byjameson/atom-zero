@@ -1,9 +1,10 @@
-"""Verifier-guided best-of-three chat/instruction pipeline.
+"""Verifier-guided instruction pipeline.
 
 The pipeline applies three LoRA adapters to the same base model, generates one
-answer per adapter, parses the requested exact-format rule from the prompt and
-keeps the first answer that passes the deterministic checker. Chat, safety and
-unknown prompts without a parsed rule fall back to the 4.8.0 base adapter.
+greedy answer per adapter (plus optional sampled candidates), parses the
+requested exact-format rule from the prompt and keeps the first answer that
+passes the deterministic checker. Chat, safety and unknown prompts without a
+parsed rule fall back to the 4.8.0 base adapter.
 
 This is a local inference pipeline, not a hosted service. The raw adapters are
 not declared safe without the safety layer.
@@ -197,6 +198,11 @@ def main(argv=None) -> int:
         args.device, args.load_4bit)
 
     def respond(text: str) -> None:
+        parsed = parse_check(text)
+        if parsed is None:
+            answer = _generate(model, tokenizer, "base", text, args.max_new)
+            print(f"[base:other] {answer}")
+            return
         candidates = generate_candidates(
             model, tokenizer, text, samples=args.samples,
             max_new=args.max_new, temperature=args.temperature,
