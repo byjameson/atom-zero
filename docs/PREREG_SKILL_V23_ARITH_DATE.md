@@ -55,8 +55,9 @@ disjoint templates, check/answer agreement).
 
 The baseline is measured with the unchanged 4.8.0 v11b s23 adapter and **no
 teacher prompt** at inference. The baseline report is
-`research/results/skill_v23_baseline.json`; the measured numbers are recorded
-in the result doc, not tuned.
+`research/results/skill_v23_baseline.json`:
+**arithmetic 0/100, date 9/100**. Both are real weaknesses, so the branch is
+informative. The baseline is not tuned after this point.
 
 ## Training recipe
 
