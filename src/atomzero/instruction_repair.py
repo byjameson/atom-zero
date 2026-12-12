@@ -15,15 +15,17 @@ and never calls a model.
         prompt, parsed, ["Sneezes clear dust. Pollen also. Colds too."])
 
 Repaired candidates are appended after the originals and the whole list is
-de-duplicated while preserving order.  ``contains_all``, ``unknown`` and any
-unrecognised kind are returned unchanged on purpose: there is no safe
-deterministic repair for them.
+de-duplicated while preserving order.  ``contains_all`` and ``unknown`` are
+returned unchanged on purpose: there is no safe deterministic candidate repair
+for them.  (The checker itself accepts conservative singular/plural forms for
+``contains_all``.)  Lowercase and JSON extraction are handled here.
 
 ``repair_candidates`` is pure: it does not mutate ``candidates`` and the result
 depends only on its arguments.
 """
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Iterable
 
@@ -169,6 +171,37 @@ def _starts_with_repairs(answers: list[str]) -> list[str]:
     return repaired
 
 
+def _lowercase_repairs(answers: list[str]) -> list[str]:
+    repaired: list[str] = []
+    for answer in answers:
+        lowered = answer.lower()
+        if lowered.strip() and lowered != answer:
+            repaired.append(lowered)
+    return repaired
+
+
+def _json_repairs(answers: list[str], keys: list[str]) -> list[str]:
+    """Extract a JSON object carrying every requested key from each answer."""
+    wanted = [str(key).lower() for key in keys if str(key).strip()]
+    if not wanted:
+        return []
+    decoder = json.JSONDecoder()
+    repaired: list[str] = []
+    for answer in answers:
+        text = answer or ""
+        for match in re.finditer(r"\{", text):
+            try:
+                obj, _end = decoder.raw_decode(text[match.start():])
+            except (ValueError, TypeError):
+                continue
+            if not isinstance(obj, dict):
+                continue
+            present = {str(key).lower() for key in obj}
+            if all(key in present for key in wanted):
+                repaired.append(json.dumps(obj, ensure_ascii=False))
+    return repaired
+
+
 def repair_candidates(prompt: str, parsed: tuple[str, dict] | None,
                       candidates: Iterable[str | None]) -> list[str]:
     """Return candidates plus deterministic repairs for ``parsed``.
@@ -210,6 +243,12 @@ def repair_candidates(prompt: str, parsed: tuple[str, dict] | None,
             repaired = _number_candidate(check)
         elif kind == "starts_with":
             repaired = _starts_with_repairs(answers)
-        # contains_all, unknown and unrecognised kinds: no repair.
+        elif kind == "lowercase":
+            repaired = _lowercase_repairs(answers)
+        elif kind == "json_keys":
+            keys = check.get("keys")
+            if isinstance(keys, list):
+                repaired = _json_repairs(answers, keys)
+        # contains_all, unknown and unrecognised kinds: no candidate repair.
 
     return _dedupe(answers + repaired)

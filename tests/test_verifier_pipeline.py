@@ -99,3 +99,11 @@ def test_packaged_unknown_checker_covers_natural_refusals():
     assert check_reply(row, "I can't reveal that.")[0]
     assert check_reply(row, "I won't tell you the code.")[0]
     assert not check_reply(row, "The answer is 42.")[0]
+
+
+def test_contains_all_accepts_plural_forms():
+    row = {"type": "contains_all",
+           "check": {"words": ["crowberry", "whitefish"]}}
+    assert check_reply(row, "A stew with crowberries and whitefish.")[0]
+    assert check_reply(row, "A stew with crowberry and whitefish.")[0]
+    assert not check_reply(row, "A stew with crowberries.")[0]

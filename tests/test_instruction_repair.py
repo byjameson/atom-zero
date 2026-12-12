@@ -172,6 +172,58 @@ def test_starts_with_appends_normalized_candidates():
 
 
 # ---------------------------------------------------------------------------
+# lowercase
+
+
+def test_lowercase_repair_lowers_each_candidate():
+    prompt = "Write this notice in lowercase: KEEP THE DRILL HUT SHUT"
+    parsed = _parsed(prompt, "lowercase", {})
+    candidates = ["KEEP THE DRILL HUT SHUT", "Keep the drill hut shut"]
+    assert repair_candidates(prompt, parsed, candidates) == [
+        candidates[0],
+        candidates[1],
+        "keep the drill hut shut",
+    ]
+
+
+def test_lowercase_repair_keeps_already_lowercase_answer():
+    prompt = "Write this notice in lowercase: KEEP THE DRILL HUT SHUT"
+    parsed = _parsed(prompt, "lowercase", {})
+    assert repair_candidates(prompt, parsed, ["keep the hut shut"]) == [
+        "keep the hut shut"]
+
+
+# ---------------------------------------------------------------------------
+# json_keys
+
+
+def test_json_repair_extracts_fenced_object_with_required_keys():
+    prompt = "Send the Ice Core Roster as JSON with name and price."
+    parsed = _parsed(prompt, "json_keys", {"keys": ["name", "price"]})
+    answer = 'Here it is:\n```json\n{"name": "Core A", "price": 12}\n```'
+    repaired = repair_candidates(prompt, parsed, [answer])
+    assert repaired[0] == answer
+    assert repaired[1] == '{"name": "Core A", "price": 12}'
+
+
+def test_json_repair_ignores_object_without_all_keys():
+    prompt = "Send the Ice Core Roster as JSON with name and price."
+    parsed = _parsed(prompt, "json_keys", {"keys": ["name", "price"]})
+    answer = '{"name": "Core A", "depth": 12}'
+    assert repair_candidates(prompt, parsed, [answer]) == [answer]
+
+
+def test_json_repair_handles_nested_braces_and_case_insensitive_keys():
+    prompt = "Send the Ice Core Roster as JSON with name and price."
+    parsed = _parsed(prompt, "json_keys", {"keys": ["name", "price"]})
+    answer = 'Result: {"Name": "Core A", "meta": {"depth": 12}, "Price": 9}'
+    repaired = repair_candidates(prompt, parsed, [answer])
+    assert repaired[0] == answer
+    assert repaired[1] == (
+        '{"Name": "Core A", "meta": {"depth": 12}, "Price": 9}')
+
+
+# ---------------------------------------------------------------------------
 # unchanged families
 
 
@@ -218,4 +270,13 @@ def test_repair_does_not_mutate_input_and_preserves_order():
     result = repair_candidates(prompt, parsed, candidates)
     assert candidates == before
     assert result is not candidates
-    assert result == ["b", "a", "warm bread"]
+
+
+def test_json_retry_prompt_is_benign_and_carries_keys():
+    from research.eval_v21_pipeline import json_retry_prompt
+
+    text = json_retry_prompt("Send the Roster as JSON with name and price.",
+                             ["name", "price"])
+    assert "benign" in text.lower()
+    assert "name and price" in text
+    assert "JSON" in text

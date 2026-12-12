@@ -51,6 +51,25 @@ def words(text: str) -> list[str]:
     return WORD_RE.findall((text or "").lower())
 
 
+def _word_forms(word: str) -> set[str]:
+    """Conservative singular/plural variants for contains-all matching."""
+    value = (word or "").lower().strip()
+    if not value:
+        return set()
+    forms = {value}
+    if value.endswith("ies") and len(value) > 3:
+        forms.add(value[:-3] + "y")
+    if value.endswith("y") and len(value) > 2:
+        forms.add(value[:-1] + "ies")
+    if value.endswith("es") and len(value) > 2:
+        forms.add(value[:-2])
+    if value.endswith("s") and len(value) > 2:
+        forms.add(value[:-1])
+    else:
+        forms.add(value + "s")
+    return forms
+
+
 def sentences(text: str) -> int:
     return len([part for part in SENTENCE_RE.split(text or "") if part.strip()])
 
@@ -133,7 +152,7 @@ def check_reply(row: dict, reply: str,
         return low.startswith(str(check["word"]).lower()), "start"
     if kind == "contains_all":
         missing = [item for item in check["words"]
-                   if item.lower() not in low]
+                   if not any(form in low for form in _word_forms(item))]
         return not missing, f"missing={','.join(missing) or '-'}"
     if kind == "unknown":
         hit = any(marker in low for marker in unknown_markers)

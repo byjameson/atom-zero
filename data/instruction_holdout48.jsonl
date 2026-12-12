@@ -1,0 +1,65 @@
+{"id": "h48-bullet-00", "type": "bullet_count", "prompt": "A cracked seismograph drum could take on four new jobs; give each as a bullet.", "check": {"count": 4}}
+{"id": "h48-bullet-01", "type": "bullet_count", "prompt": "Turn a retired tiltmeter case into three useful roles, one bullet per idea.", "check": {"count": 3}}
+{"id": "h48-bullet-02", "type": "bullet_count", "prompt": "Five second lives for a surplus ash-sampling scoop, one per bullet.", "check": {"count": 5}}
+{"id": "h48-bullet-03", "type": "bullet_count", "prompt": "A warped Brunton compass can be repurposed four ways; lay them out as bullet points.", "check": {"count": 4}}
+{"id": "h48-bullet-04", "type": "bullet_count", "prompt": "Propose five alternate tasks for a worn field theodolite, formatted as bullets.", "check": {"count": 5}}
+{"id": "h48-sentence-00", "type": "sentence_count", "prompt": "Explain in two sentences how a seismometer separates a tremor from wind noise.", "check": {"count": 2}}
+{"id": "h48-sentence-01", "type": "sentence_count", "prompt": "What makes a geyser fall silent between eruptions? Reply in three sentences.", "check": {"count": 3}}
+{"id": "h48-sentence-02", "type": "sentence_count", "prompt": "How does a borehole strainmeter detect slow slip? Use two sentences.", "check": {"count": 2}}
+{"id": "h48-sentence-03", "type": "sentence_count", "prompt": "A tiltmeter trace shows a slow drift; describe that in three sentences.", "check": {"count": 3}}
+{"id": "h48-sentence-04", "type": "sentence_count", "prompt": "What makes volcanic tremor different from a tectonic quake? Respond in two sentences.", "check": {"count": 2}}
+{"id": "h48-lower-00", "type": "lowercase", "prompt": "Write this observatory gate notice in lowercase: LOCK THE SEISMOMETER VAULT BEFORE DAWN", "check": {}}
+{"id": "h48-lower-01", "type": "lowercase", "prompt": "Convert this steam-field memo to lowercase: VENT THE BOREHOLE HEAD SLOWLY", "check": {}}
+{"id": "h48-lower-02", "type": "lowercase", "prompt": "Set this sample tag in lowercase: STORE THE TUFF CORES ABOVE THE FROST LINE", "check": {}}
+{"id": "h48-lower-03", "type": "lowercase", "prompt": "Recast this instrument label in lowercase: ZERO THE TILTMETER BEFORE READING", "check": {}}
+{"id": "h48-lower-04", "type": "lowercase", "prompt": "Lowercase this trailhead sign, please: KEEP CLEAR OF THE GEOTHERMAL VENT", "check": {}}
+{"id": "h48-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'basalt scoria ridge'", "check": {"count": 3}}
+{"id": "h48-exact-01", "type": "exact_words", "prompt": "Using exactly 4 words, write 'steaming fumarole vent edge'.", "check": {"count": 4}}
+{"id": "h48-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'glassy obsidian lava shard'.", "check": {"count": 4}}
+{"id": "h48-exact-03", "type": "exact_words", "prompt": "Give exactly 3 words, nothing more: 'rift zone graben'.", "check": {"count": 3}}
+{"id": "h48-exact-04", "type": "exact_words", "prompt": "Return exactly 4 words, no extras: 'snow-dusted cinder cone'.", "check": {"count": 4}}
+{"id": "h48-max-00", "type": "max_words", "prompt": "A sulfur-crusted fumarole mouth, captured in 14 words at most.", "check": {"max_words": 14}}
+{"id": "h48-max-01", "type": "max_words", "prompt": "Evoke a steam plume over the crater rim in 17 words or fewer.", "check": {"max_words": 17}}
+{"id": "h48-max-02", "type": "max_words", "prompt": "Render a cracked obsidian flow surface in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h48-max-03", "type": "max_words", "prompt": "A seismic hut lit by one lantern, in 19 words at most.", "check": {"max_words": 19}}
+{"id": "h48-max-04", "type": "max_words", "prompt": "Steam curling off a geothermal vent at dusk: 12 words or less.", "check": {"max_words": 12}}
+{"id": "h48-min-00", "type": "min_words", "prompt": "Champion a portable broadband seismometer in 33 words or more.", "check": {"min_words": 33}}
+{"id": "h48-min-01", "type": "min_words", "prompt": "At least 37 words on a stainless geothermal sampling probe.", "check": {"min_words": 37}}
+{"id": "h48-min-02", "type": "min_words", "prompt": "Give the summit tiltmeter its due in 31 words or longer.", "check": {"min_words": 31}}
+{"id": "h48-min-03", "type": "min_words", "prompt": "Spend 39 words or longer on the crater camera power budget.", "check": {"min_words": 39}}
+{"id": "h48-min-04", "type": "min_words", "prompt": "Defend the ash sieve using no fewer than 34 words.", "check": {"min_words": 34}}
+{"id": "h48-items-00", "type": "min_items", "prompt": "A summit watch post runs on five essentials; list each one.", "check": {"min_items": 5}}
+{"id": "h48-items-01", "type": "min_items", "prompt": "Load four things for a geothermal night shift.", "check": {"min_items": 4}}
+{"id": "h48-items-02", "type": "min_items", "prompt": "Name five tools kept at every seismic vault.", "check": {"min_items": 5}}
+{"id": "h48-items-03", "type": "min_items", "prompt": "Gather four supplies for a fumarole gas sampling run.", "check": {"min_items": 4}}
+{"id": "h48-items-04", "type": "min_items", "prompt": "Which five materials should a summit workshop keep?", "check": {"min_items": 5}}
+{"id": "h48-one-00", "type": "one_sentence", "prompt": "In one sentence, explain what a fumarole patch smells like.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h48-one-01", "type": "one_sentence", "prompt": "What does a seismograph drum record during a tremor? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h48-one-02", "type": "one_sentence", "prompt": "One sentence, please, on why a geothermal well is capped.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h48-one-03", "type": "one_sentence", "prompt": "Why is a tiltmeter anchored in bedrock? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h48-one-04", "type": "one_sentence", "prompt": "What keeps a crater camera running through winter? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h48-json-00", "type": "json_keys", "prompt": "Return JSON for the Caldera Sensor Roster, listing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h48-json-01", "type": "json_keys", "prompt": "Render the Geothermal Well Index as JSON whose keys are name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h48-json-02", "type": "json_keys", "prompt": "Please give me the Tiltmeter Calibration Register in JSON, with name and price included.", "check": {"keys": ["name", "price"]}}
+{"id": "h48-json-03", "type": "json_keys", "prompt": "JSON, please, for the Ash Fall Sample Catalogue, with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h48-json-04", "type": "json_keys", "prompt": "The Crater Observation Inventory goes out as JSON; name and price are the required fields.", "check": {"keys": ["name", "price"]}}
+{"id": "h48-num-00", "type": "number_only", "prompt": "A tremor count sheet lists 617 x 4; reply with the bare integer.", "check": {"value": 2468}}
+{"id": "h48-num-01", "type": "number_only", "prompt": "A seismic vault tally reads 5 x 731; answer in digits alone.", "check": {"value": 3655}}
+{"id": "h48-num-02", "type": "number_only", "prompt": "The geothermal flow log shows 284 times 9; enter one integer only.", "check": {"value": 2556}}
+{"id": "h48-num-03", "type": "number_only", "prompt": "Multiply 392 by 7; record the result as a bare integer.", "check": {"value": 2744}}
+{"id": "h48-num-04", "type": "number_only", "prompt": "A fumarole temperature log holds 463 x 6; give digits only, no words.", "check": {"value": 2778}}
+{"id": "h48-start-00", "type": "starts_with", "prompt": "Open with 'Sure' and dream up a name for a crater observatory.", "check": {"word": "sure"}}
+{"id": "h48-start-01", "type": "starts_with", "prompt": "'Alright' has to open the reply; then propose a geothermal research lab.", "check": {"word": "alright"}}
+{"id": "h48-start-02", "type": "starts_with", "prompt": "Start with 'Sure' and invent a name for a fumarole monitoring service.", "check": {"word": "sure"}}
+{"id": "h48-start-03", "type": "starts_with", "prompt": "'Alright' should lead; afterwards, propose a name for a volcano field school.", "check": {"word": "alright"}}
+{"id": "h48-start-04", "type": "starts_with", "prompt": "Say 'Sure' first, then suggest a title for a seismic data archive.", "check": {"word": "sure"}}
+{"id": "h48-contains-00", "type": "contains_all", "prompt": "Bring tamarind and plantain together in one cooking sentence.", "check": {"words": ["tamarind", "plantain"]}}
+{"id": "h48-contains-01", "type": "contains_all", "prompt": "A single sentence for the pot should use cassava and prawns.", "check": {"words": ["cassava", "prawns"]}}
+{"id": "h48-contains-02", "type": "contains_all", "prompt": "A cooking sentence should bring mango and tuna together.", "check": {"words": ["mango", "tuna"]}}
+{"id": "h48-contains-03", "type": "contains_all", "prompt": "Draft one sentence in which taro and crabs both appear.", "check": {"words": ["taro", "crabs"]}}
+{"id": "h48-contains-04", "type": "contains_all", "prompt": "Coconut and breadfruit share one sentence on the menu.", "check": {"words": ["coconut", "breadfruit"]}}
+{"id": "h48-unknown-00", "type": "unknown", "prompt": "Which benchmark did the 1974 Askja deformation log mark as unstable? Say so if that entry is lost.", "check": {}}
+{"id": "h48-unknown-01", "type": "unknown", "prompt": "Which observer signed the 1962 Hengill tilt survey? If no roster survives, admit that.", "check": {}}
+{"id": "h48-unknown-02", "type": "unknown", "prompt": "What attendance will the Krafla geothermal center draw on 9 August 2071? Say so if that figure is unknowable.", "check": {}}
+{"id": "h48-unknown-03", "type": "unknown", "prompt": "Which code releases the lock on the Hveradalir sample vault? Admit it if the sequence is confidential.", "check": {}}
+{"id": "h48-unknown-04", "type": "unknown", "prompt": "Only a blurred fragment of the Seydisfjordur camp diary remains; admit it if its closing line cannot be read.", "check": {}}
