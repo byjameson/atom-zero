@@ -1,6 +1,6 @@
 # Pre-registration: v17 expanded routed pipeline
 
-Status: **draft before the formal holdout44 evaluation.** This is a pipeline
+Status: **rejected 2026-12-12 (h44 pipeline 55/65).** This is a pipeline
 candidate gate, not a release. 4.8.0 remains current after the v12-v16
 rejections. No ASI/RSI or general-safety claim.
 
