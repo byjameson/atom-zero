@@ -1,5 +1,5 @@
 # Streamft version for the local GPU pilot.
-# 0.2.0 was installed earlier and is obsolete; 1.5.0 adds
-# `streamft doctor --checkpoint` resume preflight on top of the streaming
-# trainer and fail-soft CPU eval rows.
-streamft==1.5.0
+# 0.2.0 was installed earlier and is obsolete; 1.5.1 adds
+# `streamft doctor --checkpoint DIR --model DIR|HF-ID` base-model geometry
+# validation on top of the 1.5.0 resume preflight.
+streamft==1.5.1

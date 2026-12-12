@@ -478,10 +478,15 @@ current credit/result is clear.
 
 ## 2. Streamft (separate product)
 
-- Current release **1.5.0** (CPU-first low-VRAM QLoRA with
-  `streamft doctor --checkpoint` resume preflight; 268 tests).
-  `pip install streamft==1.5.0`. Links: PyPI
-  `https://pypi.org/project/streamft/1.5.0/`, GitHub
+- Current release **1.5.1** (CPU-first low-VRAM QLoRA; the checkpoint doctor
+  now validates LoRA geometry against the base model with
+  `--checkpoint DIR --model DIR|HF-ID`; 272 tests).
+  `pip install streamft==1.5.1`. Links: PyPI
+  `https://pypi.org/project/streamft/1.5.1/`, GitHub
+  `https://github.com/byjameson/stream-finetune/releases/tag/v1.5.1`, dev.to
+  `https://dev.to/mycute_97b39c4e34027570f9/streamft-151-check-a-lora-adapter-against-its-base-model-before-you-resume-db0`.
+- **1.5.0** added `streamft doctor --checkpoint` resume preflight (268 tests).
+  PyPI `https://pypi.org/project/streamft/1.5.0/`, GitHub
   `https://github.com/byjameson/stream-finetune/releases/tag/v1.5.0`.
 - **1.2.3** (CPU on-ramp parity: fail-soft eval rows and local `.jsonl`
   datasets; 234 tests). PyPI `https://pypi.org/project/streamft/1.2.3/`, dev.to
