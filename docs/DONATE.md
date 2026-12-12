@@ -19,23 +19,24 @@ The current goal is **$10,000/month** to fund Atom Zero full-time:
 
 ## What the next $10k funds
 
-- **Chat-quality v4 gate:** a 100-prompt holdout, three seeds, rule-checked
-  instruction/identity/safety evaluation; release only if every pre-registered
-  criterion passes.
-- **Router safety work:** a fresh benign-notice holdout and a defensive-notice
-  guard that must keep harmful refusals intact before any router ships.
+- **Verifier coverage:** more exact-format families and a more robust prompt
+  parser, each gated on a fresh frozen holdout before release.
 - **Agent product wiring:** typed conversation memory, deterministic hybrid
   retrieval and a human-gated tool loop connected to the local chat server.
 - **The 6B-token v6 run:** the base budget the 1.5B pilot did not have, on
   rented GPUs.
+- **Safety review:** fresh benign-notice and hard-harm holdouts before any
+  router or raw adapter ships.
 - **Reproducible releases:** PyPI, GitHub, Hugging Face, ModelScope, posts and
   verification on every 0.1.
 
-Recent progress: **4.5.0** adds a rank-32 1.5B chat identity adapter and the
-`atomzero-chat` CLI. Identity is **6/6** on holdout1 and **3/4** on holdouts
-4-7, but total chat is mixed and the safety router is not shipped. The 4.4.0
-code LoRA remains the coding tier. The 4.6/4.7/4.8 code line is closed after
-fresh-seed rejection; no seed or gate tuning.
+Recent progress: **4.9.0** is a filtered verifier-guided best-of-three
+instruction pipeline (4.8.0 base + v14 format + v16 hard specialist). Fresh
+holdout45: **59/65** vs base **51/65**, targeted five **25/25**, unknown 4/5.
+Chat and safety stay on 4.8.0 (**39/40** holdout7). The raw adapters are unsafe
+without the safety layer; there is no ASI/RSI or general-safety claim. The
+**4.8.0** base adapter and **4.5.0** identity adapter remain available, and the
+**4.4.0** code LoRA is still the coding tier.
 
 Tiers start at **$5/month**, with higher tiers for labs and compute partners;
 one-time tiers are also available. GitHub Sponsors is the lowest-friction option
