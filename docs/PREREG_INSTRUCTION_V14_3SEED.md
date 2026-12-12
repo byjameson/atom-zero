@@ -1,6 +1,6 @@
 # Pre-registration: instruction v14 3-seed format + replay
 
-Status: **data frozen 2026-12-12; training not started.** This is a research
+Status: **seed-13 screen no-go 2026-12-12; branch closed.** This is a research
 candidate gate, not a release. 4.8.0 remains the current public release after
 the v12 and v13 rejections. No ASI/RSI or general-safety claim.
 

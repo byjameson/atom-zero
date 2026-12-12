@@ -1,6 +1,6 @@
 # Release-candidate checklist for 4.9.0 (instruction v14, pending gate)
 
-Status: **draft, not a release.** 4.8.0 is the current public release after the
+Status: **closed as rejected on 2026-12-12 (v14 seed-13 screen no-go).** 4.8.0 is the current public release after the
 v12 and v13 rejections. This checklist becomes actionable only if the
 pre-registered v14 seed-13 screen and the final 3-seed holdout38 gate both pass.
 Any failed item stops the release. No ASI/RSI, general-safety or hosted-demo
