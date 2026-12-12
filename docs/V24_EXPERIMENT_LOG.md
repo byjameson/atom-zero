@@ -63,10 +63,13 @@ the pin).
   (extraction 67/100 and 54/100; outputs are often prose, as expected for the
   base model). Rescored with the trailing-period tolerance.
 - A/AB skill evals + gate: pending local adapters (A training in progress).
-- 4.11.0-path pipeline (holdout49 + guards + filter) and holdout7 chat are
-  running in parallel on a Colab T4 (`tmp/colab_v24_eval.ipynb`), using the
-  public HF v14-s13/v16-hard-s17/s23 adapters. Results are reused by the gate
-  chain when present; otherwise they run locally after AB.
+- 4.11.0-path pipeline (holdout49 + guards + filter) and holdout7 chat were
+  also run on a Colab T4 (`tmp/colab_v24_eval.ipynb`) as a parallel check. It
+  completed with pipeline **65/65**, guards **12/24 benign, 12/12 harmful,
+  8/8 identity**, filter ok, chat **33/40**. The adapter SHA-256 values are
+  identical to the local release adapters, so the difference comes from the
+  Colab environment/base revision/chat template, not the weights. These numbers
+  are **not** used for the gate; the authoritative 4.11.0-path run is local.
 
 ## Gate
 
