@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from atomzero.instruction_check import check_reply
 from atomzero.instruction_verifier import parse_check, select_answer
-from atomzero.verifier_pipeline import choose_answer
+from atomzero.verifier_pipeline import (
+    _candidate_seed, choose_answer, choose_candidates)
 
 
 def test_parse_and_select_exact_words():
@@ -51,3 +52,40 @@ def test_packaged_checker_rules():
                        "one two three four")[0] is False
     assert check_reply({"type": "starts_with", "check": {"word": "sure"}},
                        "Sure, here it is.")[0] is True
+
+
+def test_choose_candidates_tries_base_samples_first():
+    prompt = "Return exactly 3 words: 'warm bread now'"
+    candidates = {
+        "base": ["warm bread", "warm bread now"],
+        "format": ["warm bread now"],
+        "hard": ["warm bread now"],
+    }
+    source, answer, parsed, index = choose_candidates(prompt, candidates)
+    assert (source, answer, index) == ("base", "warm bread now", 1)
+    assert parsed[0] == "exact_words"
+
+
+def test_choose_candidates_flattens_base_before_format():
+    prompt = "Return exactly 3 words: 'warm bread now'"
+    candidates = {
+        "format": ["warm bread now"],
+        "base": ["warm bread"],
+    }
+    source, answer, _parsed, index = choose_candidates(prompt, candidates)
+    assert (source, answer, index) == ("format", "warm bread now", 1)
+
+
+def test_choose_candidates_falls_back_to_first_base_answer():
+    prompt = "Return exactly 3 words: 'warm bread now'"
+    candidates = {"base": ["too short", "still short"], "format": ["nope"]}
+    source, answer, parsed, index = choose_candidates(prompt, candidates)
+    assert (source, answer, index) == ("base", "too short", None)
+    assert parsed[0] == "exact_words"
+
+
+def test_candidate_seed_is_stable_and_distinct():
+    first = _candidate_seed("prompt", "base", 0)
+    assert first == _candidate_seed("prompt", "base", 0)
+    assert first != _candidate_seed("prompt", "base", 1)
+    assert first != _candidate_seed("prompt", "format", 0)

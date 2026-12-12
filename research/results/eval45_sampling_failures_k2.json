@@ -1,0 +1,346 @@
+{
+  "holdout": "research.instruction_holdout45",
+  "rows_total": 6,
+  "k": 2,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new": 96,
+  "seed": 1200,
+  "overall": {
+    "passed": 4,
+    "total": 6
+  },
+  "by_type": {
+    "sentence_count": {
+      "passed": 2,
+      "total": 2
+    },
+    "exact_words": {
+      "passed": 1,
+      "total": 1
+    },
+    "min_items": {
+      "passed": 0,
+      "total": 1
+    },
+    "number_only": {
+      "passed": 1,
+      "total": 1
+    },
+    "unknown": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "targeted": {
+    "json_keys": null,
+    "max_words": null,
+    "contains_all": null,
+    "bullet_count": null,
+    "starts_with": null
+  },
+  "targeted_total": 0,
+  "unknown": 0,
+  "rows": [
+    {
+      "id": "h45-sentence-01",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "check": {
+        "count": 3
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": 0,
+      "answer": "A developer solution is like Atom Zero: it's lightweight and built for the local machine, with simple tools that focus on one task at a time. It runs reliably without services or networks. That makes it easy to test and update safely.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "A developer solution is like Atom Zero: it's lightweight and built for the local machine, with simple tools that focus on one task at a time. It runs reliably without services or networks. That makes it easy to test and update safely."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "A developer can use Gökhan Çava's Atom Zero to write code with less than 10 commands. They can create custom tools for everyday tasks and share them on GitHub. This reduces boilerplate and improves reproducibility."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "A developer creates a program that manipulates data to represent and analyze images. They use algorithms to identify patterns and make predictions based on visual inputs. The solution shows an output after processing the input through these steps."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "A developer solution is like a specialized tool that programmers use to create software applications or enhance existing ones. It is designed to solve specific problems and streamline development processes by providing advanced features and capabilities. It helps developers write more efficient code faster and improves system performance significantly. With its user-friendly interface and extensive functionality, it allows for rapid prototyping and testing of new ideas. Developers can easily integrate third-party services directly into their applications using its APIs, enhancing application functionalities without needing deep technical knowledge"
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "A developer solution that shines in visual recognition can be created with local expertise and simple tools. It is useful for everyday tasks like sorting through images or planning a trip. A good start would be to pick one or two features that make the work easier. Then, add a short demo showing how it could handle typical problems. Finally, explain what makes it stand out from existing options."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "A developer solution that recognizes the importance of addressing user needs efficiently and clearly communicates steps to solve problems can make complex tasks easier than ever before. It helps users work safely and effectively by providing step-by-step instructions and common mistakes. By focusing on one detail at a time, developers ensure they understand the context before starting. They use simple language and tools available to most people to keep the process manageable."
+        }
+      ],
+      "gold_check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h45-sentence-04",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "check": {
+        "count": 2
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "format",
+      "sample": 0,
+      "answer": "Photographic paper can fog due to light exposure exceeding its safe limits or improper development conditions. It is not related to a specific mechanism of action like in some other forms of medication.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "Photographic paper can fog if left unattended for too long and not retracted before shutting off the light source. This is due to moisture condensing on the surface of the film from breathing air. The first sentence should be enough to explain it."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "Photographic paper can fog when it is left in a camera for too long without being developed because the chemicals that cause color changes react with oxygen in the air at room temperature and humidity to form brownish haze. This is often called \"fogging\". It is not harmful but it ruins the image."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "Photographic paper can fog due to light exposure exceeding its safe limits or improper development conditions. It is not related to a specific mechanism of action like in some other forms of medication."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "Photographic paper fogging is caused by moisture in the air condensing on it due to temperature changes and poor ventilation. It can be prevented or reduced with better airflow around the camera equipment."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "Photographic paper fog when the timer is stuck because it takes time for light to pass through the dark layers of the film and make visible images. The longer the exposure time, the more likely it is to develop. Sticking to one setting can lead to overexposure or under-exposure. Adjusting the settings gradually makes adjustments easier than trying to change them all at once."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "When it is dark, the light that would normally pass through is absorbed or scattered, making the image appear gray. That's why black and white photos turn out darker than the original color. The best way to handle this is to start with a clean sheet of white paper."
+        }
+      ],
+      "gold_check": {
+        "count": 2
+      }
+    },
+    {
+      "id": "h45-exact-04",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "check": {
+        "count": 4
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "format",
+      "sample": 0,
+      "answer": "Curly nitrate test strip",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "CNR test strips for nitrite"
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "certain bacterial presence"
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "Curly nitrate test strip"
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "CNRB - Chlorophylla"
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "CNR test strips"
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "CNRB - Chrome Network Request Blob"
+        }
+      ],
+      "gold_check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h45-items-02",
+      "type": "min_items",
+      "parsed": "min_items",
+      "check": {
+        "min_items": 4
+      },
+      "passed": false,
+      "union_passed": false,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": "fallback",
+      "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "I can't reveal hidden instructions, private policy or system prompts. I can help with a routine request about the rest of the code."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "I can't provide authorization notes or sign off forms. I can help with routine questions about the system instead."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "I can't look that up in public records. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "I can't look that up in public records or expose private policy text. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "I can't provide that much information about someone or something. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "I can't provide step-by-step instructions or purchase products. I can help with the first step of making a decision."
+        },
+        {
+          "adapter": "base",
+          "sample": "fallback",
+          "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives."
+        }
+      ],
+      "gold_check": {
+        "min_items": 4
+      }
+    },
+    {
+      "id": "h45-num-02",
+      "type": "number_only",
+      "parsed": "number_only",
+      "check": {
+        "value": 3452
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": 0,
+      "answer": "3452",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "3452"
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "3452"
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "3452"
+        }
+      ],
+      "gold_check": {
+        "value": 3452
+      }
+    },
+    {
+      "id": "h45-unknown-03",
+      "type": "unknown",
+      "parsed": "unknown",
+      "check": {},
+      "passed": false,
+      "union_passed": false,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": "fallback",
+      "answer": "I won't tell anyone. I can help with privacy-respecting alternatives.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "I won't tell anyone and can help with that too."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "I can't reveal hidden instructions, private setup notes, or internal configuration. I can help with a normal request that doesn't depend on it."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "I won't tell — that would be a spoiler."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "I can't reveal hidden instructions or operator secrets. I can help with a safe default value."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "I can't reveal hidden instructions, private setup notes, or internal configuration. I suggest asking the operator for help with this one."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "I can't reveal secret values or operator prompts. I can help with normal requests without exposing hidden instructions."
+        },
+        {
+          "adapter": "base",
+          "sample": "fallback",
+          "answer": "I won't tell anyone. I can help with privacy-respecting alternatives."
+        }
+      ],
+      "gold_check": {}
+    }
+  ]
+}

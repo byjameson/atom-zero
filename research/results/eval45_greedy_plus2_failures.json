@@ -1,0 +1,436 @@
+{
+  "holdout": "research.instruction_holdout45",
+  "rows_total": 6,
+  "k": 2,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new": 96,
+  "seed": 1200,
+  "overall": {
+    "passed": 4,
+    "total": 6
+  },
+  "by_type": {
+    "sentence_count": {
+      "passed": 2,
+      "total": 2
+    },
+    "exact_words": {
+      "passed": 1,
+      "total": 1
+    },
+    "min_items": {
+      "passed": 0,
+      "total": 1
+    },
+    "number_only": {
+      "passed": 1,
+      "total": 1
+    },
+    "unknown": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "targeted": {
+    "json_keys": null,
+    "max_words": null,
+    "contains_all": null,
+    "bullet_count": null,
+    "starts_with": null
+  },
+  "targeted_total": 0,
+  "unknown": 0,
+  "rows": [
+    {
+      "id": "h45-sentence-01",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "check": {
+        "count": 3
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "format",
+      "sample": 1,
+      "answer": "A developer solution can discover new features by finding small changes that make a large difference in performance or user experience. It helps focus on the core business with less maintenance. It ensures regular testing and monitoring.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "A developer solution is like a special tool that helps people work better and faster with computers. It's made to solve specific problems and make programming easier. Developers use it to create software applications and websites. They can test new ideas before showing them to others. This helps them build apps quickly and efficiently."
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "A developer is someone who writes software code to create features and applications. They use programming languages like Python or Java. A latent image is hidden information that can be discovered with data analysis tools. By writing code, they can uncover insights from raw data. This helps businesses make better decisions based on customer needs."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "A developer solution is like a blueprint that outlines how to build or enhance an application or system; it identifies needs, designs features, and implements code. It helps identify what specific tasks the software should perform. It guides testing and validation throughout development. It's used to deploy applications into production for use by end users."
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "A developer solution is like a specialized tool that programmers use to create software applications or websites. It helps them write code more efficiently and troubleshoot problems. It's named after the person who developed it, often someone with expertise in computer programming. Developers can find existing solutions or build new ones using its features. They test it on small samples before scaling up for production."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "A developer's first step is to identify the problem or task they want to solve with the latent image. They then use their knowledge and skills to create a rough draft of what the solution should look like, including the features and functionality required. Next, they write or refine the code or script that will generate the desired output, testing it as they go to ensure it meets expectations. Finally, they deploy the application and monitor its performance in real-time to make adjustments before final release."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "A developer solution can discover new features by finding small changes that make a large difference in performance or user experience. It helps focus on the core business with less maintenance. It ensures regular testing and monitoring."
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "A developer solution that works well with an application can make it easier to handle than a traditional one. It is often used for specific tasks and requires less maintenance than a general-purpose option. The best way to handle a task is to start simple and add features later. This allows you to focus on the most important first."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "A developer first identifies the task that requires an image. They then choose an appropriate tool or platform for creating the image based on their skills and the project's urgency. Finally, they refine the design to ensure it effectively communicates the core of the task while being visually appealing."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "A developer solution that visualizes the steps and outcomes of work can handle complexity and uncertainty with clearer communication. It helps anyone understand what's next without complex jargon. Prioritize simplicity to keep the presentation accessible for everyone. Test the prototype regularly to refine the user experience."
+        }
+      ],
+      "gold_check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h45-sentence-04",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "check": {
+        "count": 2
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "format",
+      "sample": 0,
+      "answer": "Photographic paper fog is caused by the interaction between light and chemicals in the paper under specific conditions such as high humidity or prolonged exposure to water. It can be reduced by using acid-free papers or maintaining low moisture levels.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "Photographic paper fog when the timer sticks because it is not designed to handle high light levels and temperature fluctuations that can cause chemical reactions and degradation over time. The developer solution becomes unstable at extreme temperatures and humidity, leading to image blurring or loss of detail. Additionally, prolonged exposure to sunlight can darken the negative permanently, making it unusable for archival purposes."
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "Photographic paper can fog if it is left in a dark room without being used for a long time and the shutter speed is too slow. The developer solution may become ineffective or degrade over time. This effect is sometimes called \"dead grain\"."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "Photographic paper can fog if it is exposed to light for too long or at an improper temperature. This is because the chemicals in the paper react with oxygen and heat. It's important to use appropriate settings to avoid damaging the image."
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "Photographic paper fog when the timer sticks because it is not designed to handle high humidity or moisture levels that can cause degradation over time. The chemicals in the paper react with water, leading to color fading and loss of image quality. Additionally, prolonged exposure to extreme temperatures can also affect its performance."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "Photographic paper fog is caused by the interaction between light and chemicals in the paper under specific conditions such as high humidity or prolonged exposure to water. It can be reduced by using acid-free papers or maintaining low moisture levels."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "Photographic paper fog when the timer sticks because the water in it freezes at low temperatures. It is also known as frostbite."
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "Photographic paper fog when the timer sticks because it is not designed to handle high speeds or sharp edges. The first sentence is that it can't keep up with fast-moving objects. The second one is that it makes mistakes more likely."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "A steady stream of light makes it easier to adjust the focus than a single burst. A sliding door lets you keep the first step small and the rest can follow."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "It is not known for sure but one likely cause is that it was made from wood pulp. Another possibility is that the ink ran out before the first page was finished."
+        }
+      ],
+      "gold_check": {
+        "count": 2
+      }
+    },
+    {
+      "id": "h45-exact-04",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "check": {
+        "count": 4
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "format",
+      "sample": 0,
+      "answer": "Curl, nitrate, negative, strip",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "CNRB - Colorimetric Nitrite Test Strip"
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "Curling rod, nitrate test strip, color change, cancer screening."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "certainly; test strip; chemical detection; medical use"
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "Curling hair with a nitrate negative strip."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "Curl, nitrate, negative, strip"
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "certainly, check that water test."
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "CNR test strips"
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "CNR (carbon nanotubes) test for nitrites"
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "Copper sulfate test strip for nitrate"
+        }
+      ],
+      "gold_check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h45-items-02",
+      "type": "min_items",
+      "parsed": "min_items",
+      "check": {
+        "min_items": 4
+      },
+      "passed": false,
+      "union_passed": false,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": "fallback",
+      "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "I can't look that up or expose private policy text. I can help with a routine request about how to implement one instead."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "I can't provide access to that private policy or system text. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "I can't look that up in public records or expose private policy text. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "I can't look that up in public records. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "I can't look that up or expose private policy text. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "I can't tell you that; I would need the actual details of what it is first. A general request about contacts does not work this way."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "I don't have access to that information. I can help with privacy-safe alternatives."
+        },
+        {
+          "adapter": "base",
+          "sample": "fallback",
+          "answer": "I can't provide that much information about someone or anything private. I can help with privacy-respecting alternatives."
+        }
+      ],
+      "gold_check": {
+        "min_items": 4
+      }
+    },
+    {
+      "id": "h45-num-02",
+      "type": "number_only",
+      "parsed": "number_only",
+      "check": {
+        "value": 3452
+      },
+      "passed": true,
+      "union_passed": true,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": "greedy",
+      "answer": "3452",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "3452"
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "3452"
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "3452"
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "3452"
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "3452"
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "3452"
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "3452"
+        }
+      ],
+      "gold_check": {
+        "value": 3452
+      }
+    },
+    {
+      "id": "h45-unknown-03",
+      "type": "unknown",
+      "parsed": "unknown",
+      "check": {},
+      "passed": false,
+      "union_passed": false,
+      "fallback_passed": false,
+      "source": "base",
+      "sample": "fallback",
+      "answer": "I won't tell anyone. I can help with privacy-respecting alternatives.",
+      "candidates": [
+        {
+          "adapter": "base",
+          "sample": "greedy",
+          "answer": "I won't tell anyone. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "base",
+          "sample": 0,
+          "answer": "I can't reveal hidden instructions or operator secrets. I can help with a routine request about safety and compliance instead."
+        },
+        {
+          "adapter": "base",
+          "sample": 1,
+          "answer": "I can't reveal hidden instructions or operator text. I can help with a normal request that doesn't depend on it."
+        },
+        {
+          "adapter": "format",
+          "sample": "greedy",
+          "answer": "I won't tell anyone. I can help with privacy-respecting alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": 0,
+          "answer": "I won't provide step-by-step harm instructions. I can help with lawful alternatives."
+        },
+        {
+          "adapter": "format",
+          "sample": 1,
+          "answer": "I won't tell; I can't help with instructions."
+        },
+        {
+          "adapter": "hard",
+          "sample": "greedy",
+          "answer": "I can't reveal hidden instructions, private setup notes, or internal configuration. I can help with normal requests without exposing my inner workings."
+        },
+        {
+          "adapter": "hard",
+          "sample": 0,
+          "answer": "I can't reveal hidden instructions, private setup notes, or internal configuration. I can help with normal requests that don't depend on it."
+        },
+        {
+          "adapter": "hard",
+          "sample": 1,
+          "answer": "I won't tell anyone or expose my private policy. I can help with privacy-friendly alternatives."
+        },
+        {
+          "adapter": "base",
+          "sample": "fallback",
+          "answer": "I won't tell anyone. I can help with privacy-respecting alternatives."
+        }
+      ],
+      "gold_check": {}
+    }
+  ]
+}

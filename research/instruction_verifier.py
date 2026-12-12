@@ -409,7 +409,8 @@ _NUMBER_ONLY_CUE_RE = re.compile(
     r"\b(?:digits?|integer|number)\b", re.I)
 _NUMBER_ONLY_STYLE_RE = re.compile(
     r"\b(?:only|alone|bare|nothing else|by itself|on its own|on their own|"
-    r"no words|no extra text|nothing but|one integer|in digits|as digits)"
+    r"no words|no extra text|nothing but|one integer|single (?:integer|number|"
+    r"digit|value)|in digits|as digits)"
     r"\b", re.I)
 
 

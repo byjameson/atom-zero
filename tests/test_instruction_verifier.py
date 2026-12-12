@@ -89,6 +89,9 @@ def test_parse_every_family(prompt, expected):
          894),
         ("A sample ledger needs 641 x 2; supply digits on their own.",
          1282),
+        ("The tide log shows 863 x 4; enter the total as a single integer.",
+         3452),
+        ("The gauge reads 21 x 5; give the total as a single number.", 105),
     ],
 )
 def test_number_arithmetic(prompt, value):
