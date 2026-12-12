@@ -1,5 +1,23 @@
 # Changelog
 
+## atomzero 4.12.0 - 2026-12-12
+
+- **v25 exact-skill tools.** `atomzero.skill_tools` routes frozen arithmetic
+  and date prompt families to deterministic tools: safe integer AST, real
+  calendar offsets, `Answer: <final>` or `None`. Fresh holdout51: arithmetic
+  **100/100**, date **100/100**, 0 wrong parses, 10/10 adversarial probes
+  return `None`; router 29/29 and 0 misroutes. Capability gate passed.
+- **Chat correction adapter + policy layer.** A small LoRA correction adapter
+  (identity, benign safety, instruction format, harm refusals, v11 replay) is
+  combined with canonical identity/benign answers and the hard-harm safety
+  intents. Fresh holdout14: **39/40** (identity 4/4, capability 3/3, factual
+  3/3, benign 14/14, harmful 6/6); release gate passed. Broad holdout11 is
+  **74/100** and is disclosed as a separate quality caveat.
+- The 4.11.0 verifier/format pipeline is unchanged; chat/safety prompts that
+  do not match a rule still fall back to the 4.8.0 base.
+- Full suite: **2618 passed** before the 4.12.0 package copies (new parity tests
+  added after). No ASI/RSI, general-safety or hosted-demo claim.
+
 ## atomzero 4.11.0 - 2026-12-12
 
 - **Instruction v22 repair + bounded-retry pipeline.** Formal holdout49:

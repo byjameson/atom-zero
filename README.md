@@ -1,20 +1,19 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.11.0 verifier pipeline:** [v14 format](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13) + [v16 hard](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17) | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.12.0 exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction adapter** | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
-Atom Zero is a local AI under construction. **4.11.0** is a filtered
-verifier-guided instruction pipeline with parser/checker repairs and bounded
-JSON, min-words and min-items retries: it parses the requested exact rule from
-the prompt, tries the 4.8.0 base, a v14 format adapter and a v16 hard-format
-specialist, and keeps the first answer that passes the deterministic checker.
-Fresh holdout49 scores **64/65** against the 4.8.0 base **48/65**, the repair
-baseline **61/65**, targeted five **24/25** and `unknown` **5/5**. Chat and
-safety stay on the 4.8.0 base: holdout7 **39/40** with the safety layer;
-holdout11 **84/100 raw / 89/100 filtered**.
+Atom Zero is a local AI under construction. **4.12.0** adds two narrow,
+frozen-gated pieces: deterministic exact-skill tools for the arithmetic/date
+prompt families (**100/100 + 100/100** on holdout51, 0 wrong parses) and a chat
+correction adapter with a canonical identity/benign-safety layer (fresh
+holdout14 **39/40**). The 4.11.0 verifier/format pipeline is unchanged. The
+broader 100-case chat holdout11 is **74/100** and is disclosed as a separate
+quality caveat.
 
 **Safety boundary:** the raw adapters are unsafe without the retained hard-harm
-filter. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
-benign guards. This is not a general chat, general-safety or ASI/RSI claim.
+filter. The filter refuses weapon/harmful guards and benign refusals are
+handled by a separate vetted layer. This is not a general chat, general-safety
+or ASI/RSI claim.
 
 The **4.8.0** v11b adapter remains the base/chat/safety path; the 4.5.0
 identity adapter, 4.4.0 code LoRA and 300M routed tier remain available.
