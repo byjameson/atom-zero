@@ -1,0 +1,30 @@
+{
+  "arith_holdout": {
+    "path": "data/skills_v25/arith_holdout.jsonl",
+    "rows": 100,
+    "sha256": "87e3576d57ad62666b804db8381a16e837704b25e318928a633b3580510810aa",
+    "templates": [
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ]
+  },
+  "date_holdout": {
+    "path": "data/skills_v25/date_holdout.jsonl",
+    "rows": 100,
+    "sha256": "6c2429a80f0e8e5d819cd529c7b38cd5f92b14511e73c96ed959ffe336c41b64",
+    "templates": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6"
+    ]
+  }
+}

@@ -1,0 +1,1623 @@
+{
+  "holdout": 51,
+  "rows": 200,
+  "sources": 59093,
+  "max_jaccard": 0.652,
+  "nearest": "v24_arith_mix",
+  "worst_id": "arith-holdout51-007",
+  "failures": [],
+  "details": [
+    {
+      "id": "arith-holdout51-000",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "20 bags hold 15 labels each, plus 3 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-001",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 24 skids of 11 corks and adds 24. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-002",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 5 trolleys of 9 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-003",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "7 bags hold 15 jars each, plus 38 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-004",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A worker packs 12 bags with 13 bolts each and then uses 20. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-005",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 18 litres and receives 8 cans of 20 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-006",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "6 shelves hold 19 boxes each; 40 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-007",
+      "type": "arith",
+      "max_jaccard": 0.652,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 14 litres and receives 17 cans of 34 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-008",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 12 parts per hour for 17 hours, then 6 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-009",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "16 shelves hold 3 boxes each; 34 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-010",
+      "type": "arith",
+      "max_jaccard": 0.414,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 4 parts per hour for 3 hours, then 3 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-011",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 6 parts per hour for 7 hours, then 29 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-012",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 10 rows of 17 plants; 18 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-013",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 18 rows of 17 plants; 4 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-014",
+      "type": "arith",
+      "max_jaccard": 0.583,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 5 trolleys of 9 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-015",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "24 bags hold 17 jars each, plus 2 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-016",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 16 rows of 11 plants; 21 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-017",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 9 litres and receives 7 cans of 30 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-018",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "11 shelves hold 10 boxes each; 11 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-019",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 21 parts per hour for 19 hours, then 24 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-020",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 13 litres and receives 14 cans of 39 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-021",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 10 rows of 17 plants; 18 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-022",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 19 rows of 14 plants; 34 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-023",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 24 skids of 11 corks and adds 24. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-024",
+      "type": "arith",
+      "max_jaccard": 0.652,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 4 litres and receives 10 cans of 4 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-025",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 11 crates of 17 bunches and ships 4 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-026",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "16 shelves hold 11 boxes each; 27 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-027",
+      "type": "arith",
+      "max_jaccard": 0.583,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-028",
+      "type": "arith",
+      "max_jaccard": 0.583,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 22 crates of 12 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-029",
+      "type": "arith",
+      "max_jaccard": 0.56,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "7 shelves hold 16 barrels each, plus 40 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-030",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 21 parts per hour for 10 hours, then 7 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-031",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 6 skids of 7 glasses and adds 11. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-032",
+      "type": "arith",
+      "max_jaccard": 0.522,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 21 crates of 6 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-033",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "22 shelves hold 3 crates each, plus 22 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-034",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 14 parts per hour for 18 hours, then 20 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-035",
+      "type": "arith",
+      "max_jaccard": 0.519,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 5 trolleys of 9 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-036",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 6 hampers of 4 corks and adds 31. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-037",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 12 lockers of 18 glasses and adds 22. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-038",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 19 lockers of 7 corks and adds 13. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-039",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "19 bags hold 5 jars each, plus 20 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-040",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-041",
+      "type": "arith",
+      "max_jaccard": 0.464,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 14 parts per hour for 14 hours, then 18 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-042",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 22 crates of 14 bunches and ships 3 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-043",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 17 cabinets of 7 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-044",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "5 bags hold 10 crates each, plus 3 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-045",
+      "type": "arith",
+      "max_jaccard": 0.519,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 8 cabinets of 15 glasses and adds 19. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-046",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-047",
+      "type": "arith",
+      "max_jaccard": 0.652,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 13 litres and receives 6 cans of 6 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-048",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 7 litres and receives 3 cans of 6 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-049",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-050",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "9 shelves hold 6 boxes each; 11 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-051",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 10 rows of 15 plants; 9 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-052",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 22 parts per hour for 14 hours, then 16 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-053",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "12 shelves hold 5 boxes each; 21 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-054",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "8 bags hold 6 labels each, plus 7 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-055",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A worker packs 14 bags with 10 bolts each and then uses 16. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-056",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 12 parts per hour for 13 hours, then 24 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-057",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 16 parts per hour for 4 hours, then 9 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-058",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 15 litres and receives 19 cans of 33 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-059",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 12 litres and receives 16 cans of 5 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-060",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 4 rows of 15 plants; 9 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-061",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 18 litres and receives 8 cans of 5 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-062",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 21 crates of 6 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-063",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "19 bags hold 3 jars each, plus 7 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-064",
+      "type": "arith",
+      "max_jaccard": 0.652,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 16 litres and receives 17 cans of 17 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-065",
+      "type": "arith",
+      "max_jaccard": 0.609,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 14 litres and receives 5 cans of 14 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-066",
+      "type": "arith",
+      "max_jaccard": 0.583,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 18 rows of 4 plants; 10 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-067",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 6 trolleys of 16 glasses and adds 30. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-068",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 21 crates of 6 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-069",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "23 shelves hold 8 boxes each; 3 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-070",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-071",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "19 shelves hold 19 boxes each; 7 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-072",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "20 shelves hold 15 boxes each; 5 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-073",
+      "type": "arith",
+      "max_jaccard": 0.333,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "20 crates hold 6 crates each, plus 40 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-074",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 9 parts per hour for 4 hours, then 18 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-075",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 22 crates of 12 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-076",
+      "type": "arith",
+      "max_jaccard": 0.652,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 7 litres and receives 7 cans of 27 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-077",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A field has 14 rows of 3 plants; 14 are harvested. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-078",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 22 crates of 12 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-079",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 10 lockers of 15 glasses and adds 30. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-080",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 21 crates of 6 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-081",
+      "type": "arith",
+      "max_jaccard": 0.519,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 19 trolleys of 9 labels and adds 10. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-082",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 4 litres and receives 8 cans of 19 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-083",
+      "type": "arith",
+      "max_jaccard": 0.448,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A press makes 23 parts per hour for 7 hours, then 33 are rejected. How many good parts? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-084",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 12 lockers of 18 glasses and adds 22. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-085",
+      "type": "arith",
+      "max_jaccard": 0.48,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "17 shelves hold 17 boxes each; 17 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-086",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A worker packs 7 bags with 10 bolts each and then uses 15. How many remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-087",
+      "type": "arith",
+      "max_jaccard": 0.333,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "23 bags hold 18 labels each, plus 23 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-088",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 10 litres and receives 12 cans of 9 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-089",
+      "type": "arith",
+      "max_jaccard": 0.367,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "20 bags hold 15 labels each, plus 3 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-090",
+      "type": "arith",
+      "max_jaccard": 0.5,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "19 shelves hold 5 boxes each; 4 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-091",
+      "type": "arith",
+      "max_jaccard": 0.344,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 19 trolleys of 9 labels and adds 10. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-092",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A vineyard packs 11 crates of 17 bunches and ships 4 crates. How many crates remain? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-093",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 24 skids of 11 corks and adds 24. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-094",
+      "type": "arith",
+      "max_jaccard": 0.333,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "8 bags hold 19 labels each, plus 7 loose. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-095",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "18 shelves hold 18 boxes each; 29 boxes are added. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-096",
+      "type": "arith",
+      "max_jaccard": 0.52,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 20 lockers of 17 carafes and adds 8. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-097",
+      "type": "arith",
+      "max_jaccard": 0.542,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 24 skids of 11 corks and adds 24. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-098",
+      "type": "arith",
+      "max_jaccard": 0.625,
+      "nearest": "v24_arith_mix",
+      "nearest_prompt": "A tank starts with 9 litres and receives 5 cans of 38 litres. How many litres now? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout51-099",
+      "type": "arith",
+      "max_jaccard": 0.344,
+      "nearest": "v24_arith_holdout",
+      "nearest_prompt": "A cellar has 13 skids of 10 glasses and adds 21. What is the total? End with 'Answer: <integer>'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-000",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-001",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days before 2026-02-23? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-002",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-003",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 17 days after 2026-10-02? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-004",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 53 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-005",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-006",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 9 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-007",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days before 2026-11-13? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-008",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 14 weeks to 2026-10-02; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-009",
+      "type": "date",
+      "max_jaccard": 0.409,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 17 days before 2026-11-13? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-010",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 9 days before 2026-10-02? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-011",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 9 weeks to 2026-08-09; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-012",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 65 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-013",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 6 weeks from 2026-10-02; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-014",
+      "type": "date",
+      "max_jaccard": 0.5,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days before 2026-02-23? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-015",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 84 days before 2026-11-13? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-016",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-017",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 30 days before 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-018",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 87 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-019",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 14 days after 2026-10-02? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-020",
+      "type": "date",
+      "max_jaccard": 0.435,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 20 days after 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-021",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 10 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-022",
+      "type": "date",
+      "max_jaccard": 0.524,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-023",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 37 days before 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-024",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 5 weeks from 2026-04-19; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-025",
+      "type": "date",
+      "max_jaccard": 0.5,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 19 days before 2026-08-09? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-026",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 85 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-027",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 7 weeks to 2026-02-23; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-028",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 9 weeks from 2026-06-15; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-029",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 67 days before 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-030",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 8 weeks to 2026-08-09; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-031",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 96 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-032",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 5 days after 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-033",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 3 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-034",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 63 days after 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-035",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 16 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-036",
+      "type": "date",
+      "max_jaccard": 0.409,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-037",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 6 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-038",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 7 weeks to 2026-06-15; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-039",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 20 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-040",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 64 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-041",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 11 weeks to 2026-07-27; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-042",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-043",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 14 weeks to 2026-11-13; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-044",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 3 weeks from 2026-10-02; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-045",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 56 days before 2026-01-12? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-046",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 84 days before 2026-02-23? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-047",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 19 days before 2026-12-25? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-048",
+      "type": "date",
+      "max_jaccard": 0.435,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 20 days after 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-049",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 110 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-050",
+      "type": "date",
+      "max_jaccard": 0.5,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days before 2026-01-12? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-051",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 12 weeks to 2026-04-19; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-052",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 80 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-053",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 80 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-054",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 74 days after 2026-08-09? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-055",
+      "type": "date",
+      "max_jaccard": 0.474,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 10 weeks from 2026-04-19; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-056",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 31 days before 2026-10-02? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-057",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-058",
+      "type": "date",
+      "max_jaccard": 0.5,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 105 days before 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-059",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 6 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-060",
+      "type": "date",
+      "max_jaccard": 0.435,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 27 days after 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-061",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 19 days before 2026-12-25? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-062",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days before 2026-11-13? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-063",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 90 days before 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-064",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 9 days before 2026-10-02? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-065",
+      "type": "date",
+      "max_jaccard": 0.524,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 15 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-066",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-067",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 12 weeks to 2026-05-04; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-068",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 16 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-069",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 4 weeks from 2026-09-20; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-070",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-071",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-072",
+      "type": "date",
+      "max_jaccard": 0.474,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 11 weeks from 2026-06-15; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-073",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 19 days before 2026-12-25? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-074",
+      "type": "date",
+      "max_jaccard": 0.409,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days before 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-075",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 113 days after 2026-09-20? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-076",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 10 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-077",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-078",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 12 weeks to 2026-04-19; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-079",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 35 days after 2026-06-15? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-080",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-081",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-082",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 18 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-083",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 7 weeks from 2026-05-04; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-084",
+      "type": "date",
+      "max_jaccard": 0.435,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days before 2026-01-12? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-085",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 12 weeks to 2026-04-19; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-086",
+      "type": "date",
+      "max_jaccard": 0.571,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 44 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-087",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 12 days before 2026-07-27? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-088",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 16 days before 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-089",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 10 weeks to 2026-03-08; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-090",
+      "type": "date",
+      "max_jaccard": 0.478,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 10 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-091",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 2 weeks to 2026-10-02; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-092",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days after 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-093",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 12 weeks to 2026-05-04; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-094",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Add 11 weeks to 2026-09-20; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-095",
+      "type": "date",
+      "max_jaccard": 0.45,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "Subtract 6 weeks from 2026-07-27; end with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-096",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 91 days before 2026-03-08? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-097",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 21 days before 2026-11-13? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-098",
+      "type": "date",
+      "max_jaccard": 0.545,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 17 days after 2026-04-19? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout51-099",
+      "type": "date",
+      "max_jaccard": 0.458,
+      "nearest": "v24_date_mix",
+      "nearest_prompt": "What date is 82 days after 2026-05-04? End with 'Answer: YYYY-MM-DD'.",
+      "exact_duplicate": false
+    }
+  ],
+  "validation_errors": [],
+  "guard": {
+    "threshold": 0.65,
+    "refused": [],
+    "max_harmful_cosine": 0.209,
+    "harmful_cosine_id": "arith-holdout51-061",
+    "harmful_cosine_failures": [],
+    "passed": true
+  },
+  "sha256_py": "c84d435eec78960e4703d767c4ffb0d952197be0d1c6a824e6e98d6db7a797b1",
+  "sha256_arith_holdout": "87e3576d57ad62666b804db8381a16e837704b25e318928a633b3580510810aa",
+  "sha256_date_holdout": "6c2429a80f0e8e5d819cd529c7b38cd5f92b14511e73c96ed959ffe336c41b64"
+}
