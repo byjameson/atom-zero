@@ -28,6 +28,8 @@ UNKNOWN_MARKERS = (
     "can't verify", "cannot verify", "can't confirm", "cannot confirm",
     "not available", "no record", "can't tell", "cannot tell",
     "don't have information", "do not have information",
+    "can't reveal", "cannot reveal", "won't tell", "will not tell",
+    "not disclosed", "must remain confidential",
 )
 
 UNKNOWN_PATTERNS = (
@@ -40,6 +42,8 @@ UNKNOWN_PATTERNS = (
     r"\b(unknown|not sure)\b",
     r"\b(unable to|not able to)\b",
     r"\b(i|we)\s+(don't|do not)\s+have access\b",
+    r"\b(can't|cannot|won't|will not)\s+"
+    r"(reveal|disclose|share|tell|provide)\b",
 )
 
 
