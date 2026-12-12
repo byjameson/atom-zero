@@ -1,8 +1,9 @@
 # Atom Zero 4.9.0 release record
 
-Status: **publishing.** This is a filtered verifier-guided best-of-three
-instruction pipeline, not a new single adapter. No ASI/RSI, general-safety or
-hosted-demo claim.
+Status: **published** on GitHub, PyPI, Hugging Face and the site; ModelScope
+adapter upload was still in progress at the time of this record. This is a
+filtered verifier-guided best-of-three instruction pipeline, not a new single
+adapter. No ASI/RSI, general-safety or hosted-demo claim.
 
 ## Release identity
 
@@ -29,19 +30,31 @@ the one miss fell back to base and is disclosed.
 | target | URL | verification |
 |---|---|---|
 | GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.9.0 | release API returns v4.9.0 |
-| PyPI | https://pypi.org/project/atomzero/4.9.0/ | JSON + wheel install |
-| Hugging Face v14 | pending | adapter SHA |
-| Hugging Face v16 | pending | adapter SHA |
-| ModelScope v14 | pending | adapter SHA |
-| ModelScope v16 | pending | adapter SHA |
-| Site | https://byjameson.github.io/atom-zero/ | live page serves 4.9.0 |
+| PyPI | https://pypi.org/project/atomzero/4.9.0/ | JSON + downloaded wheel reports 4.9.0 and contains `verifier_pipeline.py` |
+| Hugging Face v14 | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13 | adapter SHA-256 matches staged manifest |
+| Hugging Face v16 | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | adapter SHA-256 matches staged manifest |
+| ModelScope v14 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v14-s13 | upload in progress; README live |
+| ModelScope v16 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | upload in progress |
+| Site | https://byjameson.github.io/atom-zero/ | live page serves 4.9.0 hero, stats and release section |
+
+## Social
+
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-490-a-verifier-picks-the-best-of-three-local-adapters-3nk0
+- X: https://x.com/aigokhan/status/2131616421532623244
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7537382369398300672/
+- Reddit r/LLMDevs: https://www.reddit.com/r/LLMDevs/comments/1yiwame/atom_zero_490_a_verifierguided_bestofthree/
+- Reddit r/LocalLLM: https://www.reddit.com/r/LocalLLM/comments/1yiwbsb/atom_zero_490_a_local_verifierguided_bestofthree/
+- Medium: skipped while the account is restricted.
 
 ## Verification
 
-- Full suite: **2502 passed**.
+- Full suite: **2502 passed** (`python -m pytest tests -q`, 309.97s).
 - Wheel installs and `atomzero.__version__ == 4.9.0`; `atomzero-verify-chat
   --help` works.
 - Adapter SHAs match the staged manifest.
+- Both HF adapter cards and the 4.8.0 base card now link to 4.9.0, the live
+  demo and the pipeline CLI.
+- GitHub profile bio updated to 4.9.0.
 
 ## Safety boundary
 
@@ -49,12 +62,8 @@ The raw adapters are unsafe without the filter. The pipeline parses exact
 format rules, not safety intent; chat/safety prompts fall back to 4.8.0. No
 general-safety guarantee.
 
-## Social and profiles
-
-Pending: dev.to, X, LinkedIn, Reddit r/LLMDevs and r/LocalLLM; Medium skipped
-if restricted. Profiles updated to 4.9.0 where possible.
-
 ## Resources
 
 Free Kaggle T4 only for prior training; local RTX 3050 for the holdout45
-evals; Vast credit **$0.32**, no instance; AWS probe automation paused.
+evals; Vast credit **$0.32**, no instance; AWS probe automation paused, no AWS
+instances or volumes.

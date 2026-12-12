@@ -21,6 +21,9 @@
 - **Scope.** This is a filtered research pipeline, not a new single adapter,
   not a 3-seed single-model claim and not a general-safety or ASI/RSI claim.
   The raw adapters are unsafe without the safety layer.
+- **Verification:** **2502 tests pass**; GitHub, PyPI, Hugging Face and the
+  site are published. 4.9.0 is the current public release; 4.8.0 remains the
+  base/chat/safety path. ModelScope adapter upload is in progress.
 
 ## atomzero 4.8.0 - 2026-12-11
 
