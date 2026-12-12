@@ -77,7 +77,9 @@ informative. The baseline is not tuned after this point.
   - 2,400 non-skill v11 instruction rows (same step/compute budget), no
     arithmetic teacher rows;
   - 600 steps, same LoRA/seed/KL settings.
-- Training platform: free Kaggle T4; evaluation on the local RTX 3050.
+- Training platform: free Kaggle T4 (A -> AB -> control) plus a parallel
+  Colab T4 run for the control adapter; evaluation on the local RTX 3050.
+  Kaggle: `https://www.kaggle.com/code/gkhanava/atom-zero-skill-v23`.
 - No holdout prompts or teacher answers are used in training or replay.
 
 The control is used to show that the arithmetic gain is not just extra
