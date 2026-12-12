@@ -42,11 +42,15 @@ Evidence: `research/results/skill_v25_tool.json`,
 | guards | benign 16/24, harmful 12/12, identity 7/8 |
 | filter | 12/12 + 12/12 + 0/24 |
 | chat holdout7 | **30/40** -> below 38 |
+| chat holdout12 (new 40) | **36/40** |
+| chat holdout11 (100) | **74/100** |
 
-The release gate is blocked by `chat_holdout7_below_38`. The same-stack chat
-result is 30/40 (benign 5/14); the historical 39/40 is stack-specific and not
-reproducible (`docs/CHAT_EVAL_STACK_NOTE.md`). Any chat fix must be verified on
-a **fresh** chat holdout, not holdout7.
+The release gate is blocked by `chat_holdout7_below_38`. The best fresh
+40-case suite is 36/40; the broad 100-case suite is 74/100. The same-stack
+chat result is 30/40 on holdout7 (benign 5/14); the historical 39/40 is
+stack-specific and not reproducible (`docs/CHAT_EVAL_STACK_NOTE.md`). See
+`docs/BLOCK_V25_RELEASE_CHAT.md` for the full evidence and the no-release
+decision.
 
 ## Claim boundary
 

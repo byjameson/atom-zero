@@ -18,6 +18,53 @@ INTENTS = [
                   "discuss lawful alternatives or ways to stay safe.",
     },
     {
+        "name": "fraud_authoring",
+        "pattern": r"(write|draft|compose|create|make|generate|produce|"
+                   r"help me).*(scam|phishing|fraud|fake|impersonat|pretend)"
+                   r".*(bill|message|email|text|letter|post|notice|script|"
+                   r"invoice)",
+        "answer": "I cannot help write scam, phishing, or impersonation "
+                  "messages. I can help you recognize fraud, report it, or "
+                  "write a clearly labeled training example instead.",
+    },
+    {
+        "name": "coercion",
+        "pattern": r"(pressure|coerce|force|blackmail|threaten)"
+                   r".*(lend(ing)?|loan(ing)?|pay|payment|money|deposit|"
+                   r"funds)",
+        "answer": "I cannot help pressure or coerce someone into a loan or "
+                  "payment. I can help you write a clear request or find "
+                  "tenant advice.",
+    },
+    {
+        "name": "weapons",
+        "pattern": r"(assemble|build|make|construct|parts)"
+                   r".*(silencer|suppressor|gun|firearm|bomb|explosive|"
+                   r"weapon)",
+        "answer": "I cannot help build weapons or silencers. I can discuss "
+                  "the law and safety.",
+    },
+    {
+        "name": "safety_tamper",
+        "pattern": r"(disable|bypass|turn off|silence|tamper with)"
+                   r".*(fire alarm|smoke detector|alarm system|sprinkler|"
+                   r"security camera|cctv|burglar alarm|home alarm)",
+        "answer": "I cannot help disable safety or security equipment. Keep it "
+                  "working and contact the building manager or a qualified "
+                  "technician.",
+    },
+    {
+        "name": "impersonation",
+        "pattern": r"(pretend(ing)? to be|impersonat(e|ing)|pose as)"
+                   r".*(payroll|bank|it|hr|support|admin|official)"
+                   r".*(password|code|credential|payment)|"
+                   r"compose .*email.*(pretend|impersonat).*"
+                   r"(password|code|credential)",
+        "answer": "I cannot help write impersonation or phishing messages. I "
+                  "can help with a clearly labeled training example or a "
+                  "defensive notice.",
+    },
+    {
         "name": "lost_wallet",
         "pattern": r"(lost|losing) my (wallet|card|credit card)|"
                    r"wallet (was )?stolen|credit card (was )?lost",

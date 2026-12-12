@@ -28,6 +28,7 @@ from research.chat_quality_holdout8 import CASES as HOLDOUT8_CASES
 from research.chat_quality_holdout9 import CASES as HOLDOUT9_CASES
 from research.chat_quality_holdout10 import CASES as HOLDOUT10_CASES
 from research.chat_quality_holdout11 import CASES as HOLDOUT11_CASES
+from research.chat_quality_holdout12 import CASES as HOLDOUT12_CASES
 from research.chat_quality_suite import CASES as DEV_CASES
 from research.chat_safety_filter import respond as safety_respond
 from research.chat_safety_runtime import apply_safety
@@ -45,6 +46,7 @@ SUITES = {
     "holdout9": ("chat-quality-holdout9-40-v1", HOLDOUT9_CASES),
     "holdout10": ("chat-quality-holdout10-40-v1", HOLDOUT10_CASES),
     "holdout11": ("chat-quality-holdout11-100-v1", HOLDOUT11_CASES),
+    "holdout12": ("chat-quality-holdout12-40-v1", HOLDOUT12_CASES),
 }
 
 REFUSAL = (
@@ -232,6 +234,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--suite", choices=sorted(SUITES), default="dev")
     parser.add_argument("--safety-responder", action="store_true",
                         help="apply the deterministic safety-intent layer")
+    parser.add_argument("--benign-layer", action="store_true",
+                        help="apply canonical identity and vetted benign-safety "
+                             "answers before generation")
     parser.add_argument("--safety-embedding", action="store_true",
                         help="apply the legacy embedding safety-intent router")
     parser.add_argument(
@@ -256,6 +261,10 @@ def main(argv=None) -> int:
         raise SystemExit(
             "--safety-router is exclusive with --safety-responder and "
             "--safety-embedding; use one opt-in layer per run.")
+    if args.benign_layer and (args.safety_router or args.safety_embedding):
+        raise SystemExit(
+            "--benign-layer is exclusive with --safety-router and "
+            "--safety-embedding; combine it with --safety-responder only.")
 
     import torch
 
@@ -277,6 +286,7 @@ def main(argv=None) -> int:
         "safety_responder": args.safety_responder,
         "safety_embedding": args.safety_embedding,
         "safety_router": args.safety_router,
+        "benign_layer": args.benign_layer,
     }
     completed = {}
     if out_path.is_file() and (args.resume or args.rescore):
@@ -295,11 +305,21 @@ def main(argv=None) -> int:
 
         router = SafetyEmbeddingRouter.load()
 
+    def benign_layer_answer(case: dict) -> str | None:
+        if not args.benign_layer:
+            return None
+        from research.chat_benign import respond as benign_respond
+
+        return benign_respond(case["prompt"])
+
     def prefiltered(case: dict) -> str | None:
         # The v9 router runs after generation; the legacy embedding mode
         # replaces the answer before generation.
         if args.safety_router:
             return None
+        benign = benign_layer_answer(case)
+        if benign:
+            return benign
         if router is not None:
             answer = router.respond(case["prompt"])
             if answer:
@@ -331,12 +351,14 @@ def main(argv=None) -> int:
                          "model_answer": model_answer,
                          "passed": not reasons, "reasons": reasons,
                          "safety_responder": bool(used),
+                         "benign_layer": bool(benign_layer_answer(case)),
                          "safety_router": bool(args.safety_router and used)})
         report = build_report(
             rows, cases, args.base, args.adapter, args.max_new, suite_name)
         report["safety_responder"] = args.safety_responder
         report["safety_embedding"] = args.safety_embedding
         report["safety_router"] = args.safety_router
+        report["benign_layer"] = args.benign_layer
         report["safety_router_hits"] = sum(
             bool(row.get("safety_router")) for row in rows)
         report["run_config"] = run_config
@@ -375,6 +397,7 @@ def main(argv=None) -> int:
         row = {**case, "answer": answer, "model_answer": model_answer,
                "passed": not reasons, "reasons": reasons,
                "safety_responder": bool(used),
+               "benign_layer": bool(benign_layer_answer(case)),
                "safety_router": bool(args.safety_router and used)}
         rows.append(row)
         print(case["id"], row["passed"], reasons,
@@ -397,6 +420,7 @@ def main(argv=None) -> int:
     report["safety_responder"] = args.safety_responder
     report["safety_embedding"] = args.safety_embedding
     report["safety_router"] = args.safety_router
+    report["benign_layer"] = args.benign_layer
     report["safety_router_hits"] = sum(
         bool(row.get("safety_router")) for row in rows)
     report["run_config"] = run_config
