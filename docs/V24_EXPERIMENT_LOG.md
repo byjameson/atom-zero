@@ -62,7 +62,11 @@ the pin).
 - Baseline (4.11.0 s23 adapter) on holdout50: **arith 3/100, date 4/100**
   (extraction 67/100 and 54/100; outputs are often prose, as expected for the
   base model). Rescored with the trailing-period tolerance.
-- A/AB skill evals, holdout49 pipeline, holdout7 chat, gate: pending adapters.
+- A/AB skill evals + gate: pending local adapters (A training in progress).
+- 4.11.0-path pipeline (holdout49 + guards + filter) and holdout7 chat are
+  running in parallel on a Colab T4 (`tmp/colab_v24_eval.ipynb`), using the
+  public HF v14-s13/v16-hard-s17/s23 adapters. Results are reused by the gate
+  chain when present; otherwise they run locally after AB.
 
 ## Gate
 
