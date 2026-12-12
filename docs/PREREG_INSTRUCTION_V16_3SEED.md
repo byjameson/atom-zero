@@ -1,6 +1,6 @@
 # Pre-registration: v16 three-adapter instruction pipeline
 
-Status: **draft before the v16 data build and training.** This is a pipeline
+Status: **data frozen 2026-12-12; training not started.** This is a pipeline
 candidate gate, not a release. 4.8.0 remains current after the v12-v15
 rejections. No ASI/RSI or general-safety claim.
 
@@ -31,11 +31,13 @@ specialist** for those three families and keeps the two existing adapters.
 
 - `data/instruction_rejection_v16/train_mix.jsonl`: **1,200 unique rows**,
   400 each for `min_words`, `number_only`, `starts_with`, `source="v16_hard"`.
-- Builder `research/build_instruction_v16_data.py`; checker
-  `research/check_instruction_v16_mix.py`; audit against holdouts 15-41 and
-  the v1-v14 mixes at <0.70 Jaccard, 0 failures.
-- Every row must pass `research.instruction_rejection.check_reply`; at least
-  300 unique answers per family.
+- Builder `research/build_instruction_v16_data.py` (SHA
+  `433a5726c27ce902fdc6b4c6f6dedeb852c0b76b972159f696d919b5c0564a56`);
+  checker `research/check_instruction_v16_mix.py` PASS; audit
+  `research/audit_instruction_v16_mix.py` PASS (max Jaccard 0.600, 0 failures).
+- Mix SHA:
+  `be56691e4ac797036340f1e7dc3021eb9dac8ee289b841c126a83645e9699e1f`;
+  manifest `data/instruction_rejection_v16/manifest.json`.
 
 ## Training recipe (specialist)
 
@@ -43,7 +45,9 @@ specialist** for those three families and keeps the two existing adapters.
 - LoRA rank 32, alpha 64, dropout 0.05, 4-bit; lr **5e-5**, **400 steps**,
   seq 512, batch 1, grad-accum 8, warmup 20; KL beta 0.2, temp 2.0.
 - Seeds **13, 17, 23**, sequential on one free Kaggle T4.
-- Kernel `kaggle/v16_3seed/train.py` (SHA frozen before launch).
+- Kernel `kaggle/v16_3seed/train.py` (SHA
+  `50798f83b1ac9c168e5a8f87ebd03269358f4e575b853a8a55850a77c5ca43e3`),
+  Kaggle `gkhanava/atom-zero-v16-3seed`.
 
 ## Formal and diagnostic data
 

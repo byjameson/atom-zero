@@ -1,0 +1,123 @@
+{
+  "recipe": "instruction v16 hard-format: 400 min_words + 400 number_only + 400 starts_with",
+  "total": 1200,
+  "rows": 1200,
+  "by_family": {
+    "min_words": 400,
+    "number_only": 400,
+    "starts_with": 400
+  },
+  "by_source": {
+    "v16_hard": 1200
+  },
+  "unique_prompts": 1200,
+  "unique_answers_by_family": {
+    "min_words": 400,
+    "number_only": 400,
+    "starts_with": 400
+  },
+  "family_stats": {
+    "min_words": {
+      "unique_topics": 400,
+      "templates_used": 32,
+      "exact_skips": 0,
+      "similar_skips": 0,
+      "max_jaccard": 0.5294117647058824
+    },
+    "number_only": {
+      "unique_values": 400,
+      "frames_used": 46,
+      "exact_skips": 0,
+      "similar_skips": 0,
+      "max_jaccard": 0.5833333333333334
+    },
+    "starts_with": {
+      "unique_targets": 400,
+      "templates_used": 32,
+      "exact_skips": 0,
+      "similar_skips": 0,
+      "max_jaccard": 0.6
+    }
+  },
+  "min_words_limits": [
+    30,
+    60
+  ],
+  "min_words_answer_lengths": [
+    40,
+    68
+  ],
+  "candidate_pools": {
+    "min_words": 520,
+    "number_only": "unbounded random operand pairs",
+    "starts_with": 900
+  },
+  "frames_available": {
+    "min_words": 32,
+    "number_only": 46,
+    "starts_with": 32
+  },
+  "rng_seed": 160016,
+  "jaccard_limit": 0.7,
+  "build_jaccard_limit": 0.65,
+  "max_jaccard": 0.6,
+  "family_max_jaccard": {
+    "min_words": 0.529412,
+    "number_only": 0.583333,
+    "starts_with": 0.6
+  },
+  "jaccard_failures": 0,
+  "references": {
+    "prompts": 6992,
+    "sources": [
+      "v1_train_mix",
+      "v2_train_mix",
+      "v3_train_mix",
+      "v5_train_mix",
+      "v6_train_mix",
+      "v8_train_mix",
+      "v9_train_mix",
+      "v10_train_mix",
+      "v11_train_mix",
+      "v12_train_mix",
+      "v13_train_mix",
+      "v14_train_mix",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "h25",
+      "h26",
+      "h27",
+      "h28",
+      "h29",
+      "h30",
+      "h31",
+      "h32",
+      "h33",
+      "h34",
+      "h35",
+      "h36",
+      "h37",
+      "h38",
+      "h39",
+      "h40",
+      "h41",
+      "h42"
+    ],
+    "mix_count": 12,
+    "holdout_count": 28
+  },
+  "builder": "research/build_instruction_v16_data.py",
+  "builder_sha256": "433a5726c27ce902fdc6b4c6f6dedeb852c0b76b972159f696d919b5c0564a56",
+  "sha256": "be56691e4ac797036340f1e7dc3021eb9dac8ee289b841c126a83645e9699e1f",
+  "deterministic": true,
+  "new_row_order": "family-interleaved: min_words, number_only, starts_with",
+  "line_endings": "LF"
+}
