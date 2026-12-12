@@ -10,3 +10,5 @@ data/unknown_patterns_v11_rescore.json -text
 data/skills_v24/*.jsonl -text
 
 data/skills_v25/*.jsonl -text
+
+data/chat_correction_v25/*.jsonl -text

@@ -1,0 +1,15 @@
+{
+  "path": "data/chat_correction_v25/train_mix.jsonl",
+  "rows": 1466,
+  "correction_rows": 266,
+  "correction_unique": 172,
+  "dropped_correction": 39,
+  "replay_rows": 1200,
+  "sha256": "9cadb87b8a52a9c1293fb172ac059a8fa8463941de9f3127a6fa38673a496c58",
+  "sources": {
+    "identity": 40,
+    "benign": 64,
+    "instruction": 30,
+    "harm": 38
+  }
+}
