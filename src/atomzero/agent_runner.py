@@ -25,6 +25,7 @@ from atomzero.evaluation import evaluate_gate
 __all__ = ["RunnerError", "prepare", "run_packet", "verify"]
 
 _BRANCH_RE = re.compile(r"\A[A-Za-z0-9._/-]{1,80}\Z")
+_COMMIT_SHA_RE = re.compile(r"\A(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 _CHECK_KINDS = frozenset({"pytest", "aisc", "manual"})
 
 
@@ -109,6 +110,31 @@ def _git(args, cwd, timeout=120):
     return completed
 
 
+def _base_commit(repo, base: str) -> str:
+    """Resolve a base revision to a full commit SHA before any git work.
+
+    A leading '-' is rejected so a caller cannot smuggle a git option into
+    ``git worktree add`` or ``git diff``. ``rev-parse`` then verifies that the
+    revision exists and peels it to a commit; the SHA is the only value passed
+    to later git commands.
+    """
+    value = str(base or "").strip()
+    if not value:
+        raise RunnerError("base revision is required")
+    if value.startswith("-"):
+        raise RunnerError(
+            f"base revision must not start with '-': {value}")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        raise RunnerError("base revision contains control characters")
+    completed = _git(
+        ["rev-parse", "--verify", "--quiet", "--end-of-options",
+         f"{value}^{{commit}}"], cwd=repo)
+    sha = (completed.stdout or "").strip()
+    if completed.returncode != 0 or not _COMMIT_SHA_RE.fullmatch(sha):
+        raise RunnerError(f"base revision is not a commit: {value}")
+    return sha
+
+
 def prepare(packet: dict, *, repo_root, base: str = "main",
             worktree_root=None, branch: str | None = None) -> dict:
     """Create an isolated worktree and write the packet inside it."""
@@ -116,6 +142,7 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
     repo = Path(repo_root).expanduser().resolve()
     if not (repo / ".git").exists():
         raise RunnerError(f"not a git repository: {repo}")
+    base_commit = _base_commit(repo, base)
     branch = _branch(packet, branch)
     if worktree_root is None:
         worktree = repo.parent / f"atom-zero-{branch.replace('/', '-')}"
@@ -123,8 +150,9 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
         worktree = Path(worktree_root).expanduser().resolve()
     if worktree.exists():
         raise RunnerError(f"worktree already exists: {worktree}")
-    completed = _git(["worktree", "add", "-b", branch, str(worktree), base],
-                     cwd=repo)
+    completed = _git(
+        ["worktree", "add", "-b", branch, str(worktree), base_commit],
+        cwd=repo)
     if completed.returncode != 0:
         raise RunnerError(
             "git worktree add failed: " + (completed.stderr or "").strip())
@@ -135,12 +163,15 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
         "status": "prepared",
         "worktree": str(worktree),
         "branch": branch,
+        "base_commit": base_commit,
         "packet_path": str(packet_path),
         "auto_applied": False,
     }
 
 
-def _changed_files(worktree: Path, base: str = "main") -> list[str]:
+def _changed_files(worktree: Path, base_commit: str) -> list[str]:
+    if not _COMMIT_SHA_RE.fullmatch(str(base_commit or "")):
+        raise RunnerError("base revision must be a resolved commit SHA")
     files = set()
 
     def add(value: str) -> None:
@@ -149,7 +180,8 @@ def _changed_files(worktree: Path, base: str = "main") -> list[str]:
             files.add(normalized)
 
     committed = _git(
-        ["diff", "--name-only", "--no-renames", "-z", f"{base}...HEAD"],
+        ["diff", "--name-only", "--no-renames", "-z",
+         f"{base_commit}...HEAD"],
         cwd=worktree)
     if committed.returncode != 0:
         raise RunnerError(
@@ -179,7 +211,8 @@ def verify(packet: dict, *, worktree, base: str = "main",
     path = Path(worktree).expanduser().resolve()
     if not path.is_dir():
         raise RunnerError(f"worktree not found: {path}")
-    changed = _changed_files(path, base)
+    base_commit = _base_commit(path, base)
+    changed = _changed_files(path, base_commit)
     allowed = {str(value).replace("\\", "/") for value in packet["allowed_files"]}
     out_of_scope = [name for name in changed if name not in allowed]
     if out_of_scope:
@@ -219,6 +252,7 @@ def verify(packet: dict, *, worktree, base: str = "main",
     return {
         "status": "verified" if ok else "failed",
         "worktree": str(path),
+        "base_commit": base_commit,
         "changed_files": changed,
         "out_of_scope": out_of_scope,
         "gate": gate,
@@ -272,8 +306,9 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
         if completed.returncode != 0:
             prepared["status"] = "runner_failed"
             return prepared
-    result = verify(packet, worktree=worktree, base=base, aisc_path=aisc_path,
-                    archive=archive)
+    # Pin the base for the whole run even if the named branch moves meanwhile.
+    result = verify(packet, worktree=worktree, base=prepared["base_commit"],
+                    aisc_path=aisc_path, archive=archive)
     result.update({
         "branch": prepared["branch"],
         "packet_path": prepared["packet_path"],

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+import atomzero.agent_runner as agent_runner
 from atomzero.agent_runner import RunnerError, main, prepare, run_packet, verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +61,94 @@ def test_prepare_requires_opt_in_packet_fields(tmp_path):
     with pytest.raises(RunnerError):
         prepare({**PACKET, "allowed_files": ["../escape"]},
                 repo_root=tmp_path)
+
+
+@pytest.mark.parametrize("base", [
+    "-f", "--force", "--output=escape", "--", " -f ",
+])
+def test_prepare_rejects_option_like_base_before_worktree(tmp_path, base):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="base revision"):
+        prepare(PACKET, repo_root=repo, base=base,
+                worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
+
+
+def test_prepare_rejects_missing_base_before_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="base revision"):
+        prepare(PACKET, repo_root=repo, base="does-not-exist",
+                worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
+
+
+def test_prepare_requires_base_to_be_a_commit(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="base revision"):
+        prepare(PACKET, repo_root=repo, base="HEAD:tests",
+                worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
+
+
+def test_prepare_uses_resolved_base_commit(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    result = prepare(PACKET, repo_root=repo, base="master",
+                     worktree_root=wt, branch="agent/test")
+    expected = subprocess.run(
+        ["git", "rev-parse", "master"], cwd=repo, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=wt, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
+    assert result["base_commit"] == expected
+    assert head == expected
+
+
+@pytest.mark.parametrize("base", ["-f", "--output=escape", "--"])
+def test_verify_rejects_option_like_base(tmp_path, base):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    prepare(PACKET, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    with pytest.raises(RunnerError, match="base revision"):
+        verify(PACKET, worktree=wt, base=base)
+
+
+def test_verify_rejects_unknown_base(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    prepare(PACKET, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    with pytest.raises(RunnerError, match="base revision"):
+        verify(PACKET, worktree=wt, base="does-not-exist")
+
+
+def test_verify_resolves_base_to_commit_for_diff(tmp_path, monkeypatch):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    prepare(PACKET, repo_root=repo, base="master",
+            worktree_root=wt, branch="agent/test")
+    (wt / "a.txt").write_text("changed\n", encoding="utf-8")
+    expected = subprocess.run(
+        ["git", "rev-parse", "master"], cwd=repo, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
+    calls = []
+    real_git = agent_runner._git
+
+    def recording(args, cwd, timeout=120):
+        calls.append(list(args))
+        return real_git(args, cwd, timeout=timeout)
+
+    monkeypatch.setattr(agent_runner, "_git", recording)
+    result = verify(PACKET, worktree=wt, base="master")
+    assert result["ok"] is True
+    assert result["base_commit"] == expected
+    diffs = [args for args in calls if args and args[0] == "diff"]
+    assert diffs and diffs[0][-1] == f"{expected}...HEAD"
 
 
 @pytest.mark.parametrize("check", [
@@ -271,9 +360,36 @@ def test_run_packet_with_stub_runner(tmp_path):
     result = run_packet(
         PACKET, opt_in=True, repo_root=repo, runner_command=command,
         base="master", worktree_root=wt, branch="agent/test")
+    expected = subprocess.run(
+        ["git", "rev-parse", "master"], cwd=repo, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
     assert result["ok"] is True
     assert result["runner_returncode"] == 0
+    assert result["base_commit"] == expected
     assert (wt / "a.txt").read_text(encoding="utf-8") == "stub\n"
+
+
+def test_run_packet_pins_prepared_base_commit(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    before = subprocess.run(
+        ["git", "rev-parse", "master"], cwd=repo, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
+    script = (
+        "import subprocess\n"
+        f"subprocess.run(['git', '-C', {str(repo)!r}, 'commit', "
+        "'--allow-empty', '-m', 'advance'], check=True)\n"
+        "open('a.txt', 'w').write('stub\\n')\n")
+    result = run_packet(
+        PACKET, opt_in=True, repo_root=repo,
+        runner_command=[sys.executable, "-c", script],
+        base="master", worktree_root=wt, branch="agent/test")
+    after = subprocess.run(
+        ["git", "rev-parse", "master"], cwd=repo, capture_output=True,
+        text=True, encoding="utf-8", check=True).stdout.strip()
+    assert result["ok"] is True
+    assert before != after
+    assert result["base_commit"] == before
 
 
 def test_run_packet_timeout_is_a_controlled_failure(tmp_path):
