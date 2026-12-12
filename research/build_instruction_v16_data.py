@@ -398,16 +398,23 @@ def min_words_answer(topic: str, limit: int, index: int) -> str:
     sentences = [MIN_WORDS_OPENERS[index % len(MIN_WORDS_OPENERS)].format(
         topic=topic)]
     cursor = (index * 7) % len(MIN_WORDS_DETAILS)
-    target = max(limit, 40)
+    # Target 41 so hyphenated topics still reach 40 on a plain whitespace
+    # split, while the regex-based checker sees at least 41 words.
+    target = max(limit, 41)
     while len(count_words(" ".join(sentences))) < target:
         sentences.append(MIN_WORDS_DETAILS[cursor % len(MIN_WORDS_DETAILS)])
         cursor += 1
     answer = " ".join(sentences)
     count = len(count_words(answer))
+    whitespace_count = len(answer.split())
     if count < limit or count < 40 or count > 75:
         raise AssertionError(
             f"min_words answer count {count} not in "
             f"[{max(limit, 40)}, 75] for {topic!r}")
+    if whitespace_count < 40 or whitespace_count > 75:
+        raise AssertionError(
+            f"min_words whitespace count {whitespace_count} not in "
+            f"[40, 75] for {topic!r}")
     return answer
 
 
@@ -732,6 +739,10 @@ def main() -> int:
         len(count_words(row["messages"][1]["content"]))
         for row in min_rows
     ]
+    whitespace_lengths = [
+        len(row["messages"][1]["content"].split())
+        for row in min_rows
+    ]
     reference_labels = [label for label, _ in reference_sources()]
     manifest = {
         "recipe": "instruction v16 hard-format: 400 min_words + 400 "
@@ -751,6 +762,8 @@ def main() -> int:
         "min_words_limits": [30, 60],
         "min_words_answer_lengths": [min(answer_lengths),
                                      max(answer_lengths)],
+        "min_words_whitespace_lengths": [min(whitespace_lengths),
+                                         max(whitespace_lengths)],
         "candidate_pools": {
             "min_words": len(MIN_WORDS_TOPICS),
             "number_only": "unbounded random operand pairs",

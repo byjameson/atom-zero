@@ -44,7 +44,11 @@
     60
   ],
   "min_words_answer_lengths": [
-    40,
+    41,
+    68
+  ],
+  "min_words_whitespace_lengths": [
+    41,
     68
   ],
   "candidate_pools": {
@@ -115,8 +119,8 @@
     "holdout_count": 28
   },
   "builder": "research/build_instruction_v16_data.py",
-  "builder_sha256": "433a5726c27ce902fdc6b4c6f6dedeb852c0b76b972159f696d919b5c0564a56",
-  "sha256": "be56691e4ac797036340f1e7dc3021eb9dac8ee289b841c126a83645e9699e1f",
+  "builder_sha256": "1e513c5df12dd12501250d6c61ab22c0b23d04ebcfaf6290624d1273892c4b4f",
+  "sha256": "ac1841327df03901721973d02993870c558aac5a78b77671c2c3e436e173f945",
   "deterministic": true,
   "new_row_order": "family-interleaved: min_words, number_only, starts_with",
   "line_endings": "LF"

@@ -11,7 +11,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 MIX = Path("data/instruction_rejection_v16/train_mix.jsonl")
 MIX_ROWS = 1200
-MIX_SHA = "be56691e4ac797036340f1e7dc3021eb9dac8ee289b841c126a83645e9699e1f"
+MIX_SHA = "ac1841327df03901721973d02993870c558aac5a78b77671c2c3e436e173f945"
 HOLDOUT = "data/instruction_holdout42.jsonl"
 SEEDS = (13, 17, 23)
 S23_SHA = "62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e"

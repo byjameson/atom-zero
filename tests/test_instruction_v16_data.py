@@ -87,8 +87,10 @@ def test_min_words_samples_are_40_to_75_words():
     min_rows = [row for row in rows if row["type"] == "min_words"]
     assert len(min_rows) == 400
     for row in min_rows[::40]:
-        length = len(words(row["messages"][1]["content"]))
+        answer = row["messages"][1]["content"]
+        length = len(words(answer))
         assert 40 <= length <= 75, length
+        assert 40 <= len(answer.split()) <= 75, len(answer.split())
         assert length >= row["check"]["min_words"]
 
 

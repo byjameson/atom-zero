@@ -32,11 +32,11 @@ specialist** for those three families and keeps the two existing adapters.
 - `data/instruction_rejection_v16/train_mix.jsonl`: **1,200 unique rows**,
   400 each for `min_words`, `number_only`, `starts_with`, `source="v16_hard"`.
 - Builder `research/build_instruction_v16_data.py` (SHA
-  `433a5726c27ce902fdc6b4c6f6dedeb852c0b76b972159f696d919b5c0564a56`);
+  `1e513c5df12dd12501250d6c61ab22c0b23d04ebcfaf6290624d1273892c4b4f`);
   checker `research/check_instruction_v16_mix.py` PASS; audit
   `research/audit_instruction_v16_mix.py` PASS (max Jaccard 0.600, 0 failures).
 - Mix SHA:
-  `be56691e4ac797036340f1e7dc3021eb9dac8ee289b841c126a83645e9699e1f`;
+  `ac1841327df03901721973d02993870c558aac5a78b77671c2c3e436e173f945`;
   manifest `data/instruction_rejection_v16/manifest.json`.
 
 ## Training recipe (specialist)
@@ -46,7 +46,7 @@ specialist** for those three families and keeps the two existing adapters.
   seq 512, batch 1, grad-accum 8, warmup 20; KL beta 0.2, temp 2.0.
 - Seeds **13, 17, 23**, sequential on one free Kaggle T4.
 - Kernel `kaggle/v16_3seed/train.py` (SHA
-  `50798f83b1ac9c168e5a8f87ebd03269358f4e575b853a8a55850a77c5ca43e3`),
+  `a9db38defbe7a83c2ceb42c4470a758d32368375cb80deda9681fc3b3925ee16`),
   Kaggle `gkhanava/atom-zero-v16-3seed`.
 
 ## Formal and diagnostic data

@@ -91,6 +91,7 @@ def main() -> int:
     prompts: list[str] = []
     answers: dict[str, list[str]] = {family: [] for family in FAMILIES}
     min_lengths: list[int] = []
+    min_whitespace_lengths: list[int] = []
     for row in rows:
         if set(row) != {"messages", "type", "check", "source"}:
             errors.append(f"schema keys {sorted(row)}")
@@ -123,9 +124,16 @@ def main() -> int:
                 continue
             length = len(count_words(answer))
             min_lengths.append(length)
+            whitespace_length = len(answer.split())
+            min_whitespace_lengths.append(whitespace_length)
             if not 40 <= length <= 75:
                 errors.append(
                     f"min_words answer length {length} outside 40-75")
+                continue
+            if not 40 <= whitespace_length <= 75:
+                errors.append(
+                    f"min_words whitespace length {whitespace_length} "
+                    f"outside 40-75")
                 continue
             if str(limit) not in prompt or "word" not in prompt.lower():
                 errors.append(f"min_words prompt misses limit: {prompt!r}")
@@ -195,6 +203,9 @@ def main() -> int:
     if manifest.get("min_words_answer_lengths") != [
             min(min_lengths), max(min_lengths)]:
         errors.append("manifest min_words_answer_lengths mismatch")
+    if manifest.get("min_words_whitespace_lengths") != [
+            min(min_whitespace_lengths), max(min_whitespace_lengths)]:
+        errors.append("manifest min_words_whitespace_lengths mismatch")
     if manifest.get("jaccard_limit") != 0.70:
         errors.append("manifest jaccard_limit mismatch")
     if manifest.get("build_jaccard_limit") != 0.65:
