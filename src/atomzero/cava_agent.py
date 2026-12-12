@@ -7,8 +7,9 @@ This is the product-level entry point that combines:
 - an optional ``AgentSession`` for model/tool execution.
 
 It deliberately does not replace ``AgentSession`` yet. The facade gives the
-agent a stable name and a memory-backed context API while the flat-transcript
-vs typed-memory evaluation is still running.
+agent a stable name and a memory-backed context API; the flat-transcript vs
+typed-memory evaluation is complete, and memory search now offers lexical,
+deterministic hybrid and optional local neural modes.
 """
 from __future__ import annotations
 
@@ -183,6 +184,7 @@ class CavaAgent:
 
     def search(self, query: str, *, session_id: str = "default",
                limit: int = 10, mode: str = "lexical") -> list[dict]:
+        """Search the typed memory; ``mode`` is lexical, hybrid or neural."""
         return self.memory.search(session_id, query, limit=limit, mode=mode)
 
     def add_tag(self, record_id: str, tag: str, *,

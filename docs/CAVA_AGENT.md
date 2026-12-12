@@ -63,5 +63,6 @@ context compiler only returns the current state.
 
 The record types are a closed set (`task`, `constraint`, `decision`,
 `preference`, `fact`) with open tags. State transitions are deterministic and
-auditable. Semantic matching (FTS5, later embeddings) only chooses which
-record a sentence refers to; it does not silently invent categories.
+auditable. Semantic matching (FTS5, deterministic hybrid, optional local
+MiniLM embeddings) only chooses which record a sentence refers to; it does not
+silently invent categories.

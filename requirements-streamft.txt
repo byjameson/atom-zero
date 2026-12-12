@@ -1,4 +1,5 @@
 # Streamft version for the local GPU pilot.
-# 0.2.0 was installed earlier and is obsolete; 1.2.3 adds fail-soft CPU eval
-# rows and local JSONL datasets on top of the 1.2.0 checkpoint work.
-streamft==1.2.3
+# 0.2.0 was installed earlier and is obsolete; 1.5.0 adds
+# `streamft doctor --checkpoint` resume preflight on top of the streaming
+# trainer and fail-soft CPU eval rows.
+streamft==1.5.0

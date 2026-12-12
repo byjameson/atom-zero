@@ -129,7 +129,69 @@ def test_hybrid_context_surfaces_a_typo_fact() -> None:
 def test_search_rejects_unknown_mode() -> None:
     memory = make()
     with pytest.raises(ValueError):
-        memory.search("s", "GPU", mode="neural")
+        memory.search("s", "GPU", mode="bogus")
+
+
+class _FakeEncoder:
+    """Two semantic axes: GPU/compute vs report, plus a laptop/computer axis."""
+
+    def __call__(self, texts):
+        rows = []
+        for text in texts:
+            lowered = text.lower()
+            rows.append([
+                1.0 if "gpu" in lowered or "compute" in lowered else 0.0,
+                1.0 if "report" in lowered else 0.0,
+                1.0 if ("laptop" in lowered or "computer" in lowered
+                        or "notebook" in lowered) else 0.0,
+                0.05,
+            ])
+        return rows
+
+
+def test_neural_search_ranks_the_semantic_match_first() -> None:
+    from atomzero.neural_embedder import NeuralReranker
+
+    memory = ConversationMemory(
+        ":memory:", neural_embedder=NeuralReranker(encoder=_FakeEncoder()))
+    memory.add_record("s", "constraint", "paid gpu", "never open a paid GPU")
+    memory.add_record("s", "fact", "lunch report", "send the lunch report")
+    memory.add_record("s", "fact", "new laptop", "the laptop is ready")
+    hits = memory.search("s", "notebook", mode="neural")
+    assert hits and "laptop" in hits[0]["value"]
+
+
+def test_neural_search_surfaces_gpu_record() -> None:
+    from atomzero.neural_embedder import NeuralReranker
+
+    memory = ConversationMemory(
+        ":memory:", neural_embedder=NeuralReranker(encoder=_FakeEncoder()))
+    memory.add_record("s", "constraint", "paid gpu", "never open a paid GPU")
+    for index in range(8):
+        memory.add_record("s", "fact", f"report {index}", f"report {index} is done")
+    hits = memory.search("s", "compute budget", mode="neural")
+    assert hits and "GPU" in hits[0]["value"]
+
+
+def test_neural_mode_without_model_raises_clear_error(tmp_path) -> None:
+    from atomzero.neural_embedder import NeuralEmbedderError, NeuralReranker
+
+    memory = ConversationMemory(
+        ":memory:",
+        neural_embedder=NeuralReranker(model_path=tmp_path / "missing"))
+    memory.add_turn("s", "user", "send the lunch report")
+    with pytest.raises(NeuralEmbedderError):
+        memory.search("s", "report", mode="neural")
+
+
+def test_context_accepts_neural_mode() -> None:
+    from atomzero.neural_embedder import NeuralReranker
+
+    memory = ConversationMemory(
+        ":memory:", neural_embedder=NeuralReranker(encoder=_FakeEncoder()))
+    memory.add_record("s", "fact", "new laptop", "the laptop is ready")
+    context = memory.context("s", "notebook", search_mode="neural")
+    assert "RELEVANT" in context and "laptop" in context
 
 
 def test_views_split_todo_done_cancelled() -> None:

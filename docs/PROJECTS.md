@@ -478,10 +478,13 @@ current credit/result is clear.
 
 ## 2. Streamft (separate product)
 
-- Current release **1.2.3** (CPU on-ramp parity: fail-soft eval rows and local
-  `.jsonl` datasets; 234 tests). `pip install streamft==1.2.3`. Links: PyPI
-  `https://pypi.org/project/streamft/1.2.3/`, GitHub
-  `https://github.com/byjameson/stream-finetune/releases/tag/v1.2.3`, dev.to
+- Current release **1.5.0** (CPU-first low-VRAM QLoRA with
+  `streamft doctor --checkpoint` resume preflight; 268 tests).
+  `pip install streamft==1.5.0`. Links: PyPI
+  `https://pypi.org/project/streamft/1.5.0/`, GitHub
+  `https://github.com/byjameson/stream-finetune/releases/tag/v1.5.0`.
+- **1.2.3** (CPU on-ramp parity: fail-soft eval rows and local `.jsonl`
+  datasets; 234 tests). PyPI `https://pypi.org/project/streamft/1.2.3/`, dev.to
   `https://dev.to/mycute_97b39c4e34027570f9/streamft-123-the-no-gpu-loop-now-closes-2272`.
 - **1.2.0** (resumable **LM-shard** training: sampler RNG, shard
   SHA-256 and `--seq` fingerprint, atomic trainer state, top-level

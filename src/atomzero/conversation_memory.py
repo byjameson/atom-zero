@@ -168,15 +168,21 @@ def _key(text: str, limit: int = 8) -> str:
 
 
 class ConversationMemory:
-    def __init__(self, path: str | Path = ":memory:", classifier=None):
+    def __init__(self, path: str | Path = ":memory:", classifier=None,
+                 neural_embedder=None):
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.classifier = classifier
+        self.neural_embedder = neural_embedder
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         self.db.commit()
+
+    def set_neural_embedder(self, embedder) -> None:
+        """Install an embedder exposing ``embed(list[str]) -> tensor``."""
+        self.neural_embedder = embedder
 
     def set_classifier(self, classifier) -> None:
         """Install an optional tag proposer: ``callable(text) -> list[str]``."""
@@ -405,16 +411,19 @@ class ConversationMemory:
 
         ``lexical`` is the FTS5 path. ``hybrid`` reranks a wider candidate
         pool with the deterministic hashed n-gram embedding used by document
-        memory, so typos and close paraphrases still surface. It is a
-        deterministic proxy, not a neural semantic search.
+        memory, so typos and close paraphrases still surface. ``neural``
+        reranks the same pool with the optional local MiniLM embedder
+        (``atomzero.neural_embedder``); it is opt-in because the model
+        directory is not shipped and raises ``NeuralEmbedderError`` when the
+        model is missing.
         """
-        if mode not in ("lexical", "hybrid"):
-            raise ValueError("mode must be 'lexical' or 'hybrid'")
+        if mode not in ("lexical", "hybrid", "neural"):
+            raise ValueError("mode must be 'lexical', 'hybrid' or 'neural'")
         words = _tokens(query)
         if not words:
             return []
         pool = limit
-        if mode == "hybrid":
+        if mode in ("hybrid", "neural"):
             pool = max(limit * 5, 20)
         match = " OR ".join(words)
         try:
@@ -426,7 +435,7 @@ class ConversationMemory:
                 (match, session_id, pool)).fetchall()
         except sqlite3.OperationalError:
             rows = []
-        if mode == "hybrid":
+        if mode in ("hybrid", "neural"):
             seen = {row["id"] for row in rows}
             extra = self.db.execute(
                 "SELECT * FROM records WHERE session_id=?"
@@ -434,12 +443,38 @@ class ConversationMemory:
                 (session_id, pool)).fetchall()
             rows = list(rows) + [row for row in extra
                                  if row["id"] not in seen]
-            rows = self._hybrid_rerank(query, rows, limit)
+            if mode == "hybrid":
+                rows = self._hybrid_rerank(query, rows, limit)
+            else:
+                rows = self._neural_rerank(
+                    query, rows, limit, self._get_neural_embedder())
         elif not rows:
             rows = self.db.execute(
                 "SELECT * FROM records WHERE session_id=? ORDER BY valid_from DESC"
                 " LIMIT ?", (session_id, limit)).fetchall()
         return [dict(r) for r in rows]
+
+    def _get_neural_embedder(self):
+        if self.neural_embedder is None:
+            from atomzero.neural_embedder import NeuralReranker
+
+            self.neural_embedder = NeuralReranker()
+        return self.neural_embedder
+
+    @staticmethod
+    def _neural_rerank(query: str, rows, limit: int, embedder):
+        if not rows:
+            return []
+        texts = []
+        for row in rows:
+            tags = " ".join(json.loads(row["tags"]))
+            texts.append(f"{row['key']} {row['value']} {tags}".strip())
+        query_vector = embedder.embed([query])[0]
+        doc_vectors = embedder.embed(texts)
+        scores = (doc_vectors @ query_vector).tolist()
+        scored = list(zip(scores, rows))
+        scored.sort(key=lambda item: (-item[0], str(item[1]["valid_from"])))
+        return [row for _, row in scored[:limit]]
 
     @staticmethod
     def _hybrid_rerank(query: str, rows, limit: int):
