@@ -10,11 +10,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from research.instruction_router import FAMILIES, classify
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from research.instruction_router import FAMILIES, classify  # noqa: E402
+
 RESULTS = ROOT / "research" / "results"
 TARGETED = ("json_keys", "max_words", "contains_all", "bullet_count",
             "starts_with")
@@ -126,8 +130,12 @@ def main(argv=None) -> int:
     parser.add_argument("--base", required=True)
     parser.add_argument("--format", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--rows", action="store_true",
+                        help="use per-prompt routing (eval reports must include rows)")
     args = parser.parse_args(argv)
-    report = combine(load(Path(args.base)), load(Path(args.format)))
+    base = load(Path(args.base))
+    fmt = load(Path(args.format))
+    report = (combine_rows(base, fmt) if args.rows else combine(base, fmt))
     Path(args.out).write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
