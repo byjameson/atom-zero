@@ -1,0 +1,17 @@
+{
+  "arith_mix": {
+    "path": "data/skills_v23/arith_mix.jsonl",
+    "rows": 2700,
+    "sha256": "f5e865a6596a2ca1e7bdf0b3489ec68684ea3319adf8f65c1850806feb68fe86"
+  },
+  "date_mix": {
+    "path": "data/skills_v23/date_mix.jsonl",
+    "rows": 3000,
+    "sha256": "3fb06508366380e264e9aa6cb1e666c4ef26bc4a918dc9372533f9f4fd29241d"
+  },
+  "control_mix": {
+    "path": "data/skills_v23/control_mix.jsonl",
+    "rows": 2400,
+    "sha256": "ebbd2199982e87b65e32fb925714cc34c939c24a8a18758e240fdef67bb0c5d4"
+  }
+}
