@@ -53,7 +53,9 @@ the pin).
 
 ## Evaluation state
 
-- Baseline (4.11.0 s23 adapter) on holdout50: running.
+- Baseline (4.11.0 s23 adapter) on holdout50: **arith 3/100, date 4/100**
+  (extraction 67/100 and 54/100; outputs are often prose, as expected for the
+  base model). Rescored with the trailing-period tolerance.
 - A/AB skill evals, holdout49 pipeline, holdout7 chat, gate: pending adapters.
 
 ## Gate

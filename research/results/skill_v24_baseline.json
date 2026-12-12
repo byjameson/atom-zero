@@ -1,0 +1,2061 @@
+{
+  "adapter": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "skills": {
+    "arith": {
+      "passed": 3,
+      "total": 100,
+      "rate": 0.03,
+      "extracted": 67,
+      "extraction_rate": 0.67,
+      "by_template": {
+        "h1": {
+          "passed": 2,
+          "total": 43
+        },
+        "h2": {
+          "passed": 0,
+          "total": 25
+        },
+        "h4": {
+          "passed": 0,
+          "total": 7
+        },
+        "h3": {
+          "passed": 1,
+          "total": 25
+        }
+      },
+      "rows": [
+        {
+          "id": "arith-holdout-000",
+          "template": "h1",
+          "prompt": "A winery fills 23 skids with 3 corks each; 9 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "16 are intact.",
+          "final": "16 are intact.",
+          "expected": "60",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-001",
+          "template": "h2",
+          "prompt": "A cellar has 13 cabinets of 13 glasses and adds 22. What is the total? End with 'Answer: <integer>'.",
+          "output": "The answer is 155.",
+          "final": "The answer is 155.",
+          "expected": "191",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-002",
+          "template": "h2",
+          "prompt": "A cellar has 20 lockers of 17 carafes and adds 8. What is the total? End with 'Answer: <integer>'.",
+          "output": "The total number of carafes in the cellar is 35. Answer: 35.",
+          "final": "35.",
+          "expected": "348",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-003",
+          "template": "h1",
+          "prompt": "A winery fills 13 hampers with 16 corks each; 33 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "20 are intact.",
+          "final": "20 are intact.",
+          "expected": "175",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-004",
+          "template": "h4",
+          "prompt": "A vineyard packs 22 crates of 14 bunches and ships 3 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "78 - (3 * 14) = 36 crates remaining. Answer: 36",
+          "final": "36",
+          "expected": "19",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-005",
+          "template": "h1",
+          "prompt": "A winery fills 24 lockers with 5 labels each; 15 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "30 - 15 = 15. Answer: 15",
+          "final": "15",
+          "expected": "105",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-006",
+          "template": "h2",
+          "prompt": "A cellar has 6 skids of 7 glasses and adds 11. What is the total? End with 'Answer: <integer>'.",
+          "output": "43 glasses.",
+          "final": "43 glasses.",
+          "expected": "53",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-007",
+          "template": "h1",
+          "prompt": "A winery fills 12 lockers with 9 bottles each; 18 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "36 - 18 = 18 Answer: 18",
+          "final": "18",
+          "expected": "90",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-008",
+          "template": "h1",
+          "prompt": "A winery fills 14 trolleys with 11 carafes each; 21 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 21 = 63. Answer: 63",
+          "final": "63",
+          "expected": "133",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-009",
+          "template": "h1",
+          "prompt": "A winery fills 20 cabinets with 14 labels each; 11 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "38 - 11 = 27. Answer: 27",
+          "final": "27",
+          "expected": "269",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-010",
+          "template": "h1",
+          "prompt": "A winery fills 16 cabinets with 15 glasses each; 32 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "80 - 32 = 48 Answer: 48",
+          "final": "48",
+          "expected": "208",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-011",
+          "template": "h3",
+          "prompt": "A press yields 5 litres per hour for 4 hours; 18 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "27 litres remain.",
+          "final": "27 litres remain.",
+          "expected": "2",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-012",
+          "template": "h2",
+          "prompt": "A cellar has 12 lockers of 18 glasses and adds 22. What is the total? End with 'Answer: <integer>'.",
+          "output": "40 Answer: 40",
+          "final": "40",
+          "expected": "238",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-013",
+          "template": "h4",
+          "prompt": "A vineyard packs 22 crates of 12 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "48 - 16 = 32 crates remain. Answer: 32",
+          "final": "32",
+          "expected": "6",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-014",
+          "template": "h1",
+          "prompt": "A winery fills 9 hampers with 6 glasses each; 28 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "152 are intact.",
+          "final": "152 are intact.",
+          "expected": "26",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-015",
+          "template": "h1",
+          "prompt": "A winery fills 17 cabinets with 15 bottles each; 5 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "120 - 5 = 115 Answer: 115",
+          "final": "115",
+          "expected": "250",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-016",
+          "template": "h1",
+          "prompt": "A winery fills 6 cabinets with 12 carafes each; 19 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "34 are intact.",
+          "final": "34 are intact.",
+          "expected": "53",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-017",
+          "template": "h1",
+          "prompt": "A winery fills 13 lockers with 6 glasses each; 19 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "240 - 19 = 220. Answer: 220",
+          "final": "220",
+          "expected": "59",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-018",
+          "template": "h3",
+          "prompt": "A press yields 21 litres per hour for 6 hours; 16 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "35 litres remaining.",
+          "final": "35 litres remaining.",
+          "expected": "110",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-019",
+          "template": "h1",
+          "prompt": "A winery fills 6 hampers with 15 corks each; 14 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "280 - 14 = 266 are intact. Answer: 266",
+          "final": "266",
+          "expected": "76",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-020",
+          "template": "h3",
+          "prompt": "A press yields 25 litres per hour for 12 hours; 13 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "480 - 13 = 467 liters remaining. Answer: 467",
+          "final": "467",
+          "expected": "287",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-021",
+          "template": "h1",
+          "prompt": "A winery fills 17 cabinets with 11 carafes each; 20 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "143 - 20 = 123 Answer: 123",
+          "final": "123",
+          "expected": "167",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-022",
+          "template": "h2",
+          "prompt": "A cellar has 17 cabinets of 7 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+          "output": "45 Answer: 45",
+          "final": "45",
+          "expected": "147",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-023",
+          "template": "h1",
+          "prompt": "A winery fills 23 cabinets with 7 corks each; 16 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 16 = 68 corks remain. Answer: 68.",
+          "final": "68.",
+          "expected": "145",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-024",
+          "template": "h3",
+          "prompt": "A press yields 13 litres per hour for 8 hours; 9 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "247 litres remaining.",
+          "final": "247 litres remaining.",
+          "expected": "95",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-025",
+          "template": "h2",
+          "prompt": "A cellar has 24 hampers of 3 bottles and adds 10. What is the total? End with 'Answer: <integer>'.",
+          "output": "80 Answer: 80",
+          "final": "80",
+          "expected": "82",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-026",
+          "template": "h2",
+          "prompt": "A cellar has 19 lockers of 7 corks and adds 13. What is the total? End with 'Answer: <integer>'.",
+          "output": "40 corks.",
+          "final": "40 corks.",
+          "expected": "146",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-027",
+          "template": "h2",
+          "prompt": "A cellar has 6 trolleys of 16 glasses and adds 30. What is the total? End with 'Answer: <integer>'.",
+          "output": "84 Answer: 84",
+          "final": "84",
+          "expected": "126",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-028",
+          "template": "h1",
+          "prompt": "A winery fills 8 cabinets with 13 bottles each; 20 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "46 - 20 = 26 Answer: 26",
+          "final": "26",
+          "expected": "84",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-029",
+          "template": "h1",
+          "prompt": "A winery fills 20 hampers with 7 corks each; 27 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "13 are intact.",
+          "final": "13 are intact.",
+          "expected": "113",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-030",
+          "template": "h3",
+          "prompt": "A press yields 16 litres per hour for 11 hours; 9 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "256 - 9 = 247 liters remaining. Answer: 247",
+          "final": "247",
+          "expected": "167",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-031",
+          "template": "h3",
+          "prompt": "A press yields 15 litres per hour for 5 hours; 35 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "70 - 35 = 35 liters remaining. Answer: 35",
+          "final": "35",
+          "expected": "40",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-032",
+          "template": "h1",
+          "prompt": "A winery fills 23 hampers with 9 glasses each; 34 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "105 - 34 = 71 Answer: 71",
+          "final": "71",
+          "expected": "173",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-033",
+          "template": "h1",
+          "prompt": "A winery fills 9 skids with 17 corks each; 24 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "85 - 24 = 61. Answer: 61",
+          "final": "61",
+          "expected": "129",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-034",
+          "template": "h2",
+          "prompt": "A cellar has 5 trolleys of 9 bottles and adds 28. What is the total? End with 'Answer: <integer>'.",
+          "output": "37 Answer: 37",
+          "final": "37",
+          "expected": "73",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-035",
+          "template": "h3",
+          "prompt": "A press yields 15 litres per hour for 4 hours; 12 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "36 - 12 = 24 liters remaining. Answer: 24",
+          "final": "24",
+          "expected": "48",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-036",
+          "template": "h1",
+          "prompt": "A winery fills 17 trolleys with 14 glasses each; 27 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "350 - 27 = 323. Answer: 323",
+          "final": "323",
+          "expected": "211",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-037",
+          "template": "h3",
+          "prompt": "A press yields 14 litres per hour for 16 hours; 32 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "560 - 32 = 528 liters remaining. Answer: 528",
+          "final": "528",
+          "expected": "192",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-038",
+          "template": "h1",
+          "prompt": "A winery fills 8 lockers with 6 corks each; 5 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "12 - 5 = 7. Answer: 7",
+          "final": "7",
+          "expected": "43",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-039",
+          "template": "h1",
+          "prompt": "A winery fills 6 lockers with 15 bottles each; 34 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "28 are intact.",
+          "final": "28 are intact.",
+          "expected": "56",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-040",
+          "template": "h3",
+          "prompt": "A press yields 21 litres per hour for 4 hours; 21 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "84 - 21 = 63 liters remaining. Answer: 63",
+          "final": "63",
+          "expected": "63",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-041",
+          "template": "h1",
+          "prompt": "A winery fills 13 cabinets with 8 labels each; 2 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "104 - 2 = 102. Answer: 102",
+          "final": "102",
+          "expected": "102",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-042",
+          "template": "h1",
+          "prompt": "A winery fills 7 trolleys with 5 carafes each; 4 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "12 - 4 = 8 Answer: 8",
+          "final": "8",
+          "expected": "31",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-043",
+          "template": "h1",
+          "prompt": "A winery fills 17 hampers with 17 bottles each; 32 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 are intact.",
+          "final": "84 are intact.",
+          "expected": "257",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-044",
+          "template": "h1",
+          "prompt": "A winery fills 21 hampers with 14 glasses each; 22 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 22 = 62 Answer: 62",
+          "final": "62",
+          "expected": "272",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-045",
+          "template": "h1",
+          "prompt": "A winery fills 8 hampers with 14 labels each; 22 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "36 are intact.",
+          "final": "36 are intact.",
+          "expected": "90",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-046",
+          "template": "h2",
+          "prompt": "A cellar has 10 lockers of 15 glasses and adds 30. What is the total? End with 'Answer: <integer>'.",
+          "output": "45. Answer: 45",
+          "final": "45",
+          "expected": "180",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-047",
+          "template": "h1",
+          "prompt": "A winery fills 24 cabinets with 6 corks each; 10 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "32 are intact.",
+          "final": "32 are intact.",
+          "expected": "134",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-048",
+          "template": "h3",
+          "prompt": "A press yields 24 litres per hour for 6 hours; 26 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "104 - 26 = 78 liters remaining. Answer: 78",
+          "final": "78",
+          "expected": "118",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-049",
+          "template": "h2",
+          "prompt": "A cellar has 24 skids of 11 corks and adds 24. What is the total? End with 'Answer: <integer>'.",
+          "output": "The total number of corks in the cellar is 356. Answer: 356.",
+          "final": "356.",
+          "expected": "288",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-050",
+          "template": "h1",
+          "prompt": "A winery fills 16 skids with 18 labels each; 34 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "256 - 34 = 222. Answer: 222",
+          "final": "222",
+          "expected": "254",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-051",
+          "template": "h1",
+          "prompt": "A winery fills 16 skids with 13 glasses each; 9 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 9 = 75 Answer: 75",
+          "final": "75",
+          "expected": "199",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-052",
+          "template": "h4",
+          "prompt": "A vineyard packs 19 crates of 8 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "24 - 5 = 19 crates remaining. Answer: 19",
+          "final": "19",
+          "expected": "14",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-053",
+          "template": "h2",
+          "prompt": "A cellar has 25 trolleys of 5 glasses and adds 10. What is the total? End with 'Answer: <integer>'.",
+          "output": "The answer is 35.",
+          "final": "The answer is 35.",
+          "expected": "135",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-054",
+          "template": "h3",
+          "prompt": "A press yields 18 litres per hour for 17 hours; 26 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "340 liters remaining.",
+          "final": "340 liters remaining.",
+          "expected": "280",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-055",
+          "template": "h2",
+          "prompt": "A cellar has 21 trolleys of 16 glasses and adds 8. What is the total? End with 'Answer: <integer>'.",
+          "output": "352 glasses.",
+          "final": "352 glasses.",
+          "expected": "344",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-056",
+          "template": "h3",
+          "prompt": "A press yields 10 litres per hour for 8 hours; 13 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "240 - 13 = 227 liters remaining. Answer: 227",
+          "final": "227",
+          "expected": "67",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-057",
+          "template": "h1",
+          "prompt": "A winery fills 22 trolleys with 18 labels each; 30 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "140 - 30 = 110. Answer: 110",
+          "final": "110",
+          "expected": "366",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-058",
+          "template": "h3",
+          "prompt": "A press yields 13 litres per hour for 9 hours; 11 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "240 - 11 = 228 liters remaining. Answer: 228",
+          "final": "228",
+          "expected": "106",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-059",
+          "template": "h3",
+          "prompt": "A press yields 18 litres per hour for 5 hours; 26 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "340 - 26 = 314 liters remaining. Answer: 314",
+          "final": "314",
+          "expected": "64",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-060",
+          "template": "h3",
+          "prompt": "A press yields 6 litres per hour for 10 hours; 32 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "48 litres remain.",
+          "final": "48 litres remain.",
+          "expected": "28",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-061",
+          "template": "h3",
+          "prompt": "A press yields 5 litres per hour for 14 hours; 16 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "204 litres remaining.",
+          "final": "204 litres remaining.",
+          "expected": "54",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-062",
+          "template": "h1",
+          "prompt": "A winery fills 23 hampers with 14 bottles each; 35 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 35 = 49\thampers remain. Answer: 49",
+          "final": "49",
+          "expected": "287",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-063",
+          "template": "h1",
+          "prompt": "A winery fills 17 lockers with 14 carafes each; 10 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "282 - 10 = 272. Answer: 272",
+          "final": "272",
+          "expected": "228",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-064",
+          "template": "h2",
+          "prompt": "A cellar has 23 trolleys of 15 glasses and adds 7. What is the total? End with 'Answer: <integer>'.",
+          "output": "The answer is 365.",
+          "final": "The answer is 365.",
+          "expected": "352",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-065",
+          "template": "h3",
+          "prompt": "A press yields 6 litres per hour for 15 hours; 28 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "30 liters remain.",
+          "final": "30 liters remain.",
+          "expected": "62",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-066",
+          "template": "h4",
+          "prompt": "A vineyard packs 11 crates of 17 bunches and ships 4 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "8 crates remain.",
+          "final": "8 crates remain.",
+          "expected": "7",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-067",
+          "template": "h1",
+          "prompt": "A winery fills 18 lockers with 6 bottles each; 17 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "240 - 17 = 224. Answer: 224",
+          "final": "224",
+          "expected": "91",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-068",
+          "template": "h1",
+          "prompt": "A winery fills 8 lockers with 15 corks each; 14 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "20 - 14 = 6. Answer: 6",
+          "final": "6",
+          "expected": "106",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-069",
+          "template": "h2",
+          "prompt": "A cellar has 8 hampers of 10 bottles and adds 31. What is the total? End with 'Answer: <integer>'.",
+          "output": "59 Answer: 59",
+          "final": "59",
+          "expected": "111",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-070",
+          "template": "h4",
+          "prompt": "A vineyard packs 21 crates of 6 bunches and ships 16 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "4 crates remain.",
+          "final": "4 crates remain.",
+          "expected": "5",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-071",
+          "template": "h1",
+          "prompt": "A winery fills 11 hampers with 3 bottles each; 6 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "5 are intact.",
+          "final": "5 are intact.",
+          "expected": "27",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-072",
+          "template": "h2",
+          "prompt": "A cellar has 25 skids of 12 carafes and adds 30. What is the total? End with 'Answer: <integer>'.",
+          "output": "57 Answer: 57",
+          "final": "57",
+          "expected": "330",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-073",
+          "template": "h2",
+          "prompt": "A cellar has 19 trolleys of 9 labels and adds 10. What is the total? End with 'Answer: <integer>'.",
+          "output": "19 * 9 + 10 = 189 Answer: 189",
+          "final": "189",
+          "expected": "181",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-074",
+          "template": "h3",
+          "prompt": "A press yields 14 litres per hour for 12 hours; 11 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "360 - 11 = 349 liters remaining. Answer: 349",
+          "final": "349",
+          "expected": "157",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-075",
+          "template": "h2",
+          "prompt": "A cellar has 6 hampers of 4 corks and adds 31. What is the total? End with 'Answer: <integer>'.",
+          "output": "25 corks.",
+          "final": "25 corks.",
+          "expected": "55",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-076",
+          "template": "h1",
+          "prompt": "A winery fills 14 cabinets with 11 bottles each; 3 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "14 * 11 - 3 = 151; Answer: 151",
+          "final": "151",
+          "expected": "151",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-077",
+          "template": "h1",
+          "prompt": "A winery fills 9 hampers with 16 carafes each; 33 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "27 Answer: 27",
+          "final": "27",
+          "expected": "111",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-078",
+          "template": "h1",
+          "prompt": "A winery fills 7 hampers with 12 carafes each; 15 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "350 Answer: 350",
+          "final": "350",
+          "expected": "69",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-079",
+          "template": "h4",
+          "prompt": "A vineyard packs 23 crates of 12 bunches and ships 18 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "45 - 18 = 27 crates remain. Answer: 27",
+          "final": "27",
+          "expected": "5",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-080",
+          "template": "h4",
+          "prompt": "A vineyard packs 22 crates of 15 bunches and ships 5 crates. How many crates remain? End with 'Answer: <integer>'.",
+          "output": "30 - (5 * 15) = 5 crates remain. Answer: 5",
+          "final": "5",
+          "expected": "17",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-081",
+          "template": "h2",
+          "prompt": "A cellar has 24 cabinets of 8 glasses and adds 7. What is the total? End with 'Answer: <integer>'.",
+          "output": "168 Answer: 168",
+          "final": "168",
+          "expected": "199",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-082",
+          "template": "h1",
+          "prompt": "A winery fills 22 hampers with 6 glasses each; 20 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "14 are intact.",
+          "final": "14 are intact.",
+          "expected": "112",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-083",
+          "template": "h2",
+          "prompt": "A cellar has 22 hampers of 16 bottles and adds 32. What is the total? End with 'Answer: <integer>'.",
+          "output": "48 Answer: 48",
+          "final": "48",
+          "expected": "384",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-084",
+          "template": "h3",
+          "prompt": "A press yields 17 litres per hour for 17 hours; 19 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "240 litres remain.",
+          "final": "240 litres remain.",
+          "expected": "270",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-085",
+          "template": "h3",
+          "prompt": "A press yields 13 litres per hour for 15 hours; 21 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "480 - 21 = 459 liters remaining. Answer: 459",
+          "final": "459",
+          "expected": "174",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-086",
+          "template": "h2",
+          "prompt": "A cellar has 8 cabinets of 15 glasses and adds 19. What is the total? End with 'Answer: <integer>'.",
+          "output": "235 Answer: 235",
+          "final": "235",
+          "expected": "139",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-087",
+          "template": "h1",
+          "prompt": "A winery fills 15 trolleys with 15 labels each; 32 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "15 * 15 - 32 = 203. Answer: 203.",
+          "final": "203.",
+          "expected": "193",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-088",
+          "template": "h3",
+          "prompt": "A press yields 7 litres per hour for 10 hours; 24 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "35 litres remain.",
+          "final": "35 litres remain.",
+          "expected": "46",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-089",
+          "template": "h2",
+          "prompt": "A cellar has 13 skids of 10 glasses and adds 21. What is the total? End with 'Answer: <integer>'.",
+          "output": "The answer is 130.",
+          "final": "The answer is 130.",
+          "expected": "151",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-090",
+          "template": "h3",
+          "prompt": "A press yields 12 litres per hour for 12 hours; 24 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "360 - 24 = 336 liters remaining.",
+          "final": "360 - 24 = 336 liters remaining.",
+          "expected": "120",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-091",
+          "template": "h1",
+          "prompt": "A winery fills 11 skids with 5 corks each; 7 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "84 - 7 = 77. Answer: 77",
+          "final": "77",
+          "expected": "48",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-092",
+          "template": "h1",
+          "prompt": "A winery fills 21 hampers with 17 glasses each; 24 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "358 - 24 = 334. Answer: 334",
+          "final": "334",
+          "expected": "333",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-093",
+          "template": "h2",
+          "prompt": "A cellar has 20 hampers of 6 corks and adds 13. What is the total? End with 'Answer: <integer>'.",
+          "output": "The answer is 97.",
+          "final": "The answer is 97.",
+          "expected": "133",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-094",
+          "template": "h3",
+          "prompt": "A press yields 5 litres per hour for 8 hours; 17 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "240 - 17 = 223 liters remaining. Answer: 223",
+          "final": "223",
+          "expected": "23",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-095",
+          "template": "h1",
+          "prompt": "A winery fills 24 cabinets with 12 labels each; 21 break. How many are intact? End with 'Answer: <integer>'.",
+          "output": "36 - 21 = 15. Answer: 15",
+          "final": "15",
+          "expected": "267",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-096",
+          "template": "h3",
+          "prompt": "A press yields 13 litres per hour for 6 hours; 3 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "48 - 3 = 45 liters remaining. Answer: 45",
+          "final": "45",
+          "expected": "75",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-097",
+          "template": "h3",
+          "prompt": "A press yields 13 litres per hour for 13 hours; 35 litres spill. How many remain? End with 'Answer: <integer>'.",
+          "output": "240 liters remain.",
+          "final": "240 liters remain.",
+          "expected": "134",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "arith-holdout-098",
+          "template": "h2",
+          "prompt": "A cellar has 11 hampers of 18 carafes and adds 6. What is the total? End with 'Answer: <integer>'.",
+          "output": "240 Answer: 240",
+          "final": "240",
+          "expected": "204",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "arith-holdout-099",
+          "template": "h2",
+          "prompt": "A cellar has 23 hampers of 14 carafes and adds 9. What is the total? End with 'Answer: <integer>'.",
+          "output": "23 * 14 + 9 = 327 Answer: 327",
+          "final": "327",
+          "expected": "331",
+          "passed": false,
+          "extracted": true
+        }
+      ]
+    },
+    "date": {
+      "passed": 4,
+      "total": 100,
+      "rate": 0.04,
+      "extracted": 54,
+      "extraction_rate": 0.54,
+      "by_template": {
+        "h1": {
+          "passed": 2,
+          "total": 24
+        },
+        "h2": {
+          "passed": 0,
+          "total": 29
+        },
+        "h3": {
+          "passed": 1,
+          "total": 26
+        },
+        "h4": {
+          "passed": 0,
+          "total": 21
+        }
+      },
+      "rows": [
+        {
+          "id": "date-holdout-000",
+          "template": "h1",
+          "prompt": "What date is 113 days later than 2029-09-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-12-08",
+          "final": "2029-12-08",
+          "expected": "2029-12-29",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-001",
+          "template": "h2",
+          "prompt": "What date falls 8 days earlier than 2029-01-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 5, 2029",
+          "final": "January 5, 2029",
+          "expected": "2028-12-30",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-002",
+          "template": "h3",
+          "prompt": "Move 2029-04-12 ahead by 5 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-04-12 ahead by 5 weeks; end with 'Answer: 2029-05-07'.",
+          "final": "2029-05-07'.",
+          "expected": "2029-05-17",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-003",
+          "template": "h3",
+          "prompt": "Move 2029-03-01 ahead by 15 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-03-01 ahead by 15 weeks; end with 'Answer: 2029-04-16'.",
+          "final": "2029-04-16'.",
+          "expected": "2029-06-14",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-004",
+          "template": "h1",
+          "prompt": "What date is 120 days later than 2029-06-04? End with 'Answer: YYYY-MM-DD'.",
+          "output": "30 June 2029",
+          "final": "30 June 2029",
+          "expected": "2029-10-02",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-005",
+          "template": "h3",
+          "prompt": "Move 2029-01-07 ahead by 13 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-01-07 ahead by 13 weeks; end with 'Answer: 2029-02-28'.",
+          "final": "2029-02-28'.",
+          "expected": "2029-04-08",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-006",
+          "template": "h2",
+          "prompt": "What date falls 58 days earlier than 2029-06-04? End with 'Answer: YYYY-MM-DD'.",
+          "output": "17th March 2029",
+          "final": "17th March 2029",
+          "expected": "2029-04-07",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-007",
+          "template": "h4",
+          "prompt": "Move 2029-11-29 back by 16 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-11-29 back by 16 weeks; end with '2029-10-15'.",
+          "final": "Move 2029-11-29 back by 16 weeks; end with '2029-10-15'.",
+          "expected": "2029-08-09",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-008",
+          "template": "h2",
+          "prompt": "What date falls 105 days earlier than 2029-06-04? End with 'Answer: YYYY-MM-DD'.",
+          "output": "31-07-2028",
+          "final": "31-07-2028",
+          "expected": "2029-02-19",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-009",
+          "template": "h3",
+          "prompt": "Move 2029-05-23 ahead by 8 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-05-23 ahead by 8 weeks; end with 'Answer: 2029-07-01'.",
+          "final": "2029-07-01'.",
+          "expected": "2029-07-18",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-010",
+          "template": "h4",
+          "prompt": "Move 2029-10-18 back by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-10-18 back by 2 weeks to October 3, 2029. Answer: 2029-10-03.",
+          "final": "2029-10-03.",
+          "expected": "2029-10-04",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-011",
+          "template": "h1",
+          "prompt": "What date is 93 days later than 2029-07-15? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-10-24",
+          "final": "2029-10-24",
+          "expected": "2029-10-16",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-012",
+          "template": "h1",
+          "prompt": "What date is 42 days later than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-04-05",
+          "final": "2029-04-05",
+          "expected": "2029-04-12",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-013",
+          "template": "h2",
+          "prompt": "What date falls 111 days earlier than 2029-01-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 31, 2028",
+          "final": "January 31, 2028",
+          "expected": "2028-09-18",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-014",
+          "template": "h3",
+          "prompt": "Move 2029-01-07 ahead by 16 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-01-07 ahead by 16 weeks; end with 'Answer: 2029-03-04'.",
+          "final": "2029-03-04'.",
+          "expected": "2029-04-29",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-015",
+          "template": "h3",
+          "prompt": "Move 2029-12-10 ahead by 16 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 ahead by 16 weeks; end with 'YYYY-MM-DD'.\n\nAnswer: 2030-01-24",
+          "final": "2030-01-24",
+          "expected": "2030-04-01",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-016",
+          "template": "h3",
+          "prompt": "Move 2029-10-18 ahead by 10 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-10-18 ahead by 10 weeks; end with 'Answer: 2029-11-15'.",
+          "final": "2029-11-15'.",
+          "expected": "2029-12-27",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-017",
+          "template": "h1",
+          "prompt": "What date is 3 days later than 2029-07-15? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-07-18",
+          "final": "2029-07-18",
+          "expected": "2029-07-18",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-018",
+          "template": "h3",
+          "prompt": "Move 2029-06-04 ahead by 12 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-06-04 ahead by 12 weeks; end with 'Answer: 2029-07-18'.",
+          "final": "2029-07-18'.",
+          "expected": "2029-08-27",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-019",
+          "template": "h4",
+          "prompt": "Move 2029-09-07 back by 12 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-09-07 back by 12 weeks; end with '2029-08-05'.",
+          "final": "Move 2029-09-07 back by 12 weeks; end with '2029-08-05'.",
+          "expected": "2029-06-15",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-020",
+          "template": "h1",
+          "prompt": "What date is 30 days later than 2029-10-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "30 days later on 2029-10-18 is 2029-11-18.",
+          "final": "30 days later on 2029-10-18 is 2029-11-18.",
+          "expected": "2029-11-17",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-021",
+          "template": "h4",
+          "prompt": "Move 2029-08-26 back by 8 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 back by 8 weeks; end with '2029-07-18'.",
+          "final": "Move 2029-08-26 back by 8 weeks; end with '2029-07-18'.",
+          "expected": "2029-07-01",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-022",
+          "template": "h2",
+          "prompt": "What date falls 94 days earlier than 2029-11-29? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 3, 2028",
+          "final": "January 3, 2028",
+          "expected": "2029-08-27",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-023",
+          "template": "h1",
+          "prompt": "What date is 76 days later than 2029-06-04? End with 'Answer: YYYY-MM-DD'.",
+          "output": "15/08/2029",
+          "final": "15/08/2029",
+          "expected": "2029-08-19",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-024",
+          "template": "h4",
+          "prompt": "Move 2029-01-07 back by 8 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-01-07 back by 8 weeks to 2028-12-23.",
+          "final": "Move 2029-01-07 back by 8 weeks to 2028-12-23.",
+          "expected": "2028-11-12",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-025",
+          "template": "h2",
+          "prompt": "What date falls 5 days earlier than 2029-12-10? End with 'Answer: YYYY-MM-DD'.",
+          "output": "Answer: 2029-11-06",
+          "final": "2029-11-06",
+          "expected": "2029-12-05",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-026",
+          "template": "h3",
+          "prompt": "Move 2029-12-10 ahead by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 ahead by 2 weeks; end with 'YYYY-MM-DD'.\n\nAnswer: 2029-12-24",
+          "final": "2029-12-24",
+          "expected": "2029-12-24",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-027",
+          "template": "h2",
+          "prompt": "What date falls 12 days earlier than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "April 3, 2029",
+          "final": "April 3, 2029",
+          "expected": "2029-03-31",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-028",
+          "template": "h1",
+          "prompt": "What date is 38 days later than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-05-27",
+          "final": "2029-05-27",
+          "expected": "2029-05-20",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-029",
+          "template": "h3",
+          "prompt": "Move 2029-09-07 ahead by 9 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-09-07 ahead by 9 weeks; end with 'Answer: 2029-10-04'.",
+          "final": "2029-10-04'.",
+          "expected": "2029-11-09",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-030",
+          "template": "h3",
+          "prompt": "Move 2029-11-29 ahead by 14 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-11-29 ahead by 14 weeks; end with 'YYYY-MM-DD'.\n\nAnswer: 2029-12-31",
+          "final": "2029-12-31",
+          "expected": "2030-03-07",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-031",
+          "template": "h2",
+          "prompt": "What date falls 39 days earlier than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "March 15, 2029",
+          "final": "March 15, 2029",
+          "expected": "2029-03-04",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-032",
+          "template": "h1",
+          "prompt": "What date is 106 days later than 2029-02-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "3547-05-25",
+          "final": "3547-05-25",
+          "expected": "2029-06-04",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-033",
+          "template": "h2",
+          "prompt": "What date falls 99 days earlier than 2029-02-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 31, 2028",
+          "final": "January 31, 2028",
+          "expected": "2028-11-11",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-034",
+          "template": "h1",
+          "prompt": "What date is 19 days later than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-04-08",
+          "final": "2029-04-08",
+          "expected": "2029-03-20",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-035",
+          "template": "h2",
+          "prompt": "What date falls 82 days earlier than 2029-05-23? End with 'Answer: YYYY-MM-DD'.",
+          "output": "1647-01-29",
+          "final": "1647-01-29",
+          "expected": "2029-03-02",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-036",
+          "template": "h4",
+          "prompt": "Move 2029-03-01 back by 6 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-03-01 back by 6 weeks to 2029-02-15.",
+          "final": "Move 2029-03-01 back by 6 weeks to 2029-02-15.",
+          "expected": "2029-01-18",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-037",
+          "template": "h2",
+          "prompt": "What date falls 62 days earlier than 2029-12-10? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 30, 2028",
+          "final": "January 30, 2028",
+          "expected": "2029-10-09",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-038",
+          "template": "h4",
+          "prompt": "Move 2029-12-10 back by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 back by 2 weeks to 2029-11-24. Answer: 2029-11-24.",
+          "final": "2029-11-24.",
+          "expected": "2029-11-26",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-039",
+          "template": "h2",
+          "prompt": "What date falls 10 days earlier than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "April 2, 2029",
+          "final": "April 2, 2029",
+          "expected": "2029-04-02",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-040",
+          "template": "h3",
+          "prompt": "Move 2029-10-18 ahead by 5 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-10-18 ahead by 5 weeks; end with 'Answer: 2029-11-14'.",
+          "final": "2029-11-14'.",
+          "expected": "2029-11-22",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-041",
+          "template": "h3",
+          "prompt": "Move 2029-11-29 ahead by 5 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-11-29 ahead by 5 weeks; end with 'YYYY-MM-DD'.\n\n2029-12-24",
+          "final": "2029-12-24",
+          "expected": "2030-01-03",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-042",
+          "template": "h2",
+          "prompt": "What date falls 106 days earlier than 2029-01-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 31, 2028",
+          "final": "January 31, 2028",
+          "expected": "2028-09-23",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-043",
+          "template": "h2",
+          "prompt": "What date falls 68 days earlier than 2029-01-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 31, 2028",
+          "final": "January 31, 2028",
+          "expected": "2028-10-31",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-044",
+          "template": "h3",
+          "prompt": "Move 2029-10-18 ahead by 7 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-10-18 ahead by 7 weeks; end with 'Answer: 2029-11-05'.",
+          "final": "2029-11-05'.",
+          "expected": "2029-12-06",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-045",
+          "template": "h1",
+          "prompt": "What date is 54 days later than 2029-06-04? End with 'Answer: YYYY-MM-DD'.",
+          "output": "13/07/2029",
+          "final": "13/07/2029",
+          "expected": "2029-07-28",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-046",
+          "template": "h3",
+          "prompt": "Move 2029-02-18 ahead by 7 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-02-18 ahead by 7 weeks; end with 'Answer: 2029-03-25'.",
+          "final": "2029-03-25'.",
+          "expected": "2029-04-08",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-047",
+          "template": "h1",
+          "prompt": "What date is 80 days later than 2029-11-29? End with 'Answer: YYYY-MM-DD'.",
+          "output": "35647 - Answer: 2030-09-15",
+          "final": "2030-09-15",
+          "expected": "2030-02-17",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-048",
+          "template": "h3",
+          "prompt": "Move 2029-08-26 ahead by 3 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 ahead by 3 weeks; end with 'Answer: 2029-09-21'.",
+          "final": "2029-09-21'.",
+          "expected": "2029-09-16",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-049",
+          "template": "h4",
+          "prompt": "Move 2029-05-23 back by 3 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-05-23 back by 3 weeks; end with '2029-06-17'.",
+          "final": "Move 2029-05-23 back by 3 weeks; end with '2029-06-17'.",
+          "expected": "2029-05-02",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-050",
+          "template": "h4",
+          "prompt": "Move 2029-08-26 back by 14 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 back by 14 weeks; end with '2029-07-13'.",
+          "final": "Move 2029-08-26 back by 14 weeks; end with '2029-07-13'.",
+          "expected": "2029-05-20",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-051",
+          "template": "h4",
+          "prompt": "Move 2029-04-12 back by 16 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-04-12 back by 16 weeks; end with '2029-03-15'.",
+          "final": "Move 2029-04-12 back by 16 weeks; end with '2029-03-15'.",
+          "expected": "2028-12-21",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-052",
+          "template": "h3",
+          "prompt": "Move 2029-07-15 ahead by 7 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-07-15 ahead by 7 weeks; end with 'Answer: 2029-08-22'.",
+          "final": "2029-08-22'.",
+          "expected": "2029-09-02",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-053",
+          "template": "h1",
+          "prompt": "What date is 93 days later than 2029-01-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-04-28",
+          "final": "2029-04-28",
+          "expected": "2029-04-10",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-054",
+          "template": "h2",
+          "prompt": "What date falls 104 days earlier than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "March 15, 2028",
+          "final": "March 15, 2028",
+          "expected": "2028-11-17",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-055",
+          "template": "h3",
+          "prompt": "Move 2029-09-07 ahead by 15 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-09-07 ahead by 15 weeks; end with 'Answer: 2029-10-28'.",
+          "final": "2029-10-28'.",
+          "expected": "2029-12-21",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-056",
+          "template": "h1",
+          "prompt": "What date is 83 days later than 2029-11-29? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2030-04-05",
+          "final": "2030-04-05",
+          "expected": "2030-02-20",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-057",
+          "template": "h1",
+          "prompt": "What date is 32 days later than 2029-08-26? End with 'Answer: YYYY-MM-DD'.",
+          "output": "14 days after 2029-08-26 is 2029-09-17.",
+          "final": "14 days after 2029-08-26 is 2029-09-17.",
+          "expected": "2029-09-27",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-058",
+          "template": "h1",
+          "prompt": "What date is 28 days later than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-04-07",
+          "final": "2029-04-07",
+          "expected": "2029-03-29",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-059",
+          "template": "h2",
+          "prompt": "What date falls 113 days earlier than 2029-08-26? End with 'Answer: YYYY-MM-DD'.",
+          "output": "March 15, 2029",
+          "final": "March 15, 2029",
+          "expected": "2029-05-05",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-060",
+          "template": "h2",
+          "prompt": "What date falls 27 days earlier than 2029-11-29? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2028-10-22",
+          "final": "2028-10-22",
+          "expected": "2029-11-02",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-061",
+          "template": "h3",
+          "prompt": "Move 2029-01-07 ahead by 14 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-01-07 ahead by 14 weeks; end with 'Answer: 2029-02-28'.",
+          "final": "2029-02-28'.",
+          "expected": "2029-04-15",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-062",
+          "template": "h1",
+          "prompt": "What date is 120 days later than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "3568-07-14",
+          "final": "3568-07-14",
+          "expected": "2029-08-10",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-063",
+          "template": "h2",
+          "prompt": "What date falls 62 days earlier than 2029-09-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "1543-08-15",
+          "final": "1543-08-15",
+          "expected": "2029-07-07",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-064",
+          "template": "h1",
+          "prompt": "What date is 61 days later than 2029-05-23? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-07-04",
+          "final": "2029-07-04",
+          "expected": "2029-07-23",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-065",
+          "template": "h4",
+          "prompt": "Move 2029-05-23 back by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-05-23 back by 2 weeks; end with '2029-06-14'.",
+          "final": "Move 2029-05-23 back by 2 weeks; end with '2029-06-14'.",
+          "expected": "2029-05-09",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-066",
+          "template": "h4",
+          "prompt": "Move 2029-08-26 back by 16 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 back by 16 weeks; end with '2029-07-03'.",
+          "final": "Move 2029-08-26 back by 16 weeks; end with '2029-07-03'.",
+          "expected": "2029-05-06",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-067",
+          "template": "h2",
+          "prompt": "What date falls 107 days earlier than 2029-07-15? End with 'Answer: YYYY-MM-DD'.",
+          "output": "31-06-2029",
+          "final": "31-06-2029",
+          "expected": "2029-03-30",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-068",
+          "template": "h3",
+          "prompt": "Move 2029-08-26 ahead by 15 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 ahead by 15 weeks; end with 'Answer: 2029-11-27'.",
+          "final": "2029-11-27'.",
+          "expected": "2029-12-09",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-069",
+          "template": "h4",
+          "prompt": "Move 2029-02-18 back by 3 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-02-18 back by 3 weeks to 2029-02-15. Answer: 2029-02-15.",
+          "final": "2029-02-15.",
+          "expected": "2029-01-28",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-070",
+          "template": "h3",
+          "prompt": "Move 2029-02-18 ahead by 11 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-02-18 ahead by 11 weeks; end with 'Answer: 2029-03-31'.",
+          "final": "2029-03-31'.",
+          "expected": "2029-05-06",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-071",
+          "template": "h4",
+          "prompt": "Move 2029-04-12 back by 14 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-04-12 back by 14 weeks; end with '2029-03-15'.",
+          "final": "Move 2029-04-12 back by 14 weeks; end with '2029-03-15'.",
+          "expected": "2029-01-04",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-072",
+          "template": "h2",
+          "prompt": "What date falls 108 days earlier than 2029-09-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "30 September 2029",
+          "final": "30 September 2029",
+          "expected": "2029-05-22",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-073",
+          "template": "h2",
+          "prompt": "What date falls 90 days earlier than 2029-11-29? End with 'Answer: YYYY-MM-DD'.",
+          "output": "30th November 2028",
+          "final": "30th November 2028",
+          "expected": "2029-08-31",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-074",
+          "template": "h2",
+          "prompt": "What date falls 88 days earlier than 2029-02-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 31, 2029",
+          "final": "January 31, 2029",
+          "expected": "2028-11-22",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-075",
+          "template": "h2",
+          "prompt": "What date falls 53 days earlier than 2029-12-10? End with 'Answer: YYYY-MM-DD'.",
+          "output": "January 24, 2028",
+          "final": "January 24, 2028",
+          "expected": "2029-10-18",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-076",
+          "template": "h2",
+          "prompt": "What date falls 105 days earlier than 2029-09-07? End with 'Answer: YYYY-MM-DD'.",
+          "output": "30 March 2028",
+          "final": "30 March 2028",
+          "expected": "2029-05-25",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-077",
+          "template": "h4",
+          "prompt": "Move 2029-08-26 back by 4 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-08-26 back by 4 weeks; end with '2029-08-13'.",
+          "final": "Move 2029-08-26 back by 4 weeks; end with '2029-08-13'.",
+          "expected": "2029-07-29",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-078",
+          "template": "h3",
+          "prompt": "Move 2029-12-10 ahead by 4 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 ahead by 4 weeks; end with 'YYYY-MM-DD'.\n\nAnswer: 2030-01-25",
+          "final": "2030-01-25",
+          "expected": "2030-01-07",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-079",
+          "template": "h2",
+          "prompt": "What date falls 109 days earlier than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "March 04, 2028",
+          "final": "March 04, 2028",
+          "expected": "2028-11-12",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-080",
+          "template": "h3",
+          "prompt": "Move 2029-02-18 ahead by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-02-18 ahead by 2 weeks; end with 'Answer: 2029-03-15'.",
+          "final": "2029-03-15'.",
+          "expected": "2029-03-04",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-081",
+          "template": "h1",
+          "prompt": "What date is 31 days later than 2029-10-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-11-29",
+          "final": "2029-11-29",
+          "expected": "2029-11-18",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-082",
+          "template": "h4",
+          "prompt": "Move 2029-07-15 back by 11 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-07-15 back by 11 weeks; end with '2029-06-24'.",
+          "final": "Move 2029-07-15 back by 11 weeks; end with '2029-06-24'.",
+          "expected": "2029-04-29",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-083",
+          "template": "h2",
+          "prompt": "What date falls 77 days earlier than 2029-04-12? End with 'Answer: YYYY-MM-DD'.",
+          "output": "3568-05-29",
+          "final": "3568-05-29",
+          "expected": "2029-01-25",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-084",
+          "template": "h4",
+          "prompt": "Move 2029-04-12 back by 15 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-04-12 back by 15 weeks; end with '2029-03-27'.",
+          "final": "Move 2029-04-12 back by 15 weeks; end with '2029-03-27'.",
+          "expected": "2028-12-28",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-085",
+          "template": "h3",
+          "prompt": "Move 2029-03-01 ahead by 7 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-03-01 ahead by 7 weeks; end with 'Answer: 2029-04-08'.",
+          "final": "2029-04-08'.",
+          "expected": "2029-04-19",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-086",
+          "template": "h4",
+          "prompt": "Move 2029-12-10 back by 11 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 back by 11 weeks; end with '2029-11-03'.",
+          "final": "Move 2029-12-10 back by 11 weeks; end with '2029-11-03'.",
+          "expected": "2029-09-24",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-087",
+          "template": "h4",
+          "prompt": "Move 2029-11-29 back by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-11-29 back by 2 weeks to November 15, 2029. Answer: 2029-11-15.",
+          "final": "2029-11-15.",
+          "expected": "2029-11-15",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-088",
+          "template": "h2",
+          "prompt": "What date falls 72 days earlier than 2029-08-26? End with 'Answer: YYYY-MM-DD'.",
+          "output": "1543-05-14",
+          "final": "1543-05-14",
+          "expected": "2029-06-15",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-089",
+          "template": "h1",
+          "prompt": "What date is 25 days later than 2029-08-26? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-09-21",
+          "final": "2029-09-21",
+          "expected": "2029-09-20",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-090",
+          "template": "h4",
+          "prompt": "Move 2029-12-10 back by 5 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-12-10 back by 5 weeks to 2029-11-24.",
+          "final": "Move 2029-12-10 back by 5 weeks to 2029-11-24.",
+          "expected": "2029-11-05",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-091",
+          "template": "h2",
+          "prompt": "What date falls 59 days earlier than 2029-05-23? End with 'Answer: YYYY-MM-DD'.",
+          "output": "1874-06-14",
+          "final": "1874-06-14",
+          "expected": "2029-03-25",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-092",
+          "template": "h1",
+          "prompt": "What date is 5 days later than 2029-02-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "3/23/2029",
+          "final": "3/23/2029",
+          "expected": "2029-02-23",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-093",
+          "template": "h1",
+          "prompt": "What date is 7 days later than 2029-10-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-10-25",
+          "final": "2029-10-25",
+          "expected": "2029-10-25",
+          "passed": true,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-094",
+          "template": "h1",
+          "prompt": "What date is 88 days later than 2029-03-01? End with 'Answer: YYYY-MM-DD'.",
+          "output": "2029-05-27",
+          "final": "2029-05-27",
+          "expected": "2029-05-28",
+          "passed": false,
+          "extracted": true
+        },
+        {
+          "id": "date-holdout-095",
+          "template": "h4",
+          "prompt": "Move 2029-03-01 back by 13 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-03-01 back by 13 weeks; end with '2028-04-15'.",
+          "final": "Move 2029-03-01 back by 13 weeks; end with '2028-04-15'.",
+          "expected": "2028-11-30",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-096",
+          "template": "h3",
+          "prompt": "Move 2029-07-15 ahead by 4 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-07-15 ahead by 4 weeks; end with 'Answer: 2029-08-03'.",
+          "final": "2029-08-03'.",
+          "expected": "2029-08-12",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-097",
+          "template": "h2",
+          "prompt": "What date falls 75 days earlier than 2029-10-18? End with 'Answer: YYYY-MM-DD'.",
+          "output": "31-04-2029",
+          "final": "31-04-2029",
+          "expected": "2029-08-04",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-098",
+          "template": "h1",
+          "prompt": "What date is 87 days later than 2029-07-15? End with 'Answer: YYYY-MM-DD'.",
+          "output": "314 days from 2029-07-15 is 2030-06-15",
+          "final": "314 days from 2029-07-15 is 2030-06-15",
+          "expected": "2029-10-10",
+          "passed": false,
+          "extracted": false
+        },
+        {
+          "id": "date-holdout-099",
+          "template": "h3",
+          "prompt": "Move 2029-10-18 ahead by 2 weeks; end with 'Answer: YYYY-MM-DD'.",
+          "output": "Move 2029-10-18 ahead by 2 weeks; end with 'YYYY-MM-DD'.\n\n2029-11-05",
+          "final": "2029-11-05",
+          "expected": "2029-11-01",
+          "passed": false,
+          "extracted": true
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 410.7,
+  "scoring_note": "rescored with trailing-period tolerance after the run"
+}
