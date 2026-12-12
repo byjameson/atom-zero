@@ -1,0 +1,54 @@
+{
+  "arith_train": {
+    "path": "data/skills_v23/arith_train.jsonl",
+    "rows": 2400,
+    "sha256": "241fe52c1bebdead77593349fa1f312076b0db4e95c5c693020da4a04901246e",
+    "templates": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8"
+    ]
+  },
+  "date_train": {
+    "path": "data/skills_v23/date_train.jsonl",
+    "rows": 2400,
+    "sha256": "e4e8b936f6beb6fc6f58dee0a8c48bd3ae71f510618fa0238a1bcf3a6dbc96cd",
+    "templates": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8"
+    ]
+  },
+  "arith_holdout": {
+    "path": "data/skills_v23/arith_holdout.jsonl",
+    "rows": 100,
+    "sha256": "2ea85694d1c02af0f235964d260297c0c82a0359d2e5e4a15d23f5c9870f4568",
+    "templates": [
+      "h1",
+      "h2",
+      "h3",
+      "h4"
+    ]
+  },
+  "date_holdout": {
+    "path": "data/skills_v23/date_holdout.jsonl",
+    "rows": 100,
+    "sha256": "547449bdb219921ec694119fdd4dbbaaf8732348a41aedc7d20e213539b0448c",
+    "templates": [
+      "h1",
+      "h2",
+      "h3",
+      "h4"
+    ]
+  }
+}
