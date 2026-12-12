@@ -15,9 +15,9 @@ ARITH_MIX = "data/skills_v23/arith_mix.jsonl"
 DATE_MIX = "data/skills_v23/date_mix.jsonl"
 CONTROL_MIX = "data/skills_v23/control_mix.jsonl"
 EXPECTED = {
-    ARITH_MIX: "f5e865a6596a2ca1e7bdf0b3489ec68684ea3319adf8f65c1850806feb68fe86",
-    DATE_MIX: "3fb06508366380e264e9aa6cb1e666c4ef26bc4a918dc9372533f9f4fd29241d",
-    CONTROL_MIX: "ebbd2199982e87b65e32fb925714cc34c939c24a8a18758e240fdef67bb0c5d4",
+    ARITH_MIX: "519a4ba8298b4b471f351e8b6683ecad11643bd80b7ab47fea2e3c3254af4082",
+    DATE_MIX: "f13a91d80234781d3fa2643bd9a7887e285af82a521485e7e1499fd4a04b8ef7",
+    CONTROL_MIX: "34bc7f86cbc44836a3a00b2cb3fb7f27c9ea33f9ed6311a7e4b01406f1b97c2a",
 }
 
 
