@@ -62,9 +62,12 @@ SHA-256: `9cadb87b8a52a9c1293fb172ac059a8fa8463941de9f3127a6fa38673a496c58`.
 
 ## Decision
 
-No 4.12.0. The current 1.5B chat path is still below the release bar on a fresh
-40-case suite and on the 100-case holdout11 (74/100). More correction data or a
-full chat fine-tune is needed before another release attempt.
+No 4.12.0 from the h13 run. After the final safety/benign fixes, the same
+adapter plus layer was verified on a new fresh **holdout14: 39/40** (identity
+4/4, capability 3/3, factual 3/3, benign 14/14, harmful 6/6; one
+instruction-format failure). The release gate then passed
+(`research/results/skill_v25_gate_h14.json`). See
+`docs/PASS_SKILL_V25_TOOLS.md`. Do not tune on holdout14.
 
 ## Claim boundary
 

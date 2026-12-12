@@ -1,5 +1,11 @@
 # Block: v25 release gate stays closed on chat quality
 
+**Superseded 2026-12-12:** after the final safety/benign fixes, the correction
+adapter scored **39/40** on the fresh holdout14 and the release gate passed.
+See `docs/PASS_SKILL_V25_TOOLS.md` and
+`research/results/skill_v25_gate_h14.json`. The history below is kept for the
+failed attempts.
+
 Status: **release blocked 2026-12-12.** The v25 capability gate passed, but the
 chat release gate did not. 4.11.0 remains the public release; no 4.12.0 is
 published.
