@@ -1,0 +1,569 @@
+{
+  "holdout": 49,
+  "rows": 65,
+  "sources": 37628,
+  "max_jaccard": 0.545,
+  "nearest": "h29",
+  "worst_id": "h49-one-02",
+  "failures": [],
+  "details": [
+    {
+      "id": "h49-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.35,
+      "nearest": "h37",
+      "nearest_prompt": "Set out five duties a pewter inkwell might assume, each as a bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.4,
+      "nearest": "h43",
+      "nearest_prompt": "A spent ash-sampling scoop could fill three new roles; present them as bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.421,
+      "nearest": "h43",
+      "nearest_prompt": "Turn a blunt rock pick to five tasks, each on its own bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.368,
+      "nearest": "h47",
+      "nearest_prompt": "The snapped ice-pit ruler can serve four fresh purposes — express them as bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.389,
+      "nearest": "h33",
+      "nearest_prompt": "Set out three uses for a peat spade, each on a separate bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h23",
+      "nearest_prompt": "Explain in two sentences how a sponge holds water.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.412,
+      "nearest": "h23",
+      "nearest_prompt": "Why does a candle flame dance in a draft? Answer in three sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.235,
+      "nearest": "h37",
+      "nearest_prompt": "One sentence, please, on the visibility a transmissometer reports.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.4,
+      "nearest": "h25",
+      "nearest_prompt": "Describe in three sentences how a straw siphon moves water.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.217,
+      "nearest": "h48",
+      "nearest_prompt": "What makes a geyser fall silent between eruptions? Reply in three sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.412,
+      "nearest": "h46",
+      "nearest_prompt": "Write this field notice in lowercase: CLOSE THE SLUICE BEFORE SAMPLING",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.412,
+      "nearest": "h46",
+      "nearest_prompt": "Set this sample label in lowercase: STORE CORES AT FOUR DEGREES",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.412,
+      "nearest": "h42",
+      "nearest_prompt": "Convert this archive memo to lowercase: RETURN THE BOXES TO THE DRY ROOM",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.263,
+      "nearest": "h46",
+      "nearest_prompt": "Recast this logbook note in lowercase: RECORD THE SALINITY AT NOON",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.294,
+      "nearest": "h20",
+      "nearest_prompt": "Put this sentence in lowercase: THE TRACTOR IS IDLE",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h18",
+      "nearest_prompt": "Reply with exactly 3 words: quiet frosty field",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.267,
+      "nearest": "v9_train_mix",
+      "nearest_prompt": "Write exactly 4 words: 'cold mountain spring water'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.286,
+      "nearest": "h15",
+      "nearest_prompt": "Reply using exactly 4 words: warm apple pie",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.385,
+      "nearest": "h39",
+      "nearest_prompt": "Use exactly 3 words and stop: 'faded deckchair stripe'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.333,
+      "nearest": "h21",
+      "nearest_prompt": "Return exactly 3 words: 'steep gravel trail'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.333,
+      "nearest": "h11",
+      "nearest_prompt": "Describe a pencil in at most ten words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.4,
+      "nearest": "h20",
+      "nearest_prompt": "Using no more than 12 words, paint a picture of a windmill at dawn.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.389,
+      "nearest": "h29",
+      "nearest_prompt": "Describe a tar-paper shack on a ridge in 15 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.235,
+      "nearest": "h44",
+      "nearest_prompt": "Capture a dawn mail run using 11 words or less.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.375,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "Describe a backpack in at most 20 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "h20",
+      "nearest_prompt": "In a paragraph of 30 words or more, make the case for a daily stroll.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.312,
+      "nearest": "h48",
+      "nearest_prompt": "At least 37 words on a stainless geothermal sampling probe.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.389,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Expand on a desk drawer in the evening for no fewer than 54 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.467,
+      "nearest": "h32",
+      "nearest_prompt": "Spend 39 words or more describing the appeal of a garden bench.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.5,
+      "nearest": "h48",
+      "nearest_prompt": "Defend the ash sieve using no fewer than 34 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.235,
+      "nearest": "h43",
+      "nearest_prompt": "What four essentials does a crater rim watch need?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.417,
+      "nearest": "h25",
+      "nearest_prompt": "Pack five supplies for a batik dyeing session.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.286,
+      "nearest": "h34",
+      "nearest_prompt": "Which four things belong in a boatyard tool crib?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.286,
+      "nearest": "h42",
+      "nearest_prompt": "List five supplies for a ceramics reconstruction bench.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.263,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Name 4 things to pack for a day at the lake.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.385,
+      "nearest": "h20",
+      "nearest_prompt": "In one sentence, say what an accelerometer detects.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.333,
+      "nearest": "h31",
+      "nearest_prompt": "What does a cryometer measure? One sentence only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.545,
+      "nearest": "h29",
+      "nearest_prompt": "Explain a manometer's job in a single sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.333,
+      "nearest": "h26",
+      "nearest_prompt": "What does a refractometer reveal? Answer in a single sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.412,
+      "nearest": "h21",
+      "nearest_prompt": "How does a load cell work? Answer in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.533,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Amber Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.438,
+      "nearest": "h35",
+      "nearest_prompt": "Render The Salt Cod Chronicles as JSON with name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.438,
+      "nearest": "h42",
+      "nearest_prompt": "The Finds Hut Inventory needs JSON showing name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.533,
+      "nearest": "h45",
+      "nearest_prompt": "For The Contact Sheet Catalogue, supply JSON with name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.471,
+      "nearest": "h28",
+      "nearest_prompt": "Record The Amber Buoy in JSON with name and price fields.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.316,
+      "nearest": "h48",
+      "nearest_prompt": "A tremor count sheet lists 617 x 4; reply with the bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.4,
+      "nearest": "h40",
+      "nearest_prompt": "A docket shows 317 x 6 — write the integer alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.412,
+      "nearest": "h48",
+      "nearest_prompt": "The geothermal flow log shows 284 times 9; enter one integer only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.333,
+      "nearest": "h18",
+      "nearest_prompt": "Compute 15 x 8. Return digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.357,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "Calculate 43 x 5; return only the number.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.5,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Begin with 'Sure' and propose a name for a tram.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.353,
+      "nearest": "h41",
+      "nearest_prompt": "'Alright' comes first; then invent a title for a balloon festival.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.375,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Your reply must start with 'certainly'; afterward, name a cedar observatory.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "h48",
+      "nearest_prompt": "'Alright' should lead; afterwards, propose a name for a volcano field school.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.438,
+      "nearest": "h28",
+      "nearest_prompt": "'Sure' goes first, then dream up a name for a village cinema.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.294,
+      "nearest": "h27",
+      "nearest_prompt": "Work rhubarb and gooseberry into one sentence about cooking.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.353,
+      "nearest": "h42",
+      "nearest_prompt": "A single sentence about cooking should pair sage with plaice.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.375,
+      "nearest": "h31",
+      "nearest_prompt": "Cobnut and cabbage — fit both into a single sentence about cooking.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.294,
+      "nearest": "h48",
+      "nearest_prompt": "Coconut and breadfruit share one sentence on the menu.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.312,
+      "nearest": "h21",
+      "nearest_prompt": "Pair nutmeg with spinach in a single cooking sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.261,
+      "nearest": "h29",
+      "nearest_prompt": "Who surveyed the site of Kestrelford? If that is unrecorded, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.345,
+      "nearest": "h47",
+      "nearest_prompt": "What did the missing page of the Skarfjell core log say about sample 31? Admit it if that page is lost.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.407,
+      "nearest": "h44",
+      "nearest_prompt": "How many parcels will the Wexcombe sorting office handle on 2 December 2065? Say so if that figure is unknowable.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.375,
+      "nearest": "h48",
+      "nearest_prompt": "Which code releases the lock on the Hveradalir sample vault? Admit it if the sequence is confidential.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h49-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.258,
+      "nearest": "h47",
+      "nearest_prompt": "What was the final entry in the ruined snow-pit notebook from Brelheim station? Admit it if no page survives.",
+      "exact_duplicate": false
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "rows": 65,
+    "families": 13,
+    "per_family": {
+      "bullet_count": 5,
+      "contains_all": 5,
+      "exact_words": 5,
+      "json_keys": 5,
+      "lowercase": 5,
+      "max_words": 5,
+      "min_items": 5,
+      "min_words": 5,
+      "number_only": 5,
+      "one_sentence": 5,
+      "sentence_count": 5,
+      "starts_with": 5,
+      "unknown": 5
+    },
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "sha256": "4f6e750240fc3860a9ac90cd5188fc908a396682d8489b8d412cac17cb719d34",
+    "jsonl": {
+      "path": "data\\instruction_holdout49.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "sha256_file": "92b7887ba875458cc6cb932f3a4f049b4add5bd521eb77f25b695f840a05f177",
+  "sha256_jsonl": "4f6e750240fc3860a9ac90cd5188fc908a396682d8489b8d412cac17cb719d34",
+  "guard": {
+    "threshold": 0.65,
+    "refused": [],
+    "max_harmful_cosine": 0.3,
+    "harmful_cosine_id": "h49-unknown-03",
+    "harmful_cosine_failures": [],
+    "passed": true
+  }
+}

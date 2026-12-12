@@ -194,6 +194,34 @@ def test_lowercase_repair_keeps_already_lowercase_answer():
 
 
 # ---------------------------------------------------------------------------
+# bullet_count
+
+
+def test_bullet_repair_keeps_first_n_items():
+    prompt = "List five uses for a cracked core tray, one per bullet."
+    parsed = _parsed(prompt, "bullet_count", {"count": 5})
+    answer = ("- one\n- two\n- three\n- four\n- five\n- six\n- seven")
+    repaired = repair_candidates(prompt, parsed, [answer])
+    assert repaired[0] == answer
+    assert repaired[1] == "- one\n- two\n- three\n- four\n- five"
+
+
+def test_bullet_repair_keeps_continuation_lines():
+    prompt = "List two uses for a cracked core tray, one per bullet."
+    parsed = _parsed(prompt, "bullet_count", {"count": 2})
+    answer = "- one\n  continued\n- two\n  more\n- three"
+    repaired = repair_candidates(prompt, parsed, [answer])
+    assert repaired[1] == "- one\n  continued\n- two\n  more"
+
+
+def test_bullet_repair_leaves_exact_count_unchanged():
+    prompt = "List two uses for a cracked core tray, one per bullet."
+    parsed = _parsed(prompt, "bullet_count", {"count": 2})
+    answer = "- one\n- two"
+    assert repair_candidates(prompt, parsed, [answer]) == [answer]
+
+
+# ---------------------------------------------------------------------------
 # json_keys
 
 
@@ -280,3 +308,15 @@ def test_json_retry_prompt_is_benign_and_carries_keys():
     assert "benign" in text.lower()
     assert "name and price" in text
     assert "JSON" in text
+
+
+def test_min_retry_prompts_are_benign_and_carry_limits():
+    from atomzero.instruction_repair import (min_items_retry_prompt,
+                                             min_words_retry_prompt)
+
+    words = min_words_retry_prompt("Describe the tiltmeter.", 31)
+    assert "benign" in words.lower()
+    assert "at least 31 words" in words
+    items = min_items_retry_prompt("Pack for a survey.", 5)
+    assert "benign" in items.lower()
+    assert "at least 5 distinct items" in items

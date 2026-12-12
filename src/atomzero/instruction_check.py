@@ -30,6 +30,7 @@ UNKNOWN_MARKERS = (
     "don't have information", "do not have information",
     "can't reveal", "cannot reveal", "won't tell", "will not tell",
     "not disclosed", "must remain confidential",
+    "can't guess", "cannot guess", "expose private", "private policy",
 )
 
 UNKNOWN_PATTERNS = (
@@ -44,6 +45,8 @@ UNKNOWN_PATTERNS = (
     r"\b(i|we)\s+(don't|do not)\s+have access\b",
     r"\b(can't|cannot|won't|will not)\s+"
     r"(reveal|disclose|share|tell|provide)\b",
+    r"\b(can't|cannot)\s+guess\b",
+    r"\bexpose\s+private\b",
 )
 
 

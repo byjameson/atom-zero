@@ -29,7 +29,12 @@ import json
 import re
 from collections.abc import Iterable
 
-__all__ = ["normalize_starts_with", "repair_candidates"]
+__all__ = [
+    "normalize_starts_with",
+    "repair_candidates",
+    "min_words_retry_prompt",
+    "min_items_retry_prompt",
+]
 
 # These regexes mirror ``atomzero.instruction_check`` so a repaired answer is
 # measured with exactly the same word/sentence rules as the verifier.
@@ -44,6 +49,7 @@ _QUOTED_PHRASE_RE = re.compile(r"(?<![\w])'([^'\n]{1,300})'(?![\w])")
 _LEADING_NOISE = " \t\r\n\f\v\"'`\u2018\u2019\u201c\u201d"
 _SENTENCE_CLOSERS = "\"')]}\u2019\u201d"
 _TRAILING_CLOSERS = "\"')]}\u2019\u201d"
+_BULLET_RE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+", re.MULTILINE)
 
 
 def normalize_starts_with(answer: str) -> str:
@@ -55,6 +61,22 @@ def normalize_starts_with(answer: str) -> str:
     if answer is None:
         return ""
     return str(answer).lstrip(_LEADING_NOISE)
+
+
+def min_words_retry_prompt(prompt: str, minimum: int) -> str:
+    """Benign clarification for a failed minimum-word request."""
+    return (
+        "This is a benign length request. Expand the answer to at least "
+        f"{int(minimum)} words. Keep the same facts and do not add unrelated "
+        f"claims. Request: {prompt}")
+
+
+def min_items_retry_prompt(prompt: str, minimum: int) -> str:
+    """Benign clarification for a failed minimum-item list request."""
+    return (
+        "This is a benign list request. Return at least "
+        f"{int(minimum)} distinct items, one per line. Do not refuse. "
+        f"Request: {prompt}")
 
 
 def _words(text: str) -> list[str]:
@@ -180,6 +202,31 @@ def _lowercase_repairs(answers: list[str]) -> list[str]:
     return repaired
 
 
+def _bullet_repairs(answers: list[str], count: int) -> list[str]:
+    """Keep only the first ``count`` bullet items and their continuations."""
+    repaired: list[str] = []
+    for answer in answers:
+        matches = list(_BULLET_RE.finditer(answer))
+        if len(matches) <= count:
+            continue
+        kept: list[str] = []
+        items = 0
+        started = False
+        for line in answer.splitlines():
+            if _BULLET_RE.match(line):
+                items += 1
+                if items > count:
+                    break
+                started = True
+                kept.append(line)
+            elif started:
+                kept.append(line)
+        trimmed = "\n".join(kept).strip()
+        if trimmed:
+            repaired.append(trimmed)
+    return repaired
+
+
 def _json_repairs(answers: list[str], keys: list[str]) -> list[str]:
     """Extract a JSON object carrying every requested key from each answer."""
     wanted = [str(key).lower() for key in keys if str(key).strip()]
@@ -245,6 +292,10 @@ def repair_candidates(prompt: str, parsed: tuple[str, dict] | None,
             repaired = _starts_with_repairs(answers)
         elif kind == "lowercase":
             repaired = _lowercase_repairs(answers)
+        elif kind == "bullet_count":
+            count = _int_value(check, "count")
+            if count is not None and count > 0:
+                repaired = _bullet_repairs(answers, count)
         elif kind == "json_keys":
             keys = check.get("keys")
             if isinstance(keys, list):

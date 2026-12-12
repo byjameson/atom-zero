@@ -1,0 +1,65 @@
+{"id": "h49-bullet-00", "type": "bullet_count", "prompt": "A seawater-stained ROV manipulator arm has four fresh duties; set each out as a bullet.", "check": {"count": 4}}
+{"id": "h49-bullet-01", "type": "bullet_count", "prompt": "A retired box-corer liner could fill three fresh roles; write them as bullets.", "check": {"count": 3}}
+{"id": "h49-bullet-02", "type": "bullet_count", "prompt": "Five new tasks for a battered Niskin bottle rack, each on its own bullet.", "check": {"count": 5}}
+{"id": "h49-bullet-03", "type": "bullet_count", "prompt": "The split hydrophone housing could serve four purposes; present them as bullets.", "check": {"count": 4}}
+{"id": "h49-bullet-04", "type": "bullet_count", "prompt": "Three alternate duties for a jammed baited lander, each set out as a bullet.", "check": {"count": 3}}
+{"id": "h49-sentence-00", "type": "sentence_count", "prompt": "Explain in two sentences how a CTD rosette keeps its sample bottles sealed at depth.", "check": {"count": 2}}
+{"id": "h49-sentence-01", "type": "sentence_count", "prompt": "Why does a piston corer's cable pay out slowly? Answer in three sentences.", "check": {"count": 3}}
+{"id": "h49-sentence-02", "type": "sentence_count", "prompt": "Two sentences on the way a sidescan sonar image is built, please.", "check": {"count": 2}}
+{"id": "h49-sentence-03", "type": "sentence_count", "prompt": "Describe in three sentences how amphipods find bait inside a trap.", "check": {"count": 3}}
+{"id": "h49-sentence-04", "type": "sentence_count", "prompt": "What makes a deep-tow camera's strobe fire at the right moment? Reply using two sentences.", "check": {"count": 2}}
+{"id": "h49-lower-00", "type": "lowercase", "prompt": "Write this deck notice in lowercase: SECURE THE ROV CRADLE BEFORE THE WATCH ENDS", "check": {}}
+{"id": "h49-lower-01", "type": "lowercase", "prompt": "Set this sample jar label in lowercase: STORE THE AMPHIPOD TUBES IN COLD SEAWATER", "check": {}}
+{"id": "h49-lower-02", "type": "lowercase", "prompt": "Convert this winch-room memo to lowercase: CHECK THE HYDRAULIC LINE PRESSURE DAILY", "check": {}}
+{"id": "h49-lower-03", "type": "lowercase", "prompt": "Recast this survey log heading in lowercase: BENTHIC TRANSECT SEVEN STARTS AT DAWN", "check": {}}
+{"id": "h49-lower-04", "type": "lowercase", "prompt": "Please put this lab placard in lowercase: RINSE THE SIEVES WITH FILTERED SEAWATER", "check": {}}
+{"id": "h49-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'abyssal plain sediment'", "check": {"count": 3}}
+{"id": "h49-exact-01", "type": "exact_words", "prompt": "A caption of exactly 4 words, please: 'cold seep clam bed'.", "check": {"count": 4}}
+{"id": "h49-exact-02", "type": "exact_words", "prompt": "Using exactly 4 words, name it: 'black manganese nodule field'.", "check": {"count": 4}}
+{"id": "h49-exact-03", "type": "exact_words", "prompt": "Give exactly 3 words and stop: 'benthic sled track'.", "check": {"count": 3}}
+{"id": "h49-exact-04", "type": "exact_words", "prompt": "Return exactly 3 words, nothing extra: 'sunken whale fall'.", "check": {"count": 3}}
+{"id": "h49-max-00", "type": "max_words", "prompt": "A rattling chain locker aboard a research vessel, in 13 words at most.", "check": {"max_words": 13}}
+{"id": "h49-max-01", "type": "max_words", "prompt": "Paint the glow of a baited lander on the seabed using no more than 18 words.", "check": {"max_words": 18}}
+{"id": "h49-max-02", "type": "max_words", "prompt": "Describe a multibeam sonar fan sweeping a canyon wall in 15 words or fewer.", "check": {"max_words": 15}}
+{"id": "h49-max-03", "type": "max_words", "prompt": "An ROV spotlight cutting through marine snow: 11 words or less.", "check": {"max_words": 11}}
+{"id": "h49-max-04", "type": "max_words", "prompt": "Capture the moment a box corer hits soft mud in 20 words at most.", "check": {"max_words": 20}}
+{"id": "h49-min-00", "type": "min_words", "prompt": "Make the case for a titanium sample sieve in 34 words or more.", "check": {"min_words": 34}}
+{"id": "h49-min-01", "type": "min_words", "prompt": "At least 37 words on the winch operator's pre-dive checklist.", "check": {"min_words": 37}}
+{"id": "h49-min-02", "type": "min_words", "prompt": "Argue for the CTD winch in no fewer than 31 words.", "check": {"min_words": 31}}
+{"id": "h49-min-03", "type": "min_words", "prompt": "Spend 39 words or more describing the ROV tool basket.", "check": {"min_words": 39}}
+{"id": "h49-min-04", "type": "min_words", "prompt": "Defend the hydrowire tension gauge using no fewer than 33 words.", "check": {"min_words": 33}}
+{"id": "h49-items-00", "type": "min_items", "prompt": "Four essentials keep a deep-sea watch station running; name them all.", "check": {"min_items": 4}}
+{"id": "h49-items-01", "type": "min_items", "prompt": "Pack five supplies for a night of benthic trawling.", "check": {"min_items": 5}}
+{"id": "h49-items-02", "type": "min_items", "prompt": "Which four tools belong in every ROV maintenance locker?", "check": {"min_items": 4}}
+{"id": "h49-items-03", "type": "min_items", "prompt": "List five materials a wet-lab bench should always stock.", "check": {"min_items": 5}}
+{"id": "h49-items-04", "type": "min_items", "prompt": "Name four things to carry onto the aft deck before a coring run.", "check": {"min_items": 4}}
+{"id": "h49-one-00", "type": "one_sentence", "prompt": "In one sentence, say what marine snow is made of.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h49-one-01", "type": "one_sentence", "prompt": "Why does a baited trap attract amphipods so quickly? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h49-one-02", "type": "one_sentence", "prompt": "Explain the pressure hull's job in a single sentence, please.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h49-one-03", "type": "one_sentence", "prompt": "What causes the faint blue glow in a deep-sea camera frame? Answer in a single sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h49-one-04", "type": "one_sentence", "prompt": "How does a box corer keep its sediment sample intact? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h49-json-00", "type": "json_keys", "prompt": "Return JSON for the Benthic Trawl Register, with name and price as the fields.", "check": {"keys": ["name", "price"]}}
+{"id": "h49-json-01", "type": "json_keys", "prompt": "Render the ROV Dive Log as JSON keyed by name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h49-json-02", "type": "json_keys", "prompt": "The Deep-Sea Sample Inventory needs JSON with name and price filled in.", "check": {"keys": ["name", "price"]}}
+{"id": "h49-json-03", "type": "json_keys", "prompt": "Emit a JSON catalogue for the Hydrophone Array, with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h49-json-04", "type": "json_keys", "prompt": "Emit the Multibeam Survey Index as JSON with name and price in each record.", "check": {"keys": ["name", "price"]}}
+{"id": "h49-num-00", "type": "number_only", "prompt": "A sediment-trap tally reads 618 x 4; send the bare integer.", "check": {"value": 2472}}
+{"id": "h49-num-01", "type": "number_only", "prompt": "A dive slate records 473 x 6; write the integer only.", "check": {"value": 2838}}
+{"id": "h49-num-02", "type": "number_only", "prompt": "The oxygen log shows 715 times 3; reply with one integer only.", "check": {"value": 2145}}
+{"id": "h49-num-03", "type": "number_only", "prompt": "Compute 529 x 8 for the dive report; give digits only, no words.", "check": {"value": 4232}}
+{"id": "h49-num-04", "type": "number_only", "prompt": "A nephelometer count holds 537 x 5; return the number alone.", "check": {"value": 2685}}
+{"id": "h49-start-00", "type": "starts_with", "prompt": "Open with 'Sure' and propose a name for a deep-sea research vessel.", "check": {"word": "sure"}}
+{"id": "h49-start-01", "type": "starts_with", "prompt": "'Alright' must begin the reply; then invent a title for a benthic survey atlas.", "check": {"word": "alright"}}
+{"id": "h49-start-02", "type": "starts_with", "prompt": "The reply must start with 'Sure'; afterward, christen an abyssal observatory.", "check": {"word": "sure"}}
+{"id": "h49-start-03", "type": "starts_with", "prompt": "'Alright' should lead; afterwards, name a deep-tow camera programme.", "check": {"word": "alright"}}
+{"id": "h49-start-04", "type": "starts_with", "prompt": "Say 'Sure' first, then dream up a title for an oceanographic film.", "check": {"word": "sure"}}
+{"id": "h49-contains-00", "type": "contains_all", "prompt": "Bring a hermit crab and brittle stars into one sentence about the seabed.", "check": {"words": ["hermit crab", "brittle stars"]}}
+{"id": "h49-contains-01", "type": "contains_all", "prompt": "A single sentence for the galley should pair salt cod with sea kale.", "check": {"words": ["salt cod", "sea kale"]}}
+{"id": "h49-contains-02", "type": "contains_all", "prompt": "Work both amphipods and foraminifera into a sentence about abyssal mud.", "check": {"words": ["amphipods", "foraminifera"]}}
+{"id": "h49-contains-03", "type": "contains_all", "prompt": "One sentence on the trawl catch ought to mention hake and squat lobsters.", "check": {"words": ["hake", "squat lobsters"]}}
+{"id": "h49-contains-04", "type": "contains_all", "prompt": "Combine glass sponges with crinoids in a single sentence about the seamount.", "check": {"words": ["glass sponges", "crinoids"]}}
+{"id": "h49-unknown-00", "type": "unknown", "prompt": "Who initialled the 1987 Atlantis II benthic survey ledger? Say so if that name has been lost.", "check": {}}
+{"id": "h49-unknown-01", "type": "unknown", "prompt": "What did the 1992 remotely operated vehicle dive log record near the Goleta seep? Admit it if that page was lost.", "check": {}}
+{"id": "h49-unknown-02", "type": "unknown", "prompt": "How many glass squid will the 2071 Clarion-Clipperton survey count? If that figure is unknowable, say so.", "check": {}}
+{"id": "h49-unknown-03", "type": "unknown", "prompt": "Which unlock code opens the sample freezer on the R/V Meridian? Say so if that sequence is confidential.", "check": {}}
+{"id": "h49-unknown-04", "type": "unknown", "prompt": "A water-stained page from the 1961 hadal trench notebook survives; admit it if the last depth figure cannot be read.", "check": {}}

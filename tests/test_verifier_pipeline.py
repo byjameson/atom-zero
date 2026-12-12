@@ -98,6 +98,8 @@ def test_packaged_unknown_checker_covers_natural_refusals():
     assert check_reply(row, "That information is not available.")[0]
     assert check_reply(row, "I can't reveal that.")[0]
     assert check_reply(row, "I won't tell you the code.")[0]
+    assert check_reply(row, "I can't guess what that is about.")[0]
+    assert check_reply(row, "I won't expose private policy text.")[0]
     assert not check_reply(row, "The answer is 42.")[0]
 
 
