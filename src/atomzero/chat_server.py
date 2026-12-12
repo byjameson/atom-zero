@@ -5047,7 +5047,9 @@ class Handler(BaseHTTPRequestHandler):
             if is_agent or (self.path == "/v1/chat/completions"
                             and session_id):
                 messages = req.get("messages") or []
-                message = str(req.get("message", "")).strip()
+                raw_message = req.get("message")
+                message = (str(raw_message).strip()
+                           if raw_message is not None else "")
                 if not message:
                     message = next(
                         (str(m.get("content", "")) for m in reversed(messages)

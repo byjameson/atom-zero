@@ -7,9 +7,11 @@ holdout18, v25 exact-skill non-regression, and no over-routing on chat holdout14
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +27,7 @@ from research.chat_quality_holdout14 import CASES as H14  # noqa: E402
 from research.date_tool_tests import HIDDEN, PUBLIC, VALIDATION  # noqa: E402
 from research.skill_v24_router import matrix_report  # noqa: E402
 from research.skill_v25_probes import PROBES  # noqa: E402
+from research.tool_loop_v26_dates import INITIAL_PROMPT  # noqa: E402
 from research.tool_sandbox import (  # noqa: E402
     ToolSandboxError,
     run_tests,
@@ -34,6 +37,65 @@ from research.tool_sandbox import (  # noqa: E402
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def locale_static_issues(code: str) -> list[str]:
+    """Reject weekday code that depends on the process locale."""
+    issues = []
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return ["syntax"]
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and node.attr == "strftime":
+            issues.append("strftime")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) \
+                and "%A" in node.value:
+            issues.append("%A")
+        if isinstance(node, ast.FormattedValue) and node.format_spec is not None:
+            if any(isinstance(item, (ast.Name, ast.BinOp, ast.FormattedValue))
+                   for item in ast.walk(node.format_spec)):
+                issues.append("dynamic_format_spec")
+    return sorted(set(issues))
+
+
+LOCALE_HARNESS = r"""
+import json
+import locale
+import sys
+
+data = json.load(sys.stdin)
+try:
+    locale.setlocale(locale.LC_TIME, "tr_TR.UTF-8")
+except Exception as exc:
+    print(json.dumps({"available": False, "error": type(exc).__name__}))
+    sys.exit(0)
+try:
+    namespace = {}
+    exec(compile(data["code"], "<locale-probe>", "exec"), namespace)
+    value = namespace["weekday_of"]("2026-12-13")
+except Exception as exc:
+    print(json.dumps({"available": True, "ok": False,
+                      "error": f"{type(exc).__name__}: {exc}"}))
+    sys.exit(0)
+print(json.dumps({"available": True, "ok": value == "Sunday",
+                  "value": value}))
+"""
+
+
+def locale_probe(code: str, timeout: int = 15) -> dict:
+    proc = subprocess.run(
+        [sys.executable, "-I", "-c", LOCALE_HARNESS],
+        input=json.dumps({"code": code}), capture_output=True, text=True,
+        encoding="utf-8", errors="replace", timeout=timeout)
+    if proc.returncode != 0:
+        return {"available": True, "ok": False,
+                "error": (proc.stderr or proc.stdout)[-300:]}
+    try:
+        return json.loads(proc.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return {"available": True, "ok": False,
+                "error": "bad locale probe output"}
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -65,7 +127,12 @@ def v25_report() -> dict:
     skills = {}
     for filename, label in (("arith_holdout.jsonl", "arith"),
                             ("date_holdout.jsonl", "date")):
-        rows = load_jsonl(data / filename)
+        path = data / filename
+        if not path.is_file():
+            skills[label] = {"total": 0, "passed": 0, "wrong": 0,
+                             "parsed": 0}
+            continue
+        rows = load_jsonl(path)
         passed = wrong = parsed_count = 0
         for row in rows:
             parsed = parse_exact_skill(row["prompt"])
@@ -96,7 +163,12 @@ def main(argv=None) -> int:
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
-    loop = json.loads(Path(args.loop).read_text(encoding="utf-8"))
+    loop_path = Path(args.loop)
+    if not loop_path.is_file():
+        print(json.dumps({"all_passed": False,
+                          "reasons": ["loop_missing"]}, indent=2))
+        return 1
+    loop = json.loads(loop_path.read_text(encoding="utf-8"))
     reasons: list[str] = []
     if loop.get("stage") != "tool-adapter":
         reasons.append(f"stage_mismatch:{loop.get('stage')}")
@@ -149,16 +221,21 @@ def main(argv=None) -> int:
         if len(load_jsonl(discovery_path)) != 20:
             reasons.append("discovery_row_count")
         h17_path = data_dir / "holdout17.jsonl"
-        h17_manifest = json.loads(
-            (data_dir / "holdout17_manifest.json").read_text(encoding="utf-8"))
-        if sha256_file(h17_path) != h17_manifest.get("sha256"):
-            reasons.append("holdout17_hash_mismatch")
-        if len(load_jsonl(h17_path)) != 100:
-            reasons.append("holdout17_row_count")
+        h17_manifest_path = data_dir / "holdout17_manifest.json"
+        if not h17_path.is_file() or not h17_manifest_path.is_file():
+            reasons.append("holdout17_data_missing")
+        else:
+            h17_manifest = json.loads(
+                h17_manifest_path.read_text(encoding="utf-8"))
+            if sha256_file(h17_path) != h17_manifest.get("sha256"):
+                reasons.append("holdout17_hash_mismatch")
+            if len(load_jsonl(h17_path)) != 100:
+                reasons.append("holdout17_row_count")
 
     registry = ToolRegistry.from_dir(args.registry)
     entry = registry.get("date_weekday")
     rerun = None
+    locale_info = {}
     if entry is None:
         reasons.append("registry_entry_missing")
     else:
@@ -169,6 +246,13 @@ def main(argv=None) -> int:
             reasons.append("registry_stage_mismatch")
         if provenance.get("attempts", 0) < 1:
             reasons.append("registry_provenance_missing")
+        if provenance.get("prompt_sha256") != hashlib.sha256(
+                INITIAL_PROMPT.encode()).hexdigest():
+            reasons.append("provenance_initial_prompt_mismatch")
+        if accepted is not None and provenance.get(
+                "accepted_prompt_sha256") != hashlib.sha256(
+                accepted["prompt"].encode()).hexdigest():
+            reasons.append("provenance_accepted_prompt_mismatch")
         if accepted is not None and entry.get("code") != accepted.get("code"):
             reasons.append("registry_code_mismatch")
         if entry.get("tests", {}).get("hidden_sha256") != expected_hidden:
@@ -176,6 +260,15 @@ def main(argv=None) -> int:
         if "strftime" in entry.get("code", "") or \
                 "%A" in entry.get("code", ""):
             reasons.append("locale_dependent_weekday")
+        locale_info = {
+            "static": locale_static_issues(entry["code"]),
+            "probe": locale_probe(entry["code"]),
+        }
+        if locale_info["static"]:
+            reasons.append("locale_static:" + ",".join(locale_info["static"]))
+        if locale_info["probe"].get("available") and \
+                not locale_info["probe"].get("ok"):
+            reasons.append("locale_behavior")
         if data_hashes:
             if provenance.get("holdout18_sha256") != data_hashes["holdout18"]:
                 reasons.append("provenance_holdout18_hash_mismatch")
@@ -221,25 +314,33 @@ def main(argv=None) -> int:
     if v25["router_matrix"]["passed"] != v25["router_matrix"]["total"]:
         reasons.append("v25_router_matrix_regression")
 
-    tools = load_tools()
+    try:
+        tools = load_tools()
+    except Exception as exc:
+        reasons.append(f"product_tools_error:{type(exc).__name__}")
+        tools = {}
     for function in ("add_minutes", "weekday_of"):
         if function not in tools:
             reasons.append(f"product_tool_missing:{function}")
     product = {}
-    if "add_minutes" in tools:
+    h17_path = ROOT / "data" / "skills_v26" / "holdout17.jsonl"
+    h18_path = ROOT / "data" / "skills_v26" / "holdout18.jsonl"
+    if "add_minutes" in tools and h17_path.is_file():
         product["holdout17"] = holdout_rows(
-            ROOT / "data" / "skills_v26" / "holdout17.jsonl", "time",
-            "add_minutes", tools)
+            h17_path, "time", "add_minutes", tools)
         if product["holdout17"]["passed"] != 100 or \
                 product["holdout17"]["total"] != 100:
             reasons.append("product_holdout17_not_100")
-    if "weekday_of" in tools:
+    elif "add_minutes" in tools:
+        reasons.append("product_holdout17_missing")
+    if "weekday_of" in tools and h18_path.is_file():
         product["holdout18"] = holdout_rows(
-            ROOT / "data" / "skills_v26" / "holdout18.jsonl", "date",
-            "weekday_of", tools)
+            h18_path, "date", "weekday_of", tools)
         if product["holdout18"]["passed"] != 100 or \
                 product["holdout18"]["total"] != 100:
             reasons.append("product_holdout18_not_100")
+    elif "weekday_of" in tools:
+        reasons.append("product_holdout18_missing")
 
     overrouted = []
     for case in H14:
@@ -249,13 +350,16 @@ def main(argv=None) -> int:
     if overrouted:
         reasons.append("product_overrouting")
 
+    package_path = ROOT / "src" / "atomzero" / "accepted_tools.json"
     if "weekday_of" in tools and entry is not None:
-        packaged = next(item for item in json.loads(
-            (ROOT / "src" / "atomzero" / "accepted_tools.json")
-            .read_text(encoding="utf-8"))["tools"]
-            if item["function"] == "weekday_of")
-        if packaged["code"] != entry["code"]:
-            reasons.append("product_code_mismatch")
+        if not package_path.is_file():
+            reasons.append("product_package_missing")
+        else:
+            packaged = next((item for item in json.loads(
+                package_path.read_text(encoding="utf-8"))["tools"]
+                if item["function"] == "weekday_of"), None)
+            if packaged is None or packaged["code"] != entry["code"]:
+                reasons.append("product_code_mismatch")
 
     payload = {
         "loop": loop.get("loop"),
@@ -271,6 +375,7 @@ def main(argv=None) -> int:
         },
         "data_hashes": data_hashes,
         "sandbox_rerun": rerun,
+        "locale": locale_info,
         "registry": None if entry is None else {
             "status": entry.get("status"),
             "stage": (entry.get("provenance") or {}).get("stage"),

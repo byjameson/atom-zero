@@ -31,10 +31,14 @@ used after the proposal loop to measure reuse.
 2. Proposal: Atom Zero date adapter proposes `weekday_of`; public 6/6,
    validation 6/6, hidden **28/28**.
 3. Registry: `date_weekday` status `accepted`, stage `tool-adapter`, code hash
-   matches the accepted attempt.
-4. Reuse: holdout18 **100/100**.
+   matches the accepted attempt, and the code is re-run through the sandbox at
+   gate time (not trusted from the loop artifact).
+4. Reuse: holdout18 **100/100**, with frozen file/manifest hashes and
+   provenance hashes checked.
 5. Product path: `atomzero.accepted_tools` routes the accepted time and date
-   tools; holdout17 **100/100** and holdout18 **100/100**.
+   tools; holdout17 **100/100** and holdout18 **100/100** through the actual
+   prompt router. Locale-dependent weekday code (`strftime("%A")` or dynamic
+   format specs) is rejected.
 6. No over-routing: all 40 chat holdout14 prompts return `handled: False`.
 7. v25 non-regression: arithmetic **100/100**, date **100/100**, 0 wrong
    parses, 10/10 probes `None`, router matrix **29/29**.

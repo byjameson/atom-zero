@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import threading
 import urllib.request
+from contextlib import contextmanager
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -18,6 +19,41 @@ from atomzero.accepted_tools import (
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "tool_registry"
+
+
+@contextmanager
+def agent_server():
+    old = dict(chat_server._state)
+    server = None
+    thread = None
+    chat_server._state.clear()
+    chat_server._state.update({
+        "safety": None, "name": "test", "params": 0, "config": {},
+        "metrics": {"requests": 0},
+    })
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), chat_server.Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        yield server.server_port
+    finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+        if thread is not None:
+            thread.join(timeout=5)
+            assert not thread.is_alive()
+        chat_server._state.clear()
+        chat_server._state.update(old)
+
+
+def post_agent(port: int, payload: dict) -> dict:
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{port}/v1/agent/chat",
+        data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def test_time_tool_route_is_exact():
@@ -37,35 +73,30 @@ def test_invalid_time_is_not_routed():
 
 
 def test_agent_chat_endpoint_routes_accepted_tool():
-    old = dict(chat_server._state)
-    chat_server._state.clear()
-    chat_server._state.update({
-        "safety": None, "name": "test", "params": 0, "config": {},
-        "metrics": {"requests": 0},
-    })
-    server = ThreadingHTTPServer(("127.0.0.1", 0), chat_server.Handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        body = json.dumps({
+    with agent_server() as port:
+        payload = post_agent(port, {
             "session_id": "test",
             "message": ("What time is 23:50 plus 20 minutes? "
                         "End with 'Answer: HH:MM'."),
-        }).encode("utf-8")
-        request = urllib.request.Request(
-            f"http://127.0.0.1:{server.server_port}/v1/agent/chat",
-            data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=10) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        assert payload["source"] == "accepted_tool"
-        assert payload["reply"] == "Answer: 00:10"
-        assert payload["tool_calls"][0]["tool"] == "time_add_minutes"
-    finally:
-        server.shutdown()
-        server.server_close()
-        thread.join(timeout=5)
-        chat_server._state.clear()
-        chat_server._state.update(old)
+        })
+    assert payload["source"] == "accepted_tool"
+    assert payload["reply"] == "Answer: 00:10"
+    assert payload["tool_calls"][0]["tool"] == "time_add_minutes"
+
+
+def test_agent_chat_null_message_falls_back_to_messages():
+    with agent_server() as port:
+        payload = post_agent(port, {
+            "session_id": "test",
+            "message": None,
+            "messages": [{
+                "role": "user",
+                "content": ("What time is 23:50 plus 20 minutes? "
+                            "End with 'Answer: HH:MM'."),
+            }],
+        })
+    assert payload["source"] == "accepted_tool"
+    assert payload["reply"] == "Answer: 00:10"
 
 
 def test_unrelated_prompts_are_not_routed():

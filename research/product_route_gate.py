@@ -23,6 +23,8 @@ from atomzero.tool_registry import ToolRegistry  # noqa: E402
 from research.chat_quality_holdout14 import CASES as H14  # noqa: E402
 from research.skill_v26_date_gate import (  # noqa: E402
     holdout_rows,
+    locale_probe,
+    locale_static_issues,
     v25_report,
 )
 
@@ -35,11 +37,19 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     reasons = []
-    tools = load_tools()
+    try:
+        tools = load_tools()
+    except Exception as exc:
+        reasons.append(f"tools_load_error:{type(exc).__name__}")
+        tools = {}
     registry = ToolRegistry.from_dir(args.registry)
-    packaged = json.loads(
-        (ROOT / "src" / "atomzero" / "accepted_tools.json")
-        .read_text(encoding="utf-8"))["tools"]
+    package_path = ROOT / "src" / "atomzero" / "accepted_tools.json"
+    if package_path.is_file():
+        packaged = json.loads(
+            package_path.read_text(encoding="utf-8"))["tools"]
+    else:
+        packaged = []
+        reasons.append("package_missing")
     for item in packaged:
         entry = registry.get(item["name"])
         if entry is None or entry.get("status") != "accepted":
@@ -51,24 +61,35 @@ def main(argv=None) -> int:
     checks = {}
     data_dir = ROOT / "data" / "skills_v26"
     manifest_path = data_dir / "holdout18_manifest.json"
-    data_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest_path.is_file():
+        data_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    else:
+        data_manifest = {}
+        reasons.append("holdout18_manifest_missing")
     for name, filename in (("holdout18", "holdout18.jsonl"),
                            ("discovery", "date_discovery.jsonl")):
         path = data_dir / filename
+        if not path.is_file():
+            reasons.append(f"{name}_missing")
+            continue
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != (data_manifest.get(name) or {}).get("sha256"):
             reasons.append(f"{name}_hash_mismatch")
-        if len(path.read_text(encoding="utf-8").splitlines()) != \
-                (data_manifest.get(name) or {}).get("rows"):
+        expected_rows = 100 if name == "holdout18" else 20
+        if len(path.read_text(encoding="utf-8").splitlines()) != expected_rows:
             reasons.append(f"{name}_row_count")
-    h17_manifest = json.loads(
-        (data_dir / "holdout17_manifest.json").read_text(encoding="utf-8"))
+    h17_manifest_path = data_dir / "holdout17_manifest.json"
     h17_path = data_dir / "holdout17.jsonl"
-    if hashlib.sha256(h17_path.read_bytes()).hexdigest() != \
-            h17_manifest.get("sha256"):
-        reasons.append("holdout17_hash_mismatch")
-    if len(h17_path.read_text(encoding="utf-8").splitlines()) != 100:
-        reasons.append("holdout17_row_count")
+    if h17_manifest_path.is_file() and h17_path.is_file():
+        h17_manifest = json.loads(
+            h17_manifest_path.read_text(encoding="utf-8"))
+        if hashlib.sha256(h17_path.read_bytes()).hexdigest() != \
+                h17_manifest.get("sha256"):
+            reasons.append("holdout17_hash_mismatch")
+        if len(h17_path.read_text(encoding="utf-8").splitlines()) != 100:
+            reasons.append("holdout17_row_count")
+    else:
+        reasons.append("holdout17_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("weekday_of", "holdout18.jsonl", "date")):
@@ -76,12 +97,28 @@ def main(argv=None) -> int:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
             continue
-        result = holdout_rows(
-            ROOT / "data" / "skills_v26" / filename, kind, function, tools)
+        path = data_dir / filename
+        if not path.is_file():
+            reasons.append(f"{filename}_missing")
+            checks[filename] = None
+            continue
+        result = holdout_rows(path, kind, function, tools)
+        route_rows = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            routed = route_accepted_tool(row["prompt"], tools)
+            route_rows.append(bool(
+                routed.get("handled") and
+                routed.get("answer") == row["answer"]))
         checks[filename] = {"passed": result["passed"],
-                            "total": result["total"]}
+                            "total": result["total"],
+                            "route_passed": sum(route_rows)}
         if result["passed"] != 100 or result["total"] != 100:
             reasons.append(f"{filename}_not_100")
+        if len(route_rows) != 100 or sum(route_rows) != 100:
+            reasons.append(f"{filename}_route_not_100")
 
     overrouted = [{"id": case["id"], "prompt": case["prompt"]}
                   for case in H14
@@ -105,6 +142,20 @@ def main(argv=None) -> int:
     if v25["router_matrix"]["passed"] != v25["router_matrix"]["total"]:
         reasons.append("v25_router_matrix_regression")
 
+    locale_info = {}
+    for item in packaged:
+        if item["function"] != "weekday_of":
+            continue
+        locale_info = {
+            "static": locale_static_issues(item["code"]),
+            "probe": locale_probe(item["code"]),
+        }
+        if locale_info["static"]:
+            reasons.append("locale_static:" + ",".join(locale_info["static"]))
+        if locale_info["probe"].get("available") and \
+                not locale_info["probe"].get("ok"):
+            reasons.append("locale_behavior")
+
     integration = {}
     try:
         from atomzero.chat_server import accepted_tool_answer
@@ -113,9 +164,12 @@ def main(argv=None) -> int:
                 ("weekday_of", "holdout18.jsonl", "date")):
             if function not in tools:
                 continue
-            row = json.loads(
-                (ROOT / "data" / "skills_v26" / filename)
-                .read_text(encoding="utf-8").splitlines()[0])
+            path = ROOT / "data" / "skills_v26" / filename
+            if not path.is_file():
+                reasons.append(f"chat_server_route_missing:{function}")
+                continue
+            row = json.loads(path.read_text(encoding="utf-8")
+                             .splitlines()[0])
             routed = accepted_tool_answer(row["prompt"])
             integration[function] = bool(
                 routed and routed.get("text") == row["answer"])
@@ -130,6 +184,7 @@ def main(argv=None) -> int:
         "holdouts": checks,
         "chat14_overrouted": overrouted,
         "v25": v25,
+        "locale": locale_info,
         "chat_server": integration,
         "all_passed": not reasons,
         "reasons": reasons,
@@ -142,7 +197,8 @@ def main(argv=None) -> int:
                    encoding="utf-8")
     print(json.dumps({key: payload[key] for key in
                       ("tools", "holdouts", "chat14_overrouted", "v25",
-                       "chat_server", "all_passed", "reasons")}, indent=2))
+                       "locale", "chat_server", "all_passed", "reasons")},
+                     indent=2))
     return 0 if not reasons else 1
 
 

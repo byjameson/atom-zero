@@ -5,8 +5,11 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from research.date_holdout18 import main as freeze_holdout
 from research.date_tool_tests import HIDDEN, PUBLIC, VALIDATION, weekday_of
+from research.skill_v26_date_gate import locale_probe, locale_static_issues
 from research.tool_adapter_v26_dates import DATE_CODES
 from research.tool_sandbox import run_tests
 
@@ -40,10 +43,14 @@ def test_manifest_hashes_match_frozen_files():
 
 def test_holdout18_is_reproducible(tmp_path):
     assert freeze_holdout(["--out-dir", str(tmp_path)]) == 0
-    assert (tmp_path / "holdout18.jsonl").read_bytes() == \
-        (DATA / "holdout18.jsonl").read_bytes()
+    first_holdout = (tmp_path / "holdout18.jsonl").read_bytes()
+    first_discovery = (tmp_path / "date_discovery.jsonl").read_bytes()
+    assert freeze_holdout(["--out-dir", str(tmp_path)]) == 0
+    assert (tmp_path / "holdout18.jsonl").read_bytes() == first_holdout
     assert (tmp_path / "date_discovery.jsonl").read_bytes() == \
-        (DATA / "date_discovery.jsonl").read_bytes()
+        first_discovery
+    assert first_holdout == (DATA / "holdout18.jsonl").read_bytes()
+    assert first_discovery == (DATA / "date_discovery.jsonl").read_bytes()
 
 
 def test_holdout18_does_not_leak_into_training_prompts():
@@ -62,3 +69,30 @@ def test_weekday_reference_matches_known_dates():
     assert weekday_of("2000-01-01") == "Saturday"
     assert weekday_of("2024-02-29") == "Thursday"
     assert weekday_of("1900-01-01") == "Monday"
+
+
+def test_locale_static_detector_catches_strftime_and_dynamic_format():
+    strftime_code = (
+        "from datetime import date\n\n"
+        "def weekday_of(value: str) -> str:\n"
+        "    return date.fromisoformat(value).strftime('%A')\n")
+    dynamic_code = (
+        "from datetime import date\n\n"
+        "def weekday_of(value: str) -> str:\n"
+        "    fmt = '%' + 'A'\n"
+        "    return f'{date.fromisoformat(value):{fmt}}'\n")
+    good = DATE_CODES[0]
+    assert "strftime" in locale_static_issues(strftime_code)
+    assert "dynamic_format_spec" in locale_static_issues(dynamic_code)
+    assert locale_static_issues(good) == []
+
+
+def test_locale_probe_rejects_strftime_when_turkish_locale_is_available():
+    code = (
+        "from datetime import date\n\n"
+        "def weekday_of(value: str) -> str:\n"
+        "    return date.fromisoformat(value).strftime('%A')\n")
+    probe = locale_probe(code)
+    if not probe.get("available"):
+        pytest.skip("tr_TR.UTF-8 locale is not available")
+    assert probe["ok"] is False

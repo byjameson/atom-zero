@@ -220,6 +220,16 @@ def main(argv=None) -> int:
             "total": len(rows), "passed": passed,
             "rate": round(passed / len(rows), 4), "rows": rows,
         }
+        if passed != len(rows):
+            entry["status"] = "rejected"
+            entry["provenance"]["last_error"] = (
+                f"holdout18 reuse failed: {passed}/{len(rows)}")
+            path = registry.save(entry)
+            result["accepted"] = False
+            result["registry"] = {
+                "path": str(path), "status": "rejected",
+                "code_sha256": code_sha256(entry["code"]),
+            }
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
