@@ -50,6 +50,10 @@ the pin).
   KL beta 0.2.
 - AB: `date_mix.jsonl`, 600 steps, seed 30, init A, KL beta 0.2.
 - Free Kaggle GPU. Kernel v2 pushed after the byte-pinning fix.
+- Queue status: **QUEUED** at 17:20 local (about 45 minutes). The deleted v23
+  control session may still hold the account's GPU slot; waiting for it to
+  clear. If the queue passes the fallback deadline, the same frozen recipe runs
+  on the local RTX 3050 and the Kaggle run is cancelled.
 
 ## Evaluation state
 
