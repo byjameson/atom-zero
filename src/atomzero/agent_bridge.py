@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 __all__ = ["build_task_packet", "render_markdown", "main"]
 
@@ -28,6 +28,33 @@ DEFAULT_CONSTRAINTS = (
     "stop if a secret, credential or out-of-scope file is required",
 )
 _KNOWN_CHECK_PREFIXES = ("pytest:", "aisc:", "manual:")
+
+
+def _repository_relative(value: str, label: str) -> None:
+    """Reject paths the runner would refuse (absolute, drive, UNC, .., ~)."""
+    normalized = value.replace("\\", "/")
+    windows = PureWindowsPath(value)
+    if (windows.drive or windows.root or windows.is_absolute()
+            or PurePosixPath(value).is_absolute()
+            or normalized.startswith("//")):
+        raise ValueError(f"{label} is not repository-relative: {value}")
+    parts = normalized.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        raise ValueError(f"{label} must name a repository-relative path: {value}")
+    if any(part.startswith("~") for part in parts):
+        raise ValueError(f"{label} must not use '~': {value}")
+
+
+def _check_entry(check: str) -> None:
+    kind, separator, target = check.partition(":")
+    kind = kind.strip().lower()
+    target = target.strip()
+    if not separator or kind not in {prefix[:-1] for prefix in
+                                     _KNOWN_CHECK_PREFIXES}:
+        raise ValueError(f"unsupported check: {check}")
+    if not target:
+        raise ValueError(f"{kind} check requires a non-empty target")
+    _repository_relative(target, "check target")
 
 
 def _strings(value, name: str, *, allow_empty: bool = False) -> list[str]:
@@ -64,10 +91,11 @@ def build_task_packet(
     if action.get("requires_human") is not True:
         raise ValueError("action must require human approval")
     files = _strings(allowed_files, "allowed_files")
+    for path in files:
+        _repository_relative(path, "allowed file")
     check_list = _strings(checks, "checks")
     for check in check_list:
-        if not check.startswith(_KNOWN_CHECK_PREFIXES):
-            raise ValueError(f"unsupported check: {check}")
+        _check_entry(check)
     constraint_list = (
         list(DEFAULT_CONSTRAINTS) if constraints is None
         else _strings(constraints, "constraints"))

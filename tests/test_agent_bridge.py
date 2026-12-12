@@ -4,6 +4,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pytest
+
 from atomzero.agent_bridge import build_task_packet, render_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,9 +70,22 @@ def test_packet_rejects_unsafe_inputs():
         raise AssertionError("shell check must be rejected")
 
 
+def test_packet_rejects_unsafe_paths_and_checks():
+    for bad in ("", ".", "/abs.py", "C:/x.py", "../x.py", "~/x.py",
+                "src//x.py"):
+        with pytest.raises(ValueError):
+            build_task_packet(
+                ACTION, allowed_files=[bad], checks=["pytest:a.py"])
+    for bad in ("pytest:", "pytest:/abs.py", "pytest:../x.py",
+                "aisc:C:/x.toml", "pytest:~/x.py", "shell:x", "manual:"):
+        with pytest.raises(ValueError):
+            build_task_packet(
+                ACTION, allowed_files=["a.py"], checks=[bad])
+
+
 def test_packet_custom_constraints_and_markdown():
     packet = build_task_packet(
-        ACTION, allowed_files=["a.py"], checks=["manual:"],
+        ACTION, allowed_files=["a.py"], checks=["manual:review"],
         constraints=["do not touch data"])
     assert packet["constraints"] == ["do not touch data"]
     text = render_markdown(packet)
@@ -97,7 +112,7 @@ def test_cli_markdown(tmp_path):
     plan.write_text(json.dumps({"actions": [ACTION]}), encoding="utf-8")
     result = run_cli(
         "--plan", str(plan), "--allowed-file", "a.py",
-        "--check", "manual:")
+        "--check", "manual:review")
     assert result.returncode == 0, result.stderr
     assert "# Agent task packet" in result.stdout
 
@@ -106,6 +121,6 @@ def test_cli_invalid_exit_two(tmp_path):
     plan = tmp_path / "plan.json"
     plan.write_text(json.dumps({"actions": []}), encoding="utf-8")
     result = run_cli("--plan", str(plan), "--allowed-file", "a.py",
-                     "--check", "manual:")
+                     "--check", "manual:review")
     assert result.returncode == 2
     assert "input error" in result.stderr
