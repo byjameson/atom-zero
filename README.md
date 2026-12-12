@@ -1,15 +1,16 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.9.0 verifier pipeline:** [v14 format](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13) + [v16 hard](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17) | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.11.0 verifier pipeline:** [v14 format](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13) + [v16 hard](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17) | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
-Atom Zero is a local AI under construction. **4.9.0** is a filtered
-verifier-guided instruction pipeline: it parses the requested exact rule from
+Atom Zero is a local AI under construction. **4.11.0** is a filtered
+verifier-guided instruction pipeline with parser/checker repairs and bounded
+JSON, min-words and min-items retries: it parses the requested exact rule from
 the prompt, tries the 4.8.0 base, a v14 format adapter and a v16 hard-format
 specialist, and keeps the first answer that passes the deterministic checker.
-Fresh holdout45 scores **59/65** against the base **51/65**, with targeted five
-**25/25** and `unknown` **4/5**. Chat and safety stay on the 4.8.0 base:
-holdout7 **39/40** with the safety layer; holdout11 **84/100 raw / 89/100
-filtered**.
+Fresh holdout49 scores **64/65** against the 4.8.0 base **48/65**, the repair
+baseline **61/65**, targeted five **24/25** and `unknown` **5/5**. Chat and
+safety stay on the 4.8.0 base: holdout7 **39/40** with the safety layer;
+holdout11 **84/100 raw / 89/100 filtered**.
 
 **Safety boundary:** the raw adapters are unsafe without the retained hard-harm
 filter. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
