@@ -1,0 +1,83 @@
+{
+  "train": {
+    "total": 4164,
+    "kind_ok": 4164,
+    "kind_accuracy": 1.0,
+    "check_total": 3645,
+    "check_ok": 3645,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h37": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h38": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h39": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h40": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h41": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h42": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h43": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  },
+  "h44": {
+    "total": 65,
+    "kind_ok": 65,
+    "kind_accuracy": 1.0,
+    "check_total": 65,
+    "check_ok": 65,
+    "check_accuracy": 1.0,
+    "misses": []
+  }
+}

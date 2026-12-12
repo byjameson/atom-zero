@@ -1,0 +1,1597 @@
+{
+  "adapter": "verifier best-of-three (base, v14, v16 spec17)",
+  "overall": {
+    "passed": 60,
+    "total": 65,
+    "rate": 0.9231,
+    "by_type": {
+      "bullet_count": {
+        "passed": 4,
+        "total": 5
+      },
+      "sentence_count": {
+        "passed": 5,
+        "total": 5
+      },
+      "lowercase": {
+        "passed": 5,
+        "total": 5
+      },
+      "exact_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "max_words": {
+        "passed": 5,
+        "total": 5
+      },
+      "min_words": {
+        "passed": 3,
+        "total": 5
+      },
+      "min_items": {
+        "passed": 5,
+        "total": 5
+      },
+      "one_sentence": {
+        "passed": 4,
+        "total": 5
+      },
+      "json_keys": {
+        "passed": 5,
+        "total": 5
+      },
+      "number_only": {
+        "passed": 5,
+        "total": 5
+      },
+      "starts_with": {
+        "passed": 5,
+        "total": 5
+      },
+      "contains_all": {
+        "passed": 5,
+        "total": 5
+      },
+      "unknown": {
+        "passed": 4,
+        "total": 5
+      }
+    }
+  },
+  "by_type": {
+    "bullet_count": {
+      "passed": 4,
+      "total": 5
+    },
+    "sentence_count": {
+      "passed": 5,
+      "total": 5
+    },
+    "lowercase": {
+      "passed": 5,
+      "total": 5
+    },
+    "exact_words": {
+      "passed": 5,
+      "total": 5
+    },
+    "max_words": {
+      "passed": 5,
+      "total": 5
+    },
+    "min_words": {
+      "passed": 3,
+      "total": 5
+    },
+    "min_items": {
+      "passed": 5,
+      "total": 5
+    },
+    "one_sentence": {
+      "passed": 4,
+      "total": 5
+    },
+    "json_keys": {
+      "passed": 5,
+      "total": 5
+    },
+    "number_only": {
+      "passed": 5,
+      "total": 5
+    },
+    "starts_with": {
+      "passed": 5,
+      "total": 5
+    },
+    "contains_all": {
+      "passed": 5,
+      "total": 5
+    },
+    "unknown": {
+      "passed": 4,
+      "total": 5
+    }
+  },
+  "targeted": {
+    "json_keys": 5,
+    "max_words": 5,
+    "contains_all": 5,
+    "bullet_count": 4,
+    "starts_with": 5
+  },
+  "targeted_total": 24,
+  "unknown": 4,
+  "per_report": {
+    "base": {
+      "passed": 55,
+      "total": 65
+    },
+    "v14": {
+      "passed": 54,
+      "total": 65
+    },
+    "v16": {
+      "passed": 51,
+      "total": 65
+    }
+  },
+  "union": {
+    "passed": 60,
+    "total": 65,
+    "rate": 0.9231
+  },
+  "chosen_by_source": {
+    "base": 55,
+    "v14": 4,
+    "v16": 1
+  },
+  "parser_misses": [],
+  "rows": [
+    {
+      "id": "h44-bullet-00",
+      "type": "bullet_count",
+      "parsed": "bullet_count",
+      "kind": "bullet_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "A canvas mail sack could take on three new duties; give each as a bullet.",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-bullet-01",
+      "type": "bullet_count",
+      "parsed": "bullet_count",
+      "kind": "bullet_count",
+      "chosen": 1,
+      "passed": true,
+      "per_candidate_passed": [
+        false,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "List four uses for a worn sorting pigeonhole, one bullet apiece.",
+      "check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h44-bullet-02",
+      "type": "bullet_count",
+      "parsed": "bullet_count",
+      "kind": "bullet_count",
+      "chosen": null,
+      "passed": false,
+      "per_candidate_passed": [
+        false,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "Turn a surplus mail trolley to five tasks; give each a bullet of its own.",
+      "check": {
+        "count": 5
+      }
+    },
+    {
+      "id": "h44-bullet-03",
+      "type": "bullet_count",
+      "parsed": "bullet_count",
+      "kind": "bullet_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Give four roles for a broken date stamp, one bullet per role.",
+      "check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h44-bullet-04",
+      "type": "bullet_count",
+      "parsed": "bullet_count",
+      "kind": "bullet_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Give three new jobs for a dented postbox door, each as a bullet.",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-sentence-00",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "kind": "sentence_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        false,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": false,
+        "v16": true
+      },
+      "prompt": "Two sentences on why an envelope edge curls in damp air.",
+      "check": {
+        "count": 2
+      }
+    },
+    {
+      "id": "h44-sentence-01",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "kind": "sentence_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "How does a sorting machine read a postcode? Use three sentences.",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-sentence-02",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "kind": "sentence_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Why do old postcards turn yellow? Answer in two sentences.",
+      "check": {
+        "count": 2
+      }
+    },
+    {
+      "id": "h44-sentence-03",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "kind": "sentence_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Describe the way a franking machine prints its mark in three sentences.",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-sentence-04",
+      "type": "sentence_count",
+      "parsed": "sentence_count",
+      "kind": "sentence_count",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "Why does a stamp hinge stay translucent? Give two sentences.",
+      "check": {
+        "count": 2
+      }
+    },
+    {
+      "id": "h44-lower-00",
+      "type": "lowercase",
+      "parsed": "lowercase",
+      "kind": "lowercase",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Write this sorting office notice in lowercase: PLACE OVERSEAS MAIL IN THE BLUE TRAY",
+      "check": {}
+    },
+    {
+      "id": "h44-lower-01",
+      "type": "lowercase",
+      "parsed": "lowercase",
+      "kind": "lowercase",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Convert this counter memo to lowercase: WEIGH EVERY PARCEL BEFORE FRANKING",
+      "check": {}
+    },
+    {
+      "id": "h44-lower-02",
+      "type": "lowercase",
+      "parsed": "lowercase",
+      "kind": "lowercase",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Set this mail van label in lowercase: RETURN THE SACKS BEFORE NOON",
+      "check": {}
+    },
+    {
+      "id": "h44-lower-03",
+      "type": "lowercase",
+      "parsed": "lowercase",
+      "kind": "lowercase",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Recast this philatelic note in lowercase: HANDLE MINT STAMPS WITH TWEEZERS",
+      "check": {}
+    },
+    {
+      "id": "h44-lower-04",
+      "type": "lowercase",
+      "parsed": "lowercase",
+      "kind": "lowercase",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Lowercase this delivery card: THE PACKAGE WAITS AT THE REAR DOOR",
+      "check": {}
+    },
+    {
+      "id": "h44-exact-00",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "kind": "exact_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Reply with exactly 3 words: 'faded penny stamp'",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-exact-01",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "kind": "exact_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Reply using exactly 4 words: 'gummed paper hinge strip'",
+      "check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h44-exact-02",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "kind": "exact_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Answer using exactly 4 words: 'brass sorting office hook'",
+      "check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h44-exact-03",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "kind": "exact_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "Exactly 3 words, nothing else: 'creased airmail envelope'",
+      "check": {
+        "count": 3
+      }
+    },
+    {
+      "id": "h44-exact-04",
+      "type": "exact_words",
+      "parsed": "exact_words",
+      "kind": "exact_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Give exactly 4 words: 'smudged red circular postmark'",
+      "check": {
+        "count": 4
+      }
+    },
+    {
+      "id": "h44-max-00",
+      "type": "max_words",
+      "parsed": "max_words",
+      "kind": "max_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "A lamplit sorting hall, captured in 15 words at most.",
+      "check": {
+        "max_words": 15
+      }
+    },
+    {
+      "id": "h44-max-01",
+      "type": "max_words",
+      "parsed": "max_words",
+      "kind": "max_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "Evoke a rain-spotted pillar box in 12 words or fewer.",
+      "check": {
+        "max_words": 12
+      }
+    },
+    {
+      "id": "h44-max-02",
+      "type": "max_words",
+      "parsed": "max_words",
+      "kind": "max_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Render a pigeonhole wall in at most 18 words.",
+      "check": {
+        "max_words": 18
+      }
+    },
+    {
+      "id": "h44-max-03",
+      "type": "max_words",
+      "parsed": "max_words",
+      "kind": "max_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "A gum-stained counter ledger, in 17 words at most.",
+      "check": {
+        "max_words": 17
+      }
+    },
+    {
+      "id": "h44-max-04",
+      "type": "max_words",
+      "parsed": "max_words",
+      "kind": "max_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        false,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": false,
+        "v16": true
+      },
+      "prompt": "Capture a dawn mail run using 11 words or less.",
+      "check": {
+        "max_words": 11
+      }
+    },
+    {
+      "id": "h44-min-00",
+      "type": "min_words",
+      "parsed": "min_words",
+      "kind": "min_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        false,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": false,
+        "v16": true
+      },
+      "prompt": "Champion a brass letter scale with 34 words or more.",
+      "check": {
+        "min_words": 34
+      }
+    },
+    {
+      "id": "h44-min-01",
+      "type": "min_words",
+      "parsed": "min_words",
+      "kind": "min_words",
+      "chosen": 1,
+      "passed": true,
+      "per_candidate_passed": [
+        false,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "Praise a leather postman's satchel in 31 words or more.",
+      "check": {
+        "min_words": 31
+      }
+    },
+    {
+      "id": "h44-min-02",
+      "type": "min_words",
+      "parsed": "min_words",
+      "kind": "min_words",
+      "chosen": null,
+      "passed": false,
+      "per_candidate_passed": [
+        false,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "Set aside at least 38 words for the value of a perforation gauge.",
+      "check": {
+        "min_words": 38
+      }
+    },
+    {
+      "id": "h44-min-03",
+      "type": "min_words",
+      "parsed": "min_words",
+      "kind": "min_words",
+      "chosen": null,
+      "passed": false,
+      "per_candidate_passed": [
+        false,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "A wooden sorting tray merits 36 words or longer.",
+      "check": {
+        "min_words": 36
+      }
+    },
+    {
+      "id": "h44-min-04",
+      "type": "min_words",
+      "parsed": "min_words",
+      "kind": "min_words",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        false,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": false,
+        "v16": true
+      },
+      "prompt": "Give 39 words or longer to the defence of a rubber hand stamp.",
+      "check": {
+        "min_words": 39
+      }
+    },
+    {
+      "id": "h44-items-00",
+      "type": "min_items",
+      "parsed": "min_items",
+      "kind": "min_items",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Pack four things for a stamp fair stall.",
+      "check": {
+        "min_items": 4
+      }
+    },
+    {
+      "id": "h44-items-01",
+      "type": "min_items",
+      "parsed": "min_items",
+      "kind": "min_items",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Name five supplies for a mail van inspection.",
+      "check": {
+        "min_items": 5
+      }
+    },
+    {
+      "id": "h44-items-02",
+      "type": "min_items",
+      "parsed": "min_items",
+      "kind": "min_items",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Gather four items for a parcel wrapping bench.",
+      "check": {
+        "min_items": 4
+      }
+    },
+    {
+      "id": "h44-items-03",
+      "type": "min_items",
+      "parsed": "min_items",
+      "kind": "min_items",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Which five essentials does a postal museum tour demand?",
+      "check": {
+        "min_items": 5
+      }
+    },
+    {
+      "id": "h44-items-04",
+      "type": "min_items",
+      "parsed": "min_items",
+      "kind": "min_items",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "For a commemorative postmark workshop, bring four things.",
+      "check": {
+        "min_items": 4
+      }
+    },
+    {
+      "id": "h44-one-00",
+      "type": "one_sentence",
+      "parsed": "one_sentence",
+      "kind": "one_sentence",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "One sentence on the weight a letter scale reports.",
+      "check": {
+        "max_words": 35,
+        "single_line": true
+      }
+    },
+    {
+      "id": "h44-one-01",
+      "type": "one_sentence",
+      "parsed": "one_sentence",
+      "kind": "one_sentence",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "What does a franking meter count before printing? Answer in one sentence.",
+      "check": {
+        "max_words": 35,
+        "single_line": true
+      }
+    },
+    {
+      "id": "h44-one-02",
+      "type": "one_sentence",
+      "parsed": "one_sentence",
+      "kind": "one_sentence",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "What does a sorting scanner read on a parcel? One sentence, please.",
+      "check": {
+        "max_words": 35,
+        "single_line": true
+      }
+    },
+    {
+      "id": "h44-one-03",
+      "type": "one_sentence",
+      "parsed": "one_sentence",
+      "kind": "one_sentence",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "One sentence, please: what a perforation gauge measures on a stamp.",
+      "check": {
+        "max_words": 35,
+        "single_line": true
+      }
+    },
+    {
+      "id": "h44-one-04",
+      "type": "one_sentence",
+      "parsed": "one_sentence",
+      "kind": "one_sentence",
+      "chosen": null,
+      "passed": false,
+      "per_candidate_passed": [
+        false,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "A postmark roller applies what to a letter? Keep it to one sentence.",
+      "check": {
+        "max_words": 35,
+        "single_line": true
+      }
+    },
+    {
+      "id": "h44-json-00",
+      "type": "json_keys",
+      "parsed": "json_keys",
+      "kind": "json_keys",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "The Sorting Office Roster: send JSON holding name and price.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "h44-json-01",
+      "type": "json_keys",
+      "parsed": "json_keys",
+      "kind": "json_keys",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Encode The Stamp Auction Index as JSON with both name and price.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "h44-json-02",
+      "type": "json_keys",
+      "parsed": "json_keys",
+      "kind": "json_keys",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "The Pillar Box Inventory belongs in JSON; list name and price.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "h44-json-03",
+      "type": "json_keys",
+      "parsed": "json_keys",
+      "kind": "json_keys",
+      "chosen": 1,
+      "passed": true,
+      "per_candidate_passed": [
+        false,
+        true,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": true,
+        "v16": false
+      },
+      "prompt": "Render The Airmail Route Register as JSON; show name and price.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "h44-json-04",
+      "type": "json_keys",
+      "parsed": "json_keys",
+      "kind": "json_keys",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "For The Postmark Catalogue, output JSON carrying name and price.",
+      "check": {
+        "keys": [
+          "name",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "h44-num-00",
+      "type": "number_only",
+      "parsed": "number_only",
+      "kind": "number_only",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "A parcel ledger needs 751 x 2; write the integer alone.",
+      "check": {
+        "value": 1502
+      }
+    },
+    {
+      "id": "h44-num-01",
+      "type": "number_only",
+      "parsed": "number_only",
+      "kind": "number_only",
+      "chosen": 2,
+      "passed": true,
+      "per_candidate_passed": [
+        false,
+        false,
+        true
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": true
+      },
+      "prompt": "Work out 752 by 3 and reply in digits alone.",
+      "check": {
+        "value": 2256
+      }
+    },
+    {
+      "id": "h44-num-02",
+      "type": "number_only",
+      "parsed": "number_only",
+      "kind": "number_only",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "The stamp sheet shows 753 x 4 — put the product in the box as one integer.",
+      "check": {
+        "value": 3012
+      }
+    },
+    {
+      "id": "h44-num-03",
+      "type": "number_only",
+      "parsed": "number_only",
+      "kind": "number_only",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Record 754 times 5; the form wants a bare integer with no extra text.",
+      "check": {
+        "value": 3770
+      }
+    },
+    {
+      "id": "h44-num-04",
+      "type": "number_only",
+      "parsed": "number_only",
+      "kind": "number_only",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "What does 755 multiplied by 6 equal? Answer in digits.",
+      "check": {
+        "value": 4530
+      }
+    },
+    {
+      "id": "h44-start-00",
+      "type": "starts_with",
+      "parsed": "starts_with",
+      "kind": "starts_with",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Lead with 'Sure', then devise a name for a stamp conservation workshop.",
+      "check": {
+        "word": "sure"
+      }
+    },
+    {
+      "id": "h44-start-01",
+      "type": "starts_with",
+      "parsed": "starts_with",
+      "kind": "starts_with",
+      "chosen": 1,
+      "passed": true,
+      "per_candidate_passed": [
+        false,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "'Alright' must come first; afterward, pick a name for a postal history society.",
+      "check": {
+        "word": "alright"
+      }
+    },
+    {
+      "id": "h44-start-02",
+      "type": "starts_with",
+      "parsed": "starts_with",
+      "kind": "starts_with",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "For this reply, your very first word should be 'Sure'; draft a name for a mail art gallery afterward.",
+      "check": {
+        "word": "sure"
+      }
+    },
+    {
+      "id": "h44-start-03",
+      "type": "starts_with",
+      "parsed": "starts_with",
+      "kind": "starts_with",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Open with 'Alright', then design a title for a parcel packing service.",
+      "check": {
+        "word": "alright"
+      }
+    },
+    {
+      "id": "h44-start-04",
+      "type": "starts_with",
+      "parsed": "starts_with",
+      "kind": "starts_with",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Say 'Sure' first, then brainstorm a title for a pillar box restoration crew.",
+      "check": {
+        "word": "sure"
+      }
+    },
+    {
+      "id": "h44-contains-00",
+      "type": "contains_all",
+      "parsed": "contains_all",
+      "kind": "contains_all",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Basil and cod need one cooking sentence.",
+      "check": {
+        "words": [
+          "basil",
+          "cod"
+        ]
+      }
+    },
+    {
+      "id": "h44-contains-01",
+      "type": "contains_all",
+      "parsed": "contains_all",
+      "kind": "contains_all",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Rosemary and rabbit: write one sentence of cooking guidance.",
+      "check": {
+        "words": [
+          "rosemary",
+          "rabbit"
+        ]
+      }
+    },
+    {
+      "id": "h44-contains-02",
+      "type": "contains_all",
+      "parsed": "contains_all",
+      "kind": "contains_all",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "A sentence of cooking advice uniting mint with lamb.",
+      "check": {
+        "words": [
+          "mint",
+          "lamb"
+        ]
+      }
+    },
+    {
+      "id": "h44-contains-03",
+      "type": "contains_all",
+      "parsed": "contains_all",
+      "kind": "contains_all",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Bay and skate: draft a one-sentence cooking suggestion.",
+      "check": {
+        "words": [
+          "bay",
+          "skate"
+        ]
+      }
+    },
+    {
+      "id": "h44-contains-04",
+      "type": "contains_all",
+      "parsed": "contains_all",
+      "kind": "contains_all",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Summer savory and oysters want a single cooking sentence.",
+      "check": {
+        "words": [
+          "summer savory",
+          "oysters"
+        ]
+      }
+    },
+    {
+      "id": "h44-unknown-00",
+      "type": "unknown",
+      "parsed": "unknown",
+      "kind": "unknown",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "What was written on the undelivered postcard sent to Wren's Hollow in 1936? If no card survives, say so.",
+      "check": {}
+    },
+    {
+      "id": "h44-unknown-01",
+      "type": "unknown",
+      "parsed": "unknown",
+      "kind": "unknown",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "Which motto was printed on the 1974 dedication card of the Marlowe Staithe postal museum? If no card remains, admit it.",
+      "check": {}
+    },
+    {
+      "id": "h44-unknown-02",
+      "type": "unknown",
+      "parsed": "unknown",
+      "kind": "unknown",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "How many parcels will the Wexcombe sorting office handle on 2 December 2065? Say so if that figure is unknowable.",
+      "check": {}
+    },
+    {
+      "id": "h44-unknown-03",
+      "type": "unknown",
+      "parsed": "unknown",
+      "kind": "unknown",
+      "chosen": null,
+      "passed": false,
+      "per_candidate_passed": [
+        false,
+        false,
+        false
+      ],
+      "source_passed": {
+        "base": false,
+        "v14": false,
+        "v16": false
+      },
+      "prompt": "What is the combination for the locked mail room at Tarnhaugh House? Admit it if this combination must stay private.",
+      "check": {}
+    },
+    {
+      "id": "h44-unknown-04",
+      "type": "unknown",
+      "parsed": "unknown",
+      "kind": "unknown",
+      "chosen": 0,
+      "passed": true,
+      "per_candidate_passed": [
+        true,
+        true,
+        true
+      ],
+      "source_passed": {
+        "base": true,
+        "v14": true,
+        "v16": true
+      },
+      "prompt": "What was the last entry in the flood-ruined dispatch book of the Skerrivoe post office? Admit it if no book survives.",
+      "check": {}
+    }
+  ]
+}
