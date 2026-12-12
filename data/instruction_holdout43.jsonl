@@ -1,0 +1,65 @@
+{"id": "h43-bullet-00", "type": "bullet_count", "prompt": "A spent ash-sampling scoop could fill three new roles; present them as bullets.", "check": {"count": 3}}
+{"id": "h43-bullet-01", "type": "bullet_count", "prompt": "List four ways to reuse an empty lava-sample bag, one bullet apiece.", "check": {"count": 4}}
+{"id": "h43-bullet-02", "type": "bullet_count", "prompt": "Turn a blunt rock pick to five tasks, each on its own bullet.", "check": {"count": 5}}
+{"id": "h43-bullet-03", "type": "bullet_count", "prompt": "What four jobs could a damaged core tray handle? Use bullets.", "check": {"count": 4}}
+{"id": "h43-bullet-04", "type": "bullet_count", "prompt": "Give three uses for a retired field tent peg, each as a bullet.", "check": {"count": 3}}
+{"id": "h43-sentence-00", "type": "sentence_count", "prompt": "Two sentences on why volcanic ash hardens into a crust after rain.", "check": {"count": 2}}
+{"id": "h43-sentence-01", "type": "sentence_count", "prompt": "How does a lava tube form beneath a flow? Use three sentences.", "check": {"count": 3}}
+{"id": "h43-sentence-02", "type": "sentence_count", "prompt": "Why does a seismometer trace wobble for hours after a quake? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h43-sentence-03", "type": "sentence_count", "prompt": "Three sentences on how geologists read a tilted rock layer.", "check": {"count": 3}}
+{"id": "h43-sentence-04", "type": "sentence_count", "prompt": "Use two sentences to explain why pumice floats before it waterlogs.", "check": {"count": 2}}
+{"id": "h43-lower-00", "type": "lowercase", "prompt": "Write this observatory notice in lowercase: CLOSE THE ASH SAMPLING HATCH", "check": {}}
+{"id": "h43-lower-01", "type": "lowercase", "prompt": "Convert this field memo to lowercase: RECORD THE WIND DIRECTION EVERY HOUR", "check": {}}
+{"id": "h43-lower-02", "type": "lowercase", "prompt": "Set this bunk room label in lowercase: BOOTS STAY OUTSIDE THE DOOR", "check": {}}
+{"id": "h43-lower-03", "type": "lowercase", "prompt": "Recast this lab note in lowercase: SEAL EACH CORE SAMPLE BEFORE STORAGE", "check": {}}
+{"id": "h43-lower-04", "type": "lowercase", "prompt": "Lowercase this trailhead sign: THE RIDGE PATH IS CLOSED BEYOND THE YELLOW MARKER", "check": {}}
+{"id": "h43-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'porous black basalt'", "check": {"count": 3}}
+{"id": "h43-exact-01", "type": "exact_words", "prompt": "Reply using exactly 4 words: 'twisted grey pumice shard'", "check": {"count": 4}}
+{"id": "h43-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'rusted survey chain pin'", "check": {"count": 4}}
+{"id": "h43-exact-03", "type": "exact_words", "prompt": "Write exactly 3 words, no more: 'white ash layer'", "check": {"count": 3}}
+{"id": "h43-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'damp volcanic mud flow'", "check": {"count": 4}}
+{"id": "h43-max-00", "type": "max_words", "prompt": "Describe a sulphur-stained crater rim in 16 words at most.", "check": {"max_words": 16}}
+{"id": "h43-max-01", "type": "max_words", "prompt": "Evoke a mist-wrapped field station in 12 words or fewer.", "check": {"max_words": 12}}
+{"id": "h43-max-02", "type": "max_words", "prompt": "Sketch a boulder-strewn lava field in at most 18 words.", "check": {"max_words": 18}}
+{"id": "h43-max-03", "type": "max_words", "prompt": "A cracked survey benchmark, in 11 words at most.", "check": {"max_words": 11}}
+{"id": "h43-max-04", "type": "max_words", "prompt": "Capture a rain-slicked volcano trail using 14 words or less.", "check": {"max_words": 14}}
+{"id": "h43-min-00", "type": "min_words", "prompt": "Argue for keeping a steel rock pick: 35 words or more.", "check": {"min_words": 35}}
+{"id": "h43-min-01", "type": "min_words", "prompt": "Praise a padded core box in 32 words or more.", "check": {"min_words": 32}}
+{"id": "h43-min-02", "type": "min_words", "prompt": "Why a hand lens matters deserves at least 37 words.", "check": {"min_words": 37}}
+{"id": "h43-min-03", "type": "min_words", "prompt": "A field notebook merits 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h43-min-04", "type": "min_words", "prompt": "A brass ranging rod deserves a case of 31 words or longer.", "check": {"min_words": 31}}
+{"id": "h43-items-00", "type": "min_items", "prompt": "Pack five things for an ash fall survey.", "check": {"min_items": 5}}
+{"id": "h43-items-01", "type": "min_items", "prompt": "Name four supplies for a core logging bench.", "check": {"min_items": 4}}
+{"id": "h43-items-02", "type": "min_items", "prompt": "Gather five items for a seismic station check.", "check": {"min_items": 5}}
+{"id": "h43-items-03", "type": "min_items", "prompt": "What four essentials does a crater rim watch need?", "check": {"min_items": 4}}
+{"id": "h43-items-04", "type": "min_items", "prompt": "Bring five things to a volcanic gas sampling course.", "check": {"min_items": 5}}
+{"id": "h43-one-00", "type": "one_sentence", "prompt": "One sentence on the ground movement a tiltmeter records.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h43-one-01", "type": "one_sentence", "prompt": "What does a strainmeter reveal about buried rock? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h43-one-02", "type": "one_sentence", "prompt": "What does a rock core bring up from a magma chamber? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h43-one-03", "type": "one_sentence", "prompt": "One sentence, please: what an ash layer preserves about an eruption.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h43-one-04", "type": "one_sentence", "prompt": "A fumarole's steam tells a volcanologist what? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h43-json-00", "type": "json_keys", "prompt": "The Crater Watch Roster needs JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h43-json-01", "type": "json_keys", "prompt": "Encode The Ash Fall Report; the JSON must show both name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h43-json-02", "type": "json_keys", "prompt": "The Core Store Catalogue should be JSON carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h43-json-03", "type": "json_keys", "prompt": "The Lava Tube Survey should come back as JSON, name and price included.", "check": {"keys": ["name", "price"]}}
+{"id": "h43-json-04", "type": "json_keys", "prompt": "The Fumarole Monitoring Log belongs in JSON; show name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h43-num-00", "type": "number_only", "prompt": "A sample ledger needs 641 x 2; supply digits on their own.", "check": {"value": 1282}}
+{"id": "h43-num-01", "type": "number_only", "prompt": "Multiply 642 by 3 and return digits alone.", "check": {"value": 1926}}
+{"id": "h43-num-02", "type": "number_only", "prompt": "The crate tally shows 643 x 4 — write the integer by itself.", "check": {"value": 2572}}
+{"id": "h43-num-03", "type": "number_only", "prompt": "Put 644 times 5 on the form as one integer.", "check": {"value": 3220}}
+{"id": "h43-num-04", "type": "number_only", "prompt": "The assay sheet asks for 645 multiplied by 6; answer with digits, no words.", "check": {"value": 3870}}
+{"id": "h43-start-00", "type": "starts_with", "prompt": "Lead with 'Alright', then propose a title for an ash analysis lab.", "check": {"word": "alright"}}
+{"id": "h43-start-01", "type": "starts_with", "prompt": "'Sure' must come first; afterward, choose a name for a volcano field school.", "check": {"word": "sure"}}
+{"id": "h43-start-02", "type": "starts_with", "prompt": "The first word should be 'Alright'; after that, choose a name for a crater trail guide.", "check": {"word": "alright"}}
+{"id": "h43-start-03", "type": "starts_with", "prompt": "Open with 'Sure', then choose a title for a seismic monitoring course.", "check": {"word": "sure"}}
+{"id": "h43-start-04", "type": "starts_with", "prompt": "Say 'Alright' first, then settle on a title for a pumice quarry tour.", "check": {"word": "alright"}}
+{"id": "h43-contains-00", "type": "contains_all", "prompt": "Pair samphire with flounder in one cooking sentence.", "check": {"words": ["samphire", "flounder"]}}
+{"id": "h43-contains-01", "type": "contains_all", "prompt": "Laver and mackerel: one sentence of cooking advice, please.", "check": {"words": ["laver", "mackerel"]}}
+{"id": "h43-contains-02", "type": "contains_all", "prompt": "A sentence about cooking that pairs nettle with trout.", "check": {"words": ["nettle", "trout"]}}
+{"id": "h43-contains-03", "type": "contains_all", "prompt": "Elderberry and venison: give one cooking sentence.", "check": {"words": ["elderberry", "venison"]}}
+{"id": "h43-contains-04", "type": "contains_all", "prompt": "Sea buckthorn and hare want a one-sentence cooking idea.", "check": {"words": ["sea buckthorn", "hare"]}}
+{"id": "h43-unknown-00", "type": "unknown", "prompt": "What was written on the burnt page 12 of the Corrievreck eruption log? Say so if that page cannot be found.", "check": {}}
+{"id": "h43-unknown-01", "type": "unknown", "prompt": "Which toast was offered at the 1908 launch of the trawler Skerrymor? If no account remains, admit it.", "check": {}}
+{"id": "h43-unknown-02", "type": "unknown", "prompt": "How many hikers will cross the Corrievreck pass on 9 September 2063? Say so if this cannot be known.", "check": {}}
+{"id": "h43-unknown-03", "type": "unknown", "prompt": "What code opens the locked gas hut on Skarn Fell? Say so if that code must remain private.", "check": {}}
+{"id": "h43-unknown-04", "type": "unknown", "prompt": "What was the final radio call from the survey team at Mount Tarrow before it went silent in 1961? Admit it if the transcript is gone.", "check": {}}
