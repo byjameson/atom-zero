@@ -19,8 +19,8 @@ keeping 4.8.0 for safety/chat and v14 for its format wins.
   `62e04bd916bfead2174d6f7d76ec730c0cfbf2ad452114a24e3b06c63915fc1e`.
 - Format: v14 seed 13, adapter SHA
   `b1d91787d56d77a4b314b458a30f8c664f53c10c9cd72651386ac1f7932ffdf2`.
-- Specialist: v16 seed 17, adapter SHA pending (downloaded from the v16
-  kernel output).
+- Specialist: v16 seed 17, adapter SHA
+  `055221fe6c320ee380c335520fe08ad5b8fb5e97b23f493de98846040f9860ec`.
 - Router mapping `V17_MAPPING` in `research/instruction_pipeline_v16.py`:
   - specialist (`hard`): `bullet_count`, `sentence_count`, `exact_words`,
     `min_words`, `number_only`, `starts_with`;
