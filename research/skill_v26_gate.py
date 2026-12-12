@@ -57,9 +57,12 @@ def main(argv=None) -> int:
             reasons.append("registry_provenance_missing")
     else:
         reasons.append("registry_entry_missing")
+    rejected_path = Path(args.registry) / "time_add_minutes_rejected.json"
+    if not rejected_path.is_file():
+        reasons.append("rejected_history_missing")
 
     hidden = None
-    holdout = loop.get("holdout15")
+    holdout = loop.get("holdout16") or loop.get("holdout15")
     if loop.get("accepted"):
         attempts = loop.get("attempts", [])
         accepted = next((item for item in attempts
@@ -76,7 +79,7 @@ def main(argv=None) -> int:
                     reasons.append(f"{name}_tests_failed")
         if not holdout or holdout.get("total") != 100 or \
                 holdout.get("passed") != 100:
-            reasons.append("holdout15_not_100")
+            reasons.append("holdout_not_100")
 
     v25 = ROOT / "research" / "results" / "skill_v25_tool.json"
     if not v25.is_file():
@@ -89,14 +92,16 @@ def main(argv=None) -> int:
                 reasons.append(f"v25_{skill}_regression")
 
     payload = {
-        "loop": "v26 self-tooling: time.add_minutes",
+        "loop": loop.get("loop", "v26 self-tooling: time.add_minutes"),
+        "stage": loop.get("stage", "self-generated"),
+        "teacher_model": loop.get("teacher_model"),
         "failure_cluster": {"passed": discovery["passed"],
                             "total": discovery["total"],
                             "rate": discovery["rate"]},
         "attempts": len(loop.get("attempts", [])),
         "proposal_accepted": bool(loop.get("accepted")),
         "hidden": hidden,
-        "holdout15": None if not holdout else {
+        "holdout": None if not holdout else {
             "passed": holdout.get("passed"),
             "total": holdout.get("total"),
         },
@@ -109,8 +114,11 @@ def main(argv=None) -> int:
         "release": {"published": False, "reason": "research gate only"},
         "reasons": reasons,
         "all_passed": not reasons,
-        "verdict": ("self-tooling loop passed" if not reasons
-                    else "self-tooling loop rejected or incomplete"),
+        "verdict": (
+            ("teacher-assisted tool synthesis passed"
+             if loop.get("stage") == "teacher-assisted"
+             else "self-tooling loop passed") if not reasons
+            else "self-tooling loop rejected or incomplete"),
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

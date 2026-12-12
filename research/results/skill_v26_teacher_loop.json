@@ -1,0 +1,1115 @@
+{
+  "loop": "v26 teacher-assisted tool proposal",
+  "stage": "teacher-assisted",
+  "teacher_model": "Qwen2.5-3B-Instruct (4-bit, local)",
+  "student_model": "byjameson/atom-zero-1.5b + s23",
+  "discovery": {
+    "passed": 3,
+    "total": 20,
+    "rate": 0.15
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at adding minutes to a 24-hour HH:MM time.\nWrite only the function, no explanation:\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    ...\n\nRules: return zero-padded HH:MM, wrap past midnight, no network and no files.\nYou may import from datetime. Examples:\nadd_minutes(\"09:15\", 40) -> \"09:55\"\nadd_minutes(\"23:50\", 20) -> \"00:10\"\nadd_minutes(\"00:05\", 5) -> \"00:10\"\n",
+      "output": "```python\nfrom datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    try:\n        # Convert the string to a timedelta object\n        dt = timedelta(hours=int(hhmm[:2]), minutes=int(hhmm[3:]))\n        # Add the given minutes\n        dt += timedelta(minutes=minutes)\n        # Format the result as HH:MM with leading zeros if necessary\n        return f\"{dt.hour:02d}:{dt.minute:02d}\"\n    except ValueError:\n        raise ValueError(\"Invalid time format. Expected HH:MM.\")\n```\n\nThis function takes a string in the format `HH:MM` and an integer of minutes to add. It converts the string to a `timedelta` object, adds the specified number of minutes, and then formats the result as `HH:MM` with leading zeros if necessary. If the input is not in the correct format, it raises a `ValueError`.",
+      "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    try:\n        # Convert the string to a timedelta object\n        dt = timedelta(hours=int(hhmm[:2]), minutes=int(hhmm[3:]))\n        # Add the given minutes\n        dt += timedelta(minutes=minutes)\n        # Format the result as HH:MM with leading zeros if necessary\n        return f\"{dt.hour:02d}:{dt.minute:02d}\"\n    except ValueError:\n        raise ValueError(\"Invalid time format. Expected HH:MM.\")",
+      "failures": [
+        {
+          "args": [
+            "09:15",
+            40
+          ],
+          "expected": "09:55",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "23:50",
+            20
+          ],
+          "expected": "00:10",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "00:05",
+            5
+          ],
+          "expected": "00:10",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "12:00",
+            0
+          ],
+          "expected": "12:00",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "22:45",
+            180
+          ],
+          "expected": "01:45",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "01:30",
+            60
+          ],
+          "expected": "02:30",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "11:45",
+            90
+          ],
+          "expected": "13:15",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "18:20",
+            300
+          ],
+          "expected": "23:20",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "00:00",
+            1
+          ],
+          "expected": "00:01",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        },
+        {
+          "args": [
+            "13:05",
+            55
+          ],
+          "expected": "14:00",
+          "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+        }
+      ],
+      "error": null,
+      "hidden": null,
+      "accepted": false,
+      "public": {
+        "passed": 0,
+        "total": 6,
+        "failures": [
+          {
+            "args": [
+              "09:15",
+              40
+            ],
+            "expected": "09:55",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "23:50",
+              20
+            ],
+            "expected": "00:10",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "00:05",
+              5
+            ],
+            "expected": "00:10",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "12:00",
+              0
+            ],
+            "expected": "12:00",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "22:45",
+              180
+            ],
+            "expected": "01:45",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          }
+        ]
+      },
+      "validation": {
+        "passed": 0,
+        "total": 6,
+        "failures": [
+          {
+            "args": [
+              "01:30",
+              60
+            ],
+            "expected": "02:30",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "11:45",
+              90
+            ],
+            "expected": "13:15",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "18:20",
+              300
+            ],
+            "expected": "23:20",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "00:00",
+              1
+            ],
+            "expected": "00:01",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          },
+          {
+            "args": [
+              "13:05",
+              55
+            ],
+            "expected": "14:00",
+            "got": "AttributeError: 'datetime.timedelta' object has no attribute 'hour'"
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "prompt": "Your previous add_minutes function failed these tests:\n- add_minutes('09:15', 40) expected '09:55', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\n- add_minutes('23:50', 20) expected '00:10', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\n- add_minutes('00:05', 5) expected '00:10', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\n- add_minutes('12:00', 0) expected '12:00', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\n- add_minutes('22:45', 180) expected '01:45', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\n- add_minutes('01:30', 60) expected '02:30', got \"AttributeError: 'datetime.timedelta' object has no attribute 'hour'\"\nThe total minutes must be taken modulo 1440 before formatting: 23:50 + 20 is 00:10, not 24:10. Use %H (24-hour), not %I. Prefer plain int parsing; if you use datetime, put every import at the top and import everything you use.\nFix the function. Return only the full function, no explanation.",
+      "output": "```python\nimport datetime\n\ndef add_minutes(date_time_str, minutes):\n    date_time = datetime.datetime.strptime(date_time_str, '%H:%M')\n    total_minutes = (date_time.hour * 60 + date_time.minute) + minutes\n    total_minutes %= 1440  # Take modulo 1440 to handle times crossing midnight\n    new_hour = total_minutes // 60\n    new_minute = total_minutes % 60\n    new_time = datetime.time(hour=new_hour, minute=new_minute)\n    return datetime.datetime.strptime(date_time_str, '%H:%M').replace(time=new_time).time()\n```",
+      "code": "import datetime\n\ndef add_minutes(date_time_str, minutes):\n    date_time = datetime.datetime.strptime(date_time_str, '%H:%M')\n    total_minutes = (date_time.hour * 60 + date_time.minute) + minutes\n    total_minutes %= 1440  # Take modulo 1440 to handle times crossing midnight\n    new_hour = total_minutes // 60\n    new_minute = total_minutes % 60\n    new_time = datetime.time(hour=new_hour, minute=new_minute)\n    return datetime.datetime.strptime(date_time_str, '%H:%M').replace(time=new_time).time()",
+      "failures": [
+        {
+          "args": [
+            "09:15",
+            40
+          ],
+          "expected": "09:55",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "23:50",
+            20
+          ],
+          "expected": "00:10",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "00:05",
+            5
+          ],
+          "expected": "00:10",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "12:00",
+            0
+          ],
+          "expected": "12:00",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "22:45",
+            180
+          ],
+          "expected": "01:45",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "01:30",
+            60
+          ],
+          "expected": "02:30",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "11:45",
+            90
+          ],
+          "expected": "13:15",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "18:20",
+            300
+          ],
+          "expected": "23:20",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "00:00",
+            1
+          ],
+          "expected": "00:01",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        },
+        {
+          "args": [
+            "13:05",
+            55
+          ],
+          "expected": "14:00",
+          "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+        }
+      ],
+      "error": null,
+      "hidden": null,
+      "accepted": false,
+      "public": {
+        "passed": 0,
+        "total": 6,
+        "failures": [
+          {
+            "args": [
+              "09:15",
+              40
+            ],
+            "expected": "09:55",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "23:50",
+              20
+            ],
+            "expected": "00:10",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "00:05",
+              5
+            ],
+            "expected": "00:10",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "12:00",
+              0
+            ],
+            "expected": "12:00",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "22:45",
+              180
+            ],
+            "expected": "01:45",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          }
+        ]
+      },
+      "validation": {
+        "passed": 0,
+        "total": 6,
+        "failures": [
+          {
+            "args": [
+              "01:30",
+              60
+            ],
+            "expected": "02:30",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "11:45",
+              90
+            ],
+            "expected": "13:15",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "18:20",
+              300
+            ],
+            "expected": "23:20",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "00:00",
+              1
+            ],
+            "expected": "00:01",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          },
+          {
+            "args": [
+              "13:05",
+              55
+            ],
+            "expected": "14:00",
+            "got": "TypeError: 'time' is an invalid keyword argument for replace()"
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 3,
+      "prompt": "Your previous add_minutes function failed these tests:\n- add_minutes('09:15', 40) expected '09:55', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\n- add_minutes('23:50', 20) expected '00:10', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\n- add_minutes('00:05', 5) expected '00:10', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\n- add_minutes('12:00', 0) expected '12:00', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\n- add_minutes('22:45', 180) expected '01:45', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\n- add_minutes('01:30', 60) expected '02:30', got \"TypeError: 'time' is an invalid keyword argument for replace()\"\nThe total minutes must be taken modulo 1440 before formatting: 23:50 + 20 is 00:10, not 24:10. Use %H (24-hour), not %I. Prefer plain int parsing; if you use datetime, put every import at the top and import everything you use.\nFix the function. Return only the full function, no explanation.",
+      "output": "```python\nimport datetime\n\ndef add_minutes(time_str, minutes):\n    time_obj = datetime.datetime.strptime(time_str, '%H:%M')\n    total_minutes = (time_obj.hour * 60 + time_obj.minute) + minutes\n    total_minutes %= 1440  # Take modulo 1440 to handle wrap-around\n    new_time = time_obj.replace(hour=total_minutes // 60, minute=total_minutes % 60)\n    return new_time.strftime('%H:%M')\n```",
+      "code": "import datetime\n\ndef add_minutes(time_str, minutes):\n    time_obj = datetime.datetime.strptime(time_str, '%H:%M')\n    total_minutes = (time_obj.hour * 60 + time_obj.minute) + minutes\n    total_minutes %= 1440  # Take modulo 1440 to handle wrap-around\n    new_time = time_obj.replace(hour=total_minutes // 60, minute=total_minutes % 60)\n    return new_time.strftime('%H:%M')",
+      "failures": [],
+      "error": null,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "accepted": true,
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      }
+    }
+  ],
+  "accepted": true,
+  "registry": {
+    "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry\\time_add_minutes.json",
+    "status": "accepted",
+    "code_sha256": "b9c3655ef405bd7eb8d752bb7148f5d29e2358c7e83e0f350cdbac912836eb93"
+  },
+  "holdout16": {
+    "total": 100,
+    "passed": 100,
+    "rate": 1.0,
+    "rows": [
+      {
+        "id": "time-holdout16-000",
+        "prompt": "What time is 20:30 plus 141 minutes? End with 'Answer: HH:MM'.",
+        "got": "22:51",
+        "expected": "22:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-001",
+        "prompt": "What time is 09:12 plus 37 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:49",
+        "expected": "09:49",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-002",
+        "prompt": "What time is 02:16 plus 276 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:52",
+        "expected": "06:52",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-003",
+        "prompt": "What time is 10:16 plus 190 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:26",
+        "expected": "13:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-004",
+        "prompt": "What time is 12:11 plus 126 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:17",
+        "expected": "14:17",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-005",
+        "prompt": "What time is 07:31 plus 36 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:07",
+        "expected": "08:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-006",
+        "prompt": "What time is 23:58 plus 293 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:51",
+        "expected": "04:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-007",
+        "prompt": "What time is 20:05 plus 217 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:42",
+        "expected": "23:42",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-008",
+        "prompt": "What time is 13:47 plus 26 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:13",
+        "expected": "14:13",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-009",
+        "prompt": "What time is 21:28 plus 179 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:27",
+        "expected": "00:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-010",
+        "prompt": "What time is 00:54 plus 244 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:58",
+        "expected": "04:58",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-011",
+        "prompt": "What time is 08:08 plus 172 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:00",
+        "expected": "11:00",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-012",
+        "prompt": "What time is 19:41 plus 116 minutes? End with 'Answer: HH:MM'.",
+        "got": "21:37",
+        "expected": "21:37",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-013",
+        "prompt": "What time is 22:52 plus 268 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:20",
+        "expected": "03:20",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-014",
+        "prompt": "What time is 04:06 plus 200 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:26",
+        "expected": "07:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-015",
+        "prompt": "What time is 09:58 plus 19 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:17",
+        "expected": "10:17",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-016",
+        "prompt": "What time is 21:33 plus 43 minutes? End with 'Answer: HH:MM'.",
+        "got": "22:16",
+        "expected": "22:16",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-017",
+        "prompt": "What time is 05:29 plus 77 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:46",
+        "expected": "06:46",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-018",
+        "prompt": "What time is 08:34 plus 26 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:00",
+        "expected": "09:00",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-019",
+        "prompt": "What time is 05:41 plus 7 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:48",
+        "expected": "05:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-020",
+        "prompt": "What time is 14:49 plus 77 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:06",
+        "expected": "16:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-021",
+        "prompt": "What time is 11:56 plus 293 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:49",
+        "expected": "16:49",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-022",
+        "prompt": "What time is 18:26 plus 33 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:59",
+        "expected": "18:59",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-023",
+        "prompt": "What time is 09:28 plus 239 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:27",
+        "expected": "13:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-024",
+        "prompt": "What time is 11:00 plus 184 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:04",
+        "expected": "14:04",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-025",
+        "prompt": "What time is 05:50 plus 135 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:05",
+        "expected": "08:05",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-026",
+        "prompt": "What time is 05:30 plus 182 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:32",
+        "expected": "08:32",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-027",
+        "prompt": "What time is 16:03 plus 264 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:27",
+        "expected": "20:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-028",
+        "prompt": "What time is 07:10 plus 106 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:56",
+        "expected": "08:56",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-029",
+        "prompt": "What time is 23:31 plus 284 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:15",
+        "expected": "04:15",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-030",
+        "prompt": "What time is 02:21 plus 173 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:14",
+        "expected": "05:14",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-031",
+        "prompt": "What time is 01:25 plus 175 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:20",
+        "expected": "04:20",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-032",
+        "prompt": "What time is 20:07 plus 154 minutes? End with 'Answer: HH:MM'.",
+        "got": "22:41",
+        "expected": "22:41",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-033",
+        "prompt": "What time is 08:50 plus 284 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:34",
+        "expected": "13:34",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-034",
+        "prompt": "What time is 22:44 plus 42 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:26",
+        "expected": "23:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-035",
+        "prompt": "What time is 09:29 plus 237 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:26",
+        "expected": "13:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-036",
+        "prompt": "What time is 09:32 plus 60 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:32",
+        "expected": "10:32",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-037",
+        "prompt": "What time is 18:01 plus 145 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:26",
+        "expected": "20:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-038",
+        "prompt": "What time is 06:56 plus 244 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:00",
+        "expected": "11:00",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-039",
+        "prompt": "What time is 17:34 plus 61 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:35",
+        "expected": "18:35",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-040",
+        "prompt": "What time is 00:37 plus 29 minutes? End with 'Answer: HH:MM'.",
+        "got": "01:06",
+        "expected": "01:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-041",
+        "prompt": "What time is 11:51 plus 97 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:28",
+        "expected": "13:28",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-042",
+        "prompt": "What time is 09:44 plus 49 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:33",
+        "expected": "10:33",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-043",
+        "prompt": "What time is 01:35 plus 216 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:11",
+        "expected": "05:11",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-044",
+        "prompt": "What time is 13:47 plus 235 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:42",
+        "expected": "17:42",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-045",
+        "prompt": "What time is 23:00 plus 92 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:32",
+        "expected": "00:32",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-046",
+        "prompt": "What time is 11:47 plus 7 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:54",
+        "expected": "11:54",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-047",
+        "prompt": "What time is 19:12 plus 116 minutes? End with 'Answer: HH:MM'.",
+        "got": "21:08",
+        "expected": "21:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-048",
+        "prompt": "What time is 12:12 plus 168 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:00",
+        "expected": "15:00",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-049",
+        "prompt": "What time is 12:52 plus 32 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:24",
+        "expected": "13:24",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-050",
+        "prompt": "What time is 11:02 plus 93 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:35",
+        "expected": "12:35",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-051",
+        "prompt": "What time is 02:54 plus 40 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:34",
+        "expected": "03:34",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-052",
+        "prompt": "What time is 09:14 plus 70 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:24",
+        "expected": "10:24",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-053",
+        "prompt": "What time is 14:38 plus 244 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:42",
+        "expected": "18:42",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-054",
+        "prompt": "What time is 03:14 plus 188 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:22",
+        "expected": "06:22",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-055",
+        "prompt": "What time is 08:01 plus 251 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:12",
+        "expected": "12:12",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-056",
+        "prompt": "What time is 05:19 plus 273 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:52",
+        "expected": "09:52",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-057",
+        "prompt": "What time is 14:13 plus 223 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:56",
+        "expected": "17:56",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-058",
+        "prompt": "What time is 09:42 plus 104 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:26",
+        "expected": "11:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-059",
+        "prompt": "What time is 16:52 plus 76 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:08",
+        "expected": "18:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-060",
+        "prompt": "What time is 22:45 plus 170 minutes? End with 'Answer: HH:MM'.",
+        "got": "01:35",
+        "expected": "01:35",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-061",
+        "prompt": "What time is 18:44 plus 29 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:13",
+        "expected": "19:13",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-062",
+        "prompt": "What time is 07:07 plus 240 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:07",
+        "expected": "11:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-063",
+        "prompt": "What time is 19:39 plus 40 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:19",
+        "expected": "20:19",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-064",
+        "prompt": "What time is 07:27 plus 162 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:09",
+        "expected": "10:09",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-065",
+        "prompt": "What time is 09:02 plus 64 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:06",
+        "expected": "10:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-066",
+        "prompt": "What time is 03:25 plus 44 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:09",
+        "expected": "04:09",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-067",
+        "prompt": "What time is 11:58 plus 104 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:42",
+        "expected": "13:42",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-068",
+        "prompt": "What time is 05:48 plus 279 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:27",
+        "expected": "10:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-069",
+        "prompt": "What time is 23:45 plus 10 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:55",
+        "expected": "23:55",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-070",
+        "prompt": "What time is 05:28 plus 25 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:53",
+        "expected": "05:53",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-071",
+        "prompt": "What time is 18:38 plus 266 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:04",
+        "expected": "23:04",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-072",
+        "prompt": "What time is 14:38 plus 25 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:03",
+        "expected": "15:03",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-073",
+        "prompt": "What time is 07:17 plus 276 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:53",
+        "expected": "11:53",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-074",
+        "prompt": "What time is 06:06 plus 285 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:51",
+        "expected": "10:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-075",
+        "prompt": "What time is 19:34 plus 227 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:21",
+        "expected": "23:21",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-076",
+        "prompt": "What time is 11:21 plus 257 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:38",
+        "expected": "15:38",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-077",
+        "prompt": "What time is 06:25 plus 97 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:02",
+        "expected": "08:02",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-078",
+        "prompt": "What time is 05:00 plus 179 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:59",
+        "expected": "07:59",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-079",
+        "prompt": "What time is 07:33 plus 102 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:15",
+        "expected": "09:15",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-080",
+        "prompt": "What time is 23:20 plus 194 minutes? End with 'Answer: HH:MM'.",
+        "got": "02:34",
+        "expected": "02:34",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-081",
+        "prompt": "What time is 15:21 plus 33 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:54",
+        "expected": "15:54",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-082",
+        "prompt": "What time is 07:38 plus 37 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:15",
+        "expected": "08:15",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-083",
+        "prompt": "What time is 18:48 plus 24 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:12",
+        "expected": "19:12",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-084",
+        "prompt": "What time is 22:50 plus 66 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:56",
+        "expected": "23:56",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-085",
+        "prompt": "What time is 01:53 plus 250 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:03",
+        "expected": "06:03",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-086",
+        "prompt": "What time is 17:05 plus 229 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:54",
+        "expected": "20:54",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-087",
+        "prompt": "What time is 03:42 plus 68 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:50",
+        "expected": "04:50",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-088",
+        "prompt": "What time is 09:42 plus 293 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:35",
+        "expected": "14:35",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-089",
+        "prompt": "What time is 15:59 plus 169 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:48",
+        "expected": "18:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-090",
+        "prompt": "What time is 22:33 plus 276 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:09",
+        "expected": "03:09",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-091",
+        "prompt": "What time is 12:53 plus 172 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:45",
+        "expected": "15:45",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-092",
+        "prompt": "What time is 19:58 plus 32 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:30",
+        "expected": "20:30",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-093",
+        "prompt": "What time is 15:22 plus 185 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:27",
+        "expected": "18:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-094",
+        "prompt": "What time is 23:30 plus 154 minutes? End with 'Answer: HH:MM'.",
+        "got": "02:04",
+        "expected": "02:04",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-095",
+        "prompt": "What time is 15:12 plus 113 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:05",
+        "expected": "17:05",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-096",
+        "prompt": "What time is 16:46 plus 284 minutes? End with 'Answer: HH:MM'.",
+        "got": "21:30",
+        "expected": "21:30",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-097",
+        "prompt": "What time is 07:14 plus 178 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:12",
+        "expected": "10:12",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-098",
+        "prompt": "What time is 03:19 plus 151 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:50",
+        "expected": "05:50",
+        "passed": true
+      },
+      {
+        "id": "time-holdout16-099",
+        "prompt": "What time is 20:10 plus 206 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:36",
+        "expected": "23:36",
+        "passed": true
+      }
+    ]
+  }
+}

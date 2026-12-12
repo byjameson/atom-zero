@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ALLOWED_IMPORTS = {"datetime", "_strptime", "re"}
+ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 FORBIDDEN_NAMES = {
     "os", "sys", "subprocess", "socket", "pathlib", "shutil", "requests",
     "urllib", "http", "open", "eval", "exec", "compile", "__import__",
@@ -80,7 +80,7 @@ import sys
 data = json.load(sys.stdin)
 code = data["code"]
 tests = data["tests"]
-allowed = {"datetime", "_strptime", "re"}
+allowed = {"datetime", "_strptime", "re", "time"}
 
 
 def _import(name, *args, **kwargs):

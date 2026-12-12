@@ -68,7 +68,8 @@ def feedback_prompt(attempts: list[dict]) -> str:
     lines.append(
         "The total minutes must be taken modulo 1440 before formatting: "
         "23:50 + 20 is 00:10, not 24:10. Use %H (24-hour), not %I. Prefer "
-        "plain int parsing; if you use datetime, import everything you use.")
+        "plain int parsing; if you use datetime, put every import at the top "
+        "and import everything you use.")
     lines.append(
         "Fix the function. Return only the full function, no explanation.")
     return "\n".join(lines)

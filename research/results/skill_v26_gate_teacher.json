@@ -1,0 +1,48 @@
+{
+  "loop": "v26 teacher-assisted tool proposal",
+  "stage": "teacher-assisted",
+  "teacher_model": "Qwen2.5-3B-Instruct (4-bit, local)",
+  "failure_cluster": {
+    "passed": 3,
+    "total": 20,
+    "rate": 0.15
+  },
+  "attempts": 3,
+  "proposal_accepted": true,
+  "hidden": {
+    "passed": 28,
+    "total": 28
+  },
+  "holdout": {
+    "passed": 100,
+    "total": 100
+  },
+  "registry": {
+    "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry\\time_add_minutes.json",
+    "status": "accepted",
+    "code_sha256": "b9c3655ef405bd7eb8d752bb7148f5d29e2358c7e83e0f350cdbac912836eb93",
+    "provenance": {
+      "stage": "teacher-assisted",
+      "teacher_model": "Qwen2.5-3B-Instruct (4-bit, local)",
+      "student_model": "byjameson/atom-zero-1.5b + s23",
+      "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
+      "attempts": 3,
+      "discovery": {
+        "passed": 3,
+        "total": 20,
+        "rate": 0.15
+      },
+      "created_at": "2026-12-12T21:25:50.996325+00:00",
+      "loop": "v26",
+      "hidden_tests": 28,
+      "last_error": null
+    }
+  },
+  "release": {
+    "published": false,
+    "reason": "research gate only"
+  },
+  "reasons": [],
+  "all_passed": true,
+  "verdict": "teacher-assisted tool synthesis passed"
+}
