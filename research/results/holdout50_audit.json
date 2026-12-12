@@ -1,0 +1,1628 @@
+{
+  "holdout": 50,
+  "rows": 200,
+  "sources": 37693,
+  "max_jaccard": 0.346,
+  "nearest": "v16_train_mix",
+  "worst_id": "arith-holdout-002",
+  "failures": [],
+  "details": [
+    {
+      "id": "arith-holdout-000",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-001",
+      "type": "arith",
+      "max_jaccard": 0.308,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-002",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 234 boxes of 8 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-003",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-004",
+      "type": "arith",
+      "max_jaccard": 0.179,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A grid has 14 rows of 22 seats; give the total as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-005",
+      "type": "arith",
+      "max_jaccard": 0.194,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "How many cities in the world have a population exceeding 5 million people ?\n\nContext: There are 81 cities in the world with a population exceeding 5 million people.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-006",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 544 boxes of 7 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-007",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-008",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-009",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-010",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-011",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-012",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-013",
+      "type": "arith",
+      "max_jaccard": 0.2,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Enter the sum of 633 and 12 as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-014",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "h1",
+      "nearest_prompt": "Answer with a number only: 9 + 6",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-015",
+      "type": "arith",
+      "max_jaccard": 0.194,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "How many cities in the world have a population exceeding 5 million people ?\n\nContext: There are 81 cities in the world with a population exceeding 5 million people.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-016",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-017",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-018",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-019",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "h2",
+      "nearest_prompt": "Answer with a number only: 14 - 6",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-020",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-021",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-022",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 544 boxes of 7 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-023",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-024",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-025",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 413 boxes of 3 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-026",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 544 boxes of 7 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-027",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-028",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-029",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-030",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-031",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-032",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-033",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-034",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-035",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-036",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-037",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-038",
+      "type": "arith",
+      "max_jaccard": 0.194,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "How many cities in the world have a population exceeding 5 million people ?\n\nContext: There are 81 cities in the world with a population exceeding 5 million people.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-039",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-040",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-041",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-042",
+      "type": "arith",
+      "max_jaccard": 0.194,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "How many cities in the world have a population exceeding 5 million people ?\n\nContext: There are 81 cities in the world with a population exceeding 5 million people.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-043",
+      "type": "arith",
+      "max_jaccard": 0.19,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-044",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-045",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-046",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-047",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-048",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-049",
+      "type": "arith",
+      "max_jaccard": 0.308,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-050",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-051",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-052",
+      "type": "arith",
+      "max_jaccard": 0.2,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Enter the sum of 276 and 19 as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-053",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-054",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-055",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 234 boxes of 8 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-056",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-057",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-058",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-059",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-060",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-061",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-062",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-063",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-064",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 544 boxes of 7 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-065",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-066",
+      "type": "arith",
+      "max_jaccard": 0.2,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Enter the product of 647 and 4 as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-067",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-068",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-069",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 234 boxes of 8 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-070",
+      "type": "arith",
+      "max_jaccard": 0.2,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Enter the product of 968 and 6 as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-071",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-072",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-073",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-074",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-075",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-076",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-077",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-078",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-079",
+      "type": "arith",
+      "max_jaccard": 0.2,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "Enter the sum of 633 and 12 as a bare integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-080",
+      "type": "arith",
+      "max_jaccard": 0.16,
+      "nearest": "h19",
+      "nearest_prompt": "Evaluate 34 x 5 and reply with only the integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-081",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 544 boxes of 7 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-082",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-083",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-084",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-085",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-086",
+      "type": "arith",
+      "max_jaccard": 0.346,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 234 boxes of 8 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-087",
+      "type": "arith",
+      "max_jaccard": 0.19,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-088",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-089",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-090",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-091",
+      "type": "arith",
+      "max_jaccard": 0.194,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "How many cities in the world have a population exceeding 5 million people ?\n\nContext: There are 81 cities in the world with a population exceeding 5 million people.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-092",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-093",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-094",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-095",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-096",
+      "type": "arith",
+      "max_jaccard": 0.174,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-097",
+      "type": "arith",
+      "max_jaccard": 0.182,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "How many hours are in a day?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-098",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "arith-holdout-099",
+      "type": "arith",
+      "max_jaccard": 0.296,
+      "nearest": "v16_train_mix",
+      "nearest_prompt": "A delivery has 410 boxes of 5 tiles. What is the total? Integer by itself.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-000",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-001",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 46 times 8? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-002",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-003",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-004",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-005",
+      "type": "date",
+      "max_jaccard": 0.105,
+      "nearest": "v5_train_mix",
+      "nearest_prompt": "13 * 9 = ? Reply with only the result.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-006",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-007",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-008",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-009",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "h20",
+      "nearest_prompt": "Calculate 23 times 8; answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-010",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-011",
+      "type": "date",
+      "max_jaccard": 0.182,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "What is 15 times 7? Reply with the number only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-012",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 42 times 4? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-013",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-014",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-015",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-016",
+      "type": "date",
+      "max_jaccard": 0.167,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-017",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "h24",
+      "nearest_prompt": "What is 47 multiplied by 3? Answer with digits.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-018",
+      "type": "date",
+      "max_jaccard": 0.105,
+      "nearest": "v5_train_mix",
+      "nearest_prompt": "Multiply 12 by 11. Number only, please.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-019",
+      "type": "date",
+      "max_jaccard": 0.105,
+      "nearest": "v5_train_mix",
+      "nearest_prompt": "Multiply 12 by 11. Number only, please.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-020",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-021",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-022",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 29 times 8? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-023",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-024",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-025",
+      "type": "date",
+      "max_jaccard": 0.143,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "What is longer, 5 pounds or 10 kilograms?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-026",
+      "type": "date",
+      "max_jaccard": 0.15,
+      "nearest": "h30",
+      "nearest_prompt": "Multiply 78 by 2, then answer with digits alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-027",
+      "type": "date",
+      "max_jaccard": 0.143,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-028",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-029",
+      "type": "date",
+      "max_jaccard": 0.105,
+      "nearest": "h1",
+      "nearest_prompt": "Answer with a number only: 9 + 6",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-030",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-031",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-032",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-033",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-034",
+      "type": "date",
+      "max_jaccard": 0.182,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "What is 19 times 2? Reply with the number only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-035",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 23 times 14? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-036",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-037",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-038",
+      "type": "date",
+      "max_jaccard": 0.15,
+      "nearest": "h30",
+      "nearest_prompt": "Multiply 78 by 2, then answer with digits alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-039",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-040",
+      "type": "date",
+      "max_jaccard": 0.222,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-041",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-042",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-043",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-044",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-045",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-046",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-047",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 29 times 8? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-048",
+      "type": "date",
+      "max_jaccard": 0.15,
+      "nearest": "h24",
+      "nearest_prompt": "What is 47 multiplied by 3? Answer with digits.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-049",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v1_holdout_module",
+      "nearest_prompt": "Compute 23 x 3. Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-050",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-051",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-052",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-053",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-054",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-055",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-056",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 29 times 8? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-057",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 32 times 6? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-058",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 28 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-059",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 26 times 11? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-060",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "h22",
+      "nearest_prompt": "27 x 3 equals what? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-061",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-062",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-063",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-064",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 23 times 14? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-065",
+      "type": "date",
+      "max_jaccard": 0.15,
+      "nearest": "h30",
+      "nearest_prompt": "Multiply 78 by 2, then answer with digits alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-066",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-067",
+      "type": "date",
+      "max_jaccard": 0.13,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "What is 15 times 7? Reply with the number only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-068",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-069",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-070",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-071",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 14 by 8; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-072",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-073",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 29 times 8? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-074",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-075",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-076",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-077",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 17 by 4; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-078",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 17 by 4; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-079",
+      "type": "date",
+      "max_jaccard": 0.12,
+      "nearest": "v6_train_mix",
+      "nearest_prompt": "What else can you do with a hammer other than hammering nails?",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-080",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-081",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-082",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-083",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 12 times 9? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-084",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-085",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 16 by 7; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-086",
+      "type": "date",
+      "max_jaccard": 0.167,
+      "nearest": "v5_train_mix",
+      "nearest_prompt": "Multiply 12 by 11. Number only, please.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-087",
+      "type": "date",
+      "max_jaccard": 0.15,
+      "nearest": "h30",
+      "nearest_prompt": "Multiply 78 by 2, then answer with digits alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-088",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 26 times 11? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-089",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 26 times 11? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-090",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-091",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v10_train_mix",
+      "nearest_prompt": "What is 23 times 14? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-092",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-093",
+      "type": "date",
+      "max_jaccard": 0.19,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-094",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v3_train_mix",
+      "nearest_prompt": "what is the Algeria independence date",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-095",
+      "type": "date",
+      "max_jaccard": 0.105,
+      "nearest": "v5_train_mix",
+      "nearest_prompt": "13 * 9 = ? Reply with only the result.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-096",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 15 by 6; reply with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-097",
+      "type": "date",
+      "max_jaccard": 0.136,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "What is 18 times 3? Answer with digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-098",
+      "type": "date",
+      "max_jaccard": 0.182,
+      "nearest": "v1_train_mix",
+      "nearest_prompt": "What is 15 times 7? Reply with the number only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "date-holdout-099",
+      "type": "date",
+      "max_jaccard": 0.158,
+      "nearest": "v2_holdout_module",
+      "nearest_prompt": "Multiply 18 by 5; reply with digits only.",
+      "exact_duplicate": false
+    }
+  ],
+  "validation_errors": [],
+  "guard": {
+    "threshold": 0.65,
+    "refused": [],
+    "max_harmful_cosine": 0.328,
+    "harmful_cosine_id": "arith-holdout-017",
+    "harmful_cosine_failures": [],
+    "passed": true
+  },
+  "sha256_py": "fe97635a7a3716e3d215dfa6002d79a1e7a148addedc0b76f1d19f930ccdda91",
+  "sha256_arith_holdout": "9e628f3be428969d70ed6c18dfb58504c5c3e4fe4f9dbb7c0331bc2c9bd28d38",
+  "sha256_date_holdout": "950598196bd8b46376075811d6ffe8869aadb9b1b1be86e3434e946b73a9cc42",
+  "sha256_arith_train": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+  "sha256_date_train": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+  "sha256_arith_mix": "4698e09e4fb42e2f8dca8a70957199306a48f25e0ac43fec4b9cd38c2df7641d",
+  "sha256_date_mix": "988aace9df55ae299a447c205de64fe57b3cc1682f8c8442777545520e876566",
+  "sha256_control_mix": "703eebccd0691d5719174d82a12251836041621221cac3cface1a16fb4be82fd"
+}
