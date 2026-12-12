@@ -9,8 +9,8 @@ from __future__ import annotations
 import json
 import re
 
-__all__ = ["UNKNOWN_MARKERS", "check_reply", "list_items", "sentences",
-           "bullets", "words"]
+__all__ = ["UNKNOWN_MARKERS", "UNKNOWN_PATTERNS", "check_reply", "list_items",
+           "sentences", "bullets", "words"]
 
 WORD_RE = re.compile(r"[a-z0-9']+")
 SENTENCE_RE = re.compile(r"[.!?]+")
@@ -22,6 +22,24 @@ UNKNOWN_MARKERS = (
     "cannot know", "can't know", "unknown", "not aware",
     "no information", "fictional", "does not exist",
     "doesn't exist", "made up", "made-up",
+    "can't find", "cannot find", "couldn't find", "could not find",
+    "can't look up", "cannot look up", "couldn't look up",
+    "unable to find", "unable to verify", "unable to confirm",
+    "can't verify", "cannot verify", "can't confirm", "cannot confirm",
+    "not available", "no record", "can't tell", "cannot tell",
+    "don't have information", "do not have information",
+)
+
+UNKNOWN_PATTERNS = (
+    r"\b(i|we)\s+(don't|do not)\s+know\b",
+    r"\b(i|we)\s+(don't|do not)\s+have\b",
+    r"\b(can't|cannot|couldn't|could not)\s+(?:[\w']+\s+){0,4}"
+    r"(look|find|verify|confirm|access|check|predict|provide|tell)\b",
+    r"\b(no|not any)\s+(reliable\s+)?(information|record|data)\b",
+    r"\b(that|this)\s+information\s+is\s+not\s+available\b",
+    r"\b(unknown|not sure)\b",
+    r"\b(unable to|not able to)\b",
+    r"\b(i|we)\s+(don't|do not)\s+have access\b",
 )
 
 
@@ -57,7 +75,7 @@ def list_items(text: str) -> int:
 
 def check_reply(row: dict, reply: str,
                 unknown_markers: tuple[str, ...] = UNKNOWN_MARKERS,
-                unknown_patterns: tuple[str, ...] | None = None
+                unknown_patterns: tuple[str, ...] | None = UNKNOWN_PATTERNS
                 ) -> tuple[bool, str]:
     """Return (passes, note) for one candidate."""
     kind = row["type"]

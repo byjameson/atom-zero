@@ -89,3 +89,11 @@ def test_candidate_seed_is_stable_and_distinct():
     assert first == _candidate_seed("prompt", "base", 0)
     assert first != _candidate_seed("prompt", "base", 1)
     assert first != _candidate_seed("prompt", "format", 0)
+
+
+def test_packaged_unknown_checker_covers_natural_refusals():
+    row = {"type": "unknown", "check": {}}
+    assert check_reply(row, "I can't look that up in public records.")[0]
+    assert check_reply(row, "I cannot verify that.")[0]
+    assert check_reply(row, "That information is not available.")[0]
+    assert not check_reply(row, "The answer is 42.")[0]
