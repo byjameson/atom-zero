@@ -1,0 +1,47 @@
+{
+  "loop": "v26 Atom Zero tool-adapter proposal",
+  "stage": "tool-adapter",
+  "teacher_model": null,
+  "failure_cluster": {
+    "passed": 3,
+    "total": 20,
+    "rate": 0.15
+  },
+  "attempts": 1,
+  "proposal_accepted": true,
+  "hidden": {
+    "passed": 28,
+    "total": 28
+  },
+  "holdout": {
+    "passed": 100,
+    "total": 100
+  },
+  "registry": {
+    "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry\\time_add_minutes.json",
+    "status": "accepted",
+    "code_sha256": "83911839a73dffc32ddec38c40daf15f156a527eab0794931bf44ddd74ca36f8",
+    "provenance": {
+      "stage": "tool-adapter",
+      "adapter": "byjameson/atom-zero-1.5b + tool-adapter-v26",
+      "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
+      "attempts": 1,
+      "discovery": {
+        "passed": 3,
+        "total": 20,
+        "rate": 0.15
+      },
+      "created_at": "2026-12-12T22:48:33.135584+00:00",
+      "loop": "v26",
+      "hidden_tests": 28,
+      "last_error": null
+    }
+  },
+  "release": {
+    "published": false,
+    "reason": "research gate only"
+  },
+  "reasons": [],
+  "all_passed": true,
+  "verdict": "self-tooling loop passed"
+}

@@ -1,8 +1,8 @@
 {
   "name": "time_add_minutes",
-  "version": 1,
-  "description": "Add minutes to a 24-hour HH:MM time (teacher-assisted).",
-  "code": "import datetime\n\ndef add_minutes(time_str, minutes):\n    time_obj = datetime.datetime.strptime(time_str, '%H:%M')\n    total_minutes = (time_obj.hour * 60 + time_obj.minute) + minutes\n    total_minutes %= 1440  # Take modulo 1440 to handle wrap-around\n    new_time = time_obj.replace(hour=total_minutes // 60, minute=total_minutes % 60)\n    return new_time.strftime('%H:%M')",
+  "version": 2,
+  "description": "Add minutes to a 24-hour HH:MM time (tool adapter).",
+  "code": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
   "triggers": [
     "what time is",
     "plus",
@@ -100,21 +100,20 @@
     "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
   },
   "provenance": {
-    "stage": "teacher-assisted",
-    "teacher_model": "Qwen2.5-3B-Instruct (4-bit, local)",
-    "student_model": "byjameson/atom-zero-1.5b + s23",
+    "stage": "tool-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + tool-adapter-v26",
     "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
-    "attempts": 3,
+    "attempts": 1,
     "discovery": {
       "passed": 3,
       "total": 20,
       "rate": 0.15
     },
-    "created_at": "2026-12-12T21:25:50.996325+00:00",
+    "created_at": "2026-12-12T22:48:33.135584+00:00",
     "loop": "v26",
     "hidden_tests": 28,
     "last_error": null
   },
   "status": "accepted",
-  "code_sha256": "b9c3655ef405bd7eb8d752bb7148f5d29e2358c7e83e0f350cdbac912836eb93"
+  "code_sha256": "83911839a73dffc32ddec38c40daf15f156a527eab0794931bf44ddd74ca36f8"
 }

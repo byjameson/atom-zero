@@ -1,5 +1,10 @@
 # Pass: v26 teacher-assisted tool synthesis (not self-generated)
 
+**Superseded by the tool-adapter stage:** Atom Zero's tool adapter later
+proposed the accepted tool on its first attempt and holdout17 passed 100/100
+(`docs/PASS_SKILL_V26_TOOL_ADAPTER.md`). The teacher-assisted result below
+remains as history.
+
 Status: **teacher-assisted gate passed 2026-12-13.** Atom Zero did not write the
 accepted tool itself; a local Qwen2.5-3B-Instruct teacher proposed it, and the
 Atom Zero sandbox/hidden tests/registry/gate accepted it. This is not a

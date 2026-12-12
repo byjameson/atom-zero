@@ -1,0 +1,748 @@
+{
+  "loop": "v26 Atom Zero tool-adapter proposal",
+  "stage": "tool-adapter",
+  "adapter": "byjameson/atom-zero-1.5b + tool-adapter-v26",
+  "discovery": {
+    "passed": 3,
+    "total": 20,
+    "rate": 0.15
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at adding minutes to a 24-hour HH:MM time.\nWrite only the function, no explanation:\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    ...\n\nRules: return zero-padded HH:MM, wrap past midnight, no network and no files.\nYou may import from datetime. Examples:\nadd_minutes(\"09:15\", 40) -> \"09:55\"\nadd_minutes(\"23:50\", 20) -> \"00:10\"\nadd_minutes(\"00:05\", 5) -> \"00:10\"\n",
+      "output": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
+      "code": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
+      "failures": [],
+      "error": null,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "accepted": true,
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      }
+    }
+  ],
+  "accepted": true,
+  "registry": {
+    "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry\\time_add_minutes.json",
+    "status": "accepted",
+    "code_sha256": "83911839a73dffc32ddec38c40daf15f156a527eab0794931bf44ddd74ca36f8"
+  },
+  "holdout17": {
+    "total": 100,
+    "passed": 100,
+    "rate": 1.0,
+    "rows": [
+      {
+        "id": "time-holdout17-000",
+        "prompt": "What time is 03:47 plus 66 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:53",
+        "expected": "04:53",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-001",
+        "prompt": "What time is 17:38 plus 91 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:09",
+        "expected": "19:09",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-002",
+        "prompt": "What time is 07:08 plus 237 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:05",
+        "expected": "11:05",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-003",
+        "prompt": "What time is 13:13 plus 109 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:02",
+        "expected": "15:02",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-004",
+        "prompt": "What time is 04:25 plus 83 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:48",
+        "expected": "05:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-005",
+        "prompt": "What time is 04:38 plus 96 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:14",
+        "expected": "06:14",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-006",
+        "prompt": "What time is 06:01 plus 208 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:29",
+        "expected": "09:29",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-007",
+        "prompt": "What time is 07:04 plus 48 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:52",
+        "expected": "07:52",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-008",
+        "prompt": "What time is 13:57 plus 161 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:38",
+        "expected": "16:38",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-009",
+        "prompt": "What time is 22:52 plus 66 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:58",
+        "expected": "23:58",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-010",
+        "prompt": "What time is 05:57 plus 259 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:16",
+        "expected": "10:16",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-011",
+        "prompt": "What time is 16:44 plus 138 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:02",
+        "expected": "19:02",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-012",
+        "prompt": "What time is 19:14 plus 229 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:03",
+        "expected": "23:03",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-013",
+        "prompt": "What time is 04:12 plus 6 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:18",
+        "expected": "04:18",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-014",
+        "prompt": "What time is 09:40 plus 133 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:53",
+        "expected": "11:53",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-015",
+        "prompt": "What time is 02:33 plus 273 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:06",
+        "expected": "07:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-016",
+        "prompt": "What time is 08:46 plus 63 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:49",
+        "expected": "09:49",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-017",
+        "prompt": "What time is 18:26 plus 85 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:51",
+        "expected": "19:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-018",
+        "prompt": "What time is 06:23 plus 35 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:58",
+        "expected": "06:58",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-019",
+        "prompt": "What time is 01:27 plus 249 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:36",
+        "expected": "05:36",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-020",
+        "prompt": "What time is 11:10 plus 193 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:23",
+        "expected": "14:23",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-021",
+        "prompt": "What time is 08:53 plus 197 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:10",
+        "expected": "12:10",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-022",
+        "prompt": "What time is 16:42 plus 89 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:11",
+        "expected": "18:11",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-023",
+        "prompt": "What time is 07:11 plus 158 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:49",
+        "expected": "09:49",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-024",
+        "prompt": "What time is 18:12 plus 274 minutes? End with 'Answer: HH:MM'.",
+        "got": "22:46",
+        "expected": "22:46",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-025",
+        "prompt": "What time is 13:01 plus 113 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:54",
+        "expected": "14:54",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-026",
+        "prompt": "What time is 06:03 plus 165 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:48",
+        "expected": "08:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-027",
+        "prompt": "What time is 11:43 plus 204 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:07",
+        "expected": "15:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-028",
+        "prompt": "What time is 03:31 plus 76 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:47",
+        "expected": "04:47",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-029",
+        "prompt": "What time is 23:31 plus 266 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:57",
+        "expected": "03:57",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-030",
+        "prompt": "What time is 06:34 plus 229 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:23",
+        "expected": "10:23",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-031",
+        "prompt": "What time is 18:27 plus 81 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:48",
+        "expected": "19:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-032",
+        "prompt": "What time is 21:26 plus 124 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:30",
+        "expected": "23:30",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-033",
+        "prompt": "What time is 14:55 plus 150 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:25",
+        "expected": "17:25",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-034",
+        "prompt": "What time is 14:14 plus 120 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:14",
+        "expected": "16:14",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-035",
+        "prompt": "What time is 01:00 plus 222 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:42",
+        "expected": "04:42",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-036",
+        "prompt": "What time is 13:43 plus 282 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:25",
+        "expected": "18:25",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-037",
+        "prompt": "What time is 08:28 plus 70 minutes? End with 'Answer: HH:MM'.",
+        "got": "09:38",
+        "expected": "09:38",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-038",
+        "prompt": "What time is 21:33 plus 258 minutes? End with 'Answer: HH:MM'.",
+        "got": "01:51",
+        "expected": "01:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-039",
+        "prompt": "What time is 00:41 plus 233 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:34",
+        "expected": "04:34",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-040",
+        "prompt": "What time is 11:43 plus 184 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:47",
+        "expected": "14:47",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-041",
+        "prompt": "What time is 02:14 plus 206 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:40",
+        "expected": "05:40",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-042",
+        "prompt": "What time is 06:35 plus 52 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:27",
+        "expected": "07:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-043",
+        "prompt": "What time is 19:08 plus 60 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:08",
+        "expected": "20:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-044",
+        "prompt": "What time is 21:41 plus 151 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:12",
+        "expected": "00:12",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-045",
+        "prompt": "What time is 16:38 plus 228 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:26",
+        "expected": "20:26",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-046",
+        "prompt": "What time is 02:09 plus 99 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:48",
+        "expected": "03:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-047",
+        "prompt": "What time is 05:51 plus 266 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:17",
+        "expected": "10:17",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-048",
+        "prompt": "What time is 02:28 plus 259 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:47",
+        "expected": "06:47",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-049",
+        "prompt": "What time is 10:32 plus 246 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:38",
+        "expected": "14:38",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-050",
+        "prompt": "What time is 23:50 plus 200 minutes? End with 'Answer: HH:MM'.",
+        "got": "03:10",
+        "expected": "03:10",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-051",
+        "prompt": "What time is 12:48 plus 204 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:12",
+        "expected": "16:12",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-052",
+        "prompt": "What time is 22:04 plus 168 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:52",
+        "expected": "00:52",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-053",
+        "prompt": "What time is 07:50 plus 271 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:21",
+        "expected": "12:21",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-054",
+        "prompt": "What time is 10:36 plus 294 minutes? End with 'Answer: HH:MM'.",
+        "got": "15:30",
+        "expected": "15:30",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-055",
+        "prompt": "What time is 16:23 plus 268 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:51",
+        "expected": "20:51",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-056",
+        "prompt": "What time is 02:53 plus 170 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:43",
+        "expected": "05:43",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-057",
+        "prompt": "What time is 03:41 plus 203 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:04",
+        "expected": "07:04",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-058",
+        "prompt": "What time is 09:25 plus 236 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:21",
+        "expected": "13:21",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-059",
+        "prompt": "What time is 04:47 plus 46 minutes? End with 'Answer: HH:MM'.",
+        "got": "05:33",
+        "expected": "05:33",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-060",
+        "prompt": "What time is 12:15 plus 31 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:46",
+        "expected": "12:46",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-061",
+        "prompt": "What time is 04:19 plus 246 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:25",
+        "expected": "08:25",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-062",
+        "prompt": "What time is 20:12 plus 11 minutes? End with 'Answer: HH:MM'.",
+        "got": "20:23",
+        "expected": "20:23",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-063",
+        "prompt": "What time is 21:48 plus 79 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:07",
+        "expected": "23:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-064",
+        "prompt": "What time is 19:36 plus 243 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:39",
+        "expected": "23:39",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-065",
+        "prompt": "What time is 00:29 plus 8 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:37",
+        "expected": "00:37",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-066",
+        "prompt": "What time is 07:04 plus 62 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:06",
+        "expected": "08:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-067",
+        "prompt": "What time is 13:02 plus 29 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:31",
+        "expected": "13:31",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-068",
+        "prompt": "What time is 23:52 plus 136 minutes? End with 'Answer: HH:MM'.",
+        "got": "02:08",
+        "expected": "02:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-069",
+        "prompt": "What time is 15:53 plus 175 minutes? End with 'Answer: HH:MM'.",
+        "got": "18:48",
+        "expected": "18:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-070",
+        "prompt": "What time is 10:25 plus 182 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:27",
+        "expected": "13:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-071",
+        "prompt": "What time is 06:49 plus 17 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:06",
+        "expected": "07:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-072",
+        "prompt": "What time is 11:44 plus 294 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:38",
+        "expected": "16:38",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-073",
+        "prompt": "What time is 06:01 plus 169 minutes? End with 'Answer: HH:MM'.",
+        "got": "08:50",
+        "expected": "08:50",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-074",
+        "prompt": "What time is 16:07 plus 61 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:08",
+        "expected": "17:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-075",
+        "prompt": "What time is 11:04 plus 32 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:36",
+        "expected": "11:36",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-076",
+        "prompt": "What time is 19:12 plus 291 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:03",
+        "expected": "00:03",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-077",
+        "prompt": "What time is 05:34 plus 131 minutes? End with 'Answer: HH:MM'.",
+        "got": "07:45",
+        "expected": "07:45",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-078",
+        "prompt": "What time is 21:28 plus 206 minutes? End with 'Answer: HH:MM'.",
+        "got": "00:54",
+        "expected": "00:54",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-079",
+        "prompt": "What time is 20:53 plus 254 minutes? End with 'Answer: HH:MM'.",
+        "got": "01:07",
+        "expected": "01:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-080",
+        "prompt": "What time is 23:33 plus 93 minutes? End with 'Answer: HH:MM'.",
+        "got": "01:06",
+        "expected": "01:06",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-081",
+        "prompt": "What time is 07:52 plus 183 minutes? End with 'Answer: HH:MM'.",
+        "got": "10:55",
+        "expected": "10:55",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-082",
+        "prompt": "What time is 12:37 plus 128 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:45",
+        "expected": "14:45",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-083",
+        "prompt": "What time is 06:24 plus 19 minutes? End with 'Answer: HH:MM'.",
+        "got": "06:43",
+        "expected": "06:43",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-084",
+        "prompt": "What time is 08:53 plus 255 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:08",
+        "expected": "13:08",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-085",
+        "prompt": "What time is 16:14 plus 190 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:24",
+        "expected": "19:24",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-086",
+        "prompt": "What time is 10:41 plus 146 minutes? End with 'Answer: HH:MM'.",
+        "got": "13:07",
+        "expected": "13:07",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-087",
+        "prompt": "What time is 08:37 plus 190 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:47",
+        "expected": "11:47",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-088",
+        "prompt": "What time is 16:09 plus 219 minutes? End with 'Answer: HH:MM'.",
+        "got": "19:48",
+        "expected": "19:48",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-089",
+        "prompt": "What time is 10:02 plus 281 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:43",
+        "expected": "14:43",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-090",
+        "prompt": "What time is 10:55 plus 112 minutes? End with 'Answer: HH:MM'.",
+        "got": "12:47",
+        "expected": "12:47",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-091",
+        "prompt": "What time is 21:20 plus 299 minutes? End with 'Answer: HH:MM'.",
+        "got": "02:19",
+        "expected": "02:19",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-092",
+        "prompt": "What time is 12:55 plus 84 minutes? End with 'Answer: HH:MM'.",
+        "got": "14:19",
+        "expected": "14:19",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-093",
+        "prompt": "What time is 10:34 plus 82 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:56",
+        "expected": "11:56",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-094",
+        "prompt": "What time is 11:56 plus 253 minutes? End with 'Answer: HH:MM'.",
+        "got": "16:09",
+        "expected": "16:09",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-095",
+        "prompt": "What time is 00:45 plus 195 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:00",
+        "expected": "04:00",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-096",
+        "prompt": "What time is 00:02 plus 271 minutes? End with 'Answer: HH:MM'.",
+        "got": "04:33",
+        "expected": "04:33",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-097",
+        "prompt": "What time is 10:33 plus 63 minutes? End with 'Answer: HH:MM'.",
+        "got": "11:36",
+        "expected": "11:36",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-098",
+        "prompt": "What time is 15:19 plus 128 minutes? End with 'Answer: HH:MM'.",
+        "got": "17:27",
+        "expected": "17:27",
+        "passed": true
+      },
+      {
+        "id": "time-holdout17-099",
+        "prompt": "What time is 21:38 plus 132 minutes? End with 'Answer: HH:MM'.",
+        "got": "23:50",
+        "expected": "23:50",
+        "passed": true
+      }
+    ]
+  }
+}

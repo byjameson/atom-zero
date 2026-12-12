@@ -1,10 +1,9 @@
 # Reject: v26 self-tooling loop (time.add_minutes)
 
-**Superseded for the teacher-assisted stage:** a local Qwen2.5-3B-Instruct
-teacher produced the accepted tool and holdout16 passed 100/100. That is
-teacher-assisted, not Atom Zero self-generated; see
-`docs/PASS_SKILL_V26_TEACHER_TOOLING.md`. The self-generated rejection below
-remains valid.
+**Superseded by the tool-adapter stage:** after training a tool adapter, Atom
+Zero proposed the accepted tool on its first attempt and holdout17 passed
+100/100 (`docs/PASS_SKILL_V26_TOOL_ADAPTER.md`). The raw-s23 rejection below
+remains valid history.
 
 Status: **rejected 2026-12-13.** The loop and gate were implemented, but Atom
 Zero 1.5B did not produce a correct tool in 4 attempts. No tool was accepted,
