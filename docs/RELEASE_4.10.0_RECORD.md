@@ -1,9 +1,8 @@
 # Atom Zero 4.10.0 release record
 
-Status: **published** on GitHub, PyPI, Hugging Face and the site; ModelScope
-v14 verified and v16 upload in progress at the time of this record. This is a
-filtered parser-hardened verifier pipeline, not a new single adapter. No
-ASI/RSI, general-safety or hosted-demo claim.
+Status: **published** on GitHub, PyPI, Hugging Face, ModelScope and the site.
+This is a filtered parser-hardened verifier pipeline, not a new single adapter.
+No ASI/RSI, general-safety or hosted-demo claim.
 
 ## Release identity
 
@@ -44,8 +43,12 @@ holdout. This is disclosed.
 | Hugging Face v16 | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | card updated for 4.10.0; adapter SHA unchanged (`055221fe...`) |
 | Hugging Face base | https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23 | card points to 4.10.0 |
 | ModelScope v14 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v14-s13 | adapter SHA-256 matches staged manifest; README updated |
-| ModelScope v16 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | upload in progress |
+| ModelScope v16 | https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v16-hard-s17 | adapter SHA-256 matches staged manifest; README updated |
 | Site | https://byjameson.github.io/atom-zero/ | live page serves 4.10.0 hero, stats, release cards and roadmap |
+
+ModelScope.ai mirrors resolve to the same repositories:
+`https://modelscope.ai/models/byjameson/atom-zero-1.5b-instruction-v14-s13` and
+`.../v16-hard-s17`.
 
 ## Social
 

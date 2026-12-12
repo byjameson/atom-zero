@@ -28,8 +28,9 @@
   adapter, model-weight change, general-safety result or ASI/RSI claim. The raw
   adapters are unsafe without the safety layer.
 - **Verification:** **2525 tests pass**; the wheel and source distribution build
-  and install cleanly. 4.10.0 is the current public release; 4.9.0 remains the
-  previous verifier pipeline.
+  and install cleanly. GitHub, PyPI, Hugging Face and ModelScope are published.
+  4.10.0 is the current public release; 4.9.0 remains the previous verifier
+  pipeline.
 
 ## atomzero 4.9.0 - 2026-12-12
 

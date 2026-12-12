@@ -61,8 +61,8 @@ The deterministic verifier pipeline:
   live-demo link; adapter weights unchanged.
 - [x] GitHub release/tag `v4.10.0`, PyPI `atomzero==4.10.0`, site deployed on
   `gh-pages`.
-- [x] ModelScope v14 mirror verified with matching SHA; v16 upload in progress
-  at the time of this checklist.
+- [x] ModelScope v14/v16 mirrors verified with matching adapter SHAs and
+  updated cards.
 - [x] New dev.to/LinkedIn/X posts (not edits) with routed examples and the
   sampling ablation; bios updated where they said 4.9.0.
 - [x] Reddit r/LLMDevs and r/LocalLLM posts. Medium skipped while restricted;
