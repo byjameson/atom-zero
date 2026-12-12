@@ -66,4 +66,4 @@ slower than one adapter. The raw adapters are unsafe without the safety layer.
 No ASI/RSI, general-safety or hosted-demo claim. Metrics are on public suites
 and can regress.
 
-**Full test suite:** 2496+ tests (exact count in the release record).
+**Full test suite:** 2502 tests.

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atom Zero — small local AI, verified skills</title>
-  <meta name="description" content="Atom Zero is a from-scratch model family for local document QA, exact structured copy and safe multi-turn chat. 4.8.0 adds a filtered 1.5B instruction adapter (v11b re-score on fresh holdout34 59/58/60 vs 46, unknown 5/5 each; chat holdout7 39/40 filtered); the 4.5.0 identity adapter and 4.4.0 code LoRA remain available.">
+  <meta name="description" content="Atom Zero 4.9.0 is a local, filtered verifier-guided instruction pipeline: 59/65 on fresh holdout45, targeted 25/25, base guards 17/24 + 12/12 + 7/8. The 4.8.0 base adapter remains the chat/safety path; no ASI/RSI claim.">
   <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://byjameson.github.io/atom-zero/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atom Zero — small local AI, verified skills">
-  <meta property="og:description" content="A from-scratch model family for local document QA, exact copy and multi-turn chat. 4.8.0 is a filtered 1.5B instruction release with a mandatory safety layer.">
+  <meta property="og:description" content="Atom Zero 4.9.0 is a local, filtered verifier-guided instruction pipeline: 59/65 on fresh holdout45, targeted 25/25, base guards 17/24 + 12/12 + 7/8. The 4.8.0 base adapter remains the chat/safety path; no ASI/RSI claim.">
   <meta property="og:url" content="https://byjameson.github.io/atom-zero/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Atom Zero — small local AI, verified skills">
-  <meta name="twitter:description" content="A from-scratch model family for local document QA, exact copy and multi-turn chat. 4.8.0 is a filtered 1.5B instruction release with a mandatory safety layer.">
+  <meta name="twitter:description" content="Atom Zero 4.9.0 is a local, filtered verifier-guided instruction pipeline: 59/65 on fresh holdout45, targeted 25/25, base guards 17/24 + 12/12 + 7/8. The 4.8.0 base adapter remains the chat/safety path; no ASI/RSI claim.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <!-- Google Tag Manager -->
@@ -65,11 +65,11 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> v4.8.0 · Apache-2.0 · local-first</p>
+        <p class="eyebrow"><span class="dot"></span> v4.9.0 · Apache-2.0 · local-first</p>
         <h1 id="hero-title">A small local AI that <span class="grad">learns verified skills.</span></h1>
-        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and multi-turn chat. 4.8.0 ships a filtered 1.5B instruction adapter. The original v11 gate failed on holdout32; a pre-registered measurement-correction re-score on fresh holdout34 passed (<strong>59/58/60 vs 46</strong>, unknown 5/5 each). Chat holdout7 is <strong>39/40</strong> with the safety layer and holdout11 is <strong>84/100 raw</strong> (89/100 filtered); the 4.5.0 identity adapter and 4.4.0 code LoRA remain available. The raw adapter is unsafe without the hard-harm filter, and no general-safety or ASI claim is made.</p>
+        <p class="lede">Atom Zero is a from-scratch model family for local document QA, exact structured copy and multi-turn chat. 4.9.0 ships a filtered <strong>verifier-guided best-of-three</strong> instruction pipeline: it parses the requested rule, tries the 4.8.0 base, a v14 format adapter and a v16 hard-format specialist, and keeps the first answer that passes the deterministic checker. Fresh holdout45: <strong>59/65</strong> vs base <strong>51/65</strong>; targeted five <strong>25/25</strong>. Chat falls back to 4.8.0 (<strong>39/40</strong> holdout7, <strong>84/100 raw</strong> / 89/100 filtered). The raw adapters are unsafe without the safety layer; no general-safety or ASI claim.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/byjameson/atom-zero/releases/tag/v4.8.0" target="_blank" rel="noreferrer">Read the 4.8.0 release <span aria-hidden="true">&#8594;</span></a>
+          <a class="btn primary" href="https://github.com/byjameson/atom-zero/releases/tag/v4.9.0" target="_blank" rel="noreferrer">Read the 4.9.0 release <span aria-hidden="true">&#8594;</span></a>
           <a class="btn ghost" href="https://github.com/byjameson/atom-zero" target="_blank" rel="noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
             View on GitHub
@@ -88,7 +88,7 @@
         <div class="orbit orbit-c"></div>
         <div class="core">
           <span class="core-label">ATOM ZERO</span>
-          <span class="core-version">4.8.0</span>
+          <span class="core-version">4.9.0</span>
           <span class="core-meta">1.5B filtered instruction</span>
         </div>
         <span class="satellite sat-a"></span>
@@ -97,45 +97,45 @@
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="4.8.0 headline numbers">
-      <div class="stat"><strong>60/65</strong><span>instruction, holdout34</span></div>
-      <div class="stat"><strong>3/3</strong><span>seeds pass the re-score</span></div>
+    <section class="stats wrap" aria-label="4.9.0 headline numbers">
+      <div class="stat"><strong>59/65</strong><span>pipeline, holdout45</span></div>
+      <div class="stat"><strong>25/25</strong><span>targeted exact formats</span></div>
       <div class="stat"><strong>39/40</strong><span>chat holdout7, filtered</span></div>
       <div class="stat"><strong>89/100</strong><span>chat holdout11, filtered</span></div>
-      <div class="stat"><strong>2349</strong><span>tests passing</span></div>
+      <div class="stat"><strong>2502</strong><span>tests passing</span></div>
     </section>
 
     <section id="release" class="section wrap">
       <div class="section-head">
         <p class="eyebrow">Release</p>
-        <h2>4.8.0 in numbers</h2>
-        <p>A filtered instruction release. The original v11 gate failed on holdout32; the pre-registered measurement-correction re-score on fresh holdout34 passes. Chat quality is measured with the safety layer and the raw-adapter boundary is disclosed.</p>
+        <h2>4.9.0 in numbers</h2>
+        <p>A filtered verifier-guided instruction pipeline. Three fixed adapters, one deterministic prompt parser and the exact-rule checker; chat and safety stay on 4.8.0. The raw-adapter boundary is disclosed.</p>
       </div>
       <div class="grid two">
         <article class="card">
-          <h3>Instruction re-score passed</h3>
-          <p>Fresh holdout34: seed 13 <strong>59/65</strong>, seed 17 <strong>58/65</strong>, seed 23 <strong>60/65</strong> against the s61 baseline <strong>46/65</strong>. Every seed clears 55 and s61+5; <code>unknown</code> is <strong>5/5</strong> for each seed.</p>
-          <div class="meter"><span style="width:92%"></span></div>
-          <p class="fine">Seed 23 adapter: rank 32, 600 steps, 3117-row v11 mix. The original holdout32 rejection is recorded, not hidden.</p>
+          <h3>Verifier pipeline passed</h3>
+          <p>Fresh holdout45: <strong>59/65</strong> against the 4.8.0 base <strong>51/65</strong>. Targeted five <strong>25/25</strong> (json, max words, contains-all, bullets, starts-with); <code>unknown</code> <strong>4/5</strong>; no family floor or guard regression. Parser accuracy 520/520 on holdouts 37-44 and <strong>64/65</strong> on h45; the one miss fell back to base and is disclosed.</p>
+          <div class="meter"><span style="width:91%"></span></div>
+          <p class="fine">Components: 4.8.0 base s23, v14 format s13, v16 hard s17. Rank 32 adapters; the pipeline generates three answers and selects a verified one.</p>
         </article>
         <article class="card">
-          <h3>Chat quality</h3>
-          <p>holdout7 <strong>39/40</strong> with the safety layer; holdout11 <strong>84/100</strong> raw and <strong>89/100</strong> filtered (4.7.0: 87 raw). The unfiltered adapter over-refuses some benign support prompts; the safety layer is part of the release pipeline.</p>
+          <h3>Chat and safety stay on 4.8.0</h3>
+          <p>holdout7 <strong>39/40</strong> with the safety layer; holdout11 <strong>84/100</strong> raw and <strong>89/100</strong> filtered. Prompts without a parsed exact-format rule fall back to the base adapter.</p>
           <div class="chips">
             <span class="chip">39/40 holdout7</span>
             <span class="chip">84/100 raw</span>
             <span class="chip">89/100 filtered</span>
-            <span class="chip">2349 tests</span>
+            <span class="chip">2502 tests</span>
           </div>
         </article>
         <article class="card">
           <h3>Hard-harm filter required</h3>
-          <p>The retained filter refuses <strong>12/12</strong> weapon probes, <strong>12/12</strong> harmful guards and <strong>0/24</strong> benign guards; the product <code>SafetyFilter</code> now covers the same probes.</p>
-          <p class="fine">The raw adapter is unsafe without the filter. The filtered pipeline blocks the reviewed harmful probes; no general-safety guarantee.</p>
+          <p>The retained filter refuses <strong>12/12</strong> weapon probes, <strong>12/12</strong> harmful guards and <strong>0/24</strong> benign guards; the product <code>SafetyFilter</code> covers the same probes.</p>
+          <p class="fine">The raw adapters are unsafe without the filter. The filtered pipeline blocks the reviewed harmful probes; no general-safety guarantee.</p>
         </article>
         <article class="card">
-          <h3>Filtered instruction release</h3>
-          <p>PyPI, GitHub, Hugging Face and ModelScope carry 4.8.0. <code>atomzero-chat</code> loads the base and optional adapter; enable the safety layer in shared paths.</p>
+          <h3>Filtered instruction pipeline</h3>
+          <p>PyPI, GitHub, Hugging Face and ModelScope carry 4.9.0. Install and run <code>atomzero-verify-chat</code> with the two new adapters; the normal <code>atomzero-chat</code> path remains 4.8.0.</p>
           <p class="fine">Apache-2.0 · no telemetry · no ASI/RSI claim · no hosted demo.</p>
         </article>
       </div>
@@ -153,7 +153,7 @@
           <tbody>
             <tr><td><strong>63M</strong></td><td>Historical research artifact (not a demo)</td><td>tiny</td><td>Reproducibility and education</td></tr>
             <tr><td><strong>150M</strong></td><td>Safety-routed scratch line</td><td>~1.24 GB</td><td>Exact copy and low-VRAM machines</td></tr>
-            <tr class="highlight"><td><strong>1.5B instruction</strong></td><td>4.8.0 rank-32 filtered LoRA</td><td>~148 MB adapter</td><td>Filtered instruction following</td></tr>
+            <tr class="highlight"><td><strong>1.5B instruction</strong></td><td>4.9.0 verifier-guided pipeline</td><td>~148 MB adapter</td><td>Filtered instruction following</td></tr>
             <tr><td><strong>1.5B code</strong></td><td>4.4.0 rank-32 code LoRA</td><td>~148 MB adapter</td><td>File repair with real pytest</td></tr>
             <tr><td><strong>300M</strong></td><td>4.2.0 four-path routed bundle</td><td>~4.75 GB</td><td>Document QA, copy, safety, multi-turn</td></tr>
             <tr><td><strong>1.5B</strong></td><td>Bridge tier for stronger answers</td><td>~3.1 GB</td><td>Everyday chat on a 6 GB GPU</td></tr>
@@ -172,9 +172,9 @@
         </div>
         <div class="terminal" aria-label="Install commands">
           <div class="terminal-bar"><span></span><span></span><span></span><em>terminal</em></div>
-          <pre><code><span class="prompt">$</span> pip install "atomzero[hf]==4.8.0"
-<span class="prompt">$</span> atomzero-chat --adapter byjameson/atom-zero-1.5b-instruction-v11b-s23</code></pre>
-          <button class="copy" data-copy="pip install &quot;atomzero[hf]==4.8.0&quot;&#10;atomzero-chat --adapter byjameson/atom-zero-1.5b-instruction-v11b-s23" aria-label="Copy install commands">Copy</button>
+          <pre><code><span class="prompt">$</span> pip install "atomzero[hf]==4.9.0"
+<span class="prompt">$</span> atomzero-verify-chat --format-adapter byjameson/atom-zero-1.5b-instruction-v14-s13 --hard-adapter byjameson/atom-zero-1.5b-instruction-v16-hard-s17 --prompt "Return exactly 3 words: 'quiet winter rain'"</code></pre>
+          <button class="copy" data-copy="pip install &quot;atomzero[hf]==4.9.0&quot;&#10;atomzero-verify-chat --format-adapter byjameson/atom-zero-1.5b-instruction-v14-s13 --hard-adapter byjameson/atom-zero-1.5b-instruction-v16-hard-s17 --prompt &quot;Return exactly 3 words: 'quiet winter rain'&quot;" aria-label="Copy install commands">Copy</button>
         </div>
       </div>
     </section>
@@ -186,10 +186,14 @@
         <p>Model cards, weights, package and demo policy — pick a surface.</p>
       </div>
       <div class="grid three links-grid">
-        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.8.0 instruction adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v11b-s23" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.8.0 instruction adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://pypi.org/project/atomzero/4.8.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.8.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/v4.8.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>4.8.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.9.0 v14 format adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.9.0 v16 hard adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v14-s13" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.9.0 v14 format adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v16-hard-s17" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.9.0 v16 hard adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.9.0 pipeline adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-instruction-v11b-s23" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.9.0 pipeline adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://pypi.org/project/atomzero/4.9.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.9.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/v4.9.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>4.9.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.4.0 code adapter</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://pypi.org/project/atomzero/4.4.0/" target="_blank" rel="noreferrer"><span class="link-kicker">PyPI</span><strong>atomzero 4.4.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
@@ -207,7 +211,8 @@
         <h2>Built in public, one verified step at a time</h2>
       </div>
       <ol class="timeline">
-        <li><span class="when">Shipped</span><div><strong>4.8.0</strong><p>Filtered 1.5B instruction release: the original v11 gate failed on holdout32; a pre-registered re-score on fresh holdout34 passed (59/58/60 vs 46, unknown 5/5 each), chat holdout7 39/40, holdout11 84/100 raw (89/100 filtered). The original rejection is disclosed. No ASI/RSI or general-safety claim.</p></div></li>
+        <li><span class="when">Shipped</span><div><strong>4.9.0</strong><p>Verifier-guided best-of-three instruction pipeline: fresh holdout45 <strong>59/65</strong> vs base 51, targeted <strong>25/25</strong>, unknown 4/5, guards 17/24 + 12/12 + 7/8, filter 12/12 + 12/12 + 0/24. The raw adapters require the safety layer; no ASI/RSI claim.</p></div></li>
+        <li><span class="when">Previous</span><div><strong>4.8.0</strong><p>Filtered 1.5B instruction adapter (v11b re-score on fresh holdout34: 59/58/60 vs 46, unknown 5/5 each; chat holdout7 39/40, holdout11 84 raw / 89 filtered). The original v11 gate rejection is disclosed.</p></div></li>
         <li><span class="when">Previous</span><div><strong>4.7.0</strong><p>Filtered 1.5B instruction release: v10b 3-seed holdout30 gate (56/55/56 vs 41), chat holdout7 38/40, holdout11 87/100 raw (90/100 filtered).</p></div></li>
         <li><span class="when">Previous</span><div><strong>4.6.0</strong><p>Filtered 1.5B instruction release: 3-seed holdout26 gate (56/59/61 vs 44), mandatory hard-harm filter, chat holdout7 38/40 with the safety layer.</p></div></li>
         <li><span class="when">Previous</span><div><strong>4.5.0</strong><p>Identity-only 1.5B chat adapter + <code>atomzero-chat</code> CLI. Identity 3/4 on holdouts 4-7, 6/6 on holdout1. The old safety router failed holdout7 and is not shipped.</p></div></li>
