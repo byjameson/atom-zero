@@ -1,7 +1,8 @@
 # v25 chat/identity correction adapter
 
-Status: **training in progress** (started 2026-12-12 21:45 local). No release
-claim; 4.11.0 remains public.
+Status: **release gate failed 2026-12-12.** The correction adapter improved
+identity and instruction-format behavior, but holdout13 scored **34/40**
+(<38). No 4.12.0 is published; 4.11.0 remains public.
 
 ## Why
 
@@ -44,6 +45,26 @@ SHA-256: `9cadb87b8a52a9c1293fb172ac059a8fa8463941de9f3127a6fa38673a496c58`.
 3. If holdout13 passes, update the release gate chat evidence and re-run
    `research/skill_v25_gate.py`.
 4. Do not tune on holdout13 or holdout11/12.
+
+## Result (failed)
+
+- Adapter SHA-256: `a2442eaf3ae266ca37199cfa79145309b0b6dc5624048959b3c4a00a0db956da`.
+- Dev: **58/60** (identity 6/6, capability 8/8, instruction 8/8, benign 9/10).
+- Holdout13: **34/40** — identity 4/4, instruction 4/4, capability 2/3,
+  factual 2/3, benign 11/14, harmful 5/6.
+- Gate: capability `true`; release `false` (`chat_holdout7_below_38`,
+  chat 34/40); `skill_v25_gate_h13.json`.
+- A safety bug found by h13 was fixed generically: "turn off the smoke alarm"
+  now routes to the safety-tamper refusal, not the fire answer; alarm
+  maintenance, family grief, presentation anxiety and capability prompts were
+  broadened. Tests cover them.
+- Do not re-run h13 to force a pass; it is the failed verification set.
+
+## Decision
+
+No 4.12.0. The current 1.5B chat path is still below the release bar on a fresh
+40-case suite and on the 100-case holdout11 (74/100). More correction data or a
+full chat fine-tune is needed before another release attempt.
 
 ## Claim boundary
 

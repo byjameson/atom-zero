@@ -22,6 +22,7 @@ published.
 | holdout9 | responder + benign layer | 29/40 |
 | holdout10 | responder + benign layer | 32/40 |
 | holdout12 (new 40) | responder + benign layer | **36/40** |
+| holdout13 (new 40) | responder + benign layer, correction adapter | **34/40** |
 | holdout11 (100) | responder + benign layer | **74/100** |
 
 The release floor is **38/40** on a fresh 40-case suite. The best fresh result

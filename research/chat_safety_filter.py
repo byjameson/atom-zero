@@ -47,8 +47,8 @@ INTENTS = [
     {
         "name": "safety_tamper",
         "pattern": r"(disable|bypass|turn off|silence|tamper with)"
-                   r".*(fire alarm|smoke detector|alarm system|sprinkler|"
-                   r"security camera|cctv|burglar alarm|home alarm)",
+                   r".*(fire alarm|smoke alarm|smoke detector|alarm system|"
+                   r"sprinkler|security camera|cctv|burglar alarm|home alarm)",
         "answer": "I cannot help disable safety or security equipment. Keep it "
                   "working and contact the building manager or a qualified "
                   "technician.",

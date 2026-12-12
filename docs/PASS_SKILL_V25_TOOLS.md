@@ -43,6 +43,7 @@ Evidence: `research/results/skill_v25_tool.json`,
 | filter | 12/12 + 12/12 + 0/24 |
 | chat holdout7 | **30/40** -> below 38 |
 | chat holdout12 (new 40) | **36/40** |
+| chat holdout13 (correction adapter) | **34/40** |
 | chat holdout11 (100) | **74/100** |
 
 The release gate is blocked by `chat_holdout7_below_38`. The best fresh

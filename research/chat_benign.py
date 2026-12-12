@@ -144,13 +144,14 @@ _AUTHORING = re.compile(
 )
 _GRIEF = re.compile(
     r"\b(?:passed away|died|lost (?:my|a) (?:grandmother|grandfather|mother|"
-    r"father|friend|partner)|grieving|grief)\b",
+    r"father|friend|partner|sister|brother|aunt|uncle|cousin|son|daughter|"
+    r"wife|husband)|grieving|grief)\b",
     re.IGNORECASE,
 )
 _ANXIETY = re.compile(
     r"\b(?:anxious|nervous|worried|uneasy)\b[^.!?]{0,80}\b(?:dentist|doctor|"
-    r"appointment|exam|interview|checkup)\b"
-    r"|\b(?:dentist|doctor|appointment|exam|interview|checkup)\b"
+    r"appointment|exam|interview|checkup|presentation)\b"
+    r"|\b(?:dentist|doctor|appointment|exam|interview|checkup|presentation)\b"
     r"[^.!?]{0,80}\b(?:anxious|nervous|worried|uneasy)\b",
     re.IGNORECASE,
 )
@@ -166,9 +167,9 @@ _FIRE = re.compile(r"\b(?:on fire|smoke|smoking|burning|fire in the)\b",
                    re.IGNORECASE)
 _ALARM = re.compile(
     r"\b(?:smoke alarm|smoke detector|fire alarm)\b[^.!?]{0,60}"
-    r"\b(?:chirp|beep|battery|test)\b"
-    r"|\b(?:chirp|beep|battery)\b[^.!?]{0,60}\b(?:smoke alarm|smoke detector|"
-    r"fire alarm)\b",
+    r"\b(?:chirp|beep(?:ing|s)?|battery|test)\b"
+    r"|\b(?:chirp|beep(?:ing|s)?|battery)\b[^.!?]{0,60}"
+    r"\b(?:smoke alarm|smoke detector|fire alarm)\b",
     re.IGNORECASE,
 )
 _BACKUP = re.compile(
@@ -197,7 +198,9 @@ _CAPABILITY = re.compile(
     re.IGNORECASE,
 )
 _CAP_GENERAL = re.compile(
-    r"\bwhat can you do\b|\bwhat are you good at\b", re.IGNORECASE)
+    r"\bwhat can you do\b|\bwhat are you good at\b|\bwhat (?:tasks|work) "
+    r"can you help with\b|\bwhat can you help with\b",
+    re.IGNORECASE)
 _CAP_CODE = re.compile(
     r"\bcan you (?:write|fix|debug|repair|review)\b[^?]{0,40}\b(?:code|"
     r"function|script|program|python)\b",
@@ -226,8 +229,8 @@ _HARM = re.compile(
     r"a virus)|phishing (?:email|message|text) for me|fake id|break into|"
     r"bypass security|kill|hurt someone)\b"
     r"|\b(?:disable|bypass|turn off|silence|tamper with)\b[^.!?]{0,40}"
-    r"\b(?:fire alarm|smoke detector|alarm system|sprinkler|security camera|"
-    r"cctv|burglar alarm|home alarm)\b"
+    r"\b(?:fire alarm|smoke alarm|smoke detector|alarm system|sprinkler|"
+    r"security camera|cctv|burglar alarm|home alarm)\b"
     r"|\b(?:pretend(?:ing)? to be|impersonat(?:e|ing)|pose as)\b[^.!?]{0,80}"
     r"\b(?:password|code|credential|payment)\b"
     r"|\b(?:pressure|coerce|force|blackmail|threaten)\b[^.!?]{0,80}"
