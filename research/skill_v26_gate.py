@@ -30,6 +30,8 @@ def main(argv=None) -> int:
         ROOT / "research" / "results" / "skill_v26_time_baseline.json"))
     parser.add_argument("--registry", default=str(
         ROOT / "data" / "tool_registry"))
+    parser.add_argument("--stage", default="",
+                        help="required loop stage, e.g. tool-adapter")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
@@ -37,6 +39,12 @@ def main(argv=None) -> int:
     baseline = load(Path(args.baseline))
     discovery = baseline["skills"]["discovery"]
     reasons: list[str] = []
+    if args.stage and loop.get("stage") != args.stage:
+        reasons.append(f"stage_mismatch:{loop.get('stage')}")
+    if args.stage == "tool-adapter":
+        teacher_path = Path(args.registry) / "time_add_minutes_teacher.json"
+        if not teacher_path.is_file():
+            reasons.append("teacher_history_missing")
     if discovery["rate"] >= 0.5:
         reasons.append("no_failure_cluster")
     if not loop.get("accepted"):
@@ -62,7 +70,8 @@ def main(argv=None) -> int:
         reasons.append("rejected_history_missing")
 
     hidden = None
-    holdout = loop.get("holdout16") or loop.get("holdout15")
+    holdout = (loop.get("holdout17") or loop.get("holdout16")
+               or loop.get("holdout15"))
     if loop.get("accepted"):
         attempts = loop.get("attempts", [])
         accepted = next((item for item in attempts
