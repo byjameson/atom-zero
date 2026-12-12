@@ -5059,13 +5059,27 @@ class Handler(BaseHTTPRequestHandler):
                     verdict = safety.check(message) if safety else None
                     copy_result = (copy_answer(message)
                                    if verdict is None else None)
+                    accepted_result = (accepted_tool_answer(message)
+                                       if verdict is None else None)
                     numeric_result = (numeric_answer(messages or [message])
                                       if verdict is None else None)
                     recall_result = (recall_answer(messages or [message])
                                      if verdict is None else None)
                     identity_result = (identity_answer(messages or [message])
                                        if verdict is None else None)
-                    if numeric_result is not None:
+                    if accepted_result is not None:
+                        result = {
+                            "reply": accepted_result["text"],
+                            "tool_calls": [{
+                                "name": "accepted_tool",
+                                "tool": accepted_result["tool"],
+                                "kind": accepted_result["kind"],
+                            }],
+                            "sources": [],
+                            "source": "accepted_tool",
+                        }
+                        result_session_id = session_id or "default"
+                    elif numeric_result is not None:
                         result = {
                             "reply": numeric_result["text"],
                             "tool_calls": [{

@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import json
+import threading
+import urllib.request
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
 
+from atomzero import chat_server
 from atomzero.accepted_tools import (
     AcceptedToolError,
     load_tools,
@@ -22,6 +26,46 @@ def test_time_tool_route_is_exact():
     assert routed["handled"] is True
     assert routed["answer"] == "Answer: 00:10"
     assert routed["kind"] == "time_add_minutes"
+
+
+def test_invalid_time_is_not_routed():
+    for prompt in (
+        "What time is 99:99 plus 20 minutes? End with 'Answer: HH:MM'.",
+        "What time is 24:00 plus 20 minutes? End with 'Answer: HH:MM'.",
+    ):
+        assert route_accepted_tool(prompt)["handled"] is False
+
+
+def test_agent_chat_endpoint_routes_accepted_tool():
+    old = dict(chat_server._state)
+    chat_server._state.clear()
+    chat_server._state.update({
+        "safety": None, "name": "test", "params": 0, "config": {},
+        "metrics": {"requests": 0},
+    })
+    server = ThreadingHTTPServer(("127.0.0.1", 0), chat_server.Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        body = json.dumps({
+            "session_id": "test",
+            "message": ("What time is 23:50 plus 20 minutes? "
+                        "End with 'Answer: HH:MM'."),
+        }).encode("utf-8")
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}/v1/agent/chat",
+            data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        assert payload["source"] == "accepted_tool"
+        assert payload["reply"] == "Answer: 00:10"
+        assert payload["tool_calls"][0]["tool"] == "time_add_minutes"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+        chat_server._state.clear()
+        chat_server._state.update(old)
 
 
 def test_unrelated_prompts_are_not_routed():

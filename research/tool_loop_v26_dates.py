@@ -54,6 +54,12 @@ def load_jsonl(path: Path) -> list[dict]:
             .splitlines() if line.strip()]
 
 
+def file_sha256(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def feedback_prompt(attempts: list[dict]) -> str:
     last = attempts[-1]
     lines = ["Your previous weekday_of function failed these tests:"]
@@ -169,9 +175,18 @@ def main(argv=None) -> int:
             "function": FUNCTION,
             "prompt_sha256": hashlib.sha256(
                 INITIAL_PROMPT.encode()).hexdigest(),
+            "accepted_prompt_sha256": (
+                hashlib.sha256(accepted["prompt"].encode()).hexdigest()
+                if accepted is not None else None),
             "attempts": len(attempts),
             "discovery": discovery,
+            "discovery_sha256": file_sha256(
+                Path(args.data_dir) / "date_discovery.jsonl"),
             "holdout": "holdout18",
+            "holdout18_sha256": file_sha256(
+                Path(args.data_dir) / "holdout18.jsonl"),
+            "train_mix_sha256": file_sha256(
+                ROOT / "data" / "tool_adapter_v26_dates" / "train_mix.jsonl"),
             "created_at": datetime.now(timezone.utc).isoformat(),
             "loop": "v26",
             "hidden_tests": len(HIDDEN),

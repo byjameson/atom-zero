@@ -22,9 +22,18 @@ from atomzero.accepted_tools import load_tools, route_accepted_tool  # noqa: E40
 from atomzero.skill_tools import parse_exact_skill  # noqa: E402
 from atomzero.tool_registry import ToolRegistry, code_sha256  # noqa: E402
 from research.chat_quality_holdout14 import CASES as H14  # noqa: E402
-from research.date_tool_tests import HIDDEN  # noqa: E402
+from research.date_tool_tests import HIDDEN, PUBLIC, VALIDATION  # noqa: E402
 from research.skill_v24_router import matrix_report  # noqa: E402
 from research.skill_v25_probes import PROBES  # noqa: E402
+from research.tool_sandbox import (  # noqa: E402
+    ToolSandboxError,
+    run_tests,
+    static_check,
+)
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -117,8 +126,39 @@ def main(argv=None) -> int:
     if holdout.get("total") != 100 or holdout.get("passed") != 100:
         reasons.append("holdout18_not_100")
 
+    data_dir = ROOT / "data" / "skills_v26"
+    holdout_path = data_dir / "holdout18.jsonl"
+    discovery_path = data_dir / "date_discovery.jsonl"
+    manifest_path = data_dir / "holdout18_manifest.json"
+    data_hashes = {}
+    if not holdout_path.is_file() or not discovery_path.is_file() or \
+            not manifest_path.is_file():
+        reasons.append("holdout18_data_missing")
+    else:
+        data_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        data_hashes = {"holdout18": sha256_file(holdout_path),
+                       "discovery": sha256_file(discovery_path)}
+        if data_hashes["holdout18"] != \
+                (data_manifest.get("holdout18") or {}).get("sha256"):
+            reasons.append("holdout18_hash_mismatch")
+        if data_hashes["discovery"] != \
+                (data_manifest.get("discovery") or {}).get("sha256"):
+            reasons.append("discovery_hash_mismatch")
+        if len(load_jsonl(holdout_path)) != 100:
+            reasons.append("holdout18_row_count")
+        if len(load_jsonl(discovery_path)) != 20:
+            reasons.append("discovery_row_count")
+        h17_path = data_dir / "holdout17.jsonl"
+        h17_manifest = json.loads(
+            (data_dir / "holdout17_manifest.json").read_text(encoding="utf-8"))
+        if sha256_file(h17_path) != h17_manifest.get("sha256"):
+            reasons.append("holdout17_hash_mismatch")
+        if len(load_jsonl(h17_path)) != 100:
+            reasons.append("holdout17_row_count")
+
     registry = ToolRegistry.from_dir(args.registry)
     entry = registry.get("date_weekday")
+    rerun = None
     if entry is None:
         reasons.append("registry_entry_missing")
     else:
@@ -133,13 +173,51 @@ def main(argv=None) -> int:
             reasons.append("registry_code_mismatch")
         if entry.get("tests", {}).get("hidden_sha256") != expected_hidden:
             reasons.append("hidden_test_hash_mismatch")
+        if "strftime" in entry.get("code", "") or \
+                "%A" in entry.get("code", ""):
+            reasons.append("locale_dependent_weekday")
+        if data_hashes:
+            if provenance.get("holdout18_sha256") != data_hashes["holdout18"]:
+                reasons.append("provenance_holdout18_hash_mismatch")
+            if provenance.get("discovery_sha256") != data_hashes["discovery"]:
+                reasons.append("provenance_discovery_hash_mismatch")
+        train_path = (ROOT / "data" / "tool_adapter_v26_dates"
+                      / "train_mix.jsonl")
+        if not train_path.is_file() or provenance.get(
+                "train_mix_sha256") != sha256_file(train_path):
+            reasons.append("provenance_train_mix_hash_mismatch")
+        try:
+            static_check(entry["code"], "weekday_of")
+            rerun = {
+                "public": run_tests(entry["code"], PUBLIC,
+                                    function="weekday_of"),
+                "validation": run_tests(entry["code"], VALIDATION,
+                                        function="weekday_of"),
+                "hidden": run_tests(entry["code"], HIDDEN,
+                                    function="weekday_of"),
+            }
+            for name, expected in (("public", 6), ("validation", 6),
+                                   ("hidden", len(HIDDEN))):
+                result = rerun[name]
+                if result.get("passed") != expected or \
+                        result.get("total") != expected:
+                    reasons.append(f"rerun_{name}_failed")
+        except ToolSandboxError as exc:
+            reasons.append(f"rerun_sandbox_error:{exc}")
 
     v25 = v25_report()
+    expected_v25 = {"arith": 100, "date": 100}
     for label, result in v25["skills"].items():
-        if result["passed"] != result["total"] or result["wrong"] != 0:
+        if result["total"] != expected_v25.get(label):
+            reasons.append(f"v25_{label}_total")
+        if result["passed"] != expected_v25.get(label) or result["wrong"] != 0:
             reasons.append(f"v25_{label}_regression")
+    if v25["probes"]["total"] != 10:
+        reasons.append("v25_probes_total")
     if v25["probes"]["wrong"] != 0:
         reasons.append("v25_probes_regression")
+    if v25["router_matrix"]["total"] != 29:
+        reasons.append("v25_router_matrix_total")
     if v25["router_matrix"]["passed"] != v25["router_matrix"]["total"]:
         reasons.append("v25_router_matrix_regression")
 
@@ -152,13 +230,15 @@ def main(argv=None) -> int:
         product["holdout17"] = holdout_rows(
             ROOT / "data" / "skills_v26" / "holdout17.jsonl", "time",
             "add_minutes", tools)
-        if product["holdout17"]["passed"] != 100:
+        if product["holdout17"]["passed"] != 100 or \
+                product["holdout17"]["total"] != 100:
             reasons.append("product_holdout17_not_100")
     if "weekday_of" in tools:
         product["holdout18"] = holdout_rows(
             ROOT / "data" / "skills_v26" / "holdout18.jsonl", "date",
             "weekday_of", tools)
-        if product["holdout18"]["passed"] != 100:
+        if product["holdout18"]["passed"] != 100 or \
+                product["holdout18"]["total"] != 100:
             reasons.append("product_holdout18_not_100")
 
     overrouted = []
@@ -189,6 +269,8 @@ def main(argv=None) -> int:
             "passed": holdout.get("passed"),
             "total": holdout.get("total"),
         },
+        "data_hashes": data_hashes,
+        "sandbox_rerun": rerun,
         "registry": None if entry is None else {
             "status": entry.get("status"),
             "stage": (entry.get("provenance") or {}).get("stage"),

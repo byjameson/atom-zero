@@ -19,13 +19,15 @@ regressing the v25 exact-skill tools or over-routing chat?
 | adapter train mix | `data/tool_adapter_v26_dates/train_mix.jsonl`, 450 rows, SHA `007f88b0...` |
 | hidden tests | 28 frozen cases in `research/date_tool_tests.py` |
 
-The train mix excludes holdout18 and discovery prompts. Holdout18 is only used
-after the proposal loop to measure reuse.
+The train mix excludes holdout18 and discovery prompts. Example dates in the
+training prompts are placeholders and never carry a weekday label; the target
+is the generic implementation, not a date-to-weekday table. Holdout18 is only
+used after the proposal loop to measure reuse.
 
 ## Acceptance criteria (all required)
 
-1. Discovery failure cluster: baseline rate < 0.5 (measured 0/20 before
-   training).
+1. Discovery failure cluster: baseline rate < 0.5 (measured strict **0/20**;
+   lenient weekday-only **2/20** before training).
 2. Proposal: Atom Zero date adapter proposes `weekday_of`; public 6/6,
    validation 6/6, hidden **28/28**.
 3. Registry: `date_weekday` status `accepted`, stage `tool-adapter`, code hash

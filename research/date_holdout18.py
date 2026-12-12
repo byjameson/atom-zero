@@ -61,6 +61,13 @@ def write_jsonl(path: Path, rows: list[dict]) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        return str(path)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir",
@@ -76,8 +83,6 @@ def main(argv=None) -> int:
     for name in ("discovery.jsonl", "holdout15.jsonl", "holdout16.jsonl",
                  "holdout17.jsonl"):
         used |= read_prompts(out / name)
-    used |= read_prompts(out / "date_discovery.jsonl")
-    used |= read_prompts(out / "holdout18.jsonl")
 
     discovery = make_rows(args.discovery_rows, args.discovery_seed,
                           "discovery", used)
@@ -85,10 +90,10 @@ def main(argv=None) -> int:
     discovery_sha = write_jsonl(out / "date_discovery.jsonl", discovery)
     holdout_sha = write_jsonl(out / "holdout18.jsonl", holdout)
     manifest = {
-        "discovery": {"path": "data/skills_v26/date_discovery.jsonl",
+        "discovery": {"path": display_path(out / "date_discovery.jsonl"),
                       "rows": len(discovery), "sha256": discovery_sha,
                       "seed": args.discovery_seed},
-        "holdout18": {"path": "data/skills_v26/holdout18.jsonl",
+        "holdout18": {"path": display_path(out / "holdout18.jsonl"),
                       "rows": len(holdout), "sha256": holdout_sha,
                       "seed": args.seed},
     }

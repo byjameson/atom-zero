@@ -90,6 +90,13 @@ def write_jsonl(path: Path, rows: list[dict]) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        return str(path)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir",
@@ -134,7 +141,7 @@ def main(argv=None) -> int:
     out = Path(args.out_dir)
     path = out / "train_mix.jsonl"
     sha = write_jsonl(path, rows)
-    manifest = {"path": str(path.relative_to(ROOT)).replace("\\", "/"),
+    manifest = {"path": display_path(path),
                 "rows": len(rows), "sha256": sha,
                 "date_rows": args.date_rows,
                 "other_rows": sum(1 for row in rows

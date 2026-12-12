@@ -24,7 +24,7 @@ class AcceptedToolError(ValueError):
 
 
 _TIME_RE = re.compile(
-    r"\s*What time is (\d{2}:\d{2}) plus (\d+) minutes\?\s*"
+    r"\s*What time is ((?:[01]\d|2[0-3]):[0-5]\d) plus (\d+) minutes\?\s*"
     r"End with 'Answer: HH:MM'\.?\s*$", re.IGNORECASE)
 _DATE_RE = re.compile(
     r"\s*What day of the week is (\d{4}-\d{2}-\d{2})\?\s*"
@@ -128,8 +128,6 @@ def route_accepted_tool(prompt: str,
         if match and "weekday_of" in loaded:
             return _answer(loaded["weekday_of"],
                            loaded["weekday_of"]["fn"](match.group(1)))
-    except AcceptedToolError:
-        raise
     except Exception as exc:
         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"handled": False}

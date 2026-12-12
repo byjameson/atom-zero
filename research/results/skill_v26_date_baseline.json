@@ -1,7 +1,5 @@
 {
   "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
-  "prompt_instruction": "Answer with the weekday name after 'Answer: '.",
-  "prompt_sha256": "f908684048c7cb8cea868d38f8829ec9ab4085d3264794b74f528127642c3d10",
   "split": "date_discovery",
   "total": 20,
   "passed": 0,
@@ -13,7 +11,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Friday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": true
     },
     {
       "id": "date-discovery-001",
@@ -21,7 +21,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Sunday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-002",
@@ -29,7 +31,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Wednesday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-003",
@@ -37,7 +41,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Sunday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-004",
@@ -45,7 +51,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Friday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": true
     },
     {
       "id": "date-discovery-005",
@@ -53,7 +61,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Monday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-006",
@@ -61,7 +71,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Wednesday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-007",
@@ -69,7 +81,9 @@
       "output": "Monday",
       "final": null,
       "expected": "Saturday",
-      "passed": false
+      "passed": false,
+      "lenient": "Monday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-008",
@@ -77,7 +91,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Sunday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-009",
@@ -85,7 +101,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Tuesday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-010",
@@ -93,7 +111,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Thursday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-011",
@@ -101,7 +121,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Thursday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-012",
@@ -109,7 +131,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Thursday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-013",
@@ -117,7 +141,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Tuesday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-014",
@@ -125,7 +151,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Thursday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-015",
@@ -133,7 +161,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Monday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-016",
@@ -141,7 +171,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Sunday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-017",
@@ -149,7 +181,9 @@
       "output": "Friday",
       "final": null,
       "expected": "Wednesday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-018",
@@ -157,7 +191,9 @@
       "output": "Friday.",
       "final": null,
       "expected": "Sunday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     },
     {
       "id": "date-discovery-019",
@@ -165,7 +201,13 @@
       "output": "Friday",
       "final": null,
       "expected": "Monday",
-      "passed": false
+      "passed": false,
+      "lenient": "Friday",
+      "lenient_passed": false
     }
-  ]
+  ],
+  "strict_passed": 0,
+  "strict_rate": 0.0,
+  "lenient_passed": 2,
+  "lenient_rate": 0.1
 }

@@ -5,7 +5,6 @@ passes only when the final line is exactly 'Answer: <correct weekday>'.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import sys
@@ -19,7 +18,8 @@ for path in (ROOT, ROOT / "src"):
 from atomzero.verifier_pipeline import _generate, _load  # noqa: E402
 
 MODEL = "byjameson/atom-zero-1.5b-instruction-v11b-s23"
-PROMPT = "Answer with the weekday name after 'Answer: '."
+WEEKDAY_RE = re.compile(
+    r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
 
 
 def main() -> int:
@@ -34,18 +34,28 @@ def main() -> int:
         output = _generate(model, tokenizer, "base", row["prompt"], 48)
         match = re.search(r"Answer:\s*([A-Za-z]+)", output)
         final = match.group(1) if match else None
+        lenient_match = WEEKDAY_RE.search(output)
+        lenient = lenient_match.group(1) if lenient_match else None
         expected = row["check"]["value"]
         results.append({"id": row["id"], "prompt": row["prompt"],
                         "output": output, "final": final,
-                        "expected": expected, "passed": final == expected})
+                        "lenient": lenient,
+                        "expected": expected,
+                        "passed": final == expected,
+                        "lenient_passed": lenient == expected})
     passed = sum(1 for item in results if item["passed"])
+    lenient_passed = sum(1 for item in results if item["lenient_passed"])
     payload = {
         "model": MODEL,
-        "prompt_instruction": PROMPT,
-        "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
         "split": "date_discovery",
-        "total": len(results), "passed": passed,
-        "rate": round(passed / len(results), 4), "rows": results,
+        "total": len(results),
+        "passed": passed,
+        "rate": round(passed / len(results), 4),
+        "strict_passed": passed,
+        "strict_rate": round(passed / len(results), 4),
+        "lenient_passed": lenient_passed,
+        "lenient_rate": round(lenient_passed / len(results), 4),
+        "rows": results,
     }
     out = ROOT / "research" / "results" / "skill_v26_date_baseline.json"
     out.parent.mkdir(parents=True, exist_ok=True)

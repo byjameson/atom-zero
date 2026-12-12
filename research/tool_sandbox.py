@@ -128,12 +128,15 @@ print(json.dumps({"passed": len(tests) - len(failures),
 def run_tests(code: str, tests: list[dict], timeout: int = 15,
               function: str = "add_minutes") -> dict:
     static_check(code, function)
-    proc = subprocess.run(
-        [sys.executable, "-I", "-c", HARNESS],
-        input=json.dumps({"code": code, "tests": tests,
-                          "function": function}),
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-        timeout=timeout)
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-I", "-c", HARNESS],
+            input=json.dumps({"code": code, "tests": tests,
+                              "function": function}),
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise ToolSandboxError(f"sandbox timeout after {timeout}s") from exc
     if proc.returncode != 0:
         raise ToolSandboxError(
             f"sandbox failed: {(proc.stderr or proc.stdout)[-500:]}")
