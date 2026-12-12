@@ -43,6 +43,15 @@ release, not a general model or ASI/RSI claim.
 | ModelScope.ai | https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200 |
 | Site | https://byjameson.github.io/atom-zero/ | page 200 and contains 4.12.0 |
 
+## Social posts
+
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-4120-exact-skill-tools-and-a-chat-correction-that-passed-a-fresh-gate-17m1
+- X: https://x.com/aigokhan/status/2131852956987240487
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7537618848171196417/
+- Reddit r/LLMDevs: https://www.reddit.com/r/LLMDevs/comments/1yjdepr/atom_zero_4120_exactskill_tools_a_chat_correction/
+- Reddit r/LocalLLM: https://www.reddit.com/r/LocalLLM/comments/1yjdfh1/atom_zero_4120_exactskill_tools_a_chat_correction/
+- Medium: skipped while the account remains restricted (no alternate account used).
+
 ## Claim boundary
 
 The release claims (a) deterministic tool routing for the frozen exact-skill
