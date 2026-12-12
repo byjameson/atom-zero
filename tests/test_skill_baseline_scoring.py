@@ -30,6 +30,7 @@ def test_trace_final_extraction_and_scoring():
     out = "14 x 5 = 70; 70 + 34 = 104. Answer: 104"
     assert extract_final(out) == "104"
     assert trace_score(row, out)
+    assert trace_score(row, "Answer: 104.")
     date_row = {"check": {"kind": "iso_date", "value": "2029-10-24"}}
     date_out = "Start 2029-10-18; add 6 days = 2029-10-24. Answer: 2029-10-24"
     assert extract_final(date_out) == "2029-10-24"

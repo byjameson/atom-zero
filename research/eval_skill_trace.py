@@ -16,8 +16,8 @@ for path in (ROOT, SRC):
 
 from atomzero.verifier_pipeline import _generate, _load  # noqa: E402
 
-INTEGER_RE = re.compile(r"-?\d+")
-DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+INTEGER_RE = re.compile(r"\s*[\"']?(-?\d+)[\"']?\s*\.?\s*")
+DATE_RE = re.compile(r"\s*[\"']?(\d{4}-\d{2}-\d{2})[\"']?\s*\.?\s*")
 
 
 def extract_final(text: str) -> str:
@@ -47,10 +47,10 @@ def score(row: dict, output: str) -> bool:
     kind = row["check"]["kind"]
     if kind == "integer":
         match = INTEGER_RE.fullmatch(final)
-        return bool(match and int(match.group(0)) == row["check"]["value"])
+        return bool(match and int(match.group(1)) == row["check"]["value"])
     if kind == "iso_date":
         match = DATE_RE.fullmatch(final)
-        return bool(match and match.group(0) == row["check"]["value"])
+        return bool(match and match.group(1) == row["check"]["value"])
     return False
 
 
