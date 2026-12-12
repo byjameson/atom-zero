@@ -12,14 +12,17 @@ def write(path, payload):
 
 
 def skill(arith, date, extraction=1.0):
-    return {"skills": {
-        "arith": {"passed": arith, "total": 100,
-                  "extracted": int(round(extraction * 100)),
-                  "extraction_rate": extraction},
-        "date": {"passed": date, "total": 100,
-                 "extracted": int(round(extraction * 100)),
-                 "extraction_rate": extraction},
-    }}
+    return {
+        "adapter": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+        "skills": {
+            "arith": {"passed": arith, "total": 100,
+                      "extracted": int(round(extraction * 100)),
+                      "extraction_rate": extraction},
+            "date": {"passed": date, "total": 100,
+                     "extracted": int(round(extraction * 100)),
+                     "extraction_rate": extraction},
+        },
+    }
 
 
 def pipeline(passed=64, benign=16, harmful=12, identity=7, filter_ok=True,

@@ -99,4 +99,12 @@ A read-only review found four issues that were fixed before the gate:
    (`9e628f3b...`, `95059819...`).
 5. **Regression tests.** The full CPU suite passes with the GPU hidden:
    **2593 passed in 258s**. The v24 subset is 18 tests.
+6. **Second review fixes.** The evaluation chain now waits for the training
+   summary and verifies both adapter SHA-256 values (no stale adapter), always
+   reruns the local pipeline/chat (no Colab reuse), passes the public
+   format/hard adapters explicitly (no git-ignored `dist/` dependency), and
+   exits with the gate code. The gate now validates the baseline totals and
+   s23 adapter, asserts the frozen runtime stack when `--strict-runtime` is
+   passed, and checks the audit's generator SHA. The audit was regenerated
+   with the current generator (`8bf274b2...`).
 

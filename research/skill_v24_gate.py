@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+RUNTIME = {
+    "transformers": "5.19.0",
+    "peft": "0.21.2",
+    "torch": "2.13.0+cu126",
+}
 
 
 def load(path: Path) -> dict:
@@ -42,10 +49,13 @@ def main(argv=None) -> int:
     parser.add_argument("--audit",
                         default=str(ROOT / "research" / "results" /
                                     "holdout50_audit.json"))
+    parser.add_argument("--strict-runtime", action="store_true",
+                        help="fail unless the frozen package versions match")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
-    baseline = load(Path(args.baseline))["skills"]
+    baseline_report = load(Path(args.baseline))
+    baseline = baseline_report["skills"]
     a = load(Path(args.a))["skills"]
     ab = load(Path(args.ab))["skills"]
     pipeline = load(Path(args.pipeline))
@@ -60,6 +70,25 @@ def main(argv=None) -> int:
     base_date = baseline["date"]["passed"]
 
     reasons: list[str] = []
+
+    base_adapter = str(baseline_report.get("adapter")
+                       or baseline_report.get("base_adapter") or "")
+    if "s23" not in base_adapter.lower():
+        reasons.append("baseline_adapter_not_s23")
+    for skill in ("arith", "date"):
+        if baseline.get(skill, {}).get("total") != 100:
+            reasons.append(f"baseline_{skill}_total_not_100")
+
+    versions = {}
+    for package in RUNTIME:
+        try:
+            versions[package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            versions[package] = None
+    if args.strict_runtime:
+        for package, expected in RUNTIME.items():
+            if versions.get(package) != expected:
+                reasons.append(f"runtime_{package}_mismatch")
 
     for label, report in (("a", a), ("ab", ab)):
         for skill in ("arith", "date"):
@@ -140,6 +169,11 @@ def main(argv=None) -> int:
         reasons.append("holdout50_validation_errors")
     if not audit.get("guard", {}).get("passed"):
         reasons.append("holdout50_guard_audit_failed")
+    generator_sha = hashlib.sha256(
+        (ROOT / "research" / "skill_acquisition_v24.py").read_bytes()
+    ).hexdigest()
+    if audit.get("sha256_py") != generator_sha:
+        reasons.append("audit_generator_sha_mismatch")
 
     manifest = load(ROOT / "data" / "skills_v24" / "manifest.json")
     holdout_prompts = set()
@@ -184,7 +218,10 @@ def main(argv=None) -> int:
 
     payload = {
         "recipe": "v24 teacher traces + deterministic routing",
-        "baseline": {"arith": base_arith, "date": base_date},
+        "runtime": {"versions": versions, "expected": RUNTIME,
+                    "strict": bool(args.strict_runtime)},
+        "baseline": {"arith": base_arith, "date": base_date,
+                     "adapter": base_adapter},
         "arithmetic_adapter": {"arith": a_arith, "date": a_date},
         "ab_adapter": {"arith": ab_arith, "date": ab_date,
                        "arith_forgetting": ab_arith - a_arith},
