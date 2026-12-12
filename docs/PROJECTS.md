@@ -1,6 +1,10 @@
 # Project dashboard
 
-Date: 2026-12-03 evening local
+Date: 2026-12-12 evening local
+
+Current Atom Zero release: **4.12.0** (deterministic exact-skill tools + chat
+correction adapter). See `docs/RELEASE_4.12.0_RECORD.md`; the 4.2.0 material
+below is historical.
 
 Two active arms: **Atom Zero** and **Streamft**. They share the rule: **no live
 money without a gate**, and no new Vast spend on the Atom Zero line until the
@@ -8,6 +12,13 @@ current credit/result is clear.
 
 ## 1. Atom Zero (main model)
 
+- **4.12.0 released 2026-12-12.** Exact-skill tools: arithmetic **100/100**,
+  date **100/100** on holdout51, 0 wrong parses, 10/10 probes return `None`.
+  Chat correction adapter + identity/benign layer: fresh holdout14 **39/40**;
+  broad holdout11 is 74/100 (disclosed caveat). The 4.11.0 verifier pipeline is
+  unchanged. Links: PyPI `https://pypi.org/project/atomzero/4.12.0/`, GitHub
+  `https://github.com/byjameson/atom-zero/releases/tag/v4.12.0`, adapter
+  `https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25`.
 - **4.2.0 released 2026-12-03.** The v26 4-path bundle keeps the v6 300M SFT
   base for support/general and adds the **4.1.0 identity path** for
   safety, factual and identity turns. Seed 29 passed the 1,000-row
