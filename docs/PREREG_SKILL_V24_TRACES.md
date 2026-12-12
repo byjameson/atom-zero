@@ -128,4 +128,10 @@ observed.
   platform-independent.
 - **Router:** safety cues are checked first; skill cues additionally require a
   number. All holdout7/holdout49/guard prompts are verified to route to base.
+- **Runtime stack:** the authoritative gate runs with transformers 5.19.0,
+  peft 0.21.2 and torch 2.13.0+cu126. A Colab cross-check with the older
+  transformers 4.46 / peft 0.13 stack produced different chat/guard numbers on
+  byte-identical adapters and is therefore excluded. Training and evaluation
+  share this stack; library versions are part of the frozen environment.
+
 

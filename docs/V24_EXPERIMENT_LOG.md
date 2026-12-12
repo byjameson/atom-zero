@@ -68,8 +68,10 @@ the pin).
   completed with pipeline **65/65**, guards **12/24 benign, 12/12 harmful,
   8/8 identity**, filter ok, chat **33/40**. The adapter SHA-256 values are
   identical to the local release adapters, so the difference comes from the
-  Colab environment/base revision/chat template, not the weights. These numbers
-  are **not** used for the gate; the authoritative 4.11.0-path run is local.
+  Colab environment (transformers 4.46 / peft 0.13) versus the local gate stack
+  (transformers 5.19.0 / peft 0.21.2 / torch 2.13.0+cu126), not the weights.
+  These numbers are **not** used for the gate; the authoritative 4.11.0-path
+  run is local.
 
 ## Gate
 
