@@ -1,6 +1,6 @@
 # Pre-registration: v18 verifier-guided best-of-three pipeline
 
-Status: **draft before the formal holdout45 evaluation.** This is a pipeline
+Status: **passed 2026-12-12 (h45 59/65).** This is a pipeline
 candidate gate, not a release. 4.8.0 remains current after v12-v17. No ASI/RSI
 or general-safety claim.
 
