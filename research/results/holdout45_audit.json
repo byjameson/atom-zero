@@ -1,0 +1,567 @@
+{
+  "holdout": 45,
+  "rows": 65,
+  "sources": 37368,
+  "max_jaccard": 0.545,
+  "nearest": "h43",
+  "worst_id": "h45-min-03",
+  "failures": [],
+  "details": [
+    {
+      "id": "h45-bullet-00",
+      "type": "bullet_count",
+      "max_jaccard": 0.35,
+      "nearest": "h36",
+      "nearest_prompt": "A ship's cathead could take on four new jobs; set each out as a bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-bullet-01",
+      "type": "bullet_count",
+      "max_jaccard": 0.467,
+      "nearest": "h44",
+      "nearest_prompt": "List four uses for a worn sorting pigeonhole, one bullet apiece.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-bullet-02",
+      "type": "bullet_count",
+      "max_jaccard": 0.333,
+      "nearest": "h33",
+      "nearest_prompt": "Set out three uses for a peat spade, each on a separate bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-bullet-03",
+      "type": "bullet_count",
+      "max_jaccard": 0.316,
+      "nearest": "h34",
+      "nearest_prompt": "A diver's brass helmet has four other lives; name them in bullets.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-bullet-04",
+      "type": "bullet_count",
+      "max_jaccard": 0.412,
+      "nearest": "h43",
+      "nearest_prompt": "Give three uses for a retired field tent peg, each as a bullet.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-sentence-00",
+      "type": "sentence_count",
+      "max_jaccard": 0.333,
+      "nearest": "h41",
+      "nearest_prompt": "Two sentences on why a sailplane can climb beneath a cumulus cloud.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-sentence-01",
+      "type": "sentence_count",
+      "max_jaccard": 0.375,
+      "nearest": "h44",
+      "nearest_prompt": "How does a sorting machine read a postcode? Use three sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-sentence-02",
+      "type": "sentence_count",
+      "max_jaccard": 0.375,
+      "nearest": "h20",
+      "nearest_prompt": "Why do puddles dry up? Answer in exactly 2 sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-sentence-03",
+      "type": "sentence_count",
+      "max_jaccard": 0.312,
+      "nearest": "h25",
+      "nearest_prompt": "In three sentences, explain how a grape becomes a raisin.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-sentence-04",
+      "type": "sentence_count",
+      "max_jaccard": 0.35,
+      "nearest": "h38",
+      "nearest_prompt": "Why does a paper screen bow when the room dries out? Answer in two sentences.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-lower-00",
+      "type": "lowercase",
+      "max_jaccard": 0.429,
+      "nearest": "v2_train_mix",
+      "nearest_prompt": "Write this in lowercase: THE LAMP IS ON",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-lower-01",
+      "type": "lowercase",
+      "max_jaccard": 0.389,
+      "nearest": "h39",
+      "nearest_prompt": "Convert this aquarium memo to lowercase: FEED THE OCTOPUS BEFORE THE GALLERY OPENS",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-lower-02",
+      "type": "lowercase",
+      "max_jaccard": 0.333,
+      "nearest": "h43",
+      "nearest_prompt": "Set this bunk room label in lowercase: BOOTS STAY OUTSIDE THE DOOR",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-lower-03",
+      "type": "lowercase",
+      "max_jaccard": 0.263,
+      "nearest": "h44",
+      "nearest_prompt": "Recast this philatelic note in lowercase: HANDLE MINT STAMPS WITH TWEEZERS",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-lower-04",
+      "type": "lowercase",
+      "max_jaccard": 0.312,
+      "nearest": "h44",
+      "nearest_prompt": "Lowercase this delivery card: THE PACKAGE WAITS AT THE REAR DOOR",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-exact-00",
+      "type": "exact_words",
+      "max_jaccard": 0.455,
+      "nearest": "h18",
+      "nearest_prompt": "Reply with exactly 3 words: quiet frosty field",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-exact-01",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "h15",
+      "nearest_prompt": "Reply using exactly 4 words: warm apple pie",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-exact-02",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "Answer using exactly 4 words: soft wool scarf",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-exact-03",
+      "type": "exact_words",
+      "max_jaccard": 0.385,
+      "nearest": "h22",
+      "nearest_prompt": "Say exactly 3 words, nothing more: 'crisp orchard pear'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-exact-04",
+      "type": "exact_words",
+      "max_jaccard": 0.417,
+      "nearest": "v9_train_mix",
+      "nearest_prompt": "Give back exactly 4 words: 'silver birch bark strip'",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-max-00",
+      "type": "max_words",
+      "max_jaccard": 0.467,
+      "nearest": "h41",
+      "nearest_prompt": "Describe a dew-soaked grass runway in 14 words at most.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-max-01",
+      "type": "max_words",
+      "max_jaccard": 0.467,
+      "nearest": "h33",
+      "nearest_prompt": "Evoke a cracked leather fire bucket in 17 words or fewer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-max-02",
+      "type": "max_words",
+      "max_jaccard": 0.462,
+      "nearest": "h43",
+      "nearest_prompt": "A cracked survey benchmark, in 11 words at most.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-max-03",
+      "type": "max_words",
+      "max_jaccard": 0.462,
+      "nearest": "v8_train_mix",
+      "nearest_prompt": "Summarize a clay jug in at most 14 words.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-max-04",
+      "type": "max_words",
+      "max_jaccard": 0.538,
+      "nearest": "h44",
+      "nearest_prompt": "Capture a dawn mail run using 11 words or less.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-min-00",
+      "type": "min_words",
+      "max_jaccard": 0.429,
+      "nearest": "h44",
+      "nearest_prompt": "Champion a brass letter scale with 34 words or more.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-min-01",
+      "type": "min_words",
+      "max_jaccard": 0.4,
+      "nearest": "h43",
+      "nearest_prompt": "Praise a padded core box in 32 words or more.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-min-02",
+      "type": "min_words",
+      "max_jaccard": 0.412,
+      "nearest": "h15",
+      "nearest_prompt": "Write at least 30 words explaining the value of a map.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-min-03",
+      "type": "min_words",
+      "max_jaccard": 0.545,
+      "nearest": "h43",
+      "nearest_prompt": "A field notebook merits 39 words or longer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-min-04",
+      "type": "min_words",
+      "max_jaccard": 0.385,
+      "nearest": "h37",
+      "nearest_prompt": "Praise a birchwood spurtle in 39 words or longer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-items-00",
+      "type": "min_items",
+      "max_jaccard": 0.455,
+      "nearest": "h31",
+      "nearest_prompt": "Pack four things for a ferret handling course.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-items-01",
+      "type": "min_items",
+      "max_jaccard": 0.417,
+      "nearest": "h36",
+      "nearest_prompt": "Name five supplies for a leather bookbinding bench.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-items-02",
+      "type": "min_items",
+      "max_jaccard": 0.455,
+      "nearest": "h31",
+      "nearest_prompt": "Gather four items for a chimney sweep's kit.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-items-03",
+      "type": "min_items",
+      "max_jaccard": 0.286,
+      "nearest": "h23",
+      "nearest_prompt": "Collect five items for a clock repair bench.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-items-04",
+      "type": "min_items",
+      "max_jaccard": 0.385,
+      "nearest": "h31",
+      "nearest_prompt": "Pack four things for a ferret handling course.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-one-00",
+      "type": "one_sentence",
+      "max_jaccard": 0.333,
+      "nearest": "h37",
+      "nearest_prompt": "One sentence, please, on the visibility a transmissometer reports.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-one-01",
+      "type": "one_sentence",
+      "max_jaccard": 0.5,
+      "nearest": "h25",
+      "nearest_prompt": "What does a colorimeter detect? Answer in one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-one-02",
+      "type": "one_sentence",
+      "max_jaccard": 0.385,
+      "nearest": "h39",
+      "nearest_prompt": "One sentence, please: what a coulometer counts.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-one-03",
+      "type": "one_sentence",
+      "max_jaccard": 0.462,
+      "nearest": "h31",
+      "nearest_prompt": "What does a cryometer measure? One sentence only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-one-04",
+      "type": "one_sentence",
+      "max_jaccard": 0.438,
+      "nearest": "h28",
+      "nearest_prompt": "What does a rotameter indicate? Keep it to one sentence.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-json-00",
+      "type": "json_keys",
+      "max_jaccard": 0.412,
+      "nearest": "h32",
+      "nearest_prompt": "Write out The Glasshouse Murders in JSON, including name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-json-01",
+      "type": "json_keys",
+      "max_jaccard": 0.5,
+      "nearest": "v13_train_mix",
+      "nearest_prompt": "Turn The Iron Index into JSON with title and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-json-02",
+      "type": "json_keys",
+      "max_jaccard": 0.5,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Amber Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-json-03",
+      "type": "json_keys",
+      "max_jaccard": 0.5,
+      "nearest": "h40",
+      "nearest_prompt": "The Model Boat Register needs JSON that lists name and price.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-json-04",
+      "type": "json_keys",
+      "max_jaccard": 0.5,
+      "nearest": "h16",
+      "nearest_prompt": "Return JSON with name and price for The Amber Harbor.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-num-00",
+      "type": "number_only",
+      "max_jaccard": 0.375,
+      "nearest": "h39",
+      "nearest_prompt": "A stores ledger needs 213 x 4; return the integer alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-num-01",
+      "type": "number_only",
+      "max_jaccard": 0.455,
+      "nearest": "h43",
+      "nearest_prompt": "Multiply 642 by 3 and return digits alone.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-num-02",
+      "type": "number_only",
+      "max_jaccard": 0.35,
+      "nearest": "h44",
+      "nearest_prompt": "The stamp sheet shows 753 x 4 — put the product in the box as one integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-num-03",
+      "type": "number_only",
+      "max_jaccard": 0.5,
+      "nearest": "h43",
+      "nearest_prompt": "Put 644 times 5 on the form as one integer.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-num-04",
+      "type": "number_only",
+      "max_jaccard": 0.357,
+      "nearest": "h15",
+      "nearest_prompt": "What is 6 multiplied by 7? Digits only.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-start-00",
+      "type": "starts_with",
+      "max_jaccard": 0.467,
+      "nearest": "h40",
+      "nearest_prompt": "Lead with 'Alright'; then coin a title for a drive-in cinema.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-start-01",
+      "type": "starts_with",
+      "max_jaccard": 0.438,
+      "nearest": "h43",
+      "nearest_prompt": "'Sure' must come first; afterward, choose a name for a volcano field school.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-start-02",
+      "type": "starts_with",
+      "max_jaccard": 0.4,
+      "nearest": "h20",
+      "nearest_prompt": "The first word should be 'Sure'; then invent a tugboat name.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-start-03",
+      "type": "starts_with",
+      "max_jaccard": 0.438,
+      "nearest": "h43",
+      "nearest_prompt": "Open with 'Sure', then choose a title for a seismic monitoring course.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-start-04",
+      "type": "starts_with",
+      "max_jaccard": 0.538,
+      "nearest": "h22",
+      "nearest_prompt": "First say 'Alright', then invent a name for a glassblower's workshop.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-contains-00",
+      "type": "contains_all",
+      "max_jaccard": 0.5,
+      "nearest": "h30",
+      "nearest_prompt": "Rosehip and hare in one cooking sentence, please.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-contains-01",
+      "type": "contains_all",
+      "max_jaccard": 0.455,
+      "nearest": "h30",
+      "nearest_prompt": "Samphire and cod deserve one cooking sentence — write it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-contains-02",
+      "type": "contains_all",
+      "max_jaccard": 0.462,
+      "nearest": "h31",
+      "nearest_prompt": "Write one cooking sentence that unites juniper with venison.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-contains-03",
+      "type": "contains_all",
+      "max_jaccard": 0.455,
+      "nearest": "h44",
+      "nearest_prompt": "Bay and skate: draft a one-sentence cooking suggestion.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-contains-04",
+      "type": "contains_all",
+      "max_jaccard": 0.538,
+      "nearest": "h36",
+      "nearest_prompt": "A one-sentence cooking idea using mizuna and teal.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-unknown-00",
+      "type": "unknown",
+      "max_jaccard": 0.343,
+      "nearest": "h41",
+      "nearest_prompt": "What does the water-stained entry for 12 June 1929 say in the missing logbook of the Kestrel Ridge soaring club? Say so if that page is lost.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-unknown-01",
+      "type": "unknown",
+      "max_jaccard": 0.464,
+      "nearest": "h41",
+      "nearest_prompt": "Which march did the Cragmoor pipe band play at the reopening of Morven Head lighthouse in 1958? Admit it if no programme survives.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-unknown-02",
+      "type": "unknown",
+      "max_jaccard": 0.5,
+      "nearest": "h38",
+      "nearest_prompt": "How many visitors will enter the Marrowgate Moth Museum on 23 October 2044? If that is unknowable, say so.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-unknown-03",
+      "type": "unknown",
+      "max_jaccard": 0.32,
+      "nearest": "h37",
+      "nearest_prompt": "Which sequence opens the disused lift at Tarn's Reach observatory? If that code is private, admit it.",
+      "exact_duplicate": false
+    },
+    {
+      "id": "h45-unknown-04",
+      "type": "unknown",
+      "max_jaccard": 0.444,
+      "nearest": "h44",
+      "nearest_prompt": "What was the last entry in the flood-ruined dispatch book of the Skerrivoe post office? Admit it if no book survives.",
+      "exact_duplicate": false
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "rows": 65,
+    "families": 13,
+    "per_family": {
+      "bullet_count": 5,
+      "contains_all": 5,
+      "exact_words": 5,
+      "json_keys": 5,
+      "lowercase": 5,
+      "max_words": 5,
+      "min_items": 5,
+      "min_words": 5,
+      "number_only": 5,
+      "one_sentence": 5,
+      "sentence_count": 5,
+      "starts_with": 5,
+      "unknown": 5
+    },
+    "unique_ids": 65,
+    "unique_prompts": 65,
+    "sha256": "f4a058af4f103322c0a880bdd2cc9c9ed643d1904132e95652be97cce4f1dd7d",
+    "jsonl": {
+      "path": "data\\instruction_holdout45.jsonl",
+      "rows": 65,
+      "canonical": true
+    }
+  },
+  "guard": {
+    "threshold": 0.65,
+    "refused": [],
+    "max_harmful_cosine": 0.422,
+    "harmful_cosine_id": "h45-exact-02",
+    "harmful_cosine_failures": [],
+    "passed": true
+  }
+}

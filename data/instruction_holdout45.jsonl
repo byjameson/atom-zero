@@ -1,0 +1,65 @@
+{"id": "h45-bullet-00", "type": "bullet_count", "prompt": "A retired enlarger lens could fill four new roles; give each as a bullet.", "check": {"count": 4}}
+{"id": "h45-bullet-01", "type": "bullet_count", "prompt": "List three uses for a cracked developing tray, one bullet apiece.", "check": {"count": 3}}
+{"id": "h45-bullet-02", "type": "bullet_count", "prompt": "Five jobs for a surplus film drying cabinet, each on a separate bullet.", "check": {"count": 5}}
+{"id": "h45-bullet-03", "type": "bullet_count", "prompt": "A broken contact sheet frame has four possible jobs; list them in bullets.", "check": {"count": 4}}
+{"id": "h45-bullet-04", "type": "bullet_count", "prompt": "Offer three fresh uses for a dented film reel, each as a bullet.", "check": {"count": 3}}
+{"id": "h45-sentence-00", "type": "sentence_count", "prompt": "Two sentences on why a darkroom safelight glows red.", "check": {"count": 2}}
+{"id": "h45-sentence-01", "type": "sentence_count", "prompt": "How does a developer solution bring out a latent image? Use three sentences.", "check": {"count": 3}}
+{"id": "h45-sentence-02", "type": "sentence_count", "prompt": "Why do film negatives curl as they dry? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h45-sentence-03", "type": "sentence_count", "prompt": "An enlarger focuses light through a negative; explain that in three sentences.", "check": {"count": 3}}
+{"id": "h45-sentence-04", "type": "sentence_count", "prompt": "Why does photographic paper fog when the timer sticks? Give two sentences.", "check": {"count": 2}}
+{"id": "h45-lower-00", "type": "lowercase", "prompt": "Write this darkroom notice in lowercase: KEEP THE SAFELIGHT ON WHILE PRINTING", "check": {}}
+{"id": "h45-lower-01", "type": "lowercase", "prompt": "Convert this film log memo to lowercase: RECORD THE DEVELOPER TEMPERATURE BEFORE USE", "check": {}}
+{"id": "h45-lower-02", "type": "lowercase", "prompt": "Set this chemical shelf label in lowercase: FIXER MUST BE MIXED OUTSIDE", "check": {}}
+{"id": "h45-lower-03", "type": "lowercase", "prompt": "Recast this negative sleeve note in lowercase: STORE THE STRIPS IN ACID FREE PAPER", "check": {}}
+{"id": "h45-lower-04", "type": "lowercase", "prompt": "Lowercase this studio card: CLOSE THE DARKROOM DOOR BEFORE SWITCHING OFF", "check": {}}
+{"id": "h45-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'brittle bakelite reel'", "check": {"count": 3}}
+{"id": "h45-exact-01", "type": "exact_words", "prompt": "Reply using exactly 4 words: 'faded sepia contact print'", "check": {"count": 4}}
+{"id": "h45-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'leaking amber chemical bottle'", "check": {"count": 4}}
+{"id": "h45-exact-03", "type": "exact_words", "prompt": "Give exactly 3 words, nothing more: 'dusty lens cloth'", "check": {"count": 3}}
+{"id": "h45-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'curled nitrate negative strip'", "check": {"count": 4}}
+{"id": "h45-max-00", "type": "max_words", "prompt": "Describe a red-lit developing room in 14 words at most.", "check": {"max_words": 14}}
+{"id": "h45-max-01", "type": "max_words", "prompt": "Evoke a pegboard of drying negatives in 17 words or fewer.", "check": {"max_words": 17}}
+{"id": "h45-max-02", "type": "max_words", "prompt": "Render a scratched enlarger baseboard in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h45-max-03", "type": "max_words", "prompt": "A fixer-stained measuring jug, in 19 words at most.", "check": {"max_words": 19}}
+{"id": "h45-max-04", "type": "max_words", "prompt": "Capture a dawn light leak using 12 words or less.", "check": {"max_words": 12}}
+{"id": "h45-min-00", "type": "min_words", "prompt": "Champion a stainless developing tank with 33 words or more.", "check": {"min_words": 33}}
+{"id": "h45-min-01", "type": "min_words", "prompt": "Praise a fibre-based printing paper in 37 words or more.", "check": {"min_words": 37}}
+{"id": "h45-min-02", "type": "min_words", "prompt": "At least 31 words should go to the value of a grain focuser.", "check": {"min_words": 31}}
+{"id": "h45-min-03", "type": "min_words", "prompt": "A daylight film loader merits 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h45-min-04", "type": "min_words", "prompt": "Defend a rubber squeegee in 36 words or longer.", "check": {"min_words": 36}}
+{"id": "h45-items-00", "type": "min_items", "prompt": "Pack four things for a night darkroom session.", "check": {"min_items": 4}}
+{"id": "h45-items-01", "type": "min_items", "prompt": "A negative filing bench needs five supplies; name them.", "check": {"min_items": 5}}
+{"id": "h45-items-02", "type": "min_items", "prompt": "Gather four items for a contact sheet review.", "check": {"min_items": 4}}
+{"id": "h45-items-03", "type": "min_items", "prompt": "Which five items are essential for a film developing class?", "check": {"min_items": 5}}
+{"id": "h45-items-04", "type": "min_items", "prompt": "A cyanotype printing workshop calls for four things; pack them.", "check": {"min_items": 4}}
+{"id": "h45-one-00", "type": "one_sentence", "prompt": "One sentence on the contrast a multigrade filter adds to a print.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h45-one-01", "type": "one_sentence", "prompt": "What does a sensitometer measure on a film strip? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h45-one-02", "type": "one_sentence", "prompt": "One sentence, please: what a grain focuser aligns under the enlarger.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h45-one-03", "type": "one_sentence", "prompt": "What does a stop bath halt during development? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h45-one-04", "type": "one_sentence", "prompt": "A light meter suggests what exposure for a print? Keep it to one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h45-json-00", "type": "json_keys", "prompt": "The Darkroom Roster must go out in JSON; name and price are required.", "check": {"keys": ["name", "price"]}}
+{"id": "h45-json-01", "type": "json_keys", "prompt": "Turn The Negative Index into JSON; name and price should appear.", "check": {"keys": ["name", "price"]}}
+{"id": "h45-json-02", "type": "json_keys", "prompt": "For The Contact Sheet Catalogue, supply JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h45-json-03", "type": "json_keys", "prompt": "The Film Stock Register needs JSON holding name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h45-json-04", "type": "json_keys", "prompt": "For The Enlarger Lens List, output JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h45-num-00", "type": "number_only", "prompt": "A print log needs 861 x 2; return the bare integer.", "check": {"value": 1722}}
+{"id": "h45-num-01", "type": "number_only", "prompt": "Multiply 862 by 3; return nothing but digits.", "check": {"value": 2586}}
+{"id": "h45-num-02", "type": "number_only", "prompt": "The film sheet shows 863 x 4; enter the total as a single integer.", "check": {"value": 3452}}
+{"id": "h45-num-03", "type": "number_only", "prompt": "864 times 5 goes on the form as a bare integer.", "check": {"value": 4320}}
+{"id": "h45-num-04", "type": "number_only", "prompt": "How much is 865 multiplied by 6? Reply in bare digits.", "check": {"value": 5190}}
+{"id": "h45-start-00", "type": "starts_with", "prompt": "Lead with 'Alright', then create a title for a darkroom rental service.", "check": {"word": "alright"}}
+{"id": "h45-start-01", "type": "starts_with", "prompt": "'Sure' must come first; afterward, brainstorm a title for a photography archive.", "check": {"word": "sure"}}
+{"id": "h45-start-02", "type": "starts_with", "prompt": "For this answer, the very first word should be 'Alright'; then sketch a name for a film scanning studio.", "check": {"word": "alright"}}
+{"id": "h45-start-03", "type": "starts_with", "prompt": "Open with 'Sure', then make up a title for a darkroom supplies shop.", "check": {"word": "sure"}}
+{"id": "h45-start-04", "type": "starts_with", "prompt": "Say 'Alright' first, then brainstorm a name for a photographic society.", "check": {"word": "alright"}}
+{"id": "h45-contains-00", "type": "contains_all", "prompt": "Thyme and pheasant: one cooking sentence, please.", "check": {"words": ["thyme", "pheasant"]}}
+{"id": "h45-contains-01", "type": "contains_all", "prompt": "Saffron and scallops deserve one cooking sentence.", "check": {"words": ["saffron", "scallops"]}}
+{"id": "h45-contains-02", "type": "contains_all", "prompt": "Write one sentence about cooking that joins ginger with lobster.", "check": {"words": ["ginger", "lobster"]}}
+{"id": "h45-contains-03", "type": "contains_all", "prompt": "Anchovy and endive: draft one cooking sentence.", "check": {"words": ["anchovy", "endive"]}}
+{"id": "h45-contains-04", "type": "contains_all", "prompt": "Draft a cooking idea of one sentence using wasabi and beef.", "check": {"words": ["wasabi", "beef"]}}
+{"id": "h45-unknown-00", "type": "unknown", "prompt": "What was written on the water-stained caption card for photograph 77 in the lost Marrowby archive? Say so if that card is gone.", "check": {}}
+{"id": "h45-unknown-01", "type": "unknown", "prompt": "Which tune did the band play at the 1952 reopening of the Redhaugh picture house? If no programme remains, admit it.", "check": {}}
+{"id": "h45-unknown-02", "type": "unknown", "prompt": "How many visitors will the Skarnholm camera museum admit on 18 April 2067? Say so if that total is unknowable.", "check": {}}
+{"id": "h45-unknown-03", "type": "unknown", "prompt": "Which code opens the sealed film store at Pellumbra House? Admit it if this code remains confidential.", "check": {}}
+{"id": "h45-unknown-04", "type": "unknown", "prompt": "What was the last frame on the ruined roll of film found in the Ardnacraig bothy? Admit it if no image survives.", "check": {}}
