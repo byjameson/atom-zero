@@ -1,0 +1,1656 @@
+{
+  "base_adapter": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\kaggle_v23_out\\control\\adapter",
+  "skills": {
+    "arith": {
+      "passed": 0,
+      "total": 100,
+      "rate": 0.0,
+      "by_template": {
+        "h4": {
+          "passed": 0,
+          "total": 28
+        },
+        "h3": {
+          "passed": 0,
+          "total": 28
+        },
+        "h1": {
+          "passed": 0,
+          "total": 25
+        },
+        "h2": {
+          "passed": 0,
+          "total": 19
+        }
+      },
+      "rows": [
+        {
+          "id": "arith-holdout-000",
+          "template": "h4",
+          "prompt": "A machine fills 12 bottles per minute for 3 minutes; 30 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "780",
+          "expected": "6",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-001",
+          "template": "h4",
+          "prompt": "A machine fills 21 bottles per minute for 4 minutes; 29 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "84",
+          "expected": "55",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-002",
+          "template": "h3",
+          "prompt": "A kiln holds 11 tiles and 7 cupboards of 17 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "24",
+          "expected": "130",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-003",
+          "template": "h1",
+          "prompt": "A store gets 8 scuttles of 13 caps; 30 are sold. How many are left? Reply with one whole number.",
+          "answer": "25",
+          "expected": "74",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-004",
+          "template": "h4",
+          "prompt": "A machine fills 20 bottles per minute for 18 minutes; 16 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "480",
+          "expected": "344",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-005",
+          "template": "h3",
+          "prompt": "A kiln holds 23 tiles and 3 skids of 35 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "88",
+          "expected": "128",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-006",
+          "template": "h1",
+          "prompt": "A store gets 8 hampers of 10 bricks; 26 are sold. How many are left? Reply with one whole number.",
+          "answer": "18",
+          "expected": "54",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-007",
+          "template": "h4",
+          "prompt": "A machine fills 13 bottles per minute for 16 minutes; 34 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "279",
+          "expected": "174",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-008",
+          "template": "h4",
+          "prompt": "A machine fills 13 bottles per minute for 14 minutes; 23 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "58",
+          "expected": "159",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-009",
+          "template": "h2",
+          "prompt": "A lab has 21 cupboards of 8 labels and adds 32. What is the total? Reply with one whole number.",
+          "answer": "53",
+          "expected": "200",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-010",
+          "template": "h3",
+          "prompt": "A kiln holds 8 tiles and 14 skids of 32 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "56",
+          "expected": "456",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-011",
+          "template": "h2",
+          "prompt": "A lab has 13 cabinets of 17 caps and adds 19. What is the total? Reply with one whole number.",
+          "answer": "49",
+          "expected": "240",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-012",
+          "template": "h3",
+          "prompt": "A kiln holds 25 tiles and 8 hod of 31 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "43 tiles",
+          "expected": "273",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-013",
+          "template": "h2",
+          "prompt": "A lab has 18 cabinets of 17 labels and adds 6. What is the total? Reply with one whole number.",
+          "answer": "24",
+          "expected": "312",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-014",
+          "template": "h4",
+          "prompt": "A machine fills 12 bottles per minute for 3 minutes; 31 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "480",
+          "expected": "5",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-015",
+          "template": "h4",
+          "prompt": "A machine fills 19 bottles per minute for 5 minutes; 30 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "68",
+          "expected": "65",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-016",
+          "template": "h1",
+          "prompt": "A store gets 9 scuttles of 16 clips; 15 are sold. How many are left? Reply with one whole number.",
+          "answer": "32",
+          "expected": "129",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-017",
+          "template": "h4",
+          "prompt": "A machine fills 23 bottles per minute for 14 minutes; 25 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "780",
+          "expected": "297",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-018",
+          "template": "h2",
+          "prompt": "A lab has 20 caddies of 15 spools and adds 29. What is the total? Reply with one whole number.",
+          "answer": "64",
+          "expected": "329",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-019",
+          "template": "h4",
+          "prompt": "A machine fills 11 bottles per minute for 7 minutes; 29 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "58",
+          "expected": "48",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-020",
+          "template": "h3",
+          "prompt": "A kiln holds 21 tiles and 18 cupboards of 26 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "48",
+          "expected": "489",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-021",
+          "template": "h1",
+          "prompt": "A store gets 12 baskets of 12 pins; 27 are sold. How many are left? Reply with one whole number.",
+          "answer": "96 - 27 = 69 pins remaining",
+          "expected": "117",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-022",
+          "template": "h3",
+          "prompt": "A kiln holds 23 tiles and 8 dollies of 25 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "213",
+          "expected": "223",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-023",
+          "template": "h3",
+          "prompt": "A kiln holds 14 tiles and 10 skids of 7 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "70",
+          "expected": "84",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-024",
+          "template": "h2",
+          "prompt": "A lab has 20 cabinets of 14 washers and adds 16. What is the total? Reply with one whole number.",
+          "answer": "38",
+          "expected": "296",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-025",
+          "template": "h3",
+          "prompt": "A kiln holds 22 tiles and 3 baskets of 14 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "58",
+          "expected": "64",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-026",
+          "template": "h2",
+          "prompt": "A lab has 21 canisters of 6 clips and adds 4. What is the total? Reply with one whole number.",
+          "answer": "25",
+          "expected": "130",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-027",
+          "template": "h3",
+          "prompt": "A kiln holds 19 tiles and 8 dollies of 15 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "235",
+          "expected": "139",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-028",
+          "template": "h3",
+          "prompt": "A kiln holds 13 tiles and 4 dollies of 11 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "55",
+          "expected": "57",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-029",
+          "template": "h4",
+          "prompt": "A machine fills 21 bottles per minute for 15 minutes; 25 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "360",
+          "expected": "290",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-030",
+          "template": "h1",
+          "prompt": "A store gets 10 cupboards of 11 washers; 35 are sold. How many are left? Reply with one whole number.",
+          "answer": "24",
+          "expected": "75",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-031",
+          "template": "h4",
+          "prompt": "A machine fills 11 bottles per minute for 5 minutes; 32 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "468",
+          "expected": "23",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-032",
+          "template": "h3",
+          "prompt": "A kiln holds 20 tiles and 7 scuttles of 9 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "63",
+          "expected": "83",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-033",
+          "template": "h3",
+          "prompt": "A kiln holds 15 tiles and 15 cupboards of 35 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "50 tiles",
+          "expected": "540",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-034",
+          "template": "h2",
+          "prompt": "A lab has 20 dollies of 11 pins and adds 3. What is the total? Reply with one whole number.",
+          "answer": "24",
+          "expected": "223",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-035",
+          "template": "h2",
+          "prompt": "A lab has 25 caddies of 3 bricks and adds 7. What is the total? Reply with one whole number.",
+          "answer": "40",
+          "expected": "82",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-036",
+          "template": "h1",
+          "prompt": "A store gets 7 baskets of 17 labels; 32 are sold. How many are left? Reply with one whole number.",
+          "answer": "45",
+          "expected": "87",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-037",
+          "template": "h1",
+          "prompt": "A store gets 22 hampers of 11 spools; 21 are sold. How many are left? Reply with one whole number.",
+          "answer": "9",
+          "expected": "221",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-038",
+          "template": "h1",
+          "prompt": "A store gets 9 trolleys of 13 bricks; 27 are sold. How many are left? Reply with one whole number.",
+          "answer": "14",
+          "expected": "90",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-039",
+          "template": "h2",
+          "prompt": "A lab has 23 hampers of 7 clips and adds 28. What is the total? Reply with one whole number.",
+          "answer": "45",
+          "expected": "189",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-040",
+          "template": "h3",
+          "prompt": "A kiln holds 17 tiles and 15 trolleys of 7 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "104",
+          "expected": "122",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-041",
+          "template": "h4",
+          "prompt": "A machine fills 12 bottles per minute for 18 minutes; 19 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "360",
+          "expected": "197",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-042",
+          "template": "h3",
+          "prompt": "A kiln holds 13 tiles and 17 caddies of 7 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "24",
+          "expected": "132",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-043",
+          "template": "h3",
+          "prompt": "A kiln holds 19 tiles and 17 caddies of 4 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "21 tiles",
+          "expected": "87",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-044",
+          "template": "h4",
+          "prompt": "A machine fills 15 bottles per minute for 12 minutes; 27 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "480",
+          "expected": "153",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-045",
+          "template": "h1",
+          "prompt": "A store gets 12 scuttles of 10 clips; 34 are sold. How many are left? Reply with one whole number.",
+          "answer": "22",
+          "expected": "86",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-046",
+          "template": "h3",
+          "prompt": "A kiln holds 22 tiles and 18 caddies of 23 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "45",
+          "expected": "436",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-047",
+          "template": "h1",
+          "prompt": "A store gets 20 trolleys of 10 washers; 8 are sold. How many are left? Reply with one whole number.",
+          "answer": "12",
+          "expected": "192",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-048",
+          "template": "h4",
+          "prompt": "A machine fills 5 bottles per minute for 7 minutes; 13 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "28",
+          "expected": "22",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-049",
+          "template": "h1",
+          "prompt": "A store gets 13 hod of 13 clips; 30 are sold. How many are left? Reply with one whole number.",
+          "answer": "7",
+          "expected": "139",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-050",
+          "template": "h1",
+          "prompt": "A store gets 15 hod of 16 clips; 32 are sold. How many are left? Reply with one whole number.",
+          "answer": "49",
+          "expected": "208",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-051",
+          "template": "h4",
+          "prompt": "A machine fills 9 bottles per minute for 18 minutes; 32 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "456",
+          "expected": "130",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-052",
+          "template": "h1",
+          "prompt": "A store gets 16 cupboards of 13 pins; 17 are sold. How many are left? Reply with one whole number.",
+          "answer": "9",
+          "expected": "191",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-053",
+          "template": "h2",
+          "prompt": "A lab has 5 dollies of 13 caps and adds 18. What is the total? Reply with one whole number.",
+          "answer": "41",
+          "expected": "83",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-054",
+          "template": "h1",
+          "prompt": "A store gets 24 baskets of 13 labels; 29 are sold. How many are left? Reply with one whole number.",
+          "answer": "7",
+          "expected": "283",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-055",
+          "template": "h4",
+          "prompt": "A machine fills 17 bottles per minute for 7 minutes; 14 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "384",
+          "expected": "105",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-056",
+          "template": "h3",
+          "prompt": "A kiln holds 15 tiles and 4 skids of 3 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "29 tiles",
+          "expected": "27",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-057",
+          "template": "h4",
+          "prompt": "A machine fills 10 bottles per minute for 4 minutes; 28 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "56",
+          "expected": "12",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-058",
+          "template": "h4",
+          "prompt": "A machine fills 22 bottles per minute for 18 minutes; 33 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "468",
+          "expected": "363",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-059",
+          "template": "h3",
+          "prompt": "A kiln holds 12 tiles and 11 cabinets of 16 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "37 tiles",
+          "expected": "188",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-060",
+          "template": "h3",
+          "prompt": "A kiln holds 7 tiles and 5 caddies of 30 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "87 tiles",
+          "expected": "157",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-061",
+          "template": "h4",
+          "prompt": "A machine fills 11 bottles per minute for 17 minutes; 21 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "489",
+          "expected": "166",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-062",
+          "template": "h4",
+          "prompt": "A machine fills 10 bottles per minute for 4 minutes; 9 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "40",
+          "expected": "31",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-063",
+          "template": "h2",
+          "prompt": "A lab has 7 caddies of 16 pins and adds 24. What is the total? Reply with one whole number.",
+          "answer": "43",
+          "expected": "136",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-064",
+          "template": "h3",
+          "prompt": "A kiln holds 25 tiles and 9 dollies of 15 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "135",
+          "expected": "160",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-065",
+          "template": "h2",
+          "prompt": "A lab has 20 canisters of 7 spools and adds 34. What is the total? Reply with one whole number.",
+          "answer": "51",
+          "expected": "174",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-066",
+          "template": "h1",
+          "prompt": "A store gets 17 baskets of 8 caps; 31 are sold. How many are left? Reply with one whole number.",
+          "answer": "49",
+          "expected": "105",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-067",
+          "template": "h3",
+          "prompt": "A kiln holds 18 tiles and 15 cupboards of 5 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "75",
+          "expected": "93",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-068",
+          "template": "h3",
+          "prompt": "A kiln holds 11 tiles and 13 skids of 11 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "24",
+          "expected": "154",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-069",
+          "template": "h1",
+          "prompt": "A store gets 12 scuttles of 9 bricks; 22 are sold. How many are left? Reply with one whole number.",
+          "answer": "7",
+          "expected": "86",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-070",
+          "template": "h3",
+          "prompt": "A kiln holds 9 tiles and 6 caddies of 23 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "87 tiles",
+          "expected": "147",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-071",
+          "template": "h4",
+          "prompt": "A machine fills 7 bottles per minute for 9 minutes; 8 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "51",
+          "expected": "55",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-072",
+          "template": "h4",
+          "prompt": "A machine fills 15 bottles per minute for 16 minutes; 7 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "240",
+          "expected": "233",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-073",
+          "template": "h1",
+          "prompt": "A store gets 20 cabinets of 14 labels; 2 are sold. How many are left? Reply with one whole number.",
+          "answer": "16",
+          "expected": "278",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-074",
+          "template": "h2",
+          "prompt": "A lab has 10 scuttles of 11 bricks and adds 23. What is the total? Reply with one whole number.",
+          "answer": "33",
+          "expected": "133",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-075",
+          "template": "h3",
+          "prompt": "A kiln holds 9 tiles and 14 cupboards of 21 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "35 tiles",
+          "expected": "303",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-076",
+          "template": "h4",
+          "prompt": "A machine fills 25 bottles per minute for 17 minutes; 25 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "425",
+          "expected": "400",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-077",
+          "template": "h1",
+          "prompt": "A store gets 11 canisters of 18 caps; 12 are sold. How many are left? Reply with one whole number.",
+          "answer": "5",
+          "expected": "186",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-078",
+          "template": "h2",
+          "prompt": "A lab has 11 caddies of 12 labels and adds 32. What is the total? Reply with one whole number.",
+          "answer": "45",
+          "expected": "164",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-079",
+          "template": "h2",
+          "prompt": "A lab has 17 canisters of 6 caps and adds 31. What is the total? Reply with one whole number.",
+          "answer": "49",
+          "expected": "133",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-080",
+          "template": "h4",
+          "prompt": "A machine fills 23 bottles per minute for 11 minutes; 34 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "91",
+          "expected": "219",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-081",
+          "template": "h2",
+          "prompt": "A lab has 7 caddies of 16 caps and adds 35. What is the total? Reply with one whole number.",
+          "answer": "49",
+          "expected": "147",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-082",
+          "template": "h1",
+          "prompt": "A store gets 20 cupboards of 10 washers; 30 are sold. How many are left? Reply with one whole number.",
+          "answer": "50",
+          "expected": "170",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-083",
+          "template": "h4",
+          "prompt": "A machine fills 10 bottles per minute for 14 minutes; 32 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "560",
+          "expected": "108",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-084",
+          "template": "h1",
+          "prompt": "A store gets 19 trolleys of 8 pins; 25 are sold. How many are left? Reply with one whole number.",
+          "answer": "43",
+          "expected": "127",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-085",
+          "template": "h2",
+          "prompt": "A lab has 16 cupboards of 11 pins and adds 23. What is the total? Reply with one whole number.",
+          "answer": "39",
+          "expected": "199",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-086",
+          "template": "h4",
+          "prompt": "A machine fills 18 bottles per minute for 13 minutes; 34 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "528",
+          "expected": "200",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-087",
+          "template": "h1",
+          "prompt": "A store gets 11 lockers of 3 washers; 18 are sold. How many are left? Reply with one whole number.",
+          "answer": "5",
+          "expected": "15",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-088",
+          "template": "h1",
+          "prompt": "A store gets 24 skids of 10 labels; 29 are sold. How many are left? Reply with one whole number.",
+          "answer": "5",
+          "expected": "211",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-089",
+          "template": "h3",
+          "prompt": "A kiln holds 19 tiles and 12 caddies of 10 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "32 tiles",
+          "expected": "139",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-090",
+          "template": "h3",
+          "prompt": "A kiln holds 10 tiles and 14 hampers of 16 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "25",
+          "expected": "234",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-091",
+          "template": "h1",
+          "prompt": "A store gets 12 cupboards of 9 clips; 25 are sold. How many are left? Reply with one whole number.",
+          "answer": "7",
+          "expected": "83",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-092",
+          "template": "h3",
+          "prompt": "A kiln holds 5 tiles and 5 dollies of 12 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "67 tiles",
+          "expected": "65",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-093",
+          "template": "h2",
+          "prompt": "A lab has 8 trolleys of 3 clips and adds 30. What is the total? Reply with one whole number.",
+          "answer": "41",
+          "expected": "54",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-094",
+          "template": "h4",
+          "prompt": "A machine fills 23 bottles per minute for 6 minutes; 7 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "140",
+          "expected": "131",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-095",
+          "template": "h2",
+          "prompt": "A lab has 24 canisters of 3 pins and adds 23. What is the total? Reply with one whole number.",
+          "answer": "57",
+          "expected": "95",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-096",
+          "template": "h4",
+          "prompt": "A machine fills 21 bottles per minute for 16 minutes; 27 bottles fail. How many pass? Reply with one whole number.",
+          "answer": "480",
+          "expected": "309",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-097",
+          "template": "h3",
+          "prompt": "A kiln holds 19 tiles and 9 dollies of 17 tiles are added. How many tiles now? Reply with one whole number.",
+          "answer": "34 tiles",
+          "expected": "172",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-098",
+          "template": "h1",
+          "prompt": "A store gets 13 scuttles of 12 washers; 21 are sold. How many are left? Reply with one whole number.",
+          "answer": "9",
+          "expected": "135",
+          "passed": false
+        },
+        {
+          "id": "arith-holdout-099",
+          "template": "h1",
+          "prompt": "A store gets 8 hod of 11 spools; 27 are sold. How many are left? Reply with one whole number.",
+          "answer": "19",
+          "expected": "61",
+          "passed": false
+        }
+      ]
+    },
+    "date": {
+      "passed": 13,
+      "total": 100,
+      "rate": 0.13,
+      "by_template": {
+        "h3": {
+          "passed": 1,
+          "total": 20
+        },
+        "h4": {
+          "passed": 1,
+          "total": 17
+        },
+        "h1": {
+          "passed": 4,
+          "total": 35
+        },
+        "h2": {
+          "passed": 7,
+          "total": 28
+        }
+      },
+      "rows": [
+        {
+          "id": "date-holdout-000",
+          "template": "h3",
+          "prompt": "Move 2027-11-11 ahead by 8 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-03-19",
+          "expected": "2028-01-06",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-001",
+          "template": "h4",
+          "prompt": "Move 2027-04-14 back by 7 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-03-28",
+          "expected": "2027-02-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-002",
+          "template": "h4",
+          "prompt": "Move 2027-06-07 back by 2 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-05-31",
+          "expected": "2027-05-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-003",
+          "template": "h1",
+          "prompt": "What is the date 15 days later than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-06-22",
+          "expected": "2027-06-22",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-004",
+          "template": "h2",
+          "prompt": "What date falls 10 days earlier than 2027-07-18? Reply YYYY-MM-DD.",
+          "answer": "2027-07-08",
+          "expected": "2027-07-08",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-005",
+          "template": "h2",
+          "prompt": "What date falls 46 days earlier than 2027-01-08? Reply YYYY-MM-DD.",
+          "answer": "2026-12-23",
+          "expected": "2026-11-23",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-006",
+          "template": "h1",
+          "prompt": "What is the date 5 days later than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2027-09-08",
+          "expected": "2027-09-08",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-007",
+          "template": "h2",
+          "prompt": "What date falls 84 days earlier than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2026-09-30",
+          "expected": "2027-01-20",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-008",
+          "template": "h3",
+          "prompt": "Move 2027-09-03 ahead by 12 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-11-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-009",
+          "template": "h3",
+          "prompt": "Move 2027-06-07 ahead by 4 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-07-11",
+          "expected": "2027-07-05",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-010",
+          "template": "h2",
+          "prompt": "What date falls 22 days earlier than 2027-05-25? Reply YYYY-MM-DD.",
+          "answer": "2027-04-13",
+          "expected": "2027-05-03",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-011",
+          "template": "h2",
+          "prompt": "What date falls 113 days earlier than 2027-11-11? Reply YYYY-MM-DD.",
+          "answer": "2026-05-28",
+          "expected": "2027-07-21",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-012",
+          "template": "h1",
+          "prompt": "What is the date 57 days later than 2027-02-19? Reply YYYY-MM-DD.",
+          "answer": "2027-04-16",
+          "expected": "2027-04-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-013",
+          "template": "h2",
+          "prompt": "What date falls 10 days earlier than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-05-28",
+          "expected": "2027-05-28",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-014",
+          "template": "h1",
+          "prompt": "What is the date 109 days later than 2027-11-11? Reply YYYY-MM-DD.",
+          "answer": "2028-03-14",
+          "expected": "2028-02-28",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-015",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 6 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-02-04",
+          "expected": "2027-02-19",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-016",
+          "template": "h4",
+          "prompt": "Move 2027-12-24 back by 6 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-12-24 - 6 weeks = 2027-12-18",
+          "expected": "2027-11-12",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-017",
+          "template": "h2",
+          "prompt": "What date falls 102 days earlier than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2026-03-05",
+          "expected": "2027-01-02",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-018",
+          "template": "h2",
+          "prompt": "What date falls 100 days earlier than 2027-10-21? Reply YYYY-MM-DD.",
+          "answer": "2026-05-28",
+          "expected": "2027-07-13",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-019",
+          "template": "h4",
+          "prompt": "Move 2027-08-29 back by 4 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-08-15",
+          "expected": "2027-08-01",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-020",
+          "template": "h4",
+          "prompt": "Move 2027-01-08 back by 13 weeks. Reply YYYY-MM-DD.",
+          "answer": "2026-12-21",
+          "expected": "2026-10-09",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-021",
+          "template": "h1",
+          "prompt": "What is the date 17 days later than 2027-08-29? Reply YYYY-MM-DD.",
+          "answer": "2027-09-16",
+          "expected": "2027-09-15",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-022",
+          "template": "h3",
+          "prompt": "Move 2027-12-24 ahead by 12 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-26",
+          "expected": "2028-03-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-023",
+          "template": "h1",
+          "prompt": "What is the date 29 days later than 2027-07-18? Reply YYYY-MM-DD.",
+          "answer": "2027-08-16",
+          "expected": "2027-08-16",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-024",
+          "template": "h2",
+          "prompt": "What date falls 54 days earlier than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-03-19",
+          "expected": "2027-04-14",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-025",
+          "template": "h4",
+          "prompt": "Move 2027-08-29 back by 6 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-08-13",
+          "expected": "2027-07-18",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-026",
+          "template": "h2",
+          "prompt": "What date falls 24 days earlier than 2027-02-19? Reply YYYY-MM-DD.",
+          "answer": "2027-01-25",
+          "expected": "2027-01-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-027",
+          "template": "h2",
+          "prompt": "What date falls 116 days earlier than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-03-19",
+          "expected": "2027-02-11",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-028",
+          "template": "h2",
+          "prompt": "What date falls 20 days earlier than 2027-05-25? Reply YYYY-MM-DD.",
+          "answer": "2027-04-18",
+          "expected": "2027-05-05",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-029",
+          "template": "h3",
+          "prompt": "Move 2027-09-03 ahead by 16 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-12-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-030",
+          "template": "h1",
+          "prompt": "What is the date 55 days later than 2027-11-11? Reply YYYY-MM-DD.",
+          "answer": "2028-01-31",
+          "expected": "2028-01-05",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-031",
+          "template": "h2",
+          "prompt": "What date falls 6 days earlier than 2027-12-24? Reply YYYY-MM-DD.",
+          "answer": "2027-12-18",
+          "expected": "2027-12-18",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-032",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 11 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-02-14",
+          "expected": "2027-03-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-033",
+          "template": "h4",
+          "prompt": "Move 2027-09-03 back by 3 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-08-16",
+          "expected": "2027-08-13",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-034",
+          "template": "h4",
+          "prompt": "Move 2027-03-30 back by 2 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-04-14",
+          "expected": "2027-03-16",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-035",
+          "template": "h3",
+          "prompt": "Move 2027-05-25 ahead by 8 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-06-23",
+          "expected": "2027-07-20",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-036",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 16 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-03-04",
+          "expected": "2027-04-30",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-037",
+          "template": "h2",
+          "prompt": "What date falls 20 days earlier than 2027-07-18? Reply YYYY-MM-DD.",
+          "answer": "2027-06-30",
+          "expected": "2027-06-28",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-038",
+          "template": "h2",
+          "prompt": "What date falls 118 days earlier than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2026-05-24",
+          "expected": "2027-05-08",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-039",
+          "template": "h1",
+          "prompt": "What is the date 38 days later than 2027-02-19? Reply YYYY-MM-DD.",
+          "answer": "2027-04-05",
+          "expected": "2027-03-29",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-040",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 11 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-02-14",
+          "expected": "2027-03-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-041",
+          "template": "h4",
+          "prompt": "Move 2027-10-21 back by 3 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-10-18",
+          "expected": "2027-09-30",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-042",
+          "template": "h4",
+          "prompt": "Move 2027-01-08 back by 2 weeks. Reply YYYY-MM-DD.",
+          "answer": "2026-12-25",
+          "expected": "2026-12-25",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-043",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 6 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-02-04",
+          "expected": "2027-02-19",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-044",
+          "template": "h4",
+          "prompt": "Move 2027-12-24 back by 15 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-11-28",
+          "expected": "2027-09-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-045",
+          "template": "h1",
+          "prompt": "What is the date 64 days later than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-08-13",
+          "expected": "2027-08-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-046",
+          "template": "h4",
+          "prompt": "Move 2027-07-18 back by 12 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-06-25",
+          "expected": "2027-04-25",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-047",
+          "template": "h3",
+          "prompt": "Move 2027-09-03 ahead by 15 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-12-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-048",
+          "template": "h1",
+          "prompt": "What is the date 34 days later than 2027-10-21? Reply YYYY-MM-DD.",
+          "answer": "2028-01-15",
+          "expected": "2027-11-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-049",
+          "template": "h3",
+          "prompt": "Move 2027-06-07 ahead by 5 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-07-12",
+          "expected": "2027-07-12",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-050",
+          "template": "h2",
+          "prompt": "What date falls 4 days earlier than 2027-12-24? Reply YYYY-MM-DD.",
+          "answer": "2027-12-20",
+          "expected": "2027-12-20",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-051",
+          "template": "h1",
+          "prompt": "What is the date 55 days later than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2027-04-26",
+          "expected": "2027-05-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-052",
+          "template": "h3",
+          "prompt": "Move 2027-06-07 ahead by 7 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-07-14",
+          "expected": "2027-07-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-053",
+          "template": "h1",
+          "prompt": "What is the date 69 days later than 2027-01-08? Reply YYYY-MM-DD.",
+          "answer": "2027-03-05",
+          "expected": "2027-03-18",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-054",
+          "template": "h1",
+          "prompt": "What is the date 49 days later than 2027-05-25? Reply YYYY-MM-DD.",
+          "answer": "2027-06-23",
+          "expected": "2027-07-13",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-055",
+          "template": "h2",
+          "prompt": "What date falls 8 days earlier than 2027-10-21? Reply YYYY-MM-DD.",
+          "answer": "2027-10-13",
+          "expected": "2027-10-13",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-056",
+          "template": "h1",
+          "prompt": "What is the date 55 days later than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2027-04-26",
+          "expected": "2027-05-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-057",
+          "template": "h1",
+          "prompt": "What is the date 72 days later than 2027-07-18? Reply YYYY-MM-DD.",
+          "answer": "2027-09-03",
+          "expected": "2027-09-28",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-058",
+          "template": "h1",
+          "prompt": "What is the date 65 days later than 2027-08-29? Reply YYYY-MM-DD.",
+          "answer": "2028-01-31",
+          "expected": "2027-11-02",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-059",
+          "template": "h3",
+          "prompt": "Move 2027-09-03 ahead by 14 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-05",
+          "expected": "2027-12-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-060",
+          "template": "h1",
+          "prompt": "What is the date 98 days later than 2027-07-18? Reply YYYY-MM-DD.",
+          "answer": "2028-01-03",
+          "expected": "2027-10-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-061",
+          "template": "h1",
+          "prompt": "What is the date 54 days later than 2027-12-24? Reply YYYY-MM-DD.",
+          "answer": "2028-01-30",
+          "expected": "2028-02-16",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-062",
+          "template": "h2",
+          "prompt": "What date falls 17 days earlier than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2027-08-16",
+          "expected": "2027-08-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-063",
+          "template": "h1",
+          "prompt": "What is the date 12 days later than 2027-10-21? Reply YYYY-MM-DD.",
+          "answer": "2028-10-33",
+          "expected": "2027-11-02",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-064",
+          "template": "h2",
+          "prompt": "What date falls 47 days earlier than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2027-03-06",
+          "expected": "2027-02-26",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-065",
+          "template": "h3",
+          "prompt": "Move 2027-01-08 ahead by 5 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-02-03",
+          "expected": "2027-02-12",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-066",
+          "template": "h1",
+          "prompt": "What is the date 26 days later than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2028-10-05",
+          "expected": "2027-09-29",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-067",
+          "template": "h1",
+          "prompt": "What is the date 10 days later than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2027-05-03",
+          "expected": "2027-04-24",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-068",
+          "template": "h4",
+          "prompt": "Move 2027-01-08 back by 7 weeks. Reply YYYY-MM-DD.",
+          "answer": "2026-12-25",
+          "expected": "2026-11-20",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-069",
+          "template": "h1",
+          "prompt": "What is the date 119 days later than 2027-10-21? Reply YYYY-MM-DD.",
+          "answer": "2028-01-25",
+          "expected": "2028-02-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-070",
+          "template": "h3",
+          "prompt": "Move 2027-06-07 ahead by 16 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-31",
+          "expected": "2027-09-27",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-071",
+          "template": "h1",
+          "prompt": "What is the date 44 days later than 2027-06-07? Reply YYYY-MM-DD.",
+          "answer": "2027-08-13",
+          "expected": "2027-07-21",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-072",
+          "template": "h4",
+          "prompt": "Move 2027-10-21 back by 10 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-11-28",
+          "expected": "2027-08-12",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-073",
+          "template": "h1",
+          "prompt": "What is the date 30 days later than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-10-03",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-074",
+          "template": "h2",
+          "prompt": "What date falls 80 days earlier than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2026-11-19",
+          "expected": "2027-01-09",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-075",
+          "template": "h1",
+          "prompt": "What is the date 51 days later than 2027-11-11? Reply YYYY-MM-DD.",
+          "answer": "2028-01-31",
+          "expected": "2028-01-01",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-076",
+          "template": "h1",
+          "prompt": "What is the date 67 days later than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2027-05-31",
+          "expected": "2027-06-20",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-077",
+          "template": "h2",
+          "prompt": "What date falls 6 days earlier than 2027-12-24? Reply YYYY-MM-DD.",
+          "answer": "2027-12-18",
+          "expected": "2027-12-18",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-078",
+          "template": "h3",
+          "prompt": "Move 2027-06-07 ahead by 15 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-13",
+          "expected": "2027-09-20",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-079",
+          "template": "h2",
+          "prompt": "What date falls 67 days earlier than 2027-01-08? Reply YYYY-MM-DD.",
+          "answer": "2026-12-23",
+          "expected": "2026-11-02",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-080",
+          "template": "h2",
+          "prompt": "What date falls 50 days earlier than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2027-01-29",
+          "expected": "2027-02-08",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-081",
+          "template": "h2",
+          "prompt": "What date falls 5 days earlier than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2027-08-29",
+          "expected": "2027-08-29",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-082",
+          "template": "h2",
+          "prompt": "What date falls 90 days earlier than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2026-12-04",
+          "expected": "2027-06-05",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-083",
+          "template": "h4",
+          "prompt": "Move 2027-12-24 back by 7 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-11-28",
+          "expected": "2027-11-05",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-084",
+          "template": "h1",
+          "prompt": "What is the date 77 days later than 2027-05-25? Reply YYYY-MM-DD.",
+          "answer": "2027-06-19",
+          "expected": "2027-08-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-085",
+          "template": "h2",
+          "prompt": "What date falls 48 days earlier than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2027-01-15",
+          "expected": "2027-02-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-086",
+          "template": "h1",
+          "prompt": "What is the date 69 days later than 2027-11-11? Reply YYYY-MM-DD.",
+          "answer": "2028-02-14",
+          "expected": "2028-01-19",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-087",
+          "template": "h1",
+          "prompt": "What is the date 59 days later than 2027-02-19? Reply YYYY-MM-DD.",
+          "answer": "2027-04-16",
+          "expected": "2027-04-19",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-088",
+          "template": "h2",
+          "prompt": "What date falls 52 days earlier than 2027-04-14? Reply YYYY-MM-DD.",
+          "answer": "2027-03-02",
+          "expected": "2027-02-21",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-089",
+          "template": "h1",
+          "prompt": "What is the date 18 days later than 2027-03-30? Reply YYYY-MM-DD.",
+          "answer": "2027-04-18",
+          "expected": "2027-04-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-090",
+          "template": "h4",
+          "prompt": "Move 2027-01-08 back by 4 weeks. Reply YYYY-MM-DD.",
+          "answer": "2026-12-23",
+          "expected": "2026-12-11",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-091",
+          "template": "h1",
+          "prompt": "What is the date 87 days later than 2027-02-19? Reply YYYY-MM-DD.",
+          "answer": "2027-05-26",
+          "expected": "2027-05-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-092",
+          "template": "h2",
+          "prompt": "What date falls 10 days earlier than 2027-12-24? Reply YYYY-MM-DD.",
+          "answer": "2028-01-13",
+          "expected": "2027-12-14",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-093",
+          "template": "h1",
+          "prompt": "What is the date 68 days later than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-11-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-094",
+          "template": "h1",
+          "prompt": "What is the date 39 days later than 2027-01-08? Reply YYYY-MM-DD.",
+          "answer": "2027-02-16",
+          "expected": "2027-02-16",
+          "passed": true
+        },
+        {
+          "id": "date-holdout-095",
+          "template": "h3",
+          "prompt": "Move 2027-09-03 ahead by 5 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-10-08",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-096",
+          "template": "h1",
+          "prompt": "What is the date 53 days later than 2027-05-25? Reply YYYY-MM-DD.",
+          "answer": "2027-06-28",
+          "expected": "2027-07-17",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-097",
+          "template": "h4",
+          "prompt": "Move 2027-10-21 back by 7 weeks. Reply YYYY-MM-DD.",
+          "answer": "2027-03-24",
+          "expected": "2027-09-02",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-098",
+          "template": "h3",
+          "prompt": "Move 2027-11-11 ahead by 13 weeks. Reply YYYY-MM-DD.",
+          "answer": "2028-02-25",
+          "expected": "2028-02-10",
+          "passed": false
+        },
+        {
+          "id": "date-holdout-099",
+          "template": "h1",
+          "prompt": "What is the date 57 days later than 2027-09-03? Reply YYYY-MM-DD.",
+          "answer": "2028-01-04",
+          "expected": "2027-10-30",
+          "passed": false
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 273.8
+}
