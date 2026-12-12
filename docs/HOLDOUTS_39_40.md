@@ -26,6 +26,7 @@ repository ignores `data/` by default).
 | 39 | 0.571 | h16 | 0.415 | 0 |
 | 40 | 0.583 | h22 | 0.318 | 0 |
 | 41 | 0.562 | h40 | 0.311 | 0 |
+| 42 | 0.583 | v1 mix | 0.375 | 0 |
 
 Audit JSONs: `research/results/holdout39_audit.json`,
 `research/results/holdout40_audit.json`.

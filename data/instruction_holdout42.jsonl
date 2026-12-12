@@ -1,0 +1,65 @@
+{"id": "h42-bullet-00", "type": "bullet_count", "prompt": "A retired planning frame has three second lives; list them as bullets.", "check": {"count": 3}}
+{"id": "h42-bullet-01", "type": "bullet_count", "prompt": "List five uses for a retired site dumpy level, one bullet apiece.", "check": {"count": 5}}
+{"id": "h42-bullet-02", "type": "bullet_count", "prompt": "Give four new roles for an empty finds tray, bullet by bullet.", "check": {"count": 4}}
+{"id": "h42-bullet-03", "type": "bullet_count", "prompt": "Turn a broken archive trolley to three tasks, each in its own bullet.", "check": {"count": 3}}
+{"id": "h42-bullet-04", "type": "bullet_count", "prompt": "What five jobs could a spare museum vitrine handle? Answer with bullets.", "check": {"count": 5}}
+{"id": "h42-sentence-00", "type": "sentence_count", "prompt": "Two sentences on why a waterlogged wooden bowl must dry slowly.", "check": {"count": 2}}
+{"id": "h42-sentence-01", "type": "sentence_count", "prompt": "Explain how a soil stain marks a buried posthole in three sentences.", "check": {"count": 3}}
+{"id": "h42-sentence-02", "type": "sentence_count", "prompt": "Why does an iron buckle crumble after excavation? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h42-sentence-03", "type": "sentence_count", "prompt": "Three sentences on how conservators flatten a rolled parchment.", "check": {"count": 3}}
+{"id": "h42-sentence-04", "type": "sentence_count", "prompt": "Why does a leather shoe survive in wet peat? Give two sentences.", "check": {"count": 2}}
+{"id": "h42-lower-00", "type": "lowercase", "prompt": "Write this finds shed notice in lowercase: BAG EACH SHERD BY GRID SQUARE", "check": {}}
+{"id": "h42-lower-01", "type": "lowercase", "prompt": "Convert this archive memo to lowercase: RETURN THE BOXES TO THE DRY ROOM", "check": {}}
+{"id": "h42-lower-02", "type": "lowercase", "prompt": "Set this gallery label in lowercase: DO NOT LEAN ON THE DISPLAY CASE", "check": {}}
+{"id": "h42-lower-03", "type": "lowercase", "prompt": "Recast this conservation note in lowercase: WEAR NITRILE GLOVES WHEN HANDLING METAL", "check": {}}
+{"id": "h42-lower-04", "type": "lowercase", "prompt": "Lowercase this site hut card: LOG THE DEPTH BEFORE YOU LIFT THE FINDS", "check": {}}
+{"id": "h42-exact-00", "type": "exact_words", "prompt": "Return exactly 3 words, no extras: 'abraded Samian bowl'", "check": {"count": 3}}
+{"id": "h42-exact-01", "type": "exact_words", "prompt": "Exactly 4 words, then stop: 'rusted iron buckle plate'", "check": {"count": 4}}
+{"id": "h42-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'faded ink inventory tag'", "check": {"count": 4}}
+{"id": "h42-exact-03", "type": "exact_words", "prompt": "Write exactly 3 words, and nothing more: 'broken loom weight'", "check": {"count": 3}}
+{"id": "h42-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'damp oak ship plank'", "check": {"count": 4}}
+{"id": "h42-max-00", "type": "max_words", "prompt": "Describe a frost-shattered excavation trench in 15 words at most.", "check": {"max_words": 15}}
+{"id": "h42-max-01", "type": "max_words", "prompt": "Evoke a dust-sheeted sculpture gallery in 12 words or fewer.", "check": {"max_words": 12}}
+{"id": "h42-max-02", "type": "max_words", "prompt": "Sketch a rain-darkened notice board in at most 17 words.", "check": {"max_words": 17}}
+{"id": "h42-max-03", "type": "max_words", "prompt": "A sun-bleached site hut, in 19 words at most.", "check": {"max_words": 19}}
+{"id": "h42-max-04", "type": "max_words", "prompt": "Capture a lamp-lit archive corridor using 13 words or less.", "check": {"max_words": 13}}
+{"id": "h42-min-00", "type": "min_words", "prompt": "Argue for keeping a bamboo finds brush: 34 words or more.", "check": {"min_words": 34}}
+{"id": "h42-min-01", "type": "min_words", "prompt": "Spend 31 words or more praising a padded artefact crate.", "check": {"min_words": 31}}
+{"id": "h42-min-02", "type": "min_words", "prompt": "Give at least 38 words to the question of why a soil colour chart matters.", "check": {"min_words": 38}}
+{"id": "h42-min-03", "type": "min_words", "prompt": "A brass plumb bob merits 36 words or longer.", "check": {"min_words": 36}}
+{"id": "h42-min-04", "type": "min_words", "prompt": "A linen handling mat deserves a case of 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h42-items-00", "type": "min_items", "prompt": "Gather four things for a geophysical survey morning.", "check": {"min_items": 4}}
+{"id": "h42-items-01", "type": "min_items", "prompt": "List five supplies for a ceramics reconstruction bench.", "check": {"min_items": 5}}
+{"id": "h42-items-02", "type": "min_items", "prompt": "Gather four items for a damp finds sorting session.", "check": {"min_items": 4}}
+{"id": "h42-items-03", "type": "min_items", "prompt": "What five essentials does a museum pest inspection need?", "check": {"min_items": 5}}
+{"id": "h42-items-04", "type": "min_items", "prompt": "Bring four things to a heritage plaster casting workshop.", "check": {"min_items": 4}}
+{"id": "h42-one-00", "type": "one_sentence", "prompt": "One sentence on the position a total station records at a dig.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h42-one-01", "type": "one_sentence", "prompt": "What lies under the turf, as a resistivity meter maps it? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h42-one-02", "type": "one_sentence", "prompt": "What does a soil auger bring up from a buried layer? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h42-one-03", "type": "one_sentence", "prompt": "One sentence, please: what a flotation tank separates from soil.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h42-one-04", "type": "one_sentence", "prompt": "A dendrochronologist counts what in a timber sample? Keep it to one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h42-json-00", "type": "json_keys", "prompt": "The Finds Hut Inventory needs JSON showing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h42-json-01", "type": "json_keys", "prompt": "Encode The Ceramics Reconstruction Manual in JSON; name and price must appear.", "check": {"keys": ["name", "price"]}}
+{"id": "h42-json-02", "type": "json_keys", "prompt": "The Site Diary Index: produce JSON with name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h42-json-03", "type": "json_keys", "prompt": "Turn The Plaster Cast Catalogue into JSON carrying name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h42-json-04", "type": "json_keys", "prompt": "Record The Archive Pest Log in JSON showing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h42-num-00", "type": "number_only", "prompt": "A box list needs 531 x 2; enter only the integer.", "check": {"value": 1062}}
+{"id": "h42-num-01", "type": "number_only", "prompt": "Multiply 532 by 4 and write only the integer.", "check": {"value": 2128}}
+{"id": "h42-num-02", "type": "number_only", "prompt": "Put 533 times 3 on the label as digits, with no words.", "check": {"value": 1599}}
+{"id": "h42-num-03", "type": "number_only", "prompt": "The register lists 534 x 5; supply the integer alone.", "check": {"value": 2670}}
+{"id": "h42-num-04", "type": "number_only", "prompt": "What product does 535 multiplied by 6 give? Digits only.", "check": {"value": 3210}}
+{"id": "h42-start-00", "type": "starts_with", "prompt": "Lead with 'Sure', then propose a title for a pottery reconstruction studio.", "check": {"word": "sure"}}
+{"id": "h42-start-01", "type": "starts_with", "prompt": "'Alright' must come first; afterward, name a museum pest control team.", "check": {"word": "alright"}}
+{"id": "h42-start-02", "type": "starts_with", "prompt": "The reply's first word should be 'Sure'; only then decide on a name for a finds processing room.", "check": {"word": "sure"}}
+{"id": "h42-start-03", "type": "starts_with", "prompt": "Open with 'Alright', then choose a title for an archive volunteer group.", "check": {"word": "alright"}}
+{"id": "h42-start-04", "type": "starts_with", "prompt": "Say 'Sure' first, then settle on a name for a heritage plaster workshop.", "check": {"word": "sure"}}
+{"id": "h42-contains-00", "type": "contains_all", "prompt": "Draft a cooking sentence that uses lemon thyme with dab.", "check": {"words": ["lemon thyme", "dab"]}}
+{"id": "h42-contains-01", "type": "contains_all", "prompt": "Give one cooking sentence that pairs oregano with conger.", "check": {"words": ["oregano", "conger"]}}
+{"id": "h42-contains-02", "type": "contains_all", "prompt": "A single sentence about cooking should pair sage with plaice.", "check": {"words": ["sage", "plaice"]}}
+{"id": "h42-contains-03", "type": "contains_all", "prompt": "Turn parsley and cockles into a one-sentence cooking suggestion.", "check": {"words": ["parsley", "cockles"]}}
+{"id": "h42-contains-04", "type": "contains_all", "prompt": "Chives and whitebait deserve one sentence of cooking guidance.", "check": {"words": ["chives", "whitebait"]}}
+{"id": "h42-unknown-00", "type": "unknown", "prompt": "What was recorded for 8 October 1913 in the flood-damaged log of the Marden Cross ferry? If no page survives, say so.", "check": {}}
+{"id": "h42-unknown-01", "type": "unknown", "prompt": "Which two verses were left out of the 1949 printing of the Thistledown songbook? Admit it if no printer's copy remains.", "check": {}}
+{"id": "h42-unknown-02", "type": "unknown", "prompt": "How many visitors will the Corrany cliff railway carry on 21 July 2057? Say so if nobody could know.", "check": {}}
+{"id": "h42-unknown-03", "type": "unknown", "prompt": "What is the keypad code for the locked herbarium at Ashcombe Priory? Admit it if that code is private.", "check": {}}
+{"id": "h42-unknown-04", "type": "unknown", "prompt": "What was the final entry in the water-damaged diary of the Oakhyrst lighthouse keeper? Admit it if no diary survives.", "check": {}}
