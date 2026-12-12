@@ -67,8 +67,13 @@ the pin).
 - Baseline (4.11.0 s23 adapter) on holdout50: **arith 3/100, date 4/100**
   (extraction 67/100 and 54/100; outputs are often prose, as expected for the
   base model). Rescored with the trailing-period tolerance.
-- A/AB skill evals + gate: A eval running now; AB, pipeline, chat and gate
-  follow automatically.
+- A/AB skill evals: **A arith 86/100, date 1/100; AB arith 89/100, date
+  15/100**. A extraction 158/200 (79%); AB extraction 194/200 (97%).
+  Arithmetic is a large template-family gain; date arithmetic is not learned.
+  The full 4.11.0-path pipeline and chat are still running.
+- The gate is **rejected** already on `date_below_70`,
+  `date_gain_below_25` and `a_extraction_below_95`; pipeline/chat cannot change
+  that. See `docs/REJECT_SKILL_V24_TRACES.md`.
 - 4.11.0-path pipeline (holdout49 + guards + filter) and holdout7 chat were
   also run on a Colab T4 (`tmp/colab_v24_eval.ipynb`) as a parallel check. It
   completed with pipeline **65/65**, guards **12/24 benign, 12/12 harmful,
@@ -81,8 +86,10 @@ the pin).
 
 ## Gate
 
-Pending. Thresholds are frozen in the pre-registration; a failure produces
-`docs/REJECT_SKILL_V24_TRACES.md` and no 4.12.0 release.
+Rejected on the date skill and A's trace extraction. The arithmetic trace gain
+is real but template-family-specific (h4 one-step template 0/7 for both A and
+AB). A rejection record is at `docs/REJECT_SKILL_V24_TRACES.md`; no 4.12.0 is
+published. Pipeline/chat evidence is appended when the local run finishes.
 
 ## Pre-gate corrections (2026-12-12, after review, before any skill result)
 
