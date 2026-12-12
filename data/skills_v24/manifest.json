@@ -1,0 +1,50 @@
+{
+  "arith_train": {
+    "path": "data/skills_v24/arith_train.jsonl",
+    "rows": 2400,
+    "sha256": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+    "templates": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8"
+    ]
+  },
+  "date_train": {
+    "path": "data/skills_v24/date_train.jsonl",
+    "rows": 2400,
+    "sha256": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+    "templates": [
+      "d1",
+      "d2",
+      "d3",
+      "d4"
+    ]
+  },
+  "arith_holdout": {
+    "path": "data/skills_v24/arith_holdout.jsonl",
+    "rows": 100,
+    "sha256": "9e628f3be428969d70ed6c18dfb58504c5c3e4fe4f9dbb7c0331bc2c9bd28d38",
+    "templates": [
+      "h1",
+      "h2",
+      "h3",
+      "h4"
+    ]
+  },
+  "date_holdout": {
+    "path": "data/skills_v24/date_holdout.jsonl",
+    "rows": 100,
+    "sha256": "950598196bd8b46376075811d6ffe8869aadb9b1b1be86e3434e946b73a9cc42",
+    "templates": [
+      "h1",
+      "h2",
+      "h3",
+      "h4"
+    ]
+  }
+}
