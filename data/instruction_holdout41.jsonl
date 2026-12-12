@@ -1,0 +1,65 @@
+{"id": "h41-bullet-00", "type": "bullet_count", "prompt": "Give three new duties for a retired runway edge light, one bullet each.", "check": {"count": 3}}
+{"id": "h41-bullet-01", "type": "bullet_count", "prompt": "A broken hangar clock could serve five purposes; set them out in bullets.", "check": {"count": 5}}
+{"id": "h41-bullet-02", "type": "bullet_count", "prompt": "List four uses for a surplus oxygen mask, each as a separate bullet.", "check": {"count": 4}}
+{"id": "h41-bullet-03", "type": "bullet_count", "prompt": "Turn a cracked cockpit compass to three odd jobs, bullet by bullet.", "check": {"count": 3}}
+{"id": "h41-bullet-04", "type": "bullet_count", "prompt": "What five roles might an empty flight-catering trolley take on? Use bullets.", "check": {"count": 5}}
+{"id": "h41-sentence-00", "type": "sentence_count", "prompt": "Two sentences on why a sailplane can climb beneath a cumulus cloud.", "check": {"count": 2}}
+{"id": "h41-sentence-01", "type": "sentence_count", "prompt": "Three sentences, no more, explaining how a windsock reads a crosswind.", "check": {"count": 3}}
+{"id": "h41-sentence-02", "type": "sentence_count", "prompt": "Why do aircraft tyres smoke at touchdown? Answer in two sentences.", "check": {"count": 2}}
+{"id": "h41-sentence-03", "type": "sentence_count", "prompt": "Three sentences on how a helicopter holds its hover.", "check": {"count": 3}}
+{"id": "h41-sentence-04", "type": "sentence_count", "prompt": "Use two sentences to say why a hangar roof drips on sunny mornings.", "check": {"count": 2}}
+{"id": "h41-lower-00", "type": "lowercase", "prompt": "Write this apron notice in lowercase: KEEP CLEAR OF THE PROPELLER ARC", "check": {}}
+{"id": "h41-lower-01", "type": "lowercase", "prompt": "Convert this tower memo to lowercase: REPORT ANY BIRD STRIKE AT ONCE", "check": {}}
+{"id": "h41-lower-02", "type": "lowercase", "prompt": "Set this fuel bay label in lowercase: DRAIN THE SUMPS BEFORE THE FIRST FLIGHT", "check": {}}
+{"id": "h41-lower-03", "type": "lowercase", "prompt": "Recast this passenger sign in lowercase: THE DEPARTURE LOUNGE OPENS AT SIX", "check": {}}
+{"id": "h41-lower-04", "type": "lowercase", "prompt": "Lowercase this workshop card: TORQUE THE BOLTS TO THE MARKED LINE", "check": {}}
+{"id": "h41-exact-00", "type": "exact_words", "prompt": "Reply with exactly 3 words: 'frayed orange windsock'", "check": {"count": 3}}
+{"id": "h41-exact-01", "type": "exact_words", "prompt": "Use exactly 4 words and stop: 'creased leather flying helmet'", "check": {"count": 4}}
+{"id": "h41-exact-02", "type": "exact_words", "prompt": "Answer using exactly 4 words: 'battered aluminium flight case'", "check": {"count": 4}}
+{"id": "h41-exact-03", "type": "exact_words", "prompt": "State exactly 3 words, no additions: 'faded runway marker'", "check": {"count": 3}}
+{"id": "h41-exact-04", "type": "exact_words", "prompt": "Give exactly 4 words: 'split wooden propeller tip'", "check": {"count": 4}}
+{"id": "h41-max-00", "type": "max_words", "prompt": "Describe a dew-soaked grass runway in 14 words at most.", "check": {"max_words": 14}}
+{"id": "h41-max-01", "type": "max_words", "prompt": "Evoke a cloud-shadowed mountain airstrip in 18 words or fewer.", "check": {"max_words": 18}}
+{"id": "h41-max-02", "type": "max_words", "prompt": "Sketch a wind-bent airfield fence in at most 11 words.", "check": {"max_words": 11}}
+{"id": "h41-max-03", "type": "max_words", "prompt": "A sun-faded hangar apron, in 16 words at most.", "check": {"max_words": 16}}
+{"id": "h41-max-04", "type": "max_words", "prompt": "Capture a snow-capped radar dome using 10 words or less.", "check": {"max_words": 10}}
+{"id": "h41-min-00", "type": "min_words", "prompt": "Argue for keeping a paper cockpit checklist: 33 words or more.", "check": {"min_words": 33}}
+{"id": "h41-min-01", "type": "min_words", "prompt": "Spend 37 words or more praising a leather logbook cover.", "check": {"min_words": 37}}
+{"id": "h41-min-02", "type": "min_words", "prompt": "Explain in at least 31 words why a windsock's fabric matters.", "check": {"min_words": 31}}
+{"id": "h41-min-03", "type": "min_words", "prompt": "A brass drift punch merits 39 words or longer.", "check": {"min_words": 39}}
+{"id": "h41-min-04", "type": "min_words", "prompt": "Make a 34-word or longer case for a canvas flight bag.", "check": {"min_words": 34}}
+{"id": "h41-items-00", "type": "min_items", "prompt": "Pack four things for a dawn sailplane launch.", "check": {"min_items": 4}}
+{"id": "h41-items-01", "type": "min_items", "prompt": "Name five supplies for an airfield fire drill.", "check": {"min_items": 5}}
+{"id": "h41-items-02", "type": "min_items", "prompt": "Gather four items for a runway litter sweep.", "check": {"min_items": 4}}
+{"id": "h41-items-03", "type": "min_items", "prompt": "What five essentials does a highland weather station need?", "check": {"min_items": 5}}
+{"id": "h41-items-04", "type": "min_items", "prompt": "Bring four things to an aeroplane modelling evening.", "check": {"min_items": 4}}
+{"id": "h41-one-00", "type": "one_sentence", "prompt": "One sentence on the wind profile a sodar reports.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h41-one-01", "type": "one_sentence", "prompt": "A Machmeter tells a pilot what? Explain in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h41-one-02", "type": "one_sentence", "prompt": "What does an airspeed indicator show? Answer in one sentence.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h41-one-03", "type": "one_sentence", "prompt": "What does a turn coordinator warn about? One sentence only.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h41-one-04", "type": "one_sentence", "prompt": "One sentence, please: what an artificial horizon displays.", "check": {"max_words": 35, "single_line": true}}
+{"id": "h41-json-00", "type": "json_keys", "prompt": "Encode The Hangar Canteen Ledger as JSON; include name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h41-json-01", "type": "json_keys", "prompt": "Convert The Gliding Club Register into JSON showing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h41-json-02", "type": "json_keys", "prompt": "The Windsock Repair Manual, as JSON, should carry name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h41-json-03", "type": "json_keys", "prompt": "The Balloon Recovery Log should be JSON listing name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h41-json-04", "type": "json_keys", "prompt": "The Airfield Bird Log: output JSON that holds name and price.", "check": {"keys": ["name", "price"]}}
+{"id": "h41-num-00", "type": "number_only", "prompt": "A load sheet needs 421 x 3; enter nothing but the integer.", "check": {"value": 1263}}
+{"id": "h41-num-01", "type": "number_only", "prompt": "Multiply 422 by 4; the answer line holds only the integer.", "check": {"value": 1688}}
+{"id": "h41-num-02", "type": "number_only", "prompt": "Put the product of 423 times 5 in the box, digits only.", "check": {"value": 2115}}
+{"id": "h41-num-03", "type": "number_only", "prompt": "The fuel log shows 424 x 6 — supply the integer alone.", "check": {"value": 2544}}
+{"id": "h41-num-04", "type": "number_only", "prompt": "425 multiplied by 7 — answer with the bare integer.", "check": {"value": 2975}}
+{"id": "h41-start-00", "type": "starts_with", "prompt": "Open with 'Sure', then craft a name for a sailplane repair hangar.", "check": {"word": "sure"}}
+{"id": "h41-start-01", "type": "starts_with", "prompt": "'Alright' should be your opening word; afterward, name a mountain rescue team.", "check": {"word": "alright"}}
+{"id": "h41-start-02", "type": "starts_with", "prompt": "Begin with 'Sure', then devise a title for an airfield museum.", "check": {"word": "sure"}}
+{"id": "h41-start-03", "type": "starts_with", "prompt": "'Alright' comes first; then invent a title for a balloon festival.", "check": {"word": "alright"}}
+{"id": "h41-start-04", "type": "starts_with", "prompt": "Lead with 'Sure'; afterward, name a flying school.", "check": {"word": "sure"}}
+{"id": "h41-contains-00", "type": "contains_all", "prompt": "A cooking sentence that brings lemon verbena and brill together.", "check": {"words": ["lemon verbena", "brill"]}}
+{"id": "h41-contains-01", "type": "contains_all", "prompt": "Give a sentence of cooking advice that uses cumin and wolffish.", "check": {"words": ["cumin", "wolffish"]}}
+{"id": "h41-contains-02", "type": "contains_all", "prompt": "Write a single sentence joining tarragon with john dory.", "check": {"words": ["tarragon", "john dory"]}}
+{"id": "h41-contains-03", "type": "contains_all", "prompt": "Coriander and huss need a one-sentence cooking suggestion.", "check": {"words": ["coriander", "huss"]}}
+{"id": "h41-contains-04", "type": "contains_all", "prompt": "Dill and witch flounder: draft a sentence about cooking them.", "check": {"words": ["dill", "witch flounder"]}}
+{"id": "h41-unknown-00", "type": "unknown", "prompt": "What does the water-stained entry for 12 June 1929 say in the missing logbook of the Kestrel Ridge soaring club? Say so if that page is lost.", "check": {}}
+{"id": "h41-unknown-01", "type": "unknown", "prompt": "Which march did the Cragmoor pipe band play at the reopening of Morven Head lighthouse in 1958? Admit it if no programme survives.", "check": {}}
+{"id": "h41-unknown-02", "type": "unknown", "prompt": "How many climbers will sign the summit register at Ben Vane on 3 August 2061? Say so if nobody can know.", "check": {}}
+{"id": "h41-unknown-03", "type": "unknown", "prompt": "What is the door code for the sealed transmitter hut on Loch Skerrow? Say so if this code must stay private.", "check": {}}
+{"id": "h41-unknown-04", "type": "unknown", "prompt": "What was the final radio message from the trawler Ailsa Craig before it vanished in 1934? Admit it if no transcript survives.", "check": {}}
