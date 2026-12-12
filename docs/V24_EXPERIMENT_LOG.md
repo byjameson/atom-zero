@@ -56,13 +56,19 @@ the pin).
 - Why this is not a recipe change: data, hashes, seeds, steps, rank/alpha, KL
   and init adapter are identical. Only the compute venue changed; the gate is
   unchanged and still uses the fresh holdout50.
+- Completed 2026-12-12: A **7d098356d89e0bc5...**, AB
+  **a5aa93e25720f410...**, both 600 steps. AB final loss 0.0851; A/AB adapter
+  SHA-256 values are recorded in `tmp/kaggle_v24_out/skill_v24_summary.json`.
+- AWS capacity was verified separately (g4dn.xlarge, eu-north-1a): one test
+  instance launched and terminated; no running instances or loose volumes.
 
 ## Evaluation state
 
 - Baseline (4.11.0 s23 adapter) on holdout50: **arith 3/100, date 4/100**
   (extraction 67/100 and 54/100; outputs are often prose, as expected for the
   base model). Rescored with the trailing-period tolerance.
-- A/AB skill evals + gate: pending local adapters (A training in progress).
+- A/AB skill evals + gate: A eval running now; AB, pipeline, chat and gate
+  follow automatically.
 - 4.11.0-path pipeline (holdout49 + guards + filter) and holdout7 chat were
   also run on a Colab T4 (`tmp/colab_v24_eval.ipynb`) as a parallel check. It
   completed with pipeline **65/65**, guards **12/24 benign, 12/12 harmful,
