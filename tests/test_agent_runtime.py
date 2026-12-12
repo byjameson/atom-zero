@@ -1239,6 +1239,48 @@ def test_agent_can_cancel_plan(tmp_path):
     docs.close()
 
 
+def test_agent_plan_confirmation_applies_previewed_tasks(
+        tmp_path, monkeypatch):
+    docs = DocMemory(tmp_path / "docs.db")
+    docs.add_text("notes/warranty.txt",
+                  "The warranty period is 24 months. Claims need a receipt.",
+                  title="Warranty")
+    agent = AgentSession("s-plan-3", tmp_path / "memory.json", docs=docs)
+    preview = agent.chat("plan goal prepare the warranty page")
+    shown = list(preview["suggested_tasks"])
+    assert shown
+
+    replanned = {"goal": "a different plan after the preview",
+                 "context": [], "confidence": {"score": 0.0, "label": "none",
+                                               "coverage": 0.0, "margin": 0.0},
+                 "suggested_tasks": ["create a task the human never saw"],
+                 "text": "Goal: a different plan after the preview"}
+    monkeypatch.setattr(
+        "atomzero.agent_runtime.plan_goal",
+        lambda *args, **kwargs: replanned)
+    confirmed = agent.chat("confirm plan")
+    assert [item["text"] for item in confirmed["created_tasks"]] == shown[:3]
+    assert [item["text"] for item in agent.human.data["tasks"]] == shown[:3]
+    assert "never saw" not in confirmed["reply"]
+    assert confirmed["sources"] == preview["sources"]
+    assert confirmed["evidence"] == preview["evidence"]
+    docs.close()
+
+
+def test_agent_failed_replan_clears_pending_plan(tmp_path):
+    docs = DocMemory(tmp_path / "docs.db")
+    docs.add_text("notes/warranty.txt",
+                  "The warranty period is 24 months.", title="Warranty")
+    agent = AgentSession("s-plan-4", tmp_path / "memory.json", docs=docs)
+    agent.chat("plan goal prepare the warranty page")
+    failed = agent.chat("plan goal x")
+    assert "goal is required" in failed["reply"]
+    confirmed = agent.chat("confirm plan")
+    assert confirmed["reply"].startswith("There is no pending")
+    assert agent.human.data["tasks"] == []
+    docs.close()
+
+
 def test_agent_records_missing_source_as_gap(tmp_path):
     docs = DocMemory(tmp_path / "docs.db")
     gaps = KnowledgeGapStore(tmp_path / "gaps.json")

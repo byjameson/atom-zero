@@ -1567,24 +1567,14 @@ class AgentSession:
             "weights_changed": False,
         }
 
-    def _plan_goal(self, goal: str, confirm: bool = False) -> dict:
-        if confirm:
-            if self.pending_plan is None:
-                return {
-                    "reply": ("There is no pending goal plan. Use "
-                              "'plan goal ...' first."),
-                    "tool_calls": [], "sources": [], "evidence": [],
-                }
-            goal = self.pending_plan["goal"]
-        try:
-            plan = plan_goal(
-                goal, self.docs, self.gap_store, self.human.data)
-        except ValueError as exc:
-            return {"reply": str(exc), "tool_calls": [],
-                    "sources": [], "evidence": []}
+    @staticmethod
+    def _plan_evidence(plan: dict) -> tuple[list[dict], list[dict]]:
+        """Extract source and evidence rows from a goal plan's context."""
         sources = []
         evidence = []
-        for item in plan.get("context", []):
+        for item in plan.get("context", []) or []:
+            if not isinstance(item, dict):
+                continue
             source = {"source": item.get("source", ""),
                       "title": item.get("title", "")}
             if source not in sources:
@@ -1596,32 +1586,64 @@ class AgentSession:
                 "section": item.get("section", ""),
                 "snippet": item.get("snippet", ""),
             })
-        if not confirm:
-            self.pending_plan = plan
-            reply = (plan["text"] + "\n\nReply 'confirm plan' to create "
-                     "these tasks, or 'cancel plan'.")
+        return sources, evidence
+
+    def _plan_goal(self, goal: str, confirm: bool = False) -> dict:
+        pending = self.pending_plan
+        self.pending_plan = None
+        if confirm:
+            if not isinstance(pending, dict):
+                return {
+                    "reply": ("There is no pending goal plan. Use "
+                              "'plan goal ...' first."),
+                    "tool_calls": [], "sources": [], "evidence": [],
+                }
+            # Apply exactly the plan the human saw; do not re-derive it from
+            # changed docs, gaps or tasks. The pending plan is consumed before
+            # any task is created so a retry cannot duplicate it.
+            goal = str(pending.get("goal", ""))
+            suggested = pending.get("suggested_tasks")
+            if (not isinstance(suggested, list) or not suggested
+                    or not all(isinstance(item, str) and item.strip()
+                               for item in suggested)):
+                return {
+                    "reply": ("The pending plan is malformed. Use "
+                              "'plan goal ...' to build a new one."),
+                    "tool_calls": [], "sources": [], "evidence": [],
+                }
+            sources, evidence = self._plan_evidence(pending)
+            created = []
+            for text in suggested[:3]:
+                task_id = self.human.add_task(text)
+                created.append({"id": task_id, "text": text})
+            lines = [f"Created {len(created)} task(s) from the plan:"]
+            lines.extend(
+                f"- {item['id']}: {item['text']}" for item in created)
             return {
-                "reply": reply,
-                "tool_calls": [{"name": "goal_plan", "goal": goal}],
+                "reply": "\n".join(lines),
+                "tool_calls": [{"name": "goal_plan_confirm", "goal": goal}],
                 "sources": sources,
                 "evidence": evidence,
-                "confidence": plan.get("confidence"),
-                "suggested_tasks": plan.get("suggested_tasks", []),
+                "confidence": pending.get("confidence"),
+                "created_tasks": created,
             }
-        created = []
-        for text in plan.get("suggested_tasks", [])[:3]:
-            task_id = self.human.add_task(text)
-            created.append({"id": task_id, "text": text})
-        self.pending_plan = None
-        lines = [f"Created {len(created)} task(s) from the plan:"]
-        lines.extend(f"- {item['id']}: {item['text']}" for item in created)
+        try:
+            plan = plan_goal(
+                goal, self.docs, self.gap_store, self.human.data)
+        except ValueError as exc:
+            return {"reply": str(exc), "tool_calls": [],
+                    "sources": [], "evidence": []}
+        sources, evidence = self._plan_evidence(plan)
+        self.pending_plan = plan
+        reply = (plan["text"] + "\n\nReply 'confirm plan' to create "
+                 "these tasks, or 'cancel plan'.")
         return {
-            "reply": "\n".join(lines),
-            "tool_calls": [{"name": "goal_plan_confirm", "goal": goal}],
+            "reply": reply,
+            "tool_calls": [{"name": "goal_plan", "goal": goal}],
             "sources": sources,
             "evidence": evidence,
             "confidence": plan.get("confidence"),
-            "created_tasks": created,
+            "suggested_tasks": plan.get("suggested_tasks", []),
         }
 
     def _run_skill(self, skill: dict, text: str) -> dict:
