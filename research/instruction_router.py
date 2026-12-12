@@ -44,7 +44,7 @@ _NUMBER_ONLY = re.compile(
     r"\b(?:only\s+the\s+number|number\s+only|integer\s+alone|"
     r"integer\s+only|bare\s+integer|digits\s+only|"
     r"only\s+the\s+integer|nothing\s+but\s+the\s+integer|"
-    r"as\s+digits|"
+    r"as\s+digits|\bdigits?\b|\b(?:one|an?)\s+integer\b|"
     r"integer\s+by\s+itself|"
     r"integer\s+and\s+nothing\s+else|integer,?\s+(?:with\s+)?no\s+words|"
     r"integer\s+on\s+its\s+own|integer\s+beneath|record\s+the\s+integer|"
