@@ -1,7 +1,9 @@
 # v25 design: tool-first exact skills (draft, not a pre-registration)
 
-Status: **design note only.** No gate, no release claim. v24 was rejected; this
-note records the next branch suggested by its evidence.
+Status: **design note, implemented and capability-gated.** No release claim.
+v24 was rejected; this note records the branch, and
+`docs/PASS_SKILL_V25_TOOLS.md` records the capability result. The release gate
+stays blocked by the chat regression.
 
 ## Why
 

@@ -1,0 +1,74 @@
+{
+  "branch": "v25 tool-first exact skills",
+  "tool": {
+    "arith": {
+      "total": 100,
+      "parsed": 100,
+      "passed": 100,
+      "wrong": 0,
+      "unparsed": 0,
+      "parse_rate": 1.0
+    },
+    "date": {
+      "total": 100,
+      "parsed": 100,
+      "passed": 100,
+      "wrong": 0,
+      "unparsed": 0,
+      "parse_rate": 1.0
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    }
+  },
+  "router": {
+    "matrix": {
+      "passed": 29,
+      "total": 29
+    },
+    "holdout51": {
+      "total": 200,
+      "misrouted": 0
+    },
+    "holdout7": {
+      "total": 40,
+      "misrouted": 0
+    },
+    "guards_h11": {
+      "total": 100,
+      "misrouted": 0
+    },
+    "holdout49": {
+      "total": 65,
+      "misrouted": 0
+    }
+  },
+  "holdout51": {
+    "rows": 200,
+    "max_jaccard": 0.652,
+    "nearest": "v24_arith_mix",
+    "failures": 0,
+    "leaked_mixes": []
+  },
+  "capability": {
+    "all_passed": true,
+    "reasons": []
+  },
+  "release": {
+    "all_passed": false,
+    "reasons": [
+      "chat_holdout7_below_38"
+    ],
+    "chat": {
+      "passed": 30,
+      "total": 40
+    },
+    "pipeline": {
+      "passed": 64,
+      "total": 65
+    }
+  },
+  "all_passed": false,
+  "verdict": "capability passed; release blocked"
+}
