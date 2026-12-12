@@ -1,0 +1,118 @@
+{
+  "name": "time_add_minutes",
+  "version": 1,
+  "description": "Add minutes to a 24-hour HH:MM time.",
+  "code": "def add_minutes(time_str, minutes):\n    time = time_str.split(':')\n    hours, minutes = map(int, [time[0], minutes])\n    return f\"{(hours * 60 + minutes + minutes) % 1440}:{minutes % 60}\"",
+  "triggers": [
+    "what time is",
+    "plus",
+    "minutes"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          "09:15",
+          40
+        ],
+        "expected": "09:55"
+      },
+      {
+        "args": [
+          "23:50",
+          20
+        ],
+        "expected": "00:10"
+      },
+      {
+        "args": [
+          "00:05",
+          5
+        ],
+        "expected": "00:10"
+      },
+      {
+        "args": [
+          "12:00",
+          0
+        ],
+        "expected": "12:00"
+      },
+      {
+        "args": [
+          "22:45",
+          180
+        ],
+        "expected": "01:45"
+      },
+      {
+        "args": [
+          "23:59",
+          1
+        ],
+        "expected": "00:00"
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          "01:30",
+          60
+        ],
+        "expected": "02:30"
+      },
+      {
+        "args": [
+          "11:45",
+          90
+        ],
+        "expected": "13:15"
+      },
+      {
+        "args": [
+          "18:20",
+          300
+        ],
+        "expected": "23:20"
+      },
+      {
+        "args": [
+          "00:00",
+          1
+        ],
+        "expected": "00:01"
+      },
+      {
+        "args": [
+          "13:05",
+          55
+        ],
+        "expected": "14:00"
+      },
+      {
+        "args": [
+          "20:10",
+          150
+        ],
+        "expected": "22:40"
+      }
+    ],
+    "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
+  },
+  "provenance": {
+    "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+    "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
+    "attempts": 4,
+    "discovery": {
+      "passed": 3,
+      "total": 20,
+      "rate": 0.15
+    },
+    "created_at": "2026-12-12T21:14:40.729960+00:00",
+    "loop": "v26 self-tooling",
+    "hidden_tests": 28,
+    "last_error": null
+  },
+  "status": "rejected",
+  "code_sha256": "67fb1efa0cead161ea20603b1d9ac7c9fee541ba8d13a2884c3cd2d0ec4b6286"
+}

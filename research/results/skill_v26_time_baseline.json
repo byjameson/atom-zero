@@ -1,0 +1,979 @@
+{
+  "adapter": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "skills": {
+    "discovery": {
+      "total": 20,
+      "passed": 3,
+      "rate": 0.15,
+      "rows": [
+        {
+          "id": "time-discovery-000",
+          "prompt": "What time is 23:58 plus 104 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:58 + 104 minutes = 24:52",
+          "final": "23:58",
+          "expected": "01:42",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-001",
+          "prompt": "What time is 21:13 plus 222 minutes? End with 'Answer: HH:MM'.",
+          "output": "21:13 + 222 minutes = 24:35 Answer: 24:35",
+          "final": null,
+          "expected": "00:55",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-002",
+          "prompt": "What time is 19:34 plus 30 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:34 + 30 minutes = 20:04",
+          "final": "19:34",
+          "expected": "20:04",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-003",
+          "prompt": "What time is 04:49 plus 245 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:39 Answer: 16:39",
+          "final": "16:39",
+          "expected": "08:54",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-004",
+          "prompt": "What time is 01:46 plus 258 minutes? End with 'Answer: HH:MM'.",
+          "output": "3:34 PM Answer: 15:34",
+          "final": "15:34",
+          "expected": "06:04",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-005",
+          "prompt": "What time is 05:40 plus 220 minutes? End with 'Answer: HH:MM'.",
+          "output": "17:20",
+          "final": "17:20",
+          "expected": "09:20",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-006",
+          "prompt": "What time is 07:47 plus 210 minutes? End with 'Answer: HH:MM'.",
+          "output": "08:37",
+          "final": "08:37",
+          "expected": "11:17",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-007",
+          "prompt": "What time is 22:54 plus 104 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:58",
+          "final": "23:58",
+          "expected": "00:38",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-008",
+          "prompt": "What time is 22:54 plus 15 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:09",
+          "final": "23:09",
+          "expected": "23:09",
+          "passed": true
+        },
+        {
+          "id": "time-discovery-009",
+          "prompt": "What time is 21:54 plus 114 minutes? End with 'Answer: HH:MM'.",
+          "output": "21:54 + 114 minutes = 23:08",
+          "final": "21:54",
+          "expected": "23:48",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-010",
+          "prompt": "What time is 04:08 plus 111 minutes? End with 'Answer: HH:MM'.",
+          "output": "05:29 Answer: 05:29",
+          "final": "05:29",
+          "expected": "05:59",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-011",
+          "prompt": "What time is 19:30 plus 200 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:30 + 200 minutes = 21:30",
+          "final": "19:30",
+          "expected": "22:50",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-012",
+          "prompt": "What time is 11:15 plus 300 minutes? End with 'Answer: HH:MM'.",
+          "output": "11:45",
+          "final": "11:45",
+          "expected": "16:15",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-013",
+          "prompt": "What time is 00:01 plus 151 minutes? End with 'Answer: HH:MM'.",
+          "output": "3:11 PM Answer: 15:11",
+          "final": "15:11",
+          "expected": "02:32",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-014",
+          "prompt": "What time is 17:34 plus 64 minutes? End with 'Answer: HH:MM'.",
+          "output": "18:00",
+          "final": "18:00",
+          "expected": "18:38",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-015",
+          "prompt": "What time is 16:02 plus 4 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:06 Answer: 16:06",
+          "final": "16:06",
+          "expected": "16:06",
+          "passed": true
+        },
+        {
+          "id": "time-discovery-016",
+          "prompt": "What time is 14:38 plus 288 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:38 + 288 minutes = 16:08",
+          "final": "14:38",
+          "expected": "19:26",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-017",
+          "prompt": "What time is 10:52 plus 164 minutes? End with 'Answer: HH:MM'.",
+          "output": "10:52 + 164 minutes = 12:36",
+          "final": "10:52",
+          "expected": "13:36",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-018",
+          "prompt": "What time is 21:27 plus 222 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:59",
+          "final": "23:59",
+          "expected": "01:09",
+          "passed": false
+        },
+        {
+          "id": "time-discovery-019",
+          "prompt": "What time is 22:12 plus 29 minutes? End with 'Answer: HH:MM'.",
+          "output": "22:41 Answer: 22:41",
+          "final": "22:41",
+          "expected": "22:41",
+          "passed": true
+        }
+      ]
+    },
+    "holdout15": {
+      "total": 100,
+      "passed": 17,
+      "rate": 0.17,
+      "rows": [
+        {
+          "id": "time-holdout15-000",
+          "prompt": "What time is 08:12 plus 197 minutes? End with 'Answer: HH:MM'.",
+          "output": "08:12 + 197 minutes = 10:49 Answer: 10:49",
+          "final": "10:49",
+          "expected": "11:29",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-001",
+          "prompt": "What time is 13:38 plus 266 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:38 + 266 minutes = 15:04 Answer: 15:04",
+          "final": "15:04",
+          "expected": "18:04",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-002",
+          "prompt": "What time is 04:03 plus 51 minutes? End with 'Answer: HH:MM'.",
+          "output": "04:03 + 51 minutes = 04:54",
+          "final": "04:03",
+          "expected": "04:54",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-003",
+          "prompt": "What time is 02:08 plus 280 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:48 Answer: 14:48",
+          "final": "14:48",
+          "expected": "06:48",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-004",
+          "prompt": "What time is 17:45 plus 23 minutes? End with 'Answer: HH:MM'.",
+          "output": "18:08",
+          "final": "18:08",
+          "expected": "18:08",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-005",
+          "prompt": "What time is 01:26 plus 112 minutes? End with 'Answer: HH:MM'.",
+          "output": "53:48 Answer: 53:48",
+          "final": null,
+          "expected": "03:18",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-006",
+          "prompt": "What time is 11:38 plus 47 minutes? End with 'Answer: HH:MM'.",
+          "output": "12:05 Answer: 12:05",
+          "final": "12:05",
+          "expected": "12:25",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-007",
+          "prompt": "What time is 17:20 plus 54 minutes? End with 'Answer: HH:MM'.",
+          "output": "17:20 + 54 minutes = 18:14",
+          "final": "17:20",
+          "expected": "18:14",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-008",
+          "prompt": "What time is 13:50 plus 24 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:14 Answer: 14:14",
+          "final": "14:14",
+          "expected": "14:14",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-009",
+          "prompt": "What time is 13:45 plus 235 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:45 + 235 minutes = 16:10 Answer: 16:10",
+          "final": "16:10",
+          "expected": "17:40",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-010",
+          "prompt": "What time is 18:04 plus 21 minutes? End with 'Answer: HH:MM'.",
+          "output": "18:25 Answer: 18:25",
+          "final": "18:25",
+          "expected": "18:25",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-011",
+          "prompt": "What time is 11:06 plus 123 minutes? End with 'Answer: HH:MM'.",
+          "output": "11:06 + 123 minutes = 12:39 Answer: 12:39",
+          "final": "12:39",
+          "expected": "13:09",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-012",
+          "prompt": "What time is 02:08 plus 142 minutes? End with 'Answer: HH:MM'.",
+          "output": "03:28 Answer: 03:28",
+          "final": "03:28",
+          "expected": "04:30",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-013",
+          "prompt": "What time is 11:56 plus 224 minutes? End with 'Answer: HH:MM'.",
+          "output": "11:56 + 224 minutes = 13:40",
+          "final": "11:56",
+          "expected": "15:40",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-014",
+          "prompt": "What time is 11:33 plus 241 minutes? End with 'Answer: HH:MM'.",
+          "output": "11:33 + 241 minutes = 12:58 PM",
+          "final": "11:33",
+          "expected": "15:34",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-015",
+          "prompt": "What time is 19:24 plus 17 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:41 Answer: 19:41",
+          "final": "19:41",
+          "expected": "19:41",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-016",
+          "prompt": "What time is 01:09 plus 291 minutes? End with 'Answer: HH:MM'.",
+          "output": "35:09 Answer: 35:09",
+          "final": null,
+          "expected": "06:00",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-017",
+          "prompt": "What time is 00:33 plus 58 minutes? End with 'Answer: HH:MM'.",
+          "output": "00:33 + 58 minutes = 01:21",
+          "final": "00:33",
+          "expected": "01:31",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-018",
+          "prompt": "What time is 19:52 plus 244 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:52 + 244 minutes = 03:36",
+          "final": "19:52",
+          "expected": "23:56",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-019",
+          "prompt": "What time is 01:37 plus 94 minutes? End with 'Answer: HH:MM'.",
+          "output": "02:11 Answer: 02:11",
+          "final": "02:11",
+          "expected": "03:11",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-020",
+          "prompt": "What time is 19:02 plus 10 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:10 Answer: 19:10",
+          "final": "19:10",
+          "expected": "19:12",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-021",
+          "prompt": "What time is 13:03 plus 150 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:03 + 150 minutes = 14:33",
+          "final": "13:03",
+          "expected": "15:33",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-022",
+          "prompt": "What time is 13:10 plus 33 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:43 Answer: 13:43",
+          "final": "13:43",
+          "expected": "13:43",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-023",
+          "prompt": "What time is 09:10 plus 51 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:10 + 51 minutes = 09:61 Answer: 09:61",
+          "final": null,
+          "expected": "10:01",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-024",
+          "prompt": "What time is 02:38 plus 17 minutes? End with 'Answer: HH:MM'.",
+          "output": "02:55",
+          "final": "02:55",
+          "expected": "02:55",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-025",
+          "prompt": "What time is 00:54 plus 217 minutes? End with 'Answer: HH:MM'.",
+          "output": "38:54 Answer: 38:54",
+          "final": null,
+          "expected": "04:31",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-026",
+          "prompt": "What time is 17:01 plus 142 minutes? End with 'Answer: HH:MM'.",
+          "output": "17:01 + 142 minutes = 18:43",
+          "final": "17:01",
+          "expected": "19:23",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-027",
+          "prompt": "What time is 15:52 plus 165 minutes? End with 'Answer: HH:MM'.",
+          "output": "15:52 + 165 minutes = 17:37 Answer: 17:37",
+          "final": "17:37",
+          "expected": "18:37",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-028",
+          "prompt": "What time is 20:40 plus 281 minutes? End with 'Answer: HH:MM'.",
+          "output": "20:40 + 281 minutes = 3:21 PM",
+          "final": "20:40",
+          "expected": "01:21",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-029",
+          "prompt": "What time is 23:25 plus 15 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:40",
+          "final": "23:40",
+          "expected": "23:40",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-030",
+          "prompt": "What time is 03:07 plus 106 minutes? End with 'Answer: HH:MM'.",
+          "output": "59:07",
+          "final": null,
+          "expected": "04:53",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-031",
+          "prompt": "What time is 14:15 plus 157 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:15 + 157 minutes = 16:02",
+          "final": "14:15",
+          "expected": "16:52",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-032",
+          "prompt": "What time is 07:09 plus 257 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:46 Answer: 13:46",
+          "final": "13:46",
+          "expected": "11:26",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-033",
+          "prompt": "What time is 12:25 plus 162 minutes? End with 'Answer: HH:MM'.",
+          "output": "12:25 + 162 minutes = 13:47",
+          "final": "12:25",
+          "expected": "15:07",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-034",
+          "prompt": "What time is 22:05 plus 264 minutes? End with 'Answer: HH:MM'.",
+          "output": "22:05 + 264 minutes = 13:25",
+          "final": "22:05",
+          "expected": "02:29",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-035",
+          "prompt": "What time is 20:04 plus 80 minutes? End with 'Answer: HH:MM'.",
+          "output": "20:04 + 80 minutes = 21:24",
+          "final": "20:04",
+          "expected": "21:24",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-036",
+          "prompt": "What time is 22:02 plus 13 minutes? End with 'Answer: HH:MM'.",
+          "output": "22:15",
+          "final": "22:15",
+          "expected": "22:15",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-037",
+          "prompt": "What time is 04:25 plus 125 minutes? End with 'Answer: HH:MM'.",
+          "output": "06:30",
+          "final": "06:30",
+          "expected": "06:30",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-038",
+          "prompt": "What time is 10:04 plus 103 minutes? End with 'Answer: HH:MM'.",
+          "output": "10:04 + 103 minutes = 11:27",
+          "final": "10:04",
+          "expected": "11:47",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-039",
+          "prompt": "What time is 08:20 plus 223 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:53 Answer: 14:53",
+          "final": "14:53",
+          "expected": "12:03",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-040",
+          "prompt": "What time is 15:13 plus 256 minutes? End with 'Answer: HH:MM'.",
+          "output": "15:13 + 256 minutes = 17:49",
+          "final": "15:13",
+          "expected": "19:29",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-041",
+          "prompt": "What time is 07:00 plus 269 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:49 Answer: 13:49",
+          "final": "13:49",
+          "expected": "11:29",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-042",
+          "prompt": "What time is 22:06 plus 54 minutes? End with 'Answer: HH:MM'.",
+          "output": "22:11 Answer: 22:11",
+          "final": "22:11",
+          "expected": "23:00",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-043",
+          "prompt": "What time is 00:13 plus 109 minutes? End with 'Answer: HH:MM'.",
+          "output": "00:22",
+          "final": "00:22",
+          "expected": "02:02",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-044",
+          "prompt": "What time is 03:09 plus 285 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:44 Answer: 16:44",
+          "final": "16:44",
+          "expected": "07:54",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-045",
+          "prompt": "What time is 23:08 plus 20 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:28",
+          "final": "23:28",
+          "expected": "23:28",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-046",
+          "prompt": "What time is 19:43 plus 278 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:43 + 278 minutes = 05:23",
+          "final": "19:43",
+          "expected": "00:21",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-047",
+          "prompt": "What time is 05:50 plus 85 minutes? End with 'Answer: HH:MM'.",
+          "output": "1 hour and 45 minutes later it will be 07:35. Answer: 07:35.",
+          "final": "07:35",
+          "expected": "07:15",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-048",
+          "prompt": "What time is 16:03 plus 28 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:31",
+          "final": "16:31",
+          "expected": "16:31",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-049",
+          "prompt": "What time is 12:31 plus 275 minutes? End with 'Answer: HH:MM'.",
+          "output": "12:31 + 275 minutes = 14:06 Answer: 14:06",
+          "final": "14:06",
+          "expected": "17:06",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-050",
+          "prompt": "What time is 03:26 plus 106 minutes? End with 'Answer: HH:MM'.",
+          "output": "04:32 Answer: 04:32",
+          "final": "04:32",
+          "expected": "05:12",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-051",
+          "prompt": "What time is 10:10 plus 119 minutes? End with 'Answer: HH:MM'.",
+          "output": "10:10 + 119 minutes = 12:09",
+          "final": "10:10",
+          "expected": "12:09",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-052",
+          "prompt": "What time is 01:35 plus 8 minutes? End with 'Answer: HH:MM'.",
+          "output": "01:43",
+          "final": "01:43",
+          "expected": "01:43",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-053",
+          "prompt": "What time is 09:16 plus 214 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:16 + 214 minutes = 11:30",
+          "final": "09:16",
+          "expected": "12:50",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-054",
+          "prompt": "What time is 06:43 plus 269 minutes? End with 'Answer: HH:MM'.",
+          "output": "15:12 Answer: 15:12",
+          "final": "15:12",
+          "expected": "11:12",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-055",
+          "prompt": "What time is 14:52 plus 299 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:52 + 299 minutes = 16:31",
+          "final": "14:52",
+          "expected": "19:51",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-056",
+          "prompt": "What time is 23:31 plus 167 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:48",
+          "final": "23:48",
+          "expected": "02:18",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-057",
+          "prompt": "What time is 08:48 plus 141 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:39",
+          "final": "09:39",
+          "expected": "11:09",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-058",
+          "prompt": "What time is 20:18 plus 298 minutes? End with 'Answer: HH:MM'.",
+          "output": "20:18 + 298 minutes = 23:56 Answer: 23:56",
+          "final": "23:56",
+          "expected": "01:16",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-059",
+          "prompt": "What time is 15:50 plus 26 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:16 Answer: 16:16",
+          "final": "16:16",
+          "expected": "16:16",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-060",
+          "prompt": "What time is 08:25 plus 30 minutes? End with 'Answer: HH:MM'.",
+          "output": "08:55 Answer: 08:55",
+          "final": "08:55",
+          "expected": "08:55",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-061",
+          "prompt": "What time is 01:38 plus 158 minutes? End with 'Answer: HH:MM'.",
+          "output": "02:16 Answer: 02:16",
+          "final": "02:16",
+          "expected": "04:16",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-062",
+          "prompt": "What time is 05:38 plus 152 minutes? End with 'Answer: HH:MM'.",
+          "output": "06:40",
+          "final": "06:40",
+          "expected": "08:10",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-063",
+          "prompt": "What time is 07:14 plus 291 minutes? End with 'Answer: HH:MM'.",
+          "output": "07:14 + 291 minutes = 18:55",
+          "final": "07:14",
+          "expected": "12:05",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-064",
+          "prompt": "What time is 08:32 plus 215 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:47",
+          "final": "09:47",
+          "expected": "12:07",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-065",
+          "prompt": "What time is 22:38 plus 15 minutes? End with 'Answer: HH:MM'.",
+          "output": "22:43 Answer: 22:43",
+          "final": "22:43",
+          "expected": "22:53",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-066",
+          "prompt": "What time is 19:45 plus 164 minutes? End with 'Answer: HH:MM'.",
+          "output": "20:39",
+          "final": "20:39",
+          "expected": "22:29",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-067",
+          "prompt": "What time is 06:29 plus 152 minutes? End with 'Answer: HH:MM'.",
+          "output": "07:41 Answer: 07:41",
+          "final": "07:41",
+          "expected": "09:01",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-068",
+          "prompt": "What time is 03:53 plus 7 minutes? End with 'Answer: HH:MM'.",
+          "output": "04:00",
+          "final": "04:00",
+          "expected": "04:00",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-069",
+          "prompt": "What time is 16:06 plus 1 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:07 Answer: 16:07",
+          "final": "16:07",
+          "expected": "16:07",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-070",
+          "prompt": "What time is 01:47 plus 300 minutes? End with 'Answer: HH:MM'.",
+          "output": "02:17",
+          "final": "02:17",
+          "expected": "06:47",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-071",
+          "prompt": "What time is 02:08 plus 195 minutes? End with 'Answer: HH:MM'.",
+          "output": "3:43 PM Answer: 16:43",
+          "final": "16:43",
+          "expected": "05:23",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-072",
+          "prompt": "What time is 21:41 plus 43 minutes? End with 'Answer: HH:MM'.",
+          "output": "21:45",
+          "final": "21:45",
+          "expected": "22:24",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-073",
+          "prompt": "What time is 22:44 plus 182 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:56",
+          "final": "23:56",
+          "expected": "01:46",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-074",
+          "prompt": "What time is 03:30 plus 203 minutes? End with 'Answer: HH:MM'.",
+          "output": "15:33 Answer: 15:33",
+          "final": "15:33",
+          "expected": "06:53",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-075",
+          "prompt": "What time is 15:48 plus 98 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:46",
+          "final": "16:46",
+          "expected": "17:26",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-076",
+          "prompt": "What time is 13:16 plus 134 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:16 + 134 minutes = 15:20",
+          "final": "13:16",
+          "expected": "15:30",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-077",
+          "prompt": "What time is 03:40 plus 252 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:32 Answer: 19:32",
+          "final": "19:32",
+          "expected": "07:52",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-078",
+          "prompt": "What time is 20:04 plus 189 minutes? End with 'Answer: HH:MM'.",
+          "output": "20:04 + 189 minutes = 23:53 Answer: 23:53",
+          "final": "23:53",
+          "expected": "23:13",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-079",
+          "prompt": "What time is 14:14 plus 137 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:14 + 137 minutes = 15:21",
+          "final": "14:14",
+          "expected": "16:31",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-080",
+          "prompt": "What time is 04:44 plus 56 minutes? End with 'Answer: HH:MM'.",
+          "output": "10:20 Answer: 10:20",
+          "final": "10:20",
+          "expected": "05:40",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-081",
+          "prompt": "What time is 09:48 plus 283 minutes? End with 'Answer: HH:MM'.",
+          "output": "15:31 Answer: 15:31",
+          "final": "15:31",
+          "expected": "14:31",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-082",
+          "prompt": "What time is 07:59 plus 290 minutes? End with 'Answer: HH:MM'.",
+          "output": "13:49 Answer: 13:49",
+          "final": "13:49",
+          "expected": "12:49",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-083",
+          "prompt": "What time is 11:08 plus 255 minutes? End with 'Answer: HH:MM'.",
+          "output": "11:08 + 255 minutes = 13:43 Answer: 13:43",
+          "final": "13:43",
+          "expected": "15:23",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-084",
+          "prompt": "What time is 01:37 plus 240 minutes? End with 'Answer: HH:MM'.",
+          "output": "05:17 Answer: 05:17",
+          "final": "05:17",
+          "expected": "05:37",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-085",
+          "prompt": "What time is 03:28 plus 248 minutes? End with 'Answer: HH:MM'.",
+          "output": "16:16 Answer: 16:16",
+          "final": "16:16",
+          "expected": "07:36",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-086",
+          "prompt": "What time is 09:14 plus 228 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:14 + 228 minutes = 11:42 PM",
+          "final": "09:14",
+          "expected": "13:02",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-087",
+          "prompt": "What time is 23:28 plus 247 minutes? End with 'Answer: HH:MM'.",
+          "output": "247 minutes from 23:28 is 10:55. Answer: 10:55.",
+          "final": "10:55",
+          "expected": "03:35",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-088",
+          "prompt": "What time is 06:10 plus 41 minutes? End with 'Answer: HH:MM'.",
+          "output": "06:51 Answer: 06:51",
+          "final": "06:51",
+          "expected": "06:51",
+          "passed": true
+        },
+        {
+          "id": "time-holdout15-089",
+          "prompt": "What time is 08:04 plus 120 minutes? End with 'Answer: HH:MM'.",
+          "output": "09:24 Answer: 09:24",
+          "final": "09:24",
+          "expected": "10:04",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-090",
+          "prompt": "What time is 18:47 plus 100 minutes? End with 'Answer: HH:MM'.",
+          "output": "19:37",
+          "final": "19:37",
+          "expected": "20:27",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-091",
+          "prompt": "What time is 01:06 plus 139 minutes? End with 'Answer: HH:MM'.",
+          "output": "54:06 Answer: 54:06",
+          "final": null,
+          "expected": "03:25",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-092",
+          "prompt": "What time is 21:41 plus 126 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:57",
+          "final": "23:57",
+          "expected": "23:47",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-093",
+          "prompt": "What time is 18:29 plus 61 minutes? End with 'Answer: HH:MM'.",
+          "output": "18:30",
+          "final": "18:30",
+          "expected": "19:30",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-094",
+          "prompt": "What time is 05:50 plus 181 minutes? End with 'Answer: HH:MM'.",
+          "output": "34:50",
+          "final": null,
+          "expected": "08:51",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-095",
+          "prompt": "What time is 18:26 plus 226 minutes? End with 'Answer: HH:MM'.",
+          "output": "18:26 + 226 minutes = 20:52 Answer: 20:52",
+          "final": "20:52",
+          "expected": "22:12",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-096",
+          "prompt": "What time is 13:32 plus 101 minutes? End with 'Answer: HH:MM'.",
+          "output": "14:33 Answer: 14:33",
+          "final": "14:33",
+          "expected": "15:13",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-097",
+          "prompt": "What time is 08:13 plus 52 minutes? End with 'Answer: HH:MM'.",
+          "output": "08:65 Answer: 08:65",
+          "final": null,
+          "expected": "09:05",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-098",
+          "prompt": "What time is 22:39 plus 68 minutes? End with 'Answer: HH:MM'.",
+          "output": "23:07",
+          "final": "23:07",
+          "expected": "23:47",
+          "passed": false
+        },
+        {
+          "id": "time-holdout15-099",
+          "prompt": "What time is 17:25 plus 153 minutes? End with 'Answer: HH:MM'.",
+          "output": "17:25 + 153 minutes = 18:40",
+          "final": "17:25",
+          "expected": "19:58",
+          "passed": false
+        }
+      ]
+    }
+  }
+}

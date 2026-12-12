@@ -1,0 +1,12 @@
+{
+  "discovery": {
+    "path": "data/skills_v26/discovery.jsonl",
+    "rows": 20,
+    "sha256": "012ecfd692371cf87f2d74cd02edf6e8cf531069a042abd5a83881583febcb41"
+  },
+  "holdout15": {
+    "path": "data/skills_v26/holdout15.jsonl",
+    "rows": 100,
+    "sha256": "16bef0c7347bb71064357aac89f54e03bd860bfaf3fd1e2031f22e7e4bcb4002"
+  }
+}
