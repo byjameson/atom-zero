@@ -167,10 +167,14 @@ def date_prompt(template: str, rng: random.Random, pool, holdout: bool):
     return prompt, trace, answer.isoformat()
 
 
-def write_jsonl(path: Path, rows: list[dict]) -> str:
+def write_jsonl(path: Path, rows: list[dict],
+                newline: str = "\r\n") -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n"
-                            for row in rows), encoding="utf-8")
+    text = "".join(json.dumps(row, ensure_ascii=False) + "\n"
+                   for row in rows)
+    if newline != "\n":
+        text = text.replace("\n", newline)
+    path.write_bytes(text.encode("utf-8"))
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -241,16 +245,23 @@ def main(argv=None) -> int:
     parser.add_argument("--train-per-skill", type=int, default=2400)
     parser.add_argument("--holdout-per-skill", type=int, default=100)
     parser.add_argument("--seed", type=int, default=24)
+    parser.add_argument("--newline", choices=("crlf", "lf"), default="crlf",
+                        help="v24 frozen files used crlf; lf for new data")
     args = parser.parse_args(argv)
+    newline = "\r\n" if args.newline == "crlf" else "\n"
     data = build(args.train_per_skill, args.holdout_per_skill, args.seed)
     out = Path(args.out_dir)
     manifest = {}
     for name, rows in data.items():
         path = out / f"{name}.jsonl"
+        try:
+            shown = path.resolve().relative_to(ROOT.resolve())
+        except ValueError:
+            shown = path
         manifest[name] = {
-            "path": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "path": str(shown).replace("\\", "/"),
             "rows": len(rows),
-            "sha256": write_jsonl(path, rows),
+            "sha256": write_jsonl(path, rows, newline),
             "templates": sorted({row["template"] for row in rows}),
         }
     (out / "manifest.json").write_text(

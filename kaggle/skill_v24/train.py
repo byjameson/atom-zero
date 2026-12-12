@@ -88,6 +88,9 @@ ab = train("ab", DATE_MIX, 30, init=arith)
 summary = {
     "v11_sha": V11_SHA,
     "mixes": EXPECTED,
+    "git_commit": subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True).strip(),
+    "trainer_sha256": sha256("research/train_sft_lora.py"),
     "arith_adapter": sha256(arith / "adapter_model.safetensors"),
     "ab_adapter": sha256(ab / "adapter_model.safetensors"),
 }

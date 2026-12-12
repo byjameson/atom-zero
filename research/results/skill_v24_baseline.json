@@ -54,7 +54,7 @@
           "final": "35.",
           "expected": "348",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "arith-holdout-003",
@@ -264,7 +264,7 @@
           "final": "68.",
           "expected": "145",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "arith-holdout-024",
@@ -524,7 +524,7 @@
           "final": "356.",
           "expected": "288",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "arith-holdout-050",
@@ -904,7 +904,7 @@
           "final": "203.",
           "expected": "193",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "arith-holdout-088",
@@ -1081,7 +1081,7 @@
           "final": "2029-05-07'.",
           "expected": "2029-05-17",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-003",
@@ -1091,7 +1091,7 @@
           "final": "2029-04-16'.",
           "expected": "2029-06-14",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-004",
@@ -1111,7 +1111,7 @@
           "final": "2029-02-28'.",
           "expected": "2029-04-08",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-006",
@@ -1151,7 +1151,7 @@
           "final": "2029-07-01'.",
           "expected": "2029-07-18",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-010",
@@ -1161,7 +1161,7 @@
           "final": "2029-10-03.",
           "expected": "2029-10-04",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-011",
@@ -1201,7 +1201,7 @@
           "final": "2029-03-04'.",
           "expected": "2029-04-29",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-015",
@@ -1221,7 +1221,7 @@
           "final": "2029-11-15'.",
           "expected": "2029-12-27",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-017",
@@ -1241,7 +1241,7 @@
           "final": "2029-07-18'.",
           "expected": "2029-08-27",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-019",
@@ -1351,7 +1351,7 @@
           "final": "2029-10-04'.",
           "expected": "2029-11-09",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-030",
@@ -1441,7 +1441,7 @@
           "final": "2029-11-24.",
           "expected": "2029-11-26",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-039",
@@ -1461,7 +1461,7 @@
           "final": "2029-11-14'.",
           "expected": "2029-11-22",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-041",
@@ -1501,7 +1501,7 @@
           "final": "2029-11-05'.",
           "expected": "2029-12-06",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-045",
@@ -1521,7 +1521,7 @@
           "final": "2029-03-25'.",
           "expected": "2029-04-08",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-047",
@@ -1541,7 +1541,7 @@
           "final": "2029-09-21'.",
           "expected": "2029-09-16",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-049",
@@ -1581,7 +1581,7 @@
           "final": "2029-08-22'.",
           "expected": "2029-09-02",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-053",
@@ -1611,7 +1611,7 @@
           "final": "2029-10-28'.",
           "expected": "2029-12-21",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-056",
@@ -1671,7 +1671,7 @@
           "final": "2029-02-28'.",
           "expected": "2029-04-15",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-062",
@@ -1741,7 +1741,7 @@
           "final": "2029-11-27'.",
           "expected": "2029-12-09",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-069",
@@ -1751,7 +1751,7 @@
           "final": "2029-02-15.",
           "expected": "2029-01-28",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-070",
@@ -1761,7 +1761,7 @@
           "final": "2029-03-31'.",
           "expected": "2029-05-06",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-071",
@@ -1861,7 +1861,7 @@
           "final": "2029-03-15'.",
           "expected": "2029-03-04",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-081",
@@ -1911,7 +1911,7 @@
           "final": "2029-04-08'.",
           "expected": "2029-04-19",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-086",
@@ -1930,8 +1930,8 @@
           "output": "Move 2029-11-29 back by 2 weeks to November 15, 2029. Answer: 2029-11-15.",
           "final": "2029-11-15.",
           "expected": "2029-11-15",
-          "passed": false,
-          "extracted": false
+          "passed": true,
+          "extracted": true
         },
         {
           "id": "date-holdout-088",
@@ -2021,7 +2021,7 @@
           "final": "2029-08-03'.",
           "expected": "2029-08-12",
           "passed": false,
-          "extracted": false
+          "extracted": true
         },
         {
           "id": "date-holdout-097",
@@ -2057,5 +2057,5 @@
     }
   },
   "elapsed_seconds": 410.7,
-  "scoring_note": "rescored with trailing-period tolerance after the run"
+  "scoring_note": "row-level rescore with trailing-period tolerance; source run used the earlier strict regex"
 }

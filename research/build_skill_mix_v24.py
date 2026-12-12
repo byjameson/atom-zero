@@ -28,10 +28,13 @@ def as_messages(row: dict) -> dict:
     ], "source": f"skill_v24_{row['skill']}"}
 
 
-def write_jsonl(path: Path, rows: list[dict]) -> str:
+def write_jsonl(path: Path, rows: list[dict],
+                newline: str = "\r\n") -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-    path.write_text(text, encoding="utf-8")
+    if newline != "\n":
+        text = text.replace("\n", newline)
+    path.write_bytes(text.encode("utf-8"))
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -40,8 +43,11 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir", default=str(SKILLS))
     parser.add_argument("--replay", type=int, default=300)
     parser.add_argument("--seed", type=int, default=24)
+    parser.add_argument("--newline", choices=("crlf", "lf"), default="crlf",
+                        help="v24 frozen files used crlf; lf for new data")
     args = parser.parse_args(argv)
     out = Path(args.out_dir)
+    newline = "\r\n" if args.newline == "crlf" else "\n"
     rng = random.Random(args.seed)
 
     arith_train = read_jsonl(SKILLS / "arith_train.jsonl")
@@ -67,21 +73,26 @@ def main(argv=None) -> int:
                 [as_messages(row) for row in arith_train[:300]] + replay_b)
     control_mix = control
 
-    manifest = {}
-    for name, rows in (("arith_mix", arith_mix), ("date_mix", date_mix),
-                       ("control_mix", control_mix)):
-        path = out / f"{name}.jsonl"
-        manifest[name] = {
-            "path": str(path.relative_to(ROOT)).replace("\\", "/"),
-            "rows": len(rows),
-            "sha256": write_jsonl(path, rows),
-        }
     for name, rows in (("arith_mix", arith_mix), ("date_mix", date_mix),
                        ("control_mix", control_mix)):
         prompts = {normalize(row["messages"][0]["content"]) for row in rows}
         leaked = prompts & holdout
         if leaked:
             raise SystemExit(f"{name} leaks {len(leaked)} holdout prompts")
+
+    manifest = {}
+    for name, rows in (("arith_mix", arith_mix), ("date_mix", date_mix),
+                       ("control_mix", control_mix)):
+        path = out / f"{name}.jsonl"
+        try:
+            shown = path.resolve().relative_to(ROOT.resolve())
+        except ValueError:
+            shown = path
+        manifest[name] = {
+            "path": str(shown).replace("\\", "/"),
+            "rows": len(rows),
+            "sha256": write_jsonl(path, rows, newline),
+        }
     (out / "mix_manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")

@@ -68,3 +68,14 @@ def test_date_trace_math():
         else:
             expected = base - timedelta(weeks=count)
         assert row["final"] == expected.isoformat()
+
+
+def test_write_jsonl_newline_is_explicit(tmp_path):
+    from research.skill_acquisition_v24 import write_jsonl
+
+    rows = [{"a": 1}, {"a": 2}]
+    crlf = write_jsonl(tmp_path / "crlf.jsonl", rows, "\r\n")
+    lf = write_jsonl(tmp_path / "lf.jsonl", rows, "\n")
+    assert (tmp_path / "crlf.jsonl").read_bytes().count(b"\r\n") == 2
+    assert b"\r" not in (tmp_path / "lf.jsonl").read_bytes()
+    assert crlf != lf

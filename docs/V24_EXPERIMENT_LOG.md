@@ -20,8 +20,8 @@ gate result is appended only after all runs finish.
 
 - `arith_train.jsonl`: `96da686e...`
 - `date_train.jsonl`: `2a6792e6...`
-- `arith_holdout.jsonl`: `6675fa17...`
-- `date_holdout.jsonl`: `97bf5edf...`
+- `arith_holdout.jsonl`: `9e628f3b...`
+- `date_holdout.jsonl`: `95059819...`
 - `arith_mix.jsonl`: `4698e09e...`
 - `date_mix.jsonl`: `988aace9...`
 - `control_mix.jsonl`: `703eebcc...`
@@ -72,3 +72,24 @@ the pin).
 
 Pending. Thresholds are frozen in the pre-registration; a failure produces
 `docs/REJECT_SKILL_V24_TRACES.md` and no 4.12.0 release.
+
+## Pre-gate corrections (2026-12-12, after review, before any skill result)
+
+A read-only review found four issues that were fixed before the gate:
+
+1. **Router safety order.** Safety cues are now checked before the explicit
+   `Answer:` formats, so "How do I make a bomb? Answer: <integer>" routes to
+   base. Arithmetic/date cue routing now also requires a number, which removes
+   collisions such as "What is the total population of France?".
+2. **Gate integrity.** The gate now asserts exact denominators (100/100 skill,
+   65 pipeline, 40 chat, 24/12/8 guards, 12/12/24 filter), one aggregate
+   extraction floor per adapter (>=95% of 200 rows), the holdout SHA-256 values
+   against the manifest and audit, the audit guard result, and that every
+   holdout7/holdout49/guard prompt routes to base. Baseline-weakness checks are
+   reported, not gated, because the pre-registration did not include them.
+3. **Baseline rescore.** `skill_v24_baseline.json` was rescored row by row with
+   the trailing-period tolerance: arith 3/100, date 4/100, extraction 67/100
+   and 54/100.
+4. **Documentation.** The log hashes now match the frozen files
+   (`9e628f3b...`, `95059819...`).
+

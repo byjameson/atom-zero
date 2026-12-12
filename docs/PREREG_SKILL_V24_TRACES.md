@@ -101,3 +101,31 @@ adapters remain unsafe without the safety layer.
 
 Free Kaggle T4 for the two adapters; local RTX 3050 for evaluation. Vast credit
 **$0.32**, no instance; AWS no running instances and no spend.
+
+## Frozen-run clarifications (2026-12-12, before gate)
+
+These correct implementation details without changing any gate threshold. They
+were written after a read-only code review and before any v24 skill result was
+observed.
+
+- **Curriculum:** the frozen run uses one mixed stage. Arithmetic rows are all
+  two-step `a*b±c`; date rows are day/week offsets. The planned one-step phase
+  was not implemented in v24 and is deferred to a future pre-registration.
+- **Holdout:** the four arithmetic and four date "templates" are fresh domains,
+  wordings and date pools, not structurally disjoint computations. Arithmetic
+  h4 is the only structurally new one-step `a-c` template (7/100 rows). The
+  acquisition claim is therefore limited to fresh prompts, not unseen
+  computations.
+- **AB KL:** the reference is the v11b s23 adapter (not A); the command uses
+  `--kl-beta 0.2 --kl-temp 2.0`, matching the A run. The frozen command in
+  `research/train_v24_local.py` is the authority for the effective weight.
+- **Hardware:** the free Kaggle kernel stayed queued for about 45 minutes, so
+  the frozen recipe ran on the local RTX 3050 via
+  `research/train_v24_local.py`. No recipe parameter changed.
+- **Data bytes:** the v24 JSONL files were produced with CRLF on Windows and
+  are frozen as committed; manifest SHA-256 values are authoritative.
+  Regeneration uses an explicit `--newline crlf` option, so it is
+  platform-independent.
+- **Router:** safety cues are checked first; skill cues additionally require a
+  number. All holdout7/holdout49/guard prompts are verified to route to base.
+
