@@ -1,6 +1,6 @@
 # Release-candidate checklist for 4.9.0 (v15 routed pipeline, pending gate)
 
-Status: **draft, not a release.** 4.8.0 is the current public release after the
+Status: **closed as rejected on 2026-12-12 (holdout41 pipeline 53/65).** 4.8.0 is the current public release after the
 v12/v13/v14 rejections. This checklist becomes actionable only if the
 pre-registered v15 routed-pipeline gate passes on formal holdout41. Any failed
 item stops the release. No ASI/RSI, general-safety or hosted-demo claim.

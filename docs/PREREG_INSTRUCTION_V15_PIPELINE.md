@@ -1,6 +1,6 @@
 # Pre-registration: v15 routed two-adapter instruction pipeline
 
-Status: **draft before the formal holdout41 evaluation.** This is a pipeline
+Status: **rejected 2026-12-12 (holdout41 pipeline 53/65).** This is a pipeline
 candidate gate, not a release. 4.8.0 remains the current public release after
 the v12/v13/v14 rejections. No ASI/RSI or general-safety claim.
 
