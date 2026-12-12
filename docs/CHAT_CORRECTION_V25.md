@@ -34,6 +34,7 @@ SHA-256: `9cadb87b8a52a9c1293fb172ac059a8fa8463941de9f3127a6fa38673a496c58`.
 - KL reference s23, beta 0.2, temp 2.0.
 - Local RTX 3050 6GB, 4-bit LoRA.
 - Output: `tmp/chat_correction_v25/adapter`.
+- Full CPU suite with the new data/holdout13 tests: **2618 passed** (264s).
 
 ## Evaluation plan
 
