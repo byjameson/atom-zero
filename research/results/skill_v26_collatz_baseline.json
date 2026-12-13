@@ -1,0 +1,213 @@
+{
+  "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "split": "collatz_discovery",
+  "total": 20,
+  "passed": 0,
+  "rate": 0.0,
+  "strict_passed": 0,
+  "strict_rate": 0.0,
+  "lenient_passed": 0,
+  "lenient_rate": 0.0,
+  "rows": [
+    {
+      "id": "collatz-discovery-000",
+      "prompt": "How many Collatz steps does 1253 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "1253 takes 9 Collatz steps to reach 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 132,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-001",
+      "prompt": "How many Collatz steps does 6555 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "204 Collatz steps",
+      "final": null,
+      "lenient": 204,
+      "expected": 49,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-002",
+      "prompt": "How many Collatz steps does 656 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "28 Collatz steps to reach 1",
+      "final": null,
+      "lenient": 1,
+      "expected": 113,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-003",
+      "prompt": "How many Collatz steps does 9645 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "280 Collatz steps",
+      "final": null,
+      "lenient": 280,
+      "expected": 166,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-004",
+      "prompt": "How many Collatz steps does 9617 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "280 Collatz steps",
+      "final": null,
+      "lenient": 280,
+      "expected": 47,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-005",
+      "prompt": "How many Collatz steps does 3746 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "280 steps",
+      "final": null,
+      "lenient": 280,
+      "expected": 87,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-006",
+      "prompt": "How many Collatz steps does 8451 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "279 steps",
+      "final": null,
+      "lenient": 279,
+      "expected": 57,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-007",
+      "prompt": "How many Collatz steps does 2491 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "365 steps",
+      "final": null,
+      "lenient": 365,
+      "expected": 102,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-008",
+      "prompt": "How many Collatz steps does 9565 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "284 Collatz steps",
+      "final": null,
+      "lenient": 284,
+      "expected": 122,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-009",
+      "prompt": "How many Collatz steps does 8817 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "235 Collatz steps",
+      "final": null,
+      "lenient": 235,
+      "expected": 96,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-010",
+      "prompt": "How many Collatz steps does 529 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "Collatz steps for 529 is 104.",
+      "final": null,
+      "lenient": 104,
+      "expected": 30,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-011",
+      "prompt": "How many Collatz steps does 499 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "250 steps",
+      "final": null,
+      "lenient": 250,
+      "expected": 48,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-012",
+      "prompt": "How many Collatz steps does 1131 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "1131 takes 29 steps to reach 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 36,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-013",
+      "prompt": "How many Collatz steps does 5246 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "37 steps",
+      "final": null,
+      "lenient": 37,
+      "expected": 103,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-014",
+      "prompt": "How many Collatz steps does 894 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "It takes 37 steps to reach 1 from 894.",
+      "final": null,
+      "lenient": 894,
+      "expected": 98,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-015",
+      "prompt": "How many Collatz steps does 507 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "28 Answer: 28",
+      "final": 28,
+      "lenient": 28,
+      "expected": 35,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-016",
+      "prompt": "How many Collatz steps does 2220 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "2220 takes 359 steps to reach 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 32,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-017",
+      "prompt": "How many Collatz steps does 8991 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "245 Collatz steps",
+      "final": null,
+      "lenient": 245,
+      "expected": 140,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-018",
+      "prompt": "How many Collatz steps does 4840 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "235 steps",
+      "final": null,
+      "lenient": 235,
+      "expected": 20,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "collatz-discovery-019",
+      "prompt": "How many Collatz steps does 8648 take to reach 1? End with 'Answer: <integer>'.",
+      "output": "235 steps",
+      "final": null,
+      "lenient": 235,
+      "expected": 140,
+      "passed": false,
+      "lenient_passed": false
+    }
+  ]
+}

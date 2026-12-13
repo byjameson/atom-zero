@@ -117,10 +117,13 @@ def evaluate_holdout(record: dict, holdout: list[dict]) -> dict | None:
             elif record["domain"] == "date":
                 value = re.findall(r"(\d{4}-\d{2}-\d{2})", prompt)[0]
                 got = fn(value)
-            else:
+            elif record["domain"] == "gcd":
                 match = re.search(
                     r"greatest common divisor of (\d+) and (\d+)", prompt)
                 got = fn(int(match.group(1)), int(match.group(2)))
+            else:
+                match = re.search(r"Collatz steps does (\d+)", prompt)
+                got = fn(int(match.group(1)))
         except Exception as exc:
             got = f"{type(exc).__name__}: {exc}"
         expected = row["check"]["value"]

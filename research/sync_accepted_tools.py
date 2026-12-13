@@ -26,11 +26,13 @@ FUNCTIONS = {
     "time_add_minutes": "add_minutes",
     "date_weekday": "weekday_of",
     "gcd_integer": "gcd",
+    "collatz_integer": "collatz_steps",
 }
 HOLDOUTS = {
     "time_add_minutes": "holdout17",
     "date_weekday": "holdout18",
     "gcd_integer": "holdout21",
+    "collatz_integer": "holdout22",
 }
 
 
@@ -50,7 +52,8 @@ def main(argv=None) -> int:
             continue
         if provenance.get("stage") not in ("tool-adapter",
                                            "multi-tool-adapter",
-                                           "three-domain-adapter"):
+                                           "three-domain-adapter",
+                                           "four-domain-adapter"):
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:

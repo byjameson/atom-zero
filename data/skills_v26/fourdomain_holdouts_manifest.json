@@ -1,0 +1,14 @@
+{
+  "collatz_discovery": {
+    "path": "data/skills_v26/collatz_discovery.jsonl",
+    "rows": 20,
+    "sha256": "ef63580112e88a068db9bc18a08c5a44e0d083e6ef05dc8bf73866d5fc3d70ad",
+    "seed": 46
+  },
+  "holdout22": {
+    "path": "data/skills_v26/holdout22.jsonl",
+    "rows": 100,
+    "sha256": "94e330e3c2994a0fd6816e178631a3ad564f7e0f1cd9f4f56132827c5bcc099c",
+    "seed": 48
+  }
+}

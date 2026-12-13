@@ -115,12 +115,15 @@ def holdout_rows(path: Path, kind: str, function: str,
         elif kind == "date":
             value = re.findall(r"(\d{4}-\d{2}-\d{2})", row["prompt"])[0]
             got = tools[function]["fn"](value)
-        else:
+        elif kind == "gcd":
             match = re.search(
                 r"greatest common divisor of (\d+) and (\d+)",
                 row["prompt"])
             got = tools[function]["fn"](int(match.group(1)),
                                         int(match.group(2)))
+        else:
+            match = re.search(r"Collatz steps does (\d+)", row["prompt"])
+            got = tools[function]["fn"](int(match.group(1)))
         rows.append({"id": row["id"], "prompt": row["prompt"],
                      "got": got, "expected": row["check"]["value"],
                      "passed": got == row["check"]["value"]})

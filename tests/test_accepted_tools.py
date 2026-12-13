@@ -17,6 +17,7 @@ from atomzero.accepted_tools import (
     route_accepted_tool,
 )
 from atomzero.tool_registry import code_sha256
+from research.tool_adapter_v26_fourdomain import COLLATZ_CODES
 from research.tool_adapter_v26_threedomain import GCD_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,6 +184,27 @@ def test_gcd_route_with_temp_package(tmp_path):
     assert routed["kind"] == "gcd_integer"
     assert route_accepted_tool(
         "What is the greatest common divisor of 0 and 5? "
+        "End with 'Answer: <integer>'.", tools)["handled"] is False
+
+
+def test_collatz_route_with_temp_package(tmp_path):
+    payload = {"schema": 1, "tools": [{
+        "name": "collatz_integer", "function": "collatz_steps",
+        "version": 5, "code": COLLATZ_CODES[0],
+        "code_sha256": code_sha256(COLLATZ_CODES[0]),
+        "provenance": {"stage": "four-domain-adapter"},
+    }]}
+    path = tmp_path / "accepted_tools.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    tools = load_tools(path)
+    routed = route_accepted_tool(
+        "How many Collatz steps does 27 take to reach 1? "
+        "End with 'Answer: <integer>'.", tools)
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: 111"
+    assert routed["kind"] == "collatz_integer"
+    assert route_accepted_tool(
+        "How many Collatz steps does 0 take to reach 1? "
         "End with 'Answer: <integer>'.", tools)["handled"] is False
 
 

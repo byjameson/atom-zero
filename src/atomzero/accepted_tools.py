@@ -32,6 +32,9 @@ _DATE_RE = re.compile(
 _GCD_RE = re.compile(
     r"\s*What is the greatest common divisor of ([1-9]\d*) and "
     r"([1-9]\d*)\?\s*End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
+_COLLATZ_RE = re.compile(
+    r"\s*How many Collatz steps does ([1-9]\d*) take to reach 1\?\s*"
+    r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -140,6 +143,11 @@ def route_accepted_tool(prompt: str,
             return _answer(loaded["gcd"],
                            loaded["gcd"]["fn"](int(match.group(1)),
                                                int(match.group(2))))
+        match = _COLLATZ_RE.fullmatch(text)
+        if match and "collatz_steps" in loaded:
+            return _answer(loaded["collatz_steps"],
+                           loaded["collatz_steps"]["fn"](
+                               int(match.group(1))))
     except Exception as exc:
         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"handled": False}

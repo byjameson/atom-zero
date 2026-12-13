@@ -179,12 +179,42 @@ def _run(args) -> int:
             reasons.append("gcd_discovery_row_count")
     else:
         reasons.append("gcd_discovery_missing")
+    four_manifest_path = data_dir / "fourdomain_holdouts_manifest.json"
+    if four_manifest_path.is_file():
+        four_manifest = json.loads(
+            four_manifest_path.read_text(encoding="utf-8"))
+    else:
+        four_manifest = {}
+        reasons.append("fourdomain_holdouts_manifest_missing")
+    holdout22_path = data_dir / "holdout22.jsonl"
+    if holdout22_path.is_file():
+        expected = (four_manifest.get("holdout22") or {})
+        actual = hashlib.sha256(holdout22_path.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("holdout22_hash_mismatch")
+        if len([line for line in holdout22_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
+            reasons.append("holdout22_row_count")
+    else:
+        reasons.append("holdout22_missing")
+    collatz_discovery = data_dir / "collatz_discovery.jsonl"
+    if collatz_discovery.is_file():
+        expected = (four_manifest.get("collatz_discovery") or {})
+        actual = hashlib.sha256(collatz_discovery.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("collatz_discovery_hash_mismatch")
+        if len([line for line in collatz_discovery.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 20:
+            reasons.append("collatz_discovery_row_count")
+    else:
+        reasons.append("collatz_discovery_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("add_minutes", "holdout19.jsonl", "time"),
             ("weekday_of", "holdout18.jsonl", "date"),
             ("weekday_of", "holdout20.jsonl", "date"),
-            ("gcd", "holdout21.jsonl", "gcd")):
+            ("gcd", "holdout21.jsonl", "gcd"),
+            ("collatz_steps", "holdout22.jsonl", "collatz")):
         if function not in tools:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
@@ -259,7 +289,8 @@ def _run(args) -> int:
                     ("add_minutes", "holdout19.jsonl", "time"),
                     ("weekday_of", "holdout18.jsonl", "date"),
                     ("weekday_of", "holdout20.jsonl", "date"),
-                    ("gcd", "holdout21.jsonl", "gcd")):
+                    ("gcd", "holdout21.jsonl", "gcd"),
+                    ("collatz_steps", "holdout22.jsonl", "collatz")):
                 if function not in tools:
                     continue
                 path = ROOT / "data" / "skills_v26" / filename
