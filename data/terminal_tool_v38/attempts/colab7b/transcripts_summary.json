@@ -1,0 +1,229 @@
+{
+  "teacher_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "teacher_model_requested": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "fallback_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "fallback_used": false,
+  "fallback_reason": null,
+  "quantization": "4-bit nf4 (double quant, float16 compute)",
+  "decoding": "greedy (do_sample=False)",
+  "max_new_tokens": 192,
+  "prompt_style": "embedded",
+  "seed_ls": false,
+  "seed_inspect": [
+    "cat buggy.py",
+    "cat test_buggy.py"
+  ],
+  "parse_policy": "strict_single_fence",
+  "max_turns": 8,
+  "command_timeout_seconds": 30,
+  "tasks": [
+    "clamp01",
+    "count_occurrences",
+    "ends_with_any",
+    "even_indices",
+    "first_nonempty",
+    "grid_sum",
+    "initials",
+    "is_sorted",
+    "keep_positive",
+    "last_word",
+    "mask_email",
+    "pairwise_diff",
+    "repeat_chars",
+    "running_max",
+    "safe_int",
+    "sum_even"
+  ],
+  "task_bundle_sha256": "32744a3c31c11c8b05f9a486d002254195a34afff6f8f9e714d4d3e7613fd9b5",
+  "transcripts": 16,
+  "kept": 16,
+  "passed": 6,
+  "failed": 10,
+  "marker_seen": 6,
+  "parse_errors": 0,
+  "format_violations": 0,
+  "status_counts": {
+    "passed": 6,
+    "turn_limit": 10
+  },
+  "tasks_detail": [
+    {
+      "task": "clamp01",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "count_occurrences",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "ends_with_any",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "even_indices",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "first_nonempty",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "grid_sum",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "initials",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "is_sorted",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "keep_positive",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "last_word",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "mask_email",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "pairwise_diff",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "repeat_chars",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "running_max",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "safe_int",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "sum_even",
+      "turns_used": 5,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    }
+  ],
+  "environment": {
+    "python": "/usr/bin/python3",
+    "python_version": "3.13.18",
+    "user": "unknown",
+    "cwd": "/content",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "cuda": "13.0",
+    "gpu_memory_total_gb": 15.64,
+    "gpu_memory_free_gb": 15.53
+  },
+  "transcripts_path": "/content/transcripts.jsonl",
+  "transcripts_sha256": "27e5451558f06217a635a067e1837e8afd0d8b4fae8427020cba2534001cb379",
+  "created_at": "2026-12-13T20:12:48Z",
+  "elapsed_seconds": 652.89,
+  "error": null,
+  "manifest_sha256": "702838596d183d6de49f124207430492c5c55dd69827b2ff9a093ac9fcb5fc74"
+}

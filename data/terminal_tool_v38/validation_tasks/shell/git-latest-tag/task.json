@@ -1,0 +1,10 @@
+{
+  "task": "git-latest-tag",
+  "kind": "shell",
+  "prompt": "Print the most recent git tag.",
+  "setup": "setup.sh",
+  "probe": "git describe --tags --abbrev=0",
+  "expected_output": "v2.0",
+  "success": "output_contains_v2.0",
+  "timeout_seconds": 30
+}

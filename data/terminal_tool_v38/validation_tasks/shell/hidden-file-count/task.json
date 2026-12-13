@@ -1,0 +1,10 @@
+{
+  "task": "hidden-file-count",
+  "kind": "shell",
+  "prompt": "Count the hidden files in the current directory.",
+  "setup": "setup.sh",
+  "probe": "find . -maxdepth 1 -type f -name '.*' | wc -l",
+  "expected_output": "2",
+  "success": "output_equals_2",
+  "timeout_seconds": 30
+}

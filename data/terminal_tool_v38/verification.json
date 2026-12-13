@@ -1,0 +1,265 @@
+{
+  "all_ok": true,
+  "code": [
+    {
+      "task": "clamp01",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.20s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.05s"
+      },
+      "ok": true
+    },
+    {
+      "task": "count_occurrences",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "ends_with_any",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "even_indices",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "first_nonempty",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "grid_sum",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.14s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "initials",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.14s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "is_sorted",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.21s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "keep_positive",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.20s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.05s"
+      },
+      "ok": true
+    },
+    {
+      "task": "last_word",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.14s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "mask_email",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "pairwise_diff",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "repeat_chars",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "running_max",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.19s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "safe_int",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.13s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "sum_even",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    }
+  ],
+  "validation_code": [
+    {
+      "task": "sum_squares",
+      "split": "validation",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.13s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "strip_vowels",
+      "split": "validation",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    }
+  ],
+  "shell": [
+    {
+      "task": "git-latest-tag",
+      "probe": "git describe --tags --abbrev=0",
+      "expected": "v2.0",
+      "result": {
+        "executed": true,
+        "exit_code": 0,
+        "output": "v2.0\nwarning: in the working copy of 'app.txt', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app.txt', LF will be replaced by CRLF the next time Git touches it"
+      },
+      "ok": true
+    },
+    {
+      "task": "hidden-file-count",
+      "probe": "find . -maxdepth 1 -type f -name '.*' | wc -l",
+      "expected": "2",
+      "result": {
+        "executed": true,
+        "exit_code": 0,
+        "output": "2"
+      },
+      "ok": true
+    }
+  ]
+}

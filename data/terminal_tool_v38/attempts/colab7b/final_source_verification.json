@@ -1,0 +1,42 @@
+{
+  "all_ok": true,
+  "records": [
+    {
+      "task": "clamp01",
+      "exit_code": 0,
+      "tail": "3 passed in 0.36s",
+      "ok": true
+    },
+    {
+      "task": "count_occurrences",
+      "exit_code": 0,
+      "tail": "3 passed in 0.36s",
+      "ok": true
+    },
+    {
+      "task": "is_sorted",
+      "exit_code": 0,
+      "tail": "3 passed in 0.52s",
+      "ok": true
+    },
+    {
+      "task": "keep_positive",
+      "exit_code": 0,
+      "tail": "3 passed in 0.39s",
+      "ok": true
+    },
+    {
+      "task": "repeat_chars",
+      "exit_code": 0,
+      "tail": "3 passed in 0.34s",
+      "ok": true
+    },
+    {
+      "task": "sum_even",
+      "exit_code": 0,
+      "tail": "3 passed in 0.43s",
+      "ok": true
+    }
+  ],
+  "method": "final_source written into a temp dir with the frozen test_buggy.py, run locally with pytest"
+}

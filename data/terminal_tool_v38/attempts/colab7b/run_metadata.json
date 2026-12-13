@@ -1,0 +1,16 @@
+{
+  "kernel_ref": "colab:byjameson/atom-zero/kaggle/v38_teacher_colab.ipynb",
+  "kernel_url": "https://colab.research.google.com/github/byjameson/atom-zero/blob/main/kaggle/v38_teacher_colab.ipynb",
+  "kernel_status": "COMPLETE",
+  "hardware": "Tesla T4 16GB (free Colab)",
+  "runtime": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "cuda": "13.0"
+  },
+  "elapsed_seconds": 652.89,
+  "transcripts_sha256": "27e5451558f06217a635a067e1837e8afd0d8b4fae8427020cba2534001cb379",
+  "manifest_sha256": "702838596d183d6de49f124207430492c5c55dd69827b2ff9a093ac9fcb5fc74",
+  "note": "Downloaded from /content via tmpfiles.org; SHA verified locally."
+}

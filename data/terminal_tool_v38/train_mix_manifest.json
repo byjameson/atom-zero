@@ -1,0 +1,119 @@
+{
+  "version": "v38-train",
+  "created_at": "2026-12-13T20:21:21Z",
+  "transcripts": {
+    "path": "data/terminal_tool_v38/attempts/colab7b/transcripts.jsonl",
+    "rows": 16,
+    "passed": 6,
+    "failed": 10,
+    "sha256": "27e5451558f06217a635a067e1837e8afd0d8b4fae8427020cba2534001cb379",
+    "summary_path": "data/terminal_tool_v38/attempts/colab7b/transcripts_summary.json",
+    "summary_sha256": "5d7c5859d0150e85f455188caf875e13a506c157bec8abd25556b5d32450fd1b",
+    "passed_tasks": [
+      "clamp01",
+      "count_occurrences",
+      "is_sorted",
+      "keep_positive",
+      "repeat_chars",
+      "sum_even"
+    ],
+    "failed_tasks": [
+      "ends_with_any",
+      "even_indices",
+      "first_nonempty",
+      "grid_sum",
+      "initials",
+      "last_word",
+      "mask_email",
+      "pairwise_diff",
+      "running_max",
+      "safe_int"
+    ]
+  },
+  "teacher": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "quantization": "4-bit nf4",
+    "decoding": "greedy (do_sample=False)",
+    "max_new_tokens": 192,
+    "seed_inspect": [
+      "cat buggy.py",
+      "cat test_buggy.py"
+    ],
+    "task_bundle_sha256": "32744a3c31c11c8b05f9a486d002254195a34afff6f8f9e714d4d3e7613fd9b5",
+    "gpu": "Tesla T4 (Colab)"
+  },
+  "train": {
+    "path": "data/terminal_tool_v38/train_mix.jsonl",
+    "rows": 260,
+    "sha256": "7656bec19490bf0d782880148d1369db88381b7e2db1a18ef1615d096c6acbcb",
+    "terminal_rows": 20,
+    "terminal_rows_by_task": {
+      "clamp01": 3,
+      "count_occurrences": 3,
+      "is_sorted": 3,
+      "keep_positive": 3,
+      "repeat_chars": 3,
+      "sum_even": 5
+    },
+    "replay_rows": 160,
+    "small_rows": 80
+  },
+  "replay": {
+    "each": 20,
+    "rows": 160,
+    "sources": [
+      "time_tool",
+      "date_tool",
+      "gcd_tool",
+      "collatz_tool",
+      "fibonacci_tool",
+      "factorial_tool",
+      "prime_tool",
+      "modpow_tool"
+    ],
+    "path": "data/tool_adapter_v28_eightdomain/train_mix.jsonl"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v38/validation.jsonl",
+    "rows": 20,
+    "sha256": "7becfc4b616112591bec7373e24df23e121bf0ec6d837e2fdf18a8c987fdcedd",
+    "frozen_source": "data/terminal_tool_v38/validation_tasks/validation.jsonl",
+    "frozen_source_sha256": "75ec2f01e2d94c601a4eb1ad82faa58c62a7e5ba536d9fb338ea0d0e5f5d8c3e",
+    "verification_path": "data/terminal_tool_v38/verification.json",
+    "verification_sha256": "f2205d0bbae8f8b3e7a9a3c289dfa3af51d194d8a7cecedcab39f0746da4542a",
+    "rows_per_task": {
+      "sum_squares": 7,
+      "strip_vowels": 7,
+      "git-latest-tag": 3,
+      "hidden-file-count": 3
+    },
+    "construction": "2 code trajectories x 7 steps + 2 shell trajectories x 3 steps"
+  },
+  "gate": {
+    "total": 20,
+    "fence_min": 15,
+    "exact_min": 9,
+    "rate_basis": {
+      "fence": "15/20 frozen",
+      "exact": "9/20 frozen"
+    },
+    "require_strictly_better_than": "v37 adapter on the same validation rows"
+  },
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "steps": 300,
+    "seq": 512,
+    "batch": 1,
+    "grad_accum": 8,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 71,
+    "init_adapter": "tmp/terminal_tool_adapter_v37/adapter",
+    "kl_ref": "tmp/terminal_tool_adapter_v37/adapter",
+    "load_4bit": true
+  }
+}
