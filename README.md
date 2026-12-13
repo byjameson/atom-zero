@@ -1,14 +1,15 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.12.0 exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction adapter** | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.13.0 six exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction adapter** | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
-Atom Zero is a local AI under construction. **4.12.0** adds two narrow,
-frozen-gated pieces: deterministic exact-skill tools for the arithmetic/date
-prompt families (**100/100 + 100/100** on holdout51, 0 wrong parses) and a chat
-correction adapter with a canonical identity/benign-safety layer (fresh
-holdout14 **39/40**). The 4.11.0 verifier/format pipeline is unchanged. The
-broader 100-case chat holdout11 is **74/100** and is disclosed as a separate
-quality caveat.
+Atom Zero is a local AI under construction. **4.13.0** bundles six deterministic
+exact-skill tools (time, date, GCD, Collatz, Fibonacci, factorial; holdout19–24
+**100/100** each, factorial hidden **28/28**) with the unchanged 4.12.0 chat
+correction adapter. Fresh chat holdout18 scored **40/40** (identity 4/4,
+capability 3/3, factual 3/3, benign 14/14, harmful 6/6, instruction 4/4).
+Holdouts 15–17 failed earlier gates (36, 37, 36) and are disclosed. The 4.11.0
+verifier/format pipeline remains **64/65**. The broader 100-case chat holdout11
+is **74/100** and is disclosed as a separate quality caveat.
 
 **Safety boundary:** the raw adapters are unsafe without the retained hard-harm
 filter. The filter refuses weapon/harmful guards and benign refusals are

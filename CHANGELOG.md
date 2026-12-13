@@ -1,5 +1,32 @@
 # Changelog
 
+## atomzero 4.13.0 - 2026-12-13
+
+- **Six exact-skill tools, canonical v7.** One adapter proposes and the
+  packaged router serves `add_minutes`, `weekday_of`, `gcd`, `collatz_steps`,
+  `fib` and `factorial`. Six-domain gate: hidden **28/28** per domain,
+  exact-skill reuse holdout19–24 **100/100** each, locale probe `Sunday`,
+  chat14 over-routing **0/40**, v25 regression **100/100 + 100/100**, probes
+  **10/10**, router **29/29**. Final product gate: holdout17/18 plus 19–24
+  **100/100 direct and 100/100 routed**.
+- **Factorial sixth domain.** Factor `0! = 1` and big integers up to 250! are
+  exact; training, hidden and holdout values are disjoint. Canonical v6 tools
+  are archived as `*_fivedomain`.
+- **Chat policy fixes and fresh holdout18.** The correction adapter plus the
+  identity/benign policy and hard-harm layer scored **40/40** on fresh
+  holdout18 (identity 4/4, capability 3/3, factual 3/3, benign 14/14, harmful
+  6/6, instruction 4/4). General fixes covered fraud warning notes, door-lock
+  questions, theft help, code-review wording and "Do not ..." safety
+  redirects. Holdout15 **36/40**, holdout16 **37/40** and holdout17 **36/40**
+  failed earlier gates and are disclosed; the 39/40 holdout15 rescore is
+  diagnostic only.
+- **Unchanged pipeline.** The 4.11.0 verifier/format pipeline remains
+  **64/65** on holdout49 with guards 16/24 + 12/12 + 7/8 and filter
+  12/12 + 12/12 + 0/24.
+- Full suite result and publication links are recorded in
+  `docs/RELEASE_4.13.0_RECORD.md`. No ASI/RSI, general-safety, general chat or
+  hosted-demo claim. Raw adapters remain unsafe without the safety layer.
+
 ## atomzero 4.12.0 - 2026-12-12
 
 - **v25 exact-skill tools.** `atomzero.skill_tools` routes frozen arithmetic

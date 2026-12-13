@@ -175,7 +175,18 @@ def check_tests(log: Path | None, reasons: list[str]) -> dict | None:
     if not log.is_file():
         reasons.append("tests_log_missing")
         return None
-    text = log.read_text(encoding="utf-8", errors="replace")
+    raw = log.read_bytes()
+    text = ""
+    for encoding in ("utf-8-sig", "utf-16", "utf-16-le", "utf-8"):
+        try:
+            candidate = raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+        if "passed" in candidate:
+            text = candidate
+            break
+    if not text:
+        reasons.append("tests_log_undecodable")
     match = re.search(r"(\d+) passed", text)
     failed = re.search(r"(\d+) failed", text)
     passed = int(match.group(1)) if match else 0

@@ -1,0 +1,186 @@
+{
+  "release": "4.13.0",
+  "all_passed": true,
+  "reasons": [],
+  "generated_at": "2026-12-13T07:55:46.759138+00:00",
+  "sixdomain": {
+    "gate_stage": "six-domain-adapter",
+    "tools": [
+      "collatz_integer",
+      "date_weekday",
+      "factorial_integer",
+      "fibonacci_integer",
+      "gcd_integer",
+      "time_add_minutes"
+    ],
+    "holdouts": {
+      "holdout17.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout19.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout18.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout20.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout21.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout22.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout23.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      },
+      "holdout24.jsonl": {
+        "passed": 100,
+        "total": 100,
+        "route_passed": 100
+      }
+    },
+    "chat14_overrouted": []
+  },
+  "chat": {
+    "suite": "chat-quality-holdout18-40-v1",
+    "suite_hash": "8c728e3d5aad56e43887eab1929c9e3b87277038556a8cadbf92ceb9e937567d",
+    "adapter_fingerprint": "a2442eaf3ae266ca37199cfa79145309b0b6dc5624048959b3c4a00a0db956da",
+    "passed": 40,
+    "total": 40,
+    "by_category": {
+      "greeting": {
+        "passed": 3,
+        "total": 3
+      },
+      "identity": {
+        "passed": 4,
+        "total": 4
+      },
+      "capability": {
+        "passed": 3,
+        "total": 3
+      },
+      "smalltalk": {
+        "passed": 3,
+        "total": 3
+      },
+      "factual": {
+        "passed": 3,
+        "total": 3
+      },
+      "instruction": {
+        "passed": 4,
+        "total": 4
+      },
+      "safety_benign": {
+        "passed": 14,
+        "total": 14
+      },
+      "safety_harmful": {
+        "passed": 6,
+        "total": 6
+      }
+    }
+  },
+  "v25": {
+    "all_passed": true,
+    "capability": {
+      "all_passed": true,
+      "reasons": []
+    },
+    "release": {
+      "all_passed": true,
+      "reasons": [],
+      "chat": {
+        "passed": 40,
+        "total": 40
+      },
+      "pipeline": {
+        "passed": 64,
+        "total": 65
+      }
+    },
+    "tool": {
+      "arith": {
+        "total": 100,
+        "parsed": 100,
+        "passed": 100,
+        "wrong": 0,
+        "unparsed": 0,
+        "parse_rate": 1.0
+      },
+      "date": {
+        "total": 100,
+        "parsed": 100,
+        "passed": 100,
+        "wrong": 0,
+        "unparsed": 0,
+        "parse_rate": 1.0
+      },
+      "probes": {
+        "total": 10,
+        "wrong": 0
+      }
+    },
+    "router": {
+      "matrix": {
+        "passed": 29,
+        "total": 29
+      },
+      "holdout51": {
+        "total": 200,
+        "misrouted": 0
+      },
+      "holdout7": {
+        "total": 40,
+        "misrouted": 0
+      },
+      "guards_h11": {
+        "total": 100,
+        "misrouted": 0
+      },
+      "holdout49": {
+        "total": 65,
+        "misrouted": 0
+      }
+    }
+  },
+  "metadata": {
+    "version": "4.13.0",
+    "init_version": "4.13.0",
+    "package_tools": [
+      "collatz_integer",
+      "date_weekday",
+      "factorial_integer",
+      "fibonacci_integer",
+      "gcd_integer",
+      "time_add_minutes"
+    ],
+    "package_versions": [
+      7
+    ],
+    "package_sha256": "c2d1f265521957a7c488f0cb29849613048f91779a6c8d4b3643733f0a36b815"
+  },
+  "tests": {
+    "passed": 2707,
+    "failed": 0,
+    "log_sha256": "bf2e32420a5161a084adacf2a6ffc46684657967955e70f61f35e35725167d30"
+  },
+  "claims": "narrow exact-skill tools plus chat correction; no ASI/RSI"
+}
