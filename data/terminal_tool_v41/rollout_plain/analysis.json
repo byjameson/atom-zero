@@ -1,0 +1,133 @@
+{
+  "transcripts": "data\\terminal_tool_v41\\rollout_plain\\transcripts.jsonl",
+  "tasks": 7,
+  "passed": 1,
+  "status_counts": {
+    "passed": 1,
+    "tests_failed": 1,
+    "turn_limit": 5
+  },
+  "heredoc_tasks": [],
+  "rows": [
+    {
+      "task": "capitalize_first",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 3,
+        "inspect": 2,
+        "pytest": 3
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "task": "drop_last",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 3,
+        "inspect": 2,
+        "pytest": 3
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "/home/byjameson/atom-zero/.venv/lib/python3.12/site-packag"
+    },
+    {
+      "task": "find_index",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 3,
+        "inspect": 2,
+        "pytest": 3
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "task": "max_of_three",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 5,
+      "action_counts": {
+        "inline_edit": 1,
+        "inspect": 2,
+        "marker": 1,
+        "pytest": 1
+      },
+      "used_heredoc": false,
+      "repeated_commands": {},
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "mean_ints",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 5,
+        "inspect": 2,
+        "pytest": 1
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "sed -i 's/sum(values) //len(values)/g' buggy.py": 4
+      },
+      "final_verify_tail": "=========================== shor"
+    },
+    {
+      "task": "median_of_three",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 4,
+        "inspect": 2,
+        "pytest": 2
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2,
+        "sed -i 's/return sorted([a, b, c])[1]/return sorted([a, b, c])[1]/' buggy.py": 3
+      },
+      "final_verify_tail": "2 failed, 1 passed in 0.02s"
+    },
+    {
+      "task": "product_of_list",
+      "status": "tests_failed",
+      "tests_passed": false,
+      "marker_seen": true,
+      "turns": 7,
+      "action_counts": {
+        "inline_edit": 2,
+        "inspect": 2,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+    }
+  ]
+}
