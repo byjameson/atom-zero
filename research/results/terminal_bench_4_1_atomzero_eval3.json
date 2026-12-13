@@ -1,0 +1,76 @@
+{
+  "benchmark": "terminal-bench",
+  "version": "4.1.0",
+  "dataset": "terminal-bench/terminal-bench-cpu-only@4.1.0",
+  "dataset_tasks": 63,
+  "harness": "harbor",
+  "harbor_version": "0.28.0",
+  "docker_version": "29.1.3",
+  "compose_version": "2.40.3",
+  "environment": "Ubuntu 26.04 VMware VM, 4 vCPU / 4 GB, CPU-only",
+  "agent": "research/terminal_bench/atomzero_agent.py:AtomZeroAgent",
+  "agent_settings": {
+    "max_turns": 8,
+    "command_timeout_sec": 30,
+    "stdin": "/dev/null",
+    "one_bash_command_per_turn": true
+  },
+  "model": {
+    "base": "byjameson/atom-zero-1.5b",
+    "adapter": "tmp/chat_correction_v25/adapter",
+    "quantization": "4-bit nf4",
+    "sampling": "greedy",
+    "max_new_tokens": 192
+  },
+  "oracle_environment_smoke": {
+    "task": "terminal-bench/interleaved-vigenere",
+    "reward": 1.0,
+    "runtime_sec": 85,
+    "purpose": "verify Docker, dataset, verifier and Harbor before model runs"
+  },
+  "consumed_smoke": {
+    "task": "terminal-bench/interleaved-vigenere",
+    "reward": 0.0,
+    "runtime_sec": 297,
+    "note": "first Atom Zero run, excluded from the three-task mean"
+  },
+  "eval_set": [
+    {
+      "task": "terminal-bench/html-js-filter",
+      "task_ref": "sha256:7dbe36e64d4fdf1d8206bad74aa3fffefd66a01b3508b983bc8156f09d642ff1",
+      "reward": 0.0,
+      "input_tokens": 4601,
+      "output_tokens": 319,
+      "commands": 7,
+      "failure": "wrote Python source instead of a shell command; repeated an invalid unittest invoke"
+    },
+    {
+      "task": "terminal-bench/music-harmony",
+      "task_ref": "sha256:b77713c760d519822ee4f0da9e555c9e124241c2544d0e759a11b52eb7d26c24",
+      "reward": 0.0,
+      "input_tokens": 17809,
+      "output_tokens": 500,
+      "commands": 7,
+      "failure": "tried to install/use poetry without inspecting the repo; echoed prompt text; submitted early"
+    },
+    {
+      "task": "terminal-bench/wal-recovery-ordering",
+      "task_ref": "sha256:79ba48ef2fcf2a9f06243b66ae332eafa93b929a2475a2c6203e71708b41c6e5",
+      "reward": 0.0,
+      "input_tokens": 7887,
+      "output_tokens": 125,
+      "commands": 8,
+      "failure": "repeated a request to skip static checks instead of solving the task"
+    }
+  ],
+  "n_trials": 3,
+  "n_exceptions": 0,
+  "mean_reward": 0.0,
+  "pass_at_1": 0.0,
+  "verdict": "smoke baseline only; no capability, leaderboard or ASI/RSI claim",
+  "trajectories": [
+    "research/results/terminal_bench_4_1_html-js-filter.trajectory.txt",
+    "research/results/terminal_bench_4_1_music-harmony.trajectory.txt",
+    "research/results/terminal_bench_4_1_wal-recovery-ordering.trajectory.txt"
+  ]
+}
