@@ -1,6 +1,6 @@
 {
   "name": "date_weekday",
-  "version": 6,
+  "version": 7,
   "description": "Name the weekday of a YYYY-MM-DD date.",
   "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\n\ndef weekday_of(value: str) -> str:\n    return WEEKDAYS[date.fromisoformat(value).weekday()]",
   "code_sha256": "1ee9ff1c200ca11544ad888f63b702a66f9451c3ed5ce5b9fdfd3f643cf044b3",
@@ -89,9 +89,9 @@
     "hidden_sha256": "4c3572f00775f2769e93512d9a223729ecf67d04630a98bd1dc9f40a59502368"
   },
   "provenance": {
-    "stage": "five-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + five-domain-adapter-v26",
-    "adapter_sha256": "21d6553587463f964c3e32c7f5b149b9663e52ce25665cfa0da11d1bf32ab91c",
+    "stage": "six-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + six-domain-adapter-v26",
+    "adapter_sha256": "f4eb86e8038c6a44a5a2e24f6e8462333683af1b7d88bf6ab41f00271568cfe5",
     "domain": "date",
     "function": "weekday_of",
     "prompt_sha256": "78ccd5eacec959f151e3a676ac84374bd0f7d50c4ab5bd3793b5da2dc0146efb",
@@ -99,13 +99,13 @@
     "attempts": 1,
     "holdout": "holdout20",
     "holdout_sha256": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
-    "train_mix_sha256": "39156c850fe733179467bd9996d3785662800efd9b819a57a67f2d5f326c1866",
+    "train_mix_sha256": "b05146c517d0ab7e3d2039ca5cff2783524357c5c9d310c27789144476d02047",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T06:09:44.260815+00:00",
+    "created_at": "2026-12-13T07:27:36.360878+00:00",
     "last_error": null,
-    "promoted_from": "quint_date_weekday",
-    "promoted_at": "2026-12-13T06:10:02.859881+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_fivedomain"
+    "promoted_from": "sext_date_weekday",
+    "promoted_at": "2026-12-13T07:27:58.558067+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sixdomain"
   },
   "status": "accepted"
 }

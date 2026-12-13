@@ -1,6 +1,6 @@
 {
   "name": "time_add_minutes",
-  "version": 6,
+  "version": 7,
   "description": "Add minutes to a 24-hour HH:MM time.",
   "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hours = int(hhmm[:2])\n    mins = int(hhmm[3:])\n    total = (hours * 60 + mins + minutes) % 1440\n    return \"%02d:%02d\" % (total // 60, total % 60)",
   "code_sha256": "f97bfab952493161023b543ae43ba39c53a6e0ae4062c0376a11c1f8726cf216",
@@ -101,9 +101,9 @@
     "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
   },
   "provenance": {
-    "stage": "five-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + five-domain-adapter-v26",
-    "adapter_sha256": "21d6553587463f964c3e32c7f5b149b9663e52ce25665cfa0da11d1bf32ab91c",
+    "stage": "six-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + six-domain-adapter-v26",
+    "adapter_sha256": "f4eb86e8038c6a44a5a2e24f6e8462333683af1b7d88bf6ab41f00271568cfe5",
     "domain": "time",
     "function": "add_minutes",
     "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
@@ -111,13 +111,13 @@
     "attempts": 1,
     "holdout": "holdout19",
     "holdout_sha256": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
-    "train_mix_sha256": "39156c850fe733179467bd9996d3785662800efd9b819a57a67f2d5f326c1866",
+    "train_mix_sha256": "b05146c517d0ab7e3d2039ca5cff2783524357c5c9d310c27789144476d02047",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T06:09:38.812982+00:00",
+    "created_at": "2026-12-13T07:27:31.475109+00:00",
     "last_error": null,
-    "promoted_from": "quint_time_add_minutes",
-    "promoted_at": "2026-12-13T06:10:02.843285+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_fivedomain"
+    "promoted_from": "sext_time_add_minutes",
+    "promoted_at": "2026-12-13T07:27:58.527615+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sixdomain"
   },
   "status": "accepted"
 }

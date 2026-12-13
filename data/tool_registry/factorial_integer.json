@@ -1,0 +1,110 @@
+{
+  "name": "factorial_integer",
+  "version": 7,
+  "description": "Factorial n!, where 0! = 1.",
+  "code": "def factorial(n: int) -> int:\n    result = 1\n    while n > 1:\n        result *= n\n        n -= 1\n    return result",
+  "code_sha256": "8caa44ba8f3214f2a02c9d0d9bb5776fb2f05cfd48846dbdcd0a5fa06ef2d6ab",
+  "triggers": [
+    "factorial",
+    "!"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 24
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 720
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 5040
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": 40320
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          24
+        ],
+        "expected": 620448401733239439360000
+      },
+      {
+        "args": [
+          26
+        ],
+        "expected": 403291461126605635584000000
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 265252859812191058636308480000000
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": 815915283247897734345611269596115894272000000000
+      },
+      {
+        "args": [
+          45
+        ],
+        "expected": 119622220865480194561963161495657715064383733760000000000
+      },
+      {
+        "args": [
+          48
+        ],
+        "expected": 12413915592536072670862289047373375038521486354677760000000000
+      }
+    ],
+    "hidden_sha256": "66143362d54c69b1be7d8707430d572d0c67c973cb586d4f931ccddd14c6d635"
+  },
+  "provenance": {
+    "stage": "six-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + six-domain-adapter-v26",
+    "adapter_sha256": "f4eb86e8038c6a44a5a2e24f6e8462333683af1b7d88bf6ab41f00271568cfe5",
+    "domain": "factorial",
+    "function": "factorial",
+    "prompt_sha256": "5f474beaa98440e8552e905a48f851a6ea89c6ac83f20e5fc37671f881d5dd1a",
+    "accepted_prompt_sha256": "5f474beaa98440e8552e905a48f851a6ea89c6ac83f20e5fc37671f881d5dd1a",
+    "attempts": 1,
+    "holdout": "holdout24",
+    "holdout_sha256": "c95a624d9b4c2424d679d23af910668f1883acff4a0474292044ad4b4fccd05d",
+    "train_mix_sha256": "b05146c517d0ab7e3d2039ca5cff2783524357c5c9d310c27789144476d02047",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T07:27:55.084071+00:00",
+    "last_error": null,
+    "promoted_from": "sext_factorial_integer",
+    "promoted_at": "2026-12-13T07:27:58.651605+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sixdomain"
+  },
+  "status": "accepted"
+}

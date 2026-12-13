@@ -1,0 +1,119 @@
+{
+  "name": "sext_gcd_integer",
+  "version": 1,
+  "description": "Greatest common divisor of two positive integers.",
+  "code": "def gcd(a: int, b: int) -> int:\n    while b != 0:\n        a, b = b, divmod(a, b)[1]\n    return a",
+  "triggers": [
+    "greatest common divisor",
+    "gcd"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          12,
+          18
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          84,
+          132
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          17,
+          5
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          100,
+          75
+        ],
+        "expected": 25
+      },
+      {
+        "args": [
+          270,
+          192
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          1071,
+          462
+        ],
+        "expected": 21
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          48,
+          180
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          56,
+          98
+        ],
+        "expected": 14
+      },
+      {
+        "args": [
+          101,
+          103
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1000,
+          625
+        ],
+        "expected": 125
+      },
+      {
+        "args": [
+          3999,
+          999
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          123456,
+          7890
+        ],
+        "expected": 6
+      }
+    ],
+    "hidden_sha256": "f83bc6fa1e5804d35f10ee0378b5841b15349069b6d35e301126d555c8190fc0"
+  },
+  "provenance": {
+    "stage": "six-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + six-domain-adapter-v26",
+    "adapter_sha256": "f4eb86e8038c6a44a5a2e24f6e8462333683af1b7d88bf6ab41f00271568cfe5",
+    "domain": "gcd",
+    "function": "gcd",
+    "prompt_sha256": "92027b8dd4a110cd8bc75496ffbfd9e91f01f228a347f78de473dff4dd242d07",
+    "accepted_prompt_sha256": "92027b8dd4a110cd8bc75496ffbfd9e91f01f228a347f78de473dff4dd242d07",
+    "attempts": 1,
+    "holdout": "holdout21",
+    "holdout_sha256": "50898907504f78090eccb231c3358908c0d87e4e745ecdccc6bf5cf1b385f0d3",
+    "train_mix_sha256": "b05146c517d0ab7e3d2039ca5cff2783524357c5c9d310c27789144476d02047",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T07:27:39.949572+00:00",
+    "last_error": null
+  },
+  "status": "accepted",
+  "code_sha256": "998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae"
+}
