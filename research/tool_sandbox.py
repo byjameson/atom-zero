@@ -39,8 +39,21 @@ def extract_code(output: str, function: str = "add_minutes") -> str | None:
     match = re.search(rf"(?m)^(?:from |import |def {re.escape(function)})", text)
     if not match:
         return None
-    code = text[match.start():].strip()
-    code = code.split("\n\n\n")[0].rstrip()
+    lines = text[match.start():].splitlines()
+    def_index = None
+    for index, line in enumerate(lines):
+        if re.match(rf"^def {re.escape(function)}\b", line):
+            def_index = index
+            break
+    if def_index is None:
+        return None
+    end = len(lines)
+    for index in range(def_index + 1, len(lines)):
+        line = lines[index]
+        if line.strip() and not line[0].isspace():
+            end = index
+            break
+    code = "\n".join(lines[:end]).rstrip()
     return code or None
 
 

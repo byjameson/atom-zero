@@ -1,0 +1,45 @@
+"""CPU-only test of the multi-tool loop wiring (no model)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from research import tool_loop_v26_multitool as loop
+from research.tool_adapter_v26 import TIME_CODES
+from research.tool_adapter_v26_dates import DATE_CODES
+
+
+def test_loop_writes_both_domains_without_model(monkeypatch, tmp_path):
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    (adapter / "adapter_model.safetensors").write_bytes(b"dummy")
+
+    def fake_load(*args, **kwargs):
+        return None, None
+
+    def fake_generate(model, tokenizer, name, prompt, max_new):
+        if "add_minutes" in prompt:
+            return TIME_CODES[0]
+        return DATE_CODES[0]
+
+    monkeypatch.setattr(loop, "_load", fake_load)
+    monkeypatch.setattr(loop, "_generate", fake_generate)
+
+    out = tmp_path / "loop.json"
+    registry = tmp_path / "registry"
+    assert loop.main([
+        "--adapter", str(adapter),
+        "--registry", str(registry),
+        "--out", str(out),
+        "--attempts", "1",
+    ]) == 0
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["all_accepted"] is True
+    assert payload["domains"]["time"]["hidden"] == {"passed": 28, "total": 28}
+    assert payload["domains"]["date"]["hidden"] == {"passed": 28, "total": 28}
+    assert payload["domains"]["time"]["holdout"]["passed"] == 100
+    assert payload["domains"]["date"]["holdout"]["passed"] == 100
+    assert payload["registry"]["time"]["code_sha256"] == loop.code_sha256(
+        TIME_CODES[0])
+    assert payload["registry"]["date"]["code_sha256"] == loop.code_sha256(
+        DATE_CODES[0])

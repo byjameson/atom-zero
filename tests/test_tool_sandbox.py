@@ -4,6 +4,8 @@ from __future__ import annotations
 import pytest
 
 from research.time_tool_tests import PUBLIC
+from research.date_tool_tests import HIDDEN as DATE_HIDDEN
+from research.tool_adapter_v26_dates import DATE_CODES
 from research.tool_sandbox import (
     ToolSandboxError,
     extract_code,
@@ -47,3 +49,19 @@ def add_minutes(hhmm: str, minutes: int) -> str:
 """
     result = run_tests(bad, PUBLIC)
     assert result["passed"] < result["total"]
+
+
+def test_extract_code_keeps_module_constant_and_function():
+    code = extract_code(DATE_CODES[0], "weekday_of")
+    assert code.startswith("from datetime import date")
+    assert "WEEKDAYS" in code
+    assert "def weekday_of" in code
+    result = run_tests(code, DATE_HIDDEN, function="weekday_of")
+    assert result["passed"] == result["total"]
+
+
+def test_extract_code_stops_at_trailing_explanation():
+    text = DATE_CODES[0] + "\n\nExamples:\nweekday_of('2026-12-13')"
+    code = extract_code(text, "weekday_of")
+    assert "Examples:" not in code
+    assert "def weekday_of" in code
