@@ -53,20 +53,20 @@ ASI/RSI claim.
 
 | target | URL | verification |
 |---|---|---|
-| GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.13.0 | pending |
-| PyPI | https://pypi.org/project/atomzero/4.13.0/ | pending |
-| Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25 | pending |
-| ModelScope.cn | https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25 | pending |
-| ModelScope.ai | https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-correction-v25 | pending |
-| Site | https://byjameson.github.io/atom-zero/ | pending |
+| GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.13.0 | API 200, tag v4.13.0, 2 assets |
+| PyPI | https://pypi.org/project/atomzero/4.13.0/ | JSON 200, version 4.13.0, 2 files |
+| Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200 |
+| ModelScope.cn | https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200 |
+| ModelScope.ai | https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200 |
+| Site | https://byjameson.github.io/atom-zero/ | page 200, contains 4.13.0, holdout18 and 2707 |
 
 ## Social posts
 
-- dev.to: pending
-- X: pending
-- LinkedIn: pending
-- Reddit r/LLMDevs: pending
-- Reddit r/LocalLLM: pending
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zero-4130-six-exact-skill-tools-and-a-4040-fresh-chat-gate-4fpl
+- X: https://x.com/aigokhan/status/2132022613971235101
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7537788533781028864/
+- Reddit r/LLMDevs: https://www.reddit.com/r/LLMDevs/comments/1yjpsd7/atom_zero_4130_six_exactskill_tools_a_4040_fresh/
+- Reddit r/LocalLLM: https://www.reddit.com/r/LocalLLM/comments/1yjpswz/atom_zero_4130_six_exact_tools_4040_fresh_chat/
 - Medium: skipped while the account remains restricted (no alternate account).
 
 ## Claim boundary
