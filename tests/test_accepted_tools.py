@@ -128,6 +128,18 @@ def test_agent_chat_endpoint_routes_date_tool():
     assert payload["tool_calls"][0]["tool"] == "date_weekday"
 
 
+def test_agent_chat_endpoint_routes_gcd_tool():
+    with agent_server() as port:
+        payload = post_agent(port, {
+            "session_id": "test",
+            "message": ("What is the greatest common divisor of 84 and 132? "
+                        "End with 'Answer: <integer>'."),
+        })
+    assert payload["source"] == "accepted_tool"
+    assert payload["reply"] == "Answer: 12"
+    assert payload["tool_calls"][0]["tool"] == "gcd_integer"
+
+
 def test_unrelated_prompts_are_not_routed():
     for prompt in (
         "What time is it?",

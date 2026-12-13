@@ -1,9 +1,9 @@
 {
   "name": "date_weekday",
-  "version": 3,
-  "description": "Name the weekday of a YYYY-MM-DD date (multi-tool).",
-  "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
-  "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0",
+  "version": 4,
+  "description": "Name the weekday of a YYYY-MM-DD date.",
+  "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+  "code_sha256": "276f509be2fa9caf4716bbaef5e8b4a564247a9cd480998eac83d443106f455f",
   "triggers": [
     "what day of the week",
     "weekday",
@@ -89,9 +89,9 @@
     "hidden_sha256": "4c3572f00775f2769e93512d9a223729ecf67d04630a98bd1dc9f40a59502368"
   },
   "provenance": {
-    "stage": "multi-tool-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
-    "adapter_sha256": "9d58633ab378bc905bfc0ff74b78820eeab844072808827587f97f49926af5d9",
+    "stage": "three-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+    "adapter_sha256": "07072f30bd730a11587642a3764066fcb160998c660031c5ccb50c49b64c11d3",
     "domain": "date",
     "function": "weekday_of",
     "prompt_sha256": "78ccd5eacec959f151e3a676ac84374bd0f7d50c4ab5bd3793b5da2dc0146efb",
@@ -99,13 +99,13 @@
     "attempts": 1,
     "holdout": "holdout20",
     "holdout_sha256": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
-    "train_mix_sha256": "959b0b80e8f69e9aebd1cbbed294103d1dc32912c0a5bd7d89dfd03fc5e21c53",
+    "train_mix_sha256": "2f20e7be1be2bdc045013c5bb3941a247d3995da835f12f01b568f1fe2cf6cb4",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T01:48:45.523044+00:00",
+    "created_at": "2026-12-13T03:03:17.782995+00:00",
     "last_error": null,
-    "promoted_from": "multi_date_weekday",
-    "promoted_at": "2026-12-13T01:48:48.110807+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_multitool"
+    "promoted_from": "tri_date_weekday",
+    "promoted_at": "2026-12-13T03:03:24.357641+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_threedomain"
   },
   "status": "accepted"
 }

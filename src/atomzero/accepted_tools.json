@@ -4,24 +4,36 @@
     {
       "name": "date_weekday",
       "function": "weekday_of",
-      "version": 3,
-      "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
-      "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0",
+      "version": 4,
+      "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+      "code_sha256": "276f509be2fa9caf4716bbaef5e8b4a564247a9cd480998eac83d443106f455f",
       "provenance": {
-        "stage": "multi-tool-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+        "stage": "three-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
         "holdout": "holdout20"
+      }
+    },
+    {
+      "name": "gcd_integer",
+      "function": "gcd",
+      "version": 4,
+      "code": "def gcd(a: int, b: int) -> int:\n    while b != 0:\n        a, b = b, divmod(a, b)[1]\n    return a",
+      "code_sha256": "998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae",
+      "provenance": {
+        "stage": "three-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+        "holdout": "holdout21"
       }
     },
     {
       "name": "time_add_minutes",
       "function": "add_minutes",
-      "version": 3,
+      "version": 4,
       "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
       "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591",
       "provenance": {
-        "stage": "multi-tool-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+        "stage": "three-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
         "holdout": "holdout19"
       }
     }

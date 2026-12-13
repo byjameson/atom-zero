@@ -1,5 +1,7 @@
 # Pre-registration: v27 third domain (GCD) on the multi-tool adapter
 
+**Result: PASSED** — see `docs/PASS_SKILL_V26_THREEDOMAIN.md`.
+
 Frozen before the three-domain adapter proposal loop and gate. No holdout21
 result was inspected before this file; holdout21 and GCD discovery are excluded
 from training.

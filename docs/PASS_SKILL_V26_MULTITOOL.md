@@ -108,6 +108,9 @@ holdout21, then require all three tools to be proposed and reused at 100/100
 without v25/product regression. Only after that should the claim broaden beyond
 two-domain adapter-assisted tool synthesis.
 
+**Completed:** the third domain (GCD) passed on 2026-12-13; see
+`docs/PASS_SKILL_V26_THREEDOMAIN.md`. One adapter now carries three tools.
+
 ## Evidence
 
 - `research/results/skill_v26_multitool_loop.json`

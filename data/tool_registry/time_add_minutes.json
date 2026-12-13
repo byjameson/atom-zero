@@ -1,7 +1,7 @@
 {
   "name": "time_add_minutes",
-  "version": 3,
-  "description": "Add minutes to a 24-hour HH:MM time (multi-tool).",
+  "version": 4,
+  "description": "Add minutes to a 24-hour HH:MM time.",
   "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
   "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591",
   "triggers": [
@@ -101,9 +101,9 @@
     "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
   },
   "provenance": {
-    "stage": "multi-tool-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
-    "adapter_sha256": "9d58633ab378bc905bfc0ff74b78820eeab844072808827587f97f49926af5d9",
+    "stage": "three-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+    "adapter_sha256": "07072f30bd730a11587642a3764066fcb160998c660031c5ccb50c49b64c11d3",
     "domain": "time",
     "function": "add_minutes",
     "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
@@ -111,13 +111,13 @@
     "attempts": 1,
     "holdout": "holdout19",
     "holdout_sha256": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
-    "train_mix_sha256": "959b0b80e8f69e9aebd1cbbed294103d1dc32912c0a5bd7d89dfd03fc5e21c53",
+    "train_mix_sha256": "2f20e7be1be2bdc045013c5bb3941a247d3995da835f12f01b568f1fe2cf6cb4",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T01:48:40.076437+00:00",
+    "created_at": "2026-12-13T03:03:11.981265+00:00",
     "last_error": null,
-    "promoted_from": "multi_time_add_minutes",
-    "promoted_at": "2026-12-13T01:48:48.100809+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_multitool"
+    "promoted_from": "tri_time_add_minutes",
+    "promoted_at": "2026-12-13T03:03:24.346597+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_threedomain"
   },
   "status": "accepted"
 }
