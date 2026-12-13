@@ -21,13 +21,13 @@ def rows(path: Path) -> list[dict]:
 
 
 def parse_fenced(text: str) -> str | None:
-    parts = [part.strip() for part in text.split("```") if part.strip()]
-    if len(parts) != 2:
+    matches = FENCE.findall(text)
+    if len(matches) != 1:
         return None
-    match = FENCE.search(text)
-    if not match:
+    stripped = text.strip()
+    if not stripped.startswith("```") or not stripped.endswith("```"):
         return None
-    command = match.group(1).strip()
+    command = matches[0].strip()
     return command or None
 
 
