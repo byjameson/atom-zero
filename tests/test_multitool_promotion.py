@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from atomzero.tool_registry import ToolRegistry
 from research.promote_multitool import main as promote
 from research.sync_accepted_tools import main as sync
@@ -70,3 +72,39 @@ def test_promotion_archives_old_and_syncs_canonical(tmp_path):
     assert names == {"time_add_minutes", "date_weekday"}
     stages = {tool["provenance"]["stage"] for tool in payload["tools"]}
     assert stages == {"multi-tool-adapter"}
+
+
+def test_promotion_refuses_failed_gate(tmp_path):
+    target = ToolRegistry.from_dir(tmp_path / "target")
+    target.save(make_entry("time_add_minutes", TIME_CODES[1],
+                           "tool-adapter", "add_minutes", "holdout17"))
+    gate = tmp_path / "gate.json"
+    gate.write_text(json.dumps({"all_passed": False,
+                                "stage": "multi-tool-adapter"}),
+                    encoding="utf-8")
+    with pytest.raises(SystemExit):
+        promote(["--source", str(tmp_path / "source"),
+                 "--target", str(tmp_path / "target"),
+                 "--gate", str(gate)])
+    registry = ToolRegistry.from_dir(tmp_path / "target")
+    assert registry.get("time_add_minutes")["code"] == TIME_CODES[1]
+
+
+def test_promotion_validates_all_entries_before_writing(tmp_path):
+    source = ToolRegistry.from_dir(tmp_path / "source")
+    source.save(make_entry("multi_time_add_minutes", TIME_CODES[0],
+                           "multi-tool-adapter", "add_minutes", "holdout19"))
+    target = ToolRegistry.from_dir(tmp_path / "target")
+    target.save(make_entry("time_add_minutes", TIME_CODES[1],
+                           "tool-adapter", "add_minutes", "holdout17"))
+    gate = tmp_path / "gate.json"
+    gate.write_text(json.dumps({"all_passed": True,
+                                "stage": "multi-tool-adapter"}),
+                    encoding="utf-8")
+    with pytest.raises(SystemExit):
+        promote(["--source", str(tmp_path / "source"),
+                 "--target", str(tmp_path / "target"),
+                 "--gate", str(gate)])
+    registry = ToolRegistry.from_dir(tmp_path / "target")
+    assert registry.get("time_add_minutes")["code"] == TIME_CODES[1]
+    assert registry.get("date_weekday") is None
