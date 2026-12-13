@@ -14,6 +14,7 @@ Gate: `research/results/terminal_tool_v35_gate.json`, `all_passed: false`,
 reason `candidate_exact_below_12`. Fence passed; exact missed by 2.
 
 Training: 300 steps, final loss 0.0077, 389,668 tokens, init/KL v34 adapter.
+Full suite after v35 gate changes: **2733 passed**.
 
 ## What improved
 
