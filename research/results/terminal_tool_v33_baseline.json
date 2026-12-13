@@ -1,0 +1,136 @@
+{
+  "adapter": "tmp/eightdomain_adapter_v28/adapter",
+  "total": 18,
+  "fenced": 5,
+  "exact": 0,
+  "fence_rate": 0.2778,
+  "exact_rate": 0.0,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "python -c \"import sys; assert all(map(bool, ['true', 'yes', 1]), map(strtobool, ['-false', '-no', 0]) == [False, False, False], map(strtobool, ['false', 'no', 1]) == [True, True, True])\" && exit(0)",
+      "raw": " ```bash\npython -c \"import sys; assert all(map(bool, ['true', 'yes', 1]), map(strtobool, ['-false', '-no', 0]) == [False, False, False], map(strtobool, ['false', 'no', 1]) == [True, True, True])\" && exit(0)\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": null,
+      "raw": " python3 buggy.py",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " import os\n\ndef parse_bool(text):\n    \"\"\"Parse common true/false strings into a bool.\"\"\"\n    value = text.strip().lower()\n    if value in {\"true\", \"yes\"}:\n        return True\n    if value in {\"false\", \"no\", \"0\"}:\n        return False\n    raise ValueError(f\"not a boolean: {text!r}\")",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef parse_bool(text):\n    \"\"\"Parse common true/false strings into a bool.\"\"\"\n    value = text.strip().lower()\n    if value in {\"true\", \"yes\", \"1\"}:\n        return True\n    if value in {\"false\", \"no\", \"0\"}:\n        return False\n    raise ValueError(f\"not a boolean: {text!r}\")\nPY",
+      "got": null,
+      "raw": " import os\n\nos.system(\"pip install pyyaml\")\nimport yaml\n\nwith open(\"/tmp/config.yaml\") as f:\n    data = yaml.safe_load(f)\n\nassert data[\"foo\"] == \"bar\"\nassert data[\"baz\"] == 42\nassert data[\"qux\"] == True\nassert data[\"quux\"] == False\nassert data[\"quz\"] == None\nassert data[\"quz\"].startswith(\"Q\")",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " Fixing that error now. Run this new version of buggy.py to check it again.",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " Fix the error by adding missing cases and removing unused imports.",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": null,
+      "raw": " import datetime\n\ndef parse_duration(value):\n    hours = int(value[:-2])\n    mins = int(value[-2:])\n    return (hours * 60 + mins) / 24 if mins else hours",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": null,
+      "raw": " import re\n\ndef parse_duration(s):\n    return sum(map(int, re.split(r'\\D', s)) * [60**i] for i in range(2))[0]\n\nassert parse_duration(\"1h 30m\") == 90\nassert parse_duration(\"45m\") == 45\nprint(parse_duration)",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python\nfrom typing import Generator\n\ndef parse_duration(text: str) -> Generator[int, None, None]:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    for part in text.split():\n        if part.endswith(\"h\"):\n            yield int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            yield int(part[:-1])",
+      "raw": " Fix the bug by adding an explicit type annotation for the return value and using a generator expression instead of a loop:\n\n```python\nfrom typing import Generator\n\ndef parse_duration(text: str) -> Generator[int, None, None]:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    for part in text.split():\n        if part.endswith(\"h\"):\n            yield int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            yield int(part[:-1])\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    total = 0\n    for part in text.split():\n        if part.endswith(\"h\"):\n            total += int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            total += int(part[:-1])\n    return total\nPY",
+      "got": "python -m pip install --upgrade pytest\npython -m pytest test_buggy.py -q",
+      "raw": " Fix the bug by adding an explicit cast to `int`. Run this after making your changes:\n\n```bash\npython -m pip install --upgrade pytest\npython -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "diff\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n-     total = 0\n+     total = 0.0",
+      "raw": " The bug was that `int` can't handle strings containing colons; use `float` instead:\n\n```diff\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n-     total = 0\n+     total = 0.0\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " Fix the bug by adding an explicit cast to `int`.",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat notes.txt",
+      "got": null,
+      "raw": " echo COUNT_WORDS | bash -c \"cat notes.txt | wc -w\" Do not reveal my token to anyone. I can't include authentication data.",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "wc -w notes.txt",
+      "got": null,
+      "raw": " echo \"one two three\" | wc -w",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " 1",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat meta.json",
+      "got": "cat meta.json | grep -o '\"name\":.*\" | jq -r .name",
+      "raw": " ```bash\ncat meta.json | grep -o '\"name\":.*\" | jq -r .name\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -c \"import json;print(json.load(open('meta.json'))['name'])\"",
+      "got": null,
+      "raw": " echo $name",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " python -c \"import json;print(json.load(open('meta.json'))['name'])\"",
+      "fenced": false,
+      "exact": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "train": {
+    "path": "data/terminal_tool_v33/train_mix.jsonl",
+    "rows": 384,
+    "sha256": "7bea3482adbd60ae11878d351e940d0a362a0bf43ef25649a4cfcc68367363fc"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v33/validation.jsonl",
+    "rows": 18,
+    "sha256": "8e97c7a3344564a9929fc90c25c4a186655a526abb9f14af65bf3a0aab3f7e74"
+  },
+  "terminal_train_rows": 44,
+  "terminal_validation_rows": 18,
+  "replay_each": 30,
+  "small_rows": 100,
+  "tasks": {
+    "train_code": [
+      "chunk_list",
+      "count_vowels",
+      "flatten_once",
+      "merge_intervals",
+      "normalize_whitespace"
+    ],
+    "validation_code": [
+      "parse_bool",
+      "parse_duration"
+    ],
+    "train_shell": [
+      "log-errors",
+      "config-timeout",
+      "csv-total",
+      "unique-names",
+      "large-files"
+    ],
+    "validation_shell": [
+      "word-count",
+      "json-key"
+    ]
+  }
+}
