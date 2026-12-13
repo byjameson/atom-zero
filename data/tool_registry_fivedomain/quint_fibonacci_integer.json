@@ -1,0 +1,107 @@
+{
+  "name": "quint_fibonacci_integer",
+  "version": 1,
+  "description": "Fibonacci F(n), where F(0)=0 and F(1)=1.",
+  "code": "def fib(n: int) -> int:\n    memo = {0: 0, 1: 1}\n    def _fib(k):\n        if k not in memo:\n            memo[k] = _fib(k - 1) + _fib(k - 2)\n        return memo[k]\n    return _fib(n)",
+  "triggers": [
+    "fibonacci",
+    "F("
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 13
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 55
+      },
+      {
+        "args": [
+          12
+        ],
+        "expected": 144
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          30
+        ],
+        "expected": 832040
+      },
+      {
+        "args": [
+          32
+        ],
+        "expected": 2178309
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": 102334155
+      },
+      {
+        "args": [
+          52
+        ],
+        "expected": 32951280099
+      },
+      {
+        "args": [
+          56
+        ],
+        "expected": 225851433717
+      },
+      {
+        "args": [
+          64
+        ],
+        "expected": 10610209857723
+      }
+    ],
+    "hidden_sha256": "08a540cbcc9f6c734440e9753f06d9db04a3cd3712f2735ed73d1af1682b89c2"
+  },
+  "provenance": {
+    "stage": "five-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + five-domain-adapter-v26",
+    "adapter_sha256": "21d6553587463f964c3e32c7f5b149b9663e52ce25665cfa0da11d1bf32ab91c",
+    "domain": "fibonacci",
+    "function": "fib",
+    "prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
+    "accepted_prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
+    "attempts": 1,
+    "holdout": "holdout23",
+    "holdout_sha256": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
+    "train_mix_sha256": "39156c850fe733179467bd9996d3785662800efd9b819a57a67f2d5f326c1866",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T06:09:59.612727+00:00",
+    "last_error": null
+  },
+  "status": "accepted",
+  "code_sha256": "1caa106d83e694811d437838eeea8da5b1ecf4cc12bd49cec3927a52d66eb067"
+}

@@ -1,5 +1,7 @@
 # Pre-registration: v29 fifth domain (Fibonacci) on the four-domain adapter
 
+**Result: PASSED** — see `docs/PASS_SKILL_V26_FIVEDOMAIN.md`.
+
 Frozen before the five-domain adapter proposal loop and gate. No holdout23
 result was inspected before this file; holdout23 and Fibonacci discovery are
 excluded from training.

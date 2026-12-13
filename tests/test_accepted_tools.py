@@ -155,6 +155,18 @@ def test_agent_chat_endpoint_routes_collatz_tool():
     assert payload["tool_calls"][0]["tool"] == "collatz_integer"
 
 
+def test_agent_chat_endpoint_routes_fibonacci_tool():
+    with agent_server() as port:
+        payload = post_agent(port, {
+            "session_id": "test",
+            "message": ("What is F(50) in the Fibonacci sequence, where "
+                        "F(0)=0 and F(1)=1? End with 'Answer: <integer>'."),
+        })
+    assert payload["source"] == "accepted_tool"
+    assert payload["reply"] == "Answer: 12586269025"
+    assert payload["tool_calls"][0]["tool"] == "fibonacci_integer"
+
+
 def test_unrelated_prompts_are_not_routed():
     for prompt in (
         "What time is it?",

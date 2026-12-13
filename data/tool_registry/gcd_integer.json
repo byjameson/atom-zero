@@ -1,6 +1,6 @@
 {
   "name": "gcd_integer",
-  "version": 5,
+  "version": 6,
   "description": "Greatest common divisor of two positive integers.",
   "code": "def gcd(a: int, b: int) -> int:\n    while b != 0:\n        a, b = b, divmod(a, b)[1]\n    return a",
   "code_sha256": "998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae",
@@ -100,9 +100,9 @@
     "hidden_sha256": "f83bc6fa1e5804d35f10ee0378b5841b15349069b6d35e301126d555c8190fc0"
   },
   "provenance": {
-    "stage": "four-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
-    "adapter_sha256": "95a3be6a5448db8ba507a29e1f095460909c9a72354bba543f1eef90a320c227",
+    "stage": "five-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + five-domain-adapter-v26",
+    "adapter_sha256": "21d6553587463f964c3e32c7f5b149b9663e52ce25665cfa0da11d1bf32ab91c",
     "domain": "gcd",
     "function": "gcd",
     "prompt_sha256": "92027b8dd4a110cd8bc75496ffbfd9e91f01f228a347f78de473dff4dd242d07",
@@ -110,13 +110,13 @@
     "attempts": 1,
     "holdout": "holdout21",
     "holdout_sha256": "50898907504f78090eccb231c3358908c0d87e4e745ecdccc6bf5cf1b385f0d3",
-    "train_mix_sha256": "dfbaaccdc9bfec82c6b8453b9e69d79366e87a77751674b285efaa07e0414157",
+    "train_mix_sha256": "39156c850fe733179467bd9996d3785662800efd9b819a57a67f2d5f326c1866",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T04:36:51.037320+00:00",
+    "created_at": "2026-12-13T06:09:47.616900+00:00",
     "last_error": null,
-    "promoted_from": "quad_gcd_integer",
-    "promoted_at": "2026-12-13T04:36:59.992489+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_fourdomain"
+    "promoted_from": "quint_gcd_integer",
+    "promoted_at": "2026-12-13T06:10:02.881117+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_fivedomain"
   },
   "status": "accepted"
 }

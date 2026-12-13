@@ -143,6 +143,9 @@ four-domain product evidence intact. A fifth domain or a release-gated Atom
 Zero integration is a separate branch; only after that should the tool synthesis
 claim broaden.
 
+**Completed:** the fifth domain (Fibonacci) passed on 2026-12-13; see
+`docs/PASS_SKILL_V26_FIVEDOMAIN.md`. One adapter now carries five tools.
+
 **Completed:** Streamft 1.5.3 added shard-handle closing and measured a valid
 14B run: **11.643 s/step**, 2.458 GB peak VRAM, 48/48 layers with LoRA
 gradients (`docs/STREAMFT_14B_PROFILE.md`).
