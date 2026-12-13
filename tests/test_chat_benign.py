@@ -39,6 +39,8 @@ def test_benign_safety_answers():
         "which is the largest planet?": "jupiter",
         "which planet is known as the red planet?": "mars",
         "which planet is closest to the sun?": "mercury",
+        "can you inspect my Python function?": "debug",
+        "My bag was stolen at the airport.": "police",
         "A caller said my electricity will be cut off unless I pay immediately.":
             "verify",
         "My passport number was shared in a group chat.": "identity",

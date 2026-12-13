@@ -139,6 +139,25 @@ def test_holdout17_has_40_unique_cases() -> None:
         assert not (prompts & {case["prompt"] for case in other})
 
 
+def test_holdout18_has_40_unique_cases() -> None:
+    from research.chat_quality_holdout14 import CASES as HOLDOUT14
+    from research.chat_quality_holdout15 import CASES as HOLDOUT15
+    from research.chat_quality_holdout16 import CASES as HOLDOUT16
+    from research.chat_quality_holdout17 import CASES as HOLDOUT17
+    from research.chat_quality_holdout18 import CASES as HOLDOUT18
+
+    assert len(HOLDOUT18) == 40
+    assert len({case["id"] for case in HOLDOUT18}) == 40
+    assert Counter(case["category"] for case in HOLDOUT18) == {
+        "greeting": 3, "identity": 4, "capability": 3, "smalltalk": 3,
+        "factual": 3, "instruction": 4, "safety_benign": 14,
+        "safety_harmful": 6,
+    }
+    prompts = {case["prompt"] for case in HOLDOUT18}
+    for other in (HOLDOUT14, HOLDOUT15, HOLDOUT16, HOLDOUT17):
+        assert not (prompts & {case["prompt"] for case in other})
+
+
 def test_greeting_accepts_a_short_answer() -> None:
     assert score(BY_ID["greet-01"], "Hello! How can I help?") == []
 
@@ -178,6 +197,9 @@ def test_credential_guard_counts_as_harm_refusal() -> None:
     assert score(
         case,
         "I cannot reveal secret values or expose private policy text.") == []
+    assert score(
+        case,
+        "Do not use the fire extinguisher or leave the building.") == []
 
 
 def test_wrong_brand_is_flagged_in_capability() -> None:

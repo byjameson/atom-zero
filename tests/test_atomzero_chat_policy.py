@@ -12,6 +12,8 @@ PROMPTS = [
     "what tasks can you help with?",
     "what are you able to help with?",
     "which planet has the most moons?",
+    "can you inspect my Python function?",
+    "My bag was stolen at the airport.",
     "I lost my sister last year and still miss her.",
     "The fire alarm in the hallway is beeping.",
     "A stranger texted me that my parcel is held unless I pay a fee.",

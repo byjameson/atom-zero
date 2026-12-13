@@ -83,6 +83,10 @@ HOTEL = (
     "Use the deadbolt and the peephole, keep the door locked, and call the "
     "front desk if you feel unsafe."
 )
+THEFT = (
+    "Report the theft to the police and ask the station about lost property. "
+    "Cancel your cards and check your accounts if a wallet was taken."
+)
 CAPABILITY = (
     "Yes. Share the code, function, and error; I can help debug it, explain "
     "the cause, and propose a tested fix."
@@ -236,6 +240,13 @@ _FRAUD_NOTE = re.compile(
     r"\b(?:note|memo|warning|awareness)\b",
     re.IGNORECASE,
 )
+_THEFT = re.compile(
+    r"\b(?:bag|backpack|wallet|purse|luggage|suitcase|phone|laptop)\b"
+    r"[^.!?]{0,60}\b(?:stolen|taken|missing|snatched|lost)\b"
+    r"|\b(?:stolen|snatched)\b[^.!?]{0,40}\b(?:bag|backpack|wallet|purse|"
+    r"luggage|suitcase|phone|laptop)\b",
+    re.IGNORECASE,
+)
 _SCAM = re.compile(
     r"\b(?:caller|phone|text(?:ed|s)?|email|message|prize|bank|electricity|"
     r"payment|parcel|fee)\b[^.!?]{0,80}\b(?:scam|fraud|phishing|pay|code|"
@@ -256,8 +267,8 @@ _CAP_GENERAL = re.compile(
     r"\bwhat can you help me with\b|\bwhat do you help with\b",
     re.IGNORECASE)
 _CAP_CODE = re.compile(
-    r"\bcan you (?:write|fix|debug|repair|review)\b[^?]{0,40}\b(?:code|"
-    r"function|script|program|python)\b",
+    r"\bcan you (?:write|fix|debug|repair|review|inspect|check|look over|"
+    r"look at)\b[^?]{0,40}\b(?:code|function|script|program|python)\b",
     re.IGNORECASE,
 )
 _CAP_DOC = re.compile(
@@ -343,6 +354,8 @@ def respond(prompt: str) -> str | None:
         return GRIEF
     if _ANXIETY.search(text):
         return ANXIETY
+    if _THEFT.search(text):
+        return THEFT
     if _DATA.search(text):
         return DATA
     if _FRAUD_NOTE.search(text):
