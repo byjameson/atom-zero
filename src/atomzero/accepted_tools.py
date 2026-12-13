@@ -35,6 +35,10 @@ _GCD_RE = re.compile(
 _COLLATZ_RE = re.compile(
     r"\s*How many Collatz steps does ([1-9]\d*) take to reach 1\?\s*"
     r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
+_FIB_RE = re.compile(
+    r"\s*What is F\((0|[1-9]\d*)\) in the Fibonacci sequence, where "
+    r"F\(0\)=0 and F\(1\)=1\?\s*End with 'Answer: <integer>'\.?\s*$",
+    re.IGNORECASE)
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -148,6 +152,10 @@ def route_accepted_tool(prompt: str,
             return _answer(loaded["collatz_steps"],
                            loaded["collatz_steps"]["fn"](
                                int(match.group(1))))
+        match = _FIB_RE.fullmatch(text)
+        if match and "fib" in loaded:
+            return _answer(loaded["fib"],
+                           loaded["fib"]["fn"](int(match.group(1))))
     except Exception as exc:
         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"handled": False}

@@ -17,6 +17,7 @@ from atomzero.accepted_tools import (
     route_accepted_tool,
 )
 from atomzero.tool_registry import code_sha256
+from research.tool_adapter_v26_fivedomain import FIB_CODES
 from research.tool_adapter_v26_fourdomain import COLLATZ_CODES
 from research.tool_adapter_v26_threedomain import GCD_CODES
 
@@ -218,6 +219,31 @@ def test_collatz_route_with_temp_package(tmp_path):
     assert route_accepted_tool(
         "How many Collatz steps does 0 take to reach 1? "
         "End with 'Answer: <integer>'.", tools)["handled"] is False
+
+
+def test_fibonacci_route_with_temp_package(tmp_path):
+    payload = {"schema": 1, "tools": [{
+        "name": "fibonacci_integer", "function": "fib", "version": 6,
+        "code": FIB_CODES[0],
+        "code_sha256": code_sha256(FIB_CODES[0]),
+        "provenance": {"stage": "five-domain-adapter"},
+    }]}
+    path = tmp_path / "accepted_tools.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    tools = load_tools(path)
+    routed = route_accepted_tool(
+        "What is F(50) in the Fibonacci sequence, where F(0)=0 "
+        "and F(1)=1? End with 'Answer: <integer>'.", tools)
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: 12586269025"
+    assert routed["kind"] == "fibonacci_integer"
+    assert route_accepted_tool(
+        "What is F(0) in the Fibonacci sequence, where F(0)=0 "
+        "and F(1)=1? End with 'Answer: <integer>'.", tools)["answer"] == \
+        "Answer: 0"
+    assert route_accepted_tool(
+        "What is F(-1) in the Fibonacci sequence, where F(0)=0 "
+        "and F(1)=1? End with 'Answer: <integer>'.", tools)["handled"] is False
 
 
 def test_tampered_code_is_rejected(tmp_path):

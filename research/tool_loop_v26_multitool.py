@@ -121,8 +121,11 @@ def evaluate_holdout(record: dict, holdout: list[dict]) -> dict | None:
                 match = re.search(
                     r"greatest common divisor of (\d+) and (\d+)", prompt)
                 got = fn(int(match.group(1)), int(match.group(2)))
-            else:
+            elif record["domain"] == "collatz":
                 match = re.search(r"Collatz steps does (\d+)", prompt)
+                got = fn(int(match.group(1)))
+            else:
+                match = re.search(r"What is F\((\d+)\)", prompt)
                 got = fn(int(match.group(1)))
         except Exception as exc:
             got = f"{type(exc).__name__}: {exc}"

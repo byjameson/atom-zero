@@ -121,8 +121,11 @@ def holdout_rows(path: Path, kind: str, function: str,
                 row["prompt"])
             got = tools[function]["fn"](int(match.group(1)),
                                         int(match.group(2)))
-        else:
+        elif kind == "collatz":
             match = re.search(r"Collatz steps does (\d+)", row["prompt"])
+            got = tools[function]["fn"](int(match.group(1)))
+        else:
+            match = re.search(r"What is F\((\d+)\)", row["prompt"])
             got = tools[function]["fn"](int(match.group(1)))
         rows.append({"id": row["id"], "prompt": row["prompt"],
                      "got": got, "expected": row["check"]["value"],

@@ -1,0 +1,14 @@
+{
+  "fibonacci_discovery": {
+    "path": "data/skills_v26/fibonacci_discovery.jsonl",
+    "rows": 20,
+    "sha256": "04d2402a3be69aefc962767ede28f8ca264f8baf129908ac07c1301d329e50f0",
+    "seed": 50
+  },
+  "holdout23": {
+    "path": "data/skills_v26/holdout23.jsonl",
+    "rows": 100,
+    "sha256": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
+    "seed": 51
+  }
+}

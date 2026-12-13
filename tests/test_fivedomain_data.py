@@ -1,0 +1,86 @@
+"""Integrity tests for the v29 fifth-domain (Fibonacci) data."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from research import fibonacci_tool_tests as fib_tests
+from research.fibonacci_holdout23 import fib, main as freeze_holdout
+from research.tool_adapter_v26_fivedomain import FIB_CODES
+from research.tool_adapter_v26_fivedomain import main as build_mix
+from research.tool_sandbox import run_tests
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "skills_v26"
+MIX = ROOT / "data" / "tool_adapter_v26_fivedomain" / "train_mix.jsonl"
+
+
+def load_rows(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8")
+            .splitlines() if line.strip()]
+
+
+def values(path: Path) -> set[int]:
+    found = set()
+    for row in load_rows(path):
+        match = re.search(r"What is F\((\d+)\)", row["prompt"])
+        if match:
+            found.add(int(match.group(1)))
+    return found
+
+
+def test_holdout23_manifest_and_answers():
+    manifest = json.loads(
+        (DATA / "holdout23_manifest.json").read_text(encoding="utf-8"))
+    path = DATA / "holdout23.jsonl"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == \
+        manifest["sha256"]
+    rows = load_rows(path)
+    assert len(rows) == 100
+    for row in rows:
+        match = re.search(r"What is F\((\d+)\)", row["prompt"])
+        assert fib(int(match.group(1))) == row["check"]["value"]
+
+
+def test_holdout23_is_reproducible(tmp_path):
+    assert freeze_holdout(["--data-dir", str(tmp_path)]) == 0
+    assert (tmp_path / "holdout23.jsonl").read_bytes() == \
+        (DATA / "holdout23.jsonl").read_bytes()
+    assert (tmp_path / "fibonacci_discovery.jsonl").read_bytes() == \
+        (DATA / "fibonacci_discovery.jsonl").read_bytes()
+
+
+def test_hidden_count_and_code_targets():
+    assert len(fib_tests.HIDDEN) == 28
+    for code in FIB_CODES:
+        for tests in (fib_tests.PUBLIC, fib_tests.VALIDATION,
+                      fib_tests.HIDDEN):
+            result = run_tests(code, tests, function="fib")
+            assert result["passed"] == result["total"]
+
+
+def test_mix_counts_and_no_holdout_value_leak():
+    rows = load_rows(MIX)
+    assert len(rows) == 750
+    sources = [row["source"] for row in rows]
+    assert sources.count("fibonacci_tool") == 300
+    assert sources.count("time_tool") == 75
+    assert sources.count("date_tool") == 75
+    assert sources.count("gcd_tool") == 75
+    assert sources.count("collatz_tool") == 75
+    assert sources.count("small_tool") == 150
+    blocked = values(DATA / "holdout23.jsonl") | values(
+        DATA / "fibonacci_discovery.jsonl")
+    for row in rows:
+        if row["source"] != "fibonacci_tool":
+            continue
+        prompt = row["messages"][0]["content"]
+        match = re.search(r"Example: (\d+) ->", prompt)
+        assert int(match.group(1)) not in blocked
+
+
+def test_mix_is_reproducible(tmp_path):
+    assert build_mix(["--out-dir", str(tmp_path)]) == 0
+    assert (tmp_path / "train_mix.jsonl").read_bytes() == MIX.read_bytes()

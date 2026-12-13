@@ -1,0 +1,213 @@
+{
+  "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "split": "fibonacci_discovery",
+  "total": 20,
+  "passed": 2,
+  "rate": 0.1,
+  "strict_passed": 2,
+  "strict_rate": 0.1,
+  "lenient_passed": 2,
+  "lenient_rate": 0.1,
+  "rows": [
+    {
+      "id": "fib-discovery-000",
+      "prompt": "What is F(254) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(254) = 3796814354192155434525688545454545454545454545454545454545454545454545454545454545454545",
+      "final": null,
+      "lenient": 3796814354192155434525688545454545454545454545454545454545454545454545454545454545454545,
+      "expected": 54122222371037658776676579571233761483351206693809497,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-001",
+      "prompt": "What is F(136) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(136) = 2458795542205315544335954435544355435543554355435543554355435543554355435543554355435543",
+      "final": null,
+      "lenient": 2458795542205315544335954435544355435543554355435543554355435543554355435543554355435543,
+      "expected": 11825896447871834976429068427,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-002",
+      "prompt": "What is F(186) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(186) = 2579142903258410888269484545256504262552565042565042565042565042565042565042565042565042",
+      "final": null,
+      "lenient": 2579142903258410888269484545256504262552565042565042565042565042565042565042565042565042,
+      "expected": 332825110087067562321196029789634457848,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-003",
+      "prompt": "What is F(124) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(124) = 3569876991295261284740741692924265429556255625562556255625562556255625562556255625562556",
+      "final": null,
+      "lenient": 3569876991295261284740741692924265429556255625562556255625562556255625562556255625562556,
+      "expected": 36726740705505779255899443,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-004",
+      "prompt": "What is F(242) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(242) = 5702887963191505131261188924456225426525446525426525426525426525426525426525426525426525",
+      "final": null,
+      "lenient": 5702887963191505131261188924456225426525446525426525426525426525426525426525426525426525,
+      "expected": 168083057059453008835412295811648513482449585399521,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-005",
+      "prompt": "What is F(168) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(168) = 2954735888729325344525525560655452554525545255452554525545255452554525545255452554525545",
+      "final": null,
+      "lenient": 2954735888729325344525525560655452554525545255452554525545255452554525545255452554525545,
+      "expected": 57602132235424755886206198685365216,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-006",
+      "prompt": "What is F(43) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(43) = 297121507398639068421296",
+      "final": null,
+      "lenient": 297121507398639068421296,
+      "expected": 433494437,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-007",
+      "prompt": "What is F(275) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(275) = 4869359555216285442254465254425442544254425442544254425442544254425442544254425442544254",
+      "final": null,
+      "lenient": 4869359555216285442254465254425442544254425442544254425442544254425442544254425442544254,
+      "expected": 1324695516964754142521850507284930515811378128425638237225,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-008",
+      "prompt": "What is F(162) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(162) = 3549871555452085444444444444444444444444444444444444444444444444444444444444444444444444",
+      "final": null,
+      "lenient": 3549871555452085444444444444444444444444444444444444444444444444444444444444444444444444,
+      "expected": 3210056809456107725247980776292056,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-009",
+      "prompt": "What is F(114) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(114) = 297,635,865,432,031,145,141,142,857,142,857,142,857,142,857,142,857,142,857,142,857,142,",
+      "final": null,
+      "lenient": 142,
+      "expected": 298611126818977066918552,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-010",
+      "prompt": "What is F(285) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(285) = 3694772158345295452409955540225545240995554524099555452409955545240995554524099555452409",
+      "final": null,
+      "lenient": 3694772158345295452409955540225545240995554524099555452409955545240995554524099555452409,
+      "expected": 162926777992448823780908130212788963731840407743629812913410,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-011",
+      "prompt": "What is F(78) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(78) = 125892534602625728758869301993779552867645995152113",
+      "final": null,
+      "lenient": 125892534602625728758869301993779552867645995152113,
+      "expected": 8944394323791464,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-012",
+      "prompt": "What is F(177) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(177) = 2954368121830338114924416929428564442555446555446555446555446555446555446555446555446555",
+      "final": null,
+      "lenient": 2954368121830338114924416929428564442555446555446555446555446555446555446555446555446555,
+      "expected": 4378519841510949178490918731459856482,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-013",
+      "prompt": "What is F(50) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(50) = 12586269025 Answer: 12586269025",
+      "final": 12586269025,
+      "lenient": 12586269025,
+      "expected": 12586269025,
+      "passed": true,
+      "lenient_passed": true
+    },
+    {
+      "id": "fib-discovery-014",
+      "prompt": "What is F(163) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(163) = 2857945609082039412142848454560908203941214284845456090820394121428484545609082039412142",
+      "final": null,
+      "lenient": 2857945609082039412142848454560908203941214284845456090820394121428484545609082039412142,
+      "expected": 5193981023518027157495786850488117,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-015",
+      "prompt": "What is F(113) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(113) = 267914293788125",
+      "final": null,
+      "lenient": 267914293788125,
+      "expected": 184551825793033096366333,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-016",
+      "prompt": "What is F(96) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(96) = 23584705156010814249414141414141414141414141414141414141414141414141414141414141414141414",
+      "final": null,
+      "lenient": 23584705156010814249414141414141414141414141414141414141414141414141414141414141414141414,
+      "expected": 51680708854858323072,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-017",
+      "prompt": "What is F(35) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(35) = 9227465. Answer: 9227465",
+      "final": 9227465,
+      "lenient": 9227465,
+      "expected": 9227465,
+      "passed": true,
+      "lenient_passed": true
+    },
+    {
+      "id": "fib-discovery-018",
+      "prompt": "What is F(219) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(219) = 5764603842953655910565388864769082063430317216405923132162447492168847312344145337619049",
+      "final": null,
+      "lenient": 5764603842953655910565388864769082063430317216405923132162447492168847312344145337619049,
+      "expected": 2623059926317798754175087863660165740874359106,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "fib-discovery-019",
+      "prompt": "What is F(45) in the Fibonacci sequence, where F(0)=0 and F(1)=1? End with 'Answer: <integer>'.",
+      "output": "F(45) = 27681934437924596198519377966664545622544562254456225445622544562254456225445622544562254",
+      "final": null,
+      "lenient": 27681934437924596198519377966664545622544562254456225445622544562254456225445622544562254,
+      "expected": 1134903170,
+      "passed": false,
+      "lenient_passed": false
+    }
+  ]
+}
