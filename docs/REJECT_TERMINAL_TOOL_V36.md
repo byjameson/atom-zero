@@ -15,6 +15,7 @@ Gate: `all_passed: false`; reasons `candidate_fence_below_20`,
 
 Training: 300 steps, final loss 0.0035, 421,430 tokens, init/KL v35.
 Adapter SHA `12167b34e730a7a563c7d1f539e8d87d09b89b1bc9c9e4b856e72f787383fda8`.
+Full suite after v36 gate changes: **2735 passed**.
 
 ## Teacher recovery data
 
