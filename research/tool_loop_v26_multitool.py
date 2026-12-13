@@ -173,6 +173,8 @@ def main(argv=None) -> int:
     ]
 
     print("loading multi-tool adapter ...", flush=True)
+    adapter_sha = file_sha256(
+        Path(args.adapter) / "adapter_model.safetensors")
     model, tokenizer = _load(
         "byjameson/atom-zero-1.5b", {"base": args.adapter}, "cuda", False)
 
@@ -181,6 +183,7 @@ def main(argv=None) -> int:
         "loop": "v26 single multi-tool adapter proposal",
         "stage": STAGE,
         "adapter": ADAPTER,
+        "adapter_sha256": adapter_sha,
         "train_mix_sha256": file_sha256(train_mix),
         "domains": {},
         "all_accepted": True,
@@ -212,6 +215,7 @@ def main(argv=None) -> int:
             "provenance": {
                 "stage": STAGE,
                 "adapter": ADAPTER,
+                "adapter_sha256": adapter_sha,
                 "domain": spec["domain"],
                 "function": spec["function"],
                 "prompt_sha256": hashlib.sha256(

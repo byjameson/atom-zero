@@ -190,6 +190,9 @@ def main(argv=None) -> int:
             reasons.append(f"{name}_registry_not_accepted")
         if provenance.get("stage") != STAGE:
             reasons.append(f"{name}_registry_stage")
+        if not loop.get("adapter_sha256") or provenance.get(
+                "adapter_sha256") != loop.get("adapter_sha256"):
+            reasons.append(f"{name}_adapter_sha")
         if provenance.get("domain") != name:
             reasons.append(f"{name}_registry_domain")
         if provenance.get("attempts", 0) < 1:
