@@ -130,6 +130,10 @@ def evaluate_holdout(record: dict, holdout: list[dict]) -> dict | None:
             elif record["domain"] == "prime":
                 match = re.search(r"up to (\d+)", prompt)
                 got = fn(int(match.group(1)))
+            elif record["domain"] == "modpow":
+                match = re.search(r"What is (\d+)\^(\d+) mod (\d+)", prompt)
+                got = fn(int(match.group(1)), int(match.group(2)),
+                         int(match.group(3)))
             else:
                 match = re.search(r"What is (\d+) factorial", prompt)
                 got = fn(int(match.group(1)))

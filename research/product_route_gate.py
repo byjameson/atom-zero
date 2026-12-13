@@ -295,6 +295,35 @@ def _run(args) -> int:
             reasons.append("prime_discovery_row_count")
     else:
         reasons.append("prime_discovery_missing")
+    eight_manifest_path = data_dir / "eightdomain_holdouts_manifest.json"
+    if eight_manifest_path.is_file():
+        eight_manifest = json.loads(
+            eight_manifest_path.read_text(encoding="utf-8"))
+    else:
+        eight_manifest = {}
+        reasons.append("eightdomain_holdouts_manifest_missing")
+    holdout26_path = data_dir / "holdout26.jsonl"
+    if holdout26_path.is_file():
+        expected = (eight_manifest.get("holdout26") or {})
+        actual = hashlib.sha256(holdout26_path.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("holdout26_hash_mismatch")
+        if len([line for line in holdout26_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
+            reasons.append("holdout26_row_count")
+    else:
+        reasons.append("holdout26_missing")
+    modpow_discovery = data_dir / "modpow_discovery.jsonl"
+    if modpow_discovery.is_file():
+        expected = (eight_manifest.get("modpow_discovery") or {})
+        actual = hashlib.sha256(modpow_discovery.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("modpow_discovery_hash_mismatch")
+        if len([line for line in modpow_discovery.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 20:
+            reasons.append("modpow_discovery_row_count")
+    else:
+        reasons.append("modpow_discovery_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("add_minutes", "holdout19.jsonl", "time"),
@@ -304,7 +333,8 @@ def _run(args) -> int:
             ("collatz_steps", "holdout22.jsonl", "collatz"),
             ("fib", "holdout23.jsonl", "fibonacci"),
             ("factorial", "holdout24.jsonl", "factorial"),
-            ("prime_count", "holdout25.jsonl", "prime")):
+            ("prime_count", "holdout25.jsonl", "prime"),
+            ("mod_pow", "holdout26.jsonl", "modpow")):
         if function not in tools:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
@@ -383,7 +413,8 @@ def _run(args) -> int:
                     ("collatz_steps", "holdout22.jsonl", "collatz"),
                     ("fib", "holdout23.jsonl", "fibonacci"),
                     ("factorial", "holdout24.jsonl", "factorial"),
-                    ("prime_count", "holdout25.jsonl", "prime")):
+                    ("prime_count", "holdout25.jsonl", "prime"),
+                    ("mod_pow", "holdout26.jsonl", "modpow")):
                 if function not in tools:
                     continue
                 path = ROOT / "data" / "skills_v26" / filename

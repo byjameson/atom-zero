@@ -30,6 +30,7 @@ FUNCTIONS = {
     "fibonacci_integer": "fib",
     "factorial_integer": "factorial",
     "prime_integer": "prime_count",
+    "modpow_integer": "mod_pow",
 }
 HOLDOUTS = {
     "time_add_minutes": "holdout17",
@@ -39,6 +40,7 @@ HOLDOUTS = {
     "fibonacci_integer": "holdout23",
     "factorial_integer": "holdout24",
     "prime_integer": "holdout25",
+    "modpow_integer": "holdout26",
 }
 
 
@@ -62,7 +64,8 @@ def main(argv=None) -> int:
                                            "four-domain-adapter",
                                            "five-domain-adapter",
                                            "six-domain-adapter",
-                                           "seven-domain-adapter"):
+                                           "seven-domain-adapter",
+                                           "eight-domain-adapter"):
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:

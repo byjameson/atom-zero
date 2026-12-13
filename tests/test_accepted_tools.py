@@ -21,9 +21,11 @@ from research.tool_adapter_v26_fivedomain import FIB_CODES
 from research.tool_adapter_v26_fourdomain import COLLATZ_CODES
 from research.tool_adapter_v26_sixdomain import FACT_CODES
 from research.tool_adapter_v27_sevendomain import PRIME_CODES
+from research.tool_adapter_v28_eightdomain import MODPOW_CODES
 from research.tool_adapter_v26_threedomain import GCD_CODES
 from research.factorial_tool_tests import factorial as factorial_value
 from research.prime_tool_tests import prime_count as prime_value
+from research.modpow_tool_tests import mod_pow as modpow_value
 from research.fibonacci_tool_tests import fib as fib_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -322,6 +324,35 @@ def test_prime_count_route_with_temp_package(tmp_path):
     assert route_accepted_tool(
         "How many primes are there up to 1000000000? "
         "End with 'Answer: <integer>'.", tools)["handled"] is False
+
+
+def test_modpow_route_with_temp_package(tmp_path):
+    payload = {"schema": 1, "tools": [{
+        "name": "modpow_integer", "function": "mod_pow", "version": 9,
+        "code": MODPOW_CODES[0],
+        "code_sha256": code_sha256(MODPOW_CODES[0]),
+        "provenance": {"stage": "eight-domain-adapter"},
+    }]}
+    path = tmp_path / "accepted_tools.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    tools = load_tools(path)
+    routed = route_accepted_tool(
+        "What is 2^10 mod 1000? End with 'Answer: <integer>'.", tools)
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: 24"
+    assert routed["kind"] == "modpow_integer"
+    assert route_accepted_tool(
+        "What is 0^0 mod 7? End with 'Answer: <integer>'.", tools)[
+        "answer"] == "Answer: 1"
+    routed = route_accepted_tool(
+        "What is 123^456 mod 789? End with 'Answer: <integer>'.", tools)
+    assert routed["answer"] == f"Answer: {modpow_value(123, 456, 789)}"
+    assert route_accepted_tool(
+        "What is 2^1000000000 mod 1000? "
+        "End with 'Answer: <integer>'.", tools)["handled"] is False
+    assert route_accepted_tool(
+        "What is 2^10 mod 0? End with 'Answer: <integer>'.", tools)[
+        "handled"] is False
 
 
 def test_tampered_code_is_rejected(tmp_path):

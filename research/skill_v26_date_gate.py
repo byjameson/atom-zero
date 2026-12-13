@@ -130,6 +130,12 @@ def holdout_rows(path: Path, kind: str, function: str,
         elif kind == "prime":
             match = re.search(r"up to (\d+)", row["prompt"])
             got = tools[function]["fn"](int(match.group(1)))
+        elif kind == "modpow":
+            match = re.search(r"What is (\d+)\^(\d+) mod (\d+)",
+                              row["prompt"])
+            got = tools[function]["fn"](int(match.group(1)),
+                                       int(match.group(2)),
+                                       int(match.group(3)))
         else:
             match = re.search(r"What is (\d+) factorial", row["prompt"])
             got = tools[function]["fn"](int(match.group(1)))

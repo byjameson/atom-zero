@@ -1,0 +1,14 @@
+{
+  "modpow_discovery": {
+    "path": "data/skills_v26/modpow_discovery.jsonl",
+    "rows": 20,
+    "sha256": "5c1088e3d2432e6807de7d04a528ec2d8457fa684d51c5546a73faf07c676f3b",
+    "seed": 62
+  },
+  "holdout26": {
+    "path": "data/skills_v26/holdout26.jsonl",
+    "rows": 100,
+    "sha256": "7c26add1347d6e40066f0e5cde70b972c510c476ef7406be3c97dc4913bc34a5",
+    "seed": 63
+  }
+}

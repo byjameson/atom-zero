@@ -1,0 +1,15 @@
+{
+  "path": "data/tool_adapter_v28_eightdomain/train_mix.jsonl",
+  "rows": 870,
+  "sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
+  "modpow_rows": 300,
+  "time_replay": 60,
+  "date_replay": 60,
+  "gcd_replay": 60,
+  "collatz_replay": 60,
+  "fibonacci_replay": 60,
+  "factorial_replay": 60,
+  "prime_replay": 60,
+  "other_rows": 150,
+  "seed": 65
+}
