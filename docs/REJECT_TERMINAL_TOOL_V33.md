@@ -16,6 +16,7 @@ reasons `candidate_fence_below_16`, `candidate_exact_below_10`.
 
 Adapter bundle SHA: `00aefadbc92f99dbb95ed66016e2d7dd2c8d74298f0c7cb14366ed19e53d455a`.
 Training: 300 steps, final loss 0.0316, 306,055 tokens, eight-domain init + KL.
+Full suite after the gate/test changes: **2729 passed**.
 
 ## What improved
 
