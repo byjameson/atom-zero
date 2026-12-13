@@ -72,14 +72,14 @@ skipped).
 
 | tool | version | code SHA-256 |
 |---|---|---|
-| `time_add_minutes` | 9 | `bd477dcc7ec5...` |
-| `date_weekday` | 9 | `1ee9ff1c200c...` |
-| `gcd_integer` | 9 | `998e42bdd547...` |
-| `collatz_integer` | 9 | `57beb18d8c1c...` |
-| `fibonacci_integer` | 9 | `fc4fb0c960ae...` |
-| `factorial_integer` | 9 | `8caa44ba8f32...` |
-| `prime_integer` | 9 | `eb2e5fdc1127...` |
-| `modpow_integer` | 9 | `98fcd1cbd816...` |
+| `time_add_minutes` | 9 | `bd477dcc7ec5552db45b5e770be984fe1d29a25524ef7f2bda5acfc6469f67b2` |
+| `date_weekday` | 9 | `1ee9ff1c200ca11544ad888f63b702a66f9451c3ed5ce5b9fdfd3f643cf044b3` |
+| `gcd_integer` | 9 | `998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae` |
+| `collatz_integer` | 9 | `57beb18d8c1c681035da992b697f2e72fa543f076089c810bda7f50926d5b648` |
+| `fibonacci_integer` | 9 | `fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c` |
+| `factorial_integer` | 9 | `8caa44ba8f3214f2a02c9d0d9bb5776fb2f05cfd48846dbdcd0a5fa06ef2d6ab` |
+| `prime_integer` | 9 | `eb2e5fdc1127e1a20693ec26acabf146968bfb55bb9ee59f0c90920a527615c5` |
+| `modpow_integer` | 9 | `98fcd1cbd8161d0717f595d41f75d103f1cd329be98ef2f8b99d4678eb86eaa0` |
 
 ## Final product gate
 
@@ -127,7 +127,7 @@ ran:
 - New eight-domain tests cover data integrity/reproducibility, loop wiring with
   a fake generator, promotion/archival/sync, gate leakage enforcement and the
   packaged modpow route including base-0 edges.
-- Full test suite: **PENDING** (recorded after the canonical v9 commit).
+- Full test suite: **2727 passed**.
 
 ## Limitations
 
