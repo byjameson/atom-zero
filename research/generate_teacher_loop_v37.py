@@ -210,6 +210,8 @@ def load_tasks(tasks_root: Path) -> list[dict]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
+    parser.add_argument("--adapter", default="",
+                        help="optional PEFT adapter for rollout evaluation")
     parser.add_argument("--tasks-root",
                         default=str(ROOT / "data" / "terminal_tool_v37"
                                     / "tasks"))
@@ -253,6 +255,9 @@ def main(argv=None) -> int:
     model = AutoModelForCausalLM.from_pretrained(
         args.model, quantization_config=quantization, device_map="auto",
         local_files_only=not args.allow_download)
+    if args.adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
 
     vm = VM(args.vm_user, args.vm_host, args.vm_key or None, args.remote_root)
