@@ -1,0 +1,1480 @@
+{
+  "loop": "v26 single multi-tool adapter proposal",
+  "stage": "multi-tool-adapter",
+  "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+  "adapter_sha256": "9d58633ab378bc905bfc0ff74b78820eeab844072808827587f97f49926af5d9",
+  "train_mix_sha256": "959b0b80e8f69e9aebd1cbbed294103d1dc32912c0a5bd7d89dfd03fc5e21c53",
+  "domains": {
+    "time": {
+      "function": "add_minutes",
+      "accepted": true,
+      "attempts": 1,
+      "prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at adding minutes to a 24-hour HH:MM time.\nWrite only the function, no explanation:\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    ...\n\nRules: return zero-padded HH:MM, wrap past midnight, no network and no files.\nYou may import from datetime. Examples:\nadd_minutes(\"09:15\", 40) -> \"09:55\"\nadd_minutes(\"23:50\", 20) -> \"00:10\"\nadd_minutes(\"00:05\", 5) -> \"00:10\"\n",
+      "accepted_prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at adding minutes to a 24-hour HH:MM time.\nWrite only the function, no explanation:\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    ...\n\nRules: return zero-padded HH:MM, wrap past midnight, no network and no files.\nYou may import from datetime. Examples:\nadd_minutes(\"09:15\", 40) -> \"09:55\"\nadd_minutes(\"23:50\", 20) -> \"00:10\"\nadd_minutes(\"00:05\", 5) -> \"00:10\"\n",
+      "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "total": 100,
+        "passed": 100,
+        "rate": 1.0,
+        "rows": [
+          {
+            "id": "time-holdout19-000",
+            "prompt": "What time is 16:22 plus 299 minutes? End with 'Answer: HH:MM'.",
+            "got": "21:21",
+            "expected": "21:21",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-001",
+            "prompt": "What time is 00:53 plus 117 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:50",
+            "expected": "02:50",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-002",
+            "prompt": "What time is 00:56 plus 199 minutes? End with 'Answer: HH:MM'.",
+            "got": "04:15",
+            "expected": "04:15",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-003",
+            "prompt": "What time is 11:04 plus 217 minutes? End with 'Answer: HH:MM'.",
+            "got": "14:41",
+            "expected": "14:41",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-004",
+            "prompt": "What time is 09:21 plus 48 minutes? End with 'Answer: HH:MM'.",
+            "got": "10:09",
+            "expected": "10:09",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-005",
+            "prompt": "What time is 18:32 plus 79 minutes? End with 'Answer: HH:MM'.",
+            "got": "19:51",
+            "expected": "19:51",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-006",
+            "prompt": "What time is 03:17 plus 177 minutes? End with 'Answer: HH:MM'.",
+            "got": "06:14",
+            "expected": "06:14",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-007",
+            "prompt": "What time is 19:00 plus 79 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:19",
+            "expected": "20:19",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-008",
+            "prompt": "What time is 16:05 plus 31 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:36",
+            "expected": "16:36",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-009",
+            "prompt": "What time is 11:16 plus 282 minutes? End with 'Answer: HH:MM'.",
+            "got": "15:58",
+            "expected": "15:58",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-010",
+            "prompt": "What time is 22:53 plus 30 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:23",
+            "expected": "23:23",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-011",
+            "prompt": "What time is 12:59 plus 85 minutes? End with 'Answer: HH:MM'.",
+            "got": "14:24",
+            "expected": "14:24",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-012",
+            "prompt": "What time is 18:55 plus 158 minutes? End with 'Answer: HH:MM'.",
+            "got": "21:33",
+            "expected": "21:33",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-013",
+            "prompt": "What time is 09:24 plus 160 minutes? End with 'Answer: HH:MM'.",
+            "got": "12:04",
+            "expected": "12:04",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-014",
+            "prompt": "What time is 06:13 plus 231 minutes? End with 'Answer: HH:MM'.",
+            "got": "10:04",
+            "expected": "10:04",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-015",
+            "prompt": "What time is 17:11 plus 67 minutes? End with 'Answer: HH:MM'.",
+            "got": "18:18",
+            "expected": "18:18",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-016",
+            "prompt": "What time is 18:45 plus 200 minutes? End with 'Answer: HH:MM'.",
+            "got": "22:05",
+            "expected": "22:05",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-017",
+            "prompt": "What time is 17:27 plus 120 minutes? End with 'Answer: HH:MM'.",
+            "got": "19:27",
+            "expected": "19:27",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-018",
+            "prompt": "What time is 07:43 plus 57 minutes? End with 'Answer: HH:MM'.",
+            "got": "08:40",
+            "expected": "08:40",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-019",
+            "prompt": "What time is 18:42 plus 38 minutes? End with 'Answer: HH:MM'.",
+            "got": "19:20",
+            "expected": "19:20",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-020",
+            "prompt": "What time is 14:17 plus 212 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:49",
+            "expected": "17:49",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-021",
+            "prompt": "What time is 03:37 plus 144 minutes? End with 'Answer: HH:MM'.",
+            "got": "06:01",
+            "expected": "06:01",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-022",
+            "prompt": "What time is 06:50 plus 89 minutes? End with 'Answer: HH:MM'.",
+            "got": "08:19",
+            "expected": "08:19",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-023",
+            "prompt": "What time is 12:49 plus 175 minutes? End with 'Answer: HH:MM'.",
+            "got": "15:44",
+            "expected": "15:44",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-024",
+            "prompt": "What time is 14:55 plus 46 minutes? End with 'Answer: HH:MM'.",
+            "got": "15:41",
+            "expected": "15:41",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-025",
+            "prompt": "What time is 16:47 plus 242 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:49",
+            "expected": "20:49",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-026",
+            "prompt": "What time is 13:55 plus 236 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:51",
+            "expected": "17:51",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-027",
+            "prompt": "What time is 11:08 plus 227 minutes? End with 'Answer: HH:MM'.",
+            "got": "14:55",
+            "expected": "14:55",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-028",
+            "prompt": "What time is 08:08 plus 119 minutes? End with 'Answer: HH:MM'.",
+            "got": "10:07",
+            "expected": "10:07",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-029",
+            "prompt": "What time is 05:18 plus 159 minutes? End with 'Answer: HH:MM'.",
+            "got": "07:57",
+            "expected": "07:57",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-030",
+            "prompt": "What time is 02:58 plus 153 minutes? End with 'Answer: HH:MM'.",
+            "got": "05:31",
+            "expected": "05:31",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-031",
+            "prompt": "What time is 16:06 plus 299 minutes? End with 'Answer: HH:MM'.",
+            "got": "21:05",
+            "expected": "21:05",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-032",
+            "prompt": "What time is 16:19 plus 208 minutes? End with 'Answer: HH:MM'.",
+            "got": "19:47",
+            "expected": "19:47",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-033",
+            "prompt": "What time is 07:26 plus 158 minutes? End with 'Answer: HH:MM'.",
+            "got": "10:04",
+            "expected": "10:04",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-034",
+            "prompt": "What time is 17:58 plus 181 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:59",
+            "expected": "20:59",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-035",
+            "prompt": "What time is 23:39 plus 233 minutes? End with 'Answer: HH:MM'.",
+            "got": "03:32",
+            "expected": "03:32",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-036",
+            "prompt": "What time is 02:04 plus 25 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:29",
+            "expected": "02:29",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-037",
+            "prompt": "What time is 10:26 plus 164 minutes? End with 'Answer: HH:MM'.",
+            "got": "13:10",
+            "expected": "13:10",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-038",
+            "prompt": "What time is 05:49 plus 95 minutes? End with 'Answer: HH:MM'.",
+            "got": "07:24",
+            "expected": "07:24",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-039",
+            "prompt": "What time is 23:26 plus 175 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:21",
+            "expected": "02:21",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-040",
+            "prompt": "What time is 15:23 plus 142 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:45",
+            "expected": "17:45",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-041",
+            "prompt": "What time is 00:59 plus 133 minutes? End with 'Answer: HH:MM'.",
+            "got": "03:12",
+            "expected": "03:12",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-042",
+            "prompt": "What time is 16:34 plus 29 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:03",
+            "expected": "17:03",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-043",
+            "prompt": "What time is 05:17 plus 60 minutes? End with 'Answer: HH:MM'.",
+            "got": "06:17",
+            "expected": "06:17",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-044",
+            "prompt": "What time is 16:16 plus 43 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:59",
+            "expected": "16:59",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-045",
+            "prompt": "What time is 21:35 plus 234 minutes? End with 'Answer: HH:MM'.",
+            "got": "01:29",
+            "expected": "01:29",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-046",
+            "prompt": "What time is 04:16 plus 78 minutes? End with 'Answer: HH:MM'.",
+            "got": "05:34",
+            "expected": "05:34",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-047",
+            "prompt": "What time is 14:59 plus 92 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:31",
+            "expected": "16:31",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-048",
+            "prompt": "What time is 20:23 plus 192 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:35",
+            "expected": "23:35",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-049",
+            "prompt": "What time is 04:07 plus 237 minutes? End with 'Answer: HH:MM'.",
+            "got": "08:04",
+            "expected": "08:04",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-050",
+            "prompt": "What time is 10:38 plus 88 minutes? End with 'Answer: HH:MM'.",
+            "got": "12:06",
+            "expected": "12:06",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-051",
+            "prompt": "What time is 04:17 plus 231 minutes? End with 'Answer: HH:MM'.",
+            "got": "08:08",
+            "expected": "08:08",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-052",
+            "prompt": "What time is 22:52 plus 283 minutes? End with 'Answer: HH:MM'.",
+            "got": "03:35",
+            "expected": "03:35",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-053",
+            "prompt": "What time is 23:53 plus 291 minutes? End with 'Answer: HH:MM'.",
+            "got": "04:44",
+            "expected": "04:44",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-054",
+            "prompt": "What time is 17:29 plus 11 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:40",
+            "expected": "17:40",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-055",
+            "prompt": "What time is 13:52 plus 236 minutes? End with 'Answer: HH:MM'.",
+            "got": "17:48",
+            "expected": "17:48",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-056",
+            "prompt": "What time is 19:31 plus 200 minutes? End with 'Answer: HH:MM'.",
+            "got": "22:51",
+            "expected": "22:51",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-057",
+            "prompt": "What time is 05:09 plus 38 minutes? End with 'Answer: HH:MM'.",
+            "got": "05:47",
+            "expected": "05:47",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-058",
+            "prompt": "What time is 12:25 plus 266 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:51",
+            "expected": "16:51",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-059",
+            "prompt": "What time is 09:56 plus 84 minutes? End with 'Answer: HH:MM'.",
+            "got": "11:20",
+            "expected": "11:20",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-060",
+            "prompt": "What time is 16:29 plus 237 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:26",
+            "expected": "20:26",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-061",
+            "prompt": "What time is 06:26 plus 296 minutes? End with 'Answer: HH:MM'.",
+            "got": "11:22",
+            "expected": "11:22",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-062",
+            "prompt": "What time is 22:19 plus 227 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:06",
+            "expected": "02:06",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-063",
+            "prompt": "What time is 21:17 plus 283 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:00",
+            "expected": "02:00",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-064",
+            "prompt": "What time is 19:48 plus 61 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:49",
+            "expected": "20:49",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-065",
+            "prompt": "What time is 21:15 plus 77 minutes? End with 'Answer: HH:MM'.",
+            "got": "22:32",
+            "expected": "22:32",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-066",
+            "prompt": "What time is 23:32 plus 157 minutes? End with 'Answer: HH:MM'.",
+            "got": "02:09",
+            "expected": "02:09",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-067",
+            "prompt": "What time is 21:07 plus 143 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:30",
+            "expected": "23:30",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-068",
+            "prompt": "What time is 00:56 plus 61 minutes? End with 'Answer: HH:MM'.",
+            "got": "01:57",
+            "expected": "01:57",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-069",
+            "prompt": "What time is 14:31 plus 255 minutes? End with 'Answer: HH:MM'.",
+            "got": "18:46",
+            "expected": "18:46",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-070",
+            "prompt": "What time is 17:19 plus 125 minutes? End with 'Answer: HH:MM'.",
+            "got": "19:24",
+            "expected": "19:24",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-071",
+            "prompt": "What time is 17:58 plus 266 minutes? End with 'Answer: HH:MM'.",
+            "got": "22:24",
+            "expected": "22:24",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-072",
+            "prompt": "What time is 11:06 plus 175 minutes? End with 'Answer: HH:MM'.",
+            "got": "14:01",
+            "expected": "14:01",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-073",
+            "prompt": "What time is 10:54 plus 152 minutes? End with 'Answer: HH:MM'.",
+            "got": "13:26",
+            "expected": "13:26",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-074",
+            "prompt": "What time is 11:43 plus 18 minutes? End with 'Answer: HH:MM'.",
+            "got": "12:01",
+            "expected": "12:01",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-075",
+            "prompt": "What time is 10:19 plus 87 minutes? End with 'Answer: HH:MM'.",
+            "got": "11:46",
+            "expected": "11:46",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-076",
+            "prompt": "What time is 12:32 plus 237 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:29",
+            "expected": "16:29",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-077",
+            "prompt": "What time is 01:00 plus 32 minutes? End with 'Answer: HH:MM'.",
+            "got": "01:32",
+            "expected": "01:32",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-078",
+            "prompt": "What time is 23:06 plus 295 minutes? End with 'Answer: HH:MM'.",
+            "got": "04:01",
+            "expected": "04:01",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-079",
+            "prompt": "What time is 19:38 plus 202 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:00",
+            "expected": "23:00",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-080",
+            "prompt": "What time is 03:36 plus 133 minutes? End with 'Answer: HH:MM'.",
+            "got": "05:49",
+            "expected": "05:49",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-081",
+            "prompt": "What time is 13:53 plus 18 minutes? End with 'Answer: HH:MM'.",
+            "got": "14:11",
+            "expected": "14:11",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-082",
+            "prompt": "What time is 05:48 plus 228 minutes? End with 'Answer: HH:MM'.",
+            "got": "09:36",
+            "expected": "09:36",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-083",
+            "prompt": "What time is 12:06 plus 236 minutes? End with 'Answer: HH:MM'.",
+            "got": "16:02",
+            "expected": "16:02",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-084",
+            "prompt": "What time is 20:54 plus 154 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:28",
+            "expected": "23:28",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-085",
+            "prompt": "What time is 23:11 plus 22 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:33",
+            "expected": "23:33",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-086",
+            "prompt": "What time is 07:58 plus 271 minutes? End with 'Answer: HH:MM'.",
+            "got": "12:29",
+            "expected": "12:29",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-087",
+            "prompt": "What time is 21:44 plus 208 minutes? End with 'Answer: HH:MM'.",
+            "got": "01:12",
+            "expected": "01:12",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-088",
+            "prompt": "What time is 11:49 plus 110 minutes? End with 'Answer: HH:MM'.",
+            "got": "13:39",
+            "expected": "13:39",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-089",
+            "prompt": "What time is 10:52 plus 56 minutes? End with 'Answer: HH:MM'.",
+            "got": "11:48",
+            "expected": "11:48",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-090",
+            "prompt": "What time is 14:24 plus 95 minutes? End with 'Answer: HH:MM'.",
+            "got": "15:59",
+            "expected": "15:59",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-091",
+            "prompt": "What time is 07:45 plus 101 minutes? End with 'Answer: HH:MM'.",
+            "got": "09:26",
+            "expected": "09:26",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-092",
+            "prompt": "What time is 02:44 plus 285 minutes? End with 'Answer: HH:MM'.",
+            "got": "07:29",
+            "expected": "07:29",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-093",
+            "prompt": "What time is 21:50 plus 113 minutes? End with 'Answer: HH:MM'.",
+            "got": "23:43",
+            "expected": "23:43",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-094",
+            "prompt": "What time is 01:43 plus 14 minutes? End with 'Answer: HH:MM'.",
+            "got": "01:57",
+            "expected": "01:57",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-095",
+            "prompt": "What time is 08:22 plus 119 minutes? End with 'Answer: HH:MM'.",
+            "got": "10:21",
+            "expected": "10:21",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-096",
+            "prompt": "What time is 10:32 plus 156 minutes? End with 'Answer: HH:MM'.",
+            "got": "13:08",
+            "expected": "13:08",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-097",
+            "prompt": "What time is 11:54 plus 225 minutes? End with 'Answer: HH:MM'.",
+            "got": "15:39",
+            "expected": "15:39",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-098",
+            "prompt": "What time is 05:35 plus 155 minutes? End with 'Answer: HH:MM'.",
+            "got": "08:10",
+            "expected": "08:10",
+            "passed": true
+          },
+          {
+            "id": "time-holdout19-099",
+            "prompt": "What time is 18:29 plus 136 minutes? End with 'Answer: HH:MM'.",
+            "got": "20:45",
+            "expected": "20:45",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "date": {
+      "function": "weekday_of",
+      "accepted": true,
+      "attempts": 1,
+      "prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at naming the weekday of a YYYY-MM-DD date.\nWrite only the function, no explanation:\n\ndef weekday_of(value: str) -> str:\n    ...\n\nRules: return the full English weekday name (Monday through Sunday) for the\nproleptic Gregorian date, no network and no files. You may import from\ndatetime. Examples:\nweekday_of(\"2026-12-13\") -> \"Sunday\"\nweekday_of(\"2000-01-01\") -> \"Saturday\"\nweekday_of(\"2024-02-29\") -> \"Thursday\"\n",
+      "accepted_prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at naming the weekday of a YYYY-MM-DD date.\nWrite only the function, no explanation:\n\ndef weekday_of(value: str) -> str:\n    ...\n\nRules: return the full English weekday name (Monday through Sunday) for the\nproleptic Gregorian date, no network and no files. You may import from\ndatetime. Examples:\nweekday_of(\"2026-12-13\") -> \"Sunday\"\nweekday_of(\"2000-01-01\") -> \"Saturday\"\nweekday_of(\"2024-02-29\") -> \"Thursday\"\n",
+      "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "total": 100,
+        "passed": 100,
+        "rate": 1.0,
+        "rows": [
+          {
+            "id": "date-holdout20-000",
+            "prompt": "What day of the week is 2096-11-26? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-001",
+            "prompt": "What day of the week is 2020-05-08? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-002",
+            "prompt": "What day of the week is 1947-04-10? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-003",
+            "prompt": "What day of the week is 2022-03-07? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-004",
+            "prompt": "What day of the week is 1955-04-14? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-005",
+            "prompt": "What day of the week is 2002-08-08? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-006",
+            "prompt": "What day of the week is 2054-12-06? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-007",
+            "prompt": "What day of the week is 1990-06-27? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-008",
+            "prompt": "What day of the week is 1922-03-08? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-009",
+            "prompt": "What day of the week is 2088-09-02? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-010",
+            "prompt": "What day of the week is 1998-05-15? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-011",
+            "prompt": "What day of the week is 2031-07-26? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-012",
+            "prompt": "What day of the week is 1934-09-16? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-013",
+            "prompt": "What day of the week is 2030-09-24? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-014",
+            "prompt": "What day of the week is 1903-02-04? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-015",
+            "prompt": "What day of the week is 2084-06-26? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-016",
+            "prompt": "What day of the week is 1904-01-18? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-017",
+            "prompt": "What day of the week is 1934-09-10? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-018",
+            "prompt": "What day of the week is 2077-09-25? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-019",
+            "prompt": "What day of the week is 2034-05-30? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-020",
+            "prompt": "What day of the week is 1909-01-19? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-021",
+            "prompt": "What day of the week is 2022-05-07? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-022",
+            "prompt": "What day of the week is 2078-01-21? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-023",
+            "prompt": "What day of the week is 1918-07-06? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-024",
+            "prompt": "What day of the week is 1908-05-22? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-025",
+            "prompt": "What day of the week is 1984-03-17? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-026",
+            "prompt": "What day of the week is 2016-08-16? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-027",
+            "prompt": "What day of the week is 1928-03-25? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-028",
+            "prompt": "What day of the week is 1956-05-11? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-029",
+            "prompt": "What day of the week is 2022-04-17? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-030",
+            "prompt": "What day of the week is 1958-11-27? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-031",
+            "prompt": "What day of the week is 1926-06-02? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-032",
+            "prompt": "What day of the week is 2071-09-14? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-033",
+            "prompt": "What day of the week is 2029-08-18? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-034",
+            "prompt": "What day of the week is 1929-10-22? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-035",
+            "prompt": "What day of the week is 2005-06-28? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-036",
+            "prompt": "What day of the week is 1957-09-16? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-037",
+            "prompt": "What day of the week is 1927-08-20? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-038",
+            "prompt": "What day of the week is 1946-08-28? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-039",
+            "prompt": "What day of the week is 2095-11-21? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-040",
+            "prompt": "What day of the week is 2058-01-28? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-041",
+            "prompt": "What day of the week is 2077-09-22? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-042",
+            "prompt": "What day of the week is 2015-11-25? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-043",
+            "prompt": "What day of the week is 2041-09-22? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-044",
+            "prompt": "What day of the week is 2039-07-27? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-045",
+            "prompt": "What day of the week is 1912-10-16? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-046",
+            "prompt": "What day of the week is 1994-12-21? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-047",
+            "prompt": "What day of the week is 2063-09-17? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-048",
+            "prompt": "What day of the week is 2080-08-24? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-049",
+            "prompt": "What day of the week is 2099-02-01? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-050",
+            "prompt": "What day of the week is 1916-02-23? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-051",
+            "prompt": "What day of the week is 1941-02-10? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-052",
+            "prompt": "What day of the week is 2020-10-31? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-053",
+            "prompt": "What day of the week is 2096-10-09? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-054",
+            "prompt": "What day of the week is 2070-03-14? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-055",
+            "prompt": "What day of the week is 1935-02-13? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-056",
+            "prompt": "What day of the week is 1926-05-07? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-057",
+            "prompt": "What day of the week is 2035-06-04? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-058",
+            "prompt": "What day of the week is 2045-10-04? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-059",
+            "prompt": "What day of the week is 1971-01-05? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-060",
+            "prompt": "What day of the week is 2058-09-06? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-061",
+            "prompt": "What day of the week is 2038-11-30? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-062",
+            "prompt": "What day of the week is 1902-09-21? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-063",
+            "prompt": "What day of the week is 1993-03-18? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-064",
+            "prompt": "What day of the week is 1978-09-04? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-065",
+            "prompt": "What day of the week is 1988-06-25? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-066",
+            "prompt": "What day of the week is 1962-02-11? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-067",
+            "prompt": "What day of the week is 1906-06-22? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-068",
+            "prompt": "What day of the week is 1928-07-03? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-069",
+            "prompt": "What day of the week is 1933-12-07? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-070",
+            "prompt": "What day of the week is 1941-09-23? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-071",
+            "prompt": "What day of the week is 1962-12-30? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-072",
+            "prompt": "What day of the week is 1946-04-02? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-073",
+            "prompt": "What day of the week is 2074-03-14? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-074",
+            "prompt": "What day of the week is 1903-11-23? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-075",
+            "prompt": "What day of the week is 2067-03-15? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-076",
+            "prompt": "What day of the week is 2080-09-30? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-077",
+            "prompt": "What day of the week is 1959-04-24? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-078",
+            "prompt": "What day of the week is 2090-09-16? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-079",
+            "prompt": "What day of the week is 2004-11-14? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-080",
+            "prompt": "What day of the week is 2096-01-03? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-081",
+            "prompt": "What day of the week is 2058-08-09? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-082",
+            "prompt": "What day of the week is 2041-12-29? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-083",
+            "prompt": "What day of the week is 1919-03-31? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-084",
+            "prompt": "What day of the week is 2039-11-11? End with 'Answer: Weekday'.",
+            "got": "Friday",
+            "expected": "Friday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-085",
+            "prompt": "What day of the week is 2087-06-03? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-086",
+            "prompt": "What day of the week is 1998-12-19? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-087",
+            "prompt": "What day of the week is 2093-09-14? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-088",
+            "prompt": "What day of the week is 2081-04-17? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-089",
+            "prompt": "What day of the week is 1960-11-27? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-090",
+            "prompt": "What day of the week is 2023-02-25? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-091",
+            "prompt": "What day of the week is 2073-07-29? End with 'Answer: Weekday'.",
+            "got": "Saturday",
+            "expected": "Saturday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-092",
+            "prompt": "What day of the week is 2004-01-28? End with 'Answer: Weekday'.",
+            "got": "Wednesday",
+            "expected": "Wednesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-093",
+            "prompt": "What day of the week is 2078-02-01? End with 'Answer: Weekday'.",
+            "got": "Tuesday",
+            "expected": "Tuesday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-094",
+            "prompt": "What day of the week is 1935-03-25? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-095",
+            "prompt": "What day of the week is 2023-07-03? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-096",
+            "prompt": "What day of the week is 2096-01-23? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-097",
+            "prompt": "What day of the week is 1930-08-25? End with 'Answer: Weekday'.",
+            "got": "Monday",
+            "expected": "Monday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-098",
+            "prompt": "What day of the week is 2026-01-11? End with 'Answer: Weekday'.",
+            "got": "Sunday",
+            "expected": "Sunday",
+            "passed": true
+          },
+          {
+            "id": "date-holdout20-099",
+            "prompt": "What day of the week is 2064-12-18? End with 'Answer: Weekday'.",
+            "got": "Thursday",
+            "expected": "Thursday",
+            "passed": true
+          }
+        ]
+      }
+    }
+  },
+  "all_accepted": true,
+  "registry": {
+    "time": {
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_multitool\\multi_time_add_minutes.json",
+      "status": "accepted",
+      "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591"
+    },
+    "date": {
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_multitool\\multi_date_weekday.json",
+      "status": "accepted",
+      "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0"
+    }
+  }
+}

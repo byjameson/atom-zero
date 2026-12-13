@@ -4,25 +4,25 @@
     {
       "name": "date_weekday",
       "function": "weekday_of",
-      "version": 1,
+      "version": 3,
       "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
       "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0",
       "provenance": {
-        "stage": "tool-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + date-adapter-v26",
-        "holdout": "holdout18"
+        "stage": "multi-tool-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+        "holdout": "holdout20"
       }
     },
     {
       "name": "time_add_minutes",
       "function": "add_minutes",
-      "version": 2,
-      "code": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
-      "code_sha256": "83911839a73dffc32ddec38c40daf15f156a527eab0794931bf44ddd74ca36f8",
+      "version": 3,
+      "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
+      "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591",
       "provenance": {
-        "stage": "tool-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + tool-adapter-v26",
-        "holdout": "holdout17"
+        "stage": "multi-tool-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+        "holdout": "holdout19"
       }
     }
   ]

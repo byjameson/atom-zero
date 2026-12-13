@@ -1,0 +1,149 @@
+{
+  "loop": "v26 single multi-tool adapter proposal",
+  "stage": "multi-tool-adapter",
+  "adapter": "byjameson/atom-zero-1.5b + multitool-adapter-v26",
+  "adapter_sha256": "9d58633ab378bc905bfc0ff74b78820eeab844072808827587f97f49926af5d9",
+  "train_mix_sha256": "959b0b80e8f69e9aebd1cbbed294103d1dc32912c0a5bd7d89dfd03fc5e21c53",
+  "domains": {
+    "time": {
+      "function": "add_minutes",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591"
+      }
+    },
+    "date": {
+      "function": "weekday_of",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0"
+      }
+    }
+  },
+  "data_hashes": {
+    "holdout19": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
+    "holdout20": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
+    "holdout17": "eb3bdf081b311212925f0ce5a5c1c7c4984741a315df43e2461bdc3cefec94de",
+    "holdout18": "c6002e7ac97239d5948dc88f084f4d420384174fb55f6f815a841fd7f7ecf121"
+  },
+  "sandbox_rerun": {
+    "time": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "date": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    }
+  },
+  "locale": {
+    "static": [],
+    "probe": {
+      "available": true,
+      "ok": true,
+      "value": "Sunday"
+    }
+  },
+  "product": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout20.jsonl": {
+      "passed": 100,
+      "total": 100
+    }
+  },
+  "packaged_current": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100
+    }
+  },
+  "chat14_overrouted": [],
+  "v25": {
+    "skills": {
+      "arith": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      },
+      "date": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      }
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    },
+    "router_matrix": {
+      "passed": 29,
+      "total": 29
+    }
+  },
+  "all_passed": true,
+  "reasons": [],
+  "verdict": "single multi-tool adapter stage passed"
+}

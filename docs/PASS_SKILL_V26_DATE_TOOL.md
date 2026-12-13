@@ -88,9 +88,9 @@ whether one adapter can propose three tools without degrading the earlier
 domains. Only after multi-domain, fresh-reuse and product-regression evidence
 should the claim broaden beyond adapter-assisted tool synthesis.
 
-**In progress:** the single multi-tool adapter stage is pre-registered in
-`docs/PREREG_SKILL_V26_MULTITOOL.md` (holdout19 time, holdout20 date, one
-adapter for both tools).
+**Completed:** the single multi-tool adapter stage passed on 2026-12-13; see
+`docs/PASS_SKILL_V26_MULTITOOL.md`. One adapter proposed both tools and passed
+fresh holdout19/20 with the canonical product route.
 
 ## Evidence
 

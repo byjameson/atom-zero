@@ -1,5 +1,7 @@
 # Pre-registration: v26 single multi-tool adapter (time + date)
 
+**Result: PASSED** — see `docs/PASS_SKILL_V26_MULTITOOL.md`.
+
 Frozen before the multi-tool adapter proposal loop and gate. No holdout19/20
 result was inspected before this file; both splits are excluded from training.
 
