@@ -20,6 +20,18 @@ because past sessions forgot them.
 - Paid capacity (Vast/AWS) only when a run cannot be done free; destroy
   instances immediately afterwards. No Vast balance; AWS has a small credit.
 
+## When stuck
+
+- Do not keep pushing a single failing branch. When a gate fails or a problem
+  resists two attempts, switch to a **mixed-expertise** attack: combine data
+  collection, architecture changes (planner/formatter, verifier, recovery),
+  stronger teachers, evaluation design, sandbox tooling, remote GPUs and
+  subagents in parallel.
+- Write down the exact blocker and the attempted variants first, then choose the
+  mix that changes the failing signal rather than only the scale.
+- Parallelize independent experiments (local + Colab + Kaggle) instead of
+  running them one after another.
+
 ## Evidence discipline
 
 - No release, capability, ASI/RSI or Terminal-Bench claim unless the
