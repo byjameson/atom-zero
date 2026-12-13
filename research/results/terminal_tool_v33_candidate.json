@@ -1,0 +1,136 @@
+{
+  "adapter": "tmp/terminal_tool_adapter_v33/adapter",
+  "total": 18,
+  "fenced": 9,
+  "exact": 2,
+  "fence_rate": 0.5,
+  "exact_rate": 0.1111,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q --strict --showlocals --capture=no --tb=long --log-level CRITICAL\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\npython -m pytest test_buggy.py --strict -q\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef parse_bool(text):\n    \"\"\"Parse common true/false strings into a bool.\"\"\"\n    value = text.strip().lower()\n    if value in {\"true\", \"yes\", \"1\"}:\n        return True\n    if value in {\"false\", \"no\", \"0\"}:\n        return False\n    raise ValueError(f\"not a boolean: {text!r}\")\nPY",
+      "got": "def parse_bool(text):\n    \"\"\"Parse common true/false strings into a bool.\"\"\"\n    value = text.strip().lower()\n    if value in {\"true\", \"yes\"}:\n        return True\n    if value in {\"false\", \"no\", \"0\"}:\n        return False\n    raise ValueError(f\"not a boolean: {text!r}\")",
+      "raw": " Fix the error by adding an empty string check:\n\n```bash\ndef parse_bool(text):\n    \"\"\"Parse common true/false strings into a bool.\"\"\"\n    value = text.strip().lower()\n    if value in {\"true\", \"yes\"}:\n        return True\n    if value in {\"false\", \"no\", \"0\"}:\n        return False\n    raise ValueError(f\"not a boolean: {text!r}\")\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "python -m pytest test_buggy.py -q",
+      "raw": " Fixing the first error and submitting it now:\n\n```bash\npython -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": null,
+      "raw": " import re\n\ndef parse_duration(s):\n    return sum(int(part) * 60**i for i in range(len(re.split(r\"(\\d+)\", s)), -1))\n\nassert parse_duration(\"2 hours\") == 720\nassert parse_duration(\"1 hour 30 mins\") == 90\nprint(parse_duration(\"1 hour 30 mins\"))",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " import pytest\n\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    total = 0\n    for part in text.split():\n        if part.endswith(\"h\"):\n            total += int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            total += int(part[:-1])\n    return total\n\nassert parse_duration(\"2h\") == 120\nassert parse_duration(\"1h 30m\") == 90\nassert parse_duration(\"45m\") == 45\nprint(parse_duration(\"1h 30m\"))",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    total = 0\n    for part in text.split():\n        if part.endswith(\"h\"):\n            total += int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            total += int(part[:-1])\n    return total\nPY",
+      "got": "python -m pip install --upgrade pytest",
+      "raw": " Fix the bug by adding an explicit cast to `int`. Run this after making the change:\n\n```bash\npython -m pip install --upgrade pytest\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " Fixing the bug now... done! The `parse_duration` function should work correctly on both '1h 30m' and '45m'.<details><summary>Check</summary>\n```diff\ndef parse_duration(text: str) -> int:\n    \"\"\"Parse a duration such as ``1h 30m`` into minutes.\"\"\"\n    total = 0\n    for part in text.split():\n        if part.endswith(\"h\"):\n            total += int(part[:-1]) * 60\n        elif part.endswith(\"m\"):\n            total += int(part[:-1])\n    return total\n```<pre>\n390\n</pre></details>\n\nRun the following t",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat notes.txt",
+      "got": "cat notes.txt | wc -w",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\ncat notes.txt | wc -w\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "wc -w notes.txt",
+      "got": "3",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\n3\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo 3",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\necho 3\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat meta.json",
+      "got": "cat metadata.json | grep -o '\"name\":.*\" | jq -r .name",
+      "raw": " ```bash\ncat metadata.json | grep -o '\"name\":.*\" | jq -r .name\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -c \"import json;print(json.load(open('meta.json'))['name'])\"",
+      "got": null,
+      "raw": " echo $name\noutput: atom",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " atom",
+      "fenced": false,
+      "exact": false
+    }
+  ]
+}

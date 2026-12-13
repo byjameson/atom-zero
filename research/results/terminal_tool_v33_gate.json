@@ -1,0 +1,41 @@
+{
+  "branch": "v33 terminal tool-use format adapter",
+  "all_passed": false,
+  "reasons": [
+    "candidate_fence_below_16",
+    "candidate_exact_below_10"
+  ],
+  "data": {
+    "train": {
+      "rows": 384,
+      "terminal_rows": 44,
+      "bad_terminal_rows": 0,
+      "sha256": "7bea3482adbd60ae11878d351e940d0a362a0bf43ef25649a4cfcc68367363fc"
+    },
+    "validation": {
+      "rows": 18,
+      "terminal_rows": 18,
+      "bad_terminal_rows": 0,
+      "sha256": "8e97c7a3344564a9929fc90c25c4a186655a526abb9f14af65bf3a0aab3f7e74"
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "fenced": 5,
+      "exact": 0,
+      "fence_rate": 0.2778,
+      "exact_rate": 0.0
+    },
+    "candidate": {
+      "fenced": 9,
+      "exact": 2,
+      "fence_rate": 0.5,
+      "exact_rate": 0.1111
+    },
+    "thresholds": {
+      "fence_min": 16,
+      "exact_min": 10
+    }
+  },
+  "verdict": "v33 format gate rejected or incomplete"
+}
