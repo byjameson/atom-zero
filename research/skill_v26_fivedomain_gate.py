@@ -187,8 +187,14 @@ def _run(args) -> int:
             if match and int(match.group(1)) in blocked_values:
                 reasons.append("train_mix_fibonacci_value_leak")
         hidden_values = {case["args"][0] for case in fibonacci_tests.HIDDEN}
+        supervised_values = {case["args"][0] for case in
+                             fibonacci_tests.PUBLIC + fibonacci_tests.VALIDATION}
         if hidden_values & blocked_values:
             reasons.append("fibonacci_hidden_holdout_overlap")
+        if supervised_values & blocked_values:
+            reasons.append("fibonacci_public_validation_holdout_overlap")
+        if hidden_values & supervised_values:
+            reasons.append("fibonacci_hidden_supervised_overlap")
     adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     if not adapter_sha:
         reasons.append("adapter_file_missing")
