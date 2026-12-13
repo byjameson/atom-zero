@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -161,6 +162,19 @@ def _run(args) -> int:
                                  ("small_tool", 150)):
             if sources.get(source) != expected:
                 reasons.append(f"train_mix_{source}")
+        blocked_values = set()
+        for filename in ("holdout22.jsonl", "collatz_discovery.jsonl"):
+            for row in load_jsonl(ROOT / "data" / "skills_v26" / filename):
+                match = re.search(r"Collatz steps does (\d+)", row["prompt"])
+                if match:
+                    blocked_values.add(int(match.group(1)))
+        for row in mix_rows:
+            if row.get("source") != "collatz_tool":
+                continue
+            prompt = row["messages"][0]["content"]
+            match = re.search(r"Example: (\d+) ->", prompt)
+            if match and int(match.group(1)) in blocked_values:
+                reasons.append("train_mix_collatz_value_leak")
     adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     if not adapter_sha:
         reasons.append("adapter_file_missing")
@@ -226,6 +240,8 @@ def _run(args) -> int:
                 reasons.append("collatz_discovery_hash_mismatch")
             if collatz_expected.get("rows") != 20:
                 reasons.append("collatz_discovery_manifest_rows")
+            if len(load_jsonl(collatz_discovery)) != 20:
+                reasons.append("collatz_discovery_row_count")
     for label, filename in (("holdout17", "holdout17.jsonl"),
                             ("holdout18", "holdout18.jsonl")):
         path = data / filename
