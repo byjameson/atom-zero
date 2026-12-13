@@ -51,7 +51,7 @@ _MODPOW_RE = re.compile(
     r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
 _MODPOW_BASE_MAX = 1_000_000
 _MODPOW_EXP_MAX = 1_000_000
-_MODPOW_MOD_MAX = 1_000_000_000
+_MODPOW_MOD_MAX = 999_999_999
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -185,7 +185,7 @@ def route_accepted_tool(prompt: str,
                                        int(match.group(3)))
             if base <= _MODPOW_BASE_MAX and \
                     exponent <= _MODPOW_EXP_MAX and \
-                    modulus <= _MODPOW_MOD_MAX:
+                    2 <= modulus <= _MODPOW_MOD_MAX:
                 return _answer(loaded["mod_pow"],
                                loaded["mod_pow"]["fn"](base, exponent, modulus))
     except Exception as exc:

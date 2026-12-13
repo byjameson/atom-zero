@@ -62,12 +62,12 @@ BLOCKED |= _triples(ROOT / "data" / "skills_v26" / "modpow_discovery.jsonl")
 TRAINED = _trained_triples()
 
 PUBLIC_VALUES = (
-    (2, 10, 1000), (3, 5, 7), (5, 0, 13), (10, 3, 17), (7, 2, 11),
+    (2, 10, 1000), (3, 5, 7), (5, 0, 13), (10, 3, 17), (0, 0, 7),
     (123, 456, 789),
 )
 VALIDATION_VALUES = (
     (17, 23, 31), (99, 100, 101), (256, 12, 1000), (1000, 7, 9973),
-    (42, 0, 97), (13, 37, 1000003),
+    (0, 5, 97), (13, 37, 1000003),
 )
 USED = set(PUBLIC_VALUES) | set(VALIDATION_VALUES)
 assert not (USED & BLOCKED), "public/validation overlap holdout26/discovery"
@@ -84,6 +84,8 @@ while len(HIDDEN_TRIPLES) < 26:
     USED.add(triple)
     HIDDEN_TRIPLES.append(triple)
 HIDDEN_TRIPLES.extend([(997, 4999, 99991), (999, 5000, 99989)])
+HIDDEN_TRIPLES[0] = (0, 0, 99983)
+HIDDEN_TRIPLES[1] = (0, 12345, 99979)
 assert not (set(HIDDEN_TRIPLES) & (BLOCKED | TRAINED)), \
     "hidden overlaps holdout/discovery/training triples"
 

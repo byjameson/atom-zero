@@ -76,7 +76,9 @@ def test_hidden_count_and_code_targets():
     assert not ((public | validation) & trained)
     assert min(t[0] for t in trained) >= 2
     assert max(t[0] for t in trained) <= 50
-    assert min(t[0] for t in hidden) > 100
+    assert sum(1 for t in hidden if t[0] > 100) == 26
+    assert (0, 0, 99983) in hidden
+    assert (0, 12345, 99979) in hidden
     assert (997, 4999, 99991) in hidden
     assert (999, 5000, 99989) in hidden
     for code in MODPOW_CODES:

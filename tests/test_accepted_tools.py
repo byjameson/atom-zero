@@ -353,6 +353,9 @@ def test_modpow_route_with_temp_package(tmp_path):
     assert route_accepted_tool(
         "What is 2^10 mod 0? End with 'Answer: <integer>'.", tools)[
         "handled"] is False
+    assert route_accepted_tool(
+        "What is 5^0 mod 1? End with 'Answer: <integer>'.", tools)[
+        "handled"] is False
 
 
 def test_tampered_code_is_rejected(tmp_path):
