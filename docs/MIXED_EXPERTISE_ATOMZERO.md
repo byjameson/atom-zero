@@ -34,20 +34,21 @@ v40 showed the v39 policy never rewrites a file with a heredoc and loops on
 The useful mixture adds a behavior the learned policy lacks. It is not output
 averaging.
 
-## 3. Capacity arm (in flight)
+## 3. Capacity arm (positive) + 3B/hint mixture
 
-`docs/PREREG_TERMINAL_TOOL_V41_3B.md`: a 3B research student trained on the
-same frozen v39 mix on Colab; same 7-task rollout. This tests whether the
-failure is capacity rather than format.
+`docs/PREREG_TERMINAL_TOOL_V41_3B.md` trained a 3B research student on the same
+frozen v39 mix on Colab (300 steps, final loss 0.0163, 291 tok/s). On the same
+7-task rollout:
 
-## 4. Portfolio design (next if the arms stay at 0)
+| policy | marked | pytest | heredoc |
+|---|---:|---:|---:|
+| 1.5B plain | 0/7 | 0/7 | 0/7 |
+| 1.5B + hint | 4/7 | 5/7 | 6/7 |
+| 3B plain | 1/7 | 1/7 | 0/7 |
+| **3B + hint** | **6/7** | **6/7** | **7/7** |
 
-For terminal repair, run a **portfolio of policies in isolated copies of the
-task** and let the hidden pytest select the first passing trajectory. Success of
-the portfolio is the union of the members' successes, so it cannot be worse
-than the best member. Members: v39 1.5B, v41 3B, and a deterministic
-inspect/verify scaffold. This is the compute-for-reliability mixture; it will
-be pre-registered before any run.
+Capacity alone barely helps; capacity plus the rewrite expert is the first
+configuration to clear 4/7. See `docs/PASS_TERMINAL_TOOL_V43_3B_HINT.md`.
 
 ## Bottom line
 
