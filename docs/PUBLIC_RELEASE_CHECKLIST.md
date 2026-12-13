@@ -91,3 +91,10 @@ Hosting/auth is not a blocker for this repository because it does not operate a
 hosted service. Third-party hosts must add their own controls. Open-source
 publication of 0.6.0 is complete; data/licence review items remain explicit
 caveats for commercial redistribution.
+
+## 8. Reddit rule
+
+- [x] Reddit posts are text-only and contain **no links** (filters remove linked posts).
+- [x] No link shorteners or disguised links; no alternate account to evade filters.
+- [x] Links belong on dev.to, X, LinkedIn and the project site, not in the Reddit body.
+

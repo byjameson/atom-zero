@@ -47,9 +47,8 @@ release is deliberately narrow:
 
 Install: `pip install atomzero==4.13.0`
 
-Code: https://github.com/byjameson/atom-zero/releases/tag/v4.13.0
-
-No ASI/RSI, general-safety or hosted-demo claim.
+No ASI/RSI, general-safety or hosted-demo claim. This is a text-only post; no
+links.
 
 ## Reddit r/LocalLLM
 
@@ -64,6 +63,5 @@ final product route 100/100, fresh chat holdout18 40/40. Three earlier 4.13
 chat gates failed at 36–37/40 on separate holds and are disclosed. Holdout11
 (100 cases) remains 74/100.
 
-Apache-2.0, local, no telemetry. Raw adapters need the safety layer.
-
-https://pypi.org/project/atomzero/4.13.0/
+Apache-2.0, local, no telemetry. Raw adapters need the safety layer. This is a
+text-only post; no links.

@@ -81,8 +81,10 @@ the CPU and low-VRAM steps. The 1.5B bridge is the stronger chat tier.
 5. **Newsletter outreach**: local-first AI and agent-engineering newsletters;
    offer a short exclusive demo, not a press release.
 
-Reddit is listed as unusable in the README because its filters removed posts;
-do not spend the launch on it unless a human moderator approves.
+Reddit's filters remove posts that contain outbound links. Reddit is allowed
+only as **link-free text posts**: no URLs, no link shorteners, no disguised
+links. Do not use an alternate account to evade a filter. Historical posts
+remain recorded, but every new release uses text-only Reddit posts.
 
 ## Sponsor offer
 
