@@ -39,6 +39,8 @@ ASI/RSI claim.
   **64/65**, guards 16/24 + 12/12 + 7/8, filter clean.
 - Full suite: **2707 passed**.
 - Combined gate: `research/results/release_4_13_gate.json` (`all_passed: true`).
+- PyPI clean install in an empty target: `atomzero 4.13.0`, six tools loaded;
+  `10! -> 3628800`, `08:12 + 197 -> 11:29`, `F(30) -> 832040`.
 
 ## Disclosed failed gates
 
