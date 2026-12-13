@@ -538,7 +538,9 @@ def _run(args) -> int:
         current = load_tools()
         for function, filename, kind in (
                 ("add_minutes", "holdout17.jsonl", "time"),
+                ("add_minutes", "holdout19.jsonl", "time"),
                 ("weekday_of", "holdout18.jsonl", "date"),
+                ("weekday_of", "holdout20.jsonl", "date"),
                 ("gcd", "holdout21.jsonl", "gcd"),
                 ("collatz_steps", "holdout22.jsonl", "collatz"),
                 ("fib", "holdout23.jsonl", "fibonacci"),

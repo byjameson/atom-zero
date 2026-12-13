@@ -2,7 +2,7 @@
   "loop": "v31 seven-domain adapter proposal",
   "stage": "seven-domain-adapter",
   "loop_sha256": "a0b0883f5b7c18b22679e2b805ad7332a3f5dc5056c122de71f6be38ea4aac94",
-  "generated_at": "2026-12-13T09:15:10.778766+00:00",
+  "generated_at": "2026-12-13T09:24:15.232361+00:00",
   "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
   "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
   "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
@@ -315,7 +315,15 @@
       "passed": 100,
       "total": 100
     },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
     "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout20.jsonl": {
       "passed": 100,
       "total": 100
     },

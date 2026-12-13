@@ -115,6 +115,26 @@ seven codes in the sandbox.
   packaged prime route.
 - Full test suite: **2717 passed**.
 
+## Independent verification
+
+A CPU-only artifact audit reproduced 107/107 checks: the loop, gate, product
+record, canonical v8 entries, `*_sixdomain` archives, package list, data
+independence, adapter bundle SHA and prime route all matched. It confirmed the
+bound adapter is the real 147,770,496-byte 392-tensor bundle, not the dry-run
+dummy.
+
+## Hardening notes
+
+- The product gate validates the package entries and routed holdouts but does
+  not assert an exact tool-set count; the checked-in package is exactly seven
+  tools at v8 and the final record covers holdout17–25.
+- The skill gate now re-checks packaged holdout17/18/19/20/21/22/23/24; the
+  final product gate covers holdout25 after promotion.
+- The gate requires at least one accepted attempt, not exactly one; the current
+  loop and registry both record one attempt for every domain.
+- The 1,000,000 prime input cap is enforced in `route_accepted_tool`, which is
+  the runtime entry point; compiled functions are not exposed as a public API.
+
 ## Limitations
 
 - Seven curated domains only; this is not general intelligence or autonomous
