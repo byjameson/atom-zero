@@ -257,7 +257,7 @@ def load_teacher() -> tuple[object, object, dict]:
 
     def awq_ready() -> bool:
         try:
-            import awq  # noqa: F401
+            import gptqmodel  # noqa: F401
             return True
         except Exception:
             return False
@@ -266,15 +266,15 @@ def load_teacher() -> tuple[object, object, dict]:
         if awq_ready():
             return True
         try:
-            print("autoawq missing; attempting pip install", flush=True)
+            print("gptqmodel missing; attempting pip install", flush=True)
             subprocess.check_call([
-                sys.executable, "-m", "pip", "install", "-q", "--no-deps",
-                "autoawq",
-            ], timeout=600)
+                sys.executable, "-m", "pip", "install", "-q",
+                "gptqmodel",
+            ], timeout=900)
         except Exception as exc:
-            errors.append(f"autoawq install: {type(exc).__name__}: {exc}"
+            errors.append(f"gptqmodel install: {type(exc).__name__}: {exc}"
                           [:1500])
-            print("autoawq install failed:", exc, flush=True)
+            print("gptqmodel install failed:", exc, flush=True)
             return False
         return awq_ready()
 
@@ -291,7 +291,7 @@ def load_teacher() -> tuple[object, object, dict]:
             info.update({
                 "model": REQUESTED_MODEL,
                 "quantization": "4-bit AWQ (int4, fp16 compute)",
-                "load_backend": "autoawq",
+                "load_backend": "gptqmodel",
             })
             print(f"loaded {REQUESTED_MODEL}", flush=True)
             return tokenizer, model, info
@@ -305,7 +305,7 @@ def load_teacher() -> tuple[object, object, dict]:
             except Exception:
                 pass
     else:
-        errors.append("autoawq unavailable; skipped 14B-AWQ")
+        errors.append("gptqmodel unavailable; skipped 14B-AWQ")
 
     try:
         print(f"loading {FALLBACK_MODEL} (4-bit nf4)", flush=True)

@@ -1,0 +1,23 @@
+{
+  "all_ok": true,
+  "records": [
+    {
+      "task": "chunk_by_size",
+      "exit_code": 0,
+      "ok": true,
+      "tail": "3 passed in 0.03s"
+    },
+    {
+      "task": "dedupe_adjacent",
+      "exit_code": 0,
+      "ok": true,
+      "tail": "3 passed in 0.03s"
+    },
+    {
+      "task": "merge_sorted",
+      "exit_code": 0,
+      "ok": true,
+      "tail": "3 passed in 0.03s"
+    }
+  ]
+}

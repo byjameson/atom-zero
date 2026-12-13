@@ -1,0 +1,187 @@
+{
+  "teacher_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "teacher_model_requested": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+  "fallback_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "fallback_used": true,
+  "fallback_reason": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ: ImportError: Loading an AWQ quantized model requires gptqmodel. Please install it with `pip install gptqmodel`",
+  "quantization": "4-bit nf4 (double quant, float16 compute)",
+  "load_backend": "bitsandbytes-nf4",
+  "decoding": "greedy (do_sample=False)",
+  "max_new_tokens": 192,
+  "prompt_style": "embedded",
+  "seed_ls": false,
+  "seed_inspect": [
+    "cat buggy.py",
+    "cat test_buggy.py"
+  ],
+  "parse_policy": "strict_single_fence",
+  "max_turns": 8,
+  "command_timeout_seconds": 30,
+  "tasks": [
+    "balanced_brackets",
+    "binary_search_index",
+    "chunk_by_size",
+    "compress_ranges",
+    "dedupe_adjacent",
+    "factorize",
+    "flatten_nested",
+    "group_by_parity",
+    "insert_sorted",
+    "longest_run",
+    "merge_sorted",
+    "run_length_encode"
+  ],
+  "task_bundle_sha256": "54ee502a5cbfe08437aaf5b613badb472ea76b08403098595875cbffdead0399",
+  "transcripts": 12,
+  "kept": 12,
+  "passed": 3,
+  "failed": 9,
+  "marker_seen": 3,
+  "parse_errors": 1,
+  "format_violations": 1,
+  "status_counts": {
+    "parse_error": 1,
+    "passed": 3,
+    "turn_limit": 8
+  },
+  "tasks_detail": [
+    {
+      "task": "balanced_brackets",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "binary_search_index",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "chunk_by_size",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "compress_ranges",
+      "turns_used": 1,
+      "status": "parse_error",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": "no_fence",
+      "initial_tests_passed": false,
+      "format_violations": 1
+    },
+    {
+      "task": "dedupe_adjacent",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "factorize",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "flatten_nested",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "group_by_parity",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "insert_sorted",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "longest_run",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "merge_sorted",
+      "turns_used": 3,
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    },
+    {
+      "task": "run_length_encode",
+      "turns_used": 8,
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "parse_error": null,
+      "initial_tests_passed": false,
+      "format_violations": 0
+    }
+  ],
+  "environment": {
+    "python": "/usr/bin/python3",
+    "python_version": "3.13.16",
+    "user": "unknown",
+    "cwd": "/kaggle/working",
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "cuda": "13.0",
+    "gpu_memory_total_gb": 15.64,
+    "gpu_memory_free_gb": 15.53
+  },
+  "transcripts_path": "/kaggle/working/transcripts.jsonl",
+  "transcripts_sha256": "e0515545e3861c171983e6af12f0f99af93f8033609ae90fc004d32b4a24babd",
+  "created_at": "2026-12-13T23:13:30Z",
+  "elapsed_seconds": 620.131,
+  "error": null,
+  "manifest_sha256": "950e0b9243185739f47cf11be0c02fc5754eca65f712649507356857d61a8c03"
+}
