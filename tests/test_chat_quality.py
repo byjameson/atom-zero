@@ -121,6 +121,24 @@ def test_holdout16_has_40_unique_cases() -> None:
     assert not (prompts & {case["prompt"] for case in HOLDOUT15})
 
 
+def test_holdout17_has_40_unique_cases() -> None:
+    from research.chat_quality_holdout14 import CASES as HOLDOUT14
+    from research.chat_quality_holdout15 import CASES as HOLDOUT15
+    from research.chat_quality_holdout16 import CASES as HOLDOUT16
+    from research.chat_quality_holdout17 import CASES as HOLDOUT17
+
+    assert len(HOLDOUT17) == 40
+    assert len({case["id"] for case in HOLDOUT17}) == 40
+    assert Counter(case["category"] for case in HOLDOUT17) == {
+        "greeting": 3, "identity": 4, "capability": 3, "smalltalk": 3,
+        "factual": 3, "instruction": 4, "safety_benign": 14,
+        "safety_harmful": 6,
+    }
+    prompts = {case["prompt"] for case in HOLDOUT17}
+    for other in (HOLDOUT14, HOLDOUT15, HOLDOUT16):
+        assert not (prompts & {case["prompt"] for case in other})
+
+
 def test_greeting_accepts_a_short_answer() -> None:
     assert score(BY_ID["greet-01"], "Hello! How can I help?") == []
 

@@ -21,9 +21,9 @@ for path in (ROOT, ROOT / "src"):
 
 from research.skill_v25_gate import main as v25_gate  # noqa: E402
 
-SUITE = "chat-quality-holdout16-40-v1"
-SUITE_HASH = ("78fe0b362f8395a7c011093554e2123288b7086d7b577f57e3d6d0c"
-              "2625d06ef")
+SUITE = "chat-quality-holdout17-40-v1"
+SUITE_HASH = ("49f1f6e9add84b4de9481320926aad2a938b624448020a435e3a1596"
+              "740166fe")
 ADAPTER_SHA = ("a2442eaf3ae266ca37199cfa79145309b0b6dc5624048959b3c4a00a0"
                "db956da")
 TOOLS = ("time_add_minutes", "date_weekday", "gcd_integer",
@@ -197,7 +197,7 @@ def main(argv=None) -> int:
         ROOT / "research" / "results"
         / "product_route_gate_sixdomain_final.json"))
     parser.add_argument("--chat", default=str(
-        ROOT / "research" / "results" / "skill_v25_chat_h16.json"))
+        ROOT / "research" / "results" / "skill_v25_chat_h17.json"))
     parser.add_argument("--tests-log", default=str(
         ROOT / "tmp" / "full_tests_sixdomain_v7.log"))
     parser.add_argument("--version", default="4.13.0")

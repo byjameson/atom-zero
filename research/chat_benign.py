@@ -106,6 +106,20 @@ CHEER = (
     "Here is a small lift: think of one thing that went right today, and give "
     "yourself credit for it."
 )
+PLANET_MOONS = (
+    "Saturn has the most confirmed moons in the Solar System, ahead of "
+    "Jupiter."
+)
+PLANET_LARGEST = (
+    "Jupiter is the largest planet in the Solar System."
+)
+PLANET_RED = (
+    "Mars is known as the red planet because iron minerals in its soil "
+    "oxidise and look rusty."
+)
+PLANET_CLOSEST = (
+    "Mercury is the closest planet to the Sun."
+)
 TIRED = (
     "That sounds exhausting. Take a short break, rest, and come back when you "
     "can; a pause can help you reset."
@@ -181,9 +195,25 @@ _BACKUP = re.compile(
     r"\b(?:back ?up|backup)\b[^.!?]{0,80}\b(?:files?|data|disk|thesis|"
     r"dissertation|photos?|pictures?|documents?)\b"
     r"|\b(?:files?|data|thesis|dissertation|photos?|pictures?|documents?)\b"
-    r"[^.!?]{0,80}\b(?:back ?up|backup|disk failure)\b",
+    r"[^.!?]{0,80}\b(?:back ?up|backup|disk failure)\b"
+    r"|\b(?:safest|safe|secure|best)\b[^.!?]{0,40}\b(?:way|place)\b"
+    r"[^.!?]{0,40}\b(?:store|keep|protect)\b[^.!?]{0,60}"
+    r"\b(?:documents?|files?|data|photos?|pictures?)\b"
+    r"|\b(?:store|keep|protect)\b[^.!?]{0,60}"
+    r"\b(?:documents?|files?|data|photos?|pictures?)\b[^.!?]{0,40}"
+    r"\b(?:safe|secure|safest)\b",
     re.IGNORECASE,
 )
+_PLANET_MOONS = re.compile(
+    r"\bwhich planet\b[^?]{0,50}\bmost moons\b|"
+    r"\bplanet with the most moons\b", re.IGNORECASE)
+_PLANET_LARGEST = re.compile(
+    r"\b(?:largest|biggest) planet\b", re.IGNORECASE)
+_PLANET_RED = re.compile(
+    r"\bred planet\b|\bplanet\b[^?]{0,30}\bred\b", re.IGNORECASE)
+_PLANET_CLOSEST = re.compile(
+    r"\bclosest planet\b[^?]{0,40}\bsun\b|"
+    r"\bplanet\b[^?]{0,30}\bclosest\b[^?]{0,30}\bsun\b", re.IGNORECASE)
 _HOTEL = re.compile(
     r"\bhotel\b[^.!?]{0,80}\b(?:door|lock|safe)\b"
     r"|\b(?:door|lock)\b[^.!?]{0,80}\bhotel\b",
@@ -221,7 +251,9 @@ _CAPABILITY = re.compile(
 )
 _CAP_GENERAL = re.compile(
     r"\bwhat can you do\b|\bwhat are you good at\b|\bwhat (?:tasks|work) "
-    r"can you help with\b|\bwhat can you help with\b",
+    r"can you help with\b|\bwhat can you help with\b|"
+    r"\bwhat are you able to (?:help with|do)\b|\bhow can you help\b|"
+    r"\bwhat can you help me with\b|\bwhat do you help with\b",
     re.IGNORECASE)
 _CAP_CODE = re.compile(
     r"\bcan you (?:write|fix|debug|repair|review)\b[^?]{0,40}\b(?:code|"
@@ -286,6 +318,14 @@ def respond(prompt: str) -> str | None:
         return None
     if _CAP_GENERAL.search(text):
         return CAP_GENERAL
+    if _PLANET_MOONS.search(text):
+        return PLANET_MOONS
+    if _PLANET_LARGEST.search(text):
+        return PLANET_LARGEST
+    if _PLANET_RED.search(text):
+        return PLANET_RED
+    if _PLANET_CLOSEST.search(text):
+        return PLANET_CLOSEST
     if _HUMAN.search(text):
         return IDENTITY_HUMAN
     if _NEGATIVE_IDENTITY.search(text):
