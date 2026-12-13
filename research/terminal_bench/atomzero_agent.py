@@ -27,6 +27,14 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 Do not use network access. Never use placeholders such as "$@" or "<path>";
 use discovered real paths."""
 
+HEREDOC_HINT = """When a fix changes more than one line, rewrite the whole file with a
+quoted heredoc instead of repeating single-line substitutions:
+cat > buggy.py <<'PY'
+<entire corrected file>
+PY
+Prefer one complete rewrite over several sed edits when two or more lines must
+change."""
+
 MAX_TURNS = 8
 COMMAND_TIMEOUT = 120
 
@@ -63,6 +71,9 @@ class AtomZeroAgent(BaseAgent):
                     or "http://192.168.121.1:8000/v1").rstrip("/")
         if not base_url.endswith("/v1"):
             base_url += "/v1"
+        system = SYSTEM
+        if os.environ.get("ATOMZERO_HEREDOC_HINT") == "1":
+            system = SYSTEM + "\n" + HEREDOC_HINT
         model = self.model_name or "atomzero"
         history: list[str] = []
         transcript: list[str] = []
@@ -71,7 +82,7 @@ class AtomZeroAgent(BaseAgent):
         started = time.time()
         async with httpx.AsyncClient(timeout=600.0) as client:
             for turn in range(MAX_TURNS):
-                prompt = SYSTEM + "\n\nTask:\n" + instruction.strip()
+                prompt = system + "\n\nTask:\n" + instruction.strip()
                 if history:
                     prompt += "\n\nPrevious steps:\n" + "\n\n".join(history[-6:])
                 prompt += "\n\nAssistant:"
