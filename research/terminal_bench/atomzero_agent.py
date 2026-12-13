@@ -37,6 +37,7 @@ change."""
 
 MAX_TURNS = 8
 COMMAND_TIMEOUT = 120
+MAX_NEW = int(os.environ.get("ATOMZERO_MAX_NEW", "768"))
 
 
 def extract_command(text: str) -> str | None:
@@ -90,7 +91,7 @@ class AtomZeroAgent(BaseAgent):
                     f"{base_url}/chat/completions",
                     json={"model": model,
                           "messages": [{"role": "user", "content": prompt}],
-                          "max_tokens": 192, "temperature": 0.0})
+                          "max_tokens": MAX_NEW, "temperature": 0.0})
                 response.raise_for_status()
                 payload = response.json()
                 usage = payload.get("usage") or {}

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = os.environ.get("ATOMZERO_BASE", "byjameson/atom-zero-1.5b")
 ADAPTER = os.environ.get(
     "ATOMZERO_ADAPTER", str(ROOT / "tmp" / "chat_correction_v25" / "adapter"))
-MAX_NEW = int(os.environ.get("ATOMZERO_MAX_NEW", "192"))
+MAX_NEW = int(os.environ.get("ATOMZERO_MAX_NEW", "768"))
 
 app = FastAPI()
 model = None
@@ -90,7 +90,7 @@ def health() -> dict:
 def chat(request: ChatRequest) -> dict:
     prompt = format_messages(request.messages)
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
-    max_new = min(int(request.max_tokens or MAX_NEW), 256)
+    max_new = min(int(request.max_tokens or MAX_NEW), 1024)
     temperature = float(request.temperature or 0.0)
     kwargs: dict[str, Any] = {
         "max_new_tokens": max_new,
