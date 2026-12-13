@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,7 +32,6 @@ from research.skill_v26_date_gate import (  # noqa: E402
     v25_report,
 )
 from research.skill_v26_multitool_gate import (  # noqa: E402
-    EXPECTED_HIDDEN,
     load_jsonl,
     route_holdout,
     sha256_file,
@@ -47,6 +47,7 @@ from research.tool_sandbox import (  # noqa: E402
 )
 
 STAGE = "four-domain-adapter"
+EXPECTED_HIDDEN = 28
 DOMAINS = {
     "time": {
         "function": "add_minutes",
@@ -150,6 +151,16 @@ def _run(args) -> int:
         reasons.append("train_mix_missing")
     elif loop.get("train_mix_sha256") != train_sha:
         reasons.append("train_mix_loop_hash_mismatch")
+    if train_mix.is_file():
+        mix_rows = load_jsonl(train_mix)
+        if len(mix_rows) != 750:
+            reasons.append("train_mix_rows")
+        sources = Counter(row.get("source") for row in mix_rows)
+        for source, expected in (("collatz_tool", 300), ("time_tool", 100),
+                                 ("date_tool", 100), ("gcd_tool", 100),
+                                 ("small_tool", 150)):
+            if sources.get(source) != expected:
+                reasons.append(f"train_mix_{source}")
     adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     if not adapter_sha:
         reasons.append("adapter_file_missing")
@@ -375,16 +386,16 @@ def _run(args) -> int:
     packaged = {}
     try:
         current = load_tools()
-        for function, filename in (("add_minutes", "holdout17.jsonl"),
-                                   ("weekday_of", "holdout18.jsonl")):
+        for function, filename, kind in (
+                ("add_minutes", "holdout17.jsonl", "time"),
+                ("weekday_of", "holdout18.jsonl", "date"),
+                ("gcd", "holdout21.jsonl", "gcd")):
             if function not in current:
                 reasons.append(f"packaged_missing:{function}")
                 continue
             path = data / filename
             if path.is_file():
-                result = route_holdout(
-                    path, "time" if function == "add_minutes" else "date",
-                    function, current)
+                result = route_holdout(path, kind, function, current)
                 packaged[filename] = {"passed": result["passed"],
                                       "total": result["total"]}
                 if result["passed"] != 100 or result["total"] != 100:
