@@ -48,7 +48,7 @@ def main(argv=None) -> int:
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:
-            raise SystemExit(f"no function mapping for {entry['name']}")
+            continue
         tools.append({
             "name": entry["name"],
             "function": function,
