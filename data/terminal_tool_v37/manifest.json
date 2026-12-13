@@ -1,0 +1,264 @@
+{
+  "version": "v37",
+  "created_at": "2026-12-13T17:28:27Z",
+  "teacher": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "source": "local HF cache",
+    "quantization": "4-bit nf4 (bnb_4bit_use_double_quant=True, compute dtype float16)",
+    "decoding": "greedy (do_sample=False)",
+    "max_new_tokens": 192,
+    "prompt_style": "embedded",
+    "system_contract": "one fenced bash command per turn",
+    "max_turns": 8,
+    "command_timeout_seconds": 30
+  },
+  "transcripts": {
+    "path": "data/terminal_tool_v37/transcripts.jsonl",
+    "rows": 4,
+    "sha256": "6639f08b64fb45ef5c4df18c9619de310536685696e3a9359dcf024b1cb35459",
+    "kept": 4,
+    "passed": 0,
+    "failed": 4,
+    "marker_seen": 0,
+    "parse_errors": 2,
+    "format_violations": 2,
+    "turns_total": 20,
+    "executed_steps": 18,
+    "parse_error_steps": 2,
+    "status_counts": {
+      "parse_error": 2,
+      "turn_limit": 2
+    },
+    "tasks": [
+      {
+        "task": "count_negatives",
+        "turns_used": 8,
+        "status": "turn_limit",
+        "tests_passed": false,
+        "marker_seen": false,
+        "parse_error": null,
+        "initial_tests_passed": false,
+        "executed_steps": 8,
+        "parse_error_steps": 0
+      },
+      {
+        "task": "is_anagram",
+        "turns_used": 2,
+        "status": "parse_error",
+        "tests_passed": false,
+        "marker_seen": false,
+        "parse_error": "text_outside_fence",
+        "initial_tests_passed": false,
+        "executed_steps": 1,
+        "parse_error_steps": 1
+      },
+      {
+        "task": "swap_pairs",
+        "turns_used": 2,
+        "status": "parse_error",
+        "tests_passed": false,
+        "marker_seen": false,
+        "parse_error": "text_outside_fence",
+        "initial_tests_passed": false,
+        "executed_steps": 1,
+        "parse_error_steps": 1
+      },
+      {
+        "task": "truncate_text",
+        "turns_used": 8,
+        "status": "turn_limit",
+        "tests_passed": false,
+        "marker_seen": false,
+        "parse_error": null,
+        "initial_tests_passed": false,
+        "executed_steps": 8,
+        "parse_error_steps": 0
+      }
+    ]
+  },
+  "attempts": {
+    "path": "data/terminal_tool_v37/attempts",
+    "transcript_sha256": {
+      "data/terminal_tool_v37/attempts/embedded/transcripts.jsonl": "5f1703ca594202dbfc2b1c94a84b9b56fcf758b7fb73aad3a2639db524be7ca3",
+      "data/terminal_tool_v37/attempts/fewshot/transcripts.jsonl": "8cc0bedb014c1541dd5b766ff1ba57a548f092addaed83ce7706d5e0cf15af9b",
+      "data/terminal_tool_v37/attempts/scaffold/transcripts.jsonl": "bfd41eccc06785893faafdc4d15fcc29e2c84cd5b587b0dbc011518db8b6adaa"
+    }
+  },
+  "verification": {
+    "path": "data/terminal_tool_v37/verification.json",
+    "sha256": "13e71d75ebcb511a9d64b54d3f9399782b3e3e254a4d74a89da2438fc64de7a5",
+    "all_ok": true
+  },
+  "tasks": {
+    "path": "data/terminal_tool_v37/tasks",
+    "count": 4,
+    "names": [
+      "count_negatives",
+      "is_anagram",
+      "swap_pairs",
+      "truncate_text"
+    ],
+    "bundle_sha256": "c4f36ade7850351bd6005300662e191a80060b02ca14aba94df16e953e19a73a",
+    "files": {
+      "data/terminal_tool_v37/tasks/count_negatives/buggy.py": "a9002c9b81a6bc6e85526a1bb461e4c8bfa2e6dfc7ef2cbdb9630cbc5e55a294",
+      "data/terminal_tool_v37/tasks/count_negatives/fixed.py": "c320db543fb50409c4708e2d3193640e8959af04b2609368fb13fb64ddccd32a",
+      "data/terminal_tool_v37/tasks/count_negatives/test_buggy.py": "0ee00ec93b73addaf4d3a4e27ad9e0a4f63882b113d13883273f8625ea9cbe61",
+      "data/terminal_tool_v37/tasks/is_anagram/buggy.py": "ff5bf9a32463b06024b82835db3b0a43859dd8b3d145352c53df50c2ee426f1a",
+      "data/terminal_tool_v37/tasks/is_anagram/fixed.py": "d43f13583cc63263ab0ac4d0353c6cd5195fe99097b646e3a2bd11245e966a19",
+      "data/terminal_tool_v37/tasks/is_anagram/test_buggy.py": "a53ca0fa41aec902bc1bcfa9c291b8c15b3442592c7240762dc701eede088096",
+      "data/terminal_tool_v37/tasks/swap_pairs/buggy.py": "1525b16215c7a687d4d8b21a96bd5865db94b03b498530cc95a280f146f0b58b",
+      "data/terminal_tool_v37/tasks/swap_pairs/fixed.py": "ad8d78b0d792122781e661a54278254e1b52a4da7aa72e976c668433df2c9150",
+      "data/terminal_tool_v37/tasks/swap_pairs/test_buggy.py": "118d3b55e1de4e12c3651ba33bbe2f210de3e628b3fcd894732083dfc390de2a",
+      "data/terminal_tool_v37/tasks/truncate_text/buggy.py": "28e9bcbd7964037ae83dbd1cbb098acaf7d43e124a801f9e492abc52aab646aa",
+      "data/terminal_tool_v37/tasks/truncate_text/fixed.py": "f96e3a63d4d04e97fa688dd134c485fd87358f297afafedbd510ec9bb73b14be",
+      "data/terminal_tool_v37/tasks/truncate_text/test_buggy.py": "11428e18c3eb6e66e2bcdfa46485ce14d8ab2d12c1030fe0277c8b360517fcdc"
+    }
+  },
+  "validation": {
+    "path": "data/terminal_tool_v37/validation_tasks",
+    "rows": 4,
+    "names": [
+      "is_power_of_two",
+      "longest_common_prefix",
+      "git-branch",
+      "sort-by-size"
+    ],
+    "jsonl": "data/terminal_tool_v37/validation_tasks/validation.jsonl",
+    "jsonl_sha256": "3932d530e3fdc614da61f306205f07663b6d30b787f30ec863f93f9218814ff5",
+    "bundle_sha256": "2321e19e5cae13164ff8d5a1016dcd62cfd3087f71dfa365c39a617840a9f19a",
+    "files": {
+      "data/terminal_tool_v37/validation_tasks/code/is_power_of_two/buggy.py": "92aab58ab9480e484ec0d826f22611c48797a91f623e63c8b3130784e038a39c",
+      "data/terminal_tool_v37/validation_tasks/code/is_power_of_two/fixed.py": "870c34cd6b4da87e5eb4cca3c305ca1edaa6d529bcc613697123bf9598bcfe68",
+      "data/terminal_tool_v37/validation_tasks/code/is_power_of_two/test_buggy.py": "d525b9b6469858f1c1ab46ee140c6d0279eced9a47b974d639d49263c62be5ea",
+      "data/terminal_tool_v37/validation_tasks/code/longest_common_prefix/buggy.py": "c6153ce1950b9b06caf68be6844f772986c33ab21b9c0df10f056a5071475f56",
+      "data/terminal_tool_v37/validation_tasks/code/longest_common_prefix/fixed.py": "b9e84b0f297159d9f434662e8a5d366c2c285fbfb223c67373c4df9fe3bdec63",
+      "data/terminal_tool_v37/validation_tasks/code/longest_common_prefix/test_buggy.py": "7a77bb547ddc2b0f979c9a4bcc3015af204fe65d1f3a5de4e27c0f6adf44f173",
+      "data/terminal_tool_v37/validation_tasks/PLAN.md": "1a2e8d0466e14a20ed22c05aa89c489d3ceb22efca17d32ab2c02b3e03674268",
+      "data/terminal_tool_v37/validation_tasks/shell/git-branch/setup.sh": "ed5d49d88d0f6876aebd19f8b5d580d8b94c4522486f88bfcb70278049fb0240",
+      "data/terminal_tool_v37/validation_tasks/shell/git-branch/task.json": "f639d942a76e5d768a8584f85e3c15f3021b91de9a580dbfd2af2fe3eee5d090",
+      "data/terminal_tool_v37/validation_tasks/shell/sort-by-size/setup.sh": "e2c8beb1f1d4d1a106a10249c9c000c5572352e510f70a721dbd4ba827a8e27b",
+      "data/terminal_tool_v37/validation_tasks/shell/sort-by-size/task.json": "e9632868eb8557ec35d9e19cb130af4e1af4adc6abb377f220575caab5cf0abe",
+      "data/terminal_tool_v37/validation_tasks/validation.jsonl": "3932d530e3fdc614da61f306205f07663b6d30b787f30ec863f93f9218814ff5"
+    },
+    "seed_rows": [
+      {
+        "task": "is_power_of_two",
+        "kind": "code",
+        "prompt": "Fix is_power_of_two in buggy.py so all tests in test_buggy.py pass.",
+        "task_dir": "data/terminal_tool_v37/validation_tasks/code/is_power_of_two",
+        "start_files": [
+          "buggy.py",
+          "test_buggy.py"
+        ],
+        "success": "completion_marker_and_pytest_exit_zero",
+        "max_turns": 8,
+        "command_timeout_seconds": 30
+      },
+      {
+        "task": "longest_common_prefix",
+        "kind": "code",
+        "prompt": "Fix longest_common_prefix in buggy.py so all tests in test_buggy.py pass.",
+        "task_dir": "data/terminal_tool_v37/validation_tasks/code/longest_common_prefix",
+        "start_files": [
+          "buggy.py",
+          "test_buggy.py"
+        ],
+        "success": "completion_marker_and_pytest_exit_zero",
+        "max_turns": 8,
+        "command_timeout_seconds": 30
+      },
+      {
+        "task": "git-branch",
+        "kind": "shell",
+        "prompt": "Show the current branch name in the git repository.",
+        "task_dir": "data/terminal_tool_v37/validation_tasks/shell/git-branch",
+        "setup": "setup.sh",
+        "success": "output_contains_main",
+        "max_turns": 8,
+        "command_timeout_seconds": 30
+      },
+      {
+        "task": "sort-by-size",
+        "kind": "shell",
+        "prompt": "Print the three largest files in the current directory, largest first.",
+        "task_dir": "data/terminal_tool_v37/validation_tasks/shell/sort-by-size",
+        "setup": "setup.sh",
+        "success": "output_order_a_b_c",
+        "max_turns": 8,
+        "command_timeout_seconds": 30
+      }
+    ]
+  },
+  "freshness": {
+    "prior_task_names": [
+      "average",
+      "binary_gcd",
+      "bytes-data",
+      "caesar_shift",
+      "celsius_to_fahrenheit",
+      "chmod-script",
+      "chunk_list",
+      "clamp_value",
+      "config-timeout",
+      "count-lines",
+      "count_upper",
+      "count_vowels",
+      "csv-total",
+      "dedupe_preserve",
+      "digit_sum",
+      "disk-usage",
+      "env-home",
+      "fahrenheit_to_celsius",
+      "flatten_once",
+      "git-status",
+      "grep-failed",
+      "head-access",
+      "ip-address",
+      "is_palindrome",
+      "json-key",
+      "large-files",
+      "last-lines",
+      "log-errors",
+      "log-levels",
+      "matrix_transpose",
+      "mean_values",
+      "merge_intervals",
+      "min_max",
+      "normalize_whitespace",
+      "parity_label",
+      "parse_bool",
+      "parse_duration",
+      "percent_of",
+      "py-files",
+      "rectangle_area",
+      "reverse_words",
+      "roman_to_int",
+      "rotate_left",
+      "safe_divide",
+      "seconds_to_hms",
+      "sha256-check",
+      "signum",
+      "snake_to_kebab",
+      "strip_suffix",
+      "tar-list",
+      "title_case",
+      "triangle_area",
+      "unique-names",
+      "word-count",
+      "word_freq"
+    ],
+    "task_name_overlap": [],
+    "validation_prompt_overlap": []
+  },
+  "held_out_benchmark_markers_in_transcripts": [],
+  "training": {
+    "status": "not_started",
+    "adapter": null,
+    "reason": "preregistration requires at least one successful teacher trajectory before full-tool-call adapter training; observed passed=0"
+  },
+  "notes": [
+    "All transcript rows are kept, including failures.",
+    "pytest after each turn is a hidden evaluation check and is not shown to the teacher.",
+    "No held-out benchmark task text, cache or command was used."
+  ]
+}

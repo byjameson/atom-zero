@@ -1,0 +1,27 @@
+{
+  "teacher_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "4-bit nf4 (double quant, float16 compute)",
+  "decoding": "greedy (do_sample=False)",
+  "max_new_tokens": 192,
+  "prompt_style": "embedded",
+  "seed_ls": true,
+  "parse_policy": "first_fence",
+  "max_turns": 8,
+  "command_timeout_seconds": 30,
+  "tasks": [
+    "count_negatives"
+  ],
+  "transcripts": 1,
+  "kept": 1,
+  "passed": 0,
+  "failed": 1,
+  "marker_seen": 0,
+  "parse_errors": 0,
+  "format_violations": 1,
+  "status_counts": {
+    "turn_limit": 1
+  },
+  "transcripts_path": "tmp\\v37_scaffold\\transcripts.jsonl",
+  "transcripts_sha256": "bfd41eccc06785893faafdc4d15fcc29e2c84cd5b587b0dbc011518db8b6adaa",
+  "created_at": "2026-12-13T17:22:23Z"
+}

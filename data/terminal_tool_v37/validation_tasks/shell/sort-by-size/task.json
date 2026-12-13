@@ -1,0 +1,8 @@
+{
+  "task": "sort-by-size",
+  "kind": "shell",
+  "prompt": "Print the three largest files in the current directory, largest first.",
+  "setup": "setup.sh",
+  "expected_output_order": ["a.txt", "b.txt", "c.txt"],
+  "timeout_seconds": 30
+}

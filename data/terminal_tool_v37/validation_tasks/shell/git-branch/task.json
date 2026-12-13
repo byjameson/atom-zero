@@ -1,0 +1,8 @@
+{
+  "task": "git-branch",
+  "kind": "shell",
+  "prompt": "Show the current branch name in the git repository.",
+  "setup": "setup.sh",
+  "expected_output_contains": "main",
+  "timeout_seconds": 30
+}
