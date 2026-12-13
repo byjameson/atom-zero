@@ -39,6 +39,21 @@ def extract_code(output: str, function: str = "add_minutes") -> str | None:
     match = re.search(rf"(?m)^(?:from |import |def {re.escape(function)})", text)
     if not match:
         return None
+    stripped = text.strip()
+    try:
+        tree = ast.parse(stripped)
+    except SyntaxError:
+        tree = None
+    if tree is not None:
+        functions = [node for node in tree.body
+                     if isinstance(node, ast.FunctionDef)
+                     and node.name == function]
+        if functions:
+            first_line = tree.body[0].lineno - 1
+            last_line = functions[0].end_lineno
+            code = "\n".join(
+                stripped.splitlines()[first_line:last_line]).rstrip()
+            return code or None
     lines = text[match.start():].splitlines()
     def_index = None
     for index, line in enumerate(lines):

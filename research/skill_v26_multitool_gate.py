@@ -364,6 +364,7 @@ def _run(args) -> int:
         "loop": loop.get("loop"),
         "stage": loop.get("stage"),
         "adapter": loop.get("adapter"),
+        "adapter_sha256": adapter_sha,
         "train_mix_sha256": loop.get("train_mix_sha256"),
         "domains": domain_results,
         "data_hashes": data_hashes,

@@ -65,3 +65,19 @@ def test_extract_code_stops_at_trailing_explanation():
     code = extract_code(text, "weekday_of")
     assert "Examples:" not in code
     assert "def weekday_of" in code
+
+
+def test_extract_code_keeps_leading_module_constant():
+    code = '''WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday",
+            "Friday", "Saturday", "Sunday")
+
+from datetime import date
+
+
+def weekday_of(value: str) -> str:
+    return WEEKDAYS[date.fromisoformat(value).weekday()]
+'''
+    extracted = extract_code(code, "weekday_of")
+    assert extracted.startswith("WEEKDAYS")
+    result = run_tests(extracted, DATE_HIDDEN, function="weekday_of")
+    assert result["passed"] == result["total"]

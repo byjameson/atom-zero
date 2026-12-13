@@ -73,6 +73,17 @@ def main(argv=None) -> int:
         provenance = entry.get("provenance") or {}
         if provenance.get("stage") != "multi-tool-adapter":
             raise SystemExit(f"wrong source stage: {source_name}")
+        domain = (gate.get("domains") or {}).get(
+            provenance.get("domain")) or {}
+        registry = domain.get("registry") or {}
+        if domain.get("accepted") is not True or \
+                registry.get("code_sha256") != entry.get("code_sha256"):
+            raise SystemExit(f"gate is not bound to source entry: {source_name}")
+        if gate.get("train_mix_sha256") != provenance.get(
+                "train_mix_sha256"):
+            raise SystemExit(f"train-mix mismatch: {source_name}")
+        if gate.get("adapter_sha256") != provenance.get("adapter_sha256"):
+            raise SystemExit(f"adapter mismatch: {source_name}")
         current = target.get(spec["name"])
         if current is not None and (current.get("provenance") or {}).get(
                 "stage") == "multi-tool-adapter" and not args.force:
