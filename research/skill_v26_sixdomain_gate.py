@@ -198,12 +198,22 @@ def _run(args) -> int:
             match = re.search(r"Example: (\d+) ->", prompt)
             if match and int(match.group(1)) in blocked_values:
                 reasons.append("train_mix_factorial_value_leak")
+        trained_values = set()
+        for row in mix_rows:
+            if row.get("source") != "factorial_tool":
+                continue
+            match = re.search(r"Example: (\d+) ->",
+                              row["messages"][0]["content"])
+            if match:
+                trained_values.add(int(match.group(1)))
         hidden_values = {case["args"][0] for case in factorial_tests.HIDDEN}
         supervised_values = {case["args"][0] for case in
                              factorial_tests.PUBLIC +
                              factorial_tests.VALIDATION}
         if hidden_values & blocked_values:
             reasons.append("factorial_hidden_holdout_overlap")
+        if hidden_values & trained_values:
+            reasons.append("factorial_hidden_train_overlap")
         if supervised_values & blocked_values:
             reasons.append("factorial_public_validation_holdout_overlap")
         if hidden_values & supervised_values:

@@ -113,10 +113,11 @@ Write only the function, no explanation:
 def factorial(n: int) -> int:
     ...
 
-Rules: 0! = 1, return n! as an integer, no network and no files. Examples:
-factorial(0) -> 1
-factorial(10) -> 3628800
-factorial(20) -> 2432902008176640000
+Rules: return n! as an integer for a non-negative n, no network and no files.
+Examples:
+factorial(4) -> 24
+factorial(5) -> 120
+factorial(6) -> 720
 """
 
 

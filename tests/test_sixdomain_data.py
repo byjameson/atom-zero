@@ -59,10 +59,19 @@ def test_hidden_count_and_code_targets():
     hidden = {case["args"][0] for case in fact_tests.HIDDEN}
     blocked = values(DATA / "holdout24.jsonl") | values(
         DATA / "factorial_discovery.jsonl")
+    trained = set()
+    for row in load_rows(MIX):
+        if row.get("source") != "factorial_tool":
+            continue
+        match = re.search(r"Example: (\d+) ->",
+                          row["messages"][0]["content"])
+        if match:
+            trained.add(int(match.group(1)))
     assert not ((public | validation | hidden) & blocked)
+    assert not (hidden & trained)
     assert not (hidden & (public | validation))
-    assert 200 in hidden
     assert 250 in hidden
+    assert 300 in hidden
     for code in FACT_CODES:
         for tests in (fact_tests.PUBLIC, fact_tests.VALIDATION,
                       fact_tests.HIDDEN):
