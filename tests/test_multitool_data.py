@@ -101,6 +101,8 @@ def test_mix_is_reproducible(tmp_path):
 
 
 def test_all_code_targets_pass_public_validation_hidden():
+    assert len(time_tests.HIDDEN) == 28
+    assert len(date_tests.HIDDEN) == 28
     for code in TIME_CODES:
         for tests in (time_tests.PUBLIC, time_tests.VALIDATION,
                       time_tests.HIDDEN):

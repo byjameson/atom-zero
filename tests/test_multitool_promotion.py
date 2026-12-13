@@ -43,8 +43,13 @@ def test_promotion_archives_old_and_syncs_canonical(tmp_path):
     target.save(make_entry("date_weekday", DATE_CODES[1],
                            "tool-adapter", "weekday_of", "holdout18"))
 
+    gate = tmp_path / "gate.json"
+    gate.write_text(json.dumps({"all_passed": True,
+                                "stage": "multi-tool-adapter"}),
+                    encoding="utf-8")
     assert promote(["--source", str(tmp_path / "source"),
-                    "--target", str(tmp_path / "target")]) == 0
+                    "--target", str(tmp_path / "target"),
+                    "--gate", str(gate)]) == 0
     registry = ToolRegistry.from_dir(tmp_path / "target")
     time_entry = registry.get("time_add_minutes")
     date_entry = registry.get("date_weekday")

@@ -49,5 +49,5 @@ self-tooling, no ASI/RSI claim.
 ## Training recipe
 
 Base `byjameson/atom-zero-1.5b`, init/KL ref s23; 700 steps, rank 32/alpha 64,
-lr 4e-5, KL beta 0.2, seed 36, 4-bit. Adapter SHA is recorded after training and
-is not itself an acceptance criterion.
+lr 4e-5, KL beta 0.2, seed 36, 4-bit. The adapter SHA is recorded in the loop
+and registry and must match between them; it is not a performance criterion.

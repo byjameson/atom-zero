@@ -1,9 +1,10 @@
-"""Copy accepted tool-adapter tools from the research registry into the package.
+"""Copy accepted tool-adapter or multi-tool-adapter tools into the package.
 
-Only entries with ``status == accepted`` and ``provenance.stage ==
-tool-adapter`` are copied. The package JSON is what the product route loads.
-Run this after a proposal loop accepts a tool; the product gate verifies that
-the copied code hash matches the registry.
+Only entries with ``status == accepted`` and a supported provenance stage are
+copied. Canonical tool names are mapped to their runtime functions; archive or
+history entries are skipped. The package JSON is what the product route loads.
+Run this after a proposal loop (and, for the multi-tool stage, after promotion);
+the product gate verifies that the copied code hash matches the registry.
 """
 from __future__ import annotations
 

@@ -41,6 +41,7 @@ from research.tool_sandbox import (  # noqa: E402
 )
 
 STAGE = "multi-tool-adapter"
+EXPECTED_HIDDEN = 28
 DOMAINS = {
     "time": {
         "function": "add_minutes",
@@ -114,7 +115,23 @@ def main(argv=None) -> int:
         ROOT / "data" / "tool_registry_multitool"))
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
+    try:
+        return _run(args)
+    except Exception as exc:
+        payload = {
+            "all_passed": False,
+            "reasons": [f"gate_exception:{type(exc).__name__}"],
+            "error": str(exc),
+        }
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                       encoding="utf-8")
+        print(json.dumps(payload, indent=2))
+        return 1
 
+
+def _run(args) -> int:
     loop_path = Path(args.loop)
     if not loop_path.is_file():
         print(json.dumps({"all_passed": False,
@@ -122,6 +139,14 @@ def main(argv=None) -> int:
         return 1
     loop = json.loads(loop_path.read_text(encoding="utf-8"))
     reasons: list[str] = []
+    train_mix_path = (ROOT / "data" / "tool_adapter_v26_multitool"
+                      / "train_mix.jsonl")
+    train_mix_sha = (sha256_file(train_mix_path)
+                     if train_mix_path.is_file() else None)
+    if not train_mix_sha:
+        reasons.append("train_mix_missing")
+    elif loop.get("train_mix_sha256") != train_mix_sha:
+        reasons.append("train_mix_loop_hash_mismatch")
     if loop.get("stage") != STAGE:
         reasons.append(f"stage_mismatch:{loop.get('stage')}")
     if "multitool" not in str(loop.get("adapter", "")):
@@ -169,10 +194,12 @@ def main(argv=None) -> int:
     for name, spec in DOMAINS.items():
         domain = (loop.get("domains") or {}).get(name) or {}
         accepted = domain.get("accepted") is True
+        if len(spec["hidden"]) != EXPECTED_HIDDEN:
+            reasons.append(f"{name}_hidden_count_config")
         if not accepted:
             reasons.append(f"{name}_not_accepted")
         for test_name, expected in (("public", 6), ("validation", 6),
-                                    ("hidden", len(spec["hidden"]))):
+                                    ("hidden", EXPECTED_HIDDEN)):
             result = domain.get(test_name) or {}
             if result.get("passed") != expected or \
                     result.get("total") != expected:
@@ -197,6 +224,8 @@ def main(argv=None) -> int:
             reasons.append(f"{name}_registry_domain")
         if provenance.get("attempts", 0) < 1:
             reasons.append(f"{name}_provenance_missing")
+        if provenance.get("hidden_tests") != EXPECTED_HIDDEN:
+            reasons.append(f"{name}_provenance_hidden_count")
         if domain.get("code") != entry.get("code"):
             reasons.append(f"{name}_registry_code_mismatch")
         if provenance.get("holdout") != spec["holdout"]:
@@ -204,15 +233,15 @@ def main(argv=None) -> int:
         if provenance.get("holdout_sha256") != data_hashes.get(
                 spec["holdout"]):
             reasons.append(f"{name}_provenance_holdout_hash")
-        if provenance.get("train_mix_sha256") != loop.get(
-                "train_mix_sha256"):
+        if provenance.get("train_mix_sha256") != train_mix_sha:
             reasons.append(f"{name}_provenance_train_mix")
         if provenance.get("prompt_sha256") != hashlib.sha256(
                 spec["prompt"].encode()).hexdigest():
             reasons.append(f"{name}_initial_prompt_hash")
-        if domain.get("accepted_prompt") is not None and provenance.get(
+        accepted_prompt = domain.get("accepted_prompt")
+        if not accepted_prompt or provenance.get(
                 "accepted_prompt_sha256") != hashlib.sha256(
-                domain["accepted_prompt"].encode()).hexdigest():
+                accepted_prompt.encode()).hexdigest():
             reasons.append(f"{name}_accepted_prompt_hash")
         if entry.get("tests", {}).get("hidden_sha256") != code_sha256(
                 json.dumps(spec["hidden"], sort_keys=True)):
@@ -225,7 +254,7 @@ def main(argv=None) -> int:
                 for key in ("public", "validation", "hidden")
             }
             for key, expected in (("public", 6), ("validation", 6),
-                                  ("hidden", len(spec["hidden"]))):
+                                  ("hidden", EXPECTED_HIDDEN)):
                 result = reruns[name][key]
                 if result.get("passed") != expected or \
                         result.get("total") != expected:

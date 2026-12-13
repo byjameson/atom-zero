@@ -236,7 +236,7 @@ def main(argv=None) -> int:
         path = registry.save(entry)
         result["registry"][spec["domain"]] = {
             "path": str(path), "status": status,
-            "code_sha256": entry["code_sha256"],
+            "code_sha256": code_sha256(final_code),
         }
         result["domains"][spec["domain"]] = {
             "function": spec["function"],

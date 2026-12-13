@@ -83,7 +83,9 @@ def main(argv=None) -> int:
                  "holdout18.jsonl"):
         used |= read_prompts(block / name)
     for path in (ROOT / "data" / "tool_adapter_v26" / "train_mix.jsonl",
-                 ROOT / "data" / "tool_adapter_v26_dates" / "train_mix.jsonl"):
+                 ROOT / "data" / "tool_adapter_v26_dates" / "train_mix.jsonl",
+                 ROOT / "data" / "tool_adapter_v26_multitool"
+                 / "train_mix.jsonl"):
         used |= read_prompts(path)
 
     time_rng = random.Random(args.time_seed)

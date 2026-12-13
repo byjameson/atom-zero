@@ -49,11 +49,23 @@ def main(argv=None) -> int:
         ROOT / "data" / "tool_registry_multitool"))
     parser.add_argument("--target", default=str(
         ROOT / "data" / "tool_registry"))
+    parser.add_argument("--gate", default=str(
+        ROOT / "research" / "results" / "skill_v26_multitool_gate.json"))
+    parser.add_argument("--force", action="store_true",
+                        help="allow re-promotion over an existing multi-tool entry")
     args = parser.parse_args(argv)
+
+    gate_path = Path(args.gate)
+    if not gate_path.is_file():
+        raise SystemExit(f"gate artifact missing: {gate_path}")
+    gate = json.loads(gate_path.read_text(encoding="utf-8"))
+    if gate.get("all_passed") is not True or \
+            gate.get("stage") != "multi-tool-adapter":
+        raise SystemExit("gate did not pass; refusing to promote")
 
     source = ToolRegistry.from_dir(args.source)
     target = ToolRegistry.from_dir(args.target)
-    promoted = {}
+    validated = {}
     for source_name, spec in PROMOTIONS.items():
         entry = source.get(source_name)
         if entry is None or entry.get("status") != "accepted":
@@ -62,6 +74,16 @@ def main(argv=None) -> int:
         if provenance.get("stage") != "multi-tool-adapter":
             raise SystemExit(f"wrong source stage: {source_name}")
         current = target.get(spec["name"])
+        if current is not None and (current.get("provenance") or {}).get(
+                "stage") == "multi-tool-adapter" and not args.force:
+            raise SystemExit(
+                f"canonical entry already multi-tool: {spec['name']}")
+        validated[source_name] = (entry, current)
+
+    promoted = {}
+    for source_name, (entry, current) in validated.items():
+        spec = PROMOTIONS[source_name]
+        provenance = entry.get("provenance") or {}
         if current is not None:
             archive_entry(target, current, spec["archive"])
         payload = dict(entry)

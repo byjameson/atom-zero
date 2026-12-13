@@ -34,8 +34,28 @@ def main(argv=None) -> int:
     parser.add_argument("--registry",
                         default=str(ROOT / "data" / "tool_registry"))
     parser.add_argument("--out", required=True)
+    parser.add_argument("--require-stage", default="",
+                        help="required canonical/package provenance stage")
+    parser.add_argument("--require-version", type=int, default=0,
+                        help="required canonical/package tool version")
     args = parser.parse_args(argv)
+    try:
+        return _run(args)
+    except Exception as exc:
+        payload = {
+            "all_passed": False,
+            "reasons": [f"gate_exception:{type(exc).__name__}"],
+            "error": str(exc),
+        }
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                       encoding="utf-8")
+        print(json.dumps(payload, indent=2))
+        return 1
 
+
+def _run(args) -> int:
     reasons = []
     try:
         tools = load_tools()
@@ -57,6 +77,18 @@ def main(argv=None) -> int:
         elif entry["code"] != item["code"] or \
                 entry["code_sha256"] != item["code_sha256"]:
             reasons.append(f"registry_hash_mismatch:{item['name']}")
+        if entry is not None and args.require_stage:
+            if (entry.get("provenance") or {}).get("stage") != \
+                    args.require_stage:
+                reasons.append(f"registry_stage:{item['name']}")
+            if (item.get("provenance") or {}).get("stage") != \
+                    args.require_stage:
+                reasons.append(f"package_stage:{item['name']}")
+        if entry is not None and args.require_version:
+            if entry.get("version") != args.require_version:
+                reasons.append(f"registry_version:{item['name']}")
+            if item.get("version") != args.require_version:
+                reasons.append(f"package_version:{item['name']}")
 
     checks = {}
     data_dir = ROOT / "data" / "skills_v26"

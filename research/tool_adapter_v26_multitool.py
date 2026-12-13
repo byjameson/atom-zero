@@ -92,6 +92,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     data = ROOT / "data" / "skills_v26"
+    for required in ("holdout19.jsonl", "holdout20.jsonl"):
+        if not (data / required).is_file():
+            raise SystemExit(f"missing frozen holdout: {required}")
     blocked = set()
     for name in ("discovery.jsonl", "holdout15.jsonl", "holdout16.jsonl",
                  "holdout17.jsonl", "holdout18.jsonl", "holdout19.jsonl",
