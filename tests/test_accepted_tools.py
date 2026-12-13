@@ -287,8 +287,8 @@ def test_factorial_route_with_temp_package(tmp_path):
         "What is -1 factorial? End with 'Answer: <integer>'.", tools)[
         "handled"] is False
     routed = route_accepted_tool(
-        "What is 200 factorial? End with 'Answer: <integer>'.", tools)
-    assert routed["answer"] == f"Answer: {factorial_value(200)}"
+        "What is 250 factorial? End with 'Answer: <integer>'.", tools)
+    assert routed["answer"] == f"Answer: {factorial_value(250)}"
 
 
 def test_tampered_code_is_rejected(tmp_path):

@@ -62,6 +62,7 @@ def test_hidden_count_and_code_targets():
     assert not ((public | validation | hidden) & blocked)
     assert not (hidden & (public | validation))
     assert 200 in hidden
+    assert 250 in hidden
     for code in FACT_CODES:
         for tests in (fact_tests.PUBLIC, fact_tests.VALIDATION,
                       fact_tests.HIDDEN):

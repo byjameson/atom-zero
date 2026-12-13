@@ -45,13 +45,13 @@ assert not (USED & BLOCKED), "public/validation overlap holdout24/discovery"
 
 rng = random.Random(57)
 HIDDEN_VALUES: list[int] = []
-while len(HIDDEN_VALUES) < 27:
+while len(HIDDEN_VALUES) < 26:
     n = rng.randint(0, 200)
     if n in BLOCKED or n in USED:
         continue
     USED.add(n)
     HIDDEN_VALUES.append(n)
-HIDDEN_VALUES.append(200)
+HIDDEN_VALUES.extend([200, 250])
 
 
 def _case(n: int) -> dict:
