@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,7 @@ from atomzero.tool_registry import ToolRegistry, code_sha256  # noqa: E402
 from research import date_tool_tests as date_tests  # noqa: E402
 from research import gcd_tool_tests as gcd_tests  # noqa: E402
 from research import time_tool_tests as time_tests  # noqa: E402
+from research.adapter_hash import adapter_bundle_sha256  # noqa: E402
 from research.chat_quality_holdout14 import CASES as H14  # noqa: E402
 from research.skill_v26_date_gate import (  # noqa: E402
     locale_probe,
@@ -117,8 +119,12 @@ def main(argv=None) -> int:
 def _run(args) -> int:
     loop_path = Path(args.loop)
     if not loop_path.is_file():
-        print(json.dumps({"all_passed": False,
-                          "reasons": ["loop_missing"]}, indent=2))
+        payload = {"all_passed": False, "reasons": ["loop_missing"]}
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, indent=2) + "\n",
+                       encoding="utf-8")
+        print(json.dumps(payload, indent=2))
         return 1
     loop = json.loads(loop_path.read_text(encoding="utf-8"))
     reasons: list[str] = []
@@ -133,8 +139,7 @@ def _run(args) -> int:
         reasons.append("train_mix_missing")
     elif loop.get("train_mix_sha256") != train_sha:
         reasons.append("train_mix_loop_hash_mismatch")
-    adapter_path = Path(args.adapter) / "adapter_model.safetensors"
-    adapter_sha = sha256_file(adapter_path) if adapter_path.is_file() else None
+    adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     if not adapter_sha:
         reasons.append("adapter_file_missing")
     elif loop.get("adapter_sha256") != adapter_sha:
@@ -171,6 +176,17 @@ def _run(args) -> int:
                 reasons.append(f"{key}_manifest_rows")
             if len(load_jsonl(path)) != 100:
                 reasons.append(f"{key}_row_count")
+        discovery_path = data / "gcd_discovery.jsonl"
+        discovery_expected = three_manifest.get("gcd_discovery") or {}
+        if not discovery_path.is_file():
+            reasons.append("gcd_discovery_missing")
+        else:
+            data_hashes["gcd_discovery"] = sha256_file(discovery_path)
+            if data_hashes["gcd_discovery"] != discovery_expected.get(
+                    "sha256"):
+                reasons.append("gcd_discovery_hash_mismatch")
+            if discovery_expected.get("rows") != 20:
+                reasons.append("gcd_discovery_manifest_rows")
     for label, filename in (("holdout17", "holdout17.jsonl"),
                             ("holdout18", "holdout18.jsonl")):
         path = data / filename
@@ -349,6 +365,8 @@ def _run(args) -> int:
 
     payload = {
         "loop": loop.get("loop"), "stage": loop.get("stage"),
+        "loop_sha256": sha256_file(loop_path),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "adapter": loop.get("adapter"), "adapter_sha256": adapter_sha,
         "train_mix_sha256": train_sha,
         "domains": domain_results, "data_hashes": data_hashes,

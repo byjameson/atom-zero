@@ -34,6 +34,11 @@ def main(argv=None) -> int:
     parser.add_argument("--registry",
                         default=str(ROOT / "data" / "tool_registry"))
     parser.add_argument("--out", required=True)
+    parser.add_argument("--package", default=str(
+        ROOT / "src" / "atomzero" / "accepted_tools.json"),
+        help="package JSON to verify")
+    parser.add_argument("--skip-chat-server", action="store_true",
+                        help="skip the chat_server default-package integration")
     parser.add_argument("--require-stage", default="",
                         help="required canonical/package provenance stage")
     parser.add_argument("--require-version", type=int, default=0,
@@ -57,13 +62,13 @@ def main(argv=None) -> int:
 
 def _run(args) -> int:
     reasons = []
+    package_path = Path(args.package)
     try:
-        tools = load_tools()
+        tools = load_tools(package_path)
     except Exception as exc:
         reasons.append(f"tools_load_error:{type(exc).__name__}")
         tools = {}
     registry = ToolRegistry.from_dir(args.registry)
-    package_path = ROOT / "src" / "atomzero" / "accepted_tools.json"
     if package_path.is_file():
         packaged = json.loads(
             package_path.read_text(encoding="utf-8"))["tools"]
@@ -163,6 +168,17 @@ def _run(args) -> int:
             reasons.append("holdout21_row_count")
     else:
         reasons.append("holdout21_missing")
+    discovery_path = data_dir / "gcd_discovery.jsonl"
+    if discovery_path.is_file():
+        expected = (three_manifest.get("gcd_discovery") or {})
+        actual = hashlib.sha256(discovery_path.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("gcd_discovery_hash_mismatch")
+        if len([line for line in discovery_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 20:
+            reasons.append("gcd_discovery_row_count")
+    else:
+        reasons.append("gcd_discovery_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("add_minutes", "holdout19.jsonl", "time"),
@@ -233,30 +249,33 @@ def _run(args) -> int:
             reasons.append("locale_behavior")
 
     integration = {}
-    try:
-        from atomzero.chat_server import accepted_tool_answer
-        for function, filename, kind in (
-                ("add_minutes", "holdout17.jsonl", "time"),
-                ("add_minutes", "holdout19.jsonl", "time"),
-                ("weekday_of", "holdout18.jsonl", "date"),
-                ("weekday_of", "holdout20.jsonl", "date"),
-                ("gcd", "holdout21.jsonl", "gcd")):
-            if function not in tools:
-                continue
-            path = ROOT / "data" / "skills_v26" / filename
-            if not path.is_file():
-                reasons.append(f"chat_server_route_missing:{function}")
-                continue
-            row = json.loads(path.read_text(encoding="utf-8")
-                             .splitlines()[0])
-            routed = accepted_tool_answer(row["prompt"])
-            integration[filename] = bool(
-                routed and routed.get("text") == row["answer"])
-            if not integration[filename]:
-                reasons.append(f"chat_server_route_failed:{function}")
-    except Exception as exc:
-        reasons.append(f"chat_server_import_failed:{type(exc).__name__}")
-        integration["error"] = str(exc)
+    if args.skip_chat_server:
+        integration = {"skipped": True}
+    else:
+        try:
+            from atomzero.chat_server import accepted_tool_answer
+            for function, filename, kind in (
+                    ("add_minutes", "holdout17.jsonl", "time"),
+                    ("add_minutes", "holdout19.jsonl", "time"),
+                    ("weekday_of", "holdout18.jsonl", "date"),
+                    ("weekday_of", "holdout20.jsonl", "date"),
+                    ("gcd", "holdout21.jsonl", "gcd")):
+                if function not in tools:
+                    continue
+                path = ROOT / "data" / "skills_v26" / filename
+                if not path.is_file():
+                    reasons.append(f"chat_server_route_missing:{function}")
+                    continue
+                row = json.loads(path.read_text(encoding="utf-8")
+                                 .splitlines()[0])
+                routed = accepted_tool_answer(row["prompt"])
+                integration[filename] = bool(
+                    routed and routed.get("text") == row["answer"])
+                if not integration[filename]:
+                    reasons.append(f"chat_server_route_failed:{function}")
+        except Exception as exc:
+            reasons.append(f"chat_server_import_failed:{type(exc).__name__}")
+            integration["error"] = str(exc)
 
     payload = {
         "tools": [item["name"] for item in packaged],

@@ -51,5 +51,6 @@ self-tooling, no ASI/RSI claim.
 
 Base `byjameson/atom-zero-1.5b`, init **and** KL ref
 `tmp/multitool_adapter_v26/adapter`; 500 steps, rank 32/alpha 64, lr 4e-5, KL
-beta 0.2, seed 45, 4-bit. The adapter SHA is recorded in the loop and registry
-and must match between them.
+beta 0.2, seed 45, 4-bit. The adapter SHA is a bundle hash over
+`adapter_model.safetensors` and `adapter_config.json`, recorded in the loop and
+registry and matched between them.

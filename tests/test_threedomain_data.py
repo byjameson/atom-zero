@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from research import gcd_tool_tests as gcd_tests
+from research.adapter_hash import adapter_bundle_sha256
 from research.gcd_holdout21 import gcd as reference_gcd
 from research.gcd_holdout21 import main as freeze_holdout
 from research.tool_adapter_v26_threedomain import GCD_CODES
@@ -81,8 +82,22 @@ def test_mix_counts_and_no_holdout_pair_leak():
         prompt = row["messages"][0]["content"]
         match = re.search(r"Example: (\d+), (\d+) ->", prompt)
         assert (int(match.group(1)), int(match.group(2))) not in blocked
+        assert (int(match.group(2)), int(match.group(1))) not in blocked
 
 
 def test_mix_is_reproducible(tmp_path):
     assert build_mix(["--out-dir", str(tmp_path)]) == 0
     assert (tmp_path / "train_mix.jsonl").read_bytes() == MIX.read_bytes()
+
+
+def test_adapter_bundle_hash_covers_config(tmp_path):
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    (adapter / "adapter_model.safetensors").write_bytes(b"weights")
+    config = adapter / "adapter_config.json"
+    config.write_text('{"r": 32}', encoding="utf-8")
+    first = adapter_bundle_sha256(adapter)
+    config.write_text('{"r": 64}', encoding="utf-8")
+    second = adapter_bundle_sha256(adapter)
+    assert first and second
+    assert first != second

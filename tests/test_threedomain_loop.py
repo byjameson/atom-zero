@@ -14,6 +14,7 @@ def test_loop_writes_three_domains_without_model(monkeypatch, tmp_path):
     adapter = tmp_path / "adapter"
     adapter.mkdir()
     (adapter / "adapter_model.safetensors").write_bytes(b"dummy")
+    (adapter / "adapter_config.json").write_text("{}", encoding="utf-8")
 
     def fake_load(*args, **kwargs):
         return None, None

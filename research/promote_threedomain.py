@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -50,6 +51,8 @@ def main(argv=None) -> int:
         ROOT / "data" / "tool_registry"))
     parser.add_argument("--gate", default=str(
         ROOT / "research" / "results" / "skill_v26_threedomain_gate.json"))
+    parser.add_argument("--loop", default=str(
+        ROOT / "research" / "results" / "skill_v26_threedomain_loop.json"))
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
 
@@ -60,6 +63,35 @@ def main(argv=None) -> int:
     if gate.get("all_passed") is not True or \
             gate.get("stage") != "three-domain-adapter":
         raise SystemExit("gate did not pass; refusing to promote")
+    loop_path = Path(args.loop)
+    if not loop_path.is_file():
+        raise SystemExit(f"loop artifact missing: {loop_path}")
+    if gate.get("loop_sha256") != hashlib.sha256(
+            loop_path.read_bytes()).hexdigest():
+        raise SystemExit("gate is not bound to the current loop artifact")
+
+    data_files = {
+        "holdout17": "holdout17.jsonl",
+        "holdout18": "holdout18.jsonl",
+        "holdout19": "holdout19.jsonl",
+        "holdout20": "holdout20.jsonl",
+        "holdout21": "holdout21.jsonl",
+        "gcd_discovery": "gcd_discovery.jsonl",
+    }
+    data_dir = ROOT / "data" / "skills_v26"
+    gate_hashes = gate.get("data_hashes") or {}
+    for key, filename in data_files.items():
+        path = data_dir / filename
+        if not path.is_file() or gate_hashes.get(key) != hashlib.sha256(
+                path.read_bytes()).hexdigest():
+            raise SystemExit(f"gate data is stale or missing: {key}")
+    for domain, spec in PROMOTIONS.items():
+        result = (gate.get("domains") or {}).get(spec["domain"]) or {}
+        holdout = result.get("holdout") or {}
+        if result.get("accepted") is not True or \
+                holdout.get("passed") != 100 or holdout.get("total") != 100:
+            raise SystemExit(
+                f"gate domain did not pass holdout: {spec['domain']}")
 
     source = ToolRegistry.from_dir(args.source)
     target = ToolRegistry.from_dir(args.target)

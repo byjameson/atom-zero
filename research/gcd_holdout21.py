@@ -45,6 +45,7 @@ def make_rows(count: int, seed: int, split: str, used: set[tuple[int, int]],
         if a == b or (a, b) in used:
             continue
         used.add((a, b))
+        used.add((b, a))
         value = gcd(a, b)
         rows.append({
             "id": f"gcd-{split}-{len(rows):03d}",

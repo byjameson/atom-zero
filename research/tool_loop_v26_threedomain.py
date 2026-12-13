@@ -23,6 +23,7 @@ from atomzero.verifier_pipeline import _load  # noqa: E402
 from research import date_tool_tests as date_tests  # noqa: E402
 from research import gcd_tool_tests as gcd_tests  # noqa: E402
 from research import time_tool_tests as time_tests  # noqa: E402
+from research.adapter_hash import adapter_bundle_sha256  # noqa: E402
 from research.tool_loop_v26 import feedback_prompt as time_feedback  # noqa: E402
 from research.tool_loop_v26 import INITIAL_PROMPT as time_prompt  # noqa: E402
 from research.tool_loop_v26_dates import (  # noqa: E402
@@ -130,8 +131,7 @@ def main(argv=None) -> int:
     ]
 
     print("loading three-domain adapter ...", flush=True)
-    adapter_sha = file_sha256(
-        Path(args.adapter) / "adapter_model.safetensors")
+    adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     model, tokenizer = _load(
         "byjameson/atom-zero-1.5b", {"base": args.adapter}, "cuda", False)
 
