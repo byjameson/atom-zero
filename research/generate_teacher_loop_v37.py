@@ -35,6 +35,13 @@ The test runner on this machine is:
 
 FENCE = re.compile(r"```(?:bash|sh)?\s*\n?(.*?)```", re.DOTALL | re.IGNORECASE)
 COMPLETE = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+HEREDOC_HINT = """When a fix changes more than one line, rewrite the whole file with a
+quoted heredoc instead of repeating single-line substitutions:
+cat > buggy.py <<'PY'
+<entire corrected file>
+PY
+Prefer one complete rewrite over several sed edits when two or more lines must
+change."""
 
 
 def norm(text: str) -> str:
@@ -228,6 +235,8 @@ def main(argv=None) -> int:
     parser.add_argument("--allow-extra-fences", action="store_true",
                         help="execute only the first fenced block and record "
                              "the extra fences as a format violation")
+    parser.add_argument("--heredoc-hint", action="store_true",
+                        help="append the multi-line rewrite hint to SYSTEM")
     parser.add_argument("--command-timeout", type=int, default=30)
     parser.add_argument("--vm-user", default="byjameson")
     parser.add_argument("--vm-host", default="192.168.121.128")
@@ -237,6 +246,10 @@ def main(argv=None) -> int:
     parser.add_argument("--allow-download", action="store_true")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args(argv)
+
+    if args.heredoc_hint:
+        global SYSTEM
+        SYSTEM = SYSTEM + "\n" + HEREDOC_HINT
 
     tasks = load_tasks(Path(args.tasks_root))
     if args.limit:
