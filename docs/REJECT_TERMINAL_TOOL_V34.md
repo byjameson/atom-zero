@@ -15,6 +15,7 @@ reasons `candidate_fence_below_20`, `candidate_exact_below_12`.
 
 Training: 300 steps, final loss 0.0038, adapter SHA
 `3bec10b35f5c718deb2695a4a0fa593b7ade1a585e94405b58169f2531dbc5fa`.
+Full suite after the v34 gate changes: **2731 passed**.
 
 ## What improved
 
