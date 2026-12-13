@@ -1,0 +1,93 @@
+{
+  "train": {
+    "path": "data/terminal_tool_v36/train_mix.jsonl",
+    "rows": 426,
+    "sha256": "2146d4a5cbc63ffc6748c48de8d060775f8ca984072d93753fbe3e1fc003c008"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v36/validation.jsonl",
+    "rows": 28,
+    "sha256": "2d403e73ec3b2ad6cbb1459501717ac7d58193cf1a3dde23d427d1074cd216e1"
+  },
+  "terminal_train_rows": 170,
+  "teacher_train_rows": 16,
+  "terminal_validation_rows": 28,
+  "replay_each": 20,
+  "replay_rows": 160,
+  "small_rows": 80,
+  "oversample_copies": 3,
+  "teacher": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quantization": "4-bit nf4 (bnb_4bit_use_double_quant=True, compute dtype float16)",
+    "decoding": "greedy (do_sample=False)",
+    "max_new_tokens": 96,
+    "states": 16,
+    "kept": 16,
+    "rejected": 0,
+    "rows_path": "data/terminal_tool_v36/teacher_recovery.jsonl",
+    "rows_sha256": "474b4cad7c585f4a92dcec5d7af702a79db7cb06da9be6587aeba4ccfcfb5abd",
+    "raw_path": "data/terminal_tool_v36/teacher_recovery_raw.json",
+    "raw_sha256": "b644369426ff5ab740f428c0f8faa8f5aaf9b4e276e9c66b4410b5f6532bc708"
+  },
+  "tasks": {
+    "train_code": [
+      "chunk_list",
+      "count_vowels",
+      "flatten_once",
+      "merge_intervals",
+      "normalize_whitespace",
+      "dedupe_preserve",
+      "title_case",
+      "safe_divide",
+      "rotate_left",
+      "roman_to_int"
+    ],
+    "train_shell": [
+      "log-errors",
+      "config-timeout",
+      "csv-total",
+      "unique-names",
+      "large-files",
+      "tar-list",
+      "chmod-script",
+      "git-status",
+      "count-lines"
+    ],
+    "teacher_recovery": [
+      "clamp_value",
+      "signum",
+      "digit_sum",
+      "parity_label",
+      "celsius_to_fahrenheit",
+      "fahrenheit_to_celsius",
+      "rectangle_area",
+      "triangle_area",
+      "min_max",
+      "reverse_words",
+      "snake_to_kebab",
+      "count_upper",
+      "strip_suffix",
+      "percent_of",
+      "average",
+      "seconds_to_hms"
+    ],
+    "validation_code": [
+      "binary_gcd",
+      "caesar_shift"
+    ],
+    "validation_shell": [
+      "log-levels",
+      "py-files",
+      "env-home",
+      "last-lines"
+    ]
+  },
+  "validation_task_names": [
+    "binary_gcd",
+    "caesar_shift",
+    "log-levels",
+    "py-files",
+    "env-home",
+    "last-lines"
+  ]
+}
