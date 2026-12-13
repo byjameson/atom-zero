@@ -2,38 +2,50 @@
   "schema": 1,
   "tools": [
     {
+      "name": "collatz_integer",
+      "function": "collatz_steps",
+      "version": 5,
+      "code": "def collatz_steps(n: int) -> int:\n    if n == 1:\n        return 0\n    if n % 2:\n        return 1 + collatz_steps(3 * n + 1)\n    return 1 + collatz_steps(n // 2)",
+      "code_sha256": "d774cbbfef5d3aa9da6198087534c58e1a8e9d28d158b1560e8be3e9b75744c0",
+      "provenance": {
+        "stage": "four-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
+        "holdout": "holdout22"
+      }
+    },
+    {
       "name": "date_weekday",
       "function": "weekday_of",
-      "version": 4,
+      "version": 5,
       "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
       "code_sha256": "276f509be2fa9caf4716bbaef5e8b4a564247a9cd480998eac83d443106f455f",
       "provenance": {
-        "stage": "three-domain-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+        "stage": "four-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
         "holdout": "holdout20"
       }
     },
     {
       "name": "gcd_integer",
       "function": "gcd",
-      "version": 4,
+      "version": 5,
       "code": "def gcd(a: int, b: int) -> int:\n    while b != 0:\n        a, b = b, divmod(a, b)[1]\n    return a",
       "code_sha256": "998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae",
       "provenance": {
-        "stage": "three-domain-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+        "stage": "four-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
         "holdout": "holdout21"
       }
     },
     {
       "name": "time_add_minutes",
       "function": "add_minutes",
-      "version": 4,
+      "version": 5,
       "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
       "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591",
       "provenance": {
-        "stage": "three-domain-adapter",
-        "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
+        "stage": "four-domain-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
         "holdout": "holdout19"
       }
     }

@@ -1,0 +1,79 @@
+{
+  "tools": [
+    "collatz_integer",
+    "date_weekday",
+    "gcd_integer",
+    "time_add_minutes"
+  ],
+  "holdouts": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout20.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout21.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout22.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    }
+  },
+  "chat14_overrouted": [],
+  "v25": {
+    "skills": {
+      "arith": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      },
+      "date": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      }
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    },
+    "router_matrix": {
+      "passed": 29,
+      "total": 29
+    }
+  },
+  "locale": {
+    "static": [],
+    "probe": {
+      "available": true,
+      "ok": true,
+      "value": "Sunday"
+    }
+  },
+  "chat_server": {
+    "skipped": true
+  },
+  "all_passed": true,
+  "reasons": [],
+  "verdict": "product route regression passed"
+}

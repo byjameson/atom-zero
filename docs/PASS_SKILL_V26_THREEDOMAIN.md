@@ -129,6 +129,9 @@ profile and a dev.to article for the next version. Keep the three-domain
 adapter evidence intact; only after a fourth domain or a release-gated product
 integration should the tool-synthesis claim broaden.
 
+**Completed:** the fourth domain (Collatz) passed on 2026-12-13; see
+`docs/PASS_SKILL_V26_FOURDOMAIN.md`. One adapter now carries four tools.
+
 ## Evidence
 
 - `research/results/skill_v26_threedomain_loop.json`

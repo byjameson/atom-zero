@@ -1,5 +1,7 @@
 # Pre-registration: v28 fourth domain (Collatz) on the three-domain adapter
 
+**Result: PASSED** — see `docs/PASS_SKILL_V26_FOURDOMAIN.md`.
+
 Frozen before the four-domain adapter proposal loop and gate. No holdout22
 result was inspected before this file; holdout22 and Collatz discovery are
 excluded from training.

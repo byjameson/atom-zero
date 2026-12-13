@@ -1,6 +1,6 @@
 {
   "name": "time_add_minutes",
-  "version": 4,
+  "version": 5,
   "description": "Add minutes to a 24-hour HH:MM time.",
   "code": "from datetime import timedelta\n\ndef add_minutes(hhmm: str, minutes: int) -> str:\n    hh, mm = map(int, hhmm.split(\":\"))\n    total = (hh * 60 + mm + minutes) % 1440\n    return f\"{total // 60:02d}:{total % 60:02d}\"",
   "code_sha256": "a5d47aff1e8938ceb72c15df9f6f997a5123695d4463a77b9b9d4d709c384591",
@@ -101,9 +101,9 @@
     "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
   },
   "provenance": {
-    "stage": "three-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + three-domain-adapter-v26",
-    "adapter_sha256": "07072f30bd730a11587642a3764066fcb160998c660031c5ccb50c49b64c11d3",
+    "stage": "four-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + four-domain-adapter-v26",
+    "adapter_sha256": "95a3be6a5448db8ba507a29e1f095460909c9a72354bba543f1eef90a320c227",
     "domain": "time",
     "function": "add_minutes",
     "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
@@ -111,13 +111,13 @@
     "attempts": 1,
     "holdout": "holdout19",
     "holdout_sha256": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
-    "train_mix_sha256": "2f20e7be1be2bdc045013c5bb3941a247d3995da835f12f01b568f1fe2cf6cb4",
+    "train_mix_sha256": "dfbaaccdc9bfec82c6b8453b9e69d79366e87a77751674b285efaa07e0414157",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T03:03:11.981265+00:00",
+    "created_at": "2026-12-13T04:36:42.181587+00:00",
     "last_error": null,
-    "promoted_from": "tri_time_add_minutes",
-    "promoted_at": "2026-12-13T03:03:24.346597+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_threedomain"
+    "promoted_from": "quad_time_add_minutes",
+    "promoted_at": "2026-12-13T04:36:59.953583+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_fourdomain"
   },
   "status": "accepted"
 }
