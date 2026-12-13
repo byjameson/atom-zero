@@ -64,6 +64,21 @@ def test_time_tool_route_is_exact():
     assert routed["kind"] == "time_add_minutes"
 
 
+def test_date_tool_route_is_exact():
+    routed = route_accepted_tool(
+        "What day of the week is 2026-12-13? "
+        "End with 'Answer: Weekday'.")
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: Sunday"
+    assert routed["kind"] == "date_weekday"
+
+
+def test_invalid_date_is_not_routed():
+    assert route_accepted_tool(
+        "What day of the week is 2026-02-30? "
+        "End with 'Answer: Weekday'.")["handled"] is False
+
+
 def test_invalid_time_is_not_routed():
     for prompt in (
         "What time is 99:99 plus 20 minutes? End with 'Answer: HH:MM'.",
@@ -97,6 +112,18 @@ def test_agent_chat_null_message_falls_back_to_messages():
         })
     assert payload["source"] == "accepted_tool"
     assert payload["reply"] == "Answer: 00:10"
+
+
+def test_agent_chat_endpoint_routes_date_tool():
+    with agent_server() as port:
+        payload = post_agent(port, {
+            "session_id": "test",
+            "message": ("What day of the week is 2026-12-13? "
+                        "End with 'Answer: Weekday'."),
+        })
+    assert payload["source"] == "accepted_tool"
+    assert payload["reply"] == "Answer: Sunday"
+    assert payload["tool_calls"][0]["tool"] == "date_weekday"
 
 
 def test_unrelated_prompts_are_not_routed():

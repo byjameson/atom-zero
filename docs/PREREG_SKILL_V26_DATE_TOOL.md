@@ -1,5 +1,7 @@
 # Pre-registration: v26 second-domain (day-of-week) tool stage
 
+**Result: PASSED** — see `docs/PASS_SKILL_V26_DATE_TOOL.md`.
+
 Frozen before the date adapter proposal loop and gate run. No result from
 holdout18 was inspected before this file; holdout18 is not used for training or
 prompt selection.

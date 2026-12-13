@@ -1,0 +1,92 @@
+{
+  "loop": "v26 Atom Zero day-of-week tool-adapter proposal",
+  "stage": "tool-adapter",
+  "function": "weekday_of",
+  "discovery": {
+    "passed": 0,
+    "total": 20,
+    "rate": 0.0
+  },
+  "attempts": 1,
+  "proposal_accepted": true,
+  "hidden": {
+    "passed": 28,
+    "total": 28
+  },
+  "holdout18": {
+    "passed": 100,
+    "total": 100
+  },
+  "data_hashes": {
+    "holdout18": "c6002e7ac97239d5948dc88f084f4d420384174fb55f6f815a841fd7f7ecf121",
+    "discovery": "8b5383e8b576ddb074dd78e74b6ab9e02388df550214ca3fc346c5c7edb41a0b"
+  },
+  "sandbox_rerun": {
+    "public": {
+      "passed": 6,
+      "total": 6,
+      "failures": []
+    },
+    "validation": {
+      "passed": 6,
+      "total": 6,
+      "failures": []
+    },
+    "hidden": {
+      "passed": 28,
+      "total": 28,
+      "failures": []
+    }
+  },
+  "locale": {
+    "static": [],
+    "probe": {
+      "available": true,
+      "ok": true,
+      "value": "Sunday"
+    }
+  },
+  "registry": {
+    "status": "accepted",
+    "stage": "tool-adapter",
+    "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0"
+  },
+  "v25": {
+    "skills": {
+      "arith": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      },
+      "date": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      }
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    },
+    "router_matrix": {
+      "passed": 29,
+      "total": 29
+    }
+  },
+  "product": {
+    "holdout17": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout18": {
+      "passed": 100,
+      "total": 100
+    },
+    "overrouted": []
+  },
+  "all_passed": true,
+  "reasons": [],
+  "verdict": "day-of-week tool-adapter stage and product route passed"
+}

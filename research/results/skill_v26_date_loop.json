@@ -1,0 +1,749 @@
+{
+  "loop": "v26 Atom Zero day-of-week tool-adapter proposal",
+  "stage": "tool-adapter",
+  "adapter": "byjameson/atom-zero-1.5b + date-adapter-v26",
+  "function": "weekday_of",
+  "discovery": {
+    "passed": 0,
+    "total": 20,
+    "rate": 0.0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "You are writing a small Python tool for Atom Zero.\nThe model fails at naming the weekday of a YYYY-MM-DD date.\nWrite only the function, no explanation:\n\ndef weekday_of(value: str) -> str:\n    ...\n\nRules: return the full English weekday name (Monday through Sunday) for the\nproleptic Gregorian date, no network and no files. You may import from\ndatetime. Examples:\nweekday_of(\"2026-12-13\") -> \"Sunday\"\nweekday_of(\"2000-01-01\") -> \"Saturday\"\nweekday_of(\"2024-02-29\") -> \"Thursday\"\n",
+      "output": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+      "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+      "failures": [],
+      "error": null,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "accepted": true,
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      }
+    }
+  ],
+  "accepted": true,
+  "registry": {
+    "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry\\date_weekday.json",
+    "status": "accepted",
+    "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0"
+  },
+  "holdout18": {
+    "total": 100,
+    "passed": 100,
+    "rate": 1.0,
+    "rows": [
+      {
+        "id": "date-holdout18-000",
+        "prompt": "What day of the week is 2096-09-12? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-001",
+        "prompt": "What day of the week is 1927-04-26? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-002",
+        "prompt": "What day of the week is 2024-02-08? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-003",
+        "prompt": "What day of the week is 2003-07-27? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-004",
+        "prompt": "What day of the week is 1931-02-16? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-005",
+        "prompt": "What day of the week is 2083-02-21? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-006",
+        "prompt": "What day of the week is 2023-05-20? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-007",
+        "prompt": "What day of the week is 2041-01-01? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-008",
+        "prompt": "What day of the week is 2049-02-07? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-009",
+        "prompt": "What day of the week is 1906-09-11? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-010",
+        "prompt": "What day of the week is 1911-08-11? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-011",
+        "prompt": "What day of the week is 1937-03-24? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-012",
+        "prompt": "What day of the week is 2059-08-03? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-013",
+        "prompt": "What day of the week is 1980-09-03? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-014",
+        "prompt": "What day of the week is 2025-06-12? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-015",
+        "prompt": "What day of the week is 1930-09-10? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-016",
+        "prompt": "What day of the week is 2078-09-03? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-017",
+        "prompt": "What day of the week is 2018-03-04? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-018",
+        "prompt": "What day of the week is 2094-08-07? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-019",
+        "prompt": "What day of the week is 2050-08-02? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-020",
+        "prompt": "What day of the week is 1971-07-16? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-021",
+        "prompt": "What day of the week is 2060-06-26? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-022",
+        "prompt": "What day of the week is 1961-03-01? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-023",
+        "prompt": "What day of the week is 1978-10-02? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-024",
+        "prompt": "What day of the week is 2055-09-18? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-025",
+        "prompt": "What day of the week is 2046-06-09? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-026",
+        "prompt": "What day of the week is 2087-11-12? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-027",
+        "prompt": "What day of the week is 1970-06-25? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-028",
+        "prompt": "What day of the week is 2095-02-01? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-029",
+        "prompt": "What day of the week is 2051-08-05? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-030",
+        "prompt": "What day of the week is 2007-01-28? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-031",
+        "prompt": "What day of the week is 1999-11-12? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-032",
+        "prompt": "What day of the week is 2083-09-12? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-033",
+        "prompt": "What day of the week is 1978-11-24? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-034",
+        "prompt": "What day of the week is 2047-05-28? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-035",
+        "prompt": "What day of the week is 2069-07-24? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-036",
+        "prompt": "What day of the week is 2085-01-24? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-037",
+        "prompt": "What day of the week is 1951-07-25? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-038",
+        "prompt": "What day of the week is 2010-03-15? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-039",
+        "prompt": "What day of the week is 2007-05-30? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-040",
+        "prompt": "What day of the week is 2069-03-02? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-041",
+        "prompt": "What day of the week is 2042-07-28? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-042",
+        "prompt": "What day of the week is 1935-08-06? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-043",
+        "prompt": "What day of the week is 2031-10-15? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-044",
+        "prompt": "What day of the week is 1949-12-03? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-045",
+        "prompt": "What day of the week is 1994-10-08? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-046",
+        "prompt": "What day of the week is 1953-10-30? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-047",
+        "prompt": "What day of the week is 2022-04-04? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-048",
+        "prompt": "What day of the week is 1924-11-09? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-049",
+        "prompt": "What day of the week is 2098-02-16? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-050",
+        "prompt": "What day of the week is 2042-10-11? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-051",
+        "prompt": "What day of the week is 1958-08-10? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-052",
+        "prompt": "What day of the week is 2048-12-16? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-053",
+        "prompt": "What day of the week is 2052-11-15? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-054",
+        "prompt": "What day of the week is 2067-06-10? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-055",
+        "prompt": "What day of the week is 2000-12-08? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-056",
+        "prompt": "What day of the week is 1955-11-16? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-057",
+        "prompt": "What day of the week is 2015-03-15? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-058",
+        "prompt": "What day of the week is 1973-08-24? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-059",
+        "prompt": "What day of the week is 1999-11-23? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-060",
+        "prompt": "What day of the week is 1905-06-18? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-061",
+        "prompt": "What day of the week is 1907-11-08? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-062",
+        "prompt": "What day of the week is 2043-01-06? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-063",
+        "prompt": "What day of the week is 2048-09-10? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-064",
+        "prompt": "What day of the week is 2096-11-06? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-065",
+        "prompt": "What day of the week is 1948-10-08? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-066",
+        "prompt": "What day of the week is 2056-08-14? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-067",
+        "prompt": "What day of the week is 1954-02-09? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-068",
+        "prompt": "What day of the week is 2004-02-24? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-069",
+        "prompt": "What day of the week is 1903-05-29? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-070",
+        "prompt": "What day of the week is 1917-05-05? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-071",
+        "prompt": "What day of the week is 1914-03-01? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-072",
+        "prompt": "What day of the week is 2010-06-23? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-073",
+        "prompt": "What day of the week is 1943-04-02? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-074",
+        "prompt": "What day of the week is 1902-08-28? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-075",
+        "prompt": "What day of the week is 2085-12-27? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-076",
+        "prompt": "What day of the week is 1921-01-02? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-077",
+        "prompt": "What day of the week is 1913-11-02? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-078",
+        "prompt": "What day of the week is 2084-09-30? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-079",
+        "prompt": "What day of the week is 1903-01-01? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-080",
+        "prompt": "What day of the week is 1954-04-21? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-081",
+        "prompt": "What day of the week is 1962-07-28? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-082",
+        "prompt": "What day of the week is 2061-03-01? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-083",
+        "prompt": "What day of the week is 2032-08-19? End with 'Answer: Weekday'.",
+        "got": "Thursday",
+        "expected": "Thursday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-084",
+        "prompt": "What day of the week is 1982-10-03? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-085",
+        "prompt": "What day of the week is 1923-08-11? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-086",
+        "prompt": "What day of the week is 1909-12-08? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-087",
+        "prompt": "What day of the week is 1969-02-24? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-088",
+        "prompt": "What day of the week is 1992-04-11? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-089",
+        "prompt": "What day of the week is 2079-05-21? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-090",
+        "prompt": "What day of the week is 1908-01-06? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-091",
+        "prompt": "What day of the week is 1945-07-13? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-092",
+        "prompt": "What day of the week is 1969-12-19? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-093",
+        "prompt": "What day of the week is 1940-06-19? End with 'Answer: Weekday'.",
+        "got": "Wednesday",
+        "expected": "Wednesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-094",
+        "prompt": "What day of the week is 1959-05-19? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-095",
+        "prompt": "What day of the week is 1912-02-03? End with 'Answer: Weekday'.",
+        "got": "Saturday",
+        "expected": "Saturday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-096",
+        "prompt": "What day of the week is 2035-10-09? End with 'Answer: Weekday'.",
+        "got": "Tuesday",
+        "expected": "Tuesday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-097",
+        "prompt": "What day of the week is 1980-02-25? End with 'Answer: Weekday'.",
+        "got": "Monday",
+        "expected": "Monday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-098",
+        "prompt": "What day of the week is 1972-05-28? End with 'Answer: Weekday'.",
+        "got": "Sunday",
+        "expected": "Sunday",
+        "passed": true
+      },
+      {
+        "id": "date-holdout18-099",
+        "prompt": "What day of the week is 1972-12-22? End with 'Answer: Weekday'.",
+        "got": "Friday",
+        "expected": "Friday",
+        "passed": true
+      }
+    ]
+  }
+}

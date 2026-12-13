@@ -2,6 +2,18 @@
   "schema": 1,
   "tools": [
     {
+      "name": "date_weekday",
+      "function": "weekday_of",
+      "version": 1,
+      "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\ndef weekday_of(value: str) -> str:\n    parsed = date.fromisoformat(value)\n    return WEEKDAYS[parsed.weekday()]",
+      "code_sha256": "c67d0aaee4b961655f870b3b4667da35763638558f8c106b5e9c809976685de0",
+      "provenance": {
+        "stage": "tool-adapter",
+        "adapter": "byjameson/atom-zero-1.5b + date-adapter-v26",
+        "holdout": "holdout18"
+      }
+    },
+    {
       "name": "time_add_minutes",
       "function": "add_minutes",
       "version": 2,
