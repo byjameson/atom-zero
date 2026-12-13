@@ -113,6 +113,8 @@ def main(argv=None) -> int:
         ROOT / "research" / "results" / "skill_v26_multitool_loop.json"))
     parser.add_argument("--registry", default=str(
         ROOT / "data" / "tool_registry_multitool"))
+    parser.add_argument("--adapter", default=str(
+        ROOT / "tmp" / "multitool_adapter_v26" / "adapter"))
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     try:
@@ -147,6 +149,12 @@ def _run(args) -> int:
         reasons.append("train_mix_missing")
     elif loop.get("train_mix_sha256") != train_mix_sha:
         reasons.append("train_mix_loop_hash_mismatch")
+    adapter_path = (Path(args.adapter) / "adapter_model.safetensors")
+    adapter_sha = sha256_file(adapter_path) if adapter_path.is_file() else None
+    if not adapter_sha:
+        reasons.append("adapter_file_missing")
+    elif loop.get("adapter_sha256") != adapter_sha:
+        reasons.append("adapter_file_hash_mismatch")
     if loop.get("stage") != STAGE:
         reasons.append(f"stage_mismatch:{loop.get('stage')}")
     if "multitool" not in str(loop.get("adapter", "")):
@@ -169,6 +177,8 @@ def _run(args) -> int:
             expected = (manifest.get(key) or {})
             if data_hashes[key] != expected.get("sha256"):
                 reasons.append(f"{key}_hash_mismatch")
+            if expected.get("rows") != 100:
+                reasons.append(f"{key}_manifest_rows")
             if len(load_jsonl(path)) != 100:
                 reasons.append(f"{key}_row_count")
     for label, filename in (("holdout17", "holdout17.jsonl"),
@@ -217,8 +227,8 @@ def _run(args) -> int:
             reasons.append(f"{name}_registry_not_accepted")
         if provenance.get("stage") != STAGE:
             reasons.append(f"{name}_registry_stage")
-        if not loop.get("adapter_sha256") or provenance.get(
-                "adapter_sha256") != loop.get("adapter_sha256"):
+        if not adapter_sha or provenance.get(
+                "adapter_sha256") != adapter_sha:
             reasons.append(f"{name}_adapter_sha")
         if provenance.get("domain") != name:
             reasons.append(f"{name}_registry_domain")
