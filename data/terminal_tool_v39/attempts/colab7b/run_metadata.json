@@ -1,0 +1,12 @@
+{
+  "kernel_ref": "colab:byjameson/atom-zero/kaggle/v39_teacher_colab.ipynb",
+  "kernel_url": "https://colab.research.google.com/github/byjameson/atom-zero/blob/main/kaggle/v39_teacher_colab.ipynb",
+  "kernel_status": "COMPLETE",
+  "hardware": "Tesla T4 16GB (free Colab)",
+  "elapsed_seconds": 591.883,
+  "transcripts_sha256": "17adbc837cda41af65e767efeac61e72d88e9833a5b741b367be03f9b6ffd531",
+  "manifest_sha256": "5ac938f055fcc02573cdacb17b9efe94ea6c26f7c6143eef073b7f1f88c299e4",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "quantization": "4-bit nf4",
+  "note": "Downloaded from /content via tmpfiles.org; SHA verified locally."
+}

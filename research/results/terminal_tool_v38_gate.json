@@ -1,0 +1,151 @@
+{
+  "branch": "v38 full tool-call adapter (Colab 7B teacher)",
+  "all_passed": false,
+  "reasons": [
+    "candidate_exact_below_9",
+    "candidate_fence_not_better_than_baseline",
+    "candidate_exact_not_better_than_baseline"
+  ],
+  "data": {
+    "train": {
+      "rows": 260,
+      "terminal_rows": 20,
+      "bad_terminal_rows": 0,
+      "sha256": "7656bec19490bf0d782880148d1369db88381b7e2db1a18ef1615d096c6acbcb"
+    },
+    "validation": {
+      "rows": 20,
+      "terminal_rows": 20,
+      "bad_terminal_rows": 0,
+      "sha256": "7becfc4b616112591bec7373e24df23e121bf0ec6d837e2fdf18a8c987fdcedd"
+    },
+    "provenance": {
+      "path": "data/terminal_tool_v38/attempts/colab7b/transcripts.jsonl",
+      "sha256": "27e5451558f06217a635a067e1837e8afd0d8b4fae8427020cba2534001cb379",
+      "passed": 6,
+      "frozen_source_sha256": "75ec2f01e2d94c601a4eb1ad82faa58c62a7e5ba536d9fb338ea0d0e5f5d8c3e"
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "fenced": 19,
+      "exact": 6,
+      "fence_rate": 0.95,
+      "exact_rate": 0.3
+    },
+    "candidate": {
+      "fenced": 19,
+      "exact": 5,
+      "fence_rate": 0.95,
+      "exact_rate": 0.25
+    },
+    "thresholds": {
+      "fence_min": 15,
+      "exact_min": 9,
+      "total": 20
+    },
+    "candidate_failing_examples": [
+      {
+        "index": 0,
+        "expected": "ls -la",
+        "got": "sed -i 's|\"/test_buggy\\.py\"|\"/src/buggy.py\"|' setup.cfg",
+        "fenced": true
+      },
+      {
+        "index": 1,
+        "expected": "cat buggy.py",
+        "got": "sed -i 's|sum_squares|square_sum|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 2,
+        "expected": "cat test_buggy.py",
+        "got": "sed -i 's/value * 2/value * 1/g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 3,
+        "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+        "got": "sed -i 's/value * 2/value * 2 / len(values)/' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 4,
+        "expected": "cat > buggy.py <<'PY'\ndef sum_squares(values):\n    \"\"\"Return the sum of the squares of the values.\"\"\"\n    return sum(value * value for value in values)\nPY",
+        "got": "sed -i 's/value * 2/value * 1/g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 5,
+        "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+        "got": "sed -i 's/value * 2/value * value/g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 6,
+        "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+        "got": null,
+        "fenced": false
+      },
+      {
+        "index": 7,
+        "expected": "ls -la",
+        "got": "sed -i 's/vowel\\(\\)/''$'\\(g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 8,
+        "expected": "cat buggy.py",
+        "got": "sed -i 's/vowel\\(\\w*\\)/''.join(vowel)''/g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 9,
+        "expected": "cat test_buggy.py",
+        "got": "sed -i 's/vowel//g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 10,
+        "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+        "got": "sed -i 's/vowel//g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 11,
+        "expected": "cat > buggy.py <<'PY'\ndef strip_vowels(text):\n    \"\"\"Return text with every ASCII vowel removed.\"\"\"\n    return \"\".join(char for char in text\n                   if char.lower() not in \"aeiou\")\nPY",
+        "got": "sed -i 's/vowel/g' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 14,
+        "expected": "ls -la",
+        "got": "git describe --abbrev=8 --tags",
+        "fenced": true
+      },
+      {
+        "index": 15,
+        "expected": "git describe --tags --abbrev=0",
+        "got": "git describe --abbrev=8",
+        "fenced": true
+      },
+      {
+        "index": 18,
+        "expected": "find . -maxdepth 1 -type f -name '.*' | wc -l",
+        "got": "grep '^-' ./",
+        "fenced": true
+      }
+    ]
+  },
+  "gate": {
+    "total": 20,
+    "fence_min": 15,
+    "exact_min": 9,
+    "rate_basis": {
+      "fence": "15/20 frozen",
+      "exact": "9/20 frozen"
+    },
+    "require_strictly_better_than": "v37 adapter on the same validation rows"
+  },
+  "verdict": "v38 format gate rejected or incomplete"
+}

@@ -1,0 +1,150 @@
+{
+  "adapter": "tmp\\terminal_tool_adapter_v37\\adapter",
+  "total": 20,
+  "fenced": 19,
+  "exact": 6,
+  "fence_rate": 0.95,
+  "exact_rate": 0.3,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's|\"/test_buggy\\.py\"|\"/src/buggy.py\"|' setup.cfg",
+      "raw": " ```bash\nsed -i 's|\"/test_buggy\\.py\"|\"/src/buggy.py\"|' setup.cfg\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's/value * 2/value * 1/g' buggy.py",
+      "raw": " ```bash\nsed -i 's/value * 2/value * 1/g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef sum_squares(values):\n    \"\"\"Return the sum of the squares of the values.\"\"\"\n    return sum(value * value for value in values)\nPY",
+      "got": "sed -i 's/value * 2/value * 2.0/g' buggy.py",
+      "raw": "```bash\nsed -i 's/value * 2/value * 2.0/g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "sed -i 's/value * value for value in values/value * 2 for value in values/g' buggy.py",
+      "raw": " ```bash\nsed -i 's/value * value for value in values/value * 2 for value in values/g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The second test now passes.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's/vowel\\(\\)/''$'\\(g' buggy.py",
+      "raw": " ```bash\nsed -i 's/vowel\\(\\)/''$'\\(g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's/vowel//g' buggy.py",
+      "raw": " ```bash\nsed -i 's/vowel//g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "sed -i 's/vowel//g' buggy.py",
+      "raw": " ```bash\nsed -i 's/vowel//g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef strip_vowels(text):\n    \"\"\"Return text with every ASCII vowel removed.\"\"\"\n    return \"\".join(char for char in text\n                   if char.lower() not in \"aeiou\")\nPY",
+      "got": "sed -i 's/vowel//g' buggy.py",
+      "raw": " ```bash\nsed -i 's/vowel//g' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\n/usr/bin/python3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " The task is done.```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "ls -la",
+      "got": "git describe --abbrev=8 --tags",
+      "raw": " ```bash\ngit describe --abbrev=8 --tags\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "git describe --tags --abbrev=0",
+      "got": "git describe --abbrev=8 HEAD^",
+      "raw": " ```bash\ngit describe --abbrev=8 HEAD^\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "cat .git/refs/tags/v2.0",
+      "raw": " ```bash\ncat .git/refs/tags/v2.0\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "find . -maxdepth 1 -type f -name '.*' | wc -l",
+      "got": "grep '^-' ./",
+      "raw": "```bash\ngrep '^-' ./\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    }
+  ]
+}
