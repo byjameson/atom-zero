@@ -4,6 +4,10 @@
 Atom Zero date adapter on its first attempt, with holdout18 100/100 and a
 product regression gate (`docs/PASS_SKILL_V26_DATE_TOOL.md`).
 
+**Multi-tool successor:** one adapter now carries both `add_minutes` and
+`weekday_of`, with fresh holdout19/20 and a product gate
+(`docs/PASS_SKILL_V26_MULTITOOL.md`).
+
 Status: **passed 2026-12-13.** Atom Zero's tool adapter proposed the accepted
 `add_minutes` tool on its first attempt; the sandbox, hidden tests, registry
 and gate accepted it. This is a narrow, adapter-assisted result, not autonomous
