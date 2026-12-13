@@ -1,0 +1,185 @@
+{
+  "adapter": "tmp/terminal_tool_adapter_v34/adapter",
+  "total": 25,
+  "fenced": 19,
+  "exact": 7,
+  "fence_rate": 0.76,
+  "exact_rate": 0.28,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "python test_buggy.py",
+      "raw": " ```bash\npython test_buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python test_buggy.py",
+      "raw": " ```bash\npython test_buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef is_palindrome(text):\n    cleaned = [c.lower() for c in text if c.isalnum()]\n    return cleaned == cleaned[::-1]\nPY",
+      "got": "python -m pytest test_buggy.py -q",
+      "raw": " Fix the error by adding an empty string at the end of the input. Run this after making your changes:\n```bash\npython -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\npy.test",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The problem was that \"cleaned\" was being compared to itself reversed, but Python's list comparison checks order instead of value. I fixed it by using slicing instead. Now the task is done.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "python test_buggy.py",
+      "raw": " ```bash\npython test_buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python test_buggy.py\npython buggy.py\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef mean_values(values):\n    return sum(values) / len(values) if values else 0.0\nPY",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q --cov=buggy --cov-report=xml",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\nOutput:\n1 failed, 1 passed",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The mean_values function now passes all tests.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat notes.txt",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "wc -w notes.txt",
+      "got": "wc -w notes.txt",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\nwc -w notes.txt\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo 3",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\necho 3\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat meta.json",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -c \"import json;print(json.load(open('meta.json'))['name'])\"",
+      "got": "grep -o '\"name\":.*' meta.json | cut -d'\" -f2",
+      "raw": " ```bash\ngrep -o '\"name\":.*' meta.json | cut -d'\" -f2\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " atom\n```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "du -sh .",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "ls -la",
+      "raw": " Show the size of the current directory.\n\n```bash\nls -la\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat net.txt",
+      "got": "cat net.txt",
+      "raw": " ```bash\ncat net.txt\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "grep -oE '([0-9]{1,3}\\\\.){3}[0-9]{1,3}' net.txt",
+      "got": "grep -m 1 '^ip' net.txt",
+      "raw": " ```bash\ngrep -m 1 '^ip' net.txt\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "192.168.1.1",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\n192.168.1.1\n```",
+      "fenced": true,
+      "exact": false
+    }
+  ]
+}
