@@ -1,0 +1,14 @@
+{
+  "prime_discovery": {
+    "path": "data/skills_v26/prime_discovery.jsonl",
+    "rows": 20,
+    "sha256": "2fd411057fdd1ec2587dc2e0ac317f86f5ad2e0e42618c74d4d771cf6d250eba",
+    "seed": 58
+  },
+  "holdout25": {
+    "path": "data/skills_v26/holdout25.jsonl",
+    "rows": 100,
+    "sha256": "afd1181f783773e5d430af570f288ec271ce2d3125823ff44275ebecfb8c71a8",
+    "seed": 59
+  }
+}

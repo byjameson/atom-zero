@@ -1,0 +1,14 @@
+{
+  "path": "data/tool_adapter_v27_sevendomain/train_mix.jsonl",
+  "rows": 810,
+  "sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+  "prime_rows": 300,
+  "time_replay": 60,
+  "date_replay": 60,
+  "gcd_replay": 60,
+  "collatz_replay": 60,
+  "fibonacci_replay": 60,
+  "factorial_replay": 60,
+  "other_rows": 150,
+  "seed": 61
+}
