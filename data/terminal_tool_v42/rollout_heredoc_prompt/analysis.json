@@ -1,0 +1,147 @@
+{
+  "transcripts": "data\\terminal_tool_v42\\rollout_heredoc_prompt\\transcripts.jsonl",
+  "tasks": 7,
+  "passed": 5,
+  "status_counts": {
+    "passed": 4,
+    "turn_limit": 2,
+    "unmarked_pass": 1
+  },
+  "heredoc_tasks": [
+    "capitalize_first",
+    "drop_last",
+    "max_of_three",
+    "mean_ints",
+    "median_of_three",
+    "product_of_list"
+  ],
+  "rows": [
+    {
+      "task": "capitalize_first",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 4,
+        "other": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "task": "drop_last",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 3,
+        "marker": 1,
+        "pytest": 3
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "sed -i 's/drop_last = True/drop_last = False/g' buggy.py": 3,
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "find_index",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 5,
+        "pytest": 3
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3,
+        "sed -i 's/target=target/g' buggy.py": 2
+      },
+      "final_verify_tail": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+    },
+    {
+      "task": "max_of_three",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 6,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 2,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "sed -i 's/max_of_three = \"max\"/max_of_three = [\"max\"]/' buggy.py": 2,
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "mean_ints",
+      "status": "unmarked_pass",
+      "tests_passed": true,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 4,
+        "pytest": 3
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "median_of_three",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 3,
+        "marker": 1,
+        "pytest": 3
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "sed -i 's/median_of_three$/median_of_three = lambda a, b, c: (a + b + c) / 2/' buggy.py": 3,
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 3
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "product_of_list",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 7,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "inline_edit": 3,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    }
+  ]
+}

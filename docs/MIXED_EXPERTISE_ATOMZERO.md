@@ -19,13 +19,20 @@ Rows where all three agreed: 13/20. The ensemble is **worse** than v39 alone:
 the adapters share a base and their errors are correlated; voting cannot
 recover a command none of them knows.
 
-## 2. Learned policy + scripted heredoc expert (in flight)
+## 2. Learned policy + scripted heredoc expert (positive)
 
 v40 showed the v39 policy never rewrites a file with a heredoc and loops on
 `sed`. A single prompt-level expert hint was pre-registered in
-`docs/PREREG_TERMINAL_TOOL_V42_HEREDOC_PROMPT.md` and is being measured on the
-same 7-task holdout once. It is a mixture of a learned formatter and a scripted
-rewrite policy.
+`docs/PREREG_TERMINAL_TOOL_V42_HEREDOC_PROMPT.md` and measured once on the same
+7-task holdout:
+
+| policy | marked successes | pytest passes | heredoc used |
+|---|---:|---:|---:|
+| v39 plain | 0/7 | 0/7 | 0/7 |
+| v39 + hint | **4/7** | **5/7** | **6/7** |
+
+The useful mixture adds a behavior the learned policy lacks. It is not output
+averaging.
 
 ## 3. Capacity arm (in flight)
 

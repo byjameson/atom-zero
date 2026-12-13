@@ -1,0 +1,173 @@
+{
+  "all_ok": true,
+  "code": [
+    {
+      "task": "balanced_brackets",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 3 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.03s"
+      },
+      "added_lines": 9,
+      "ok": true
+    },
+    {
+      "task": "binary_search_index",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 3 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.03s"
+      },
+      "added_lines": 11,
+      "ok": true
+    },
+    {
+      "task": "chunk_by_size",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 4,
+      "ok": true
+    },
+    {
+      "task": "compress_ranges",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 2 passed in 0.19s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.03s"
+      },
+      "added_lines": 14,
+      "ok": true
+    },
+    {
+      "task": "dedupe_adjacent",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 5,
+      "ok": true
+    },
+    {
+      "task": "factorize",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "flatten_nested",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "added_lines": 7,
+      "ok": true
+    },
+    {
+      "task": "group_by_parity",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.15s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 5,
+      "ok": true
+    },
+    {
+      "task": "insert_sorted",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 6,
+      "ok": true
+    },
+    {
+      "task": "longest_run",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.15s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 11,
+      "ok": true
+    },
+    {
+      "task": "merge_sorted",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "added_lines": 12,
+      "ok": true
+    },
+    {
+      "task": "run_length_encode",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "added_lines": 14,
+      "ok": true
+    }
+  ]
+}
