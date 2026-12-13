@@ -1,0 +1,107 @@
+{
+  "name": "sept_factorial_integer",
+  "version": 1,
+  "description": "Factorial n!, where 0! = 1.",
+  "code": "def factorial(n: int) -> int:\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
+  "triggers": [
+    "factorial",
+    "!"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 24
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 720
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 5040
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": 40320
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          24
+        ],
+        "expected": 620448401733239439360000
+      },
+      {
+        "args": [
+          26
+        ],
+        "expected": 403291461126605635584000000
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 265252859812191058636308480000000
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": 815915283247897734345611269596115894272000000000
+      },
+      {
+        "args": [
+          45
+        ],
+        "expected": 119622220865480194561963161495657715064383733760000000000
+      },
+      {
+        "args": [
+          48
+        ],
+        "expected": 12413915592536072670862289047373375038521486354677760000000000
+      }
+    ],
+    "hidden_sha256": "66143362d54c69b1be7d8707430d572d0c67c973cb586d4f931ccddd14c6d635"
+  },
+  "provenance": {
+    "stage": "seven-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
+    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "domain": "factorial",
+    "function": "factorial",
+    "prompt_sha256": "5f474beaa98440e8552e905a48f851a6ea89c6ac83f20e5fc37671f881d5dd1a",
+    "accepted_prompt_sha256": "5f474beaa98440e8552e905a48f851a6ea89c6ac83f20e5fc37671f881d5dd1a",
+    "attempts": 1,
+    "holdout": "holdout24",
+    "holdout_sha256": "c95a624d9b4c2424d679d23af910668f1883acff4a0474292044ad4b4fccd05d",
+    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T09:14:57.608549+00:00",
+    "last_error": null
+  },
+  "status": "accepted",
+  "code_sha256": "16e2d18478c7538ee5e79efa248af9ba690a67cd2e304cf5fd2bc341533d4e57"
+}

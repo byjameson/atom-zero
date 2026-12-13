@@ -1,0 +1,105 @@
+{
+  "tools": [
+    "collatz_integer",
+    "date_weekday",
+    "factorial_integer",
+    "fibonacci_integer",
+    "gcd_integer",
+    "prime_integer",
+    "time_add_minutes"
+  ],
+  "holdouts": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout20.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout21.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout22.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout23.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout24.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    },
+    "holdout25.jsonl": {
+      "passed": 100,
+      "total": 100,
+      "route_passed": 100
+    }
+  },
+  "chat14_overrouted": [],
+  "v25": {
+    "skills": {
+      "arith": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      },
+      "date": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      }
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    },
+    "router_matrix": {
+      "passed": 29,
+      "total": 29
+    }
+  },
+  "locale": {
+    "static": [],
+    "probe": {
+      "available": true,
+      "ok": true,
+      "value": "Sunday"
+    }
+  },
+  "chat_server": {
+    "holdout17.jsonl": true,
+    "holdout19.jsonl": true,
+    "holdout18.jsonl": true,
+    "holdout20.jsonl": true,
+    "holdout21.jsonl": true,
+    "holdout22.jsonl": true,
+    "holdout23.jsonl": true,
+    "holdout24.jsonl": true,
+    "holdout25.jsonl": true
+  },
+  "all_passed": true,
+  "reasons": [],
+  "verdict": "product route regression passed"
+}

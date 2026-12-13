@@ -1,9 +1,9 @@
 {
   "name": "fibonacci_integer",
-  "version": 7,
+  "version": 8,
   "description": "Fibonacci F(n), where F(0)=0 and F(1)=1.",
-  "code": "def fib(n: int) -> int:\n    memo = {0: 0, 1: 1}\n    def _fib(k):\n        if k not in memo:\n            memo[k] = _fib(k - 1) + _fib(k - 2)\n        return memo[k]\n    return _fib(n)",
-  "code_sha256": "1caa106d83e694811d437838eeea8da5b1ecf4cc12bd49cec3927a52d66eb067",
+  "code": "def fib(n: int) -> int:\n    a, b = 0, 1\n    while n > 0:\n        a, b = b, a + b\n        n -= 1\n    return a",
+  "code_sha256": "fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c",
   "triggers": [
     "fibonacci",
     "F("
@@ -88,9 +88,9 @@
     "hidden_sha256": "08a540cbcc9f6c734440e9753f06d9db04a3cd3712f2735ed73d1af1682b89c2"
   },
   "provenance": {
-    "stage": "six-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + six-domain-adapter-v26",
-    "adapter_sha256": "f4eb86e8038c6a44a5a2e24f6e8462333683af1b7d88bf6ab41f00271568cfe5",
+    "stage": "seven-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
+    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
     "domain": "fibonacci",
     "function": "fib",
     "prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
@@ -98,13 +98,13 @@
     "attempts": 1,
     "holdout": "holdout23",
     "holdout_sha256": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
-    "train_mix_sha256": "b05146c517d0ab7e3d2039ca5cff2783524357c5c9d310c27789144476d02047",
+    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T07:27:51.653587+00:00",
+    "created_at": "2026-12-13T09:14:54.577827+00:00",
     "last_error": null,
-    "promoted_from": "sext_fibonacci_integer",
-    "promoted_at": "2026-12-13T07:27:58.634677+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sixdomain"
+    "promoted_from": "sept_fibonacci_integer",
+    "promoted_at": "2026-12-13T09:15:11.103243+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain"
   },
   "status": "accepted"
 }
