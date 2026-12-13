@@ -1,0 +1,126 @@
+{
+  "version": "v39-train",
+  "created_at": "2026-12-13T21:40:28Z",
+  "transcripts": {
+    "path": "data/terminal_tool_v39/attempts/colab7b/transcripts.jsonl",
+    "rows": 16,
+    "passed": 11,
+    "failed": 5,
+    "sha256": "17adbc837cda41af65e767efeac61e72d88e9833a5b741b367be03f9b6ffd531",
+    "summary_path": "data/terminal_tool_v39/attempts/colab7b/transcripts_summary.json",
+    "summary_sha256": "8843d9da188b46bbb0c4b98dcf8c772801f554c7b705109ea53b9c978f1d9cf7",
+    "passed_tasks": [
+      "abs_diff",
+      "bool_to_int",
+      "count_above",
+      "double_values",
+      "first_char",
+      "is_even",
+      "join_words",
+      "min_max_diff",
+      "remove_spaces",
+      "sign_text",
+      "swap_case"
+    ],
+    "failed_tasks": [
+      "capitalize_first",
+      "drop_last",
+      "find_index",
+      "max_of_three",
+      "mean_ints"
+    ]
+  },
+  "teacher": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "quantization": "4-bit nf4",
+    "decoding": "greedy (do_sample=False)",
+    "max_new_tokens": 192,
+    "seed_inspect": [
+      "cat buggy.py",
+      "cat test_buggy.py"
+    ],
+    "task_bundle_sha256": "752ba21e05b0f12be1b5c751939b0228f2912185f73040ede7f905b3d7d58f5c",
+    "gpu": "Tesla T4 (Colab)"
+  },
+  "train": {
+    "path": "data/terminal_tool_v39/train_mix.jsonl",
+    "rows": 294,
+    "sha256": "50e6424d8a0e9597cb8e12db3516493cec436e001a8ac3f328e5d9cfa70f394a",
+    "terminal_rows": 32,
+    "terminal_rows_by_task": {
+      "abs_diff": 3,
+      "bool_to_int": 3,
+      "count_above": 3,
+      "double_values": 3,
+      "first_char": 3,
+      "is_even": 3,
+      "join_words": 2,
+      "min_max_diff": 3,
+      "remove_spaces": 3,
+      "sign_text": 3,
+      "swap_case": 3
+    },
+    "setup_rows": 22,
+    "replay_rows": 160,
+    "small_rows": 80
+  },
+  "replay": {
+    "each": 20,
+    "rows": 160,
+    "sources": [
+      "time_tool",
+      "date_tool",
+      "gcd_tool",
+      "collatz_tool",
+      "fibonacci_tool",
+      "factorial_tool",
+      "prime_tool",
+      "modpow_tool"
+    ],
+    "path": "data/tool_adapter_v28_eightdomain/train_mix.jsonl"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v39/validation.jsonl",
+    "rows": 20,
+    "sha256": "660088a565017fe046f84863df98fe63cec7f2165918027f7621ac6dc743ef09",
+    "frozen_source": "data/terminal_tool_v39/validation_tasks/validation.jsonl",
+    "frozen_source_sha256": "a181eae83b05d4f064750c0a0c15d086537841cce5c45c9c51bd41226a268dfd",
+    "verification_path": "data/terminal_tool_v39/verification.json",
+    "verification_sha256": "ad5a2e9b8974f456efd3dc90f22d85cc33dbefea78c6ec1ad741ed8a0b6e44aa",
+    "rows_per_task": {
+      "median_of_three": 7,
+      "product_of_list": 7,
+      "git-commit-count": 3,
+      "newest-file": 3
+    },
+    "construction": "2 code trajectories x 7 steps + 2 shell trajectories x 3 steps"
+  },
+  "gate": {
+    "total": 20,
+    "fence_min": 15,
+    "exact_min": 9,
+    "baseline_fence_min": 19,
+    "rate_basis": {
+      "fence": "15/20 frozen; not below best baseline",
+      "exact": "9/20 frozen; strictly above both baselines"
+    },
+    "require_strictly_better_than": "v37 and v38 adapters on the same validation rows"
+  },
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "steps": 300,
+    "seq": 512,
+    "batch": 1,
+    "grad_accum": 8,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 72,
+    "init_adapter": "tmp/terminal_tool_adapter_v38/adapter",
+    "kl_ref": "tmp/terminal_tool_adapter_v38/adapter",
+    "load_4bit": true
+  }
+}

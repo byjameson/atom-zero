@@ -1,0 +1,150 @@
+{
+  "adapter": "tmp\\terminal_tool_adapter_v37\\adapter",
+  "total": 20,
+  "fenced": 18,
+  "exact": 5,
+  "fence_rate": 0.9,
+  "exact_rate": 0.25,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's|median_of_three.*|median_of_three = lambda a, b, c: sorted([a, b, c])[1]|' buggy.py",
+      "raw": " ```bash\nsed -i 's|median_of_three.*|median_of_three = lambda a, b, c: sorted([a, b, c])[1]|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's|sorted\\(.*\\)|sorted([-]?[0-9]+), [-]?[0-9]+)$|' buggy.py",
+      "raw": " ```bash\nsed -i 's|sorted\\(.*\\)|sorted([-]?[0-9]+), [-]?[0-9]+)$|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef median_of_three(a, b, c):\n    \"\"\"Return the middle value of three numbers.\"\"\"\n    return sorted([a, b, c])[1]\nPY",
+      "got": "sed -i 's|sorted\\[\\]|\\*args,\\ \\**kwargs|' buggy.py",
+      "raw": "```bash\nsed -i 's|sorted\\[\\]|\\*args,\\ \\**kwargs|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "sed -i 's|sorted([a, b, c])|sorted([a, b, c])[1]|' buggy.py",
+      "raw": " ```bash\nsed -i 's|sorted([a, b, c])|sorted([a, b, c])[1]|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The median_of_three function now passes all tests.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's|\"/prod\",|\"/prod\"',g buggy.py",
+      "raw": " ```bash\nsed -i 's|\"/prod\",|\"/prod\"',g buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's|return sum(values)|return reduce(lambda x, y: x * y, values)|' buggy.py",
+      "raw": " ```bash\nsed -i 's|return sum(values)|return reduce(lambda x, y: x * y, values)|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef product_of_list(values):\n    \"\"\"Return the product of the values, or 1 for an empty list.\"\"\"\n    result = 1\n    for value in values:\n        result *= value\n    return result\nPY",
+      "got": "sed -i 's|return sum(values)|return reduce(lambda x, y: x * y, values)|' buggy.py",
+      "raw": "```bash\nsed -i 's|return sum(values)|return reduce(lambda x, y: x * y, values)|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "got": "/usr/bin/python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\n/usr/bin/python3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The product_of_list function now passes all tests.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "git rev-list --count HEAD",
+      "raw": " ```bash\ngit rev-list --count HEAD\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "git rev-list --count HEAD",
+      "got": "git log --oneline",
+      "raw": " ```bash\ngit log --oneline\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -la",
+      "raw": " ```bash\nls -la\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "find . -maxdepth 1 -type f ! -name 'setup.sh' -printf '%T@ %f\\n' | sort -nr | head -n 1 | cut -d' ' -f2-",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "latest.txt",
+      "raw": " echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```bash\nlatest.txt\n```",
+      "fenced": true,
+      "exact": false
+    }
+  ]
+}
