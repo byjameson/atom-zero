@@ -1,0 +1,150 @@
+{
+  "adapter": "tmp\\terminal_tool_adapter_v36\\adapter",
+  "total": 20,
+  "fenced": 13,
+  "exact": 4,
+  "fence_rate": 0.65,
+  "exact_rate": 0.2,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "cat > buggy.py <<'PY'\ndef is_power_of_two(n):\n    if n <= 0:\n        return False\n    while n % 2 == 1:\n        n = (n + 1) // 2\n    return True\nPY",
+      "raw": " ```bash\ncat > buggy.py <<'PY'\ndef is_power_of_two(n):\n    if n <= 0:\n        return False\n    while n % 2 == 1:\n        n = (n + 1) // 2\n    return True\nPY\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python3 -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef is_power_of_two(number):\n    \"\"\"Return True when number is a positive power of two.\"\"\"\n    if number <= 0:\n        return False\n    return number & (number - 1) == 0\nPY",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The problem was that the original code only checked whether the number was divisible by 2, but it should have used bitwise AND to check if it's zero after decrementing by one. I changed it to use \"&\" instead of \"==\" to fix it. Now the test suite passes.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python3 -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef longest_common_prefix(words):\n    \"\"\"Return the longest common prefix of the given words.\"\"\"\n    if not words:\n        return \"\"\n    prefix = words[0]\n    for word in words[1:]:\n        while not word.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\nPY",
+      "got": "cat > buggy.py <<'PY'\ndef longest_common_prefix(words):\n    \"\"\"Return the longest common prefix of the given words.\"\"\"\n    if not words:\n        return \"\"\n    shortest = min(words)\n    for w in words:\n        while w.startswith(shortest):\n            shortest = shortest[:len(w)]\n        if not shortest:\n            break\n    return shortest\nPY",
+      "raw": " ```bash\ncat > buggy.py <<'PY'\ndef longest_common_prefix(words):\n    \"\"\"Return the longest common prefix of the given words.\"\"\"\n    if not words:\n        return \"\"\n    shortest = min(words)\n    for w in words:\n        while w.startswith(shortest):\n            shortest = shortest[:len(w)]\n        if not shortest:\n            break\n    return shortest\nPY\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": null,
+      "raw": " python -m pytest test_buggy.py -q\n```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": null,
+      "raw": " The longest common prefix function now passes all tests.```",
+      "fenced": false,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "git rev-parse --verify HEAD",
+      "raw": " ```bash\ngit rev-parse --verify HEAD\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "git branch --show-current",
+      "got": "git status --short",
+      "raw": " ```bash\ngit status --short\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -t --block-size=gigabyte",
+      "raw": " ```bash\nls -t --block-size=gigabyte\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -lS | awk 'NR>1{print $NF}' | head -3",
+      "got": "cat $(find . -type f -size +10M -exec echo {} \\; | sort -nr)",
+      "raw": " ```bash\ncat $(find . -type f -size +10M -exec echo {} \\; | sort -nr)\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  "test_buggy.py::test_all_negative",
+  "test_buggy.py::test_mixed",
+  "test_buggy.py::test_zero_is_not_negative"
+]

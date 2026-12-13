@@ -1,0 +1,4 @@
+{
+  "test_buggy.py::test_short_text_unchanged": true,
+  "test_buggy.py::test_exact_length_unchanged": true
+}

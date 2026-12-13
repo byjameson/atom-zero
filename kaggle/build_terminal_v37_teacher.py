@@ -18,8 +18,8 @@ TEMPLATE = Path(__file__).with_name("build_terminal_v37_teacher_template.py")
 MARKER = "TASKS = {}  # injected"
 
 META = {
-    "id": "gkhanava/atom-zero-v37-teacher-7b",
-    "title": "atom-zero-v37-teacher-7b",
+    "id": "gkhanava/atom-zero-v37-teacher-7b-inspect",
+    "title": "atom-zero-v37-teacher-7b-inspect",
     "code_file": "teacher.py",
     "language": "python",
     "kernel_type": "script",

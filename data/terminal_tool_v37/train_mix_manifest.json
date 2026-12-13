@@ -1,0 +1,102 @@
+{
+  "version": "v37-train",
+  "created_at": "2026-12-13T18:33:55Z",
+  "transcripts": {
+    "path": "data/terminal_tool_v37/attempts/kaggle7b_inspect/transcripts.jsonl",
+    "rows": 4,
+    "passed": 2,
+    "failed": 2,
+    "sha256": "75b1eab5c619ccfe3db79c6fc67bae97f8756857bfb765ea14584f3499446499",
+    "summary_path": "data/terminal_tool_v37/attempts/kaggle7b_inspect/transcripts_summary.json",
+    "summary_sha256": "30bdd5e38b49f1a82b8f0017aea034d6d76245e8f984306d811b677f64a020fe",
+    "passed_tasks": [
+      "count_negatives",
+      "is_anagram"
+    ],
+    "failed_tasks": [
+      "swap_pairs",
+      "truncate_text"
+    ]
+  },
+  "teacher": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "quantization": "4-bit nf4",
+    "decoding": "greedy (do_sample=False)",
+    "max_new_tokens": 192,
+    "seed_inspect": [
+      "cat buggy.py",
+      "cat test_buggy.py"
+    ],
+    "task_bundle_sha256": "01c9c950e738b4aeffdfa760f7dc983627ca5b28384e9ef636a034166254390c"
+  },
+  "train": {
+    "path": "data/terminal_tool_v37/train_mix.jsonl",
+    "rows": 248,
+    "sha256": "df52ac8faa1c432fa0071ab645e647d9709ca7807c16c5416a2d433548b8e5ae",
+    "terminal_rows": 8,
+    "terminal_rows_by_task": {
+      "count_negatives": 3,
+      "is_anagram": 5
+    },
+    "replay_rows": 160,
+    "small_rows": 80
+  },
+  "replay": {
+    "each": 20,
+    "rows": 160,
+    "sources": [
+      "time_tool",
+      "date_tool",
+      "gcd_tool",
+      "collatz_tool",
+      "fibonacci_tool",
+      "factorial_tool",
+      "prime_tool",
+      "modpow_tool"
+    ],
+    "path": "data/tool_adapter_v28_eightdomain/train_mix.jsonl"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v37/validation.jsonl",
+    "rows": 20,
+    "sha256": "ea032526009f26f2d0f73dadfe815a72cc5874ae13e6b6ca91ac6540005a5ca0",
+    "frozen_source": "data/terminal_tool_v37/validation_tasks/validation.jsonl",
+    "frozen_source_sha256": "3932d530e3fdc614da61f306205f07663b6d30b787f30ec863f93f9218814ff5",
+    "verification_path": "data/terminal_tool_v37/verification.json",
+    "verification_sha256": "13e71d75ebcb511a9d64b54d3f9399782b3e3e254a4d74a89da2438fc64de7a5",
+    "rows_per_task": {
+      "is_power_of_two": 7,
+      "longest_common_prefix": 7,
+      "git-branch": 3,
+      "sort-by-size": 3
+    },
+    "construction": "2 code trajectories x 7 steps + 2 shell trajectories x 3 steps"
+  },
+  "gate": {
+    "total": 20,
+    "fence_min": 15,
+    "exact_min": 9,
+    "rate_basis": {
+      "fence": "20/28 rounded up",
+      "exact": "12/28 rounded up"
+    },
+    "require_strictly_better_than": "v36 adapter on the same validation rows"
+  },
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "steps": 300,
+    "seq": 512,
+    "batch": 1,
+    "grad_accum": 8,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 70,
+    "init_adapter": "tmp/terminal_tool_adapter_v36/adapter",
+    "kl_ref": "tmp/terminal_tool_adapter_v36/adapter",
+    "load_4bit": true
+  }
+}

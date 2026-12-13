@@ -1,0 +1,5 @@
+[
+  "test_buggy.py::test_exact_length_unchanged",
+  "test_buggy.py::test_long_text_cut",
+  "test_buggy.py::test_short_text_unchanged"
+]

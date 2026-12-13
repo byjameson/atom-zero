@@ -1,0 +1,5 @@
+[
+  "test_buggy.py::test_empty",
+  "test_buggy.py::test_even_length",
+  "test_buggy.py::test_odd_length"
+]

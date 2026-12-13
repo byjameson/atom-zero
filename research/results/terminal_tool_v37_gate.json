@@ -1,0 +1,143 @@
+{
+  "branch": "v37 full tool-call adapter (seeded 7B teacher)",
+  "all_passed": false,
+  "reasons": [
+    "candidate_exact_below_9"
+  ],
+  "data": {
+    "train": {
+      "rows": 248,
+      "terminal_rows": 8,
+      "bad_terminal_rows": 0,
+      "sha256": "df52ac8faa1c432fa0071ab645e647d9709ca7807c16c5416a2d433548b8e5ae"
+    },
+    "validation": {
+      "rows": 20,
+      "terminal_rows": 20,
+      "bad_terminal_rows": 0,
+      "sha256": "ea032526009f26f2d0f73dadfe815a72cc5874ae13e6b6ca91ac6540005a5ca0"
+    },
+    "provenance": {
+      "path": "data/terminal_tool_v37/attempts/kaggle7b_inspect/transcripts.jsonl",
+      "sha256": "75b1eab5c619ccfe3db79c6fc67bae97f8756857bfb765ea14584f3499446499",
+      "passed": 2,
+      "frozen_source_sha256": "3932d530e3fdc614da61f306205f07663b6d30b787f30ec863f93f9218814ff5"
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "fenced": 13,
+      "exact": 4,
+      "fence_rate": 0.65,
+      "exact_rate": 0.2
+    },
+    "candidate": {
+      "fenced": 20,
+      "exact": 6,
+      "fence_rate": 1.0,
+      "exact_rate": 0.3
+    },
+    "thresholds": {
+      "fence_min": 15,
+      "exact_min": 9,
+      "total": 20
+    },
+    "candidate_failing_examples": [
+      {
+        "index": 0,
+        "expected": "ls -la",
+        "got": "sed -i 's|\"/dev/shm\", 0|\"/tmp\"', 0' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 2,
+        "expected": "cat test_buggy.py",
+        "got": "sed -i 's|return number % 2 == 0|return number > 1 and is_power_of_two(int(log2(number)))|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 3,
+        "expected": "python -m pytest test_buggy.py -q",
+        "got": "python3 -m pytest test_buggy.py -q",
+        "fenced": true
+      },
+      {
+        "index": 4,
+        "expected": "cat > buggy.py <<'PY'\ndef is_power_of_two(number):\n    \"\"\"Return True when number is a positive power of two.\"\"\"\n    if number <= 0:\n        return False\n    return number & (number - 1) == 0\nPY",
+        "got": "sed -i 's|return number % 2 == 0|return number > 0 and (number & (number - 1)) == 0|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 6,
+        "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+        "got": "sed -i 's|return number % 2 == 0|return number & (number - 1)|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 7,
+        "expected": "ls -la",
+        "got": "sed -i 's|\"/test/bad\"|\"/test/good\"|' setup.cfg",
+        "fenced": true
+      },
+      {
+        "index": 9,
+        "expected": "cat test_buggy.py",
+        "got": "sed -i 's|return words[0]|return \"\"|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 10,
+        "expected": "python -m pytest test_buggy.py -q",
+        "got": "python3 -m pytest test_buggy.py -q",
+        "fenced": true
+      },
+      {
+        "index": 11,
+        "expected": "cat > buggy.py <<'PY'\ndef longest_common_prefix(words):\n    \"\"\"Return the longest common prefix of the given words.\"\"\"\n    if not words:\n        return \"\"\n    prefix = words[0]\n    for word in words[1:]:\n        while not word.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\nPY",
+        "got": "sed -i 's|return words[0]|return words[0] if words else \"\"|' buggy.py",
+        "fenced": true
+      },
+      {
+        "index": 13,
+        "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+        "got": "sed -i 's|return words[0]|return \"\"|g' buggy.py\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+        "fenced": true
+      },
+      {
+        "index": 14,
+        "expected": "ls -la",
+        "got": "git rev-parse --verify HEAD",
+        "fenced": true
+      },
+      {
+        "index": 15,
+        "expected": "git branch --show-current",
+        "got": "git status --short",
+        "fenced": true
+      },
+      {
+        "index": 17,
+        "expected": "ls -la",
+        "got": "ls -t --block-size=gigabyte",
+        "fenced": true
+      },
+      {
+        "index": 18,
+        "expected": "ls -lS | awk 'NR>1{print $NF}' | head -3",
+        "got": "cat $(sort -nr --key=size:bytes file*)",
+        "fenced": true
+      }
+    ]
+  },
+  "gate": {
+    "total": 20,
+    "fence_min": 15,
+    "exact_min": 9,
+    "rate_basis": {
+      "fence": "20/28 rounded up",
+      "exact": "12/28 rounded up"
+    },
+    "require_strictly_better_than": "v36 adapter on the same validation rows"
+  },
+  "verdict": "v37 format gate rejected or incomplete"
+}

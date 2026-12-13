@@ -3,10 +3,14 @@
 The stronger teacher is Qwen/Qwen2.5-Coder-7B-Instruct loaded in 4-bit nf4
 (fallback: Qwen/Qwen2.5-Coder-3B-Instruct only if the 7B cannot load).  Each
 task starts as a disposable directory containing only buggy.py and
-test_buggy.py, every turn must be exactly one fenced bash command, commands run
-locally with a 30 second timeout, and a hidden pytest run after every turn
-records whether the tests pass.  Every trajectory, including failures, is kept.
-All frozen task files are embedded below; the kernel needs no dataset.
+test_buggy.py.  Two setup observations (``cat buggy.py`` and
+``cat test_buggy.py``) are executed with the same 30 second timeout and placed
+in the teacher's history before its first turn, matching ``--seed-inspect`` in
+research/generate_teacher_loop_v37.py.  Every turn must be exactly one fenced
+bash command, commands run locally with a 30 second timeout, and a hidden
+pytest run after every turn records whether the tests pass.  Every trajectory,
+including failures, is kept.  All frozen task files are embedded below; the
+kernel needs no dataset.
 """
 from __future__ import annotations
 
@@ -32,6 +36,7 @@ MAX_TURNS = 8
 COMMAND_TIMEOUT = 30
 VERIFY_TIMEOUT = 30
 OUTPUT_LIMIT = 4000
+SEED_INSPECT = ("cat buggy.py", "cat test_buggy.py")
 REQUESTED_MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"
 FALLBACK_MODEL = "Qwen/Qwen2.5-Coder-3B-Instruct"
 
@@ -266,6 +271,19 @@ def run_task(name: str, files: dict, tokenizer, model,
     print(f"{name}: initial pass={initial_ok}", flush=True)
 
     history: list[tuple[str, str]] = []
+    setup_steps = []
+    for seed_command in SEED_INSPECT:
+        seed_code, seed_out = run_bash(seed_command, task_dir)
+        seed_shown = seed_out[:OUTPUT_LIMIT]
+        history.append((seed_command, seed_shown))
+        setup_steps.append({
+            "command": seed_command,
+            "exit_code": seed_code,
+            "output": seed_shown,
+            "ssh_error": None,
+        })
+        print(f"{name} setup: cmd={seed_command!r} exit={seed_code}",
+              flush=True)
     steps = []
     marker_seen = False
     parse_error = None
@@ -391,7 +409,7 @@ def run_task(name: str, files: dict, tokenizer, model,
         },
         "initial_tests_passed": initial_ok,
         "initial_verify_output": initial_out[:1000],
-        "setup_steps": [],
+        "setup_steps": setup_steps,
         "steps": steps,
         "turns_used": len(steps),
         "marker_seen": marker_seen,
@@ -422,6 +440,7 @@ def build_summary(transcripts: list[dict], load_info: dict,
         "max_new_tokens": MAX_NEW_TOKENS,
         "prompt_style": "embedded",
         "seed_ls": False,
+        "seed_inspect": list(SEED_INSPECT),
         "parse_policy": "strict_single_fence",
         "max_turns": MAX_TURNS,
         "command_timeout_seconds": COMMAND_TIMEOUT,

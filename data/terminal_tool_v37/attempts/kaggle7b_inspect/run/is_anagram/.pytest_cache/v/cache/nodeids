@@ -1,0 +1,5 @@
+[
+  "test_buggy.py::test_case_insensitive",
+  "test_buggy.py::test_not_anagram",
+  "test_buggy.py::test_simple_anagram"
+]

@@ -1,0 +1,150 @@
+{
+  "adapter": "tmp\\terminal_tool_adapter_v37\\adapter",
+  "total": 20,
+  "fenced": 20,
+  "exact": 6,
+  "fence_rate": 1.0,
+  "exact_rate": 0.3,
+  "results": [
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's|\"/dev/shm\", 0|\"/tmp\"', 0' buggy.py",
+      "raw": " ```bash\nsed -i 's|\"/dev/shm\", 0|\"/tmp\"', 0' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's|return number % 2 == 0|return number > 1 and is_power_of_two(int(log2(number)))|' buggy.py",
+      "raw": " ```bash\nsed -i 's|return number % 2 == 0|return number > 1 and is_power_of_two(int(log2(number)))|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef is_power_of_two(number):\n    \"\"\"Return True when number is a positive power of two.\"\"\"\n    if number <= 0:\n        return False\n    return number & (number - 1) == 0\nPY",
+      "got": "sed -i 's|return number % 2 == 0|return number > 0 and (number & (number - 1)) == 0|' buggy.py",
+      "raw": "```bash\nsed -i 's|return number % 2 == 0|return number > 0 and (number & (number - 1)) == 0|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "sed -i 's|return number % 2 == 0|return number & (number - 1)|' buggy.py",
+      "raw": " The problem was that `is_power_of_two` used an incorrect formula; it should have been `number & (number - 1)` instead. I changed that and ran the tests again. Now they both pass.```bash\nsed -i 's|return number % 2 == 0|return number & (number - 1)|' buggy.py```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "sed -i 's|\"/test/bad\"|\"/test/good\"|' setup.cfg",
+      "raw": " ```bash\nsed -i 's|\"/test/bad\"|\"/test/good\"|' setup.cfg\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat buggy.py",
+      "got": "cat buggy.py",
+      "raw": " ```bash\ncat buggy.py\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "cat test_buggy.py",
+      "got": "sed -i 's|return words[0]|return \"\"|' buggy.py",
+      "raw": " ```bash\nsed -i 's|return words[0]|return \"\"|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python3 -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython3 -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "cat > buggy.py <<'PY'\ndef longest_common_prefix(words):\n    \"\"\"Return the longest common prefix of the given words.\"\"\"\n    if not words:\n        return \"\"\n    prefix = words[0]\n    for word in words[1:]:\n        while not word.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\nPY",
+      "got": "sed -i 's|return words[0]|return words[0] if words else \"\"|' buggy.py",
+      "raw": " ```bash\nsed -i 's|return words[0]|return words[0] if words else \"\"|' buggy.py\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "python -m pytest test_buggy.py -q",
+      "got": "python -m pytest test_buggy.py -q",
+      "raw": " ```bash\npython -m pytest test_buggy.py -q\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "sed -i 's|return words[0]|return \"\"|g' buggy.py\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " The longest common prefix function now passes all tests.```bash\nsed -i 's|return words[0]|return \"\"|g' buggy.py\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -la",
+      "got": "git rev-parse --verify HEAD",
+      "raw": " ```bash\ngit rev-parse --verify HEAD\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "git branch --show-current",
+      "got": "git status --short",
+      "raw": " ```bash\ngit status --short\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    },
+    {
+      "expected": "ls -la",
+      "got": "ls -t --block-size=gigabyte",
+      "raw": " ```bash\nls -t --block-size=gigabyte\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "ls -lS | awk 'NR>1{print $NF}' | head -3",
+      "got": "cat $(sort -nr --key=size:bytes file*)",
+      "raw": " ```bash\ncat $(sort -nr --key=size:bytes file*)\n```",
+      "fenced": true,
+      "exact": false
+    },
+    {
+      "expected": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "got": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+      "raw": " ```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```",
+      "fenced": true,
+      "exact": true
+    }
+  ]
+}

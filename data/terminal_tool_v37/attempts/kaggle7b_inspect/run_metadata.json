@@ -1,0 +1,57 @@
+{
+  "kernel_ref": "gkhanava/atom-zero-v37-teacher-7b-inspect",
+  "kernel_version": 1,
+  "kernel_url": "https://www.kaggle.com/code/gkhanava/atom-zero-v37-teacher-7b-inspect",
+  "kernel_status": "KernelWorkerStatus.COMPLETE",
+  "hardware": "Kaggle Tesla T4 (15.64 GB), GPU enabled, internet enabled, no dataset sources",
+  "requested_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "loaded_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "fallback_used": false,
+  "quantization": "4-bit nf4 (double quant, float16 compute)",
+  "decoding": "greedy (do_sample=False)",
+  "max_new_tokens": 192,
+  "max_turns": 8,
+  "command_timeout_seconds": 30,
+  "seed_inspect": [
+    "cat buggy.py",
+    "cat test_buggy.py"
+  ],
+  "tasks": [
+    "count_negatives",
+    "is_anagram",
+    "swap_pairs",
+    "truncate_text"
+  ],
+  "transcripts": 4,
+  "kept": 4,
+  "passed": 2,
+  "failed": 2,
+  "passed_tasks": [
+    "count_negatives",
+    "is_anagram"
+  ],
+  "failed_tasks": [
+    "swap_pairs",
+    "truncate_text"
+  ],
+  "status_counts": {
+    "passed": 2,
+    "turn_limit": 2
+  },
+  "marker_seen": 2,
+  "parse_errors": 0,
+  "format_violations": 0,
+  "task_bundle_sha256": "01c9c950e738b4aeffdfa760f7dc983627ca5b28384e9ef636a034166254390c",
+  "transcripts_sha256": "75b1eab5c619ccfe3db79c6fc67bae97f8756857bfb765ea14584f3499446499",
+  "manifest_sha256": "235d88e2ed8320ad22982864c2d5b74567dfcea7caa92741e94c5fc9ccfe3443",
+  "kernel_elapsed_seconds": 298.769,
+  "kernel_created_at": "2026-12-13T18:26:15Z",
+  "independent_pytest_recheck": "All 4 final sources were re-run locally against the frozen test_buggy.py; pass/fail matched the transcripts (2 passed, 2 failed).",
+  "files": [
+    "transcripts.jsonl",
+    "transcripts_summary.json",
+    "manifest.json",
+    "kernel.log",
+    "final_sources/"
+  ]
+}
