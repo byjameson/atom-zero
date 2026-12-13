@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -67,8 +68,11 @@ def main(argv=None) -> int:
         raise SystemExit("no accepted tool-adapter entries")
     payload = {"schema": 1, "tools": tools}
     out = Path(args.out)
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
+    os.replace(tmp, out)
     print(json.dumps({"out": str(out), "tools": [
         {"name": tool["name"], "sha256": tool["code_sha256"]}
         for tool in tools]}, indent=2))
