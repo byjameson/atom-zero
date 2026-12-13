@@ -1,0 +1,213 @@
+{
+  "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "split": "factorial_discovery",
+  "total": 20,
+  "passed": 0,
+  "rate": 0.0,
+  "strict_passed": 0,
+  "strict_rate": 0.0,
+  "lenient_passed": 0,
+  "lenient_rate": 0.0,
+  "rows": [
+    {
+      "id": "factorial-discovery-000",
+      "prompt": "What is 35 factorial? End with 'Answer: <integer>'.",
+      "output": "35 factorial is 103,267,269,680,000.",
+      "final": null,
+      "lenient": 0,
+      "expected": 10333147966386144929666651337523200000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-001",
+      "prompt": "What is 112 factorial? End with 'Answer: <integer>'.",
+      "output": "112! ends in 304 digits.",
+      "final": null,
+      "lenient": 304,
+      "expected": 197450685722107402353682037275992488341277868034975337796656295094902858969771811440894224355027779366597957338237853638272334919686385621811850780464277094400000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-002",
+      "prompt": "What is 142 factorial? End with 'Answer: <integer>'.",
+      "output": "142 factorial ends in 30536952781013232322303598255042932593599999999999999999999999999999999999999999999999999",
+      "final": null,
+      "lenient": 30536952781013232322303598255042932593599999999999999999999999999999999999999999999999999,
+      "expected": 269536413788816277658850750803729026709400851689139611079208959973446471469886705721287973193419489734024361060974102771686730776482217285444779897586125484868294790044340222989800738079091821598557128192667156480000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-003",
+      "prompt": "What is 76 factorial? End with 'Answer: <integer>'.",
+      "output": "76 factorial ends in 120,305,984,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,00",
+      "final": null,
+      "lenient": 0,
+      "expected": 1885494701666050254987932260861146558230394535379329335672487982961844043495537923117729972224000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-004",
+      "prompt": "What is 123 factorial? End with 'Answer: <integer>'.",
+      "output": "123 factorial ends in 40158762948235240000000000000000000000000000000000000000000000000000000000000000000000000",
+      "final": null,
+      "lenient": 40158762948235240000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": 12146304367025329675766243241881295855454217088483382315328918161829235892362167668831156960612640202170735835221294047782591091570411651472186029519906261646730733907419814952960000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-005",
+      "prompt": "What is 124 factorial? End with 'Answer: <integer>'.",
+      "output": "124 factorial ends in 30889675284850000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "final": null,
+      "lenient": 30889675284850000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": 1506141741511140879795014161993280686076322918971939407100785852066825250652908790935063463115967385069171243567440461925041295354731044782551067660468376444194611004520057054167040000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-006",
+      "prompt": "What is 97 factorial? End with 'Answer: <integer>'.",
+      "output": "97 factorial ends in 130,654,528,710,947,465,642,374,202,485,606,297,698,204,151,060,942,171,722,458,590,808,81",
+      "final": null,
+      "lenient": 81,
+      "expected": 96192759682482119853328425949563698712343813919172976158104477319333745612481875498805879175589072651261284189679678167647067832320000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-007",
+      "prompt": "What is 56 factorial? End with 'Answer: <integer>'.",
+      "output": "56 factorial is 12870 years long.",
+      "final": null,
+      "lenient": 12870,
+      "expected": 710998587804863451854045647463724949736497978881168458687447040000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-008",
+      "prompt": "What is 114 factorial? End with 'Answer: <integer>'.",
+      "output": "114! ends in 28 zeros.",
+      "final": null,
+      "lenient": 28,
+      "expected": 2543559733472187557120132004189335234812341496026552301496526393412538629248600474981599398141467853800514886431180030568224218435400019580180261753940817530060800000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-009",
+      "prompt": "What is 84 factorial? End with 'Answer: <integer>'.",
+      "output": "84 factorial is 2953760000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "final": null,
+      "lenient": 2953760000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": 3314240134565353266999387579130131288000666286242049487118846032383059131291716864129885722968716753156177920000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-010",
+      "prompt": "What is 147 factorial? End with 'Answer: <integer>'.",
+      "output": "147! ends in 28 zeros.",
+      "final": null,
+      "lenient": 28,
+      "expected": 17272458904546389112034986593086202319334765035978978227990923221833190980363201642519673042105118551719302218618675314155228928653088005461743741821126448568517622617974417718521481737240752909004600275325629858346067558400000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-011",
+      "prompt": "What is 187 factorial? End with 'Answer: <integer>'.",
+      "output": "187! ends in 24 zeros.",
+      "final": null,
+      "lenient": 24,
+      "expected": 1433892455022788821362411127495946012403668933039287545215115199337602964773818145784151672759549608273740254970462797495535765682446304005511052113773441032759676641852067662811956951892586273667930878481302729284836360617897032589330798322033527247289237625529359545172932939147289667431707397062656000000000000000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-012",
+      "prompt": "What is 53 factorial? End with 'Answer: <integer>'.",
+      "output": "53 factorial is 120,447,968,500,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000",
+      "final": null,
+      "lenient": 0,
+      "expected": 4274883284060025564298013753389399649690343788366813724672000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-013",
+      "prompt": "What is 185 factorial? End with 'Answer: <integer>'.",
+      "output": "185 factorial is 690,693,720,411,616,600,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,00",
+      "final": null,
+      "lenient": 0,
+      "expected": 41225129521671807870807059039041631085149471940638478098301282253395519658841301414069106801206072344136054711358254197445108552770004715240959465061625008129482969405211536507732647688246399679947411836044584247163370726752257851455660925824665840011765787635252703846039127685219069272373854208000000000000000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-014",
+      "prompt": "What is 51 factorial? End with 'Answer: <integer>'.",
+      "output": "51! ends in 24 zeros.",
+      "final": null,
+      "lenient": 24,
+      "expected": 1551118753287382280224243016469303211063259720016986112000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-015",
+      "prompt": "What is 14 factorial? End with 'Answer: <integer>'.",
+      "output": "14 factorial is 8710905600.",
+      "final": null,
+      "lenient": 8710905600,
+      "expected": 87178291200,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-016",
+      "prompt": "What is 126 factorial? End with 'Answer: <integer>'.",
+      "output": "126! ends in 540 digits.",
+      "final": null,
+      "lenient": 540,
+      "expected": 23721732428800468856771473051394170805702085973808045661837377170052497697783313457227249544076486314839447086187187275319400401837013955325179315652376928996065123321190898603130880000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-017",
+      "prompt": "What is 140 factorial? End with 'Answer: <integer>'.",
+      "output": "140! ends in 28 zeros.",
+      "final": null,
+      "lenient": 28,
+      "expected": 13462012475717524605876073858941615558355851148193967190051391468057460367090535696797920946629681836680869097041958983702264048370902871114013579941370766400374327741701139895604871545254810788060989321379840000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-018",
+      "prompt": "What is 115 factorial? End with 'Answer: <integer>'.",
+      "output": "115! ends in 24 zeros.",
+      "final": null,
+      "lenient": 24,
+      "expected": 292509369349301569068815180481773552003419272043053514672100535242441942363589054622883930786268803187059211939585703515345785120071002251720730101703194015956992000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "factorial-discovery-019",
+      "prompt": "What is 153 factorial? End with 'Answer: <integer>'.",
+      "output": "153! ends in 24 zeros.",
+      "final": null,
+      "lenient": 24,
+      "expected": 200634390509568239477828874698911718566246149616161171934231099284840946025238092339613294062603588435530393145048663047173051913507711632216305667129554900620296603188543122491838966881134795135997316305640071571629943041039657861120000000000000000000000000000000000000,
+      "passed": false,
+      "lenient_passed": false
+    }
+  ]
+}

@@ -28,6 +28,7 @@ FUNCTIONS = {
     "gcd_integer": "gcd",
     "collatz_integer": "collatz_steps",
     "fibonacci_integer": "fib",
+    "factorial_integer": "factorial",
 }
 HOLDOUTS = {
     "time_add_minutes": "holdout17",
@@ -35,6 +36,7 @@ HOLDOUTS = {
     "gcd_integer": "holdout21",
     "collatz_integer": "holdout22",
     "fibonacci_integer": "holdout23",
+    "factorial_integer": "holdout24",
 }
 
 
@@ -56,7 +58,8 @@ def main(argv=None) -> int:
                                            "multi-tool-adapter",
                                            "three-domain-adapter",
                                            "four-domain-adapter",
-                                           "five-domain-adapter"):
+                                           "five-domain-adapter",
+                                           "six-domain-adapter"):
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:

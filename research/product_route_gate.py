@@ -237,6 +237,35 @@ def _run(args) -> int:
             reasons.append("fibonacci_discovery_row_count")
     else:
         reasons.append("fibonacci_discovery_missing")
+    six_manifest_path = data_dir / "sixdomain_holdouts_manifest.json"
+    if six_manifest_path.is_file():
+        six_manifest = json.loads(
+            six_manifest_path.read_text(encoding="utf-8"))
+    else:
+        six_manifest = {}
+        reasons.append("sixdomain_holdouts_manifest_missing")
+    holdout24_path = data_dir / "holdout24.jsonl"
+    if holdout24_path.is_file():
+        expected = (six_manifest.get("holdout24") or {})
+        actual = hashlib.sha256(holdout24_path.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("holdout24_hash_mismatch")
+        if len([line for line in holdout24_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
+            reasons.append("holdout24_row_count")
+    else:
+        reasons.append("holdout24_missing")
+    fact_discovery = data_dir / "factorial_discovery.jsonl"
+    if fact_discovery.is_file():
+        expected = (six_manifest.get("factorial_discovery") or {})
+        actual = hashlib.sha256(fact_discovery.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("factorial_discovery_hash_mismatch")
+        if len([line for line in fact_discovery.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 20:
+            reasons.append("factorial_discovery_row_count")
+    else:
+        reasons.append("factorial_discovery_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("add_minutes", "holdout19.jsonl", "time"),
@@ -244,7 +273,8 @@ def _run(args) -> int:
             ("weekday_of", "holdout20.jsonl", "date"),
             ("gcd", "holdout21.jsonl", "gcd"),
             ("collatz_steps", "holdout22.jsonl", "collatz"),
-            ("fib", "holdout23.jsonl", "fibonacci")):
+            ("fib", "holdout23.jsonl", "fibonacci"),
+            ("factorial", "holdout24.jsonl", "factorial")):
         if function not in tools:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
@@ -321,7 +351,8 @@ def _run(args) -> int:
                     ("weekday_of", "holdout20.jsonl", "date"),
                     ("gcd", "holdout21.jsonl", "gcd"),
                     ("collatz_steps", "holdout22.jsonl", "collatz"),
-                    ("fib", "holdout23.jsonl", "fibonacci")):
+                    ("fib", "holdout23.jsonl", "fibonacci"),
+                    ("factorial", "holdout24.jsonl", "factorial")):
                 if function not in tools:
                     continue
                 path = ROOT / "data" / "skills_v26" / filename

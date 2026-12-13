@@ -19,7 +19,9 @@ from atomzero.accepted_tools import (
 from atomzero.tool_registry import code_sha256
 from research.tool_adapter_v26_fivedomain import FIB_CODES
 from research.tool_adapter_v26_fourdomain import COLLATZ_CODES
+from research.tool_adapter_v26_sixdomain import FACT_CODES
 from research.tool_adapter_v26_threedomain import GCD_CODES
+from research.factorial_tool_tests import factorial as factorial_value
 from research.fibonacci_tool_tests import fib as fib_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -261,6 +263,32 @@ def test_fibonacci_route_with_temp_package(tmp_path):
         "What is F(350) in the Fibonacci sequence, where F(0)=0 "
         "and F(1)=1? End with 'Answer: <integer>'.", tools)
     assert routed["answer"] == f"Answer: {fib_value(350)}"
+
+
+def test_factorial_route_with_temp_package(tmp_path):
+    payload = {"schema": 1, "tools": [{
+        "name": "factorial_integer", "function": "factorial", "version": 7,
+        "code": FACT_CODES[0],
+        "code_sha256": code_sha256(FACT_CODES[0]),
+        "provenance": {"stage": "six-domain-adapter"},
+    }]}
+    path = tmp_path / "accepted_tools.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    tools = load_tools(path)
+    routed = route_accepted_tool(
+        "What is 10 factorial? End with 'Answer: <integer>'.", tools)
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: 3628800"
+    assert routed["kind"] == "factorial_integer"
+    assert route_accepted_tool(
+        "What is 0 factorial? End with 'Answer: <integer>'.", tools)[
+        "answer"] == "Answer: 1"
+    assert route_accepted_tool(
+        "What is -1 factorial? End with 'Answer: <integer>'.", tools)[
+        "handled"] is False
+    routed = route_accepted_tool(
+        "What is 200 factorial? End with 'Answer: <integer>'.", tools)
+    assert routed["answer"] == f"Answer: {factorial_value(200)}"
 
 
 def test_tampered_code_is_rejected(tmp_path):

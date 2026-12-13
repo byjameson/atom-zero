@@ -1,0 +1,14 @@
+{
+  "factorial_discovery": {
+    "path": "data/skills_v26/factorial_discovery.jsonl",
+    "rows": 20,
+    "sha256": "070e81f4c4b1ed34fe48a3a1c77941bb0fe3656980bcfdebdc2c50cda728d4cc",
+    "seed": 54
+  },
+  "holdout24": {
+    "path": "data/skills_v26/holdout24.jsonl",
+    "rows": 100,
+    "sha256": "c95a624d9b4c2424d679d23af910668f1883acff4a0474292044ad4b4fccd05d",
+    "seed": 55
+  }
+}

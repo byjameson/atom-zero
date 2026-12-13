@@ -39,6 +39,9 @@ _FIB_RE = re.compile(
     r"\s*What is F\((0|[1-9]\d*)\) in the Fibonacci sequence, where "
     r"F\(0\)=0 and F\(1\)=1\?\s*End with 'Answer: <integer>'\.?\s*$",
     re.IGNORECASE)
+_FACT_RE = re.compile(
+    r"\s*What is (0|[1-9]\d*) factorial\?\s*"
+    r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -156,6 +159,10 @@ def route_accepted_tool(prompt: str,
         if match and "fib" in loaded:
             return _answer(loaded["fib"],
                            loaded["fib"]["fn"](int(match.group(1))))
+        match = _FACT_RE.fullmatch(text)
+        if match and "factorial" in loaded:
+            return _answer(loaded["factorial"],
+                           loaded["factorial"]["fn"](int(match.group(1))))
     except Exception as exc:
         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"handled": False}
