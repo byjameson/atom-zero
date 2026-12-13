@@ -16,6 +16,8 @@ from atomzero.accepted_tools import (
     load_tools,
     route_accepted_tool,
 )
+from atomzero.tool_registry import code_sha256
+from research.tool_adapter_v26_threedomain import GCD_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "tool_registry"
@@ -149,6 +151,27 @@ def test_bundled_hashes_match_registry():
         assert entry["status"] == "accepted"
         assert entry["code"] == item["code"]
         assert entry["code_sha256"] == item["code_sha256"]
+
+
+def test_gcd_route_with_temp_package(tmp_path):
+    payload = {"schema": 1, "tools": [{
+        "name": "gcd_integer", "function": "gcd", "version": 4,
+        "code": GCD_CODES[0],
+        "code_sha256": code_sha256(GCD_CODES[0]),
+        "provenance": {"stage": "three-domain-adapter"},
+    }]}
+    path = tmp_path / "accepted_tools.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    tools = load_tools(path)
+    routed = route_accepted_tool(
+        "What is the greatest common divisor of 84 and 132? "
+        "End with 'Answer: <integer>'.", tools)
+    assert routed["handled"] is True
+    assert routed["answer"] == "Answer: 12"
+    assert routed["kind"] == "gcd_integer"
+    assert route_accepted_tool(
+        "What is the greatest common divisor of 0 and 5? "
+        "End with 'Answer: <integer>'.", tools)["handled"] is False
 
 
 def test_tampered_code_is_rejected(tmp_path):

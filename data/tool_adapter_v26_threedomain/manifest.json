@@ -1,0 +1,10 @@
+{
+  "path": "data/tool_adapter_v26_threedomain/train_mix.jsonl",
+  "rows": 650,
+  "sha256": "2f20e7be1be2bdc045013c5bb3941a247d3995da835f12f01b568f1fe2cf6cb4",
+  "gcd_rows": 300,
+  "time_replay": 100,
+  "date_replay": 100,
+  "other_rows": 150,
+  "seed": 45
+}

@@ -29,6 +29,9 @@ _TIME_RE = re.compile(
 _DATE_RE = re.compile(
     r"\s*What day of the week is (\d{4}-\d{2}-\d{2})\?\s*"
     r"End with 'Answer: Weekday'\.?\s*$", re.IGNORECASE)
+_GCD_RE = re.compile(
+    r"\s*What is the greatest common divisor of ([1-9]\d*) and "
+    r"([1-9]\d*)\?\s*End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -105,6 +108,10 @@ def _default_tools() -> dict[str, dict]:
 
 
 def _answer(tool: dict, value) -> dict:
+    if isinstance(value, bool) or value is None:
+        raise AcceptedToolError(f"{tool['name']}: invalid result")
+    if isinstance(value, int):
+        value = str(value)
     if not isinstance(value, str) or not value.strip():
         raise AcceptedToolError(f"{tool['name']}: empty result")
     return {"handled": True, "kind": tool["name"], "tool": tool["name"],
@@ -128,6 +135,11 @@ def route_accepted_tool(prompt: str,
         if match and "weekday_of" in loaded:
             return _answer(loaded["weekday_of"],
                            loaded["weekday_of"]["fn"](match.group(1)))
+        match = _GCD_RE.fullmatch(text)
+        if match and "gcd" in loaded:
+            return _answer(loaded["gcd"],
+                           loaded["gcd"]["fn"](int(match.group(1)),
+                                               int(match.group(2))))
     except Exception as exc:
         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"handled": False}

@@ -145,11 +145,30 @@ def _run(args) -> int:
         if len([line for line in path.read_text(
                 encoding="utf-8").splitlines() if line.strip()]) != 100:
             reasons.append(f"{name}_row_count")
+    three_manifest_path = data_dir / "threedomain_holdouts_manifest.json"
+    if three_manifest_path.is_file():
+        three_manifest = json.loads(
+            three_manifest_path.read_text(encoding="utf-8"))
+    else:
+        three_manifest = {}
+        reasons.append("threedomain_holdouts_manifest_missing")
+    holdout21_path = data_dir / "holdout21.jsonl"
+    if holdout21_path.is_file():
+        expected = (three_manifest.get("holdout21") or {})
+        actual = hashlib.sha256(holdout21_path.read_bytes()).hexdigest()
+        if actual != expected.get("sha256"):
+            reasons.append("holdout21_hash_mismatch")
+        if len([line for line in holdout21_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
+            reasons.append("holdout21_row_count")
+    else:
+        reasons.append("holdout21_missing")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
             ("add_minutes", "holdout19.jsonl", "time"),
             ("weekday_of", "holdout18.jsonl", "date"),
-            ("weekday_of", "holdout20.jsonl", "date")):
+            ("weekday_of", "holdout20.jsonl", "date"),
+            ("gcd", "holdout21.jsonl", "gcd")):
         if function not in tools:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
@@ -220,7 +239,8 @@ def _run(args) -> int:
                 ("add_minutes", "holdout17.jsonl", "time"),
                 ("add_minutes", "holdout19.jsonl", "time"),
                 ("weekday_of", "holdout18.jsonl", "date"),
-                ("weekday_of", "holdout20.jsonl", "date")):
+                ("weekday_of", "holdout20.jsonl", "date"),
+                ("gcd", "holdout21.jsonl", "gcd")):
             if function not in tools:
                 continue
             path = ROOT / "data" / "skills_v26" / filename

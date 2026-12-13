@@ -1,0 +1,14 @@
+{
+  "gcd_discovery": {
+    "path": "data/skills_v26/gcd_discovery.jsonl",
+    "rows": 20,
+    "sha256": "fc61d143bf878c423e45cbf44729885b1ddaa8b6e62210c2e0f14fe4235411d5",
+    "seed": 42
+  },
+  "holdout21": {
+    "path": "data/skills_v26/holdout21.jsonl",
+    "rows": 100,
+    "sha256": "50898907504f78090eccb231c3358908c0d87e4e745ecdccc6bf5cf1b385f0d3",
+    "seed": 44
+  }
+}

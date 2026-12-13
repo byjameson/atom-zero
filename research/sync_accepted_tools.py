@@ -1,4 +1,5 @@
-"""Copy accepted tool-adapter or multi-tool-adapter tools into the package.
+"""Copy accepted tool-adapter, multi-tool-adapter or three-domain-adapter tools
+into the package.
 
 Only entries with ``status == accepted`` and a supported provenance stage are
 copied. Canonical tool names are mapped to their runtime functions; archive or
@@ -24,10 +25,12 @@ from atomzero.tool_registry import ToolRegistry, code_sha256  # noqa: E402
 FUNCTIONS = {
     "time_add_minutes": "add_minutes",
     "date_weekday": "weekday_of",
+    "gcd_integer": "gcd",
 }
 HOLDOUTS = {
     "time_add_minutes": "holdout17",
     "date_weekday": "holdout18",
+    "gcd_integer": "holdout21",
 }
 
 
@@ -46,7 +49,8 @@ def main(argv=None) -> int:
         if entry.get("status") != "accepted":
             continue
         if provenance.get("stage") not in ("tool-adapter",
-                                           "multi-tool-adapter"):
+                                           "multi-tool-adapter",
+                                           "three-domain-adapter"):
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:

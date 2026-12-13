@@ -1,0 +1,213 @@
+{
+  "model": "byjameson/atom-zero-1.5b-instruction-v11b-s23",
+  "split": "gcd_discovery",
+  "total": 20,
+  "passed": 0,
+  "rate": 0.0,
+  "strict_passed": 0,
+  "strict_rate": 0.0,
+  "lenient_passed": 4,
+  "lenient_rate": 0.2,
+  "rows": [
+    {
+      "id": "gcd-discovery-000",
+      "prompt": "What is the greatest common divisor of 1836 and 421? End with 'Answer: <integer>'.",
+      "output": "The GCD of 1836 and 421 is 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": true
+    },
+    {
+      "id": "gcd-discovery-001",
+      "prompt": "What is the greatest common divisor of 4518 and 4024? End with 'Answer: <integer>'.",
+      "output": "The GCD of 4518 and 4024 is 36.",
+      "final": null,
+      "lenient": 36,
+      "expected": 2,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-002",
+      "prompt": "What is the greatest common divisor of 3669 and 2298? End with 'Answer: <integer>'.",
+      "output": "The GCD of 3669 and 2298 is 137.",
+      "final": null,
+      "lenient": 137,
+      "expected": 3,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-003",
+      "prompt": "What is the greatest common divisor of 1691 and 8947? End with 'Answer: <integer>'.",
+      "output": "The GCD of 1691 and 8947 is 31.",
+      "final": null,
+      "lenient": 31,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-004",
+      "prompt": "What is the greatest common divisor of 1436 and 9686? End with 'Answer: <integer>'.",
+      "output": "The GCD of 1436 and 9686 is 2.",
+      "final": null,
+      "lenient": 2,
+      "expected": 2,
+      "passed": false,
+      "lenient_passed": true
+    },
+    {
+      "id": "gcd-discovery-005",
+      "prompt": "What is the greatest common divisor of 6924 and 532? End with 'Answer: <integer>'.",
+      "output": "The GCD of 6924 and 532 is 84.",
+      "final": null,
+      "lenient": 84,
+      "expected": 4,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-006",
+      "prompt": "What is the greatest common divisor of 500 and 1547? End with 'Answer: <integer>'.",
+      "output": "The GCD of 500 and 1547 is 13.",
+      "final": null,
+      "lenient": 13,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-007",
+      "prompt": "What is the greatest common divisor of 3594 and 3823? End with 'Answer: <integer>'.",
+      "output": "The GCD of 3594 and 3823 is 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": true
+    },
+    {
+      "id": "gcd-discovery-008",
+      "prompt": "What is the greatest common divisor of 8291 and 9875? End with 'Answer: <integer>'.",
+      "output": "The GCD of 8291 and 9875 is 34.",
+      "final": null,
+      "lenient": 34,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-009",
+      "prompt": "What is the greatest common divisor of 446 and 9207? End with 'Answer: <integer>'.",
+      "output": "The GCD of 446 and 9207 is 13.",
+      "final": null,
+      "lenient": 13,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-010",
+      "prompt": "What is the greatest common divisor of 3269 and 8940? End with 'Answer: <integer>'.",
+      "output": "The GCD of 3269 and 8940 is 13.",
+      "final": null,
+      "lenient": 13,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-011",
+      "prompt": "What is the greatest common divisor of 6885 and 3623? End with 'Answer: <integer>'.",
+      "output": "The GCD of 6885 and 3623 is 1.",
+      "final": null,
+      "lenient": 1,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": true
+    },
+    {
+      "id": "gcd-discovery-012",
+      "prompt": "What is the greatest common divisor of 7371 and 9666? End with 'Answer: <integer>'.",
+      "output": "The GCD of 7371 and 9666 is 243.",
+      "final": null,
+      "lenient": 243,
+      "expected": 27,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-013",
+      "prompt": "What is the greatest common divisor of 4569 and 118? End with 'Answer: <integer>'.",
+      "output": "The GCD of 4569 and 118 is 3.",
+      "final": null,
+      "lenient": 3,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-014",
+      "prompt": "What is the greatest common divisor of 2627 and 6936? End with 'Answer: <integer>'.",
+      "output": "The GCD of 2627 and 6936 is 13.",
+      "final": null,
+      "lenient": 13,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-015",
+      "prompt": "What is the greatest common divisor of 5586 and 4564? End with 'Answer: <integer>'.",
+      "output": "The GCD of 5586 and 4564 is 2.",
+      "final": null,
+      "lenient": 2,
+      "expected": 14,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-016",
+      "prompt": "What is the greatest common divisor of 2559 and 3539? End with 'Answer: <integer>'.",
+      "output": "The GCD of 2559 and 3539 is 137.",
+      "final": null,
+      "lenient": 137,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-017",
+      "prompt": "What is the greatest common divisor of 5526 and 1686? End with 'Answer: <integer>'.",
+      "output": "The GCD of 5526 and 1686 is 342.",
+      "final": null,
+      "lenient": 342,
+      "expected": 6,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-018",
+      "prompt": "What is the greatest common divisor of 1531 and 6236? End with 'Answer: <integer>'.",
+      "output": "The GCD of 1531 and 6236 is 47.",
+      "final": null,
+      "lenient": 47,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    },
+    {
+      "id": "gcd-discovery-019",
+      "prompt": "What is the greatest common divisor of 1596 and 5893? End with 'Answer: <integer>'.",
+      "output": "The GCD of 1596 and 5893 is 23.",
+      "final": null,
+      "lenient": 23,
+      "expected": 1,
+      "passed": false,
+      "lenient_passed": false
+    }
+  ]
+}

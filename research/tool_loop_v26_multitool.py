@@ -114,9 +114,13 @@ def evaluate_holdout(record: dict, holdout: list[dict]) -> dict | None:
                 minutes = int(re.search(r"plus (\d+) minutes",
                                         prompt).group(1))
                 got = fn(value, minutes)
-            else:
+            elif record["domain"] == "date":
                 value = re.findall(r"(\d{4}-\d{2}-\d{2})", prompt)[0]
                 got = fn(value)
+            else:
+                match = re.search(
+                    r"greatest common divisor of (\d+) and (\d+)", prompt)
+                got = fn(int(match.group(1)), int(match.group(2)))
         except Exception as exc:
             got = f"{type(exc).__name__}: {exc}"
         expected = row["check"]["value"]

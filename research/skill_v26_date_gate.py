@@ -112,9 +112,15 @@ def holdout_rows(path: Path, kind: str, function: str,
             minutes = int(re.search(r"plus (\d+) minutes",
                                     row["prompt"]).group(1))
             got = tools[function]["fn"](value, minutes)
-        else:
+        elif kind == "date":
             value = re.findall(r"(\d{4}-\d{2}-\d{2})", row["prompt"])[0]
             got = tools[function]["fn"](value)
+        else:
+            match = re.search(
+                r"greatest common divisor of (\d+) and (\d+)",
+                row["prompt"])
+            got = tools[function]["fn"](int(match.group(1)),
+                                        int(match.group(2)))
         rows.append({"id": row["id"], "prompt": row["prompt"],
                      "got": got, "expected": row["check"]["value"],
                      "passed": got == row["check"]["value"]})
