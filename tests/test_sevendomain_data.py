@@ -71,6 +71,8 @@ def test_hidden_count_and_code_targets():
     assert not ((public | validation | hidden) & blocked)
     assert not (hidden & trained)
     assert not (hidden & (public | validation))
+    assert not ((public | validation) & trained)
+    assert not trained or max(trained) <= 500
     assert min(hidden) > 500
     assert 997 in hidden
     assert 1000 in hidden

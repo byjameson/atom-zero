@@ -109,6 +109,18 @@ def main(argv=None) -> int:
         if not path.is_file() or gate_hashes.get(key) != hashlib.sha256(
                 path.read_bytes()).hexdigest():
             raise SystemExit(f"gate data is stale or missing: {key}")
+    mix_path = (ROOT / "data" / "tool_adapter_v27_sevendomain"
+                / "train_mix.jsonl")
+    mix_sha = (hashlib.sha256(mix_path.read_bytes()).hexdigest()
+               if mix_path.is_file() else None)
+    if mix_sha != gate.get("train_mix_sha256"):
+        raise SystemExit("gate train-mix hash does not match the frozen mix")
+    mix_manifest = mix_path.parent / "manifest.json"
+    if not mix_manifest.is_file():
+        raise SystemExit("train-mix manifest missing")
+    manifest = json.loads(mix_manifest.read_text(encoding="utf-8"))
+    if manifest.get("sha256") != mix_sha or manifest.get("rows") != 810:
+        raise SystemExit("train-mix manifest does not match the frozen mix")
     for domain, spec in PROMOTIONS.items():
         result = (gate.get("domains") or {}).get(spec["domain"]) or {}
         holdout = result.get("holdout") or {}

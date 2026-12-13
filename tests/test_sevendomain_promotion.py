@@ -19,6 +19,9 @@ from research.tool_adapter_v26_threedomain import GCD_CODES
 from research.tool_adapter_v27_sevendomain import PRIME_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
+MIX_SHA = hashlib.sha256(
+    (ROOT / "data" / "tool_adapter_v27_sevendomain"
+     / "train_mix.jsonl").read_bytes()).hexdigest()
 
 
 def make_entry(name: str, code: str, stage: str, function: str,
@@ -29,7 +32,7 @@ def make_entry(name: str, code: str, stage: str, function: str,
         "provenance": {
             "stage": stage, "adapter": "test",
             "adapter_sha256": "adapter-sha",
-            "train_mix_sha256": "train-sha",
+            "train_mix_sha256": MIX_SHA,
             "domain": domain, "function": function, "holdout": holdout,
         },
         "status": "accepted",
@@ -68,7 +71,7 @@ def passing_gate(loop_path: Path) -> dict:
         "all_passed": True, "stage": "seven-domain-adapter",
         "loop_sha256": hashlib.sha256(loop_path.read_bytes()).hexdigest(),
         "adapter_sha256": "adapter-sha",
-        "train_mix_sha256": "train-sha",
+        "train_mix_sha256": MIX_SHA,
         "data_hashes": data_hashes,
         "domains": {
             "time": domain(TIME_CODES[0]),

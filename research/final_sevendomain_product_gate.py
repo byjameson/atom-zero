@@ -1,4 +1,4 @@
-"""Run the final product gate with the six-domain stage/v7 requirements."""
+"""Run the final product gate with the seven-domain stage/v8 requirements."""
 from __future__ import annotations
 
 import sys

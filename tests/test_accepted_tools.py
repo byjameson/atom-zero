@@ -319,6 +319,9 @@ def test_prime_count_route_with_temp_package(tmp_path):
     assert route_accepted_tool(
         "How many primes are there up to -1? "
         "End with 'Answer: <integer>'.", tools)["handled"] is False
+    assert route_accepted_tool(
+        "How many primes are there up to 1000000000? "
+        "End with 'Answer: <integer>'.", tools)["handled"] is False
 
 
 def test_tampered_code_is_rejected(tmp_path):

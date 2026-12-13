@@ -55,6 +55,8 @@ from research.tool_sandbox import (  # noqa: E402
 
 STAGE = "seven-domain-adapter"
 EXPECTED_HIDDEN = 28
+EXPECTED_TRAIN_MIX_SHA = (
+    "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb")
 DOMAINS = {
     "time": {
         "function": "add_minutes",
@@ -183,8 +185,21 @@ def _run(args) -> int:
     train_sha = sha256_file(train_mix) if train_mix.is_file() else None
     if not train_sha:
         reasons.append("train_mix_missing")
+    elif train_sha != EXPECTED_TRAIN_MIX_SHA:
+        reasons.append("train_mix_frozen_hash_mismatch")
     elif loop.get("train_mix_sha256") != train_sha:
         reasons.append("train_mix_loop_hash_mismatch")
+    train_manifest = train_mix.parent / "manifest.json"
+    if not train_manifest.is_file():
+        reasons.append("train_mix_manifest_missing")
+    else:
+        manifest = json.loads(train_manifest.read_text(encoding="utf-8"))
+        if manifest.get("sha256") != train_sha:
+            reasons.append("train_mix_manifest_hash_mismatch")
+        if manifest.get("rows") != 810:
+            reasons.append("train_mix_manifest_rows")
+        if manifest.get("prime_rows") != 300:
+            reasons.append("train_mix_manifest_prime_rows")
     if train_mix.is_file():
         mix_rows = load_jsonl(train_mix)
         if len(mix_rows) != 810:
@@ -221,6 +236,10 @@ def _run(args) -> int:
         supervised_values = {case["args"][0] for case in
                              prime_tests.PUBLIC +
                              prime_tests.VALIDATION}
+        if trained_values and max(trained_values) > 500:
+            reasons.append("train_mix_prime_value_range")
+        if supervised_values & trained_values:
+            reasons.append("prime_public_validation_train_overlap")
         if hidden_values & blocked_values:
             reasons.append("prime_hidden_holdout_overlap")
         if hidden_values & trained_values:

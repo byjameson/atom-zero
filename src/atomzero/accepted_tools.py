@@ -43,8 +43,9 @@ _FACT_RE = re.compile(
     r"\s*What is (0|[1-9]\d*) factorial\?\s*"
     r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
 _PRIME_RE = re.compile(
-    r"\s*How many primes are there up to (0|[1-9]\d*)\?\s*"
+    r"\s*How many primes are there up to ((?:0|[1-9]\d{0,6}))\?\s*"
     r"End with 'Answer: <integer>'\.?\s*$", re.IGNORECASE)
+_PRIME_MAX = 1_000_000
 
 _ALLOWED_IMPORTS = {"datetime", "_strptime", "re", "time"}
 _SAFE = {
@@ -167,7 +168,8 @@ def route_accepted_tool(prompt: str,
             return _answer(loaded["factorial"],
                            loaded["factorial"]["fn"](int(match.group(1))))
         match = _PRIME_RE.fullmatch(text)
-        if match and "prime_count" in loaded:
+        if match and "prime_count" in loaded and \
+                int(match.group(1)) <= _PRIME_MAX:
             return _answer(loaded["prime_count"],
                            loaded["prime_count"]["fn"](int(match.group(1))))
     except Exception as exc:
