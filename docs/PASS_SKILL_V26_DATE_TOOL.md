@@ -83,10 +83,14 @@ def weekday_of(value: str) -> str:
 
 ## Next branch
 
-Add a third independent domain with a new adapter/data and a fresh holdout19,
-then test whether one adapter can propose multiple tools without degrading the
-earlier domains. Only after multi-domain, fresh-reuse and product-regression
-evidence should the claim broaden beyond adapter-assisted tool synthesis.
+Add a third independent domain with new data and a fresh holdout21, then test
+whether one adapter can propose three tools without degrading the earlier
+domains. Only after multi-domain, fresh-reuse and product-regression evidence
+should the claim broaden beyond adapter-assisted tool synthesis.
+
+**In progress:** the single multi-tool adapter stage is pre-registered in
+`docs/PREREG_SKILL_V26_MULTITOOL.md` (holdout19 time, holdout20 date, one
+adapter for both tools).
 
 ## Evidence
 
