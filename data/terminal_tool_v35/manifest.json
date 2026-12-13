@@ -1,0 +1,59 @@
+{
+  "train": {
+    "path": "data/terminal_tool_v35/train_mix.jsonl",
+    "rows": 382,
+    "sha256": "276728ffc102b943ccd6df99e60c87dafcbcaaeb121f27a978018f7d6e33d4aa"
+  },
+  "validation": {
+    "path": "data/terminal_tool_v35/validation.jsonl",
+    "rows": 28,
+    "sha256": "fb24a6d180a839c662601b8ba126a5d080e887cab62997e670584818bdecec7e"
+  },
+  "terminal_train_rows": 142,
+  "terminal_validation_rows": 28,
+  "replay_each": 20,
+  "replay_rows": 160,
+  "small_rows": 80,
+  "oversample_copies": 3,
+  "tasks": {
+    "train_code": [
+      "chunk_list",
+      "count_vowels",
+      "flatten_once",
+      "merge_intervals",
+      "normalize_whitespace",
+      "dedupe_preserve",
+      "title_case",
+      "safe_divide"
+    ],
+    "train_shell": [
+      "log-errors",
+      "config-timeout",
+      "csv-total",
+      "unique-names",
+      "large-files",
+      "tar-list",
+      "chmod-script",
+      "git-status",
+      "count-lines"
+    ],
+    "validation_code": [
+      "matrix_transpose",
+      "word_freq"
+    ],
+    "validation_shell": [
+      "sha256-check",
+      "head-access",
+      "bytes-data",
+      "grep-failed"
+    ]
+  },
+  "validation_task_names": [
+    "matrix_transpose",
+    "word_freq",
+    "sha256-check",
+    "head-access",
+    "bytes-data",
+    "grep-failed"
+  ]
+}
