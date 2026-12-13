@@ -29,7 +29,9 @@ Put the command inside a ```bash fenced block, with no other text.
 Inspect files and run tests before editing. When the task is complete, run:
 echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 Do not use network access. Never use placeholders such as "$@" or "<path>";
-use discovered real paths."""
+use discovered real paths.
+The test runner on this machine is:
+`/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q`"""
 
 FENCE = re.compile(r"```(?:bash|sh)?\s*\n?(.*?)```", re.DOTALL | re.IGNORECASE)
 COMPLETE = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
@@ -219,6 +221,8 @@ def main(argv=None) -> int:
                         default="embedded")
     parser.add_argument("--seed-ls", action="store_true",
                         help="run one real ls -la as a setup observation")
+    parser.add_argument("--seed-inspect", action="store_true",
+                        help="seed cat buggy.py and cat test_buggy.py")
     parser.add_argument("--allow-extra-fences", action="store_true",
                         help="execute only the first fenced block and record "
                              "the extra fences as a format violation")
@@ -228,6 +232,7 @@ def main(argv=None) -> int:
     parser.add_argument("--vm-key",
                         default=str(Path.home() / ".ssh" / "id_ed25519"))
     parser.add_argument("--remote-root", default="/tmp/atom_v37/run")
+    parser.add_argument("--allow-download", action="store_true")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args(argv)
 
@@ -240,14 +245,14 @@ def main(argv=None) -> int:
                               BitsAndBytesConfig)
 
     tokenizer = AutoTokenizer.from_pretrained(
-        args.model, local_files_only=True)
+        args.model, local_files_only=not args.allow_download)
     quantization = BitsAndBytesConfig(
         load_in_4bit=True, bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model, quantization_config=quantization, device_map="auto",
-        local_files_only=True)
+        local_files_only=not args.allow_download)
     model.eval()
 
     vm = VM(args.vm_user, args.vm_host, args.vm_key or None, args.remote_root)
@@ -269,6 +274,17 @@ def main(argv=None) -> int:
                 "output": ls_shown,
                 "ssh_error": ls_error,
             })
+        if args.seed_inspect:
+            for seed_cmd in ("cat buggy.py", "cat test_buggy.py"):
+                seed_code, seed_out, seed_error = vm.execute(name, seed_cmd)
+                seed_shown = seed_out[:4000]
+                history.append((seed_cmd, seed_shown))
+                setup_steps.append({
+                    "command": seed_cmd,
+                    "exit_code": seed_code,
+                    "output": seed_shown,
+                    "ssh_error": seed_error,
+                })
         steps = []
         marker_seen = False
         parse_error = None
