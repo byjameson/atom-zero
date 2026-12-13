@@ -1,0 +1,40 @@
+{
+  "branch": "v35 terminal tool-use format adapter",
+  "all_passed": false,
+  "reasons": [
+    "candidate_exact_below_12"
+  ],
+  "data": {
+    "train": {
+      "rows": 382,
+      "terminal_rows": 142,
+      "bad_terminal_rows": 0,
+      "sha256": "276728ffc102b943ccd6df99e60c87dafcbcaaeb121f27a978018f7d6e33d4aa"
+    },
+    "validation": {
+      "rows": 28,
+      "terminal_rows": 28,
+      "bad_terminal_rows": 0,
+      "sha256": "fb24a6d180a839c662601b8ba126a5d080e887cab62997e670584818bdecec7e"
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "fenced": 17,
+      "exact": 8,
+      "fence_rate": 0.6071,
+      "exact_rate": 0.2857
+    },
+    "candidate": {
+      "fenced": 20,
+      "exact": 10,
+      "fence_rate": 0.7143,
+      "exact_rate": 0.3571
+    },
+    "thresholds": {
+      "fence_min": 20,
+      "exact_min": 12
+    }
+  },
+  "verdict": "v35 format gate rejected or incomplete"
+}
