@@ -27,13 +27,20 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 Do not use network access. Never use placeholders such as "$@" or "<path>";
 use discovered real paths."""
 
-HEREDOC_HINT = """When a fix changes more than one line, rewrite the whole file with a
-quoted heredoc instead of repeating single-line substitutions:
-cat > buggy.py <<'PY'
+HEREDOC_HINT = """First inspect the repository: list files, read the relevant sources
+and tests, and run the test command. Only after that, when a fix changes more
+than one line, rewrite the whole file with a quoted heredoc:
+cat > <file> <<'PY'
 <entire corrected file>
 PY
 Prefer one complete rewrite over several sed edits when two or more lines must
-change."""
+change, and run the tests again after the rewrite."""
+
+SCAFFOLD = os.environ.get("ATOMZERO_SCAFFOLD") == "1"
+SCAFFOLD_COMMANDS = (
+    "ls -la",
+    "find . -maxdepth 2 -type f | head -40",
+)
 
 MAX_TURNS = 8
 COMMAND_TIMEOUT = 120
@@ -81,6 +88,24 @@ class AtomZeroAgent(BaseAgent):
         input_tokens = 0
         output_tokens = 0
         started = time.time()
+        if SCAFFOLD:
+            for command in SCAFFOLD_COMMANDS:
+                safe = ("timeout 30s bash -c "
+                        + shlex.quote(command) + " < /dev/null")
+                try:
+                    result = await environment.exec(
+                        safe, timeout_sec=COMMAND_TIMEOUT)
+                    return_code = result.return_code
+                    output = (result.stdout or "") + (result.stderr or "")
+                except Exception as exc:
+                    return_code = 124
+                    output = (f"scaffold failed: "
+                              f"{type(exc).__name__}: {exc}")
+                output = output[-3000:]
+                transcript.append(f"--- scaffold command ---\n{command}")
+                transcript.append(
+                    f"--- output (exit {return_code}) ---\n{output}")
+                history.append(f"Command:\n{command}\nOutput:\n{output}")
         async with httpx.AsyncClient(timeout=600.0) as client:
             for turn in range(MAX_TURNS):
                 prompt = system + "\n\nTask:\n" + instruction.strip()
