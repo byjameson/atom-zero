@@ -108,7 +108,10 @@ def _run(args) -> int:
         if actual != (data_manifest.get(name) or {}).get("sha256"):
             reasons.append(f"{name}_hash_mismatch")
         expected_rows = 100 if name == "holdout18" else 20
-        if len(path.read_text(encoding="utf-8").splitlines()) != expected_rows:
+        parsed_rows = sum(1 for line in
+                          path.read_text(encoding="utf-8").splitlines()
+                          if line.strip())
+        if parsed_rows != expected_rows:
             reasons.append(f"{name}_row_count")
     h17_manifest_path = data_dir / "holdout17_manifest.json"
     h17_path = data_dir / "holdout17.jsonl"
@@ -118,7 +121,8 @@ def _run(args) -> int:
         if hashlib.sha256(h17_path.read_bytes()).hexdigest() != \
                 h17_manifest.get("sha256"):
             reasons.append("holdout17_hash_mismatch")
-        if len(h17_path.read_text(encoding="utf-8").splitlines()) != 100:
+        if len([line for line in h17_path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
             reasons.append("holdout17_row_count")
     else:
         reasons.append("holdout17_missing")
@@ -138,7 +142,8 @@ def _run(args) -> int:
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != (multi_manifest.get(name) or {}).get("sha256"):
             reasons.append(f"{name}_hash_mismatch")
-        if len(path.read_text(encoding="utf-8").splitlines()) != 100:
+        if len([line for line in path.read_text(
+                encoding="utf-8").splitlines() if line.strip()]) != 100:
             reasons.append(f"{name}_row_count")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
