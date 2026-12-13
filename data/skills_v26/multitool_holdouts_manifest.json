@@ -1,0 +1,14 @@
+{
+  "holdout19": {
+    "path": "data/skills_v26/holdout19.jsonl",
+    "rows": 100,
+    "sha256": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
+    "seed": 34
+  },
+  "holdout20": {
+    "path": "data/skills_v26/holdout20.jsonl",
+    "rows": 100,
+    "sha256": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
+    "seed": 35
+  }
+}

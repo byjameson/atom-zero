@@ -1,0 +1,351 @@
+"""Gate the v26 single multi-tool adapter stage.
+
+Re-runs both accepted codes in the sandbox, checks fresh holdout19/20 and old
+holdout17/18 through the actual product router, verifies v25 non-regression and
+data hashes, and rejects locale-dependent date code.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for path in (ROOT, ROOT / "src"):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+
+from atomzero.accepted_tools import (  # noqa: E402
+    _compile,
+    load_tools,
+    route_accepted_tool,
+)
+from atomzero.tool_registry import ToolRegistry, code_sha256  # noqa: E402
+from research import date_tool_tests as date_tests  # noqa: E402
+from research import time_tool_tests as time_tests  # noqa: E402
+from research.chat_quality_holdout14 import CASES as H14  # noqa: E402
+from research.skill_v26_date_gate import (  # noqa: E402
+    locale_probe,
+    locale_static_issues,
+    v25_report,
+)
+from research.tool_loop_v26 import INITIAL_PROMPT as TIME_PROMPT  # noqa: E402
+from research.tool_loop_v26_dates import INITIAL_PROMPT as DATE_PROMPT  # noqa: E402
+from research.tool_sandbox import (  # noqa: E402
+    ToolSandboxError,
+    run_tests,
+    static_check,
+)
+
+STAGE = "multi-tool-adapter"
+DOMAINS = {
+    "time": {
+        "function": "add_minutes",
+        "registry_name": "multi_time_add_minutes",
+        "holdout": "holdout19",
+        "filename": "holdout19.jsonl",
+        "public": time_tests.PUBLIC,
+        "validation": time_tests.VALIDATION,
+        "hidden": time_tests.HIDDEN,
+        "prompt": TIME_PROMPT,
+        "kind": "time",
+    },
+    "date": {
+        "function": "weekday_of",
+        "registry_name": "multi_date_weekday",
+        "holdout": "holdout20",
+        "filename": "holdout20.jsonl",
+        "public": date_tests.PUBLIC,
+        "validation": date_tests.VALIDATION,
+        "hidden": date_tests.HIDDEN,
+        "prompt": DATE_PROMPT,
+        "kind": "date",
+    },
+}
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8")
+            .splitlines() if line.strip()]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build_tools(registry: ToolRegistry) -> dict[str, dict]:
+    tools = {}
+    for spec in DOMAINS.values():
+        entry = registry.get(spec["registry_name"])
+        if entry is None or entry.get("status") != "accepted":
+            continue
+        item = {
+            "name": entry["name"],
+            "function": spec["function"],
+            "version": entry.get("version", 1),
+            "code": entry["code"],
+            "code_sha256": entry["code_sha256"],
+            "provenance": dict(entry.get("provenance") or {}),
+        }
+        tools[spec["function"]] = _compile(item)
+    return tools
+
+
+def route_holdout(path: Path, kind: str, function: str,
+                  tools: dict) -> dict:
+    rows = []
+    for row in load_jsonl(path):
+        routed = route_accepted_tool(row["prompt"], tools)
+        got = routed.get("answer") if routed.get("handled") else None
+        rows.append({"id": row["id"], "prompt": row["prompt"], "got": got,
+                     "expected": row["answer"], "passed": got == row["answer"]})
+    passed = sum(1 for item in rows if item["passed"])
+    return {"total": len(rows), "passed": passed, "rows": rows}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--loop", default=str(
+        ROOT / "research" / "results" / "skill_v26_multitool_loop.json"))
+    parser.add_argument("--registry", default=str(
+        ROOT / "data" / "tool_registry_multitool"))
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args(argv)
+
+    loop_path = Path(args.loop)
+    if not loop_path.is_file():
+        print(json.dumps({"all_passed": False,
+                          "reasons": ["loop_missing"]}, indent=2))
+        return 1
+    loop = json.loads(loop_path.read_text(encoding="utf-8"))
+    reasons: list[str] = []
+    if loop.get("stage") != STAGE:
+        reasons.append(f"stage_mismatch:{loop.get('stage')}")
+    if "multitool" not in str(loop.get("adapter", "")):
+        reasons.append("adapter_label_mismatch")
+
+    data = ROOT / "data" / "skills_v26"
+    data_hashes = {}
+    manifest_path = data / "multitool_holdouts_manifest.json"
+    if not manifest_path.is_file():
+        reasons.append("holdout_manifest_missing")
+    else:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for spec in DOMAINS.values():
+            path = data / spec["filename"]
+            key = spec["holdout"]
+            if not path.is_file():
+                reasons.append(f"{key}_missing")
+                continue
+            data_hashes[key] = sha256_file(path)
+            expected = (manifest.get(key) or {})
+            if data_hashes[key] != expected.get("sha256"):
+                reasons.append(f"{key}_hash_mismatch")
+            if len(load_jsonl(path)) != 100:
+                reasons.append(f"{key}_row_count")
+    for label, filename in (("holdout17", "holdout17.jsonl"),
+                            ("holdout18", "holdout18.jsonl")):
+        path = data / filename
+        manifest_file = data / f"{label}_manifest.json"
+        if not path.is_file() or not manifest_file.is_file():
+            reasons.append(f"{label}_missing")
+            continue
+        expected = json.loads(manifest_file.read_text(encoding="utf-8"))
+        if label == "holdout18":
+            expected = expected.get("holdout18") or {}
+        data_hashes[label] = sha256_file(path)
+        if data_hashes[label] != expected.get("sha256"):
+            reasons.append(f"{label}_hash_mismatch")
+        if len(load_jsonl(path)) != 100:
+            reasons.append(f"{label}_row_count")
+
+    registry = ToolRegistry.from_dir(args.registry)
+    domain_results = {}
+    reruns = {}
+    locale_info = {}
+    for name, spec in DOMAINS.items():
+        domain = (loop.get("domains") or {}).get(name) or {}
+        accepted = domain.get("accepted") is True
+        if not accepted:
+            reasons.append(f"{name}_not_accepted")
+        for test_name, expected in (("public", 6), ("validation", 6),
+                                    ("hidden", len(spec["hidden"]))):
+            result = domain.get(test_name) or {}
+            if result.get("passed") != expected or \
+                    result.get("total") != expected:
+                reasons.append(f"{name}_{test_name}_failed")
+        holdout = domain.get("holdout") or {}
+        if holdout.get("passed") != 100 or holdout.get("total") != 100:
+            reasons.append(f"{name}_holdout_not_100")
+
+        entry = registry.get(spec["registry_name"])
+        if entry is None:
+            reasons.append(f"{name}_registry_missing")
+            continue
+        provenance = entry.get("provenance") or {}
+        if entry.get("status") != "accepted":
+            reasons.append(f"{name}_registry_not_accepted")
+        if provenance.get("stage") != STAGE:
+            reasons.append(f"{name}_registry_stage")
+        if provenance.get("domain") != name:
+            reasons.append(f"{name}_registry_domain")
+        if provenance.get("attempts", 0) < 1:
+            reasons.append(f"{name}_provenance_missing")
+        if domain.get("code") != entry.get("code"):
+            reasons.append(f"{name}_registry_code_mismatch")
+        if provenance.get("holdout") != spec["holdout"]:
+            reasons.append(f"{name}_provenance_holdout")
+        if provenance.get("holdout_sha256") != data_hashes.get(
+                spec["holdout"]):
+            reasons.append(f"{name}_provenance_holdout_hash")
+        if provenance.get("train_mix_sha256") != loop.get(
+                "train_mix_sha256"):
+            reasons.append(f"{name}_provenance_train_mix")
+        if provenance.get("prompt_sha256") != hashlib.sha256(
+                spec["prompt"].encode()).hexdigest():
+            reasons.append(f"{name}_initial_prompt_hash")
+        if domain.get("accepted_prompt") is not None and provenance.get(
+                "accepted_prompt_sha256") != hashlib.sha256(
+                domain["accepted_prompt"].encode()).hexdigest():
+            reasons.append(f"{name}_accepted_prompt_hash")
+        if entry.get("tests", {}).get("hidden_sha256") != code_sha256(
+                json.dumps(spec["hidden"], sort_keys=True)):
+            reasons.append(f"{name}_hidden_hash")
+        try:
+            static_check(entry["code"], spec["function"])
+            reruns[name] = {
+                key: run_tests(entry["code"], spec[key],
+                               function=spec["function"])
+                for key in ("public", "validation", "hidden")
+            }
+            for key, expected in (("public", 6), ("validation", 6),
+                                  ("hidden", len(spec["hidden"]))):
+                result = reruns[name][key]
+                if result.get("passed") != expected or \
+                        result.get("total") != expected:
+                    reasons.append(f"{name}_rerun_{key}")
+        except ToolSandboxError as exc:
+            reasons.append(f"{name}_rerun_sandbox:{exc}")
+        if name == "date":
+            locale_info = {
+                "static": locale_static_issues(entry["code"]),
+                "probe": locale_probe(entry["code"]),
+            }
+            if locale_info["static"]:
+                reasons.append("locale_static:" + ",".join(
+                    locale_info["static"]))
+            if locale_info["probe"].get("available") and not \
+                    locale_info["probe"].get("ok"):
+                reasons.append("locale_behavior")
+
+        domain_results[name] = {
+            "function": spec["function"],
+            "accepted": accepted,
+            "attempts": domain.get("attempts"),
+            "hidden": domain.get("hidden"),
+            "holdout": None if not holdout else {
+                "passed": holdout.get("passed"),
+                "total": holdout.get("total"),
+            },
+            "registry": {"status": entry.get("status"),
+                         "code_sha256": entry.get("code_sha256")},
+        }
+
+    tools = build_tools(registry)
+    for function in ("add_minutes", "weekday_of"):
+        if function not in tools:
+            reasons.append(f"tools_missing:{function}")
+    product = {}
+    for function, filename, kind in (
+            ("add_minutes", "holdout17.jsonl", "time"),
+            ("add_minutes", "holdout19.jsonl", "time"),
+            ("weekday_of", "holdout18.jsonl", "date"),
+            ("weekday_of", "holdout20.jsonl", "date")):
+        if function not in tools:
+            continue
+        path = data / filename
+        if not path.is_file():
+            reasons.append(f"product_{filename}_missing")
+            continue
+        result = route_holdout(path, kind, function, tools)
+        product[filename] = {"passed": result["passed"],
+                             "total": result["total"]}
+        if result["passed"] != 100 or result["total"] != 100:
+            reasons.append(f"product_{filename}_not_100")
+
+    overrouted = [{"id": case["id"], "prompt": case["prompt"]}
+                  for case in H14
+                  if route_accepted_tool(case["prompt"], tools)["handled"]]
+    if overrouted:
+        reasons.append("chat14_overrouted")
+
+    v25 = v25_report()
+    expected_v25 = {"arith": 100, "date": 100}
+    for label, result in v25["skills"].items():
+        if result["total"] != expected_v25.get(label):
+            reasons.append(f"v25_{label}_total")
+        if result["passed"] != expected_v25.get(label) or result["wrong"] != 0:
+            reasons.append(f"v25_{label}_regression")
+    if v25["probes"]["total"] != 10:
+        reasons.append("v25_probes_total")
+    if v25["probes"]["wrong"] != 0:
+        reasons.append("v25_probes_regression")
+    if v25["router_matrix"]["total"] != 29:
+        reasons.append("v25_router_matrix_total")
+    if v25["router_matrix"]["passed"] != v25["router_matrix"]["total"]:
+        reasons.append("v25_router_matrix_regression")
+
+    packaged = {}
+    try:
+        current = load_tools()
+        for function, filename in (("add_minutes", "holdout17.jsonl"),
+                                   ("weekday_of", "holdout18.jsonl")):
+            if function not in current:
+                reasons.append(f"packaged_missing:{function}")
+                continue
+            path = data / filename
+            if path.is_file():
+                result = route_holdout(
+                    path, "time" if function == "add_minutes" else "date",
+                    function, current)
+                packaged[filename] = {"passed": result["passed"],
+                                      "total": result["total"]}
+                if result["passed"] != 100 or result["total"] != 100:
+                    reasons.append(f"packaged_{filename}_not_100")
+    except Exception as exc:
+        reasons.append(f"packaged_load_error:{type(exc).__name__}")
+
+    payload = {
+        "loop": loop.get("loop"),
+        "stage": loop.get("stage"),
+        "adapter": loop.get("adapter"),
+        "train_mix_sha256": loop.get("train_mix_sha256"),
+        "domains": domain_results,
+        "data_hashes": data_hashes,
+        "sandbox_rerun": reruns,
+        "locale": locale_info,
+        "product": product,
+        "packaged_current": packaged,
+        "chat14_overrouted": overrouted,
+        "v25": v25,
+        "all_passed": not reasons,
+        "reasons": reasons,
+        "verdict": ("single multi-tool adapter stage passed" if not reasons
+                    else "multi-tool adapter stage rejected or incomplete"),
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                   encoding="utf-8")
+    print(json.dumps({key: payload[key] for key in
+                      ("stage", "adapter", "domains", "product",
+                       "packaged_current", "chat14_overrouted", "v25",
+                       "all_passed", "reasons")}, indent=2))
+    return 0 if not reasons else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

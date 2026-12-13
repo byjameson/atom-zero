@@ -1,0 +1,12 @@
+{
+  "path": "data/tool_adapter_v26_multitool/train_mix.jsonl",
+  "rows": 750,
+  "sha256": "959b0b80e8f69e9aebd1cbbed294103d1dc32912c0a5bd7d89dfd03fc5e21c53",
+  "time_rows": 300,
+  "date_rows": 300,
+  "other_rows": 150,
+  "blocked_holdout19_times": 100,
+  "blocked_holdout20_dates": 100,
+  "time_seed": 37,
+  "date_seed": 38
+}

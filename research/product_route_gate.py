@@ -90,9 +90,29 @@ def main(argv=None) -> int:
             reasons.append("holdout17_row_count")
     else:
         reasons.append("holdout17_missing")
+    multi_manifest_path = data_dir / "multitool_holdouts_manifest.json"
+    if multi_manifest_path.is_file():
+        multi_manifest = json.loads(
+            multi_manifest_path.read_text(encoding="utf-8"))
+    else:
+        multi_manifest = {}
+        reasons.append("multitool_holdouts_manifest_missing")
+    for name, filename in (("holdout19", "holdout19.jsonl"),
+                           ("holdout20", "holdout20.jsonl")):
+        path = data_dir / filename
+        if not path.is_file():
+            reasons.append(f"{name}_missing")
+            continue
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != (multi_manifest.get(name) or {}).get("sha256"):
+            reasons.append(f"{name}_hash_mismatch")
+        if len(path.read_text(encoding="utf-8").splitlines()) != 100:
+            reasons.append(f"{name}_row_count")
     for function, filename, kind in (
             ("add_minutes", "holdout17.jsonl", "time"),
-            ("weekday_of", "holdout18.jsonl", "date")):
+            ("add_minutes", "holdout19.jsonl", "time"),
+            ("weekday_of", "holdout18.jsonl", "date"),
+            ("weekday_of", "holdout20.jsonl", "date")):
         if function not in tools:
             reasons.append(f"tool_missing:{function}")
             checks[filename] = None
@@ -161,7 +181,9 @@ def main(argv=None) -> int:
         from atomzero.chat_server import accepted_tool_answer
         for function, filename, kind in (
                 ("add_minutes", "holdout17.jsonl", "time"),
-                ("weekday_of", "holdout18.jsonl", "date")):
+                ("add_minutes", "holdout19.jsonl", "time"),
+                ("weekday_of", "holdout18.jsonl", "date"),
+                ("weekday_of", "holdout20.jsonl", "date")):
             if function not in tools:
                 continue
             path = ROOT / "data" / "skills_v26" / filename
@@ -171,9 +193,9 @@ def main(argv=None) -> int:
             row = json.loads(path.read_text(encoding="utf-8")
                              .splitlines()[0])
             routed = accepted_tool_answer(row["prompt"])
-            integration[function] = bool(
+            integration[filename] = bool(
                 routed and routed.get("text") == row["answer"])
-            if not integration[function]:
+            if not integration[filename]:
                 reasons.append(f"chat_server_route_failed:{function}")
     except Exception as exc:
         reasons.append(f"chat_server_import_failed:{type(exc).__name__}")

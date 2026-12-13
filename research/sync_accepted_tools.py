@@ -43,7 +43,8 @@ def main(argv=None) -> int:
         provenance = entry.get("provenance") or {}
         if entry.get("status") != "accepted":
             continue
-        if provenance.get("stage") != "tool-adapter":
+        if provenance.get("stage") not in ("tool-adapter",
+                                           "multi-tool-adapter"):
             continue
         function = FUNCTIONS.get(entry["name"])
         if function is None:
