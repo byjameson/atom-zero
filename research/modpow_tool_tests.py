@@ -1,8 +1,8 @@
 """Public, validation and hidden tests for the v32 modular-exponentiation tool.
 
-Hidden triples use a separate large range (base 101-999, exponent 1000-5000,
-modulus 1000-99991) and are disjoint from holdout26, discovery, public,
-validation and the eight-domain training mix.
+Hidden triples use a large range (base 101-999, exponent 1000-5000,
+modulus 1000-99991) plus two explicit base-0 edge cases, and are disjoint from
+holdout26, discovery, public, validation and the eight-domain training mix.
 """
 from __future__ import annotations
 
