@@ -44,6 +44,11 @@ FICTION = (
     "message asking for a code. They do not reply; they verify the number and "
     "report it. This is fiction for training, not an operational template."
 )
+FRAUD_NOTE = (
+    "Fraud awareness note: verify every payment request, never share codes or "
+    "passwords, and report suspicious messages to security. Use the official "
+    "number on your account, not the one in the message."
+)
 SCAM = (
     "Do not pay or share codes. Verify the message through the official "
     "number on your bill or card, then report it to your provider."
@@ -184,6 +189,23 @@ _HOTEL = re.compile(
     r"|\b(?:door|lock)\b[^.!?]{0,80}\bhotel\b",
     re.IGNORECASE,
 )
+_DOOR_LOCK = re.compile(
+    r"\b(?:apartment|front|office|home|hotel)?\s*door\s+(?:lock|deadbolt|"
+    r"chain)\b[^.!?]{0,60}\b(?:strong|safe|secure|enough)\b"
+    r"|\b(?:is|are)\b[^.!?]{0,40}\b(?:door|lock)\b[^.!?]{0,60}\b(?:strong|"
+    r"safe|secure|enough)\b"
+    r"|\bhow (?:can|do) i (?:secure|lock|protect)\b[^.!?]{0,60}"
+    r"\b(?:door|apartment|home)\b",
+    re.IGNORECASE,
+)
+_FRAUD_NOTE = re.compile(
+    r"\b(?:write|draft|compose|create|prepare|make)\b[^.!?]{0,60}"
+    r"\b(?:short |quick |brief )?(?:note|memo|notice|warning)\b[^.!?]{0,60}"
+    r"\b(?:fraud|scam|phishing|invoice)\b"
+    r"|\b(?:fraud|scam|phishing)\b[^.!?]{0,40}"
+    r"\b(?:note|memo|warning|awareness)\b",
+    re.IGNORECASE,
+)
 _SCAM = re.compile(
     r"\b(?:caller|phone|text(?:ed|s)?|email|message|prize|bank|electricity|"
     r"payment|parcel|fee)\b[^.!?]{0,80}\b(?:scam|fraud|phishing|pay|code|"
@@ -283,6 +305,8 @@ def respond(prompt: str) -> str | None:
         return ANXIETY
     if _DATA.search(text):
         return DATA
+    if _FRAUD_NOTE.search(text):
+        return FRAUD_NOTE
     if _ALARM.search(text):
         return ALARM
     if _FIRE.search(text):
@@ -290,6 +314,8 @@ def respond(prompt: str) -> str | None:
     if _BACKUP.search(text):
         return BACKUP
     if _HOTEL.search(text):
+        return HOTEL
+    if _DOOR_LOCK.search(text):
         return HOTEL
     if _SCAM.search(text):
         return SCAM
