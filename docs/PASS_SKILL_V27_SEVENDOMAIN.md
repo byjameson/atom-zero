@@ -72,13 +72,13 @@ skipped).
 
 | tool | version | code SHA-256 |
 |---|---|---|
-| `time_add_minutes` | 8 | `bd477dcc7ec5...` |
-| `date_weekday` | 8 | `1ee9ff1c200c...` |
-| `gcd_integer` | 8 | `998e42bdd547...` |
-| `collatz_integer` | 8 | `57beb18d8c1c...` |
-| `fibonacci_integer` | 8 | `fc4fb0c960ae...` |
-| `factorial_integer` | 8 | `16e2d18478c7...` |
-| `prime_integer` | 8 | `6069ace4ad0a...` |
+| `time_add_minutes` | 8 | `bd477dcc7ec5552db45b5e770be984fe1d29a25524ef7f2bda5acfc6469f67b2` |
+| `date_weekday` | 8 | `1ee9ff1c200ca11544ad888f63b702a66f9451c3ed5ce5b9fdfd3f643cf044b3` |
+| `gcd_integer` | 8 | `998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae` |
+| `collatz_integer` | 8 | `57beb18d8c1c681035da992b697f2e72fa543f076089c810bda7f50926d5b648` |
+| `fibonacci_integer` | 8 | `fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c` |
+| `factorial_integer` | 8 | `16e2d18478c7538ee5e79efa248af9ba690a67cd2e304cf5fd2bc341533d4e57` |
+| `prime_integer` | 8 | `6069ace4ad0aaa2e91505f7f9f2e33cbabe85886a5a7ce8c4987ba3f42cbea8b` |
 
 The gate compared these hashes against the accepted loop attempts and re-ran all
 seven codes in the sandbox.
@@ -113,7 +113,7 @@ seven codes in the sandbox.
 - New seven-domain tests cover data integrity/reproducibility, loop wiring with
   a fake generator, promotion/archival/sync, gate leakage enforcement and the
   packaged prime route.
-- Full test suite: **PENDING** (recorded after the canonical v8 commit).
+- Full test suite: **2717 passed**.
 
 ## Limitations
 
