@@ -54,6 +54,14 @@ def test_holdout23_is_reproducible(tmp_path):
 
 def test_hidden_count_and_code_targets():
     assert len(fib_tests.HIDDEN) == 28
+    public = {case["args"][0] for case in fib_tests.PUBLIC}
+    validation = {case["args"][0] for case in fib_tests.VALIDATION}
+    hidden = {case["args"][0] for case in fib_tests.HIDDEN}
+    blocked = values(DATA / "holdout23.jsonl") | values(
+        DATA / "fibonacci_discovery.jsonl")
+    assert not ((public | validation | hidden) & blocked)
+    assert not (hidden & (public | validation))
+    assert 350 in hidden
     for code in FIB_CODES:
         for tests in (fib_tests.PUBLIC, fib_tests.VALIDATION,
                       fib_tests.HIDDEN):
@@ -79,6 +87,17 @@ def test_mix_counts_and_no_holdout_value_leak():
         prompt = row["messages"][0]["content"]
         match = re.search(r"Example: (\d+) ->", prompt)
         assert int(match.group(1)) not in blocked
+
+
+def test_mix_has_no_exact_holdout_prompts():
+    blocked = set()
+    for filename in ("holdout23.jsonl", "fibonacci_discovery.jsonl"):
+        for row in load_rows(DATA / filename):
+            blocked.add(" ".join(row["prompt"].lower().split()))
+    for row in load_rows(MIX):
+        prompt = " ".join(
+            row["messages"][0]["content"].lower().split())
+        assert prompt not in blocked
 
 
 def test_mix_is_reproducible(tmp_path):

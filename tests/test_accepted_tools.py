@@ -20,6 +20,7 @@ from atomzero.tool_registry import code_sha256
 from research.tool_adapter_v26_fivedomain import FIB_CODES
 from research.tool_adapter_v26_fourdomain import COLLATZ_CODES
 from research.tool_adapter_v26_threedomain import GCD_CODES
+from research.fibonacci_tool_tests import fib as fib_value
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "tool_registry"
@@ -244,6 +245,10 @@ def test_fibonacci_route_with_temp_package(tmp_path):
     assert route_accepted_tool(
         "What is F(-1) in the Fibonacci sequence, where F(0)=0 "
         "and F(1)=1? End with 'Answer: <integer>'.", tools)["handled"] is False
+    routed = route_accepted_tool(
+        "What is F(350) in the Fibonacci sequence, where F(0)=0 "
+        "and F(1)=1? End with 'Answer: <integer>'.", tools)
+    assert routed["answer"] == f"Answer: {fib_value(350)}"
 
 
 def test_tampered_code_is_rejected(tmp_path):

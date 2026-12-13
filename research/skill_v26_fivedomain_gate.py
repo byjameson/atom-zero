@@ -186,6 +186,9 @@ def _run(args) -> int:
             match = re.search(r"Example: (\d+) ->", prompt)
             if match and int(match.group(1)) in blocked_values:
                 reasons.append("train_mix_fibonacci_value_leak")
+        hidden_values = {case["args"][0] for case in fibonacci_tests.HIDDEN}
+        if hidden_values & blocked_values:
+            reasons.append("fibonacci_hidden_holdout_overlap")
     adapter_sha = adapter_bundle_sha256(Path(args.adapter))
     if not adapter_sha:
         reasons.append("adapter_file_missing")
