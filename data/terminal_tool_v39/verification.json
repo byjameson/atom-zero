@@ -1,0 +1,265 @@
+{
+  "all_ok": true,
+  "code": [
+    {
+      "task": "abs_diff",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.22s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "bool_to_int",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "capitalize_first",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.21s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "count_above",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.19s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "drop_last",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.22s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "find_index",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "first_char",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.19s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "is_even",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed in 0.14s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.04s"
+      },
+      "ok": true
+    },
+    {
+      "task": "join_words",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.13s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "max_of_three",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "mean_ints",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "min_max_diff",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed in 0.19s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "remove_spaces",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.20s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "sign_text",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "swap_case",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "1 failed, 2 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    },
+    {
+      "task": "double_values",
+      "split": "teacher",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed in 0.21s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.03s"
+      },
+      "ok": true
+    }
+  ],
+  "validation_code": [
+    {
+      "task": "median_of_three",
+      "split": "validation",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    },
+    {
+      "task": "product_of_list",
+      "split": "validation",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 1 passed in 0.20s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "3 passed in 0.02s"
+      },
+      "ok": true
+    }
+  ],
+  "shell": [
+    {
+      "task": "git-commit-count",
+      "probe": "git rev-list --count HEAD",
+      "expected": "3",
+      "result": {
+        "executed": true,
+        "exit_code": 0,
+        "output": "3\nwarning: in the working copy of 'events.txt', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'events.txt', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'events.txt', LF will be replaced by CRLF the next time Git touches it"
+      },
+      "ok": true
+    },
+    {
+      "task": "newest-file",
+      "probe": "find . -maxdepth 1 -type f ! -name 'setup.sh' -printf '%T@ %f\\n' | sort -nr | head -n 1 | cut -d' ' -f2-",
+      "expected": "newest.txt",
+      "result": {
+        "executed": true,
+        "exit_code": 0,
+        "output": "newest.txt"
+      },
+      "ok": true
+    }
+  ]
+}

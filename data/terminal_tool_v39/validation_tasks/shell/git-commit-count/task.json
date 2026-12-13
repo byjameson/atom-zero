@@ -1,0 +1,10 @@
+{
+  "task": "git-commit-count",
+  "kind": "shell",
+  "prompt": "Count the commits in the current git repository.",
+  "setup": "setup.sh",
+  "probe": "git rev-list --count HEAD",
+  "expected_output": "3",
+  "success": "output_equals_3",
+  "timeout_seconds": 30
+}

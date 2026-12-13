@@ -1,0 +1,13 @@
+{
+  "id": "gkhanava/atom-zero-v39-teacher-7b-inspect",
+  "title": "atom-zero-v39-teacher-7b-inspect",
+  "code_file": "teacher.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

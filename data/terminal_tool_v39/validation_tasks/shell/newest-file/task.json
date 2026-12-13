@@ -1,0 +1,10 @@
+{
+  "task": "newest-file",
+  "kind": "shell",
+  "prompt": "Print the name of the newest regular file in the current directory.",
+  "setup": "setup.sh",
+  "probe": "find . -maxdepth 1 -type f ! -name 'setup.sh' -printf '%T@ %f\\n' | sort -nr | head -n 1 | cut -d' ' -f2-",
+  "expected_output": "newest.txt",
+  "success": "output_equals_newest.txt",
+  "timeout_seconds": 30
+}
