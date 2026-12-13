@@ -1,6 +1,6 @@
 {
   "name": "fibonacci_integer",
-  "version": 8,
+  "version": 9,
   "description": "Fibonacci F(n), where F(0)=0 and F(1)=1.",
   "code": "def fib(n: int) -> int:\n    a, b = 0, 1\n    while n > 0:\n        a, b = b, a + b\n        n -= 1\n    return a",
   "code_sha256": "fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c",
@@ -88,9 +88,9 @@
     "hidden_sha256": "08a540cbcc9f6c734440e9753f06d9db04a3cd3712f2735ed73d1af1682b89c2"
   },
   "provenance": {
-    "stage": "seven-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
-    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "stage": "eight-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+    "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
     "domain": "fibonacci",
     "function": "fib",
     "prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
@@ -98,13 +98,13 @@
     "attempts": 1,
     "holdout": "holdout23",
     "holdout_sha256": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
-    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T09:14:54.577827+00:00",
+    "created_at": "2026-12-13T10:43:23.942402+00:00",
     "last_error": null,
-    "promoted_from": "sept_fibonacci_integer",
-    "promoted_at": "2026-12-13T09:15:11.103243+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain"
+    "promoted_from": "oct_fibonacci_integer",
+    "promoted_at": "2026-12-13T10:43:57.287227+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_eightdomain"
   },
   "status": "accepted"
 }

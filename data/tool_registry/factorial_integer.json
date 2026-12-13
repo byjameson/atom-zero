@@ -1,9 +1,9 @@
 {
   "name": "factorial_integer",
-  "version": 8,
+  "version": 9,
   "description": "Factorial n!, where 0! = 1.",
-  "code": "def factorial(n: int) -> int:\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
-  "code_sha256": "16e2d18478c7538ee5e79efa248af9ba690a67cd2e304cf5fd2bc341533d4e57",
+  "code": "def factorial(n: int) -> int:\n    result = 1\n    while n > 1:\n        result *= n\n        n -= 1\n    return result",
+  "code_sha256": "8caa44ba8f3214f2a02c9d0d9bb5776fb2f05cfd48846dbdcd0a5fa06ef2d6ab",
   "triggers": [
     "factorial",
     "!"
@@ -88,9 +88,9 @@
     "hidden_sha256": "66143362d54c69b1be7d8707430d572d0c67c973cb586d4f931ccddd14c6d635"
   },
   "provenance": {
-    "stage": "seven-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
-    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "stage": "eight-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+    "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
     "domain": "factorial",
     "function": "factorial",
     "prompt_sha256": "5f474beaa98440e8552e905a48f851a6ea89c6ac83f20e5fc37671f881d5dd1a",
@@ -98,13 +98,13 @@
     "attempts": 1,
     "holdout": "holdout24",
     "holdout_sha256": "c95a624d9b4c2424d679d23af910668f1883acff4a0474292044ad4b4fccd05d",
-    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T09:14:57.608549+00:00",
+    "created_at": "2026-12-13T10:43:28.655192+00:00",
     "last_error": null,
-    "promoted_from": "sept_factorial_integer",
-    "promoted_at": "2026-12-13T09:15:11.123671+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain"
+    "promoted_from": "oct_factorial_integer",
+    "promoted_at": "2026-12-13T10:43:57.307647+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_eightdomain"
   },
   "status": "accepted"
 }

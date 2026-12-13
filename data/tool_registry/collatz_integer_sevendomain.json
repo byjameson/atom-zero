@@ -1,0 +1,111 @@
+{
+  "name": "collatz_integer_sevendomain",
+  "version": 8,
+  "description": "Collatz steps for a positive integer to reach 1.",
+  "code": "def collatz_steps(n: int) -> int:\n    steps = 0\n    while n != 1:\n        n = 3 * n + 1 if n % 2 else n // 2\n        steps += 1\n    return steps",
+  "code_sha256": "57beb18d8c1c681035da992b697f2e72fa543f076089c810bda7f50926d5b648",
+  "triggers": [
+    "collatz steps",
+    "collatz"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          27
+        ],
+        "expected": 111
+      },
+      {
+        "args": [
+          97
+        ],
+        "expected": 118
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          7
+        ],
+        "expected": 16
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": 19
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": 17
+      },
+      {
+        "args": [
+          871
+        ],
+        "expected": 178
+      },
+      {
+        "args": [
+          6171
+        ],
+        "expected": 261
+      }
+    ],
+    "hidden_sha256": "865f9473bb0b650d204cee788620d1ad5d06b2e0be889e8da21091d2a57ded17"
+  },
+  "provenance": {
+    "stage": "seven-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
+    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "domain": "collatz",
+    "function": "collatz_steps",
+    "prompt_sha256": "71a9265259a276227be1bcce559be9fb19cdae64339e2e0b6cbbb66e1a190ba5",
+    "accepted_prompt_sha256": "71a9265259a276227be1bcce559be9fb19cdae64339e2e0b6cbbb66e1a190ba5",
+    "attempts": 1,
+    "holdout": "holdout22",
+    "holdout_sha256": "94e330e3c2994a0fd6816e178631a3ad564f7e0f1cd9f4f56132827c5bcc099c",
+    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T09:14:49.446575+00:00",
+    "last_error": null,
+    "promoted_from": "sept_collatz_steps",
+    "promoted_at": "2026-12-13T09:15:11.084395+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain",
+    "superseded_by": "eight-domain-adapter"
+  },
+  "status": "accepted"
+}

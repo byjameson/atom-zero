@@ -1,0 +1,419 @@
+{
+  "loop": "v32 eight-domain adapter proposal",
+  "stage": "eight-domain-adapter",
+  "loop_sha256": "c74b29d66de8e4fa2e17f4f0e8d98fa986d9374d4512bf520a05760c06c56c3f",
+  "generated_at": "2026-12-13T10:43:56.581317+00:00",
+  "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+  "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
+  "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
+  "domains": {
+    "time": {
+      "function": "add_minutes",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "bd477dcc7ec5552db45b5e770be984fe1d29a25524ef7f2bda5acfc6469f67b2"
+      }
+    },
+    "date": {
+      "function": "weekday_of",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "1ee9ff1c200ca11544ad888f63b702a66f9451c3ed5ce5b9fdfd3f643cf044b3"
+      }
+    },
+    "gcd": {
+      "function": "gcd",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "998e42bdd5479ae92f35d20cc9021d3b11e5c3f604cb0221d3cc886665a9f5ae"
+      }
+    },
+    "collatz": {
+      "function": "collatz_steps",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "57beb18d8c1c681035da992b697f2e72fa543f076089c810bda7f50926d5b648"
+      }
+    },
+    "fibonacci": {
+      "function": "fib",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c"
+      }
+    },
+    "factorial": {
+      "function": "factorial",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "8caa44ba8f3214f2a02c9d0d9bb5776fb2f05cfd48846dbdcd0a5fa06ef2d6ab"
+      }
+    },
+    "prime": {
+      "function": "prime_count",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "eb2e5fdc1127e1a20693ec26acabf146968bfb55bb9ee59f0c90920a527615c5"
+      }
+    },
+    "modpow": {
+      "function": "mod_pow",
+      "accepted": true,
+      "attempts": 1,
+      "hidden": {
+        "passed": 28,
+        "total": 28
+      },
+      "holdout": {
+        "passed": 100,
+        "total": 100
+      },
+      "registry": {
+        "status": "accepted",
+        "code_sha256": "98fcd1cbd8161d0717f595d41f75d103f1cd329be98ef2f8b99d4678eb86eaa0"
+      }
+    }
+  },
+  "data_hashes": {
+    "holdout19": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
+    "holdout20": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
+    "holdout21": "50898907504f78090eccb231c3358908c0d87e4e745ecdccc6bf5cf1b385f0d3",
+    "holdout22": "94e330e3c2994a0fd6816e178631a3ad564f7e0f1cd9f4f56132827c5bcc099c",
+    "holdout23": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
+    "holdout24": "c95a624d9b4c2424d679d23af910668f1883acff4a0474292044ad4b4fccd05d",
+    "holdout25": "afd1181f783773e5d430af570f288ec271ce2d3125823ff44275ebecfb8c71a8",
+    "holdout26": "7c26add1347d6e40066f0e5cde70b972c510c476ef7406be3c97dc4913bc34a5",
+    "gcd_discovery": "fc61d143bf878c423e45cbf44729885b1ddaa8b6e62210c2e0f14fe4235411d5",
+    "collatz_discovery": "ef63580112e88a068db9bc18a08c5a44e0d083e6ef05dc8bf73866d5fc3d70ad",
+    "fibonacci_discovery": "04d2402a3be69aefc962767ede28f8ca264f8baf129908ac07c1301d329e50f0",
+    "factorial_discovery": "070e81f4c4b1ed34fe48a3a1c77941bb0fe3656980bcfdebdc2c50cda728d4cc",
+    "prime_discovery": "2fd411057fdd1ec2587dc2e0ac317f86f5ad2e0e42618c74d4d771cf6d250eba",
+    "modpow_discovery": "5c1088e3d2432e6807de7d04a528ec2d8457fa684d51c5546a73faf07c676f3b",
+    "holdout17": "eb3bdf081b311212925f0ce5a5c1c7c4984741a315df43e2461bdc3cefec94de",
+    "holdout18": "c6002e7ac97239d5948dc88f084f4d420384174fb55f6f815a841fd7f7ecf121"
+  },
+  "sandbox_rerun": {
+    "time": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "date": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "gcd": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "collatz": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "fibonacci": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "factorial": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "prime": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    },
+    "modpow": {
+      "public": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "validation": {
+        "passed": 6,
+        "total": 6,
+        "failures": []
+      },
+      "hidden": {
+        "passed": 28,
+        "total": 28,
+        "failures": []
+      }
+    }
+  },
+  "locale": {
+    "static": [],
+    "probe": {
+      "available": true,
+      "ok": true,
+      "value": "Sunday"
+    }
+  },
+  "product": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout20.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout21.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout22.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout23.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout24.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout25.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout26.jsonl": {
+      "passed": 100,
+      "total": 100
+    }
+  },
+  "packaged_current": {
+    "holdout17.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout19.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout18.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout20.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout21.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout22.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout23.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout24.jsonl": {
+      "passed": 100,
+      "total": 100
+    },
+    "holdout25.jsonl": {
+      "passed": 100,
+      "total": 100
+    }
+  },
+  "chat14_overrouted": [],
+  "v25": {
+    "skills": {
+      "arith": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      },
+      "date": {
+        "total": 100,
+        "passed": 100,
+        "wrong": 0,
+        "parsed": 100
+      }
+    },
+    "probes": {
+      "total": 10,
+      "wrong": 0
+    },
+    "router_matrix": {
+      "passed": 29,
+      "total": 29
+    }
+  },
+  "all_passed": true,
+  "reasons": [],
+  "verdict": "eight-domain adapter stage passed"
+}

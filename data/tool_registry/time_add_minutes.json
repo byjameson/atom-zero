@@ -1,6 +1,6 @@
 {
   "name": "time_add_minutes",
-  "version": 8,
+  "version": 9,
   "description": "Add minutes to a 24-hour HH:MM time.",
   "code": "def add_minutes(hhmm: str, minutes: int) -> str:\n    hours = int(hhmm[:2])\n    mins = int(hhmm[3:])\n    total = (hours * 60 + mins + minutes) % 1440\n    return \"%02d:%02d\" % (total // 60, total % 60)",
   "code_sha256": "bd477dcc7ec5552db45b5e770be984fe1d29a25524ef7f2bda5acfc6469f67b2",
@@ -101,9 +101,9 @@
     "hidden_sha256": "368042d96506ca74970732c5268925803a42a7cf90c3cb905ca275861417bba5"
   },
   "provenance": {
-    "stage": "seven-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
-    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "stage": "eight-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+    "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
     "domain": "time",
     "function": "add_minutes",
     "prompt_sha256": "43d3c313113b6e45d9b85b8ce1a2f6573b4628328d34cb4bd3253b84bf795c01",
@@ -111,13 +111,13 @@
     "attempts": 1,
     "holdout": "holdout19",
     "holdout_sha256": "64f7c5b57c230ef305c27d5201decdfdee966d54bdb5fadffe2b8f8452eb8609",
-    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T09:14:34.609825+00:00",
+    "created_at": "2026-12-13T10:43:02.672401+00:00",
     "last_error": null,
-    "promoted_from": "sept_time_add_minutes",
-    "promoted_at": "2026-12-13T09:15:11.032723+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain"
+    "promoted_from": "oct_time_add_minutes",
+    "promoted_at": "2026-12-13T10:43:57.181286+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_eightdomain"
   },
   "status": "accepted"
 }

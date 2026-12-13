@@ -1,0 +1,107 @@
+{
+  "name": "oct_collatz_steps",
+  "version": 1,
+  "description": "Collatz steps for a positive integer to reach 1.",
+  "code": "def collatz_steps(n: int) -> int:\n    steps = 0\n    while n != 1:\n        n = 3 * n + 1 if n % 2 else n // 2\n        steps += 1\n    return steps",
+  "triggers": [
+    "collatz steps",
+    "collatz"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          27
+        ],
+        "expected": 111
+      },
+      {
+        "args": [
+          97
+        ],
+        "expected": 118
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          7
+        ],
+        "expected": 16
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": 19
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": 17
+      },
+      {
+        "args": [
+          871
+        ],
+        "expected": 178
+      },
+      {
+        "args": [
+          6171
+        ],
+        "expected": 261
+      }
+    ],
+    "hidden_sha256": "865f9473bb0b650d204cee788620d1ad5d06b2e0be889e8da21091d2a57ded17"
+  },
+  "provenance": {
+    "stage": "eight-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+    "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
+    "domain": "collatz",
+    "function": "collatz_steps",
+    "prompt_sha256": "71a9265259a276227be1bcce559be9fb19cdae64339e2e0b6cbbb66e1a190ba5",
+    "accepted_prompt_sha256": "71a9265259a276227be1bcce559be9fb19cdae64339e2e0b6cbbb66e1a190ba5",
+    "attempts": 1,
+    "holdout": "holdout22",
+    "holdout_sha256": "94e330e3c2994a0fd6816e178631a3ad564f7e0f1cd9f4f56132827c5bcc099c",
+    "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T10:43:18.080777+00:00",
+    "last_error": null
+  },
+  "status": "accepted",
+  "code_sha256": "57beb18d8c1c681035da992b697f2e72fa543f076089c810bda7f50926d5b648"
+}

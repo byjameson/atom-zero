@@ -1,0 +1,111 @@
+{
+  "name": "fibonacci_integer_sevendomain",
+  "version": 8,
+  "description": "Fibonacci F(n), where F(0)=0 and F(1)=1.",
+  "code": "def fib(n: int) -> int:\n    a, b = 0, 1\n    while n > 0:\n        a, b = b, a + b\n        n -= 1\n    return a",
+  "code_sha256": "fc4fb0c960ae1c10e246f0ec648c504e4e294098f6aa9f3cffd6531e96a4a81c",
+  "triggers": [
+    "fibonacci",
+    "F("
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 13
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 55
+      },
+      {
+        "args": [
+          12
+        ],
+        "expected": 144
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          30
+        ],
+        "expected": 832040
+      },
+      {
+        "args": [
+          32
+        ],
+        "expected": 2178309
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": 102334155
+      },
+      {
+        "args": [
+          52
+        ],
+        "expected": 32951280099
+      },
+      {
+        "args": [
+          56
+        ],
+        "expected": 225851433717
+      },
+      {
+        "args": [
+          64
+        ],
+        "expected": 10610209857723
+      }
+    ],
+    "hidden_sha256": "08a540cbcc9f6c734440e9753f06d9db04a3cd3712f2735ed73d1af1682b89c2"
+  },
+  "provenance": {
+    "stage": "seven-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
+    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "domain": "fibonacci",
+    "function": "fib",
+    "prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
+    "accepted_prompt_sha256": "d52b09cc13ab13f1c1a165db6c991e36b25e360fe3c4906c92da9230a0d24bbc",
+    "attempts": 1,
+    "holdout": "holdout23",
+    "holdout_sha256": "8faf8c7fce3784c11f27d9ac306f1f10671dd7feef8c5659738f0ff466d94c66",
+    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T09:14:54.577827+00:00",
+    "last_error": null,
+    "promoted_from": "sept_fibonacci_integer",
+    "promoted_at": "2026-12-13T09:15:11.103243+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain",
+    "superseded_by": "eight-domain-adapter"
+  },
+  "status": "accepted"
+}

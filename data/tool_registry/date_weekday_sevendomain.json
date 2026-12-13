@@ -1,0 +1,112 @@
+{
+  "name": "date_weekday_sevendomain",
+  "version": 8,
+  "description": "Name the weekday of a YYYY-MM-DD date.",
+  "code": "from datetime import date\n\nWEEKDAYS = (\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\",\n            \"Saturday\", \"Sunday\")\n\n\ndef weekday_of(value: str) -> str:\n    return WEEKDAYS[date.fromisoformat(value).weekday()]",
+  "code_sha256": "1ee9ff1c200ca11544ad888f63b702a66f9451c3ed5ce5b9fdfd3f643cf044b3",
+  "triggers": [
+    "what day of the week",
+    "weekday",
+    "date"
+  ],
+  "tests": {
+    "public": [
+      {
+        "args": [
+          "2026-12-13"
+        ],
+        "expected": "Sunday"
+      },
+      {
+        "args": [
+          "2000-01-01"
+        ],
+        "expected": "Saturday"
+      },
+      {
+        "args": [
+          "2024-02-29"
+        ],
+        "expected": "Thursday"
+      },
+      {
+        "args": [
+          "1999-12-31"
+        ],
+        "expected": "Friday"
+      },
+      {
+        "args": [
+          "2100-12-31"
+        ],
+        "expected": "Friday"
+      },
+      {
+        "args": [
+          "1900-01-01"
+        ],
+        "expected": "Monday"
+      }
+    ],
+    "validation": [
+      {
+        "args": [
+          "2025-01-01"
+        ],
+        "expected": "Wednesday"
+      },
+      {
+        "args": [
+          "2023-03-01"
+        ],
+        "expected": "Wednesday"
+      },
+      {
+        "args": [
+          "2016-02-29"
+        ],
+        "expected": "Monday"
+      },
+      {
+        "args": [
+          "2038-01-19"
+        ],
+        "expected": "Tuesday"
+      },
+      {
+        "args": [
+          "2027-07-04"
+        ],
+        "expected": "Sunday"
+      },
+      {
+        "args": [
+          "2021-12-25"
+        ],
+        "expected": "Saturday"
+      }
+    ],
+    "hidden_sha256": "4c3572f00775f2769e93512d9a223729ecf67d04630a98bd1dc9f40a59502368"
+  },
+  "provenance": {
+    "stage": "seven-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
+    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "domain": "date",
+    "function": "weekday_of",
+    "prompt_sha256": "78ccd5eacec959f151e3a676ac84374bd0f7d50c4ab5bd3793b5da2dc0146efb",
+    "accepted_prompt_sha256": "78ccd5eacec959f151e3a676ac84374bd0f7d50c4ab5bd3793b5da2dc0146efb",
+    "attempts": 1,
+    "holdout": "holdout20",
+    "holdout_sha256": "faf3cb7a80204842666e92a2cfb969cba6897c2e4e544e781d088dbf0fb24c6a",
+    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "hidden_tests": 28,
+    "created_at": "2026-12-13T09:14:40.267475+00:00",
+    "last_error": null,
+    "promoted_from": "sept_date_weekday",
+    "promoted_at": "2026-12-13T09:15:11.048822+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain",
+    "superseded_by": "eight-domain-adapter"
+  },
+  "status": "accepted"
+}

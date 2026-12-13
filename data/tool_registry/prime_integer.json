@@ -1,9 +1,9 @@
 {
   "name": "prime_integer",
-  "version": 8,
+  "version": 9,
   "description": "Count primes less than or equal to n.",
-  "code": "def prime_count(n: int) -> int:\n    if n < 2:\n        return 0\n    sieve = [True] * (n + 1)\n    sieve[0], sieve[1] = False, False\n    for i in range(2, int(n ** 0.5) + 1):\n        if sieve[i]:\n            for j in range(i * i, n + 1, i):\n                sieve[j] = False\n    return sum(sieve)",
-  "code_sha256": "6069ace4ad0aaa2e91505f7f9f2e33cbabe85886a5a7ce8c4987ba3f42cbea8b",
+  "code": "def prime_count(n: int) -> int:\n    if n < 2:\n        return 0\n    sieve = [True] * (n + 1)\n    sieve[0] = sieve[1] = False\n    for i in range(2, int(n ** 0.5) + 1):\n        if sieve[i]:\n            for j in range(i * i, n + 1, i):\n                sieve[j] = False\n    return sum(sieve)",
+  "code_sha256": "eb2e5fdc1127e1a20693ec26acabf146968bfb55bb9ee59f0c90920a527615c5",
   "triggers": [
     "how many primes",
     "primes up to"
@@ -88,9 +88,9 @@
     "hidden_sha256": "6f26fdb5c0b0c1a3a64f88f599a57599fa05eb912ad309e14f0939755b9138c9"
   },
   "provenance": {
-    "stage": "seven-domain-adapter",
-    "adapter": "byjameson/atom-zero-1.5b + seven-domain-adapter-v27",
-    "adapter_sha256": "a3b13b1ad684cbbca6b7fc0c0a014fcff5df80718a8722e7019bd70393c2d5f1",
+    "stage": "eight-domain-adapter",
+    "adapter": "byjameson/atom-zero-1.5b + eight-domain-adapter-v28",
+    "adapter_sha256": "7b29b7de5162360e2167803a75e684530501d50fbe6cfa654a10b57b2040f1e1",
     "domain": "prime",
     "function": "prime_count",
     "prompt_sha256": "f981b7b883b1f62e49d6a883b9e8c1fa3d34684f08fe95d755fac42d5dc0036c",
@@ -98,13 +98,13 @@
     "attempts": 1,
     "holdout": "holdout25",
     "holdout_sha256": "afd1181f783773e5d430af570f288ec271ce2d3125823ff44275ebecfb8c71a8",
-    "train_mix_sha256": "814925a60e8fd4ae17a213884cf6b6077e84cf91a9ef1f3710452e67f2b881fb",
+    "train_mix_sha256": "02d6d36d8f03912f628a0499510d568c54d219c77c5a0cec557a923daff3f245",
     "hidden_tests": 28,
-    "created_at": "2026-12-13T09:15:07.050267+00:00",
+    "created_at": "2026-12-13T10:43:40.803877+00:00",
     "last_error": null,
-    "promoted_from": "sept_prime_count",
-    "promoted_at": "2026-12-13T09:15:11.140241+00:00",
-    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_sevendomain"
+    "promoted_from": "oct_prime_count",
+    "promoted_at": "2026-12-13T10:43:57.337879+00:00",
+    "source_registry": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\data\\tool_registry_eightdomain"
   },
   "status": "accepted"
 }
