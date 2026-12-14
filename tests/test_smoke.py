@@ -1,6 +1,8 @@
+import os
+import re
 import subprocess
 import sys
-from importlib.metadata import version
+from pathlib import Path
 
 import pytest
 
@@ -13,13 +15,20 @@ from atomzero.tool_planner import execute_plan
 
 
 def test_imports_do_not_require_streamft():
-    assert __version__ == version("atomzero")
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "pyproject.toml").read_text(encoding="utf-8")
+    expected = re.search(r'^version = "([^"]+)"', text, re.MULTILINE).group(1)
+    assert __version__ == expected
     code = (
         "import sys; import atomzero.chat_server; "
         "assert 'streamft' not in sys.modules"
     )
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(root / "src"), env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
     result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True)
+        [sys.executable, "-c", code], capture_output=True, text=True,
+        env=env)
     assert result.returncode == 0, result.stderr
 
 
