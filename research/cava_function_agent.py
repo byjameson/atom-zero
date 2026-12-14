@@ -49,6 +49,14 @@ failing tests and the current code, then answer with 2-4 short sentences: what
 must change, which function(s) or method(s) implement it, and the key edge
 cases. Do not write code."""
 
+CONTRACT = """Exact contract:
+- Follow the issue literally; keep names, return types, comparison rules and
+  sort keys exactly as written.
+- If the issue names an existing helper or validator, call it instead of
+  reimplementing it.
+- Do not lowercase, trim or otherwise normalize values unless the issue says
+  so."""
+
 REWRITE_PROMPT = """{system}
 
 Action: {action} `{name}` in `{path}`{class_part}.
@@ -78,11 +86,13 @@ Last test output:
 {error}
 </error>
 
+{previous_block}
+{contract}
+
 {signature_rule}
 
-The previous attempt may be wrong. Your new body must differ from the current
-one and must satisfy every failing assertion above. Re-read each assertion
-before answering.
+Your new body must differ from the current one and must satisfy every failing
+assertion above. Re-read each assertion before answering.
 
 Return exactly one ```python fenced block with the complete {kind} and no
 other text."""
@@ -435,6 +445,26 @@ def run_tests(workspace: Path, command: str) -> dict:
             "tests_failed": result.get("tests_failed", 0)}
 
 
+def focused_test_text(workspace: Path, command: str,
+                      output: str = "") -> str:
+    """Prefer the test files named by the task command or failure output."""
+    seen: list[str] = []
+    for text in (command, output):
+        for match in re.findall(r"tests[\\/][A-Za-z0-9_./-]+\.py", text):
+            rel = match.replace("\\", "/")
+            if rel not in seen:
+                seen.append(rel)
+    chunks = []
+    for rel in seen:
+        path = workspace / rel
+        if path.is_file():
+            chunks.append(path.read_text(encoding="utf-8-sig"))
+    if not chunks:
+        for path in sorted(workspace.rglob("tests/test_*.py")):
+            chunks.append(path.read_text(encoding="utf-8-sig"))
+    return "\n\n".join(chunks)[:6000]
+
+
 def read_py(workspace: Path) -> tuple[list[str], dict[str, str]]:
     files = []
     contents = {}
@@ -473,7 +503,7 @@ def parse_method_targets(values: list[str]) -> list[tuple[str, str, str]]:
 
 def build_prompt(action: str, path: str, name: str, class_name: str,
                  issue: str, plan: str, test_text: str, file_text: str,
-                 error: str) -> str:
+                 error: str, previous: str = "") -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -493,23 +523,31 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
     error_block = (f"FAILING ASSERTIONS (must all pass):\n{assertions}\n\n"
                    f"FULL TEST OUTPUT:\n{error[-2000:]}")
     relevant = focus_code(file_text, name, class_name)
+    previous_block = ""
+    if previous.strip():
+        previous_block = (
+            "Previous rejected body (do not repeat it):\n"
+            "<previous>\n" + previous[:4000] + "\n</previous>\n")
     return REWRITE_PROMPT.format(
         system=SYSTEM, action=action, name=name, path=path,
         class_part=class_part, plan=plan, issue=issue[:3000],
         test_text=test_text[:5000], file_text=relevant[:6000],
-        error=error_block, signature_rule=rule, kind=kind)
+        error=error_block, previous_block=previous_block,
+        contract=CONTRACT, signature_rule=rule, kind=kind)
 
 
 def apply_edit(workspace: Path, action: str, path: str, name: str,
                class_name: str, block: str) -> str:
     file = workspace / path
-    text = file.read_text(encoding="utf-8-sig")
+    old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
-        new_text = replace_function(text, name, block)
+        new_text = replace_function(old_text, name, block)
     elif action == "add":
-        new_text = add_function(text, name, block)
+        new_text = add_function(old_text, name, block)
     else:
-        new_text = add_method(text, class_name, name, block)
+        new_text = add_method(old_text, class_name, name, block)
+    if new_text == old_text:
+        raise ValueError("edit produced no change")
     file.write_text(new_text, encoding="utf-8")
     return new_text
 
@@ -531,11 +569,10 @@ def main(argv=None) -> int:
 
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
-    tests = sorted(workspace.rglob("tests/test_*.py"))
-    test_text = "\n\n".join(p.read_text(encoding="utf-8")
-                            for p in tests)[:6000]
+    test_text = focused_test_text(workspace, args.test_cmd)
     files, contents = read_py(workspace)
     baseline = run_tests(workspace, args.test_cmd)
+    test_text = focused_test_text(workspace, args.test_cmd, baseline["output"])
     steps = [{"phase": "baseline", **baseline}]
     if baseline["passed"]:
         result = {"passed": True, "steps": steps, "summary": "already passing"}
@@ -555,6 +592,7 @@ def main(argv=None) -> int:
         steps.append({"phase": "plan", "error": str(exc)[:300]})
 
     edits: list[dict] = []
+    applied: dict[tuple[str, str], str] = {}
     for path, name in parse_targets(args.replace):
         edits.append({"action": "replace", "path": path, "name": name})
     if not edits:
@@ -587,8 +625,10 @@ def main(argv=None) -> int:
         try:
             prompt = build_prompt(edit["action"], path, name, class_name,
                                   issue, plan, test_text, file_text,
-                                  baseline["output"])
+                                  baseline["output"],
+                                  applied.get((path, name), ""))
             block = model(prompt, args.url)
+            applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block)
@@ -617,8 +657,10 @@ def main(argv=None) -> int:
             try:
                 prompt = build_prompt(edit["action"], path, name, class_name,
                                       issue, plan, test_text, file_text,
-                                      result["output"])
+                                      result["output"],
+                                      applied.get((path, name), ""))
                 block = model(prompt, args.url)
+                applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
                 new_text = apply_edit(workspace, edit["action"], path, name,
