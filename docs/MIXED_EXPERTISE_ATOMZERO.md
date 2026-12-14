@@ -63,11 +63,14 @@ On harder fresh sets the capacity gap returns:
 | v42 (11/12 teacher data) | 11/12 | 7/12 |
 | v45 holdout (fresh) | 6/12 | 1/12 |
 | v46 holdout (fresh) | **7/12** | 1/12 (v44), 1/12 (v47) |
+| v50 holdout (fresh) | — | 1/12 (v44), 0/12 (v49 DAgger) |
 
 v47 appended the six v45 teacher successes and did not improve the 1.5B
-(1/12). Continuing the 3B on the same mix (v48) regressed to 6/12. The best
-research policy is **3B v41 + hint**; the 1.5B transfer needs on-policy
-(DAgger-style) distillation.
+(1/12). Continuing the 3B on the same mix (v48) regressed to 6/12. DAgger
+(v49) queried the 3B on 86 student states (51 teacher disagreements) and
+scored 0/12, losing the baseline's only pass. The best research policy is
+**3B v41 + hint**; the 1.5B agent path needs an architectural change, not more
+data.
 
 ## Bottom line
 
