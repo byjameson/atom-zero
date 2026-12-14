@@ -29,10 +29,12 @@ from research.generate_teacher_loop_v37 import (  # noqa: E402
 PYTEST = "/home/byjameson/atom-zero/.venv/bin/python -m pytest -q"
 
 SYSTEM = """You are Atom Zero, a careful Python repair assistant.
-You receive one failing test, its error output and an existing function.
+You receive one failing test, its error output and an existing function that is
+known to be WRONG. Rewrite the logic so the failing assertions pass.
 Reply with exactly one ```python fenced block containing the complete corrected
 function definition(s). No prose, no shell commands. Keep the same function
-name and parameter names. Do not edit tests."""
+name and parameter names. Do not edit tests and do not return the current body
+unchanged."""
 
 
 def sha256(path: Path) -> str:
@@ -77,6 +79,82 @@ def choose_function(text: str, trace_lines: list[int],
     return funcs[0]
 
 
+def _read_remote(vm: VM, task: str, path: str, timeout: int) -> str:
+    _code, out, _err = vm.execute(
+        task, f"cat {shlex.quote(path)}", timeout)
+    return out
+
+
+def _test_body(test_text: str, test_name: str) -> str:
+    try:
+        tree = ast.parse(test_text)
+    except SyntaxError:
+        return ""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == test_name:
+            return ast.get_source_segment(test_text, node) or ""
+    return ""
+
+
+def localize_two_stage(vm: VM, task: str, files: list[str],
+                       failing: list[str], trace: list[tuple[str, int]],
+                       timeout: int) -> tuple[str, dict, str] | None:
+    """Stage 1: failing test name/body. Stage 2: traceback. Stage 3: fallback."""
+    sources = [path for path in files
+               if path.endswith(".py") and not path.startswith("tests/")]
+    cache: dict[str, str] = {}
+    funcs: dict[tuple[str, str], dict] = {}
+    for path in sources:
+        text = _read_remote(vm, task, path, timeout)
+        cache[path] = text
+        try:
+            for func in functions_in(text):
+                funcs[(path, func["name"])] = func
+        except SyntaxError:
+            continue
+    if not funcs:
+        return None
+
+    # Stage 1a: exact/substring match to the failing test stem.
+    test_texts: dict[str, str] = {}
+    for node in failing:
+        test_file, _, raw_name = node.partition("::")
+        test_name = raw_name.split("[")[0]
+        if test_file not in test_texts:
+            test_texts[test_file] = _read_remote(vm, task, test_file, timeout)
+        stem = test_name[5:] if test_name.startswith("test_") else test_name
+        exact = [(path, name) for path, name in funcs if name == stem]
+        pool = exact or [(path, name) for path, name in funcs
+                         if len(name) >= 4 and name in stem]
+        if pool:
+            path, name = max(pool, key=lambda item: len(item[1]))
+            return path, funcs[(path, name)], cache[path]
+        body = _test_body(test_texts[test_file], test_name)
+        calls = set(re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", body))
+        called = [(path, name) for path, name in funcs if name in calls]
+        if called:
+            path, name = called[0]
+            return path, funcs[(path, name)], cache[path]
+
+    # Stage 2: traceback inside a source function.
+    for path, line in trace:
+        if path in cache:
+            matches = [f for f in functions_in(cache[path])
+                       if f["lineno"] <= line <= f["end"]]
+            if matches:
+                return path, matches[-1], cache[path]
+
+    # Stage 3: first function in the first source file.
+    for path in sources:
+        try:
+            found = functions_in(cache[path])
+        except SyntaxError:
+            continue
+        if found:
+            return path, found[0], cache[path]
+    return None
+
+
 def apply_rewrite(file_text: str, raw: str) -> tuple[str, list[str]]:
     matches = re.findall(r"```(?:python|py)\s*\n?(.*?)```", raw,
                          re.DOTALL | re.IGNORECASE)
@@ -101,6 +179,9 @@ def apply_rewrite(file_text: str, raw: str) -> tuple[str, list[str]]:
         new_args = [arg.arg for arg in node.args.args]
         if old_args != new_args:
             raise ValueError(f"signature changed for {node.name}")
+        if ast.dump(old["node"], include_attributes=False) == \
+                ast.dump(node, include_attributes=False):
+            raise ValueError(f"function body unchanged for {node.name}")
         source = ast.get_source_segment(code, node)
         if not source:
             raise ValueError(f"cannot extract {node.name}")
@@ -132,6 +213,9 @@ def build_prompt(task: str, target: str, function: dict, file_text: str,
                  test_file: str, test_text: str, error: str,
                  plan: str, feedback: str) -> str:
     source = ast.get_source_segment(file_text, function["node"])
+    assertions = "\n".join(
+        line.strip() for line in error.splitlines()
+        if "assert" in line.lower())[-900:]
     return f"""{SYSTEM}
 
 Task: make the test suite in this repository pass.
@@ -151,6 +235,11 @@ Failing test file: {test_file}
 {test_text[:2200]}
 </test>
 
+Failing assertion evidence:
+<assertions>
+{assertions}
+</assertions>
+
 Current pytest error:
 <error>
 {error[-1800:]}
@@ -158,33 +247,54 @@ Current pytest error:
 
 {feedback}
 
-Reply now with exactly one ```python fenced block containing the complete
-corrected function definition(s). Same function name and parameters; no shell
-commands."""
+The existing function is wrong. Rewrite its algorithm so the assertions pass;
+do not return the same logic. Reply now with exactly one ```python fenced block
+containing the complete corrected function definition(s). Same function name and
+parameters; no shell commands."""
 
 
 def run(args) -> int:
     tasks = load_tasks(Path(args.tasks_root), repo_mode=True)
+    if args.only:
+        tasks = [task for task in tasks if task["name"] in args.only]
     if args.limit:
         tasks = tasks[:args.limit]
 
     vm = VM(args.vm_user, args.vm_host, args.vm_key or None, args.remote_root)
     vm.setup(tasks, repo_mode=True)
 
-    import torch
-    from peft import PeftModel
-    from transformers import (AutoModelForCausalLM, AutoTokenizer,
-                              BitsAndBytesConfig)
+    if args.endpoint:
+        import urllib.request
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model)
-    quantization = BitsAndBytesConfig(
-        load_in_4bit=True, bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16,
-        bnb_4bit_use_double_quant=True)
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model, quantization_config=quantization, device_map="auto")
-    model = PeftModel.from_pretrained(model, args.adapter)
-    model.eval()
+        def generate_fn(prompt: str) -> str:
+            payload = json.dumps({
+                "prompt": prompt, "max_new": args.max_new,
+                "temperature": 0.0}).encode("utf-8")
+            request = urllib.request.Request(
+                args.endpoint.rstrip("/") + "/generate", data=payload,
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=1200) as response:
+                return json.loads(response.read().decode("utf-8"))["text"]
+    else:
+        import torch
+        from peft import PeftModel
+        from transformers import (AutoModelForCausalLM, AutoTokenizer,
+                                  BitsAndBytesConfig)
+
+        tokenizer = AutoTokenizer.from_pretrained(args.model)
+        quantization = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model, quantization_config=quantization, device_map="auto")
+        if args.adapter:
+            model = PeftModel.from_pretrained(model, args.adapter)
+        model.eval()
+
+        def generate_fn(prompt: str) -> str:
+            return teacher_generate(model, tokenizer, prompt,
+                                    args.max_new, 0.0)
 
     trajectories = []
     for task in tasks:
@@ -207,48 +317,21 @@ def run(args) -> int:
         visible_green = False
         feedback = ""
         for attempt in range(1, args.max_attempts + 1):
-            target = None
-            file_text = ""
-            function = None
-            candidates: list[str] = []
-            for path, _line in trace:
-                if path in files and "tests/" not in path and path not in candidates:
-                    candidates.append(path)
-            for path in plan_targets:
-                if path in files and path not in candidates:
-                    candidates.append(path)
-            for path in files:
-                if path.endswith(".py") and "tests/" not in path \
-                        and path not in candidates:
-                    candidates.append(path)
             test_file = failing[0].split("::")[0] if failing else ""
-            _c, test_text, _e = (vm.execute(name, f"cat {shlex.quote(test_file)}",
-                                            args.command_timeout)
-                                 if test_file else (0, "", ""))
-            for path in candidates:
-                _code, text, _err = vm.execute(
-                    name, f"cat {shlex.quote(path)}", args.command_timeout)
-                try:
-                    funcs = functions_in(text)
-                except SyntaxError:
-                    continue
-                if not funcs:
-                    continue
-                lines = [line for p, line in trace if p == path]
-                chosen = choose_function(text, lines, test_text)
-                if chosen:
-                    target, file_text, function = path, text, chosen
-                    break
-            if not function:
-                attempts.append({"attempt": attempt, "error": "no target function",
-                                 "raw": None})
+            test_text = (_read_remote(vm, name, test_file, args.command_timeout)
+                         if test_file else "")
+            located = localize_two_stage(
+                vm, name, files, failing, trace, args.command_timeout)
+            if not located:
+                attempts.append({"attempt": attempt,
+                                 "error": "no target function", "raw": None})
                 break
+            target, function, file_text = located
 
             prompt = build_prompt(name, target, function, file_text,
                                   test_file, test_text, py_out, plan, feedback)
             started = time.time()
-            raw = teacher_generate(model, tokenizer, prompt,
-                                   args.max_new, 0.0)
+            raw = generate_fn(prompt)
             record = {"attempt": attempt, "target": target,
                       "function": function["name"], "prompt": prompt,
                       "raw": raw, "elapsed_sec": round(time.time() - started, 1)}
@@ -293,8 +376,11 @@ def run(args) -> int:
                     encoding="utf-8", newline="\n")
     summary = {
         "model": args.model, "adapter": args.adapter,
-        "adapter_sha256": sha256(Path(args.adapter) / "adapter_model.safetensors")
-        if (Path(args.adapter) / "adapter_model.safetensors").is_file() else None,
+        "endpoint": args.endpoint,
+        "adapter_sha256": sha256(
+            Path(args.adapter) / "adapter_model.safetensors")
+        if args.adapter and (Path(args.adapter)
+                             / "adapter_model.safetensors").is_file() else None,
         "max_attempts": args.max_attempts, "max_new_tokens": args.max_new,
         "tasks": [row["task"] for row in trajectories],
         "passed": sum(1 for row in trajectories if row["hidden_ok"]),
@@ -317,8 +403,13 @@ def run(args) -> int:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="Qwen/Qwen2.5-Coder-3B-Instruct")
-    parser.add_argument("--adapter", default=str(
-        ROOT / "tmp" / "hf_v41" / "v41_3b" / "adapter"))
+    parser.add_argument("--adapter", default="",
+                        help="optional PEFT adapter; empty uses the base model")
+    parser.add_argument("--endpoint", default="",
+                        help="HTTP generation endpoint (POST /generate); "
+                             "when set, no local model is loaded")
+    parser.add_argument("--only", nargs="*", default=[],
+                        help="optional repo name filter")
     parser.add_argument("--tasks-root", default=str(
         ROOT / "data" / "terminal_tool_v51" / "repos"))
     parser.add_argument("--out-dir", default=str(
