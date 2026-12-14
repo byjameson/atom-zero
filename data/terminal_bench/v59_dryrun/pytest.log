@@ -1,0 +1,38 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_mid_tier_discount_applies_to_whole_cart _________________
+
+    def test_mid_tier_discount_applies_to_whole_cart():
+        cart = Cart()
+        cart.add("coffee", 3)
+        cart.add("bread", 1)
+>       assert checkout(cart) == {"subtotal": 2722, "discount": 136, "total": 3085}
+E       AssertionError: assert {'discount': ...'total': 3221} == {'discount': ...'total': 3085}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'discount': 0} != {'discount': 136}
+E         {'total': 3221} != {'total': 3085}
+E         Use -v to get more diff
+
+tests/test_checkout.py:17: AssertionError
+_______________________ test_top_tier_gets_free_shipping _______________________
+
+    def test_top_tier_gets_free_shipping():
+        cart = Cart()
+        cart.add("coffee", 6)
+        cart.add("bread", 1)
+>       assert checkout(cart) == {"subtotal": 5119, "discount": 511, "total": 4608}
+E       AssertionError: assert {'discount': ...'total': -901} == {'discount': ...'total': 4608}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'discount': 6519} != {'discount': 511}
+E         {'total': -901} != {'total': 4608}
+E         Use -v to get more diff
+
+tests/test_checkout.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkout.py::test_mid_tier_discount_applies_to_whole_cart
+FAILED tests/test_checkout.py::test_top_tier_gets_free_shipping - AssertionEr...
+2 failed, 4 passed in 0.02s
