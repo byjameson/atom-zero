@@ -1,0 +1,20 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed..780db1a 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -352,3 +352,15 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def claim_sentences(text: str) -> list[str]:
++    """Extract and return the text strings from `extract_claims(text)`, in source order.
++
++    Args:
++        text (str): The input text to extract claims from.
++
++    Returns:
++        list[str]: A list of claim sentences in their original source order.
++    """
++    claims = extract_claims(text)
++    return [claim['text'] for claim in claims]

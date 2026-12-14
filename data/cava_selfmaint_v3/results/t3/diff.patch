@@ -1,0 +1,18 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e4..9e24fd2 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,13 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def pending_constraints(self, session_id: str) -> list[str]:
++        query = """
++        SELECT value
++        FROM records
++        WHERE session_id = ? AND type = 'constraint' AND state = 'active'
++        ORDER BY id
++        """
++        cursor = self.db.execute(query, (session_id,))
++        return [row['value'] for row in cursor.fetchall()]

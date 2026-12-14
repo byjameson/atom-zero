@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index 41978ed..82d0d39 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -135,3 +135,11 @@ def rank_tasks(records: list[dict], *,
+     scored.sort(key=lambda row: (
+         -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+     return scored
++
++def blocked_tasks(records):
++    blocked_records = [
++        record['value'] for record in records
++        if record.get('state', 'open') == 'blocked'
++    ]
++    blocked_records.sort(key=lambda x: int(x.split('_')[1]) if '_' in x else 0)
++    return blocked_records

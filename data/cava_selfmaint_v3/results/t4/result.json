@@ -1,0 +1,21 @@
+{
+  "task": "t4",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 216.0,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: no fenced block with the requested function",
+    "ValueError: no fenced block with the requested function",
+    "ValueError: no fenced block with the requested function"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v3_t4.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/sandbox.py:run_command"
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v3\\results\\t4\\trace.json"
+}

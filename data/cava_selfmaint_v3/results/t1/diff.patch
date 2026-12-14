@@ -1,0 +1,19 @@
+diff --git a/src/atomzero/accepted_tools.py b/src/atomzero/accepted_tools.py
+index 6ffd479..06dc2e6 100644
+--- a/src/atomzero/accepted_tools.py
++++ b/src/atomzero/accepted_tools.py
+@@ -191,3 +191,14 @@ def route_accepted_tool(prompt: str,
+     except Exception as exc:
+         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
+     return {"handled": False}
++
++def tool_versions(tools=None):
++    if tools is None:
++        tools = load_tools()
++    
++    version_counts = {}
++    for tool in tools.values():
++        version = tool.get("version", 1)
++        version_counts[version] = version_counts.get(version, 0) + 1
++    
++    return {version: count for version, count in sorted(version_counts.items())}
