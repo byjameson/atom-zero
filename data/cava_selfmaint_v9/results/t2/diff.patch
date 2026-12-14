@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..f578ba8c 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -553,7 +553,7 @@ class ConversationMemory:
+     def clusters(self, session_id: str) -> list[dict]:
+         return [dict(r) for r in self.db.execute(
+             "SELECT * FROM clusters WHERE session_id=? AND valid_to IS NULL"
+-            " ORDER BY valid_from DESC", (session_id,)).fetchall()]
++            " ORDER BY valid_from DESC, rowid DESC", (session_id,)).fetchall()]
+ 
+     def search_clusters(self, session_id: str, query: str,
+                         limit: int = 5) -> list[dict]:

@@ -1,0 +1,100 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..2c549e79 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -406,53 +406,48 @@ class ConversationMemory:
+ 
+     # ------------------------------------------------------------------ search
+     def search(self, session_id: str, query: str, limit: int = 10,
+-               *, mode: str = "lexical") -> list[dict]:
+-        """Search typed records.
+-
+-        ``lexical`` is the FTS5 path. ``hybrid`` reranks a wider candidate
+-        pool with the deterministic hashed n-gram embedding used by document
+-        memory, so typos and close paraphrases still surface. ``neural``
+-        reranks the same pool with the optional local MiniLM embedder
+-        (``atomzero.neural_embedder``); it is opt-in because the model
+-        directory is not shipped and raises ``NeuralEmbedderError`` when the
+-        model is missing.
+-        """
+-        if mode not in ("lexical", "hybrid", "neural"):
+-            raise ValueError("mode must be 'lexical', 'hybrid' or 'neural'")
+-        words = _tokens(query)
+-        if not words:
+-            return []
+-        pool = limit
+-        if mode in ("hybrid", "neural"):
+-            pool = max(limit * 5, 20)
+-        match = " OR ".join(words)
+-        try:
+-            rows = self.db.execute(
+-                "SELECT r.* FROM records_fts JOIN records r"
+-                " ON r.id=records_fts.record_id"
+-                " WHERE records_fts MATCH ? AND r.session_id=?"
+-                " ORDER BY bm25(records_fts) LIMIT ?",
+-                (match, session_id, pool)).fetchall()
+-        except sqlite3.OperationalError:
+-            rows = []
+-        if mode in ("hybrid", "neural"):
+-            seen = {row["id"] for row in rows}
+-            extra = self.db.execute(
+-                "SELECT * FROM records WHERE session_id=?"
+-                " ORDER BY valid_from DESC LIMIT ?",
+-                (session_id, pool)).fetchall()
+-            rows = list(rows) + [row for row in extra
+-                                 if row["id"] not in seen]
+-            if mode == "hybrid":
+-                rows = self._hybrid_rerank(query, rows, limit)
+-            else:
+-                rows = self._neural_rerank(
+-                    query, rows, limit, self._get_neural_embedder())
+-        elif not rows:
+-            rows = self.db.execute(
+-                "SELECT * FROM records WHERE session_id=? ORDER BY valid_from DESC"
+-                " LIMIT ?", (session_id, limit)).fetchall()
+-        return [dict(r) for r in rows]
++                   *, mode: str = "lexical") -> list[dict]:
++            """Search typed records.
++
++            ``lexical`` is the FTS5 path. ``hybrid`` reranks a wider candidate
++            pool with the deterministic hashed n-gram embedding used by document
++            memory, so typos and close paraphrases still surface. ``neural``
++            reranks the same pool with the optional local MiniLM embedder
++            (``atomzero.neural_embedder``); it is opt-in because the model
++            directory is not shipped and raises ``NeuralEmbedderError`` when the
++            model is missing.
++            """
++            if mode not in ("lexical", "hybrid", "neural"):
++                raise ValueError("mode must be 'lexical', 'hybrid' or 'neural'")
++            words = _tokens(query)
++            if not words:
++                return []
++            pool = limit
++            if mode in ("hybrid", "neural"):
++                pool = max(limit * 5, 20)
++            match = " OR ".join(words)
++            try:
++                rows = self.db.execute(
++                    "SELECT r.* FROM records_fts JOIN records r"
++                    " ON r.id=records_fts.record_id"
++                    " WHERE records_fts MATCH ? AND r.session_id=?"
++                    " ORDER BY bm25(records_fts) LIMIT ?",
++                    (match, session_id, pool)).fetchall()
++            except sqlite3.OperationalError:
++                rows = []
++            if mode in ("hybrid", "neural"):
++                seen = {row["id"] for row in rows}
++                extra = self.db.execute(
++                    "SELECT * FROM records WHERE session_id=?"
++                    " ORDER BY valid_from DESC, rowid DESC LIMIT ?",
++                    (session_id, pool)).fetchall()
++                rows = list(rows) + [row for row in extra
++                                     if row["id"] not in seen]
++                if mode == "hybrid":
++                    rows = self._hybrid_rerank(query, rows, limit)
++                else:
++                    rows = self._neural_rerank(
++                        query, rows, limit, self._get_neural_embedder())
+ 
+     def _get_neural_embedder(self):
+         if self.neural_embedder is None:

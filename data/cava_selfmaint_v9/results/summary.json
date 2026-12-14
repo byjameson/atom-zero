@@ -1,0 +1,63 @@
+{
+  "gate": "cava_selfmaint_v9",
+  "base_commit": "0ffec87f",
+  "started_at": "2026-12-15T00:39:19",
+  "wall_seconds": 259.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct"
+  },
+  "passed": 1,
+  "total": 2,
+  "bands": {
+    "2": "both fixes pass",
+    "1": "partial",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 176.4,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: edit produced no change",
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v9_t1.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.search",
+        "--require-new",
+        "rowid DESC"
+      ],
+      "diff_lines": 100,
+      "trace": "data\\cava_selfmaint_v9\\results\\t1\\trace.json"
+    },
+    {
+      "task": "t2",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 62.8,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v9_t2.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.clusters",
+        "--require-new",
+        "rowid DESC"
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v9\\results\\t2\\trace.json"
+    }
+  ]
+}
