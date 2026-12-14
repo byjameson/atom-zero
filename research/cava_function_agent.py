@@ -201,6 +201,31 @@ def localize(files: list[str], contents: dict[str, str],
             for p, n in ordered if (p, n) in funcs]
 
 
+def focus_code(text: str, name: str, class_name: str = "") -> str:
+    """Return imports plus only the target function/class from a file."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return text[:4000]
+    imports = [ast.get_source_segment(text, node)
+               for node in tree.body
+               if isinstance(node, (ast.Import, ast.ImportFrom))]
+    imports = [item for item in imports if item]
+    if class_name:
+        for node in tree.body:
+            if isinstance(node, ast.ClassDef) and node.name == class_name:
+                source = ast.get_source_segment(text, node)
+                if source:
+                    return "\n".join(imports + [source])
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            source = ast.get_source_segment(text, node)
+            if source:
+                return "\n".join(imports + [source])
+    tail = text[-2500:] if len(text) > 2500 else text
+    return "\n".join(imports) + "\n" + tail
+
+
 def extract_function(raw: str, name: str) -> tuple[str, list[str]]:
     """Return the requested function source and any imports around it."""
     blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", raw,
@@ -220,7 +245,24 @@ def extract_function(raw: str, name: str) -> tuple[str, list[str]]:
             chosen = candidate
             break
     if not chosen:
-        raise ValueError("no fenced block with the requested function")
+        index = str(raw).find(f"def {name}")
+        if index < 0:
+            raise ValueError("no fenced block with the requested function")
+        lines = str(raw)[index:].replace("\ufeff", "").splitlines()
+        while lines:
+            candidate = "\n".join(lines).strip()
+            try:
+                tree = ast.parse(candidate)
+            except SyntaxError:
+                lines.pop()
+                continue
+            if any(isinstance(node, ast.FunctionDef) and node.name == name
+                   for node in tree.body):
+                chosen = candidate
+                break
+            lines.pop()
+        if not chosen:
+            raise ValueError("no fenced block with the requested function")
     chosen = chosen.replace("\ufeff", "").strip()
     tree = ast.parse(chosen)
     nodes = [node for node in tree.body
@@ -381,10 +423,11 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         if "assert" in line.lower())[-1500:]
     error_block = (f"FAILING ASSERTIONS (must all pass):\n{assertions}\n\n"
                    f"FULL TEST OUTPUT:\n{error[-2000:]}")
+    relevant = focus_code(file_text, name, class_name)
     return REWRITE_PROMPT.format(
         system=SYSTEM, action=action, name=name, path=path,
         class_part=class_part, plan=plan, issue=issue[:3000],
-        test_text=test_text[:5000], file_text=file_text[:9000],
+        test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, signature_rule=rule, kind=kind)
 
 
