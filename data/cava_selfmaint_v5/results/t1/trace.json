@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": " ERROR collecting tests/test_cava_v5_t1.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t1\\tests\\test_cava_v5_t1.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t1.py:8: in <module>\n    from atomzero.priority import overdue_tasks\nE   ImportError: cannot import name 'overdue_tasks' from 'atomzero.priority' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t1\\src\\atomzero\\priority.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t1.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to implement the `overdue_tasks(records, now)` function in `src/atomzero/priority.py`. This function should filter out records that have an earliest due date strictly before the `now` date, sort them by their due dates, and return their values. The function must handle cases where the `tags` field contains invalid or non-due date tags gracefully. Key edge cases include handling empty inputs and ensuring that records without any due dates are not considered overdue."
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "overdue_tasks",
+      "raw": "```python\ndef overdue_tasks(records, now):\n    def extract_due_date(tag):\n        if isinstance(tag, str) and tag.startswith(\"due:\"):\n            try:\n                return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n            except ValueError:\n                return None\n        return None\n\n    overdue = []\n    for record in records:\n        due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n        if due_dates:\n            earliest_due = min(due_dates)\n            if earliest_due < now:\n                overdue.append((earliest_due, record['value']))\n\n    overdue.sort()\n    return [task[1] for task in overdue]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "overdue_tasks",
+      "passed": false,
+      "output": "6, 2, 1, 0, 0, tzinfo=datetime.timezone.utc)\n\n    def overdue_tasks(records, now):\n        def extract_due_date(tag):\n            if isinstance(tag, str) and tag.startswith(\"due:\"):\n                try:\n                    return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n                except ValueError:\n                    return None\n            return None\n    \n        overdue = []\n        for record in records:\n            due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n            if due_dates:\n>               earliest_due = min(due_dates)\n                               ^^^^^^^^^^^^^^\nE               TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'\n\nsrc\\atomzero\\priority.py:152: TypeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v5_t1.py::test_json_tags_tie_and_invalid - TypeError: ...\n1 failed, 2 passed in 0.54s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "overdue_tasks",
+      "raw": "```python\nfrom __future__ import annotations\nimport json\nimport re\nfrom datetime import datetime, timezone\n\ndef overdue_tasks(records, now):\n    def extract_due_date(tag):\n        if isinstance(tag, str) and tag.startswith(\"due:\"):\n            try:\n                return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n            except ValueError:\n                return None\n        return None\n\n    overdue = []\n    for record in records:\n        due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n        if due_dates:\n            earliest_due = min(filter(None, due_dates))\n            if earliest_due < now:\n                overdue.append((earliest_due, record['value']))\n\n    overdue.sort()\n    return [task[1] for task in overdue]\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "(2026, 2, 1, 0, 0, tzinfo=datetime.timezone.utc)\n\n    def overdue_tasks(records, now):\n        def extract_due_date(tag):\n            if isinstance(tag, str) and tag.startswith(\"due:\"):\n                try:\n                    return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n                except ValueError:\n                    return None\n            return None\n    \n        overdue = []\n        for record in records:\n            due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n            if due_dates:\n>               earliest_due = min(filter(None, due_dates))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE               ValueError: min() arg is an empty sequence\n\nsrc\\atomzero\\priority.py:152: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v5_t1.py::test_json_tags_tie_and_invalid - ValueError:...\n1 failed, 2 passed in 0.58s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "overdue_tasks",
+      "raw": "```python\nfrom __future__ import annotations\nimport json\nimport re\nfrom datetime import datetime, timezone\n\ndef overdue_tasks(records, now):\n    def extract_due_date(tag):\n        if isinstance(tag, str) and tag.startswith(\"due:\"):\n            try:\n                return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n            except ValueError:\n                return None\n        return None\n\n    overdue = []\n    for record in records:\n        due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n        if due_dates:\n            earliest_due = min(filter(None, due_dates))\n            if earliest_due < now:\n                overdue.append((earliest_due, record['value'], record['id']))\n\n    overdue.sort(key=lambda x: (x[0], x[2]))\n    return [task[1] for task in overdue]\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "(2026, 2, 1, 0, 0, tzinfo=datetime.timezone.utc)\n\n    def overdue_tasks(records, now):\n        def extract_due_date(tag):\n            if isinstance(tag, str) and tag.startswith(\"due:\"):\n                try:\n                    return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n                except ValueError:\n                    return None\n            return None\n    \n        overdue = []\n        for record in records:\n            due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n            if due_dates:\n>               earliest_due = min(filter(None, due_dates))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE               ValueError: min() arg is an empty sequence\n\nsrc\\atomzero\\priority.py:152: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v5_t1.py::test_json_tags_tie_and_invalid - ValueError:...\n1 failed, 2 passed in 0.56s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "To address the issue, you need to implement the `overdue_tasks(records, now)` function in `src/atomzero/priority.py`. This function should filter out records that have an earliest due date strictly before the `now` date, sort them by their due dates, and return their values. The function must handle cases where the `tags` field contains invalid or non-due date tags gracefully. Key edge cases include handling empty inputs and ensuring that records without any due dates are not considered overdue.",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "overdue_tasks"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "(2026, 2, 1, 0, 0, tzinfo=datetime.timezone.utc)\n\n    def overdue_tasks(records, now):\n        def extract_due_date(tag):\n            if isinstance(tag, str) and tag.startswith(\"due:\"):\n                try:\n                    return datetime.strptime(tag[4:], \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n                except ValueError:\n                    return None\n            return None\n    \n        overdue = []\n        for record in records:\n            due_dates = [extract_due_date(tag) for tag in record.get('tags', []) if isinstance(tag, (str, dict))]\n            if due_dates:\n>               earliest_due = min(filter(None, due_dates))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE               ValueError: min() arg is an empty sequence\n\nsrc\\atomzero\\priority.py:152: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v5_t1.py::test_json_tags_tie_and_invalid - ValueError:...\n1 failed, 2 passed in 0.56s\n",
+    "tests_passed": 2,
+    "tests_failed": 1
+  }
+}

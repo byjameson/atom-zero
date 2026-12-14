@@ -1,0 +1,65 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "__________ ERROR collecting tests/test_cava_v5_t6.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\tests\\test_cava_v5_t6.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t6.py:7: in <module>\n    from atomzero.claims import claim_spans\nE   ImportError: cannot import name 'claim_spans' from 'atomzero.claims' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\src\\atomzero\\claims.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t6.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.00s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "error": "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/claims.py",
+      "name": "claim_spans",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/claims.py",
+      "name": "claim_spans",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "__________ ERROR collecting tests/test_cava_v5_t6.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\tests\\test_cava_v5_t6.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t6.py:7: in <module>\n    from atomzero.claims import claim_spans\nE   ImportError: cannot import name 'claim_spans' from 'atomzero.claims' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\src\\atomzero\\claims.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t6.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.03s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/claims.py",
+      "name": "claim_spans",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "__________ ERROR collecting tests/test_cava_v5_t6.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\tests\\test_cava_v5_t6.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t6.py:7: in <module>\n    from atomzero.claims import claim_spans\nE   ImportError: cannot import name 'claim_spans' from 'atomzero.claims' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\src\\atomzero\\claims.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t6.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.00s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/claims.py",
+      "name": "claim_spans"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "__________ ERROR collecting tests/test_cava_v5_t6.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\tests\\test_cava_v5_t6.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t6.py:7: in <module>\n    from atomzero.claims import claim_spans\nE   ImportError: cannot import name 'claim_spans' from 'atomzero.claims' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t6\\src\\atomzero\\claims.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t6.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.00s\n",
+    "tests_passed": 0,
+    "tests_failed": 1
+  }
+}

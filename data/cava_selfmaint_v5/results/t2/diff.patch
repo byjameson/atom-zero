@@ -1,0 +1,28 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a4..45ba308a 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -209,3 +209,23 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++    def overdue_tasks(self, session_id="default", now=None):
++        if now is None:
++            now = datetime.now(timezone.utc)
++    
++        tasks = self.records(session_id, "task")
++        overdue_tasks = []
++    
++        for task in tasks:
++            due_date_str = next((tag.split(':')[-1] for tag in task.get('tags', []) if tag.startswith('due:')), None)
++            if due_date_str:
++                try:
++                    due_date = datetime.strptime(due_date_str, '%Y-%m-%d')
++                    if due_date < now:
++                        overdue_tasks.append(task)
++                except ValueError:
++                    continue
++    
++        overdue_tasks.sort(key=lambda x: (x['tags'], x['id']))
++        return [task['value'] for task in overdue_tasks]

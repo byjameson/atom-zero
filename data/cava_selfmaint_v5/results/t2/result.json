@@ -1,0 +1,22 @@
+{
+  "task": "t2",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 206.4,
+  "model_calls": 10,
+  "edit_steps": 9,
+  "errors": [
+    "ValueError: edit produced no change",
+    "ValueError: no fenced block with the requested function",
+    "ValueError: no fenced block with the requested function",
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v5_t2.py -q",
+  "targets": [
+    "--add-method",
+    "src/atomzero/cava_agent.py:CavaAgent.overdue_tasks"
+  ],
+  "diff_lines": 28,
+  "trace": "data\\cava_selfmaint_v5\\results\\t2\\trace.json"
+}

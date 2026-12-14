@@ -1,0 +1,17 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 99.3,
+  "model_calls": 4,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v5_t1.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/priority.py:overdue_tasks"
+  ],
+  "diff_lines": 28,
+  "trace": "data\\cava_selfmaint_v5\\results\\t1\\trace.json"
+}

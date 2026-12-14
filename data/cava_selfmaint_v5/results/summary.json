@@ -1,0 +1,140 @@
+{
+  "gate": "cava_selfmaint_v5",
+  "base_commit": "d1d61f60",
+  "started_at": "2026-12-14T22:27:56",
+  "wall_seconds": 772.7,
+  "passed": 1,
+  "total": 6,
+  "bands": {
+    "5-6": "strong",
+    "3-4": "meaningful",
+    "2": "minimal",
+    "0-1": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 99.3,
+      "model_calls": 4,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t1.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/priority.py:overdue_tasks"
+      ],
+      "diff_lines": 28,
+      "trace": "data\\cava_selfmaint_v5\\results\\t1\\trace.json"
+    },
+    {
+      "task": "t2",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 206.4,
+      "model_calls": 10,
+      "edit_steps": 9,
+      "errors": [
+        "ValueError: edit produced no change",
+        "ValueError: no fenced block with the requested function",
+        "ValueError: no fenced block with the requested function",
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t2.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/cava_agent.py:CavaAgent.overdue_tasks"
+      ],
+      "diff_lines": 28,
+      "trace": "data\\cava_selfmaint_v5\\results\\t2\\trace.json"
+    },
+    {
+      "task": "t3",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 68.5,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: no fenced block with the requested function",
+        "ValueError: no fenced block with the requested function"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t3.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.event_count"
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v5\\results\\t3\\trace.json"
+    },
+    {
+      "task": "t4",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 107.2,
+      "model_calls": 1,
+      "edit_steps": 3,
+      "errors": [
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t4.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/sandbox.py:is_sensitive_key"
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v5\\results\\t4\\trace.json"
+    },
+    {
+      "task": "t5",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 118.5,
+      "model_calls": 1,
+      "edit_steps": 3,
+      "errors": [
+        "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t5.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/doc_memory.py:source_pages"
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v5\\results\\t5\\trace.json"
+    },
+    {
+      "task": "t6",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 117.2,
+      "model_calls": 1,
+      "edit_steps": 3,
+      "errors": [
+        "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+        "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v5_t6.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/claims.py:claim_spans"
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v5\\results\\t6\\trace.json"
+    }
+  ]
+}

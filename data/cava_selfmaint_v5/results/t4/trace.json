@@ -1,0 +1,65 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ROR collecting tests/test_cava_v5_t4.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\tests\\test_cava_v5_t4.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t4.py:7: in <module>\n    from atomzero.sandbox import is_sensitive_key\nE   ImportError: cannot import name 'is_sensitive_key' from 'atomzero.sandbox' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\src\\atomzero\\sandbox.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t4.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.71s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add a function `is_sensitive_key(key)` to the `src/atomzero/sandbox.py` file. This function should return `True` if the key matches the module's existing token-like pattern `_SENSITIVE_KEY_RE`, otherwise it should return `False`. The check must be case-insensitive, and non-string keys should be converted to text before matching. Additionally, `PATH` and unrelated keys should not be considered sensitive. \n\nThe key edge cases include ensuring that the function correctly identifies sensitive keys regardless of their case and handles non-string inputs appropriately."
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/sandbox.py",
+      "name": "is_sensitive_key",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/sandbox.py",
+      "name": "is_sensitive_key",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "ROR collecting tests/test_cava_v5_t4.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\tests\\test_cava_v5_t4.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t4.py:7: in <module>\n    from atomzero.sandbox import is_sensitive_key\nE   ImportError: cannot import name 'is_sensitive_key' from 'atomzero.sandbox' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\src\\atomzero\\sandbox.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t4.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.68s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/sandbox.py",
+      "name": "is_sensitive_key",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "ROR collecting tests/test_cava_v5_t4.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\tests\\test_cava_v5_t4.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t4.py:7: in <module>\n    from atomzero.sandbox import is_sensitive_key\nE   ImportError: cannot import name 'is_sensitive_key' from 'atomzero.sandbox' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\src\\atomzero\\sandbox.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t4.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.63s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "To address the issue, you need to add a function `is_sensitive_key(key)` to the `src/atomzero/sandbox.py` file. This function should return `True` if the key matches the module's existing token-like pattern `_SENSITIVE_KEY_RE`, otherwise it should return `False`. The check must be case-insensitive, and non-string keys should be converted to text before matching. Additionally, `PATH` and unrelated keys should not be considered sensitive. \n\nThe key edge cases include ensuring that the function correctly identifies sensitive keys regardless of their case and handles non-string inputs appropriately.",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/sandbox.py",
+      "name": "is_sensitive_key"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "ROR collecting tests/test_cava_v5_t4.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\tests\\test_cava_v5_t4.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t4.py:7: in <module>\n    from atomzero.sandbox import is_sensitive_key\nE   ImportError: cannot import name 'is_sensitive_key' from 'atomzero.sandbox' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t4\\src\\atomzero\\sandbox.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t4.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.63s\n",
+    "tests_passed": 0,
+    "tests_failed": 1
+  }
+}

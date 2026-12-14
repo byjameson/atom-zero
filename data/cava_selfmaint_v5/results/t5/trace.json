@@ -1,0 +1,65 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "OR collecting tests/test_cava_v5_t5.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\tests\\test_cava_v5_t5.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t5.py:7: in <module>\n    from atomzero.doc_memory import source_pages\nE   ImportError: cannot import name 'source_pages' from 'atomzero.doc_memory' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\src\\atomzero\\doc_memory.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.05s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "error": "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "source_pages",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "source_pages",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "OR collecting tests/test_cava_v5_t5.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\tests\\test_cava_v5_t5.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t5.py:7: in <module>\n    from atomzero.doc_memory import source_pages\nE   ImportError: cannot import name 'source_pages' from 'atomzero.doc_memory' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\src\\atomzero\\doc_memory.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.94s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "source_pages",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "OR collecting tests/test_cava_v5_t5.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\tests\\test_cava_v5_t5.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t5.py:7: in <module>\n    from atomzero.doc_memory import source_pages\nE   ImportError: cannot import name 'source_pages' from 'atomzero.doc_memory' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\src\\atomzero\\doc_memory.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.04s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "source_pages"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "OR collecting tests/test_cava_v5_t5.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\tests\\test_cava_v5_t5.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v5_t5.py:7: in <module>\n    from atomzero.doc_memory import source_pages\nE   ImportError: cannot import name 'source_pages' from 'atomzero.doc_memory' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v5\\t5\\src\\atomzero\\doc_memory.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v5_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.04s\n",
+    "tests_passed": 0,
+    "tests_failed": 1
+  }
+}

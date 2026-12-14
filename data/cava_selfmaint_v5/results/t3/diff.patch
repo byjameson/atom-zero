@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..a2654c8b 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,8 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def event_count(self, session_id: str) -> int:
++        cursor = self.db.execute("SELECT COUNT(*) FROM events WHERE session_id=?", (session_id,))
++        result = cursor.fetchone()
++        return result[0] if result else 0
