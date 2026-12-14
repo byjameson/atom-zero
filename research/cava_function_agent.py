@@ -566,6 +566,57 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         contract=CONTRACT, signature_rule=rule, kind=kind)
 
 
+def _function_node(text: str, name: str, class_name: str = ""):
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return None
+    if class_name:
+        for node in tree.body:
+            if isinstance(node, ast.ClassDef) and node.name == class_name:
+                for child in node.body:
+                    if (isinstance(child, ast.FunctionDef)
+                            and child.name == name):
+                        return child
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return node
+    return None
+
+
+def _arg_names(node) -> list[str]:
+    args = node.args
+    return [item.arg for item in
+            (*args.posonlyargs, *args.args, *args.kwonlyargs)]
+
+
+def shape_problems(old_text: str, new_text: str, name: str,
+                   class_name: str = "") -> list[str]:
+    """Reject truncated replacements that lose return paths or signature."""
+    old_node = _function_node(old_text, name, class_name)
+    new_node = _function_node(new_text, name, class_name)
+    if old_node is None:
+        return []
+    if new_node is None:
+        return ["function missing"]
+    problems: list[str] = []
+    if _arg_names(old_node) != _arg_names(new_node):
+        problems.append("signature changed")
+    old_returns = sum(1 for node in ast.walk(old_node)
+                      if isinstance(node, ast.Return))
+    new_returns = sum(1 for node in ast.walk(new_node)
+                      if isinstance(node, ast.Return))
+    if new_returns < old_returns:
+        problems.append(
+            f"return paths decreased ({old_returns} -> {new_returns})")
+    if old_node.body and isinstance(old_node.body[-1], (ast.Return, ast.Raise)):
+        if not new_node.body or not isinstance(
+                new_node.body[-1], (ast.Return, ast.Raise)):
+            problems.append("final return/raise removed")
+    return problems
+
+
 def function_source(text: str, name: str, class_name: str = "") -> str:
     """Return the source of one top-level function or class method."""
     try:
@@ -599,6 +650,9 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:
         raise ValueError("edit produced no change")
+    problems = shape_problems(old_text, new_text, name, class_name)
+    if problems:
+        raise ValueError("shape check failed: " + "; ".join(problems))
     new_source = function_source(new_text, name, class_name)
     if requires:
         missing = [item for item in requires if item not in new_source]
