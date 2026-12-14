@@ -43,6 +43,25 @@ PY
 Prefer one complete rewrite over several sed edits when two or more lines must
 change."""
 
+REPO_SYSTEM = """You are Atom Zero, a terminal agent working inside a small Python repository.
+Respond with exactly one bash command for the next step.
+Put the command inside a ```bash fenced block, with no other text.
+Inspect the repository and its tests before editing.
+The test runner from the repository root is:
+`/home/byjameson/atom-zero/.venv/bin/python -m pytest -q`
+When a fix changes more than one line, rewrite the whole file with a quoted
+heredoc. Run the tests again after the rewrite.
+When all tests pass, run: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+Do not use network access. Never use placeholders such as "$@" or "<path>";
+use discovered real paths."""
+
+REPO_SCAFFOLD = (
+    "ls -la",
+    "find . -maxdepth 3 -type f | sort | head -60",
+    "cat README.md 2>/dev/null | head -80",
+    "/home/byjameson/atom-zero/.venv/bin/python -m pytest -q",
+)
+
 
 def norm(text: str) -> str:
     return " ".join((text or "").split())
@@ -68,7 +87,9 @@ def parse_fenced(text: str,
     return command, None, extra, outside
 
 
-def task_prompt(name: str) -> str:
+def task_prompt(name: str, repo_mode: bool = False) -> str:
+    if repo_mode:
+        return "Make the test suite in this repository pass."
     return f"Fix {name} in buggy.py so all tests in test_buggy.py pass."
 
 
@@ -76,8 +97,8 @@ SHOT = "cat buggy.py"
 
 
 def state_prompt(name: str, history: list[tuple[str, str]],
-                 style: str = "embedded") -> str:
-    text = SYSTEM + "\n\nTask:\n" + task_prompt(name)
+                 style: str = "embedded", repo_mode: bool = False) -> str:
+    text = SYSTEM + "\n\nTask:\n" + task_prompt(name, repo_mode)
     if history:
         text += "\n\nPrevious steps:\n" + "\n\n".join(
             f"Command:\n{command}\nOutput:\n{output}"
@@ -113,7 +134,7 @@ class VM:
     def ssh(self, script: str, timeout: int = 90) -> subprocess.CompletedProcess:
         return run(self.base + [self.target, script], timeout=timeout)
 
-    def setup(self, tasks: list[dict]) -> None:
+    def setup(self, tasks: list[dict], repo_mode: bool = False) -> None:
         script = (
             f"rm -rf {shlex.quote(self.remote_root)} && "
             f"mkdir -p {shlex.quote(self.remote_root)}/bin && "
@@ -126,6 +147,17 @@ class VM:
         for task in tasks:
             task_dir = f"{self.remote_root}/{task['name']}"
             self.ssh(f"mkdir -p {shlex.quote(task_dir)}", timeout=30)
+            if repo_mode:
+                for entry in sorted(task["dir"].iterdir()):
+                    result = run(
+                        self.scp + ["-r", str(entry),
+                                    f"{self.target}:{task_dir}/"],
+                        timeout=180)
+                    if result.returncode != 0:
+                        raise SystemExit(
+                            f"scp failed for {task['name']}/{entry.name}: "
+                            f"{result.stderr}")
+                continue
             files = [str(task["dir"] / "buggy.py"),
                      str(task["dir"] / "test_buggy.py")]
             result = run(self.scp + files + [f"{self.target}:{task_dir}/"],
@@ -155,12 +187,16 @@ class VM:
             return None, output, "ssh_error"
         return result.returncode, output, None
 
-    def verify(self, task_name: str, timeout: int = 30) -> tuple[bool, str]:
+    def verify(self, task_name: str, timeout: int = 30,
+               repo_mode: bool = False
+               ) -> tuple[bool, str]:
         task_dir = shlex.quote(f"{self.remote_root}/{task_name}")
+        pytest_cmd = ("-m pytest -q" if repo_mode
+                      else "-m pytest test_buggy.py -q")
         script = (
             f"cd {task_dir} && "
             "timeout 30 /home/byjameson/atom-zero/.venv/bin/python "
-            "-m pytest test_buggy.py -q 2>&1")
+            f"{pytest_cmd} 2>&1")
         try:
             result = self.ssh(script, timeout=timeout + 30)
         except subprocess.TimeoutExpired:
@@ -206,12 +242,14 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_tasks(tasks_root: Path) -> list[dict]:
+def load_tasks(tasks_root: Path, repo_mode: bool = False) -> list[dict]:
     tasks = []
     for directory in sorted(tasks_root.iterdir()):
         if not directory.is_dir():
             continue
         required = ("buggy.py", "test_buggy.py", "fixed.py")
+        if repo_mode:
+            required = ()
         missing = [name for name in required
                    if not (directory / name).is_file()]
         if missing:
@@ -247,6 +285,9 @@ def main(argv=None) -> int:
                              "the extra fences as a format violation")
     parser.add_argument("--heredoc-hint", action="store_true",
                         help="append the multi-line rewrite hint to SYSTEM")
+    parser.add_argument("--repo-mode", action="store_true",
+                        help="repo-level scaffold: copy whole repo, discover "
+                             "tests, run full pytest")
     parser.add_argument("--command-timeout", type=int, default=30)
     parser.add_argument("--vm-user", default="byjameson")
     parser.add_argument("--vm-host", default="192.168.121.128")
@@ -257,11 +298,13 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args(argv)
 
-    if args.heredoc_hint:
-        global SYSTEM
+    global SYSTEM
+    if args.repo_mode:
+        SYSTEM = REPO_SYSTEM
+    elif args.heredoc_hint:
         SYSTEM = SYSTEM + "\n" + HEREDOC_HINT
 
-    tasks = load_tasks(Path(args.tasks_root))
+    tasks = load_tasks(Path(args.tasks_root), args.repo_mode)
     if args.limit:
         tasks = tasks[:args.limit]
 
@@ -284,12 +327,12 @@ def main(argv=None) -> int:
     model.eval()
 
     vm = VM(args.vm_user, args.vm_host, args.vm_key or None, args.remote_root)
-    vm.setup(tasks)
+    vm.setup(tasks, args.repo_mode)
 
     trajectories = []
     for task in tasks:
         name = task["name"]
-        initial_ok, initial_out = vm.verify(name)
+        initial_ok, initial_out = vm.verify(name, repo_mode=args.repo_mode)
         history: list[tuple[str, str]] = []
         setup_steps = []
         if args.seed_ls:
@@ -313,12 +356,25 @@ def main(argv=None) -> int:
                     "output": seed_shown,
                     "ssh_error": seed_error,
                 })
+        if args.repo_mode:
+            for scaffold_cmd in REPO_SCAFFOLD:
+                code, out, err = vm.execute(
+                    name, scaffold_cmd, args.command_timeout)
+                shown = out[:4000]
+                history.append((scaffold_cmd, shown))
+                setup_steps.append({
+                    "command": scaffold_cmd,
+                    "exit_code": code,
+                    "output": shown,
+                    "ssh_error": err,
+                })
         steps = []
         marker_seen = False
         parse_error = None
         transport_error = None
         for turn in range(1, args.max_turns + 1):
-            prompt = state_prompt(name, history, args.prompt_style)
+            prompt = state_prompt(name, history, args.prompt_style,
+                                  args.repo_mode)
             raw = teacher_generate(model, tokenizer, prompt, args.max_new,
                                    args.temperature)
             command, error, extra, outside = parse_fenced(
@@ -361,7 +417,8 @@ def main(argv=None) -> int:
             })
             if ssh_error:
                 transport_error = ssh_error
-            passed, verify_out = vm.verify(name)
+            passed, verify_out = vm.verify(name,
+                                           repo_mode=args.repo_mode)
             step["tests_passed_after"] = passed
             step["verify_output"] = verify_out[:1000]
             steps.append(step)
@@ -374,7 +431,8 @@ def main(argv=None) -> int:
             if transport_error:
                 break
 
-        final_passed, final_verify = vm.verify(name)
+        final_passed, final_verify = vm.verify(
+            name, repo_mode=args.repo_mode)
         final_source = vm.source(name)
         if parse_error:
             status = "parse_error"
@@ -390,7 +448,7 @@ def main(argv=None) -> int:
             status = "tests_failed"
         trajectories.append({
             "task": name,
-            "task_prompt": task_prompt(name),
+            "task_prompt": task_prompt(name, args.repo_mode),
             "system": SYSTEM,
             "prompt_style": args.prompt_style,
             "history_modes": "live",
