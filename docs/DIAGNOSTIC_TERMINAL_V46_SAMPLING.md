@@ -20,6 +20,14 @@ diagnostic asks whether temperature sampling breaks the repetition.
 | turns | 8, hidden pytest after every turn |
 | run | once, out `data/terminal_tool_v44/rollout_v45_sample/` |
 
+## Result
+
+**0/12** marked, all 12 turn-limits. This is worse than the greedy v44 run on
+the same tasks (1/12). Sampling changed the text but the policy still could not
+produce a green fix within 8 turns.
+
+Transcripts: `data/terminal_tool_v44/rollout_v45_sample/`.
+
 ## Interpretation
 
 - If sampled runs replace the repeated rewrite with different attempts and raise
