@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n__________________________ test_peek_does_not_remove __________________________\n\n    def test_peek_does_not_remove():\n        stack = Stack()\n        stack.push(1)\n        stack.push(2)\n>       assert stack.peek() == 2\n               ^^^^^^^^^^\nE       AttributeError: 'Stack' object has no attribute 'peek'\n\ntests\\test_stack.py:13: AttributeError\n=========================== short test summary info ===========================\nFAILED tests\\test_stack.py::test_peek_does_not_remove - AttributeError: 'Stac...\n1 failed in 0.47s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add a `peek` method to the `Stack` class in `src/stack.py`. This method should return the last element added to the stack without removing it, similar to how `list[-1]` works. If the stack is empty, it should raise an `IndexError`, just like `list[-1]` does for an empty list. The key edge cases to consider are handling both non-empty and empty stacks correctly."
+    },
+    {
+      "phase": "model",
+      "action": "add_method",
+      "path": "src/stack.py",
+      "class_name": "Stack",
+      "name": "peek",
+      "raw": "```python\ndef peek(self):\n    if not self.items:\n        raise IndexError(\"pop from empty stack\")\n    return self.items[-1]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add_method",
+      "path": "src/stack.py",
+      "class_name": "Stack",
+      "name": "peek",
+      "passed": true,
+      "output": ".                                                                        [100%]\n1 passed in 0.33s\n"
+    }
+  ],
+  "plan": "To address the issue, you need to add a `peek` method to the `Stack` class in `src/stack.py`. This method should return the last element added to the stack without removing it, similar to how `list[-1]` works. If the stack is empty, it should raise an `IndexError`, just like `list[-1]` does for an empty list. The key edge cases to consider are handling both non-empty and empty stacks correctly.",
+  "targets": [
+    {
+      "action": "add_method",
+      "path": "src/stack.py",
+      "class_name": "Stack",
+      "name": "peek"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": ".                                                                        [100%]\n1 passed in 0.26s\n",
+    "tests_passed": 1,
+    "tests_failed": 0
+  }
+}

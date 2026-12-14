@@ -1,0 +1,524 @@
+"""Cava function agent: constrained plan + per-function rewrite.
+
+The free-form tool loop is replaced by a deterministic plan:
+
+1. run the tests once and localize the failing functions;
+2. ask the model for one short plan;
+3. for each explicit target (replace / add / add-method), ask for one complete
+   function or method and apply it;
+4. run the tests; on failure ask for corrected versions and retry (bounded).
+
+Targets are supplied by the task metadata, not guessed by the model. Tests
+decide success.
+
+Usage:
+  python research/cava_function_agent.py \
+    --workspace tmp/scratch --issue tmp/scratch/issue.md \
+    --test-cmd "python -m pytest tests/test_x.py -q" \
+    --replace src/mod.py:parse --add src/mod.py:extra \
+    --add-method src/mod.py:Thing.peek --out tmp/scratch/trace.json
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+import re
+import shlex
+import sys
+import time
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[1]
+for path in (ROOT, ROOT / "src"):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+
+from atomzero import sandbox  # noqa: E402
+
+SYSTEM = """You are a senior Python engineer. Reply with exactly one
+```python fenced block containing the complete requested function or method.
+No prose, no shell commands, no tests."""
+
+PLAN_PROMPT = """You are planning one repository change. Read the issue, the
+failing tests and the current code, then answer with 2-4 short sentences: what
+must change, which function(s) or method(s) implement it, and the key edge
+cases. Do not write code."""
+
+REWRITE_PROMPT = """{system}
+
+Action: {action} `{name}` in `{path}`{class_part}.
+
+Plan:
+<plan>
+{plan}
+</plan>
+
+Issue:
+<issue>
+{issue}
+</issue>
+
+Failing tests:
+<tests>
+{test_text}
+</tests>
+
+Current file:
+<file>
+{file_text}
+</file>
+
+Last test output:
+<error>
+{error}
+</error>
+
+{signature_rule}
+
+Return exactly one ```python fenced block with the complete {kind} and no
+other text."""
+
+MAX_NEW = 512
+TIMEOUT = 180
+
+
+def model(prompt: str, url: str, max_new: int = MAX_NEW) -> str:
+    last: Exception | None = None
+    for attempt in range(2):
+        try:
+            response = httpx.post(
+                url, json={"prompt": prompt, "max_new": max_new,
+                           "temperature": 0.0}, timeout=600.0)
+            response.raise_for_status()
+            return response.json()["text"]
+        except (httpx.HTTPError, KeyError) as exc:
+            last = exc
+            if attempt == 0:
+                time.sleep(20)
+    raise RuntimeError(f"model request failed: {last}")
+
+
+def functions_in(text: str) -> list[dict]:
+    tree = ast.parse(text)
+    return [{"name": node.name, "node": node,
+             "lineno": node.lineno, "end": node.end_lineno}
+            for node in tree.body if isinstance(node, ast.FunctionDef)]
+
+
+def classes_in(text: str) -> list[dict]:
+    tree = ast.parse(text)
+    return [{"name": node.name, "node": node,
+             "lineno": node.lineno, "end": node.end_lineno}
+            for node in tree.body if isinstance(node, ast.ClassDef)]
+
+
+def methods_in(text: str) -> list[dict]:
+    out = []
+    for cls in classes_in(text):
+        for node in cls["node"].body:
+            if isinstance(node, ast.FunctionDef):
+                out.append({"class": cls["name"], "name": node.name,
+                            "node": node, "lineno": node.lineno,
+                            "end": node.end_lineno})
+    return out
+
+
+def test_body(test_text: str, test_name: str) -> str:
+    try:
+        tree = ast.parse(test_text)
+    except SyntaxError:
+        return ""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == test_name:
+            return ast.get_source_segment(test_text, node) or ""
+    return ""
+
+
+def localize(files: list[str], contents: dict[str, str],
+             failing: list[str], trace: list[tuple[str, int]]
+             ) -> list[tuple[str, dict, str]]:
+    """Return candidate (path, function, file_text) from the failure trace."""
+    sources = [path for path in files
+               if path.endswith(".py") and "tests/" not in path
+               and not path.endswith("conftest.py") and path in contents]
+    funcs: dict[tuple[str, str], dict] = {}
+    for path in sources:
+        try:
+            for func in functions_in(contents[path]):
+                funcs[(path, func["name"])] = func
+        except SyntaxError:
+            continue
+    primary = None
+    for node in failing:
+        test_file, _, raw_name = node.partition("::")
+        test_name = raw_name.split("[")[0]
+        test_text = contents.get(test_file, "")
+        stem = test_name[5:] if test_name.startswith("test_") else test_name
+        exact = [(p, n) for p, n in funcs if n == stem]
+        pool = exact or [(p, n) for p, n in funcs
+                         if len(n) >= 4 and n in stem]
+        if pool:
+            primary = max(pool, key=lambda item: len(item[1]))
+            break
+        body = test_body(test_text, test_name)
+        calls = set(re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", body))
+        called = [(p, n) for p, n in funcs if n in calls]
+        if called:
+            primary = called[0]
+            break
+    if primary is None:
+        for path, line in trace:
+            if path not in contents:
+                continue
+            try:
+                matches = [f for f in functions_in(contents[path])
+                           if f["lineno"] <= line <= f["end"]]
+            except SyntaxError:
+                continue
+            if matches:
+                primary = (path, matches[-1]["name"])
+                break
+    if primary is None:
+        return []
+    ordered = [primary]
+    path0, _ = primary
+    source0 = ast.get_source_segment(
+        contents[path0], funcs[primary]["node"]) or ""
+    for call in re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", source0):
+        for key in funcs:
+            if key[1] == call and key not in ordered:
+                ordered.append(key)
+    return [(p, funcs[(p, n)], contents[p])
+            for p, n in ordered if (p, n) in funcs]
+
+
+def extract_function(raw: str, name: str) -> tuple[str, list[str]]:
+    """Return the requested function source and any imports around it."""
+    blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", raw,
+                        re.DOTALL | re.IGNORECASE)
+    candidates = blocks or ([str(raw).strip()]
+                            if str(raw).strip().startswith(("def ", "async def "))
+                            else [])
+    chosen = ""
+    for candidate in candidates:
+        candidate = str(candidate).replace("\ufeff", "").strip()
+        try:
+            tree = ast.parse(candidate)
+        except SyntaxError:
+            continue
+        if any(isinstance(node, ast.FunctionDef) and node.name == name
+               for node in tree.body):
+            chosen = candidate
+            break
+    if not chosen:
+        raise ValueError("no fenced block with the requested function")
+    chosen = chosen.replace("\ufeff", "").strip()
+    tree = ast.parse(chosen)
+    nodes = [node for node in tree.body
+             if isinstance(node, ast.FunctionDef) and node.name == name]
+    if len(nodes) != 1:
+        raise ValueError("block must contain exactly the requested function")
+    source = ast.get_source_segment(chosen, nodes[0])
+    if not source:
+        raise ValueError(f"cannot extract {name}")
+    imports = [ast.get_source_segment(chosen, node)
+               for node in tree.body
+               if isinstance(node, (ast.Import, ast.ImportFrom))]
+    return source, [item for item in imports if item]
+
+
+def apply_imports(text: str, imports: list[str]) -> str:
+    for item in imports:
+        line = item.strip()
+        if line and line not in text:
+            text = line + "\n" + text
+    return text
+
+
+def _replace_lines(text: str, start: int, end: int, block: str) -> str:
+    lines = text.splitlines(True)
+    replacement = block.splitlines(True)
+    if replacement and not replacement[-1].endswith("\n"):
+        replacement[-1] += "\n"
+    lines[start - 1:end] = replacement
+    new_text = "".join(lines)
+    ast.parse(new_text)
+    return new_text
+
+
+def replace_function(text: str, name: str, block: str) -> str:
+    existing = {f["name"]: f for f in functions_in(text)}
+    if name not in existing:
+        raise ValueError(f"function not found: {name}")
+    code, imports = extract_function(block, name)
+    old = existing[name]
+    node = next(node for node in ast.parse(code).body
+                if isinstance(node, ast.FunctionDef) and node.name == name)
+    if [a.arg for a in old["node"].args.args] != \
+            [a.arg for a in node.args.args]:
+        raise ValueError("signature changed")
+    if ast.dump(old["node"], include_attributes=False) == \
+            ast.dump(node, include_attributes=False):
+        new_text = apply_imports(text, imports)
+        if new_text == text:
+            raise ValueError("function body unchanged")
+        ast.parse(new_text)
+        return new_text
+    new_text = _replace_lines(text, old["lineno"], old["end"], code)
+    return apply_imports(new_text, imports)
+
+
+def add_function(text: str, name: str, block: str) -> str:
+    code, imports = extract_function(block, name)
+    if any(f["name"] == name for f in functions_in(text)):
+        return replace_function(text, name, block)
+    new_text = apply_imports(text.rstrip() + "\n\n" + code + "\n", imports)
+    ast.parse(new_text)
+    return new_text
+
+
+def add_method(text: str, class_name: str, name: str, block: str) -> str:
+    code, imports = extract_function(block, name)
+    indented = "\n".join(
+        ("    " + line) if line.strip() else line
+        for line in code.splitlines())
+    classes = {c["name"]: c for c in classes_in(text)}
+    if class_name not in classes:
+        raise ValueError(f"class not found: {class_name}")
+    methods = {m["name"]: m for m in methods_in(text)
+               if m["class"] == class_name}
+    if name in methods:
+        old = methods[name]
+        lines = text.splitlines(True)
+        replacement = (indented + "\n").splitlines(True)
+        lines[old["lineno"] - 1:old["end"]] = replacement
+        new_text = "".join(lines)
+    else:
+        lines = text.splitlines(True)
+        insert_at = classes[class_name]["end"]
+        lines[insert_at:insert_at] = ["\n"] + (indented + "\n").splitlines(True)
+        new_text = "".join(lines)
+    new_text = apply_imports(new_text, imports)
+    ast.parse(new_text)
+    return new_text
+
+
+def run_tests(workspace: Path, command: str) -> dict:
+    result = sandbox.run_tests(
+        workspace, command=shlex.split(command, posix=(os.name != "nt")),
+        timeout=TIMEOUT)
+    passed = result["returncode"] == 0
+    output = (result.get("stdout_tail", "")
+              + result.get("stderr_tail", ""))[-4000:]
+    return {"passed": passed, "output": output,
+            "tests_passed": result.get("tests_passed", 0),
+            "tests_failed": result.get("tests_failed", 0)}
+
+
+def read_py(workspace: Path) -> tuple[list[str], dict[str, str]]:
+    files = []
+    contents = {}
+    for path in sorted(workspace.rglob("*.py")):
+        rel = path.relative_to(workspace).as_posix()
+        if any(part in {".git", "__pycache__"} for part in Path(rel).parts):
+            continue
+        files.append(rel)
+        try:
+            contents[rel] = path.read_text(encoding="utf-8-sig")
+        except OSError:
+            pass
+    return files, contents
+
+
+def parse_targets(values: list[str]) -> list[tuple[str, str]]:
+    out = []
+    for value in values:
+        path, _, name = value.partition(":")
+        if not path or not name:
+            raise SystemExit(f"bad target: {value}")
+        out.append((path, name))
+    return out
+
+
+def parse_method_targets(values: list[str]) -> list[tuple[str, str, str]]:
+    out = []
+    for value in values:
+        path, _, rest = value.partition(":")
+        cls, _, name = rest.partition(".")
+        if not path or not cls or not name:
+            raise SystemExit(f"bad method target: {value}")
+        out.append((path, cls, name))
+    return out
+
+
+def build_prompt(action: str, path: str, name: str, class_name: str,
+                 issue: str, plan: str, test_text: str, file_text: str,
+                 error: str) -> str:
+    if action == "replace":
+        rule = "Keep the same function name and parameter list."
+        kind = "function"
+        class_part = ""
+    elif action == "add":
+        rule = "Define the new top-level function exactly once."
+        kind = "function"
+        class_part = ""
+    else:
+        rule = ("Return the method definition starting with `def`; the harness "
+                "adds the class indentation.")
+        kind = "method"
+        class_part = f" (class {class_name})"
+    assertions = "\n".join(
+        line.strip() for line in error.splitlines()
+        if "assert" in line.lower())[-1500:]
+    error_block = (f"FAILING ASSERTIONS (must all pass):\n{assertions}\n\n"
+                   f"FULL TEST OUTPUT:\n{error[-2000:]}")
+    return REWRITE_PROMPT.format(
+        system=SYSTEM, action=action, name=name, path=path,
+        class_part=class_part, plan=plan, issue=issue[:3000],
+        test_text=test_text[:5000], file_text=file_text[:9000],
+        error=error_block, signature_rule=rule, kind=kind)
+
+
+def apply_edit(workspace: Path, action: str, path: str, name: str,
+               class_name: str, block: str) -> str:
+    file = workspace / path
+    text = file.read_text(encoding="utf-8-sig")
+    if action == "replace":
+        new_text = replace_function(text, name, block)
+    elif action == "add":
+        new_text = add_function(text, name, block)
+    else:
+        new_text = add_method(text, class_name, name, block)
+    file.write_text(new_text, encoding="utf-8")
+    return new_text
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--issue", required=True)
+    parser.add_argument("--test-cmd", required=True)
+    parser.add_argument("--url", default=os.environ.get(
+        "ATOMZERO_GENERATE_URL",
+        "https://donfi-136-119-137-219.free.pinggy.net/generate"))
+    parser.add_argument("--replace", action="append", default=[])
+    parser.add_argument("--add", action="append", default=[])
+    parser.add_argument("--add-method", action="append", default=[])
+    parser.add_argument("--max-repairs", type=int, default=2)
+    parser.add_argument("--out", default="")
+    args = parser.parse_args(argv)
+
+    workspace = Path(args.workspace).resolve()
+    issue = Path(args.issue).read_text(encoding="utf-8")
+    tests = sorted(workspace.rglob("tests/test_*.py"))
+    test_text = "\n\n".join(p.read_text(encoding="utf-8")
+                            for p in tests)[:6000]
+    files, contents = read_py(workspace)
+    baseline = run_tests(workspace, args.test_cmd)
+    steps = [{"phase": "baseline", **baseline}]
+    if baseline["passed"]:
+        result = {"passed": True, "steps": steps, "summary": "already passing"}
+        if args.out:
+            Path(args.out).write_text(json.dumps(result, indent=2,
+                                                 ensure_ascii=False),
+                                      encoding="utf-8")
+        print(json.dumps({"passed": True, "note": "already passing"}))
+        return 0
+
+    plan = ""
+    try:
+        plan = model(PLAN_PROMPT + "\n\nIssue:\n" + issue[:3000]
+                     + "\n\nTests:\n" + test_text[:5000], args.url, 256)
+        steps.append({"phase": "plan", "text": plan[:2000]})
+    except Exception as exc:  # noqa: BLE001
+        steps.append({"phase": "plan", "error": str(exc)[:300]})
+
+    edits: list[dict] = []
+    for path, name in parse_targets(args.replace):
+        edits.append({"action": "replace", "path": path, "name": name})
+    if not edits:
+        failing, trace = [], []
+        for line in baseline["output"].splitlines():
+            match = re.match(r"FAILED\s+(\S+)", line.strip())
+            if match:
+                failing.append(match.group(1))
+            trace.extend((p[2:] if p.startswith("./") else p, int(n))
+                         for p, n in re.findall(
+                             r"^([A-Za-z0-9_./-]+\.py):(\d+):",
+                             baseline["output"], re.M))
+        for path, function, text in localize(files, contents, failing,
+                                             trace)[:2]:
+            edits.append({"action": "replace", "path": path,
+                          "name": function["name"]})
+    for path, name in parse_targets(args.add):
+        edits.append({"action": "add", "path": path, "name": name})
+    for path, cls, name in parse_method_targets(args.add_method):
+        edits.append({"action": "add_method", "path": path,
+                      "class_name": cls, "name": name})
+
+    if not edits:
+        steps.append({"phase": "plan", "error": "no targets"})
+    for edit in edits:
+        path = edit["path"]
+        name = edit["name"]
+        class_name = edit.get("class_name", "")
+        file_text = contents.get(path, "")
+        try:
+            prompt = build_prompt(edit["action"], path, name, class_name,
+                                  issue, plan, test_text, file_text,
+                                  baseline["output"])
+            block = model(prompt, args.url)
+            steps.append({"phase": "model", **edit, "raw": block[:1200]})
+            new_text = apply_edit(workspace, edit["action"], path, name,
+                                  class_name, block)
+            contents[path] = new_text
+            result = run_tests(workspace, args.test_cmd)
+            steps.append({"phase": "edit", **edit, "passed": result["passed"],
+                          "output": result["output"][-1500:]})
+        except Exception as exc:  # noqa: BLE001
+            steps.append({"phase": "edit", **edit,
+                          "error": f"{type(exc).__name__}: {exc}"})
+    result = run_tests(workspace, args.test_cmd)
+
+    for _ in range(args.max_repairs):
+        if result["passed"]:
+            break
+        for edit in edits:
+            path = edit["path"]
+            name = edit["name"]
+            class_name = edit.get("class_name", "")
+            file_text = (workspace / path).read_text(encoding="utf-8-sig")
+            try:
+                prompt = build_prompt(edit["action"], path, name, class_name,
+                                      issue, plan, test_text, file_text,
+                                      result["output"])
+                block = model(prompt, args.url)
+                steps.append({"phase": "repair_model", **edit,
+                              "raw": block[:1200]})
+                new_text = apply_edit(workspace, edit["action"], path, name,
+                                      class_name, block)
+                contents[path] = new_text
+            except Exception as exc:  # noqa: BLE001
+                steps.append({"phase": "repair", **edit,
+                              "error": f"{type(exc).__name__}: {exc}"})
+        result = run_tests(workspace, args.test_cmd)
+        steps.append({"phase": "repair_test", **result})
+        if result["passed"]:
+            break
+
+    final = {"passed": result["passed"], "steps": steps,
+             "plan": plan[:2000], "targets": edits,
+             "final": result}
+    text = json.dumps(final, indent=2, ensure_ascii=False)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    print(text[:3000])
+    return 0 if final["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
