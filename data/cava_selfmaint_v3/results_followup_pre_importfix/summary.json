@@ -1,0 +1,134 @@
+{
+  "gate": "cava_selfmaint_v3",
+  "base_commit": "1eaa9d0",
+  "started_at": "2026-12-14T19:07:29",
+  "wall_seconds": 686.9,
+  "passed": 3,
+  "total": 6,
+  "bands": {
+    "5-6": "strong",
+    "3-4": "meaningful",
+    "2": "minimal",
+    "0-1": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 45.9,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t1.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/accepted_tools.py:tool_versions"
+      ],
+      "diff_lines": 20,
+      "trace": "data\\cava_selfmaint_v3\\results\\t1\\trace.json"
+    },
+    {
+      "task": "t2",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 88.3,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t2.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/agent_bridge.py:check_kinds",
+        "--replace",
+        "src/atomzero/agent_bridge.py:render_markdown"
+      ],
+      "diff_lines": 40,
+      "trace": "data\\cava_selfmaint_v3\\results\\t2\\trace.json"
+    },
+    {
+      "task": "t3",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 209.0,
+      "model_calls": 9,
+      "edit_steps": 6,
+      "errors": [
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t3.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.pending_constraints",
+        "--add-method",
+        "src/atomzero/cava_agent.py:CavaAgent.pending_constraints"
+      ],
+      "diff_lines": 38,
+      "trace": "data\\cava_selfmaint_v3\\results\\t3\\trace.json"
+    },
+    {
+      "task": "t4",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 187.4,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t4.py -q",
+      "targets": [
+        "--replace",
+        "src/atomzero/sandbox.py:run_command"
+      ],
+      "diff_lines": 36,
+      "trace": "data\\cava_selfmaint_v3\\results\\t4\\trace.json"
+    },
+    {
+      "task": "t5",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 63.5,
+      "model_calls": 4,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t5.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/priority.py:blocked_tasks"
+      ],
+      "diff_lines": 16,
+      "trace": "data\\cava_selfmaint_v3\\results\\t5\\trace.json"
+    },
+    {
+      "task": "t6",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 65.9,
+      "model_calls": 4,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v3_t6.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/claims.py:claim_sentences"
+      ],
+      "diff_lines": 24,
+      "trace": "data\\cava_selfmaint_v3\\results\\t6\\trace.json"
+    }
+  ]
+}

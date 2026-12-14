@@ -1,0 +1,41 @@
+diff --git a/src/atomzero/agent_bridge.py b/src/atomzero/agent_bridge.py
+index c008744..4e2f165 100644
+--- a/src/atomzero/agent_bridge.py
++++ b/src/atomzero/agent_bridge.py
+@@ -125,7 +125,7 @@ def build_task_packet(
+ 
+ 
+ def render_markdown(packet: dict) -> str:
+-    """Render a packet as a human-readable task brief."""
++    kinds = check_kinds(packet)
+     lines = [
+         f"# Agent task packet - {packet['action_id']}",
+         "",
+@@ -140,6 +140,7 @@ def render_markdown(packet: dict) -> str:
+     lines.extend(f"- `{path}`" for path in packet["allowed_files"])
+     lines.extend(["", "## Checks", ""])
+     lines.extend(f"- `{check}`" for check in packet["checks"])
++    lines.extend([f"- Check kinds: {' '.join(kinds)}", ""])  # New line for check kinds
+     lines.extend(["", "## Acceptance", "", packet["acceptance"], "",
+                   "## Constraints", ""])
+     lines.extend(f"- {constraint}" for constraint in packet["constraints"])
+@@ -200,3 +201,19 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def check_kinds(packet: dict) -> list[str]:
++    checks = packet.get("checks", [])
++    if not isinstance(checks, list) or not checks:
++        raise ValueError("checks must be a non-empty list of kind:target strings")
++
++    kinds = set()
++    for check in checks:
++        if isinstance(check, str) and ":" in check:
++            kind, _ = check.split(":", 1)
++            kinds.add(kind.lower())
++
++    if not kinds:
++        raise ValueError("checks must contain at least one valid kind:target string")
++
++    return sorted(kinds)

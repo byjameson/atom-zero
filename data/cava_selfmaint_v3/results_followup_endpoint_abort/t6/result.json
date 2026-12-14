@@ -1,0 +1,22 @@
+{
+  "task": "t6",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 106.3,
+  "model_calls": 1,
+  "edit_steps": 3,
+  "errors": [
+    "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+    "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+    "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı",
+    "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v3_t6.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/claims.py:claim_sentences"
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v3\\results\\t6\\trace.json"
+}

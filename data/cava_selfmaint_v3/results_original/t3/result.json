@@ -1,0 +1,24 @@
+{
+  "task": "t3",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 339.4,
+  "model_calls": 13,
+  "edit_steps": 10,
+  "errors": [
+    "ValueError: no fenced block with the requested function",
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged",
+    "ValueError: no fenced block with the requested function"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v3_t3.py -q",
+  "targets": [
+    "--add-method",
+    "src/atomzero/conversation_memory.py:ConversationMemory.pending_constraints",
+    "--add-method",
+    "src/atomzero/cava_agent.py:CavaAgent.pending_constraints"
+  ],
+  "diff_lines": 18,
+  "trace": "data\\cava_selfmaint_v3\\results\\t3\\trace.json"
+}

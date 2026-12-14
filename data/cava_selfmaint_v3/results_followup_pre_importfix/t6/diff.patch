@@ -1,0 +1,24 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed..d86fa63 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -1,3 +1,4 @@
++from atomzero.extractors import extract_claims
+ """Deterministic claim extraction, evidence linking and conflict audit.
+ 
+ This module is a small, standalone branch for Atom Zero: it turns a text into
+@@ -352,3 +353,14 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def claim_sentences(text):
++    if not text:
++        return []
++    
++    try:
++        claims = extract_claims(text)
++        return claims
++    except Exception as e:
++        print(f"Error extracting claims: {e}")
++        return []

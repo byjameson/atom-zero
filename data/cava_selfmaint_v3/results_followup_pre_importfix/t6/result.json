@@ -1,0 +1,19 @@
+{
+  "task": "t6",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 65.9,
+  "model_calls": 4,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v3_t6.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/claims.py:claim_sentences"
+  ],
+  "diff_lines": 24,
+  "trace": "data\\cava_selfmaint_v3\\results\\t6\\trace.json"
+}

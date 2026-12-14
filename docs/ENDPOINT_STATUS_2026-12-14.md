@@ -16,17 +16,18 @@ endpoint. This file records why that endpoint is the current blocker.
 | Kaggle T4 x2 | GPU is real (`torch.cuda.is_available() -> True 2`, 40 h quota left), but the notebook's pip/HF DNS fails even with "internet on"; no model could be downloaded |
 | AWS EC2 (eu-north-1) | CloudShell works, account `146319282458`, GPU quota **8 vCPU** (enough for g4dn.xlarge); no local AWS CLI credentials, and the launch/security-group/user-data setup was not completed |
 
-## Live endpoint (2026-12-14)
+## Live endpoint (2026-12-14, expired)
 
-Colab 7B is currently serving through a fresh pinggy tunnel:
+Colab 7B was serving through a fresh pinggy tunnel:
 
 - `https://sxzzx-34-55-123-240.free.pinggy.net`
 - health `{"ok":true,"model":"Qwen/Qwen2.5-Coder-7B-Instruct"}`; `/generate`
-  returns in 1.4 s.
+  returned in 1.4 s.
 
-The tunnel expires after 60 minutes. Kaggle would be the more stable option if
-its notebook DNS is fixed; AWS would be the stable paid option (g4dn.xlarge,
-$0.526/h) if a launch/key path is chosen.
+The tunnel expired during the v3 follow-up rerun: T3 waited 907 s for an SSL
+handshake and T4-T6 got connection resets. No endpoint is live now. Kaggle
+would be the more stable option if its notebook DNS is fixed; AWS would be the
+stable paid option (g4dn.xlarge, $0.526/h) if a launch/key path is chosen.
 
 The local 1.5B server was stopped; the GPU is idle (0 MiB used).
 

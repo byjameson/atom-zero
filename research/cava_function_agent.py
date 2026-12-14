@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 import json
 import os
 import re
@@ -278,12 +279,80 @@ def extract_function(raw: str, name: str) -> tuple[str, list[str]]:
     return source, [item for item in imports if item]
 
 
+def _import_insert_index(lines: list[str]) -> int:
+    index = 0
+    while index < len(lines) and lines[index].startswith("#"):
+        index += 1
+    probe = index
+    while probe < len(lines) and not lines[probe].strip():
+        probe += 1
+    if probe < len(lines) and lines[probe].lstrip().startswith(('"""', "'''")):
+        quote = lines[probe].lstrip()[:3]
+        if lines[probe].count(quote) >= 2:
+            index = probe + 1
+        else:
+            cursor = probe + 1
+            while cursor < len(lines):
+                if quote in lines[cursor]:
+                    index = cursor + 1
+                    break
+                cursor += 1
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if stripped.startswith("from __future__") or not stripped:
+            index += 1
+        else:
+            break
+    return index
+
+
+def _import_is_safe(line: str, text: str) -> bool:
+    try:
+        node = ast.parse(line).body[0]
+    except SyntaxError:
+        return False
+    names = []
+    if isinstance(node, ast.ImportFrom):
+        module = node.module or ""
+        if module == "__future__":
+            return True
+        try:
+            if importlib.util.find_spec(module) is None:
+                return False
+        except (ImportError, ModuleNotFoundError, ValueError):
+            return False
+        names = [alias.name.split(".")[0] for alias in node.names]
+    elif isinstance(node, ast.Import):
+        for alias in node.names:
+            try:
+                if importlib.util.find_spec(alias.name.split(".")[0]) is None:
+                    return False
+            except (ImportError, ModuleNotFoundError, ValueError):
+                return False
+        return True
+    else:
+        return False
+    for name in names:
+        if re.search(rf"^(?:def|class)\s+{re.escape(name)}\b", text, re.M):
+            return False
+    return True
+
+
 def apply_imports(text: str, imports: list[str]) -> str:
+    lines = text.splitlines(True)
+    index = _import_insert_index(lines)
     for item in imports:
         line = item.strip()
-        if line and line not in text:
-            text = line + "\n" + text
-    return text
+        if not line or line in text:
+            continue
+        if line.startswith("from __future__") and "from __future__" in text:
+            continue
+        if not _import_is_safe(line, text):
+            continue
+        lines.insert(index, line + "\n")
+        index += 1
+        text = "".join(lines)
+    return "".join(lines)
 
 
 def _replace_lines(text: str, start: int, end: int, block: str) -> str:

@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "__ ERROR collecting tests/test_cava_v3_t2.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v3\\t2\\tests\\test_cava_v3_t2.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v3_t2.py:9: in <module>\n    from atomzero.agent_bridge import (\nE   ImportError: cannot import name 'check_kinds' from 'atomzero.agent_bridge' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v3\\t2\\src\\atomzero\\agent_bridge.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v3_t2.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.26s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add a function `check_kinds(packet)` to `src/atomzero/agent_bridge.py`. This function should validate that `packet[\"checks\"]` contains a non-empty list of supported `kind:target` strings, raising a `ValueError` if this condition is not met. The function should return the sorted unique kinds from `packet[\"checks\"]`.\n\nIn `render_markdown(packet)`, you need to call `check_kinds(packet)` and include the returned kinds in a new line labeled \"Check kinds\".\n\nKey edge cases to consider:\n1. Ensure that `packet[\"checks\"]` is a list.\n2. Verify that each element in the list is a string in the format `kind:target`.\n3. Handle cases where `packet[\"checks\"]` is empty or contains invalid entries.\n4. Ensure that the returned kinds are sorted and unique."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "raw": "```python\ndef check_kinds(packet: dict) -> list:\n    \"\"\"Validate and return sorted unique kinds from packet[\"checks\"].\"\"\"\n    if not isinstance(packet.get(\"checks\"), list):\n        raise ValueError(\"Checks must be a list.\")\n    \n    kinds = set()\n    for item in packet[\"checks\"]:\n        if isinstance(item, str) and \":\" in item:\n            kind, _ = item.split(\":\")\n            kinds.add(kind)\n    \n    if not kinds:\n        raise ValueError(\"Checks list must contain at least one valid kind:target string.\")\n    \n    return sorted(kinds)\n\ndef render_markdown(packet: dict) -> str:\n    \"\"\"Render a packet as a human-readable task brief.\"\"\"\n    kinds = check_kinds(packet)\n    \n    lines = [\n        f\"# Agent task packet - {packet['action_id']}\",\n        \"\",\n        f\"- Role: {packet['role']}\",\n        f\"- Repository: {packet['repository']}\",\n        f\"- Action: {packet['kind']} - {packet['title']}\",\n        f\"- Goal: {packet['goal']}\",\n        \"\",\n        \"## Allowed files\",\n        \"\",\n    ]\n    lines.extend(f\"- `{path}`\" for path in packet[\"allowed_files\"])\n    lines.extend([\"\", \"## Checks\", \"\"])\n    lines.extend(f\"- `{check}`\" for check in packet[\"checks\"])\n    lines.extend([\"\", \"## C"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "passed": false,
+      "output": "__ ERROR collecting tests/test_cava_v3_t2.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v3\\t2\\tests\\test_cava_v3_t2.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v3_t2.py:9: in <module>\n    from atomzero.agent_bridge import (\nE   ImportError: cannot import name 'check_kinds' from 'atomzero.agent_bridge' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v3\\t2\\src\\atomzero\\agent_bridge.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v3_t2.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.26s\n"
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_kinds",
+      "raw": "```python\ndef check_kinds(packet):\n    if not isinstance(packet[\"checks\"], list) or not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must be a non-empty list of kind:target strings\")\n\n    kinds = set()\n    for check in packet[\"checks\"]:\n        if isinstance(check, str) and \":\" in check:\n            kinds.add(check.split(\":\")[0])\n\n    if not kinds:\n        raise ValueError(\"packet['checks'] must contain at least one valid kind:target string\")\n\n    return sorted(kinds)\n\ndef render_markdown(packet):\n    kinds = check_kinds(packet)\n    lines = [\n        f\"# {packet['title']}\",\n        \"\",\n        \"## Checks\",\n        \"\"\n    ]\n    lines.extend(f\"- `{check}`\" for check in packet[\"checks\"])\n    lines.extend([\"\", \"## Check kinds\", \"\"])\n    lines.extend(f\"- {kind}\" for kind in kinds)\n    lines.extend([\"\", \"## Acceptance\", \"\", packet[\"acceptance\"], \"\",\n                  \"## Constraints\", \"\"])\n    lines.extend(f\"- {constraint}\" for constraint in packet[\"constraints\"])\n    lines.extend([\n        \"\",\n        \"This packet is data only. The external harness must start the worktree,\",\n        \"run the checks and return the diff. Atom Zero does not spawn agents or\",\n        \"publis"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_kinds",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.17s\n"
+    }
+  ],
+  "plan": "To address the issue, you need to add a function `check_kinds(packet)` to `src/atomzero/agent_bridge.py`. This function should validate that `packet[\"checks\"]` contains a non-empty list of supported `kind:target` strings, raising a `ValueError` if this condition is not met. The function should return the sorted unique kinds from `packet[\"checks\"]`.\n\nIn `render_markdown(packet)`, you need to call `check_kinds(packet)` and include the returned kinds in a new line labeled \"Check kinds\".\n\nKey edge cases to consider:\n1. Ensure that `packet[\"checks\"]` is a list.\n2. Verify that each element in the list is a string in the format `kind:target`.\n3. Handle cases where `packet[\"checks\"]` is empty or contains invalid entries.\n4. Ensure that the returned kinds are sorted and unique.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown"
+    },
+    {
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_kinds"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.13s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

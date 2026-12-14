@@ -1,0 +1,65 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "nt)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:10: KeyError\n__________________________ test_timeout_duration_ms ___________________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-ns8bss4u/pytest-of-biris/pytest-0/test_timeout_duration_ms0')\n\n    def test_timeout_duration_ms(tmp_path):\n        result = run_command(\n            [sys.executable, \"-c\", \"import time; time.sleep(5)\"],\n            cwd=tmp_path, timeout=1)\n        assert result[\"timed_out\"] is True\n>       assert isinstance(result[\"duration_ms\"], int)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:19: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v3_t4.py::test_fast_command_duration_ms - KeyError: 'd...\nFAILED tests/test_cava_v3_t4.py::test_timeout_duration_ms - KeyError: 'durati...\n2 failed in 1.35s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "error": "model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "run_command",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "run_command",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "nt)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:10: KeyError\n__________________________ test_timeout_duration_ms ___________________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-ee5tpir2/pytest-of-biris/pytest-0/test_timeout_duration_ms0')\n\n    def test_timeout_duration_ms(tmp_path):\n        result = run_command(\n            [sys.executable, \"-c\", \"import time; time.sleep(5)\"],\n            cwd=tmp_path, timeout=1)\n        assert result[\"timed_out\"] is True\n>       assert isinstance(result[\"duration_ms\"], int)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:19: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v3_t4.py::test_fast_command_duration_ms - KeyError: 'd...\nFAILED tests/test_cava_v3_t4.py::test_timeout_duration_ms - KeyError: 'durati...\n2 failed in 1.37s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "run_command",
+      "error": "RuntimeError: model request failed: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "nt)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:10: KeyError\n__________________________ test_timeout_duration_ms ___________________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-ofky5eg6/pytest-of-biris/pytest-0/test_timeout_duration_ms0')\n\n    def test_timeout_duration_ms(tmp_path):\n        result = run_command(\n            [sys.executable, \"-c\", \"import time; time.sleep(5)\"],\n            cwd=tmp_path, timeout=1)\n        assert result[\"timed_out\"] is True\n>       assert isinstance(result[\"duration_ms\"], int)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:19: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v3_t4.py::test_fast_command_duration_ms - KeyError: 'd...\nFAILED tests/test_cava_v3_t4.py::test_timeout_duration_ms - KeyError: 'durati...\n2 failed in 1.35s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "run_command"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "nt)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:10: KeyError\n__________________________ test_timeout_duration_ms ___________________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-ofky5eg6/pytest-of-biris/pytest-0/test_timeout_duration_ms0')\n\n    def test_timeout_duration_ms(tmp_path):\n        result = run_command(\n            [sys.executable, \"-c\", \"import time; time.sleep(5)\"],\n            cwd=tmp_path, timeout=1)\n        assert result[\"timed_out\"] is True\n>       assert isinstance(result[\"duration_ms\"], int)\n                          ^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'duration_ms'\n\ntests\\test_cava_v3_t4.py:19: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v3_t4.py::test_fast_command_duration_ms - KeyError: 'd...\nFAILED tests/test_cava_v3_t4.py::test_timeout_duration_ms - KeyError: 'durati...\n2 failed in 1.35s\n",
+    "tests_passed": 0,
+    "tests_failed": 2
+  }
+}

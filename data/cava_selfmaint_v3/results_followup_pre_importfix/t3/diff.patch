@@ -1,0 +1,38 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a..24ccd68 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -209,3 +209,8 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++    def pending_constraints(self, session_id: str = "default") -> list[str]:
++        constraints = self.memory.records(session_id, type="constraint", state="active")
++        sorted_constraints = sorted(constraints, key=lambda x: x["id"])
++        return [constraint["value"] for constraint in sorted_constraints]
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e4..6d1e495 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,20 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def pending_constraints(self, session_id: str) -> List[str]:
++        cursor = self.db.execute(
++            """
++            SELECT value
++            FROM records
++            WHERE session_id = ? AND type = 'constraint' AND state = 'active'
++              AND id NOT IN (
++                  SELECT supersedes
++                  FROM records
++                  WHERE session_id = ?
++              )
++            ORDER BY id;
++            """,
++            (session_id, session_id),
++        )
++        return [row['value'] for row in cursor.fetchall()]
