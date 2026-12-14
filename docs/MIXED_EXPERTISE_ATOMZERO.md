@@ -56,6 +56,17 @@ The same 3B+hint policy then solved **11/12** fresh multi-line v42 repair tasks
 student (`docs/PASS_TERMINAL_TOOL_V44_DISTILL.md`), which now matches the 3B
 teacher at 6/7 while remaining the 1.5B product model.
 
+On harder fresh sets the capacity gap returns:
+
+| set | 3B+hint | 1.5B v44+hint |
+|---|---:|---:|
+| v42 (11/12 teacher data) | 11/12 | 7/12 |
+| v45 holdout (fresh) | 6/12 | 1/12 |
+| v46 holdout (fresh) | — | 1/12 |
+
+v47 appends the six v45 teacher successes and evaluates on frozen v46; the
+transfer loop is not yet closed (see `docs/PREREG_TERMINAL_TOOL_V47_DISTILL.md`).
+
 ## Bottom line
 
 Simple output voting does not help. Useful mixtures must add **new behavior**
