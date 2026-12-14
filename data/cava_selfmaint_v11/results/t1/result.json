@@ -1,0 +1,20 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 173.5,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: edit produced no change",
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v11_t1.py -q",
+  "targets": [
+    "--add-method",
+    "src/atomzero/conversation_memory.py:ConversationMemory.context"
+  ],
+  "diff_lines": 43,
+  "trace": "data\\cava_selfmaint_v11\\results\\t1\\trace.json"
+}

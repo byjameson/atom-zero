@@ -1,0 +1,43 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..d1e84a23 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -625,21 +625,14 @@ class ConversationMemory:
+         }
+ 
+     # ----------------------------------------------------------------- context
+-    def context(self, session_id: str, query: str = "",
+-                max_chars: int = 4000, include_ids: bool = True,
+-                search_mode: str = "lexical") -> str:
++    def context(self, session_id: str, query: str = "", max_chars: int = 4000, include_ids: bool = True, search_mode: str = "lexical") -> str:
+         active_constraints = self.records(session_id, "constraint", "active")
+-        open_tasks = [r for r in self.records(session_id, "task")
+-                      if r["state"] in ("open", "in_progress", "blocked")]
++        open_tasks = [r for r in self.records(session_id, "task") if r["state"] in ("open", "in_progress", "blocked")]
+         decisions = self.records(session_id, "decision", "active")[:5]
+         prefs = self.records(session_id, "preference", "active")[:3]
+-        summaries = (self.search_clusters(session_id, query, 3) if query
+-                     else self.clusters(session_id)[:3])
+-        included = {row["id"] for row in
+-                    [*active_constraints, *open_tasks, *decisions, *prefs]}
+-        relevant = [r for r in self.search(
+-                        session_id, query, 8, mode=search_mode)
+-                    if r["valid_to"] is None and r["id"] not in included]
++        summaries = (self.search_clusters(session_id, query, 3) if query else self.clusters(session_id)[:3])
++        included = {row["id"] for row in [*active_constraints, *open_tasks, *decisions, *prefs]}
++        relevant = [r for r in self.search(session_id, query, 8, mode=search_mode) if r["valid_to"] is None and r["id"] not in included]
+ 
+         lines: list[str] = []
+         def block(title: str, rows: list[dict]) -> None:
+@@ -666,7 +659,10 @@ class ConversationMemory:
+         text = "\n".join(lines).strip()
+         if len(text) <= max_chars:
+             return text
+-        return text[:max_chars].rsplit("\n", 1)[0] + "\n[truncated]"
++        truncated_text = text[:max_chars - len("[truncated]")]
++        if len(truncated_text) > 0 and truncated_text[-1] == '\n':
++            truncated_text = truncated_text[:-1]
++        return f"{truncated_text}\n[truncated]"
+ 
+     def export(self, session_id: str) -> dict:
+         return {
