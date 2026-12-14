@@ -51,6 +51,10 @@ No v50 data is used for training.
 
 ## Decision bands
 
+The v44 baseline on v50 is measured: **1/12** (`template_render`; 2 parse
+errors, 9 turn limits; transcript SHA
+`d0a621843afca9ed079f2ea40aa205eaf630ccf7817efb48c8cd85fda5be6fcf`). Bands:
+
 - **>= 5/12:** on-policy data clearly beats cloning; continue DAgger rounds.
 - **3-4/12 and above the v44 baseline:** partial gain; scale DAgger states.
 - **<= 2/12 or not above baseline:** DAgger at this scale is insufficient; the
