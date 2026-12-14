@@ -1,0 +1,22 @@
+{
+  "task": "t5",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 176.6,
+  "model_calls": 7,
+  "edit_steps": 4,
+  "errors": [
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v2_t5.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/priority.py:upcoming_tasks",
+    "--add-method",
+    "src/atomzero/cava_agent.py:CavaAgent.upcoming_task"
+  ],
+  "diff_lines": 44,
+  "trace": "data\\cava_selfmaint_v2\\results\\t5\\trace.json"
+}

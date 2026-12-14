@@ -1,0 +1,25 @@
+diff --git a/src/atomzero/accepted_tools.py b/src/atomzero/accepted_tools.py
+index 6ffd479..e482fc6 100644
+--- a/src/atomzero/accepted_tools.py
++++ b/src/atomzero/accepted_tools.py
+@@ -191,3 +191,20 @@ def route_accepted_tool(prompt: str,
+     except Exception as exc:
+         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
+     return {"handled": False}
++
++def tool_manifest(tools=None):
++    """
++    Returns a list of dictionaries containing the names and versions of tools, sorted by name.
++    
++    Args:
++        tools (dict, optional): A mapping as returned by `load_tools()`. When it is `None`,
++                                uses the packaged registry.
++                                
++    Returns:
++        list: A list of dictionaries, each with `name` (str) and `version` (int).
++    """
++    if tools is None:
++        tools = load_tools()
++        
++    tool_list = [{"name": tool["name"], "version": tool["version"]} for tool in tools.values()]
++    return sorted(tool_list, key=lambda x: x["name"])

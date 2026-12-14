@@ -1,0 +1,219 @@
+"""Reference implementations for the six v2 self-maintenance tasks."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+
+def _replace(text: str, old: str, new: str, label: str) -> str:
+    if old not in text:
+        raise SystemExit(f"anchor not found: {label}")
+    return text.replace(old, new, 1)
+
+
+def apply(repo: Path) -> None:
+    # T1
+    path = repo / "src" / "atomzero" / "accepted_tools.py"
+    text = path.read_text(encoding="utf-8")
+    text += '''
+
+def tool_manifest(tools: dict[str, dict] | None = None) -> list[dict]:
+    """Return name/version metadata for the selected tools."""
+    if tools is None:
+        tools = _default_tools()
+    payload = json.loads(_default_path().read_text(encoding="utf-8"))
+    by_function = {str(item.get("function", "")): item
+                   for item in payload.get("tools", [])}
+    rows = []
+    for function in tools:
+        item = by_function.get(function)
+        if item is None:
+            continue
+        rows.append({
+            "name": str(item.get("name", "")),
+            "version": int(item.get("version", 1)),
+        })
+    return sorted(rows, key=lambda row: row["name"])
+'''
+    path.write_text(text, encoding="utf-8")
+
+    # T2
+    path = repo / "src" / "atomzero" / "agent_bridge.py"
+    text = path.read_text(encoding="utf-8")
+    breakdown = '''def check_breakdown(packet: dict) -> dict:
+    """Count the packet's allowlisted checks by kind."""
+    checks = packet.get("checks")
+    if not isinstance(checks, list) or not checks:
+        raise ValueError("packet.checks must be a non-empty list")
+    counts = {"total": 0, "pytest": 0, "aisc": 0, "manual": 0}
+    for value in checks:
+        _check_entry(value)
+        kind = str(value).partition(":")[0]
+        counts["total"] += 1
+        counts[kind] += 1
+    return counts
+
+
+'''
+    text = _replace(text, "def render_markdown(packet: dict) -> str:",
+                    breakdown + "def render_markdown(packet: dict) -> str:",
+                    "render_markdown")
+    text = _replace(
+        text,
+        '    lines.extend(f"- `{check}`" for check in packet["checks"])\n',
+        '    lines.extend(f"- `{check}`" for check in packet["checks"])\n'
+        '    breakdown = check_breakdown(packet)\n'
+        '    lines.append(\n'
+        '        f"- Check breakdown: {breakdown[\'total\']} total "\n'
+        '        f"(pytest {breakdown[\'pytest\']}, "\n'
+        '        f"aisc {breakdown[\'aisc\']}, manual {breakdown[\'manual\']})")\n',
+        "checks extend")
+    path.write_text(text, encoding="utf-8")
+
+    # T3
+    path = repo / "src" / "atomzero" / "conversation_memory.py"
+    text = path.read_text(encoding="utf-8")
+    totals = '''    def type_totals(self, session_id: str) -> dict[str, dict[str, int]]:
+        """Return total and active counts for every record type."""
+        out: dict[str, dict[str, int]] = {}
+        for record_type in ("task", "constraint", "decision",
+                            "preference", "fact"):
+            rows = self.records(session_id, record_type)
+            out[record_type] = {
+                "total": len(rows),
+                "active": sum(1 for row in rows if row["valid_to"] is None),
+            }
+        return out
+
+'''
+    text = _replace(text, "    def views(self, session_id: str)",
+                    totals + "    def views(self, session_id: str)",
+                    "views")
+    path.write_text(text, encoding="utf-8")
+
+    path = repo / "src" / "atomzero" / "cava_agent.py"
+    text = path.read_text(encoding="utf-8")
+    summary = '''        return rank_tasks(tasks)
+
+    def memory_summary(self, session_id: str = "default") -> dict:
+        """Return totals, views and ranked tasks for one session."""
+        return {
+            "session_id": session_id,
+            "totals": self.memory.type_totals(session_id),
+            "views": self.views(session_id),
+            "ranked": self.ranked_tasks(session_id),
+        }
+'''
+    text = _replace(text, "        return rank_tasks(tasks)\n",
+                    summary, "rank_tasks return")
+    path.write_text(text, encoding="utf-8")
+
+    # T4
+    path = repo / "src" / "atomzero" / "sandbox.py"
+    text = path.read_text(encoding="utf-8")
+    text = _replace(
+        text,
+        "    result.update(counts)\n",
+        '    result["wall_seconds"] = float(\n'
+        '        result.get("elapsed_seconds", 0.0))\n'
+        "    result.update(counts)\n",
+        "counts update")
+    path.write_text(text, encoding="utf-8")
+
+    path = repo / "research" / "structured_controller.py"
+    text = path.read_text(encoding="utf-8")
+    text = _replace(
+        text,
+        '            "output": (result.get("stdout_tail", "")\n'
+        '                       + result.get("stderr_tail", ""))[-4000:],\n',
+        '            "output": (result.get("stdout_tail", "")\n'
+        '                       + result.get("stderr_tail", ""))[-4000:],\n'
+        '            "timed_out": bool(result.get("timed_out", False)),\n'
+        '            "wall_seconds": float(\n'
+        '                result.get("wall_seconds", 0.0)),\n',
+        "tool session result")
+    path.write_text(text, encoding="utf-8")
+
+    # T5
+    path = repo / "src" / "atomzero" / "priority.py"
+    text = path.read_text(encoding="utf-8")
+    text += '''
+
+def upcoming_tasks(records: list[dict], *,
+                   now: datetime | None = None) -> list[dict]:
+    """Return records with valid due tags, sorted by due date then id."""
+    now = now or datetime.now(timezone.utc)
+    rows: list[dict] = []
+    for record in records:
+        due_raw = None
+        due_dt = None
+        for tag in _tags(record):
+            text = str(tag)
+            if not text.startswith("due:"):
+                continue
+            raw = text[4:]
+            try:
+                candidate = datetime.strptime(raw, "%Y-%m-%d").replace(
+                    tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if due_dt is None or candidate < due_dt:
+                due_dt, due_raw = candidate, raw
+        if due_dt is None:
+            continue
+        rows.append({
+            "record": dict(record),
+            "due": due_raw,
+            "days": round((due_dt - now).total_seconds() / 86400.0, 2),
+        })
+    rows.sort(key=lambda row: (
+        str(row["due"]), str(row["record"].get("id") or "")))
+    return rows
+'''
+    path.write_text(text, encoding="utf-8")
+
+    path = repo / "src" / "atomzero" / "cava_agent.py"
+    text = path.read_text(encoding="utf-8")
+    text = _replace(text, "from atomzero.priority import rank_tasks",
+                    "from atomzero.priority import rank_tasks, upcoming_tasks",
+                    "priority import")
+    method = '''        return rank_tasks(tasks)
+
+    def upcoming_task(self, session_id: str = "default") -> dict | None:
+        """Return the earliest due task row, or None."""
+        rows = upcoming_tasks(self.records(session_id, "task"))
+        return rows[0] if rows else None
+'''
+    text = _replace(text, "        return rank_tasks(tasks)\n",
+                    method, "upcoming return")
+    path.write_text(text, encoding="utf-8")
+
+    # T6
+    path = repo / "src" / "atomzero" / "claims.py"
+    text = path.read_text(encoding="utf-8")
+    text += '''
+
+def export_claim_ids(claims, path) -> int:
+    """Write claim ids as a sorted JSON array; return the count."""
+    ids = sorted(_claim_identifier(claim, index)
+                 for index, claim in enumerate(claims))
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(ids, ensure_ascii=False, indent=2),
+                      encoding="utf-8")
+    return len(ids)
+'''
+    path.write_text(text, encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", required=True)
+    args = parser.parse_args()
+    apply(Path(args.repo).resolve())
+    print("v2 reference patches applied")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

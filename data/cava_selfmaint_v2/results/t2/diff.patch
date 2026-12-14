@@ -1,0 +1,35 @@
+diff --git a/src/atomzero/agent_bridge.py b/src/atomzero/agent_bridge.py
+index c008744..0f877a0 100644
+--- a/src/atomzero/agent_bridge.py
++++ b/src/atomzero/agent_bridge.py
+@@ -140,6 +140,9 @@ def render_markdown(packet: dict) -> str:
+     lines.extend(f"- `{path}`" for path in packet["allowed_files"])
+     lines.extend(["", "## Checks", ""])
+     lines.extend(f"- `{check}`" for check in packet["checks"])
++    lines.extend(["", "## Check breakdown", ""])
++    breakdown = check_breakdown(packet)
++    lines.extend(f"- Total: {breakdown['total']}, PyTest: {breakdown['pytest']}, AISc: {breakdown['aisc']}, Manual: {breakdown['manual']}")
+     lines.extend(["", "## Acceptance", "", packet["acceptance"], "",
+                   "## Constraints", ""])
+     lines.extend(f"- {constraint}" for constraint in packet["constraints"])
+@@ -200,3 +203,20 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def check_breakdown(packet: dict) -> dict:
++    """Validate the packet["checks"] field and return a dictionary with the count of each kind of check."""
++    if not packet["checks"]:
++        raise ValueError("packet['checks'] must not be empty")
++
++    supported_kinds = {"pytest", "aisc", "manual"}
++    breakdown = {"total": 0, "pytest": 0, "aisc": 0, "manual": 0}
++
++    for check in packet["checks"]:
++        kind, _, _ = check.partition(":")
++        kind = kind.strip().lower()
++        if kind in supported_kinds:
++            breakdown[kind] += 1
++            breakdown["total"] += 1
++
++    return breakdown

@@ -1,0 +1,40 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a..4a01ddd 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -209,3 +209,11 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++    def memory_summary(self, session_id="default"):
++        return {
++            "session_id": session_id,
++            "totals": self.memory.type_totals(session_id),
++            "views": self.memory.views(session_id),
++            "ranked": self.ranked_tasks(session_id),
++        }
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e4..a492eed 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,19 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def type_totals(self, session_id: str) -> dict:
++        cursor = self.db.execute(
++            "SELECT type, COUNT(*) AS total FROM records WHERE session_id=? GROUP BY type",
++            (session_id,)
++        )
++        totals = {row[0]: {"total": row[1], "active": 0} for row in cursor.fetchall()}
++    
++        cursor = self.db.execute(
++            "SELECT type, COUNT(*) AS active FROM records WHERE session_id=? AND valid_to IS NULL GROUP BY type",
++            (session_id,)
++        )
++        for row in cursor.fetchall():
++            totals[row[0]]["active"] = row[1]
++    
++        return totals

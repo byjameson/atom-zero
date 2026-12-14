@@ -1,0 +1,135 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "RROR collecting tests/test_cava_v2_t2.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t2\\tests\\test_cava_v2_t2.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v2_t2.py:9: in <module>\n    from atomzero.agent_bridge import (\nE   ImportError: cannot import name 'check_breakdown' from 'atomzero.agent_bridge' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t2\\src\\atomzero\\agent_bridge.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t2.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.27s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add a function `check_breakdown(packet)` to `src/atomzero/agent_bridge.py`. This function should validate the `packet[\"checks\"]` field according to the specified rules and return a dictionary with the count of each kind of check. The `render_markdown(packet)` function should be updated to include a line showing the check breakdown. Ensure that the changes do not affect the output of `build_task_packet`.\n\nKey edge cases to consider:\n- An empty list for `packet[\"checks\"]` should raise a `ValueError`.\n- Non-supported kinds in `packet[\"checks\"]` should be ignored.\n- The returned dictionary keys should match the expected values (`\"total\"`, `\"pytest\"`, `\"aisc\"`, `\"manual\"`)."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "raw": "```python\ndef check_breakdown(packet):\n    checks = packet.get(\"checks\", [])\n    if not checks:\n        raise ValueError(\"checks must not be empty\")\n    \n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n    for check in checks:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in breakdown:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n    \n    return breakdown\n\ndef render_markdown(packet: dict) -> str:\n    \"\"\"Render a packet as a human-readable task brief.\"\"\"\n    lines = [\n        f\"# Agent task packet - {packet['action_id']}\",\n        \"\",\n        f\"- Role: {packet['role']}\",\n        f\"- Repository: {packet['repository']}\",\n        f\"- Action: {packet['kind']} - {packet['title']}\",\n        f\"- Goal: {packet['goal']}\",\n        \"\",\n        \"## Allowed files\",\n        \"\",\n    ]\n    lines.extend(f\"- `{path}`\" for path in packet[\"allowed_files\"])\n    lines.extend([\"\", \"## Checks\", \"\"])\n    lines.extend(f\"- `{check}`\" for check in packet[\"checks\"])\n    lines.extend([\"\", \"## Check breakdown\", \"\"])\n    breakdown = check_breakdown(packet)\n    lines.extend(f\"- Total: {breakdown['total']}, PyTest: {breakdown["
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "passed": false,
+      "output": "RROR collecting tests/test_cava_v2_t2.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t2\\tests\\test_cava_v2_t2.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v2_t2.py:9: in <module>\n    from atomzero.agent_bridge import (\nE   ImportError: cannot import name 'check_breakdown' from 'atomzero.agent_bridge' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t2\\src\\atomzero\\agent_bridge.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t2.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.23s\n"
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "raw": "```python\ndef check_breakdown(packet: dict) -> dict:\n    \"\"\"Validate the packet[\"checks\"] field and return a dictionary with the count of each kind of check.\"\"\"\n    if not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must not be empty\")\n\n    supported_kinds = {\"pytest\", \"aisc\", \"manual\"}\n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n\n    for check in packet[\"checks\"]:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in supported_kinds:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n\n    return breakdown\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "passed": false,
+      "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n__________________________ test_invalid_checks_raise __________________________\n\n    def test_invalid_checks_raise():\n        with pytest.raises(ValueError):\n            check_breakdown({\"checks\": []})\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_cava_v2_t2.py:52: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v2_t2.py::test_invalid_checks_raise - Failed: DID NOT ...\n1 failed, 2 passed in 0.32s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "raw": "```python\ndef check_breakdown(packet: dict) -> dict:\n    \"\"\"Validate the packet[\"checks\"] field and return a dictionary with the count of each kind of check.\"\"\"\n    if not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must not be empty\")\n\n    supported_kinds = {\"pytest\", \"aisc\", \"manual\"}\n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n\n    for check in packet[\"checks\"]:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in supported_kinds:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n\n    return breakdown\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "error": "ValueError: no fenced block with the requested function"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "raw": "```python\ndef check_breakdown(packet: dict) -> dict:\n    \"\"\"Validate the packet[\"checks\"] field and return a dictionary with the count of each kind of check.\"\"\"\n    if not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must not be empty\")\n\n    supported_kinds = {\"pytest\", \"aisc\", \"manual\"}\n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n\n    for check in packet[\"checks\"]:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in supported_kinds:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n\n    return breakdown\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n__________________________ test_invalid_checks_raise __________________________\n\n    def test_invalid_checks_raise():\n        with pytest.raises(ValueError):\n            check_breakdown({\"checks\": []})\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_cava_v2_t2.py:52: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v2_t2.py::test_invalid_checks_raise - Failed: DID NOT ...\n1 failed, 2 passed in 0.11s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "raw": "```python\ndef check_breakdown(packet: dict) -> dict:\n    \"\"\"Validate the packet[\"checks\"] field and return a dictionary with the count of each kind of check.\"\"\"\n    if not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must not be empty\")\n\n    supported_kinds = {\"pytest\", \"aisc\", \"manual\"}\n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n\n    for check in packet[\"checks\"]:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in supported_kinds:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n\n    return breakdown\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown",
+      "error": "ValueError: no fenced block with the requested function"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "raw": "```python\ndef check_breakdown(packet: dict) -> dict:\n    \"\"\"Validate the packet[\"checks\"] field and return a dictionary with the count of each kind of check.\"\"\"\n    if not packet[\"checks\"]:\n        raise ValueError(\"packet['checks'] must not be empty\")\n\n    supported_kinds = {\"pytest\", \"aisc\", \"manual\"}\n    breakdown = {\"total\": 0, \"pytest\": 0, \"aisc\": 0, \"manual\": 0}\n\n    for check in packet[\"checks\"]:\n        kind, _, _ = check.partition(\":\")\n        kind = kind.strip().lower()\n        if kind in supported_kinds:\n            breakdown[kind] += 1\n            breakdown[\"total\"] += 1\n\n    return breakdown\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n__________________________ test_invalid_checks_raise __________________________\n\n    def test_invalid_checks_raise():\n        with pytest.raises(ValueError):\n            check_breakdown({\"checks\": []})\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_cava_v2_t2.py:52: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v2_t2.py::test_invalid_checks_raise - Failed: DID NOT ...\n1 failed, 2 passed in 0.19s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "To address the issue, you need to add a function `check_breakdown(packet)` to `src/atomzero/agent_bridge.py`. This function should validate the `packet[\"checks\"]` field according to the specified rules and return a dictionary with the count of each kind of check. The `render_markdown(packet)` function should be updated to include a line showing the check breakdown. Ensure that the changes do not affect the output of `build_task_packet`.\n\nKey edge cases to consider:\n- An empty list for `packet[\"checks\"]` should raise a `ValueError`.\n- Non-supported kinds in `packet[\"checks\"]` should be ignored.\n- The returned dictionary keys should match the expected values (`\"total\"`, `\"pytest\"`, `\"aisc\"`, `\"manual\"`).",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "render_markdown"
+    },
+    {
+      "action": "add",
+      "path": "src/atomzero/agent_bridge.py",
+      "name": "check_breakdown"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n__________________________ test_invalid_checks_raise __________________________\n\n    def test_invalid_checks_raise():\n        with pytest.raises(ValueError):\n            check_breakdown({\"checks\": []})\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_cava_v2_t2.py:52: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v2_t2.py::test_invalid_checks_raise - Failed: DID NOT ...\n1 failed, 2 passed in 0.19s\n",
+    "tests_passed": 2,
+    "tests_failed": 1
+  }
+}

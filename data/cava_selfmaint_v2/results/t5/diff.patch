@@ -1,0 +1,44 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a..e986d62 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -209,3 +209,9 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++    def upcoming_task(self, session_id="default"):
++        records = self.records(session_id=session_id, type="task")
++        now = datetime.now(timezone.utc) if now is None else now
++        upcoming = upcoming_tasks(records, now=now)
++        return upcoming[0] if upcoming else None
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index 41978ed..ce6b459 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -135,3 +135,25 @@ def rank_tasks(records: list[dict], *,
+     scored.sort(key=lambda row: (
+         -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+     return scored
++
++def upcoming_tasks(records, now=None):
++    if now is None:
++        now = datetime.now(timezone.utc)
++
++    def extract_due_date(tags):
++        due_dates = [tag.split(':')[-1] for tag in tags if tag.startswith('due:')]
++        if due_dates:
++            try:
++                return min(datetime.strptime(date, '%Y-%m-%d').date() for date in due_dates)
++            except ValueError:
++                pass
++        return None
++
++    valid_records = [
++        {'record': record, 'due': extract_due_date(record.get('tags', [])), 'days': (record['valid_from'] - now).days}
++        for record in records if 'valid_from' in record and extract_due_date(record.get('tags', [])) is not None
++    ]
++
++    valid_records.sort(key=lambda x: (x['due'], x['record']['id']))
++
++    return [{'record': record.copy(), 'due': due.strftime('%Y-%m-%d'), 'days': days} for record, due, days in valid_records]

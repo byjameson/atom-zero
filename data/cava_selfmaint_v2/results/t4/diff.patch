@@ -1,0 +1,76 @@
+diff --git a/research/structured_controller.py b/research/structured_controller.py
+index 9ddaed7..4c3914c 100644
+--- a/research/structured_controller.py
++++ b/research/structured_controller.py
+@@ -132,18 +132,20 @@ class ToolSession:
+         return {"path": path, "mode": "replace", "matched": count}
+ 
+     def run_tests(self, command: str = "python -m pytest test_buggy.py -q") -> dict:
+-        result = sandbox.run_tests(
+-            self.root,
+-            command=shlex.split(command, posix=(os.name != "nt")),
+-            timeout=self.test_timeout)
+-        return {
+-            "passed": result["returncode"] == 0,
+-            "returncode": result["returncode"],
+-            "tests_passed": result.get("tests_passed", 0),
+-            "tests_failed": result.get("tests_failed", 0),
+-            "output": (result.get("stdout_tail", "")
+-                       + result.get("stderr_tail", ""))[-4000:],
+-        }
++            result = sandbox.run_tests(
++                self.root,
++                command=shlex.split(command, posix=(os.name != "nt")),
++                timeout=self.test_timeout)
++            return {
++                "passed": result["returncode"] == 0,
++                "returncode": result["returncode"],
++                "tests_passed": result.get("tests_passed", 0),
++                "tests_failed": result.get("tests_failed", 0),
++                "output": (result.get("stdout_tail", "")
++                           + result.get("stderr_tail", ""))[-4000:],
++                "wall_seconds": result.get("wall_seconds", 0),
++                "timed_out": result.get("timed_out", False),
++            }
+ 
+     def finish(self, summary: str = "") -> dict:
+         self.finished = True
+diff --git a/src/atomzero/sandbox.py b/src/atomzero/sandbox.py
+index b346c44..3f7b787 100644
+--- a/src/atomzero/sandbox.py
++++ b/src/atomzero/sandbox.py
+@@ -165,15 +165,18 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
+         }
+ 
+ 
+-def run_tests(worktree, *, command=None, timeout: int = 900,
+-              env=None) -> dict:
++def run_tests(worktree, *, command=None, timeout: int = 900, env=None) -> dict:
+     """Run the project test command inside the sandbox and parse totals."""
+     workdir = Path(worktree).expanduser().resolve()
+     if command is None:
+         command = [sys.executable, "-m", "pytest", "tests", "-q"]
++    start_time = time.time()
+     result = run_command(
+         command, cwd=workdir, timeout=timeout,
+         env=env if env is not None else sanitized_env(workdir))
++    end_time = time.time()
++    result['wall_seconds'] = end_time - start_time
++    
+     counts = {"tests_passed": 0, "tests_failed": 0}
+     try:
+         counts = parse_pytest_summary(result["stdout"])
+@@ -188,4 +191,13 @@ def run_tests(worktree, *, command=None, timeout: int = 900,
+     })
+     result["stdout_tail"] = str(result.pop("stdout", ""))[-1000:]
+     result["stderr_tail"] = str(result.pop("stderr", ""))[-1000:]
++    
++    # Ensure 'wall_seconds' and 'timed_out' are always present
++    result.setdefault('wall_seconds', 0.0)
++    result.setdefault('timed_out', False)
++    
++    # Check if the command timed out
++    if result['timed_out']:
++        result['wall_seconds'] = timeout
++    
+     return result

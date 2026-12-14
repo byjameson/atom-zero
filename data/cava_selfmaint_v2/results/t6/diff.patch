@@ -1,0 +1,20 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed..07ba5db 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -352,3 +352,15 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def export_claim_ids(claims, path):
++    claim_ids = [claim['claim_id'] for claim in claims]
++    claim_ids.sort()
++
++    # Ensure the parent directory exists
++    Path(path).parent.mkdir(parents=True, exist_ok=True)
++
++    with open(path, 'w') as f:
++        json.dump(claim_ids, f)
++
++    return len(claim_ids)

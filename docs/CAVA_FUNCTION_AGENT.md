@@ -64,3 +64,10 @@ inserted `peek` with correct indentation. The combo run fixed `render` and
 Author six fresh gate tasks (new API names, hidden tests, reference patches),
 pre-register the protocol and bands, then run once with this pipeline. Do not
 reuse the v1 gate tasks; T2-T5 were seen and T6 passed.
+
+## V2 result (2026-12-14)
+
+The pre-registered v2 gate observed **2/6** (T1 and T6 passed), the minimal
+band. The run was clean: hidden tests validated 16/16 against reference
+patches, then the six tasks ran once. See
+`docs/RESULT_CAVA_AGENT_SELFMAINT_V2.md`.

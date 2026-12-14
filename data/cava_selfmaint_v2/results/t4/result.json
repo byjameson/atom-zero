@@ -1,0 +1,21 @@
+{
+  "task": "t4",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 270.0,
+  "model_calls": 7,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v2_t4.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/sandbox.py:run_tests",
+    "--add-method",
+    "research/structured_controller.py:ToolSession.run_tests"
+  ],
+  "diff_lines": 76,
+  "trace": "data\\cava_selfmaint_v2\\results\\t4\\trace.json"
+}
