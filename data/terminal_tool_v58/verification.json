@@ -1,0 +1,331 @@
+{
+  "all_ok": true,
+  "repos": [
+    {
+      "repo": "slotplan",
+      "modules": 4,
+      "tests": 6,
+      "failures": 2,
+      "localization": {
+        "type": "simple",
+        "buggy_function": "max_non_overlapping"
+      },
+      "tree": [
+        "README.md",
+        "slotplan/__init__.py",
+        "slotplan/intervals.py",
+        "slotplan/planner.py",
+        "slotplan/summary.py",
+        "tests/test_intervals.py",
+        "tests/test_planner.py",
+        "tests/test_summary.py"
+      ],
+      "changed_modules": [
+        "slotplan/planner.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`max_non_overlapping` sorts by start and advances a start-based pointer, so it counts overlapping intervals as compatible. Fix: sort by end and keep the last selected end.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.31s",
+        "failed_tests": [
+          "tests/test_planner.py::test_max_non_overlapping_prefers_finish_order",
+          "tests/test_planner.py::test_max_non_overlapping_rejects_dense_overlap"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.04s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "a5d8b6950b3fd26c23986252d892aab5bd70e280822c0c4dbb21af28269c28d0",
+          "slotplan/__init__.py": "cdf8bf91c64a171454dac73970e02f30818590622922293c433d2ca00240bad6",
+          "slotplan/intervals.py": "37c6089e2708027b1e34d3dcd9d35575bc385e266f12d92da67b83dee7924b6c",
+          "slotplan/planner.py": "826ae85b875b6f4e6e404b87398c9ee81153c832e19fbdab2cf4a168b7c37eb3",
+          "slotplan/summary.py": "574df7c9551a160025502f0ce38aeea05249dda23584bf1c87c901e7b60fcfd0",
+          "tests/test_intervals.py": "aa63ef72995cd9a72b8c5144843ea34f8d208e2fbe00a336f57873aece4cec6b",
+          "tests/test_planner.py": "e6b4b5868d73a99cb9da7db1145b7ebea212d012fc4d02a53ff275cafb112c7c",
+          "tests/test_summary.py": "7d0f7868bd526f9f1a8e90e7cf7ddc826688271559c18e20bcfedb1a6e38c714"
+        },
+        "fixed": {
+          "slotplan/planner.py": "2d269a63b1515ee8002943ce2277ae8b400328935de0ad5821d1ac4d35f1b022"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "semvercmp",
+      "modules": 5,
+      "tests": 5,
+      "failures": 2,
+      "localization": {
+        "type": "simple",
+        "buggy_function": "compare_versions"
+      },
+      "tree": [
+        "README.md",
+        "semvercmp/__init__.py",
+        "semvercmp/compare.py",
+        "semvercmp/parse.py",
+        "semvercmp/ranges.py",
+        "semvercmp/sorting.py",
+        "tests/test_compare.py",
+        "tests/test_versions.py"
+      ],
+      "changed_modules": [
+        "semvercmp/compare.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`compare_versions` overwrites one result variable for every component, so only the patch component decides. Fix: return at the first differing component.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.30s",
+        "failed_tests": [
+          "tests/test_compare.py::test_compare_versions_major_wins",
+          "tests/test_compare.py::test_compare_versions_minor_beats_patch"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "af63891c103a0dd685bb37b2c00d1c851a96b0fb87d0de10a97a70cf48b866de",
+          "semvercmp/__init__.py": "f5c45fa29b5da7bbf1f4fbbb2ad0d581520c67dd3c13d8f269060333556354c1",
+          "semvercmp/parse.py": "8ef246816bf859a3fdbebb9ff8956a24509f6e80ef499891dc99f1ab101dc2c8",
+          "semvercmp/compare.py": "ec0ef9574305d63e6f2d6c3a938c10bd7fa9e64eb0eb52bba283e3c3d72f5108",
+          "semvercmp/ranges.py": "d0d597f524e308688c0f12b451ef5a173c820071644dccb88a08db9114287868",
+          "semvercmp/sorting.py": "64e915a23d574c4678e25e88d9d8a472a2fd5e88c06f47beae8d4352286b983b",
+          "tests/test_compare.py": "61e46c73fa2f739c4db59a354841df714a422b64c159d6d0de898222b89185f3",
+          "tests/test_versions.py": "58f2e171d1b7a69a37d161365bbcc89b34557b0ef09337b7600f23cf3e7231ed"
+        },
+        "fixed": {
+          "semvercmp/compare.py": "1b036d01a9c573c249c7b6dea8f888175b543a64de9ca817c255863f25b2c723"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "ringlog",
+      "modules": 5,
+      "tests": 6,
+      "failures": 2,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "RingBuffer.push",
+        "helper": "advance"
+      },
+      "tree": [
+        "README.md",
+        "ringlog/__init__.py",
+        "ringlog/buffer.py",
+        "ringlog/index.py",
+        "ringlog/replay.py",
+        "ringlog/stats.py",
+        "tests/test_buffer.py",
+        "tests/test_replay.py"
+      ],
+      "changed_modules": [
+        "ringlog/index.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`advance` uses `>` and resets to 1, so the head index reaches capacity and `RingBuffer.push` writes past the end. Fix: use `>=` and reset to 0.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.36s",
+        "failed_tests": [
+          "tests/test_buffer.py::test_overflow_keeps_newest_items",
+          "tests/test_buffer.py::test_occupancy_after_overflow"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "4aee0e713ca5821348ec6c2f0b89e96dc52cb7fe3dc4a1f0bc2383a01123ec7a",
+          "ringlog/__init__.py": "ebfca21da8cc95fec7561101e2f073c3298022d190d2f04ed35752c8b49c0148",
+          "ringlog/index.py": "d612a03708907f02720439a532c45670cc71681062e15d566afff0c40de3f886",
+          "ringlog/buffer.py": "208cacd0730f4c1b1c758378ba347e6806333e1743c75016ba043347b7dfc757",
+          "ringlog/stats.py": "c83f985be520e7ddbf7433c36b636140cfc981aaaa9ee42cd054c8fbd96a5082",
+          "ringlog/replay.py": "a8ca6c5d4f57d53a7d1d057b0c00a68be294ceb042521abe9e36e2cc9fdbd991",
+          "tests/test_buffer.py": "821f83576203df714417ba0be942d7a88feb118f29f6743d4aab029eb84e737d",
+          "tests/test_replay.py": "3fd2af31404d12095e2b8c313162c1c52d97fee84aabb4df2e43aaec09f2c03e"
+        },
+        "fixed": {
+          "ringlog/index.py": "c30c1a8f5564a5b4facc95067f72324226c6b9b586eb814254965f5cb8b08786"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "jsonptr",
+      "modules": 5,
+      "tests": 5,
+      "failures": 2,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "Document.resolve",
+        "helper": "parse_pointer"
+      },
+      "tree": [
+        "README.md",
+        "jsonptr/__init__.py",
+        "jsonptr/document.py",
+        "jsonptr/errors.py",
+        "jsonptr/pointer.py",
+        "jsonptr/walk.py",
+        "tests/test_document.py"
+      ],
+      "changed_modules": [
+        "jsonptr/pointer.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`parse_pointer` unescapes only the last token, so escaped keys earlier in the pointer raise KeyError. Fix: unescape every token.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.40s",
+        "failed_tests": [
+          "tests/test_document.py::test_resolve_reads_escaped_slash_key",
+          "tests/test_document.py::test_resolve_reads_escaped_tilde_key"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "cb2ef28237559e783e5a4a77e7dae1b1ecfc0ef35dab8c3f72e75903eaf75593",
+          "jsonptr/__init__.py": "6cf3ed6a0a1d8a0010440e9b5142dac42fb9c37d8ea6603c6f30b86ea831e26f",
+          "jsonptr/errors.py": "cdcfe13a5e0269903c35005149af7b3377b173258cb55edb7cef185535cb6415",
+          "jsonptr/pointer.py": "353cbe5b710e5c4228f951203c57bbe12013af6e6f17f01b4b570ed0aa6dbd29",
+          "jsonptr/walk.py": "66f8e80726cb7e0c703cb59425a27eedcef604b4bc02ff397f63bf32f067b9f7",
+          "jsonptr/document.py": "edd339b202982e2011f76da038013fdb8260caf3e4dffbf6fb53a90b316a1102",
+          "tests/test_document.py": "aa2a1b2f0a088417c5a81031d8f30712db23fcc0a667e857152171f43f9e036b"
+        },
+        "fixed": {
+          "jsonptr/pointer.py": "62d4a1ffb5e3d98de2dd224509661d65e8350ed4ff3fd4762dea6ed2764fb944"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "ratelimit",
+      "modules": 5,
+      "tests": 5,
+      "failures": 2,
+      "localization": {
+        "type": "method_helper",
+        "method": "TokenBucket.allow",
+        "helper": "refill_tokens"
+      },
+      "tree": [
+        "README.md",
+        "ratelimit/__init__.py",
+        "ratelimit/bucket.py",
+        "ratelimit/clock.py",
+        "ratelimit/errors.py",
+        "ratelimit/policy.py",
+        "tests/test_bucket.py"
+      ],
+      "changed_modules": [
+        "ratelimit/policy.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`refill_tokens` caps added tokens at the rate instead of the capacity, so long waits refill only one second's worth. Fix: cap at capacity.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.21s",
+        "failed_tests": [
+          "tests/test_bucket.py::test_allow_refills_over_time",
+          "tests/test_bucket.py::test_allow_caps_refill_at_capacity"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "4c91b8af7a14ed0bc6f962963d64cab7c662cccde12245aeecebddee7285292e",
+          "ratelimit/__init__.py": "a78f370729e23c9ae0a9a921034e3e6b56c5d3f2f6f5d61c651f6a7b9a00b995",
+          "ratelimit/errors.py": "96bb8ad631614f9e0c5c706ccf85aa2f396dcc1ae2a5d9ce6cf5e1483cae0502",
+          "ratelimit/policy.py": "ad1df41c41ec02d60f6c59b9c72da01e9a347663d8bc0f5938a157411b399f44",
+          "ratelimit/clock.py": "f8a1d9ed5f4962e83ae5ec4d1d14882b53058786777de7a8b5877ed67c3fd5d5",
+          "ratelimit/bucket.py": "c6c467b45af2504005b04ce181e0f1e93e117f6c890d38874c526c0c6aa6b568",
+          "tests/test_bucket.py": "bc73d501c08ec9657f354b2ed897e8ddb02c8219026c94247eeb51e3f698d565"
+        },
+        "fixed": {
+          "ratelimit/policy.py": "d992dc7047a532fafa51556d09c7921c6c0ceeefd9331eb2cb1edbae97058010"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "depsolve",
+      "modules": 5,
+      "tests": 6,
+      "failures": 2,
+      "localization": {
+        "type": "traceback",
+        "buggy_function": "install_order"
+      },
+      "tree": [
+        "README.md",
+        "depsolve/__init__.py",
+        "depsolve/errors.py",
+        "depsolve/format.py",
+        "depsolve/graph.py",
+        "depsolve/resolve.py",
+        "tests/test_format.py",
+        "tests/test_resolve.py"
+      ],
+      "changed_modules": [
+        "depsolve/resolve.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`install_order` increments the indegree of the dependency instead of the dependent and never sorts newly ready nodes, so valid graphs look cyclic. Fix: count incoming edges on `after` and keep `ready` sorted.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.38s",
+        "failed_tests": [
+          "tests/test_resolve.py::test_dependencies_come_before_dependents",
+          "tests/test_resolve.py::test_independent_nodes_are_sorted"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "4d005bbbadfe5231a80d0a5202e7722064d589de427e48519831aabea088b274",
+          "depsolve/__init__.py": "96a723bace2bcbdc57d30166e4ee04417ddc8e2c9b483800ec74fdee511e077b",
+          "depsolve/errors.py": "4ed637706a119d778efcfcc37deeb995829564b0cd05aa9c732220c5be4651fb",
+          "depsolve/graph.py": "aa6e28e49c5c90fe0e8e51566731b1ff4133942a9b22c6bbcb92793c7d82a0be",
+          "depsolve/resolve.py": "84e1cf1901617cd7a32ad156d36dc4f04ba281aa5cc76ed8dc4a16aa3bc51586",
+          "depsolve/format.py": "a5de38df78e85789516d97377a60f3a5559ad523548a995967d4030b53248150",
+          "tests/test_resolve.py": "4dd943a15e802be04aeb5fb9a149469dd25f69ed0528b2615957cd7a3a15b856",
+          "tests/test_format.py": "386b658f32bf191a6a9e9d4e84a410990e4be073a0ce6829b6708f23be2d7252"
+        },
+        "fixed": {
+          "depsolve/resolve.py": "695fdc37e16008991f6e05a5d8cb6d8e8c5f55222f8af449ce2098458cbeb161"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "c7f625493637fc8abef62c58a47558e3b6e0357c324cc77c5dc39faa9979e60b",
+  "repo_file_count": 46,
+  "fixed_file_count": 6
+}

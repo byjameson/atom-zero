@@ -1,0 +1,1 @@
+"""Small dependency-resolution example."""
