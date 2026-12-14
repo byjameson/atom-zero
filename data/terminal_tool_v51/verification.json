@@ -1,0 +1,115 @@
+{
+  "all_ok": true,
+  "repos": [
+    {
+      "repo": "storekit",
+      "tests": 6,
+      "changed_modules": [
+        "storekit/checkout.py"
+      ],
+      "bug": "`checkout` applies the cart discount tier to each line separately instead of once to the whole subtotal, so multi-SKU carts get the wrong discount and shipping threshold. Fix: compute the discount from `subtotal * percent // 100` (cart-level).",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.24s",
+        "failed_tests": [
+          "tests/test_checkout.py::test_mid_tier_discount_applies_to_whole_cart",
+          "tests/test_checkout.py::test_top_tier_gets_free_shipping"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "53482ab831102ec7df7ba6f7970a4abcc133bac91285bbb663f5671d8c4ea7dd",
+          "storekit/__init__.py": "f999c6bce49a9966a5208f787821aaedd78c1c846b5d2e9aeca3bbdbf017f6f4",
+          "storekit/catalog.py": "a536aa25f0c4729087d18573d55ae2c2589d3df27e033b03b46817ef3719adcc",
+          "storekit/cart.py": "d01d6ccb482be48dd0bb491824aba553f316c15b9fdd6335250c0787c9c1c38b",
+          "storekit/checkout.py": "f42b0ba9c326b6f96b1ecd6cfcccab26a44d59c5f3b1f5a97598a28d2fec6a30",
+          "tests/test_catalog.py": "5175fb31c7aa68cc32b66ef8e8292e971c54c52067226d14a3d74a756481467d",
+          "tests/test_cart.py": "c38fd1a6826224f8ce2a657ad154f0ee2bc7245619c6617aad631329216b6738",
+          "tests/test_checkout.py": "6e80d1aa759cbabf5f593661933b9197c2c6ab4d038f15d0e715f76d8803f8c3"
+        },
+        "fixed": {
+          "storekit/checkout.py": "8d405ec39748c364a1cb9f04355a244027079d8b50c0e076d7167ac30b883045"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "textstat",
+      "tests": 5,
+      "changed_modules": [
+        "textstat/readability.py"
+      ],
+      "bug": "`sentence_lengths` appends a running cumulative total instead of the per-sentence word count, so later sentences look longer and the average is inflated. Fix: append `len(words(sentence))` per sentence.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.23s",
+        "failed_tests": [
+          "tests/test_readability.py::test_sentence_lengths",
+          "tests/test_readability.py::test_average_sentence_length"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "4272c2c6c7844bc5c67470201a0eaecee19d33acd2217cebff572402a257bfdf",
+          "textstat/__init__.py": "5b461927b86c06c2588fd6d313b5e9b89c8bb2b6c9625122da3c677504a75e2c",
+          "textstat/tokens.py": "f5a943c49107bedf18b86e4bd8aa9e3262cf22430bc4f495544946e97cfd37ca",
+          "textstat/readability.py": "ec18c67b8cd5e537a2f4c5ba785cbd4201d7d966dcf21091f64a4392d7d249ba",
+          "tests/test_tokens.py": "3f3334cff6e161de3a323fd3a4066901a9e800f9bc4c6a10238f32f101c2009f",
+          "tests/test_readability.py": "97778270a4f60bcfd43b7d6f1c545fee35ca6f8ef4d0a1307bb3d981762076a3"
+        },
+        "fixed": {
+          "textstat/readability.py": "82fa57ca74e345d03f1237d787598184b5f99f36b8b8f703c412f80890be1ec0"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "gridworld",
+      "tests": 6,
+      "changed_modules": [
+        "gridworld/search.py"
+      ],
+      "bug": "`shortest_path` greedily walks toward the goal and returns None at the first blocked cell, so it misses detours and never guarantees the shortest route. Fix: breadth-first search with a queue and a visited distance map.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.30s",
+        "failed_tests": [
+          "tests/test_search.py::test_detour_around_wall",
+          "tests/test_search.py::test_long_detour_around_wall"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "3ae68b694a610d67c796f43531cfeccb190fcbfb7994b2b2f8a66e029489fc78",
+          "gridworld/__init__.py": "4fe40f79909e11f36c849f0106448d5595ca25b7f243b6a4e08c39af69736ece",
+          "gridworld/grid.py": "891653ed0134679e76ba4f7a79bd6c3e709480c9b5fa6ca04fdf06ccc66be0bb",
+          "gridworld/search.py": "b70bcf0bca8787d6d92b4d35a49771861282a731583b73297b29057b59397149",
+          "tests/test_grid.py": "00b50a2f9b28f8a751d30f370932ffb1d79e46ed0c9799899b2e59879e88cf98",
+          "tests/test_search.py": "90db23ab0c7d4e1ab314f4e72f460293028b4d991cadc7251930530d9cdb5371"
+        },
+        "fixed": {
+          "gridworld/search.py": "636d82c775501aa7781715b34b8cfbbb3390ce90075ba776383447c5e070da15"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "30a52448945d5e1104be32aa6cfd1cf025034d4fde16579a28e7858c8da00553",
+  "repo_file_count": 20,
+  "fixed_file_count": 3
+}
