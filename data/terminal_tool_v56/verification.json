@@ -1,0 +1,145 @@
+{
+  "all_ok": true,
+  "repos": [
+    {
+      "repo": "cachekit",
+      "tests": 5,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "Cache.set",
+        "helper": "oldest_key"
+      },
+      "tree": [
+        "README.md",
+        "cachekit/__init__.py",
+        "cachekit/evict.py",
+        "cachekit/store.py",
+        "tests/test_store.py"
+      ],
+      "changed_modules": [
+        "cachekit/evict.py"
+      ],
+      "bug": "`oldest_key` never records the best order it has seen and compares with `>`, so it returns the newest key instead of the oldest. `Cache.set` then evicts the wrong entry on overflow. Fix: compare with `<` and update `chosen_order`.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.39s",
+        "failed_tests": [
+          "tests/test_store.py::test_overflow_evicts_the_first_inserted_entry",
+          "tests/test_store.py::test_overflow_keeps_the_newest_entries"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.03s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "112cb5b3a97e5beb95081795a93873110b4a3d346c1c2710809e9d6055546f2f",
+          "cachekit/__init__.py": "0924241adf14953b5b1ab868c1c3da45e3248f52a1b65b049809d86be6910fa0",
+          "cachekit/evict.py": "6574bd75ce6f837439a781431506e964d712e178610e9c0bab4f5e0b1dae5b90",
+          "cachekit/store.py": "868f002db38e7e112afcc0540233e311e9936a20e16a9356fb23dde0aa471a5d",
+          "tests/test_store.py": "91ecedf0131569805265668e758d3d1bb5ae9b51eacc88f4d7cd6be3fd56af0a"
+        },
+        "fixed": {
+          "cachekit/evict.py": "52c35bb4ff04c2b6b7cf9ac1c025fec41bd9179272f8fb680f1f25e361cf322d"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "csvtool",
+      "tests": 4,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "sum_column",
+        "helper": "parse_amount"
+      },
+      "tree": [
+        "README.md",
+        "csvtool/__init__.py",
+        "csvtool/aggregate.py",
+        "csvtool/parse.py",
+        "tests/test_aggregate.py"
+      ],
+      "changed_modules": [
+        "csvtool/parse.py"
+      ],
+      "bug": "`parse_amount` strips parentheses without remembering the sign, so `(250)` becomes +250 and credits inflate totals. Fix: detect a fully parenthesized field, strip both ends, and negate the value.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 2 passed in 0.26s",
+        "failed_tests": [
+          "tests/test_aggregate.py::test_total_handles_parenthesized_credits",
+          "tests/test_aggregate.py::test_negative_amounts_reduce_the_total"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "cb8d9c557231f6436734b033c5c8b8e2a90c3c8cfa1fd8f7c310481f529b47c1",
+          "csvtool/__init__.py": "39cf5dff92997ea23776b1887157a991b5582af45823e188745fa780bced1ee7",
+          "csvtool/parse.py": "c180e9368c2498e81a12782fc5d4cab5aa6f3091e4ce006261c499998e3370be",
+          "csvtool/aggregate.py": "b5ad5ac8ab34a1637fa461ea22e419626c2ef3c86cdf81005e4c5c8812100bf5",
+          "tests/test_aggregate.py": "58388e4c8b9752dd14ba4d0263013cef1b06a5c78d1f85c2b1f851d9a5f08166"
+        },
+        "fixed": {
+          "csvtool/parse.py": "0e7934697999d6148231148c44e178defb03578a922acd5c95944df86a6e33a2"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "pathfinder",
+      "tests": 4,
+      "localization": {
+        "type": "simple",
+        "buggy_function": "cheapest_direct"
+      },
+      "tree": [
+        "README.md",
+        "pathfinder/__init__.py",
+        "pathfinder/graph.py",
+        "pathfinder/routes.py",
+        "tests/test_routes.py"
+      ],
+      "changed_modules": [
+        "pathfinder/routes.py"
+      ],
+      "bug": "`cheapest_direct` starts `best` at 0, keeps the largest weight, and returns 0 when no direct edge exists. Fix: start at None and keep the smallest weight.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 2 passed in 0.26s",
+        "failed_tests": [
+          "tests/test_routes.py::test_cheapest_direct_picks_minimum_weight",
+          "tests/test_routes.py::test_cheapest_direct_returns_none_without_edge"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "8872dd650b7f197892e0fa7516f1f691b528586bf3ee83d34d6845739e003b5c",
+          "pathfinder/__init__.py": "520e8705d36e9f73f95217b56dded80bf550c0b644aeb310287b1f9b31b96f8b",
+          "pathfinder/graph.py": "9104e16c25ab6a32658acd4527e007e9955ac8778932f3143170549ce5aad360",
+          "pathfinder/routes.py": "0b5d552084ca02348fd653c9f8a14bf840bbf3636546f97a3f6109a16a2a420b",
+          "tests/test_routes.py": "7084f3fc24e592e8525c4388e9f3a03d310e6a4f82d93879dfc8d5dca0429666"
+        },
+        "fixed": {
+          "pathfinder/routes.py": "94d42ef659bf2322c45261bedfab3d2540132895f8a2bf393f74ff1d9eb8b718"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "7a57045d8689ddd8f1a9da631487bda59ce8192f40efc6d788009ce435210b1d",
+  "repo_file_count": 15,
+  "fixed_file_count": 3
+}
