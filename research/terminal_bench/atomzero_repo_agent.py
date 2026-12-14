@@ -29,12 +29,18 @@ When all tests pass, run: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 Do not use network access. Use discovered real paths."""
 
 REPAIR_PROMPT = """You are Atom Zero, a careful Python repair assistant.
-You receive one failing test, its error output and an existing function that is
-known to be WRONG. Rewrite the logic so the failing assertions pass.
+You receive one failing test, its error output, a plan and an existing function
+that is known to be WRONG. Rewrite the logic so the failing assertions pass.
 Reply with exactly one ```python fenced block containing the complete corrected
 function definition. No prose, no shell commands. Keep the same function name
 and parameter names. Do not edit tests and do not return the current body
 unchanged."""
+
+PLAN_PROMPT = """You are a senior Python debugger. Read the failing test, its
+assertions, the pytest error and the existing function. Derive the intended
+behavior in 2-5 short sentences: what the function should compute, which
+tiers/inputs/edge cases matter, and what the current logic does wrong. Do not
+write code. Answer with the plan only."""
 
 MAX_TURNS = 8
 COMMAND_TIMEOUT = 120
@@ -225,13 +231,13 @@ def apply_rewrite(file_text: str, raw: str) -> str:
     return new_text
 
 
-def repair_prompt(target: str, function: dict, file_text: str,
-                  test_file: str, test_text: str, error: str) -> str:
+def plan_request(target: str, function: dict, file_text: str,
+                 test_file: str, test_text: str, error: str) -> str:
     source = ast.get_source_segment(file_text, function["node"])
     assertions = "\n".join(
         line.strip() for line in error.splitlines()
         if "assert" in line.lower())[-900:]
-    return f"""{REPAIR_PROMPT}
+    return f"""{PLAN_PROMPT}
 
 Target file: {target}
 Existing function: {function['name']}
@@ -255,8 +261,47 @@ Current pytest error:
 {error[-1800:]}
 </error>
 
-Reply with exactly one ```python fenced block containing the complete corrected
-function. Same name and parameters; no shell commands."""
+Answer with the plan only, no code."""
+
+
+def repair_prompt(target: str, function: dict, file_text: str,
+                  test_file: str, test_text: str, error: str,
+                  plan: str = "") -> str:
+    source = ast.get_source_segment(file_text, function["node"])
+    assertions = "\n".join(
+        line.strip() for line in error.splitlines()
+        if "assert" in line.lower())[-900:]
+    return f"""{REPAIR_PROMPT}
+
+Derived plan:
+<plan>
+{plan}
+</plan>
+
+Target file: {target}
+Existing function: {function['name']}
+
+<function>
+{source}
+</function>
+
+Failing test file: {test_file}
+<test>
+{test_text[:2200]}
+</test>
+
+Failing assertion evidence:
+<assertions>
+{assertions}
+</assertions>
+
+Current pytest error:
+<error>
+{error[-1800:]}
+</error>
+
+Use the plan. Reply with exactly one ```python fenced block containing the
+complete corrected function. Same name and parameters; no shell commands."""
 
 
 class AtomZeroRepoAgent(BaseAgent):
@@ -353,10 +398,20 @@ class AtomZeroRepoAgent(BaseAgent):
                 test_file = failing[0].split("::")[0] if failing else ""
                 test_text = contents.get(test_file, "")
                 for path, function, file_text in candidates[:2]:
+                    plan = ""
+                    try:
+                        plan = await call_model(plan_request(
+                            path, function, file_text, test_file,
+                            test_text, test_out))
+                        transcript.append(
+                            f"--- plan ({function['name']}) ---\n{plan}")
+                    except Exception as exc:
+                        transcript.append(
+                            f"--- plan failed ---\n{type(exc).__name__}: {exc}")
                     for _attempt in range(2):
                         prompt = repair_prompt(path, function, file_text,
                                                test_file, test_text,
-                                               test_out)
+                                               test_out, plan)
                         raw = await call_model(prompt)
                         transcript.append(f"--- repair ({path}/"
                                           f"{function['name']}) ---\n{raw}")
