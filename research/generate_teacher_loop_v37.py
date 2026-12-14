@@ -178,17 +178,25 @@ class VM:
         return (result.stdout or "") + (result.stderr or "")
 
 
-def teacher_generate(model, tokenizer, prompt: str, max_new: int) -> str:
+def teacher_generate(model, tokenizer, prompt: str, max_new: int,
+                     temperature: float = 0.0) -> str:
     import torch
 
     text = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt}], tokenize=False,
         add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
+    kwargs = {
+        "max_new_tokens": max_new,
+        "pad_token_id": tokenizer.eos_token_id,
+    }
+    if temperature > 0:
+        kwargs.update({"do_sample": True, "temperature": temperature,
+                       "top_p": 0.95})
+    else:
+        kwargs["do_sample"] = False
     with torch.inference_mode():
-        output = model.generate(
-            **inputs, max_new_tokens=max_new, do_sample=False,
-            pad_token_id=tokenizer.eos_token_id)
+        output = model.generate(**inputs, **kwargs)
     return tokenizer.decode(
         output[0][inputs["input_ids"].shape[1]:],
         skip_special_tokens=True).strip()
@@ -225,6 +233,8 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir",
                         default=str(ROOT / "data" / "terminal_tool_v37"))
     parser.add_argument("--max-new", type=int, default=192)
+    parser.add_argument("--temperature", type=float, default=0.0,
+                        help="sampling temperature; 0 keeps greedy decoding")
     parser.add_argument("--max-turns", type=int, default=8)
     parser.add_argument("--prompt-style", choices=("embedded", "fewshot"),
                         default="embedded")
@@ -309,7 +319,8 @@ def main(argv=None) -> int:
         transport_error = None
         for turn in range(1, args.max_turns + 1):
             prompt = state_prompt(name, history, args.prompt_style)
-            raw = teacher_generate(model, tokenizer, prompt, args.max_new)
+            raw = teacher_generate(model, tokenizer, prompt, args.max_new,
+                                   args.temperature)
             command, error, extra, outside = parse_fenced(
                 raw, args.allow_extra_fences)
             step = {
