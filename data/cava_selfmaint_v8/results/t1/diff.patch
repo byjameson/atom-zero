@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/scoreboard.py b/src/atomzero/scoreboard.py
+index 16b62ad9..8c273902 100644
+--- a/src/atomzero/scoreboard.py
++++ b/src/atomzero/scoreboard.py
+@@ -234,7 +234,7 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
+             errors.append(f"{where}: note_id must be empty or lowercase hex")
+         if not errors:
+             valid.append(entry)
+-    return errors, runs
++    return errors, valid
+ 
+ 
+ def verify_runs(runs) -> dict:

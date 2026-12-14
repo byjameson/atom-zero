@@ -1,0 +1,33 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..b28c7a46 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -598,17 +598,17 @@ class ConversationMemory:
+         return created
+ 
+     def records(self, session_id: str, type: str | None = None,
+-                state: str | None = None) -> list[dict]:
+-        sql = "SELECT * FROM records WHERE session_id=?"
+-        params: list = [session_id]
+-        if type:
+-            sql += " AND type=?"
+-            params.append(type)
+-        if state:
+-            sql += " AND state=?"
+-            params.append(state)
+-        sql += " ORDER BY valid_from DESC"
+-        return [dict(r) for r in self.db.execute(sql, params).fetchall()]
++                    state: str | None = None) -> list[dict]:
++            sql = "SELECT * FROM records WHERE session_id=?"
++            params: list = [session_id]
++            if type:
++                sql += " AND type=?"
++                params.append(type)
++            if state:
++                sql += " AND state=?"
++                params.append(state)
++            sql += " ORDER BY valid_from DESC, rowid DESC"
++            return [dict(r) for r in self.db.execute(sql, params).fetchall()]
+ 
+     def views(self, session_id: str) -> dict[str, list[dict]]:
+         """Explicit to-do / done / cancelled / not-to-do views."""
