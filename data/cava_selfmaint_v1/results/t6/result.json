@@ -1,0 +1,12 @@
+{
+  "task": "t6",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 42.3,
+  "model_calls": 3,
+  "error": "",
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_t6.py -q",
+  "diff_lines": 21,
+  "trace": "data\\cava_selfmaint_v1\\results\\t6\\trace.json"
+}

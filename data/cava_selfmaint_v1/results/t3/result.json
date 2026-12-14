@@ -1,0 +1,12 @@
+{
+  "task": "t3",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 266.9,
+  "model_calls": 14,
+  "error": "",
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_t3.py -q",
+  "diff_lines": 88,
+  "trace": "data\\cava_selfmaint_v1\\results\\t3\\trace.json"
+}

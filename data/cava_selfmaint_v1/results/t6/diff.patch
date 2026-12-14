@@ -1,0 +1,21 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed..e7a7882 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -352,3 +352,16 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def export_claims(claims, path):
++    import os
++    import json
++    
++    if not os.path.exists(os.path.dirname(path)):
++        os.makedirs(os.path.dirname(path))
++    
++    sorted_claims = sorted(claims, key=lambda x: x['claim_id'])
++    with open(path, 'w') as f:
++        json.dump(sorted_claims, f, indent=4)
++    
++    return len(sorted_claims)

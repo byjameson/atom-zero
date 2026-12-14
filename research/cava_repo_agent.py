@@ -14,11 +14,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import os
 import re
 import shlex
 import sys
+import time
 from pathlib import Path
 
 import httpx
@@ -40,6 +42,7 @@ Reply with exactly one JSON object per step and no prose.
 Tools:
 - read_file: {"tool":"read_file","args":{"path":"src/module.py"}}
 - search: {"tool":"search","args":{"pattern":"needle","glob":"*.py"}}
+- append_file: {"tool":"append_file","args":{"path":"src/module.py","content":"\ndef new_function(...):\n    ..."}}
 - apply_patch: {"tool":"apply_patch","args":{"path":"src/module.py","find":"old text","replace":"new text"}}
   or {"tool":"apply_patch","args":{"path":"src/module.py","content":"<complete file>"}}
 - run_tests: {"tool":"run_tests","args":{"command":"python -m pytest tests/test_x.py -q"}}
@@ -49,11 +52,13 @@ Rules:
 - Read the issue, the relevant source files and the existing tests before editing.
 - Patch every file the issue requires; keep the change minimal.
 - Never edit files under tests/ or named test_*.py.
+- Prefer small find/replace patches. Use append_file only to add a new
+  top-level function at the end of a file; do not rewrite a large file.
 - Run the targeted tests after patching. If they fail, read the failure and repair.
 - Call finish only after a passing test run."""
 
 MAX_STEPS = 14
-MAX_NEW = 1024
+MAX_NEW = 512
 MAX_PATCH_CHARS = 200_000
 
 
@@ -79,6 +84,35 @@ class RepoSession(ToolSession):
         if not re.match(r"^(python3?|py) -m (pytest|unittest)\b", command):
             raise ToolError("only python -m pytest / unittest commands are allowed")
         return super().run_tests(command)
+
+    def append_file(self, path: str, content: str) -> dict:
+        normalized = path.replace("\\", "/")
+        if normalized.startswith("tests/") or "/tests/" in normalized \
+                or Path(normalized).name.startswith("test_"):
+            raise ToolError("tests are read-only; patch source files only")
+        if len(content) > MAX_PATCH_CHARS:
+            raise ToolError("append content too large")
+        file = (self.root / normalized).resolve()
+        if self.root not in file.parents or not file.is_file():
+            raise ToolError(f"not a workspace file: {path}")
+        text = file.read_text(encoding="utf-8")
+        addition = content if text.endswith("\n") else "\n" + content
+        if not addition.endswith("\n"):
+            addition += "\n"
+        file.write_text(text + addition, encoding="utf-8")
+        result = {"path": path, "mode": "append", "bytes": len(content)}
+        self.trace.append({"tool": "append_file",
+                           "args": {"path": path}, "result": result})
+        return result
+
+    def execute(self, call: dict) -> dict:
+        if isinstance(call, dict) and call.get("tool") == "append_file":
+            args = call.get("args") or {}
+            if not isinstance(args, dict) or set(args) - {"path", "content"}:
+                raise ToolError("append_file takes exactly path and content")
+            return self.append_file(str(args.get("path", "")),
+                                    str(args.get("content", "")))
+        return super().execute(call)
 
     def finish(self, summary: str = "") -> dict:
         self.summary = str(summary)[:1000]
@@ -121,10 +155,46 @@ def render_prompt(issue: str, files: list[str], context: str,
 
 
 def generate(prompt: str, url: str, max_new: int = MAX_NEW) -> str:
-    response = httpx.post(url, json={"prompt": prompt, "max_new": max_new,
-                                     "temperature": 0.0}, timeout=600.0)
-    response.raise_for_status()
-    return response.json()["text"]
+    last: Exception | None = None
+    for attempt in range(2):
+        try:
+            response = httpx.post(
+                url, json={"prompt": prompt, "max_new": max_new,
+                           "temperature": 0.0}, timeout=600.0)
+            response.raise_for_status()
+            return response.json()["text"]
+        except (httpx.HTTPError, KeyError) as exc:
+            last = exc
+            if attempt == 0:
+                time.sleep(30)
+    raise RuntimeError(f"model request failed after retries: {last}")
+
+
+def parse_model_call(raw: str) -> dict:
+    """Parse JSON, tolerating Python-style literals from small code models."""
+    try:
+        return parse_tool_call(raw)
+    except ToolError:
+        text = str(raw or "").strip()
+        fenced = re.search(r"```(?:json|python)?\s*(.*?)```", text,
+                           re.DOTALL)
+        if fenced:
+            text = fenced.group(1).strip()
+        start = text.find("{")
+        if start < 0:
+            raise
+        candidate = text[start:]
+        try:
+            data = ast.literal_eval(candidate)
+        except (SyntaxError, ValueError):
+            end = candidate.rfind("}")
+            if end <= 0:
+                raise
+            data = ast.literal_eval(candidate[:end + 1])
+        if not isinstance(data, dict) or not (
+                "tool" in data or "name" in data):
+            raise ToolError("no JSON tool call and no Python code answer")
+        return data
 
 
 def build_context(workspace: Path, test_output: str) -> str:
@@ -181,7 +251,7 @@ def run(workspace: Path, issue: str, test_cmd: str, url: str,
             break
         history.append({"role": "assistant", "content": raw})
         try:
-            call = parse_tool_call(raw)
+            call = parse_model_call(raw)
         except ToolError as exc:
             error = str(exc)
             steps.append({"step": step, "raw": raw[:2000], "error": error})
@@ -214,7 +284,7 @@ def run(workspace: Path, issue: str, test_cmd: str, url: str,
             history.append({"role": "observation",
                             "content": f"Tool error: {error}"})
             continue
-        if tool == "apply_patch":
+        if tool in ("apply_patch", "append_file"):
             patched = True
         steps.append({"step": step, "call": call, "result": result})
         history.append({"role": "observation",

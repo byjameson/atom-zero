@@ -1,0 +1,40 @@
+diff --git a/src/atomzero/accepted_tools.py b/src/atomzero/accepted_tools.py
+index 6ffd479..cfa8440 100644
+--- a/src/atomzero/accepted_tools.py
++++ b/src/atomzero/accepted_tools.py
+@@ -191,3 +191,35 @@ def route_accepted_tool(prompt: str,
+     except Exception as exc:
+         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
+     return {"handled": False}
++
++def describe_tools(tools=None):
++    """Return a list of dictionaries describing the selected tools."""
++    if tools is None:
++        tools = _default_tools()
++    selected_tools = {func: tool for func, tool in tools.items() if tool['function'] in tools}
++    return sorted(selected_tools.values(), key=lambda x: x['name'])
++
++    def code_sha256(code):
++        """Calculate the SHA-256 hash of the given code."""
++        import hashlib
++        return hashlib.sha256(code.encode('utf-8')).hexdigest()
++    """Return a list of dictionaries describing the selected tools."""
++    if tools is None:
++        tools = _default_tools()
++    selected_tools = {func: tool for func, tool in tools.items() if tool['function'] in tools}
++    return sorted(selected_tools.values(), key=lambda x: x['name'])
++
++    def code_sha256(code):
++        """Calculate the SHA-256 hash of the given code."""
++        import hashlib
++        return hashlib.sha256(code.encode('utf-8')).hexdigest()
++    """Return a list of dictionaries describing the selected tools."""
++    if tools is None:
++        tools = _default_tools()
++    selected_tools = {func: tool for func, tool in tools.items() if tool['function'] in tools}
++    return sorted(selected_tools.values(), key=lambda x: x['name'])
++
++    def code_sha256(code):
++        """Calculate the SHA-256 hash of the given code."""
++        import hashlib
++        return hashlib.sha256(code.encode('utf-8')).hexdigest()

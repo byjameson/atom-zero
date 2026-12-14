@@ -1,0 +1,12 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 141.5,
+  "model_calls": 6,
+  "error": "model failed: RuntimeError: model request failed after retries: Server error '500 Internal Server Error' for url 'https://cant-actress-telecharger-solomon.trycloudflare.com/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_t1.py -q",
+  "diff_lines": 20,
+  "trace": "data\\cava_selfmaint_v1\\results\\t1\\trace.json"
+}

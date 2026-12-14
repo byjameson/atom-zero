@@ -1,0 +1,19 @@
+diff --git a/src/atomzero/sandbox.py b/src/atomzero/sandbox.py
+index b346c44..ad28af5 100644
+--- a/src/atomzero/sandbox.py
++++ b/src/atomzero/sandbox.py
+@@ -189,3 +189,14 @@ def run_tests(worktree, *, command=None, timeout: int = 900,
+     result["stdout_tail"] = str(result.pop("stdout", ""))[-1000:]
+     result["stderr_tail"] = str(result.pop("stderr", ""))[-1000:]
+     return result
++
++def add_duration_to_result(result, duration_seconds):
++    result['duration_seconds'] = duration_seconds
++    return result
++
++def run_tests(worktree, timeout=900, command=None):
++    # Existing code...
++    result = run_command(command, cwd=worktree, timeout=timeout, env=env)
++    # Add duration_seconds to result
++    result = add_duration_to_result(result, elapsed)
++    return result

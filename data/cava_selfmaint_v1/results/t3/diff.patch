@@ -1,0 +1,88 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a..b1aa070 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -34,6 +34,17 @@ _MEMORY_QUERIES = (
+ 
+ 
+ class CavaAgent:
++    def snapshot(self, session_id='default'):
++        memory = self.memory
++        counts = memory.counts(session_id)
++        views = memory.views(session_id)
++        ranked = self.ranked_tasks(session_id)
++        return {
++            "session_id": session_id,
++            "counts": counts,
++            "views": views,
++            "ranked": ranked,
++        }
+     name = AGENT_NAME
+ 
+     def __init__(self, memory: ConversationMemory | None = None,
+@@ -209,3 +220,15 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++def snapshot(self, session_id='default'):
++    memory = self.memory
++    counts = memory.counts(session_id)
++    views = memory.views(session_id)
++    ranked = self.ranked_tasks(session_id)
++    return {
++        "session_id": session_id,
++        "counts": counts,
++        "views": views,
++        "ranked": ranked,
++    }
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e4..bff50c1 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -168,6 +168,20 @@ def _key(text: str, limit: int = 8) -> str:
+ 
+ 
+ class ConversationMemory:
++    def counts(self, session_id):
++        task_count = self._count_records(session_id, 'task')
++        constraint_count = self._count_records(session_id, 'constraint')
++        decision_count = self._count_records(session_id, 'decision')
++        preference_count = self._count_records(session_id, 'preference')
++        fact_count = self._count_records(session_id, 'fact')
++        total_counts = {
++            'task': {'total': task_count['total'], 'active': task_count['active']},
++            'constraint': {'total': constraint_count['total'], 'active': constraint_count['active']},
++            'decision': {'total': decision_count['total'], 'active': decision_count['active']},
++            'preference': {'total': preference_count['total'], 'active': preference_count['active']},
++            'fact': {'total': fact_count['total'], 'active': fact_count['active']}
++        }
++        return total_counts
+     def __init__(self, path: str | Path = ":memory:", classifier=None,
+                  neural_embedder=None):
+         self.path = str(path)
+@@ -676,3 +690,24 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++def counts(self, session_id):
++    task_count = self._count_records(session_id, 'task')
++    constraint_count = self._count_records(session_id, 'constraint')
++    decision_count = self._count_records(session_id, 'decision')
++    preference_count = self._count_records(session_id, 'preference')
++    fact_count = self._count_records(session_id, 'fact')
++    total_counts = {
++        'task': {'total': task_count['total'], 'active': task_count['active']},
++        'constraint': {'total': constraint_count['total'], 'active': constraint_count['active']},
++        'decision': {'total': decision_count['total'], 'active': decision_count['active']},
++        'preference': {'total': preference_count['total'], 'active': preference_count['active']},
++        'fact': {'total': fact_count['total'], 'active': fact_count['active']}
++    }
++    return total_counts
++
++    def _count_records(self, session_id, record_type):
++        records = self.get_records(session_id, record_type)
++        total = len(records)
++        active = sum(1 for record in records if record['valid_to'] is None)
++        return {'total': total, 'active': active}

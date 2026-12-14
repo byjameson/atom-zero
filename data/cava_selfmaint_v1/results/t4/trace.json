@@ -1,0 +1,162 @@
+{
+  "workspace": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate\\t4",
+  "test_cmd": "python -m pytest tests/test_cava_t4.py -q",
+  "passed": false,
+  "final_test": {
+    "passed": false,
+    "returncode": 1,
+    "tests_passed": 0,
+    "tests_failed": 3,
+    "output": "s\n    result = sandbox.run_tests(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nworktree = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-zbmxta0w/pytest-of-biris/pytest-0/test_tool_session_propagates_t0')\ntimeout = 120, command = ['python', '-m', 'pytest', 'test_ok.py', '-q']\n\n    def run_tests(worktree, timeout=900, command=None):\n        # Existing code...\n>       result = run_command(command, cwd=worktree, timeout=timeout, env=env)\n                                                                         ^^^\nE       NameError: name 'env' is not defined\n\nsrc\\atomzero\\sandbox.py:199: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_t4.py::test_fast_command_reports_duration - NameError:...\nFAILED tests/test_cava_t4.py::test_timeout_reports_flag_and_duration - NameEr...\nFAILED tests/test_cava_t4.py::test_tool_session_propagates_timing - NameError...\n3 failed in 0.27s\n"
+  },
+  "steps": [
+    {
+      "step": 0,
+      "baseline": {
+        "passed": false,
+        "returncode": 1,
+        "tests_passed": 0,
+        "tests_failed": 3,
+        "output": "ession_propagates_timing _____________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-nw_p_6io/pytest-of-biris/pytest-0/test_tool_session_propagates_t0')\n\n    def test_tool_session_propagates_timing(tmp_path):\n        (tmp_path / \"test_ok.py\").write_text(\n            \"def test_ok():\\n    assert True\\n\", encoding=\"utf-8\")\n        session = ToolSession(tmp_path)\n        result = session.run_tests(\"python -m pytest test_ok.py -q\")\n        assert result[\"passed\"] is True\n>       assert result[\"timed_out\"] is False\n               ^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'timed_out'\n\ntests\\test_cava_t4.py:40: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_t4.py::test_fast_command_reports_duration - KeyError: ...\nFAILED tests/test_cava_t4.py::test_timeout_reports_flag_and_duration - KeyErr...\nFAILED tests/test_cava_t4.py::test_tool_session_propagates_timing - KeyError:...\n3 failed in 2.05s\n"
+      }
+    },
+    {
+      "step": 1,
+      "call": {
+        "tool": "read_file",
+        "args": {
+          "path": "src/atomzero/sandbox.py"
+        }
+      },
+      "result": {
+        "path": "src/atomzero/sandbox.py",
+        "content": "\"\"\"Bounded local execution sandbox for the autonomous loop.\n\nThis machine has no Docker, WSL or VM backend installed, so the default\nbackend is a disposable Git worktree with a sanitized environment, a hard\ntimeout and no credentials. It is **not** an OS-level sandbox and does not\nclaim to be one. The backend report says this explicitly.\n\n    from atomzero.sandbox import backend_info, run_tests\n    backend_info()\n    run_tests(worktree, timeout=900)\n\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport re\nimport shlex\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\nfrom atomzero.scoreboard import parse_pytest_summary\n\n__all__ = [\n    \"backend_info\",\n    \"cleaned_env\",\n    \"run_command\",\n    \"run_tests\",\n    \"sanitized_env\",\n]\n\n_SENSITIVE_KEY_RE = re.compile(\n    r\"(TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|APIKEY|OPENAI|ANTHROPIC|\"\n    r\"HUGGING|HF_|PYPI|TWINE|AWS_|AZURE_|GITHUB_|GH_|COHERE|GEMINI)\",\n    re.IGNORECASE,\n)\n_OUTPUT_LIMIT = 20_000\n\n\ndef _wsl_ready() -> bool:\n    if not shutil.which(\"wsl\"):\n        return False\n    try:\n        completed = subprocess.run(\n            [\"wsl\", \"--list\", \"--quiet\"], capture_output=True, text=True,\n            encoding=\"utf-8\", errors=\"replace\", timeout=10)\n    except (OSError, subprocess.SubprocessError):\n        return False\n    return completed.returncode == 0 and bool(completed.stdout.strip())\n\n\ndef backend_info() -> dict:\n    \"\"\"Report what isolation is actually available on this machine.\"\"\"\n    docker = shutil.which(\"docker\")\n    wsl = _wsl_ready()\n    return {\n        \"backend\": \"worktree\",\n        \"os_vm\": False,\n        \"docker_available\": bool(docker),\n        \"wsl_available\": wsl,\n        \"isolation\": \"disposable worktree + sanitized env + timeout\",\n        \"network_isolated\": False,\n        \"guarantees\": [\n            \"runs in the agent worktree only\",\n            \"credentials and token-like environment variables are removed\",\n            \"a hard timeout bounds the process\",\n            \"no push, tag or publish is performed\",\n        ],\n        \"limits\": [\n            \"not an OS-level VM; the process can still read host files\",\n            \"network is not blocked at the OS level\",\n            \"a child process can outlive a simple timeout on Windows\",\n        ],\n    }\n\n\ndef cleaned_env(base=None) -> dict:\n    \"\"\"Return ``base`` without token-like keys and without proxy settings.\"\"\"\n    source = os.environ if base is None else base\n    cleaned = {\n        key: value for key, value in source.items()\n        if not _SENSITIVE_KEY_RE.search(str(key))\n    }\n    for key in (\"HTTP_PROXY\", \"HTTPS_PROXY\", \"ALL_PROXY\",\n                \"http_proxy\", \"https_proxy\", \"all_proxy\"):\n        cleaned.pop(key, None)\n    return cleaned\n\n\ndef sanitized_env(worktree=None, base=None) -> dict:\n    \"\"\"Return a scrubbed environment rooted in a temporary home directory.\"\"\"\n    env = cleaned_env(base)\n    home = tempfile.mkdtemp(prefix=\"atomzero-sandbox-home-\")\n    env.update({\n        \"HOME\": home,\n        \"USERPROFILE\": home,\n        \"TMP\": home,\n        \"TEMP\": home,\n        \"TMPDIR\": home,\n        \"PYTHONDONTWRITEBYTECODE\": \"1\",\n        \"GIT_CONFIG_NOSYSTEM\": \"1\",\n        \"GIT_TERMINAL_PROMPT\": \"0\",\n    })\n    if worktree is not None:\n        env[\"PYTHONPATH\"] = str(Path(worktree).resolve() / \"src\")\n    return env\n\n\ndef _truncate(value: str) -> str:\n    text = str(value or \"\")\n    if len(text) <= _OUTPUT_LIMIT:\n        return text\n    return text[-_OUTPUT_LIMIT:]\n\n\ndef run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:\n    \"\"\"Run one bounded command and return a content-light result.\"\"\"\n    if isinstance(command, str):\n        command = shlex.split(command, posix=False)\n    if not isinstance(command, (list, tuple)) or not command:\n        raise ValueError(\"command must be a non-empty list or string\")\n    try:\n        timeout = max(1, min(int(timeout), 3600))\n    except (TypeError, ValueError) as exc:\n        raise ValueError(\"timeout must be an integer\") from exc\n    workdir = Path(cwd).expanduser().resolve()\n    if not workdir.is_dir():\n        raise ValueError(f\"cwd is not a directory: {workdir}\")\n    if env is None:\n        env = sanitized_env(workdir)\n    started = time.monotonic()\n    try:\n        completed = subprocess.run(\n            [str(part) for part in command], cwd=str(workdir), env=env,\n            capture_output=True, text=True, encoding=\"utf-8\",\n            errors=\"replace\", timeout=timeout)\n        elapsed = time.monotonic() - started\n        return {\n            \"ok\": completed.returncode == 0,\n            \"returncode\": completed.returncode,\n            \"timed_out\": False,\n            \"elapsed_seconds\": round(elapsed, 3),\n            \"stdout\": _truncate(completed.stdout),\n            \"stderr\": _truncate(completed.stderr),\n            \"command\": [str(part) for part in command],\n            \"cwd\": str(workdir),\n        }\n    except subprocess.TimeoutExpired as exc:\n        elapsed = time.monotonic() - started\n        stdout = exc.stdout.decode(\"utf-8\", \"replace\") if isinstance(\n            exc.stdout, bytes) else (exc.stdout or \"\")\n        stderr = exc.stderr.decode(\"utf-8\", \"replace\") if isinstance(\n            exc.stderr, bytes) else (exc.stderr or \"\")\n        return {\n            \"ok\": False,\n            \"returncode\": None,\n            \"timed_out\": True,\n            \"elapsed_seconds\": round(elapsed, 3),\n            \"stdout\": _truncate(stdout),\n            \"stderr\": _truncate(stderr),\n            \"command\": [str(part) for part in command],\n            \"cwd\": str(workdir),\n        }\n\n\ndef run_tests(worktree, *, command=None, timeout: int = 900,\n              env=None) -> dict:\n    \"\"\"Run the project test command inside the sandbox and parse totals.\"\"\"\n    workdir = Path(worktree).expanduser().resolve()\n    if command is None:\n        command = [sys.executable, \"-m\", \"pytest\", \"tests\", \"-q\"]\n    result = run_command(\n        command, cwd=workdir, timeout=timeout,\n        env=env if env is not None else sanitized_env(workdir))\n    counts = {\"tests_passed\": 0, \"tests_failed\": 0}\n    try:\n        counts = parse_pytest_summary(result[\"stdout\"])\n    except ValueError:\n        counts = {\"tests_passed\": 0, \"tests_failed\": 0}\n    result.update(counts)\n    result.update({\n        \"backend\": \"worktree\",\n        \"isolation\": \"disposable worktree + sanitized env + timeout\",\n        \"os_vm\": False,\n        \"network_isolated\": False,\n    })\n    result[\"stdout_tail\"] = str(result.pop(\"stdout\", \"\"))[-1000:]\n    result[\"stderr_tail\"] = str(result.pop(\"stderr\", \"\"))[-1000:]\n    return result\n"
+      }
+    },
+    {
+      "step": 2,
+      "call": {
+        "tool": "search",
+        "args": {
+          "pattern": "timed_out",
+          "glob": "*.py"
+        }
+      },
+      "result": {
+        "hits": [
+          {
+            "path": "src\\atomzero\\adapter_candidates.py",
+            "line": 716,
+            "text": "            \"timed_out\": trainer_result.get(\"timed_out\") is True,"
+          },
+          {
+            "path": "src\\atomzero\\sandbox.py",
+            "line": 143,
+            "text": "            \"timed_out\": False,"
+          },
+          {
+            "path": "src\\atomzero\\sandbox.py",
+            "line": 159,
+            "text": "            \"timed_out\": True,"
+          },
+          {
+            "path": "src\\atomzero\\self_improve.py",
+            "line": 278,
+            "text": "        block[\"reasons\"] = [\"timed_out\"]"
+          },
+          {
+            "path": "tests\\test_cava_t4.py",
+            "line": 18,
+            "text": "    assert result[\"timed_out\"] is False"
+          },
+          {
+            "path": "tests\\test_cava_t4.py",
+            "line": 29,
+            "text": "    assert result[\"timed_out\"] is True"
+          },
+          {
+            "path": "tests\\test_cava_t4.py",
+            "line": 40,
+            "text": "    assert result[\"timed_out\"] is False"
+          },
+          {
+            "path": "tests\\test_sandbox.py",
+            "line": 90,
+            "text": "    assert result[\"timed_out\"] is True"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "step": 3,
+      "call": {
+        "tool": "append_file",
+        "args": {
+          "path": "src/atomzero/sandbox.py",
+          "content": "\ndef add_duration_to_result(result, duration_seconds):\n    result['duration_seconds'] = duration_seconds\n    return result\n\ndef run_tests(worktree, timeout=900):\n    # Existing code...\n    result = run_command(command, cwd=worktree, timeout=timeout, env=env)\n    # Add duration_seconds to result\n    result = add_duration_to_result(result, elapsed)\n    return result\n"
+        }
+      },
+      "result": {
+        "path": "src/atomzero/sandbox.py",
+        "mode": "append",
+        "bytes": 367
+      }
+    },
+    {
+      "step": 4,
+      "call": {
+        "tool": "run_tests",
+        "args": {
+          "command": "python -m pytest tests/test_cava_t4.py -q"
+        }
+      },
+      "result": {
+        "passed": false,
+        "returncode": 1,
+        "tests_passed": 0,
+        "tests_failed": 3,
+        "output": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests\\test_cava_t4.py:38: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <research.structured_controller.ToolSession object at 0x000002374989D350>\ncommand = 'python -m pytest test_ok.py -q'\n\n    def run_tests(self, command: str = \"python -m pytest test_buggy.py -q\") -> dict:\n>       result = sandbox.run_tests(\n            self.root,\n            command=shlex.split(command, posix=(os.name != \"nt\")),\n            timeout=self.test_timeout)\nE       TypeError: run_tests() got an unexpected keyword argument 'command'\n\nresearch\\structured_controller.py:135: TypeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_t4.py::test_fast_command_reports_duration - TypeError:...\nFAILED tests/test_cava_t4.py::test_timeout_reports_flag_and_duration - TypeEr...\nFAILED tests/test_cava_t4.py::test_tool_session_propagates_timing - TypeError...\n3 failed in 0.24s\n"
+      }
+    },
+    {
+      "step": 5,
+      "call": {
+        "tool": "apply_patch",
+        "args": {
+          "path": "src/atomzero/sandbox.py",
+          "find": "def run_tests(worktree, timeout=900):",
+          "replace": "def run_tests(worktree, timeout=900, command=None):"
+        }
+      },
+      "result": {
+        "path": "src/atomzero/sandbox.py",
+        "mode": "replace",
+        "matched": 1
+      }
+    },
+    {
+      "step": 6,
+      "call": {
+        "tool": "run_tests",
+        "args": {
+          "command": "python -m pytest tests/test_cava_t4.py -q"
+        }
+      },
+      "result": {
+        "passed": false,
+        "returncode": 1,
+        "tests_passed": 0,
+        "tests_failed": 3,
+        "output": "s\n    result = sandbox.run_tests(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nworktree = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-irvj5em7/pytest-of-biris/pytest-0/test_tool_session_propagates_t0')\ntimeout = 120, command = ['python', '-m', 'pytest', 'test_ok.py', '-q']\n\n    def run_tests(worktree, timeout=900, command=None):\n        # Existing code...\n>       result = run_command(command, cwd=worktree, timeout=timeout, env=env)\n                                                                         ^^^\nE       NameError: name 'env' is not defined\n\nsrc\\atomzero\\sandbox.py:199: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_t4.py::test_fast_command_reports_duration - NameError:...\nFAILED tests/test_cava_t4.py::test_timeout_reports_flag_and_duration - NameEr...\nFAILED tests/test_cava_t4.py::test_tool_session_propagates_timing - NameError...\n3 failed in 0.35s\n"
+      }
+    },
+    {
+      "step": 7,
+      "error": "model failed: RuntimeError: model request failed after retries: Server error '500 Internal Server Error' for url 'https://donfi-136-119-137-219.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    }
+  ],
+  "summary": "",
+  "error": "model failed: RuntimeError: model request failed after retries: Server error '500 Internal Server Error' for url 'https://donfi-136-119-137-219.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+  "model_calls": 6
+}

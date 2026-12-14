@@ -63,6 +63,15 @@ the Atom Zero repository, each with hidden tests, run in isolated worktrees.
 No task is tuned after the run. The gate measures how often the agent produces
 a verified multi-file change without human edits.
 
+## Gate result (2026-12-14)
+
+The first six-task run observed **1/6** (only T6 passed). The run had transport
+aborts and a harness revision, so it is recorded as a diagnostic rather than a
+clean pre-registered gate. Full evidence and failure modes:
+`docs/RESULT_CAVA_AGENT_SELFMAINT_V1.md`. The decision is to replace the
+free-form loop with a constrained plan/function-rewrite pipeline before the
+next gate.
+
 ## What is deliberately paused
 
 - New math/skill domains.
