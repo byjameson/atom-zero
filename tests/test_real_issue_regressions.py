@@ -1,0 +1,136 @@
+"""Regression tests for real issues found by the v8-v11 maintenance gates.
+
+These fixes were human-reviewed from the gate traces; they are not an agent
+capability claim.
+"""
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+
+import atomzero.conversation_memory as cm
+from atomzero.conversation_memory import ConversationMemory
+from atomzero.scoreboard import (
+    _validate,
+    record_run,
+    summarize_runs,
+    verify_runs,
+)
+
+
+def _valid_runs():
+    runs = []
+    record_run(runs, commit="aaaaaaa", tests_passed=1,
+               now="2026-01-01T00:00:00Z")
+    record_run(runs, commit="bbbbbbb", tests_passed=2,
+               now="2026-01-02T00:00:00Z")
+    return runs
+
+
+def test_scoreboard_verify_counts_only_valid_entries():
+    runs = _valid_runs()
+    runs.insert(1, {"bad": 1})
+    report = verify_runs(runs)
+    assert report["ok"] is False
+    assert report["entries"] == 2
+    assert report["errors"]
+
+
+def test_scoreboard_validate_keeps_later_valid_entries():
+    runs = _valid_runs()
+    runs.insert(0, {"bad": 1})
+    errors, valid = _validate(runs)
+    assert errors
+    assert [entry["commit"] for entry in valid] == ["aaaaaaa", "bbbbbbb"]
+
+
+def test_scoreboard_all_valid_and_guard():
+    assert verify_runs(_valid_runs()) == {
+        "ok": True, "entries": 2, "errors": []}
+    with pytest.raises(ValueError):
+        summarize_runs([{"bad": 1}])
+
+
+def test_records_same_second_newest_first(monkeypatch):
+    monkeypatch.setattr(cm, "_now", lambda: "2026-01-01T00:00:00")
+    memory = ConversationMemory(":memory:")
+    try:
+        memory.add_record("s", "fact", "a", "first")
+        memory.add_record("s", "fact", "b", "second")
+        assert [row["value"] for row in memory.records("s")] == [
+            "second", "first"]
+    finally:
+        memory.close()
+
+
+def test_search_fallback_same_second(monkeypatch):
+    monkeypatch.setattr(cm, "_now", lambda: "2026-01-01T00:00:00")
+    memory = ConversationMemory(":memory:")
+    try:
+        memory.add_record("s", "fact", "a", "alpha")
+        memory.add_record("s", "fact", "b", "beta")
+        assert [row["value"] for row in memory.search("s", "zzz")] == [
+            "beta", "alpha"]
+    finally:
+        memory.close()
+
+
+def test_search_normal_still_works():
+    memory = ConversationMemory(":memory:")
+    try:
+        memory.add_record("s", "fact", "a", "alpha gamma")
+        assert [row["value"] for row in memory.search("s", "alpha")] == [
+            "alpha gamma"]
+    finally:
+        memory.close()
+
+
+def test_clusters_same_second_newest_first(monkeypatch):
+    monkeypatch.setattr(cm, "_now", lambda: "2026-01-01T00:00:00")
+    memory = ConversationMemory(":memory:")
+    try:
+        first = memory.add_record("s", "fact", "a", "alpha")
+        second = memory.add_record("s", "fact", "b", "beta")
+        memory.propose_cluster("s", "one", [first], summary="s1")
+        memory.propose_cluster("s", "two", [second], summary="s2")
+        assert [row["name"] for row in memory.clusters("s")] == [
+            "two", "one"]
+    finally:
+        memory.close()
+
+
+def test_active_by_key_picks_newest_same_second():
+    memory = ConversationMemory(":memory:")
+    try:
+        for rid, value in [("m_1", "first"), ("m_2", "second")]:
+            memory.db.execute(
+                "INSERT INTO records(id, session_id, type, key, value,"
+                " state, confidence, valid_from, evidence, tags)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (rid, "s", "fact", "dup", value, "active", 0.5,
+                 "2026-01-01T00:00:00", "[]", "[]"))
+        memory.db.commit()
+        assert memory._active_by_key("s", "fact", "dup")["value"] == "second"
+        assert memory.add_record("s", "fact", "dup", "third") == "m_2"
+    finally:
+        memory.close()
+
+
+def test_context_respects_max_chars():
+    memory = ConversationMemory(":memory:")
+    try:
+        memory.add_record(
+            "s", "task", "t",
+            "bu cok uzun bir gorev metni ki baglam sinirini asmali "
+            "ve kesilmesi gerekmeli", state="open")
+        assert len(memory.context("s", max_chars=10)) <= 10
+        assert len(memory.context("s", max_chars=5)) <= 5
+        short = memory.context("s", max_chars=4000)
+        assert "bu cok uzun" in short
+        assert "[truncated]" not in short
+        assert memory.context("nobody") == ""
+    finally:
+        memory.close()

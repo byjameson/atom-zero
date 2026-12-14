@@ -1,6 +1,7 @@
 """Validate the third authored task family (JSON/dict transformations)."""
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -13,9 +14,20 @@ def _run(code: str, tests: str, path) -> bool:
     (path / "solution.py").write_text(code, encoding="utf-8")
     (path / "test_solution.py").write_text(
         f"from solution import *\n\n{tests}\n", encoding="utf-8")
-    proc = subprocess.run(
+    proc = subprocess.Popen(
         [sys.executable, "-m", "pytest", "-q", "test_solution.py"],
-        cwd=path, capture_output=True, text=True, timeout=30)
+        cwd=path, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        proc.communicate(timeout=30)
+    except subprocess.TimeoutExpired:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                capture_output=True, text=True)
+        else:
+            proc.kill()
+        proc.communicate()
+        return False
     return proc.returncode == 0
 
 

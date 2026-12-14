@@ -268,7 +268,7 @@ class ConversationMemory:
     def _active_by_key(self, session_id: str, type: str, key: str):
         return self.db.execute(
             "SELECT * FROM records WHERE session_id=? AND type=? AND key=?"
-            " AND valid_to IS NULL ORDER BY valid_from DESC LIMIT 1",
+            " AND valid_to IS NULL ORDER BY valid_from DESC, rowid DESC LIMIT 1",
             (session_id, type, key)).fetchone()
 
     def _fts_insert(self, record_id: str, key: str, value: str,
@@ -439,7 +439,7 @@ class ConversationMemory:
             seen = {row["id"] for row in rows}
             extra = self.db.execute(
                 "SELECT * FROM records WHERE session_id=?"
-                " ORDER BY valid_from DESC LIMIT ?",
+                " ORDER BY valid_from DESC, rowid DESC LIMIT ?",
                 (session_id, pool)).fetchall()
             rows = list(rows) + [row for row in extra
                                  if row["id"] not in seen]
@@ -450,7 +450,8 @@ class ConversationMemory:
                     query, rows, limit, self._get_neural_embedder())
         elif not rows:
             rows = self.db.execute(
-                "SELECT * FROM records WHERE session_id=? ORDER BY valid_from DESC"
+                "SELECT * FROM records WHERE session_id=? "
+                "ORDER BY valid_from DESC, rowid DESC"
                 " LIMIT ?", (session_id, limit)).fetchall()
         return [dict(r) for r in rows]
 
@@ -553,7 +554,7 @@ class ConversationMemory:
     def clusters(self, session_id: str) -> list[dict]:
         return [dict(r) for r in self.db.execute(
             "SELECT * FROM clusters WHERE session_id=? AND valid_to IS NULL"
-            " ORDER BY valid_from DESC", (session_id,)).fetchall()]
+            " ORDER BY valid_from DESC, rowid DESC", (session_id,)).fetchall()]
 
     def search_clusters(self, session_id: str, query: str,
                         limit: int = 5) -> list[dict]:
@@ -607,7 +608,7 @@ class ConversationMemory:
         if state:
             sql += " AND state=?"
             params.append(state)
-        sql += " ORDER BY valid_from DESC"
+        sql += " ORDER BY valid_from DESC, rowid DESC"
         return [dict(r) for r in self.db.execute(sql, params).fetchall()]
 
     def views(self, session_id: str) -> dict[str, list[dict]]:
@@ -664,9 +665,13 @@ class ConversationMemory:
             lines.append("")
         block("RELEVANT", relevant)
         text = "\n".join(lines).strip()
+        marker = "\n[truncated]"
         if len(text) <= max_chars:
             return text
-        return text[:max_chars].rsplit("\n", 1)[0] + "\n[truncated]"
+        if max_chars <= len(marker):
+            return marker[:max_chars]
+        prefix = text[:max_chars - len(marker)]
+        return prefix.rsplit("\n", 1)[0] + marker
 
     def export(self, session_id: str) -> dict:
         return {

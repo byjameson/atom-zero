@@ -199,6 +199,7 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
         return ["runs must be a list"], []
     for index, entry in enumerate(runs):
         where = f"entry {index}"
+        before = len(errors)
         if not isinstance(entry, dict):
             errors.append(f"{where}: must be a mapping")
             continue
@@ -232,9 +233,9 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
         note_id = entry.get("note_id")
         if not isinstance(note_id, str) or not _NOTE_RE.fullmatch(note_id):
             errors.append(f"{where}: note_id must be empty or lowercase hex")
-        if not errors:
+        if len(errors) == before:
             valid.append(entry)
-    return errors, runs
+    return errors, valid
 
 
 def verify_runs(runs) -> dict:
