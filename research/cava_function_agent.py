@@ -242,6 +242,12 @@ def focus_code(text: str, name: str, class_name: str = "") -> str:
     if class_name:
         for node in tree.body:
             if isinstance(node, ast.ClassDef) and node.name == class_name:
+                for child in node.body:
+                    if (isinstance(child, ast.FunctionDef)
+                            and child.name == name):
+                        source = ast.get_source_segment(text, child)
+                        if source:
+                            return "\n".join(imports + [source])
                 source = ast.get_source_segment(text, node)
                 if source:
                     return "\n".join(imports + [source])
