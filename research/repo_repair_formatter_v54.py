@@ -96,10 +96,15 @@ def _test_body(test_text: str, test_name: str) -> str:
     return ""
 
 
-def localize_two_stage(vm: VM, task: str, files: list[str],
-                       failing: list[str], trace: list[tuple[str, int]],
-                       timeout: int) -> tuple[str, dict, str] | None:
-    """Stage 1: failing test name/body. Stage 2: traceback. Stage 3: fallback."""
+def localize_candidates(vm: VM, task: str, files: list[str],
+                        failing: list[str], trace: list[tuple[str, int]],
+                        timeout: int) -> list[tuple[str, dict, str]]:
+    """Ordered repair candidates: test name/body -> callees -> traceback.
+
+    The primary function is the one named by the failing test (or called from
+    its body). Direct callees of that function follow, so wrapper/helper bugs
+    can be repaired after the wrapper is rejected.
+    """
     sources = [path for path in files
                if path.endswith(".py") and not path.startswith("tests/")]
     cache: dict[str, str] = {}
@@ -113,9 +118,9 @@ def localize_two_stage(vm: VM, task: str, files: list[str],
         except SyntaxError:
             continue
     if not funcs:
-        return None
+        return []
 
-    # Stage 1a: exact/substring match to the failing test stem.
+    primary: tuple[str, str] | None = None
     test_texts: dict[str, str] = {}
     for node in failing:
         test_file, _, raw_name = node.partition("::")
@@ -127,32 +132,64 @@ def localize_two_stage(vm: VM, task: str, files: list[str],
         pool = exact or [(path, name) for path, name in funcs
                          if len(name) >= 4 and name in stem]
         if pool:
-            path, name = max(pool, key=lambda item: len(item[1]))
-            return path, funcs[(path, name)], cache[path]
+            primary = max(pool, key=lambda item: len(item[1]))
+            break
         body = _test_body(test_texts[test_file], test_name)
         calls = set(re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", body))
         called = [(path, name) for path, name in funcs if name in calls]
         if called:
-            path, name = called[0]
-            return path, funcs[(path, name)], cache[path]
+            primary = called[0]
+            break
 
-    # Stage 2: traceback inside a source function.
+    if primary is None:
+        for path, line in trace:
+            if path in cache:
+                matches = [f for f in functions_in(cache[path])
+                           if f["lineno"] <= line <= f["end"]]
+                if matches:
+                    primary = (path, matches[-1]["name"])
+                    break
+    if primary is None:
+        for path in sources:
+            try:
+                found = functions_in(cache[path])
+            except SyntaxError:
+                continue
+            if found:
+                primary = (path, found[0]["name"])
+                break
+    if primary is None:
+        return []
+
+    ordered: list[tuple[str, str]] = [primary]
+    path0, name0 = primary
+    source0 = ast.get_source_segment(cache[path0], funcs[primary]["node"]) or ""
+    for call in re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", source0):
+        for key in funcs:
+            if key[1] == call and key not in ordered:
+                ordered.append(key)
+
     for path, line in trace:
-        if path in cache:
-            matches = [f for f in functions_in(cache[path])
-                       if f["lineno"] <= line <= f["end"]]
-            if matches:
-                return path, matches[-1], cache[path]
+        if path not in cache:
+            continue
+        for func in functions_in(cache[path]):
+            if func["lineno"] <= line <= func["end"]:
+                key = (path, func["name"])
+                if key not in ordered:
+                    ordered.append(key)
 
-    # Stage 3: first function in the first source file.
     for path in sources:
         try:
             found = functions_in(cache[path])
         except SyntaxError:
             continue
-        if found:
-            return path, found[0], cache[path]
-    return None
+        for func in found:
+            key = (path, func["name"])
+            if key not in ordered:
+                ordered.append(key)
+
+    return [(path, funcs[(path, name)], cache[path])
+            for path, name in ordered if (path, name) in funcs]
 
 
 def apply_rewrite(file_text: str, raw: str) -> tuple[str, list[str]]:
@@ -316,17 +353,17 @@ def run(args) -> int:
         attempts = []
         visible_green = False
         feedback = ""
+        candidates = localize_candidates(
+            vm, name, files, failing, trace, args.command_timeout)
         for attempt in range(1, args.max_attempts + 1):
+            if attempt > len(candidates):
+                attempts.append({"attempt": attempt,
+                                 "error": "no more candidates", "raw": None})
+                break
+            target, function, file_text = candidates[attempt - 1]
             test_file = failing[0].split("::")[0] if failing else ""
             test_text = (_read_remote(vm, name, test_file, args.command_timeout)
                          if test_file else "")
-            located = localize_two_stage(
-                vm, name, files, failing, trace, args.command_timeout)
-            if not located:
-                attempts.append({"attempt": attempt,
-                                 "error": "no target function", "raw": None})
-                break
-            target, function, file_text = located
 
             prompt = build_prompt(name, target, function, file_text,
                                   test_file, test_text, py_out, plan, feedback)
