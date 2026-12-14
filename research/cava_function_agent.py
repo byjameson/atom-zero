@@ -79,6 +79,10 @@ Last test output:
 
 {signature_rule}
 
+The previous attempt may be wrong. Your new body must differ from the current
+one and must satisfy every failing assertion above. Re-read each assertion
+before answering.
+
 Return exactly one ```python fenced block with the complete {kind} and no
 other text."""
 
@@ -86,13 +90,14 @@ MAX_NEW = 512
 TIMEOUT = 180
 
 
-def model(prompt: str, url: str, max_new: int = MAX_NEW) -> str:
+def model(prompt: str, url: str, max_new: int = MAX_NEW,
+          temperature: float = 0.0) -> str:
     last: Exception | None = None
     for attempt in range(2):
         try:
             response = httpx.post(
                 url, json={"prompt": prompt, "max_new": max_new,
-                           "temperature": 0.0}, timeout=600.0)
+                           "temperature": temperature}, timeout=600.0)
             response.raise_for_status()
             return response.json()["text"]
         except (httpx.HTTPError, KeyError) as exc:
@@ -487,7 +492,12 @@ def main(argv=None) -> int:
     for _ in range(args.max_repairs):
         if result["passed"]:
             break
-        for edit in edits:
+        lowered = result["output"].lower()
+        targets = [edit for edit in edits
+                   if edit["name"].lower() in lowered
+                   or str(edit.get("class_name", "")).lower() in lowered]
+        targets = targets or edits
+        for edit in targets:
             path = edit["path"]
             name = edit["name"]
             class_name = edit.get("class_name", "")

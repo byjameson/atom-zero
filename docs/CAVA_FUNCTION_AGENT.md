@@ -71,3 +71,22 @@ The pre-registered v2 gate observed **2/6** (T1 and T6 passed), the minimal
 band. The run was clean: hidden tests validated 16/16 against reference
 patches, then the six tasks ran once. See
 `docs/RESULT_CAVA_AGENT_SELFMAINT_V2.md`.
+
+## Targeted repair dev check (post-v2)
+
+After v2, repair was changed to target only functions/methods named in the
+failure output, with the exact failing assertions repeated in the prompt.
+
+| task | result | note |
+|---|---|---|
+| V2-T4 sandbox wall clock | **pass** | first edit failed, targeted repair fixed the type |
+| V2-T2 check breakdown | fail | empty `checks` validation still missing; repair unchanged |
+| V2-T5 upcoming task | fail | ordering and `UnboundLocalError`; repair unchanged |
+
+Evidence: `data/cava_selfmaint_v2/dev/*.json`. This is a dev check on tasks
+already used by v2, not a new gate.
+
+A 14B switch was attempted on the Colab T4: the server was pointed at
+`Qwen2.5-Coder-14B-Instruct`, but the download stalled at "Fetching 6 files:
+0%" under the 12.7 GB RAM limit, so the server was reverted to 7B. No 14B
+result exists.

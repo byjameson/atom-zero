@@ -1,0 +1,134 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "RROR collecting tests/test_cava_v2_t5.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\tests\\test_cava_v2_t5.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v2_t5.py:9: in <module>\n    from atomzero.priority import upcoming_tasks\nE   ImportError: cannot import name 'upcoming_tasks' from 'atomzero.priority' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.35s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add the `upcoming_tasks` function in `src/atomzero/priority.py` that processes the records based on their due dates and returns the appropriate information. Additionally, you need to implement the `upcoming_task` method in `src/atomzero/cava_agent.py` that calls this function and returns the first task or `None`. The key edge cases include handling invalid dates gracefully, sorting tasks correctly, and ensuring that the `now` parameter defaults to the current UTC time when not provided."
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "raw": "```python\nfrom typing import List, Dict, Optional\nfrom datetime import datetime, timezone\n\ndef upcoming_tasks(records: List[Dict], now: Optional[datetime] = None) -> List[Dict]:\n    if now is None:\n        now = datetime.now(timezone.utc)\n\n    def extract_due_date(record: Dict) -> Optional[datetime]:\n        due_dates = [tag.split(':')[-1] for tag in record.get('tags', []) if tag.startswith('due:')]\n        if due_dates:\n            try:\n                return min(datetime.strptime(date_str, '%Y-%m-%d').replace(tzinfo=timezone.utc) for date_str in due_dates)\n            except ValueError:\n                return None\n        return None\n\n    filtered_records = [\n        {'record': record, 'due': extract_due_date(record), 'days': (extract_due_date(record) - now).total_seconds() / 86400.0}\n        for record in records\n        if extract_due_date(record) is not None\n    ]\n\n    return sorted(filtered_records, key=lambda x: (x['due'], x['record'].get('id')))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "passed": false,
+      "output": "tstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntests\\test_cava_v2_t5.py:8: in <module>\n    from atomzero.cava_agent import CavaAgent\nsrc\\atomzero\\cava_agent.py:19: in <module>\n    from atomzero.priority import rank_tasks\nE     File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py\", line 11\nE       from __future__ import annotations\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: from __future__ imports must occur at the beginning of the file\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.48s\n"
+    },
+    {
+      "phase": "model",
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task",
+      "raw": "```python\ndef upcoming_task(self, session_id=\"default\"):\n    records = self.records(session_id=session_id, type=\"task\")\n    tasks = upcoming_tasks(records)\n    if tasks:\n        return tasks[0]\n    return None\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task",
+      "passed": false,
+      "output": "tstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntests\\test_cava_v2_t5.py:8: in <module>\n    from atomzero.cava_agent import CavaAgent\nsrc\\atomzero\\cava_agent.py:19: in <module>\n    from atomzero.priority import rank_tasks\nE     File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py\", line 11\nE       from __future__ import annotations\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: from __future__ imports must occur at the beginning of the file\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.51s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "raw": "```python\nfrom typing import List, Dict, Optional\nfrom datetime import datetime, timezone\n\ndef upcoming_tasks(records: List[Dict], now: Optional[datetime] = None) -> List[Dict]:\n    if now is None:\n        now = datetime.now(timezone.utc)\n\n    def extract_due_date(record: Dict) -> Optional[datetime]:\n        due_dates = [tag.split(':')[-1] for tag in record.get('tags', []) if tag.startswith('due:')]\n        if due_dates:\n            try:\n                return min(datetime.strptime(date_str, '%Y-%m-%d').replace(tzinfo=timezone.utc) for date_str in due_dates)\n            except ValueError:\n                return None\n        return None\n\n    filtered_records = [\n        {'record': record, 'due': extract_due_date(record), 'days': (extract_due_date(record) - now).total_seconds() / 86400.0}\n        for record in records\n        if extract_due_date(record) is not None\n    ]\n\n    return sorted(filtered_records, key=lambda x: (x['due'], x['record'].get('id')))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task",
+      "raw": "```python\ndef upcoming_task(self, session_id=\"default\"):\n    records = self.records(session_id=session_id, type=\"task\")\n    upcoming_tasks = []\n\n    for record in records:\n        due_date_str = None\n        for tag in record.get(\"tags\", []):\n            match = re.match(r\"due:(\\d{4}-\\d{2}-\\d{2})\", tag)\n            if match:\n                due_date_str = match.group(1)\n                break\n\n        if due_date_str:\n            try:\n                due_date = datetime.datetime.strptime(due_date_str, \"%Y-%m-%d\").date()\n                days_until_due = (due_date - datetime.datetime.now(datetime.timezone.utc).date()).days\n                if days_until_due >= 0:\n                    upcoming_tasks.append({\n                        \"record\": record,\n                        \"due\": due_date_str,\n                        \"days\": days_until_due\n                    })\n\n    upcoming_tasks.sort(key=lambda x: (x[\"due\"], x[\"record\"][\"id\"]))\n    return upcoming_tasks[0] if upcoming_tasks else None\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task",
+      "error": "ValueError: no fenced block with the requested function"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "tstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntests\\test_cava_v2_t5.py:8: in <module>\n    from atomzero.cava_agent import CavaAgent\nsrc\\atomzero\\cava_agent.py:19: in <module>\n    from atomzero.priority import rank_tasks\nE     File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py\", line 11\nE       from __future__ import annotations\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: from __future__ imports must occur at the beginning of the file\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.39s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "raw": "```python\nfrom typing import List, Dict, Optional\nfrom datetime import datetime, timezone\n\ndef upcoming_tasks(records: List[Dict], now: Optional[datetime] = None) -> List[Dict]:\n    if now is None:\n        now = datetime.now(timezone.utc)\n\n    def extract_due_date(record: Dict) -> Optional[datetime]:\n        due_dates = [tag.split(':')[-1] for tag in record.get('tags', []) if tag.startswith('due:')]\n        if due_dates:\n            try:\n                return min(datetime.strptime(date_str, '%Y-%m-%d').replace(tzinfo=timezone.utc) for date_str in due_dates)\n            except ValueError:\n                return None\n        return None\n\n    filtered_records = [\n        {'record': record, 'due': extract_due_date(record), 'days': (extract_due_date(record) - now).total_seconds() / 86400.0}\n        for record in records\n        if extract_due_date(record) is not None\n    ]\n\n    return sorted(filtered_records, key=lambda x: (x['due'], x['record'].get('id')))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_model",
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task",
+      "raw": "```python\ndef upcoming_task(self, session_id=\"default\"):\n    records = self.records(session_id=session_id, type=\"task\")\n    upcoming_tasks = []\n    for record in records:\n        due_date_str = None\n        for tag in record.get(\"tags\", []):\n            match = re.match(r\"due:(\\d{4}-\\d{2}-\\d{2})\", tag)\n            if match:\n                due_date_str = match.group(1)\n                break\n        if due_date_str:\n            try:\n                due_date = datetime.datetime.strptime(due_date_str, \"%Y-%m-%d\").date()\n                days_until_due = (due_date - datetime.datetime.now(datetime.timezone.utc).date()).days\n                if days_until_due >= 0:\n                    upcoming_tasks.append({\n                        \"record\": record,\n                        \"due\": due_date_str,\n                        \"days\": days_until_due\n                    })\n            except ValueError:\n                continue\n    upcoming_tasks.sort(key=lambda x: (x[\"due\"], x[\"record\"][\"id\"]))\n    return upcoming_tasks[0] if upcoming_tasks else None\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "tstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntests\\test_cava_v2_t5.py:8: in <module>\n    from atomzero.cava_agent import CavaAgent\nsrc\\atomzero\\cava_agent.py:19: in <module>\n    from atomzero.priority import rank_tasks\nE     File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py\", line 11\nE       from __future__ import annotations\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: from __future__ imports must occur at the beginning of the file\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "To address the issue, you need to add the `upcoming_tasks` function in `src/atomzero/priority.py` that processes the records based on their due dates and returns the appropriate information. Additionally, you need to implement the `upcoming_task` method in `src/atomzero/cava_agent.py` that calls this function and returns the first task or `None`. The key edge cases include handling invalid dates gracefully, sorting tasks correctly, and ensuring that the `now` parameter defaults to the current UTC time when not provided.",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "upcoming_tasks"
+    },
+    {
+      "action": "add_method",
+      "path": "src/atomzero/cava_agent.py",
+      "class_name": "CavaAgent",
+      "name": "upcoming_task"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "tstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntests\\test_cava_v2_t5.py:8: in <module>\n    from atomzero.cava_agent import CavaAgent\nsrc\\atomzero\\cava_agent.py:19: in <module>\n    from atomzero.priority import rank_tasks\nE     File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v2\\t5\\src\\atomzero\\priority.py\", line 11\nE       from __future__ import annotations\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: from __future__ imports must occur at the beginning of the file\n=========================== short test summary info ===========================\nERROR tests/test_cava_v2_t5.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+    "tests_passed": 0,
+    "tests_failed": 1
+  }
+}
