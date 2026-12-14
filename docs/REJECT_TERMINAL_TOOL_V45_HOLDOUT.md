@@ -36,6 +36,17 @@ ability.
 - The only pass (`evaluate_rpn`) is a stack pattern close to the v42
   `balanced_brackets` trajectory.
 
+## Fresh v46 baseline (independent confirmation)
+
+After the v45 reject, the frozen v44 adapter was run once on the 12-task v46
+holdout (bundle `8197cb99...`, never used for training): **1/12** (`rain_water`),
+9 turn limits, 1 tests_failed, 1 parse_error, transcript SHA
+`3d409b47f371f324511f72f36a408626e0db8f4e06fd69529c4ae213d6b036ee`.
+
+v45 (1/12) and v46 (1/12) agree: the v44 adapter does not generalize to fresh
+multi-line tasks. The same v46 baseline is the reference for the v47
+harder-distillation run.
+
 ## Decision
 
 - Per the pre-registration: **drop supervised trajectory distillation as the
