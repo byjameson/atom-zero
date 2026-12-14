@@ -1,0 +1,152 @@
+{
+  "all_ok": true,
+  "repos": [
+    {
+      "repo": "queuekit",
+      "tests": 5,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "TaskQueue.pop_next",
+        "helper": "rank"
+      },
+      "tree": [
+        "README.md",
+        "queuekit/__init__.py",
+        "queuekit/priority.py",
+        "queuekit/queue.py",
+        "tests/test_queue.py"
+      ],
+      "changed_modules": [
+        "queuekit/priority.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`rank` starts at -1 and decrements as it scans low-to-high, so low priority gets the largest score and `TaskQueue.pop_next` serves the wrong task. Fix: start at 0 and increment.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.22s",
+        "failed_tests": [
+          "tests/test_queue.py::test_pop_next_prefers_high_priority",
+          "tests/test_queue.py::test_high_priority_is_served_before_low"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.04s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "29623b1e96331badb09fb538a1d2aceb2225c885ef181b7cde4dda6d3d472e41",
+          "queuekit/__init__.py": "5de0d5f560275994fdc20c9dfd7b495419e8808131e3f7e309ed956aeb12d04d",
+          "queuekit/priority.py": "6be5a63b187bab2a591a064fd46e046e40a864675bd9d11ac3619b48bb669eda",
+          "queuekit/queue.py": "5d0535f3bb9c9f6084559b049424888896793491a2a9a18cb07cd01158cb12d2",
+          "tests/test_queue.py": "9fc47b0b921269500709c50a497ce82a7dd8b531be8b32ffe8a2dd70d7e7d1c8"
+        },
+        "fixed": {
+          "queuekit/priority.py": "0e4dc000a84e74c2eb8784ab719fadf39620e46f1d3afa8d1a0e1211daccd99a"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "matrixkit",
+      "tests": 5,
+      "localization": {
+        "type": "simple",
+        "buggy_function": "matmul"
+      },
+      "tree": [
+        "README.md",
+        "matrixkit/__init__.py",
+        "matrixkit/ops.py",
+        "matrixkit/stats.py",
+        "tests/test_ops.py",
+        "tests/test_stats.py"
+      ],
+      "changed_modules": [
+        "matrixkit/ops.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`matmul` hoists the accumulator outside every loop, so each output cell keeps adding the previous cells. Fix: reset the total per cell.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.26s",
+        "failed_tests": [
+          "tests/test_ops.py::test_matmul_multiplies_rectangular_matrices",
+          "tests/test_ops.py::test_matmul_with_identity_matrix"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "4c3f9212232a6cf3a3d46a1e8e7a7265bba24477b99005da8c896f211b4be57f",
+          "matrixkit/__init__.py": "8a2c035f0c7c54dc3aa9bb1cf6bfb88590a013158ac14a0d618b1780a973f672",
+          "matrixkit/ops.py": "57b63c95ca17fa8263888f3340b97b98d319a50846bf4ace6f641db2e6192b10",
+          "matrixkit/stats.py": "de76ce300578fa5b2090687e8643636923db2ac4d34467b78ebe0db0ee100f87",
+          "tests/test_ops.py": "0ca31c03010855386b9155a614d161b35a0e29e6d633cd2774f7f01bedb5ffe7",
+          "tests/test_stats.py": "7a808a055a96a6c09d567e85aeeb79958f18c3fd4c147bec0da995e2371140f9"
+        },
+        "fixed": {
+          "matrixkit/ops.py": "78373ab9dbdf575930895934f91155867aee2bc21d49ac829a929ca7ff641272"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "timekit",
+      "tests": 5,
+      "localization": {
+        "type": "call_graph",
+        "wrapper": "next_workday",
+        "helper": "is_weekend"
+      },
+      "tree": [
+        "README.md",
+        "tests/test_calendar.py",
+        "tests/test_duration.py",
+        "timekit/__init__.py",
+        "timekit/calendar.py",
+        "timekit/duration.py"
+      ],
+      "changed_modules": [
+        "timekit/calendar.py"
+      ],
+      "imports_unchanged": true,
+      "bug": "`is_weekend` marks Friday and Saturday as the weekend instead of Saturday and Sunday, so `next_workday` returns the wrong day. Fix: check indexes 5 and 6.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.31s",
+        "failed_tests": [
+          "tests/test_calendar.py::test_next_workday_skips_the_weekend",
+          "tests/test_calendar.py::test_two_workdays_from_friday"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "5f94cb2def9b427853e4a18434e3d2575332eba7723de6993f22d2c1b4469b63",
+          "timekit/__init__.py": "8552204f7099f6bb4b65576a3dff0e11c8229441f48d1e73ea517b74053f1dd4",
+          "timekit/duration.py": "24f9f0d262640e799f5da168f6e15133c66d2bd53da5cbd5639e607ec4feae95",
+          "timekit/calendar.py": "04c3e7f0896a80cbcfdf0897f1b7068dab9579804d6d7d45f5b32b5b34b669f6",
+          "tests/test_duration.py": "a223f3b67d1f4de6824d51a845e9ab00d38af2ab25ec9e5d49de41971b0708e1",
+          "tests/test_calendar.py": "0115c873b6c52da77a2a4c131a5895e7f676da978c93983d5c1eafdfd717ab99"
+        },
+        "fixed": {
+          "timekit/calendar.py": "a9da1160eed21db7a16d6cabe72c960a23ba3576e8ff5c795676f45f3f1b8822"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "a1788a5c8c9075831ad39f7bebec1bf424acee601318733954b0b53dfdd5867d",
+  "repo_file_count": 17,
+  "fixed_file_count": 3
+}
