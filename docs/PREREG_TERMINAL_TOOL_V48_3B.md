@@ -27,11 +27,14 @@ No v46 data is used for training.
 
 ## Decision bands
 
-- **>= 7/12:** the continued 3B is better than the v41 baseline; continue the
-  3B research branch and use it for agent-level work.
-- **5-6/12:** parity; the extra data did not help, keep v41 as the research
-  policy.
-- **<= 4/12:** regression; discard v48 and stop inflating the same data.
+The v41 baseline is now measured on v46: **7/12** (`deep_merge`, `lis_length`,
+`majority_element`, `nth_prime`, `pack_bins`, `pair_sums`, `rain_water`;
+4 tests_failed + 1 parse_error; SHA `d063e7b0...`). The bands are therefore
+applied as:
+
+- **>= 8/12:** v48 improves over the v41 baseline; continue the 3B branch.
+- **7/12:** parity; keep v41, do not ship v48.
+- **<= 6/12:** regression; discard v48.
 
 No Terminal-Bench run, release, safety or ASI/RSI claim. TB 4.1.0 stays 0/3 and
 held out.
