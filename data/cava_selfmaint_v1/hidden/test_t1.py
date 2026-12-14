@@ -41,5 +41,7 @@ def test_describe_subset_and_empty():
     functions = sorted(tools)[:2]
     subset = {name: tools[name] for name in functions}
     rows = describe_tools(subset)
-    assert [row["function"] for row in rows] == functions
+    assert len(rows) == 2
+    assert {row["function"] for row in rows} == set(functions)
+    assert [row["name"] for row in rows] == sorted(row["name"] for row in rows)
     assert describe_tools({}) == []

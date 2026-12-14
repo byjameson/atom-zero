@@ -97,3 +97,18 @@ Add `export_claims(path)` to `src/atomzero/claims.py`.
 Record every task's reward, trace, failing test output and wall time. A timeout
 or harness error counts as a failure, not a retry. This subset is not reused
 for a second claim after tuning.
+
+## Spec clarifications before the run
+
+No task had been run when these interfaces were pinned down; the behavior and
+bands are unchanged.
+
+- T1: `describe_tools(tools=None)` takes an optional `load_tools()` mapping and
+  filters to its functions; `None` uses the packaged registry.
+- T3: `counts` is `{type: {"total": int, "active": int}}` for the five record
+  types; `snapshot` returns exactly `session_id`, `counts`, `views`, `ranked`.
+- T5: one record with several valid due tags uses its earliest date; `days` is
+  a float and may be negative.
+- T6: the call is `export_claims(claims, path)`; claims are supplied by the
+  caller, so the function does not guess a ledger source.
+
