@@ -1,0 +1,48 @@
+{
+    "schema_version": 1,
+    "id": "b613ac9c-a004-4620-a3a4-87d207807180",
+    "started_at": "2026-12-14T04:19:04.220254",
+    "updated_at": "2026-12-14T04:37:05.400446",
+    "finished_at": "2026-12-14T04:37:05.400446",
+    "n_total_trials": 6,
+    "stats": {
+        "n_completed_trials": 6,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "atomzero-repo__atomzero__terminal-bench/terminal-bench-cpu-only": {
+                "n_trials": 5,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "legacy-utility-triage__cz33oHa",
+                            "distributed-dedup__oLGKZPo",
+                            "embedding-drift-monitor__uHoZZjf",
+                            "payments-pipeline-fix__7FECz4U",
+                            "bun-sourcemap-leak__uE2vKKr"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "batched-eval-parity__PCuTQpe"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 0,
+        "n_cache_tokens": null,
+        "n_output_tokens": 0,
+        "cost_usd": null
+    }
+}

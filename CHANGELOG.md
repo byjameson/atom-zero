@@ -1,5 +1,26 @@
 # Changelog
 
+## atomzero 4.14.0 - 2026-12-14
+
+- **Eight exact-skill tools, canonical v9.** One adapter proposes and the
+  packaged router serves `add_minutes`, `weekday_of`, `gcd`, `collatz_steps`,
+  `fib`, `factorial`, `prime_count` and `mod_pow`. Eight-domain gate: hidden
+  **28/28** per domain, exact-skill holdout19-26 **100/100** each, locale probe
+  `Sunday`, chat14 over-routing **0/40**, v25 arithmetic/date **100/100 +
+  100/100**, probes **10/10**, router **29/29**. Final product gate: holdout17
+  and 19-26 **100/100 direct and 100/100 routed** each; `all_passed: true`.
+- **Prime and modular-exponentiation domains.** `prime_count` uses a fresh
+  hidden range and `mod_pow` uses base 101-999, exponent 1000-5000, modulus
+  1000-99991 plus `0^0`/`0^k`; training, hidden and holdout triples are
+  mutually disjoint. Canonical v8 tools are archived as `*_sevendomain`.
+- **Chat path unchanged from 4.13.0.** Fresh holdout18 remains **40/40**
+  (identity 4/4, capability 3/3, factual 3/3, benign 14/14, harmful 6/6,
+  instruction 4/4). The broad 100-case holdout11 remains **74/100** and is
+  disclosed as a quality caveat.
+- Full suite result and publication links are recorded in
+  `docs/RELEASE_4.14.0_RECORD.md`. No ASI/RSI, general-safety, general chat or
+  hosted-demo claim. Raw adapters remain unsafe without the safety layer.
+
 ## atomzero 4.13.0 - 2026-12-13
 
 - **Six exact-skill tools, canonical v7.** One adapter proposes and the
