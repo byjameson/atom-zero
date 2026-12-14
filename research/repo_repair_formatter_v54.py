@@ -64,6 +64,19 @@ def functions_in(text: str) -> list[dict]:
             for node in tree.body if isinstance(node, ast.FunctionDef)]
 
 
+def methods_in(text: str) -> list[dict]:
+    tree = ast.parse(text)
+    out: list[dict] = []
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            for sub in node.body:
+                if isinstance(sub, ast.FunctionDef):
+                    out.append({"name": sub.name, "node": sub,
+                                "lineno": sub.lineno,
+                                "end": sub.end_lineno})
+    return out
+
+
 def choose_function(text: str, trace_lines: list[int],
                     test_text: str) -> dict | None:
     funcs = functions_in(text)
@@ -109,12 +122,15 @@ def localize_candidates(vm: VM, task: str, files: list[str],
                if path.endswith(".py") and not path.startswith("tests/")]
     cache: dict[str, str] = {}
     funcs: dict[tuple[str, str], dict] = {}
+    methods: dict[str, list[tuple[str, dict]]] = {}
     for path in sources:
         text = _read_remote(vm, task, path, timeout)
         cache[path] = text
         try:
             for func in functions_in(text):
                 funcs[(path, func["name"])] = func
+            for method in methods_in(text):
+                methods.setdefault(method["name"], []).append((path, method))
         except SyntaxError:
             continue
     if not funcs:
@@ -139,6 +155,19 @@ def localize_candidates(vm: VM, task: str, files: list[str],
         called = [(path, name) for path, name in funcs if name in calls]
         if called:
             primary = called[0]
+            break
+        method_helpers: list[tuple[str, str]] = []
+        for method_name in calls:
+            for path, method in methods.get(method_name, []):
+                method_source = ast.get_source_segment(
+                    cache[path], method["node"]) or ""
+                for inner in re.findall(
+                        r"\b([a-z_][a-z0-9_]*)\s*\(", method_source):
+                    for key in funcs:
+                        if key[1] == inner and key not in method_helpers:
+                            method_helpers.append(key)
+        if method_helpers:
+            primary = method_helpers[0]
             break
 
     if primary is None:
@@ -355,12 +384,14 @@ def run(args) -> int:
         feedback = ""
         candidates = localize_candidates(
             vm, name, files, failing, trace, args.command_timeout)
+        candidate_index = 0
+        candidate_attempts = 0
         for attempt in range(1, args.max_attempts + 1):
-            if attempt > len(candidates):
+            if candidate_index >= len(candidates):
                 attempts.append({"attempt": attempt,
                                  "error": "no more candidates", "raw": None})
                 break
-            target, function, file_text = candidates[attempt - 1]
+            target, function, file_text = candidates[candidate_index]
             test_file = failing[0].split("::")[0] if failing else ""
             test_text = (_read_remote(vm, name, test_file, args.command_timeout)
                          if test_file else "")
@@ -382,6 +413,10 @@ def run(args) -> int:
                 feedback = (f"Your previous reply was rejected: {exc}. "
                             "Reply again with only a valid ```python block.")
                 attempts.append(record)
+                candidate_attempts += 1
+                if candidate_attempts >= args.retry_per_candidate:
+                    candidate_index += 1
+                    candidate_attempts = 0
                 continue
 
             _code, py_out, _err = vm.execute(
@@ -393,6 +428,10 @@ def run(args) -> int:
             if _code == 0:
                 visible_green = True
                 break
+            candidate_attempts += 1
+            if candidate_attempts >= args.retry_per_candidate:
+                candidate_index += 1
+                candidate_attempts = 0
 
         hidden_ok, hidden_out = vm.verify(name, repo_mode=True)
         status = "passed" if hidden_ok else "failed"
@@ -452,6 +491,8 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir", default=str(
         ROOT / "data" / "terminal_tool_v54" / "rollout"))
     parser.add_argument("--max-attempts", type=int, default=4)
+    parser.add_argument("--retry-per-candidate", type=int, default=2,
+                        help="attempts per localizer candidate before moving on")
     parser.add_argument("--max-new", type=int, default=448)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--command-timeout", type=int, default=30)
