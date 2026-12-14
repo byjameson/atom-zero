@@ -45,6 +45,11 @@ SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing the complete requested function or method.
 No prose, no shell commands, no tests."""
 
+REGION_SYSTEM = """You are a senior Python engineer. Reply with exactly one
+```python fenced block containing ONLY the replacement statements for the
+selected code region. Do NOT return a function or class definition. No prose,
+no shell commands, no tests."""
+
 PLAN_PROMPT = """You are planning one repository change. Read the issue, the
 failing tests and the current code, then answer with 2-4 short sentences: what
 must change, which function(s) or method(s) implement it, and the key edge
@@ -655,7 +660,8 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "Task graph (requirements -> assertions/regions):\n"
             "<graph>\n" + graph_context[:3500] + "\n</graph>\n\n")
     return REWRITE_PROMPT.format(
-        system=SYSTEM, action=action, name=name, path=path,
+        system=(REGION_SYSTEM if action == "replace_region" else SYSTEM),
+        action=action, name=name, path=path,
         class_part=class_part, plan=plan, issue=issue[:3000],
         test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, previous_block=previous_block,
@@ -758,8 +764,16 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
     elif action == "add":
         new_text = add_function(old_text, name, block)
     elif action == "replace_region":
-        new_text = replace_region(
-            old_text, class_name, name, selector, block)
+        try:
+            new_text = replace_region(
+                old_text, class_name, name, selector, block)
+        except ValueError as exc:
+            if "full function" not in str(exc):
+                raise
+            if class_name:
+                new_text = add_method(old_text, class_name, name, block)
+            else:
+                new_text = replace_function(old_text, name, block)
     else:
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:

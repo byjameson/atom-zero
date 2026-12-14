@@ -43,16 +43,29 @@ def test_replace_region_preserves_class_and_compiles(tmp_path):
     compile(new_text, "m.py", "exec")
 
 
-def test_region_rejects_full_function_block(tmp_path):
+def test_region_full_function_falls_back(tmp_path):
     (tmp_path / "m.py").write_text(OLD, encoding="utf-8")
-    block = "```python\ndef context(self, max_chars):\n    return ''\n```"
-    try:
-        apply_edit(tmp_path, "replace_region", "m.py", "context", "C",
-                   block, selector="last_return")
-    except ValueError as exc:
-        assert "full function" in str(exc)
-    else:
-        raise AssertionError("full function block was accepted")
+    block = '''```python
+def context(self, max_chars):
+    if max_chars <= 0:
+        return ""
+    return "x"
+```'''
+    new_text = apply_edit(tmp_path, "replace_region", "m.py", "context", "C",
+                          block, selector="last_return")
+    assert 'return "x"' in new_text
+    assert "class C:" in new_text
+    compile(new_text, "m.py", "exec")
+
+
+def test_region_prompt_forbids_full_def():
+    from research.cava_function_agent import build_prompt
+
+    prompt = build_prompt(
+        "replace_region", "m.py", "context", "C", "issue", "plan",
+        "tests", "if kind:\n    pass", "error", selector="stmt:24")
+    assert "ONLY the replacement statements" in prompt
+    assert "region stmt:24" in prompt
 
 
 def test_shape_ignores_nested_helper_returns():
