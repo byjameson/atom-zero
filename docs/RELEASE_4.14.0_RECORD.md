@@ -44,21 +44,23 @@ claim in this release.
 
 | target | URL | verification |
 |---|---|---|
-| GitHub | pending | |
-| PyPI | pending | |
-| Hugging Face | pending | |
-| ModelScope.cn | pending | |
-| ModelScope.ai | pending | |
-| Site | pending | |
+| GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.14.0 | page 200, release tag present |
+| PyPI | https://pypi.org/project/atomzero/4.14.0/ | JSON 200, version 4.14.0 |
+| Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200, 4.14.0 note |
+| ModelScope.cn | https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200, 4.14.0 note |
+| ModelScope.ai | https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-correction-v25 | page 200, SPA title matches |
+| Site | https://byjameson.github.io/atom-zero/ | page 200, 23 x 4.14.0 |
+
+`gh-pages` deploy commit `1f21112`; main release commit `13fe224`.
 
 ## Social posts
 
-- dev.to: pending
-- X: pending
-- LinkedIn: pending
-- Reddit r/LLMDevs: pending
-- Reddit r/LocalLLM: pending
-- Medium: skipped while restricted
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/exact-answers-no-guessing-eight-deterministic-tools-in-a-15b-local-assistant-1ona
+- X: https://x.com/aigokhan/status/2132412849213296755
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7538178899944304641/
+- Reddit r/LLMDevs: https://www.reddit.com/r/LLMDevs/comments/1ykj88b/atom_zero_4140_eight_deterministic_tools_next_to/
+- Reddit r/LocalLLM: https://www.reddit.com/r/LocalLLM/comments/1ykj8td/atom_zero_4140_a_15b_local_assistant_with_eight/
+- Medium: skipped while restricted (per goal.txt, do not republish old versions)
 
 ## Claim boundary
 
