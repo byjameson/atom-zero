@@ -1,0 +1,42 @@
+{
+    "schema_version": 1,
+    "id": "5457b8cb-dc2d-402a-8483-d60fdf79c7bb",
+    "started_at": "2026-12-13T18:55:41.700613",
+    "updated_at": "2026-12-13T19:10:40.276599",
+    "finished_at": "2026-12-13T19:10:40.276599",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "atomzero__terminal-bench/terminal-bench-cpu-only": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0": [
+                            "wal-recovery-ordering__RL3cDLB",
+                            "html-js-filter__7BQ2SQv",
+                            "music-harmony__qnepT8d"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 22504,
+        "n_cache_tokens": null,
+        "n_output_tokens": 2559,
+        "cost_usd": null
+    }
+}
