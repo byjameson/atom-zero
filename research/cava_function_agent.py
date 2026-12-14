@@ -587,7 +587,8 @@ def function_source(text: str, name: str, class_name: str = "") -> str:
 
 def apply_edit(workspace: Path, action: str, path: str, name: str,
                class_name: str, block: str,
-               requires: tuple[str, ...] = ()) -> str:
+               requires: tuple[str, ...] = (),
+               require_new: tuple[str, ...] = ()) -> str:
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
@@ -598,12 +599,19 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:
         raise ValueError("edit produced no change")
+    new_source = function_source(new_text, name, class_name)
     if requires:
-        source = function_source(new_text, name, class_name)
-        missing = [item for item in requires if item not in source]
+        missing = [item for item in requires if item not in new_source]
         if missing:
             raise ValueError(
                 "required contract missing: " + ", ".join(missing))
+    if require_new:
+        old_source = function_source(old_text, name, class_name)
+        missing = [item for item in require_new
+                   if item not in new_source or item in old_source]
+        if missing:
+            raise ValueError(
+                "required new contract missing: " + ", ".join(missing))
     file.write_text(new_text, encoding="utf-8")
     return new_text
 
@@ -621,11 +629,14 @@ def main(argv=None) -> int:
     parser.add_argument("--add-method", action="append", default=[])
     parser.add_argument("--require", action="append", default=[],
                         help="substring that must appear in the generated body")
+    parser.add_argument("--require-new", action="append", default=[],
+                        help="substring that must be added by the edit")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
 
     requires = tuple(args.require)
+    require_new = tuple(args.require_new)
     last_errors: dict[tuple[str, str], str] = {}
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
@@ -696,7 +707,7 @@ def main(argv=None) -> int:
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             new_text = apply_edit(workspace, edit["action"], path, name,
-                                  class_name, block, requires)
+                                  class_name, block, requires, require_new)
             last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
@@ -736,7 +747,7 @@ def main(argv=None) -> int:
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
                 new_text = apply_edit(workspace, edit["action"], path, name,
-                                      class_name, block, requires)
+                                      class_name, block, requires, require_new)
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
             except Exception as exc:  # noqa: BLE001
