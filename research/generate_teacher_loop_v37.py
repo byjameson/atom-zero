@@ -97,11 +97,14 @@ SHOT = "cat buggy.py"
 
 
 def state_prompt(name: str, history: list[tuple[str, str]],
-                 style: str = "embedded", repo_mode: bool = False) -> str:
+                 style: str = "embedded", repo_mode: bool = False,
+                 plan_text: str = "") -> str:
     if repo_mode:
         history = [(command, output[:1500])
                    for command, output in history[-3:]]
     text = SYSTEM + "\n\nTask:\n" + task_prompt(name, repo_mode)
+    if plan_text:
+        text += "\n\nPlanner findings (deterministic):\n" + plan_text
     if history:
         text += "\n\nPrevious steps:\n" + "\n\n".join(
             f"Command:\n{command}\nOutput:\n{output}"
@@ -117,6 +120,72 @@ def state_prompt(name: str, history: list[tuple[str, str]],
 def run(cmd: list[str], timeout: int = 90) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=timeout)
+
+
+def build_repo_plan(vm, task_name: str, scaffold_outputs: dict[str, str],
+                    timeout: int) -> tuple[str, list[str]]:
+    """Deterministic file map: failing tests, traceback targets, file contents."""
+    find_out = scaffold_outputs.get(
+        "find . -maxdepth 3 -type f | sort | head -60", "")
+    pytest_out = scaffold_outputs.get(
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest -q", "")
+    files = [line.strip() for line in find_out.splitlines() if line.strip()]
+    files = [f[2:] if f.startswith("./") else f for f in files]
+
+    failing = []
+    for line in pytest_out.splitlines():
+        match = re.match(r"FAILED\s+(\S+)", line.strip())
+        if match:
+            failing.append(match.group(1))
+
+    targets: list[str] = []
+    for path, _line in re.findall(r"^([A-Za-z0-9_./-]+\.py):(\d+):",
+                                  pytest_out, re.M):
+        path = path[2:] if path.startswith("./") else path
+        if path.startswith("tests/") or path.startswith("test_"):
+            continue
+        if path in files and path not in targets:
+            targets.append(path)
+
+    if not targets:
+        for test in failing[:2]:
+            test_file = test.split("::")[0]
+            _code, out, _err = vm.execute(
+                task_name, f"cat {shlex.quote(test_file)}", timeout)
+            for module in re.findall(r"^(?:from|import)\s+([A-Za-z_][\w.]*)",
+                                     out, re.M):
+                parts = module.split(".")
+                candidates = ["/".join(parts) + ".py"]
+                if len(parts) > 1:
+                    candidates.append(parts[0] + "/__init__.py")
+                for candidate in candidates:
+                    if candidate in files and "tests/" not in candidate:
+                        if candidate not in targets:
+                            targets.append(candidate)
+                        break
+
+    targets = targets[:2]
+    parts = [
+        "Repository files: " + ", ".join(files[:30]),
+        "Test command: /home/byjameson/atom-zero/.venv/bin/python -m pytest -q",
+        "Failing tests: " + (", ".join(failing[:6]) or "see pytest output"),
+        "Likely source targets: " + (", ".join(targets) or "unknown"),
+        "Do not edit tests; fix the source modules.",
+    ]
+    for target in targets:
+        _code, out, _err = vm.execute(
+            task_name, f"cat {shlex.quote(target)}", timeout)
+        parts.append(f"\n--- {target} ---\n" + out[:2500])
+    seen: set[str] = set()
+    for test in failing[:2]:
+        test_file = test.split("::")[0]
+        if test_file in seen:
+            continue
+        seen.add(test_file)
+        _code, out, _err = vm.execute(
+            task_name, f"cat {shlex.quote(test_file)}", timeout)
+        parts.append(f"\n--- {test_file} ---\n" + out[:1500])
+    return "\n".join(parts), targets
 
 
 class VM:
@@ -307,6 +376,9 @@ def main(argv=None) -> int:
     parser.add_argument("--repo-mode", action="store_true",
                         help="repo-level scaffold: copy whole repo, discover "
                              "tests, run full pytest")
+    parser.add_argument("--planner", action="store_true",
+                        help="repo mode: build a deterministic file map and "
+                             "show target/test file contents")
     parser.add_argument("--command-timeout", type=int, default=30)
     parser.add_argument("--vm-user", default="byjameson")
     parser.add_argument("--vm-host", default="192.168.121.128")
@@ -375,11 +447,14 @@ def main(argv=None) -> int:
                     "output": seed_shown,
                     "ssh_error": seed_error,
                 })
+        plan_text = ""
         if args.repo_mode:
+            scaffold_outputs = {}
             for scaffold_cmd in REPO_SCAFFOLD:
                 code, out, err = vm.execute(
                     name, scaffold_cmd, args.command_timeout)
                 shown = out[:4000]
+                scaffold_outputs[scaffold_cmd] = shown
                 history.append((scaffold_cmd, shown))
                 setup_steps.append({
                     "command": scaffold_cmd,
@@ -387,13 +462,16 @@ def main(argv=None) -> int:
                     "output": shown,
                     "ssh_error": err,
                 })
+            if args.planner:
+                plan_text, _targets = build_repo_plan(
+                    vm, name, scaffold_outputs, args.command_timeout)
         steps = []
         marker_seen = False
         parse_error = None
         transport_error = None
         for turn in range(1, args.max_turns + 1):
             prompt = state_prompt(name, history, args.prompt_style,
-                                  args.repo_mode)
+                                  args.repo_mode, plan_text)
             raw = teacher_generate(model, tokenizer, prompt, args.max_new,
                                    args.temperature)
             command, error, extra, outside = parse_fenced(
@@ -468,6 +546,7 @@ def main(argv=None) -> int:
         trajectories.append({
             "task": name,
             "task_prompt": task_prompt(name, args.repo_mode),
+            "plan_text": plan_text,
             "system": SYSTEM,
             "prompt_style": args.prompt_style,
             "history_modes": "live",
