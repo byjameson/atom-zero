@@ -82,9 +82,12 @@ traceback targets, target/test contents): 0/3 again. v54 replaces shell output
 with a constrained python-function formatter (AST-validated application, four
 attempts): 0/3; the 3B repeats the same wrong function, and one repo was
 localized to the wrong function. v55 combines a **7B code model** with a
-test-name/body-first localizer and the formatter: **2/3** fresh repos repaired
-(bankkit, textpipe first try; mazelib mis-localized to the caller). Repo repair
-is now real; the remaining gap is call-graph localization.
+test-name/body-first localizer and the formatter: **2/3** fresh repos repaired.
+v56 adds call-graph/method descent: 1/3 (the 7B still needed a second try on
+some candidates). v57 adds **per-candidate retries**: **3/3** fresh repos,
+including a caller→helper fix (`pop_next → rank`) and a retry that descended
+from `next_workday` to `is_weekend`. Repo repair now works on the small
+holdouts; the remaining step is scale, not localization.
 
 ## Bottom line
 

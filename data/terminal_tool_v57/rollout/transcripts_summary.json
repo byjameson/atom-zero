@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "adapter": "",
+  "endpoint": "https://len-funeral-strengthening-imaging.trycloudflare.com",
+  "adapter_sha256": null,
+  "max_attempts": 6,
+  "max_new_tokens": 448,
+  "tasks": [
+    "matrixkit",
+    "queuekit",
+    "timekit"
+  ],
+  "passed": 3,
+  "failed": 0,
+  "status_counts": {
+    "passed": 3
+  },
+  "transcripts": 3,
+  "transcripts_path": "data\\terminal_tool_v57\\rollout\\transcripts.jsonl",
+  "transcripts_sha256": "55b9ce4478e963624f723a0269236185c0fd280d1be94495246a19293bd561dc",
+  "created_at": "2026-12-14T08:28:05Z"
+}
