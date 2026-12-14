@@ -86,8 +86,11 @@ test-name/body-first localizer and the formatter: **2/3** fresh repos repaired.
 v56 adds call-graph/method descent: 1/3 (the 7B still needed a second try on
 some candidates). v57 adds **per-candidate retries**: **3/3** fresh repos,
 including a caller→helper fix (`pop_next → rank`) and a retry that descended
-from `next_workday` to `is_weekend`. Repo repair now works on the small
-holdouts; the remaining step is scale, not localization.
+from `next_workday` to `is_weekend`. v58 scales to **6 multi-module repos:
+4/6**; the misses are `depsolve` (topological ordering rewrites failed) and
+`jsonptr` (localizer picked `walk` and the `parse_pointer` replies were not
+function-only blocks). Repo repair works on the larger set; the next priority
+is the planner/discovery Terminal-Bench agent.
 
 ## Bottom line
 

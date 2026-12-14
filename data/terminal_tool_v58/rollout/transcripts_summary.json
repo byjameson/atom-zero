@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "adapter": "",
+  "endpoint": "https://papers-push-nurse-con.trycloudflare.com",
+  "adapter_sha256": null,
+  "max_attempts": 6,
+  "max_new_tokens": 448,
+  "tasks": [
+    "depsolve",
+    "jsonptr",
+    "ratelimit",
+    "ringlog",
+    "semvercmp",
+    "slotplan"
+  ],
+  "passed": 4,
+  "failed": 2,
+  "status_counts": {
+    "failed": 2,
+    "passed": 4
+  },
+  "transcripts": 6,
+  "transcripts_path": "data\\terminal_tool_v58\\rollout\\transcripts.jsonl",
+  "transcripts_sha256": "e8d488749dfa34147a094e2dcf004bc73d8dd406a8fbe980686e804386ba9340",
+  "created_at": "2026-12-14T08:44:16Z"
+}
