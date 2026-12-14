@@ -24,6 +24,7 @@ Usage::
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -109,6 +110,22 @@ def _function_name(task) -> str:
 
 def _task_name(task) -> str:
     return str(task.get("name") or task.get("function") or "").strip()[:120]
+
+
+def _function_signature(function_source) -> str:
+    try:
+        tree = ast.parse(str(function_source or ""))
+    except SyntaxError:
+        return ""
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            return f"def {node.name}({ast.unparse(node.args)})"
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            for child in node.body:
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    return f"def {child.name}({ast.unparse(child.args)})"
+    return ""
 
 
 def _failures(result) -> list[dict]:
@@ -278,6 +295,9 @@ def prompt_for(task, attempt: int, memory=None, error: str = "") -> str:
         "Issue:",
         f"<issue>\n{_clean(issue, ISSUE_MAX)}\n</issue>",
     ]
+    signature = _function_signature(task.get("function_source"))
+    if signature:
+        lines.insert(2, f"Required signature: `{signature}`")
     if assertions:
         lines.append("Failing assertions:")
         lines.extend(f"- {item}" for item in assertions)

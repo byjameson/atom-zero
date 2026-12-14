@@ -688,6 +688,21 @@ def _arg_names(node) -> list[str]:
             (*args.posonlyargs, *args.args, *args.kwonlyargs)]
 
 
+def _own_return_count(node) -> int:
+    """Count returns in the function body, excluding nested defs/classes."""
+    total = 0
+    stack = list(getattr(node, "body", ()))
+    while stack:
+        item = stack.pop()
+        if isinstance(item, ast.Return):
+            total += 1
+        elif isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef,
+                               ast.Lambda, ast.ClassDef)):
+            continue
+        stack.extend(ast.iter_child_nodes(item))
+    return total
+
+
 def shape_problems(old_text: str, new_text: str, name: str,
                    class_name: str = "") -> list[str]:
     """Reject truncated replacements that lose return paths or signature."""
@@ -700,10 +715,8 @@ def shape_problems(old_text: str, new_text: str, name: str,
     problems: list[str] = []
     if _arg_names(old_node) != _arg_names(new_node):
         problems.append("signature changed")
-    old_returns = sum(1 for node in ast.walk(old_node)
-                      if isinstance(node, ast.Return))
-    new_returns = sum(1 for node in ast.walk(new_node)
-                      if isinstance(node, ast.Return))
+    old_returns = _own_return_count(old_node)
+    new_returns = _own_return_count(new_node)
     if new_returns < old_returns:
         problems.append(
             f"return paths decreased ({old_returns} -> {new_returns})")

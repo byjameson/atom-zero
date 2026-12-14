@@ -2,6 +2,7 @@ from research.cava_function_agent import (
     apply_edit,
     parse_region_targets,
     region_source,
+    shape_problems,
 )
 
 OLD = '''class C:
@@ -52,3 +53,21 @@ def test_region_rejects_full_function_block(tmp_path):
         assert "full function" in str(exc)
     else:
         raise AssertionError("full function block was accepted")
+
+
+def test_shape_ignores_nested_helper_returns():
+    old = '''def f(x):
+    def helper(y):
+        if not y:
+            return
+        return y
+    if not x:
+        return 0
+    return 1
+'''
+    new = '''def f(x):
+    if not x:
+        return 0
+    return 1
+'''
+    assert shape_problems(old, new, "f") == []
