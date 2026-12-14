@@ -1,0 +1,19 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 92.2,
+  "model_calls": 4,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v12_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/doc_memory.py:DocMemory.search:stmt:24"
+  ],
+  "diff_lines": 23,
+  "trace": "data\\cava_selfmaint_v12\\results\\t1\\trace.json"
+}

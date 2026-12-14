@@ -1,0 +1,23 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index 2885146b..6a9bce74 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -1618,9 +1618,15 @@ class DocMemory:
+             clauses.append("substr(source, 1, ?) = ?")
+             params.extend([len(source_prefix), source_prefix])
+         if kind:
+-            clauses.append(
+-                "source IN (SELECT source FROM doc_meta WHERE kind = ?)")
+-            params.append(kind)
++            if hasattr(doc_meta, 'kind') and doc_meta.kind:
++                clauses.append(
++                    "source IN (SELECT source FROM doc_meta WHERE kind = ?)"
++                )
++                params.append(kind)
++            else:
++                clauses.append("source IN (SELECT source FROM doc_meta WHERE kind = 'document'")
++        else:
++            clauses.append("source IN (SELECT source FROM doc_meta WHERE kind = 'document'")
+         sql = ("SELECT rowid, chunk, source, title, bm25(docs) AS score "
+                "FROM docs WHERE " + " AND ".join(clauses) +
+                " ORDER BY score LIMIT ?")
