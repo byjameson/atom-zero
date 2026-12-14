@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "adapter": "",
+  "endpoint": "https://owners-males-tin-oaks.trycloudflare.com",
+  "adapter_sha256": null,
+  "max_attempts": 4,
+  "max_new_tokens": 448,
+  "tasks": [
+    "bankkit",
+    "mazelib",
+    "textpipe"
+  ],
+  "passed": 2,
+  "failed": 1,
+  "status_counts": {
+    "passed": 2,
+    "failed": 1
+  },
+  "transcripts": 3,
+  "transcripts_path": "data\\terminal_tool_v55\\rollout\\transcripts.jsonl",
+  "transcripts_sha256": "cb12604305895e5f9b8890c2ec4e3d69485eb10b18aad538a68c05a30ee1eaae",
+  "created_at": "2026-12-14T08:02:38Z"
+}

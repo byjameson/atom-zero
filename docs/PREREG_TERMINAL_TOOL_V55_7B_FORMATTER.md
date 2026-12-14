@@ -47,5 +47,13 @@ harness/model smoke test only, not part of the score.
 One scored run, no reruns or cherry-picking. Transcripts:
 `data/terminal_tool_v55/rollout/`.
 
+## Run log addendum (before the scored run)
+
+A first launch omitted `--tasks-root` and therefore evaluated the already-seen
+v51 repos (3/3 with the 7B formatter). That run is **not** the gate; its output
+was moved to `data/terminal_tool_v55/smoke_v51_7b/`. The v55 repos were not
+touched by that run. The scored run below uses
+`--tasks-root data/terminal_tool_v55/repos` and the same frozen settings.
+
 No release, capability, safety or ASI/RSI claim. TB 4.1.0 remains 0/3 and held
 out.

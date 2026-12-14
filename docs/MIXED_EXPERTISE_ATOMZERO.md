@@ -81,8 +81,10 @@ v51: 0/3 and it exposed test tampering; v52 uses a pristine isolated verifier:
 traceback targets, target/test contents): 0/3 again. v54 replaces shell output
 with a constrained python-function formatter (AST-validated application, four
 attempts): 0/3; the 3B repeats the same wrong function, and one repo was
-localized to the wrong function. Repo repair needs a stronger code model and a
-test-name-based localizer, not more context.
+localized to the wrong function. v55 combines a **7B code model** with a
+test-name/body-first localizer and the formatter: **2/3** fresh repos repaired
+(bankkit, textpipe first try; mazelib mis-localized to the caller). Repo repair
+is now real; the remaining gap is call-graph localization.
 
 ## Bottom line
 
