@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "adapter": "tmp\\hf_v41\\v41_3b\\adapter",
+  "adapter_sha256": "11f0f15691a506fe6e794691a57cc2e5c40b9997f017a2013fcad43288b1f088",
+  "max_attempts": 2,
+  "max_new_tokens": 448,
+  "tasks": [
+    "textstat"
+  ],
+  "passed": 0,
+  "failed": 1,
+  "status_counts": {
+    "failed": 1
+  },
+  "transcripts": 1,
+  "transcripts_path": "data\\terminal_tool_v55\\smoke_v41b\\transcripts.jsonl",
+  "transcripts_sha256": "52e0b8be2bebe2f125649e5fb8f341ab8388021bd480aeddf0d81ef1f9c162fc",
+  "created_at": "2026-12-14T07:48:06Z"
+}

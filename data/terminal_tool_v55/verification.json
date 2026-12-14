@@ -1,0 +1,147 @@
+{
+  "all_ok": true,
+  "repos": [
+    {
+      "repo": "bankkit",
+      "tests": 6,
+      "buggy_function": "transfer_fee",
+      "failing_names_include_function": true,
+      "tree": [
+        "README.md",
+        "bankkit/__init__.py",
+        "bankkit/accounts.py",
+        "bankkit/ledger.py",
+        "bankkit/transfers.py",
+        "tests/test_accounts.py",
+        "tests/test_ledger.py",
+        "tests/test_transfers.py"
+      ],
+      "changed_modules": [
+        "bankkit/transfers.py"
+      ],
+      "bug": "`transfer_fee` keeps adding a fee for every tier the amount clears instead of stopping at the first matching tier, so 7500 is charged 225 cents instead of 75 and 12000 is charged 360 instead of 0. Fix: return the first matching tier's fee.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 4 passed in 0.25s",
+        "failed_tests": [
+          "tests/test_transfers.py::test_transfer_fee_uses_the_matching_tier",
+          "tests/test_transfers.py::test_transfer_fee_is_free_above_threshold"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.04s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "2e22ba183395eb8fda4c8da4d2dc59123da9ccda0bf65e4e03a3ad82e2b29ae9",
+          "bankkit/__init__.py": "613e879f45089097b610b2b6c478aa9f5dfe89f301981768a818e2196f659062",
+          "bankkit/accounts.py": "5a2cffe38cab1cced44e15ddd92200d25ca43a852aab4347acc786af5b8fcc82",
+          "bankkit/ledger.py": "48fba798c039ba3728afd7afb119834f4cf3812a5bc76de3fd56ea5ed48382a6",
+          "bankkit/transfers.py": "c74321af415f276d36f03884c2ab570afb89696aa8a34ed8eea3f99dca4542cf",
+          "tests/test_accounts.py": "a770c431045bf71d71fcaee21ff9676f47abd65209405a9c74072a4252732f08",
+          "tests/test_ledger.py": "5231e412116d0e7ceab800d46e332461fda4fb58b5da0b5ddfe403adeaf7f88a",
+          "tests/test_transfers.py": "89782122da6dc13dc4b2b46d9e865b1870bda96bab8529a171864c4e249dac2c"
+        },
+        "fixed": {
+          "bankkit/transfers.py": "9833a8b6bf409d1f60af1e9bc752f576f2d0f30faa0ef837d5cad245a9304c68"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "textpipe",
+      "tests": 4,
+      "buggy_function": "normalize",
+      "failing_names_include_function": true,
+      "tree": [
+        "README.md",
+        "tests/test_normalize.py",
+        "tests/test_tokens.py",
+        "textpipe/__init__.py",
+        "textpipe/normalize.py",
+        "textpipe/tokens.py"
+      ],
+      "changed_modules": [
+        "textpipe/normalize.py"
+      ],
+      "bug": "`normalize` lowercases only the first word and leaves later words with their original case, so tokenization returns mixed-case tokens. Fix: lowercase every word in the loop.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 2 passed in 0.28s",
+        "failed_tests": [
+          "tests/test_normalize.py::test_normalize_lowercases_every_word",
+          "tests/test_tokens.py::test_tokenize_handles_mixed_case"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.02s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "890bd4f67dfcd7e5945450856dc954aad0b20e4d4458f3df857f5e6636e33516",
+          "textpipe/__init__.py": "e777a4555fd51bc363c85a5adcd1be843551afa6049ec8ad0f7c51824f3eb255",
+          "textpipe/normalize.py": "d305bb52a679011763ad2742185c501c9fa9ddccd8f922fd32605ccbe7d71326",
+          "textpipe/tokens.py": "b1b916a87ac9ac57b8403f3f6b6fc12bd76de9368b8dc11a1cafcd79dc11ce6e",
+          "tests/test_normalize.py": "42d264003289c7d67e6164ab12bfb86b51f6f547b77fe44201470652516e49ef",
+          "tests/test_tokens.py": "9fe865cff2257cf975272a3c9e5343c629099543ab4a12c0b266155382058d56"
+        },
+        "fixed": {
+          "textpipe/normalize.py": "8f559eda83d0c6ea10bdccacb9530edf958704c96c3dee2baa9510566b63784b"
+        }
+      },
+      "ok": true
+    },
+    {
+      "repo": "mazelib",
+      "tests": 5,
+      "buggy_function": "open_neighbors",
+      "failing_names_include_function": false,
+      "tree": [
+        "README.md",
+        "mazelib/__init__.py",
+        "mazelib/maze.py",
+        "mazelib/solver.py",
+        "tests/test_maze.py",
+        "tests/test_solver.py"
+      ],
+      "changed_modules": [
+        "mazelib/solver.py"
+      ],
+      "bug": "`open_neighbors` counts out-of-bounds positions as open, so border cells appear to have extra neighbours and `dead_end_count` misses dead ends on the edge. Fix: skip out-of-bounds neighbours before counting.",
+      "original": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.39s",
+        "failed_tests": [
+          "tests/test_solver.py::test_single_exit_cells_on_border_rows",
+          "tests/test_solver.py::test_narrow_corridor_ends"
+        ]
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.04s",
+        "failed_tests": []
+      },
+      "hashes": {
+        "files": {
+          "README.md": "1dd745035dae1ada187af70924e078c1f649c96d4bc3445396fb7a1f65af44a0",
+          "mazelib/__init__.py": "b2a5e1a447152c98cd042ed284159e7fbf88511b905bb838698c43631323c673",
+          "mazelib/maze.py": "7f043949a8d44b06d89273f2179be9fb63f31f473b4bab7efa1da33b4726b3a6",
+          "mazelib/solver.py": "84a33437e3f19c3ad36c2368ae3d70bf307eecc30c58dd2ab1e06bc0c51cabe7",
+          "tests/test_maze.py": "a1f7e5240c875d9c41877e4ecb3e5fc4800a1e725312663e899a29b1c8d7d58c",
+          "tests/test_solver.py": "f1605f5f448e770f326147b482e7c7c85f4346edaeee3d41bc05785c13744a22"
+        },
+        "fixed": {
+          "mazelib/solver.py": "5a1f1195059ce4eb7dd54c84d7461d62343127c90c9f0d40bdd604aae3af2129"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "aafd159e72ba915ffae6e8f942517b6289e3e497321935b8ce80384537a15538",
+  "repo_file_count": 20,
+  "fixed_file_count": 3
+}
