@@ -46,14 +46,15 @@ frozen v39 mix on Colab (300 steps, final loss 0.0163, 291 tok/s). On the same
 | 1.5B + hint | 4/7 | 5/7 | 6/7 |
 | 3B plain | 1/7 | 1/7 | 0/7 |
 | **3B + hint** | **6/7** | **6/7** | **7/7** |
+| **1.5B v44 self-distill + hint** | **6/7** | **6/7** | **7/7** |
 
 Capacity alone barely helps; capacity plus the rewrite expert is the first
 configuration to clear 4/7. See `docs/PASS_TERMINAL_TOOL_V43_3B_HINT.md`.
 
 The same 3B+hint policy then solved **11/12** fresh multi-line v42 repair tasks
-(all heredoc, 4-6 turns). Those trajectories are frozen in
-`data/terminal_tool_v44/collect_3b_hint_v42/` and distilled into the 1.5B
-student under `docs/PREREG_TERMINAL_TOOL_V44_DISTILL.md`.
+(all heredoc, 4-6 turns). Those trajectories were distilled into the 1.5B
+student (`docs/PASS_TERMINAL_TOOL_V44_DISTILL.md`), which now matches the 3B
+teacher at 6/7 while remaining the 1.5B product model.
 
 ## Bottom line
 

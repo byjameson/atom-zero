@@ -1,0 +1,141 @@
+{
+  "transcripts": "data\\terminal_tool_v44\\rollout_hint\\transcripts.jsonl",
+  "tasks": 7,
+  "passed": 6,
+  "status_counts": {
+    "passed": 6,
+    "turn_limit": 1
+  },
+  "heredoc_tasks": [
+    "capitalize_first",
+    "drop_last",
+    "find_index",
+    "max_of_three",
+    "mean_ints",
+    "median_of_three",
+    "product_of_list"
+  ],
+  "rows": [
+    {
+      "task": "capitalize_first",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 3,
+        "marker": 1,
+        "pytest": 4
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 4,
+        "cat > buggy.py <<'PY' def capitalize_first(word): return word.capitalize() PY": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "drop_last",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 5,
+      "action_counts": {
+        "heredoc_edit": 2,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2,
+        "cat > buggy.py <<'PY' def drop_last(lst): if not lst: return [] return lst[:-1] PY": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "find_index",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 4,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "max_of_three",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 4,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "mean_ints",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 4,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    },
+    {
+      "task": "median_of_three",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 8,
+      "action_counts": {
+        "heredoc_edit": 4,
+        "pytest": 4
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 4,
+        "cat > buggy.py <<'PY' def median_of_three(a, b, c): if a <= b <= c or c <= b >= a: return b elif a <= c <= b or b <= a >= c: return a else: return c PY": 3
+      },
+      "final_verify_tail": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "task": "product_of_list",
+      "status": "passed",
+      "tests_passed": true,
+      "marker_seen": true,
+      "turns": 4,
+      "action_counts": {
+        "heredoc_edit": 1,
+        "marker": 1,
+        "pytest": 2
+      },
+      "used_heredoc": true,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest test_buggy.py -q": 2
+      },
+      "final_verify_tail": "3 passed in 0.00s"
+    }
+  ]
+}
