@@ -71,6 +71,7 @@ Issue:
 {issue}
 </issue>
 
+{helper_block}
 Failing tests:
 <tests>
 {test_text}
@@ -210,6 +211,22 @@ def localize(files: list[str], contents: dict[str, str],
                 ordered.append(key)
     return [(p, funcs[(p, n)], contents[p])
             for p, n in ordered if (p, n) in funcs]
+
+
+def helper_context(text: str, requires: tuple[str, ...]) -> str:
+    """Return the source of required helpers defined in the same file."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return ""
+    names = {item.split("(", 1)[0].strip() for item in requires}
+    chunks = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in names:
+            source = ast.get_source_segment(text, node)
+            if source:
+                chunks.append(source[:4000])
+    return "\n\n".join(chunks)
 
 
 def focus_code(text: str, name: str, class_name: str = "") -> str:
@@ -503,7 +520,8 @@ def parse_method_targets(values: list[str]) -> list[tuple[str, str, str]]:
 
 def build_prompt(action: str, path: str, name: str, class_name: str,
                  issue: str, plan: str, test_text: str, file_text: str,
-                 error: str, previous: str = "") -> str:
+                 error: str, previous: str = "",
+                 helper_source: str = "") -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -528,11 +546,17 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         previous_block = (
             "Previous rejected body (do not repeat it):\n"
             "<previous>\n" + previous[:4000] + "\n</previous>\n")
+    helper_block = ""
+    if helper_source.strip():
+        helper_block = (
+            "Required helper in this file (match its return shape):\n"
+            "<helper>\n" + helper_source[:4500] + "\n</helper>\n\n")
     return REWRITE_PROMPT.format(
         system=SYSTEM, action=action, name=name, path=path,
         class_part=class_part, plan=plan, issue=issue[:3000],
         test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, previous_block=previous_block,
+        helper_block=helper_block,
         contract=CONTRACT, signature_rule=rule, kind=kind)
 
 
@@ -660,7 +684,8 @@ def main(argv=None) -> int:
             prompt = build_prompt(edit["action"], path, name, class_name,
                                   issue, plan, test_text, file_text,
                                   error_text,
-                                  applied.get((path, name), ""))
+                                  applied.get((path, name), ""),
+                                  helper_context(file_text, requires))
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
@@ -698,7 +723,8 @@ def main(argv=None) -> int:
                 prompt = build_prompt(edit["action"], path, name, class_name,
                                       issue, plan, test_text, file_text,
                                       error_text,
-                                      applied.get((path, name), ""))
+                                      applied.get((path, name), ""),
+                                      helper_context(file_text, requires))
                 block = model(prompt, args.url)
                 applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
