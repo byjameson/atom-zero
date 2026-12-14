@@ -1,0 +1,40 @@
+{
+  "gate": "cava_selfmaint_v10",
+  "base_commit": "e5968f98",
+  "started_at": "2026-12-15T00:57:37",
+  "wall_seconds": 78.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 69.1,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: no fenced block with the requested function",
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v10_t1.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory._active_by_key",
+        "--require-new",
+        "rowid DESC"
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v10\\results\\t1\\trace.json"
+    }
+  ]
+}

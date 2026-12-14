@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..e98e440e 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -268,7 +268,7 @@ class ConversationMemory:
+     def _active_by_key(self, session_id: str, type: str, key: str):
+         return self.db.execute(
+             "SELECT * FROM records WHERE session_id=? AND type=? AND key=?"
+-            " AND valid_to IS NULL ORDER BY valid_from DESC LIMIT 1",
++            " AND valid_to IS NULL ORDER BY valid_from DESC, rowid DESC LIMIT 1",
+             (session_id, type, key)).fetchone()
+ 
+     def _fts_insert(self, record_id: str, key: str, value: str,
