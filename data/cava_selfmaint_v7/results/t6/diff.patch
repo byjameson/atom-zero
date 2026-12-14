@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..eb249262 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,10 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def event_texts(self, session_id: str) -> list[str]:
++            cursor = self.db.execute(
++                "SELECT text FROM events WHERE session_id=? ORDER BY rowid",
++                (session_id,)
++            )
++            return [row['text'] for row in cursor.fetchall()]

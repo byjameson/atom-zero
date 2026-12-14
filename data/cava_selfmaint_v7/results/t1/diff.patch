@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index 41978ed2..8b0d7938 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -135,3 +135,8 @@ def rank_tasks(records: list[dict], *,
+     scored.sort(key=lambda row: (
+         -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+     return scored
++
++def ranked_values(records: list[dict]) -> list[str]:
++    """Return the `value` strings in ranked order based on task scores."""
++    scored_records = rank_tasks(records)
++    return [record["value"] for record in scored_records]

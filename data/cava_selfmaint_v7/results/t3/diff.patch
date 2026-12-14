@@ -1,0 +1,24 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index 2885146b..8e025953 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -2360,3 +2360,19 @@ def main(argv=None):
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def hit_titles(hits):
++    """
++    Return the sorted unique non-empty title strings from a list of hit dicts.
++    Missing, None and non-string titles are ignored.
++    An empty list returns [].
++    """
++    # Filter out missing, None, and non-string titles
++    filtered_titles = [
++        item['title'] for item in hits if isinstance(item.get('title'), str) and item['title']
++    ]
++    
++    # Sort the remaining unique titles
++    unique_sorted_titles = sorted(set(filtered_titles))
++    
++    return unique_sorted_titles

@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed7..bfabc018 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -352,3 +352,9 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def claim_count(text):
++    if len(text) < 5:
++        return 0
++    claims = extract_claims(text)
++    return len(claims)

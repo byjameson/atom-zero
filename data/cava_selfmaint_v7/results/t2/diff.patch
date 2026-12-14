@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..35d10ea0 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,10 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def superseded_values(self, session_id: str) -> list[str]:
++        rows = self.db.execute(
++            "SELECT value FROM records WHERE session_id=? AND state='superseded' ORDER BY id",
++            (session_id,)
++        ).fetchall()
++        return [row["value"] for row in rows]

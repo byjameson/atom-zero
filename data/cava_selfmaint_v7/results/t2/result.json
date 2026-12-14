@@ -1,0 +1,20 @@
+{
+  "task": "t2",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 66.8,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: no fenced block with the requested function",
+    "ValueError: no fenced block with the requested function"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v7_t2.py -q",
+  "targets": [
+    "--add-method",
+    "src/atomzero/conversation_memory.py:ConversationMemory.superseded_values"
+  ],
+  "diff_lines": 15,
+  "trace": "data\\cava_selfmaint_v7\\results\\t2\\trace.json"
+}
