@@ -78,10 +78,11 @@ Three small repos (storekit, textstat, gridworld) with 2 failing tests each.
 
 v51: 0/3 and it exposed test tampering; v52 uses a pristine isolated verifier:
 0/3, all turn limits, no OOM. v53 adds a deterministic planner (failing tests,
-traceback targets, target/test contents): 0/3 again. The planner picks the right
-modules, but the 3B policy still applies unrelated `sed` edits and loops. Repo
-repair needs a constrained edit/repair formatter or a stronger model, not more
-context.
+traceback targets, target/test contents): 0/3 again. v54 replaces shell output
+with a constrained python-function formatter (AST-validated application, four
+attempts): 0/3; the 3B repeats the same wrong function, and one repo was
+localized to the wrong function. Repo repair needs a stronger code model and a
+test-name-based localizer, not more context.
 
 ## Bottom line
 
