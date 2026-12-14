@@ -1,0 +1,175 @@
+{
+  "all_ok": true,
+  "split": "holdout",
+  "code": [
+    {
+      "task": "morse_decode",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 1 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.03s"
+      },
+      "added_lines": 17,
+      "ok": true
+    },
+    {
+      "task": "template_render",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.16s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s"
+      },
+      "added_lines": 17,
+      "ok": true
+    },
+    {
+      "task": "scrabble_score",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 1 passed in 0.18s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s"
+      },
+      "added_lines": 11,
+      "ok": true
+    },
+    {
+      "task": "luhn_check",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 2 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s"
+      },
+      "added_lines": 13,
+      "ok": true
+    },
+    {
+      "task": "clock_angle",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 2 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s"
+      },
+      "added_lines": 6,
+      "ok": true
+    },
+    {
+      "task": "pascal_row",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 1 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.02s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "gray_code",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 3 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s"
+      },
+      "added_lines": 7,
+      "ok": true
+    },
+    {
+      "task": "collatz_steps",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.03s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "next_permutation",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 5 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "8 passed in 0.05s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "dutch_flag",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 3 passed in 0.17s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.04s"
+      },
+      "added_lines": 15,
+      "ok": true
+    },
+    {
+      "task": "stock_profit",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 2 passed in 0.14s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "tic_tac_toe_winner",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 2 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.03s"
+      },
+      "added_lines": 11,
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "de42e0671e57a7e8316a30797d1f1dc30c6edce952c67a4049f8b8bc37e61269"
+}

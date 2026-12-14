@@ -1,0 +1,29 @@
+{
+  "version": "v49-dagger-mix",
+  "created_at": "2026-12-14T05:49:26Z",
+  "base_mix": "data/terminal_tool_v47/train_mix.jsonl",
+  "base_rows": 368,
+  "dagger_rows": 85,
+  "dagger_source": "data/terminal_tool_v49/dagger_rows.jsonl",
+  "dagger_sha256": "4ce5429141711aacfb81a9c4ff34a78c0009351ae8cf52671a2f7a828384d09f",
+  "rows": 453,
+  "sha256": "59dbf17dae67ceef0fbb2c5219012a1a9b4569e6af791c993f72ff80b8361419",
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "init_adapter": "tmp/hf_v44b/v44_1p5b/adapter",
+    "kl_ref": "tmp/hf_v44b/v44_1p5b/adapter",
+    "steps": 300,
+    "seq": 512,
+    "batch": 1,
+    "grad_accum": 8,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 78,
+    "load_4bit": true,
+    "hardware": "free Colab T4"
+  }
+}

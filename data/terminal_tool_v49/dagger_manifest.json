@@ -1,0 +1,17 @@
+{
+  "version": "v49-dagger",
+  "student_transcripts": "data/terminal_tool_v44/rollout_v45_holdout/transcripts.jsonl",
+  "student_transcripts_sha256": "4979b966d09c5fe684908b6545e16b2210d9393a951d38e960e34c2671ad233d",
+  "teacher_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "teacher_adapter": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\hf_v41\\v41_3b\\adapter",
+  "teacher_adapter_sha256": "11f0f15691a506fe6e794691a57cc2e5c40b9997f017a2013fcad43288b1f088",
+  "max_new_tokens": 192,
+  "states_total": 86,
+  "states": 86,
+  "kept": 85,
+  "parse_errors": 1,
+  "changed": 51,
+  "same": 34,
+  "path": "data/terminal_tool_v49/dagger_rows.jsonl",
+  "sha256": "4ce5429141711aacfb81a9c4ff34a78c0009351ae8cf52671a2f7a828384d09f"
+}
