@@ -1,0 +1,45 @@
+{
+  "version": "v47-distill-v45",
+  "created_at": "2026-12-14T02:34:18Z",
+  "base_mix": "data/terminal_tool_v44/train_mix.jsonl",
+  "base_rows": 340,
+  "v45_transcripts": "data/terminal_tool_v41/rollout_v45_3b/transcripts.jsonl",
+  "v45_transcripts_sha256": "f8049402fa7b0cead7fc70eb8005bc6355adbbd47a5dd191565d1ccacd064669",
+  "v45_passed_tasks": [
+    "anagram_groups",
+    "count_paths",
+    "evaluate_rpn",
+    "index_words",
+    "next_greater",
+    "word_wrap"
+  ],
+  "appended_rows": 28,
+  "appended_by_task": {
+    "anagram_groups": 4,
+    "count_paths": 4,
+    "evaluate_rpn": 4,
+    "index_words": 6,
+    "next_greater": 4,
+    "word_wrap": 6
+  },
+  "rows": 368,
+  "sha256": "4cf07a28b6b3acd378ae5bf70bcf6abe307074ac83eb081a2d3f68944a9e59a7",
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "init_adapter": "tmp/hf_v44b/v44_1p5b/adapter",
+    "kl_ref": "tmp/hf_v44b/v44_1p5b/adapter",
+    "steps": 300,
+    "seq": 512,
+    "batch": 1,
+    "grad_accum": 8,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 76,
+    "load_4bit": true,
+    "hardware": "free Colab T4"
+  }
+}
