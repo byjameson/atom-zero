@@ -536,8 +536,28 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         contract=CONTRACT, signature_rule=rule, kind=kind)
 
 
+def function_source(text: str, name: str, class_name: str = "") -> str:
+    """Return the source of one top-level function or class method."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return ""
+    if class_name:
+        for node in tree.body:
+            if isinstance(node, ast.ClassDef) and node.name == class_name:
+                for child in node.body:
+                    if isinstance(child, ast.FunctionDef) and child.name == name:
+                        return ast.get_source_segment(text, child) or ""
+        return ""
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return ast.get_source_segment(text, node) or ""
+    return ""
+
+
 def apply_edit(workspace: Path, action: str, path: str, name: str,
-               class_name: str, block: str) -> str:
+               class_name: str, block: str,
+               requires: tuple[str, ...] = ()) -> str:
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
@@ -548,6 +568,12 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:
         raise ValueError("edit produced no change")
+    if requires:
+        source = function_source(new_text, name, class_name)
+        missing = [item for item in requires if item not in source]
+        if missing:
+            raise ValueError(
+                "required contract missing: " + ", ".join(missing))
     file.write_text(new_text, encoding="utf-8")
     return new_text
 
@@ -563,10 +589,14 @@ def main(argv=None) -> int:
     parser.add_argument("--replace", action="append", default=[])
     parser.add_argument("--add", action="append", default=[])
     parser.add_argument("--add-method", action="append", default=[])
+    parser.add_argument("--require", action="append", default=[],
+                        help="substring that must appear in the generated body")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
 
+    requires = tuple(args.require)
+    last_errors: dict[tuple[str, str], str] = {}
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
     test_text = focused_test_text(workspace, args.test_cmd)
@@ -623,20 +653,26 @@ def main(argv=None) -> int:
         class_name = edit.get("class_name", "")
         file_text = contents.get(path, "")
         try:
+            error_text = baseline["output"]
+            if (path, name) in last_errors:
+                error_text += ("\nEDIT ERROR:\n"
+                               + last_errors[(path, name)])
             prompt = build_prompt(edit["action"], path, name, class_name,
                                   issue, plan, test_text, file_text,
-                                  baseline["output"],
+                                  error_text,
                                   applied.get((path, name), ""))
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             new_text = apply_edit(workspace, edit["action"], path, name,
-                                  class_name, block)
+                                  class_name, block, requires)
+            last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
             steps.append({"phase": "edit", **edit, "passed": result["passed"],
                           "output": result["output"][-1500:]})
         except Exception as exc:  # noqa: BLE001
+            last_errors[(path, name)] = f"{type(exc).__name__}: {exc}"
             steps.append({"phase": "edit", **edit,
                           "error": f"{type(exc).__name__}: {exc}"})
     result = run_tests(workspace, args.test_cmd)
@@ -655,18 +691,24 @@ def main(argv=None) -> int:
             class_name = edit.get("class_name", "")
             file_text = (workspace / path).read_text(encoding="utf-8-sig")
             try:
+                error_text = result["output"]
+                if (path, name) in last_errors:
+                    error_text += ("\nEDIT ERROR:\n"
+                                   + last_errors[(path, name)])
                 prompt = build_prompt(edit["action"], path, name, class_name,
                                       issue, plan, test_text, file_text,
-                                      result["output"],
+                                      error_text,
                                       applied.get((path, name), ""))
                 block = model(prompt, args.url)
                 applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
                 new_text = apply_edit(workspace, edit["action"], path, name,
-                                      class_name, block)
+                                      class_name, block, requires)
+                last_errors.pop((path, name), None)
                 contents[path] = new_text
             except Exception as exc:  # noqa: BLE001
+                last_errors[(path, name)] = f"{type(exc).__name__}: {exc}"
                 steps.append({"phase": "repair", **edit,
                               "error": f"{type(exc).__name__}: {exc}"})
         result = run_tests(workspace, args.test_cmd)
