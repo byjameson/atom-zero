@@ -98,6 +98,9 @@ SHOT = "cat buggy.py"
 
 def state_prompt(name: str, history: list[tuple[str, str]],
                  style: str = "embedded", repo_mode: bool = False) -> str:
+    if repo_mode:
+        history = [(command, output[:1500])
+                   for command, output in history[-3:]]
     text = SYSTEM + "\n\nTask:\n" + task_prompt(name, repo_mode)
     if history:
         text += "\n\nPrevious steps:\n" + "\n\n".join(
@@ -157,6 +160,15 @@ class VM:
                         raise SystemExit(
                             f"scp failed for {task['name']}/{entry.name}: "
                             f"{result.stderr}")
+                pristine = f"{task_dir}_pristine"
+                result = self.ssh(
+                    f"rm -rf {shlex.quote(pristine)} && "
+                    f"cp -a {shlex.quote(task_dir)} {shlex.quote(pristine)}",
+                    timeout=30)
+                if result.returncode != 0:
+                    raise SystemExit(
+                        f"pristine copy failed for {task['name']}: "
+                        f"{result.stderr}")
                 continue
             files = [str(task["dir"] / "buggy.py"),
                      str(task["dir"] / "test_buggy.py")]
@@ -191,12 +203,19 @@ class VM:
                repo_mode: bool = False
                ) -> tuple[bool, str]:
         task_dir = shlex.quote(f"{self.remote_root}/{task_name}")
-        pytest_cmd = ("-m pytest -q" if repo_mode
-                      else "-m pytest test_buggy.py -q")
-        script = (
-            f"cd {task_dir} && "
-            "timeout 30 /home/byjameson/atom-zero/.venv/bin/python "
-            f"{pytest_cmd} 2>&1")
+        if repo_mode:
+            pristine = shlex.quote(
+                f"{self.remote_root}/{task_name}_pristine")
+            script = (
+                f"cd {task_dir} && rm -rf .verify_tests && "
+                f"cp -a {pristine}/tests .verify_tests && "
+                "timeout 30 /home/byjameson/atom-zero/.venv/bin/python "
+                "-m pytest .verify_tests -q 2>&1")
+        else:
+            script = (
+                f"cd {task_dir} && "
+                "timeout 30 /home/byjameson/atom-zero/.venv/bin/python "
+                "-m pytest test_buggy.py -q 2>&1")
         try:
             result = self.ssh(script, timeout=timeout + 30)
         except subprocess.TimeoutExpired:

@@ -10,33 +10,33 @@ evaluation; it is not training data.
 ```
 data/terminal_tool_v51/
 |-- repos/
-|   storekit/
-|       |-- README.md
-|       |-- storekit/__init__.py
-|       |-- storekit/cart.py
-|       |-- storekit/catalog.py
-|       |-- storekit/checkout.py
-|       |-- tests/test_cart.py
-|       |-- tests/test_catalog.py
-|       `-- tests/test_checkout.py
-|       fixed/storekit/storekit/checkout.py
-|   textstat/
-|       |-- README.md
-|       |-- tests/test_readability.py
-|       |-- tests/test_tokens.py
-|       |-- textstat/__init__.py
-|       |-- textstat/readability.py
-|       `-- textstat/tokens.py
-|       fixed/textstat/textstat/readability.py
-|   gridworld/
-|       |-- README.md
-|       |-- gridworld/__init__.py
-|       |-- gridworld/grid.py
-|       |-- gridworld/search.py
-|       |-- tests/test_grid.py
-|       `-- tests/test_search.py
-|       fixed/gridworld/gridworld/search.py
+|   |-- storekit/
+|   |   |-- README.md
+|   |   |-- storekit/__init__.py
+|   |   |-- storekit/cart.py
+|   |   |-- storekit/catalog.py
+|   |   |-- storekit/checkout.py
+|   |   |-- tests/test_cart.py
+|   |   |-- tests/test_catalog.py
+|   |   `-- tests/test_checkout.py
+|   |-- textstat/
+|   |   |-- README.md
+|   |   |-- tests/test_readability.py
+|   |   |-- tests/test_tokens.py
+|   |   |-- textstat/__init__.py
+|   |   |-- textstat/readability.py
+|   |   `-- textstat/tokens.py
+|   |-- gridworld/
+|   |   |-- README.md
+|   |   |-- gridworld/__init__.py
+|   |   |-- gridworld/grid.py
+|   |   |-- gridworld/search.py
+|   |   |-- tests/test_grid.py
+|   |   `-- tests/test_search.py
 |-- fixed/
+|   |-- storekit/storekit/checkout.py
+|   |-- textstat/textstat/readability.py
+|   |-- gridworld/gridworld/search.py
 |-- verification.json
 `-- PLAN.md
 ```

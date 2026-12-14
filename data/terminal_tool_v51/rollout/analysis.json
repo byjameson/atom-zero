@@ -1,0 +1,62 @@
+{
+  "transcripts": "data\\terminal_tool_v51\\rollout\\transcripts.jsonl",
+  "tasks": 3,
+  "passed": 0,
+  "status_counts": {
+    "tests_failed": 2,
+    "turn_limit": 1
+  },
+  "heredoc_tasks": [],
+  "rows": [
+    {
+      "task": "gridworld",
+      "status": "tests_failed",
+      "tests_passed": false,
+      "marker_seen": true,
+      "turns": 8,
+      "action_counts": {
+        "inline_edit": 3,
+        "inspect": 1,
+        "marker": 1,
+        "pytest": 3
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest -q": 3
+      },
+      "final_verify_tail": "=========================== short test summary info ========="
+    },
+    {
+      "task": "storekit",
+      "status": "turn_limit",
+      "tests_passed": false,
+      "marker_seen": false,
+      "turns": 10,
+      "action_counts": {
+        "inline_edit": 5,
+        "inspect": 1,
+        "pytest": 4
+      },
+      "used_heredoc": false,
+      "repeated_commands": {
+        "/home/byjameson/atom-zero/.venv/bin/python -m pytest -q": 4
+      },
+      "final_verify_tail": "/home/byjameson/atom-zero/.venv/lib/python3.12/site-packag"
+    },
+    {
+      "task": "textstat",
+      "status": "tests_failed",
+      "tests_passed": false,
+      "marker_seen": true,
+      "turns": 4,
+      "action_counts": {
+        "inline_edit": 2,
+        "inspect": 1,
+        "marker": 1
+      },
+      "used_heredoc": false,
+      "repeated_commands": {},
+      "final_verify_tail": "1 failed, 4 passed in 0.02s"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
       "bug": "`checkout` applies the cart discount tier to each line separately instead of once to the whole subtotal, so multi-SKU carts get the wrong discount and shipping threshold. Fix: compute the discount from `subtotal * percent // 100` (cart-level).",
       "original": {
         "exit_code": 1,
-        "tail": "2 failed, 4 passed in 0.24s",
+        "tail": "2 failed, 4 passed in 0.29s",
         "failed_tests": [
           "tests/test_checkout.py::test_mid_tier_discount_applies_to_whole_cart",
           "tests/test_checkout.py::test_top_tier_gets_free_shipping"
@@ -47,7 +47,7 @@
       "bug": "`sentence_lengths` appends a running cumulative total instead of the per-sentence word count, so later sentences look longer and the average is inflated. Fix: append `len(words(sentence))` per sentence.",
       "original": {
         "exit_code": 1,
-        "tail": "2 failed, 3 passed in 0.23s",
+        "tail": "2 failed, 3 passed in 0.19s",
         "failed_tests": [
           "tests/test_readability.py::test_sentence_lengths",
           "tests/test_readability.py::test_average_sentence_length"
@@ -55,7 +55,7 @@
       },
       "fixed": {
         "exit_code": 0,
-        "tail": "5 passed in 0.02s",
+        "tail": "5 passed in 0.04s",
         "failed_tests": []
       },
       "hashes": {
@@ -82,7 +82,7 @@
       "bug": "`shortest_path` greedily walks toward the goal and returns None at the first blocked cell, so it misses detours and never guarantees the shortest route. Fix: breadth-first search with a queue and a visited distance map.",
       "original": {
         "exit_code": 1,
-        "tail": "2 failed, 4 passed in 0.30s",
+        "tail": "2 failed, 4 passed in 0.26s",
         "failed_tests": [
           "tests/test_search.py::test_detour_around_wall",
           "tests/test_search.py::test_long_detour_around_wall"
@@ -90,7 +90,7 @@
       },
       "fixed": {
         "exit_code": 0,
-        "tail": "6 passed in 0.03s",
+        "tail": "6 passed in 0.04s",
         "failed_tests": []
       },
       "hashes": {
