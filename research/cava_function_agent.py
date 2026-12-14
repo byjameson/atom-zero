@@ -28,6 +28,7 @@ import os
 import re
 import shlex
 import sys
+import textwrap
 import time
 from pathlib import Path
 
@@ -39,6 +40,8 @@ for path in (ROOT, ROOT / "src"):
         sys.path.insert(0, str(path))
 
 from atomzero import sandbox  # noqa: E402
+
+from research.task_graph import build_graph  # noqa: E402
 
 SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing the complete requested function or method.
@@ -71,6 +74,7 @@ Issue:
 {issue}
 </issue>
 
+{graph_block}
 {helper_block}
 Failing tests:
 <tests>
@@ -524,10 +528,92 @@ def parse_method_targets(values: list[str]) -> list[tuple[str, str, str]]:
     return out
 
 
+def parse_region_targets(values: list[str]) -> list[tuple[str, str, str, str]]:
+    out = []
+    for value in values:
+        path, _, rest = value.partition(":")
+        target, _, selector = rest.partition(":")
+        if not path or not target or not selector:
+            raise SystemExit(f"bad region target: {value}")
+        if "." in target:
+            class_name, name = target.split(".", 1)
+        else:
+            class_name, name = "", target
+        out.append((path, class_name, name, selector))
+    return out
+
+
+def _region_statement(text: str, class_name: str, name: str, selector: str):
+    node = _function_node(text, name, class_name)
+    if node is None:
+        raise ValueError(f"function not found: {name}")
+    body = node.body
+    if selector == "last_return":
+        matches = [stmt for stmt in body if isinstance(stmt, ast.Return)]
+        if not matches:
+            raise ValueError(f"no return statement in {name}")
+        return matches[-1]
+    kind, _, raw_index = selector.partition(":")
+    if kind == "stmt":
+        index = int(raw_index)
+        if not 1 <= index <= len(body):
+            raise ValueError(f"statement index out of range: {selector}")
+        return body[index - 1]
+    wanted = {"return": ast.Return, "if": ast.If}.get(kind)
+    if wanted is not None:
+        matches = [stmt for stmt in body if isinstance(stmt, wanted)]
+        index = int(raw_index)
+        if not 1 <= index <= len(matches):
+            raise ValueError(f"region index out of range: {selector}")
+        return matches[index - 1]
+    raise ValueError(f"unknown region selector: {selector}")
+
+
+def region_source(text: str, class_name: str, name: str,
+                  selector: str) -> str:
+    statement = _region_statement(text, class_name, name, selector)
+    return ast.get_source_segment(text, statement) or ""
+
+
+def extract_region_block(raw: str) -> str:
+    blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", str(raw),
+                        re.DOTALL | re.IGNORECASE)
+    body = blocks[0] if blocks else str(raw)
+    body = textwrap.dedent(body.replace("\ufeff", "")).strip()
+    if not body:
+        raise ValueError("empty region block")
+    try:
+        tree = ast.parse(body)
+    except SyntaxError as exc:
+        raise ValueError(f"region block does not parse: {exc}") from exc
+    if any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                             ast.ClassDef)) for node in tree.body):
+        raise ValueError(
+            "region block must contain statements, not a full function/class")
+    return body
+
+
+def replace_region(text: str, class_name: str, name: str,
+                   selector: str, raw: str) -> str:
+    statement = _region_statement(text, class_name, name, selector)
+    block = extract_region_block(raw)
+    indent = " " * statement.col_offset
+    replacement = [
+        (indent + line) if line.strip() else ""
+        for line in block.splitlines()]
+    lines = text.splitlines(True)
+    lines[statement.lineno - 1:statement.end_lineno] = [
+        line + "\n" for line in replacement]
+    new_text = "".join(lines)
+    ast.parse(new_text)
+    return new_text
+
+
 def build_prompt(action: str, path: str, name: str, class_name: str,
                  issue: str, plan: str, test_text: str, file_text: str,
                  error: str, previous: str = "",
-                 helper_source: str = "") -> str:
+                 helper_source: str = "", graph_context: str = "",
+                 selector: str = "") -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -536,6 +622,11 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         rule = "Define the new top-level function exactly once."
         kind = "function"
         class_part = ""
+    elif action == "replace_region":
+        rule = ("Return only the replacement statements for the selected "
+                "region; the harness adds indentation.")
+        kind = "statement block"
+        class_part = f" (region {selector})"
     else:
         rule = ("Return the method definition starting with `def`; the harness "
                 "adds the class indentation.")
@@ -546,7 +637,8 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         if "assert" in line.lower())[-1500:]
     error_block = (f"FAILING ASSERTIONS (must all pass):\n{assertions}\n\n"
                    f"FULL TEST OUTPUT:\n{error[-2000:]}")
-    relevant = focus_code(file_text, name, class_name)
+    relevant = (file_text[:6000] if action == "replace_region"
+                else focus_code(file_text, name, class_name))
     previous_block = ""
     if previous.strip():
         previous_block = (
@@ -557,12 +649,17 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         helper_block = (
             "Required helper in this file (match its return shape):\n"
             "<helper>\n" + helper_source[:4500] + "\n</helper>\n\n")
+    graph_block = ""
+    if graph_context.strip():
+        graph_block = (
+            "Task graph (requirements -> assertions/regions):\n"
+            "<graph>\n" + graph_context[:3500] + "\n</graph>\n\n")
     return REWRITE_PROMPT.format(
         system=SYSTEM, action=action, name=name, path=path,
         class_part=class_part, plan=plan, issue=issue[:3000],
         test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, previous_block=previous_block,
-        helper_block=helper_block,
+        helper_block=helper_block, graph_block=graph_block,
         contract=CONTRACT, signature_rule=rule, kind=kind)
 
 
@@ -639,13 +736,17 @@ def function_source(text: str, name: str, class_name: str = "") -> str:
 def apply_edit(workspace: Path, action: str, path: str, name: str,
                class_name: str, block: str,
                requires: tuple[str, ...] = (),
-               require_new: tuple[str, ...] = ()) -> str:
+               require_new: tuple[str, ...] = (),
+               selector: str = "") -> str:
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
         new_text = replace_function(old_text, name, block)
     elif action == "add":
         new_text = add_function(old_text, name, block)
+    elif action == "replace_region":
+        new_text = replace_region(
+            old_text, class_name, name, selector, block)
     else:
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:
@@ -681,6 +782,8 @@ def main(argv=None) -> int:
     parser.add_argument("--replace", action="append", default=[])
     parser.add_argument("--add", action="append", default=[])
     parser.add_argument("--add-method", action="append", default=[])
+    parser.add_argument("--replace-region", action="append", default=[],
+                        help="path:Function|Class.method:selector")
     parser.add_argument("--require", action="append", default=[],
                         help="substring that must appear in the generated body")
     parser.add_argument("--require-new", action="append", default=[],
@@ -739,6 +842,10 @@ def main(argv=None) -> int:
     for path, cls, name in parse_method_targets(args.add_method):
         edits.append({"action": "add_method", "path": path,
                       "class_name": cls, "name": name})
+    for path, cls, name, selector in parse_region_targets(args.replace_region):
+        edits.append({"action": "replace_region", "path": path,
+                      "class_name": cls, "name": name,
+                      "selector": selector})
 
     if not edits:
         steps.append({"phase": "plan", "error": "no targets"})
@@ -746,22 +853,36 @@ def main(argv=None) -> int:
         path = edit["path"]
         name = edit["name"]
         class_name = edit.get("class_name", "")
-        file_text = contents.get(path, "")
+        selector = edit.get("selector", "")
+        full_text = contents.get(path, "")
+        if edit["action"] == "replace_region":
+            try:
+                file_text = region_source(
+                    full_text, class_name, name, selector)
+            except Exception:  # noqa: BLE001
+                file_text = full_text
+        else:
+            file_text = full_text
         try:
             error_text = baseline["output"]
             if (path, name) in last_errors:
                 error_text += ("\nEDIT ERROR:\n"
                                + last_errors[(path, name)])
+            graph_context = build_graph(
+                issue, test_text, full_text, error_text,
+                requires, require_new)["context"]
             prompt = build_prompt(edit["action"], path, name, class_name,
                                   issue, plan, test_text, file_text,
                                   error_text,
                                   applied.get((path, name), ""),
-                                  helper_context(file_text, requires))
+                                  helper_context(full_text, requires),
+                                  graph_context, selector)
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             new_text = apply_edit(workspace, edit["action"], path, name,
-                                  class_name, block, requires, require_new)
+                                  class_name, block, requires, require_new,
+                                  selector)
             last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
@@ -785,23 +906,37 @@ def main(argv=None) -> int:
             path = edit["path"]
             name = edit["name"]
             class_name = edit.get("class_name", "")
-            file_text = (workspace / path).read_text(encoding="utf-8-sig")
+            selector = edit.get("selector", "")
+            full_text = (workspace / path).read_text(encoding="utf-8-sig")
+            if edit["action"] == "replace_region":
+                try:
+                    file_text = region_source(
+                        full_text, class_name, name, selector)
+                except Exception:  # noqa: BLE001
+                    file_text = full_text
+            else:
+                file_text = full_text
             try:
                 error_text = result["output"]
                 if (path, name) in last_errors:
                     error_text += ("\nEDIT ERROR:\n"
                                    + last_errors[(path, name)])
+                graph_context = build_graph(
+                    issue, test_text, full_text, error_text,
+                    requires, require_new)["context"]
                 prompt = build_prompt(edit["action"], path, name, class_name,
                                       issue, plan, test_text, file_text,
                                       error_text,
                                       applied.get((path, name), ""),
-                                      helper_context(file_text, requires))
+                                      helper_context(full_text, requires),
+                                      graph_context, selector)
                 block = model(prompt, args.url)
                 applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
                 new_text = apply_edit(workspace, edit["action"], path, name,
-                                      class_name, block, requires, require_new)
+                                      class_name, block, requires, require_new,
+                                      selector)
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
             except Exception as exc:  # noqa: BLE001

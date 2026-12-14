@@ -1,0 +1,54 @@
+from research.cava_function_agent import (
+    apply_edit,
+    parse_region_targets,
+    region_source,
+)
+
+OLD = '''class C:
+    def context(self, max_chars):
+        text = "abcdef"
+        if len(text) <= max_chars:
+            return text
+        return text[:max_chars] + "\\n[truncated]"
+'''
+
+NEW_BLOCK = '''marker = "\\n[truncated]"
+if max_chars <= len(marker):
+    return marker[:max_chars]
+prefix = text[:max_chars - len(marker)]
+return prefix.rsplit("\\n", 1)[0] + marker
+'''
+
+
+def test_parse_region_targets():
+    assert parse_region_targets(["m.py:C.context:last_return"]) == [
+        ("m.py", "C", "context", "last_return")]
+    assert parse_region_targets(["m.py:f:stmt:2"]) == [
+        ("m.py", "", "f", "stmt:2")]
+
+
+def test_region_source_selects_last_return():
+    source = region_source(OLD, "C", "context", "last_return")
+    assert source.startswith("return text[:max_chars]")
+
+
+def test_replace_region_preserves_class_and_compiles(tmp_path):
+    (tmp_path / "m.py").write_text(OLD, encoding="utf-8")
+    new_text = apply_edit(
+        tmp_path, "replace_region", "m.py", "context", "C",
+        "```python\n" + NEW_BLOCK + "```", selector="last_return")
+    assert "class C:" in new_text
+    assert "marker = " in new_text
+    compile(new_text, "m.py", "exec")
+
+
+def test_region_rejects_full_function_block(tmp_path):
+    (tmp_path / "m.py").write_text(OLD, encoding="utf-8")
+    block = "```python\ndef context(self, max_chars):\n    return ''\n```"
+    try:
+        apply_edit(tmp_path, "replace_region", "m.py", "context", "C",
+                   block, selector="last_return")
+    except ValueError as exc:
+        assert "full function" in str(exc)
+    else:
+        raise AssertionError("full function block was accepted")
