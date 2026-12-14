@@ -1,5 +1,6 @@
 import subprocess
 import sys
+from importlib.metadata import version
 
 import pytest
 
@@ -12,7 +13,7 @@ from atomzero.tool_planner import execute_plan
 
 
 def test_imports_do_not_require_streamft():
-    assert __version__ == "4.13.0"
+    assert __version__ == version("atomzero")
     code = (
         "import sys; import atomzero.chat_server; "
         "assert 'streamft' not in sys.modules"
