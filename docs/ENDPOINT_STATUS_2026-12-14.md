@@ -14,7 +14,7 @@ endpoint. This file records why that endpoint is the current blocker.
 | Local RTX 3050 + 1.5B Atom Zero | stable server (`/health`, `/generate` 1.5 s), but T3 dev produced no code block and the wrong target; too weak for the gate |
 | Local 7B 4-bit | not attempted: 6 GB VRAM is tight, the model is not in the local HF cache, and a download is ~1.5 h at the current link |
 | Kaggle T4 x2 | GPU is real (`torch.cuda.is_available() -> True 2`, 40 h quota left), but the notebook's pip/HF DNS fails even with "internet on"; no model could be downloaded |
-| AWS EC2 (eu-north-1) | CloudShell works, account `146319282458`, GPU quota **8 vCPU** (enough for g4dn.xlarge); no local AWS CLI credentials, and the launch/security-group/user-data setup was not completed |
+| AWS EC2 (eu-north-1) | CloudShell works, account `146319282458`, GPU quota **8 vCPU**. Launch attempts for g4dn.xlarge, g5.xlarge and g5.2xlarge in eu-north-1b and eu-north-1c all returned **Insufficient capacity**; no instance was left running and no GPU cost was incurred. |
 
 ## Live endpoint (2026-12-14, expired)
 
