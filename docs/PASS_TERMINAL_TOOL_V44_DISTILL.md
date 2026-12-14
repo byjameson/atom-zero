@@ -50,11 +50,29 @@ The 1.5B student learned the rewrite → test → marker loop, not just the
 commands: it fixes `capitalize_first` after three attempts and verifies every
 success with pytest.
 
+## Limits: in-distribution check on the teacher's v42 tasks
+
+After the pre-registered v40 gate, the same v44 adapter was run once on the 12
+v42 tasks whose trajectories were used for distillation (no gate, diagnostic):
+
+| policy | v42 outcome |
+|---|---|
+| 3B teacher + hint | 11/12 |
+| **1.5B v44 + hint** | **7/12** (6 marked + 1 unmarked; 2 parse errors, 3 turn limits) |
+
+Transcripts: `data/terminal_tool_v44/rollout_v42_seen/`, SHA
+`23f7797ec7955174adb99828b9f501a05d2b906bb5c30e3eef1f2919e90d192f`.
+
+So the 6/7 v40 result is real but task-distribution-specific: distillation
+transferred the rewrite/test loop and the v40-level behavior, not the 3B's full
+multi-line repair capacity. The fresh v45 holdout measures how far this
+generalizes; no additional capability claim is made from the v40 gate alone.
+
 ## Scope
 
-Seven synthetic code-repair tasks, evaluated once, with a pre-registered
-threshold. Not Terminal-Bench, not a general-capability measurement. No
-release, safety or ASI/RSI claim.
+Seven synthetic code-repair tasks evaluated once for the gate, plus a 12-task
+in-distribution diagnostic. Not Terminal-Bench, not a general-capability
+measurement. No release, safety or ASI/RSI claim.
 
 ## Next step (from the pre-registration)
 
