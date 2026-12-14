@@ -32,8 +32,6 @@ import textwrap
 import time
 from pathlib import Path
 
-import httpx
-
 ROOT = Path(__file__).resolve().parents[1]
 for path in (ROOT, ROOT / "src"):
     if str(path) not in sys.path:
@@ -108,6 +106,8 @@ TIMEOUT = 180
 
 def model(prompt: str, url: str, max_new: int = MAX_NEW,
           temperature: float = 0.0) -> str:
+    import httpx
+
     last: Exception | None = None
     for attempt in range(2):
         try:
