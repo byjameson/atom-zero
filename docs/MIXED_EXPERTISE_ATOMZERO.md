@@ -62,10 +62,12 @@ On harder fresh sets the capacity gap returns:
 |---|---:|---:|
 | v42 (11/12 teacher data) | 11/12 | 7/12 |
 | v45 holdout (fresh) | 6/12 | 1/12 |
-| v46 holdout (fresh) | — | 1/12 |
+| v46 holdout (fresh) | **7/12** | 1/12 (v44), 1/12 (v47) |
 
-v47 appends the six v45 teacher successes and evaluates on frozen v46; the
-transfer loop is not yet closed (see `docs/PREREG_TERMINAL_TOOL_V47_DISTILL.md`).
+v47 appended the six v45 teacher successes and did not improve the 1.5B
+(1/12). Continuing the 3B on the same mix (v48) regressed to 6/12. The best
+research policy is **3B v41 + hint**; the 1.5B transfer needs on-policy
+(DAgger-style) distillation.
 
 ## Bottom line
 
