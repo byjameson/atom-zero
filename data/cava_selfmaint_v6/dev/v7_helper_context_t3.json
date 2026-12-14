@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "g tests/test_cava_v6_t3.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_dev_v7_t3\\tests\\test_cava_v6_t3.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v6_t3.py:9: in <module>\n    from atomzero.scoreboard import green_commits, record_run\nE   ImportError: cannot import name 'green_commits' from 'atomzero.scoreboard' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_dev_v7_t3\\src\\atomzero\\scoreboard.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v6_t3.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.77s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to add the `green_commits(runs)` function to `src/atomzero/scoreboard.py`. This function should validate the input using the existing `_validate` rules, filter out runs where `tests_failed` is not zero, sort the remaining runs by `at` and then by `commit`, and return the `commit` strings. The function should also handle empty input by returning an empty list. Key edge cases include ensuring that invalid input raises a `ValueError` and that the sorting works correctly even when there are ties in the `at` field."
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/scoreboard.py",
+      "name": "green_commits",
+      "raw": "```python\ndef green_commits(runs):\n    errors, validated_runs = _validate(runs)\n    if errors:\n        raise ValueError(\"\\n\".join(errors))\n    \n    filtered_runs = [run for run in validated_runs if run['tests_failed'] == 0]\n    sorted_runs = sorted(filtered_runs, key=lambda x: (x['at'], x['commit']))\n    \n    return [run['commit'] for run in sorted_runs]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/scoreboard.py",
+      "name": "green_commits",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.34s\n"
+    }
+  ],
+  "plan": "To address the issue, you need to add the `green_commits(runs)` function to `src/atomzero/scoreboard.py`. This function should validate the input using the existing `_validate` rules, filter out runs where `tests_failed` is not zero, sort the remaining runs by `at` and then by `commit`, and return the `commit` strings. The function should also handle empty input by returning an empty list. Key edge cases include ensuring that invalid input raises a `ValueError` and that the sorting works correctly even when there are ties in the `at` field.",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/scoreboard.py",
+      "name": "green_commits"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.31s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}
