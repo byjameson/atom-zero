@@ -20,12 +20,16 @@ tasks, and the reference patches are the source of the fixes.
 5. `ConversationMemory.clusters` adds `rowid DESC` for same-second clusters.
 6. `ConversationMemory.context` never exceeds `max_chars`; the `[truncated]`
    marker is length-accounted, and tiny limits return a fitting marker prefix.
+7. `DocMemory.search(kind="document")` treats a document with no `doc_meta`
+   row as kind `"document"`; a non-default kind still excludes it. This was
+   the v12 agent failure, applied from its validated reference fix.
 
 ## Evidence
 
-- New regression file: **9 passed**.
-- Existing scoreboard + memory tests: **57 passed**.
-- Full suite: **2772 passed in 523.57s** (2026-12-15).
+- New regression file: **10 passed**.
+- Existing scoreboard + memory + doc-memory tests: **44 passed** in the
+  targeted run after the legacy-kind fix.
+- Full suite after the v8-v11 batch: **2772 passed in 523.57s** (2026-12-15).
 - Base/reference proofs for each fix are in
   `data/cava_selfmaint_v{8,9,10,11}/REFERENCE_VALIDATION.md`.
 - Real-issue agent tally: v8 T2, v9 T2 and v10 T1 passed; v8 T1, v9 T1 and

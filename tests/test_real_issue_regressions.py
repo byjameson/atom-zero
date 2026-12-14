@@ -13,6 +13,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
 from atomzero.conversation_memory import ConversationMemory
+from atomzero.doc_memory import DocMemory
 from atomzero.scoreboard import (
     _validate,
     record_run,
@@ -134,3 +135,21 @@ def test_context_respects_max_chars():
         assert memory.context("nobody") == ""
     finally:
         memory.close()
+
+
+def _legacy_doc():
+    docs = DocMemory(":memory:")
+    docs.add_text("a.txt", "alpha beta", title="A")
+    docs.con.execute("DELETE FROM doc_meta")
+    docs.con.commit()
+    return docs
+
+
+def test_legacy_doc_is_kind_document():
+    docs = _legacy_doc()
+    try:
+        hits = docs.search("alpha", kind="document")
+        assert [hit["source"] for hit in hits] == ["a.txt"]
+        assert docs.search("alpha", kind="teacher") == []
+    finally:
+        docs.close()

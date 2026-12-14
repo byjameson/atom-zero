@@ -1617,7 +1617,7 @@ class DocMemory:
         if source_prefix:
             clauses.append("substr(source, 1, ?) = ?")
             params.extend([len(source_prefix), source_prefix])
-        if kind:
+        if kind and kind != "document":
             clauses.append(
                 "source IN (SELECT source FROM doc_meta WHERE kind = ?)")
             params.append(kind)
