@@ -1,0 +1,175 @@
+{
+  "all_ok": true,
+  "split": "holdout",
+  "code": [
+    {
+      "task": "spiral_order",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 3 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.01s"
+      },
+      "added_lines": 22,
+      "ok": true
+    },
+    {
+      "task": "expand_run_length",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.01s"
+      },
+      "added_lines": 12,
+      "ok": true
+    },
+    {
+      "task": "simplify_path",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "2 failed, 2 passed in 0.07s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.01s"
+      },
+      "added_lines": 10,
+      "ok": true
+    },
+    {
+      "task": "next_greater",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.13s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.01s"
+      },
+      "added_lines": 5,
+      "ok": true
+    },
+    {
+      "task": "evaluate_rpn",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 1 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.01s"
+      },
+      "added_lines": 16,
+      "ok": true
+    },
+    {
+      "task": "word_wrap",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s"
+      },
+      "added_lines": 13,
+      "ok": true
+    },
+    {
+      "task": "anagram_groups",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 1 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.02s"
+      },
+      "added_lines": 9,
+      "ok": true
+    },
+    {
+      "task": "count_paths",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "4 failed, 2 passed in 0.11s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.02s"
+      },
+      "added_lines": 15,
+      "ok": true
+    },
+    {
+      "task": "column_sums",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.10s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.01s"
+      },
+      "added_lines": 6,
+      "ok": true
+    },
+    {
+      "task": "split_csv",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 2 passed in 0.09s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "5 passed in 0.01s"
+      },
+      "added_lines": 25,
+      "ok": true
+    },
+    {
+      "task": "index_words",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "3 failed, 1 passed in 0.12s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "4 passed in 0.02s"
+      },
+      "added_lines": 6,
+      "ok": true
+    },
+    {
+      "task": "run_ledger",
+      "split": "holdout",
+      "buggy": {
+        "exit_code": 1,
+        "tail": "5 failed, 1 passed in 0.09s"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "tail": "6 passed in 0.02s"
+      },
+      "added_lines": 16,
+      "ok": true
+    }
+  ],
+  "task_bundle_sha256": "4b18c9e5ce2531372addec63d2afc87782b2fb29d3b01fbdc089d1974bc525b1"
+}
