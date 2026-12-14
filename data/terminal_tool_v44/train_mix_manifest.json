@@ -1,0 +1,64 @@
+{
+  "version": "v44-self-distill",
+  "created_at": "2026-12-14T00:21:55Z",
+  "transcripts": {
+    "path": "data/terminal_tool_v44/collect_3b_hint_v42/transcripts.jsonl",
+    "rows": 12,
+    "passed": 11,
+    "failed": 1,
+    "sha256": "1959c5c4391e4cc00ea612835fbf3764badb85431f55a2ae4bdb7eb7b6e21729",
+    "passed_tasks": [
+      "balanced_brackets",
+      "binary_search_index",
+      "chunk_by_size",
+      "dedupe_adjacent",
+      "factorize",
+      "flatten_nested",
+      "group_by_parity",
+      "insert_sorted",
+      "longest_run",
+      "merge_sorted",
+      "run_length_encode"
+    ]
+  },
+  "train": {
+    "path": "data/terminal_tool_v44/train_mix.jsonl",
+    "rows": 340,
+    "sha256": "083960d220de63eeef1d2191511b0fb508c0809f19c3b64ef74637f7981e7b56",
+    "v39_terminal_setup_rows": 54,
+    "self_distill_rows": 46,
+    "self_distill_by_task": {
+      "balanced_brackets": 4,
+      "binary_search_index": 4,
+      "chunk_by_size": 4,
+      "dedupe_adjacent": 4,
+      "factorize": 6,
+      "flatten_nested": 4,
+      "group_by_parity": 4,
+      "insert_sorted": 4,
+      "longest_run": 4,
+      "merge_sorted": 4,
+      "run_length_encode": 4
+    },
+    "replay_rows": 160,
+    "small_rows": 80
+  },
+  "recipe": {
+    "base": "byjameson/atom-zero-1.5b",
+    "init_adapter": "tmp/terminal_tool_adapter_v39/adapter",
+    "kl_ref": "tmp/terminal_tool_adapter_v39/adapter",
+    "steps": 300,
+    "seq": 512,
+    "batch": 4,
+    "grad_accum": 2,
+    "lr": 2e-05,
+    "warmup": 20,
+    "rank": 32,
+    "alpha": 64,
+    "kl_beta": 0.2,
+    "kl_temp": 2.0,
+    "seed": 75,
+    "load_4bit": true,
+    "hardware": "free Colab T4"
+  }
+}
