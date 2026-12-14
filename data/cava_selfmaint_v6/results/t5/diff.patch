@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index 2885146b..623e6aa5 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -2360,3 +2360,11 @@ def main(argv=None):
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def hit_sources(hits):
++    sources = set()
++    for hit in hits:
++        source = hit.get("source")
++        if isinstance(source, str) and source:
++            sources.add(source)
++    return sorted(sources)

@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..2bd1c729 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,9 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def all_tags(self, session_id: str) -> list[str]:
++        cursor = self.db.execute("SELECT tags FROM records WHERE session_id=?", (session_id,))
++        tags_list = [json.loads(row['tags']) for row in cursor.fetchall()]
++        unique_tags = set(tag for sublist in tags_list for tag in sublist)
++        return sorted(unique_tags)

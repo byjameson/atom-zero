@@ -1,0 +1,22 @@
+{
+  "task": "t3",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 84.3,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v6_t3.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/scoreboard.py:green_commits",
+    "--require",
+    "_validate("
+  ],
+  "diff_lines": 25,
+  "trace": "data\\cava_selfmaint_v6\\results\\t3\\trace.json"
+}

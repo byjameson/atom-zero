@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/tool_registry.py b/src/atomzero/tool_registry.py
+index bd598c48..470ae77c 100644
+--- a/src/atomzero/tool_registry.py
++++ b/src/atomzero/tool_registry.py
+@@ -110,3 +110,11 @@ class ToolRegistry:
+     def list(self) -> list[dict]:
+         return [{key: value for key, value in item.items()
+                  if key != "path"} for item in self.tools]
++
++def status_counts(registry: ToolRegistry) -> dict:
++    counts = {"accepted": 0, "rejected": 0}
++    for tool in registry.tools:
++        status = tool.get("status", "accepted")
++        if status in counts:
++            counts[status] += 1
++    return counts

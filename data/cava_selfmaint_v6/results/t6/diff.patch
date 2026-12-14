@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..1177dc44 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,10 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def last_event_text(self, session_id: str) -> str | None:
++        result = self.db.execute(
++            "SELECT text FROM events WHERE session_id=? ORDER BY rowid DESC LIMIT 1",
++            (session_id,)
++        ).fetchone()
++        return result['text'] if result else None

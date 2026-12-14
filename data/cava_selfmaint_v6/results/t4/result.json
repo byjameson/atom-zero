@@ -1,0 +1,17 @@
+{
+  "task": "t4",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 45.7,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v6_t4.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/tool_registry.py:status_counts"
+  ],
+  "diff_lines": 16,
+  "trace": "data\\cava_selfmaint_v6\\results\\t4\\trace.json"
+}

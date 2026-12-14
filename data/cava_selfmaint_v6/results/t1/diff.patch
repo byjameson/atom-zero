@@ -1,0 +1,45 @@
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index 41978ed2..ef75eb8f 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -9,6 +9,7 @@ model judgement.
+ """
+ from __future__ import annotations
+ 
++from typing import List
+ import json
+ import re
+ from datetime import datetime, timezone
+@@ -135,3 +136,32 @@ def rank_tasks(records: list[dict], *,
+     scored.sort(key=lambda row: (
+         -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+     return scored
++
++def due_dates(record: dict) -> List[str]:
++    """Extract and return sorted unique valid 'due:YYYY-MM-DD' dates from record['tags']."""
++    if "tags" not in record:
++        return []
++    
++    tags = record["tags"]
++    if isinstance(tags, str):
++        try:
++            tags = json.loads(tags)
++        except json.JSONDecodeError:
++            return []
++    
++    if not isinstance(tags, list):
++        return []
++    
++    date_pattern = re.compile(r'due:(\d{4}-\d{2}-\d{2})')
++    dates = set()
++    
++    for tag in tags:
++        if isinstance(tag, str) and date_pattern.match(tag):
++            try:
++                date_str = date_pattern.search(tag).group(1)
++                datetime.strptime(date_str, "%Y-%m-%d")
++                dates.add(date_str)
++            except (ValueError, AttributeError):
++                continue
++    
++    return sorted(dates)

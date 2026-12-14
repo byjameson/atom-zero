@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "________ ERROR collecting tests/test_cava_v6_t1.py __________________\nImportError while importing test module 'C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v6\\t1\\tests\\test_cava_v6_t1.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_cava_v6_t1.py:7: in <module>\n    from atomzero.priority import due_dates\nE   ImportError: cannot import name 'due_dates' from 'atomzero.priority' (C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_v6\\t1\\src\\atomzero\\priority.py)\n=========================== short test summary info ===========================\nERROR tests/test_cava_v6_t1.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.74s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to implement the `due_dates` function in `src/atomzero/priority.py`. This function should parse the `record[\"tags\"]`, extract any tags that match the pattern `due:YYYY-MM-DD`, validate them using `datetime.strptime`, and return a sorted list of unique valid date strings. The function should handle cases where `tags` is missing, malformed JSON, a non-list value, or an empty list by returning an empty list. Key edge cases include ensuring that the date parsing is robust and that the returned list is both sorted and free of duplicates."
+    },
+    {
+      "phase": "model",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "due_dates",
+      "raw": "```python\nfrom __future__ import annotations\nimport json\nimport re\nfrom datetime import datetime, timezone\nfrom typing import List\n\ndef due_dates(record: dict) -> List[str]:\n    \"\"\"Extract and return sorted unique valid 'due:YYYY-MM-DD' dates from record['tags'].\"\"\"\n    if \"tags\" not in record:\n        return []\n    \n    tags = record[\"tags\"]\n    if isinstance(tags, str):\n        try:\n            tags = json.loads(tags)\n        except json.JSONDecodeError:\n            return []\n    \n    if not isinstance(tags, list):\n        return []\n    \n    date_pattern = re.compile(r'due:(\\d{4}-\\d{2}-\\d{2})')\n    dates = set()\n    \n    for tag in tags:\n        if isinstance(tag, str) and date_pattern.match(tag):\n            try:\n                date_str = date_pattern.search(tag).group(1)\n                datetime.strptime(date_str, \"%Y-%m-%d\")\n                dates.add(date_str)\n            except (ValueError, AttributeError):\n                continue\n    \n    return sorted(dates)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "due_dates",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.31s\n"
+    }
+  ],
+  "plan": "To address the issue, you need to implement the `due_dates` function in `src/atomzero/priority.py`. This function should parse the `record[\"tags\"]`, extract any tags that match the pattern `due:YYYY-MM-DD`, validate them using `datetime.strptime`, and return a sorted list of unique valid date strings. The function should handle cases where `tags` is missing, malformed JSON, a non-list value, or an empty list by returning an empty list. Key edge cases include ensuring that the date parsing is robust and that the returned list is both sorted and free of duplicates.",
+  "targets": [
+    {
+      "action": "add",
+      "path": "src/atomzero/priority.py",
+      "name": "due_dates"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.27s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

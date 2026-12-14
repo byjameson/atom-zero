@@ -1,0 +1,19 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 59.2,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v6_t1.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/priority.py:due_dates",
+    "--require",
+    "json.loads"
+  ],
+  "diff_lines": 45,
+  "trace": "data\\cava_selfmaint_v6\\results\\t1\\trace.json"
+}

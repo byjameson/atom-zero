@@ -1,0 +1,137 @@
+{
+  "gate": "cava_selfmaint_v6",
+  "base_commit": "13184507",
+  "started_at": "2026-12-14T22:54:58",
+  "wall_seconds": 421.6,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct"
+  },
+  "passed": 5,
+  "total": 6,
+  "bands": {
+    "5-6": "strong",
+    "3-4": "meaningful",
+    "2": "minimal",
+    "0-1": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 59.2,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t1.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/priority.py:due_dates",
+        "--require",
+        "json.loads"
+      ],
+      "diff_lines": 45,
+      "trace": "data\\cava_selfmaint_v6\\results\\t1\\trace.json"
+    },
+    {
+      "task": "t2",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 66.3,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: no fenced block with the requested function",
+        "ValueError: no fenced block with the requested function"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t2.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.all_tags",
+        "--require",
+        "json.loads"
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v6\\results\\t2\\trace.json"
+    },
+    {
+      "task": "t3",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 84.3,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: function body unchanged",
+        "ValueError: function body unchanged"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t3.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/scoreboard.py:green_commits",
+        "--require",
+        "_validate("
+      ],
+      "diff_lines": 25,
+      "trace": "data\\cava_selfmaint_v6\\results\\t3\\trace.json"
+    },
+    {
+      "task": "t4",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 45.7,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t4.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/tool_registry.py:status_counts"
+      ],
+      "diff_lines": 16,
+      "trace": "data\\cava_selfmaint_v6\\results\\t4\\trace.json"
+    },
+    {
+      "task": "t5",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 46.1,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t5.py -q",
+      "targets": [
+        "--add",
+        "src/atomzero/doc_memory.py:hit_sources"
+      ],
+      "diff_lines": 16,
+      "trace": "data\\cava_selfmaint_v6\\results\\t5\\trace.json"
+    },
+    {
+      "task": "t6",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 66.0,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: no fenced block with the requested function",
+        "ValueError: no fenced block with the requested function"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v6_t6.py -q",
+      "targets": [
+        "--add-method",
+        "src/atomzero/conversation_memory.py:ConversationMemory.last_event_text"
+      ],
+      "diff_lines": 15,
+      "trace": "data\\cava_selfmaint_v6\\results\\t6\\trace.json"
+    }
+  ]
+}

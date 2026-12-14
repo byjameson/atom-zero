@@ -1,0 +1,17 @@
+{
+  "task": "t5",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 46.1,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v6_t5.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/doc_memory.py:hit_sources"
+  ],
+  "diff_lines": 16,
+  "trace": "data\\cava_selfmaint_v6\\results\\t5\\trace.json"
+}

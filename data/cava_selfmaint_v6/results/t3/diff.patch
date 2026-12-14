@@ -1,0 +1,25 @@
+diff --git a/src/atomzero/scoreboard.py b/src/atomzero/scoreboard.py
+index 16b62ad9..5d05285b 100644
+--- a/src/atomzero/scoreboard.py
++++ b/src/atomzero/scoreboard.py
+@@ -436,3 +436,20 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def green_commits(runs):
++    from .scoreboard import _validate
++    
++    # Validate the input
++    errors = _validate(runs)
++    if errors:
++        raise ValueError("\n".join(errors))
++    
++    # Filter out runs where tests_failed is not zero
++    filtered_runs = [run for run in runs if run.get('tests_failed', 0) == 0]
++    
++    # Sort by at, then by commit
++    sorted_runs = sorted(filtered_runs, key=lambda x: (x['at'], x['commit']))
++    
++    # Return the commit strings
++    return [run['commit'] for run in sorted_runs]
