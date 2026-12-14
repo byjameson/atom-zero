@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/sandbox.py b/src/atomzero/sandbox.py
+index b346c44b..6d792a1b 100644
+--- a/src/atomzero/sandbox.py
++++ b/src/atomzero/sandbox.py
+@@ -86,6 +86,11 @@ def cleaned_env(base=None) -> dict:
+     for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY",
+                 "http_proxy", "https_proxy", "all_proxy"):
+         cleaned.pop(key, None)
++    
++    # Drop specific cache-related environment variables
++    for key in ("HF_HOME", "TRANSFORMERS_CACHE", "TORCH_HOME", "XDG_CACHE_HOME"):
++        cleaned.pop(key, None)
++    
+     return cleaned
+ 
+ 

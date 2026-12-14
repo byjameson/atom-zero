@@ -1,0 +1,17 @@
+{
+  "task": "t6",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 90.9,
+  "model_calls": 4,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v4_t6.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/claims.py:shortest_claim"
+  ],
+  "diff_lines": 14,
+  "trace": "data\\cava_selfmaint_v4\\results\\t6\\trace.json"
+}

@@ -1,0 +1,23 @@
+diff --git a/src/atomzero/agent_bridge.py b/src/atomzero/agent_bridge.py
+index c0087446..33fcd105 100644
+--- a/src/atomzero/agent_bridge.py
++++ b/src/atomzero/agent_bridge.py
+@@ -200,3 +200,18 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def check_targets(packet):
++    if "checks" not in packet or not isinstance(packet["checks"], list):
++        raise ValueError("Invalid checks field")
++
++    targets = set()
++    for check in packet["checks"]:
++        if not isinstance(check, str) or ":" not in check:
++            raise ValueError("Unsupported check format")
++
++        target = check.split(":")[1].strip()
++        if target:
++            targets.add(target)
++
++    return sorted(targets)

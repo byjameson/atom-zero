@@ -1,0 +1,20 @@
+{
+  "task": "t2",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 83.6,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v4_t2.py -q",
+  "targets": [
+    "--add",
+    "src/atomzero/agent_bridge.py:check_targets"
+  ],
+  "diff_lines": 23,
+  "trace": "data\\cava_selfmaint_v4\\results\\t2\\trace.json"
+}

@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed7..f3a92310 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -352,3 +352,9 @@ def main(argv=None) -> int:
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
++
++def shortest_claim(text):
++    claims = extract_claims(text)
++    if not claims:
++        return None
++    return min(claims, key=lambda x: len(x['text']))['text']

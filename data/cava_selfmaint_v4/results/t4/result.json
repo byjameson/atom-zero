@@ -1,0 +1,17 @@
+{
+  "task": "t4",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 53.8,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v4_t4.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/sandbox.py:cleaned_env"
+  ],
+  "diff_lines": 16,
+  "trace": "data\\cava_selfmaint_v4\\results\\t4\\trace.json"
+}

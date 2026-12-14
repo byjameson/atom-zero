@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ES ===================================\n______________________ test_cache_keys_removed_path_kept ______________________\n\n    def test_cache_keys_removed_path_kept():\n        base = {\"PATH\": \"/usr/bin\", \"KEEP_ME\": \"yes\",\n                \"HF_HOME\": \"/hf\", \"TRANSFORMERS_CACHE\": \"/tc\",\n                \"TORCH_HOME\": \"/th\", \"XDG_CACHE_HOME\": \"/xdg\"}\n        cleaned = cleaned_env(base)\n>       assert cleaned == {\"PATH\": \"/usr/bin\", \"KEEP_ME\": \"yes\"}\nE       AssertionError: assert {'PATH': '/us...': '/th', ...} == {'PATH': '/us...EP_ME': 'yes'}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Left contains 3 more items:\nE         {'TORCH_HOME': '/th', 'TRANSFORMERS_CACHE': '/tc', 'XDG_CACHE_HOME': '/xdg'}\nE         Use -v to get more diff\n\ntests\\test_cava_v4_t4.py:15: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v4_t4.py::test_cache_keys_removed_path_kept - Assertio...\n1 failed, 1 passed in 0.63s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, you need to modify the `cleaned_env` function in `src/atomzero/sandbox.py`. This function should drop the environment variables `HF_HOME`, `TRANSFORMERS_CACHE`, `TORCH_HOME`, and `XDG_CACHE_HOME` while keeping other token-like keys and proxy variables intact. Ensure that the function does not mutate the input mapping and continues to return a new dictionary. Key edge cases include handling empty mappings, mappings without any of the specified environment variables, and mappings with only the specified environment variables."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "cleaned_env",
+      "raw": "```python\ndef cleaned_env(base=None) -> dict:\n    \"\"\"Return ``base`` without token-like keys and without proxy settings.\"\"\"\n    source = os.environ if base is None else base\n    cleaned = {\n        key: value for key, value in source.items()\n        if not _SENSITIVE_KEY_RE.search(str(key))\n    }\n    for key in (\"HTTP_PROXY\", \"HTTPS_PROXY\", \"ALL_PROXY\",\n                \"http_proxy\", \"https_proxy\", \"all_proxy\"):\n        cleaned.pop(key, None)\n    \n    # Drop specific cache-related environment variables\n    for key in (\"HF_HOME\", \"TRANSFORMERS_CACHE\", \"TORCH_HOME\", \"XDG_CACHE_HOME\"):\n        cleaned.pop(key, None)\n    \n    return cleaned\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "cleaned_env",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.49s\n"
+    }
+  ],
+  "plan": "To address the issue, you need to modify the `cleaned_env` function in `src/atomzero/sandbox.py`. This function should drop the environment variables `HF_HOME`, `TRANSFORMERS_CACHE`, `TORCH_HOME`, and `XDG_CACHE_HOME` while keeping other token-like keys and proxy variables intact. Ensure that the function does not mutate the input mapping and continues to return a new dictionary. Key edge cases include handling empty mappings, mappings without any of the specified environment variables, and mappings with only the specified environment variables.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/sandbox.py",
+      "name": "cleaned_env"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.47s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

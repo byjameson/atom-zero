@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/accepted_tools.py b/src/atomzero/accepted_tools.py
+index 6ffd4798..0fc95e12 100644
+--- a/src/atomzero/accepted_tools.py
++++ b/src/atomzero/accepted_tools.py
+@@ -191,3 +191,8 @@ def route_accepted_tool(prompt: str,
+     except Exception as exc:
+         return {"handled": False, "error": f"{type(exc).__name__}: {exc}"}
+     return {"handled": False}
++
++def tool_functions(tools=None):
++    if tools is None:
++        tools = _default_tools()
++    return sorted([func for func in tools.keys()])

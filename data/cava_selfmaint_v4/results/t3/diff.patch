@@ -1,0 +1,33 @@
+diff --git a/src/atomzero/cava_agent.py b/src/atomzero/cava_agent.py
+index 6eb986a4..d0a6c3e9 100644
+--- a/src/atomzero/cava_agent.py
++++ b/src/atomzero/cava_agent.py
+@@ -209,3 +209,6 @@ class CavaAgent:
+ 
+     def close(self) -> None:
+         self.memory.close()
++
++    def active_facts(self, session_id: str = "default") -> list[str]:
++        return self.memory.active_facts(session_id)
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index 60697e41..bc526915 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -676,3 +676,17 @@ class ConversationMemory:
+             "records": self.records(session_id),
+             "clusters": self.clusters(session_id),
+         }
++
++    def active_facts(self, session_id: str = "default") -> List[str]:
++        cursor = self.db.cursor()
++        cursor.execute(
++            """
++            SELECT value
++            FROM records
++            WHERE session_id = ? AND state = 'active'
++            ORDER BY id;
++            """,
++            (session_id,)
++        )
++        facts = cursor.fetchall()
++        return [fact[0] for fact in facts]

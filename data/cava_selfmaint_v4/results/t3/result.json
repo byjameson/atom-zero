@@ -1,0 +1,22 @@
+{
+  "task": "t3",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 90.7,
+  "model_calls": 5,
+  "edit_steps": 4,
+  "errors": [
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v4_t3.py -q",
+  "targets": [
+    "--add-method",
+    "src/atomzero/conversation_memory.py:ConversationMemory.active_facts",
+    "--add-method",
+    "src/atomzero/cava_agent.py:CavaAgent.active_facts"
+  ],
+  "diff_lines": 33,
+  "trace": "data\\cava_selfmaint_v4\\results\\t3\\trace.json"
+}

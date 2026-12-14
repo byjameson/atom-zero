@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index 41978ed2..9b4615bc 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -135,3 +135,11 @@ def rank_tasks(records: list[dict], *,
+     scored.sort(key=lambda row: (
+         -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
+     return scored
++
++def in_progress_tasks(records):
++    """Return the value strings for records whose state is exactly 'in_progress', sorted by record id."""
++    in_progress_values = [
++        record['value'] for record in records
++        if record.get('state') and record['state'].lower() == 'in_progress'
++    ]
++    return sorted(in_progress_values, key=lambda x: int(x.split('_')[1]) if '_' in x else float('inf'))
