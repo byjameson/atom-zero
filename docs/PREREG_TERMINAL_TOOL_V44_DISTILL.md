@@ -62,3 +62,11 @@ No v40-holdout data is used for training.
   trajectories, reasoning traces, or planner distillation).
 
 No capability, release, safety or ASI/RSI claim follows.
+
+## Implementation addendum (before any candidate evaluation)
+
+The first Colab attempt with `batch 4 x grad-accum 2` hit a CUDA OOM at step 11
+with no candidate metric observed. The rerun uses **batch 1 x grad-accum 8**
+(same effective batch of 8) and
+`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, the recipe that trained v39
+stably. Seed, learning rate, data, init/KL and gate are unchanged.
