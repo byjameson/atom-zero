@@ -19,8 +19,10 @@ from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
 from atomzero.citation_gate import CitationGate
 from atomzero.claims import link_evidence
-from atomzero.doc_memory import DocMemory, rerank_hits
+from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
+from atomzero.experts import ExpertManifest
 from atomzero.jobs import JobSpec
+from atomzero.priority import score_task
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
@@ -371,3 +373,39 @@ def test_jobspec_from_dict_copies_nested_payload_fields():
     assert spec.inputs == {"a.txt": "a" * 64}
     assert spec.outputs == ["out.txt"]
     assert spec.env == {"MODE": "test"}
+
+def test_grounded_answer_empty_hits_is_refused():
+    result = grounded_answer("alpha", [])
+    assert result["refused"] is True
+    assert result["reason"] == "no_hits"
+    assert result["sources"] == []
+    assert result["evidence"] == []
+    assert result["gate"] == {}
+    assert result["text"].strip()
+    assert result["confidence"]["label"] == "none"
+
+
+def test_score_task_treats_naive_now_as_utc():
+    record = {"id": "t1", "tags": ["due:2026-01-01"],
+              "valid_from": "2025-12-01T00:00:00"}
+    result = score_task(record, now=datetime(2025, 12, 20, 9, 0, 0))
+    assert result["score"] > 2.0
+    assert "due" in result["reasons"] or result["reasons"]
+
+def test_expert_manifest_from_dict_copies_nested_fields():
+    payload = {
+        "name": "expert-reg", "version": "1.0.0", "base": "base-model",
+        "base_sha256": "a" * 64, "adapter_sha256": "b" * 64,
+        "license": "mit", "data_statement": "public data",
+        "evals": {"accuracy": 0.9, "items": [1, 2]},
+        "hardware": {"gpu": "t4"},
+        "created_at": "2026-01-01T00:00:00Z",
+    }
+    manifest = ExpertManifest.from_dict(payload)
+    payload["evals"]["accuracy"] = 0.1
+    payload["evals"]["items"].append(99)
+    payload["hardware"]["gpu"] = "changed"
+    assert manifest.evals == {"accuracy": 0.9, "items": [1, 2]}
+    assert manifest.hardware == {"gpu": "t4"}
+    assert manifest.name == "expert-reg"
+    assert manifest.base_sha256 == "a" * 64

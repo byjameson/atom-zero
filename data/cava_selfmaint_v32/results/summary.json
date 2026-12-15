@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v32",
+  "base_commit": "a3fcf3ad",
+  "started_at": "2026-12-15T12:14:23",
+  "wall_seconds": 87.9,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 76.6,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v32_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/experts.py:ExpertManifest.from_dict:find:values = {key: value",
+        "--preserve",
+        "allowed",
+        "--preserve",
+        "missing",
+        "--preserve",
+        "values",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: given a valid full manifest payload, manifest = ExpertManifest.from_dict(payload); then mutating payload['evals'] or payload['hardware'] must not change manifest.evals/manifest.hardware, and all required/allowed fields must remain present. Deep-copy the accepted payload values (for example via JSON round-trip in this module) while keeping key in allowed. Never narrow the accepted field set. Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping values unchanged. Only replace the values = ... assignment; do not alter required-field checks, dataclass construction or other methods. Do not mutate payload. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v32\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

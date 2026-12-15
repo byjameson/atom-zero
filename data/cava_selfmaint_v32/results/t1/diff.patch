@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/experts.py b/src/atomzero/experts.py
+index cfe36c0a..47dcbbb8 100644
+--- a/src/atomzero/experts.py
++++ b/src/atomzero/experts.py
+@@ -106,8 +106,7 @@ class ExpertManifest:
+         if not isinstance(payload, dict):
+             raise TypeError("manifest payload must be a JSON object")
+         allowed = {f.name for f in cls.__dataclass_fields__.values()}
+-        values = {key: value for key, value in payload.items()
+-                  if key in allowed}
++        values = {key: json.loads(json.dumps(value)) if isinstance(value, dict) else value for key, value in payload.items() if key in allowed}
+         missing = [name for name in _REQUIRED_FIELDS if name not in values]
+         if missing:
+             raise ValueError(
