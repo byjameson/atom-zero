@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "__________________ test_verify_entry_nested_values_isolated ___________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-tgit6c9_/pytest-of-biris/pytest-0/test_verify_entry_nested_value0')\n\n    def test_verify_entry_nested_values_isolated(tmp_path):\n        _report, archive, report_id = _archive(tmp_path)\n        result = archive.verify()\n        entry = next(item for item in result[\"entries\"]\n                     if item[\"id\"] == report_id)\n        entry[\"task_counts\"][\"open\"] = 99\n        entry[\"task_counts\"][\"nested\"][\"items\"].append(99)\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == report_id)\n>       assert stored[\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v29_t1.py:35: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v29_t1.py::test_verify_entry_nested_values_isolated - ...\n1 failed, 3 passed in 0.61s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe nested `item = dict(entry)` statement inside `verify(...)` in\n`src/atomzero/weekly_reports.py` must be replaced with a deep copy to ensure that the returned verification entries are independent snapshots. This change should be implemented in the `verify` method. Key edge cases include handling non-mapping `task_counts` values and ensuring that existing verification status, problems, summary counts, hashes, metadata keys, and output shape remain unchanged. Additionally, the method must not mutate the archive or index file. To address these requirements, the `copy.deepcopy` function should be used instead of the shallow `dict(entry)` assignment. The tests provided will verify that the changes meet the specified criteria."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "verify",
+      "selector": "find:item = dict(entry)",
+      "raw": "```python\n```python\nitem = copy.deepcopy(entry)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "verify",
+      "selector": "find:item = dict(entry)",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "verify",
+      "selector": "find:item = dict(entry)",
+      "raw": "```python\n```python\nitem = copy.deepcopy(entry)\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "verify",
+      "selector": "find:item = dict(entry)",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "__________________ test_verify_entry_nested_values_isolated ___________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-lly84x0f/pytest-of-biris/pytest-0/test_verify_entry_nested_value0')\n\n    def test_verify_entry_nested_values_isolated(tmp_path):\n        _report, archive, report_id = _archive(tmp_path)\n        result = archive.verify()\n        entry = next(item for item in result[\"entries\"]\n                     if item[\"id\"] == report_id)\n        entry[\"task_counts\"][\"open\"] = 99\n        entry[\"task_counts\"][\"nested\"][\"items\"].append(99)\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == report_id)\n>       assert stored[\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v29_t1.py:35: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v29_t1.py::test_verify_entry_nested_values_isolated - ...\n1 failed, 3 passed in 0.55s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "```\n\nThe nested `item = dict(entry)` statement inside `verify(...)` in\n`src/atomzero/weekly_reports.py` must be replaced with a deep copy to ensure that the returned verification entries are independent snapshots. This change should be implemented in the `verify` method. Key edge cases include handling non-mapping `task_counts` values and ensuring that existing verification status, problems, summary counts, hashes, metadata keys, and output shape remain unchanged. Additionally, the method must not mutate the archive or index file. To address these requirements, the `copy.deepcopy` function should be used instead of the shallow `dict(entry)` assignment. The tests provided will verify that the changes meet the specified criteria.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "verify",
+      "selector": "find:item = dict(entry)"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "__________________ test_verify_entry_nested_values_isolated ___________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-lly84x0f/pytest-of-biris/pytest-0/test_verify_entry_nested_value0')\n\n    def test_verify_entry_nested_values_isolated(tmp_path):\n        _report, archive, report_id = _archive(tmp_path)\n        result = archive.verify()\n        entry = next(item for item in result[\"entries\"]\n                     if item[\"id\"] == report_id)\n        entry[\"task_counts\"][\"open\"] = 99\n        entry[\"task_counts\"][\"nested\"][\"items\"].append(99)\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == report_id)\n>       assert stored[\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v29_t1.py:35: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v29_t1.py::test_verify_entry_nested_values_isolated - ...\n1 failed, 3 passed in 0.55s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}

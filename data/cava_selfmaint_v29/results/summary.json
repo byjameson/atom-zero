@@ -1,0 +1,49 @@
+{
+  "gate": "cava_selfmaint_v29",
+  "base_commit": "a00543d4",
+  "started_at": "2026-12-15T11:13:24",
+  "wall_seconds": 83.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 73.5,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v29_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.verify:find:item = dict(entry)",
+        "--preserve",
+        "status",
+        "--preserve",
+        "problems",
+        "--preserve",
+        "sha256",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: after recording a report and calling result = archive.verify(), setting result['entries'][0]['task_counts']['open'] = 99 and appending to a nested list must leave the corresponding archive entry's values unchanged. Deep-copy each entry before adding the verification fields (for example via JSON round-trip in this module). Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping nested values unchanged. Only replace the nested item = dict(entry) statement; do not alter status computation, problems, hashes, metadata or other methods. Do not mutate the archive. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v29\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

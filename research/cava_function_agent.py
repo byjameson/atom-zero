@@ -308,7 +308,7 @@ def _normalize_nested_fence(raw: str) -> str:
     """Remove an empty outer fence around an inner fenced block."""
     text = str(raw).strip()
     return re.sub(
-        r"^```\s*```(?:python|py)?\s*", "```python\n", text,
+        r"^```(?:python|py)?\s*```(?:python|py)?\s*", "```python\n", text,
         count=1, flags=re.IGNORECASE)
 
 

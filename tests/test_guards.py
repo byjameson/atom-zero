@@ -137,6 +137,17 @@ def test_extract_region_block_handles_nested_empty_fence():
     assert "print(hit)" in body
 
 
+def test_extract_region_block_handles_language_tagged_outer_fence():
+    raw = (
+        "```python\n"
+        "```python\n"
+        "item = copy.deepcopy(entry)\n"
+        "```"
+    )
+    body = extract_region_block(raw)
+    assert body == "item = copy.deepcopy(entry)"
+
+
 def test_build_prompt_includes_task_specific_contract():
     prompt = build_prompt(
         "replace", "m.py", "f", "", "issue", "plan", "", OLD, "",

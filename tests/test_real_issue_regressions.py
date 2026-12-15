@@ -312,3 +312,21 @@ def test_weekly_report_compare_copies_nested_task_counts(tmp_path):
               for item in archive.reports}
     assert stored[reports[0]] == 1
     assert stored[reports[1]] == 2
+
+
+def test_weekly_report_verify_copies_nested_task_counts(tmp_path):
+    path = tmp_path / "weekly.md"
+    path.write_text("# Weekly\n", encoding="utf-8")
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    report_id = archive.record(
+        path,
+        {"generated": "2026-11-22 09:00",
+         "task_counts": {"open": 1}},
+        exported_at="2026-11-22T10:00:00")["id"]
+    result = archive.verify()
+    entry = next(item for item in result["entries"]
+                 if item["id"] == report_id)
+    entry["task_counts"]["open"] = 99
+    stored = next(item for item in archive.reports
+                  if item["id"] == report_id)
+    assert stored["task_counts"]["open"] == 1

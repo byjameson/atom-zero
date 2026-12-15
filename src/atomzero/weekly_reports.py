@@ -299,7 +299,7 @@ class WeeklyReportArchive:
                     counts[problem] = counts.get(problem, 0) + 1
                 if status == "ok":
                     counts["ok"] += 1
-                item = dict(entry)
+                item = json.loads(json.dumps(entry))
                 item.update({
                     "status": status,
                     "problems": problems,
