@@ -217,7 +217,7 @@ class WeeklyReportArchive:
         """Return the entries ``keep(limit)`` would remove."""
         with self._lock:
             _, removed = self._keep_split(limit)
-            return [dict(item) for item in removed]
+            return [copy.deepcopy(item) for item in removed]
 
     def keep(self, limit: int) -> int:
         """Keep the newest ``limit`` entries and remove older ones."""

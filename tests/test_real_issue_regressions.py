@@ -502,3 +502,23 @@ def test_skill_registry_list_copies_nested_triggers(tmp_path):
     assert registry.skills[0]["triggers"] == ["alpha", "re:be.*"]
     assert registry.list()[0]["triggers"] == ["alpha", "re:be.*"]
     assert "_compiled" not in entry
+
+def test_weekly_report_keep_preview_copies_task_counts(tmp_path):
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    ids = []
+    for index in range(2):
+        report = tmp_path / f"weekly{index}.md"
+        report.write_text("# Weekly\n", encoding="utf-8")
+        created = archive.record(
+            report,
+            {"generated": f"2026-12-0{index + 1} 09:00",
+             "task_counts": {"open": index + 1}},
+            exported_at=f"2026-12-0{index + 1}T10:00:00")
+        ids.append(created["id"])
+    preview = archive.keep_preview(1)
+    assert len(preview) == 1
+    preview[0]["task_counts"]["open"] = 99
+    stored = next(item for item in archive.reports
+                  if item["id"] == preview[0]["id"])
+    assert stored["task_counts"]["open"] == 1
+    assert len(archive.reports) == 2

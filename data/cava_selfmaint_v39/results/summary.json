@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v39",
+  "base_commit": "0d11c279",
+  "started_at": "2026-12-15T14:30:35",
+  "wall_seconds": 61.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 50.7,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v39_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.keep_preview:find:return [dict(item) for item in removed]",
+        "--preserve",
+        "removed",
+        "--preserve",
+        "_keep_split",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: preview = archive.keep_preview(1); then preview[0]['task_counts']['open'] = 99 must not change the matching entry in archive.reports. Deep-copy the returned entries (for example via JSON round-trip in this module). Do not narrow fields and do not remove entries. Replace only the return statement; do not change _keep_split/keep. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v39\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
