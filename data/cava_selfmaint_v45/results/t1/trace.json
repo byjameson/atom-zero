@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "____________________\n\n    def test_outputs_are_independent():\n        payload = _payload()\n        receipt = JobReceipt.from_dict(payload)\n        payload[\"outputs\"][\"out.txt\"] = \"c\" * 64\n        payload[\"outputs\"][\"extra.txt\"] = \"d\" * 64\n>       assert receipt.outputs == {\"out.txt\": \"b\" * 64}\nE       AssertionError: assert {'out.txt': '...dddddddddddd'} == {'out.txt': '...bbbbbbbbbbbb'}\nE         \nE         Differing items:\nE         {'out.txt': 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'} != {'out.txt': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'}\nE         Left contains 1 more item:\nE         {'extra.txt': 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'}\nE         Use -v to get more diff\n\ntests\\test_cava_v45_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v45_t1.py::test_outputs_are_independent - AssertionErr...\n1 failed, 3 passed in 0.54s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    try:\n        JobReceipt.from_dict({\"outputs\": \"not-a-dict\"})\n    except TypeError:\n        pass\n    else:\n        raise AssertionError(\"outputs not a dict must raise TypeError\")\n\n\nCurrent Code:\n```python\nclass JobReceipt:\n    def __init__(self, job_id, spec_digest, provider, status, returncode, outputs, started_at, finished_at, signature):\n        self.job_id = job_id\n        self.spec_digest = spec_digest\n        self.provider = provider\n        self.status = status\n        self.returncode = returncode\n        self.outputs = outputs\n        self.started_at = started_at\n        self.finished_at = finished_at\n        self.signature = signature\n\n    @classmethod\n    def from_dict(cls, payload):\n        # Validate required fields\n        if not all(key in payload for key in (\"job_id\", \"spec_digest\", \"provider\", \"status\", \"returncode\", \"outputs\", \"started_at\", \"finished_at\", \"signature\")):\n            raise ValueError(\"Missing required fields\")\n\n        # Validate outputs is a dictionary\n        if not isinstance(payload[\"outputs\"], dict):\n            raise TypeError(\"Outputs must be a dictionary\")\n\n        # Copy values by reference (current defect)\n        values = {key:"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/jobs.py",
+      "class_name": "JobReceipt",
+      "name": "from_dict",
+      "selector": "find:values = {key: value",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition. No prose,\nno shell commands, no tests.\n``` ```python\nvalues = {key: json.loads(json.dumps(value)) for key, value in payload.items() if key in allowed}\n``` ```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/jobs.py",
+      "class_name": "JobReceipt",
+      "name": "from_dict",
+      "selector": "find:values = {key: value",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/jobs.py",
+      "class_name": "JobReceipt",
+      "name": "from_dict",
+      "selector": "find:values = {key: value",
+      "raw": " ``` ```python\nvalues = {key: json.loads(json.dumps(value)) for key, value in payload.items() if key in allowed}\n``` ```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/jobs.py",
+      "class_name": "JobReceipt",
+      "name": "from_dict",
+      "selector": "find:values = {key: value",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "____________________\n\n    def test_outputs_are_independent():\n        payload = _payload()\n        receipt = JobReceipt.from_dict(payload)\n        payload[\"outputs\"][\"out.txt\"] = \"c\" * 64\n        payload[\"outputs\"][\"extra.txt\"] = \"d\" * 64\n>       assert receipt.outputs == {\"out.txt\": \"b\" * 64}\nE       AssertionError: assert {'out.txt': '...dddddddddddd'} == {'out.txt': '...bbbbbbbbbbbb'}\nE         \nE         Differing items:\nE         {'out.txt': 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'} != {'out.txt': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'}\nE         Left contains 1 more item:\nE         {'extra.txt': 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'}\nE         Use -v to get more diff\n\ntests\\test_cava_v45_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v45_t1.py::test_outputs_are_independent - AssertionErr...\n1 failed, 3 passed in 0.56s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    try:\n        JobReceipt.from_dict({\"outputs\": \"not-a-dict\"})\n    except TypeError:\n        pass\n    else:\n        raise AssertionError(\"outputs not a dict must raise TypeError\")\n\n\nCurrent Code:\n```python\nclass JobReceipt:\n    def __init__(self, job_id, spec_digest, provider, status, returncode, outputs, started_at, finished_at, signature):\n        self.job_id = job_id\n        self.spec_digest = spec_digest\n        self.provider = provider\n        self.status = status\n        self.returncode = returncode\n        self.outputs = outputs\n        self.started_at = started_at\n        self.finished_at = finished_at\n        self.signature = signature\n\n    @classmethod\n    def from_dict(cls, payload):\n        # Validate required fields\n        if not all(key in payload for key in (\"job_id\", \"spec_digest\", \"provider\", \"status\", \"returncode\", \"outputs\", \"started_at\", \"finished_at\", \"signature\")):\n            raise ValueError(\"Missing required fields\")\n\n        # Validate outputs is a dictionary\n        if not isinstance(payload[\"outputs\"], dict):\n            raise TypeError(\"Outputs must be a dictionary\")\n\n        # Copy values by reference (current defect)\n        values = {key:",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/jobs.py",
+      "class_name": "JobReceipt",
+      "name": "from_dict",
+      "selector": "find:values = {key: value"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "____________________\n\n    def test_outputs_are_independent():\n        payload = _payload()\n        receipt = JobReceipt.from_dict(payload)\n        payload[\"outputs\"][\"out.txt\"] = \"c\" * 64\n        payload[\"outputs\"][\"extra.txt\"] = \"d\" * 64\n>       assert receipt.outputs == {\"out.txt\": \"b\" * 64}\nE       AssertionError: assert {'out.txt': '...dddddddddddd'} == {'out.txt': '...bbbbbbbbbbbb'}\nE         \nE         Differing items:\nE         {'out.txt': 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'} != {'out.txt': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'}\nE         Left contains 1 more item:\nE         {'extra.txt': 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'}\nE         Use -v to get more diff\n\ntests\\test_cava_v45_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v45_t1.py::test_outputs_are_independent - AssertionErr...\n1 failed, 3 passed in 0.56s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}

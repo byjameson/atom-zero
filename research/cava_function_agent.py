@@ -675,16 +675,26 @@ def region_source(text: str, class_name: str, name: str,
 
 
 def _fenced_body(raw: str) -> str:
-    """Return the text between the last two fences, ignoring leading prose."""
+    """Return the text of the longest fenced block, ignoring fence noise.
+
+    Models sometimes emit double-opened or double-closed fences
+    (``\u0060\u0060\u0060 \u0060\u0060\u0060python ... \u0060\u0060\u0060 \u0060\u0060\u0060``). Taking the last
+    two fences breaks on the double-closed form, so every adjacent fence pair
+    is a candidate and the longest stripped body wins.
+    """
     text = str(raw)
-    spans = [match.start() for match in re.finditer(r"```", text)]
-    if len(spans) >= 2:
-        body = text[spans[-2] + 3:spans[-1]]
-    else:
-        body = text
-    body = re.sub(r"^\s*(?:python|py)\b[ \t]*\n?", "", body,
-                  flags=re.IGNORECASE)
-    return body
+    spans = [match.start() for match in re.finditer(r"\u0060\u0060\u0060", text)]
+    if len(spans) < 2:
+        return text
+    candidates = []
+    for start, end in zip(spans, spans[1:]):
+        body = text[start + 3:end]
+        body = re.sub(r"^\s*(?:python|py)\b[ \t]*\n?", "", body,
+                      flags=re.IGNORECASE)
+        body = body.strip("\n")
+        if body.strip():
+            candidates.append(body)
+    return max(candidates, key=len) if candidates else ""
 
 
 def extract_region_block(raw: str) -> str:

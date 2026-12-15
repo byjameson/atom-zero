@@ -259,3 +259,7 @@ def test_region_rejects_full_method_block_without_touching_file(tmp_path):
     assert "region" in str(info.value).lower() or \
         "statement" in str(info.value).lower()
     assert target.read_text(encoding="utf-8") == REGION_FILE
+
+def test_extract_region_block_handles_double_closed_fence():
+    raw = "``` ```python\nreturn item\n``` ```"
+    assert extract_region_block(raw) == "return item"

@@ -24,7 +24,7 @@ from atomzero.chat_human import ChatHuman
 from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
-from atomzero.jobs import JobSpec
+from atomzero.jobs import JobReceipt, JobSpec
 from atomzero.priority import score_task
 from atomzero.skills import ChainRecipeRegistry, SkillRegistry
 from atomzero.tool_registry import ToolRegistry
@@ -602,3 +602,16 @@ def test_registry_constructors_copy_input_lists(tmp_path):
     clone = ToolRegistry(source)
     source[0]["triggers"].append("leak")
     assert clone.tools[0]["triggers"] == []
+
+def test_job_receipt_from_dict_copies_nested_outputs():
+    payload = {
+        "job_id": "job-reg", "spec_digest": "a" * 64, "provider": "local",
+        "status": "ok", "returncode": 0,
+        "outputs": {"out.txt": "b" * 64},
+        "started_at": "2026-12-15T10:00:00",
+        "finished_at": "2026-12-15T10:01:00", "signature": "",
+    }
+    receipt = JobReceipt.from_dict(payload)
+    payload["outputs"]["out.txt"] = "c" * 64
+    payload["outputs"]["extra.txt"] = "d" * 64
+    assert receipt.outputs == {"out.txt": "b" * 64}

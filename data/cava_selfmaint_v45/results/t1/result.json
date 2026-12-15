@@ -1,0 +1,31 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 95.8,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: empty region block",
+    "ValueError: empty region block"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v45_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/jobs.py:JobReceipt.from_dict:find:values = {key: value",
+    "--preserve",
+    "allowed",
+    "--preserve",
+    "missing",
+    "--preserve",
+    "values",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: receipt = JobReceipt.from_dict(payload); then payload['outputs']['out.txt'] = 'c' * 64 must not change receipt.outputs['out.txt']. Deep-copy the accepted payload values (for example via JSON round-trip in this module) while keeping key in allowed. Do not mutate payload. Replace only the values = ... assignment; do not alter required-field checks or dataclass construction. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v45\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
