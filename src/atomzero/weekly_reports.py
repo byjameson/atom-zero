@@ -432,7 +432,11 @@ class WeeklyReportArchive:
                 raise WeeklyReportError(
                     f"weekly report not found: {report_id}")
             self.reports = kept
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return deleted
 
     def compare(self, left_id: str, right_id: str) -> dict:

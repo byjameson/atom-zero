@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "th_save_failure(tmp_path, monkeypatch):\n        archive, report_id = _archive(tmp_path)\n        before = copy.deepcopy(archive.reports)\n    \n        def boom():\n            raise OSError(\"disk full\")\n    \n        monkeypatch.setattr(archive, \"_save\", boom)\n        with pytest.raises(OSError):\n            archive.delete(report_id)\n>       assert archive.reports == before\nE       AssertionError: assert [] == [{'id': 'w000...kly.md', ...}]\nE         \nE         Right contains one more item: {'id': 'w0001', 'title': 'Weekly review - 2026-12-01 09:00', 'path': 'C:\\\\Users\\\\biris\\\\AppData\\\\Local\\\\Temp\\\\atomzero-sandbox-home-uddwkxsa\\\\pytest-of-biris\\\\pytest-0\\\\test_delete_with_save_failure0\\\\weekly.md', 'name': 'weekly.md', ...}\nE         Use -v to get more diff\n\ntests\\test_cava_v49_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v49_t1.py::test_delete_with_save_failure - AssertionEr...\n1 failed, 2 passed in 1.33s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    archive._reload()\n    assert archive.reports != []\n\nThe `WeeklyReportArchive.delete` method must be modified to handle exceptions raised during the `self._save()` call. Specifically, if `_save()` raises an exception, the method should restore `self.reports` to its previous state by calling `self._reload()` and then re-raise the original exception. This change should only affect the `self._save()` call within the `delete` method, leaving other parts of the code unchanged. The key edge cases to consider are ensuring that the reports list is correctly restored after a save failure and that the success path remains unaffected, where the entry is properly removed and returned. Additionally, the method should continue to raise a `WeeklyReportError` if the specified report ID does not exist."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "delete",
+      "selector": "find:self._save()",
+      "raw": "```python\n```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "delete",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.44s\n"
+    }
+  ],
+  "plan": "    archive._reload()\n    assert archive.reports != []\n\nThe `WeeklyReportArchive.delete` method must be modified to handle exceptions raised during the `self._save()` call. Specifically, if `_save()` raises an exception, the method should restore `self.reports` to its previous state by calling `self._reload()` and then re-raise the original exception. This change should only affect the `self._save()` call within the `delete` method, leaving other parts of the code unchanged. The key edge cases to consider are ensuring that the reports list is correctly restored after a save failure and that the success path remains unaffected, where the entry is properly removed and returned. Additionally, the method should continue to raise a `WeeklyReportError` if the specified report ID does not exist.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "delete",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.40s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

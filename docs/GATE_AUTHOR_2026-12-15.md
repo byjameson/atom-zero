@@ -98,3 +98,32 @@ repair needed) and was accepted with human edits (tmp_path isolation, string
 topics). Cumulative: **1/2 accepted with edits, 0/2 unchanged**. The remaining
 gap is prompt quality (isolated storage, correct method signatures), not the
 repair loop.
+
+## Batch measurement (v49-v51) and hardening
+
+With the tightened prompt, three candidates were drafted in one session:
+
+| candidate | outcome | rounds |
+|---|---|---|
+| v49 weekly delete | repair block had no `test_` function (parse error aborted) | 1 |
+| v50 weekly keep | model read timeout | 0 |
+| v51 feedback reject | invalid after two repair rounds | 2 |
+
+Raw acceptance: **0/3**. Cumulative: **1/5 accepted with edits, 0/5
+unchanged**.
+
+Two robustness gaps were fixed afterwards:
+
+- a malformed repair block no longer aborts the candidate; the loop records the
+  round and tries again within the two-round budget;
+- a model timeout is recorded as `model-error` instead of raising.
+
+The prompt now includes a concrete `tmp_path` + `monkeypatch` sketch. v49 was
+re-run once with these changes.
+
+## Cumulative acceptance (after the prompt tightening)
+
+Six draft attempts: **2/6 reach base-fail, 2/6 accepted with human edits, 0/6
+accepted unchanged** (v48 queue, v49 delete). The batch of three (v49-v51)
+produced 0/3 and drove the robustness fixes above; the v49 retry with the
+stricter prompt then reached base-fail on round 0.

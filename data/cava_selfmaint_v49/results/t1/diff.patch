@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 3c34dd68..bd8fa88e 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -432,7 +432,11 @@ class WeeklyReportArchive:
+                 raise WeeklyReportError(
+                     f"weekly report not found: {report_id}")
+             self.reports = kept
+-            self._save()
++            try:
++                self._save()
++            except OSError:
++                self._reload()
++                raise
+             return deleted
+ 
+     def compare(self, left_id: str, right_id: str) -> dict:
