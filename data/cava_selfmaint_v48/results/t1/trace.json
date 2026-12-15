@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "mzero-sandbox-home-0up_1lsq/pytest-of-biris/pytest-0/test_add_save_failure_rolls_ba0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012C60D55B10>\n\n    def test_add_save_failure_rolls_back(tmp_path, monkeypatch):\n        queue = _queue(tmp_path)\n        before = copy.deepcopy(queue.items)\n    \n        def boom():\n            raise OSError(\"disk full\")\n    \n        monkeypatch.setattr(queue, \"_save\", boom)\n        with pytest.raises(OSError):\n            queue.add(\"topic one\")\n>       assert queue.items == before\nE       AssertionError: assert [{'id': 'r000...': 'en', ...}] == []\nE         \nE         Left contains one more item: {'id': 'r0001', 'topic': 'topic one', 'status': 'pending', 'lang': 'en', ...}\nE         Use -v to get more diff\n\ntests\\test_cava_v48_t1.py:27: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v48_t1.py::test_add_save_failure_rolls_back - Assertio...\n1 failed, 2 passed in 0.58s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    with pytest.raises(ResearchQueueError):\n        queue.add(\"topic one\")\n    assert queue.items == [{\"id\": 1, \"topic\": \"topic one\", \"status\": \"pending\"}]\n\n\ndef test_add_id_generation_unchanged(tmp_path):\n    queue = _queue(tmp_path)\n    item1 = queue.add(\"topic one\")\n    item2 = queue.add(\"topic two\")\n    assert item1[\"id\"] == 1\n    assert item2[\"id\"] == 2\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._reload()\n\n    def add(self, topic):\n        item = {\"id\": len(self.items) + 1, \"topic\": topic, \"status\": \"pending\"}\n        self.items.append(item)\n        self._save()\n        return copy.deepcopy(item)\n\n    def _save(self):\n        with open(self.path, \"w\") as f:\n            json.dump(self.items, f)\n\n    def _reload(self):\n        if self.path.exists():\n            with open(self.path, \"r\") as f:\n                self.items = json.load(f)\n```\n\nWhat must change, which function(s) or method"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "add",
+      "selector": "find:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n``` ```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n``` ```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "add",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.39s\n"
+    }
+  ],
+  "plan": "    with pytest.raises(ResearchQueueError):\n        queue.add(\"topic one\")\n    assert queue.items == [{\"id\": 1, \"topic\": \"topic one\", \"status\": \"pending\"}]\n\n\ndef test_add_id_generation_unchanged(tmp_path):\n    queue = _queue(tmp_path)\n    item1 = queue.add(\"topic one\")\n    item2 = queue.add(\"topic two\")\n    assert item1[\"id\"] == 1\n    assert item2[\"id\"] == 2\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._reload()\n\n    def add(self, topic):\n        item = {\"id\": len(self.items) + 1, \"topic\": topic, \"status\": \"pending\"}\n        self.items.append(item)\n        self._save()\n        return copy.deepcopy(item)\n\n    def _save(self):\n        with open(self.path, \"w\") as f:\n            json.dump(self.items, f)\n\n    def _reload(self):\n        if self.path.exists():\n            with open(self.path, \"r\") as f:\n                self.items = json.load(f)\n```\n\nWhat must change, which function(s) or method",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "add",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.37s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

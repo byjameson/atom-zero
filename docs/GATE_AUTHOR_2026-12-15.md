@@ -67,3 +67,34 @@ accepted unchanged.
 - Draft acceptance on real candidates so far: **0/1**. The drafting column
   needs a repair loop (run the draft test, feed the failure back) before it can
   save review time.
+
+## Repair loop (added after v47)
+
+The first real draft (v47) was rejected because its test did not even import.
+`--refine` now runs the draft test in a throwaway worktree at the candidate's
+base commit and feeds the pytest output back to the model for up to two rounds:
+
+- `classify_draft_run` maps a pytest run to `passes-on-base` (bad),
+  `base-fail` (the test can catch the bug), `invalid` (collection/import error)
+  or `no-tests`.
+- `check_draft` creates `tmp/gate_author/check/<gate>` as a detached worktree,
+  copies the draft into `tests/test_gatecheck_draft.py`, runs pytest with `-B`
+  and removes the worktree.
+- `refine_draft` stops as soon as the test reaches `base-fail`; otherwise it
+  asks the model to fix the file (one `python` block) and retries.
+
+Tests: `tests/test_gate_author.py` now has 7 tests, including the classifier
+matrix and two end-to-end fake-model runs (one repaired in a round, one rejected
+after two rounds).
+
+## Second measurement: v48 (research queue atomicity)
+
+`ResearchQueue.add` has the same phantom-item shape as v47. The spec is
+`tmp/spec_v48.json`; the run is launched with `--refine`. The acceptance result
+(status, rounds) is recorded with the v48 gate bundle.
+
+Outcome: v48 (`ResearchQueue.add`) reached `base-fail` on **round 0** (no
+repair needed) and was accepted with human edits (tmp_path isolation, string
+topics). Cumulative: **1/2 accepted with edits, 0/2 unchanged**. The remaining
+gap is prompt quality (isolated storage, correct method signatures), not the
+repair loop.

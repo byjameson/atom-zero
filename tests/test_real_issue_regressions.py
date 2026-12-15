@@ -27,6 +27,7 @@ from atomzero.experts import ExpertManifest
 from atomzero.feedback import FeedbackStore
 from atomzero.jobs import JobReceipt, JobSpec
 from atomzero.priority import score_task
+from atomzero.research_queue import ResearchQueue
 from atomzero.skills import ChainRecipeRegistry, SkillRegistry
 from atomzero.tool_registry import ToolRegistry
 from atomzero.weekly_reports import WeeklyReportArchive
@@ -651,3 +652,19 @@ def test_feedback_add_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert store.items == before
+
+def test_research_queue_add_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    before = copy.deepcopy(queue.items)
+
+    def boom():
+        raise OSError("disk full")
+
+    monkeypatch.setattr(queue, "_save", boom)
+    try:
+        queue.add("topic one")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert queue.items == before

@@ -157,7 +157,11 @@ class ResearchQueue:
                 "error": "",
             }
             self.items.append(item)
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def approve(self, item_id: str) -> dict:
