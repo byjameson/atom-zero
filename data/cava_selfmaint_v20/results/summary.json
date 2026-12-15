@@ -1,0 +1,51 @@
+{
+  "gate": "cava_selfmaint_v20",
+  "base_commit": "b5f6b696",
+  "started_at": "2026-12-15T06:43:40",
+  "wall_seconds": 480.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 470.6,
+      "model_calls": 2,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: shape check failed: return paths decreased (1 -> 0); final return/raise removed",
+        "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'https://jsmnl-35-227-30-149.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+        "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'https://jsmnl-35-227-30-149.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v20_t1.py -q",
+      "targets": [
+        "--replace",
+        "src/atomzero/briefing.py:build_weekly_review",
+        "--preserve",
+        "weights_changed",
+        "--preserve",
+        "recent_source_count",
+        "--preserve",
+        "period_days",
+        "--contract",
+        "Exact failing assertions: with now='2026-11-22 09:00', a task completed 2026-11-18T10:00:00 must yield completed_recent == 1 and completed id [2]; a source created 2026-11-18T10:00:00 must yield recent_source_count == 1 and [old.txt]; a task completed 2026-11-01 must stay excluded. Only the cutoff anchor changes. Keep inclusive comparisons, due/overdue logic, tags, sort order, output keys and text. Do not mutate session_data or the docs source list. Returning the current body unchanged is forbidden; the no-op guard rejects it.",
+        "--helper",
+        "src/atomzero/briefing.py:_task_recent",
+        "--helper",
+        "src/atomzero/briefing.py:_source_recent"
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v20\\results\\t1\\trace.json"
+    }
+  ]
+}

@@ -1204,8 +1204,17 @@ def build_weekly_review(session_data: dict | None, gaps, docs,
     stamp = (now.strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
-    cutoff = datetime.now() - timedelta(days=days)
-    cutoff_ts = time.time() - days * 86400
+    if isinstance(now, datetime):
+        anchor = now.replace(tzinfo=None)
+    else:
+        text = str(now or "").strip()
+        try:
+            anchor = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            anchor = anchor.astimezone().replace(tzinfo=None)
+        except (TypeError, ValueError):
+            anchor = datetime.now()
+    cutoff = anchor - timedelta(days=days)
+    cutoff_ts = cutoff.timestamp()
     open_tasks = sort_tasks(_open_tasks(session_data), sort)
     done_tasks = _done_tasks(session_data)
     if tag != "all":

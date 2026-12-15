@@ -1,0 +1,72 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "_now_controls_completed_recent ______________________\n\n    def test_now_controls_completed_recent():\n        review = build_weekly_review(_session(), None, None,\n                                     days=7, now=NOW)\n>       assert review[\"task_counts\"][\"completed_recent\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:44: AssertionError\n______________________ test_now_controls_recent_sources _______________________\n\n    def test_now_controls_recent_sources():\n        docs = FakeDocs()\n        review = build_weekly_review(_session(), None, docs,\n                                     days=7, now=NOW)\n>       assert review[\"recent_source_count\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:53: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v20_t1.py::test_now_controls_completed_recent - assert...\nFAILED tests/test_cava_v20_t1.py::test_now_controls_recent_sources - assert 0...\n2 failed, 2 passed in 1.06s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, the `build_weekly_review` function in `src/atomzero/briefing.py` must be modified to use the provided `now` parameter as the anchor for calculating the \"recent\" cutoffs for completed tasks and recently indexed sources. This change should be implemented in the `_task_recent` and `_source_recent` helper functions. Key edge cases include handling both naive and aware `now` values consistently, ensuring that `now=None` retains the current wall-clock behavior, and maintaining the purity and idempotence of the function."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "build_weekly_review",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef build_weekly_review(session_data: dict | None, gaps, docs,\n                        days: int = 7, now=None, sort=\"default\",\n                        tag=\"all\", audit_action=\"all\",\n                        improvement=None, scoreboard=None) -> dict:\n    \"\"\"Aggregate tasks, gaps, recent sources and graph highlights.\"\"\"\n    sort = _normalize_task_sort(sort)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    if tag in (\"\", \"all\"):\n        tag = \"all\"\n    else:\n        tag = normalize_task_tag(tag)\n    try:\n        days = max(1, min(int(days), 90))\n    except (TypeError, ValueError):\n        days = 7\n    stamp = (now.strftime(\"%Y-%m-%d %H:%M\")\n             if isinstance(now, datetim"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "build_weekly_review",
+      "error": "ValueError: shape check failed: return paths decreased (1 -> 0); final return/raise removed"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "build_weekly_review",
+      "error": "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'https://jsmnl-35-227-30-149.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "_now_controls_completed_recent ______________________\n\n    def test_now_controls_completed_recent():\n        review = build_weekly_review(_session(), None, None,\n                                     days=7, now=NOW)\n>       assert review[\"task_counts\"][\"completed_recent\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:44: AssertionError\n______________________ test_now_controls_recent_sources _______________________\n\n    def test_now_controls_recent_sources():\n        docs = FakeDocs()\n        review = build_weekly_review(_session(), None, docs,\n                                     days=7, now=NOW)\n>       assert review[\"recent_source_count\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:53: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v20_t1.py::test_now_controls_completed_recent - assert...\nFAILED tests/test_cava_v20_t1.py::test_now_controls_recent_sources - assert 0...\n2 failed, 2 passed in 0.94s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "build_weekly_review",
+      "error": "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'https://jsmnl-35-227-30-149.free.pinggy.net/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "_now_controls_completed_recent ______________________\n\n    def test_now_controls_completed_recent():\n        review = build_weekly_review(_session(), None, None,\n                                     days=7, now=NOW)\n>       assert review[\"task_counts\"][\"completed_recent\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:44: AssertionError\n______________________ test_now_controls_recent_sources _______________________\n\n    def test_now_controls_recent_sources():\n        docs = FakeDocs()\n        review = build_weekly_review(_session(), None, docs,\n                                     days=7, now=NOW)\n>       assert review[\"recent_source_count\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:53: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v20_t1.py::test_now_controls_completed_recent - assert...\nFAILED tests/test_cava_v20_t1.py::test_now_controls_recent_sources - assert 0...\n2 failed, 2 passed in 0.99s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "To address the issue, the `build_weekly_review` function in `src/atomzero/briefing.py` must be modified to use the provided `now` parameter as the anchor for calculating the \"recent\" cutoffs for completed tasks and recently indexed sources. This change should be implemented in the `_task_recent` and `_source_recent` helper functions. Key edge cases include handling both naive and aware `now` values consistently, ensuring that `now=None` retains the current wall-clock behavior, and maintaining the purity and idempotence of the function.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "build_weekly_review"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "_now_controls_completed_recent ______________________\n\n    def test_now_controls_completed_recent():\n        review = build_weekly_review(_session(), None, None,\n                                     days=7, now=NOW)\n>       assert review[\"task_counts\"][\"completed_recent\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:44: AssertionError\n______________________ test_now_controls_recent_sources _______________________\n\n    def test_now_controls_recent_sources():\n        docs = FakeDocs()\n        review = build_weekly_review(_session(), None, docs,\n                                     days=7, now=NOW)\n>       assert review[\"recent_source_count\"] == 1\nE       assert 0 == 1\n\ntests\\test_cava_v20_t1.py:53: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v20_t1.py::test_now_controls_completed_recent - assert...\nFAILED tests/test_cava_v20_t1.py::test_now_controls_recent_sources - assert 0...\n2 failed, 2 passed in 0.99s\n",
+    "tests_passed": 2,
+    "tests_failed": 2
+  }
+}
