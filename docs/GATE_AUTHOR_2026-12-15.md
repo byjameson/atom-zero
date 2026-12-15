@@ -180,3 +180,21 @@ hardened afterwards to classify uncaught `NameError`/`AttributeError`/
 
 Cumulative raw drafting-column tally: **13/20 base-fail, 2 invalid, 5 timeouts;
 0 accepted unchanged** (every usable draft still needs human expansion).
+
+## v64 single candidate
+
+`ResearchQueue.run_approved` (selection save) was drafted over the same
+Colab T4 / VPS relay path:
+
+- round 0: `passes-on-base` (the draft reloaded before asserting, masking the
+  in-memory divergence);
+- round 1 repair: changed the assertion to `queue.items != before_items`,
+  which made the test base-fail but asserts the **buggy** behavior and would
+  reject a correct rollback fix;
+- human review rejected the draft as invalid; the hidden test was
+  human-authored and base-fail/reference-pass verified before prereg commit
+  `9f35d1a5`.
+
+Cumulative raw drafting-column tally after v64: **14/21 base-fail, 2 invalid,
+5 timeouts; 0 accepted unchanged**; human usability in this batch remains the
+real gate.

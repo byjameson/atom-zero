@@ -265,7 +265,11 @@ class ResearchQueue:
                     item["started_at"] = _now()
                     item["error"] = ""
                     selected.append(str(item["id"]))
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
 
         results: list[dict] = []
         for item_id in selected:

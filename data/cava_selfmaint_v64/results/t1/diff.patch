@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/research_queue.py b/src/atomzero/research_queue.py
+index 99910eff..8e3a279c 100644
+--- a/src/atomzero/research_queue.py
++++ b/src/atomzero/research_queue.py
+@@ -265,7 +265,11 @@ class ResearchQueue:
+                     item["started_at"] = _now()
+                     item["error"] = ""
+                     selected.append(str(item["id"]))
+-            self._save()
++            try:
++                self._save()
++            except OSError:
++                self._reload()
++                raise
+ 
+         results: list[dict] = []
+         for item_id in selected:

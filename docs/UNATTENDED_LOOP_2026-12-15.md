@@ -174,3 +174,18 @@ All five passed (v62 needed two repair rounds, calls=4). Cleanup ran
 automatically (`[cleanup] exit=0`), VPS reported `NO_TUNNEL_PORT` and zero
 `colab-tunnel-v59` authorized-keys entries, and local key files were removed.
 Real-issue tally after v58-v63: **31/41** (v58 0/1, v59-v63 5/5).
+
+## Third VPS-relayed session (v64)
+
+A fresh Colab T4 runtime and VPS relay (label `colab-tunnel-v64`) ran the
+single validated package v64:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v64", "passed": true}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 77.7}
+```
+
+It passed 1/1 on the first edit (67.5 s task, calls=2). Cleanup ran
+automatically (`[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v64`
+authorized-keys entries) and local key files were removed. Real-issue tally:
+**32/42**.

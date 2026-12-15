@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "d(1) or [])\n>       assert queue.items == before\nE       AssertionError: assert [{'id': 'r000...': 'en', ...}] == [{'id': 'r000...': 'en', ...}]\nE         \nE         At index 0 diff: {'id': 'r0001', 'topic': 'Ankara', 'status': 'running', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T23:31:05', 'approved_at': '2026-12-15T23:31:05', 'started_at': '2026-12-15T23:31:05', 'finished_at': '', 'sources': [], 'error': ''} != {'id': 'r0001', 'topic': 'Ankara', 'status': 'approved', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T23:31:05', 'approved_at': '2026-12-15T23:31:05', 'started_at': '', 'finished_at': '', 'sources': [], 'error': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v64_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v64_t1.py::test_run_approved_selection_save_failure_rolls_back\n1 failed, 1 passed in 0.30s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert len(reloaded.list()) == 1\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, topic):\n        # Add a new item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item in the queue\n        pass\n\n    def run_approved(self, context, fetcher):\n        # Run approved items\n        for item in self.items:\n            if item[\"status\"] == \"approved\":\n                try:\n                    results = fetcher([item[\"topic\"]], item[\"topic\"], \"en\", 1)\n                    item[\"status\"] = \"done\"\n                except Exception as e:\n                    item[\"status\"] = \"failed\"\n                    print(f\"Error fetching {item['topic']}: {e}\")\n        self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `run_approved` method must handle the case where `_save`"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find:self._save()",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition. No prose,\nno shell commands, no tests.\n``` ```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.27s\n"
+    }
+  ],
+  "plan": "    assert len(reloaded.list()) == 1\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, topic):\n        # Add a new item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item in the queue\n        pass\n\n    def run_approved(self, context, fetcher):\n        # Run approved items\n        for item in self.items:\n            if item[\"status\"] == \"approved\":\n                try:\n                    results = fetcher([item[\"topic\"]], item[\"topic\"], \"en\", 1)\n                    item[\"status\"] = \"done\"\n                except Exception as e:\n                    item[\"status\"] = \"failed\"\n                    print(f\"Error fetching {item['topic']}: {e}\")\n        self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `run_approved` method must handle the case where `_save`",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.21s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

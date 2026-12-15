@@ -894,3 +894,22 @@ def test_weekly_repair_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert archive.reports == before
+
+
+def test_research_queue_run_approved_rolls_back_on_save_failure(
+        tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("Ankara")
+    queue.approve(item["id"])
+    before = copy.deepcopy(queue.items)
+    called = []
+    monkeypatch.setattr(queue, "_save", _raise_disk_full)
+    try:
+        queue.run_approved(
+            object(), fetcher=lambda *args, **kwargs: called.append(1) or [])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert queue.items == before
+    assert called == []

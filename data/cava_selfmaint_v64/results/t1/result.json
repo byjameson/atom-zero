@@ -1,0 +1,30 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 67.5,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v64_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/research_queue.py:ResearchQueue.run_approved:find:self._save()",
+    "--preserve",
+    "self.items",
+    "--preserve",
+    "item",
+    "--preserve",
+    "selected",
+    "--preserve",
+    "_save",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "With queue._save replaced by a function that raises OSError, queue.run_approved(object()) must raise and queue.items must equal its pre-call value, and the fetcher must not be called. Reload from disk (self._reload()) and re-raise; do not swallow. Replace only the first self._save() call (after the selection loop) in run_approved; keep the success path behavior."
+  ],
+  "diff_lines": 17,
+  "trace": "data\\cava_selfmaint_v64\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
