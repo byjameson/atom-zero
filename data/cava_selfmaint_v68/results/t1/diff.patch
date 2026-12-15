@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 6887c032..e76be9d6 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -1183,7 +1183,7 @@ def _source_recent(item: dict, cutoff_ts: float) -> bool:
+         return float(value) >= cutoff_ts
+     except (TypeError, ValueError):
+         try:
+-            parsed = datetime.fromisoformat(str(value))
++            parsed = datetime.fromisoformat(str(source['created'])).astimezone()
+             return parsed >= datetime.fromtimestamp(cutoff_ts)
+         except (TypeError, ValueError):
+             return True

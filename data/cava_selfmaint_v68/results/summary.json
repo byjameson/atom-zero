@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v68",
+  "base_commit": "65739dd8",
+  "started_at": "2026-12-16T01:50:06",
+  "wall_seconds": 90.2,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 84.7,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v68_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:_source_recent:find:parsed = datetime.fromisoformat(str(value))",
+        "--preserve",
+        "parsed",
+        "--preserve",
+        "cutoff_ts",
+        "--preserve",
+        "value",
+        "--contract",
+        "Normalize Z/z and offset-aware ISO created timestamps with astimezone() before comparing them to the naive local datetime.fromtimestamp(cutoff_ts). Replace only the parsed = datetime.fromisoformat(str(value)) statement in _source_recent; old aware sources must be False and parse failure still returns True."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v68\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

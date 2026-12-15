@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 6887c032..4f675626 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -1171,7 +1171,7 @@ def _task_recent(value, cutoff: datetime) -> bool:
+     except (TypeError, ValueError):
+         return False
+     if parsed.tzinfo is not None:
+-        parsed = parsed.replace(tzinfo=None)
++        parsed = parsed.astimezone().replace(tzinfo=None)
+     return parsed >= cutoff
+ 
+ 

@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 67.8,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v67_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/briefing.py:_task_recent:find:parsed = parsed.replace(tzinfo=None)",
+    "--preserve",
+    "parsed",
+    "--preserve",
+    "cutoff",
+    "--contract",
+    "A timezone-aware ISO timestamp must be converted with astimezone() before tzinfo is dropped, so equivalent instants compare consistently with the naive local cutoff. Replace only the parsed.replace(tzinfo=None) assignment in _task_recent; keep naive/invalid handling."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v67\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

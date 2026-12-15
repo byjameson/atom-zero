@@ -1171,7 +1171,7 @@ def _task_recent(value, cutoff: datetime) -> bool:
     except (TypeError, ValueError):
         return False
     if parsed.tzinfo is not None:
-        parsed = parsed.replace(tzinfo=None)
+        parsed = parsed.astimezone().replace(tzinfo=None)
     return parsed >= cutoff
 
 
@@ -1183,7 +1183,12 @@ def _source_recent(item: dict, cutoff_ts: float) -> bool:
         return float(value) >= cutoff_ts
     except (TypeError, ValueError):
         try:
-            parsed = datetime.fromisoformat(str(value))
+            text = str(value).strip()
+            if text.endswith(("Z", "z")):
+                text = text[:-1] + "+00:00"
+            parsed = datetime.fromisoformat(text)
+            if parsed.tzinfo is not None:
+                parsed = parsed.astimezone().replace(tzinfo=None)
             return parsed >= datetime.fromtimestamp(cutoff_ts)
         except (TypeError, ValueError):
             return True
