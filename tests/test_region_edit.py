@@ -219,3 +219,38 @@ def test_region_prompt_allows_local_imports_and_lists_preserved_names():
     assert "local import statement" in prompt
     assert "Preserve and reuse these existing identifiers" in prompt
     assert "raw, cutoff" in prompt
+
+
+def test_referenced_module_helpers_includes_helper_named_in_contract():
+    from research.cava_function_agent import referenced_module_helpers
+    source = '''import datetime
+
+def _format_timestamp(now) -> str:
+    return str(now)
+
+def summarize_growth(ledger):
+    return max(ledger, key=lambda row: row["at"])
+'''
+    helpers = referenced_module_helpers(
+        source, "summarize_growth",
+        "report last_at using _format_timestamp semantics")
+    assert "def _format_timestamp" in helpers
+    assert "def summarize_growth" not in helpers
+    assert "format" not in helpers.replace("_format_timestamp", "")
+    assert referenced_module_helpers(
+        source, "summarize_growth", "unrelated text") == ""
+    assert referenced_module_helpers(
+        source, "summarize_growth", "use _format_timestamp",
+        existing=helpers) == ""
+
+
+def test_region_prompt_adds_repair_hint_for_full_function_error():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "summarize_growth", "", "issue", "plan",
+        "tests", "Selected region to replace:\nif x > y:\n    last = x",
+        "ValueError: region block must contain statements, not a full "
+        "function/class", selector="find:if x > y:", preserve=("x", "y"))
+    assert "Repair hint" in prompt
+    assert "no `def`, no `class`, and no helper definitions" in prompt
+    assert "define helper functions" in prompt

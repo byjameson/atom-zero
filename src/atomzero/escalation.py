@@ -476,8 +476,12 @@ def summarize_growth(ledger) -> dict:
         routes[event["route"]] += 1
         if event["growth_event"] == VERIFIED_TEACHER:
             verified_teacher += 1
-        if event["at"] > last_at:
-            last_at = event["at"]
+        try:
+            stamp = _format_timestamp(event["at"])
+        except ValueError:
+            stamp = str(event["at"])
+        if stamp > last_at:
+            last_at = stamp
     return {
         "total": len(events),
         "routes": routes,

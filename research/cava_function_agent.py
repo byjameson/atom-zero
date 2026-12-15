@@ -47,9 +47,10 @@ No prose, no shell commands, no tests, no import lines."""
 
 REGION_SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing ONLY the replacement statements for the
-selected code region. Do NOT return a function or class definition. No prose,
-no shell commands, no tests. You may include a local import statement inside
-the block only when it is needed and not already available."""
+selected code region. Do NOT return a function or class definition and do NOT
+define helper functions; reuse module-level helpers shown in the prompt. No
+prose, no shell commands, no tests. You may include a local import statement
+inside the block only when it is needed and not already available."""
 
 PLAN_PROMPT = """You are planning one repository change. Read the issue, the
 failing tests and the current code, then answer with 2-4 short sentences: what
@@ -96,6 +97,7 @@ Last test output:
 </error>
 
 {previous_block}
+{repair_hint}
 {contract}
 
 {signature_rule}
@@ -271,6 +273,36 @@ def combined_helper_source(text: str, contents: dict[str, str],
             source = function_source(helper_text, name)
             if source and source not in chunks:
                 chunks.append(source[:4000])
+    return "\n\n".join(chunks)
+
+
+def referenced_module_helpers(text: str, name: str, *cues: str,
+                              existing: str = "") -> str:
+    """Return top-level helpers in the module named by issue/contract/region.
+
+    Region prompts intentionally show only the target function and imports, so
+    a helper named in the task contract (for example ``_format_timestamp``)
+    would otherwise be invisible and the model often re-implements it as a
+    forbidden nested ``def``. Including the existing helper source lets the
+    model call it directly.
+    """
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return ""
+    haystack = "\n".join(cues)
+    if not haystack.strip():
+        return ""
+    chunks = []
+    for node in tree.body:
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        if node.name == name or not _has_token(haystack, node.name):
+            continue
+        source = ast.get_source_segment(text, node)
+        if not source or source in existing or source in chunks:
+            continue
+        chunks.append(source[:4000])
     return "\n\n".join(chunks)
 
 
@@ -815,6 +847,14 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         previous_block = (
             "Previous rejected body (do not repeat it):\n"
             "<previous>\n" + previous[:4000] + "\n</previous>\n")
+    repair_hint = ""
+    if "must contain statements, not a full function/class" in error:
+        repair_hint = (
+            "Repair hint: your previous block contained a `def` or `class` "
+            "line. Return ONLY the replacement statements for the selected "
+            "region: no `def`, no `class`, and no helper definitions. Call the "
+            "existing module helper shown above instead.\n"
+        )
     helper_block = ""
     if helper_source.strip():
         helper_block = (
@@ -836,6 +876,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         class_part=class_part, plan=plan, issue=issue[:3000],
         test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, previous_block=previous_block,
+        repair_hint=repair_hint,
         helper_block=helper_block, graph_block=graph_block,
         contract=contract_text, signature_rule=rule, kind=kind)
 
@@ -1244,13 +1285,19 @@ def main(argv=None) -> int:
             graph_context = build_graph(
                 issue, test_text, full_text, error_text,
                 requires, require_new)["context"]
+            helper_source = combined_helper_source(
+                full_text, contents, helper_targets, requires)
+            if edit["action"] == "replace_region":
+                extra = referenced_module_helpers(
+                    full_text, name, issue, contract, selector, file_text,
+                    existing=helper_source)
+                if extra:
+                    helper_source = (helper_source + "\n\n" + extra).strip()
             prompt = build_prompt(edit["action"], path, name, class_name,
                                   issue, plan, test_text, file_text,
                                   error_text,
                                   applied.get((path, name), ""),
-                                  combined_helper_source(
-                                      full_text, contents, helper_targets,
-                                      requires),
+                                  helper_source,
                                   graph_context, selector, contract,
                                   preserve=preserve)
             checkpoint()
@@ -1306,13 +1353,19 @@ def main(argv=None) -> int:
                 graph_context = build_graph(
                     issue, test_text, full_text, error_text,
                     requires, require_new)["context"]
+                helper_source = combined_helper_source(
+                    full_text, contents, helper_targets, requires)
+                if edit["action"] == "replace_region":
+                    extra = referenced_module_helpers(
+                        full_text, name, issue, contract, selector, file_text,
+                        existing=helper_source)
+                    if extra:
+                        helper_source = (helper_source + "\n\n" + extra).strip()
                 prompt = build_prompt(edit["action"], path, name, class_name,
                                       issue, plan, test_text, file_text,
                                       error_text,
                                       applied.get((path, name), ""),
-                                      combined_helper_source(
-                                          full_text, contents, helper_targets,
-                                          requires),
+                                      helper_source,
                                       graph_context, selector, contract,
                                       preserve=preserve)
                 checkpoint()

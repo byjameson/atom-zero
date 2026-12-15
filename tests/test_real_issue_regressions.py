@@ -1050,3 +1050,31 @@ def test_promote_candidate_converts_aware_now_to_utc(tmp_path):
     assert record["promoted_at"] == "2026-12-16T07:00:00Z"
     saved = json.loads(active.read_text(encoding="utf-8"))
     assert saved["promoted_at"] == "2026-12-16T07:00:00Z"
+
+
+def test_summarize_growth_orders_event_timestamps_by_instant():
+    from datetime import timezone
+    from atomzero.escalation import (
+        decide, record_escalation, summarize_growth)
+
+    def ledger(*at_values):
+        rows = []
+        for at in at_values:
+            row = dict(record_escalation(
+                [], decide({"kind": "answer", "confidence": 0.9,
+                            "privacy": "public"}, policy={}),
+                outcome="success",
+                now=datetime(2026, 1, 1, tzinfo=timezone.utc)))
+            row["at"] = at
+            rows.append(row)
+        return rows
+
+    assert summarize_growth(ledger(
+        "2026-01-01T10:00:00+02:00",
+        "2026-01-01T09:00:00Z"))["last_at"] == "2026-01-01T09:00:00Z"
+    assert summarize_growth(ledger(
+        "2026-01-01T09:00:00Z",
+        "2026-01-01T12:00:00+02:00"))["last_at"] == "2026-01-01T10:00:00Z"
+    assert summarize_growth(ledger(
+        "2026-01-01T12:00:00Z",
+        "2026-01-01T13:00:00+02:00"))["last_at"] == "2026-01-01T12:00:00Z"
