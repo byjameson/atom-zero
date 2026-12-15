@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________ test_view_tasks_are_independent_of_session __________________\n\n    def test_view_tasks_are_independent_of_session():\n        session = _session()\n        view = task_list_view(session, status=\"open\")\n        assert view[\"count\"] == 2\n        view[\"tasks\"][0][\"priority\"] = \"HIGH\"\n        view[\"tasks\"][0][\"tags\"].append(\"leak\")\n        stored = next(task for task in session[\"tasks\"]\n                      if task[\"id\"] == view[\"tasks\"][0][\"id\"])\n>       assert stored[\"priority\"] != \"HIGH\"\nE       AssertionError: assert 'HIGH' != 'HIGH'\n\ntests\\test_cava_v40_t1.py:29: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v40_t1.py::test_view_tasks_are_independent_of_session\n1 failed, 2 passed in 1.11s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    view = task_list_view(session, status=\"all\", sort=\"due\")\n    assert [task[\"id\"] for task in view[\"tasks\"]] == [1, 3, 2]\n\n\nThe `task_list_view` function must be modified to ensure that the `tasks`\nlist in the view is a deep copy of the session's task dicts. This will prevent\nmutations of the view from affecting the session data. The change should be\nimplemented in the `task_list_view` function itself, specifically in the\nassignment of the `tasks` variable. The key edge cases to consider are ensuring\nthat all nested values within the task dicts are also copied, and that the\nfiltering and sorting operations do not inadvertently affect the original session\ndata."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:tasks = sort_tasks(tasks, sort)",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```python\n```python\ntasks = json.loads(json.dumps(sort_tasks(tasks, sort)))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:tasks = sort_tasks(tasks, sort)",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.76s\n"
+    }
+  ],
+  "plan": "    view = task_list_view(session, status=\"all\", sort=\"due\")\n    assert [task[\"id\"] for task in view[\"tasks\"]] == [1, 3, 2]\n\n\nThe `task_list_view` function must be modified to ensure that the `tasks`\nlist in the view is a deep copy of the session's task dicts. This will prevent\nmutations of the view from affecting the session data. The change should be\nimplemented in the `task_list_view` function itself, specifically in the\nassignment of the `tasks` variable. The key edge cases to consider are ensuring\nthat all nested values within the task dicts are also copied, and that the\nfiltering and sorting operations do not inadvertently affect the original session\ndata.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:tasks = sort_tasks(tasks, sort)"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.69s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

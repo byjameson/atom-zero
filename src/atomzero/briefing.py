@@ -199,7 +199,8 @@ def task_list_view(session_data: dict | None, status="open", due="all",
                         or "normal").lower() == priority]
     if tag != "all":
         tasks = [task for task in tasks if tag in _task_tags(task)]
-    tasks = sort_tasks(tasks, sort)
+    tasks = [json.loads(json.dumps(task))
+             for task in sort_tasks(tasks, sort)]
     base = {"open": "Open tasks", "done": "Done tasks",
             "all": "All tasks"}[status]
     descriptors = []

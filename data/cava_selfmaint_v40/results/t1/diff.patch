@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index e9f7931f..9be9228c 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -199,7 +199,7 @@ def task_list_view(session_data: dict | None, status="open", due="all",
+                         or "normal").lower() == priority]
+     if tag != "all":
+         tasks = [task for task in tasks if tag in _task_tags(task)]
+-    tasks = sort_tasks(tasks, sort)
++    tasks = json.loads(json.dumps(sort_tasks(tasks, sort)))
+     base = {"open": "Open tasks", "done": "Done tasks",
+             "all": "All tasks"}[status]
+     descriptors = []

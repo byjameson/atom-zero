@@ -522,3 +522,14 @@ def test_weekly_report_keep_preview_copies_task_counts(tmp_path):
                   if item["id"] == preview[0]["id"])
     assert stored["task_counts"]["open"] == 1
     assert len(archive.reports) == 2
+
+def test_task_list_view_copies_session_tasks():
+    session = {"tasks": [
+        {"id": 1, "status": "open", "value": "alpha",
+         "priority": "normal", "due": "", "tags": ["work"]},
+    ]}
+    view = task_list_view(session, status="open")
+    view["tasks"][0]["priority"] = "HIGH"
+    view["tasks"][0]["tags"].append("leak")
+    assert session["tasks"][0]["priority"] == "normal"
+    assert session["tasks"][0]["tags"] == ["work"]

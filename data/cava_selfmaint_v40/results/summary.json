@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v40",
+  "base_commit": "9a6002c1",
+  "started_at": "2026-12-15T14:48:14",
+  "wall_seconds": 85.5,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 64.0,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v40_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:task_list_view:find:tasks = sort_tasks(tasks, sort)",
+        "--preserve",
+        "sort_tasks",
+        "--preserve",
+        "tasks",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: view = task_list_view(session); then view['tasks'][0]['priority'] = 'HIGH' must not change session['tasks'][0]['priority']. Deep-copy the filtered/sorted tasks (for example via JSON round-trip in this module) before returning them. Do not change filtering, sorting, count, heading or text. Replace only the tasks = sort_tasks(tasks, sort) assignment. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v40\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
