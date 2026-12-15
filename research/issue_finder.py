@@ -51,6 +51,9 @@ def _loop_vars(function: ast.AST) -> set[str]:
 
 SESSION_KEYS = {"tasks", "open_tasks", "overdue_tasks", "due_soon_tasks",
                 "events", "records", "clusters", "items"}
+COLLECTION_KEYS = {"steps", "tasks", "outputs", "inputs", "env", "tags",
+                   "triggers", "items", "records", "events", "clusters",
+                   "args", "results", "runs", "tools"}
 COPY_CALLS = {"deepcopy", "copy", "loads"}
 
 
@@ -169,13 +172,16 @@ def _scan_function(path: str, class_name: str,
                 pattern = "list-copy"
                 reason = "returns a list of shallow dict() copies"
             elif isinstance(value.elt, ast.Dict):
-                for item in value.elt.values:
-                    if (isinstance(item, ast.Subscript)
+                for key_node, item in zip(value.elt.keys, value.elt.values):
+                    key = (key_node.value
+                           if isinstance(key_node, ast.Constant) else None)
+                    if (key in COLLECTION_KEYS
+                            and isinstance(item, ast.Subscript)
                             and isinstance(item.value, ast.Name)
                             and item.value.id in targets):
                         pattern = "nested-reference"
-                        reason = ("constructed entry shares a nested value "
-                                  "with the loop variable")
+                        reason = ("constructed entry shares a nested "
+                                  "collection with the loop variable")
                         break
             elif (isinstance(value.elt, ast.Name) and over_self
                   and value.elt.id in targets):

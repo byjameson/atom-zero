@@ -51,10 +51,13 @@ def summarize(results: list[dict]) -> dict:
     cases = len(results)
     hits = sum(1 for row in results if row["hit"])
     flagged = sum(row["flagged"] for row in results)
+    known = sum(row.get("known", 0) for row in results)
     recall = round(hits / cases, 4) if cases else 0.0
     precision = round(hits / flagged, 4) if flagged else 0.0
+    effective = round(known / flagged, 4) if flagged else 0.0
     return {"cases": cases, "hits": hits, "recall": recall,
-            "flagged": flagged, "precision": precision}
+            "flagged": flagged, "precision": precision,
+            "known_flags": known, "effective_precision": effective}
 
 
 def _run(command: list[str], cwd: Path, timeout: int = 120):
@@ -72,9 +75,9 @@ def _remove_worktree(repo: Path, path: Path) -> None:
 
 
 def run_case(case: dict, repo: Path, workdir: Path,
-             scan_fn=scan_text) -> dict:
+             scan_fn=scan_text, known_targets=None) -> dict:
     path = workdir / case["path"]
-    report = {"id": case["id"], "hit": False, "flagged": 0,
+    report = {"id": case["id"], "hit": False, "flagged": 0, "known": 0,
               "functions": [], "error": ""}
     try:
         text = path.read_text(encoding="utf-8-sig")
@@ -82,7 +85,10 @@ def run_case(case: dict, repo: Path, workdir: Path,
     except (OSError, SyntaxError, UnicodeDecodeError) as exc:
         report["error"] = f"{type(exc).__name__}: {exc}"[:200]
         return report
+    known_targets = known_targets or set()
     report["flagged"] = len(candidates)
+    report["known"] = sum(
+        1 for c in candidates if (c.class_name, c.function) in known_targets)
     report["functions"] = sorted({f"{c.class_name}.{c.function}"
                                    for c in candidates})
     report["hit"] = any(c.class_name == case["class"]
@@ -97,6 +103,10 @@ def run_bench(manifest: Path, repo: Path = ROOT, limit: int = 0,
     if limit:
         cases = cases[:limit]
     workroot = repo / "tmp" / "issue_bench"
+    known_by_file: dict[str, set[tuple[str, str]]] = {}
+    for case in cases:
+        known_by_file.setdefault(case["path"], set()).add(
+            (case["class"], case["function"]))
     results = []
     for case in cases:
         workdir = workroot / case["id"].replace(":", "_").replace(".", "_")
@@ -109,7 +119,9 @@ def run_bench(manifest: Path, repo: Path = ROOT, limit: int = 0,
                             "error": "worktree: " + (added.stderr or "")[-160:]})
             continue
         try:
-            results.append(run_case(case, repo, workdir, scan_fn))
+            results.append(run_case(
+                case, repo, workdir, scan_fn,
+                known_by_file.get(case["path"], set())))
         finally:
             if not keep:
                 _remove_worktree(repo, workdir)
@@ -136,7 +148,9 @@ def main(argv=None) -> int:
     print(f"recall {summary['hits']}/{summary['cases']} = "
           f"{summary['recall']:.2%} | precision "
           f"{summary['hits']}/{summary['flagged']} = "
-          f"{summary['precision']:.2%}")
+          f"{summary['precision']:.2%} | effective precision "
+          f"{summary['known_flags']}/{summary['flagged']} = "
+          f"{summary['effective_precision']:.2%}")
     for row in report["results"]:
         mark = "HIT " if row["hit"] else "miss"
         extra = f" error={row['error']}" if row["error"] else ""

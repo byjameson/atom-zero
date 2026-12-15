@@ -28,9 +28,9 @@ def test_load_manifest_skips_invalid_entries(tmp_path):
 
 def test_summarize_recall_and_precision():
     rows = [
-        {"hit": True, "flagged": 2},
-        {"hit": False, "flagged": 3},
-        {"hit": True, "flagged": 1},
+        {"hit": True, "flagged": 2, "known": 2},
+        {"hit": False, "flagged": 3, "known": 1},
+        {"hit": True, "flagged": 1, "known": 1},
     ]
     summary = summarize(rows)
     assert summary["cases"] == 3
@@ -38,6 +38,8 @@ def test_summarize_recall_and_precision():
     assert summary["recall"] == round(2 / 3, 4)
     assert summary["flagged"] == 6
     assert summary["precision"] == round(2 / 6, 4)
+    assert summary["known_flags"] == 4
+    assert summary["effective_precision"] == round(4 / 6, 4)
     assert summarize([])["precision"] == 0.0
 
 

@@ -152,3 +152,22 @@ def test_ignores_lookup_map_dict_comprehension():
 """
     patterns = [c.pattern for c in scan_text("m.py", source)]
     assert "assignment-dict-comprehension" not in patterns
+
+def test_nested_reference_only_for_collection_keys():
+    source = """class R:
+    def list(self):
+        return [{"name": recipe["name"], "steps": recipe["steps"]}
+                for recipe in self.recipes]
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert patterns.count("nested-reference") == 1
+
+
+def test_nested_reference_ignores_scalar_subscripts():
+    source = """class R:
+    def rows(self):
+        return [{"source": row[0], "title": row[1]}
+                for row in self.rows]
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "nested-reference" not in patterns

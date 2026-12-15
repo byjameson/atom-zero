@@ -136,3 +136,22 @@ research approve, v54 feedback approve); v51 prune hit a model read timeout.
 Cumulative: **6/11 attempts reach base-fail; 2 invalid; 2 timeouts; 0 accepted
 unchanged** (every accepted draft still needs a human review pass). v50 is the
 first package executed through `research/unattended_loop.py`.
+
+## Next scale batch (v55-v57)
+
+Three more atomicity candidates were drafted over the VPS-relayed Colab T4
+endpoint (`tmp/specs_v55_v57.json`):
+
+| candidate | outcome | rounds |
+|---|---|---:|
+| v55 `WeeklyReportArchive.prune` | model read timeout (retried once with the same timeout; not packaged) | 0 |
+| v56 `ResearchQueue.reject` | accepted unchanged (base-fail on round 0) | 0 |
+| v57 `KnowledgeGapStore.mark_proposed` | accepted unchanged (base-fail on round 0) | 0 |
+
+Cumulative drafting-column result: **8/14 attempts reach base-fail; 2 invalid;
+3 timeouts; 0 accepted unchanged**. v56 ran through the unattended loop and
+passed 1/1; v57 ran in the same session and failed 0/1 because the model
+snapshotted state after the mutation and did not call `_reload()`.
+
+The finder branch for this defect class (unguarded `self._save()` after state
+mutation) is tracked in `docs/ATOMICITY_FINDER_2026-12-15.md`.
