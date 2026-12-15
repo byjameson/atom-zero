@@ -2,7 +2,7 @@ import pathlib
 
 import pytest
 
-from research.cava_function_agent import apply_edit
+from research.cava_function_agent import apply_edit, build_prompt
 
 OLD = '''def f(x):
     if x < 0:
@@ -71,3 +71,14 @@ def test_forbid_rejects_introduced_token(tmp_path):
     with pytest.raises(ValueError, match="collateral change"):
         apply_edit(tmp_path, "replace", "m.py", "g", "", CONST_BAD,
                    forbid=("TURKISH_STOPWORDS",))
+
+
+def test_build_prompt_includes_task_specific_contract():
+    prompt = build_prompt(
+        "replace", "m.py", "f", "", "issue", "plan", "", OLD, "",
+        extra_contract=(
+            "Exact failing assertion: count == 2. Only the missing status "
+            "defaults to open; do not widen the filter to done tasks."))
+    assert "Task-specific repair contract" in prompt
+    assert "count == 2" in prompt
+    assert "do not widen the filter" in prompt

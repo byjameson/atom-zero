@@ -623,7 +623,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
                  issue: str, plan: str, test_text: str, file_text: str,
                  error: str, previous: str = "",
                  helper_source: str = "", graph_context: str = "",
-                 selector: str = "") -> str:
+                 selector: str = "", extra_contract: str = "") -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -664,6 +664,11 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         graph_block = (
             "Task graph (requirements -> assertions/regions):\n"
             "<graph>\n" + graph_context[:3500] + "\n</graph>\n\n")
+    contract_text = CONTRACT
+    if extra_contract.strip():
+        contract_text += (
+            "\n\nTask-specific repair contract (must hold exactly):\n"
+            + extra_contract.strip()[:2500])
     return REWRITE_PROMPT.format(
         system=(REGION_SYSTEM if action == "replace_region" else SYSTEM),
         action=action, name=name, path=path,
@@ -671,7 +676,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         test_text=test_text[:5000], file_text=relevant[:6000],
         error=error_block, previous_block=previous_block,
         helper_block=helper_block, graph_block=graph_block,
-        contract=CONTRACT, signature_rule=rule, kind=kind)
+        contract=contract_text, signature_rule=rule, kind=kind)
 
 
 def _function_node(text: str, name: str, class_name: str = ""):
@@ -870,6 +875,8 @@ def main(argv=None) -> int:
                         help="token that must remain in the new body")
     parser.add_argument("--forbid", action="append", default=[],
                         help="new token that must not be introduced")
+    parser.add_argument("--contract", action="append", default=[],
+                        help="task-specific repair contract text")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
@@ -879,6 +886,7 @@ def main(argv=None) -> int:
     require_changed_returns = max(0, int(args.require_changed_returns))
     preserve = tuple(args.preserve)
     forbid = tuple(args.forbid)
+    contract = "\n".join(args.contract)
     last_errors: dict[tuple[str, str], str] = {}
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
@@ -961,7 +969,7 @@ def main(argv=None) -> int:
                                   error_text,
                                   applied.get((path, name), ""),
                                   helper_context(full_text, requires),
-                                  graph_context, selector)
+                                  graph_context, selector, contract)
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
