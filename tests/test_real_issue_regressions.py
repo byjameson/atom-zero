@@ -23,6 +23,7 @@ from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
 from atomzero.jobs import JobSpec
 from atomzero.priority import score_task
+from atomzero.tool_registry import ToolRegistry
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
@@ -409,3 +410,24 @@ def test_expert_manifest_from_dict_copies_nested_fields():
     assert manifest.hardware == {"gpu": "t4"}
     assert manifest.name == "expert-reg"
     assert manifest.base_sha256 == "a" * 64
+
+def test_tool_registry_list_and_get_return_independent_copies(tmp_path):
+    folder = tmp_path / "tools"
+    folder.mkdir()
+    entry = {
+        "name": "demo", "code": "def run():\n    return 1\n",
+        "triggers": ["alpha"], "tests": {"unit": "ok"},
+        "provenance": {"author": "tester"},
+    }
+    (folder / "demo.json").write_text(json.dumps(entry), encoding="utf-8")
+    registry = ToolRegistry.from_dir(folder)
+    listed = registry.list()[0]
+    listed["triggers"].append("mutated")
+    listed["tests"]["unit"] = "changed"
+    assert registry.tools[0]["triggers"] == ["alpha"]
+    assert registry.tools[0]["tests"] == {"unit": "ok"}
+    item = registry.get("demo")
+    assert item is not registry.tools[0]
+    item["triggers"].append("mutated")
+    assert registry.tools[0]["triggers"] == ["alpha"]
+    assert "path" not in listed

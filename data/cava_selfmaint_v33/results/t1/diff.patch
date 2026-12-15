@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/tool_registry.py b/src/atomzero/tool_registry.py
+index bd598c48..7471d702 100644
+--- a/src/atomzero/tool_registry.py
++++ b/src/atomzero/tool_registry.py
+@@ -104,9 +104,8 @@ class ToolRegistry:
+     def get(self, name: str) -> dict | None:
+         for item in self.tools:
+             if item["name"] == name:
+-                return item
++                return json.loads(json.dumps(item, default=str))
+         return None
+ 
+     def list(self) -> list[dict]:
+-        return [{key: value for key, value in item.items()
+-                 if key != "path"} for item in self.tools]
++        return [json.loads(json.dumps({key: value for key, value in item.items() if key != "path"})) for item in self.tools]

@@ -1,0 +1,33 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 106.9,
+  "model_calls": 5,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: empty region block",
+    "ValueError: empty region block"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v33_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/tool_registry.py:ToolRegistry.list:find:return [{key: value",
+    "--replace-region",
+    "src/atomzero/tool_registry.py:ToolRegistry.get:find:return item",
+    "--preserve",
+    "path",
+    "--preserve",
+    "self.tools",
+    "--preserve",
+    "return None",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertions: entry = registry.list()[0]; then entry['triggers'].append('x') and entry['tests']['unit'] = 'changed' must not change registry.tools[0]; item = registry.get('demo'); then mutating item['triggers']/item['tests'] must not change registry.tools[0]. Deep-copy the returned entries (for example via JSON round-trip in this module). Do not narrow fields, do not drop the path exclusion, do not change return None. Replace only the two return statements. Do not mutate self.tools while reading. Returning the current statements unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 16,
+  "trace": "data\\cava_selfmaint_v33\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

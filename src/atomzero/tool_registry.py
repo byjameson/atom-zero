@@ -6,6 +6,7 @@ reused and audited. Tools are never executed here; the sandbox runner does that.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -104,9 +105,10 @@ class ToolRegistry:
     def get(self, name: str) -> dict | None:
         for item in self.tools:
             if item["name"] == name:
-                return item
+                return copy.deepcopy(item)
         return None
 
     def list(self) -> list[dict]:
-        return [{key: value for key, value in item.items()
-                 if key != "path"} for item in self.tools]
+        return [copy.deepcopy(
+            {key: value for key, value in item.items() if key != "path"})
+            for item in self.tools]
