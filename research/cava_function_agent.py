@@ -238,6 +238,23 @@ def helper_context(text: str, requires: tuple[str, ...]) -> str:
     return "\n\n".join(chunks)
 
 
+def combined_helper_source(text: str, contents: dict[str, str],
+                           helper_targets: dict[str, list[str]],
+                           requires: tuple[str, ...]) -> str:
+    """Combine ``--require`` helpers and explicit ``--helper`` sources."""
+    chunks = []
+    base = helper_context(text, requires)
+    if base:
+        chunks.append(base)
+    for path, names in helper_targets.items():
+        helper_text = contents.get(path, "")
+        for name in names:
+            source = function_source(helper_text, name)
+            if source and source not in chunks:
+                chunks.append(source[:4000])
+    return "\n\n".join(chunks)
+
+
 def focus_code(text: str, name: str, class_name: str = "") -> str:
     """Return imports plus only the target function/class from a file."""
     try:
@@ -548,6 +565,17 @@ def parse_region_targets(values: list[str]) -> list[tuple[str, str, str, str]]:
     return out
 
 
+def parse_helper_targets(values: list[str]) -> dict[str, list[str]]:
+    """Parse ``path:function`` helper specs into a path -> names map."""
+    out: dict[str, list[str]] = {}
+    for value in values:
+        path, _, name = value.partition(":")
+        if not path or not name:
+            raise SystemExit(f"bad helper target: {value}")
+        out.setdefault(path, []).append(name)
+    return out
+
+
 def _region_statement(text: str, class_name: str, name: str, selector: str):
     node = _function_node(text, name, class_name)
     if node is None:
@@ -783,6 +811,19 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
+        try:
+            candidate, _ = extract_function(block, name)
+            old_node = _function_node(old_text, name, class_name)
+            new_node = _function_node(candidate, name, class_name)
+        except Exception:  # noqa: BLE001
+            old_node = new_node = None
+        if (old_node is not None and new_node is not None
+                and ast.dump(old_node, include_attributes=False)
+                == ast.dump(new_node, include_attributes=False)):
+            raise ValueError(
+                "no-op guard: returned body is identical to the current "
+                "function; change the failing condition instead of copying it")
+    if action == "replace":
         new_text = replace_function(old_text, name, block)
     elif action == "add":
         new_text = add_function(old_text, name, block)
@@ -877,6 +918,8 @@ def main(argv=None) -> int:
                         help="new token that must not be introduced")
     parser.add_argument("--contract", action="append", default=[],
                         help="task-specific repair contract text")
+    parser.add_argument("--helper", action="append", default=[],
+                        help="path:function helper source to include in prompt")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
@@ -887,6 +930,7 @@ def main(argv=None) -> int:
     preserve = tuple(args.preserve)
     forbid = tuple(args.forbid)
     contract = "\n".join(args.contract)
+    helper_targets = parse_helper_targets(args.helper)
     last_errors: dict[tuple[str, str], str] = {}
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
@@ -968,7 +1012,9 @@ def main(argv=None) -> int:
                                   issue, plan, test_text, file_text,
                                   error_text,
                                   applied.get((path, name), ""),
-                                  helper_context(full_text, requires),
+                                  combined_helper_source(
+                                      full_text, contents, helper_targets,
+                                      requires),
                                   graph_context, selector, contract)
             block = model(prompt, args.url)
             applied[(path, name)] = block

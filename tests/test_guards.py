@@ -2,7 +2,8 @@ import pathlib
 
 import pytest
 
-from research.cava_function_agent import apply_edit, build_prompt
+from research.cava_function_agent import (
+    apply_edit, build_prompt, combined_helper_source, parse_helper_targets)
 
 OLD = '''def f(x):
     if x < 0:
@@ -82,3 +83,33 @@ def test_build_prompt_includes_task_specific_contract():
     assert "Task-specific repair contract" in prompt
     assert "count == 2" in prompt
     assert "do not widen the filter" in prompt
+
+
+def test_noop_guard_rejects_identical_body(tmp_path):
+    _setup(tmp_path, "f", OLD)
+    identical = "```python\n" + OLD + "```"
+    with pytest.raises(ValueError, match="no-op guard"):
+        apply_edit(tmp_path, "replace", "m.py", "f", "", identical)
+
+
+def test_parse_helper_targets_groups_by_path():
+    assert parse_helper_targets([
+        "m.py:_task_recent", "m.py:_source_recent",
+        "other.py:helper",
+    ]) == {
+        "m.py": ["_task_recent", "_source_recent"],
+        "other.py": ["helper"],
+    }
+
+
+def test_combined_helper_source_includes_explicit_helper():
+    text = (
+        "def target():\n"
+        "    return helper(1)\n\n"
+        "def helper(value):\n"
+        "    return value + 1\n"
+    )
+    source = combined_helper_source(
+        text, {"m.py": text}, {"m.py": ["helper"]}, ())
+    assert "def helper(value):" in source
+    assert "return value + 1" in source
