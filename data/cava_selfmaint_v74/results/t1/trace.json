@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "                          [100%]\n================================== FAILURES ===================================\n___________ test_rank_tasks_orders_same_score_by_valid_from_instant ___________\n\n    def test_rank_tasks_orders_same_score_by_valid_from_instant():\n        records = [\n            {\"id\": \"newer\", \"tags\": [],\n             \"valid_from\": \"2026-12-03T00:00:00-05:00\"},\n            {\"id\": \"older\", \"tags\": [],\n             \"valid_from\": \"2026-12-03T00:00:00Z\"},\n        ]\n        ranked = rank_tasks(records, now=NOW)\n>       assert [row[\"id\"] for row in ranked] == [\"older\", \"newer\"]\nE       AssertionError: assert ['newer', 'older'] == ['older', 'newer']\nE         \nE         At index 0 diff: 'newer' != 'older'\nE         Use -v to get more diff\n\ntests\\test_cava_v74_t1.py:21: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v74_t1.py::test_rank_tasks_orders_same_score_by_valid_from_instant\n1 failed, 2 passed in 0.26s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert ranked[-1][\"id\"] == \"ok\"\n\n\nCurrent Code:\n```python\ndef rank_tasks(tasks, now):\n    scored = [(task, task.get(\"score\", 0)) for task in tasks]\n    scored.sort(key=lambda x: (-x[1], x[0].get(\"id\")))\n    return [task for task, _ in scored]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `rank_tasks` function's `scored.sort` key must be updated to include a comparison based on the normalized UTC instant of `valid_from`. This involves parsing and normalizing the `valid_from` field according to the specified rules. The key edge cases include handling missing or invalid `valid_from` values, normalizing different time zone offsets, and ensuring that naive datetime values are treated as UTC. The function should also correctly handle tasks with equivalent `valid_from` instants by using the `id` for tie-breaking. The changes should be implemented within the existing `rank_tasks` function without altering other parts of the code."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/priority.py",
+      "class_name": "",
+      "name": "rank_tasks",
+      "selector": "find:scored.sort(key=lambda row:",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests.\n``` ```python\n```python\nfrom dateutil import parser\n\nscored.sort(key=lambda row: (\n    -row[\"score\"],\n    parser.isoparse(row.get(\"valid_from\") or \"1970-01-01T00:00:00Z\").astimezone(timezone.utc),\n    row.get(\"id\") or \"\"\n))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/priority.py",
+      "class_name": "",
+      "name": "rank_tasks",
+      "selector": "lines:137:143",
+      "passed": false,
+      "output": "\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:210: in _parse_isodate\n    return self._parse_isodate_uncommon(dt_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <dateutil.parser.isoparser.isoparser object at 0x0000020174219C50>\ndt_str = b'not-a-date'\n\n    def _parse_isodate_uncommon(self, dt_str):\n        if len(dt_str) < 4:\n            raise ValueError('ISO string too short')\n    \n        # All ISO formats start with the year\n>       year = int(dt_str[0:4])\n               ^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: b'not-'\n\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:258: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v74_t1.py::test_rank_tasks_tolerates_missing_or_invalid_valid_from\n1 failed, 2 passed in 0.23s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/priority.py",
+      "class_name": "",
+      "name": "rank_tasks",
+      "selector": "lines:137:143",
+      "raw": " ``` ```python\n```python\nfrom dateutil import parser\n\nscored.sort(key=lambda row: (\n    -row[\"score\"],\n    parser.isoparse(row.get(\"valid_from\") or \"1970-01-01T00:00:00Z\").astimezone(timezone.utc),\n    row.get(\"id\") or \"\"\n))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/priority.py",
+      "class_name": "",
+      "name": "rank_tasks",
+      "selector": "lines:137:143",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:210: in _parse_isodate\n    return self._parse_isodate_uncommon(dt_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <dateutil.parser.isoparser.isoparser object at 0x00000249F7AD9D10>\ndt_str = b'not-a-date'\n\n    def _parse_isodate_uncommon(self, dt_str):\n        if len(dt_str) < 4:\n            raise ValueError('ISO string too short')\n    \n        # All ISO formats start with the year\n>       year = int(dt_str[0:4])\n               ^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: b'not-'\n\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:258: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v74_t1.py::test_rank_tasks_tolerates_missing_or_invalid_valid_from\n1 failed, 2 passed in 0.21s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert ranked[-1][\"id\"] == \"ok\"\n\n\nCurrent Code:\n```python\ndef rank_tasks(tasks, now):\n    scored = [(task, task.get(\"score\", 0)) for task in tasks]\n    scored.sort(key=lambda x: (-x[1], x[0].get(\"id\")))\n    return [task for task, _ in scored]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `rank_tasks` function's `scored.sort` key must be updated to include a comparison based on the normalized UTC instant of `valid_from`. This involves parsing and normalizing the `valid_from` field according to the specified rules. The key edge cases include handling missing or invalid `valid_from` values, normalizing different time zone offsets, and ensuring that naive datetime values are treated as UTC. The function should also correctly handle tasks with equivalent `valid_from` instants by using the `id` for tie-breaking. The changes should be implemented within the existing `rank_tasks` function without altering other parts of the code.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/priority.py",
+      "class_name": "",
+      "name": "rank_tasks",
+      "selector": "lines:137:143"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:210: in _parse_isodate\n    return self._parse_isodate_uncommon(dt_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <dateutil.parser.isoparser.isoparser object at 0x00000249F7AD9D10>\ndt_str = b'not-a-date'\n\n    def _parse_isodate_uncommon(self, dt_str):\n        if len(dt_str) < 4:\n            raise ValueError('ISO string too short')\n    \n        # All ISO formats start with the year\n>       year = int(dt_str[0:4])\n               ^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: b'not-'\n\nC:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\dateutil\\parser\\isoparser.py:258: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v74_t1.py::test_rank_tasks_tolerates_missing_or_invalid_valid_from\n1 failed, 2 passed in 0.21s\n",
+    "tests_passed": 2,
+    "tests_failed": 1
+  }
+}

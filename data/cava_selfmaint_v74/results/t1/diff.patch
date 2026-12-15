@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/priority.py b/src/atomzero/priority.py
+index ae017a03..7d44389a 100644
+--- a/src/atomzero/priority.py
++++ b/src/atomzero/priority.py
+@@ -134,6 +134,11 @@ def rank_tasks(records: list[dict], *,
+         row = dict(record)
+         row.update(score_task(record, now=now))
+         scored.append(row)
++    from dateutil import parser
++
+     scored.sort(key=lambda row: (
+-        -row["score"], str(row.get("valid_from") or ""), str(row.get("id") or "")))
++        -row["score"],
++        parser.isoparse(row.get("valid_from") or "1970-01-01T00:00:00Z").astimezone(timezone.utc),
++        row.get("id") or ""
++    ))
+     return scored

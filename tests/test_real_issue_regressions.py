@@ -1105,3 +1105,29 @@ def test_summarize_ledger_orders_record_timestamps_by_instant():
     assert summarize_ledger(ledger(
         "2026-01-01T12:00:00Z",
         "2026-01-01T13:00:00+02:00"))["last_at"] == "2026-01-01T12:00:00Z"
+
+
+def test_rank_tasks_valid_from_sort_key_uses_utc_instant():
+    from datetime import timezone
+    from atomzero.priority import rank_tasks
+    now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+    ranked = rank_tasks([
+        {"id": "newer", "tags": [],
+         "valid_from": "2026-12-03T00:00:00-05:00"},
+        {"id": "older", "tags": [],
+         "valid_from": "2026-12-03T00:00:00Z"},
+    ], now=now)
+    assert [row["id"] for row in ranked] == ["older", "newer"]
+    tied = rank_tasks([
+        {"id": "b", "tags": [],
+         "valid_from": "2026-12-03T02:00:00+02:00"},
+        {"id": "a", "tags": [],
+         "valid_from": "2026-12-03T00:00:00Z"},
+    ], now=now)
+    assert [row["id"] for row in tied] == ["a", "b"]
+    mixed = rank_tasks([
+        {"id": "missing", "tags": []},
+        {"id": "bad", "tags": [], "valid_from": "not-a-date"},
+        {"id": "ok", "tags": [], "valid_from": "2026-12-03T00:00:00"},
+    ], now=now)
+    assert {row["id"] for row in mixed} == {"missing", "bad", "ok"}

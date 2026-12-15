@@ -63,7 +63,9 @@ CONTRACT = """Exact contract:
 - If the issue names an existing helper or validator, call it instead of
   reimplementing it.
 - Do not lowercase, trim or otherwise normalize values unless the issue says
-  so."""
+  so.
+- Use only existing module imports or the Python standard library; do not add
+  third-party imports unless the issue explicitly requires them."""
 
 REWRITE_PROMPT = """{system}
 
@@ -914,6 +916,12 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "line. Return ONLY the replacement statements for the selected "
             "region: no `def`, no `class`, and no helper definitions. Call the "
             "existing module helper shown above instead.\n"
+        )
+    if previous.strip() and not previous_rejected:
+        repair_hint += (
+            "Repair hint: the previous edit was applied but tests still fail. "
+            "Read the failing assertion/exception in FULL TEST OUTPUT and "
+            "return a DIFFERENT body that fixes it.\n"
         )
     helper_block = ""
     if helper_source.strip():

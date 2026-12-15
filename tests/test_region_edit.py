@@ -299,6 +299,8 @@ def test_target_graph_source_and_previous_status_label():
         previous_rejected=False)
     assert "Previous applied body" in prompt
     assert "Previous rejected body" not in prompt
+    assert "previous edit was applied but tests still fail" in prompt
+    assert "do not add" in prompt
 
 
 def test_prompt_block_caps_keep_repair_prompt_compact():
