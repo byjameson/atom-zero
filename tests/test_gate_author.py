@@ -124,6 +124,8 @@ def test_classify_draft_run_matrix():
     assert classify_draft_run(0, "1 passed") == "passes-on-base"
     assert classify_draft_run(1, "FAILED test_x - assert 0 == 1") == "base-fail"
     assert classify_draft_run(2, "ERROR collecting test_x\nImportError") == "invalid"
+    assert classify_draft_run(
+        1, "FAILED test_x - NameError: name 'json' is not defined") == "invalid"
     assert classify_draft_run(5, "no tests ran") == "no-tests"
 
 

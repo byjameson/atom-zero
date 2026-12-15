@@ -149,6 +149,10 @@ def classify_draft_run(returncode: int, output: str) -> str:
         return "invalid"
     if returncode == 0:
         return "passes-on-base"
+    if any(tag in lowered for tag in (
+            "nameerror", "attributeerror", "typeerror", "keyerror",
+            "unboundlocalerror", "indexerror")):
+        return "invalid"
     if "failed" in lowered:
         return "base-fail"
     return "invalid"
