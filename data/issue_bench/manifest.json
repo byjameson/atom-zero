@@ -1,0 +1,26 @@
+{
+  "description": "Known fixed bugs from the Cava self-maintenance gates; each case points at the pre-fix commit.",
+  "cases": [
+    {"id": "v31-jobspec-fromdict", "base_commit": "16641634", "path": "src/atomzero/jobs.py", "class": "JobSpec", "function": "from_dict", "pattern": "dict-comprehension"},
+    {"id": "v32-manifest-fromdict", "base_commit": "a3fcf3ad", "path": "src/atomzero/experts.py", "class": "ExpertManifest", "function": "from_dict", "pattern": "dict-comprehension"},
+    {"id": "v33-toolregistry-list", "base_commit": "e7434f80", "path": "src/atomzero/tool_registry.py", "class": "ToolRegistry", "function": "list", "pattern": "dict-comprehension"},
+    {"id": "v33-toolregistry-get", "base_commit": "e7434f80", "path": "src/atomzero/tool_registry.py", "class": "ToolRegistry", "function": "get", "pattern": "direct-entry-return"},
+    {"id": "v34-weekly-record", "base_commit": "c5683dd0", "path": "src/atomzero/weekly_reports.py", "class": "WeeklyReportArchive", "function": "record", "pattern": "shallow-dict-copy"},
+    {"id": "v34-weekly-get", "base_commit": "c5683dd0", "path": "src/atomzero/weekly_reports.py", "class": "WeeklyReportArchive", "function": "get", "pattern": "shallow-dict-copy"},
+    {"id": "v35-chain-list", "base_commit": "c48d537d", "path": "src/atomzero/skills.py", "class": "ChainRecipeRegistry", "function": "list", "pattern": "list-comprehension"},
+    {"id": "v35-chain-get", "base_commit": "c48d537d", "path": "src/atomzero/skills.py", "class": "ChainRecipeRegistry", "function": "get", "pattern": "direct-entry-return"},
+    {"id": "v37-chat-priority", "base_commit": "f8dbe731", "path": "src/atomzero/chat_human.py", "class": "ChatHuman", "function": "set_task_priority", "pattern": "direct-entry-return"},
+    {"id": "v37-chat-tags", "base_commit": "f8dbe731", "path": "src/atomzero/chat_human.py", "class": "ChatHuman", "function": "set_task_tags", "pattern": "direct-entry-return"},
+    {"id": "v37-chat-due", "base_commit": "f8dbe731", "path": "src/atomzero/chat_human.py", "class": "ChatHuman", "function": "reschedule_task", "pattern": "direct-entry-return"},
+    {"id": "v38-skill-list", "base_commit": "1d52e176", "path": "src/atomzero/skills.py", "class": "SkillRegistry", "function": "list", "pattern": "dict-comprehension"},
+    {"id": "v39-keep-preview", "base_commit": "0d11c279", "path": "src/atomzero/weekly_reports.py", "class": "WeeklyReportArchive", "function": "keep_preview", "pattern": "list-comprehension"},
+    {"id": "v40-task-list-view", "base_commit": "9a6002c1", "path": "src/atomzero/briefing.py", "class": "", "function": "task_list_view", "pattern": "assignment-alias"},
+    {"id": "v41-overdue-view", "base_commit": "3010d36d", "path": "src/atomzero/briefing.py", "class": "", "function": "overdue_view", "pattern": "assignment-alias"},
+    {"id": "v41-due-soon-view", "base_commit": "3010d36d", "path": "src/atomzero/briefing.py", "class": "", "function": "due_soon_view", "pattern": "assignment-alias"},
+    {"id": "v41-task-search-view", "base_commit": "3010d36d", "path": "src/atomzero/briefing.py", "class": "", "function": "task_search_view", "pattern": "assignment-alias"},
+    {"id": "v43-skill-match", "base_commit": "a115518e", "path": "src/atomzero/skills.py", "class": "SkillRegistry", "function": "match", "pattern": "direct-entry-return"},
+    {"id": "v44-skill-init", "base_commit": "b910770d", "path": "src/atomzero/skills.py", "class": "SkillRegistry", "function": "__init__", "pattern": "constructor-alias"},
+    {"id": "v44-chain-init", "base_commit": "b910770d", "path": "src/atomzero/skills.py", "class": "ChainRecipeRegistry", "function": "__init__", "pattern": "constructor-alias"},
+    {"id": "v44-tool-init", "base_commit": "b910770d", "path": "src/atomzero/tool_registry.py", "class": "ToolRegistry", "function": "__init__", "pattern": "constructor-alias"}
+  ]
+}
