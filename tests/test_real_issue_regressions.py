@@ -5,6 +5,7 @@ capability claim.
 """
 import copy
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -13,7 +14,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
-from atomzero.briefing import task_list_view, due_soon_view
+from atomzero.briefing import build_briefing, due_soon_view, task_list_view
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
 from atomzero.scoreboard import (
@@ -192,3 +193,11 @@ def test_due_soon_includes_missing_status_without_mutation():
     assert [task["id"] for task in view["due_soon_tasks"]] == [1, 3]
     assert view["open_task_count"] == 3
     assert session == before
+
+
+def test_build_briefing_datetime_now_uses_string_stamp():
+    brief = build_briefing(
+        {"tasks": [{"id": 1, "text": "open", "status": "open"}]},
+        None, None, now=datetime(2026, 11, 22, 9, 0))
+    assert brief["generated"] == "2026-11-22 09:00"
+    assert brief["text"].splitlines()[0] == "Daily brief - 2026-11-22 09:00"

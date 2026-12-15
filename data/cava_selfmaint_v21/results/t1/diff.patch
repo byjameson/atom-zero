@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index eb2c4d22..fa7f172b 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -1066,7 +1066,7 @@ def build_briefing(session_data: dict | None, gaps, docs,
+         actions.append(
+             f"Explore the graph: what is related to {nodes[0].get('name')}?")
+     actions.append("Ask a grounded question or run a custom skill")
+-    stamp = (now or time.strftime("%Y-%m-%d %H:%M"))
++    stamp = (now.strftime("%Y-%m-%d %H:%M") if isinstance(now, datetime) else now or time.strftime("%Y-%m-%d %H:%M"))
+     task_summary = f"Tasks: {len(tasks)} open"
+     if overdue:
+         task_summary += f" | {len(overdue)} overdue"

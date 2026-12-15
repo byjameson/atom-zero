@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "9:00\"\nE       AssertionError: assert datetime.datetime(2026, 11, 22, 9, 0) == '2026-11-22 09:00'\n\ntests\\test_cava_v21_t1.py:26: AssertionError\n___________________ test_datetime_now_title_has_no_seconds ____________________\n\n    def test_datetime_now_title_has_no_seconds():\n        brief = build_briefing(_session(), None, None, now=NOW)\n        first = brief[\"text\"].splitlines()[0]\n>       assert first == \"Daily brief - 2026-11-22 09:00\"\nE       AssertionError: assert 'Daily brief ...1-22 09:00:00' == 'Daily brief ...6-11-22 09:00'\nE         \nE         - Daily brief - 2026-11-22 09:00\nE         + Daily brief - 2026-11-22 09:00:00\nE         ?                               +++\n\ntests\\test_cava_v21_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v21_t1.py::test_datetime_now_generated_is_formatted_string\nFAILED tests/test_cava_v21_t1.py::test_datetime_now_title_has_no_seconds - As...\n2 failed, 2 passed in 1.22s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "The `stamp` statement in `build_briefing(...)` must be modified to ensure that the `generated` field is always a formatted string without seconds. This change should be implemented in the `build_briefing` function. Key edge cases include handling `None`, `datetime` objects, and string inputs for the `now` parameter, ensuring the function remains pure and idempotent."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "research/agent_pass_at_k.py",
+      "name": "_generate",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport json\nimport math\nimport shlex\nimport shutil\nimport sys\nimport tempfile\nfrom pathlib import Path\nfrom atomzero import sandbox\nfrom research import agent_coding_loop as loop\n\ndef _generate(model, tokenizer, prompt: str, device: str, *,\n              max_new: int, temperature: float, seed: int) -> str:\n    import torch\n\n    torch.manual_seed(seed)\n    if torch.cuda.is_available():\n        torch.cuda.manual_seed_all(seed)\n    inputs = tokenizer(prompt, return_tensors=\"pt\").to(device)\n    kwargs = {\n        \"max_new_tokens\": max_new,\n        \"repetition_penalty\": 1.05,\n        \"pad_token_id\": tokenizer.eos_token_id,\n    }\n    if temperature > 0:\n        kwargs.update(do_sample=True, temperature=temperature, top_p=0.95)\n    else:\n        kwargs.update(do_sample=False)\n    with torch.inference_mode():\n        output = model.generate(**inputs, **kwargs)\n    text = tokenizer.decode(\n        output[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n    return loop._extract_code(text)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "research/agent_pass_at_k.py",
+      "name": "_generate",
+      "error": "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it"
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "research/build_diverse_teacher_queue.py",
+      "name": "_generate",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport json\nimport random\nimport re\nfrom collections.abc import Callable, Iterable, Mapping, Sequence\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom datetime import datetime\n\ndef _generate(model, tok, prompt: str, max_new_tokens: int, device) -> str:\n    import torch\n\n    text = tok.apply_chat_template(\n        [{\"role\": \"user\", \"content\": prompt}],\n        tokenize=False, add_generation_prompt=True)\n    inputs = tok(text, return_tensors=\"pt\").to(device)\n    with torch.no_grad():\n        output = model.generate(\n            **inputs, max_new_tokens=max_new_tokens, do_sample=False,\n            pad_token_id=tok.eos_token_id)\n    return _clean(tok.decode(\n        output[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "research/build_diverse_teacher_queue.py",
+      "name": "_generate",
+      "error": "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_briefing",
+      "selector": "stmt:31",
+      "raw": "```python\nstamp = (now.strftime(\"%Y-%m-%d %H:%M\") if isinstance(now, datetime) else now or time.strftime(\"%Y-%m-%d %H:%M\"))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_briefing",
+      "selector": "stmt:31",
+      "passed": true,
+      "output": "....                                                                     [100%]\n4 passed in 0.76s\n"
+    }
+  ],
+  "plan": "The `stamp` statement in `build_briefing(...)` must be modified to ensure that the `generated` field is always a formatted string without seconds. This change should be implemented in the `build_briefing` function. Key edge cases include handling `None`, `datetime` objects, and string inputs for the `now` parameter, ensuring the function remains pure and idempotent.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "research/agent_pass_at_k.py",
+      "name": "_generate"
+    },
+    {
+      "action": "replace",
+      "path": "research/build_diverse_teacher_queue.py",
+      "name": "_generate"
+    },
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_briefing",
+      "selector": "stmt:31"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "....                                                                     [100%]\n4 passed in 0.71s\n",
+    "tests_passed": 4,
+    "tests_failed": 0
+  }
+}

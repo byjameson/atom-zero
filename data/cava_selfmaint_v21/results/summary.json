@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v21",
+  "base_commit": "f1462c39",
+  "started_at": "2026-12-15T07:17:24",
+  "wall_seconds": 182.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 172.2,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it",
+        "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v21_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:build_briefing:stmt:31",
+        "--preserve",
+        "weights_changed",
+        "--preserve",
+        "generated",
+        "--preserve",
+        "open_task_count",
+        "--contract",
+        "Exact failing assertions: build_briefing(...) with now=datetime(2026, 11, 22, 9, 0) must return generated == '2026-11-22 09:00' as a string, and the first text line must be exactly 'Daily brief - 2026-11-22 09:00' (not 09:00:00). The returned generated value must always be a string: format datetime with %Y-%m-%d %H:%M, pass through a string unchanged, and use time.strftime when now is falsy. Only replace the stamp statement; do not alter due/overdue logic, tags, sorting, actions, keys or other functions. Do not mutate session_data or docs inputs. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v21\\results\\t1\\trace.json"
+    }
+  ]
+}
