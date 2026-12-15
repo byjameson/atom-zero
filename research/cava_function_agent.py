@@ -668,12 +668,22 @@ def region_source(text: str, class_name: str, name: str,
     return ast.get_source_segment(text, statement) or ""
 
 
+def _fenced_body(raw: str) -> str:
+    """Return the text between the last two fences, ignoring leading prose."""
+    text = str(raw)
+    spans = [match.start() for match in re.finditer(r"```", text)]
+    if len(spans) >= 2:
+        body = text[spans[-2] + 3:spans[-1]]
+    else:
+        body = text
+    body = re.sub(r"^\s*(?:python|py)\b[ \t]*\n?", "", body,
+                  flags=re.IGNORECASE)
+    return body
+
+
 def extract_region_block(raw: str) -> str:
     raw = _normalize_nested_fence(raw)
-    blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", str(raw),
-                        re.DOTALL | re.IGNORECASE)
-    body = blocks[0] if blocks else str(raw)
-    body = textwrap.dedent(body.replace("\ufeff", "")).strip()
+    body = textwrap.dedent(_fenced_body(raw).replace("\ufeff", "")).strip()
     if not body:
         raise ValueError("empty region block")
     try:

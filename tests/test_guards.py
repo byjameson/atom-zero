@@ -201,3 +201,13 @@ def test_module_imports_returns_top_level_imports_only():
     assert "import json" in imports
     assert "from pathlib import Path" in imports
     assert "import os" not in imports
+
+def test_extract_region_block_ignores_prompt_prose_before_double_fence():
+    raw = (
+        " Do NOT return a function or class definition. No prose.\n"
+        "```python\n"
+        "```python\n"
+        "return [1]\n"
+        "```"
+    )
+    assert extract_region_block(raw) == "return [1]"
