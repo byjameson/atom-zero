@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -112,7 +113,6 @@ def _remove_worktree(repo: Path, path: Path) -> None:
         return
     _run(["git", "worktree", "remove", "--force", str(path)], repo)
     if path.exists():
-        import shutil
         shutil.rmtree(path, ignore_errors=True)
 
 
@@ -156,7 +156,7 @@ def validate_behavior(gate: Gate, repo: Path | None = None,
             report["problems"].append("no hidden tests to run")
             report["verdict"] = "invalid-package"
             return report
-        base = _run([sys.executable, "-m", "pytest", *copied, "-q"],
+        base = _run([sys.executable, "-B", "-m", "pytest", *copied, "-q"],
                     work, timeout)
         report["base_passed"] = base.returncode == 0
         fix = _run([sys.executable, str(gate.path / "reference_patch.py"),
@@ -166,7 +166,9 @@ def validate_behavior(gate: Gate, repo: Path | None = None,
                 "reference patch failed: " + (fix.stderr or "")[-300:])
             report["verdict"] = "invalid-reference"
             return report
-        reference = _run([sys.executable, "-m", "pytest", *copied, "-q"],
+        for cache in work.rglob("__pycache__"):
+            shutil.rmtree(cache, ignore_errors=True)
+        reference = _run([sys.executable, "-B", "-m", "pytest", *copied, "-q"],
                          work, timeout)
         report["reference_passed"] = reference.returncode == 0
         report["verdict"] = expected_verdict(
