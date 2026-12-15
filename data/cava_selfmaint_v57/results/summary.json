@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v57",
+  "base_commit": "168c9d56",
+  "started_at": "2026-12-15T21:17:12",
+  "wall_seconds": 86.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 74.2,
+      "model_calls": 4,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v57_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/knowledge_gaps.py:KnowledgeGapStore.mark_proposed:find:self._save()",
+        "--preserve",
+        "self.items",
+        "--preserve",
+        "item",
+        "--preserve",
+        "_save",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: with gaps._save replaced by a function that raises OSError, gaps.mark_proposed(gap_id, 'r1') raises and gaps.items equals its pre-call value. Reload from disk (self._reload()) and re-raise the original exception; do not swallow it. Replace only the self._save() call; keep the deep-copied return. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 27,
+      "trace": "data\\cava_selfmaint_v57\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

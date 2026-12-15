@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/research_queue.py b/src/atomzero/research_queue.py
+index 7e460f2c..da142a2c 100644
+--- a/src/atomzero/research_queue.py
++++ b/src/atomzero/research_queue.py
+@@ -190,7 +190,11 @@ class ResearchQueue:
+                     f"cannot reject a {item.get('status')} item")
+             item["status"] = "rejected"
+             item["finished_at"] = _now()
+-            self._save()
++            try:
++                self._save()
++            except OSError as e:
++                self._reload()
++                raise e
+             return copy.deepcopy(item)
+ 
+     def list(self) -> list[dict]:

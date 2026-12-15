@@ -190,7 +190,11 @@ class ResearchQueue:
                     f"cannot reject a {item.get('status')} item")
             item["status"] = "rejected"
             item["finished_at"] = _now()
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def list(self) -> list[dict]:

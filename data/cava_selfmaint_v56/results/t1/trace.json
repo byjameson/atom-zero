@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ses(OSError):\n            queue.reject(item_id)\n    \n>       assert queue.items == before_items\nE       AssertionError: assert [{'id': 'r000...': 'en', ...}] == [{'id': 'r000...': 'en', ...}]\nE         \nE         At index 0 diff: {'id': 'r0001', 'topic': 'topic one', 'status': 'rejected', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T21:14:14', 'approved_at': '', 'started_at': '', 'finished_at': '2026-12-15T21:14:14', 'sources': [], 'error': ''} != {'id': 'r0001', 'topic': 'topic one', 'status': 'pending', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T21:14:14', 'approved_at': '', 'started_at': '', 'finished_at': '', 'sources': [], 'error': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v56_t1.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v56_t1.py::test_reject_with_save_failure - AssertionEr...\n1 failed in 0.52s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    queue._save()\n    assert queue.items == before_items\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def reject(self, item_id):\n        item = self.get_item(item_id)\n        if item is None:\n            raise ValueError(\"Item not found\")\n        \n        item[\"status\"] = \"rejected\"\n        self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `ResearchQueue.reject` method must be modified to handle exceptions during the save operation. Specifically, if the save fails, the method should not update the item's status in memory and should ensure that the disk state remains unchanged. The changes should be implemented within the `reject` method itself. Key edge cases include ensuring that the item's status is not altered if an exception occurs, and verifying that the disk state is consistent after a failed save attempt. Additionally, the method should handle cases where the item does not exist or the save operation raises an unexpected exception."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "reject",
+      "selector": "find:self._save()",
+      "raw": "``` ```python\n```python\ntry:\n    self._save()\nexcept OSError as e:\n    self._reload()\n    raise e\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "reject",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": ".                                                                        [100%]\n1 passed in 0.35s\n"
+    }
+  ],
+  "plan": "    queue._save()\n    assert queue.items == before_items\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def reject(self, item_id):\n        item = self.get_item(item_id)\n        if item is None:\n            raise ValueError(\"Item not found\")\n        \n        item[\"status\"] = \"rejected\"\n        self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `ResearchQueue.reject` method must be modified to handle exceptions during the save operation. Specifically, if the save fails, the method should not update the item's status in memory and should ensure that the disk state remains unchanged. The changes should be implemented within the `reject` method itself. Key edge cases include ensuring that the item's status is not altered if an exception occurs, and verifying that the disk state is consistent after a failed save attempt. Additionally, the method should handle cases where the item does not exist or the save operation raises an unexpected exception.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "reject",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": ".                                                                        [100%]\n1 passed in 0.36s\n",
+    "tests_passed": 1,
+    "tests_failed": 0
+  }
+}

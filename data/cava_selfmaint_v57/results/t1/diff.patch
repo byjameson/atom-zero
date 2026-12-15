@@ -1,0 +1,27 @@
+diff --git a/src/atomzero/knowledge_gaps.py b/src/atomzero/knowledge_gaps.py
+index bd9e0007..930b3cf9 100644
+--- a/src/atomzero/knowledge_gaps.py
++++ b/src/atomzero/knowledge_gaps.py
+@@ -141,7 +141,21 @@ class KnowledgeGapStore:
+             item["status"] = "proposed"
+             item["research_id"] = str(research_id or "")
+             item["proposed_at"] = _now()
+-            self._save()
++            try:
++                try:
++                    before_items = copy.deepcopy(self.items)
++                    try:
++                        before_items = copy.deepcopy(self.items)
++                        self._save()
++                    except Exception as e:
++                        self.items = before_items
++                        raise e
++                except Exception as e:
++                    self.items = before_items
++                    raise e
++            except Exception as e:
++                self.items = before_items
++                raise e
+             return copy.deepcopy(item)
+ 
+     def _resolve(self, item_id: str, status: str, **fields) -> dict:

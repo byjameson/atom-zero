@@ -26,6 +26,7 @@ from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
 from atomzero.feedback import FeedbackStore
 from atomzero.jobs import JobReceipt, JobSpec
+from atomzero.knowledge_gaps import KnowledgeGapStore
 from atomzero.priority import score_task
 from atomzero.research_queue import ResearchQueue
 from atomzero.skills import ChainRecipeRegistry, SkillRegistry
@@ -755,3 +756,31 @@ def test_feedback_approve_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert store.items == before
+
+def test_research_queue_reject_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("topic one")
+    before = copy.deepcopy(queue.items)
+    monkeypatch.setattr(queue, "_save", _raise_disk_full)
+    try:
+        queue.reject(item["id"])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert queue.items == before
+
+
+def test_knowledge_gap_mark_proposed_rolls_back_on_save_failure(
+        tmp_path, monkeypatch):
+    gaps = KnowledgeGapStore(tmp_path / "gaps.json")
+    gap = gaps.add("what is x")
+    before = copy.deepcopy(gaps.items)
+    monkeypatch.setattr(gaps, "_save", _raise_disk_full)
+    try:
+        gaps.mark_proposed(gap["id"], "r1")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert gaps.items == before

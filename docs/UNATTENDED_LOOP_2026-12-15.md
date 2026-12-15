@@ -98,3 +98,19 @@ per-call model timeout (`ATOMZERO_MODEL_TIMEOUT=120`):
 Both gates passed on the first edit. This is the first bounded unattended
 session that ran **more than one** gate to completion; the queue, preregs and
 reference patches were still human-provided.
+
+## VPS-relayed session (v56, v57)
+
+Kaggle's notebook stuck in "Starting"; Colab T4 was relayed through the user's
+VPS (`ssh -R` from Colab + local `ssh -L`), keeping the endpoint on loopback
+only.
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v56", "passed": true},
+         {"gate": "cava_selfmaint_v57", "passed": false}],
+ "stopped_reason": "below-threshold", "pass_rate": 0.5, "wall_seconds": 212.1}
+```
+
+The threshold guard stopped the session after v56 passed and v57 failed
+(0.5 < 0.8). v57 was a genuine model failure: nested try/except with a
+post-mutation snapshot instead of `_reload()`.

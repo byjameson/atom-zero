@@ -141,7 +141,11 @@ class KnowledgeGapStore:
             item["status"] = "proposed"
             item["research_id"] = str(research_id or "")
             item["proposed_at"] = _now()
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def _resolve(self, item_id: str, status: str, **fields) -> dict:
