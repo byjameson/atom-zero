@@ -23,6 +23,7 @@ from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
 from atomzero.jobs import JobSpec
 from atomzero.priority import score_task
+from atomzero.skills import ChainRecipeRegistry
 from atomzero.tool_registry import ToolRegistry
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
@@ -450,3 +451,25 @@ def test_weekly_report_record_and_get_copy_task_counts(tmp_path):
     stored = next(item for item in archive.reports
                   if item["id"] == created["id"])
     assert stored["task_counts"] == {"open": 1, "done": 2}
+
+def test_chain_recipe_registry_copies_steps_and_recipe(tmp_path):
+    chains = tmp_path / "chains"
+    chains.mkdir()
+    (chains / "flow.json").write_text(json.dumps({
+        "name": "flow", "description": "demo chain",
+        "steps": ["alpha", {"name": "beta", "query": "q"}],
+        "carry_context": True,
+    }), encoding="utf-8")
+    registry = ChainRecipeRegistry.from_skills_dir(tmp_path)
+    entry = registry.list()[0]
+    entry["steps"][0]["name"] = "mutated"
+    entry["steps"].append({"name": "extra", "query": ""})
+    assert registry.recipes[0]["steps"] == [
+        {"name": "alpha", "query": ""}, {"name": "beta", "query": "q"}]
+    item = registry.get("flow")
+    assert item is not registry.recipes[0]
+    item["carry_context"] = False
+    item["steps"].append({"name": "extra", "query": ""})
+    assert registry.recipes[0]["carry_context"] is True
+    assert registry.recipes[0]["steps"] == [
+        {"name": "alpha", "query": ""}, {"name": "beta", "query": "q"}]

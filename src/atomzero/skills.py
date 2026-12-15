@@ -344,7 +344,7 @@ class ChainRecipeRegistry:
         return [{
             "name": recipe["name"],
             "description": recipe["description"],
-            "steps": recipe["steps"],
+            "steps": json.loads(json.dumps(recipe["steps"])),
             "carry_context": recipe["carry_context"],
             "path": recipe["path"],
         } for recipe in self.recipes]
@@ -353,7 +353,7 @@ class ChainRecipeRegistry:
         name = str(name or "").strip()
         for recipe in self.recipes:
             if recipe["name"] == name:
-                return recipe
+                return json.loads(json.dumps(recipe))
         raise SkillError(f"recipe not found: {name}")
 
 

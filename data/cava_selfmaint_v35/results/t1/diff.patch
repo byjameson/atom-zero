@@ -1,0 +1,26 @@
+diff --git a/src/atomzero/skills.py b/src/atomzero/skills.py
+index e900758e..d3139097 100644
+--- a/src/atomzero/skills.py
++++ b/src/atomzero/skills.py
+@@ -341,13 +341,15 @@ class ChainRecipeRegistry:
+         return cls(recipes, str(folder))
+ 
+     def list(self) -> list[dict]:
++        import copy
++
+         return [{
+-            "name": recipe["name"],
+-            "description": recipe["description"],
+-            "steps": recipe["steps"],
+-            "carry_context": recipe["carry_context"],
+-            "path": recipe["path"],
+-        } for recipe in self.recipes]
++                    "name": recipe["name"],
++                    "description": recipe["description"],
++                    "steps": copy.deepcopy(recipe["steps"]),
++                    "carry_context": recipe["carry_context"],
++                    "path": recipe["path"],
++                } for recipe in self.recipes]
+ 
+     def get(self, name: str) -> dict:
+         name = str(name or "").strip()

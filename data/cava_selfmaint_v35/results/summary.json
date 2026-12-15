@@ -1,0 +1,51 @@
+{
+  "gate": "cava_selfmaint_v35",
+  "base_commit": "c48d537d",
+  "started_at": "2026-12-15T13:11:15",
+  "wall_seconds": 182.0,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 170.2,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: collateral change: preserved token missing: recipe not found",
+        "ValueError: collateral change: preserved token missing: recipe not found"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v35_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/skills.py:ChainRecipeRegistry.list:find:\"steps\": recipe[\"steps\"],",
+        "--replace-region",
+        "src/atomzero/skills.py:ChainRecipeRegistry.get:find:return recipe",
+        "--preserve",
+        "path",
+        "--preserve",
+        "self.recipes",
+        "--preserve",
+        "recipe not found",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertions: entry = registry.list()[0]; then entry['steps'][0]['name'] = 'mutated' must not change registry.recipes[0]['steps']; item = registry.get('flow'); then item['carry_context'] = False and item['steps'].append(...) must not change registry.recipes[0]. Deep-copy the returned recipe (for example via JSON round-trip in this module). Do not narrow fields, do not drop the not-found error, do not change _normalize_chain_steps or from_skills_dir. Replace only the steps value in list and the return statement in get. Do not mutate self.recipes while reading. Returning the current values unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 26,
+      "trace": "data\\cava_selfmaint_v35\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
