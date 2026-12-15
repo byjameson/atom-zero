@@ -1,4 +1,4 @@
-﻿"""Run the v75 list timestamp-normalization repair."""
+"""Run the v75 list timestamp-normalization repair."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ CONTRACT = "Sort entries for order='newest' and order='oldest' by the UTC instan
 TASKS = [
     ("t1", "t1_task_atomicity.md", "test_t1.py",
      ["--replace-region",
-      "src/atomzero/weekly_reports.py:WeeklyReportArchive.list:find:return str(entry.get("exported_at"",
+      'src/atomzero/weekly_reports.py:WeeklyReportArchive.list:find:return str(entry.get("exported_at"',
       "--preserve", "entry",
       "--preserve", "order",
       "--contract", CONTRACT]),

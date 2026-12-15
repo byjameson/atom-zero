@@ -57,6 +57,25 @@ def test_validate_refuses_consumed_gate(tmp_path):
     assert "already consumed (summary.json exists)" in validate(gate)
 
 
+def test_validate_reports_runner_syntax_error(tmp_path):
+    folder = _gate_package(tmp_path, version=93)
+    (folder / "run_gate.py").write_text(
+        'TASKS = ["find:if event["at"] > last_at:"]\n', encoding="utf-8")
+    gate = discover(tmp_path / "data", tmp_path / "docs")[0]
+    problems = validate(gate)
+    assert any("run_gate.py does not compile" in item for item in problems)
+
+
+def test_validate_reports_reference_syntax_error(tmp_path):
+    folder = _gate_package(tmp_path, version=92)
+    (folder / "reference_patch.py").write_text(
+        "def broken(:\n", encoding="utf-8")
+    gate = discover(tmp_path / "data", tmp_path / "docs")[0]
+    problems = validate(gate)
+    assert any("reference_patch.py does not compile" in item
+               for item in problems)
+
+
 def test_expected_verdict_matrix():
     assert expected_verdict(False, True) == "ok"
     assert expected_verdict(True, True) == "invalid-base-passes"
@@ -162,3 +181,12 @@ def test_validate_behavior_flags_unfixed_reference(tmp_path):
     assert report["base_passed"] is False
     assert report["reference_passed"] is False
     assert report["verdict"] == "invalid-reference-fails"
+
+
+def test_validate_accepts_utf8_bom_runner(tmp_path):
+    folder = _gate_package(tmp_path, version=91)
+    body = "print('runner')\n"
+    (folder / "run_gate.py").write_bytes(
+        b"\xef\xbb\xbf" + body.encode("utf-8"))
+    gate = discover(tmp_path / "data", tmp_path / "docs")[0]
+    assert validate(gate) == []

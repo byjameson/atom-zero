@@ -1,4 +1,4 @@
-﻿"""Run the v72 summarize_growth timestamp-normalization repair."""
+"""Run the v72 summarize_growth timestamp-normalization repair."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ CONTRACT = "Compare event timestamps by UTC instant and report last_at in canoni
 TASKS = [
     ("t1", "t1_task_atomicity.md", "test_t1.py",
      ["--replace-region",
-      "src/atomzero/escalation.py:summarize_growth:find:if event["at"] > last_at:",
+      'src/atomzero/escalation.py:summarize_growth:find:if event["at"] > last_at:',
       "--preserve", "event",
       "--preserve", "last_at",
       "--contract", CONTRACT]),

@@ -1,4 +1,4 @@
-﻿"""Run the v73 summarize_ledger timestamp-normalization repair."""
+"""Run the v73 summarize_ledger timestamp-normalization repair."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ CONTRACT = "Compare record timestamps by UTC instant and report last_at in canon
 TASKS = [
     ("t1", "t1_task_atomicity.md", "test_t1.py",
      ["--replace-region",
-      "src/atomzero/improvement.py:summarize_ledger:find:if record["at"] > last_at:",
+      'src/atomzero/improvement.py:summarize_ledger:find:if record["at"] > last_at:',
       "--preserve", "record",
       "--preserve", "last_at",
       "--contract", CONTRACT]),

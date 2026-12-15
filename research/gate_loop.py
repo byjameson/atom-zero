@@ -71,8 +71,14 @@ def consumed(gate: Gate) -> bool:
 def validate(gate: Gate) -> list[str]:
     problems: list[str] = []
     for name in ("run_gate.py", "reference_patch.py"):
-        if not (gate.path / name).is_file():
+        path = gate.path / name
+        if not path.is_file():
             problems.append(f"missing {name}")
+            continue
+        try:
+            compile(path.read_text(encoding="utf-8-sig"), str(path), "exec")
+        except (OSError, UnicodeDecodeError, SyntaxError) as exc:
+            problems.append(f"{name} does not compile: {exc}")
     hidden = gate.path / "hidden"
     if not any(hidden.glob("test_*.py")):
         problems.append("missing hidden tests")
