@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/jobs.py b/src/atomzero/jobs.py
+index 9752a51b..e90b7534 100644
+--- a/src/atomzero/jobs.py
++++ b/src/atomzero/jobs.py
+@@ -125,8 +125,7 @@ class JobSpec:
+         if not isinstance(payload, dict):
+             raise TypeError("job spec payload must be a JSON object")
+         allowed = {f.name for f in cls.__dataclass_fields__.values()}
+-        values = {key: value for key, value in payload.items()
+-                  if key in allowed}
++        values = {key: json.loads(json.dumps(value)) for key, value in payload.items() if key in ("command", "inputs", "outputs", "env")}
+         missing = [name for name in _REQUIRED_SPEC_FIELDS
+                    if name not in values]
+         if missing:

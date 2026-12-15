@@ -125,8 +125,8 @@ class JobSpec:
         if not isinstance(payload, dict):
             raise TypeError("job spec payload must be a JSON object")
         allowed = {f.name for f in cls.__dataclass_fields__.values()}
-        values = {key: value for key, value in payload.items()
-                  if key in allowed}
+        values = {key: json.loads(json.dumps(value))
+                  for key, value in payload.items() if key in allowed}
         missing = [name for name in _REQUIRED_SPEC_FIELDS
                    if name not in values]
         if missing:

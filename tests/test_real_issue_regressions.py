@@ -20,6 +20,7 @@ from atomzero.briefing import build_briefing, due_soon_view, task_list_view
 from atomzero.citation_gate import CitationGate
 from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits
+from atomzero.jobs import JobSpec
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
@@ -348,3 +349,25 @@ def test_weekly_report_repair_copies_nested_task_counts(tmp_path):
     stored = next(item for item in archive.reports
                   if item["id"] == report_id)
     assert stored["task_counts"]["open"] == 1
+
+
+def test_jobspec_from_dict_copies_nested_payload_fields():
+    payload = {
+        "job_id": "job-reg",
+        "command": ["python", "train.py"],
+        "image": "img",
+        "inputs": {"a.txt": "a" * 64},
+        "outputs": ["out.txt"],
+        "env": {"MODE": "test"},
+        "timeout_s": 60,
+        "redundancy": 2,
+    }
+    spec = JobSpec.from_dict(payload)
+    payload["command"].append("--extra")
+    payload["inputs"]["b.txt"] = "b" * 64
+    payload["outputs"].append("other.txt")
+    payload["env"]["MODE"] = "changed"
+    assert spec.command == ["python", "train.py"]
+    assert spec.inputs == {"a.txt": "a" * 64}
+    assert spec.outputs == ["out.txt"]
+    assert spec.env == {"MODE": "test"}

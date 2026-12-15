@@ -1,0 +1,48 @@
+{
+  "gate": "cava_selfmaint_v31",
+  "base_commit": "16641634",
+  "started_at": "2026-12-15T11:49:32",
+  "wall_seconds": 115.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 105.4,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: statement not found for selector: find:values = {key: value"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v31_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/jobs.py:JobSpec.from_dict:find:values = {key: value",
+        "--preserve",
+        "allowed",
+        "--preserve",
+        "missing",
+        "--preserve",
+        "values",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: given a valid payload, spec = JobSpec.from_dict(payload); then mutating payload['command'], payload['inputs'], payload['outputs'] or payload['env'] must not change spec.command, spec.inputs, spec.outputs or spec.env. Deep-copy the accepted payload values (for example via JSON round-trip in this module) before constructing the spec. Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping values unchanged. Only replace the values = ... assignment; do not alter required-field checks, dataclass construction or other methods. Do not mutate payload. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v31\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
