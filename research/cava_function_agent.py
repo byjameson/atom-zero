@@ -699,19 +699,23 @@ def _arg_names(node) -> list[str]:
             (*args.posonlyargs, *args.args, *args.kwonlyargs)]
 
 
-def _own_return_count(node) -> int:
-    """Count returns in the function body, excluding nested defs/classes."""
-    total = 0
+def _own_return_dumps(node) -> list[str]:
+    """Return AST dumps of returns in the function body, excluding nested defs."""
+    dumps = []
     stack = list(getattr(node, "body", ()))
     while stack:
         item = stack.pop()
         if isinstance(item, ast.Return):
-            total += 1
+            dumps.append(ast.dump(item, include_attributes=False))
         elif isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef,
                                ast.Lambda, ast.ClassDef)):
             continue
         stack.extend(ast.iter_child_nodes(item))
-    return total
+    return dumps
+
+
+def _own_return_count(node) -> int:
+    return len(_own_return_dumps(node))
 
 
 def shape_problems(old_text: str, new_text: str, name: str,
@@ -757,11 +761,20 @@ def function_source(text: str, name: str, class_name: str = "") -> str:
     return ""
 
 
+def _has_token(text: str, token: str) -> bool:
+    pattern = (r"(?<![A-Za-z0-9_])" + re.escape(token)
+               + r"(?![A-Za-z0-9_])")
+    return re.search(pattern, text) is not None
+
+
 def apply_edit(workspace: Path, action: str, path: str, name: str,
                class_name: str, block: str,
                requires: tuple[str, ...] = (),
                require_new: tuple[str, ...] = (),
-               selector: str = "") -> str:
+               selector: str = "",
+               require_changed_returns: int = 0,
+               preserve: tuple[str, ...] = (),
+               forbid: tuple[str, ...] = ()) -> str:
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
     if action == "replace":
@@ -799,6 +812,37 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
         if missing:
             raise ValueError(
                 "required new contract missing: " + ", ".join(missing))
+    old_source = function_source(old_text, name, class_name)
+    if preserve:
+        missing = [item for item in preserve
+                   if not _has_token(new_source, item)]
+        if missing:
+            raise ValueError(
+                "collateral change: preserved token missing: "
+                + ", ".join(missing))
+    if forbid:
+        introduced = [item for item in forbid
+                      if _has_token(new_source, item)
+                      and not _has_token(old_source, item)]
+        if introduced:
+            raise ValueError(
+                "collateral change: forbidden token present: "
+                + ", ".join(introduced))
+    if require_changed_returns > 0:
+        old_node = _function_node(old_text, name, class_name)
+        new_node = _function_node(new_text, name, class_name)
+        old_dumps = _own_return_dumps(old_node) if old_node else []
+        new_dumps = _own_return_dumps(new_node) if new_node else []
+        changed = 0
+        for dump in old_dumps:
+            if dump in new_dumps:
+                new_dumps.remove(dump)
+            else:
+                changed += 1
+        if changed < require_changed_returns:
+            raise ValueError(
+                f"branch coverage: changed {changed} of {len(old_dumps)} "
+                f"return paths; need {require_changed_returns}")
     file.write_text(new_text, encoding="utf-8")
     return new_text
 
@@ -820,12 +864,21 @@ def main(argv=None) -> int:
                         help="substring that must appear in the generated body")
     parser.add_argument("--require-new", action="append", default=[],
                         help="substring that must be added by the edit")
+    parser.add_argument("--require-changed-returns", type=int, default=0,
+                        help="minimum old return paths that must change")
+    parser.add_argument("--preserve", action="append", default=[],
+                        help="token that must remain in the new body")
+    parser.add_argument("--forbid", action="append", default=[],
+                        help="new token that must not be introduced")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
 
     requires = tuple(args.require)
     require_new = tuple(args.require_new)
+    require_changed_returns = max(0, int(args.require_changed_returns))
+    preserve = tuple(args.preserve)
+    forbid = tuple(args.forbid)
     last_errors: dict[tuple[str, str], str] = {}
     workspace = Path(args.workspace).resolve()
     issue = Path(args.issue).read_text(encoding="utf-8")
@@ -914,7 +967,8 @@ def main(argv=None) -> int:
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block, requires, require_new,
-                                  selector)
+                                  selector, require_changed_returns,
+                                  preserve, forbid)
             last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
@@ -968,7 +1022,8 @@ def main(argv=None) -> int:
                               "raw": block[:1200]})
                 new_text = apply_edit(workspace, edit["action"], path, name,
                                       class_name, block, requires, require_new,
-                                      selector)
+                                      selector, require_changed_returns,
+                                      preserve, forbid)
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
             except Exception as exc:  # noqa: BLE001
