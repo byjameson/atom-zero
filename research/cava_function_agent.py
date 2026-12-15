@@ -302,8 +302,17 @@ def focus_code(text: str, name: str, class_name: str = "") -> str:
     return "\n".join(imports) + "\n" + tail
 
 
+def _normalize_nested_fence(raw: str) -> str:
+    """Remove an empty outer fence around an inner fenced block."""
+    text = str(raw).strip()
+    return re.sub(
+        r"^```\s*```(?:python|py)?\s*", "```python\n", text,
+        count=1, flags=re.IGNORECASE)
+
+
 def extract_function(raw: str, name: str) -> tuple[str, list[str]]:
     """Return the requested function source and any imports around it."""
+    raw = _normalize_nested_fence(raw)
     blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", raw,
                         re.DOTALL | re.IGNORECASE)
     candidates = blocks or ([str(raw).strip()]
@@ -630,6 +639,7 @@ def region_source(text: str, class_name: str, name: str,
 
 
 def extract_region_block(raw: str) -> str:
+    raw = _normalize_nested_fence(raw)
     blocks = re.findall(r"```(?:python|py)?\s*\n?(.*?)```", str(raw),
                         re.DOTALL | re.IGNORECASE)
     body = blocks[0] if blocks else str(raw)

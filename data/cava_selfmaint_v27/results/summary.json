@@ -1,0 +1,49 @@
+{
+  "gate": "cava_selfmaint_v27",
+  "base_commit": "5ade46b3",
+  "started_at": "2026-12-15T10:17:05",
+  "wall_seconds": 159.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 149.8,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v27_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/citation_gate.py:CitationGate.filter:stmt:8",
+        "--preserve",
+        "accepted",
+        "--preserve",
+        "probabilities",
+        "--preserve",
+        "citation_probability",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertions: for a hit with meta == {'k': 1} and tags == ['a'] and rerank_score == 0.9, accepted, _ = gate.filter([hit]); setting accepted[0]['meta']['k'] = 99 and appending to accepted[0]['tags'] must leave hit['meta'] == {'k': 1} and hit['tags'] == ['a']. Deep-copy each accepted hit into a new snapshot (for example via JSON round-trip in this module) before adding citation annotations. Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping nested values unchanged. Only replace the selected accepted-hit loop; do not alter threshold/probability logic, metadata keys, or other methods. Do not mutate hits. Returning the current loop unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v27\\results\\t1\\trace.json"
+    }
+  ]
+}

@@ -3,8 +3,8 @@ import pathlib
 import pytest
 
 from research.cava_function_agent import (
-    apply_edit, build_prompt, combined_helper_source, module_imports,
-    parse_helper_targets)
+    apply_edit, build_prompt, combined_helper_source, extract_region_block,
+    module_imports, parse_helper_targets)
 
 OLD = '''def f(x):
     if x < 0:
@@ -123,6 +123,18 @@ def test_preserve_only_requires_tokens_present_in_old_function(tmp_path):
         tmp_path, "replace", "m.py", "f", "", BOTH_CHANGED,
         preserve=("task_counts",))
     assert "return x + 1" in new_text
+
+
+def test_extract_region_block_handles_nested_empty_fence():
+    raw = (
+        "``` ```python\n"
+        "for hit in hits:\n"
+        "    print(hit)\n"
+        "```"
+    )
+    body = extract_region_block(raw)
+    assert body.startswith("for hit in hits:")
+    assert "print(hit)" in body
 
 
 def test_build_prompt_includes_task_specific_contract():

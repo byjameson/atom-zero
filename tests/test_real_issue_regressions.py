@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "src"))
 import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
+from atomzero.citation_gate import CitationGate
 from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits
 from atomzero.weekly_reports import WeeklyReportArchive
@@ -277,3 +278,17 @@ def test_link_evidence_copies_nested_claim_lists():
     result[0]["numbers"].append("2")
     assert claim["terms"] == ["alpha"]
     assert claim["numbers"] == ["1"]
+
+
+def test_citation_filter_copies_nested_hit_values():
+    gate = CitationGate(
+        threshold=0.5,
+        calibration={"x_thresholds": [0.0, 1.0],
+                     "y_thresholds": [0.0, 1.0]})
+    hit = {"source": "a.md", "title": "A", "chunk": "alpha",
+           "rerank_score": 0.9, "meta": {"k": 1}, "tags": ["a"]}
+    accepted, _metadata = gate.filter([hit])
+    accepted[0]["meta"]["k"] = 99
+    accepted[0]["tags"].append("mutated")
+    assert hit["meta"] == {"k": 1}
+    assert hit["tags"] == ["a"]
