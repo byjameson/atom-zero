@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "     ^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nrecord = {'id': 'a', 'value': 'low', 'state': 'open', 'tags': ['priority:low'], ...}\nnow = datetime.datetime(2026, 1, 5, 0, 0)\n\n    def _age_days(record: dict, now: datetime) -> float:\n        raw = str(record.get(\"valid_from\") or \"\")\n        try:\n            then = datetime.strptime(raw, \"%Y-%m-%dT%H:%M:%S\").replace(\n                tzinfo=timezone.utc)\n        except ValueError:\n            return 0.0\n>       return max(0.0, (now - then).total_seconds() / 86400.0)\n                         ^^^^^^^^^^\nE       TypeError: can't subtract offset-naive and offset-aware datetimes\n\nsrc\\atomzero\\priority.py:60: TypeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v13_t1.py::test_naive_now_overdue_matches_aware - Type...\nFAILED tests/test_cava_v13_t1.py::test_rank_tasks_naive_now - TypeError: can'...\n2 failed, 1 passed in 0.58s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, the `score_task` function in `src/atomzero/priority.py` must be modified to handle naive `datetime` objects by treating them as UTC. This change should be implemented in the `_age_days` and `_due_bonus` methods, where comparisons between naive and aware datetimes currently cause the `TypeError`. The key edge cases to consider include ensuring that naive `now` values are correctly converted to UTC, maintaining the existing behavior for aware `now` values and the default `now=None`, and verifying that overdue/due bonuses and age scoring remain consistent for equal instants. Additionally, the `rank_tasks` function should be tested to ensure it works correctly with naive `now` values through the `score_task` function."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/priority.py",
+      "name": "score_task",
+      "raw": "```python\nfrom __future__ import annotations\nimport json\nimport re\nfrom datetime import datetime, timezone\n\ndef score_task(record: dict, *, now: datetime | None = None) -> dict:\n    if now is None:\n        now = datetime.now(timezone.utc)\n    elif now.tzinfo is None:\n        now = now.replace(tzinfo=timezone.utc)\n    \n    tags = _tags(record)\n    reasons: list[str] = []\n    score = 2.0\n    for tag, value in PRIORITY_TAGS.items():\n        if tag in tags:\n            score = value\n            reasons.append(tag)\n            break\n    state = str(record.get(\"state\") or \"open\")\n    if state == \"blocked\":\n        score += 0.5\n        reasons.append(\"blocked\")\n    elif state == \"in_progress\":\n        score += 0.5\n        reasons.append(\"in_progress\")\n    age = min(1.0, _age_days(record, now) / 30.0)\n    if age > 0:\n        score += age\n        reasons.append(\"age\")\n    bonus, due_reason = _due_bonus(record, now)\n    if bonus:\n        score += bonus\n        reasons.append(due_reason or \"due\")\n    return {\"score\": round(score, 2), \"reasons\": reasons}\n\ndef _age_days(record: dict, now: datetime) -> float:\n    raw = str(record.get(\"valid_from\") or \"\")\n    try:\n        then = datetime.strptime"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/priority.py",
+      "name": "score_task",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.35s\n"
+    }
+  ],
+  "plan": "To address the issue, the `score_task` function in `src/atomzero/priority.py` must be modified to handle naive `datetime` objects by treating them as UTC. This change should be implemented in the `_age_days` and `_due_bonus` methods, where comparisons between naive and aware datetimes currently cause the `TypeError`. The key edge cases to consider include ensuring that naive `now` values are correctly converted to UTC, maintaining the existing behavior for aware `now` values and the default `now=None`, and verifying that overdue/due bonuses and age scoring remain consistent for equal instants. Additionally, the `rank_tasks` function should be tested to ensure it works correctly with naive `now` values through the `score_task` function.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/priority.py",
+      "name": "score_task"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.31s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}
