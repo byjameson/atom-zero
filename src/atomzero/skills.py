@@ -122,9 +122,10 @@ class SkillRegistry:
         return best
 
     def list(self) -> list[dict]:
-        return [{key: value for key, value in skill.items()
-                 if not key.startswith("_")}
-                for skill in self.skills]
+        return [json.loads(json.dumps(
+            {key: value for key, value in skill.items()
+             if not key.startswith("_")}))
+            for skill in self.skills]
 
 
 def render_skill(skill: dict, query: str, hits: list[dict],

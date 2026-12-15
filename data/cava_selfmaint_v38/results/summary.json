@@ -1,0 +1,48 @@
+{
+  "gate": "cava_selfmaint_v38",
+  "base_commit": "1d52e176",
+  "started_at": "2026-12-15T14:09:11",
+  "wall_seconds": 81.5,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 71.3,
+      "model_calls": 3,
+      "edit_steps": 1,
+      "errors": [
+        "ValueError: collateral change: preserved token missing: startswith, value"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v38_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/skills.py:SkillRegistry.list:find:return [{key: value for key, value in",
+        "--preserve",
+        "self.skills",
+        "--preserve",
+        "startswith",
+        "--preserve",
+        "value",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: entry = registry.list()[0]; then entry['triggers'].append('leak') must not change registry.skills[0]['triggers']. Deep-copy the returned entries (for example via JSON round-trip in this module) while keeping the _prefix filter and every public field. Replace only the return statement; do not change validation or loading. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 15,
+      "trace": "data\\cava_selfmaint_v38\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

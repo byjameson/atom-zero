@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/skills.py b/src/atomzero/skills.py
+index 43ec7fa0..93a65dcf 100644
+--- a/src/atomzero/skills.py
++++ b/src/atomzero/skills.py
+@@ -122,9 +122,7 @@ class SkillRegistry:
+         return best
+ 
+     def list(self) -> list[dict]:
+-        return [{key: value for key, value in skill.items()
+-                 if not key.startswith("_")}
+-                for skill in self.skills]
++        return [{key: value for key, value in skill.items() if not key.startswith("_")} for skill in self.skills]
+ 
+ 
+ def render_skill(skill: dict, query: str, hits: list[dict],

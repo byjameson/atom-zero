@@ -24,7 +24,7 @@ from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
 from atomzero.jobs import JobSpec
 from atomzero.priority import score_task
-from atomzero.skills import ChainRecipeRegistry
+from atomzero.skills import ChainRecipeRegistry, SkillRegistry
 from atomzero.tool_registry import ToolRegistry
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
@@ -488,3 +488,17 @@ def test_chat_human_task_updates_copy_returned_dict(tmp_path):
     assert stored["priority"] == "high"
     assert stored["tags"] == ["a"]
     assert stored["due"] == "2026-06-01"
+
+def test_skill_registry_list_copies_nested_triggers(tmp_path):
+    folder = tmp_path / "skills"
+    folder.mkdir()
+    (folder / "demo.json").write_text(json.dumps({
+        "name": "demo", "description": "demo skill",
+        "triggers": ["alpha", "re:be.*"], "prompt": "answer",
+    }), encoding="utf-8")
+    registry = SkillRegistry.from_dir(folder)
+    entry = registry.list()[0]
+    entry["triggers"].append("leak")
+    assert registry.skills[0]["triggers"] == ["alpha", "re:be.*"]
+    assert registry.list()[0]["triggers"] == ["alpha", "re:be.*"]
+    assert "_compiled" not in entry
