@@ -1,0 +1,29 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 411.8,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged",
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v19_t1.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/briefing.py:due_soon_view",
+    "--preserve",
+    "weights_changed",
+    "--preserve",
+    "open_task_count",
+    "--preserve",
+    "due_soon_count",
+    "--contract",
+    "Exact failing assertions: due_soon_view on a session with a missing-status task due 2026-12-17 must return due_soon_count == 2, due_soon ids [1, 3], and open_task_count == 4. Only a missing status defaults to open; explicit done tasks stay excluded even when due inside the window. Do not widen the filter to all statuses, do not include done tasks, and do not mutate session_data. Keep the signature, return keys and existing day-window/tag/sort behavior."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v19\\results\\t1\\trace.json"
+}

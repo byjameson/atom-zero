@@ -1,0 +1,86 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "                                           [100%]\n================================== FAILURES ===================================\n____________________ test_due_soon_includes_missing_status ____________________\n\n    def test_due_soon_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"due_soon_count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v19_t1.py:29: AssertionError\n___________________ test_open_pool_includes_missing_status ____________________\n\n    def test_open_pool_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"open_task_count\"] == 4\nE       assert 3 == 4\n\ntests\\test_cava_v19_t1.py:37: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v19_t1.py::test_due_soon_includes_missing_status - ass...\nFAILED tests/test_cava_v19_t1.py::test_open_pool_includes_missing_status - as...\n2 failed, 2 passed in 0.99s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, the `due_soon_view` function in `src/atomzero/briefing.py` must be modified to treat tasks without a `status` key as `\"open\"`. This change should be implemented in the `_open_tasks` method to ensure that such tasks are included in the `open_task_count` and `due_soon_tasks`. Key edge cases include handling tasks with missing `status` keys, ensuring tasks with an explicit `\"done\"` status are excluded, and maintaining the function's purity with respect to `session_data`."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef due_soon_view(session_data: dict | None, days: int = 7,\n                  now=None, sort=\"default\", tag=\"all\") -> dict:\n    sort = _normalize_task_sort(sort)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    if tag in (\"\", \"all\"):\n        tag = \"all\"\n    else:\n        tag = normalize_task_tag(tag)\n    try:\n        days = max(1, min(int(days), 90))\n    except (TypeError, ValueError):\n        days = 7\n    today = _today_from_now(now)\n    end = (date.fromisoformat(today) + timedelta(days=days)).isoformat()\n    tasks = _open_tasks(session_data)\n    if tag != \"all\":\n        tasks = [task for task in tasks if tag in _task_tags(task)]\n    due = sort_tasks(\n        [task for task in"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef due_soon_view(session_data: dict | None, days: int = 7,\n                  now=None, sort=\"default\", tag=\"all\") -> dict:\n    sort = _normalize_task_sort(sort)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    if tag in (\"\", \"all\"):\n        tag = \"all\"\n    else:\n        tag = normalize_task_tag(tag)\n    try:\n        days = max(1, min(int(days), 90))\n    except (TypeError, ValueError):\n        days = 7\n    today = _today_from_now(now)\n    end = (date.fromisoformat(today) + timedelta(days=days)).isoformat()\n    tasks = _open_tasks(session_data)\n    if tag != \"all\":\n        tasks = [task for task in tasks if tag in _task_tags(task)]\n    due = sort_tasks(\n        [task for task in"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                           [100%]\n================================== FAILURES ===================================\n____________________ test_due_soon_includes_missing_status ____________________\n\n    def test_due_soon_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"due_soon_count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v19_t1.py:29: AssertionError\n___________________ test_open_pool_includes_missing_status ____________________\n\n    def test_open_pool_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"open_task_count\"] == 4\nE       assert 3 == 4\n\ntests\\test_cava_v19_t1.py:37: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v19_t1.py::test_due_soon_includes_missing_status - ass...\nFAILED tests/test_cava_v19_t1.py::test_open_pool_includes_missing_status - as...\n2 failed, 2 passed in 0.97s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef due_soon_view(session_data: dict | None, days: int = 7,\n                  now=None, sort=\"default\", tag=\"all\") -> dict:\n    sort = _normalize_task_sort(sort)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    if tag in (\"\", \"all\"):\n        tag = \"all\"\n    else:\n        tag = normalize_task_tag(tag)\n    try:\n        days = max(1, min(int(days), 90))\n    except (TypeError, ValueError):\n        days = 7\n    today = _today_from_now(now)\n    end = (date.fromisoformat(today) + timedelta(days=days)).isoformat()\n    tasks = _open_tasks(session_data)\n    if tag != \"all\":\n        tasks = [task for task in tasks if tag in _task_tags(task)]\n    due = sort_tasks(\n        [task for task in"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                           [100%]\n================================== FAILURES ===================================\n____________________ test_due_soon_includes_missing_status ____________________\n\n    def test_due_soon_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"due_soon_count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v19_t1.py:29: AssertionError\n___________________ test_open_pool_includes_missing_status ____________________\n\n    def test_open_pool_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"open_task_count\"] == 4\nE       assert 3 == 4\n\ntests\\test_cava_v19_t1.py:37: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v19_t1.py::test_due_soon_includes_missing_status - ass...\nFAILED tests/test_cava_v19_t1.py::test_open_pool_includes_missing_status - as...\n2 failed, 2 passed in 0.96s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "To address the issue, the `due_soon_view` function in `src/atomzero/briefing.py` must be modified to treat tasks without a `status` key as `\"open\"`. This change should be implemented in the `_open_tasks` method to ensure that such tasks are included in the `open_task_count` and `due_soon_tasks`. Key edge cases include handling tasks with missing `status` keys, ensuring tasks with an explicit `\"done\"` status are excluded, and maintaining the function's purity with respect to `session_data`.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "due_soon_view"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "                                           [100%]\n================================== FAILURES ===================================\n____________________ test_due_soon_includes_missing_status ____________________\n\n    def test_due_soon_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"due_soon_count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v19_t1.py:29: AssertionError\n___________________ test_open_pool_includes_missing_status ____________________\n\n    def test_open_pool_includes_missing_status():\n        view = due_soon_view(_session(), days=7, now=NOW)\n>       assert view[\"open_task_count\"] == 4\nE       assert 3 == 4\n\ntests\\test_cava_v19_t1.py:37: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v19_t1.py::test_due_soon_includes_missing_status - ass...\nFAILED tests/test_cava_v19_t1.py::test_open_pool_includes_missing_status - as...\n2 failed, 2 passed in 0.96s\n",
+    "tests_passed": 2,
+    "tests_failed": 2
+  }
+}

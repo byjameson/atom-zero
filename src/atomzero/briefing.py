@@ -59,7 +59,8 @@ def _open_tasks(session_data: dict | None) -> list[dict]:
     if not isinstance(tasks, list):
         return []
     return [task for task in tasks
-            if isinstance(task, dict) and task.get("status") == "open"]
+            if isinstance(task, dict)
+            and str(task.get("status", "open") or "open") == "open"]
 
 
 def _today_from_now(now=None) -> str:

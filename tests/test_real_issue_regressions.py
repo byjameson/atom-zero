@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
-from atomzero.briefing import task_list_view
+from atomzero.briefing import task_list_view, due_soon_view
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
 from atomzero.scoreboard import (
@@ -173,4 +173,22 @@ def test_task_list_overdue_includes_missing_status_without_mutation():
         session, status="all", due="overdue", now="2026-12-15")
     assert view["count"] == 2
     assert [task["id"] for task in view["tasks"]] == [1, 4]
+    assert session == before
+
+
+def test_due_soon_includes_missing_status_without_mutation():
+    session = {"tasks": [
+        {"id": 1, "text": "missing status soon", "due": "2026-12-17"},
+        {"id": 2, "text": "done soon", "status": "done",
+         "due": "2026-12-17"},
+        {"id": 3, "text": "open soon", "status": "open",
+         "due": "2026-12-18"},
+        {"id": 4, "text": "open later", "status": "open",
+         "due": "2026-12-30"},
+    ]}
+    before = copy.deepcopy(session)
+    view = due_soon_view(session, days=7, now="2026-12-15")
+    assert view["due_soon_count"] == 2
+    assert [task["id"] for task in view["due_soon_tasks"]] == [1, 3]
+    assert view["open_task_count"] == 3
     assert session == before
