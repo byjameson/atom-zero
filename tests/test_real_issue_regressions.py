@@ -1131,3 +1131,72 @@ def test_rank_tasks_valid_from_sort_key_uses_utc_instant():
         {"id": "ok", "tags": [], "valid_from": "2026-12-03T00:00:00"},
     ], now=now)
     assert {row["id"] for row in mixed} == {"missing", "bad", "ok"}
+
+
+def test_weekly_report_list_orders_exported_at_by_instant(tmp_path):
+    from atomzero.weekly_reports import WeeklyReportArchive
+    review = {
+        "generated": "2026-11-22 09:00",
+        "period_days": 7,
+        "task_counts": {"open": 1, "completed_recent": 1,
+                        "completed_total": 2},
+        "pending_gap_count": 0,
+        "recent_source_count": 1,
+        "graph": {"entities": [], "connections": []},
+    }
+    archive = WeeklyReportArchive(tmp_path / "weekly_reports.json")
+    for name, exported_at in (
+        ("offset", "2026-11-22T10:00:00+02:00"),
+        ("utc", "2026-11-22T09:00:00Z"),
+        ("fractional", "2026-11-22T08:30:00.500+00:00"),
+    ):
+        report = tmp_path / f"{name}.md"
+        report.write_text(f"# {name}\n" + "x" * len(name), encoding="utf-8")
+        archive.record(report, review, exported_at=exported_at)
+    assert [item["name"] for item in archive.list(order="newest")] == [
+        "utc.md", "fractional.md", "offset.md"]
+    assert [item["name"] for item in archive.list(order="oldest")] == [
+        "offset.md", "fractional.md", "utc.md"]
+
+
+def test_recover_stale_running_parses_iso_started_at(tmp_path):
+    import time as _time
+    from datetime import timezone
+    from atomzero.research_queue import ResearchQueue
+
+    now = datetime.now(timezone.utc)
+
+    def queue(name, started_at):
+        path = tmp_path / f"{name}.json"
+        item = {
+            "id": "r0001", "topic": "Ankara", "status": "running",
+            "lang": "en", "max_pages": 2, "kind": "research",
+            "origin_id": "", "created": "2026-12-16T00:00:00",
+            "approved_at": "2026-12-16T00:00:00",
+            "started_at": started_at, "finished_at": "",
+            "sources": [], "error": "",
+        }
+        path.write_text(json.dumps([item]), encoding="utf-8")
+        return ResearchQueue(path)
+
+    recent = (now - timedelta(seconds=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert queue("recent-z", recent).recover_stale_running(3600) == []
+    old_z = (now - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert queue("old-z", old_z).recover_stale_running(3600) == ["r0001"]
+    old_local = _time.strftime(
+        "%Y-%m-%dT%H:%M:%S", _time.localtime(_time.time() - 7200))
+    assert queue("old-local", old_local).recover_stale_running(60) == ["r0001"]
+
+
+def test_resolve_now_offset_uses_local_calendar_date():
+    from atomzero.freshness import _resolve_now
+
+    for value in (
+        "2026-01-01T00:30:00+14:00",
+        "2025-12-31T23:30:00-12:00",
+        "2025-12-31T23:30:00.123456Z",
+    ):
+        candidate = value[:-1] + "+00:00" if value.endswith(("Z", "z")) else value
+        expected = datetime.fromisoformat(candidate).astimezone().date()
+        assert _resolve_now(value) == expected
+    assert _resolve_now("2026-03-15") == date(2026, 3, 15)

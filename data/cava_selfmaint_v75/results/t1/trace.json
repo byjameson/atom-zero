@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "stant _________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-_py4l6p0/pytest-of-biris/pytest-0/test_list_newest_and_oldest_or0')\n\n    def test_list_newest_and_oldest_order_by_instant(tmp_path):\n        archive = _archive(tmp_path, (\n            (\"offset\", \"2026-11-22T10:00:00+02:00\"),\n            (\"utc\", \"2026-11-22T09:00:00Z\"),\n            (\"fractional\", \"2026-11-22T08:30:00.500+00:00\"),\n        ))\n>       assert [item[\"name\"] for item in archive.list(order=\"newest\")] == [\n            \"utc.md\", \"fractional.md\", \"offset.md\"]\nE       AssertionError: assert ['offset.md',...ractional.md'] == ['utc.md', 'f..., 'offset.md']\nE         \nE         At index 0 diff: 'offset.md' != 'utc.md'\nE         Use -v to get more diff\n\ntests\\test_cava_v75_t1.py:38: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v75_t1.py::test_list_newest_and_oldest_order_by_instant\n1 failed, 1 passed in 0.33s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert [item[\"name\"] for item in archive.list(order=\"smallest\")] == [\n        \"a.md\", \"b.md\", \"c.md\"]\n\n\ndef test_missing_invalid_values_before_valid(tmp_path):\n    archive = _archive(tmp_path, (\n        (\"valid\", \"2026-11-22T09:00:00Z\"),\n        (\"invalid\", \"invalid-date\"),\n        (\"missing\", \"\"),\n    ))\n    assert [item[\"name\"] for item in archive.list(order=\"newest\")] == [\n        \"valid.md\", \"missing.md\", \"invalid.md\"]\n    assert [item[\"name\"] for item in archive.list(order=\"oldest\")] == [\n        \"invalid.md\", \"missing.md\", \"valid.md\"]\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def list(self, order='newest'):\n        # ... existing code ...\n        entries.sort(key=lambda entry: self._sort_key(entry, order))\n        return entries\n\n    def _sort_key(self, entry, order):\n        # ... existing code ...\n        return str(entry.get('exported_at', ''))\n\n    # ... other methods ...\n```\n\nWhat must change, which function(s) or method(s) implement it,"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "find:return str(entry.get(\"exported_at\"",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. You may include a local import statement inside the\nblock only when it is needed and not already available.\n``` ```python\n``` ```python\n```python\nfrom datetime import datetime, timezone\n\n# Replacement statements for the selected region\nif order in (\"newest\", \"oldest\"):\n    try:\n        dt = datetime.fromisoformat(entry.get(\"exported_at\", \"\"))\n        if dt.tzinfo is None:\n            dt = dt.replace(tzinfo=timezone.utc)\n        return dt.timestamp()\n    except (ValueError, TypeError):\n        return float('-inf')\nelse:\n    return str(entry.get(\"exported_at\", \"\"))\n``` ```python\n"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "lines:182:194",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.31s\n"
+    }
+  ],
+  "plan": "    assert [item[\"name\"] for item in archive.list(order=\"smallest\")] == [\n        \"a.md\", \"b.md\", \"c.md\"]\n\n\ndef test_missing_invalid_values_before_valid(tmp_path):\n    archive = _archive(tmp_path, (\n        (\"valid\", \"2026-11-22T09:00:00Z\"),\n        (\"invalid\", \"invalid-date\"),\n        (\"missing\", \"\"),\n    ))\n    assert [item[\"name\"] for item in archive.list(order=\"newest\")] == [\n        \"valid.md\", \"missing.md\", \"invalid.md\"]\n    assert [item[\"name\"] for item in archive.list(order=\"oldest\")] == [\n        \"invalid.md\", \"missing.md\", \"valid.md\"]\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def list(self, order='newest'):\n        # ... existing code ...\n        entries.sort(key=lambda entry: self._sort_key(entry, order))\n        return entries\n\n    def _sort_key(self, entry, order):\n        # ... existing code ...\n        return str(entry.get('exported_at', ''))\n\n    # ... other methods ...\n```\n\nWhat must change, which function(s) or method(s) implement it,",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "lines:182:194"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.25s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

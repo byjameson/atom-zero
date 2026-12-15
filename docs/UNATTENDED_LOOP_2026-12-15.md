@@ -221,3 +221,120 @@ ran automatically (`[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero
 `colab-tunnel-v66` authorized-keys entries) and local key files were removed.
 Real-issue tally: **33/44** (v65 0/1, v66 1/1); atomicity finder now reports
 no candidates in `src/atomzero`.
+
+## Sessions v67-v74 (2026-12-16)
+
+Five bounded unattended sessions ran through `research/unattended_loop.py`
+against the VPS-relayed Colab T4 endpoint (Qwen2.5-Coder-14B-Instruct,
+`ATOMZERO_MODEL_TIMEOUT=120`). Each package was validated
+(`gate_author --verify`, `gate_loop --validate`, `verdict: ok`) before its
+run.
+
+| Session (JSON) | Gates run | Results | stopped_reason | Cleanup |
+|---|---|---|---|---|
+| v67-v68 (`tmp/unattended_v67_v74.json`) | v67, v68 | 1/2 gates (v67 1/1, v68 0/1), pass_rate 0.5, 175.9 s | below-threshold | `[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v68` keys, local keys removed |
+| v69-v71 (`tmp/unattended_v69_v74.json`) | v69, v70, v71 | 1/3 gates (v69 1/1, v70 0/1, v71 0/1), pass_rate 0.3333, 301.9 s | below-threshold | `[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v68b` keys, local keys removed |
+| v72-v77 (`tmp/unattended_v72_v77.json`) | v72 | 0/1, pass_rate 0.0, 129.0 s | below-threshold | `[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v72` keys; `tmp/colab_tunnel_key_v72b` retained |
+| v73-v77 (`tmp/unattended_v73_v77.json`) | v73 | 0/1, pass_rate 0.0, 67.1 s | below-threshold | `[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v72` keys; key retained |
+| v74-v77 (`tmp/unattended_v74_v77.json`) | v74 | 0/1, pass_rate 0.0, 112.6 s | below-threshold | `[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v72` keys; key retained |
+
+Failure modes and endpoint issues:
+
+- v68 (model failure): hallucinated `source['created']` instead of the
+  existing local `value`; repair echoed the same block (`source` undefined).
+- v70 (model failure): hallucinated `task["valid_from"]` instead of `raw`;
+  region prompt omitted the `raw = ...` definition (NameError).
+- v71 (model failure): used `timezone.utc` without importing `timezone`;
+  repair echoed the same block (NameError).
+- v72 (model failure): returned a top-level `def _format_timestamp` helper
+  inside a region replacement block; the region validator rejected it twice
+  and no edit was applied.
+- v73 (endpoint failure): Colab T4 CUDA OOM while processing the edit prompt
+  (93.81 MiB free on 14.56 GiB); edit and repair requests returned HTTP 500
+  (the hardened server now returns HTTP 503 on OOM), no edit applied.
+- v74 (model failure): imported `dateutil.parser` and called `isoparse`
+  without catching invalid timestamps (`valid_from="not-a-date"` raised
+  ValueError; 2/3 hidden tests passed); repair was a no-op.
+
+The result docs note the Colab T4 runtime was kept warm for the
+remaining-gate sessions (and torn down afterwards where noted). The
+session-scoped local key `tmp/colab_tunnel_key_v72b` was retained only to
+restart the relay for the v73/v74 sessions and is to be removed at final
+teardown.
+
+Real-issue tally after v74: **35/52** (v67 1/1 -> 34/45, v68 0/1 -> 34/46,
+v69 1/1 -> 35/47, v70 0/1 -> 35/48, v71 0/1 -> 35/49, v72 0/1 -> 35/50,
+v73 0/1 -> 35/51, v74 0/1 -> 35/52).
+
+Every failed gate (v68, v70, v71, v72, v73, v74) had its human-reviewed
+reference fix applied to the product with a regression test in
+`tests/test_real_issue_regressions.py`. Those product fixes are recorded as
+0/1 gate results and are **not** counted as gate passes.
+
+Hardening timeline (2026-12-16):
+
+- Runner compile check: repaired selector quoting in v72/v73/v75
+  `run_gate.py` and made `gate_loop.validate()` compile runners/reference
+  patches (`docs/GATE_LOOP_COMPILE_CHECK_2026-12-16.md`).
+- After v72: helper-context hardening (`referenced_module_helpers`,
+  `REGION_SYSTEM` forbids helper `def`s, targeted repair hint; see
+  `docs/CAVA_AGENT_HELPER_CONTEXT_FIX_2026-12-16.md`).
+- After v73: server prompt token caps, OOM -> HTTP 503, cache cleanup and a
+  fresh runtime with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`;
+  agent repair-selector re-anchor (`lines:`), target-function graph, prompt
+  budget caps and corrected previous-body label (see
+  `docs/CAVA_AGENT_MEMORY_AND_REPAIR_FIX_2026-12-16.md`).
+- After v74: contract restricts edits to existing/stdlib imports, and a
+  repair hint is added when an applied edit still fails tests.
+
+## Session v75-v77 (2026-12-16)
+
+The Colab T4 runtime was kept warm and restarted fresh with the hardened
+server code (`00c3de15`), `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`,
+`/health` OK, and re-tunnelled through the VPS with the same session-scoped
+key (`colab-tunnel-v72`). The bounded session ran v75, v76, v77 with
+`--threshold 0 --max-failures 2` so all three validated packages executed
+(`ATOMZERO_MODEL_TIMEOUT=120`):
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v75", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v76", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v77", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 626.3}
+```
+
+- v75: **1/1 PASS** (task 100.8 s, calls 2, edit steps 1); model fix replaced
+  the `WeeklyReportArchive.list` `sort_key` return with UTC-instant
+  `datetime.fromisoformat` + `-inf` invalid/missing mapping; both hidden tests
+  passed.
+- v76: **0/1** endpoint failure (task 438.5 s, calls 1, edit steps 2): the
+  edit request timed out (`RuntimeError: model request failed: timed out`)
+  after two 120 s attempts while the server was still generating up to 2048
+  tokens, and the repair request arriving while that generation was still
+  active received HTTP 503 (CUDA OOM). No edit was applied (`diff_lines: 0`).
+- v77: **1/1 PASS** (task 62.7 s, calls 2, edit steps 1); model fix added the
+  missing `.astimezone()` in `freshness._resolve_now`; both hidden tests
+  passed.
+
+Cleanup ran at session end (`[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys); `tmp/colab_tunnel_key_v72b` remains for the next
+relay restart. Real-issue tally after v77: **37/55** (v75 1/1 -> 36/53, v76
+0/1 -> 36/54, v77 1/1 -> 37/55). Human-reviewed reference fixes for v75, v76
+and v77 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (v76's fix is recorded as 0/1, not a
+gate pass).
+
+After the v76 endpoint failure the server was hardened further:
+`MAX_PROMPT_TOKENS=3072` (2048 head / 1024 tail), `MAX_NEW_TOKENS=1024` to
+finish within the 120 s client timeout, and a `threading.Lock` serializing
+`/generate` to prevent concurrent-generation OOM. This hardening applies to
+the next session (v78+); v75-v77 gates are consumed.
+
+Queue status and constraints:
+
+- After v77, v78-v80 and v81-v83 packages are the remaining validated
+  unconsumed queue; v81-v83 were prepared and pre-registered after the
+  session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.

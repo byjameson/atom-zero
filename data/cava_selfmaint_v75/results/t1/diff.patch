@@ -1,0 +1,25 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index c2187665..9580e0d1 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -179,7 +179,19 @@ class WeeklyReportArchive:
+                 except (TypeError, ValueError):
+                     size = 0
+                 return (size, str(entry.get("exported_at", "")))
+-            return str(entry.get("exported_at", ""))
++            from datetime import datetime, timezone
++
++            # Replacement statements for the selected region
++            if order in ("newest", "oldest"):
++                try:
++                    dt = datetime.fromisoformat(entry.get("exported_at", ""))
++                    if dt.tzinfo is None:
++                        dt = dt.replace(tzinfo=timezone.utc)
++                    return dt.timestamp()
++                except (ValueError, TypeError):
++                    return float('-inf')
++            else:
++                return str(entry.get("exported_at", ""))
+ 
+         with self._lock:
+             self._reload()

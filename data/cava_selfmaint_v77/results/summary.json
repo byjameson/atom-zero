@@ -1,0 +1,42 @@
+{
+  "gate": "cava_selfmaint_v77",
+  "base_commit": "8546c57e",
+  "started_at": "2026-12-16T02:51:41",
+  "wall_seconds": 68.1,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 62.7,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v77_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/freshness.py:_resolve_now:find:return datetime.fromisoformat(candidate).date()",
+        "--preserve",
+        "candidate",
+        "--preserve",
+        "now",
+        "--contract",
+        "In the ISO string branch, convert the parsed datetime with astimezone() before taking .date() so offset/Z/fractional strings resolve to the host-local calendar date. Date-only, naive datetime strings and invalid-string ValueError behavior stay unchanged. Replace only the return datetime.fromisoformat(candidate).date() line in _resolve_now."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v77\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

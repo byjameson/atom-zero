@@ -220,9 +220,11 @@ class ResearchQueue:
                 if item.get("status") != "running":
                     continue
                 try:
-                    started = time.mktime(time.strptime(
-                        str(item.get("started_at", "")),
-                        "%Y-%m-%dT%H:%M:%S"))
+                    from datetime import datetime
+                    raw_started = str(item.get("started_at", "")).strip()
+                    if raw_started.endswith(("Z", "z")):
+                        raw_started = raw_started[:-1] + "+00:00"
+                    started = datetime.fromisoformat(raw_started).timestamp()
                 except (TypeError, ValueError, OverflowError):
                     started = 0.0
                 if started <= cutoff:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gc
+import threading
 
 import torch
 import uvicorn
@@ -14,7 +15,9 @@ from transformers import (
 )
 
 BASE = "Qwen/Qwen2.5-Coder-14B-Instruct"
-MAX_PROMPT_TOKENS = 4096
+MAX_PROMPT_TOKENS = 3072
+PROMPT_HEAD_TOKENS = 2048
+MAX_NEW_TOKENS = 1024
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(
     BASE,
@@ -27,6 +30,7 @@ model = AutoModelForCausalLM.from_pretrained(
     ),
 )
 app = FastAPI()
+_LOCK = threading.Lock()
 
 
 class Request(BaseModel):
@@ -39,8 +43,8 @@ def _inputs(req: Request):
     inputs = tok(req.prompt, return_tensors="pt")
     ids = inputs["input_ids"]
     if ids.shape[1] > MAX_PROMPT_TOKENS:
-        head = ids[:, :3000]
-        tail = ids[:, -(MAX_PROMPT_TOKENS - 3000):]
+        head = ids[:, :PROMPT_HEAD_TOKENS]
+        tail = ids[:, -(MAX_PROMPT_TOKENS - PROMPT_HEAD_TOKENS):]
         ids = torch.cat([head, tail], dim=1)
         inputs = {
             "input_ids": ids,
@@ -56,14 +60,20 @@ def health():
 
 @app.post("/generate")
 def generate(req: Request):
+    with _LOCK:
+        return _generate_locked(req)
+
+
+def _generate_locked(req: Request):
     inputs = _inputs(req)
     prompt_tokens = int(inputs["input_ids"].shape[1])
+    max_new = max(1, min(int(req.max_new), MAX_NEW_TOKENS))
     out = None
     try:
         with torch.no_grad():
             out = model.generate(
                 **inputs,
-                max_new_tokens=req.max_new,
+                max_new_tokens=max_new,
                 do_sample=req.temperature > 0,
                 temperature=max(req.temperature, 1e-5),
                 pad_token_id=tok.eos_token_id,

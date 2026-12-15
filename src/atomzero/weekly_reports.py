@@ -179,7 +179,17 @@ class WeeklyReportArchive:
                 except (TypeError, ValueError):
                     size = 0
                 return (size, str(entry.get("exported_at", "")))
-            return str(entry.get("exported_at", ""))
+            from datetime import datetime, timezone
+            raw = str(entry.get("exported_at", "") or "").strip()
+            if raw.endswith(("Z", "z")):
+                raw = raw[:-1] + "+00:00"
+            try:
+                moment = datetime.fromisoformat(raw)
+            except ValueError:
+                return float("-inf")
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=timezone.utc)
+            return moment.timestamp()
 
         with self._lock:
             self._reload()

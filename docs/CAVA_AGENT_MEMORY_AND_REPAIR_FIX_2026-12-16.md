@@ -58,3 +58,25 @@ Added to `tests/test_region_edit.py`:
 Verification: `python -m pytest tests/test_region_edit.py tests/test_guards.py
 tests/test_real_issue_regressions.py tests/test_escalation.py
 tests/test_improvement.py -q` -> **290 passed**.
+
+
+## v76 follow-up: timeout and concurrent-generation OOM
+
+v76's edit request timed out twice at 120 s while the server was still
+generating up to 2048 new tokens; the repair request then arrived while that
+generation was still running and received HTTP 503 because two generations
+competed for the remaining T4 memory.
+
+`kaggle/cava_14b_server.py` now adds:
+
+- `MAX_PROMPT_TOKENS = 3072` with `PROMPT_HEAD_TOKENS = 2048` (2048 head +
+  1024 tail) to bound prefill activations.
+- `MAX_NEW_TOKENS = 1024`: `/generate` clamps `max_new_tokens` to
+  `min(req.max_new, 1024)` so a worst-case generation finishes within the
+  120 s client timeout on the T4.
+- A module-level `threading.Lock` serializes `/generate` requests so a
+  timed-out client request cannot overlap a retry/repair request and trigger
+  a concurrent-generation OOM.
+
+The existing `torch.cuda.OutOfMemoryError` -> HTTP 503 mapping and per-request
+`gc.collect()` / `torch.cuda.empty_cache()` remain.

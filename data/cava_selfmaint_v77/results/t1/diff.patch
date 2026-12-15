@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/freshness.py b/src/atomzero/freshness.py
+index 14d1ef0c..2c1fbbaf 100644
+--- a/src/atomzero/freshness.py
++++ b/src/atomzero/freshness.py
+@@ -52,7 +52,7 @@ def _resolve_now(now=None) -> date:
+                 else value
+             )
+             try:
+-                return datetime.fromisoformat(candidate).date()
++                return datetime.fromisoformat(candidate).astimezone().date()
+             except ValueError:
+                 pass
+     raise ValueError(

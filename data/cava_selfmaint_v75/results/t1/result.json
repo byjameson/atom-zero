@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 100.8,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v75_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.list:find:return str(entry.get(\"exported_at\"",
+    "--preserve",
+    "entry",
+    "--preserve",
+    "order",
+    "--contract",
+    "Sort entries for order='newest' and order='oldest' by the UTC instant parsed from exported_at: normalize trailing Z/z, accept offsets and fractional seconds, treat naive values as UTC, and map missing/invalid values before valid ones. Keep the largest order by size and canonical naive timestamps working. Replace only the return str(entry.get('exported_at', '')) statement in the list sort_key."
+  ],
+  "diff_lines": 25,
+  "trace": "data\\cava_selfmaint_v75\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

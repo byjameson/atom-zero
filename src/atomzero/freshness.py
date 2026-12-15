@@ -52,7 +52,7 @@ def _resolve_now(now=None) -> date:
                 else value
             )
             try:
-                return datetime.fromisoformat(candidate).date()
+                return datetime.fromisoformat(candidate).astimezone().date()
             except ValueError:
                 pass
     raise ValueError(

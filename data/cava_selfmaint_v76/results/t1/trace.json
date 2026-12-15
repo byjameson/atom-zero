@@ -1,0 +1,57 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "recent_iso_started_at_forms_are_not_recovered(tmp_path):\n        now = datetime.now(timezone.utc)\n        recent = (\n            now.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n            (now - timedelta(seconds=30)).isoformat(),\n            (now - timedelta(seconds=30)).astimezone(\n                timezone(timedelta(hours=3))).isoformat(),\n            (now - timedelta(seconds=10)).strftime(\n                \"%Y-%m-%dT%H:%M:%S.%fZ\"),\n        )\n        for index, value in enumerate(recent):\n            queue = _queue(tmp_path, f\"recent-{index}\", value)\n>           assert queue.recover_stale_running(3600) == []\nE           AssertionError: assert ['r0001'] == []\nE             \nE             Left contains one more item: 'r0001'\nE             Use -v to get more diff\n\ntests\\test_cava_v76_t1.py:46: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v76_t1.py::test_recent_iso_started_at_forms_are_not_recovered\n1 failed, 1 passed in 0.30s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert \"recovered\" not in queue.list()[0][\"error\"]\n\n\ndef test_invalid_started_at_keeps_fallback(tmp_path):\n    queue = _queue(tmp_path, \"invalid\", \"invalid-value\")\n    assert queue.recover_stale_running(3600) == []\n    assert queue.list()[0][\"started_at\"] == \"0.0\"\n    assert \"recovered\" not in queue.list()[0][\"error\"]\n\n\nCurrent Code:\n```python\nimport time\nfrom datetime import datetime, timezone\n\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n\n    def recover_stale_running(self, timeout):\n        # ... other code ...\n        try:\n            started = time.mktime(time.strptime(item[\"started_at\"], \"%Y-%m-%dT%H:%M:%S\"))\n        except ValueError:\n            started = 0.0\n        # ... other code ...\n\n    def list(self):\n        # ... other code ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe `started_at` parsing must change to handle ISO 8601 timestamps correctly, including normalization of trailing 'Z'/'z', acceptance of offsets, and"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:started = time.mktime(time.strptime(",
+      "error": "RuntimeError: model request failed: timed out"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:started = time.mktime(time.strptime(",
+      "error": "RuntimeError: model request failed: Server error '503 Service Unavailable' for url 'http://127.0.0.1:18001/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "recent_iso_started_at_forms_are_not_recovered(tmp_path):\n        now = datetime.now(timezone.utc)\n        recent = (\n            now.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n            (now - timedelta(seconds=30)).isoformat(),\n            (now - timedelta(seconds=30)).astimezone(\n                timezone(timedelta(hours=3))).isoformat(),\n            (now - timedelta(seconds=10)).strftime(\n                \"%Y-%m-%dT%H:%M:%S.%fZ\"),\n        )\n        for index, value in enumerate(recent):\n            queue = _queue(tmp_path, f\"recent-{index}\", value)\n>           assert queue.recover_stale_running(3600) == []\nE           AssertionError: assert ['r0001'] == []\nE             \nE             Left contains one more item: 'r0001'\nE             Use -v to get more diff\n\ntests\\test_cava_v76_t1.py:46: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v76_t1.py::test_recent_iso_started_at_forms_are_not_recovered\n1 failed, 1 passed in 0.24s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert \"recovered\" not in queue.list()[0][\"error\"]\n\n\ndef test_invalid_started_at_keeps_fallback(tmp_path):\n    queue = _queue(tmp_path, \"invalid\", \"invalid-value\")\n    assert queue.recover_stale_running(3600) == []\n    assert queue.list()[0][\"started_at\"] == \"0.0\"\n    assert \"recovered\" not in queue.list()[0][\"error\"]\n\n\nCurrent Code:\n```python\nimport time\nfrom datetime import datetime, timezone\n\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n\n    def recover_stale_running(self, timeout):\n        # ... other code ...\n        try:\n            started = time.mktime(time.strptime(item[\"started_at\"], \"%Y-%m-%dT%H:%M:%S\"))\n        except ValueError:\n            started = 0.0\n        # ... other code ...\n\n    def list(self):\n        # ... other code ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe `started_at` parsing must change to handle ISO 8601 timestamps correctly, including normalization of trailing 'Z'/'z', acceptance of offsets, and",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:started = time.mktime(time.strptime("
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "recent_iso_started_at_forms_are_not_recovered(tmp_path):\n        now = datetime.now(timezone.utc)\n        recent = (\n            now.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n            (now - timedelta(seconds=30)).isoformat(),\n            (now - timedelta(seconds=30)).astimezone(\n                timezone(timedelta(hours=3))).isoformat(),\n            (now - timedelta(seconds=10)).strftime(\n                \"%Y-%m-%dT%H:%M:%S.%fZ\"),\n        )\n        for index, value in enumerate(recent):\n            queue = _queue(tmp_path, f\"recent-{index}\", value)\n>           assert queue.recover_stale_running(3600) == []\nE           AssertionError: assert ['r0001'] == []\nE             \nE             Left contains one more item: 'r0001'\nE             Use -v to get more diff\n\ntests\\test_cava_v76_t1.py:46: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v76_t1.py::test_recent_iso_started_at_forms_are_not_recovered\n1 failed, 1 passed in 0.24s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

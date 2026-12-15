@@ -1,0 +1,47 @@
+{
+  "gate": "cava_selfmaint_v76",
+  "base_commit": "8546c57e",
+  "started_at": "2026-12-16T02:50:31",
+  "wall_seconds": 444.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 438.5,
+      "model_calls": 1,
+      "edit_steps": 2,
+      "errors": [
+        "RuntimeError: model request failed: timed out",
+        "RuntimeError: model request failed: Server error '503 Service Unavailable' for url 'http://127.0.0.1:18001/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v76_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/research_queue.py:ResearchQueue.recover_stale_running:find:started = time.mktime(time.strptime(",
+        "--preserve",
+        "started",
+        "--preserve",
+        "item",
+        "--preserve",
+        "cutoff",
+        "--contract",
+        "Parse started_at with ISO semantics: normalize trailing Z/z to +00:00, accept offsets and fractional seconds, convert to a POSIX timestamp (naive values keep local-time semantics, aware values use their UTC instant). Recent Z/offset/fractional running items must not be recovered; old Z and naive local items must still be recovered; invalid values keep the existing started=0.0 fallback. Replace only the started = time.mktime(time.strptime(...)) assignment in recover_stale_running."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v76\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
