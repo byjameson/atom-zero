@@ -16,6 +16,10 @@ check.
   (default 2).
 - Always calls the cleanup callback in `finally` (tests pin that it runs even
   when the runner raises).
+- `--cleanup-cmd "<shell command>"` wires an external cleanup command into that
+  callback, so a scheduled run tears down relay/tunnel/key resources on any
+  exit (completed, threshold stop, failure stop or runner error). Cleanup
+  errors are printed and never hide the session result.
 - Skipped gates do not count in the pass rate; an all-skipped session ends
   with `no-runnable`.
 - `--out` writes the session summary as JSON.
@@ -24,16 +28,23 @@ check.
 
 ```
 python research/unattended_loop.py --gates cava_selfmaint_v49,v48 \
-    --url https://host/generate --threshold 0.8 --max-failures 2
+    --url https://host/generate --threshold 0.8 --max-failures 2 \
+    --cleanup-cmd "ssh root@host 'pkill -f 18000'; rm -f tmp/relay_key"
 ```
 
-## Tests (`tests/test_unattended_loop.py`, 5 passed)
+A 24-hour unattended run should use a gate queue of validated fresh packages
+and pass `--cleanup-cmd` so the relay endpoint/key are always removed when the
+threshold or consecutive-failure guard stops the session.
+
+## Tests (`tests/test_unattended_loop.py`, 7 passed)
 
 - threshold stop after the first failure,
 - consecutive-failure stop,
 - completed session with cleanup,
 - cleanup still runs when the runner raises,
-- all-blocked session -> `no-runnable`.
+- all-blocked session -> `no-runnable`,
+- CLI `--cleanup-cmd` runs on completion and writes `--out`,
+- CLI `--cleanup-cmd` runs even when `run_gate` raises.
 
 ## Dry run against the current tree
 
@@ -114,3 +125,16 @@ only.
 The threshold guard stopped the session after v56 passed and v57 failed
 (0.5 < 0.8). v57 was a genuine model failure: nested try/except with a
 post-mutation snapshot instead of `_reload()`.
+
+## Relay and notebook cleanup (after the v56/v57 session)
+
+The temporary Colab -> VPS relay and its ephemeral key were removed after the
+session; no public port or firewall change was ever made:
+
+- VPS (`116.203.85.37`): `ss -ltn` showed no listener on 18000 after killing
+  the reverse-tunnel sshd child (`NO_TUNNEL_PORT`), and
+  `grep -c colab-tunnel-v55 ~/.ssh/authorized_keys` returned `0`.
+- Local: the `ssh -L 18001:127.0.0.1:18000` forward process was stopped and
+  `tmp/colab_tunnel_key`, `.pub` and `colab_key_b64.txt` were deleted.
+- Colab: T4 runtime disconnected (`Reconnect T4` shown), notebook moved to
+  trash via File -> Move to trash, and the tab closed.

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -84,6 +85,8 @@ def main(argv=None) -> int:
     parser.add_argument("--threshold", type=float, default=0.8)
     parser.add_argument("--max-failures", type=int, default=2)
     parser.add_argument("--out", default="")
+    parser.add_argument("--cleanup-cmd", default="",
+                        help="shell command to run when the session ends")
     args = parser.parse_args(argv)
     available = {gate.name: gate for gate in
                  discover(ROOT / "data", ROOT / "docs")}
@@ -93,8 +96,18 @@ def main(argv=None) -> int:
         parser.error("unknown gate(s): " + ", ".join(missing))
     selected = [available[name] for name in wanted]
     started = time.time()
+    cleanup = None
+    if args.cleanup_cmd:
+        def cleanup():
+            try:
+                proc = subprocess.run(args.cleanup_cmd, shell=True)
+                print(f"[cleanup] exit={proc.returncode}")
+            except OSError as exc:
+                print(f"[cleanup] error: {exc}")
+            except Exception as exc:
+                print(f"[cleanup] error: {exc}")
     result = run_session(selected, args.url, args.threshold,
-                         args.max_failures)
+                         args.max_failures, run_fn=run_gate, cleanup=cleanup)
     payload = result.as_dict()
     payload["wall_seconds"] = round(time.time() - started, 1)
     text = json.dumps(payload, indent=2, ensure_ascii=False)
