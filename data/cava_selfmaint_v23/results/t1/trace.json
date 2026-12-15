@@ -1,0 +1,101 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "en\"] = 99\n>       assert entry[\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v23_t1.py:32: AssertionError\n______________ test_archive_entry_isolated_from_review_mutation _______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-nqxg6wvj/pytest-of-biris/pytest-0/test_archive_entry_isolated_fr0')\n\n    def test_archive_entry_isolated_from_review_mutation(tmp_path):\n        report, archive, review = _setup(tmp_path)\n        archive.record(report, review, exported_at=\"2026-11-22T10:00:00\")\n        review[\"task_counts\"][\"open\"] = 99\n>       assert archive.reports[0][\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v23_t1.py:40: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v23_t1.py::test_returned_entry_isolated_from_review_mutation\nFAILED tests/test_cava_v23_t1.py::test_archive_entry_isolated_from_review_mutation\n2 failed, 2 passed in 0.67s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "To address the issue, the `counts = review.get(\"task_counts\", {})` statement in the `WeeklyReportArchive.record(...)` method must be replaced to ensure that the `task_counts` dictionary is copied instead of referenced. This change will prevent any future modifications to the `review` dictionary from affecting the stored records and the archive's in-memory entries.\n\nThe function implementing this change is `WeeklyReportArchive.record(...)`. Specifically, the line `counts = review.get(\"task_counts\", {})` should be modified to create a shallow copy of the `task_counts` dictionary.\n\nKey edge cases to consider include:\n- Ensuring that the `task_counts` dictionary is correctly copied when it is empty or contains nested structures.\n- Verifying that the rest of the `review` dictionary remains unaltered by the operation.\n- Confirming that the behavior of other fields such as `id`, `title`, `path`, `period_days`, `tag`, `hash/size`, and graph counts remains consistent with existing requirements."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "raw": "```python\ncounts = review.get(\"task_counts\", {}).copy()\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "passed": false,
+      "output": "est_record_reuses_id_and_non_0/other.md')\nreview = {'generated': '2026-11-22 09:00', 'period_days': 7, 'tag': 'work', 'task_counts': 'not-a-mapping', ...}\nexported_at = '2026-11-22T12:00:00'\n\n    def record(self, report_path: str | Path, review: dict,\n               exported_at: str = \"\") -> dict:\n        path = Path(report_path).expanduser()\n        try:\n            path = path.resolve()\n        except OSError:\n            path = path.absolute()\n        if not path.is_file():\n            raise WeeklyReportError(f\"report file not found: {path}\")\n        data = path.read_bytes()\n>       counts = review.get(\"task_counts\", {}).copy()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'str' object has no attribute 'copy'\n\nsrc\\atomzero\\weekly_reports.py:101: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v23_t1.py::test_record_reuses_id_and_non_mapping_counts_fallback\n1 failed, 3 passed in 0.66s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "raw": "```python\ncounts = review.get(\"task_counts\", {}).copy()\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "est_record_reuses_id_and_non_0/other.md')\nreview = {'generated': '2026-11-22 09:00', 'period_days': 7, 'tag': 'work', 'task_counts': 'not-a-mapping', ...}\nexported_at = '2026-11-22T12:00:00'\n\n    def record(self, report_path: str | Path, review: dict,\n               exported_at: str = \"\") -> dict:\n        path = Path(report_path).expanduser()\n        try:\n            path = path.resolve()\n        except OSError:\n            path = path.absolute()\n        if not path.is_file():\n            raise WeeklyReportError(f\"report file not found: {path}\")\n        data = path.read_bytes()\n>       counts = review.get(\"task_counts\", {}).copy()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'str' object has no attribute 'copy'\n\nsrc\\atomzero\\weekly_reports.py:101: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v23_t1.py::test_record_reuses_id_and_non_mapping_counts_fallback\n1 failed, 3 passed in 0.65s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "raw": "```python\ncounts = review.get(\"task_counts\", {}).copy()\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "est_record_reuses_id_and_non_0/other.md')\nreview = {'generated': '2026-11-22 09:00', 'period_days': 7, 'tag': 'work', 'task_counts': 'not-a-mapping', ...}\nexported_at = '2026-11-22T12:00:00'\n\n    def record(self, report_path: str | Path, review: dict,\n               exported_at: str = \"\") -> dict:\n        path = Path(report_path).expanduser()\n        try:\n            path = path.resolve()\n        except OSError:\n            path = path.absolute()\n        if not path.is_file():\n            raise WeeklyReportError(f\"report file not found: {path}\")\n        data = path.read_bytes()\n>       counts = review.get(\"task_counts\", {}).copy()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'str' object has no attribute 'copy'\n\nsrc\\atomzero\\weekly_reports.py:101: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v23_t1.py::test_record_reuses_id_and_non_mapping_counts_fallback\n1 failed, 3 passed in 0.65s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "To address the issue, the `counts = review.get(\"task_counts\", {})` statement in the `WeeklyReportArchive.record(...)` method must be replaced to ensure that the `task_counts` dictionary is copied instead of referenced. This change will prevent any future modifications to the `review` dictionary from affecting the stored records and the archive's in-memory entries.\n\nThe function implementing this change is `WeeklyReportArchive.record(...)`. Specifically, the line `counts = review.get(\"task_counts\", {})` should be modified to create a shallow copy of the `task_counts` dictionary.\n\nKey edge cases to consider include:\n- Ensuring that the `task_counts` dictionary is correctly copied when it is empty or contains nested structures.\n- Verifying that the rest of the `review` dictionary remains unaltered by the operation.\n- Confirming that the behavior of other fields such as `id`, `title`, `path`, `period_days`, `tag`, `hash/size`, and graph counts remains consistent with existing requirements.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "stmt:5"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "est_record_reuses_id_and_non_0/other.md')\nreview = {'generated': '2026-11-22 09:00', 'period_days': 7, 'tag': 'work', 'task_counts': 'not-a-mapping', ...}\nexported_at = '2026-11-22T12:00:00'\n\n    def record(self, report_path: str | Path, review: dict,\n               exported_at: str = \"\") -> dict:\n        path = Path(report_path).expanduser()\n        try:\n            path = path.resolve()\n        except OSError:\n            path = path.absolute()\n        if not path.is_file():\n            raise WeeklyReportError(f\"report file not found: {path}\")\n        data = path.read_bytes()\n>       counts = review.get(\"task_counts\", {}).copy()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'str' object has no attribute 'copy'\n\nsrc\\atomzero\\weekly_reports.py:101: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v23_t1.py::test_record_reuses_id_and_non_mapping_counts_fallback\n1 failed, 3 passed in 0.65s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}

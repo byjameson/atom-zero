@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "src"))
 import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
+from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
 from atomzero.scoreboard import (
@@ -221,3 +222,22 @@ def test_promote_candidate_datetime_now_is_json_string(tmp_path):
     assert record["promoted_at"] == "2026-12-15T10:00:00Z"
     saved = json.loads(active.read_text(encoding="utf-8"))
     assert saved["promoted_at"] == "2026-12-15T10:00:00Z"
+
+
+def test_weekly_report_record_copies_task_counts(tmp_path):
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    review = {"generated": "2026-11-22 09:00",
+              "task_counts": {"open": 1}}
+    entry = archive.record(
+        report, review, exported_at="2026-11-22T10:00:00")
+    review["task_counts"]["open"] = 99
+    assert entry["task_counts"]["open"] == 1
+    assert archive.reports[0]["task_counts"]["open"] == 1
+    other = tmp_path / "other.md"
+    other.write_text("# Other\n", encoding="utf-8")
+    bad = archive.record(
+        other, {"task_counts": "not-a-mapping"},
+        exported_at="2026-11-22T11:00:00")
+    assert bad["task_counts"] == {}

@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 58b53b3d..92fe545f 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -98,7 +98,7 @@ class WeeklyReportArchive:
+         if not path.is_file():
+             raise WeeklyReportError(f"report file not found: {path}")
+         data = path.read_bytes()
+-        counts = review.get("task_counts", {})
++        counts = review.get("task_counts", {}).copy()
+         graph = review.get("graph", {})
+         generated = str(review.get("generated", "") or "")
+         tag = str(review.get("tag", "all") or "all")

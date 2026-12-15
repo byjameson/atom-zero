@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 105.4,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [
+    "ValueError: edit produced no change",
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v23_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.record:stmt:5",
+    "--preserve",
+    "task_counts",
+    "--preserve",
+    "sha256",
+    "--preserve",
+    "exported_at",
+    "--contract",
+    "Exact failing assertions: after entry = archive.record(report, review, exported_at=...) with review['task_counts']['open'] == 1, mutating review['task_counts']['open'] = 99 must leave both entry['task_counts']['open'] == 1 and archive.reports[0]['task_counts']['open'] == 1. Copy the caller's task_counts mapping (at least a new dict) before placing it in the stored entry; preserve the existing fallback to an empty dict for non-mapping values. Only replace the counts = review.get('task_counts', {}) statement; do not alter ids, title, hash/size, tags, graph counts, writes or other methods. Do not mutate review. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v23\\results\\t1\\trace.json"
+}

@@ -98,7 +98,8 @@ class WeeklyReportArchive:
         if not path.is_file():
             raise WeeklyReportError(f"report file not found: {path}")
         data = path.read_bytes()
-        counts = review.get("task_counts", {})
+        counts = (dict(review.get("task_counts", {}))
+                  if isinstance(review.get("task_counts", {}), dict) else {})
         graph = review.get("graph", {})
         generated = str(review.get("generated", "") or "")
         tag = str(review.get("tag", "all") or "all")
