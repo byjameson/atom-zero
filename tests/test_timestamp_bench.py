@@ -73,7 +73,22 @@ def test_run_bench_clean_function_is_not_flagged(tmp_path):
     assert report["results"][0]["flagged"] == 0
 
 
-def test_real_manifest_has_five_cases():
+def test_real_manifest_keeps_known_cases_and_adds_new_rule_cases():
     cases = timestamp_bench.run_bench.__globals__["_issue_bench"].load_manifest(
         REPO / "data" / "timestamp_bench" / "manifest.json")
-    assert len(cases) == 5
+    assert len(cases) == 14
+    ids = {case["id"] for case in cases}
+    assert {
+        "v13-priority-naive-now",
+        "v17-scoreboard-lexical-order",
+        "v20-briefing-now-anchor",
+        "v21-briefing-datetime-stamp",
+        "v22-adapter-datetime-stamp",
+    }.issubset(ids)
+    patterns = {case["pattern"] for case in cases}
+    assert {
+        "lexical-timestamp-compare",
+        "aware-date-without-conversion",
+        "literal-z-without-utc",
+        "strict-iso-strptime",
+    }.issubset(patterns)

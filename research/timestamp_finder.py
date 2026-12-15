@@ -17,8 +17,15 @@ issues):
   offset instead of converting with ``.astimezone()`` first.
 - ``naive-aware-compare``: a function parses with ``fromisoformat`` and
   compares against ``datetime.fromtimestamp`` without timezone normalization.
-- ``strict-iso-strptime``: ``datetime.strptime`` requires
+- ``strict-iso-strptime``: ``datetime.strptime`` / ``time.strptime`` requires
   ``"%Y-%m-%dT%H:%M:%S"``, rejecting valid trailing ``Z`` / offsets.
+- ``lexical-timestamp-compare``: ordering comparisons such as
+  ``event["at"] > last_at`` compare raw timestamp strings lexically.
+- ``aware-date-without-conversion``: ``now.date()`` /
+  ``datetime.fromisoformat(...).date()`` / ``date.fromisoformat(text[:10])``
+  extracts a local calendar date from an aware value without ``astimezone()``.
+- ``literal-z-without-utc``: ``now.strftime("%...Z")`` appends a literal UTC
+  ``Z`` without converting an aware datetime with ``astimezone()``.
 
 This is a candidate generator, not a verdict: every suggestion needs human
 review, a pre-registered gate and hidden tests before a product change.
@@ -42,11 +49,16 @@ PATTERNS = (
     "strip-tzinfo-without-conversion",
     "naive-aware-compare",
     "strict-iso-strptime",
+    "lexical-timestamp-compare",
+    "aware-date-without-conversion",
+    "literal-z-without-utc",
 )
 TIMESTAMP_KEYS = {
     "at", "created", "completed", "started_at", "finished_at", "updated",
     "updated_at", "timestamp", "ts", "date", "due", "valid_from",
+    "exported_at", "promoted_at",
 }
+TIMESTAMP_COMPARE_KEYS = TIMESTAMP_KEYS - {"date", "due"}
 
 
 @dataclass(frozen=True)
@@ -149,22 +161,83 @@ def _naive_now_without_tz(path, class_name, function, text) -> list[Candidate]:
     return []
 
 
-def _bare_timestamp_subscripts(expr: ast.AST) -> list[ast.Subscript]:
-    found = []
+def _timestamp_subscript(node: ast.AST,
+                         keys: set[str] = TIMESTAMP_KEYS) -> bool:
+    return (isinstance(node, ast.Subscript)
+            and isinstance(node.slice, ast.Constant)
+            and isinstance(node.slice.value, str)
+            and node.slice.value in keys)
+
+
+def _dict_get_timestamp(node: ast.AST,
+                        keys: set[str] = TIMESTAMP_KEYS) -> bool:
+    if not isinstance(node, ast.Call):
+        return False
+    func = node.func
+    if not (isinstance(func, ast.Attribute) and func.attr == "get"):
+        return False
+    return (bool(node.args)
+            and isinstance(node.args[0], ast.Constant)
+            and isinstance(node.args[0].value, str)
+            and node.args[0].value in keys)
+
+
+def _raw_timestamp_access(expr: ast.AST,
+                          keys: set[str] = TIMESTAMP_KEYS) -> bool:
+    """Return True for raw timestamp field access, skipping parsed helpers."""
     if isinstance(expr, ast.Subscript):
-        slc = expr.slice
-        if isinstance(slc, ast.Constant) and isinstance(slc.value, str) \
-                and slc.value in TIMESTAMP_KEYS:
-            found.append(expr)
-        return found
+        return _timestamp_subscript(expr, keys)
+    if isinstance(expr, ast.Call):
+        if _dict_get_timestamp(expr, keys):
+            return True
+        if _call_name(expr) == "str":
+            return any(_raw_timestamp_access(arg, keys) for arg in expr.args)
+        return False
+    if isinstance(expr, ast.BoolOp):
+        return any(_raw_timestamp_access(value, keys)
+                   for value in expr.values)
+    if isinstance(expr, ast.BinOp):
+        return (_raw_timestamp_access(expr.left, keys)
+                or _raw_timestamp_access(expr.right, keys))
+    if isinstance(expr, ast.UnaryOp):
+        return _raw_timestamp_access(expr.operand, keys)
+    if isinstance(expr, ast.IfExp):
+        return (_raw_timestamp_access(expr.body, keys)
+                or _raw_timestamp_access(expr.orelse, keys))
     if isinstance(expr, (ast.Tuple, ast.List, ast.Set)):
-        for item in expr.elts:
-            found.extend(_bare_timestamp_subscripts(item))
-        return found
-    return found
+        return any(_raw_timestamp_access(item, keys) for item in expr.elts)
+    return False
+
+
+def _key_uses_raw_timestamp(expr: ast.AST, local_funcs: dict[str, ast.AST],
+                            seen: set[str] | None = None) -> bool:
+    if _raw_timestamp_access(expr):
+        return True
+    if isinstance(expr, ast.Lambda):
+        return _key_uses_raw_timestamp(expr.body, local_funcs, seen)
+    seen = seen if seen is not None else set()
+    if isinstance(expr, ast.Name) and expr.id in local_funcs:
+        if expr.id in seen:
+            return False
+        seen.add(expr.id)
+        nested = local_funcs[expr.id]
+        for child in ast.walk(nested):
+            if isinstance(child, ast.Return) and child.value is not None:
+                if _key_uses_raw_timestamp(child.value, local_funcs, seen):
+                    return True
+            elif (isinstance(child, (ast.Assign, ast.AnnAssign))
+                  and child.value is not None):
+                if _key_uses_raw_timestamp(child.value, local_funcs, seen):
+                    return True
+    return False
 
 
 def _lexical_timestamp_sort(path, class_name, function) -> list[Candidate]:
+    local_funcs = {
+        node.name: node for node in ast.walk(function)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node is not function
+    }
     found = []
     for node in ast.walk(function):
         if not isinstance(node, ast.Call):
@@ -174,17 +247,12 @@ def _lexical_timestamp_sort(path, class_name, function) -> list[Candidate]:
             attr = node.func.id
         elif isinstance(node.func, ast.Attribute):
             attr = node.func.attr
-        if attr != "sorted":
+        if attr not in ("sorted", "sort"):
             continue
         for keyword in node.keywords:
             if keyword.arg != "key":
                 continue
-            body = None
-            if isinstance(keyword.value, ast.Lambda):
-                body = keyword.value.body
-            if body is None:
-                continue
-            if _bare_timestamp_subscripts(body):
+            if _key_uses_raw_timestamp(keyword.value, local_funcs):
                 found.append(Candidate(
                     path=path, line=node.lineno, class_name=class_name,
                     function=function.name, pattern="lexical-timestamp-sort",
@@ -324,7 +392,10 @@ def _strict_iso_strptime(path, class_name, function) -> list[Candidate]:
     for node in ast.walk(function):
         if not isinstance(node, ast.Call):
             continue
-        if _call_name(node) != "datetime.strptime" or len(node.args) < 2:
+        if _call_name(node) not in (
+                "datetime.strptime", "time.strptime", "strptime"):
+            continue
+        if len(node.args) < 2:
             continue
         fmt = node.args[1]
         if isinstance(fmt, ast.Constant) and fmt.value in strict:
@@ -333,6 +404,132 @@ def _strict_iso_strptime(path, class_name, function) -> list[Candidate]:
                 function=function.name, pattern="strict-iso-strptime",
                 reason="strptime format rejects valid trailing Z, offset "
                        "and fractional ISO timestamps"))
+    return found
+
+
+def _lexical_timestamp_compare(path, class_name, function) -> list[Candidate]:
+    found = []
+    ordering = (ast.Lt, ast.LtE, ast.Gt, ast.GtE)
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Compare):
+            continue
+        if not any(isinstance(op, ordering) for op in node.ops):
+            continue
+        operands = [node.left, *node.comparators]
+        if not any(_raw_timestamp_access(item, TIMESTAMP_COMPARE_KEYS)
+                   for item in operands):
+            continue
+        found.append(Candidate(
+            path=path, line=node.lineno, class_name=class_name,
+            function=function.name, pattern="lexical-timestamp-compare",
+            reason="ordering comparison uses raw timestamp strings "
+                   "lexically instead of parsed instants"))
+    return found
+
+
+def _normalizes_with_astimezone(function) -> bool:
+    for node in ast.walk(function):
+        if isinstance(node, ast.Call):
+            if _is_astimezone_call(node) or _call_name(node) == "_as_local":
+                return True
+    return False
+
+
+def _is_day_slice(node: ast.AST) -> bool:
+    if not isinstance(node, ast.Subscript):
+        return False
+    slc = node.slice
+    return (isinstance(slc, ast.Slice)
+            and slc.lower is None and slc.step is None
+            and isinstance(slc.upper, ast.Constant)
+            and slc.upper.value == 10)
+
+
+def _aware_date_extraction(path, class_name, function) -> list[Candidate]:
+    if _normalizes_with_astimezone(function):
+        return []
+    iso_names: set[str] = set()
+    slice_names: set[str] = set()
+    for node in ast.walk(function):
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+            continue
+        value = node.value
+        if value is None:
+            continue
+        targets = ([node.target] if isinstance(node, ast.AnnAssign)
+                   else node.targets)
+        names = [target.id for target in targets
+                 if isinstance(target, ast.Name)]
+        if not names:
+            continue
+        if any(_is_datetime_fromisoformat(child)
+               for child in ast.walk(value)):
+            iso_names.update(names)
+        if any(_is_day_slice(child) for child in ast.walk(value)):
+            slice_names.update(names)
+    lines: list[int] = []
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if (isinstance(func, ast.Attribute) and func.attr == "date"
+                and not node.args):
+            receiver = func.value
+            if isinstance(receiver, ast.Name) and (
+                    receiver.id == "now" or receiver.id in iso_names):
+                lines.append(node.lineno)
+            elif isinstance(receiver, ast.Call):
+                if _is_datetime_fromisoformat(receiver):
+                    lines.append(node.lineno)
+                elif (isinstance(receiver.func, ast.Attribute)
+                      and receiver.func.attr == "replace"
+                      and any(_is_datetime_fromisoformat(child)
+                              for child in ast.walk(receiver.func.value))):
+                    lines.append(node.lineno)
+        elif _call_name(node) == "date.fromisoformat" and node.args:
+            arg = node.args[0]
+            if _is_day_slice(arg) or (
+                    isinstance(arg, ast.Name) and arg.id in slice_names):
+                lines.append(node.lineno)
+    if not lines:
+        return []
+    return [Candidate(
+        path=path, line=min(lines), class_name=class_name,
+        function=function.name, pattern="aware-date-without-conversion",
+        reason="extracts a calendar date from a datetime/ISO value "
+               "without astimezone timezone conversion")]
+
+
+def _literal_z_without_utc(path, class_name, function,
+                           text: str) -> list[Candidate]:
+    found = []
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if not (isinstance(func, ast.Attribute) and func.attr == "strftime"):
+            continue
+        receiver = func.value
+        if isinstance(receiver, ast.Name) and receiver.id == "time":
+            continue
+        if not node.args:
+            continue
+        fmt = node.args[0]
+        if not (isinstance(fmt, ast.Constant)
+                and isinstance(fmt.value, str)
+                and fmt.value.endswith("Z")):
+            continue
+        segment = ast.get_source_segment(text, receiver) or ""
+        lowered = segment.lower()
+        if any(token in lowered for token in (
+                "astimezone", "timezone.utc", "utcnow", "gmtime",
+                "_format_timestamp", "utc")):
+            continue
+        found.append(Candidate(
+            path=path, line=node.lineno, class_name=class_name,
+            function=function.name, pattern="literal-z-without-utc",
+            reason="formats datetime with a literal trailing Z without "
+                   "converting aware values to UTC"))
     return found
 
 
@@ -347,6 +544,9 @@ def _scan_function(path: str, class_name: str,
     rows.extend(_strip_tzinfo(path, class_name, function, text))
     rows.extend(_naive_aware_compare(path, class_name, function))
     rows.extend(_strict_iso_strptime(path, class_name, function))
+    rows.extend(_lexical_timestamp_compare(path, class_name, function))
+    rows.extend(_aware_date_extraction(path, class_name, function))
+    rows.extend(_literal_z_without_utc(path, class_name, function, text))
     return rows
 
 

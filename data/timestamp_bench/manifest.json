@@ -1,10 +1,19 @@
 {
-  "description": "Known fixed timestamp/timezone bugs from earlier Cava self-maintenance gates; each case points at the pre-fix commit.",
+  "description": "Known timestamp/timezone defects at pre-fix commits: five bugs fixed by earlier gates v13/v17/v20/v21/v22, four preregistered gate targets v71-v74 (pre-fix base a02320d4), and open audit candidates at a02320d4 that exercise the added finder rules.",
   "cases": [
     {"id": "v13-priority-naive-now", "base_commit": "4fecd09e", "path": "src/atomzero/priority.py", "class": "", "function": "score_task", "pattern": "naive-now-without-tz"},
     {"id": "v17-scoreboard-lexical-order", "base_commit": "b262db25", "path": "src/atomzero/scoreboard.py", "class": "", "function": "summarize_runs", "pattern": "lexical-timestamp-sort"},
     {"id": "v20-briefing-now-anchor", "base_commit": "b5f6b696", "path": "src/atomzero/briefing.py", "class": "", "function": "build_weekly_review", "pattern": "ignored-now-anchor"},
     {"id": "v21-briefing-datetime-stamp", "base_commit": "f1462c39", "path": "src/atomzero/briefing.py", "class": "", "function": "build_briefing", "pattern": "raw-datetime-stamp"},
-    {"id": "v22-adapter-datetime-stamp", "base_commit": "46a3a400", "path": "src/atomzero/adapter_candidates.py", "class": "", "function": "promote_candidate", "pattern": "raw-datetime-stamp"}
+    {"id": "v22-adapter-datetime-stamp", "base_commit": "46a3a400", "path": "src/atomzero/adapter_candidates.py", "class": "", "function": "promote_candidate", "pattern": "raw-datetime-stamp"},
+    {"id": "v71-adapter-literal-z", "base_commit": "a02320d4", "path": "src/atomzero/adapter_candidates.py", "class": "", "function": "promote_candidate", "pattern": "literal-z-without-utc"},
+    {"id": "v72-escalation-lexical-max", "base_commit": "a02320d4", "path": "src/atomzero/escalation.py", "class": "", "function": "summarize_growth", "pattern": "lexical-timestamp-compare"},
+    {"id": "v73-improvement-lexical-max", "base_commit": "a02320d4", "path": "src/atomzero/improvement.py", "class": "", "function": "summarize_ledger", "pattern": "lexical-timestamp-compare"},
+    {"id": "v74-priority-lexical-valid-from", "base_commit": "a02320d4", "path": "src/atomzero/priority.py", "class": "", "function": "rank_tasks", "pattern": "lexical-timestamp-sort"},
+    {"id": "open-research-queue-strict-strptime", "base_commit": "a02320d4", "path": "src/atomzero/research_queue.py", "class": "ResearchQueue", "function": "recover_stale_running", "pattern": "strict-iso-strptime"},
+    {"id": "open-weekly-list-exported-at", "base_commit": "a02320d4", "path": "src/atomzero/weekly_reports.py", "class": "WeeklyReportArchive", "function": "list", "pattern": "lexical-timestamp-sort"},
+    {"id": "open-weekly-keep-split-exported-at", "base_commit": "a02320d4", "path": "src/atomzero/weekly_reports.py", "class": "WeeklyReportArchive", "function": "_keep_split", "pattern": "lexical-timestamp-sort"},
+    {"id": "open-freshness-aware-date", "base_commit": "a02320d4", "path": "src/atomzero/freshness.py", "class": "", "function": "_resolve_now", "pattern": "aware-date-without-conversion"},
+    {"id": "open-briefing-aware-date", "base_commit": "a02320d4", "path": "src/atomzero/briefing.py", "class": "", "function": "_today_from_now", "pattern": "aware-date-without-conversion"}
   ]
 }
