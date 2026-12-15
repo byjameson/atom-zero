@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "est_get_result_has_independen0')\n\n    def test_get_result_has_independent_task_counts(tmp_path):\n        archive, report = _archive(tmp_path)\n        created = _record(archive, report)\n        entry = archive.get(created[\"id\"])\n        entry[\"task_counts\"][\"open\"] = 99\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == created[\"id\"])\n>       assert stored[\"task_counts\"] == {\"open\": 1, \"done\": 2}\nE       AssertionError: assert {'open': 99, 'done': 2} == {'open': 1, 'done': 2}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'open': 99} != {'open': 1}\nE         Use -v to get more diff\n\ntests\\test_cava_v34_t1.py:41: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v34_t1.py::test_record_result_has_independent_task_counts\nFAILED tests/test_cava_v34_t1.py::test_get_result_has_independent_task_counts\n2 failed, 2 passed in 0.79s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `return dict(entry)` statements in `WeeklyReportArchive.record` and `WeeklyReportArchive.get` must be replaced to ensure that the nested `task_counts` dictionary is not shared between the returned entry and the stored entry in `self.reports`. This change will involve deep copying the `entry` dictionary before returning it. The key edge cases to consider are ensuring that all fields, including nested dictionaries like `task_counts`, are copied independently, and that the original `self.reports` data remains unchanged after any modifications to the returned entries. Additionally, the not-found error handling in the `get` method should remain intact."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:return dict(entry)",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```python\n```python\nimport copy\n\nreturn copy.deepcopy(entry)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:return dict(entry)",
+      "passed": false,
+      "output": "iris/AppData/Local/Temp/atomzero-sandbox-home-i8vaicsd/pytest-of-biris/pytest-0/test_get_result_has_independen0')\n\n    def test_get_result_has_independent_task_counts(tmp_path):\n        archive, report = _archive(tmp_path)\n        created = _record(archive, report)\n        entry = archive.get(created[\"id\"])\n        entry[\"task_counts\"][\"open\"] = 99\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == created[\"id\"])\n>       assert stored[\"task_counts\"] == {\"open\": 1, \"done\": 2}\nE       AssertionError: assert {'open': 99, 'done': 2} == {'open': 1, 'done': 2}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'open': 99} != {'open': 1}\nE         Use -v to get more diff\n\ntests\\test_cava_v34_t1.py:41: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v34_t1.py::test_get_result_has_independent_task_counts\n1 failed, 3 passed in 0.63s\n"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "get",
+      "selector": "find:return dict(entry)",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```python\n```python\nimport copy\n\nreturn copy.deepcopy(entry)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "get",
+      "selector": "find:return dict(entry)",
+      "passed": true,
+      "output": "....                                                                     [100%]\n4 passed in 0.48s\n"
+    }
+  ],
+  "plan": "```\n\nThe `return dict(entry)` statements in `WeeklyReportArchive.record` and `WeeklyReportArchive.get` must be replaced to ensure that the nested `task_counts` dictionary is not shared between the returned entry and the stored entry in `self.reports`. This change will involve deep copying the `entry` dictionary before returning it. The key edge cases to consider are ensuring that all fields, including nested dictionaries like `task_counts`, are copied independently, and that the original `self.reports` data remains unchanged after any modifications to the returned entries. Additionally, the not-found error handling in the `get` method should remain intact.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:return dict(entry)"
+    },
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "get",
+      "selector": "find:return dict(entry)"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "....                                                                     [100%]\n4 passed in 0.47s\n",
+    "tests_passed": 4,
+    "tests_failed": 0
+  }
+}

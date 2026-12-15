@@ -7,6 +7,7 @@ plus atomic replace.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -142,7 +143,7 @@ class WeeklyReportArchive:
             self.reports.insert(0, entry)
             self.reports = self.reports[:self.max_entries]
             self._save()
-        return dict(entry)
+        return copy.deepcopy(entry)
 
     @staticmethod
     def _matches(entry: dict, needle: str) -> bool:
@@ -405,7 +406,7 @@ class WeeklyReportArchive:
             self._reload()
             for entry in self.reports:
                 if str(entry.get("id", "")) == report_id:
-                    return dict(entry)
+                    return copy.deepcopy(entry)
         raise WeeklyReportError(f"weekly report not found: {report_id}")
 
     def delete(self, report_id: str) -> dict:

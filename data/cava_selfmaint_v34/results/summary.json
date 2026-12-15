@@ -1,0 +1,48 @@
+{
+  "gate": "cava_selfmaint_v34",
+  "base_commit": "c5683dd0",
+  "started_at": "2026-12-15T12:52:40",
+  "wall_seconds": 92.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 82.7,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v34_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.record:find:return dict(entry)",
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.get:find:return dict(entry)",
+        "--preserve",
+        "task_counts",
+        "--preserve",
+        "self.reports",
+        "--preserve",
+        "report_id",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertions: created = archive.record(path, review); then created['task_counts']['open'] = 99 must not change archive.reports[...]['task_counts']; entry = archive.get(id); then entry['task_counts']['open'] = 99 must not change archive.reports[...]['task_counts']. Deep-copy the returned entry (for example via JSON round-trip in this module). Do not narrow fields, do not drop the not-found error, do not change _save/_load. Replace only the two return dict(entry) statements. Do not mutate self.reports while reading. Returning the current statements unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 26,
+      "trace": "data\\cava_selfmaint_v34\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

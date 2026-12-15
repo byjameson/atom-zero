@@ -431,3 +431,22 @@ def test_tool_registry_list_and_get_return_independent_copies(tmp_path):
     item["triggers"].append("mutated")
     assert registry.tools[0]["triggers"] == ["alpha"]
     assert "path" not in listed
+
+def test_weekly_report_record_and_get_copy_task_counts(tmp_path):
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    created = archive.record(
+        report,
+        {"generated": "2026-12-01 09:00",
+         "task_counts": {"open": 1, "done": 2}},
+        exported_at="2026-12-01T10:00:00")
+    created["task_counts"]["open"] = 99
+    stored = next(item for item in archive.reports
+                  if item["id"] == created["id"])
+    assert stored["task_counts"] == {"open": 1, "done": 2}
+    entry = archive.get(created["id"])
+    entry["task_counts"]["open"] = 123
+    stored = next(item for item in archive.reports
+                  if item["id"] == created["id"])
+    assert stored["task_counts"] == {"open": 1, "done": 2}
