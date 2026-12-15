@@ -105,8 +105,9 @@ assertion above. Re-read each assertion before answering.
 Return exactly one ```python fenced block with the complete {kind} and no
 other text."""
 
-MAX_NEW = 1280
+MAX_NEW = 2048
 TIMEOUT = 180
+MODEL_ATTEMPTS = 3
 
 
 def model(prompt: str, url: str, max_new: int = MAX_NEW,
@@ -114,7 +115,7 @@ def model(prompt: str, url: str, max_new: int = MAX_NEW,
     import httpx
 
     last: Exception | None = None
-    for attempt in range(2):
+    for attempt in range(MODEL_ATTEMPTS):
         try:
             response = httpx.post(
                 url, json={"prompt": prompt, "max_new": max_new,
@@ -123,8 +124,8 @@ def model(prompt: str, url: str, max_new: int = MAX_NEW,
             return response.json()["text"]
         except (httpx.HTTPError, KeyError) as exc:
             last = exc
-            if attempt == 0:
-                time.sleep(20)
+            if attempt < MODEL_ATTEMPTS - 1:
+                time.sleep(min(30, 5 * (attempt + 1)))
     raise RuntimeError(f"model request failed: {last}")
 
 
