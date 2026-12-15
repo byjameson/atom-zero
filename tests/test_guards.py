@@ -3,7 +3,8 @@ import pathlib
 import pytest
 
 from research.cava_function_agent import (
-    apply_edit, build_prompt, combined_helper_source, parse_helper_targets)
+    apply_edit, build_prompt, combined_helper_source, module_imports,
+    parse_helper_targets)
 
 OLD = '''def f(x):
     if x < 0:
@@ -113,3 +114,17 @@ def test_combined_helper_source_includes_explicit_helper():
         text, {"m.py": text}, {"m.py": ["helper"]}, ())
     assert "def helper(value):" in source
     assert "return value + 1" in source
+
+
+def test_module_imports_returns_top_level_imports_only():
+    text = (
+        "import json\n"
+        "from pathlib import Path\n\n"
+        "def f():\n"
+        "    import os\n"
+        "    return 1\n"
+    )
+    imports = module_imports(text)
+    assert "import json" in imports
+    assert "from pathlib import Path" in imports
+    assert "import os" not in imports

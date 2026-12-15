@@ -239,6 +239,21 @@ def helper_context(text: str, requires: tuple[str, ...]) -> str:
     return "\n\n".join(chunks)
 
 
+def module_imports(text: str) -> str:
+    """Return top-level import lines so region prompts know available names."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return ""
+    lines = []
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            source = ast.get_source_segment(text, node)
+            if source:
+                lines.append(source)
+    return "\n".join(lines)
+
+
 def combined_helper_source(text: str, contents: dict[str, str],
                            helper_targets: dict[str, list[str]],
                            requires: tuple[str, ...]) -> str:
@@ -961,6 +976,15 @@ def main(argv=None) -> int:
     applied: dict[tuple[str, str], str] = {}
     for path, name in parse_targets(args.replace):
         edits.append({"action": "replace", "path": path, "name": name})
+    for path, name in parse_targets(args.add):
+        edits.append({"action": "add", "path": path, "name": name})
+    for path, cls, name in parse_method_targets(args.add_method):
+        edits.append({"action": "add_method", "path": path,
+                      "class_name": cls, "name": name})
+    for path, cls, name, selector in parse_region_targets(args.replace_region):
+        edits.append({"action": "replace_region", "path": path,
+                      "class_name": cls, "name": name,
+                      "selector": selector})
     if not edits:
         failing, trace = [], []
         for line in baseline["output"].splitlines():
@@ -975,15 +999,6 @@ def main(argv=None) -> int:
                                              trace)[:2]:
             edits.append({"action": "replace", "path": path,
                           "name": function["name"]})
-    for path, name in parse_targets(args.add):
-        edits.append({"action": "add", "path": path, "name": name})
-    for path, cls, name in parse_method_targets(args.add_method):
-        edits.append({"action": "add_method", "path": path,
-                      "class_name": cls, "name": name})
-    for path, cls, name, selector in parse_region_targets(args.replace_region):
-        edits.append({"action": "replace_region", "path": path,
-                      "class_name": cls, "name": name,
-                      "selector": selector})
 
     if not edits:
         steps.append({"phase": "plan", "error": "no targets"})
@@ -995,8 +1010,9 @@ def main(argv=None) -> int:
         full_text = contents.get(path, "")
         if edit["action"] == "replace_region":
             try:
-                file_text = region_source(
-                    full_text, class_name, name, selector)
+                file_text = (module_imports(full_text) + "\n\n"
+                             + region_source(full_text, class_name, name,
+                                             selector)).strip()
             except Exception:  # noqa: BLE001
                 file_text = full_text
         else:
@@ -1051,8 +1067,9 @@ def main(argv=None) -> int:
             full_text = (workspace / path).read_text(encoding="utf-8-sig")
             if edit["action"] == "replace_region":
                 try:
-                    file_text = region_source(
-                        full_text, class_name, name, selector)
+                    file_text = (module_imports(full_text) + "\n\n"
+                                 + region_source(full_text, class_name, name,
+                                                 selector)).strip()
                 except Exception:  # noqa: BLE001
                     file_text = full_text
             else:
