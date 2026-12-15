@@ -1,0 +1,80 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "source\": \"a.txt\", \"page\": 1, \"section\": \"\",\n             \"text\": \"Alpha beta gamma.\"},\n            {\"source\": \"b.txt\", \"page\": 2, \"section\": \"\",\n             \"text\": \"Delta epsilon zeta.\"},\n        ]\n        result = extractive_summary_units(\n            units, max_sentences=3, max_chars=25)\n>       assert [sentence[\"text\"]\n                for sentence in result[\"sentences\"]] == [\"Alpha beta gamma.\"]\nE       AssertionError: assert ['Alpha beta ...psilon zeta.'] == ['Alpha beta gamma.']\nE         \nE         Left contains one more item: 'Delta epsilon zeta.'\nE         Use -v to get more diff\n\ntests\\test_cava_v15_t1.py:49: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v15_t1.py::test_truncated_text_matches_sentences - Ass...\nFAILED tests/test_cava_v15_t1.py::test_first_sentence_truncated_without_mutating_input\nFAILED tests/test_cava_v15_t1.py::test_multiple_sources_citations_trimmed - A...\n3 failed, 1 passed in 0.91s\n",
+      "tests_passed": 1,
+      "tests_failed": 3
+    },
+    {
+      "phase": "plan",
+      "text": "The `extractive_summary_units` function in `src/atomzero/doc_memory.py` must be modified to ensure that the `text` field is correctly formed from the selected sentences and does not exceed `max_chars`. This involves adjusting how sentences are selected and added to the `text` field, ensuring that only sentences present in `text` are included in `sentences`, and that `citations` reflects the unique citations for those sentences in the order they first appear. Key edge cases include handling scenarios where the first selected sentence alone exceeds `max_chars`, ensuring no mutation of the input unit, and managing cases with multiple sources to correctly trim citations."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary_units(units: list[dict], max_sentences: int = 8,\n                             max_chars: int = 2000) -> dict:\n    \"\"\"Summarize multiple sources while keeping each sentence's locator.\"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 8\n    max_sentences = max(1, min(max_sentences, 30))\n    expanded = []\n    seen = set()\n    for unit in units:\n        source = str(unit.get(\"source\", \"\"))\n        page = unit.get(\"page\")\n        section = str(unit.get(\"section\", \"\") or \"\")\n        text = str(unit.get(\"text\", \"\")).strip()\n        for sentence in re.split(r\"(?<=[.!?])\\s+|\\n+\", text):\n            sentence = sentence.strip()\n            if not sentence:\n                continue\n            key = re.sub(r\"\\s+\""
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units",
+      "passed": false,
+      "output": "\"u\",\n            \"text\": \"Alpha beta gamma. Delta epsilon zeta. Eta theta iota.\",\n        }]\n        result = extractive_summary_units(\n            units, max_sentences=3, max_chars=2000)\n        assert len(result[\"sentences\"]) == 3\n>       assert result[\"text\"] == \" \".join(\n            sentence[\"text\"] for sentence in result[\"sentences\"])\nE       AssertionError: assert 'Alpha beta g... theta iota. ' == 'Alpha beta g...a theta iota.'\nE         \nE         - Alpha beta gamma. Delta epsilon zeta. Eta theta iota.\nE         ?                  -\nE         + Alpha beta gamma.Delta epsilon zeta. Eta theta iota. \nE         ?                                                     +\n\ntests\\test_cava_v15_t1.py:63: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v15_t1.py::test_first_sentence_truncated_without_mutating_input\nFAILED tests/test_cava_v15_t1.py::test_no_truncation_preserves_behavior - Ass...\n2 failed, 2 passed in 0.92s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary_units(units: list[dict], max_sentences: int = 8,\n                             max_chars: int = 2000) -> dict:\n    \"\"\"Summarize multiple sources while keeping each sentence's locator.\"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 8\n    max_sentences = max(1, min(max_sentences, 30))\n    expanded = []\n    seen = set()\n    for unit in units:\n        source = str(unit.get(\"source\", \"\"))\n        page = unit.get(\"page\")\n        section = str(unit.get(\"section\", \"\") or \"\")\n        text = str(unit.get(\"text\", \"\")).strip()\n        for sentence in re.split(r\"(?<=[.!?])\\s+|\\n+\", text):\n            sentence = sentence.strip()\n            if not sentence:\n                continue\n            key = re.sub(r\"\\s+\""
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                                 [100%]\n================================== FAILURES ===================================\n____________ test_first_sentence_truncated_without_mutating_input _____________\n\n    def test_first_sentence_truncated_without_mutating_input():\n        units = [{\n            \"source\": \"b.txt\", \"page\": 2, \"section\": \"t\",\n            \"text\": \"A very long single sentence that exceeds the limit.\",\n        }]\n        result = extractive_summary_units(\n            units, max_sentences=3, max_chars=10)\n>       assert result[\"text\"] == \"A very lon\"\nE       AssertionError: assert 'A very long ...ds the limit.' == 'A very lon'\nE         \nE         - A very lon\nE         + A very long single sentence that exceeds the limit.\n\ntests\\test_cava_v15_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v15_t1.py::test_first_sentence_truncated_without_mutating_input\n1 failed, 3 passed in 0.85s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary_units(units: list[dict], max_sentences: int = 8,\n                             max_chars: int = 2000) -> dict:\n    \"\"\"Summarize multiple sources while keeping each sentence's locator.\"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 8\n    max_sentences = max(1, min(max_sentences, 30))\n    expanded = []\n    seen = set()\n    for unit in units:\n        source = str(unit.get(\"source\", \"\"))\n        page = unit.get(\"page\")\n        section = str(unit.get(\"section\", \"\") or \"\")\n        text = str(unit.get(\"text\", \"\")).strip()\n        for sentence in re.split(r\"(?<=[.!?])\\s+|\\n+\", text):\n            sentence = sentence.strip()\n            if not sentence:\n                continue\n            key = re.sub(r\"\\s+\""
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                                 [100%]\n================================== FAILURES ===================================\n____________ test_first_sentence_truncated_without_mutating_input _____________\n\n    def test_first_sentence_truncated_without_mutating_input():\n        units = [{\n            \"source\": \"b.txt\", \"page\": 2, \"section\": \"t\",\n            \"text\": \"A very long single sentence that exceeds the limit.\",\n        }]\n        result = extractive_summary_units(\n            units, max_sentences=3, max_chars=10)\n>       assert result[\"text\"] == \"A very lon\"\nE       AssertionError: assert 'A very long ...ds the limit.' == 'A very lon'\nE         \nE         - A very lon\nE         + A very long single sentence that exceeds the limit.\n\ntests\\test_cava_v15_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v15_t1.py::test_first_sentence_truncated_without_mutating_input\n1 failed, 3 passed in 0.80s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "The `extractive_summary_units` function in `src/atomzero/doc_memory.py` must be modified to ensure that the `text` field is correctly formed from the selected sentences and does not exceed `max_chars`. This involves adjusting how sentences are selected and added to the `text` field, ensuring that only sentences present in `text` are included in `sentences`, and that `citations` reflects the unique citations for those sentences in the order they first appear. Key edge cases include handling scenarios where the first selected sentence alone exceeds `max_chars`, ensuring no mutation of the input unit, and managing cases with multiple sources to correctly trim citations.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary_units"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "                                                 [100%]\n================================== FAILURES ===================================\n____________ test_first_sentence_truncated_without_mutating_input _____________\n\n    def test_first_sentence_truncated_without_mutating_input():\n        units = [{\n            \"source\": \"b.txt\", \"page\": 2, \"section\": \"t\",\n            \"text\": \"A very long single sentence that exceeds the limit.\",\n        }]\n        result = extractive_summary_units(\n            units, max_sentences=3, max_chars=10)\n>       assert result[\"text\"] == \"A very lon\"\nE       AssertionError: assert 'A very long ...ds the limit.' == 'A very lon'\nE         \nE         - A very lon\nE         + A very long single sentence that exceeds the limit.\n\ntests\\test_cava_v15_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v15_t1.py::test_first_sentence_truncated_without_mutating_input\n1 failed, 3 passed in 0.80s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}

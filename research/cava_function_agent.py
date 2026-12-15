@@ -43,7 +43,7 @@ from research.task_graph import build_graph  # noqa: E402
 
 SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing the complete requested function or method.
-No prose, no shell commands, no tests."""
+No prose, no shell commands, no tests, no import lines."""
 
 REGION_SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing ONLY the replacement statements for the
@@ -105,7 +105,7 @@ assertion above. Re-read each assertion before answering.
 Return exactly one ```python fenced block with the complete {kind} and no
 other text."""
 
-MAX_NEW = 512
+MAX_NEW = 1280
 TIMEOUT = 180
 
 
