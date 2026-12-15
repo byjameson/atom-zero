@@ -1,0 +1,10 @@
+{
+  "description": "Known fixed timestamp/timezone bugs from earlier Cava self-maintenance gates; each case points at the pre-fix commit.",
+  "cases": [
+    {"id": "v13-priority-naive-now", "base_commit": "4fecd09e", "path": "src/atomzero/priority.py", "class": "", "function": "score_task", "pattern": "naive-now-without-tz"},
+    {"id": "v17-scoreboard-lexical-order", "base_commit": "b262db25", "path": "src/atomzero/scoreboard.py", "class": "", "function": "summarize_runs", "pattern": "lexical-timestamp-sort"},
+    {"id": "v20-briefing-now-anchor", "base_commit": "b5f6b696", "path": "src/atomzero/briefing.py", "class": "", "function": "build_weekly_review", "pattern": "ignored-now-anchor"},
+    {"id": "v21-briefing-datetime-stamp", "base_commit": "f1462c39", "path": "src/atomzero/briefing.py", "class": "", "function": "build_briefing", "pattern": "raw-datetime-stamp"},
+    {"id": "v22-adapter-datetime-stamp", "base_commit": "46a3a400", "path": "src/atomzero/adapter_candidates.py", "class": "", "function": "promote_candidate", "pattern": "raw-datetime-stamp"}
+  ]
+}
