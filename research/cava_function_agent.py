@@ -627,6 +627,19 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
                 matches.append((stmt.end_lineno - stmt.lineno,
                                 stmt.lineno, stmt))
         if not matches:
+            names = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", needle)
+            target_name = names[0] if names else ""
+            for stmt in ast.walk(node):
+                if not isinstance(stmt, ast.Assign) or stmt is node:
+                    continue
+                targets = []
+                for target in stmt.targets:
+                    targets.extend(item.id for item in ast.walk(target)
+                                   if isinstance(item, ast.Name))
+                if target_name and target_name in targets:
+                    matches.append((stmt.end_lineno - stmt.lineno,
+                                    stmt.lineno, stmt))
+        if not matches:
             raise ValueError(f"statement not found for selector: {selector}")
         return min(matches, key=lambda row: (row[0], row[1]))[2]
     if kind == "stmt":

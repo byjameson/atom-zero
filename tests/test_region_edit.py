@@ -40,6 +40,18 @@ def test_region_source_find_targets_nested_statement():
         "item = dict(entry)")
 
 
+def test_region_source_find_falls_back_after_edit_changes_line():
+    source = '''class C:
+    def convert(self):
+        values = {key: json.loads(json.dumps(value))
+                  for key, value in payload.items()}
+        return values
+'''
+    selected = region_source(
+        source, "C", "convert", "find:values = {key: value")
+    assert selected.startswith("values = {key: json.loads")
+
+
 def test_region_source_selects_last_return():
     source = region_source(OLD, "C", "context", "last_return")
     assert source.startswith("return text[:max_chars]")
