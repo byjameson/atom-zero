@@ -1016,6 +1016,22 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
     return new_text
 
 
+def repair_round_budget(max_repairs: int, round_index: int,
+                        last_applied: bool) -> bool:
+    """Return True when another repair round may run.
+
+    ``max_repairs`` rounds are always allowed. One extra round is allowed when
+    the last round applied an edit (no guard rejection) but the tests still
+    failed, so a bounded second chance exists after an applied-but-failing
+    repair.
+    """
+    if max_repairs <= 0:
+        return False
+    if round_index < max_repairs:
+        return True
+    return round_index == max_repairs and last_applied
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", required=True)
@@ -1182,9 +1198,13 @@ def main(argv=None) -> int:
             checkpoint()
     result = run_tests(workspace, args.test_cmd)
 
-    for _ in range(args.max_repairs):
-        if result["passed"]:
-            break
+    round_index = 0
+    last_applied = True
+    while (not result["passed"]
+           and repair_round_budget(args.max_repairs, round_index,
+                                   last_applied)):
+        round_index += 1
+        last_applied = False
         lowered = result["output"].lower()
         targets = [edit for edit in edits
                    if edit["name"].lower() in lowered
@@ -1233,6 +1253,7 @@ def main(argv=None) -> int:
                                       preserve, forbid, guard_attrs)
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
+                last_applied = True
             except Exception as exc:  # noqa: BLE001
                 last_errors[(path, name)] = f"{type(exc).__name__}: {exc}"
                 steps.append({"phase": "repair", **edit,
