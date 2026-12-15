@@ -923,9 +923,14 @@ def promote_candidate(candidate, gate, adapter_dir, active_file,
                 target.read_text(encoding="utf-8")).get("path", ""))
         except (OSError, json.JSONDecodeError):
             previous = ""
-    stamp = (now.strftime("%Y-%m-%dT%H:%M:%SZ")
-             if hasattr(now, "strftime")
-             else str(now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
+    from datetime import timezone as _timezone
+    if hasattr(now, "strftime"):
+        moment = now
+        if getattr(moment, "tzinfo", None) is not None:
+            moment = moment.astimezone(_timezone.utc)
+        stamp = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    else:
+        stamp = str(now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     record = {
         "path": str(adapter_path),
         "candidate_id": candidate_id,

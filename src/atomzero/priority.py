@@ -53,8 +53,14 @@ def _tags(record: dict) -> set[str]:
 def _age_days(record: dict, now: datetime) -> float:
     raw = str(record.get("valid_from") or "")
     try:
-        then = datetime.strptime(raw, "%Y-%m-%dT%H:%M:%S").replace(
-            tzinfo=timezone.utc)
+        text = raw.strip()
+        if text.endswith(("Z", "z")):
+            text = text[:-1] + "+00:00"
+        then = datetime.fromisoformat(text)
+        if then.tzinfo is None:
+            then = then.replace(tzinfo=timezone.utc)
+        else:
+            then = then.astimezone(timezone.utc)
     except ValueError:
         return 0.0
     return max(0.0, (now - then).total_seconds() / 86400.0)

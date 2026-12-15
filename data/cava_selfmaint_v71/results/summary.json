@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v71",
+  "base_commit": "b5df6d74",
+  "started_at": "2026-12-16T01:59:53",
+  "wall_seconds": 116.5,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 109.6,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v71_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/adapter_candidates.py:promote_candidate:find:stamp = (now.strftime",
+        "--preserve",
+        "stamp",
+        "--preserve",
+        "now",
+        "--contract",
+        "When now is a timezone-aware datetime, convert it with astimezone(timezone.utc) before formatting promoted_at as %Y-%m-%dT%H:%M:%SZ. Keep naive datetimes, canonical string and None behavior unchanged. Replace only the stamp assignment statement in promote_candidate."
+      ],
+      "diff_lines": 15,
+      "trace": "data\\cava_selfmaint_v71\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

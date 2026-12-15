@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v69",
+  "base_commit": "65739dd8",
+  "started_at": "2026-12-16T01:56:14",
+  "wall_seconds": 77.1,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 69.6,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v69_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:build_weekly_review:find:anchor = now.replace(tzinfo=None)",
+        "--preserve",
+        "anchor",
+        "--preserve",
+        "now",
+        "--preserve",
+        "days",
+        "--contract",
+        "When now is a timezone-aware datetime, convert it with astimezone() before removing tzinfo so it matches the aware string/ISO branch. Replace only the anchor = now.replace(tzinfo=None) assignment in build_weekly_review; keep the string branch and naive datetimes unchanged."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v69\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

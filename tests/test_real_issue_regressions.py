@@ -994,3 +994,59 @@ def test_briefing_source_recent_normalizes_aware_timestamps():
         {"created": "2026-12-09T11:00:00"}, cutoff_ts) is True
     assert _source_recent({}, cutoff_ts) is True
     assert _source_recent({"created": "not-a-date"}, cutoff_ts) is True
+
+def test_build_weekly_review_aware_now_matches_equivalent_offset():
+    from atomzero.briefing import build_weekly_review
+    from datetime import timezone
+    session = {"tasks": [{
+        "id": 1, "text": "t", "status": "done",
+        "completed": "2026-12-09T12:00:00",
+    }]}
+    a = datetime(2026, 12, 16, 10, 0, tzinfo=timezone.utc)
+    b = datetime(2026, 12, 16, 13, 0,
+                 tzinfo=timezone(timedelta(hours=3)))
+    ra = build_weekly_review(session, None, None, days=7, now=a)
+    rb = build_weekly_review(session, None, None, days=7, now=b)
+    assert ra["task_counts"] == rb["task_counts"]
+    naive = datetime(2026, 12, 16, 10, 0)
+    assert "task_counts" in build_weekly_review(
+        session, None, None, days=7, now=naive)
+
+
+def test_score_task_valid_from_accepts_iso_z_offset_fractional():
+    from datetime import timezone
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    naive = score_task(
+        {"id": "t", "tags": [], "valid_from": "2026-11-01T00:00:00"},
+        now=now)
+    for value in ("2026-11-01T00:00:00Z",
+                  "2026-11-01T00:00:00+00:00",
+                  "2026-11-01T00:00:00.000000Z"):
+        result = score_task(
+            {"id": "t", "tags": [], "valid_from": value}, now=now)
+        assert result["score"] == naive["score"]
+        assert "age" in result["reasons"]
+    invalid = score_task(
+        {"id": "t", "tags": [], "valid_from": "not-a-date"}, now=now)
+    assert invalid["score"] == 2.0
+    assert invalid["reasons"] == []
+
+
+def test_promote_candidate_converts_aware_now_to_utc(tmp_path):
+    from datetime import timezone
+    adapter = tmp_path / "adapter-aware"
+    adapter.mkdir()
+    (adapter / "adapter.pt").write_bytes(b"weights")
+    candidate = {"metadata": {"candidate_id": "cand-aware",
+                              "family_separation": True}}
+    gate = {"status": "pass", "ok": True, "promotable": True,
+            "reasons": ["content_loss_improved", "content_ppl_not_worse",
+                        "exact_match_ok", "key_copy_ok"]}
+    active = tmp_path / "active-aware.json"
+    record = promote_candidate(
+        candidate, gate, adapter, active,
+        now=datetime(2026, 12, 16, 10, 0,
+                     tzinfo=timezone(timedelta(hours=3))))
+    assert record["promoted_at"] == "2026-12-16T07:00:00Z"
+    saved = json.loads(active.read_text(encoding="utf-8"))
+    assert saved["promoted_at"] == "2026-12-16T07:00:00Z"

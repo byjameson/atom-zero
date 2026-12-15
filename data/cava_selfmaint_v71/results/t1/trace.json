@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "=================================\n______________ test_aware_now_is_converted_to_utc_before_z_stamp ______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-4twa7pos/pytest-of-biris/pytest-0/test_aware_now_is_converted_to0')\n\n    def test_aware_now_is_converted_to_utc_before_z_stamp(tmp_path):\n        now = datetime(2026, 12, 16, 10, 0,\n                       tzinfo=timezone(timedelta(hours=3)))\n        record = _promote(tmp_path, \"plus3\", now=now)\n>       assert record[\"promoted_at\"] == \"2026-12-16T07:00:00Z\"\nE       AssertionError: assert '2026-12-16T10:00:00Z' == '2026-12-16T07:00:00Z'\nE         \nE         - 2026-12-16T07:00:00Z\nE         ?             -\nE         + 2026-12-16T10:00:00Z\nE         ?            +\n\ntests\\test_cava_v71_t1.py:44: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v71_t1.py::test_aware_now_is_converted_to_utc_before_z_stamp\n1 failed, 1 passed in 0.48s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert _promote(tmp_path, \"none\", now=None)[\"promoted_at\"] == default\n\n\ndef test_none_now_keeps_default_behavior(tmp_path):\n    default = _promote(tmp_path, \"default\")[\"promoted_at\"]\n    assert _promote(tmp_path, \"none\", now=None)[\"promoted_at\"] == default\n\n\nCurrent Code:\n```python\ndef promote_candidate(candidate, gate, adapter, output_path, now=None):\n    # ... other code ...\n    if now is None:\n        now = datetime.now(timezone.utc)\n    record = {\n        \"promoted_at\": now.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n        # ... other fields ...\n    }\n    # ... other code ...\n    return record\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `promote_candidate` function must be modified to convert timezone-aware `now` timestamps to UTC before formatting them as `%Y-%m-%dT%H:%M:%SZ`. The key edge cases include handling naive datetimes, canonical string representations of timestamps, and `None` values for `now` without altering their behavior. The changes should only affect the assignment statement for `record[\"prom"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/adapter_candidates.py",
+      "class_name": "",
+      "name": "promote_candidate",
+      "selector": "find:stamp = (now.strftime",
+      "raw": "```python\n```python\nstamp = (now.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n         if hasattr(now, \"astimezone\")\n         else str(now or time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/adapter_candidates.py",
+      "class_name": "",
+      "name": "promote_candidate",
+      "selector": "find:stamp = (now.strftime",
+      "passed": false,
+      "output": "    raise ValueError(f\"adapter.pt not found in {adapter_path}\")\n        target = Path(active_file).expanduser()\n        previous = \"\"\n        if target.exists():\n            try:\n                previous = str(json.loads(\n                    target.read_text(encoding=\"utf-8\")).get(\"path\", \"\"))\n            except (OSError, json.JSONDecodeError):\n                previous = \"\"\n>       stamp = (now.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n                                ^^^^^^^^\n                 if hasattr(now, \"astimezone\")\n                 else str(now or time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())))\nE       NameError: name 'timezone' is not defined\n\nsrc\\atomzero\\adapter_candidates.py:926: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v71_t1.py::test_aware_now_is_converted_to_utc_before_z_stamp\nFAILED tests/test_cava_v71_t1.py::test_naive_dict_and_canonical_string_now_keep_behavior\n2 failed in 0.44s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/adapter_candidates.py",
+      "class_name": "",
+      "name": "promote_candidate",
+      "selector": "find:stamp = (now.strftime",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition. No prose,\nno shell commands, no tests.\n```python\n```python\nstamp = (now.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n         if hasattr(now, \"astimezone\")\n         else str(now or time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/adapter_candidates.py",
+      "class_name": "",
+      "name": "promote_candidate",
+      "selector": "find:stamp = (now.strftime",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "    raise ValueError(f\"adapter.pt not found in {adapter_path}\")\n        target = Path(active_file).expanduser()\n        previous = \"\"\n        if target.exists():\n            try:\n                previous = str(json.loads(\n                    target.read_text(encoding=\"utf-8\")).get(\"path\", \"\"))\n            except (OSError, json.JSONDecodeError):\n                previous = \"\"\n>       stamp = (now.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n                                ^^^^^^^^\n                 if hasattr(now, \"astimezone\")\n                 else str(now or time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())))\nE       NameError: name 'timezone' is not defined\n\nsrc\\atomzero\\adapter_candidates.py:926: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v71_t1.py::test_aware_now_is_converted_to_utc_before_z_stamp\nFAILED tests/test_cava_v71_t1.py::test_naive_dict_and_canonical_string_now_keep_behavior\n2 failed in 0.51s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "    assert _promote(tmp_path, \"none\", now=None)[\"promoted_at\"] == default\n\n\ndef test_none_now_keeps_default_behavior(tmp_path):\n    default = _promote(tmp_path, \"default\")[\"promoted_at\"]\n    assert _promote(tmp_path, \"none\", now=None)[\"promoted_at\"] == default\n\n\nCurrent Code:\n```python\ndef promote_candidate(candidate, gate, adapter, output_path, now=None):\n    # ... other code ...\n    if now is None:\n        now = datetime.now(timezone.utc)\n    record = {\n        \"promoted_at\": now.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n        # ... other fields ...\n    }\n    # ... other code ...\n    return record\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `promote_candidate` function must be modified to convert timezone-aware `now` timestamps to UTC before formatting them as `%Y-%m-%dT%H:%M:%SZ`. The key edge cases include handling naive datetimes, canonical string representations of timestamps, and `None` values for `now` without altering their behavior. The changes should only affect the assignment statement for `record[\"prom",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/adapter_candidates.py",
+      "class_name": "",
+      "name": "promote_candidate",
+      "selector": "find:stamp = (now.strftime"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "    raise ValueError(f\"adapter.pt not found in {adapter_path}\")\n        target = Path(active_file).expanduser()\n        previous = \"\"\n        if target.exists():\n            try:\n                previous = str(json.loads(\n                    target.read_text(encoding=\"utf-8\")).get(\"path\", \"\"))\n            except (OSError, json.JSONDecodeError):\n                previous = \"\"\n>       stamp = (now.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n                                ^^^^^^^^\n                 if hasattr(now, \"astimezone\")\n                 else str(now or time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())))\nE       NameError: name 'timezone' is not defined\n\nsrc\\atomzero\\adapter_candidates.py:926: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v71_t1.py::test_aware_now_is_converted_to_utc_before_z_stamp\nFAILED tests/test_cava_v71_t1.py::test_naive_dict_and_canonical_string_now_keep_behavior\n2 failed in 0.51s\n",
+    "tests_passed": 0,
+    "tests_failed": 2
+  }
+}

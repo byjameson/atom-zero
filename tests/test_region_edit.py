@@ -164,3 +164,58 @@ def test_region_source_reanchors_annotated_assignment_target():
     region = region_source(source, "C", "view",
                            "find:matches = sort_tasks(")
     assert region.startswith("find:matches")
+
+def test_replace_region_preserve_rejects_block_missing_region_token(tmp_path):
+    target = tmp_path / "m.py"
+    source = '''def age(record):
+    raw = str(record.get("valid_from") or "")
+    try:
+        then = parse_stamp(raw)
+    except ValueError:
+        return 0.0
+    return then
+'''
+    target.write_text(source, encoding="utf-8")
+    with pytest.raises(ValueError) as info:
+        apply_edit(
+            tmp_path, "replace_region", "m.py", "age", "",
+            "```python\nthen = parse_stamp(task['valid_from'])\n```",
+            selector="find:then = parse_stamp(raw)",
+            preserve=("then", "raw"))
+    assert "preserved region token" in str(info.value)
+    assert target.read_text(encoding="utf-8") == source
+    new_text = apply_edit(
+        tmp_path, "replace_region", "m.py", "age", "",
+        "```python\nthen = parse_stamp(raw.strip())\n```",
+        selector="find:then = parse_stamp(raw)",
+        preserve=("then", "raw"))
+    assert "parse_stamp(raw.strip())" in new_text
+
+
+def test_region_prompt_context_includes_imports_region_and_function():
+    from research.cava_function_agent import region_prompt_context
+    source = '''import json
+
+def f(record):
+    raw = str(record.get("x") or "")
+    return raw.strip()
+'''
+    context = region_prompt_context(
+        source, "", "f", 'find:return raw.strip()')
+    assert "import json" in context
+    assert "Selected region to replace:" in context
+    assert "return raw.strip()" in context
+    assert "Target function context:" in context
+    assert 'raw = str(record.get("x") or "")' in context
+
+
+def test_region_prompt_allows_local_imports_and_lists_preserved_names():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan",
+        "tests", "Selected region to replace:\nreturn raw",
+        "error", selector="find:return raw",
+        preserve=("raw", "cutoff"))
+    assert "local import statement" in prompt
+    assert "Preserve and reuse these existing identifiers" in prompt
+    assert "raw, cutoff" in prompt

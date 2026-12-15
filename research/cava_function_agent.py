@@ -48,7 +48,8 @@ No prose, no shell commands, no tests, no import lines."""
 REGION_SYSTEM = """You are a senior Python engineer. Reply with exactly one
 ```python fenced block containing ONLY the replacement statements for the
 selected code region. Do NOT return a function or class definition. No prose,
-no shell commands, no tests."""
+no shell commands, no tests. You may include a local import statement inside
+the block only when it is needed and not already available."""
 
 PLAN_PROMPT = """You are planning one repository change. Read the issue, the
 failing tests and the current code, then answer with 2-4 short sentences: what
@@ -697,6 +698,27 @@ def region_source(text: str, class_name: str, name: str,
     return ast.get_source_segment(text, statement) or ""
 
 
+def region_prompt_context(text: str, class_name: str, name: str,
+                          selector: str) -> str:
+    """Return imports, selected region and target function for a region edit."""
+    try:
+        region = region_source(text, class_name, name, selector)
+    except Exception:  # noqa: BLE001
+        return text
+    imports = module_imports(text)
+    try:
+        target = function_source(text, name, class_name)
+    except Exception:  # noqa: BLE001
+        target = ""
+    parts = []
+    if imports:
+        parts.extend([imports, ""])
+    parts.extend(["Selected region to replace:", region])
+    if target:
+        parts.extend(["", "Target function context:", target])
+    return "\n".join(parts)
+
+
 def _fenced_body(raw: str) -> str:
     """Return the text of the longest fenced block, ignoring fence noise.
 
@@ -758,7 +780,8 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
                  issue: str, plan: str, test_text: str, file_text: str,
                  error: str, previous: str = "",
                  helper_source: str = "", graph_context: str = "",
-                 selector: str = "", extra_contract: str = "") -> str:
+                 selector: str = "", extra_contract: str = "",
+                 preserve: tuple[str, ...] = ()) -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -770,6 +793,9 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
     elif action == "replace_region":
         rule = ("Return only the replacement statements for the selected "
                 "region; the harness adds indentation.")
+        if preserve:
+            rule += (" Preserve and reuse these existing identifiers from the "
+                     "selected code: " + ", ".join(preserve) + ".")
         kind = "statement block"
         class_part = f" (region {selector})"
     else:
@@ -1005,6 +1031,19 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:
         raise ValueError("edit produced no change")
+    if action == "replace_region" and preserve:
+        try:
+            candidate_code = extract_region_block(block)
+            old_region = region_source(old_text, class_name, name, selector)
+        except Exception:  # noqa: BLE001
+            candidate_code = old_region = ""
+        missing_region = [item for item in preserve
+                          if _has_token(old_region, item)
+                          and not _has_token(candidate_code, item)]
+        if missing_region:
+            raise ValueError(
+                "collateral change: preserved region token missing: "
+                + ", ".join(missing_region))
     problems = shape_problems(old_text, new_text, name, class_name)
     if problems:
         raise ValueError("shape check failed: " + "; ".join(problems))
@@ -1193,12 +1232,8 @@ def main(argv=None) -> int:
         selector = edit.get("selector", "")
         full_text = contents.get(path, "")
         if edit["action"] == "replace_region":
-            try:
-                file_text = (module_imports(full_text) + "\n\n"
-                             + region_source(full_text, class_name, name,
-                                             selector)).strip()
-            except Exception:  # noqa: BLE001
-                file_text = full_text
+            file_text = region_prompt_context(
+                full_text, class_name, name, selector)
         else:
             file_text = full_text
         try:
@@ -1216,7 +1251,8 @@ def main(argv=None) -> int:
                                   combined_helper_source(
                                       full_text, contents, helper_targets,
                                       requires),
-                                  graph_context, selector, contract)
+                                  graph_context, selector, contract,
+                                  preserve=preserve)
             checkpoint()
             block = model(prompt, args.url)
             applied[(path, name)] = block
@@ -1258,12 +1294,8 @@ def main(argv=None) -> int:
             selector = edit.get("selector", "")
             full_text = (workspace / path).read_text(encoding="utf-8-sig")
             if edit["action"] == "replace_region":
-                try:
-                    file_text = (module_imports(full_text) + "\n\n"
-                                 + region_source(full_text, class_name, name,
-                                                 selector)).strip()
-                except Exception:  # noqa: BLE001
-                    file_text = full_text
+                file_text = region_prompt_context(
+                    full_text, class_name, name, selector)
             else:
                 file_text = full_text
             try:
@@ -1281,7 +1313,8 @@ def main(argv=None) -> int:
                                       combined_helper_source(
                                           full_text, contents, helper_targets,
                                           requires),
-                                      graph_context, selector, contract)
+                                      graph_context, selector, contract,
+                                      preserve=preserve)
                 checkpoint()
                 block = model(prompt, args.url)
                 applied[(path, name)] = block

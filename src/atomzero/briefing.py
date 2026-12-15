@@ -1213,7 +1213,8 @@ def build_weekly_review(session_data: dict | None, gaps, docs,
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     if isinstance(now, datetime):
-        anchor = now.replace(tzinfo=None)
+        anchor = (now.astimezone().replace(tzinfo=None)
+                  if now.tzinfo is not None else now)
     else:
         text = str(now or "").strip()
         try:

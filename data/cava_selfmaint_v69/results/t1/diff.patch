@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 6887c032..77500bf2 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -1208,7 +1208,7 @@ def build_weekly_review(session_data: dict | None, gaps, docs,
+              if isinstance(now, datetime)
+              else str(now or time.strftime("%Y-%m-%d %H:%M")))
+     if isinstance(now, datetime):
+-        anchor = now.replace(tzinfo=None)
++        anchor = now.astimezone().replace(tzinfo=None)
+     else:
+         text = str(now or "").strip()
+         try:
