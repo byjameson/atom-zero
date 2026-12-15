@@ -24,6 +24,7 @@ from atomzero.chat_human import ChatHuman
 from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
+from atomzero.feedback import FeedbackStore
 from atomzero.jobs import JobReceipt, JobSpec
 from atomzero.priority import score_task
 from atomzero.skills import ChainRecipeRegistry, SkillRegistry
@@ -634,3 +635,19 @@ def test_weekly_report_record_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert archive.reports == before
+
+def test_feedback_add_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    store = FeedbackStore(tmp_path / "feedback.json")
+    before = copy.deepcopy(store.items)
+
+    def boom():
+        raise OSError("disk full")
+
+    monkeypatch.setattr(store, "_save", boom)
+    try:
+        store.add("user text", "assistant text")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert store.items == before

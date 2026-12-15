@@ -52,3 +52,18 @@ All four pass.
 The next step is to use the column on a real candidate (v47) and compare its
 draft with the human-written test, then measure how often the draft is
 accepted unchanged.
+
+## First real use: v47 (feedback atomicity)
+
+- Spec: `FeedbackStore.add`, selector `find:self._save()`, error-path contract.
+- Draft output: `tmp/gate_author/v47/DRAFT.txt`; the model wrote a test that
+  imports a nonexistent `FeedbackItem`, calls `store.add(feedback_item)` with
+  the wrong signature, and constructs `FeedbackStore()` on the default repo
+  path.
+- Verdict: **rejected without changes**; the human test replaced it. The model
+  draft is preserved as `model_draft_rejected.py`.
+- The reviewed bundle (human test + prereg + reference patch) passed
+  `gate_author --verify`: base fail, reference pass, `verdict: ok`.
+- Draft acceptance on real candidates so far: **0/1**. The drafting column
+  needs a repair loop (run the draft test, feed the failure back) before it can
+  save review time.

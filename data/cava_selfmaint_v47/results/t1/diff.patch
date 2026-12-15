@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/feedback.py b/src/atomzero/feedback.py
+index aa864e84..a7e9ef55 100644
+--- a/src/atomzero/feedback.py
++++ b/src/atomzero/feedback.py
+@@ -114,7 +114,11 @@ class FeedbackStore:
+                 "reviewed_at": "",
+             }
+             self.items.append(item)
+-            self._save()
++            try:
++                self._save()
++            except Exception as e:
++                self._reload()
++                raise e
+             return copy.deepcopy(item)
+ 
+     def list(self) -> list[dict]:

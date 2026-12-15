@@ -114,7 +114,11 @@ class FeedbackStore:
                 "reviewed_at": "",
             }
             self.items.append(item)
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def list(self) -> list[dict]:

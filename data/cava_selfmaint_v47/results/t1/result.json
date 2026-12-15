@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 78.6,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v47_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/feedback.py:FeedbackStore.add:find:self._save()",
+    "--preserve",
+    "self.items",
+    "--preserve",
+    "item",
+    "--preserve",
+    "_save",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: with store._save replaced by a function that raises OSError, store.add(...) raises and store.items equals its pre-call value. Reload from disk (self._reload()) and re-raise the original exception; do not swallow it. Replace only the self._save() call; keep validation, duplicate detection, id generation and the deep-copied return. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 17,
+  "trace": "data\\cava_selfmaint_v47\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
