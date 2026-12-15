@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/skills.py b/src/atomzero/skills.py
+index d7253c1c..36ffe3dd 100644
+--- a/src/atomzero/skills.py
++++ b/src/atomzero/skills.py
+@@ -119,7 +119,9 @@ class SkillRegistry:
+                 if match and len(match.group(0)) > best_length:
+                     best = skill
+                     best_length = len(match.group(0))
+-        return best
++        import copy
++
++        return copy.deepcopy(best)
+ 
+     def list(self) -> list[dict]:
+         return [json.loads(json.dumps(

@@ -1,0 +1,26 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 99.3,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v43_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/skills.py:SkillRegistry.match:find:return best",
+    "--preserve",
+    "best",
+    "--preserve",
+    "self.skills",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: match = registry.match('alpha'); then match['prompt'] = 'MUT' and match['triggers'].append('leak') must not change registry.skills[0]. Deep-copy the matched skill (for example copy.deepcopy(best); a JSON round-trip would fail on _compiled). Keep every key including _compiled. Replace only return best. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 15,
+  "trace": "data\\cava_selfmaint_v43\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

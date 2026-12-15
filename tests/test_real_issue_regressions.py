@@ -554,3 +554,17 @@ def test_briefing_views_copy_session_tasks():
     assert session["tasks"][0]["tags"] == ["work"]
     assert all(task["priority"] != "MUT" for task in session["tasks"])
     assert search["count"] == 1
+
+def test_skill_registry_match_copies_matched_skill(tmp_path):
+    folder = tmp_path / "skills"
+    folder.mkdir()
+    (folder / "demo.json").write_text(json.dumps({
+        "name": "demo", "description": "d", "triggers": ["alpha"],
+        "prompt": "p",
+    }), encoding="utf-8")
+    registry = SkillRegistry.from_dir(folder)
+    match = registry.match("alpha")
+    match["prompt"] = "MUT"
+    match["triggers"].append("leak")
+    assert registry.skills[0]["prompt"] == "p"
+    assert registry.skills[0]["triggers"] == ["alpha"]

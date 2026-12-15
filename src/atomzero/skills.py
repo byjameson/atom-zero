@@ -20,6 +20,7 @@ for the skills they write and for the provider they point at.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 from pathlib import Path
@@ -119,7 +120,7 @@ class SkillRegistry:
                 if match and len(match.group(0)) > best_length:
                     best = skill
                     best_length = len(match.group(0))
-        return best
+        return copy.deepcopy(best)
 
     def list(self) -> list[dict]:
         return [json.loads(json.dumps(
