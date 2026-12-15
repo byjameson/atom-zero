@@ -98,6 +98,8 @@ def _due_bonus(record: dict, now: datetime) -> tuple[float, str | None]:
 
 def score_task(record: dict, *, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     tags = _tags(record)
     reasons: list[str] = []
     score = 2.0

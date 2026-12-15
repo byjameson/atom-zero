@@ -623,6 +623,17 @@ def grounded_answer(query: str, hits: list[dict],
     evidence. The gate is configurable through environment variables; see
     :mod:`atomzero.citation_gate`.
     """
+    if not hits:
+        return {
+            "text": ("Yeterli güvenilir yerel kaynak bulamadım. "
+                     "(No source was retrieved.)"),
+            "sources": [],
+            "evidence": [],
+            "confidence": retrieval_confidence(query, []),
+            "refused": True,
+            "reason": "no_hits",
+            "gate": {},
+        }
     budget = None
     if max_context_chars and hits:
         from atomzero.context_budget import plan_hits
