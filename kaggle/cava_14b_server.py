@@ -1,9 +1,11 @@
 """Minimal Kaggle 14B Cava endpoint used by the maintenance gates."""
 from __future__ import annotations
 
+import gc
+
 import torch
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from transformers import (
     AutoModelForCausalLM,
@@ -12,6 +14,7 @@ from transformers import (
 )
 
 BASE = "Qwen/Qwen2.5-Coder-14B-Instruct"
+MAX_PROMPT_TOKENS = 4096
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(
     BASE,
@@ -32,6 +35,20 @@ class Request(BaseModel):
     temperature: float = 0.0
 
 
+def _inputs(req: Request):
+    inputs = tok(req.prompt, return_tensors="pt")
+    ids = inputs["input_ids"]
+    if ids.shape[1] > MAX_PROMPT_TOKENS:
+        head = ids[:, :3000]
+        tail = ids[:, -(MAX_PROMPT_TOKENS - 3000):]
+        ids = torch.cat([head, tail], dim=1)
+        inputs = {
+            "input_ids": ids,
+            "attention_mask": torch.ones_like(ids),
+        }
+    return {key: value.to(model.device) for key, value in inputs.items()}
+
+
 @app.get("/health")
 def health():
     return {"ok": True, "model": BASE}
@@ -39,17 +56,31 @@ def health():
 
 @app.post("/generate")
 def generate(req: Request):
-    inputs = tok(req.prompt, return_tensors="pt").to(model.device)
-    with torch.no_grad():
-        out = model.generate(
-            **inputs,
-            max_new_tokens=req.max_new,
-            do_sample=req.temperature > 0,
-            temperature=max(req.temperature, 1e-5),
-            pad_token_id=tok.eos_token_id,
-        )
-    text = tok.decode(
-        out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+    inputs = _inputs(req)
+    prompt_tokens = int(inputs["input_ids"].shape[1])
+    out = None
+    try:
+        with torch.no_grad():
+            out = model.generate(
+                **inputs,
+                max_new_tokens=req.max_new,
+                do_sample=req.temperature > 0,
+                temperature=max(req.temperature, 1e-5),
+                pad_token_id=tok.eos_token_id,
+            )
+        text = tok.decode(
+            out[0][prompt_tokens:], skip_special_tokens=True)
+    except torch.cuda.OutOfMemoryError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"CUDA out of memory (prompt_tokens={prompt_tokens})",
+        ) from exc
+    finally:
+        if out is not None:
+            del out
+        del inputs
+        gc.collect()
+        torch.cuda.empty_cache()
     return {"text": text}
 
 

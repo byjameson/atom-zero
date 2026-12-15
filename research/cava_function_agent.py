@@ -724,8 +724,53 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
     raise ValueError(f"unknown region selector: {selector}")
 
 
+def _parse_lines_selector(selector: str):
+    if not selector.startswith("lines:"):
+        return None
+    parts = selector.split(":")
+    if len(parts) != 3:
+        raise ValueError(f"lines selector requires lines:<start>:<end>: {selector}")
+    try:
+        start = int(parts[1])
+        end = int(parts[2])
+    except ValueError as exc:
+        raise ValueError(f"invalid lines selector: {selector}") from exc
+    if start < 1 or end < start:
+        raise ValueError(f"invalid lines selector range: {selector}")
+    return start, end
+
+
+def _line_region(text: str, class_name: str, name: str, selector: str):
+    start, end = _parse_lines_selector(selector)
+    node = _function_node(text, name, class_name)
+    if node is None:
+        raise ValueError(f"function not found: {name}")
+    lines = text.splitlines()
+    if end > len(lines) or not (node.lineno < start <= end <= node.end_lineno):
+        raise ValueError(f"lines region outside function {name}: {selector}")
+    raw_lines = lines[start - 1:end]
+    first = next((line for line in raw_lines if line.strip()), None)
+    if first is None:
+        raise ValueError(f"lines region is empty: {selector}")
+    indent = first[:len(first) - len(first.lstrip())]
+    return start, end, raw_lines, indent
+
+
+def region_line_span(text: str, class_name: str, name: str,
+                     selector: str) -> tuple[int, int]:
+    """Return the 1-based inclusive line span selected in ``name``."""
+    if selector.startswith("lines:"):
+        start, end, _, _ = _line_region(text, class_name, name, selector)
+        return start, end
+    statement = _region_statement(text, class_name, name, selector)
+    return statement.lineno, statement.end_lineno
+
+
 def region_source(text: str, class_name: str, name: str,
                   selector: str) -> str:
+    if selector.startswith("lines:"):
+        _, _, raw_lines, _ = _line_region(text, class_name, name, selector)
+        return textwrap.dedent("\n".join(raw_lines)).strip("\n")
     statement = _region_statement(text, class_name, name, selector)
     return ast.get_source_segment(text, statement) or ""
 
@@ -794,8 +839,19 @@ def extract_region_block(raw: str) -> str:
 
 def replace_region(text: str, class_name: str, name: str,
                    selector: str, raw: str) -> str:
-    statement = _region_statement(text, class_name, name, selector)
     block = extract_region_block(raw)
+    if selector.startswith("lines:"):
+        start, end, _, indent = _line_region(
+            text, class_name, name, selector)
+        replacement = [
+            (indent + line) if line.strip() else ""
+            for line in block.splitlines()]
+        lines = text.splitlines(True)
+        lines[start - 1:end] = [line + "\n" for line in replacement]
+        new_text = "".join(lines)
+        ast.parse(new_text)
+        return new_text
+    statement = _region_statement(text, class_name, name, selector)
     indent = " " * statement.col_offset
     replacement = [
         (indent + line) if line.strip() else ""
@@ -813,7 +869,8 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
                  error: str, previous: str = "",
                  helper_source: str = "", graph_context: str = "",
                  selector: str = "", extra_contract: str = "",
-                 preserve: tuple[str, ...] = ()) -> str:
+                 preserve: tuple[str, ...] = (),
+                 previous_rejected: bool = True) -> str:
     if action == "replace":
         rule = "Keep the same function name and parameter list."
         kind = "function"
@@ -837,16 +894,19 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         class_part = f" (class {class_name})"
     assertions = "\n".join(
         line.strip() for line in error.splitlines()
-        if "assert" in line.lower())[-1500:]
+        if "assert" in line.lower())[-800:]
     error_block = (f"FAILING ASSERTIONS (must all pass):\n{assertions}\n\n"
-                   f"FULL TEST OUTPUT:\n{error[-2000:]}")
-    relevant = (file_text[:6000] if action == "replace_region"
+                   f"FULL TEST OUTPUT:\n{error[-1200:]}")
+    relevant = (file_text[:4200] if action == "replace_region"
                 else focus_code(file_text, name, class_name))
     previous_block = ""
     if previous.strip():
+        label = ("Previous rejected body (do not repeat it):"
+                 if previous_rejected else
+                 "Previous applied body (tests still fail; improve it):")
         previous_block = (
-            "Previous rejected body (do not repeat it):\n"
-            "<previous>\n" + previous[:4000] + "\n</previous>\n")
+            label + "\n"
+            "<previous>\n" + previous[:2000] + "\n</previous>\n")
     repair_hint = ""
     if "must contain statements, not a full function/class" in error:
         repair_hint = (
@@ -859,22 +919,22 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
     if helper_source.strip():
         helper_block = (
             "Required helper in this file (match its return shape):\n"
-            "<helper>\n" + helper_source[:4500] + "\n</helper>\n\n")
+            "<helper>\n" + helper_source[:2400] + "\n</helper>\n\n")
     graph_block = ""
     if graph_context.strip():
         graph_block = (
             "Task graph (requirements -> assertions/regions):\n"
-            "<graph>\n" + graph_context[:3500] + "\n</graph>\n\n")
+            "<graph>\n" + graph_context[:1400] + "\n</graph>\n\n")
     contract_text = CONTRACT
     if extra_contract.strip():
         contract_text += (
             "\n\nTask-specific repair contract (must hold exactly):\n"
-            + extra_contract.strip()[:2500])
+            + extra_contract.strip()[:1500])
     return REWRITE_PROMPT.format(
         system=(REGION_SYSTEM if action == "replace_region" else SYSTEM),
         action=action, name=name, path=path,
-        class_part=class_part, plan=plan, issue=issue[:3000],
-        test_text=test_text[:5000], file_text=relevant[:6000],
+        class_part=class_part, plan=plan[:1000], issue=issue[:1800],
+        test_text=test_text[:2400], file_text=relevant[:4200],
         error=error_block, previous_block=previous_block,
         repair_hint=repair_hint,
         helper_block=helper_block, graph_block=graph_block,
@@ -966,6 +1026,12 @@ def function_source(text: str, name: str, class_name: str = "") -> str:
         if isinstance(node, ast.FunctionDef) and node.name == name:
             return ast.get_source_segment(text, node) or ""
     return ""
+
+
+def target_graph_source(text: str, name: str, class_name: str = "") -> str:
+    """Return the target function source for task graph building."""
+    source = function_source(text, name, class_name)
+    return textwrap.dedent(source) if source else text
 
 
 def _has_token(text: str, token: str) -> bool:
@@ -1282,8 +1348,9 @@ def main(argv=None) -> int:
             if (path, name) in last_errors:
                 error_text += ("\nEDIT ERROR:\n"
                                + last_errors[(path, name)])
+            graph_code = target_graph_source(full_text, name, class_name)
             graph_context = build_graph(
-                issue, test_text, full_text, error_text,
+                issue, test_text, graph_code, error_text,
                 requires, require_new)["context"]
             helper_source = combined_helper_source(
                 full_text, contents, helper_targets, requires)
@@ -1299,16 +1366,32 @@ def main(argv=None) -> int:
                                   applied.get((path, name), ""),
                                   helper_source,
                                   graph_context, selector, contract,
-                                  preserve=preserve)
+                                  preserve=preserve,
+                                  previous_rejected=(
+                                      (path, name) in last_errors))
             checkpoint()
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             checkpoint()
+            start_line = 0
+            if edit["action"] == "replace_region":
+                try:
+                    start_line, _ = region_line_span(
+                        (workspace / path).read_text(encoding="utf-8-sig"),
+                        class_name, name, selector)
+                except Exception:  # noqa: BLE001
+                    start_line = 0
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block, requires, require_new,
                                   selector, require_changed_returns,
                                   preserve, forbid, guard_attrs)
+            if edit["action"] == "replace_region" and start_line:
+                block_lines = extract_region_block(block).splitlines()
+                if block_lines:
+                    edit["selector"] = (
+                        f"lines:{start_line}:"
+                        f"{start_line + len(block_lines) - 1}")
             last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
@@ -1350,8 +1433,9 @@ def main(argv=None) -> int:
                 if (path, name) in last_errors:
                     error_text += ("\nEDIT ERROR:\n"
                                    + last_errors[(path, name)])
+                graph_code = target_graph_source(full_text, name, class_name)
                 graph_context = build_graph(
-                    issue, test_text, full_text, error_text,
+                    issue, test_text, graph_code, error_text,
                     requires, require_new)["context"]
                 helper_source = combined_helper_source(
                     full_text, contents, helper_targets, requires)
@@ -1367,17 +1451,32 @@ def main(argv=None) -> int:
                                       applied.get((path, name), ""),
                                       helper_source,
                                       graph_context, selector, contract,
-                                      preserve=preserve)
+                                      preserve=preserve,
+                                      previous_rejected=(
+                                          (path, name) in last_errors))
                 checkpoint()
                 block = model(prompt, args.url)
                 applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
                 checkpoint()
+                start_line = 0
+                if edit["action"] == "replace_region":
+                    try:
+                        start_line, _ = region_line_span(
+                            full_text, class_name, name, selector)
+                    except Exception:  # noqa: BLE001
+                        start_line = 0
                 new_text = apply_edit(workspace, edit["action"], path, name,
                                       class_name, block, requires, require_new,
                                       selector, require_changed_returns,
                                       preserve, forbid, guard_attrs)
+                if edit["action"] == "replace_region" and start_line:
+                    block_lines = extract_region_block(block).splitlines()
+                    if block_lines:
+                        edit["selector"] = (
+                            f"lines:{start_line}:"
+                            f"{start_line + len(block_lines) - 1}")
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
                 last_applied = True

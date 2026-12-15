@@ -850,8 +850,12 @@ def summarize_ledger(ledger) -> dict:
         decisions[decision] = decisions.get(decision, 0) + 1
         kind = record["kind"]
         kinds[kind] = kinds.get(kind, 0) + 1
-        if record["at"] > last_at:
-            last_at = record["at"]
+        try:
+            stamp = _format_timestamp(record["at"])
+        except ValueError:
+            stamp = str(record["at"])
+        if stamp > last_at:
+            last_at = stamp
     return {
         "total": len(ledger),
         "decisions": dict(sorted(decisions.items())),

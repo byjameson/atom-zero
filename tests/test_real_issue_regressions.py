@@ -1078,3 +1078,30 @@ def test_summarize_growth_orders_event_timestamps_by_instant():
     assert summarize_growth(ledger(
         "2026-01-01T12:00:00Z",
         "2026-01-01T13:00:00+02:00"))["last_at"] == "2026-01-01T12:00:00Z"
+
+
+def test_summarize_ledger_orders_record_timestamps_by_instant():
+    from datetime import timezone
+    from atomzero.improvement import record_decision, summarize_ledger
+    action = {"action_id": "imp-01-unsupported_claims",
+              "kind": "unsupported_claims"}
+
+    def ledger(*at_values):
+        rows = []
+        for at in at_values:
+            row = dict(record_decision(
+                [], action, "approve",
+                now=datetime(2026, 1, 1, tzinfo=timezone.utc)))
+            row["at"] = at
+            rows.append(row)
+        return rows
+
+    assert summarize_ledger(ledger(
+        "2026-01-01T10:00:00+02:00",
+        "2026-01-01T09:00:00Z"))["last_at"] == "2026-01-01T09:00:00Z"
+    assert summarize_ledger(ledger(
+        "2026-01-01T09:00:00Z",
+        "2026-01-01T12:00:00+02:00"))["last_at"] == "2026-01-01T10:00:00Z"
+    assert summarize_ledger(ledger(
+        "2026-01-01T12:00:00Z",
+        "2026-01-01T13:00:00+02:00"))["last_at"] == "2026-01-01T12:00:00Z"

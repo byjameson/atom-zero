@@ -254,3 +254,59 @@ def test_region_prompt_adds_repair_hint_for_full_function_error():
     assert "Repair hint" in prompt
     assert "no `def`, no `class`, and no helper definitions" in prompt
     assert "define helper functions" in prompt
+
+
+def test_region_lines_selector_supports_repair_reanchoring(tmp_path):
+    from research.cava_function_agent import region_line_span, region_source
+    source = (
+        "def f(x):\n"
+        "    if x > 0:\n"
+        "        return 1\n"
+        "    return 0\n")
+    target = tmp_path / "m.py"
+    target.write_text(source, encoding="utf-8")
+    assert region_line_span(source, "", "f", "find:if x > 0:") == (2, 3)
+    new_text = apply_edit(
+        tmp_path, "replace_region", "m.py", "f", "",
+        "```python\nif x > 1:\n    return 1\n```",
+        selector="find:if x > 0:")
+    assert region_line_span(new_text, "", "f", "lines:2:3") == (2, 3)
+    second = apply_edit(
+        tmp_path, "replace_region", "m.py", "f", "",
+        "```python\nif x > 2:\n    return 2\n```",
+        selector="lines:2:3")
+    assert "if x > 2" in region_source(second, "", "f", "lines:2:3")
+    assert "x > 2" in target.read_text(encoding="utf-8")
+
+
+def test_target_graph_source_and_previous_status_label():
+    from research.cava_function_agent import (
+        build_prompt, target_graph_source)
+    source = (
+        "def helper(x):\n"
+        "    return x\n\n"
+        "def target(x):\n"
+        "    if x:\n"
+        "        return 1\n"
+        "    return 0\n")
+    graph = target_graph_source(source, "target")
+    assert "def target" in graph
+    assert "def helper" not in graph
+    prompt = build_prompt(
+        "replace_region", "m.py", "target", "", "issue", "plan",
+        "tests", "Selected region to replace:\nif x:\n    return 1",
+        "error", previous="prev block", selector="lines:5:6",
+        previous_rejected=False)
+    assert "Previous applied body" in prompt
+    assert "Previous rejected body" not in prompt
+
+
+def test_prompt_block_caps_keep_repair_prompt_compact():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "i" * 10000, "p" * 10000,
+        "t" * 10000, "f" * 10000,
+        "assert " + "e" * 10000, previous="r" * 10000,
+        helper_source="h" * 10000, graph_context="g" * 10000,
+        selector="lines:2:3", extra_contract="c" * 10000)
+    assert len(prompt) < 21000

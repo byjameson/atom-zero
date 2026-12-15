@@ -1,0 +1,27 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 58.2,
+  "model_calls": 1,
+  "edit_steps": 2,
+  "errors": [
+    "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18001/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+    "RuntimeError: model request failed: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18001/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v73_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/improvement.py:summarize_ledger:find:if record[\"at\"] > last_at:",
+    "--preserve",
+    "record",
+    "--preserve",
+    "last_at",
+    "--contract",
+    "Compare record timestamps by UTC instant and report last_at in canonical UTC Z form using _format_timestamp semantics. Offset timestamps must not beat a later UTC instant, and a later offset record is reported normalized in UTC Z form. Canonical Z records keep existing last_at. Replace only the record['at'] comparison block in summarize_ledger."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v73\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
