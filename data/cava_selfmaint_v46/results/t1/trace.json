@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "olls_back(tmp_path, monkeypatch):\n        archive, report = _archive(tmp_path)\n        before = copy.deepcopy(archive.reports)\n    \n        def boom():\n            raise OSError(\"disk full\")\n    \n        monkeypatch.setattr(archive, \"_save\", boom)\n        with pytest.raises(OSError):\n            archive.record(report, dict(REVIEW))\n>       assert archive.reports == before\nE       AssertionError: assert [{'id': 'w000...kly.md', ...}] == []\nE         \nE         Left contains one more item: {'id': 'w0001', 'title': 'Weekly review - 2026-12-01 09:00', 'path': 'C:\\\\Users\\\\biris\\\\AppData\\\\Local\\\\Temp\\\\atomzero-sandbox-home-te3reok0\\\\pytest-of-biris\\\\pytest-0\\\\test_save_failure_rolls_back0\\\\weekly.md', 'name': 'weekly.md', ...}\nE         Use -v to get more diff\n\ntests\\test_cava_v46_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v46_t1.py::test_save_failure_rolls_back - AssertionErr...\n1 failed, 2 passed in 0.54s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert not archive.path.exists()\n\n\nThe `self._save()` call inside `WeeklyReportArchive.record` in\n`src/atomzero/weekly_reports.py` must be wrapped in a try/except block. If an exception occurs during `_save()`, the `self.reports` should be reloaded from disk to restore it to its previous state before the exception is re-raised. This change should only affect the behavior of `_save()` failures, leaving the insertion, trimming, and ID logic unchanged. Key edge cases include ensuring that the in-memory state is correctly restored after a failure, handling exceptions like disk full or permission errors, and verifying that successful operations proceed without modification."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:self._save()",
+      "raw": "```python\n```python\ntry:\n    self._save()\nexcept Exception as e:\n    self.reports = self._load()\n    raise e\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.35s\n"
+    }
+  ],
+  "plan": "    assert not archive.path.exists()\n\n\nThe `self._save()` call inside `WeeklyReportArchive.record` in\n`src/atomzero/weekly_reports.py` must be wrapped in a try/except block. If an exception occurs during `_save()`, the `self.reports` should be reloaded from disk to restore it to its previous state before the exception is re-raised. This change should only affect the behavior of `_save()` failures, leaving the insertion, trimming, and ID logic unchanged. Key edge cases include ensuring that the in-memory state is correctly restored after a failure, handling exceptions like disk full or permission errors, and verifying that successful operations proceed without modification.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "record",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.30s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

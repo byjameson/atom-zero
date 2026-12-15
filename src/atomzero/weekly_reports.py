@@ -142,7 +142,11 @@ class WeeklyReportArchive:
                 entry["id"] = self._next_id(self.reports)
             self.reports.insert(0, entry)
             self.reports = self.reports[:self.max_entries]
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
         return copy.deepcopy(entry)
 
     @staticmethod

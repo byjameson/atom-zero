@@ -615,3 +615,22 @@ def test_job_receipt_from_dict_copies_nested_outputs():
     payload["outputs"]["out.txt"] = "c" * 64
     payload["outputs"]["extra.txt"] = "d" * 64
     assert receipt.outputs == {"out.txt": "b" * 64}
+
+def test_weekly_report_record_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    before = copy.deepcopy(archive.reports)
+
+    def boom():
+        raise OSError("disk full")
+
+    monkeypatch.setattr(archive, "_save", boom)
+    try:
+        archive.record(report, {"generated": "2026-12-01 09:00",
+                                "task_counts": {"open": 1}})
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert archive.reports == before

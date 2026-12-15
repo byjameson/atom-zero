@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 0675aa3e..9c85cd1e 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -142,7 +142,11 @@ class WeeklyReportArchive:
+                 entry["id"] = self._next_id(self.reports)
+             self.reports.insert(0, entry)
+             self.reports = self.reports[:self.max_entries]
+-            self._save()
++            try:
++                self._save()
++            except Exception as e:
++                self.reports = self._load()
++                raise e
+         return copy.deepcopy(entry)
+ 
+     @staticmethod
