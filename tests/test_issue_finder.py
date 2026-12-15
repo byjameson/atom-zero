@@ -85,3 +85,70 @@ class R:
 ''', encoding="utf-8")
     found = scan_tree(tmp_path)
     assert [c.path for c in found] == [str(good)]
+
+def test_finds_assignment_dict_comprehension():
+    source = """class C:
+    def convert(self, payload):
+        values = {key: value for key, value in payload.items()}
+        return values
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "assignment-dict-comprehension" in patterns
+
+
+def test_finds_constructor_aliasing():
+    source = """class R:
+    def __init__(self, items=None):
+        self.items = items or []
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "constructor-alias" in patterns
+
+
+def test_finds_nested_reference_in_constructed_entries():
+    source = """class R:
+    def list(self):
+        return [{"steps": recipe["steps"], "name": recipe["name"]}
+                for recipe in self.recipes]
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "nested-reference" in patterns
+
+
+def test_finds_list_of_dict_copies():
+    source = """class A:
+    def preview(self):
+        return [dict(item) for item in self.removed]
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "list-copy" in patterns
+
+
+def test_finds_returned_alias_of_loop_entry():
+    source = """class R:
+    def match(self, text):
+        best = None
+        for skill in self.skills:
+            best = skill
+        return best
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "direct-entry-return" in patterns
+
+
+def test_finds_session_view_alias_in_top_level_function():
+    source = """def task_view(session_data):
+    tasks = open_tasks(session_data)
+    return {"tasks": tasks, "count": len(tasks)}
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "session-view-alias" in patterns
+
+def test_ignores_lookup_map_dict_comprehension():
+    source = """class R:
+    def check(self, step):
+        by_name = {skill["name"]: skill for skill in self.skills}
+        return step["name"] in by_name
+"""
+    patterns = [c.pattern for c in scan_text("m.py", source)]
+    assert "assignment-dict-comprehension" not in patterns

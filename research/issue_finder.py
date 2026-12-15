@@ -49,10 +49,104 @@ def _loop_vars(function: ast.AST) -> set[str]:
     return names
 
 
+SESSION_KEYS = {"tasks", "open_tasks", "overdue_tasks", "due_soon_tasks",
+                "events", "records", "clusters", "items"}
+COPY_CALLS = {"deepcopy", "copy", "loads"}
+
+
+def _has_copy(node: ast.AST) -> bool:
+    for child in ast.walk(node):
+        if isinstance(child, ast.Call):
+            func = child.func
+            name = func.id if isinstance(func, ast.Name) else (
+                func.attr if isinstance(func, ast.Attribute) else "")
+            if name in COPY_CALLS:
+                return True
+    return False
+
+
+def _session_param(function: ast.FunctionDef) -> bool:
+    args = [arg.arg for arg in function.args.args]
+    return any(name in ("session_data", "session", "data")
+               for name in args)
+
+
 def _scan_function(path: str, class_name: str,
                    function: ast.FunctionDef) -> list[Candidate]:
-    found: list[Candidate] = []
+    rows: dict[tuple[int, str], Candidate] = {}
     loop_vars = _loop_vars(function)
+    alias_names: set[str] = set()
+    assigned: set[str] = set()
+    copied: set[str] = set()
+    for node in ast.walk(function):
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+            continue
+        targets = node.targets if isinstance(node, ast.Assign) else [
+            node.target]
+        names = {child.id for target in targets
+                 for child in ast.walk(target)
+                 if isinstance(child, ast.Name)
+                 and not (isinstance(child.ctx, ast.Load))}
+        value = node.value
+        if value is None:
+            continue
+        if isinstance(value, ast.Name) and value.id in loop_vars:
+            alias_names.update(names)
+        if isinstance(value, (ast.DictComp, ast.ListComp)):
+            if isinstance(value, ast.DictComp):
+                lookup = False
+                for other in ast.walk(function):
+                    if not isinstance(other, ast.Compare):
+                        continue
+                    operands = [other.left, *other.comparators]
+                    if not any(isinstance(child, ast.Name)
+                               and child.id in names for child in operands):
+                        continue
+                    if any(isinstance(op, (ast.In, ast.NotIn))
+                           for op in other.ops) and any(
+                            isinstance(operand, (ast.Subscript,
+                                                 ast.Attribute))
+                            for operand in operands):
+                        lookup = True
+                        break
+                shares = isinstance(
+                    value.value, (ast.Name, ast.Attribute, ast.Subscript))
+                if shares and not lookup:
+                    pattern = "assignment-dict-comprehension"
+                    reason = ("assignment builds fresh keys but shares "
+                              "nested values")
+                    rows[(node.lineno, pattern)] = Candidate(
+                        path=path, line=node.lineno, class_name=class_name,
+                        function=function.name, pattern=pattern,
+                        reason=reason)
+            if (isinstance(value, ast.ListComp)
+                    and isinstance(value.elt, ast.Call)
+                    and isinstance(value.elt.func, ast.Name)
+                    and value.elt.func.id == "dict"):
+                pattern = "assignment-list-copy"
+                reason = "list of dict() copies still shares nested values"
+                rows[(node.lineno, pattern)] = Candidate(
+                    path=path, line=node.lineno, class_name=class_name,
+                    function=function.name, pattern=pattern, reason=reason)
+        if _has_copy(value):
+            copied.update(names)
+        else:
+            assigned.update(names)
+        if (class_name and function.name == "__init__"
+                and isinstance(node, ast.Assign)
+                and isinstance(value, ast.BoolOp)
+                and isinstance(value.op, ast.Or)):
+            target = node.targets[0]
+            if (isinstance(target, ast.Attribute)
+                    and isinstance(target.value, ast.Name)
+                    and target.value.id == "self"):
+                pattern = "constructor-alias"
+                reason = ("constructor keeps the caller's list/param by "
+                          "reference")
+                rows[(node.lineno, pattern)] = Candidate(
+                    path=path, line=node.lineno, class_name=class_name,
+                    function=function.name, pattern=pattern, reason=reason)
+    unproven = assigned - copied
     for node in ast.walk(function):
         if not isinstance(node, ast.Return) or node.value is None:
             continue
@@ -69,6 +163,20 @@ def _scan_function(path: str, class_name: str,
                 pattern = "dict-comprehension"
                 reason = ("builds fresh keys but shares nested values with "
                           "self.* entries")
+            elif (isinstance(value.elt, ast.Call)
+                  and isinstance(value.elt.func, ast.Name)
+                  and value.elt.func.id == "dict"):
+                pattern = "list-copy"
+                reason = "returns a list of shallow dict() copies"
+            elif isinstance(value.elt, ast.Dict):
+                for item in value.elt.values:
+                    if (isinstance(item, ast.Subscript)
+                            and isinstance(item.value, ast.Name)
+                            and item.value.id in targets):
+                        pattern = "nested-reference"
+                        reason = ("constructed entry shares a nested value "
+                                  "with the loop variable")
+                        break
             elif (isinstance(value.elt, ast.Name) and over_self
                   and value.elt.id in targets):
                 pattern = "list-comprehension"
@@ -84,25 +192,37 @@ def _scan_function(path: str, class_name: str,
                     value.args[0], ast.Name):
             pattern = "shallow-dict-copy"
             reason = "dict() copy shares nested mutable values"
-        elif isinstance(value, ast.Name) and value.id in loop_vars:
+        elif isinstance(value, ast.Name) and (
+                value.id in loop_vars or value.id in alias_names):
             pattern = "direct-entry-return"
             reason = "returns an entry taken from self.* by reference"
+        elif (isinstance(value, ast.Dict) and _session_param(function)):
+            for key_node, item in zip(value.keys, value.values):
+                key = (key_node.value if isinstance(key_node, ast.Constant)
+                       else None)
+                if (key in SESSION_KEYS and isinstance(item, ast.Name)
+                        and item.id in unproven):
+                    pattern = "session-view-alias"
+                    reason = ("view returns a local list built from session "
+                              "data without copying")
+                    break
         if pattern:
-            found.append(Candidate(
+            rows[(node.lineno, pattern)] = Candidate(
                 path=path, line=node.lineno, class_name=class_name,
-                function=function.name, pattern=pattern, reason=reason))
-    return found
+                function=function.name, pattern=pattern, reason=reason)
+    return sorted(rows.values(), key=lambda row: (row.line, row.pattern))
 
 
 def scan_text(path: str, text: str) -> list[Candidate]:
     tree = ast.parse(text)
     found: list[Candidate] = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.ClassDef):
-            continue
-        for child in node.body:
-            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                found.extend(_scan_function(path, node.name, child))
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            for child in node.body:
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    found.extend(_scan_function(path, node.name, child))
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            found.extend(_scan_function(path, "", node))
     return found
 
 
