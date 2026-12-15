@@ -816,6 +816,45 @@ def _has_token(text: str, token: str) -> bool:
     return re.search(pattern, text) is not None
 
 
+def _has_type_guard(test) -> bool:
+    for item in ast.walk(test):
+        if (isinstance(item, ast.Call) and isinstance(item.func, ast.Name)
+                and item.func.id in {"isinstance", "hasattr"}):
+            return True
+    return False
+
+
+def unguarded_attr_calls(node, methods) -> list[str]:
+    """Return attribute calls in methods made outside an isinstance/hasattr guard."""
+    wanted = {str(name) for name in methods}
+    bad: list[str] = []
+
+    def walk(item, guarded: bool) -> None:
+        if isinstance(item, ast.If):
+            branch_guarded = guarded or _has_type_guard(item.test)
+            walk(item.test, guarded)
+            for child in item.body:
+                walk(child, branch_guarded)
+            for child in item.orelse:
+                walk(child, guarded)
+            return
+        if isinstance(item, ast.IfExp):
+            branch_guarded = guarded or _has_type_guard(item.test)
+            walk(item.test, guarded)
+            walk(item.body, branch_guarded)
+            walk(item.orelse, guarded)
+            return
+        if (isinstance(item, ast.Call)
+                and isinstance(item.func, ast.Attribute)
+                and item.func.attr in wanted and not guarded):
+            bad.append("." + item.func.attr + "()")
+        for child in ast.iter_child_nodes(item):
+            walk(child, guarded)
+
+    walk(node, False)
+    return bad
+
+
 def apply_edit(workspace: Path, action: str, path: str, name: str,
                class_name: str, block: str,
                requires: tuple[str, ...] = (),
@@ -823,9 +862,34 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
                selector: str = "",
                require_changed_returns: int = 0,
                preserve: tuple[str, ...] = (),
-               forbid: tuple[str, ...] = ()) -> str:
+               forbid: tuple[str, ...] = (),
+               guard_attrs: tuple[str, ...] = ()) -> str:
     file = workspace / path
     old_text = file.read_text(encoding="utf-8-sig")
+    if guard_attrs:
+        candidate_code = ""
+        if action == "replace_region":
+            try:
+                candidate_code = extract_region_block(block)
+            except ValueError:
+                candidate_code = ""
+        elif action == "replace":
+            try:
+                candidate_code, _ = extract_function(block, name)
+            except ValueError:
+                candidate_code = ""
+        if candidate_code:
+            try:
+                candidate_tree = ast.parse(candidate_code)
+            except SyntaxError:
+                candidate_tree = None
+            bad_calls = (unguarded_attr_calls(candidate_tree, guard_attrs)
+                         if candidate_tree is not None else [])
+            if bad_calls:
+                raise ValueError(
+                    "unguarded attribute call: " + ", ".join(bad_calls)
+                    + "; guard the receiver with isinstance/hasattr or avoid "
+                      "calling the method on unchecked values")
     if action == "replace":
         try:
             candidate, _ = extract_function(block, name)
@@ -936,6 +1000,8 @@ def main(argv=None) -> int:
                         help="task-specific repair contract text")
     parser.add_argument("--helper", action="append", default=[],
                         help="path:function helper source to include in prompt")
+    parser.add_argument("--guard-attr", action="append", default=[],
+                        help="method name that requires an isinstance/hasattr guard")
     parser.add_argument("--max-repairs", type=int, default=2)
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
@@ -945,6 +1011,7 @@ def main(argv=None) -> int:
     require_changed_returns = max(0, int(args.require_changed_returns))
     preserve = tuple(args.preserve)
     forbid = tuple(args.forbid)
+    guard_attrs = tuple(args.guard_attr)
     contract = "\n".join(args.contract)
     helper_targets = parse_helper_targets(args.helper)
     last_errors: dict[tuple[str, str], str] = {}
@@ -1039,7 +1106,7 @@ def main(argv=None) -> int:
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block, requires, require_new,
                                   selector, require_changed_returns,
-                                  preserve, forbid)
+                                  preserve, forbid, guard_attrs)
             last_errors.pop((path, name), None)
             contents[path] = new_text
             result = run_tests(workspace, args.test_cmd)
@@ -1095,7 +1162,7 @@ def main(argv=None) -> int:
                 new_text = apply_edit(workspace, edit["action"], path, name,
                                       class_name, block, requires, require_new,
                                       selector, require_changed_returns,
-                                      preserve, forbid)
+                                      preserve, forbid, guard_attrs)
                 last_errors.pop((path, name), None)
                 contents[path] = new_text
             except Exception as exc:  # noqa: BLE001

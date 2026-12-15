@@ -75,6 +75,48 @@ def test_forbid_rejects_introduced_token(tmp_path):
                    forbid=("TURKISH_STOPWORDS",))
 
 
+def test_guard_attr_rejects_unguarded_copy(tmp_path):
+    text = (
+        "def f(review):\n"
+        "    counts = review.get('task_counts', {})\n"
+    )
+    _setup(tmp_path, "f", text)
+    block = "```python\ncounts = review.get('task_counts', {}).copy()\n```"
+    with pytest.raises(ValueError, match="unguarded attribute call"):
+        apply_edit(tmp_path, "replace_region", "m.py", "f", "", block,
+                   selector="stmt:1", guard_attrs=("copy",))
+
+
+def test_guard_attr_allows_guarded_copy_and_dict_fallback(tmp_path):
+    text = (
+        "def f(review):\n"
+        "    counts = review.get('task_counts', {})\n"
+    )
+    _setup(tmp_path, "f", text)
+    guarded = (
+        "```python\n"
+        "counts = (review.get('task_counts', {}).copy()\n"
+        "          if isinstance(review.get('task_counts', {}), dict)\n"
+        "          else {})\n"
+        "```"
+    )
+    apply_edit(tmp_path, "replace_region", "m.py", "f", "", guarded,
+               selector="stmt:1", guard_attrs=("copy",))
+    text = (
+        "def f(review):\n"
+        "    counts = review.get('task_counts', {})\n"
+    )
+    _setup(tmp_path, "f", text)
+    fallback = (
+        "```python\n"
+        "counts = dict(review.get('task_counts', {}))\n"
+        "```"
+    )
+    new_text = apply_edit(tmp_path, "replace_region", "m.py", "f", "", fallback,
+                          selector="stmt:1", guard_attrs=("copy",))
+    assert "dict(review.get" in new_text
+
+
 def test_build_prompt_includes_task_specific_contract():
     prompt = build_prompt(
         "replace", "m.py", "f", "", "issue", "plan", "", OLD, "",
