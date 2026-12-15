@@ -1,0 +1,39 @@
+{
+  "gate": "cava_selfmaint_v15",
+  "base_commit": "6a87f5ea",
+  "started_at": "2026-12-15T04:19:51",
+  "wall_seconds": 404.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 394.5,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: shape check failed: return paths decreased (2 -> 1); final return/raise removed",
+        "ValueError: shape check failed: return paths decreased (2 -> 1); final return/raise removed",
+        "ValueError: shape check failed: return paths decreased (2 -> 1); final return/raise removed"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v15_t1.py -q",
+      "targets": [
+        "--replace",
+        "src/atomzero/doc_memory.py:extractive_summary_units"
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v15\\results\\t1\\trace.json"
+    }
+  ]
+}
