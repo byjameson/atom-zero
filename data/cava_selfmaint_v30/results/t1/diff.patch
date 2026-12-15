@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 42c9c19f..af206325 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -370,7 +370,7 @@ class WeeklyReportArchive:
+                         else:
+                             status = "ok"
+                 counts[status] += 1
+-                item = dict(entry)
++                item = json.loads(json.dumps(entry))
+                 item.update({
+                     "status": status,
+                     "old_size_bytes": old_size,

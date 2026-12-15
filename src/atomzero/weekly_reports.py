@@ -370,7 +370,7 @@ class WeeklyReportArchive:
                         else:
                             status = "ok"
                 counts[status] += 1
-                item = dict(entry)
+                item = json.loads(json.dumps(entry))
                 item.update({
                     "status": status,
                     "old_size_bytes": old_size,

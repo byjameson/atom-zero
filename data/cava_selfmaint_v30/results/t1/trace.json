@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "__________________ test_repair_entry_nested_values_isolated ___________________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-mkv7rn5n/pytest-of-biris/pytest-0/test_repair_entry_nested_value0')\n\n    def test_repair_entry_nested_values_isolated(tmp_path):\n        _report, archive, report_id = _archive(tmp_path)\n        result = archive.repair()\n        entry = next(item for item in result[\"entries\"]\n                     if item[\"id\"] == report_id)\n        entry[\"task_counts\"][\"open\"] = 99\n        entry[\"task_counts\"][\"nested\"][\"items\"].append(99)\n        stored = next(item for item in archive.reports\n                      if item[\"id\"] == report_id)\n>       assert stored[\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v30_t1.py:35: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v30_t1.py::test_repair_entry_nested_values_isolated - ...\n1 failed, 3 passed in 0.64s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `repair()` method in `src/atomzero/weekly_reports.py` must be modified to ensure that the nested dictionaries within each entry are deep-copied instead of shallow-copied. This will prevent any mutations to the returned entries from affecting the original archive entries. The change should be made in the line where `item = dict(entry)` is currently located. The key edge cases to consider are ensuring that non-mapping `task_counts` values are preserved without raising errors, and verifying that the repair status, summary counts, and other metadata remain unchanged. Additionally, the method should not alter the archive or index file unless a repair is actually needed."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:item = dict(entry)",
+      "raw": "```python\n```python\nitem = json.loads(json.dumps(entry))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:item = dict(entry)",
+      "passed": true,
+      "output": "....                                                                     [100%]\n4 passed in 0.40s\n"
+    }
+  ],
+  "plan": "```\n\nThe `repair()` method in `src/atomzero/weekly_reports.py` must be modified to ensure that the nested dictionaries within each entry are deep-copied instead of shallow-copied. This will prevent any mutations to the returned entries from affecting the original archive entries. The change should be made in the line where `item = dict(entry)` is currently located. The key edge cases to consider are ensuring that non-mapping `task_counts` values are preserved without raising errors, and verifying that the repair status, summary counts, and other metadata remain unchanged. Additionally, the method should not alter the archive or index file unless a repair is actually needed.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:item = dict(entry)"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "....                                                                     [100%]\n4 passed in 0.42s\n",
+    "tests_passed": 4,
+    "tests_failed": 0
+  }
+}

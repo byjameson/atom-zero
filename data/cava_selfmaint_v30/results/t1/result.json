@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 55.6,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v30_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.repair:find:item = dict(entry)",
+    "--preserve",
+    "status",
+    "--preserve",
+    "sha256",
+    "--preserve",
+    "repaired",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: after recording a report and calling result = archive.repair(), setting result['entries'][0]['task_counts']['open'] = 99 and appending to a nested list must leave the corresponding archive entry's values unchanged. Deep-copy each entry before adding the repair fields (for example via JSON round-trip in this module). Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping nested values unchanged. Only replace the nested item = dict(entry) statement; do not alter status computation, repaired metadata, hashes, metadata or other methods. Do not mutate the archive. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v30\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
