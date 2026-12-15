@@ -432,8 +432,8 @@ class WeeklyReportArchive:
 
     def compare(self, left_id: str, right_id: str) -> dict:
         """Compare metadata from two indexed reports."""
-        left = self.get(left_id)
-        right = self.get(right_id)
+        left = json.loads(json.dumps(self.get(left_id)))
+        right = json.loads(json.dumps(self.get(right_id)))
         left_counts = left.get("task_counts", {})
         right_counts = right.get("task_counts", {})
         if not isinstance(left_counts, dict):

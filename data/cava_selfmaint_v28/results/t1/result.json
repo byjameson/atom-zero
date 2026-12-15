@@ -1,0 +1,29 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 124,
+  "elapsed_seconds": 900.0,
+  "model_calls": 0,
+  "edit_steps": 0,
+  "errors": [],
+  "stderr_tail": "runner timeout after 900s",
+  "test_cmd": "python -m pytest tests/test_cava_v28_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.compare:stmt:1",
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.compare:stmt:2",
+    "--preserve",
+    "task_counts",
+    "--preserve",
+    "delta",
+    "--preserve",
+    "sha256",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertions: with two recorded reports, comparison = archive.compare(left_id, right_id); setting comparison['left']['task_counts']['open'] = 99 and comparison['right']['task_counts']['open'] = 99 must leave both archive entries' nested counts unchanged. Deep-copy both self.get(...) results before storing them as left/right (for example via JSON round-trip in this module). Do not call .copy()/attribute methods on unchecked non-mapping values; preserve non-mapping nested values unchanged. Only replace the two assignment statements; do not alter metrics, deltas, hashes, metadata or other methods. Do not mutate the archive. Returning the current statements unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 15,
+  "trace": "data\\cava_selfmaint_v28\\results\\t1\\trace.json"
+}

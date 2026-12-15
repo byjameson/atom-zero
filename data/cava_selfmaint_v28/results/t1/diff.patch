@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 35530020..fdf5f310 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -432,7 +432,9 @@ class WeeklyReportArchive:
+ 
+     def compare(self, left_id: str, right_id: str) -> dict:
+         """Compare metadata from two indexed reports."""
+-        left = self.get(left_id)
++        left = json.loads(json.dumps(self.get(left_id)))
++        left = json.loads(json.dumps(self.get(left_id)))
++        right = json.loads(json.dumps(self.get(right_id)))
+         right = self.get(right_id)
+         left_counts = left.get("task_counts", {})
+         right_counts = right.get("task_counts", {})

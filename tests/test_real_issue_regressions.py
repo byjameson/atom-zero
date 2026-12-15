@@ -292,3 +292,23 @@ def test_citation_filter_copies_nested_hit_values():
     accepted[0]["tags"].append("mutated")
     assert hit["meta"] == {"k": 1}
     assert hit["tags"] == ["a"]
+
+
+def test_weekly_report_compare_copies_nested_task_counts(tmp_path):
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    reports = []
+    for name, open_count in (("one.md", 1), ("two.md", 2)):
+        path = tmp_path / name
+        path.write_text(f"# {name}\n", encoding="utf-8")
+        reports.append(archive.record(
+            path,
+            {"generated": "2026-11-22 09:00",
+             "task_counts": {"open": open_count}},
+            exported_at="2026-11-22T10:00:00")["id"])
+    comparison = archive.compare(*reports)
+    comparison["left"]["task_counts"]["open"] = 99
+    comparison["right"]["task_counts"]["open"] = 99
+    stored = {item["id"]: item["task_counts"]["open"]
+              for item in archive.reports}
+    assert stored[reports[0]] == 1
+    assert stored[reports[1]] == 2
