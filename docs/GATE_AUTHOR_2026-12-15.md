@@ -155,3 +155,28 @@ snapshotted state after the mutation and did not call `_reload()`.
 
 The finder branch for this defect class (unguarded `self._save()` after state
 mutation) is tracked in `docs/ATOMICITY_FINDER_2026-12-15.md`.
+
+## Atomicity-finder batch (v58-v63)
+
+Six fresh candidates were selected from the atomicity finder
+(`tmp/specs_v58_v63.json`) and drafted over a fresh VPS-relayed Colab T4
+endpoint:
+
+| candidate | outcome | rounds |
+|---|---|---:|
+| v58 `KnowledgeGapStore.add` | accepted (base-fail round 0); hidden test expanded by human review | 0 |
+| v59 `KnowledgeGapStore._resolve` | accepted (base-fail round 0); hidden test expanded | 0 |
+| v60 `KnowledgeGapStore.dismiss` | accepted (base-fail round 0); hidden test expanded | 0 |
+| v61 `ResearchQueue.recover_stale_running` | classifier said base-fail round 0, **human review rejected** (missing `json`/`time` imports -> NameError, not an assertion failure) | 0 |
+| v62 `WeeklyReportArchive.prune` | model read timeout; retried once, timeout again | 0 |
+| v63 `WeeklyReportArchive.repair` | accepted (base-fail round 0); hidden test expanded | 0 |
+
+Automated drafting tally for this batch: **5/6 base-fail on round 0** (1 of
+those misclassified by the classifier), **1/6 timeout**. After human review:
+**4 usable drafts, 1 rejected as invalid, 1 timeout**. The classifier was
+hardened afterwards to classify uncaught `NameError`/`AttributeError`/
+`TypeError`/`KeyError`/`IndexError`/`UnboundLocalError` failures as `invalid`
+(`research/gate_author.py`, test updated to 10 passed).
+
+Cumulative raw drafting-column tally: **13/20 base-fail, 2 invalid, 5 timeouts;
+0 accepted unchanged** (every usable draft still needs human expansion).
