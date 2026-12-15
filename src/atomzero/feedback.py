@@ -159,7 +159,11 @@ class FeedbackStore:
                     f"cannot reject a {item.get('status')} item")
             item["status"] = "rejected"
             item["reviewed_at"] = _now()
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def export_training(self, path: str | Path) -> dict:

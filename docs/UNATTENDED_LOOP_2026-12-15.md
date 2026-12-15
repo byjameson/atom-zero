@@ -66,3 +66,20 @@ and run them through this scheduler in one bounded session.
 The scheduler validated the package, ran the gate, checked the threshold and
 wrote the summary. The queue was still chosen by a human and contained one
 gate; a multi-gate bounded session is the next step.
+
+## First multi-gate scheduled session (v52-v54)
+
+`unattended_loop.py --gates cava_selfmaint_v52,cava_selfmaint_v53,
+cava_selfmaint_v54 --threshold 0.8 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v52", "passed": false,
+           "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "below-threshold", "pass_rate": 0.0,
+ "wall_seconds": 615.6}
+```
+
+v52 hit a 240 s model read timeout before any edit; the threshold guard then
+stopped the session, so v53/v54 were **not** executed and their packages stay
+validated/unconsumed. This is the first real multi-gate loop behaviour, and it
+shows the stop condition working under a gate failure.

@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ch.setattr(store, \"_save\", boom)\n    \n        with pytest.raises(OSError):\n            store.reject(item_id)\n    \n        # Ensure items are unchanged in memory\n>       assert store.items == before_items\nE       AssertionError: assert [{'id': 'f000...ed': '', ...}] == [{'id': 'f000...ed': '', ...}]\nE         \nE         At index 0 diff: {'id': 'f0001', 'user': 'user text', 'assistant': 'assistant text', 'corrected': '', 'rating': 0, 'session_id': '', 'status': 'rejected', 'created': '2026-12-15T19:48:57', 'reviewed_at': '2026-12-15T19:48:57'} != {'id': 'f0001', 'user': 'user text', 'assistant': 'assistant text', 'corrected': '', 'rating': 0, 'session_id': '', 'status': 'pending', 'created': '2026-12-15T19:48:57', 'reviewed_at': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v52_t1.py:20: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v52_t1.py::test_reject_save_failure - AssertionError: ...\n1 failed in 0.49s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/feedback.py",
+      "class_name": "FeedbackStore",
+      "name": "reject",
+      "selector": "find:self._save()",
+      "error": "RuntimeError: model request failed: The read operation timed out"
+    }
+  ],
+  "in_progress": true
+}

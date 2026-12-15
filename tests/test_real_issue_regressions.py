@@ -709,3 +709,22 @@ def test_weekly_report_keep_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert archive.reports == before
+
+def _raise_disk_full():
+    raise OSError("disk full")
+
+
+def test_feedback_reject_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    store = FeedbackStore(tmp_path / "feedback.json")
+    item = store.add("user text", "assistant text")
+    before = copy.deepcopy(store.items)
+    monkeypatch.setattr(store, "_save", _raise_disk_full)
+    try:
+        store.reject(item["id"])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert store.items == before
+
+
