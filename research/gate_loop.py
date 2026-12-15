@@ -6,8 +6,12 @@ with one command:
 
     python research/gate_loop.py --list
     python research/gate_loop.py --gate cava_selfmaint_v41 --validate
+    python research/gate_loop.py --gate cava_selfmaint_v41 --validate --quick
     python research/gate_loop.py --gate cava_selfmaint_v41 --run \
         --url https://host/generate
+
+``--validate`` also runs the base-fail/reference-pass check in throwaway
+worktrees; ``--quick`` only checks the package files.
 
 A gate package is ``data/cava_selfmaint_v<N>/`` with ``run_gate.py``,
 ``reference_patch.py``, ``hidden/test_*.py`` and ``issues/*.md``; the
@@ -18,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -87,6 +92,90 @@ def expected_verdict(base_passed: bool, reference_passed: bool) -> str:
     return "ok"
 
 
+def base_commit(gate: Gate) -> str | None:
+    try:
+        text = (gate.path / "run_gate.py").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    match = re.search(r'^BASE_COMMIT = "([0-9a-f]{6,40})"', text, re.M)
+    return match.group(1) if match else None
+
+
+def _run(command: list[str], cwd: Path, timeout: int = 300):
+    return subprocess.run(
+        command, cwd=str(cwd), capture_output=True, text=True,
+        encoding="utf-8", errors="replace", timeout=timeout)
+
+
+def _remove_worktree(repo: Path, path: Path) -> None:
+    if not path.exists():
+        return
+    _run(["git", "worktree", "remove", "--force", str(path)], repo)
+    if path.exists():
+        import shutil
+        shutil.rmtree(path, ignore_errors=True)
+
+
+def validate_behavior(gate: Gate, repo: Path | None = None,
+                      timeout: int = 300) -> dict:
+    """Run base-fail/reference-pass in throwaway worktrees."""
+    repo = Path(repo or ROOT)
+    report = {
+        "gate": gate.name,
+        "problems": validate(gate),
+        "base_commit": base_commit(gate),
+        "base_passed": None,
+        "reference_passed": None,
+        "verdict": "not-runnable",
+    }
+    if report["problems"]:
+        return report
+    if not report["base_commit"]:
+        report["problems"].append("missing BASE_COMMIT in run_gate.py")
+        report["verdict"] = "invalid-package"
+        return report
+    work = repo / "tmp" / "gate_loop" / gate.name
+    _remove_worktree(repo, work)
+    added = _run(["git", "worktree", "add", "--detach", str(work),
+                  report["base_commit"]], repo)
+    if added.returncode != 0:
+        report["problems"].append(
+            "worktree add failed: " + (added.stderr or "")[-300:])
+        report["verdict"] = "invalid-base"
+        return report
+    try:
+        tests_dir = work / "tests"
+        tests_dir.mkdir(exist_ok=True)
+        copied = []
+        for source in sorted((gate.path / "hidden").glob("test_*.py")):
+            target = tests_dir / ("test_gatecheck_" + source.name)
+            target.write_text(source.read_text(encoding="utf-8"),
+                              encoding="utf-8")
+            copied.append(str(target))
+        if not copied:
+            report["problems"].append("no hidden tests to run")
+            report["verdict"] = "invalid-package"
+            return report
+        base = _run([sys.executable, "-m", "pytest", *copied, "-q"],
+                    work, timeout)
+        report["base_passed"] = base.returncode == 0
+        fix = _run([sys.executable, str(gate.path / "reference_patch.py"),
+                    "--repo", str(work)], repo, timeout)
+        if fix.returncode != 0:
+            report["problems"].append(
+                "reference patch failed: " + (fix.stderr or "")[-300:])
+            report["verdict"] = "invalid-reference"
+            return report
+        reference = _run([sys.executable, "-m", "pytest", *copied, "-q"],
+                         work, timeout)
+        report["reference_passed"] = reference.returncode == 0
+        report["verdict"] = expected_verdict(
+            report["base_passed"], report["reference_passed"])
+    finally:
+        _remove_worktree(repo, work)
+    return report
+
+
 def run_gate(gate: Gate, url: str, timeout: int = 900) -> dict:
     problems = validate(gate)
     if problems:
@@ -110,6 +199,7 @@ def main(argv=None) -> int:
     parser.add_argument("--gate", default="")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--quick", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--url", default=os.environ.get(
         "ATOMZERO_GENERATE_URL", ""))
@@ -132,10 +222,14 @@ def main(argv=None) -> int:
         return 2
     gate = match[0]
     if args.validate:
-        problems = validate(gate)
-        print(json.dumps({"gate": gate.name, "problems": problems},
-                         indent=2, ensure_ascii=False))
-        return 0 if not problems else 1
+        if args.quick:
+            problems = validate(gate)
+            report = {"gate": gate.name, "problems": problems}
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+            return 0 if not problems else 1
+        report = validate_behavior(gate, timeout=args.timeout)
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0 if report["verdict"] == "ok" else 1
     if args.run:
         if not args.url:
             print("--url is required with --run", file=sys.stderr)

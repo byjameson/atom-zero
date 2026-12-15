@@ -80,3 +80,85 @@ def test_run_gate_reads_runner_summary(tmp_path, monkeypatch):
     summary = run_gate(gate, "http://fake/generate", timeout=30)
     assert summary["passed"] == 1
     assert consumed(gate) is True
+
+import os
+import subprocess
+import textwrap
+
+
+def _git(args, cwd):
+    env = os.environ.copy()
+    env.setdefault("GIT_AUTHOR_NAME", "gate-loop")
+    env.setdefault("GIT_AUTHOR_EMAIL", "gate@example.invalid")
+    env.setdefault("GIT_COMMITTER_NAME", "gate-loop")
+    env.setdefault("GIT_COMMITTER_EMAIL", "gate@example.invalid")
+    return subprocess.run(["git", *args], cwd=str(cwd), env=env,
+                          capture_output=True, text=True)
+
+
+def _make_repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "m.py").write_text("def f():\n    return 0\n", encoding="utf-8")
+    _git(["init", "-q"], repo)
+    _git(["add", "."], repo)
+    _git(["commit", "-qm", "base"], repo)
+    sha = _git(["rev-parse", "HEAD"], repo).stdout.strip()
+    return repo, sha
+
+
+HIDDEN = textwrap.dedent('''
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from m import f
+
+    def test_f():
+        assert f() == 1
+''')
+
+FIX_PATCH = textwrap.dedent('''
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", required=True)
+    args = parser.parse_args()
+    path = Path(args.repo) / "m.py"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "return 0", "return 1"), encoding="utf-8")
+''')
+
+
+def test_validate_behavior_runs_base_fail_reference_pass(tmp_path):
+    from research.gate_loop import validate_behavior
+
+    repo, sha = _make_repo(tmp_path)
+    folder = _gate_package(tmp_path, version=95)
+    (folder / "run_gate.py").write_text(
+        f'BASE_COMMIT = "{sha}"\n', encoding="utf-8")
+    (folder / "reference_patch.py").write_text(FIX_PATCH, encoding="utf-8")
+    (folder / "hidden" / "test_t1.py").write_text(HIDDEN, encoding="utf-8")
+    gate = discover(tmp_path / "data", tmp_path / "docs")[0]
+    report = validate_behavior(gate, repo=repo, timeout=120)
+    assert report["base_passed"] is False
+    assert report["reference_passed"] is True
+    assert report["verdict"] == "ok"
+    assert not (repo / "tmp" / "gate_loop" / gate.name).exists()
+
+
+def test_validate_behavior_flags_unfixed_reference(tmp_path):
+    from research.gate_loop import validate_behavior
+
+    repo, sha = _make_repo(tmp_path)
+    folder = _gate_package(tmp_path, version=94)
+    (folder / "run_gate.py").write_text(
+        f'BASE_COMMIT = "{sha}"\n', encoding="utf-8")
+    (folder / "reference_patch.py").write_text(
+        "print('noop')\n", encoding="utf-8")
+    (folder / "hidden" / "test_t1.py").write_text(HIDDEN, encoding="utf-8")
+    gate = discover(tmp_path / "data", tmp_path / "docs")[0]
+    report = validate_behavior(gate, repo=repo, timeout=120)
+    assert report["base_passed"] is False
+    assert report["reference_passed"] is False
+    assert report["verdict"] == "invalid-reference-fails"
