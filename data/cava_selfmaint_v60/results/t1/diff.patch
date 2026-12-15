@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/knowledge_gaps.py b/src/atomzero/knowledge_gaps.py
+index 5dc68e6d..8c7d17ae 100644
+--- a/src/atomzero/knowledge_gaps.py
++++ b/src/atomzero/knowledge_gaps.py
+@@ -182,5 +182,9 @@ class KnowledgeGapStore:
+                     f"cannot dismiss a {item.get('status')} gap")
+             item["status"] = "dismissed"
+             item["dismissed_at"] = _now()
+-            self._save()
++            try:
++                self._save()
++            except OSError:
++                self._reload()
++                raise
+             return copy.deepcopy(item)

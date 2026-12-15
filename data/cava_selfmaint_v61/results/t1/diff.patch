@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/research_queue.py b/src/atomzero/research_queue.py
+index e2dcec6a..628a0f65 100644
+--- a/src/atomzero/research_queue.py
++++ b/src/atomzero/research_queue.py
+@@ -231,7 +231,11 @@ class ResearchQueue:
+                     item["error"] = "recovered stale running item"
+                     recovered.append(str(item.get("id", "")))
+             if recovered:
+-                self._save()
++                try:
++                    self._save()
++                except OSError:
++                    self._reload()
++                    raise
+         return recovered
+ 
+     def run_approved(self, docs, limit: int = 1, fetcher=None,

@@ -46,12 +46,13 @@ python -m py_compile research/atomicity_finder.py research/atomicity_bench.py te
   - The flagged count includes other known fixed unguarded `_save()` sites at
     the same pre-fix commits (for example v52/v53/v54/v56 methods) and still
     open defects in those files.
-- Current open candidates on `src/atomzero` (`--limit 30`, 10 candidates):
-  - `knowledge_gaps.py`: `KnowledgeGapStore.add` (lines 98, 114),
-    `_resolve` (162), `dismiss` (185)
-  - `research_queue.py`: `recover_stale_running` (234), `run_approved`
-    (264, 284, 340)
-  - `weekly_reports.py`: `WeeklyReportArchive.prune` (253), `repair` (392)
+- Current open candidates on `src/atomzero` (`--limit 30`, 3 save sites in 1
+  method) after v58-v63 fixes:
+  - `research_queue.py`: `ResearchQueue.run_approved` (lines 268, 288, 344)
+- Fixed and recorded by gates v58-v63: `KnowledgeGapStore.add` (both save
+  sites), `_resolve`, `dismiss`, `ResearchQueue.recover_stale_running`,
+  `WeeklyReportArchive.prune`, `repair`. Real-issue tally **31/41**; no
+  autonomy/ASI claim.
 
 ## Limits
 

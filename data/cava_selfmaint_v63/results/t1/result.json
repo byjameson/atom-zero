@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 68.2,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v63_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/weekly_reports.py:WeeklyReportArchive.repair:find:self._save()",
+    "--preserve",
+    "self.reports",
+    "--preserve",
+    "counts",
+    "--preserve",
+    "_save",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "With archive._save replaced by a function that raises OSError, archive.repair() raises and archive.reports equals its pre-call value. Reload from disk (self._reload()) and re-raise; do not swallow. Replace only the self._save() call in repair; keep the returned summary and entries on success."
+  ],
+  "diff_lines": 17,
+  "trace": "data\\cava_selfmaint_v63\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

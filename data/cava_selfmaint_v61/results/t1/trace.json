@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": " assert queue.items == before\nE       AssertionError: assert [{'id': 'r000...': 'en', ...}] == [{'id': 'r000...': 'en', ...}]\nE         \nE         At index 0 diff: {'id': 'r0001', 'topic': 'Ankara', 'status': 'approved', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T22:50:33', 'approved_at': '2026-12-15T22:50:33', 'started_at': '', 'finished_at': '', 'sources': [], 'error': 'recovered stale running item'} != {'id': 'r0001', 'topic': 'Ankara', 'status': 'running', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T22:50:33', 'approved_at': '2026-12-15T22:50:33', 'started_at': '2026-12-15T20:50:33', 'finished_at': '', 'sources': [], 'error': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v61_t1.py:39: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v61_t1.py::test_recover_stale_save_failure_rolls_back\n1 failed, 2 passed in 0.63s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert queue.items == [data[0]]\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, name):\n        # Add an item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item\n        pass\n\n    def recover_stale_running(self, timeout):\n        # Recover stale running items\n        pass\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe `recover_stale_running` method must handle the case where `_save` fails by reloading the queue from disk and re-raising the exception. The changes should be implemented within the `recover_stale_running` method. Key edge cases include ensuring that the queue state is correctly rolled back if `_save` fails, and that the method does not alter the queue state if there are no stale running items to recover. Additionally, the method should handle cases where the queue is empty or where"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:self._save()",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition. No prose,\nno shell commands, no tests.\n``` ```python\n``` ``` ```python\n```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.45s\n"
+    }
+  ],
+  "plan": "    assert queue.items == [data[0]]\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, name):\n        # Add an item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item\n        pass\n\n    def recover_stale_running(self, timeout):\n        # Recover stale running items\n        pass\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe `recover_stale_running` method must handle the case where `_save` fails by reloading the queue from disk and re-raising the exception. The changes should be implemented within the `recover_stale_running` method. Key edge cases include ensuring that the queue state is correctly rolled back if `_save` fails, and that the method does not alter the queue state if there are no stale running items to recover. Additionally, the method should handle cases where the queue is empty or where",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "recover_stale_running",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.46s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

@@ -231,7 +231,11 @@ class ResearchQueue:
                     item["error"] = "recovered stale running item"
                     recovered.append(str(item.get("id", "")))
             if recovered:
-                self._save()
+                try:
+                    self._save()
+                except Exception:
+                    self._reload()
+                    raise
         return recovered
 
     def run_approved(self, docs, limit: int = 1, fetcher=None,

@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 156.4,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v59_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/knowledge_gaps.py:KnowledgeGapStore._resolve:find:self._save()",
+    "--preserve",
+    "self.items",
+    "--preserve",
+    "item",
+    "--preserve",
+    "_save",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "With gaps._save replaced by a function that raises OSError, gaps.mark_known(gap_id, 'doc') raises and gaps.items equals its pre-call value. Reload from disk (self._reload()) and re-raise; do not swallow. Replace only the self._save() call in _resolve; keep deep-copied return and fields update."
+  ],
+  "diff_lines": 17,
+  "trace": "data\\cava_selfmaint_v59\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

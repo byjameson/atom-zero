@@ -1,0 +1,29 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 56e273ce..41e7d806 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -250,7 +250,23 @@ class WeeklyReportArchive:
+                     removed += 1
+             if removed:
+                 self.reports = kept
+-                self._save()
++                try:
++                    try:
++                        try:
++                            before_state = copy.deepcopy(self.reports)
++                            self._save()
++                        except OSError as e:
++                            self.reports = before_state
++                            self._reload()
++                            raise e
++                    except OSError as e:
++                        self.reports = before_state
++                        self._reload()
++                        raise e
++                except OSError as e:
++                    self.reports = before_state
++                    self._reload()
++                    raise e
+             return removed
+ 
+     def count(self, query: str = "", tag: str = "all") -> int:

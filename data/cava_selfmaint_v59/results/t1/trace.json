@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": ".unt': 1, ...}]\nE         \nE         At index 0 diff: {'id': 'g0001', 'query': 'what is x', 'status': 'learned', 'count': 1, 'reason': 'no_local_source', 'session_id': '', 'research_id': '', 'first_seen': '2026-12-15T22:45:25', 'last_seen': '2026-12-15T22:45:25', 'proposed_at': '', 'dismissed_at': '', 'resolved_at': '2026-12-15T22:45:25', 'teacher_source': 'teacher.md', 'teacher': 't', 'model': 'm'} != {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 1, 'reason': 'no_local_source', 'session_id': '', 'research_id': '', 'first_seen': '2026-12-15T22:45:25', 'last_seen': '2026-12-15T22:45:25', 'proposed_at': '', 'dismissed_at': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v59_t1.py:44: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v59_t1.py::test_mark_known_save_failure_rolls_back - A...\nFAILED tests/test_cava_v59_t1.py::test_mark_learned_save_failure_rolls_back\n2 failed, 1 passed in 0.59s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert row[\"resolved\"] == resolved[\"resolved\"]\n\n\nCurrent Code:\n```python\nclass KnowledgeGapStore:\n    def __init__(self, path):\n        self.path = path\n        self.items = {}\n        self._load()\n\n    def _load(self):\n        # Load data from file\n        pass\n\n    def _save(self):\n        # Save data to file\n        pass\n\n    def mark_known(self, gap_id, source):\n        gap = self.items[gap_id]\n        gap[\"status\"] = \"known\"\n        gap[\"source\"] = source\n        self._save()\n        return gap\n\n    def mark_learned(self, gap_id, source, teacher=None, model=None):\n        gap = self.items[gap_id]\n        gap[\"status\"] = \"learned\"\n        gap[\"source\"] = source\n        gap[\"teacher\"] = teacher\n        gap[\"model\"] = model\n        self._save()\n        return gap\n\n    def add(self, description):\n        gap_id = str(uuid.uuid4())\n        self.items[gap_id] = {\n            \"description\": description,\n            \"status\": \"unknown\",\n            \"resolved\": None,\n        }\n        self._save()\n        return self.items[gap_id]\n\n   "
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "_resolve",
+      "selector": "find:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n```python\n```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "_resolve",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.44s\n"
+    }
+  ],
+  "plan": "    assert row[\"resolved\"] == resolved[\"resolved\"]\n\n\nCurrent Code:\n```python\nclass KnowledgeGapStore:\n    def __init__(self, path):\n        self.path = path\n        self.items = {}\n        self._load()\n\n    def _load(self):\n        # Load data from file\n        pass\n\n    def _save(self):\n        # Save data to file\n        pass\n\n    def mark_known(self, gap_id, source):\n        gap = self.items[gap_id]\n        gap[\"status\"] = \"known\"\n        gap[\"source\"] = source\n        self._save()\n        return gap\n\n    def mark_learned(self, gap_id, source, teacher=None, model=None):\n        gap = self.items[gap_id]\n        gap[\"status\"] = \"learned\"\n        gap[\"source\"] = source\n        gap[\"teacher\"] = teacher\n        gap[\"model\"] = model\n        self._save()\n        return gap\n\n    def add(self, description):\n        gap_id = str(uuid.uuid4())\n        self.items[gap_id] = {\n            \"description\": description,\n            \"status\": \"unknown\",\n            \"resolved\": None,\n        }\n        self._save()\n        return self.items[gap_id]\n\n   ",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "_resolve",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.34s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

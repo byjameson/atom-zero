@@ -1,0 +1,66 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": ".items == before\nE       AssertionError: assert [{'id': 'g000...unt': 2, ...}] == [{'id': 'g000...unt': 1, ...}]\nE         \nE         At index 0 diff: {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 2, 'reason': 'no_local_source', 'session_id': 's2', 'research_id': '', 'first_seen': '2026-12-15T22:35:01', 'last_seen': '2026-12-15T22:35:01', 'proposed_at': '', 'dismissed_at': ''} != {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 1, 'reason': 'no_local_source', 'session_id': '', 'research_id': '', 'first_seen': '2026-12-15T22:35:01', 'last_seen': '2026-12-15T22:35:01', 'proposed_at': '', 'dismissed_at': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v58_t1.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v58_t1.py::test_add_new_gap_save_failure_rolls_back - ...\nFAILED tests/test_cava_v58_t1.py::test_add_duplicate_save_failure_rolls_back\n2 failed, 1 passed in 0.59s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert reloaded.items[0][\"status\"] == \"pending\"\n\n\nCurrent Code:\n```python\nclass KnowledgeGapStore:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, question, session_id=None):\n        # Add a new gap or update an existing one\n        pass\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `add` method must handle save failures by rolling back changes and reloading from disk. The `_save` calls in `add` need to be wrapped to catch `OSError`. Ensure deep-copied returns are maintained. Key edge cases include handling duplicate adds and ensuring persistence after successful saves."
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "add",
+      "selector": "find:self._save()",
+      "error": "RuntimeError: model request failed: timed out"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "add",
+      "selector": "find:self._save()",
+      "raw": "```python\n```python\n```python\ndef add(self, question, session_id=None):\n    before = copy.deepcopy(self.items)\n    try:\n        # Add a new gap or update an existing one\n        # (existing logic here)\n        self._save()\n    except OSError:\n        self.items = before\n        self._reload()\n        raise\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "add",
+      "selector": "find:self._save()",
+      "error": "ValueError: region block must contain statements, not a full function/class"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": ".items == before\nE       AssertionError: assert [{'id': 'g000...unt': 2, ...}] == [{'id': 'g000...unt': 1, ...}]\nE         \nE         At index 0 diff: {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 2, 'reason': 'no_local_source', 'session_id': 's2', 'research_id': '', 'first_seen': '2026-12-15T22:40:25', 'last_seen': '2026-12-15T22:40:25', 'proposed_at': '', 'dismissed_at': ''} != {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 1, 'reason': 'no_local_source', 'session_id': '', 'research_id': '', 'first_seen': '2026-12-15T22:40:25', 'last_seen': '2026-12-15T22:40:25', 'proposed_at': '', 'dismissed_at': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v58_t1.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v58_t1.py::test_add_new_gap_save_failure_rolls_back - ...\nFAILED tests/test_cava_v58_t1.py::test_add_duplicate_save_failure_rolls_back\n2 failed, 1 passed in 0.55s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "    assert reloaded.items[0][\"status\"] == \"pending\"\n\n\nCurrent Code:\n```python\nclass KnowledgeGapStore:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from file\n        pass\n\n    def _save(self):\n        # Save items to file\n        pass\n\n    def add(self, question, session_id=None):\n        # Add a new gap or update an existing one\n        pass\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `add` method must handle save failures by rolling back changes and reloading from disk. The `_save` calls in `add` need to be wrapped to catch `OSError`. Ensure deep-copied returns are maintained. Key edge cases include handling duplicate adds and ensuring persistence after successful saves.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/knowledge_gaps.py",
+      "class_name": "KnowledgeGapStore",
+      "name": "add",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": ".items == before\nE       AssertionError: assert [{'id': 'g000...unt': 2, ...}] == [{'id': 'g000...unt': 1, ...}]\nE         \nE         At index 0 diff: {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 2, 'reason': 'no_local_source', 'session_id': 's2', 'research_id': '', 'first_seen': '2026-12-15T22:40:25', 'last_seen': '2026-12-15T22:40:25', 'proposed_at': '', 'dismissed_at': ''} != {'id': 'g0001', 'query': 'what is x', 'status': 'pending', 'count': 1, 'reason': 'no_local_source', 'session_id': '', 'research_id': '', 'first_seen': '2026-12-15T22:40:25', 'last_seen': '2026-12-15T22:40:25', 'proposed_at': '', 'dismissed_at': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v58_t1.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v58_t1.py::test_add_new_gap_save_failure_rolls_back - ...\nFAILED tests/test_cava_v58_t1.py::test_add_duplicate_save_failure_rolls_back\n2 failed, 1 passed in 0.55s\n",
+    "tests_passed": 1,
+    "tests_failed": 2
+  }
+}

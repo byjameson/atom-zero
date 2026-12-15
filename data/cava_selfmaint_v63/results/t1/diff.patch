@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index 56e273ce..5aca399e 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -389,7 +389,11 @@ class WeeklyReportArchive:
+                 })
+                 entries.append(item)
+             if counts["repaired"]:
+-                self._save()
++                try:
++                    self._save()
++                except OSError as e:
++                    self._reload()
++                    raise e
+             total = len(entries)
+             summary = {
+                 "total": total,

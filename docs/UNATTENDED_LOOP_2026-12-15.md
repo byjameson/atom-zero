@@ -138,3 +138,39 @@ session; no public port or firewall change was ever made:
   `tmp/colab_tunnel_key`, `.pub` and `colab_key_b64.txt` were deleted.
 - Colab: T4 runtime disconnected (`Reconnect T4` shown), notebook moved to
   trash via File -> Move to trash, and the tab closed.
+
+## Second VPS-relayed session (v58)
+
+A fresh Colab T4 runtime and VPS relay were prepared; the model was fetched
+again and loaded. The bounded session ran v58 only and stopped at
+`below-threshold`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v58", "passed": false}],
+ "stopped_reason": "below-threshold", "pass_rate": 0.0, "wall_seconds": 364.6}
+```
+
+The `--cleanup-cmd` hook ran automatically (`[cleanup] exit=0`, printed
+`NO_TUNNEL_PORT` and `0` authorized-keys entries) and deleted the local relay
+key files. The remaining validated packages (v59-v63) were not executed in
+that session because the threshold guard stopped it.
+
+## Second VPS-relayed session (v59-v63)
+
+The same runtime/server was re-tunnelled with a fresh ephemeral key and a new
+label (`colab-tunnel-v59`). The bounded session ran the five remaining
+validated packages:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v59", "passed": true},
+         {"gate": "cava_selfmaint_v60", "passed": true},
+         {"gate": "cava_selfmaint_v61", "passed": true},
+         {"gate": "cava_selfmaint_v62", "passed": true},
+         {"gate": "cava_selfmaint_v63", "passed": true}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 631.6}
+```
+
+All five passed (v62 needed two repair rounds, calls=4). Cleanup ran
+automatically (`[cleanup] exit=0`), VPS reported `NO_TUNNEL_PORT` and zero
+`colab-tunnel-v59` authorized-keys entries, and local key files were removed.
+Real-issue tally after v58-v63: **31/41** (v58 0/1, v59-v63 5/5).

@@ -1,0 +1,49 @@
+{
+  "gate": "cava_selfmaint_v58",
+  "base_commit": "d6e59be6",
+  "started_at": "2026-12-15T22:40:29",
+  "wall_seconds": 358.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 347.8,
+      "model_calls": 2,
+      "edit_steps": 2,
+      "errors": [
+        "RuntimeError: model request failed: timed out",
+        "ValueError: region block must contain statements, not a full function/class"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v58_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/knowledge_gaps.py:KnowledgeGapStore.add:find:self._save()",
+        "--preserve",
+        "self.items",
+        "--preserve",
+        "item",
+        "--preserve",
+        "_save",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "With gaps._save replaced by a function that raises OSError, gaps.add('what is x') and a duplicate add both raise and gaps.items equals its pre-call value. Reload from disk (self._reload()) and re-raise; do not swallow. Both self._save() call sites in add must be wrapped; keep deep-copied returns."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v58\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

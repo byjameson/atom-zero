@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ionError: assert [{'id': 'w000...kly.md', ...}] == [{'id': 'w000...kly.md', ...}]\nE         \nE         At index 0 diff: {'id': 'w0001', 'title': 'Weekly review - 2026-12-01 09:00', 'path': 'C:\\\\Users\\\\biris\\\\AppData\\\\Local\\\\Temp\\\\atomzero-sandbox-home-lsxp27a0\\\\pytest-of-biris\\\\pytest-0\\\\test_repair_save_failure_rolls0\\\\weekly.md', 'name': 'weekly.md', 'generated': '2026-12-01 09:00', 'exported_at': '2026-12-15T22:54:30', 'period_days': 7, 'tag': 'all', 'task_counts': {}, 'pending_gap_count': 0, 'recent_source_count': 0, 'entities': 0, 'connections': 0, 'size_bytes': 18, 'sha256': '9d920fe9519a7a1cc2eb9fab9cfe52eaa66466b3b3e038f7e0002be791527b5b', 'metadata_repaired_at':...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\ntests\\test_cava_v63_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v63_t1.py::test_repair_save_failure_rolls_back - Asser...\n1 failed, 1 passed in 0.58s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert archive.reports == reloaded.reports\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = {}\n        self._load()\n\n    def record(self, report, metadata):\n        # Implementation details...\n\n    def repair(self):\n        # Implementation details...\n        try:\n            self._save()\n        except OSError as e:\n            raise e\n        return summary, entries\n\n    def _save(self):\n        # Implementation details...\n\n    def _load(self):\n        # Implementation details...\n\n    def _reload(self):\n        # Implementation details...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `repair` method should handle the `OSError` raised by `_save` without swallowing it, and ensure that the metadata is rolled back to its previous state if an error occurs. The `repair` method should also reload the archive from disk after catching the exception to ensure consistency. The key edge cases include ensuring that the metadata is correctly rolled back and that the archive is reloaded properly after an `OSError`. The `repair` method should only replace the `self._save()` call with the exception handling"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:self._save()",
+      "raw": "``` ```python\n```python\ntry:\n    self._save()\nexcept OSError as e:\n    self._reload()\n    raise e\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.43s\n"
+    }
+  ],
+  "plan": "    assert archive.reports == reloaded.reports\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = {}\n        self._load()\n\n    def record(self, report, metadata):\n        # Implementation details...\n\n    def repair(self):\n        # Implementation details...\n        try:\n            self._save()\n        except OSError as e:\n            raise e\n        return summary, entries\n\n    def _save(self):\n        # Implementation details...\n\n    def _load(self):\n        # Implementation details...\n\n    def _reload(self):\n        # Implementation details...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `repair` method should handle the `OSError` raised by `_save` without swallowing it, and ensure that the metadata is rolled back to its previous state if an error occurs. The `repair` method should also reload the archive from disk after catching the exception to ensure consistency. The key edge cases include ensuring that the metadata is correctly rolled back and that the archive is reloaded properly after an `OSError`. The `repair` method should only replace the `self._save()` call with the exception handling",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "repair",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.40s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

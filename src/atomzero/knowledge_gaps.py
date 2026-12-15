@@ -95,7 +95,11 @@ class KnowledgeGapStore:
                     item["last_seen"] = _now()
                     if session_id:
                         item["session_id"] = session_id
-                    self._save()
+                    try:
+                        self._save()
+                    except Exception:
+                        self._reload()
+                        raise
                     return copy.deepcopy(item)
             item = {
                 "id": self._next_id(),
@@ -111,7 +115,11 @@ class KnowledgeGapStore:
                 "dismissed_at": "",
             }
             self.items.append(item)
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def get(self, item_id: str) -> dict:
@@ -159,7 +167,11 @@ class KnowledgeGapStore:
             item["resolved_at"] = _now()
             item.update({key: value for key, value in fields.items()
                          if value is not None})
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def mark_known(self, item_id: str, source: str = "") -> dict:
@@ -182,5 +194,9 @@ class KnowledgeGapStore:
                     f"cannot dismiss a {item.get('status')} gap")
             item["status"] = "dismissed"
             item["dismissed_at"] = _now()
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)

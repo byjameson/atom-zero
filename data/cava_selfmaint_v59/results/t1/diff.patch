@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/knowledge_gaps.py b/src/atomzero/knowledge_gaps.py
+index 5dc68e6d..39dcabec 100644
+--- a/src/atomzero/knowledge_gaps.py
++++ b/src/atomzero/knowledge_gaps.py
+@@ -159,7 +159,11 @@ class KnowledgeGapStore:
+             item["resolved_at"] = _now()
+             item.update({key: value for key, value in fields.items()
+                          if value is not None})
+-            self._save()
++            try:
++                self._save()
++            except OSError:
++                self._reload()
++                raise
+             return copy.deepcopy(item)
+ 
+     def mark_known(self, item_id: str, source: str = "") -> dict:

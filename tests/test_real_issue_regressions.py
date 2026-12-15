@@ -784,3 +784,113 @@ def test_knowledge_gap_mark_proposed_rolls_back_on_save_failure(
     else:
         raise AssertionError("save failure must propagate")
     assert gaps.items == before
+
+
+def test_knowledge_gap_add_rolls_back_both_save_paths(tmp_path, monkeypatch):
+    gaps = KnowledgeGapStore(tmp_path / "gaps.json")
+    before = copy.deepcopy(gaps.items)
+    monkeypatch.setattr(gaps, "_save", _raise_disk_full)
+    try:
+        gaps.add("what is x")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert gaps.items == before
+    monkeypatch.undo()
+    gaps.add("what is x")
+    before = copy.deepcopy(gaps.items)
+    monkeypatch.setattr(gaps, "_save", _raise_disk_full)
+    try:
+        gaps.add("  what is x  ")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("duplicate save failure must propagate")
+    assert gaps.items == before
+
+
+def test_knowledge_gap_resolve_rolls_back_on_save_failure(
+        tmp_path, monkeypatch):
+    gaps = KnowledgeGapStore(tmp_path / "gaps.json")
+    gap = gaps.add("what is x")
+    before = copy.deepcopy(gaps.items)
+    monkeypatch.setattr(gaps, "_save", _raise_disk_full)
+    try:
+        gaps.mark_known(gap["id"], "doc")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert gaps.items == before
+
+
+def test_knowledge_gap_dismiss_rolls_back_on_save_failure(
+        tmp_path, monkeypatch):
+    gaps = KnowledgeGapStore(tmp_path / "gaps.json")
+    gap = gaps.add("what is x")
+    before = copy.deepcopy(gaps.items)
+    monkeypatch.setattr(gaps, "_save", _raise_disk_full)
+    try:
+        gaps.dismiss(gap["id"])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert gaps.items == before
+
+
+def test_research_queue_recover_stale_rolls_back_on_save_failure(
+        tmp_path, monkeypatch):
+    path = tmp_path / "queue.json"
+    queue = ResearchQueue(path)
+    item = queue.add("Ankara")
+    queue.approve(item["id"])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data[0]["status"] = "running"
+    data[0]["started_at"] = "2000-01-01T00:00:00"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    queue._reload()
+    before = copy.deepcopy(queue.items)
+    monkeypatch.setattr(queue, "_save", _raise_disk_full)
+    try:
+        queue.recover_stale_running(60)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert queue.items == before
+
+
+def test_weekly_prune_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive.record(report, {"generated": "2026-12-01 09:00"})
+    report.unlink()
+    before = copy.deepcopy(archive.reports)
+    monkeypatch.setattr(archive, "_save", _raise_disk_full)
+    try:
+        archive.prune()
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert archive.reports == before
+
+
+def test_weekly_repair_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive.record(report, {"generated": "2026-12-01 09:00"})
+    report.write_text("# Weekly changed\n", encoding="utf-8")
+    before = copy.deepcopy(archive.reports)
+    monkeypatch.setattr(archive, "_save", _raise_disk_full)
+    try:
+        archive.repair()
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert archive.reports == before

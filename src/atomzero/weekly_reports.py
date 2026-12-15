@@ -250,7 +250,11 @@ class WeeklyReportArchive:
                     removed += 1
             if removed:
                 self.reports = kept
-                self._save()
+                try:
+                    self._save()
+                except Exception:
+                    self._reload()
+                    raise
             return removed
 
     def count(self, query: str = "", tag: str = "all") -> int:
@@ -389,7 +393,11 @@ class WeeklyReportArchive:
                 })
                 entries.append(item)
             if counts["repaired"]:
-                self._save()
+                try:
+                    self._save()
+                except Exception:
+                    self._reload()
+                    raise
             total = len(entries)
             summary = {
                 "total": total,

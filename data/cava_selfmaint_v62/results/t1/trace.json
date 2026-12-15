@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ave_failure_rolls_back(tmp_path, monkeypatch):\n        archive = _archive_with_missing(tmp_path)\n        before = copy.deepcopy(archive.reports)\n    \n        def boom():\n            raise OSError(\"disk full\")\n    \n        monkeypatch.setattr(archive, \"_save\", boom)\n        with pytest.raises(OSError):\n            archive.prune()\n>       assert archive.reports == before\nE       AssertionError: assert [] == [{'id': 'w000...kly.md', ...}]\nE         \nE         Right contains one more item: {'id': 'w0001', 'title': 'Weekly review - 2026-12-01 09:00', 'path': 'C:\\\\Users\\\\biris\\\\AppData\\\\Local\\\\Temp\\\\atomzero-sandbox-home-yb59t1o0\\\\pytest-of-biris\\\\pytest-0\\\\test_prune_save_failure_rolls_0\\\\weekly.md', 'name': 'weekly.md', ...}\nE         Use -v to get more diff\n\ntests\\test_cava_v62_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v62_t1.py::test_prune_save_failure_rolls_back - Assert...\n1 failed, 1 passed in 1.27s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert archive.list() == []\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = {}\n        self._load()\n\n    def record(self, report_path, metadata):\n        # Implementation details...\n\n    def prune(self):\n        removed_count = 0\n        for report_id, report_data in list(self.reports.items()):\n            if not Path(report_data['path']).exists():\n                del self.reports[report_id]\n                removed_count += 1\n        try:\n            self._save()\n        except OSError as e:\n            self._reload()\n            raise e\n        return removed_count\n\n    def _save(self):\n        # Implementation details...\n\n    def _load(self):\n        # Implementation details...\n\n    def _reload(self):\n        # Implementation details...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `prune` method should ensure that if `_save` fails, the changes made during the pruning process are rolled back. The current implementation already reloads the reports from disk after catching an `OSError` during `_save`, but it does not revert the changes made to `self.reports"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "prune",
+      "selector": "find:self._save()",
+      "raw": "``` ```python\n```python\ntry:\n    self._save()\nexcept OSError as e:\n    self.reports = before_state\n    self._reload()\n    raise e\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "prune",
+      "selector": "find:self._save()",
+      "passed": false,
+      "output": "at 0x00000131EC534090>\n\n    def prune(self) -> int:\n        \"\"\"Remove entries whose report file no longer exists.\"\"\"\n        with self._lock:\n            self._reload()\n            kept = []\n            removed = 0\n            for entry in self.reports:\n                raw = str(entry.get(\"path\", \"\") or \"\")\n                if raw and Path(raw).is_file():\n                    kept.append(entry)\n                else:\n                    removed += 1\n            if removed:\n                self.reports = kept\n                try:\n                    self._save()\n                except OSError as e:\n>                   self.reports = before_state\n                                   ^^^^^^^^^^^^\nE                   NameError: name 'before_state' is not defined\n\nsrc\\atomzero\\weekly_reports.py:256: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v62_t1.py::test_prune_save_failure_rolls_back - NameEr...\n1 failed, 1 passed in 1.37s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "prune",
+      "selector": "find:self._save()",
+      "raw": "``` ```python\n```python\n```python\ntry:\n    self._save()\nexcept OSError as e:\n    self.reports = before_state\n    self._reload()\n    raise e\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "> int:\n        \"\"\"Remove entries whose report file no longer exists.\"\"\"\n        with self._lock:\n            self._reload()\n            kept = []\n            removed = 0\n            for entry in self.reports:\n                raw = str(entry.get(\"path\", \"\") or \"\")\n                if raw and Path(raw).is_file():\n                    kept.append(entry)\n                else:\n                    removed += 1\n            if removed:\n                self.reports = kept\n                try:\n                    try:\n                        self._save()\n                    except OSError as e:\n>                       self.reports = before_state\n                                       ^^^^^^^^^^^^\nE                       NameError: name 'before_state' is not defined\n\nsrc\\atomzero\\weekly_reports.py:257: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v62_t1.py::test_prune_save_failure_rolls_back - NameEr...\n1 failed, 1 passed in 1.70s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "prune",
+      "selector": "find:self._save()",
+      "raw": "``` ```python\n```python\ntry:\n    before_state = copy.deepcopy(self.reports)\n    self._save()\nexcept OSError as e:\n    self.reports = before_state\n    self._reload()\n    raise e\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 1.24s\n",
+      "tests_passed": 2,
+      "tests_failed": 0
+    }
+  ],
+  "plan": "    assert archive.list() == []\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = {}\n        self._load()\n\n    def record(self, report_path, metadata):\n        # Implementation details...\n\n    def prune(self):\n        removed_count = 0\n        for report_id, report_data in list(self.reports.items()):\n            if not Path(report_data['path']).exists():\n                del self.reports[report_id]\n                removed_count += 1\n        try:\n            self._save()\n        except OSError as e:\n            self._reload()\n            raise e\n        return removed_count\n\n    def _save(self):\n        # Implementation details...\n\n    def _load(self):\n        # Implementation details...\n\n    def _reload(self):\n        # Implementation details...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `prune` method should ensure that if `_save` fails, the changes made during the pruning process are rolled back. The current implementation already reloads the reports from disk after catching an `OSError` during `_save`, but it does not revert the changes made to `self.reports",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "prune",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 1.24s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}
