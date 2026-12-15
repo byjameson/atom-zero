@@ -1,0 +1,46 @@
+{
+  "gate": "cava_harness_v42",
+  "base_commit": "e99c02e3",
+  "started_at": "2026-12-15T15:27:55",
+  "wall_seconds": 77.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "harness fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 67.3,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v42_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "research/cava_function_agent.py:extract_region_block:find:body = textwrap.dedent(",
+        "--preserve",
+        "_fenced_body",
+        "--preserve",
+        "textwrap.dedent",
+        "--preserve",
+        "ast.parse",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: extract_region_block('```python\\nfind:x = 1\\nreturn item\\n```') currently returns both lines; it must return 'return item'. Echo-only input must raise ValueError. Filter echo lines before ast.parse; keep _fenced_body, textwrap.dedent and the empty check. Replace only the body = textwrap.dedent(...) assignment. Returning the current statement unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 15,
+      "trace": "data\\cava_selfmaint_v42\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

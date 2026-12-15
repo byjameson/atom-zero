@@ -1,0 +1,15 @@
+diff --git a/research/cava_function_agent.py b/research/cava_function_agent.py
+index daad1bec..41f31b62 100644
+--- a/research/cava_function_agent.py
++++ b/research/cava_function_agent.py
+@@ -684,6 +684,10 @@ def _fenced_body(raw: str) -> str:
+ def extract_region_block(raw: str) -> str:
+     raw = _normalize_nested_fence(raw)
+     body = textwrap.dedent(_fenced_body(raw).replace("\ufeff", "")).strip()
++    lines = [line for line in body.splitlines() if not line.strip().startswith("find:")]
++    body = "\n".join(lines).strip()
++    if not body:
++        raise ValueError("empty region block")
+     if not body:
+         raise ValueError("empty region block")
+     try:

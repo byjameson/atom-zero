@@ -630,12 +630,18 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
             names = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", needle)
             target_name = names[0] if names else ""
             for stmt in ast.walk(node):
-                if not isinstance(stmt, ast.Assign) or stmt is node:
+                if not isinstance(stmt, (ast.Assign, ast.AnnAssign)) \
+                        or stmt is node:
                     continue
-                targets = []
-                for target in stmt.targets:
-                    targets.extend(item.id for item in ast.walk(target)
-                                   if isinstance(item, ast.Name))
+                if isinstance(stmt, ast.Assign):
+                    targets = [item.id for target in stmt.targets
+                               for item in ast.walk(target)
+                               if isinstance(item, ast.Name)]
+                else:
+                    targets = [item.id for item in ast.walk(stmt.target)
+                               if isinstance(item, ast.Name)]
+                    targets += [item.id for item in ast.walk(stmt.annotation)
+                                if isinstance(item, ast.Name)]
                 if target_name and target_name in targets:
                     matches.append((stmt.end_lineno - stmt.lineno,
                                     stmt.lineno, stmt))
@@ -683,7 +689,9 @@ def _fenced_body(raw: str) -> str:
 
 def extract_region_block(raw: str) -> str:
     raw = _normalize_nested_fence(raw)
-    body = textwrap.dedent(_fenced_body(raw).replace("\ufeff", "")).strip()
+    lines = [line for line in _fenced_body(raw).splitlines()
+             if not line.strip().startswith("find:")]
+    body = textwrap.dedent("\n".join(lines).replace("\ufeff", "")).strip()
     if not body:
         raise ValueError("empty region block")
     try:

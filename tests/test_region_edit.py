@@ -122,3 +122,13 @@ def test_region_stmt_skips_leading_docstring():
 '''
     assert region_source(source, "", "f", "stmt:1").strip() == "first = x"
     assert region_source(source, "", "f", "stmt:2").strip() == "return first"
+
+def test_region_source_reanchors_annotated_assignment_target():
+    source = """class C:
+    def view(self):
+        find:matches = json.loads("{}")
+        return {}
+"""
+    region = region_source(source, "C", "view",
+                           "find:matches = sort_tasks(")
+    assert region.startswith("find:matches")
