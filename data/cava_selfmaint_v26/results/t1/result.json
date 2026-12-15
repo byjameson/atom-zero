@@ -1,0 +1,29 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 101.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v26_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/claims.py:link_evidence:stmt:5",
+    "--preserve",
+    "claim_id",
+    "--preserve",
+    "support",
+    "--preserve",
+    "status",
+    "--preserve",
+    "evidence",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: for a claim with terms == ['alpha'], calling link_evidence([claim], [], min_coverage=0.45) and then appending to the returned item's terms must leave claim['terms'] == ['alpha']. Deep-copy the claim mapping before adding claim_id, text, support, status and evidence (for example via JSON round-trip in this module), or copy every nested mutable field. Do not copy with an unguarded .copy()/attribute call; guard non-mapping values with isinstance(..., dict) or preserve them unchanged. Preserve non-mapping claims with the existing {'text': text} fallback. Only replace the selected claim loop; do not alter scoring, evidence selection, statuses, IDs, or other functions. Do not mutate the input claims. Returning the current loop unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v26\\results\\t1\\trace.json"
+}

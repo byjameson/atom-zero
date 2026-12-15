@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/claims.py b/src/atomzero/claims.py
+index fb6faed7..3ef4bc2a 100644
+--- a/src/atomzero/claims.py
++++ b/src/atomzero/claims.py
+@@ -178,7 +178,7 @@ def link_evidence(claims: list[dict], hits: list[dict],
+             status = "supported"
+         else:
+             status = "weak"
+-        item = dict(claim) if isinstance(claim, dict) else {"text": text}
++        item = {k: v.copy() if isinstance(v, list) else v for k, v in claim.items()} if isinstance(claim, dict) else {"text": text}
+         item["claim_id"] = _claim_identifier(claim, index)
+         item["text"] = text
+         item["support"] = round(best_score, 4)

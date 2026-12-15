@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "src"))
 import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
+from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
@@ -267,3 +268,12 @@ def test_rerank_hits_early_return_copies_hits():
     assert result == hits[:1]
     result[0]["title"] = "MUTATED"
     assert hits[0]["title"] == "A"
+
+
+def test_link_evidence_copies_nested_claim_lists():
+    claim = {"text": "alpha beta", "terms": ["alpha"], "numbers": ["1"]}
+    result = link_evidence([claim], [], min_coverage=0.45)
+    result[0]["terms"].append("mutated")
+    result[0]["numbers"].append("2")
+    assert claim["terms"] == ["alpha"]
+    assert claim["numbers"] == ["1"]

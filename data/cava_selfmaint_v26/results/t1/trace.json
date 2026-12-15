@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ated'] == ['alpha']\nE         \nE         Left contains one more item: 'mutated'\nE         Use -v to get more diff\n\ntests\\test_cava_v26_t1.py:26: AssertionError\n_____________________ test_other_nested_lists_not_aliased _____________________\n\n    def test_other_nested_lists_not_aliased():\n        claim = _claim()\n        result = link_evidence([claim], [], min_coverage=0.45)\n        result[0][\"numbers\"].append(\"2\")\n        result[0][\"entities\"].append(\"Beta\")\n        result[0][\"codes\"].append(\"XY-2\")\n>       assert claim[\"numbers\"] == [\"1\"]\nE       AssertionError: assert ['1', '2'] == ['1']\nE         \nE         Left contains one more item: '2'\nE         Use -v to get more diff\n\ntests\\test_cava_v26_t1.py:35: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v26_t1.py::test_nested_claim_lists_are_not_aliased - A...\nFAILED tests/test_cava_v26_t1.py::test_other_nested_lists_not_aliased - Asser...\n2 failed, 2 passed in 1.03s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "The `link_evidence` function's claim loop must be modified to create deep copies of nested lists within each claim. This change should be implemented in the `link_evidence` function itself, specifically in the region where claims are processed. Key edge cases include ensuring that non-mapping claims retain their existing behavior and that empty `claims`/`hits` inputs behave as expected."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/claims.py",
+      "class_name": "",
+      "name": "link_evidence",
+      "selector": "stmt:5",
+      "raw": "```python\nfor index, claim in enumerate(claims or []):\n    text = _claim_text(claim)\n    terms = _query_terms(text)\n    codes = _identifier_terms(text)\n    best_score = 0.0\n    best_hit = None\n    for hit in hit_list:\n        chunk = str(hit.get(\"chunk\", \"\")).strip()\n        if not chunk:\n            continue\n        score = _support_score(terms, codes, _hit_context(hit))\n        if score > best_score:\n            best_score = score\n            best_hit = hit\n    evidence = None\n    if best_hit is not None and best_score > 0.0:\n        chunk = str(best_hit.get(\"chunk\", \"\"))\n        evidence = {\n            \"source\": best_hit.get(\"source\", \"\"),\n            \"title\": best_hit.get(\"title\", \"\"),\n            \"section\": best_hit.get(\"section\", \"\"),\n            \"page\": best_hit.get(\"page\"),\n            \"snippet\": best_snippet(\n                text, chunk, max_chars=MAX_EVIDENCE_CHARS),\n        }\n    if evidence is None:\n        status = \"unsupported\"\n    elif best_score >= threshold:\n        status = \"supported\"\n    else:\n        status = \"weak\"\n    item = {k: v.copy() if isinstance(v, list) else v for k, v in claim.items()} if isinstance(claim, dict) else {\"text\": text}\n    item[\"claim_id"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/claims.py",
+      "class_name": "",
+      "name": "link_evidence",
+      "selector": "stmt:5",
+      "passed": true,
+      "output": "....                                                                     [100%]\n4 passed in 0.68s\n"
+    }
+  ],
+  "plan": "The `link_evidence` function's claim loop must be modified to create deep copies of nested lists within each claim. This change should be implemented in the `link_evidence` function itself, specifically in the region where claims are processed. Key edge cases include ensuring that non-mapping claims retain their existing behavior and that empty `claims`/`hits` inputs behave as expected.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/claims.py",
+      "class_name": "",
+      "name": "link_evidence",
+      "selector": "stmt:5"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "....                                                                     [100%]\n4 passed in 0.65s\n",
+    "tests_passed": 4,
+    "tests_failed": 0
+  }
+}

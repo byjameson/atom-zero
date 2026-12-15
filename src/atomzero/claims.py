@@ -178,7 +178,8 @@ def link_evidence(claims: list[dict], hits: list[dict],
             status = "supported"
         else:
             status = "weak"
-        item = dict(claim) if isinstance(claim, dict) else {"text": text}
+        item = (json.loads(json.dumps(claim))
+                if isinstance(claim, dict) else {"text": text})
         item["claim_id"] = _claim_identifier(claim, index)
         item["text"] = text
         item["support"] = round(best_score, 4)
