@@ -1,0 +1,26 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index f921f830..aaf09f79 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -476,7 +476,7 @@ def extractive_summary(chunks: list[str], max_sentences: int = 5,
+                 "method": "extractive", "candidates": len(sentences)}
+     frequency = Counter(
+         word for word in re.findall(r"[^\W_]+", text.lower())
+-        if len(word) > 2 and word not in STOPWORDS)
++        if len(word) > 2 and word not in TURKISH_STOPWORDS)
+     scores = []
+     for index, sentence in enumerate(sentences):
+         terms = _query_terms(sentence)
+@@ -493,7 +493,11 @@ def extractive_summary(chunks: list[str], max_sentences: int = 5,
+                key=lambda i: (-scores[i], i))[:max_sentences])
+     selected = [sentences[index] for index in chosen]
+     summary = " ".join(selected)
+-    return {"text": summary[:max_chars], "sentences": selected,
++    truncated_summary = summary[:max_chars].rsplit(' ', 1)[0] if len(summary) > max_chars else summary
++    truncated_sentences = [sentence for sentence in selected if sentence in truncated_summary]
++    if not truncated_sentences and selected:
++        truncated_sentences = [selected[0][:max_chars]]
++    return {"text": truncated_summary, "sentences": truncated_sentences,
+             "method": "extractive", "candidates": len(sentences)}
+ 
+ 

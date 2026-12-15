@@ -1,0 +1,19 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 520.0,
+  "model_calls": 4,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: function body unchanged"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v16_t1.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/doc_memory.py:extractive_summary"
+  ],
+  "diff_lines": 26,
+  "trace": "data\\cava_selfmaint_v16\\results\\t1\\trace.json"
+}

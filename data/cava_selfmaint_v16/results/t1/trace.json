@@ -1,0 +1,80 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "_____________________\n\n    def test_more_sentences_than_limit():\n        chunks = [\"Alpha beta gamma. Delta epsilon zeta. \"\n                  \"Eta theta iota. Iota kappa lambda.\"]\n        result = extractive_summary(chunks, max_sentences=2, max_chars=30)\n        assert len(result[\"text\"]) <= 30\n>       assert result[\"text\"] == \" \".join(result[\"sentences\"])\nE       AssertionError: assert 'Eta theta io...ota kappa lam' == 'Eta theta io...kappa lambda.'\nE         \nE         - Eta theta iota. Iota kappa lambda.\nE         ?                               ----\nE         + Eta theta iota. Iota kappa lam\n\ntests\\test_cava_v16_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v16_t1.py::test_truncated_summary_matches_sentences - ...\nFAILED tests/test_cava_v16_t1.py::test_first_sentence_truncated - AssertionEr...\nFAILED tests/test_cava_v16_t1.py::test_more_sentences_than_limit - AssertionE...\n3 failed, 1 passed in 0.92s\n",
+      "tests_passed": 1,
+      "tests_failed": 3
+    },
+    {
+      "phase": "plan",
+      "text": "The `extractive_summary` function in `src/atomzero/doc_memory.py` must be modified to ensure that the `text` field equals the concatenation of the `sentences` list and does not exceed `max_chars`. Additionally, the function should filter out any sentences from the `sentences` list that are not present in the `text` due to character limitations. The key edge cases to consider are when the first selected sentence alone exceeds `max_chars`, ensuring only a truncated version of that sentence is included, and maintaining the behavior when no truncation is needed."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary(chunks: list[str], max_sentences: int = 5,\n                       max_chars: int = 1200) -> dict:\n    \"\"\"Return an extractive summary without generating new facts.\n\n    Sentences are scored by content-word frequency, with a mild early-position\n    bonus and a length penalty. The selected sentences are returned in their\n    original order, so the summary reads like the source rather than a bag of\n    quotes.\n    \"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 5\n    max_sentences = max(1, min(max_sentences, 20))\n    text = \"\\n\".join(str(chunk) for chunk in chunks if str(chunk).strip())\n    if not text:\n        return {\"text\": \"\", \"sentences\": [], \"method\": \"extractive\",\n                \"candidates\": "
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary",
+      "passed": false,
+      "output": "6_t1.py:23: AssertionError\n_______________________ test_more_sentences_than_limit ________________________\n\n    def test_more_sentences_than_limit():\n        chunks = [\"Alpha beta gamma. Delta epsilon zeta. \"\n                  \"Eta theta iota. Iota kappa lambda.\"]\n        result = extractive_summary(chunks, max_sentences=2, max_chars=30)\n        assert len(result[\"text\"]) <= 30\n>       assert result[\"text\"] == \" \".join(result[\"sentences\"])\nE       AssertionError: assert 'Eta theta iota. Iota kappa' == 'Eta theta iota.'\nE         \nE         - Eta theta iota.\nE         + Eta theta iota. Iota kappa\n\ntests\\test_cava_v16_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v16_t1.py::test_truncated_summary_matches_sentences - ...\nFAILED tests/test_cava_v16_t1.py::test_first_sentence_truncated - AssertionEr...\nFAILED tests/test_cava_v16_t1.py::test_more_sentences_than_limit - AssertionE...\n3 failed, 1 passed in 0.95s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary(chunks: list[str], max_sentences: int = 5,\n                       max_chars: int = 1200) -> dict:\n    \"\"\"Return an extractive summary without generating new facts.\n\n    Sentences are scored by content-word frequency, with a mild early-position\n    bonus and a length penalty. The selected sentences are returned in their\n    original order, so the summary reads like the source rather than a bag of\n    quotes.\n    \"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 5\n    max_sentences = max(1, min(max_sentences, 20))\n    text = \"\\n\".join(str(chunk) for chunk in chunks if str(chunk).strip())\n    if not text:\n        return {\"text\": \"\", \"sentences\": [], \"method\": \"extractive\",\n                \"candidates\": "
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "6_t1.py:23: AssertionError\n_______________________ test_more_sentences_than_limit ________________________\n\n    def test_more_sentences_than_limit():\n        chunks = [\"Alpha beta gamma. Delta epsilon zeta. \"\n                  \"Eta theta iota. Iota kappa lambda.\"]\n        result = extractive_summary(chunks, max_sentences=2, max_chars=30)\n        assert len(result[\"text\"]) <= 30\n>       assert result[\"text\"] == \" \".join(result[\"sentences\"])\nE       AssertionError: assert 'Eta theta iota. Iota kappa' == 'Eta theta iota.'\nE         \nE         - Eta theta iota.\nE         + Eta theta iota. Iota kappa\n\ntests\\test_cava_v16_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v16_t1.py::test_truncated_summary_matches_sentences - ...\nFAILED tests/test_cava_v16_t1.py::test_first_sentence_truncated - AssertionEr...\nFAILED tests/test_cava_v16_t1.py::test_more_sentences_than_limit - AssertionE...\n3 failed, 1 passed in 0.91s\n",
+      "tests_passed": 1,
+      "tests_failed": 3
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport array\nimport hashlib\nimport json\nimport math\nimport re\nimport sqlite3\nimport threading\nimport time\nimport zlib\nfrom collections import Counter\nfrom pathlib import Path\nfrom atomzero.morphology import (\n    TURKISH_STOPWORDS, looks_turkish, skeleton, turkish_lower, variants)\nfrom atomzero.citation_gate import citation_gate_from_env\n\ndef extractive_summary(chunks: list[str], max_sentences: int = 5,\n                       max_chars: int = 1200) -> dict:\n    \"\"\"Return an extractive summary without generating new facts.\n\n    Sentences are scored by content-word frequency, with a mild early-position\n    bonus and a length penalty. The selected sentences are returned in their\n    original order, so the summary reads like the source rather than a bag of\n    quotes.\n    \"\"\"\n    try:\n        max_sentences = int(max_sentences)\n    except (TypeError, ValueError):\n        max_sentences = 5\n    max_sentences = max(1, min(max_sentences, 20))\n    text = \"\\n\".join(str(chunk) for chunk in chunks if str(chunk).strip())\n    if not text:\n        return {\"text\": \"\", \"sentences\": [], \"method\": \"extractive\",\n                \"candidates\": "
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "6_t1.py:23: AssertionError\n_______________________ test_more_sentences_than_limit ________________________\n\n    def test_more_sentences_than_limit():\n        chunks = [\"Alpha beta gamma. Delta epsilon zeta. \"\n                  \"Eta theta iota. Iota kappa lambda.\"]\n        result = extractive_summary(chunks, max_sentences=2, max_chars=30)\n        assert len(result[\"text\"]) <= 30\n>       assert result[\"text\"] == \" \".join(result[\"sentences\"])\nE       AssertionError: assert 'Eta theta iota. Iota kappa' == 'Eta theta iota.'\nE         \nE         - Eta theta iota.\nE         + Eta theta iota. Iota kappa\n\ntests\\test_cava_v16_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v16_t1.py::test_truncated_summary_matches_sentences - ...\nFAILED tests/test_cava_v16_t1.py::test_first_sentence_truncated - AssertionEr...\nFAILED tests/test_cava_v16_t1.py::test_more_sentences_than_limit - AssertionE...\n3 failed, 1 passed in 0.90s\n",
+      "tests_passed": 1,
+      "tests_failed": 3
+    }
+  ],
+  "plan": "The `extractive_summary` function in `src/atomzero/doc_memory.py` must be modified to ensure that the `text` field equals the concatenation of the `sentences` list and does not exceed `max_chars`. Additionally, the function should filter out any sentences from the `sentences` list that are not present in the `text` due to character limitations. The key edge cases to consider are when the first selected sentence alone exceeds `max_chars`, ensuring only a truncated version of that sentence is included, and maintaining the behavior when no truncation is needed.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/doc_memory.py",
+      "name": "extractive_summary"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "6_t1.py:23: AssertionError\n_______________________ test_more_sentences_than_limit ________________________\n\n    def test_more_sentences_than_limit():\n        chunks = [\"Alpha beta gamma. Delta epsilon zeta. \"\n                  \"Eta theta iota. Iota kappa lambda.\"]\n        result = extractive_summary(chunks, max_sentences=2, max_chars=30)\n        assert len(result[\"text\"]) <= 30\n>       assert result[\"text\"] == \" \".join(result[\"sentences\"])\nE       AssertionError: assert 'Eta theta iota. Iota kappa' == 'Eta theta iota.'\nE         \nE         - Eta theta iota.\nE         + Eta theta iota. Iota kappa\n\ntests\\test_cava_v16_t1.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v16_t1.py::test_truncated_summary_matches_sentences - ...\nFAILED tests/test_cava_v16_t1.py::test_first_sentence_truncated - AssertionEr...\nFAILED tests/test_cava_v16_t1.py::test_more_sentences_than_limit - AssertionE...\n3 failed, 1 passed in 0.90s\n",
+    "tests_passed": 1,
+    "tests_failed": 3
+  }
+}
