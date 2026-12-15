@@ -127,3 +127,12 @@ Six draft attempts: **2/6 reach base-fail, 2/6 accepted with human edits, 0/6
 accepted unchanged** (v48 queue, v49 delete). The batch of three (v49-v51)
 produced 0/3 and drove the robustness fixes above; the v49 retry with the
 stricter prompt then reached base-fail on round 0.
+
+## Scale measurement (v50-v54)
+
+With the tightened prompt, five fresh candidates were drafted in one session:
+**4/5 reached base-fail on round 0** (v50 keep, v52 feedback reject, v53
+research approve, v54 feedback approve); v51 prune hit a model read timeout.
+Cumulative: **6/11 attempts reach base-fail; 2 invalid; 2 timeouts; 0 accepted
+unchanged** (every accepted draft still needs a human review pass). v50 is the
+first package executed through `research/unattended_loop.py`.

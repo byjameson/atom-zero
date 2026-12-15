@@ -51,3 +51,18 @@ packages. There is none right now (43+ consumed), so the scheduler is tested
 but has not yet executed an unattended gate sequence. The next step is to
 prepare two or three fresh v50+ packages (drafting column + human reference)
 and run them through this scheduler in one bounded session.
+
+## First real scheduled session (v50)
+
+`unattended_loop.py --gates cava_selfmaint_v50 --threshold 0.8
+--max-failures 2` ran one validated fresh package end to end:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v50", "passed": true,
+           "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 110.1}
+```
+
+The scheduler validated the package, ran the gate, checked the threshold and
+wrote the summary. The queue was still chosen by a human and contained one
+gate; a multi-gate bounded session is the next step.

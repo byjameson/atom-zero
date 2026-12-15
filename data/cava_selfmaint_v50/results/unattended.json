@@ -1,0 +1,13 @@
+{
+  "ran": [
+    {
+      "gate": "cava_selfmaint_v50",
+      "passed": true,
+      "passed_tasks": 1,
+      "total": 1
+    }
+  ],
+  "stopped_reason": "completed",
+  "pass_rate": 1.0,
+  "wall_seconds": 110.1
+}

@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index b1f1ceb4..89921d55 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -229,7 +229,11 @@ class WeeklyReportArchive:
+             kept, removed = self._keep_split(limit)
+             if removed:
+                 self.reports = kept
+-                self._save()
++                try:
++                    self._save()
++                except OSError:
++                    self._reload()
++                    raise
+             return len(removed)
+ 
+     def prune(self) -> int:

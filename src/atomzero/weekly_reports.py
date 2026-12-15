@@ -229,7 +229,11 @@ class WeeklyReportArchive:
             kept, removed = self._keep_split(limit)
             if removed:
                 self.reports = kept
-                self._save()
+                try:
+                    self._save()
+                except Exception:
+                    self._reload()
+                    raise
             return len(removed)
 
     def prune(self) -> int:

@@ -687,3 +687,25 @@ def test_weekly_report_delete_rolls_back_on_save_failure(tmp_path, monkeypatch):
     else:
         raise AssertionError("save failure must propagate")
     assert archive.reports == before
+
+def test_weekly_report_keep_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    for index in range(2):
+        report = tmp_path / f"weekly{index}.md"
+        report.write_text("# Weekly\n", encoding="utf-8")
+        archive.record(
+            report, {"generated": f"2026-12-0{index + 1} 09:00"},
+            exported_at=f"2026-12-0{index + 1}T10:00:00")
+    before = copy.deepcopy(archive.reports)
+
+    def boom():
+        raise OSError("disk full")
+
+    monkeypatch.setattr(archive, "_save", boom)
+    try:
+        archive.keep(1)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert archive.reports == before

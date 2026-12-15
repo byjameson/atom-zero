@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": " test_keep_failure(tmp_path, monkeypatch):\n        archive = _archive(tmp_path)\n        before = copy.deepcopy(archive.reports)\n    \n        def boom():\n            raise OSError(\"disk full\")\n    \n        monkeypatch.setattr(archive, \"_save\", boom)\n        with pytest.raises(OSError):\n            archive.keep(1)\n>       assert archive.reports == before\nE       AssertionError: assert [{'id': 'w000...ly1.md', ...}] == [{'id': 'w000...ly0.md', ...}]\nE         \nE         Right contains one more item: {'id': 'w0001', 'title': 'Weekly review - 2026-12-01 09:00', 'path': 'C:\\\\Users\\\\biris\\\\AppData\\\\Local\\\\Temp\\\\atomzero-sandbox-home-yxte7ehz\\\\pytest-of-biris\\\\pytest-0\\\\test_keep_failure0\\\\weekly0.md', 'name': 'weekly0.md', ...}\nE         Use -v to get more diff\n\ntests\\test_cava_v50_t1.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v50_t1.py::test_keep_failure - AssertionError: assert ...\n1 failed, 1 passed in 0.58s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert fresh.reports[0][\"generated\"] == \"2026-12-02 09:00\"\n\n\nCode:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = []\n        self._load()\n\n    def record(self, report, metadata, exported_at=None):\n        # Implementation details omitted\n        pass\n\n    def keep(self, count):\n        self.reports.sort(key=lambda x: x[\"generated\"], reverse=True)\n        self.reports = self.reports[:count]\n        self._save()\n        return len(self.reports)\n\n    def _save(self):\n        # Implementation details omitted\n        pass\n\n    def _load(self):\n        # Implementation details omitted\n        pass\n\n    def _reload(self):\n        # Implementation details omitted\n        pass\n```\n\nTo fix the issue, wrap the `self._save()` call in a try/except block within the `keep` method. If an exception occurs during the save operation, restore `self.reports` to its previous state by calling `self._reload()` and then re-raise the exception. This ensures that the in-memory state of `self.reports` is consistent with"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "keep",
+      "selector": "find:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n```python\n```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "keep",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 1.01s\n"
+    }
+  ],
+  "plan": "    assert fresh.reports[0][\"generated\"] == \"2026-12-02 09:00\"\n\n\nCode:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = []\n        self._load()\n\n    def record(self, report, metadata, exported_at=None):\n        # Implementation details omitted\n        pass\n\n    def keep(self, count):\n        self.reports.sort(key=lambda x: x[\"generated\"], reverse=True)\n        self.reports = self.reports[:count]\n        self._save()\n        return len(self.reports)\n\n    def _save(self):\n        # Implementation details omitted\n        pass\n\n    def _load(self):\n        # Implementation details omitted\n        pass\n\n    def _reload(self):\n        # Implementation details omitted\n        pass\n```\n\nTo fix the issue, wrap the `self._save()` call in a try/except block within the `keep` method. If an exception occurs during the save operation, restore `self.reports` to its previous state by calling `self._reload()` and then re-raise the exception. This ensures that the in-memory state of `self.reports` is consistent with",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "keep",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.99s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}
