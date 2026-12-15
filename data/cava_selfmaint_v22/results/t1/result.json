@@ -1,0 +1,30 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 498.0,
+  "model_calls": 10,
+  "edit_steps": 8,
+  "errors": [
+    "ValueError: collateral change: preserved token missing: weights_changed, promoted_at, candidate_id",
+    "ValueError: collateral change: preserved token missing: weights_changed, promoted_at, candidate_id",
+    "ValueError: collateral change: preserved token missing: weights_changed, promoted_at, candidate_id",
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v22_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/adapter_candidates.py:promote_candidate:stmt:24",
+    "--preserve",
+    "weights_changed",
+    "--preserve",
+    "promoted_at",
+    "--preserve",
+    "candidate_id",
+    "--contract",
+    "Exact failing assertion: promote_candidate(candidate, gate, adapter_dir, active_file, now=datetime(2026, 12, 15, 10, 0)) must not raise TypeError; it must return promoted_at == '2026-12-15T10:00:00Z' and write that string into the active JSON file. promoted_at must always be a string: format a datetime-like value with %Y-%m-%dT%H:%M:%SZ, pass a string unchanged, and use time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()) when now is falsy. Only replace the stamp statement; keep gate validation, record keys, previous handling, writes and other functions. Do not mutate candidate or gate. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v22\\results\\t1\\trace.json"
+}

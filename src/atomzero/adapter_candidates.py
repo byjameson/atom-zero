@@ -923,7 +923,9 @@ def promote_candidate(candidate, gate, adapter_dir, active_file,
                 target.read_text(encoding="utf-8")).get("path", ""))
         except (OSError, json.JSONDecodeError):
             previous = ""
-    stamp = now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    stamp = (now.strftime("%Y-%m-%dT%H:%M:%SZ")
+             if hasattr(now, "strftime")
+             else str(now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
     record = {
         "path": str(adapter_path),
         "candidate_id": candidate_id,

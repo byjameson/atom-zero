@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/adapter_candidates.py b/src/atomzero/adapter_candidates.py
+index 47dad631..ef04f8a8 100644
+--- a/src/atomzero/adapter_candidates.py
++++ b/src/atomzero/adapter_candidates.py
+@@ -923,7 +923,7 @@ def promote_candidate(candidate, gate, adapter_dir, active_file,
+                 target.read_text(encoding="utf-8")).get("path", ""))
+         except (OSError, json.JSONDecodeError):
+             previous = ""
+-    stamp = now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
++    stamp = now.isoformat() if isinstance(now, datetime) else (now or datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))
+     record = {
+         "path": str(adapter_path),
+         "candidate_id": candidate_id,

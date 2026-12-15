@@ -4,6 +4,7 @@ These fixes were human-reviewed from the gate traces; they are not an agent
 capability claim.
 """
 import copy
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -14,6 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
+from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
@@ -201,3 +203,21 @@ def test_build_briefing_datetime_now_uses_string_stamp():
         None, None, now=datetime(2026, 11, 22, 9, 0))
     assert brief["generated"] == "2026-11-22 09:00"
     assert brief["text"].splitlines()[0] == "Daily brief - 2026-11-22 09:00"
+
+
+def test_promote_candidate_datetime_now_is_json_string(tmp_path):
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    (adapter / "adapter.pt").write_bytes(b"weights")
+    candidate = {"metadata": {"candidate_id": "cand-reg",
+                              "family_separation": True}}
+    gate = {"status": "pass", "ok": True, "promotable": True,
+            "reasons": ["content_loss_improved", "content_ppl_not_worse",
+                        "exact_match_ok", "key_copy_ok"]}
+    active = tmp_path / "active.json"
+    record = promote_candidate(
+        candidate, gate, adapter, active,
+        now=datetime(2026, 12, 15, 10, 0))
+    assert record["promoted_at"] == "2026-12-15T10:00:00Z"
+    saved = json.loads(active.read_text(encoding="utf-8"))
+    assert saved["promoted_at"] == "2026-12-15T10:00:00Z"
