@@ -86,3 +86,12 @@ def test_cleanup_runs_when_runner_raises(monkeypatch):
     else:
         raise AssertionError("runner error must propagate")
     assert cleaned == [True]
+
+def test_all_blocked_marks_no_runnable(monkeypatch):
+    monkeypatch.setattr(loop, "validate", lambda gate: ["already consumed"])
+    result = loop.run_session([DummyGate("a")], "http://fake",
+                              run_fn=lambda gate, url: _ok(),
+                              notify=lambda *_: None)
+    assert result.stopped_reason == "no-runnable"
+    assert result.ran[0]["blocked"] == "already consumed"
+    assert result.pass_rate == 0.0

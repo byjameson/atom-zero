@@ -57,8 +57,9 @@ def run_session(gates: list, url: str, threshold: float = 0.8,
                         "total": summary.get("total")})
             consecutive_failures = 0 if passed else consecutive_failures + 1
             notify(f"[run] {gate.name}: passed={bool(passed)}")
-            if ran and (sum(1 for row in ran if row["passed"]) / len(ran)
-                        < threshold):
+            executed = [row for row in ran if "blocked" not in row]
+            if executed and (sum(1 for row in executed if row["passed"])
+                             / len(executed) < threshold):
                 stopped_reason = "below-threshold"
                 break
             if consecutive_failures >= max_failures:
@@ -67,8 +68,11 @@ def run_session(gates: list, url: str, threshold: float = 0.8,
     finally:
         if cleanup is not None:
             cleanup()
-    pass_rate = (sum(1 for row in ran if row["passed"]) / len(ran)
-                 if ran else 0.0)
+    executed = [row for row in ran if "blocked" not in row]
+    if not executed:
+        stopped_reason = "no-runnable"
+    pass_rate = (sum(1 for row in executed if row["passed"]) / len(executed)
+                 if executed else 0.0)
     return SessionResult(ran, stopped_reason, pass_rate)
 
 

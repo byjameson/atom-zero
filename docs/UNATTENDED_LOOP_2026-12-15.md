@@ -1,0 +1,53 @@
+# Bounded unattended gate runner (2026-12-15)
+
+`research/unattended_loop.py` is the scheduler skeleton for an unattended
+loop. It only runs **already pre-registered, validated** gate packages; it
+never authors tasks, never edits the product and never bypasses a consumed-gate
+check.
+
+## Behaviour
+
+- Discovers gates from `data/` and `docs/` through `research/gate_loop.py`.
+- Refuses a gate with any validation problem (missing files, consumed gate).
+- Runs each runnable gate once through `gate_loop.run_gate`.
+- Stops with `below-threshold` when the executed-gate pass rate drops below
+  `--threshold` (default 0.8).
+- Stops with `too-many-failures` after `--max-failures` consecutive failures
+  (default 2).
+- Always calls the cleanup callback in `finally` (tests pin that it runs even
+  when the runner raises).
+- Skipped gates do not count in the pass rate; an all-skipped session ends
+  with `no-runnable`.
+- `--out` writes the session summary as JSON.
+
+## Commands
+
+```
+python research/unattended_loop.py --gates cava_selfmaint_v49,v48 \
+    --url https://host/generate --threshold 0.8 --max-failures 2
+```
+
+## Tests (`tests/test_unattended_loop.py`, 5 passed)
+
+- threshold stop after the first failure,
+- consecutive-failure stop,
+- completed session with cleanup,
+- cleanup still runs when the runner raises,
+- all-blocked session -> `no-runnable`.
+
+## Dry run against the current tree
+
+Every gate package is consumed, so the runner correctly refuses to re-run one:
+
+```
+[skip] cava_selfmaint_v49: already consumed (summary.json exists)
+{"ran": [...], "stopped_reason": "no-runnable", "pass_rate": 0.0}
+```
+
+## Honest gap
+
+A **real** bounded unattended session needs a queue of fresh, validated gate
+packages. There is none right now (43+ consumed), so the scheduler is tested
+but has not yet executed an unattended gate sequence. The next step is to
+prepare two or three fresh v50+ packages (drafting column + human reference)
+and run them through this scheduler in one bounded session.
