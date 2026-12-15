@@ -941,7 +941,8 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
     old_source = function_source(old_text, name, class_name)
     if preserve:
         missing = [item for item in preserve
-                   if not _has_token(new_source, item)]
+                   if _has_token(old_source, item)
+                   and not _has_token(new_source, item)]
         if missing:
             raise ValueError(
                 "collateral change: preserved token missing: "

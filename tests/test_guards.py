@@ -117,6 +117,14 @@ def test_guard_attr_allows_guarded_copy_and_dict_fallback(tmp_path):
     assert "dict(review.get" in new_text
 
 
+def test_preserve_only_requires_tokens_present_in_old_function(tmp_path):
+    _setup(tmp_path, "f", OLD)
+    new_text = apply_edit(
+        tmp_path, "replace", "m.py", "f", "", BOTH_CHANGED,
+        preserve=("task_counts",))
+    assert "return x + 1" in new_text
+
+
 def test_build_prompt_includes_task_specific_contract():
     prompt = build_prompt(
         "replace", "m.py", "f", "", "issue", "plan", "", OLD, "",
