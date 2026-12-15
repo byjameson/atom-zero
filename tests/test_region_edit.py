@@ -59,6 +59,38 @@ def test_region_source_selects_last_return():
     assert source.startswith("return text[:max_chars]")
 
 
+def test_region_source_find_last_and_find_nth_select_matching_statement():
+    source = '''class C:
+    def run(self):
+        x = 1
+        x = 2
+        x = 3
+'''
+    assert region_source(source, "C", "run", "find:x =").strip() == "x = 1"
+    assert region_source(source, "C", "run", "find_last:x =").strip() == "x = 3"
+    assert region_source(source, "C", "run", "find_nth:2:x =").strip() == "x = 2"
+
+
+def test_region_source_find_nth_rejects_bad_indexes():
+    source = '''class C:
+    def run(self):
+        x = 1
+        x = 2
+'''
+    with pytest.raises(ValueError):
+        region_source(source, "C", "run", "find_nth:3:x =")
+    with pytest.raises(ValueError):
+        region_source(source, "C", "run", "find_nth:0:x =")
+    with pytest.raises(ValueError):
+        region_source(source, "C", "run", "find_nth:x =")
+
+
+def test_parse_region_targets_keeps_colons_in_nth_selector():
+    assert parse_region_targets(
+        ["m.py:C.run:find_nth:2:self._save()"]) == [
+        ("m.py", "C", "run", "find_nth:2:self._save()")]
+
+
 def test_replace_region_preserves_class_and_compiles(tmp_path):
     (tmp_path / "m.py").write_text(OLD, encoding="utf-8")
     new_text = apply_edit(

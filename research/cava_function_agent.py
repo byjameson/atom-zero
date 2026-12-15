@@ -614,10 +614,25 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
             raise ValueError(f"no return statement in {name}")
         return matches[-1]
     kind, _, raw_index = selector.partition(":")
-    if kind == "find":
-        needle = selector.split(":", 1)[1].strip()
+    if kind in ("find", "find_last", "find_nth"):
+        index = None
+        if kind == "find":
+            needle = selector.split(":", 1)[1].strip()
+        elif kind == "find_last":
+            needle = selector.split(":", 1)[1].strip()
+        else:
+            rest = selector.split(":", 1)[1]
+            raw_number, sep, needle = rest.partition(":")
+            needle = needle.strip()
+            if not sep:
+                raise ValueError(
+                    "find_nth selector requires find_nth:<n>:<text>")
+            if not raw_number.strip().isdigit():
+                raise ValueError(
+                    "find_nth selector requires a positive integer index")
+            index = int(raw_number.strip())
         if not needle:
-            raise ValueError("find selector requires a statement substring")
+            raise ValueError(f"{kind} selector requires a statement substring")
         matches = []
         for stmt in ast.walk(node):
             if not isinstance(stmt, ast.stmt) or stmt is node:
@@ -647,7 +662,15 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
                                     stmt.lineno, stmt))
         if not matches:
             raise ValueError(f"statement not found for selector: {selector}")
-        return min(matches, key=lambda row: (row[0], row[1]))[2]
+        ordered = sorted(matches, key=lambda row: (row[0], row[1]))
+        shortest = [row for row in ordered if row[0] == ordered[0][0]]
+        if kind == "find":
+            return shortest[0][2]
+        if kind == "find_last":
+            return shortest[-1][2]
+        if not 1 <= index <= len(shortest):
+            raise ValueError(f"region index out of range: {selector}")
+        return shortest[index - 1][2]
     if kind == "stmt":
         index = int(raw_index)
         statements = list(body)
