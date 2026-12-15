@@ -127,22 +127,23 @@ def test_weekly_review_aggregates_tasks_sources_gaps_and_graph(tmp_path):
     docs.add_text("old.txt", "An old note.", title="Old")
     docs.con.execute(
         "UPDATE doc_meta SET created = ? WHERE source = 'old.txt'",
-        (str(int(time.time()) - 10 * 86400),))
+        (str(int(datetime(2026, 11, 12, 9, 0).timestamp())),))
     docs.con.commit()
     gaps = KnowledgeGapStore(tmp_path / "gaps.json")
     gaps.add("What is the warranty claim deadline?")
-    now = datetime.now()
+    review_now = datetime(2026, 11, 22, 9, 0)
     session = {"tasks": [
         {"id": 1, "text": "open task", "status": "open",
-         "created": now.strftime("%Y-%m-%dT%H:%M:%S"), "completed": "",
-         "tags": ["work"]},
+         "created": review_now.strftime("%Y-%m-%dT%H:%M:%S"),
+         "completed": "", "tags": ["work"]},
         {"id": 2, "text": "recent task", "status": "done",
-         "created": now.strftime("%Y-%m-%dT%H:%M:%S"),
-         "completed": now.strftime("%Y-%m-%dT%H:%M:%S"),
+         "created": review_now.strftime("%Y-%m-%dT%H:%M:%S"),
+         "completed": review_now.strftime("%Y-%m-%dT%H:%M:%S"),
          "tags": ["work", "finance"]},
         {"id": 3, "text": "old task", "status": "done",
-         "created": (now - timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%S"),
-         "completed": (now - timedelta(days=10)).strftime(
+         "created": (review_now - timedelta(days=10)).strftime(
+             "%Y-%m-%dT%H:%M:%S"),
+         "completed": (review_now - timedelta(days=10)).strftime(
              "%Y-%m-%dT%H:%M:%S"),
          "tags": ["archive"]},
     ]}
