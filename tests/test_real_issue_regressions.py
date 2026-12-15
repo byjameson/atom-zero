@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "src"))
 import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
+from atomzero.doc_memory import DocMemory, rerank_hits
 from atomzero.weekly_reports import WeeklyReportArchive
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
@@ -255,3 +256,14 @@ def test_weekly_report_list_copies_nested_task_counts(tmp_path):
     items = archive.list()
     items[0]["task_counts"]["open"] = 99
     assert archive.reports[0]["task_counts"]["open"] == 1
+
+
+def test_rerank_hits_early_return_copies_hits():
+    hits = [
+        {"chunk": "alpha beta", "source": "a", "title": "A", "score": 1.0},
+        {"chunk": "gamma delta", "source": "b", "title": "B", "score": 2.0},
+    ]
+    result = rerank_hits("the of", hits, k=1)
+    assert result == hits[:1]
+    result[0]["title"] = "MUTATED"
+    assert hits[0]["title"] == "A"

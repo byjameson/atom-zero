@@ -242,7 +242,7 @@ def rerank_hits(query: str, hits: list[dict], k: int = 5) -> list[dict]:
     """
     terms = _query_terms(query)
     if not terms or not hits:
-        return hits[:k]
+        return [dict(hit) for hit in hits[:k]]
     codes = _identifier_terms(query)
     phrase = " ".join(str(query or "").lower().split())
     query_vector = embed_text(query)

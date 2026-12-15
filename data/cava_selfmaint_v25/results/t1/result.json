@@ -1,0 +1,27 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 53.8,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v25_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/doc_memory.py:rerank_hits:stmt:2",
+    "--preserve",
+    "rerank_score",
+    "--preserve",
+    "embedding_score",
+    "--preserve",
+    "scored",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertion: for hits with a title, calling rerank_hits('the of', hits, k=1) and then mutating the returned item's title must leave hits[0]['title'] unchanged. Return copies of the candidate dicts (for example [dict(hit) for hit in hits[:k]]). Do not copy a value with an unguarded .copy()/attribute call; if a copied value could be a non-mapping, preserve it or guard with isinstance(..., dict) instead of calling .copy() on unchecked values. Preserve non-mapping values unchanged; do not fallback to dropping fields. Only replace the selected if statement; do not alter scoring, sorting, k handling or other functions. Do not mutate hits. Returning the current statement unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v25\\results\\t1\\trace.json"
+}
