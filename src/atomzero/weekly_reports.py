@@ -189,7 +189,7 @@ class WeeklyReportArchive:
                     entry.get("tag", "all") or "all").lower()
                 if tag != "all" and entry_tag != tag:
                     continue
-                item = dict(entry)
+                item = json.loads(json.dumps(entry))
                 raw = str(item.get("path", "") or "")
                 item["exists"] = bool(raw) and Path(raw).is_file()
                 items.append(item)

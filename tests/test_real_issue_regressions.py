@@ -241,3 +241,17 @@ def test_weekly_report_record_copies_task_counts(tmp_path):
         other, {"task_counts": "not-a-mapping"},
         exported_at="2026-11-22T11:00:00")
     assert bad["task_counts"] == {}
+
+
+def test_weekly_report_list_copies_nested_task_counts(tmp_path):
+    report = tmp_path / "weekly.md"
+    report.write_text("# Weekly\n", encoding="utf-8")
+    archive = WeeklyReportArchive(tmp_path / "reports.json")
+    archive.record(
+        report,
+        {"generated": "2026-11-22 09:00",
+         "task_counts": {"open": 1}},
+        exported_at="2026-11-22T10:00:00")
+    items = archive.list()
+    items[0]["task_counts"]["open"] = 99
+    assert archive.reports[0]["task_counts"]["open"] == 1

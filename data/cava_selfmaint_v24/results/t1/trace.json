@@ -1,0 +1,100 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n_____________ test_list_item_nested_counts_isolated_from_archive ______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-_s8q8yi8/pytest-of-biris/pytest-0/test_list_item_nested_counts_i0')\n\n    def test_list_item_nested_counts_isolated_from_archive(tmp_path):\n        _report, archive = _setup(tmp_path)\n        items = archive.list()\n        assert items[0][\"task_counts\"][\"open\"] == 1\n        items[0][\"task_counts\"][\"open\"] = 99\n>       assert archive.reports[0][\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v24_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v24_t1.py::test_list_item_nested_counts_isolated_from_archive\n1 failed, 3 passed in 0.71s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "The `with self._lock:` block in `WeeklyReportArchive.list(...)` must be modified to ensure that nested mappings like `task_counts` are deeply copied when returning items from the archive. This change should be implemented in the `list()` method. Key edge cases include handling non-mapping `task_counts` values without raising exceptions and ensuring that existing filtering, ordering, and other functionalities remain unaffected. Additionally, the method must not alter the archive contents or index file."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "raw": "```python\nwith self._lock:\n    self._reload()\n    ordered = sorted(\n        self.reports, key=sort_key,\n        reverse=order in (\"newest\", \"largest\"))\n    items = []\n    for entry in ordered:\n        if not self._matches(entry, needle):\n            continue\n        entry_tag = str(\n            entry.get(\"tag\", \"all\") or \"all\").lower()\n        if tag != \"all\" and entry_tag != tag:\n            continue\n        item = {k: v.copy() if isinstance(v, dict) else v for k, v in entry.items()}\n        raw = str(item.get(\"path\", \"\") or \"\")\n        item[\"exists\"] = bool(raw) and Path(raw).is_file()\n        items.append(item)\n        if len(items) >= limit:\n            break\n    return items\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "error": "ValueError: collateral change: preserved token missing: task_counts"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "raw": "```python\nwith self._lock:\n    self._reload()\n    ordered = sorted(\n        self.reports, key=sort_key,\n        reverse=order in (\"newest\", \"largest\"))\n    items = []\n    for entry in ordered:\n        if not self._matches(entry, needle):\n            continue\n        entry_tag = str(\n            entry.get(\"tag\", \"all\") or \"all\").lower()\n        if tag != \"all\" and entry_tag != tag:\n            continue\n        item = {k: v.copy() if isinstance(v, dict) else v for k, v in entry.items()}\n        raw = str(item.get(\"path\", \"\") or \"\")\n        item[\"exists\"] = bool(raw) and Path(raw).is_file()\n        items.append(item)\n        if len(items) >= limit:\n            break\n    return items\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "error": "ValueError: collateral change: preserved token missing: task_counts"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n_____________ test_list_item_nested_counts_isolated_from_archive ______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-1wk43wnl/pytest-of-biris/pytest-0/test_list_item_nested_counts_i0')\n\n    def test_list_item_nested_counts_isolated_from_archive(tmp_path):\n        _report, archive = _setup(tmp_path)\n        items = archive.list()\n        assert items[0][\"task_counts\"][\"open\"] == 1\n        items[0][\"task_counts\"][\"open\"] = 99\n>       assert archive.reports[0][\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v24_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v24_t1.py::test_list_item_nested_counts_isolated_from_archive\n1 failed, 3 passed in 0.68s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "raw": "```python\nwith self._lock:\n    self._reload()\n    ordered = sorted(\n        self.reports, key=sort_key,\n        reverse=order in (\"newest\", \"largest\"))\n    items = []\n    for entry in ordered:\n        if not self._matches(entry, needle):\n            continue\n        entry_tag = str(\n            entry.get(\"tag\", \"all\") or \"all\").lower()\n        if tag != \"all\" and entry_tag != tag:\n            continue\n        item = {k: v.copy() if isinstance(v, dict) else v for k, v in entry.items()}\n        raw = str(item.get(\"path\", \"\") or \"\")\n        item[\"exists\"] = bool(raw) and Path(raw).is_file()\n        items.append(item)\n        if len(items) >= limit:\n            break\n    return items\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7",
+      "error": "ValueError: collateral change: preserved token missing: task_counts"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n_____________ test_list_item_nested_counts_isolated_from_archive ______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-we4fz30h/pytest-of-biris/pytest-0/test_list_item_nested_counts_i0')\n\n    def test_list_item_nested_counts_isolated_from_archive(tmp_path):\n        _report, archive = _setup(tmp_path)\n        items = archive.list()\n        assert items[0][\"task_counts\"][\"open\"] == 1\n        items[0][\"task_counts\"][\"open\"] = 99\n>       assert archive.reports[0][\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v24_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v24_t1.py::test_list_item_nested_counts_isolated_from_archive\n1 failed, 3 passed in 0.68s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "The `with self._lock:` block in `WeeklyReportArchive.list(...)` must be modified to ensure that nested mappings like `task_counts` are deeply copied when returning items from the archive. This change should be implemented in the `list()` method. Key edge cases include handling non-mapping `task_counts` values without raising exceptions and ensuring that existing filtering, ordering, and other functionalities remain unaffected. Additionally, the method must not alter the archive contents or index file.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "stmt:7"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n_____________ test_list_item_nested_counts_isolated_from_archive ______________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-we4fz30h/pytest-of-biris/pytest-0/test_list_item_nested_counts_i0')\n\n    def test_list_item_nested_counts_isolated_from_archive(tmp_path):\n        _report, archive = _setup(tmp_path)\n        items = archive.list()\n        assert items[0][\"task_counts\"][\"open\"] == 1\n        items[0][\"task_counts\"][\"open\"] = 99\n>       assert archive.reports[0][\"task_counts\"][\"open\"] == 1\nE       assert 99 == 1\n\ntests\\test_cava_v24_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v24_t1.py::test_list_item_nested_counts_isolated_from_archive\n1 failed, 3 passed in 0.68s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}

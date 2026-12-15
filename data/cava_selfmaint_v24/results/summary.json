@@ -1,0 +1,49 @@
+{
+  "gate": "cava_selfmaint_v24",
+  "base_commit": "5fa4e051",
+  "started_at": "2026-12-15T08:29:46",
+  "wall_seconds": 201.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 191.3,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [
+        "ValueError: collateral change: preserved token missing: task_counts",
+        "ValueError: collateral change: preserved token missing: task_counts",
+        "ValueError: collateral change: preserved token missing: task_counts"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v24_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.list:stmt:7",
+        "--preserve",
+        "task_counts",
+        "--preserve",
+        "exists",
+        "--preserve",
+        "exported_at",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: after items = archive.list() for a recorded review with task_counts == {'open': 1}, setting items[0]['task_counts']['open'] = 99 must leave archive.reports[0]['task_counts']['open'] == 1. Deep-copy entries (or deep-copy their nested values) so returned items are independent snapshots. Any copy of a mapping value must be guarded with isinstance(..., dict) when the stored value may be a non-mapping; never call .copy() on an unchecked value. Preserve non-mapping values unchanged (for example task_counts == 'not-a-mapping' must still be returned without AttributeError/TypeError). Only replace the selected with self._lock block; do not alter filters, sorting, limit, exists checks, methods or index files. Do not mutate the archive. Returning the current block unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v24\\results\\t1\\trace.json"
+    }
+  ]
+}
