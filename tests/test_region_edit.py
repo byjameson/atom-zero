@@ -28,6 +28,18 @@ def test_parse_region_targets():
         ("m.py", "", "f", "stmt:2")]
 
 
+def test_region_source_find_targets_nested_statement():
+    source = '''class C:
+    def verify(self):
+        for entry in rows:
+            item = dict(entry)
+            item["status"] = "ok"
+        return rows
+'''
+    assert region_source(source, "C", "verify", "find:item = dict(entry)") == (
+        "item = dict(entry)")
+
+
 def test_region_source_selects_last_return():
     source = region_source(OLD, "C", "context", "last_return")
     assert source.startswith("return text[:max_chars]")

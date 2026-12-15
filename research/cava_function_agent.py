@@ -106,8 +106,9 @@ Return exactly one ```python fenced block with the complete {kind} and no
 other text."""
 
 MAX_NEW = 2048
-TIMEOUT = 180
-MODEL_ATTEMPTS = 3
+TIMEOUT = 120
+MODEL_ATTEMPTS = 2
+MODEL_TIMEOUT = float(os.environ.get("ATOMZERO_MODEL_TIMEOUT", "240"))
 
 
 def model(prompt: str, url: str, max_new: int = MAX_NEW,
@@ -119,7 +120,8 @@ def model(prompt: str, url: str, max_new: int = MAX_NEW,
         try:
             response = httpx.post(
                 url, json={"prompt": prompt, "max_new": max_new,
-                           "temperature": temperature}, timeout=600.0)
+                           "temperature": temperature},
+                timeout=MODEL_TIMEOUT)
             response.raise_for_status()
             return response.json()["text"]
         except (httpx.HTTPError, KeyError) as exc:
@@ -612,6 +614,21 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
             raise ValueError(f"no return statement in {name}")
         return matches[-1]
     kind, _, raw_index = selector.partition(":")
+    if kind == "find":
+        needle = selector.split(":", 1)[1].strip()
+        if not needle:
+            raise ValueError("find selector requires a statement substring")
+        matches = []
+        for stmt in ast.walk(node):
+            if not isinstance(stmt, ast.stmt) or stmt is node:
+                continue
+            segment = ast.get_source_segment(text, stmt) or ""
+            if needle in segment:
+                matches.append((stmt.end_lineno - stmt.lineno,
+                                stmt.lineno, stmt))
+        if not matches:
+            raise ValueError(f"statement not found for selector: {selector}")
+        return min(matches, key=lambda row: (row[0], row[1]))[2]
     if kind == "stmt":
         index = int(raw_index)
         statements = list(body)
@@ -1033,6 +1050,21 @@ def main(argv=None) -> int:
     baseline = run_tests(workspace, args.test_cmd)
     test_text = focused_test_text(workspace, args.test_cmd, baseline["output"])
     steps = [{"phase": "baseline", **baseline}]
+
+    def checkpoint() -> None:
+        if not args.out:
+            return
+        try:
+            Path(args.out).write_text(
+                json.dumps({"passed": False, "steps": steps,
+                            "in_progress": True},
+                           indent=2, ensure_ascii=False),
+                encoding="utf-8")
+        except OSError:
+            pass
+
+    checkpoint()
+
     if baseline["passed"]:
         result = {"passed": True, "steps": steps, "summary": "already passing"}
         if args.out:
@@ -1047,8 +1079,10 @@ def main(argv=None) -> int:
         plan = model(PLAN_PROMPT + "\n\nIssue:\n" + issue[:3000]
                      + "\n\nTests:\n" + test_text[:5000], args.url, 256)
         steps.append({"phase": "plan", "text": plan[:2000]})
+        checkpoint()
     except Exception as exc:  # noqa: BLE001
         steps.append({"phase": "plan", "error": str(exc)[:300]})
+        checkpoint()
 
     edits: list[dict] = []
     applied: dict[tuple[str, str], str] = {}
@@ -1111,9 +1145,11 @@ def main(argv=None) -> int:
                                       full_text, contents, helper_targets,
                                       requires),
                                   graph_context, selector, contract)
+            checkpoint()
             block = model(prompt, args.url)
             applied[(path, name)] = block
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
+            checkpoint()
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block, requires, require_new,
                                   selector, require_changed_returns,
@@ -1123,10 +1159,12 @@ def main(argv=None) -> int:
             result = run_tests(workspace, args.test_cmd)
             steps.append({"phase": "edit", **edit, "passed": result["passed"],
                           "output": result["output"][-1500:]})
+            checkpoint()
         except Exception as exc:  # noqa: BLE001
             last_errors[(path, name)] = f"{type(exc).__name__}: {exc}"
             steps.append({"phase": "edit", **edit,
                           "error": f"{type(exc).__name__}: {exc}"})
+            checkpoint()
     result = run_tests(workspace, args.test_cmd)
 
     for _ in range(args.max_repairs):
@@ -1164,12 +1202,16 @@ def main(argv=None) -> int:
                                       issue, plan, test_text, file_text,
                                       error_text,
                                       applied.get((path, name), ""),
-                                      helper_context(full_text, requires),
-                                      graph_context, selector)
+                                      combined_helper_source(
+                                          full_text, contents, helper_targets,
+                                          requires),
+                                      graph_context, selector, contract)
+                checkpoint()
                 block = model(prompt, args.url)
                 applied[(path, name)] = block
                 steps.append({"phase": "repair_model", **edit,
                               "raw": block[:1200]})
+                checkpoint()
                 new_text = apply_edit(workspace, edit["action"], path, name,
                                       class_name, block, requires, require_new,
                                       selector, require_changed_returns,
@@ -1180,8 +1222,10 @@ def main(argv=None) -> int:
                 last_errors[(path, name)] = f"{type(exc).__name__}: {exc}"
                 steps.append({"phase": "repair", **edit,
                               "error": f"{type(exc).__name__}: {exc}"})
+                checkpoint()
         result = run_tests(workspace, args.test_cmd)
         steps.append({"phase": "repair_test", **result})
+        checkpoint()
         if result["passed"]:
             break
 
