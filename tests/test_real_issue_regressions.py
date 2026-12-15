@@ -3,6 +3,7 @@
 These fixes were human-reviewed from the gate traces; they are not an agent
 capability claim.
 """
+import copy
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
+from atomzero.briefing import task_list_view
 from atomzero.conversation_memory import ConversationMemory
 from atomzero.doc_memory import DocMemory
 from atomzero.scoreboard import (
@@ -153,3 +155,22 @@ def test_legacy_doc_is_kind_document():
         assert docs.search("alpha", kind="teacher") == []
     finally:
         docs.close()
+
+
+def test_task_list_overdue_includes_missing_status_without_mutation():
+    session = {"tasks": [
+        {"id": 1, "text": "missing status overdue", "due": "2026-12-01",
+         "tags": ["home"]},
+        {"id": 2, "text": "done overdue", "status": "done",
+         "due": "2026-12-01"},
+        {"id": 3, "text": "open future", "status": "open",
+         "due": "2026-12-20"},
+        {"id": 4, "text": "open overdue", "status": "open",
+         "due": "2026-12-10"},
+    ]}
+    before = copy.deepcopy(session)
+    view = task_list_view(
+        session, status="all", due="overdue", now="2026-12-15")
+    assert view["count"] == 2
+    assert [task["id"] for task in view["tasks"]] == [1, 4]
+    assert session == before

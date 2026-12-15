@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 417b7576..514a9acb 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -179,7 +179,8 @@ def task_list_view(session_data: dict | None, status="open", due="all",
+                  if str(task.get("status", "open")) == status]
+     if due == "overdue":
+         tasks = [task for task in tasks
+-                 if task.get("status") == "open"
++                 if (task.get("status", "open") in ("open", None)
++                     or status in ("all", "open"))
+                  and str(task.get("due", "") or "").strip()
+                  and str(task["due"]) < today]
+     elif due == "today":

@@ -179,7 +179,7 @@ def task_list_view(session_data: dict | None, status="open", due="all",
                  if str(task.get("status", "open")) == status]
     if due == "overdue":
         tasks = [task for task in tasks
-                 if task.get("status") == "open"
+                 if str(task.get("status", "open") or "open") == "open"
                  and str(task.get("due", "") or "").strip()
                  and str(task["due"]) < today]
     elif due == "today":

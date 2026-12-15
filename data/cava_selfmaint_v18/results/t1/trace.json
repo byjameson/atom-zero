@@ -1,0 +1,80 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "=============================== FAILURES ===================================\n__________________ test_overdue_all_includes_missing_status ___________________\n\n    def test_overdue_all_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"all\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v18_t1.py:32: AssertionError\n__________________ test_overdue_open_includes_missing_status __________________\n\n    def test_overdue_open_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"open\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 1 == 2\n\ntests\\test_cava_v18_t1.py:40: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v18_t1.py::test_overdue_all_includes_missing_status - ...\nFAILED tests/test_cava_v18_t1.py::test_overdue_open_includes_missing_status\n2 failed, 2 passed in 1.01s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "The `task_list_view` function in `src/atomzero/briefing.py` must be modified to treat tasks without an explicit `status` key as `\"open\"` when filtering for overdue tasks. This change should be implemented in the part of the function that handles the `due=\"overdue\"` filter. Key edge cases include ensuring that tasks with a missing `status` key are correctly included in the overdue list when `status=\"all\"` or `status=\"open\"`, while tasks explicitly marked as `\"done\"` should still be excluded regardless of their due date. Additionally, the function must remain pure and idempotent, ensuring it does not mutate the input data and produces consistent results across multiple calls."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef task_list_view(session_data: dict | None, status=\"open\", due=\"all\",\n                   priority=\"all\", sort=\"default\", now=None,\n                   tag=\"all\") -> dict:\n    \"\"\"Filter and render a local task list for chat, HTTP and UI.\"\"\"\n    status = str(status or \"open\").strip().lower()\n    status, due, priority = _normalize_search_filters(\n        status, due, priority)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    sort = _normalize_task_sort(sort)\n    today = _today_from_now(now)\n    week_end = (date.fromisoformat(today) + timedelta(days=7)).isoformat()\n    data = session_data if isinstance(session_data, dict) else {}\n    rows = data.get(\"tasks\", [])\n    tasks = ([task"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n__________________ test_overdue_all_includes_missing_status ___________________\n\n    def test_overdue_all_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"all\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 3 == 2\n\ntests\\test_cava_v18_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v18_t1.py::test_overdue_all_includes_missing_status - ...\n1 failed, 3 passed in 1.00s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef task_list_view(session_data: dict | None, status=\"open\", due=\"all\",\n                   priority=\"all\", sort=\"default\", now=None,\n                   tag=\"all\") -> dict:\n    \"\"\"Filter and render a local task list for chat, HTTP and UI.\"\"\"\n    status = str(status or \"open\").strip().lower()\n    status, due, priority = _normalize_search_filters(\n        status, due, priority)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    sort = _normalize_task_sort(sort)\n    today = _today_from_now(now)\n    week_end = (date.fromisoformat(today) + timedelta(days=7)).isoformat()\n    data = session_data if isinstance(session_data, dict) else {}\n    rows = data.get(\"tasks\", [])\n    tasks = ([task"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n__________________ test_overdue_all_includes_missing_status ___________________\n\n    def test_overdue_all_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"all\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 3 == 2\n\ntests\\test_cava_v18_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v18_t1.py::test_overdue_all_includes_missing_status - ...\n1 failed, 3 passed in 0.99s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport tempfile\nimport time\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.doc_memory import (\n    DocMemory, best_snippet, format_citation, retrieval_confidence)\nfrom atomzero.knowledge_graph import build_graph\nfrom atomzero.weekly_reports import (\n    DEFAULT_REPORTS_PATH, WeeklyReportArchive, WeeklyReportError)\n\ndef task_list_view(session_data: dict | None, status=\"open\", due=\"all\",\n                   priority=\"all\", sort=\"default\", now=None,\n                   tag=\"all\") -> dict:\n    \"\"\"Filter and render a local task list for chat, HTTP and UI.\"\"\"\n    status = str(status or \"open\").strip().lower()\n    status, due, priority = _normalize_search_filters(\n        status, due, priority)\n    tag = str(tag or \"all\").strip().lower().lstrip(\"#\")\n    sort = _normalize_task_sort(sort)\n    today = _today_from_now(now)\n    week_end = (date.fromisoformat(today) + timedelta(days=7)).isoformat()\n    data = session_data if isinstance(session_data, dict) else {}\n    rows = data.get(\"tasks\", [])\n    tasks = ([task"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n__________________ test_overdue_all_includes_missing_status ___________________\n\n    def test_overdue_all_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"all\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 3 == 2\n\ntests\\test_cava_v18_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v18_t1.py::test_overdue_all_includes_missing_status - ...\n1 failed, 3 passed in 0.95s\n",
+      "tests_passed": 3,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "The `task_list_view` function in `src/atomzero/briefing.py` must be modified to treat tasks without an explicit `status` key as `\"open\"` when filtering for overdue tasks. This change should be implemented in the part of the function that handles the `due=\"overdue\"` filter. Key edge cases include ensuring that tasks with a missing `status` key are correctly included in the overdue list when `status=\"all\"` or `status=\"open\"`, while tasks explicitly marked as `\"done\"` should still be excluded regardless of their due date. Additionally, the function must remain pure and idempotent, ensuring it does not mutate the input data and produces consistent results across multiple calls.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/briefing.py",
+      "name": "task_list_view"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "F...                                                                     [100%]\n================================== FAILURES ===================================\n__________________ test_overdue_all_includes_missing_status ___________________\n\n    def test_overdue_all_includes_missing_status():\n        view = task_list_view(\n            _session(), status=\"all\", due=\"overdue\", now=NOW)\n>       assert view[\"count\"] == 2\nE       assert 3 == 2\n\ntests\\test_cava_v18_t1.py:32: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v18_t1.py::test_overdue_all_includes_missing_status - ...\n1 failed, 3 passed in 0.95s\n",
+    "tests_passed": 3,
+    "tests_failed": 1
+  }
+}
