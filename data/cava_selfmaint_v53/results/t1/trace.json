@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "# Check that the items in memory are unchanged\n>       assert list(queue.items) == before_items\nE       AssertionError: assert [{'id': 'r000...': 'en', ...}] == [{'id': 'r000...': 'en', ...}]\nE         \nE         At index 0 diff: {'id': 'r0001', 'topic': 'topic one', 'status': 'approved', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T20:14:23', 'approved_at': '2026-12-15T20:14:23', 'started_at': '', 'finished_at': '', 'sources': [], 'error': ''} != {'id': 'r0001', 'topic': 'topic one', 'status': 'pending', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T20:14:23', 'approved_at': '', 'started_at': '', 'finished_at': '', 'sources': [], 'error': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v53_t1.py:20: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v53_t1.py::test_approve_failure - AssertionError: asse...\n1 failed in 0.92s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "approve",
+      "selector": "find:self._save()",
+      "raw": " The block must be executable as-is without modification. The block\nmust contain only the replacement statements for the selected region. Do NOT\nreturn a function or class definition. No prose, no shell commands, no tests.\n\n```python\ntry:\n    self._save()\nexcept OSError:\n    self._reload()\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "approve",
+      "selector": "find:self._save()",
+      "passed": true,
+      "output": ".                                                                        [100%]\n1 passed in 0.35s\n"
+    }
+  ],
+  "plan": "``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "approve",
+      "selector": "find:self._save()"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": ".                                                                        [100%]\n1 passed in 0.62s\n",
+    "tests_passed": 1,
+    "tests_failed": 0
+  }
+}

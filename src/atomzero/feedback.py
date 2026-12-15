@@ -147,7 +147,11 @@ class FeedbackStore:
                     "negative feedback needs a corrected answer")
             item["status"] = "approved"
             item["reviewed_at"] = _now()
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def reject(self, item_id: str) -> dict:

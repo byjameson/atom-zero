@@ -728,3 +728,30 @@ def test_feedback_reject_rolls_back_on_save_failure(tmp_path, monkeypatch):
     assert store.items == before
 
 
+
+def test_research_queue_approve_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("topic one")
+    before = copy.deepcopy(queue.items)
+    monkeypatch.setattr(queue, "_save", _raise_disk_full)
+    try:
+        queue.approve(item["id"])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert queue.items == before
+
+
+def test_feedback_approve_rolls_back_on_save_failure(tmp_path, monkeypatch):
+    store = FeedbackStore(tmp_path / "feedback.json")
+    item = store.add("user text", "assistant text")
+    before = copy.deepcopy(store.items)
+    monkeypatch.setattr(store, "_save", _raise_disk_full)
+    try:
+        store.approve(item["id"])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    assert store.items == before

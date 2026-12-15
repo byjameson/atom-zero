@@ -174,7 +174,11 @@ class ResearchQueue:
             item["status"] = "approved"
             item["approved_at"] = _now()
             item["error"] = ""
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                self._reload()
+                raise
             return copy.deepcopy(item)
 
     def reject(self, item_id: str) -> dict:

@@ -83,3 +83,18 @@ v52 hit a 240 s model read timeout before any edit; the threshold guard then
 stopped the session, so v53/v54 were **not** executed and their packages stay
 validated/unconsumed. This is the first real multi-gate loop behaviour, and it
 shows the stop condition working under a gate failure.
+
+## First successful multi-gate scheduled session (v53, v54)
+
+After the v52 timeout, the same two validated packages ran with a shorter
+per-call model timeout (`ATOMZERO_MODEL_TIMEOUT=120`):
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v53", "passed": true},
+         {"gate": "cava_selfmaint_v54", "passed": true}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 167.8}
+```
+
+Both gates passed on the first edit. This is the first bounded unattended
+session that ran **more than one** gate to completion; the queue, preregs and
+reference patches were still human-provided.
