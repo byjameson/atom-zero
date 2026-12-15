@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_empty_hits_refused ___________________________\n\n    def test_empty_hits_refused():\n        result = grounded_answer(\"alpha\", [])\n>       assert result[\"refused\"] is True\nE       assert False is True\n\ntests\\test_cava_v14_t1.py:12: AssertionError\n_________________________ test_empty_hits_with_budget _________________________\n\n    def test_empty_hits_with_budget():\n        result = grounded_answer(\"alpha\", [], max_context_chars=500)\n>       assert result[\"refused\"] is True\nE       assert False is True\n\ntests\\test_cava_v14_t1.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v14_t1.py::test_empty_hits_refused - assert False is True\nFAILED tests/test_cava_v14_t1.py::test_empty_hits_with_budget - assert False ...\n2 failed in 0.90s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "The first statement region of `grounded_answer(...)` in `src/atomzero/doc_memory.py` must be modified to handle the case when `hits` is empty. This change should be implemented in the `grounded_answer` function. Key edge cases include ensuring that the function correctly sets `refused=True`, `reason=\"no_hits\"`, and provides a non-empty refusal message when `hits` is empty, regardless of whether `max_context_chars` is set or not. Non-empty `hits` should continue to follow the existing behavior for gate, answerability, budget, and evidence."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/teacher_verification.py",
+      "name": "_hits",
+      "raw": "```python\nfrom __future__ import annotations\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections.abc import Mapping\nfrom pathlib import Path\nfrom atomzero import __version__\nfrom atomzero.claims import compare_claims, extract_claims, link_evidence\n\ndef _hits(value) -> list[dict]:\n    if not isinstance(value, list):\n        raise ValueError(\"hits must be a list of mappings\")\n    result = []\n    for index, hit in enumerate(value):\n        if not isinstance(hit, Mapping):\n            raise ValueError(f\"hits[{index}] must be a mapping\")\n        data = dict(hit)\n        for key in data:\n            if not isinstance(key, str):\n                raise ValueError(f\"hits[{index}] keys must be strings\")\n        result.append(data)\n    return result\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/teacher_verification.py",
+      "name": "_hits",
+      "error": "ValueError: function body unchanged"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/doc_memory.py",
+      "class_name": "",
+      "name": "grounded_answer",
+      "selector": "stmt:1",
+      "raw": "```python\nif not hits:\n    return {\n        \"refused\": True,\n        \"reason\": \"no_hits\",\n        \"sources\": [],\n        \"evidence\": [],\n        \"confidence\": retrieval_confidence(query, []),\n        \"text\": \"No relevant information found.\",\n        \"gate\": {}\n    }\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/doc_memory.py",
+      "class_name": "",
+      "name": "grounded_answer",
+      "selector": "stmt:1",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.62s\n"
+    }
+  ],
+  "plan": "The first statement region of `grounded_answer(...)` in `src/atomzero/doc_memory.py` must be modified to handle the case when `hits` is empty. This change should be implemented in the `grounded_answer` function. Key edge cases include ensuring that the function correctly sets `refused=True`, `reason=\"no_hits\"`, and provides a non-empty refusal message when `hits` is empty, regardless of whether `max_context_chars` is set or not. Non-empty `hits` should continue to follow the existing behavior for gate, answerability, budget, and evidence.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/teacher_verification.py",
+      "name": "_hits"
+    },
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/doc_memory.py",
+      "class_name": "",
+      "name": "grounded_answer",
+      "selector": "stmt:1"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.62s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

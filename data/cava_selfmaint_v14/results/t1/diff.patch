@@ -1,0 +1,32 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index f921f830..89c369ba 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -612,17 +612,16 @@ def _document_inspection_query(query: str) -> bool:
+ def grounded_answer(query: str, hits: list[dict],
+                     limit: int = 3, gate=None,
+                     max_context_chars: int = 0) -> dict:
+-    """Build a cited answer, evidence list and confidence from search hits.
+-
+-    This is the shared core used by both the HTTP endpoint and the
+-    ``atomzero-docs answer`` CLI. It does not generate new facts; it quotes the
+-    retrieved local sentences and labels teacher notes.
+-
+-    A calibrated citation gate can reject low-validity citations. If no
+-    citation remains, the answer is refused instead of releasing unsupported
+-    evidence. The gate is configurable through environment variables; see
+-    :mod:`atomzero.citation_gate`.
+-    """
++    if not hits:
++        return {
++            "refused": True,
++            "reason": "no_hits",
++            "sources": [],
++            "evidence": [],
++            "confidence": retrieval_confidence(query, []),
++            "text": "No relevant information found.",
++            "gate": {}
++        }
+     budget = None
+     if max_context_chars and hits:
+         from atomzero.context_budget import plan_hits
