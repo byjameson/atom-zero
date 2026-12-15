@@ -6,7 +6,7 @@ capability claim.
 import copy
 import json
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -16,7 +16,9 @@ sys.path.insert(0, str(REPO / "src"))
 
 import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
-from atomzero.briefing import build_briefing, due_soon_view, task_list_view
+from atomzero.briefing import (
+    build_briefing, due_soon_view, overdue_view, task_list_view,
+    task_search_view)
 from atomzero.citation_gate import CitationGate
 from atomzero.chat_human import ChatHuman
 from atomzero.claims import link_evidence
@@ -533,3 +535,22 @@ def test_task_list_view_copies_session_tasks():
     view["tasks"][0]["tags"].append("leak")
     assert session["tasks"][0]["priority"] == "normal"
     assert session["tasks"][0]["tags"] == ["work"]
+
+def test_briefing_views_copy_session_tasks():
+    soon = (date.today() + timedelta(days=2)).isoformat()
+    session = {"tasks": [
+        {"id": 1, "status": "open", "value": "alpha", "text": "alpha",
+         "priority": "high", "due": "2020-01-01", "tags": ["work"]},
+        {"id": 2, "status": "open", "value": "beta", "text": "beta",
+         "priority": "normal", "due": soon, "tags": []},
+    ]}
+    overdue = overdue_view(session)
+    soon_view = due_soon_view(session)
+    search = task_search_view(session, "alpha")
+    overdue["open_tasks"][0]["tags"].append("leak")
+    overdue["overdue_tasks"][0]["priority"] = "MUT"
+    soon_view["due_soon_tasks"][0]["priority"] = "MUT"
+    search["tasks"][0]["priority"] = "MUT"
+    assert session["tasks"][0]["tags"] == ["work"]
+    assert all(task["priority"] != "MUT" for task in session["tasks"])
+    assert search["count"] == 1

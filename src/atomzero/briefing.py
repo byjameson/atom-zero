@@ -746,7 +746,7 @@ def overdue_view(session_data: dict | None, now=None,
         tag = "all"
     else:
         tag = normalize_task_tag(tag)
-    tasks = _open_tasks(session_data)
+    tasks = json.loads(json.dumps(_open_tasks(session_data)))
     if tag != "all":
         tasks = [task for task in tasks if tag in _task_tags(task)]
     today = _today_from_now(now)
@@ -816,7 +816,7 @@ def due_soon_view(session_data: dict | None, days: int = 7,
         days = 7
     today = _today_from_now(now)
     end = (date.fromisoformat(today) + timedelta(days=days)).isoformat()
-    tasks = _open_tasks(session_data)
+    tasks = json.loads(json.dumps(_open_tasks(session_data)))
     if tag != "all":
         tasks = [task for task in tasks if tag in _task_tags(task)]
     due = sort_tasks(
@@ -921,9 +921,9 @@ def task_search_view(session_data: dict | None, query: str,
     tag = str(tag or "all").strip().lower().lstrip("#")
     sort = _normalize_task_sort(sort)
     today = _today_from_now(now)
-    matches = sort_tasks(search_tasks(
+    matches = json.loads(json.dumps(sort_tasks(search_tasks(
         session_data, query, status=status, due=due,
-        priority=priority, tag=tag, today=today), sort)
+        priority=priority, tag=tag, today=today), sort)))
     return {
         "generated": (now.strftime("%Y-%m-%d %H:%M")
                       if isinstance(now, datetime)

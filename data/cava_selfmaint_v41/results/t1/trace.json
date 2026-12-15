@@ -1,0 +1,164 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "_clean(session)\n\ntests\\test_cava_v41_t1.py:52: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsession = {'tasks': [{'id': 1, 'status': 'open', 'value': 'alpha', 'text': 'alpha', ...}, {'id': 2, 'status': 'open', 'value': 'beta', 'text': 'beta', ...}, {'id': 3, 'status': 'done', 'value': 'gamma', 'text': 'gamma', ...}]}\n\n    def _assert_session_clean(session):\n>       assert all(task[\"priority\"] != \"MUT\" for task in session[\"tasks\"])\nE       assert False\nE        +  where False = all(<generator object _assert_session_clean.<locals>.<genexpr> at 0x0000023EC455A260>)\n\ntests\\test_cava_v41_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_overdue_view_copies_tasks - assert False\nFAILED tests/test_cava_v41_t1.py::test_due_soon_view_copies_tasks - assert False\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - assert False\n3 failed, 1 passed in 1.31s\n",
+      "tests_passed": 1,
+      "tests_failed": 3
+    },
+    {
+      "phase": "plan",
+      "text": "    assert search[\"priority\"] == \"high\"\n\n\nCurrent Code:\n```python\ndef overdue_view(session_data):\n    find:tasks = _open_tasks(session_data)\n    overdue_tasks = [task for task in tasks if task[\"due\"] < date.today().isoformat()]\n    open_tasks = [task for task in tasks if task[\"due\"] >= date.today().isoformat()]\n    return {\n        \"overdue_task_count\": len(overdue_tasks),\n        \"overdue_tasks\": overdue_tasks,\n        \"open_task_count\": len(open_tasks),\n        \"open_tasks\": open_tasks,\n    }\n\n\ndef due_soon_view(session_data):\n    find:tasks = _open_tasks(session_data)\n    soon = (date.today() + timedelta(days=2)).isoformat()\n    due_soon_tasks = [task for task in tasks if task[\"due\"] <= soon]\n    open_tasks = [task for task in tasks if task[\"due\"] > soon]\n    return {\n        \"due_soon_count\": len(due_soon_tasks),\n        \"due_soon_tasks\": due_soon_tasks,\n        \"open_task_count\": len(open_tasks),\n        \"open_tasks\": open_tasks,\n    }\n\n\ndef task_search_view(session_data, query, **kwargs):\n"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "overdue_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```\n```python\ntasks = json.loads(json.dumps(_open_tasks(session_data)))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "overdue_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "passed": false,
+      "output": " = \"MUT\"\n        view[\"tasks\"][0][\"tags\"].append(\"leak\")\n>       _assert_session_clean(session)\n\ntests\\test_cava_v41_t1.py:52: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsession = {'tasks': [{'id': 1, 'status': 'open', 'value': 'alpha', 'text': 'alpha', ...}, {'id': 2, 'status': 'open', 'value': 'beta', 'text': 'beta', ...}, {'id': 3, 'status': 'done', 'value': 'gamma', 'text': 'gamma', ...}]}\n\n    def _assert_session_clean(session):\n>       assert all(task[\"priority\"] != \"MUT\" for task in session[\"tasks\"])\nE       assert False\nE        +  where False = all(<generator object _assert_session_clean.<locals>.<genexpr> at 0x000001B373B79FF0>)\n\ntests\\test_cava_v41_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_due_soon_view_copies_tasks - assert False\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - assert False\n2 failed, 2 passed in 1.10s\n"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "due_soon_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```\n```python\ntasks = json.loads(json.dumps(_open_tasks(session_data)))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "due_soon_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "passed": false,
+      "output": ", \"alpha\")\n        assert view[\"count\"] == 1\n        view[\"tasks\"][0][\"priority\"] = \"MUT\"\n        view[\"tasks\"][0][\"tags\"].append(\"leak\")\n>       _assert_session_clean(session)\n\ntests\\test_cava_v41_t1.py:52: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsession = {'tasks': [{'id': 1, 'status': 'open', 'value': 'alpha', 'text': 'alpha', ...}, {'id': 2, 'status': 'open', 'value': 'beta', 'text': 'beta', ...}, {'id': 3, 'status': 'done', 'value': 'gamma', 'text': 'gamma', ...}]}\n\n    def _assert_session_clean(session):\n>       assert all(task[\"priority\"] != \"MUT\" for task in session[\"tasks\"])\nE       assert False\nE        +  where False = all(<generator object _assert_session_clean.<locals>.<genexpr> at 0x0000023BAFF179F0>)\n\ntests\\test_cava_v41_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - assert False\n1 failed, 3 passed in 1.09s\n"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_search_view",
+      "selector": "find:matches = sort_tasks(search_tasks(",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```python\n```python\nfind:tasks = json.loads(json.dumps(_open_tasks(session_data)))\nfind:matches = json.loads(json.dumps(sort_tasks(search_tasks(\n        session_data, query, status=status, due=due,\n        priority=priority, tag=tag, today=today), sort)))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_search_view",
+      "selector": "find:matches = sort_tasks(search_tasks(",
+      "passed": false,
+      "output": "tag=tag, today=today), sort)))\n        return {\n            \"generated\": (now.strftime(\"%Y-%m-%d %H:%M\")\n                          if isinstance(now, datetime)\n                          else str(now or time.strftime(\"%Y-%m-%d %H:%M\"))),\n            \"today\": today,\n            \"query\": query,\n            \"status\": status,\n            \"due\": due,\n            \"priority\": priority,\n            \"tag\": tag,\n            \"sort\": sort,\n>           \"count\": len(matches),\n                         ^^^^^^^\n            \"tasks\": matches,\n            \"open_task_count\": len(_open_tasks(session_data)),\n            \"weights_changed\": False,\n        }\nE       NameError: name 'matches' is not defined\n\nsrc\\atomzero\\briefing.py:939: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - NameError: ...\nFAILED tests/test_cava_v41_t1.py::test_view_counts_and_fields_preserved - Nam...\n2 failed, 2 passed in 1.32s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "overdue_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "raw": "```python\n```python\ntasks = json.loads(json.dumps(_open_tasks(session_data)))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "overdue_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "due_soon_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "raw": "``` ```python\n```python\ntasks = json.loads(json.dumps(_open_tasks(session_data)))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "due_soon_view",
+      "selector": "find:tasks = _open_tasks(session_data)",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_search_view",
+      "selector": "find:matches = sort_tasks(search_tasks(",
+      "raw": "```python\n```python\nfind:tasks = json.loads(json.dumps(_open_tasks(session_data)))\nfind:matches = json.loads(json.dumps(sort_tasks(search_tasks(\n        session_data, query, status=status, due=due,\n        priority=priority, tag=tag, today=today), sort)))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_search_view",
+      "selector": "find:matches = sort_tasks(search_tasks(",
+      "error": "ValueError: statement not found for selector: find:matches = sort_tasks(search_tasks("
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "tag=tag, today=today), sort)))\n        return {\n            \"generated\": (now.strftime(\"%Y-%m-%d %H:%M\")\n                          if isinstance(now, datetime)\n                          else str(now or time.strftime(\"%Y-%m-%d %H:%M\"))),\n            \"today\": today,\n            \"query\": query,\n            \"status\": status,\n            \"due\": due,\n            \"priority\": priority,\n            \"tag\": tag,\n            \"sort\": sort,\n>           \"count\": len(matches),\n                         ^^^^^^^\n            \"tasks\": matches,\n            \"open_task_count\": len(_open_tasks(session_data)),\n            \"weights_changed\": False,\n        }\nE       NameError: name 'matches' is not defined\n\nsrc\\atomzero\\briefing.py:939: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - NameError: ...\nFAILED tests/test_cava_v41_t1.py::test_view_counts_and_fields_preserved - Nam...\n2 failed, 2 passed in 1.24s\n",
+      "tests_passed": 2,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "    assert search[\"priority\"] == \"high\"\n\n\nCurrent Code:\n```python\ndef overdue_view(session_data):\n    find:tasks = _open_tasks(session_data)\n    overdue_tasks = [task for task in tasks if task[\"due\"] < date.today().isoformat()]\n    open_tasks = [task for task in tasks if task[\"due\"] >= date.today().isoformat()]\n    return {\n        \"overdue_task_count\": len(overdue_tasks),\n        \"overdue_tasks\": overdue_tasks,\n        \"open_task_count\": len(open_tasks),\n        \"open_tasks\": open_tasks,\n    }\n\n\ndef due_soon_view(session_data):\n    find:tasks = _open_tasks(session_data)\n    soon = (date.today() + timedelta(days=2)).isoformat()\n    due_soon_tasks = [task for task in tasks if task[\"due\"] <= soon]\n    open_tasks = [task for task in tasks if task[\"due\"] > soon]\n    return {\n        \"due_soon_count\": len(due_soon_tasks),\n        \"due_soon_tasks\": due_soon_tasks,\n        \"open_task_count\": len(open_tasks),\n        \"open_tasks\": open_tasks,\n    }\n\n\ndef task_search_view(session_data, query, **kwargs):\n",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "overdue_view",
+      "selector": "find:tasks = _open_tasks(session_data)"
+    },
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "due_soon_view",
+      "selector": "find:tasks = _open_tasks(session_data)"
+    },
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_search_view",
+      "selector": "find:matches = sort_tasks(search_tasks("
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "tag=tag, today=today), sort)))\n        return {\n            \"generated\": (now.strftime(\"%Y-%m-%d %H:%M\")\n                          if isinstance(now, datetime)\n                          else str(now or time.strftime(\"%Y-%m-%d %H:%M\"))),\n            \"today\": today,\n            \"query\": query,\n            \"status\": status,\n            \"due\": due,\n            \"priority\": priority,\n            \"tag\": tag,\n            \"sort\": sort,\n>           \"count\": len(matches),\n                         ^^^^^^^\n            \"tasks\": matches,\n            \"open_task_count\": len(_open_tasks(session_data)),\n            \"weights_changed\": False,\n        }\nE       NameError: name 'matches' is not defined\n\nsrc\\atomzero\\briefing.py:939: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v41_t1.py::test_search_view_copies_tasks - NameError: ...\nFAILED tests/test_cava_v41_t1.py::test_view_counts_and_fields_preserved - Nam...\n2 failed, 2 passed in 1.24s\n",
+    "tests_passed": 2,
+    "tests_failed": 2
+  }
+}
