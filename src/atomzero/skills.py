@@ -85,7 +85,7 @@ def _validate_skill(data, path: Path) -> dict:
 class SkillRegistry:
     def __init__(self, skills: list[dict] | None = None,
                  directory: str = ""):
-        self.skills = skills or []
+        self.skills = copy.deepcopy(skills) if skills else []
         self.directory = str(directory)
 
     @classmethod
@@ -318,7 +318,7 @@ class ChainRecipeRegistry:
 
     def __init__(self, recipes: list[dict] | None = None,
                  directory: str = ""):
-        self.recipes = recipes or []
+        self.recipes = copy.deepcopy(recipes) if recipes else []
         self.directory = str(directory)
 
     @classmethod

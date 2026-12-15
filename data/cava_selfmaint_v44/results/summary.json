@@ -1,0 +1,52 @@
+{
+  "gate": "cava_selfmaint_v44",
+  "base_commit": "b910770d",
+  "started_at": "2026-12-15T16:16:11",
+  "wall_seconds": 108.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 90.6,
+      "model_calls": 4,
+      "edit_steps": 3,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v44_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/skills.py:SkillRegistry.__init__:find:self.skills = skills or []",
+        "--replace-region",
+        "src/atomzero/skills.py:ChainRecipeRegistry.__init__:find:self.recipes = recipes or []",
+        "--replace-region",
+        "src/atomzero/tool_registry.py:ToolRegistry.__init__:find:self.tools = tools or []",
+        "--preserve",
+        "skills",
+        "--preserve",
+        "recipes",
+        "--preserve",
+        "tools",
+        "--preserve",
+        "directory",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertions: source = list(registry.skills); clone = SkillRegistry(source); source.append(...) must not change len(clone.skills), and mutating a source entry must not change the clone. The same for ChainRecipeRegistry and ToolRegistry. Deep-copy the input (copy.deepcopy(skills) if skills else [] in this module; import copy already exists in both files). Do not narrow fields. Replace only the three assignments. Returning the current statements unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 35,
+      "trace": "data\\cava_selfmaint_v44\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

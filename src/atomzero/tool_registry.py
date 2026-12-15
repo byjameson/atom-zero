@@ -59,7 +59,7 @@ def _validate_entry(data: dict, path: Path) -> dict:
 class ToolRegistry:
     def __init__(self, tools: list[dict] | None = None,
                  directory: str = ""):
-        self.tools = tools or []
+        self.tools = copy.deepcopy(tools) if tools else []
         self.directory = str(directory)
 
     @classmethod

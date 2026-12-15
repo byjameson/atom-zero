@@ -1,0 +1,35 @@
+diff --git a/src/atomzero/skills.py b/src/atomzero/skills.py
+index 4884115a..b3613dbb 100644
+--- a/src/atomzero/skills.py
++++ b/src/atomzero/skills.py
+@@ -85,7 +85,7 @@ def _validate_skill(data, path: Path) -> dict:
+ class SkillRegistry:
+     def __init__(self, skills: list[dict] | None = None,
+                  directory: str = ""):
+-        self.skills = skills or []
++        self.skills = copy.deepcopy(skills) if skills else []
+         self.directory = str(directory)
+ 
+     @classmethod
+@@ -318,7 +318,7 @@ class ChainRecipeRegistry:
+ 
+     def __init__(self, recipes: list[dict] | None = None,
+                  directory: str = ""):
+-        self.recipes = recipes or []
++        self.recipes = copy.deepcopy(recipes) if recipes else []
+         self.directory = str(directory)
+ 
+     @classmethod
+diff --git a/src/atomzero/tool_registry.py b/src/atomzero/tool_registry.py
+index 7392b63d..52faa00e 100644
+--- a/src/atomzero/tool_registry.py
++++ b/src/atomzero/tool_registry.py
+@@ -59,7 +59,7 @@ def _validate_entry(data: dict, path: Path) -> dict:
+ class ToolRegistry:
+     def __init__(self, tools: list[dict] | None = None,
+                  directory: str = ""):
+-        self.tools = tools or []
++        self.tools = copy.deepcopy(tools) if tools is not None else []
+         self.directory = str(directory)
+ 
+     @classmethod

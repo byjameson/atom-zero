@@ -568,3 +568,37 @@ def test_skill_registry_match_copies_matched_skill(tmp_path):
     match["triggers"].append("leak")
     assert registry.skills[0]["prompt"] == "p"
     assert registry.skills[0]["triggers"] == ["alpha"]
+
+def test_registry_constructors_copy_input_lists(tmp_path):
+    skill_folder = tmp_path / "skills"
+    skill_folder.mkdir()
+    (skill_folder / "demo.json").write_text(json.dumps({
+        "name": "demo", "triggers": ["alpha"], "prompt": "p",
+    }), encoding="utf-8")
+    source = list(SkillRegistry.from_dir(skill_folder).skills)
+    clone = SkillRegistry(source)
+    source.append(dict(source[0]))
+    source[0]["prompt"] = "MUT"
+    assert len(clone.skills) == 1
+    assert clone.skills[0]["prompt"] == "p"
+
+    recipe = {"name": "flow", "description": "d",
+              "steps": [{"name": "alpha", "query": ""}],
+              "carry_context": True, "path": "x"}
+    source = [recipe]
+    clone = ChainRecipeRegistry(source)
+    source.append({"name": "extra"})
+    source[0]["carry_context"] = False
+    assert len(clone.recipes) == 1
+    assert clone.recipes[0]["carry_context"] is True
+
+    tool_folder = tmp_path / "tools"
+    tool_folder.mkdir()
+    (tool_folder / "demo.json").write_text(json.dumps({
+        "name": "demo", "code": "def run():\n    return 1\n",
+        "triggers": [], "tests": {},
+    }), encoding="utf-8")
+    source = list(ToolRegistry.from_dir(tool_folder).tools)
+    clone = ToolRegistry(source)
+    source[0]["triggers"].append("leak")
+    assert clone.tools[0]["triggers"] == []
