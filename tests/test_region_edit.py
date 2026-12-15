@@ -1,3 +1,5 @@
+import pytest
+
 from research.cava_function_agent import (
     apply_edit,
     parse_region_targets,
@@ -67,19 +69,21 @@ def test_replace_region_preserves_class_and_compiles(tmp_path):
     compile(new_text, "m.py", "exec")
 
 
-def test_region_full_function_falls_back(tmp_path):
-    (tmp_path / "m.py").write_text(OLD, encoding="utf-8")
+def test_region_full_function_is_rejected_without_touching_file(tmp_path):
+    target = tmp_path / "m.py"
+    target.write_text(OLD, encoding="utf-8")
     block = '''```python
 def context(self, max_chars):
     if max_chars <= 0:
         return ""
     return "x"
 ```'''
-    new_text = apply_edit(tmp_path, "replace_region", "m.py", "context", "C",
-                          block, selector="last_return")
-    assert 'return "x"' in new_text
-    assert "class C:" in new_text
-    compile(new_text, "m.py", "exec")
+    with pytest.raises(ValueError) as info:
+        apply_edit(tmp_path, "replace_region", "m.py", "context", "C",
+                   block, selector="last_return")
+    assert "region" in str(info.value).lower() or \
+        "statement" in str(info.value).lower()
+    assert target.read_text(encoding="utf-8") == OLD
 
 
 def test_region_prompt_forbids_full_def():

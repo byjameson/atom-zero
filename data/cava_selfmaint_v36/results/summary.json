@@ -1,0 +1,48 @@
+{
+  "gate": "cava_harness_v36",
+  "base_commit": "ddc8ea7e",
+  "started_at": "2026-12-15T13:28:01",
+  "wall_seconds": 91.9,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "harness fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 76.3,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v36_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "research/cava_function_agent.py:apply_edit:find:except ValueError as exc:",
+        "--preserve",
+        "replace_region",
+        "--preserve",
+        "old_text",
+        "--preserve",
+        "selector",
+        "--preserve",
+        "block",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "Exact failing assertion: apply_edit(workspace, 'replace_region', 'm.py', 'get', 'C', full_class_block, selector='find:return item') currently returns silently and rewrites the method; it must raise ValueError with a region/statement message and leave m.py unchanged. Do not keep the add_method/replace_function fallback for region targets. Do not change other branches, the shape guard, preserve guard or the no-op guard. Returning the current branch unchanged does not fix the failing assertions."
+      ],
+      "diff_lines": 21,
+      "trace": "data\\cava_selfmaint_v36\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

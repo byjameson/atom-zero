@@ -958,16 +958,8 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
     elif action == "add":
         new_text = add_function(old_text, name, block)
     elif action == "replace_region":
-        try:
-            new_text = replace_region(
-                old_text, class_name, name, selector, block)
-        except ValueError as exc:
-            if "full function" not in str(exc):
-                raise
-            if class_name:
-                new_text = add_method(old_text, class_name, name, block)
-            else:
-                new_text = replace_function(old_text, name, block)
+        new_text = replace_region(
+            old_text, class_name, name, selector, block)
     else:
         new_text = add_method(old_text, class_name, name, block)
     if new_text == old_text:

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "hod_block(tmp_path):\n        target = _workspace(tmp_path)\n        block = (\n            \"```python\\n\"\n            \"def get(self, name):\\n\"\n            \"    # rewritten\\n\"\n            \"    return None\\n\"\n            \"```\"\n        )\n        with pytest.raises(ValueError) as info:\n            apply_edit(tmp_path, \"replace_region\", \"m.py\", \"get\", \"C\", block,\n                       selector=\"find:return item\")\n        message = str(info.value).lower()\n>       assert \"region\" in message or \"statement\" in message\nE       AssertionError: assert ('region' in 'shape check failed: return paths decreased (2 -> 1)' or 'statement' in 'shape check failed: return paths decreased (2 -> 1)')\n\ntests\\test_cava_v36_t1.py:60: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v36_t1.py::test_region_rejects_full_class_block - Fail...\nFAILED tests/test_cava_v36_t1.py::test_region_rejects_full_method_block - Ass...\n2 failed, 1 passed in 0.58s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert \"return None\" not in text\n\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `elif action == \"replace_region\":` branch in `apply_edit` must be modified to directly call `replace_region(...)` without falling back to `add_method` or `replace_function`. This change should ensure that a full class or full method block raises a `ValueError` with a message mentioning the region/statement shape, and the target file remains unmodified in such cases. Key edge cases include ensuring that legitimate statement blocks still replace only the selected region, and that no other `apply_edit` behavior changes."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "research/cava_function_agent.py",
+      "class_name": "",
+      "name": "apply_edit",
+      "selector": "find:except ValueError as exc:",
+      "raw": " Do NOT return a function or class definition. No prose, no shell\ncommands, no tests.\n```python\n```python\ntry:\n    new_text = replace_region(\n        old_text, class_name, name, selector, block)\nexcept ValueError as exc:\n    message = str(exc).lower()\n    if \"full function\" in message:\n        raise ValueError(\"Region or statement shape mismatch\") from exc\n    raise\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "research/cava_function_agent.py",
+      "class_name": "",
+      "name": "apply_edit",
+      "selector": "find:except ValueError as exc:",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.47s\n"
+    }
+  ],
+  "plan": "    assert \"return None\" not in text\n\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `elif action == \"replace_region\":` branch in `apply_edit` must be modified to directly call `replace_region(...)` without falling back to `add_method` or `replace_function`. This change should ensure that a full class or full method block raises a `ValueError` with a message mentioning the region/statement shape, and the target file remains unmodified in such cases. Key edge cases include ensuring that legitimate statement blocks still replace only the selected region, and that no other `apply_edit` behavior changes.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "research/cava_function_agent.py",
+      "class_name": "",
+      "name": "apply_edit",
+      "selector": "find:except ValueError as exc:"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.43s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

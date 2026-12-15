@@ -211,3 +211,51 @@ def test_extract_region_block_ignores_prompt_prose_before_double_fence():
         "```"
     )
     assert extract_region_block(raw) == "return [1]"
+
+REGION_FILE = """class C:
+    def get(self, name):
+        for item in self.items:
+            if item["name"] == name:
+                return item
+        return None
+"""
+
+
+def test_region_rejects_full_class_block_without_touching_file(tmp_path):
+    target = tmp_path / "m.py"
+    target.write_text(REGION_FILE, encoding="utf-8")
+    block = (
+        "```python\n"
+        "class C:\n"
+        "    def get(self, name):\n"
+        "        # rewritten\n"
+        "        for item in self.items:\n"
+        "            if item[\"name\"] == name:\n"
+        "                return item\n"
+        "        return None\n"
+        "```"
+    )
+    with pytest.raises(ValueError) as info:
+        apply_edit(tmp_path, "replace_region", "m.py", "get", "C", block,
+                   selector="find:return item")
+    assert "region" in str(info.value).lower() or \
+        "statement" in str(info.value).lower()
+    assert target.read_text(encoding="utf-8") == REGION_FILE
+
+
+def test_region_rejects_full_method_block_without_touching_file(tmp_path):
+    target = tmp_path / "m.py"
+    target.write_text(REGION_FILE, encoding="utf-8")
+    block = (
+        "```python\n"
+        "def get(self, name):\n"
+        "    # rewritten\n"
+        "    return None\n"
+        "```"
+    )
+    with pytest.raises(ValueError) as info:
+        apply_edit(tmp_path, "replace_region", "m.py", "get", "C", block,
+                   selector="find:return item")
+    assert "region" in str(info.value).lower() or \
+        "statement" in str(info.value).lower()
+    assert target.read_text(encoding="utf-8") == REGION_FILE

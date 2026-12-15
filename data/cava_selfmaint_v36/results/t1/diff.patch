@@ -1,0 +1,21 @@
+diff --git a/research/cava_function_agent.py b/research/cava_function_agent.py
+index 94c76e78..5df8394c 100644
+--- a/research/cava_function_agent.py
++++ b/research/cava_function_agent.py
+@@ -962,12 +962,10 @@ def apply_edit(workspace: Path, action: str, path: str, name: str,
+             new_text = replace_region(
+                 old_text, class_name, name, selector, block)
+         except ValueError as exc:
+-            if "full function" not in str(exc):
+-                raise
+-            if class_name:
+-                new_text = add_method(old_text, class_name, name, block)
+-            else:
+-                new_text = replace_function(old_text, name, block)
++            message = str(exc).lower()
++            if "full function" in message:
++                raise ValueError("Region or statement shape mismatch") from exc
++            raise
+     else:
+         new_text = add_method(old_text, class_name, name, block)
+     if new_text == old_text:
