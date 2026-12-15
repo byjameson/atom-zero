@@ -18,6 +18,7 @@ import atomzero.conversation_memory as cm
 from atomzero.adapter_candidates import promote_candidate
 from atomzero.briefing import build_briefing, due_soon_view, task_list_view
 from atomzero.citation_gate import CitationGate
+from atomzero.chat_human import ChatHuman
 from atomzero.claims import link_evidence
 from atomzero.doc_memory import DocMemory, rerank_hits, grounded_answer
 from atomzero.experts import ExpertManifest
@@ -473,3 +474,17 @@ def test_chain_recipe_registry_copies_steps_and_recipe(tmp_path):
     assert registry.recipes[0]["carry_context"] is True
     assert registry.recipes[0]["steps"] == [
         {"name": "alpha", "query": ""}, {"name": "beta", "query": "q"}]
+
+def test_chat_human_task_updates_copy_returned_dict(tmp_path):
+    chat = ChatHuman(memory_path=tmp_path / "mem.json")
+    tid = chat.add_task("demo")
+    priority = chat.set_task_priority(tid, "high")
+    priority["priority"] = "LOW"
+    tags = chat.set_task_tags(tid, ["a"])
+    tags["tags"].append("leak")
+    due = chat.reschedule_task(tid, "2026-06-01")
+    due["due"] = "1999-01-01"
+    stored = chat.data["tasks"][0]
+    assert stored["priority"] == "high"
+    assert stored["tags"] == ["a"]
+    assert stored["due"] == "2026-06-01"

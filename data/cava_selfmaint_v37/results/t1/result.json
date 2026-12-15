@@ -1,0 +1,30 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 126.5,
+  "model_calls": 4,
+  "edit_steps": 3,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v37_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/chat_human.py:ChatHuman.set_task_priority:find:return task",
+    "--replace-region",
+    "src/atomzero/chat_human.py:ChatHuman.set_task_tags:find:return task",
+    "--replace-region",
+    "src/atomzero/chat_human.py:ChatHuman.reschedule_task:find:return task",
+    "--preserve",
+    "self.save",
+    "--preserve",
+    "task",
+    "--guard-attr",
+    "copy",
+    "--contract",
+    "Exact failing assertions: result = chat.set_task_priority(tid, 'high'); then result['priority'] = 'LOW' must not change chat.data['tasks'][0]['priority']. The same for set_task_tags/result['tags'].append(...) and reschedule_task/result['due'] = '1999-01-01'. A later add_task save must not persist the caller's mutation. Deep-copy the returned task (for example via copy.deepcopy(task) in this module). Do not narrow fields, do not drop None/validation behavior. Replace only the three return task statements; do not alter the updates or self.save() calls. Returning the current statements unchanged does not fix the failing assertions."
+  ],
+  "diff_lines": 31,
+  "trace": "data\\cava_selfmaint_v37\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

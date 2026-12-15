@@ -250,7 +250,7 @@ class ChatHuman:
                 task["tags"] = normalized
                 task["tagged"] = time.strftime("%Y-%m-%dT%H:%M:%S")
                 self.save()
-                return task
+                return copy.deepcopy(task)
         return None
 
     def rename_task_tag(self, old, new) -> dict:

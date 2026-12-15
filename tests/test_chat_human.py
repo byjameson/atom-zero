@@ -195,3 +195,10 @@ def test_chat_human_confirmed_tag_delete_undo_and_audit(tmp_path):
     assert len(final.data.get("tag_audit", [])) == 2
     assert [task["tags"] for task in final.data["tasks"]] == [
         ["work", "home"], ["work"], []]
+
+def test_task_tag_update_returns_independent_copy(tmp_path):
+    human = ChatHuman(tmp_path / "memory.json")
+    tid = human.add_task("demo")
+    result = human.set_task_tags(tid, ["a", "b"])
+    result["tags"].append("leak")
+    assert human.data["tasks"][0]["tags"] == ["a", "b"]
