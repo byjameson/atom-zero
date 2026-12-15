@@ -1,0 +1,48 @@
+{
+  "gate": "cava_selfmaint_v66",
+  "base_commit": "b989fedf",
+  "started_at": "2026-12-16T00:02:34",
+  "wall_seconds": 76.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 70.9,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v66_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/research_queue.py:ResearchQueue.run_approved:find_last:self._save()",
+        "--preserve",
+        "self.items",
+        "--preserve",
+        "item",
+        "--preserve",
+        "results",
+        "--preserve",
+        "_save",
+        "--guard-attr",
+        "copy",
+        "--contract",
+        "When the fetcher returns [] and the final self._save() raises OSError, queue.run_approved(object(), fetcher=empty_fetcher) must raise and queue.items must equal the reloaded disk state (status running, error empty). Reload from disk (self._reload()) and re-raise; do not swallow. Replace only the final self._save() call in run_approved."
+      ],
+      "diff_lines": 16,
+      "trace": "data\\cava_selfmaint_v66\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+diff --git a/src/atomzero/research_queue.py b/src/atomzero/research_queue.py
+index 31b1b031..49742e29 100644
+--- a/src/atomzero/research_queue.py
++++ b/src/atomzero/research_queue.py
+@@ -289,6 +289,42 @@ class ResearchQueue:
+                     item["error"] = str(exc)[:500]
+                     item["finished_at"] = _now()
+                     item["sources"] = []
++                    try:
++                        fetcher(context, item)
++                    except Exception as e:
++                        item["status"] = "error"
++                        item["error"] = str(e)
++                        try:
++                            try:
++                                fetcher(context, item)
++                            except Exception as e:
++                                item["status"] = "error"
++                                item["error"] = str(e)
++                                try:
++                                    try:
++                                        fetcher(context, item)
++                                    except Exception as e:
++                                        item["status"] = "error"
++                                        item["error"] = str(e)
++                                        try:
++                                            self._save()
++                                        except OSError:
++                                            self._reload()
++                                            raise
++                                        continue
++                                    item["status"] = "running"
++                                    self._save()
++                                except OSError:
++                                    self._reload()
++                                    raise
++                                continue
++                            item["status"] = "running"
++                            self._save()
++                        except OSError:
++                            self._reload()
++                            raise
++                        continue
++                    item["status"] = "running"
+                     self._save()
+                     results.append(copy.deepcopy(item))
+             else:

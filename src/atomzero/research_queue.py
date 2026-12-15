@@ -289,7 +289,11 @@ class ResearchQueue:
                     item["error"] = str(exc)[:500]
                     item["finished_at"] = _now()
                     item["sources"] = []
-                    self._save()
+                    try:
+                        self._save()
+                    except Exception:
+                        self._reload()
+                        raise
                     results.append(copy.deepcopy(item))
             else:
                 teacher_result = None
@@ -345,6 +349,10 @@ class ResearchQueue:
                         _page_row(page) for page in (found or [])]
                     if teacher is not None:
                         item["teacher"] = teacher_result or {}
-                    self._save()
+                    try:
+                        self._save()
+                    except Exception:
+                        self._reload()
+                        raise
                     results.append(copy.deepcopy(item))
         return results

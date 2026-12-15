@@ -189,3 +189,35 @@ It passed 1/1 on the first edit (67.5 s task, calls=2). Cleanup ran
 automatically (`[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero `colab-tunnel-v64`
 authorized-keys entries) and local key files were removed. Real-issue tally:
 **32/42**.
+
+## v65 session (selector extension batch)
+
+After adding `find_last`/`find_nth` selectors (`74d3a62c`), the v65/v66
+packages were pre-registered (`b989fedf`) and added (`7ce56f03`). A bounded
+session ran v65 first:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v65", "passed": false}],
+ "stopped_reason": "below-threshold", "pass_rate": 0.0, "wall_seconds": 150.3}
+```
+
+v65 failed 0/1 (the model hallucinated recursive `fetcher(context, item)`
+calls; calls=4). The threshold guard stopped the session, so v66 was not
+executed in that session. Cleanup ran automatically (`[cleanup] exit=0`,
+`NO_TUNNEL_PORT`, zero `colab-tunnel-v65` authorized-keys entries).
+
+## v66 session
+
+The same T4 High-RAM runtime was re-tunnelled with a fresh ephemeral key
+(`colab-tunnel-v66`). The bounded session ran v66:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v66", "passed": true}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 97.7}
+```
+
+v66 passed 1/1 on the first edit (task 70.9 s, gate 76.4 s, calls=2). Cleanup
+ran automatically (`[cleanup] exit=0`, `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v66` authorized-keys entries) and local key files were removed.
+Real-issue tally: **33/44** (v65 0/1, v66 1/1); atomicity finder now reports
+no candidates in `src/atomzero`.

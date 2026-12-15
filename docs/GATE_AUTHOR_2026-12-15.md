@@ -198,3 +198,12 @@ Colab T4 / VPS relay path:
 Cumulative raw drafting-column tally after v64: **14/21 base-fail, 2 invalid,
 5 timeouts; 0 accepted unchanged**; human usability in this batch remains the
 real gate.
+
+## Selector extension (v65-v66)
+
+`research/cava_function_agent.py` now supports `find_last:<text>` and
+`find_nth:<n>:<text>` (`find_nth` indexes the shortest matching statements by
+line, 1-based; 42 region/guard/agent tests passed). This made the remaining two
+`_save()` sites in `ResearchQueue.run_approved` targetable for v65/v66. Both
+hidden tests were human-authored (no model draft recorded for these two
+packages).

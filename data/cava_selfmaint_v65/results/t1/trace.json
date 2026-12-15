@@ -1,0 +1,83 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "      AssertionError: assert [{'id': 'r000...': 'en', ...}] == [{'id': 'r000...': 'en', ...}]\nE         \nE         At index 0 diff: {'id': 'r0001', 'topic': 'Ankara', 'status': 'error', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T23:57:01', 'approved_at': '2026-12-15T23:57:01', 'started_at': '2026-12-15T23:57:01', 'finished_at': '2026-12-15T23:57:01', 'sources': [], 'error': 'fetch failed'} != {'id': 'r0001', 'topic': 'Ankara', 'status': 'running', 'lang': 'en', 'max_pages': 2, 'kind': 'research', 'origin_id': '', 'created': '2026-12-15T23:57:01', 'approved_at': '2026-12-15T23:57:01', 'started_at': '2026-12-15T23:57:01', 'finished_at': '', 'sources': [], 'error': ''}\nE         Use -v to get more diff\n\ntests\\test_cava_v65_t1.py:45: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v65_t1.py::test_run_approved_fetcher_error_save_failure_rolls_back\n1 failed, 1 passed in 0.29s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert reloaded.list()[0][\"error\"] == \"RuntimeError: fetch failed\"\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from disk\n        pass\n\n    def _save(self):\n        # Save items to disk\n        pass\n\n    def add(self, name):\n        # Add a new item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item in the queue\n        pass\n\n    def run_approved(self, context, fetcher):\n        for item in self.items:\n            if item[\"status\"] == \"approved\":\n                try:\n                    fetcher(context, item)\n                except Exception as e:\n                    item[\"status\"] = \"error\"\n                    item[\"error\"] = str(e)\n                    self._save()\n                    continue\n                item[\"status\"] = \"running\"\n                self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe error handling in `run_approved` must be modified to ensure that if the fetcher raises an exception and the"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find_nth:2:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n```python\n```python\ntry:\n    fetcher(context, item)\nexcept Exception as e:\n    item[\"status\"] = \"error\"\n    item[\"error\"] = str(e)\n    self._save()\n    continue\nitem[\"status\"] = \"running\"\nself._save()\n```\n```python\n```python\ntry:\n    fetcher(context, item)\nexcept Exception as e:\n    item[\"status\"] = \"error\"\n    item[\"error\"] = str(e)\n    try:\n        self._save()\n    except OSError:\n        self._reload()\n        raise\n    continue\nitem[\"status\"] = \"running\"\nself._save()\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find_nth:2:self._save()",
+      "passed": false,
+      "output": "                                                    [100%]\n================================== FAILURES ===================================\n____________ test_run_approved_fetcher_error_success_records_error ____________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-pa9e2s1z/pytest-of-biris/pytest-0/test_run_approved_fetcher_erro1')\n\n    def test_run_approved_fetcher_error_success_records_error(tmp_path):\n        queue, item_id = _queue_with_approved(tmp_path)\n    \n        def failing_fetcher(*args, **kwargs):\n            raise RuntimeError(\"fetch failed\")\n    \n        results = queue.run_approved(object(), fetcher=failing_fetcher)\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_cava_v65_t1.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v65_t1.py::test_run_approved_fetcher_error_success_records_error\n1 failed, 1 passed in 0.23s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find_nth:2:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n```python\n```python\ntry:\n    fetcher(context, item)\nexcept Exception as e:\n    item[\"status\"] = \"error\"\n    item[\"error\"] = str(e)\n    try:\n        self._save()\n    except OSError:\n        self._reload()\n        raise\n    continue\nitem[\"status\"] = \"running\"\nself._save()\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                                    [100%]\n================================== FAILURES ===================================\n____________ test_run_approved_fetcher_error_success_records_error ____________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-pssigspn/pytest-of-biris/pytest-0/test_run_approved_fetcher_erro1')\n\n    def test_run_approved_fetcher_error_success_records_error(tmp_path):\n        queue, item_id = _queue_with_approved(tmp_path)\n    \n        def failing_fetcher(*args, **kwargs):\n            raise RuntimeError(\"fetch failed\")\n    \n        results = queue.run_approved(object(), fetcher=failing_fetcher)\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_cava_v65_t1.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v65_t1.py::test_run_approved_fetcher_error_success_records_error\n1 failed, 1 passed in 0.23s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find_nth:2:self._save()",
+      "raw": " The block must be executable as-is without syntax errors.\n```python\n```python\ntry:\n    fetcher(context, item)\nexcept Exception as e:\n    item[\"status\"] = \"error\"\n    item[\"error\"] = str(e)\n    try:\n        self._save()\n    except OSError:\n        self._reload()\n        raise\n    continue\nitem[\"status\"] = \"running\"\nself._save()\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                                                    [100%]\n================================== FAILURES ===================================\n____________ test_run_approved_fetcher_error_success_records_error ____________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-oblg9h05/pytest-of-biris/pytest-0/test_run_approved_fetcher_erro1')\n\n    def test_run_approved_fetcher_error_success_records_error(tmp_path):\n        queue, item_id = _queue_with_approved(tmp_path)\n    \n        def failing_fetcher(*args, **kwargs):\n            raise RuntimeError(\"fetch failed\")\n    \n        results = queue.run_approved(object(), fetcher=failing_fetcher)\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_cava_v65_t1.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v65_t1.py::test_run_approved_fetcher_error_success_records_error\n1 failed, 1 passed in 0.24s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert reloaded.list()[0][\"error\"] == \"RuntimeError: fetch failed\"\n\n\nCurrent Code:\n```python\nclass ResearchQueue:\n    def __init__(self, path):\n        self.path = path\n        self.items = []\n        self._load()\n\n    def _load(self):\n        # Load items from disk\n        pass\n\n    def _save(self):\n        # Save items to disk\n        pass\n\n    def add(self, name):\n        # Add a new item to the queue\n        pass\n\n    def approve(self, item_id):\n        # Approve an item in the queue\n        pass\n\n    def run_approved(self, context, fetcher):\n        for item in self.items:\n            if item[\"status\"] == \"approved\":\n                try:\n                    fetcher(context, item)\n                except Exception as e:\n                    item[\"status\"] = \"error\"\n                    item[\"error\"] = str(e)\n                    self._save()\n                    continue\n                item[\"status\"] = \"running\"\n                self._save()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nThe error handling in `run_approved` must be modified to ensure that if the fetcher raises an exception and the",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/research_queue.py",
+      "class_name": "ResearchQueue",
+      "name": "run_approved",
+      "selector": "find_nth:2:self._save()"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "                                                    [100%]\n================================== FAILURES ===================================\n____________ test_run_approved_fetcher_error_success_records_error ____________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-oblg9h05/pytest-of-biris/pytest-0/test_run_approved_fetcher_erro1')\n\n    def test_run_approved_fetcher_error_success_records_error(tmp_path):\n        queue, item_id = _queue_with_approved(tmp_path)\n    \n        def failing_fetcher(*args, **kwargs):\n            raise RuntimeError(\"fetch failed\")\n    \n        results = queue.run_approved(object(), fetcher=failing_fetcher)\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_cava_v65_t1.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_cava_v65_t1.py::test_run_approved_fetcher_error_success_records_error\n1 failed, 1 passed in 0.24s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

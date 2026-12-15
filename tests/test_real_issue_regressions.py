@@ -913,3 +913,59 @@ def test_research_queue_run_approved_rolls_back_on_save_failure(
         raise AssertionError("save failure must propagate")
     assert queue.items == before
     assert called == []
+
+
+def _flaky_queue_save(queue):
+    original = queue._save
+    calls = {"n": 0}
+
+    def save():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return original()
+        raise OSError("disk full")
+
+    return save
+
+
+def test_research_queue_run_approved_error_save_rolls_back(
+        tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("Ankara")
+    queue.approve(item["id"])
+    monkeypatch.setattr(queue, "_save", _flaky_queue_save(queue))
+
+    def failing_fetcher(*args, **kwargs):
+        raise RuntimeError("fetch failed")
+
+    try:
+        queue.run_approved(object(), fetcher=failing_fetcher)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    in_memory = copy.deepcopy(queue.items)
+    queue._reload()
+    assert in_memory == queue.items
+    assert queue.items[0]["status"] == "running"
+    assert queue.items[0]["error"] == ""
+
+
+def test_research_queue_run_approved_done_save_rolls_back(
+        tmp_path, monkeypatch):
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("Ankara")
+    queue.approve(item["id"])
+    monkeypatch.setattr(queue, "_save", _flaky_queue_save(queue))
+    try:
+        queue.run_approved(
+            object(), fetcher=lambda docs, topic, lang, pages: [])
+    except OSError:
+        pass
+    else:
+        raise AssertionError("save failure must propagate")
+    in_memory = copy.deepcopy(queue.items)
+    queue._reload()
+    assert in_memory == queue.items
+    assert queue.items[0]["status"] == "running"
+    assert queue.items[0]["error"] == ""

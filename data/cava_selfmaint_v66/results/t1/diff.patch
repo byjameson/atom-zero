@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/research_queue.py b/src/atomzero/research_queue.py
+index 31b1b031..d1e94881 100644
+--- a/src/atomzero/research_queue.py
++++ b/src/atomzero/research_queue.py
+@@ -345,6 +345,10 @@ class ResearchQueue:
+                         _page_row(page) for page in (found or [])]
+                     if teacher is not None:
+                         item["teacher"] = teacher_result or {}
+-                    self._save()
++                    try:
++                        self._save()
++                    except OSError:
++                        self._reload()
++                        raise
+                     results.append(copy.deepcopy(item))
+         return results
