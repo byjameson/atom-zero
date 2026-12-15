@@ -561,9 +561,14 @@ def _region_statement(text: str, class_name: str, name: str, selector: str):
     kind, _, raw_index = selector.partition(":")
     if kind == "stmt":
         index = int(raw_index)
-        if not 1 <= index <= len(body):
+        statements = list(body)
+        if (statements and isinstance(statements[0], ast.Expr)
+                and isinstance(statements[0].value, ast.Constant)
+                and isinstance(statements[0].value.value, str)):
+            statements = statements[1:]
+        if not 1 <= index <= len(statements):
             raise ValueError(f"statement index out of range: {selector}")
-        return body[index - 1]
+        return statements[index - 1]
     wanted = {"return": ast.Return, "if": ast.If}.get(kind)
     if wanted is not None:
         matches = [stmt for stmt in body if isinstance(stmt, wanted)]

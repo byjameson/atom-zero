@@ -84,3 +84,13 @@ def test_shape_ignores_nested_helper_returns():
     return 1
 '''
     assert shape_problems(old, new, "f") == []
+
+
+def test_region_stmt_skips_leading_docstring():
+    source = '''def f(x):
+    """Docs."""
+    first = x
+    return first
+'''
+    assert region_source(source, "", "f", "stmt:1").strip() == "first = x"
+    assert region_source(source, "", "f", "stmt:2").strip() == "return first"
