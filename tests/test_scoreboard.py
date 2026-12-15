@@ -85,6 +85,21 @@ def test_summary_latest_and_delta():
     assert summary["weights_changed"] is False
 
 
+def test_summary_orders_timezone_offsets_without_mutating():
+    runs = []
+    record_run(runs, commit="aaaaaaa", tests_passed=100, tests_failed=1,
+               now="2026-11-23T12:00:00+02:00")
+    record_run(runs, commit="bbbbbbb", tests_passed=120, tests_failed=0,
+               now="2026-11-23T11:00:00Z")
+    before = json.dumps(runs, sort_keys=True)
+    summary = summarize_runs(runs)
+    assert summary["latest"]["commit"] == "bbbbbbb"
+    assert summary["previous"]["commit"] == "aaaaaaa"
+    assert summary["delta"]["tests_passed"] == 20
+    assert json.dumps(runs, sort_keys=True) == before
+    assert summarize_runs(runs)["latest"]["commit"] == "bbbbbbb"
+
+
 def test_empty_summary():
     summary = summarize_runs([])
     assert summary["runs"] == 0

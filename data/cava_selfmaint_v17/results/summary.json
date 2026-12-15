@@ -1,0 +1,41 @@
+{
+  "gate": "cava_selfmaint_v17",
+  "base_commit": "b262db25",
+  "started_at": "2026-12-15T05:18:34",
+  "wall_seconds": 117.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 107.6,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_cava_v17_t1.py -q",
+      "targets": [
+        "--replace",
+        "src/atomzero/scoreboard.py:summarize_runs",
+        "--preserve",
+        "green",
+        "--preserve",
+        "weights_changed",
+        "--preserve",
+        "content_free_scoreboard_v1"
+      ],
+      "diff_lines": 32,
+      "trace": "data\\cava_selfmaint_v17\\results\\t1\\trace.json"
+    }
+  ]
+}

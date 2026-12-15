@@ -249,7 +249,19 @@ def summarize_runs(runs) -> dict:
     errors, _ = _validate(runs)
     if errors:
         raise ValueError("invalid scoreboard: " + "; ".join(errors))
-    ordered = sorted(runs, key=lambda item: (item["at"], item["commit"]))
+    def _time_key(value):
+        text = str(value).strip()
+        try:
+            parsed = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+            moment = datetime.fromisoformat(parsed)
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return (1, 0.0, text)
+        return (0, moment.timestamp(), "")
+
+    ordered = sorted(
+        runs, key=lambda item: (_time_key(item["at"]), item["commit"]))
     if not ordered:
         return {
             "runs": 0,

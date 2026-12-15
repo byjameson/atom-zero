@@ -1,0 +1,23 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 107.6,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_cava_v17_t1.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/scoreboard.py:summarize_runs",
+    "--preserve",
+    "green",
+    "--preserve",
+    "weights_changed",
+    "--preserve",
+    "content_free_scoreboard_v1"
+  ],
+  "diff_lines": 32,
+  "trace": "data\\cava_selfmaint_v17\\results\\t1\\trace.json"
+}

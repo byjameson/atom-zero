@@ -1,0 +1,32 @@
+diff --git a/src/atomzero/scoreboard.py b/src/atomzero/scoreboard.py
+index 116f5cce..df78e718 100644
+--- a/src/atomzero/scoreboard.py
++++ b/src/atomzero/scoreboard.py
+@@ -249,6 +249,11 @@ def summarize_runs(runs) -> dict:
+     errors, _ = _validate(runs)
+     if errors:
+         raise ValueError("invalid scoreboard: " + "; ".join(errors))
++    
++    # Parse 'at' timestamps to handle timezone conversions and fractional seconds
++    for run in runs:
++        run["at"] = datetime.fromisoformat(run["at"]).astimezone(timezone.utc)
++
+     ordered = sorted(runs, key=lambda item: (item["at"], item["commit"]))
+     if not ordered:
+         return {
+@@ -260,6 +265,7 @@ def summarize_runs(runs) -> dict:
+             "weights_changed": False,
+             "method": "content_free_scoreboard_v1",
+         }
++    
+     latest = ordered[-1]
+     previous = ordered[-2] if len(ordered) > 1 else None
+     delta = {}
+@@ -267,6 +273,7 @@ def summarize_runs(runs) -> dict:
+         for key in ("tests_passed", "tests_failed", "benchmark_passed",
+                     "aisc_passed"):
+             delta[key] = latest[key] - previous[key]
++    
+     return {
+         "runs": len(ordered),
+         "latest": latest,
