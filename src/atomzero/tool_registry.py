@@ -85,7 +85,8 @@ class ToolRegistry:
 
     def save(self, entry: dict, directory: str | Path | None = None) -> Path:
         folder = Path(directory or self.directory).expanduser()
-        if not str(folder):
+        raw = directory if directory is not None else self.directory
+        if not str(raw or "").strip():
             raise ToolRegistryError("no registry directory")
         folder.mkdir(parents=True, exist_ok=True)
         payload = dict(entry)

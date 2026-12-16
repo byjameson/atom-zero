@@ -1,0 +1,3 @@
+ M src/atomzero/self_code.py
+?? ISSUE.md
+?? tests/test_prepared_self_code_bare_clock_call_crash_t1.py

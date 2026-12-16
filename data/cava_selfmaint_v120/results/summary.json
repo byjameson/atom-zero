@@ -1,0 +1,40 @@
+{
+  "gate": "cava_selfmaint_v120",
+  "base_commit": "3253d5b8",
+  "started_at": "2026-12-16T09:57:23",
+  "wall_seconds": 87.1,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 80.7,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_self_code_bare_clock_call_crash_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/self_code.py:_ast_code_findings:find:owner = func.value",
+        "--preserve",
+        "owner",
+        "--contract",
+        "In _ast_code_findings, keep every existing finding kind, line number, severity, message and evidence unchanged. Replace only the wall-clock owner lookup so a bare now() or today() call (an ast.Name callable) is not treated as a clock owner and does not raise AttributeError. Calls such as datetime.now() and date.today() on a test path must still produce the wall_clock_test finding, and non-test paths must stay unflagged. Preserve the owner variable and the existing owner_name Name/Attribute logic."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v120\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

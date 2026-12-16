@@ -2037,3 +2037,80 @@ def test_ml_safety_build_safety_filter_import_fallback():
         head_path=DEFAULT_HEAD, encoder=MissingTorchEncoder(), preflight=True)
     assert type(result) is SafetyFilter
     assert type(build_safety_filter(prefer_ml=False)) is SafetyFilter
+def test_self_code_audit_tree_ignores_bare_clock_calls(tmp_path):
+    from atomzero.self_code import _ast_code_findings, audit_tree
+
+    tests_dir = tmp_path / "tests"
+    tests_dir.mkdir()
+    (tests_dir / "test_clock.py").write_text(
+        "def test_now():\n"
+        "    now()\n"
+        "\n"
+        "\n"
+        "def test_today():\n"
+        "    today()\n",
+        encoding="utf-8",
+    )
+    assert audit_tree(tmp_path) == []
+    source = (
+        "from datetime import date, datetime\n"
+        "\n"
+        "\n"
+        "def test_clock():\n"
+        "    datetime.now()\n"
+        "    date.today()\n"
+    )
+    wall = [finding for finding in
+            _ast_code_findings("tests/test_clock.py", source, is_test=True)
+            if finding["kind"] == "wall_clock_test"]
+    assert [finding["line"] for finding in wall] == [5, 6]
+
+
+def test_tool_registry_save_without_directory_raises(tmp_path, monkeypatch):
+    from atomzero.tool_registry import ToolRegistry, ToolRegistryError
+
+    monkeypatch.chdir(tmp_path)
+    registry = ToolRegistry()
+    item = {
+        "name": "add_tool",
+        "version": 1,
+        "description": "add two integers",
+        "code": "def add(a, b):\n    return a + b\n",
+        "triggers": ["add"],
+        "tests": {"public": [{"args": [1, 2], "expected": 3}]},
+        "provenance": {"model": "test", "attempts": 1},
+        "status": "accepted",
+    }
+    with pytest.raises(ToolRegistryError, match="no registry directory"):
+        registry.save(item)
+    assert list(tmp_path.glob("*.json")) == []
+    assert registry.tools == []
+    configured = ToolRegistry(directory=str(tmp_path / "configured"))
+    path = configured.save(item)
+    assert path.is_file()
+    assert path.parent == tmp_path / "configured"
+
+
+def test_briefing_delete_task_tag_failure_is_atomic():
+    from atomzero.briefing import delete_task_tag
+
+    data = {"tasks": [
+        {"id": "not-an-int", "text": "keep", "status": "open",
+         "tags": ["work", "home"]},
+    ]}
+    with pytest.raises(ValueError, match="'work' is not used"):
+        delete_task_tag(data, "work")
+    assert data["tasks"][0]["tags"] == ["work", "home"]
+    assert "tag_removed" not in data["tasks"][0]
+    assert "tag_delete_undo" not in data
+    ok = {"tasks": [
+        {"id": 1, "text": "a", "status": "open", "tags": ["work", "home"]},
+        {"id": 2, "text": "c", "status": "done", "tags": ["home"]},
+    ]}
+    result = delete_task_tag(ok, "work")
+    assert result["updated"] == 1
+    assert result["task_ids"] == [1]
+    assert ok["tasks"][0]["tags"] == ["home"]
+    assert ok["tag_delete_undo"]["tasks"] == [
+        {"id": 1, "tags": ["work", "home"]}]
+    assert ok["tag_audit"][-1]["action"] == "delete_tag"

@@ -434,6 +434,7 @@ def delete_task_tag(session_data: dict | None, tag) -> dict:
     affected_open = 0
     affected_done = 0
     stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+    planned = []
     for task in tasks:
         if not isinstance(task, dict):
             continue
@@ -455,10 +456,14 @@ def delete_task_tag(session_data: dict | None, tag) -> dict:
             if item == tag or item in kept:
                 continue
             kept.append(item)
-        task["tags"] = kept
-        task["tag_removed"] = stamp
+        planned.append((task, kept))
         if task_id is not None:
             updated.append(task_id)
+    if not updated:
+        raise ValueError(f"tag '{tag}' is not used")
+    for task, kept in planned:
+        task["tags"] = kept
+        task["tag_removed"] = stamp
     if not updated:
         raise ValueError(f"tag '{tag}' is not used")
     data["tag_delete_undo"] = {

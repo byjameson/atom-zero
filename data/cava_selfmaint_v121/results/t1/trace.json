@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "_____ test_save_without_directory_raises_and_writes_nothing ____________\n\ntmp_path = WindowsPath('C:/Users/biris/AppData/Local/Temp/atomzero-sandbox-home-ruxq16jb/pytest-of-biris/pytest-0/test_save_without_directory_ra0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C5F33BFB10>\n\n    def test_save_without_directory_raises_and_writes_nothing(\n            tmp_path, monkeypatch):\n        monkeypatch.chdir(tmp_path)\n        registry = ToolRegistry()\n>       with pytest.raises(ToolRegistryError, match=\"no registry directory\"):\nE       Failed: DID NOT RAISE ToolRegistryError\n\nC:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_gate_cava_selfmaint_v121\\t1\\tests\\test_prepared_tool_registry_save_missing_directory_t1.py:34: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_tool_registry_save_missing_directory_t1.py::test_save_without_directory_raises_and_writes_nothing\n1 failed, 1 passed in 0.21s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert loaded[\"version\"] == 1\n    assert loaded[\"description\"] == \"add two integers\"\n    assert loaded[\"code\"] == CODE\n    assert loaded[\"triggers\"] == [\"add\"]\n    assert loaded[\"tests\"][\"public\"][0][\"args\"] == [1, 2]\n    assert loaded[\"tests\"][\"public\"][0][\"expected\"] == 3\n    assert loaded[\"provenance\"][\"model\"] == \"test\"\n    assert loaded[\"provenance\"][\"attempts\"] == 1\n    assert loaded[\"status\"] == \"accepted\"\n```\n\nThe current code:\n```python\nclass ToolRegistry:\n    def __init__(self, directory=None):\n        self.directory = directory\n        self.tools = []\n\n    def save(self, entry):\n        folder = Path(directory or self.directory).expanduser()\n        if not str(folder):\n            raise ToolRegistryError(\"no registry directory\")\n        # ... rest of the method ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe guard block at the beginning of the `save` method in the `ToolRegistry` class must be modified to check if either `directory` or `self.directory` is a non-empty string/path"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/tool_registry.py",
+      "class_name": "ToolRegistry",
+      "name": "save",
+      "selector": "find:if not str(folder):",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing. Initialize\neach variable inside the block before use; never read a variable before its first\nassignment.\n``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```pyt"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/tool_registry.py",
+      "class_name": "ToolRegistry",
+      "name": "save",
+      "selector": "find:if not str(folder):",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/tool_registry.py",
+      "class_name": "ToolRegistry",
+      "name": "save",
+      "selector": "find:if not str(folder):",
+      "raw": " ``` ```python\n```python\nif not (isinstance(directory, (str, Path)) and str(directory).strip()) and not (isinstance(self.directory, (str, Path)) and str(self.directory).strip()):\n    raise ToolRegistryError(\"no registry directory\")\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```python\n``` ``` ```pyt"
+    },
+    {
+      "phase": "repair_test",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.15s\n",
+      "tests_passed": 2,
+      "tests_failed": 0
+    }
+  ],
+  "plan": "    assert loaded[\"version\"] == 1\n    assert loaded[\"description\"] == \"add two integers\"\n    assert loaded[\"code\"] == CODE\n    assert loaded[\"triggers\"] == [\"add\"]\n    assert loaded[\"tests\"][\"public\"][0][\"args\"] == [1, 2]\n    assert loaded[\"tests\"][\"public\"][0][\"expected\"] == 3\n    assert loaded[\"provenance\"][\"model\"] == \"test\"\n    assert loaded[\"provenance\"][\"attempts\"] == 1\n    assert loaded[\"status\"] == \"accepted\"\n```\n\nThe current code:\n```python\nclass ToolRegistry:\n    def __init__(self, directory=None):\n        self.directory = directory\n        self.tools = []\n\n    def save(self, entry):\n        folder = Path(directory or self.directory).expanduser()\n        if not str(folder):\n            raise ToolRegistryError(\"no registry directory\")\n        # ... rest of the method ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe guard block at the beginning of the `save` method in the `ToolRegistry` class must be modified to check if either `directory` or `self.directory` is a non-empty string/path",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/tool_registry.py",
+      "class_name": "ToolRegistry",
+      "name": "save",
+      "selector": "lines:88:89"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.15s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

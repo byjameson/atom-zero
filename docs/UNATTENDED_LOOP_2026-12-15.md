@@ -749,8 +749,42 @@ reference fixes for v117-v119 were applied to product with regression tests in
 
 Queue status and constraints:
 
-- After v119, there is no validated unconsumed gate package; v120+ candidates
-  are being prepared in `tmp/prepared_next_gates_v120plus/` and must be
+- After v119, v120-v122 candidates were pre-registered and consumed in the
+  next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v120-v122 (2026-12-16)
+
+The bounded session ran v120, v121, v122 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v120", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v121", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v122", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 669.9}
+```
+
+- v120: **1/1 PASS** (task 80.7 s, calls 2, edit steps 1): `_ast_code_findings`
+  reads `func.value` only for attribute calls, so bare `now()`/`today()` no
+  longer abort `audit_tree`.
+- v121: **1/1 PASS** (task 273.8 s, calls 3, edit steps 1): the dead
+  `str(folder)` guard is replaced by a raw directory check; first edit was an
+  empty region block, the repair applied.
+- v122: **0/1** model failure (task 289.1 s, calls 3, edit steps 2): both edit
+  and repair produced empty region blocks (`diff_lines: 0`).
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v122: **65/100**
+(v120 1/1 -> 64/98, v121 1/1 -> 65/99, v122 0/1 -> 65/100). Human-reviewed
+reference fixes for v120-v122 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (156 targeted tests passed).
+
+Queue status and constraints:
+
+- After v122, there is no validated unconsumed gate package; v123+ candidates
+  are being prepared in `tmp/prepared_next_gates_v123plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

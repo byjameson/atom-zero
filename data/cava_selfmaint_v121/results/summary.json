@@ -1,0 +1,42 @@
+{
+  "gate": "cava_selfmaint_v121",
+  "base_commit": "3253d5b8",
+  "started_at": "2026-12-16T10:02:05",
+  "wall_seconds": 280.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 273.8,
+      "model_calls": 3,
+      "edit_steps": 1,
+      "errors": [
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_tool_registry_save_missing_directory_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/tool_registry.py:ToolRegistry.save:find:if not str(folder):",
+        "--preserve",
+        "ToolRegistryError",
+        "--contract",
+        "In ToolRegistry.save, keep the existing entry validation, code hash computation, atomic temp-file replace, in-memory tool replacement and returned path unchanged. Replace only the dead no-directory guard so the method raises ToolRegistryError('no registry directory') before creating a directory or writing a file when neither the directory argument nor the registry's configured directory is non-empty. Saving with an explicit directory or with ToolRegistry(directory=...) must still write the JSON file and return its path."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v121\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

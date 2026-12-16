@@ -136,7 +136,8 @@ def _ast_code_findings(rel: str, source: str, is_test: bool = False):
                             "shell=True executes through the platform shell",
                             ast.get_source_segment(source, node) or ""))
             if is_test and name in {"now", "today"}:
-                owner = func.value
+                owner = (func.value if isinstance(func, ast.Attribute)
+                         else None)
                 owner_name = owner.id if isinstance(owner, ast.Name) else (
                     owner.attr if isinstance(owner, ast.Attribute) else "")
                 if owner_name in {"datetime", "date"}:

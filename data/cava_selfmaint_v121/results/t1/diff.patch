@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/tool_registry.py b/src/atomzero/tool_registry.py
+index d9cc43b7..18ddf14e 100644
+--- a/src/atomzero/tool_registry.py
++++ b/src/atomzero/tool_registry.py
+@@ -85,7 +85,7 @@ class ToolRegistry:
+ 
+     def save(self, entry: dict, directory: str | Path | None = None) -> Path:
+         folder = Path(directory or self.directory).expanduser()
+-        if not str(folder):
++        if not (isinstance(directory, (str, Path)) and str(directory).strip()) and not (isinstance(self.directory, (str, Path)) and str(self.directory).strip()):
+             raise ToolRegistryError("no registry directory")
+         folder.mkdir(parents=True, exist_ok=True)
+         payload = dict(entry)

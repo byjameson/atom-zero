@@ -1,0 +1,43 @@
+{
+  "gate": "cava_selfmaint_v122",
+  "base_commit": "3253d5b8",
+  "started_at": "2026-12-16T10:07:02",
+  "wall_seconds": 295.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 289.1,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_briefing_delete_tag_atomic_failure_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:delete_task_tag:find:for task in tasks:",
+        "--preserve",
+        "task_id",
+        "--contract",
+        "In delete_task_tag, keep the existing normalization, status counting, integer-id detection, tag deduplication, undo snapshot, tag audit record, successful return shape and the ValueError message for an unused tag unchanged. Replace only the task mutation loop so no task is mutated before the call is known to succeed: collect the planned tag removals first, raise ValueError('tag <tag> is not used') when updated is empty, and only then write task['tags'] and task['tag_removed']. On a successful delete, every task that used the tag must still lose it (including a tagged task whose id is not an integer), and the undo snapshot must still contain only integer-id tasks. Preserve task_id."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v122\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
