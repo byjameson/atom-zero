@@ -516,7 +516,30 @@ class ConversationMemory:
             overlap = (len(query_words & row_words)
                        / max(len(query_words | row_words), 1))
             scored.append((0.5 * cosine + 0.5 * overlap, row))
-        scored.sort(key=lambda item: (-item[0], str(item[1]["valid_from"])))
+        from datetime import datetime, timezone
+        ranked = []
+        for item in scored:
+            try:
+                raw = str(item[1]["valid_from"] or "").strip()
+            except (KeyError, IndexError, TypeError):
+                raw = ""
+            normalized = (
+                raw[:-1] + "+00:00"
+                if raw.endswith(("Z", "z"))
+                else raw
+            )
+            try:
+                moment = datetime.fromisoformat(normalized)
+            except ValueError:
+                stamp = float("-inf")
+            else:
+                if moment.tzinfo is None:
+                    moment = moment.replace(tzinfo=timezone.utc)
+                stamp = moment.timestamp()
+            ranked.append((item[0], stamp, item[1]))
+        scored = [
+            (score, row) for score, _, row in sorted(
+                ranked, key=lambda entry: (-entry[0], entry[1]))]
         return [row for _, row in scored[:limit]]
 
     # ------------------------------------------------------------ dynamic layer

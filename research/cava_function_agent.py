@@ -112,7 +112,7 @@ other text."""
 
 MAX_NEW = 2048
 TIMEOUT = 120
-MODEL_ATTEMPTS = 2
+MODEL_ATTEMPTS = 1
 MODEL_TIMEOUT = float(os.environ.get("ATOMZERO_MODEL_TIMEOUT", "240"))
 
 
@@ -908,7 +908,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
                  "Previous applied body (tests still fail; improve it):")
         previous_block = (
             label + "\n"
-            "<previous>\n" + previous[:2000] + "\n</previous>\n")
+            "<previous>\n" + previous[:1600] + "\n</previous>\n")
     repair_hint = ""
     if "must contain statements, not a full function/class" in error:
         repair_hint = (
@@ -921,7 +921,10 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         repair_hint += (
             "Repair hint: the previous edit was applied but tests still fail. "
             "Read the failing assertion/exception in FULL TEST OUTPUT and "
-            "return a DIFFERENT body that fixes it.\n"
+            "return a DIFFERENT body that fixes it. Return only replacement "
+            "statements for the selected region: no `def`, no `class`, and no "
+            "helper definitions; keep the fix inline using existing helpers "
+            "or expressions.\n"
         )
     helper_block = ""
     if helper_source.strip():
@@ -932,7 +935,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
     if graph_context.strip():
         graph_block = (
             "Task graph (requirements -> assertions/regions):\n"
-            "<graph>\n" + graph_context[:1400] + "\n</graph>\n\n")
+            "<graph>\n" + graph_context[:1200] + "\n</graph>\n\n")
     contract_text = CONTRACT
     if extra_contract.strip():
         contract_text += (
@@ -942,7 +945,7 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
         system=(REGION_SYSTEM if action == "replace_region" else SYSTEM),
         action=action, name=name, path=path,
         class_part=class_part, plan=plan[:1000], issue=issue[:1800],
-        test_text=test_text[:2400], file_text=relevant[:4200],
+        test_text=test_text[:3000], file_text=relevant[:4200],
         error=error_block, previous_block=previous_block,
         repair_hint=repair_hint,
         helper_block=helper_block, graph_block=graph_block,

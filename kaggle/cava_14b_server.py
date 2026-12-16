@@ -17,7 +17,7 @@ from transformers import (
 BASE = "Qwen/Qwen2.5-Coder-14B-Instruct"
 MAX_PROMPT_TOKENS = 3072
 PROMPT_HEAD_TOKENS = 2048
-MAX_NEW_TOKENS = 1024
+MAX_NEW_TOKENS = 512
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(
     BASE,
@@ -65,11 +65,13 @@ def generate(req: Request):
 
 
 def _generate_locked(req: Request):
-    inputs = _inputs(req)
-    prompt_tokens = int(inputs["input_ids"].shape[1])
+    inputs = None
+    prompt_tokens = 0
     max_new = max(1, min(int(req.max_new), MAX_NEW_TOKENS))
     out = None
     try:
+        inputs = _inputs(req)
+        prompt_tokens = int(inputs["input_ids"].shape[1])
         with torch.no_grad():
             out = model.generate(
                 **inputs,
@@ -85,10 +87,18 @@ def _generate_locked(req: Request):
             status_code=503,
             detail=f"CUDA out of memory (prompt_tokens={prompt_tokens})",
         ) from exc
+    except RuntimeError as exc:
+        if "out of memory" not in str(exc).lower():
+            raise
+        raise HTTPException(
+            status_code=503,
+            detail=f"CUDA out of memory (prompt_tokens={prompt_tokens})",
+        ) from exc
     finally:
         if out is not None:
             del out
-        del inputs
+        if inputs is not None:
+            del inputs
         gc.collect()
         torch.cuda.empty_cache()
     return {"text": text}

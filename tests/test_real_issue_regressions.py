@@ -1324,3 +1324,33 @@ def test_neural_rerank_tie_breaks_by_valid_from_instant():
     assert {item["id"] for item in ranked[:2]} == {"missing", "bad"}
     assert [item["id"] for item in ranked[2:]] == [
         "offset_earlier", "utc_middle", "fractional_later"]
+
+
+def test_hybrid_rerank_tie_breaks_by_valid_from_instant():
+    from atomzero.conversation_memory import ConversationMemory
+
+    def row(row_id, valid_from=None):
+        item = {"id": row_id, "key": "same", "value": "same value",
+                "tags": "[]"}
+        if valid_from is not None:
+            item["valid_from"] = valid_from
+        return item
+
+    rows = [
+        row("utc_middle", "2026-12-03T00:30:00Z"),
+        row("offset_earlier", "2026-12-03T01:00:00+02:00"),
+        row("fractional_later", "2026-12-03T00:45:00.500+00:00"),
+    ]
+    ranked = ConversationMemory._hybrid_rerank("anything", rows, 3)
+    assert [item["id"] for item in ranked] == [
+        "offset_earlier", "utc_middle", "fractional_later"]
+
+    mixed = [
+        row("utc_later", "2026-12-03T00:30:00Z"),
+        row("missing"), row("bad", "not-a-date"),
+        row("offset_earlier", "2026-12-03T01:00:00+02:00"),
+    ]
+    ranked = ConversationMemory._hybrid_rerank("anything", mixed, 4)
+    assert {item["id"] for item in ranked[:2]} == {"missing", "bad"}
+    assert [item["id"] for item in ranked[2:]] == [
+        "offset_earlier", "utc_later"]

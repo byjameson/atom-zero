@@ -330,11 +330,53 @@ finish within the 120 s client timeout, and a `threading.Lock` serializing
 `/generate` to prevent concurrent-generation OOM. This hardening applies to
 the next session (v78+); v75-v77 gates are consumed.
 
+## Session v78-v83 (2026-12-16)
+
+After restarting the Colab T4 endpoint fresh with the `f30bb123` server
+(`MAX_PROMPT_TOKENS=3072`, `MAX_NEW_TOKENS=1024`, generation lock) and
+re-tunnelling through the VPS with the same session key, the bounded session
+ran v78, v79, v80, v81, v82, v83 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v78", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v79", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v80", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v81", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v82", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "too-many-failures", "pass_rate": 0.4, "wall_seconds": 1545.8}
+```
+
+- v78: **0/1** model failure (task 116.0 s, calls 3, edit steps 2): first edit
+  applied but did not handle invalid/missing `exported_at`; hidden 1/2; repair
+  returned a helper `def`, rejected by the region validator.
+- v79: **1/1 PASS** via repair after one timeout (task 510.5 s, calls 2).
+- v80: **1/1 PASS** via repair after one timeout (task 473.0 s, calls 2).
+- v81: **0/1** model failure (task 98.0 s, calls 3, edit steps 2): first edit
+  applied but did not catch invalid `valid_from`; hidden 1/2; repair returned
+  `def parse_valid_from`, rejected by the region validator.
+- v82: **0/1** model+timeout (task 304.8 s, calls 2, edit steps 2): first edit
+  applied but invalid `valid_from` raised `ValueError`; hidden 1/2; repair
+  request timed out and applied no new block.
+- v83: not executed because two consecutive failures (v81, v82) stopped the
+  session; still validated and unconsumed.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v82: **39/60**
+(v78 0/1 -> 37/56, v79 1/1 -> 38/57, v80 1/1 -> 39/58, v81 0/1 -> 39/59,
+v82 0/1 -> 39/60). Human-reviewed reference fixes for v78-v82 were applied to
+product with regression tests in `tests/test_real_issue_regressions.py` (v78,
+v81 and v82 fixes are recorded as 0/1, not gate passes).
+
+After the v79/v80 timeouts and v82 timeout, hardening for the next session:
+`MAX_NEW_TOKENS=512`, `_inputs` inside try/finally cleanup, `RuntimeError`
+CUDA-OOM -> 503; agent `MODEL_ATTEMPTS=1`, explicit no-`def`/no-helper repair
+hint, full hidden tests up to 3000 chars in prompt, graph 1200 and previous
+1600 caps. See `docs/CAVA_AGENT_MEMORY_AND_REPAIR_FIX_2026-12-16.md`.
+
 Queue status and constraints:
 
-- After v77, v78-v80 and v81-v83 packages are the remaining validated
-  unconsumed queue; v81-v83 were prepared and pre-registered after the
-  session.
+- After v82, v83 is a validated/unconsumed package; v84-v86 were pre-registered
+  and packaged from the issue_finder/audit branch after the session.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

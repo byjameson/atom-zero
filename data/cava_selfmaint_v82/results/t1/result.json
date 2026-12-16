@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 304.8,
+  "model_calls": 2,
+  "edit_steps": 2,
+  "errors": [
+    "RuntimeError: model request failed: timed out"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_conversation_memory_hybrid_rerank_instant_order_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/conversation_memory.py:ConversationMemory._hybrid_rerank:find:scored.sort(key=lambda item: (-item[0], str(item[1][\"valid_from\"])))",
+    "--preserve",
+    "scored",
+    "--preserve",
+    "item",
+    "--preserve",
+    "valid_from",
+    "--contract",
+    "Sort equal-score reranked rows ascending by the UTC instant of valid_from: normalize trailing Z/z, accept ISO offsets and fractional seconds, treat naive values as UTC, and map missing or invalid values before valid ones. Keep the existing score-descending order and stable order on equal instants. Replace only the scored.sort(...) statement in ConversationMemory._hybrid_rerank."
+  ],
+  "diff_lines": 22,
+  "trace": "data\\cava_selfmaint_v82\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

@@ -80,3 +80,25 @@ competed for the remaining T4 memory.
 
 The existing `torch.cuda.OutOfMemoryError` -> HTTP 503 mapping and per-request
 `gc.collect()` / `torch.cuda.empty_cache()` remain.
+
+
+## Session v78-v83 follow-up (2026-12-16)
+
+The v78-v83 session (server at `f30bb123`) showed repeated initial-edit
+timeouts (v79 510.5 s, v80 473.0 s, v82 repair timeout at 304.8 s) and three
+model failures where the first edit did not map invalid timestamps and the
+repair returned a `def` helper that the region validator rejected (v78, v81)
+or timed out (v82). Hardening after the session:
+
+- `kaggle/cava_14b_server.py`: `MAX_NEW_TOKENS = 512` (reference fixes are
+  65-186 tokens; bounded 120 s client timeout), `_inputs()` now runs inside
+  the `try`/`finally` cleanup scope (OOM -> 503 instead of 500, cache cleared),
+  and `RuntimeError` messages containing out-of-memory map to HTTP 503.
+- `research/cava_function_agent.py`: `MODEL_ATTEMPTS = 1` (a timed-out request
+  no longer spends a second 120 s attempt; repair gets the budget), the
+  applied-but-failing repair hint now explicitly forbids `def`/`class`/helper
+  definitions, hidden-test prompt cap raised to 3000 chars (v78's 2662-char
+  hidden test lost its last four assertions at 2400), graph cap 1200 and
+  previous-body cap 1600 keep prompts inside the 3072-token server cap.
+- Regression tests: `tests/test_region_edit.py` checks the no-helper hint and
+  full hidden-test visibility up to 3000 chars.

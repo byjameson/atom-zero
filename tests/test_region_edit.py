@@ -301,6 +301,18 @@ def test_target_graph_source_and_previous_status_label():
     assert "Previous rejected body" not in prompt
     assert "previous edit was applied but tests still fail" in prompt
     assert "do not add" in prompt
+    assert "no helper definitions" in prompt
+
+
+def test_prompt_keeps_full_hidden_tests_up_to_3000_chars():
+    from research.cava_function_agent import build_prompt
+    tail = "assert archive.keep_preview(1) == ['old.md']"
+    test_text = ("x" * 2662) + "\n" + tail
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan",
+        test_text, "Selected region to replace:\nif x:\n    return 1",
+        "error", selector="lines:2:3")
+    assert tail in prompt
 
 
 def test_prompt_block_caps_keep_repair_prompt_compact():
