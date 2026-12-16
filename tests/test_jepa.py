@@ -3,8 +3,8 @@ import torch
 
 from atomzero.jepa import (
     HaltingHead, LatentPredictor, StepEncoder, ema_update, fit_linear_map,
-    halting_loss, jepa_loss, random_directions, rollout_latents, sigreg,
-    vicreg_terms)
+    halt_steps, halting_loss, jepa_loss, random_directions, rollout_latents,
+    sigreg, vicreg_terms)
 
 torch.manual_seed(0)
 
@@ -188,3 +188,17 @@ def test_halting_loss_prefers_the_correct_stop():
         halting_loss(good, torch.tensor([0, 4]))
     with pytest.raises(ValueError):
         halting_loss(good[0], lengths)
+
+
+def test_halt_steps_picks_the_first_crossing():
+    probabilities = torch.tensor([[0.1, 0.9, 0.2], [0.1, 0.2, 0.3]])
+    assert halt_steps(probabilities, threshold=0.5) == [2, 3]
+    assert halt_steps(probabilities, threshold=0.95) == [3, 3]
+    assert halt_steps(probabilities, threshold=0.05) == [1, 1]
+
+
+def test_halt_steps_rejects_bad_input():
+    with pytest.raises(ValueError):
+        halt_steps(torch.randn(3))
+    with pytest.raises(ValueError):
+        halt_steps(torch.randn(2, 3), threshold=1.5)

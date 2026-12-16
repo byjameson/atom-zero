@@ -22,7 +22,7 @@ from atomzero.transformer import Block
 
 __all__ = ["StepEncoder", "LatentPredictor", "HaltingHead", "jepa_loss",
            "halting_loss", "ema_update", "sigreg", "random_directions",
-           "fit_linear_map", "rollout_latents", "vicreg_terms"]
+           "fit_linear_map", "rollout_latents", "vicreg_terms", "halt_steps"]
 
 
 class StepEncoder(nn.Module):
@@ -122,6 +122,24 @@ def halting_loss(probabilities: torch.Tensor,
             lengths - 1] = 1.0
     return F.binary_cross_entropy(
         probabilities.clamp(1e-6, 1 - 1e-6), targets)
+
+
+def halt_steps(probabilities: torch.Tensor,
+               threshold: float = 0.5) -> list[int]:
+    """Return the 1-based step where each example first stops.
+
+    ``probabilities`` is ``(B, S)`` from :class:`HaltingHead`. An example with
+    no probability above ``threshold`` halts at the last step ``S``.
+    """
+    if probabilities.dim() != 2:
+        raise ValueError("probabilities must be (B, S)")
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be in [0, 1]")
+    steps = []
+    for row in probabilities:
+        hits = (row > threshold).nonzero(as_tuple=False)
+        steps.append(int(hits[0]) + 1 if len(hits) else int(row.shape[0]))
+    return steps
 
 
 def rollout_latents(predictor: nn.Module, latents: torch.Tensor,
