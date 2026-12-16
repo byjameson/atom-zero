@@ -121,14 +121,16 @@ anti-collapse mechanism changes:
 | SIGReg 0.5 | 0.0762 | 0.0703 | 0.0527 |
 | VICReg, 1 seed | 0.3691 | 0.0586 | 0.0566 |
 | VICReg, 2 seeds | 0.2676 | 0.0605 | 0.0527 |
+| EMA target encoder, no regularizer | 0.3340 | 0.0605 | 0.0527 |
 
-VICReg is by far the strongest regularizer here: the JEPA objective goes from
-about a third of the LM's depth-4 accuracy to roughly the LM's level (0.2676 vs
-0.2959 over two seeds) without yet passing it. Seed variance is large
-(0.3691 vs 0.2676 for VICReg), and every model is at chance beyond the training
-depth, so more seeds are needed before any ranking is read into this. The
-`hidden_std` collapse metric is 0.30 for VICReg versus 0.74 for the LM, so the
-representations stay more compressed.
+An EMA target encoder (I-JEPA/V-JEPA style, `--target ema`) is the strongest
+single mechanism at one seed: 0.3340 with `hidden_std` 0.6424, at the cost of an
+extra frozen copy of the trunk (about 14.2M parameters that are never trained).
+VICReg is the best *regularizer* without that extra copy. Both bring the JEPA
+objective to roughly the LM's depth-4 level (LM 0.2959 over two seeds) without
+reliably passing it, and every model stays at chance beyond the training depth.
+Seed variance is large, so more seeds are needed before any ranking is read
+into this.
 
 ### Closed-loop rollout
 

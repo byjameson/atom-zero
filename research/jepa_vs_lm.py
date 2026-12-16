@@ -21,6 +21,7 @@ counts are reported and kept within a few percent.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import time
@@ -33,7 +34,7 @@ import torch  # noqa: E402
 import torch.nn as nn  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from atomzero.jepa import sigreg, vicreg_terms  # noqa: E402
+from atomzero.jepa import ema_update, sigreg, vicreg_terms  # noqa: E402
 from atomzero.transformer import Block  # noqa: E402
 
 STATES = 32
@@ -141,6 +142,11 @@ def train(kind, seed, args, device):
             args.dim, max(1, args.layers - 1), args.heads, args.ff).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr,
                                   weight_decay=0.01)
+    target_trunk = None
+    if kind == "jepa" and args.target == "ema":
+        target_trunk = copy.deepcopy(model.trunk)
+        for parameter in target_trunk.parameters():
+            parameter.requires_grad = False
     started = time.time()
     last = None
     for step in range(args.steps):
@@ -152,6 +158,12 @@ def train(kind, seed, args, device):
             aux = F.cross_entropy(
                 out["steps"].reshape(-1, STATES), states.reshape(-1))
         else:
+            if target_trunk is not None:
+                with torch.no_grad():
+                    ema_update(target_trunk, model.trunk, decay=args.ema_decay)
+                    target_hidden = target_trunk(tokens)
+            else:
+                target_hidden = out["hidden"]
             flat_hidden = out["hidden"].reshape(-1, args.dim)
             flat_predicted = out["predicted"].reshape(-1, args.dim)
             if args.regularizer == "sigreg":
@@ -162,7 +174,7 @@ def train(kind, seed, args, device):
             else:
                 regularizer = torch.zeros((), device=device)
             aux = (F.mse_loss(out["predicted"][:, :-1],
-                              out["hidden"][:, 1:].detach())
+                              target_hidden[:, 1:].detach())
                    + args.sigreg_weight * regularizer)
             if args.jepa_decoder:
                 aux = aux + F.cross_entropy(
@@ -213,6 +225,9 @@ def main(argv=None) -> int:
     parser.add_argument("--regularizer",
                         choices=["sigreg", "vicreg", "none"],
                         default="sigreg")
+    parser.add_argument("--target", choices=["stopgrad", "ema"],
+                        default="stopgrad")
+    parser.add_argument("--ema-decay", type=float, default=0.996)
     parser.add_argument("--eval-depths", type=int, nargs="+",
                         default=[4, 8, 12])
     parser.add_argument("--json", action="store_true")
