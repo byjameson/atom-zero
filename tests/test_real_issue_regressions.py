@@ -2143,3 +2143,43 @@ def test_version_diff_summary_reports_changed_blocks_count():
     assert summary["changed_blocks"] == 2
     assert type(summary["changed_blocks"]) is int
     assert len(report["changes"]["changed"]) == 2
+
+
+def test_instruction_check_contains_all_matches_whole_words():
+    from atomzero.instruction_check import check_reply
+
+    cat = {"type": "contains_all", "check": {"words": ["cat"]}}
+    assert check_reply(cat, "The category is empty.") == (
+        False, "missing=cat")
+    gas = {"type": "contains_all", "check": {"words": ["gas"]}}
+    assert check_reply(gas, "Gather the wood.") == (False, "missing=gas")
+    plural = {"type": "contains_all",
+              "check": {"words": ["crowberry", "whitefish"]}}
+    assert check_reply(
+        plural, "A stew with crowberries and whitefish.") == (
+        True, "missing=-")
+
+
+def test_lora_merge_keeps_bias_adapter_without_base_bias():
+    import torch
+    import torch.nn as nn
+
+    from atomzero.lora import LoRAMultiheadAttention, merge_lora
+
+    class Holder(nn.Module):
+        def __init__(self, attention):
+            super().__init__()
+            self.attention = attention
+
+    torch.manual_seed(0)
+    base = nn.MultiheadAttention(8, 2, bias=False, batch_first=True)
+    attention = LoRAMultiheadAttention(base, r=2, alpha=4, adapt_bias=True)
+    with torch.no_grad():
+        attention.lora_bias_A.normal_()
+        attention.lora_bias_B.normal_()
+    model = Holder(attention)
+    x = torch.randn(2, 5, 8)
+    before, _ = attention(x, x, x)
+    merge_lora(model)
+    after, _ = attention(x, x, x)
+    assert torch.allclose(before, after, atol=1e-6)

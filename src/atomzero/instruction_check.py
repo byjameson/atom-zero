@@ -163,7 +163,9 @@ def check_reply(row: dict, reply: str,
         return low.startswith(str(check["word"]).lower()), "start"
     if kind == "contains_all":
         missing = [item for item in check["words"]
-                   if not any(form in low for form in _word_forms(item))]
+                   if not any(re.search(
+                       r"(?<!\w)" + re.escape(form) + r"(?!\w)", low)
+                       for form in _word_forms(item))]
         return not missing, f"missing={','.join(missing) or '-'}"
     if kind == "unknown":
         hit = any(marker in low for marker in unknown_markers)

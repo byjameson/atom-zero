@@ -843,3 +843,47 @@ Queue status and constraints:
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.
+
+## Session v126-v128 (2026-12-16)
+
+The bounded session ran v126 and v127 with `--threshold 0 --max-failures 2`;
+it stopped after two consecutive failures, so v128 was not run and its
+package stays unconsumed.
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v126", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v127", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "too-many-failures", "pass_rate": 0.0, "wall_seconds": 460.7}
+```
+
+- v126: **0/1** model failure (task 287.6 s, calls 3, edit steps 2, diff 13):
+  the edit used `form in low.split()`; punctuation-attached words no longer
+  match and the repair was rejected as a no-op.
+- v127: **0/1** model failure (task 157.3 s, calls 3, edit steps 2, diff 18):
+  the edit called `delta.squeeze(1)` on an already 1-D delta
+  (`IndexError` at `lora.py:469`) and duplicated the zeroing block; the repair
+  was rejected as a no-op.
+- Model endpoint: the durable `kaggle/cava_14b_server_colab.ipynb` was opened in
+  the main Chrome, a fresh T4 runtime was connected, the ephemeral
+  `colab-tunnel-v73` key was added to the VPS `authorized_keys`, the reverse
+  tunnel on VPS 18000 and the local `-L 18001:127.0.0.1:18000` forward were
+  established, and `/health` plus one `/generate` (`OK`) succeeded before the
+  session.
+- Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+  `colab-tunnel-v73` keys).
+
+Real-issue tally after v127: **66/105** (v126 0/1 -> 66/104, v127 0/1 ->
+66/105). Human-reviewed reference fixes for v126-v127 were applied to product
+with regression tests in `tests/test_real_issue_regressions.py` (2 targeted
+tests passed; 31 related tests passed with
+`tests/test_verifier_pipeline.py`, `tests/test_qkv_lora.py`,
+`tests/test_lora_attn.py`, `tests/test_instruction_rejection.py`).
+
+Queue status and constraints:
+
+- v128 (`verifier_pipeline_repair_source_index`) is pre-registered, validated
+  and unconsumed; it can run in a later session. No new candidate is needed
+  until then.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.

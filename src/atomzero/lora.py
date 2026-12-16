@@ -463,7 +463,10 @@ def merge_lora(model: nn.Module):
                 if module.adapt_bias:
                     delta = (module.lora_bias_B @ module.lora_bias_A
                              ).squeeze(1) * module.scaling
-                    if module.base.in_proj_bias is not None:
+                    if module.base.in_proj_bias is None:
+                        module.base.in_proj_bias = nn.Parameter(
+                            delta.detach().clone())
+                    else:
                         module.base.in_proj_bias.add_(
                             delta.to(module.base.in_proj_bias.dtype))
                     module.lora_bias_A.zero_()
