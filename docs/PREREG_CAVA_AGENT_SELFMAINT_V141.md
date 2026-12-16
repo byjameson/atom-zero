@@ -12,7 +12,7 @@ human-authored from the prepared candidate.
 - Agent: `research/cava_function_agent.py`, `MAX_NEW=2048` at the client;
   strict region semantics, bounded repair rounds, 600 s budget.
 - Base: detached worktree of the prereg commit that adds this package.
-- Selector: `src/atomzero/copy_tool.py:extract_pairs:find:no key=value or key: value pairs found inside brackets`.
+- Selector: `src/atomzero/copy_tool.py:extract_pairs:find:if blocks:`.
 - Hidden tests are copied into the run worktree by `run_gate.py` as
   `tests/test_prepared_<short>_t1.py` before the run.
 - Model: Qwen2.5-Coder-14B-Instruct over a VPS-relayed Colab T4 endpoint,
