@@ -926,8 +926,44 @@ applied to product with regression test
 Queue status and constraints:
 
 - v130 (`memory_ledger_read_non_object_line`) and v131
-  (`chat_human_fact_question_answer`) are pre-registered, validated and
-  unconsumed (base `03d21a41`); they can run when the endpoint is stable.
+  (`chat_human_fact_question_answer`) were pre-registered, validated and
+  unconsumed (base `03d21a41`); both were consumed in the next session below.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v130-v131 (2026-12-16)
+
+The bounded session ran v130 and v131 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v130", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v131", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.5, "wall_seconds": 381.2}
+```
+
+- v130: **1/1 PASS** (task 76.0 s, calls 2, edit steps 1, diff 16): the edit
+  added an `isinstance(event, dict)` guard that raises `MemoryLedgerError` for
+  a non-object line; hidden suite `2 passed`.
+- v131: **0/1** model failure (task 279.2 s, calls 3, edit steps 2, diff 0):
+  both the edit and the repair request returned empty region blocks.
+- Model endpoint: the durable notebook was reopened in the main Chrome, a
+  fresh T4 runtime was connected, a new ephemeral `colab-tunnel-v73` key was
+  added to the VPS, the reverse tunnel and local forward were established and
+  `/health` succeeded before the session. The agent tab was kept alive with
+  periodic reads during the long model load.
+- Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+  `colab-tunnel-v73` keys).
+
+Real-issue tally after v131: **67/109** (v130 1/1 -> 67/108, v131 0/1 ->
+67/109). Reference fixes for v130-v131 were applied to product with regression
+tests in `tests/test_real_issue_regressions.py` (14 targeted tests passed with
+`tests/test_memory_ledger.py` and `tests/test_chat_human.py`).
+
+Queue status and constraints:
+
+- No validated unconsumed gate package remains after v131; the next batch must
+  be prepared, pre-registered and validated before any run.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

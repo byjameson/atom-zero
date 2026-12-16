@@ -2208,3 +2208,29 @@ def test_memory_ledger_verify_reports_non_object_line(tmp_path):
     report = MemoryLedger(path).verify()
     assert report["ok"] is False
     assert any("must be a JSON object" in error for error in report["errors"])
+
+
+def test_memory_ledger_read_rejects_non_object_line(tmp_path):
+    from atomzero.memory_ledger import MemoryLedger, MemoryLedgerError
+
+    path = tmp_path / "ledger.jsonl"
+    path.write_text("123\n", encoding="utf-8")
+    with pytest.raises(MemoryLedgerError):
+        MemoryLedger(path).read()
+
+
+def test_chat_human_fact_with_question_gets_an_answer(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    calls = []
+    human = ChatHuman(tmp_path / "memory.json")
+
+    def generator(text):
+        calls.append(text)
+        return "Paris is the capital."
+
+    human.generator = generator
+    reply = human.respond("My name is Ali, what is the capital of France?")
+    assert calls == ["My name is Ali, what is the capital of France?"]
+    assert reply == "Paris is the capital."
+    assert human.respond("My name is Ali.") == "I will remember that."

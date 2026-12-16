@@ -724,7 +724,9 @@ class ChatHuman:
             else:
                 reply = "Tell me what to learn after 'teach:'."
         elif extracted:
-            reply = "I will remember that."
+            reply = ("I will remember that."
+                     if not looks_like_question(text)
+                     else self._generate(text))
         else:
             hits = self.docs.search(text, k=6) if self.docs else []
             if hits:

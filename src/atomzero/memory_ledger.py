@@ -105,6 +105,9 @@ class MemoryLedger:
                 continue
             if scope and event.get("scope") != scope:
                 continue
+            if not isinstance(event, dict):
+                raise MemoryLedgerError(
+                    f"{self.path}:{line_no}: ledger entry must be a JSON object")
             entries.append(event)
         return entries[-max(1, int(limit)):][::-1]
 
