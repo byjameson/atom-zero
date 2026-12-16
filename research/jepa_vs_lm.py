@@ -96,21 +96,27 @@ class LMModel(nn.Module):
 
 
 class JEPAModel(nn.Module):
-    def __init__(self, dim, layers, heads, ff):
+    def __init__(self, dim, layers, heads, ff, predictor_layers=1):
         super().__init__()
         self.trunk = Trunk(dim, layers, heads, ff)
-        self.predictor = Block(dim, heads, ff)
+        self.predictor = nn.ModuleList(
+            [Block(dim, heads, ff) for _ in range(predictor_layers)])
         self.out = nn.Linear(dim, dim)
         self.ln = nn.LayerNorm(dim)
         self.readout = nn.Linear(dim, STATES)
         self.step_decoder = nn.Linear(dim, STATES)
 
+    def predict(self, hidden):
+        for block in self.predictor:
+            hidden = block(hidden)
+        return hidden
+
     def forward(self, tokens, rollout: int = 0):
         h = self.trunk(tokens)
-        predicted = self.predictor(h)
+        predicted = self.predict(h)
         for _ in range(max(0, int(rollout))):
             prefix = torch.cat([h[:, :1], predicted], dim=1)[:, :-1]
-            predicted = self.predictor(prefix)
+            predicted = self.predict(prefix)
         predicted = self.ln(self.out(predicted))
         return {"hidden": h, "predicted": predicted,
                 "decoded": self.step_decoder(predicted),
@@ -139,7 +145,8 @@ def train(kind, seed, args, device):
         model = LMModel(args.dim, args.layers, args.heads, args.ff).to(device)
     else:
         model = JEPAModel(
-            args.dim, max(1, args.layers - 1), args.heads, args.ff).to(device)
+            args.dim, max(1, args.layers - 1), args.heads, args.ff,
+            predictor_layers=args.predictor_layers).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr,
                                   weight_decay=0.01)
     target_trunk = None
@@ -223,6 +230,7 @@ def main(argv=None) -> int:
                         help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
     parser.add_argument("--seed-start", type=int, default=0)
+    parser.add_argument("--predictor-layers", type=int, default=1)
     parser.add_argument("--train-depth-min", type=int, default=None)
     parser.add_argument("--train-depth-max", type=int, default=None)
     parser.add_argument("--kinds", default="lm,jepa")

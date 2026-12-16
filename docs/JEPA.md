@@ -141,6 +141,12 @@ EMA JEPA from 0.3340 to 0.0605 at depth 4, with everything near chance at
 depths 5, 6 and 8. Longer training would be needed to tell whether mixed-depth
 data helps or just dilutes the budget.
 
+### Predictor capacity
+
+Two predictor layers (16.2M parameters instead of 14.4M) lower EMA-JEPA depth-4
+accuracy to 0.1719 from 0.3340 at one seed: a stronger predictor did not help
+on this task.
+
 ### Closed-loop rollout
 
 `rollout_latents` (in `src/atomzero/jepa.py`) feeds the predictor's own
