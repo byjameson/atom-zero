@@ -98,8 +98,9 @@ final-state accuracy at depths 4, 8 and 12 (chance is 1/32 = 0.031).
 |---|---:|---:|---:|
 | lm, 1500 steps, 2 seeds | 0.2617 | 0.0635 | 0.0645 |
 | jepa, no decoder, 1500 steps, 2 seeds | 0.0566 | 0.0703 | 0.0537 |
-| lm, 4000 steps, 1 seed | 0.3711 | 0.0664 | 0.0527 |
-| jepa, step decoder, 4000 steps, 1 seed | 0.1484 | 0.0469 | 0.0645 |
+| lm, 4000 steps, 2 seeds | 0.2959 | 0.0537 | 0.0595 |
+| jepa, step decoder, SIGReg, 4000 steps, 2 seeds | 0.1220 | 0.0547 | 0.0391 |
+| jepa, step decoder, VICReg, 4000 steps, 2 seeds | 0.2676 | 0.0605 | 0.0527 |
 
 Reading: the step decoder is essential for JEPA (chance to 0.15), but token
 cross-entropy is still stronger on this task and both models are at chance
@@ -108,21 +109,26 @@ is one synthetic task with one or two seeds, not a verdict on JEPA; the
 StepJEPA recipe additionally relies on step-segmented traces, multi-step
 self-rollouts and adaptive halting, which are not implemented here yet.
 
-### SIGReg weight ablation
+### Regularizer ablation
 
-JEPA with the step decoder, 4000 steps, one seed, only the SIGReg weight
-changes:
+JEPA with the step decoder, 4000 steps, one seed unless noted, only the
+anti-collapse mechanism changes:
 
-| SIGReg weight | depth 4 | depth 8 | depth 12 |
+| Regularizer | depth 4 | depth 8 | depth 12 |
 |---|---:|---:|---:|
-| 0.0 | 0.1172 | 0.0566 | 0.0625 |
-| 0.1 | 0.1484 | 0.0469 | 0.0645 |
-| 0.5 | 0.0762 | 0.0703 | 0.0527 |
+| none (SIGReg weight 0) | 0.1172 | 0.0566 | 0.0625 |
+| SIGReg 0.1 | 0.1484 | 0.0469 | 0.0645 |
+| SIGReg 0.5 | 0.0762 | 0.0703 | 0.0527 |
+| VICReg, 1 seed | 0.3691 | 0.0586 | 0.0566 |
+| VICReg, 2 seeds | 0.2676 | 0.0605 | 0.0527 |
 
-A moderate regularizer helps a little, a strong one hurts, and none collapses to
-a constant representation at this scale because the step decoder and answer
-loss already ground the latents. A proper collapse metric and several seeds are
-needed before reading anything into these differences.
+VICReg is by far the strongest regularizer here: the JEPA objective goes from
+about a third of the LM's depth-4 accuracy to roughly the LM's level (0.2676 vs
+0.2959 over two seeds) without yet passing it. Seed variance is large
+(0.3691 vs 0.2676 for VICReg), and every model is at chance beyond the training
+depth, so more seeds are needed before any ranking is read into this. The
+`hidden_std` collapse metric is 0.30 for VICReg versus 0.74 for the LM, so the
+representations stay more compressed.
 
 ### Closed-loop rollout
 

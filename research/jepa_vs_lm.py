@@ -234,6 +234,8 @@ def main(argv=None) -> int:
             "params": rows[0]["params"],
             "seconds": round(sum(run["seconds"] for run in rows)
                              / len(rows), 2),
+            "hidden_std": round(
+                sum(run["hidden_std"] for run in rows) / len(rows), 4),
             "accuracy": {
                 key: round(sum(run["accuracy"][key] for run in rows)
                            / len(rows), 4)
