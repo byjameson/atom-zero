@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v98",
+  "base_commit": "9e27d1b6",
+  "started_at": "2026-12-16T06:01:51",
+  "wall_seconds": 101.0,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 94.2,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_self_code_diff_missing_line_default_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/self_code_diff.py:_simple:find:return {field: finding.get(field) for field in _FIELDS}",
+        "--preserve",
+        "field",
+        "--preserve",
+        "finding",
+        "--preserve",
+        "get",
+        "--preserve",
+        "_FIELDS",
+        "--contract",
+        "In _simple, default a missing line field to 0 when normalizing a finding dict so compare_reports returns line 0 for resolved, introduced and persisting findings instead of crashing in sorting, while keeping explicit line values, pairing, summary and validation unchanged. Replace only the return statement in _simple."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v98\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

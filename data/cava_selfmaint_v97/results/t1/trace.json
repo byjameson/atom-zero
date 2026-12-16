@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "medelta(hours=-12))),\n            datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),\n            datetime(2026, 1, 1, 14, 30,\n                     tzinfo=timezone(timedelta(hours=3))),\n        )\n        expected = values[0].astimezone().strftime(\"%Y-%m-%d %H:%M\")\n        for value in values:\n            assert value.astimezone().strftime(\"%Y-%m-%d %H:%M\") == expected\n            view = build_weekly_review(None, None, None, now=value)\n>           assert view[\"generated\"] == expected\nE           AssertionError: assert '2025-12-31 23:30' == '2026-01-01 14:30'\nE             \nE             - 2026-01-01 14:30\nE             + 2025-12-31 23:30\n\ntests\\test_prepared_briefing_build_weekly_review_generated_aware_local_time_t1.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_briefing_build_weekly_review_generated_aware_local_time_t1.py::test_aware_datetime_generated_uses_host_local_wall_time\n1 failed, 1 passed in 0.35s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert explicit[\"task_counts\"][\"open\"] == 1\n\n\nCurrent Code:\n```python\ndef build_weekly_review(session, sources, filters, days=None, now=None):\n    # ... [other code]\n\n    if isinstance(now, datetime):\n        stamp = now.strftime(\"%Y-%m-%d %H:%M\")\n    elif isinstance(now, str):\n        stamp = now\n    else:\n        stamp = time.strftime(\"%Y-%m-%d %H:%M\")\n\n    # ... [other code]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `stamp` assignment statement in `build_weekly_review` must change to convert an aware `datetime` to host-local time before formatting. This should be implemented by modifying the `stamp` assignment line to use `now.astimezone()` for aware datetimes. Key edge cases include preserving naive datetimes, explicit string `now` values, and the `time.strftime` fallback. Additionally, ensure that the `days` clamping fallback and all other weekly review fields, filtering, sorting, and text output remain unchanged."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_weekly_review",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose, no shell commands, no tests. When the issue requires an invalid or missing-value fallback, catch ValueError and TypeError inside the replacement statements and return the exact fallback value; never emit a helper def for parsing. Initialize each variable inside the block before use; never read a variable before its first assignment.\n``` ```python\n```python\nstamp = (now.astimezone().strftime(\"%Y-%m-%d %H:%M\") if isinstance(now, datetime) and now.tzinfo is not None else (now.strftime(\"%Y-%m-%d %H:%M\") if isinstance(now, datetime) else str(now or time.strftime(\"%Y-%m-%d %H:%M\"))))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_weekly_review",
+      "selector": "lines:1228:1228",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.33s\n"
+    }
+  ],
+  "plan": "    assert explicit[\"task_counts\"][\"open\"] == 1\n\n\nCurrent Code:\n```python\ndef build_weekly_review(session, sources, filters, days=None, now=None):\n    # ... [other code]\n\n    if isinstance(now, datetime):\n        stamp = now.strftime(\"%Y-%m-%d %H:%M\")\n    elif isinstance(now, str):\n        stamp = now\n    else:\n        stamp = time.strftime(\"%Y-%m-%d %H:%M\")\n\n    # ... [other code]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `stamp` assignment statement in `build_weekly_review` must change to convert an aware `datetime` to host-local time before formatting. This should be implemented by modifying the `stamp` assignment line to use `now.astimezone()` for aware datetimes. Key edge cases include preserving naive datetimes, explicit string `now` values, and the `time.strftime` fallback. Additionally, ensure that the `days` clamping fallback and all other weekly review fields, filtering, sorting, and text output remain unchanged.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "build_weekly_review",
+      "selector": "lines:1228:1228"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.32s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/self_code_diff.py b/src/atomzero/self_code_diff.py
+index c4ac6a6e..32e1c40d 100644
+--- a/src/atomzero/self_code_diff.py
++++ b/src/atomzero/self_code_diff.py
+@@ -47,7 +47,7 @@ def _identity(finding: dict) -> tuple[str, str, str, str]:
+ 
+ 
+ def _simple(finding: dict) -> dict:
+-    return {field: finding.get(field) for field in _FIELDS}
++    return {field: finding.get(field) if field != "line" else finding.get("line", 0) for field in _FIELDS}
+ 
+ 
+ def _sort(items: list[dict]) -> list[dict]:

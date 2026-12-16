@@ -47,7 +47,8 @@ def _identity(finding: dict) -> tuple[str, str, str, str]:
 
 
 def _simple(finding: dict) -> dict:
-    return {field: finding.get(field) for field in _FIELDS}
+    return {field: (finding.get(field, 0) if field == "line"
+                    else finding.get(field)) for field in _FIELDS}
 
 
 def _sort(items: list[dict]) -> list[dict]:

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ort(resolved),\n                ^^^^^^^^^^^^^^^\nsrc\\atomzero\\self_code_diff.py:54: in _sort\n    return sorted(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitem = {'finding_id': 'sc-2', 'kind': 'todo_marker', 'severity': 'low', 'path': 'b.py', ...}\n\n    key=lambda item: (\n        _SEVERITY_ORDER.get(str(item.get(\"severity\")), 3),\n        str(item.get(\"kind\")), str(item.get(\"path\")),\n>       int(item.get(\"line\", 0))))\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n\nsrc\\atomzero\\self_code_diff.py:59: TypeError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_self_code_diff_missing_line_default_t1.py::test_missing_line_is_reported_as_zero_not_crash\nFAILED tests/test_prepared_self_code_diff_missing_line_default_t1.py::test_missing_line_defaults_to_zero_in_introduced_and_persisting\n2 failed, 1 passed in 0.21s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    with pytest.raises(ValueError):\n        compare_reports(\n            {\"findings\": []},\n            {\"findings\": [{\"kind\": \"x\", \"path\": \"a.py\",\n                           \"message\": \"m\", \"line\": \"abc\"}]})\n\n\nWhat must change:\nThe `_simple` function in `src/atomzero/self_code_diff.py` must be modified to handle cases where the `line` key is absent in a finding. Specifically, the return statement in `_simple` should be updated to default the `line` field to `0` when it is missing, while preserving the behavior for other fields and explicit numeric line values.\n\nWhich function(s) or method(s) implement it:\nThe `_simple` function in `src/atomzero/self_code_diff.py` will be modified to include this change.\n\nKey edge cases:\n1. A finding with an absent `line` key should be treated as having a `line` value of `0`.\n2. Explicit numeric line values should remain unchanged.\n3. Validation errors for invalid line values, stable-id and identity pairing, sorting, summary counts, CLI behavior, and report shape should be preserved.\n4. The function should handle cases where the `line` key is present but has a value of `None`"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/self_code_diff.py",
+      "class_name": "",
+      "name": "_simple",
+      "selector": "find:return {field: finding.get(field) for field in _FIELDS}",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing. Initialize\neach variable inside the block before use; never read a variable before its first\nassignment.\n``` ```python\n```python\nreturn {field: finding.get(field) if field != \"line\" else finding.get(\"line\", 0) for field in _FIELDS}\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/self_code_diff.py",
+      "class_name": "",
+      "name": "_simple",
+      "selector": "lines:50:50",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.14s\n"
+    }
+  ],
+  "plan": "    with pytest.raises(ValueError):\n        compare_reports(\n            {\"findings\": []},\n            {\"findings\": [{\"kind\": \"x\", \"path\": \"a.py\",\n                           \"message\": \"m\", \"line\": \"abc\"}]})\n\n\nWhat must change:\nThe `_simple` function in `src/atomzero/self_code_diff.py` must be modified to handle cases where the `line` key is absent in a finding. Specifically, the return statement in `_simple` should be updated to default the `line` field to `0` when it is missing, while preserving the behavior for other fields and explicit numeric line values.\n\nWhich function(s) or method(s) implement it:\nThe `_simple` function in `src/atomzero/self_code_diff.py` will be modified to include this change.\n\nKey edge cases:\n1. A finding with an absent `line` key should be treated as having a `line` value of `0`.\n2. Explicit numeric line values should remain unchanged.\n3. Validation errors for invalid line values, stable-id and identity pairing, sorting, summary counts, CLI behavior, and report shape should be preserved.\n4. The function should handle cases where the `line` key is present but has a value of `None`",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/self_code_diff.py",
+      "class_name": "",
+      "name": "_simple",
+      "selector": "lines:50:50"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.14s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

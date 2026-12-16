@@ -1613,3 +1613,64 @@ def test_timeline_dedup_keeps_page_and_section_provenance():
         (event["page"], event["section"]) for event in result["events"]
     ) == [(1, "Details"), (1, "Intro"), (3, "Appendix")]
 
+
+def test_briefing_build_briefing_aware_generated_local_time():
+    from datetime import timezone
+    from atomzero.briefing import build_briefing
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().strftime("%Y-%m-%d %H:%M")
+    for value in values:
+        view = build_briefing(None, None, None, now=value)
+        assert view["generated"] == expected
+    naive = build_briefing(None, None, None, now=datetime(2026, 3, 15, 9, 5))
+    assert naive["generated"] == "2026-03-15 09:05"
+    assert build_briefing(
+        None, None, None, now="2026-03-15 09:05")["generated"] == (
+        "2026-03-15 09:05")
+
+
+def test_briefing_weekly_review_aware_generated_local_time():
+    from datetime import timezone
+    from atomzero.briefing import build_weekly_review
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().strftime("%Y-%m-%d %H:%M")
+    for value in values:
+        view = build_weekly_review(None, None, None, now=value)
+        assert view["generated"] == expected
+        assert view["text"].splitlines()[0] == (
+            f"Weekly review - {expected} (last 7 days)")
+    naive = build_weekly_review(
+        None, None, None, now=datetime(2026, 3, 15, 9, 5))
+    assert naive["generated"] == "2026-03-15 09:05"
+
+
+def test_self_code_diff_missing_line_defaults_to_zero():
+    from atomzero.self_code_diff import compare_reports
+
+    before = {"findings": [{
+        "finding_id": "sc-1",
+        "kind": "broad_exception",
+        "severity": "medium",
+        "path": "src/atomzero/mod.py",
+        "message": "broad",
+    }]}
+    result = compare_reports(before, {"findings": []})
+    assert [item["finding_id"] for item in result["resolved"]] == ["sc-1"]
+    assert result["resolved"][0]["line"] == 0
+    assert result["summary"]["resolved"] == 1
+    assert result["ok"] is True
+

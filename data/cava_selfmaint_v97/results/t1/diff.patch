@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index bc206c4c..b2f0c773 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -1225,9 +1225,7 @@ def build_weekly_review(session_data: dict | None, gaps, docs,
+         days = max(1, min(int(days), 90))
+     except (TypeError, ValueError):
+         days = 7
+-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+-             if isinstance(now, datetime)
+-             else str(now or time.strftime("%Y-%m-%d %H:%M")))
++    stamp = (now.astimezone().strftime("%Y-%m-%d %H:%M") if isinstance(now, datetime) and now.tzinfo is not None else (now.strftime("%Y-%m-%d %H:%M") if isinstance(now, datetime) else str(now or time.strftime("%Y-%m-%d %H:%M"))))
+     if isinstance(now, datetime):
+         anchor = (now.astimezone().replace(tzinfo=None)
+                   if now.tzinfo is not None else now)

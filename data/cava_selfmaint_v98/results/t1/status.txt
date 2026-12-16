@@ -1,0 +1,3 @@
+ M src/atomzero/self_code_diff.py
+?? ISSUE.md
+?? tests/test_prepared_self_code_diff_missing_line_default_t1.py

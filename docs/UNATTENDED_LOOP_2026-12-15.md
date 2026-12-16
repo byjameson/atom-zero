@@ -493,11 +493,37 @@ Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
 reference fixes for v93-v95 were applied to product with regression tests in
 `tests/test_real_issue_regressions.py` (144 targeted tests passed).
 
+## Session v96-v98 (2026-12-16)
+
+After the Colab runtime reset and a fresh model download, the tunnel was
+re-established and the bounded session ran v96, v97, v98 with
+`--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v96", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v97", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v98", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 339.2}
+```
+
+- v96: **1/1 PASS** (task 110.2 s, calls 2, edit steps 1): `build_briefing`
+  aware stamp uses `astimezone()`.
+- v97: **1/1 PASS** (task 103.9 s, calls 2, edit steps 1): `build_weekly_review`
+  aware stamp uses `astimezone()`.
+- v98: **1/1 PASS** (task 94.2 s, calls 2, edit steps 1): `_simple` defaults a
+  missing `line` to `0` instead of emitting `None`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v98: **52/76**
+(v96 50/74, v97 51/75, v98 52/76). Human-reviewed reference fixes for v96-v98
+were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (128 targeted tests passed).
+
 Queue status and constraints:
 
-- After v95, there is no validated unconsumed gate package; v96+ candidates
-  are being prepared in `tmp/prepared_next_gates_v96plus/` and must be
-  pre-registered before packaging.
+- After v98, validated packages v99-v101 are prepared; they cover
+  `version_diff._render`, `self_improve._metric_number` and
+  `doc_memory.add_citation_source`, and await a new tunnel/session.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

@@ -1083,7 +1083,8 @@ def build_briefing(session_data: dict | None, gaps, docs,
         actions.append(
             f"Explore the graph: what is related to {nodes[0].get('name')}?")
     actions.append("Ask a grounded question or run a custom skill")
-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+    stamp = ((now.astimezone() if now.tzinfo is not None else now)
+             .strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     task_summary = f"Tasks: {len(tasks)} open"
@@ -1225,7 +1226,8 @@ def build_weekly_review(session_data: dict | None, gaps, docs,
         days = max(1, min(int(days), 90))
     except (TypeError, ValueError):
         days = 7
-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+    stamp = ((now.astimezone() if now.tzinfo is not None else now)
+             .strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     if isinstance(now, datetime):
