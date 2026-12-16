@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "days = 1000000000000000000, weeks = 0\n\n    def date_offset(base_iso: str, *, days: int = 0, weeks: int = 0) -> str:\n        \"\"\"Return the ISO date ``base_iso`` shifted by days/weeks.\"\"\"\n        for value in (days, weeks):\n            if isinstance(value, bool) or not isinstance(value, int):\n                raise SkillToolError(\"days/weeks must be integers\")\n        try:\n            base = date.fromisoformat(str(base_iso))\n        except ValueError as exc:\n            raise SkillToolError(f\"invalid ISO date: {base_iso}\") from exc\n>       result = base + timedelta(days=days + 7 * weeks)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       OverflowError: Python int too large to convert to C int\n\nsrc\\atomzero\\skill_tools.py:81: OverflowError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_skill_tools_date_offset_overflow_t1.py::test_huge_offsets_raise_skill_tool_error_and_prompts_return_none\n1 failed, 1 passed in 0.20s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    parsed = parse_exact_skill(\n        \"2024-01-01 plus 2 weeks lands on which date? \"\n        \"End with 'Answer: YYYY-MM-DD'.\"\n    )\n    assert parsed == {\n        \"skill\": \"date\", \"template\": \"d1\",\n        \"final\": \"2024-01-15\", \"answer\": \"Answer: 2024-01-15\",\n    }\n\n\nCurrent Code:\n```python\ndef date_offset(base, days=0, weeks=0):\n    result = base + timedelta(days=days + 7 * weeks)\n    if result < MIN_DATE or result > MAX_DATE:\n        raise SkillToolError(\"date out of range\")\n    return result.isoformat()\n\ndef parse_exact_skill(prompt):\n    try:\n        # ... (existing parsing logic)\n        final_date = date_offset(base_date, days=days, weeks=weeks)\n        # ... (existing logic to construct and return the result)\n    except (SkillToolError, ValueError):\n        return None\n```\n\nTo resolve the issue, the arithmetic assignment in the `date_offset` function must be modified to clamp the computed day delta to a magnitude larger than the full supported "
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/skill_tools.py",
+      "class_name": "",
+      "name": "date_offset",
+      "selector": "find:result = base + timedelta(days=days + 7 * weeks)",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing. Initialize\neach variable inside the block before use; never read a variable before its\nfirst assignment.\n``` ```python\n```python\nresult = base + timedelta(days=max(-100000, min(100000, days + 7 * weeks)))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/skill_tools.py",
+      "class_name": "",
+      "name": "date_offset",
+      "selector": "lines:81:81",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.10s\n"
+    }
+  ],
+  "plan": "    parsed = parse_exact_skill(\n        \"2024-01-01 plus 2 weeks lands on which date? \"\n        \"End with 'Answer: YYYY-MM-DD'.\"\n    )\n    assert parsed == {\n        \"skill\": \"date\", \"template\": \"d1\",\n        \"final\": \"2024-01-15\", \"answer\": \"Answer: 2024-01-15\",\n    }\n\n\nCurrent Code:\n```python\ndef date_offset(base, days=0, weeks=0):\n    result = base + timedelta(days=days + 7 * weeks)\n    if result < MIN_DATE or result > MAX_DATE:\n        raise SkillToolError(\"date out of range\")\n    return result.isoformat()\n\ndef parse_exact_skill(prompt):\n    try:\n        # ... (existing parsing logic)\n        final_date = date_offset(base_date, days=days, weeks=weeks)\n        # ... (existing logic to construct and return the result)\n    except (SkillToolError, ValueError):\n        return None\n```\n\nTo resolve the issue, the arithmetic assignment in the `date_offset` function must be modified to clamp the computed day delta to a magnitude larger than the full supported ",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/skill_tools.py",
+      "class_name": "",
+      "name": "date_offset",
+      "selector": "lines:81:81"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.09s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

@@ -78,7 +78,7 @@ def date_offset(base_iso: str, *, days: int = 0, weeks: int = 0) -> str:
         base = date.fromisoformat(str(base_iso))
     except ValueError as exc:
         raise SkillToolError(f"invalid ISO date: {base_iso}") from exc
-    result = base + timedelta(days=days + 7 * weeks)
+    result = base + timedelta(days=max(-100000, min(100000, days + 7 * weeks)))
     if not (MIN_DATE <= result <= MAX_DATE):
         raise SkillToolError("date out of range")
     return result.isoformat()

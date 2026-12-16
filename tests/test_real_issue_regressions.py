@@ -1909,3 +1909,61 @@ def test_knowledge_graph_entity_sources_reports_total_matches(tmp_path):
         assert missing["sources"] == []
     finally:
         docs.close()
+
+def test_consensus_cluster_claims_checks_all_numbers():
+    from atomzero.consensus import cluster_claims
+
+    rows = [
+        {"claim_id": "c1", "text": "The battery lasts many hours.",
+         "start": 0, "source": "a.txt"},
+        {"claim_id": "c2", "text": "The battery lasts 8 hours.",
+         "start": 0, "source": "b.txt"},
+        {"claim_id": "c3", "text": "The battery lasts 10 hours.",
+         "start": 0, "source": "c.txt"},
+    ]
+    clusters = cluster_claims(rows)
+    assert len(clusters) == 2
+    groups = [[claim["text"] for claim in cluster["claims"]]
+              for cluster in clusters]
+    assert not any(
+        any("8 hours" in text for text in group)
+        and any("10 hours" in text for text in group)
+        for group in groups)
+
+
+def test_evaluation_verify_archive_rejects_nested_forbidden_keys():
+    from atomzero.evaluation import archive_report, verify_archive
+
+    entry = archive_report({
+        "ok": True,
+        "summary": {"total": 1, "passed": 1, "failed": 0,
+                    "manual_required": 0},
+        "method": "allowlisted_evaluation_gate_v1",
+        "checks": [{
+            "name": "claims", "kind": "pytest",
+            "target": "tests/test_claims.py", "ok": True,
+            "status": "pass", "duration_ms": 10,
+        }],
+    })
+    assert verify_archive([entry])["ok"] is True
+    entry["checks"][0]["output"] = "private output"
+    entry["checks"][0]["meta"] = {"content": "secret content"}
+    result = verify_archive([entry])
+    assert result["ok"] is False
+    errors = "\n".join(result["errors"])
+    assert "output" in errors
+    assert "content" in errors
+
+
+def test_skill_tools_date_offset_huge_offsets():
+    import pytest
+    from atomzero.skill_tools import SkillToolError, date_offset
+
+    for kwargs in ({"days": 10 ** 18}, {"weeks": 10 ** 18},
+                   {"days": -(10 ** 18)}, {"weeks": -(10 ** 18)}):
+        with pytest.raises(SkillToolError):
+            date_offset("2024-01-01", **kwargs)
+    assert date_offset("2032-01-04", days=30) == "2032-02-03"
+    assert date_offset("2032-01-04", weeks=2) == "2032-01-18"
+    with pytest.raises(SkillToolError):
+        date_offset("2032-01-01", days=100000)

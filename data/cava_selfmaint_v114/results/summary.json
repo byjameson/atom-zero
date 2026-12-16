@@ -1,0 +1,40 @@
+{
+  "gate": "cava_selfmaint_v114",
+  "base_commit": "9677b500",
+  "started_at": "2026-12-16T09:08:29",
+  "wall_seconds": 88.6,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 82.0,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_consensus_cluster_all_claim_numbers_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/consensus.py:cluster_claims:find:if score >= min_overlap and score > best and _compatible(",
+        "--preserve",
+        "row",
+        "--contract",
+        "In cluster_claims, keep the existing overlap threshold, best-score selection, ordering, source/status aggregation, cluster ids and representative selection unchanged. Replace only the cluster membership test so a candidate claim may join an existing cluster only when it is numerically compatible with every claim already in that cluster, not only the cluster's first/representative claim. Preserve the existing numeric compatibility helper and comparison rule. With rows for 'The battery lasts many hours.', 'The battery lasts 8 hours.' and 'The battery lasts 10 hours.', the 8-hour and 10-hour claims must not share one cluster, while identical or non-conflicting claims still cluster as before."
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v114\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

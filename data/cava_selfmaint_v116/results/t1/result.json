@@ -1,0 +1,22 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 96.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_skill_tools_date_offset_overflow_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/skill_tools.py:date_offset:find:result = base + timedelta(days=days + 7 * weeks)",
+    "--preserve",
+    "timedelta",
+    "--contract",
+    "In date_offset, keep the integer type checks, ISO-date parsing errors, MIN_DATE..MAX_DATE range rejection and ISO result format unchanged. Replace only the date arithmetic assignment so an arbitrarily huge days/weeks offset cannot overflow datetime.timedelta or raise OverflowError: clamp the computed day delta to a magnitude larger than the entire supported 1900-2100 date span before constructing timedelta, so clamped huge offsets still land outside the supported range and are rejected by the existing SkillToolError('date out of range') check. Valid in-range offsets must return the same dates as before, and parse_exact_skill on a frozen date prompt with an enormous day/week count must return None rather than raising OverflowError."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v116\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

@@ -682,8 +682,42 @@ passed).
 
 Queue status and constraints:
 
-- After v113, there is no validated unconsumed gate package; v114+ candidates
-  are being prepared in `tmp/prepared_next_gates_v114plus/` and must be
+- After v113, v114-v116 candidates were pre-registered and consumed in the
+  next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v114-v116 (2026-12-16)
+
+The bounded session ran v114, v115, v116 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v114", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v115", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v116", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 368.1}
+```
+
+- v114: **1/1 PASS** (task 82.0 s, calls 2, edit steps 1): `cluster_claims`
+  checks `_compatible` against every claim in the cluster.
+- v115: **0/1** model failure (task 158.3 s, calls 3, edit steps 2): the model
+  defined a nested helper function inside the selected region and the repair
+  repeated it (`region block must contain statements, not a full
+  function/class`); `diff_lines: 0`.
+- v116: **1/1 PASS** (task 96.0 s, calls 2, edit steps 1): `date_offset`
+  clamps the day delta before constructing `timedelta`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v116: **61/94**
+(v114 1/1 -> 60/92, v115 0/1 -> 60/93, v116 1/1 -> 61/94). Human-reviewed
+reference fixes for v114-v116 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (150 targeted tests passed).
+
+Queue status and constraints:
+
+- After v116, there is no validated unconsumed gate package; v117+ candidates
+  are being prepared in `tmp/prepared_next_gates_v117plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

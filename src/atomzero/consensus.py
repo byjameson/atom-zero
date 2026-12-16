@@ -119,8 +119,9 @@ def cluster_claims(rows: list[dict], min_overlap: float = 0.55) -> list[dict]:
         for cluster in clusters:
             representative = cluster["claims"][0]["text"]
             score = _overlap(row["text"], representative)
-            if score >= min_overlap and score > best and _compatible(
-                    row["text"], representative):
+            if score >= min_overlap and score > best and all(
+                    _compatible(row["text"], claim["text"])
+                    for claim in cluster["claims"]):
                 match = cluster
                 best = score
         if match is None:

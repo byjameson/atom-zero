@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/skill_tools.py b/src/atomzero/skill_tools.py
+index 2b4d4d1a..037e9325 100644
+--- a/src/atomzero/skill_tools.py
++++ b/src/atomzero/skill_tools.py
+@@ -78,7 +78,7 @@ def date_offset(base_iso: str, *, days: int = 0, weeks: int = 0) -> str:
+         base = date.fromisoformat(str(base_iso))
+     except ValueError as exc:
+         raise SkillToolError(f"invalid ISO date: {base_iso}") from exc
+-    result = base + timedelta(days=days + 7 * weeks)
++    result = base + timedelta(days=max(-100000, min(100000, days + 7 * weeks)))
+     if not (MIN_DATE <= result <= MAX_DATE):
+         raise SkillToolError("date out of range")
+     return result.isoformat()

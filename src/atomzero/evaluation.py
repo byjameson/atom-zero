@@ -215,7 +215,21 @@ def verify_archive(entries) -> dict:
         if not isinstance(entry, dict):
             errors.append(f"{where}: must be a mapping")
             continue
-        forbidden = sorted(set(entry) & FORBIDDEN_ARCHIVE_KEYS)
+        forbidden = []
+        stack = [(entry, "")]
+        while stack:
+            value, prefix = stack.pop()
+            if isinstance(value, dict):
+                for key, item in reversed(list(value.items())):
+                    name = str(key)
+                    path = f"{prefix}.{name}" if prefix else name
+                    if name in FORBIDDEN_ARCHIVE_KEYS:
+                        forbidden.append(path)
+                    stack.append((item, path))
+            elif isinstance(value, (list, tuple)):
+                for index in range(len(value) - 1, -1, -1):
+                    stack.append((value[index], f"{prefix}[{index}]"))
+        forbidden = sorted(forbidden)
         if forbidden:
             errors.append(
                 f"{where}: content key(s) not allowed: " + ", ".join(forbidden))

@@ -1,0 +1,43 @@
+{
+  "gate": "cava_selfmaint_v115",
+  "base_commit": "9677b500",
+  "started_at": "2026-12-16T09:11:16",
+  "wall_seconds": 164.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 158.3,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: region block must contain statements, not a full function/class",
+        "ValueError: region block must contain statements, not a full function/class"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_evaluation_archive_nested_forbidden_keys_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/evaluation.py:verify_archive:find:forbidden = sorted(set(entry) & FORBIDDEN_ARCHIVE_KEYS)",
+        "--preserve",
+        "entry",
+        "--contract",
+        "In verify_archive, keep the existing list/type checks, version check, gate_id check, checks-list check, entry count and error report shape unchanged. Update only the forbidden-key check so it searches the whole entry recursively (nested mappings and lists) for any key in FORBIDDEN_ARCHIVE_KEYS, instead of inspecting only top-level entry keys. Report every forbidden key path deterministically in the existing content key error message. A valid archive entry still returns ok True, a top-level forbidden key is still rejected, and a nested forbidden key such as checks[0].output or checks[0].meta.content must also make ok False."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v115\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
