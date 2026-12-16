@@ -117,10 +117,54 @@ self-rollouts and adaptive halting, which are not implemented here yet.
 3. Keep the gate loop (`cava_selfmaint`) separate: it measures self-maintenance
    edits, not JEPA research progress.
 
+## Platonic Reasoning (Balestriero and LeCun, 2026)
+
+Sources: arXiv:2611.41696 and github.com/galilai-group/platonic-reasoning.
+
+The paper asks how a language model can reason about a modality (EEG,
+histopathology, physics simulations) that has almost no paired text. The
+recipe needs four ingredients: a frozen encoder of the modality (the
+*anchor*), unpaired text about the modality, a generalist language model and a
+few pairs. It proves the anchor bounds how well any text encoder can align with
+it, and that every anchor admits a *Platonic JEPA* reaching that bound, trained
+on text alone with *Platonic views* found by Platonic View Search. Their
+109M-parameter Platonic JEPA, trained on Wikipedia alone, aligns with DINOv2
+better than language models up to 284B parameters. One linear map, fitted on
+about ten pairs, is the only component that ever sees a pair; a text decoder
+or an in-context reasoner then reads the mapped vector. With 10 pairs they
+report 66.2 on blind physics questions versus at most 51.3 for Qwen3.8 and
+Gemma 4 fine-tuned on the same pairs.
+
+What it teaches this project: a JEPA trained on text alone is a useful
+alignment target, the few paired examples only fit a linear map, and choosing
+good views is part of the method. `fit_linear_map` in `src/atomzero/jepa.py` is
+the first local ingredient of that recipe.
+
+## EgoExoWM (Goswami et al., 2026)
+
+Source: arXiv:2612.13857, raktimgg.github.io/egoexowm-website.
+
+A world model that factorizes the system into an agent (*ego*) and an
+environment (*exo*). The agent's motion is low-dimensional and often has known
+analytical dynamics, so EgoExoWM rolls the agent forward with an analytical ego
+model and learns only the agent-environment interaction, conditioned on the
+intended agent states. On OGBench Cube and Scene it beats strong world-model
+baselines by 13 points on average with about a third of their predictor
+parameters (2.02M and 6.30M predictors), and it adapts to controller changes
+without retraining.
+
+What it teaches this project: do not spend learned capacity on dynamics you
+can compute exactly; keep the learned model for the interaction. That is the
+same reason the gate harness keeps its deterministic checks separate from the
+model under test.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.
 - Assran et al., 2023, arXiv:2301.08243 (I-JEPA).
 - Bardes et al., 2024, arXiv:2404.08471 (V-JEPA); V-JEPA 2, arXiv:2506.09985.
 - Balestriero and LeCun, 2025, arXiv:2511.08544 (LeJEPA, SIGReg).
-- Elshabrawy, Utiyama, Aji, 2026, arXiv:2611.40377 (StepJEPA).
+- Elshabrawy, Utiyama, Aji, 2026, arXiv:2611.40377 (StepJEPA; v3, 9 Dec 2026).
+- Balestriero and LeCun, 2026, arXiv:2611.41696 (Platonic Reasoning).
+- Goswami, Krishnamurthy, Rabbat, Khorrami, LeCun, 2026, arXiv:2612.13857
+  (EgoExoWM).

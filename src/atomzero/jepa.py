@@ -21,7 +21,7 @@ import torch.nn.functional as F
 from atomzero.transformer import Block
 
 __all__ = ["StepEncoder", "LatentPredictor", "jepa_loss", "ema_update",
-           "sigreg", "random_directions"]
+           "sigreg", "random_directions", "fit_linear_map"]
 
 
 class StepEncoder(nn.Module):
@@ -103,6 +103,31 @@ def random_directions(dim: int, count: int = 256,
     generator = torch.Generator().manual_seed(int(seed))
     vectors = torch.randn(int(count), int(dim), generator=generator)
     return vectors / vectors.norm(dim=1, keepdim=True).clamp_min(1e-12)
+
+
+def fit_linear_map(source: torch.Tensor, target: torch.Tensor,
+                   ridge: float = 1e-3) -> torch.Tensor:
+    """Closed-form ridge map ``W`` with ``source @ W ~= target``.
+
+    ``source`` is ``(N, d_in)`` and ``target`` is ``(N, d_out)``; the result is
+    ``(d_in, d_out)``. This is the single linear map that Platonic Reasoning
+    fits on a handful of paired examples between a frozen anchor encoder and a
+    text-trained JEPA.
+    """
+    if source.dim() != 2 or target.dim() != 2:
+        raise ValueError("source and target must be 2-D")
+    if source.shape[0] != target.shape[0]:
+        raise ValueError("source and target must have the same rows")
+    if source.shape[0] == 0:
+        raise ValueError("at least one pair is required")
+    if ridge < 0:
+        raise ValueError("ridge must be >= 0")
+    x = source.to(torch.float64)
+    y = target.to(torch.float64)
+    gram = x.T @ x + float(ridge) * torch.eye(
+        x.shape[1], dtype=x.dtype, device=x.device)
+    weights = torch.linalg.solve(gram, x.T @ y)
+    return weights.to(source.dtype)
 
 
 def sigreg(z: torch.Tensor, directions: torch.Tensor | None = None,

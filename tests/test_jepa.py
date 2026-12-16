@@ -2,8 +2,8 @@ import pytest
 import torch
 
 from atomzero.jepa import (
-    LatentPredictor, StepEncoder, ema_update, jepa_loss, random_directions,
-    sigreg)
+    LatentPredictor, StepEncoder, ema_update, fit_linear_map, jepa_loss,
+    random_directions, sigreg)
 
 torch.manual_seed(0)
 
@@ -80,3 +80,35 @@ def test_sigreg_edge_cases():
     assert float(sigreg(torch.randn(1, 4))) == 0.0
     with pytest.raises(ValueError):
         sigreg(torch.randn(10))
+
+
+def test_fit_linear_map_recovers_a_known_map():
+    torch.manual_seed(1)
+    true_map = torch.randn(6, 4)
+    source = torch.randn(300, 6)
+    target = source @ true_map
+    learned = fit_linear_map(source, target, ridge=1e-8)
+    assert torch.allclose(learned, true_map, atol=1e-3)
+
+
+def test_fit_linear_map_beats_the_mean_on_held_out_pairs():
+    torch.manual_seed(2)
+    source = torch.randn(120, 8)
+    true_map = torch.randn(8, 5)
+    target = source @ true_map + 0.1 * torch.randn(120, 5)
+    train, test = slice(0, 100), slice(100, 120)
+    mapping = fit_linear_map(source[train], target[train], ridge=1e-2)
+    predicted = source[test] @ mapping
+    rival = target[train].mean(dim=0).expand_as(target[test])
+    assert torch.nn.functional.mse_loss(
+        predicted, target[test]) < torch.nn.functional.mse_loss(
+            rival, target[test])
+
+
+def test_fit_linear_map_rejects_bad_shapes():
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(3), torch.randn(3, 2))
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(3, 2), torch.randn(4, 2))
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(0, 2), torch.randn(0, 2))
