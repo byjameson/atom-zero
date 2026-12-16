@@ -2198,3 +2198,13 @@ def test_verifier_pipeline_source_survives_repair_dedupe(monkeypatch):
         None, None, "Return exactly 3 words: 'warm bread now'", samples=0)
     assert result["answer"] == "warm bread now"
     assert result["source"] == "hard"
+
+
+def test_memory_ledger_verify_reports_non_object_line(tmp_path):
+    from atomzero.memory_ledger import MemoryLedger
+
+    path = tmp_path / "ledger.jsonl"
+    path.write_text("123\n", encoding="utf-8")
+    report = MemoryLedger(path).verify()
+    assert report["ok"] is False
+    assert any("must be a JSON object" in error for error in report["errors"])

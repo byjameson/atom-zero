@@ -122,6 +122,9 @@ class MemoryLedger:
                 except json.JSONDecodeError as exc:
                     errors.append(f"line {line_no}: invalid JSON: {exc}")
                     continue
+                if not isinstance(event, dict):
+                    errors.append(f"line {line_no}: must be a JSON object")
+                    continue
                 missing = REQUIRED_KEYS - set(event)
                 if missing:
                     errors.append(

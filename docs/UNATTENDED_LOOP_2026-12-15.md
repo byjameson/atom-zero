@@ -897,3 +897,37 @@ Queue status and constraints:
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.
+
+## Session v129-v131 (2026-12-16)
+
+The bounded session ran v129 first with `--threshold 0 --max-failures 2`. The
+model endpoint was lost during v129 (connection reset), so the session ended;
+v130 and v131 were not run and stay unconsumed.
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v129", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "endpoint connection reset after v129", "pass_rate": 0.0, "wall_seconds": 42.7}
+```
+
+- v129: **0/1** endpoint failure (task 35.4 s, calls 1, edit steps 2, diff 0):
+  baseline was the expected `1 failed, 1 passed`; the plan, edit and repair
+  requests all failed with `[WinError 10054]` and no region block was applied.
+- Model endpoint: the durable notebook was opened in the main Chrome, a fresh
+  T4 runtime was connected, the ephemeral `colab-tunnel-v73` key was added to
+  the VPS, the reverse tunnel and local forward were established, and
+  `/health` succeeded before the session.
+- Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+  `colab-tunnel-v73` keys).
+
+Real-issue tally after v129: **66/107** (v129 0/1). The v129 reference fix was
+applied to product with regression test
+`test_memory_ledger_verify_reports_non_object_line`.
+
+Queue status and constraints:
+
+- v130 (`memory_ledger_read_non_object_line`) and v131
+  (`chat_human_fact_question_answer`) are pre-registered, validated and
+  unconsumed (base `03d21a41`); they can run when the endpoint is stable.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
