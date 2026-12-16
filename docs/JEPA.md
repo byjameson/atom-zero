@@ -131,6 +131,16 @@ the best *regularizer* without that extra copy (0.2676 over two seeds). Every
 model stays at chance beyond the training depth, and seed variance is large,
 so more seeds are needed before any ranking is read into this.
 
+### Depth generalization
+
+With fixed-depth training (depth 4), both models score exactly 0.0 at depth 5:
+they lock onto the training length rather than learning length-general
+dynamics. Training on mixed depths 2-6 removes that exact-zero cliff but costs
+in-distribution accuracy after 4000 steps: LM drops from 0.3066 to 0.0508 and
+EMA JEPA from 0.3340 to 0.0605 at depth 4, with everything near chance at
+depths 5, 6 and 8. Longer training would be needed to tell whether mixed-depth
+data helps or just dilutes the budget.
+
 ### Closed-loop rollout
 
 `rollout_latents` (in `src/atomzero/jepa.py`) feeds the predictor's own

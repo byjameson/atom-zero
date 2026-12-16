@@ -150,7 +150,9 @@ def train(kind, seed, args, device):
     started = time.time()
     last = None
     for step in range(args.steps):
-        tokens, states = make_batch(args.batch, args.depth, device)
+        depth = int(torch.randint(
+            args.train_depth_min, args.train_depth_max + 1, (1,)).item())
+        tokens, states = make_batch(args.batch, depth, device)
         out = (model(tokens, rollout=args.rollout)
                if kind == "jepa" else model(tokens))
         answer_loss = F.cross_entropy(out["answer"], states[:, -1])
@@ -221,6 +223,8 @@ def main(argv=None) -> int:
                         help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
     parser.add_argument("--seed-start", type=int, default=0)
+    parser.add_argument("--train-depth-min", type=int, default=None)
+    parser.add_argument("--train-depth-max", type=int, default=None)
     parser.add_argument("--kinds", default="lm,jepa")
     parser.add_argument("--rollout", type=int, default=0)
     parser.add_argument("--regularizer",
@@ -233,6 +237,12 @@ def main(argv=None) -> int:
                         default=[4, 8, 12])
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    args.train_depth_min = (args.depth if args.train_depth_min is None
+                            else args.train_depth_min)
+    args.train_depth_max = (args.depth if args.train_depth_max is None
+                            else args.train_depth_max)
+    if not 1 <= args.train_depth_min <= args.train_depth_max:
+        raise SystemExit("invalid training depth range")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     runs = []
