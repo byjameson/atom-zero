@@ -3,7 +3,7 @@ import torch
 
 from atomzero.jepa import (
     LatentPredictor, StepEncoder, ema_update, fit_linear_map, jepa_loss,
-    random_directions, rollout_latents, sigreg)
+    random_directions, rollout_latents, sigreg, vicreg_terms)
 
 torch.manual_seed(0)
 
@@ -136,3 +136,30 @@ def test_rollout_latents_rejects_negative_steps():
     with pytest.raises(ValueError):
         rollout_latents(
             LatentPredictor(8, slots=1), torch.randn(1, 3, 1, 8), steps=-1)
+
+
+def test_vicreg_terms_penalize_collapse():
+    variance, invariance = vicreg_terms(torch.ones(500, 6))
+    assert variance > 0.5
+    assert invariance < 1e-6
+
+
+def test_vicreg_terms_are_small_for_isotropic_data():
+    torch.manual_seed(5)
+    variance, invariance = vicreg_terms(torch.randn(4000, 6))
+    assert variance < 0.01
+    assert invariance < 0.01
+
+
+def test_vicreg_terms_penalize_correlated_dimensions():
+    torch.manual_seed(6)
+    x = torch.randn(3000, 1)
+    _, invariance = vicreg_terms(torch.cat([x, 2 * x, -x], dim=1))
+    assert invariance > 0.1
+
+
+def test_vicreg_terms_reject_bad_shapes():
+    with pytest.raises(ValueError):
+        vicreg_terms(torch.randn(5))
+    variance, invariance = vicreg_terms(torch.randn(1, 4))
+    assert float(variance) == 0.0 and float(invariance) == 0.0

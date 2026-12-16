@@ -21,7 +21,8 @@ import torch.nn.functional as F
 from atomzero.transformer import Block
 
 __all__ = ["StepEncoder", "LatentPredictor", "jepa_loss", "ema_update",
-           "sigreg", "random_directions", "fit_linear_map", "rollout_latents"]
+           "sigreg", "random_directions", "fit_linear_map", "rollout_latents",
+           "vicreg_terms"]
 
 
 class StepEncoder(nn.Module):
@@ -176,3 +177,26 @@ def sigreg(z: torch.Tensor, directions: torch.Tensor | None = None,
     target = torch.exp(-0.5 * t * t)
     statistic = ((cos - target) ** 2 + sin ** 2) * target.unsqueeze(0)
     return statistic.mean()
+
+
+def vicreg_terms(z: torch.Tensor,
+                 eps: float = 1e-4) -> tuple[torch.Tensor, torch.Tensor]:
+    """Variance and covariance terms of VICReg for ``(N, dim)`` embeddings.
+
+    The variance term is a hinge that keeps every dimension's standard
+    deviation at or above 1; the covariance term drives the off-diagonal
+    covariance to zero. Both are zero for a healthy, isotropic batch and
+    large for collapsed or redundant embeddings.
+    """
+    if z.dim() != 2:
+        raise ValueError("z must be (N, dim)")
+    if z.shape[0] < 2:
+        zero = z.new_zeros(())
+        return zero, zero
+    std = torch.sqrt(z.var(dim=0, unbiased=False) + eps)
+    variance = F.relu(1.0 - std).mean()
+    centered = z - z.mean(dim=0)
+    covariance = (centered.T @ centered) / (z.shape[0] - 1)
+    off_diagonal = covariance - torch.diag(torch.diagonal(covariance))
+    invariance = (off_diagonal ** 2).sum() / z.shape[1]
+    return variance, invariance

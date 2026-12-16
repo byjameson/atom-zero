@@ -33,7 +33,7 @@ import torch  # noqa: E402
 import torch.nn as nn  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from atomzero.jepa import sigreg  # noqa: E402
+from atomzero.jepa import sigreg, vicreg_terms  # noqa: E402
 from atomzero.transformer import Block  # noqa: E402
 
 STATES = 32
@@ -152,12 +152,18 @@ def train(kind, seed, args, device):
             aux = F.cross_entropy(
                 out["steps"].reshape(-1, STATES), states.reshape(-1))
         else:
+            flat_hidden = out["hidden"].reshape(-1, args.dim)
+            flat_predicted = out["predicted"].reshape(-1, args.dim)
+            if args.regularizer == "sigreg":
+                regularizer = sigreg(flat_hidden) + sigreg(flat_predicted)
+            elif args.regularizer == "vicreg":
+                variance, invariance = vicreg_terms(flat_hidden)
+                regularizer = variance + invariance
+            else:
+                regularizer = torch.zeros((), device=device)
             aux = (F.mse_loss(out["predicted"][:, :-1],
                               out["hidden"][:, 1:].detach())
-                   + args.sigreg_weight * sigreg(
-                       out["hidden"].reshape(-1, args.dim))
-                   + args.sigreg_weight * sigreg(
-                       out["predicted"].reshape(-1, args.dim)))
+                   + args.sigreg_weight * regularizer)
             if args.jepa_decoder:
                 aux = aux + F.cross_entropy(
                     out["decoded"][:, :-1].reshape(-1, STATES),
@@ -204,6 +210,9 @@ def main(argv=None) -> int:
     parser.add_argument("--seeds", type=int, default=2)
     parser.add_argument("--kinds", default="lm,jepa")
     parser.add_argument("--rollout", type=int, default=0)
+    parser.add_argument("--regularizer",
+                        choices=["sigreg", "vicreg", "none"],
+                        default="sigreg")
     parser.add_argument("--eval-depths", type=int, nargs="+",
                         default=[4, 8, 12])
     parser.add_argument("--json", action="store_true")
