@@ -79,6 +79,35 @@ The predictor learns the latent transition (1.00) while copying the previous
 latent fails (0.00), and SIGReg keeps the target latents spread out
 (`target_std` 1.04), so this is not a collapsed solution.
 
+## First equal-budget comparison: JEPA vs token LM
+
+`research/jepa_vs_lm.py` trains two ~14.2M-parameter models (parameter gap
+about 1%) on identical batches for identical steps. Both share a causal
+transformer trunk over `[s0, o1, ..., oT]` and the same final readout; the only
+difference is the auxiliary objective:
+
+- `lm`: per-step cross-entropy on the state token;
+- `jepa`: MSE from the predictor to the stopped next-step representation,
+  SIGReg, and (optionally) a step decoder that maps predicted latents back to
+  state tokens.
+
+Task: compose affine maps on a 32-state ring, train at depth 4, evaluate exact
+final-state accuracy at depths 4, 8 and 12 (chance is 1/32 = 0.031).
+
+| Setting | depth 4 | depth 8 | depth 12 |
+|---|---:|---:|---:|
+| lm, 1500 steps, 2 seeds | 0.2617 | 0.0635 | 0.0645 |
+| jepa, no decoder, 1500 steps, 2 seeds | 0.0566 | 0.0703 | 0.0537 |
+| lm, 4000 steps, 1 seed | 0.3711 | 0.0664 | 0.0527 |
+| jepa, step decoder, 4000 steps, 1 seed | 0.1484 | 0.0469 | 0.0645 |
+
+Reading: the step decoder is essential for JEPA (chance to 0.15), but token
+cross-entropy is still stronger on this task and both models are at chance
+beyond the training depth. The JEPA run is also slower (209 s vs 162 s). This
+is one synthetic task with one or two seeds, not a verdict on JEPA; the
+StepJEPA recipe additionally relies on step-segmented traces, multi-step
+self-rollouts and adaptive halting, which are not implemented here yet.
+
 ## Next steps
 
 1. Add a small causal LM backbone and step-segmented traces, then replicate a

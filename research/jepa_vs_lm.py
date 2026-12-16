@@ -102,11 +102,13 @@ class JEPAModel(nn.Module):
         self.out = nn.Linear(dim, dim)
         self.ln = nn.LayerNorm(dim)
         self.readout = nn.Linear(dim, STATES)
+        self.step_decoder = nn.Linear(dim, STATES)
 
     def forward(self, tokens):
         h = self.trunk(tokens)
         predicted = self.ln(self.out(self.predictor(h)))
         return {"hidden": h, "predicted": predicted,
+                "decoded": self.step_decoder(predicted),
                 "answer": self.readout(h[:, -1])}
 
 
@@ -151,6 +153,10 @@ def train(kind, seed, args, device):
                        out["hidden"].reshape(-1, args.dim))
                    + args.sigreg_weight * sigreg(
                        out["predicted"].reshape(-1, args.dim)))
+            if args.jepa_decoder:
+                aux = aux + F.cross_entropy(
+                    out["decoded"][:, :-1].reshape(-1, STATES),
+                    states[:, 1:].reshape(-1))
         loss = answer_loss + aux
         optimizer.zero_grad()
         loss.backward()
@@ -182,6 +188,9 @@ def main(argv=None) -> int:
     parser.add_argument("--ff", type=int, default=1536)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--sigreg-weight", type=float, default=0.1)
+    parser.add_argument("--jepa-decoder", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
     parser.add_argument("--eval-depths", type=int, nargs="+",
                         default=[4, 8, 12])
