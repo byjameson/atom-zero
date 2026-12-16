@@ -122,3 +122,26 @@ new prompts: v84, v85 and v86 passed on the first edit (2 calls each, 58-73 s)
 while v83 failed (missing `datetime` import plus untouched `[:10]` truncation;
 repair repeated the identical block and produced no change). Tally after v86:
 42/64; no capability claim follows.
+
+
+## Session v90-v98 follow-up (2026-12-16)
+
+The timestamp and parser gates exposed two more prompt gaps:
+
+- v92 (0/1) dropped the default `str(now or time.strftime(...))` branch and
+  failed the preserved-token check twice (`diff_lines: 0`).
+- v93 (0/1) added `or quote is not None` before `quote` was initialized,
+  causing `UnboundLocalError`; the repair repeated the identical block and was
+  rejected as no change.
+
+Commit `b71fbfb1` adds to `REGION_SYSTEM`: initialize each variable inside the
+block before use, never read a variable before its first assignment. The
+repair prompt now also emits an UnboundLocalError-specific hint to initialize
+new variables before the loop or branch. `tests/test_region_edit.py` covers
+both instructions (42 passed with `tests/test_guards.py`).
+
+Unrelated CI maintenance: the workflow's unpinned `tokenizers` install picked
+up 1.0.0, whose removal of `Tokenizer.token_to_id`/`Tokenizer.encode` broke 40
+legacy training tests. `pyproject.toml` now pins `tokenizers>=0.15,<1`; the
+following CI run passed. See `docs/CI_TOKENIZERS_PIN_2026-12-16.md`.
+
