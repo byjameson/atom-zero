@@ -286,6 +286,21 @@ def test_region_prompt_adds_unbound_local_hint():
     assert "Initialize every new variable before the loop" in flat
 
 
+def test_region_prompt_adds_preserved_token_hint():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan", "tests",
+        "Selected region to replace:\nstamp = now.strftime(fmt)",
+        "ValueError: collateral change: preserved region token missing: time",
+        selector="find:stamp = now.strftime(fmt)",
+        preserve=("stamp", "now", "time"),
+        previous="stamp = now.strftime(fmt)")
+    flat = " ".join(prompt.split())
+    assert "removed an identifier" in flat
+    assert "original fallback branch" in flat
+    assert "do not drop branches" in flat
+
+
 def test_region_lines_selector_supports_repair_reanchoring(tmp_path):
     from research.cava_function_agent import region_line_span, region_source
     source = (

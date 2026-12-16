@@ -941,6 +941,13 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "assigning it. Initialize every new variable before the loop or "
             "branch that uses it.\n"
         )
+    if "preserved region token missing" in error:
+        repair_hint += (
+            "Repair hint: the previous block removed an identifier that the "
+            "selected region must preserve. Keep every identifier from the "
+            "preserve rule, including the original fallback branch; do not "
+            "drop branches while adding a timezone conversion.\n"
+        )
     helper_block = ""
     if helper_source.strip():
         helper_block = (
