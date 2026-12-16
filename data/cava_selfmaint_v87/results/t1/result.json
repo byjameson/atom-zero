@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 66.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_proactive_due_date_offset_local_date_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/proactive.py:_parse_due_date:find:return date.fromisoformat(text[:10])",
+    "--preserve",
+    "date",
+    "--preserve",
+    "text",
+    "--contract",
+    "In _parse_due_date, parse the stripped string through _parse_datetime(text) first and return parsed.date() when it is not None so ISO datetime strings with numeric offsets or trailing Z/z normalize to the host-local calendar date. Keep date-only/naive parsing, the existing date.fromisoformat(text[:10]) fallback and the invalid-string None behavior unchanged. Replace only the return date.fromisoformat(text[:10]) statement in _parse_due_date."
+  ],
+  "diff_lines": 14,
+  "trace": "data\\cava_selfmaint_v87\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

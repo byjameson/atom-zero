@@ -65,6 +65,8 @@ def _open_tasks(session_data: dict | None) -> list[dict]:
 
 def _today_from_now(now=None) -> str:
     if isinstance(now, datetime):
+        if now.tzinfo is not None:
+            return now.astimezone().date().isoformat()
         return now.date().isoformat()
     text = str(now or "").strip()
     try:
@@ -625,7 +627,8 @@ def task_tag_audit_view(session_data: dict | None, limit: int = 10,
         and (action == "all" or event["action"] == action)
     ]
     events = list(reversed(filtered))[:limit]
-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+    stamp = ((now.astimezone() if now.tzinfo is not None else now)
+             .strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     filters = []

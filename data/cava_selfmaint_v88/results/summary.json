@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v88",
+  "base_commit": "9149d9a4",
+  "started_at": "2026-12-16T04:13:01",
+  "wall_seconds": 66.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 61.1,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_briefing_today_from_now_datetime_local_date_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:_today_from_now:find:return now.date().isoformat()",
+        "--preserve",
+        "now",
+        "--preserve",
+        "date",
+        "--preserve",
+        "isoformat",
+        "--contract",
+        "In _today_from_now, when now is a datetime instance with tzinfo set, convert the instant to the host-local calendar date with astimezone() before returning now.date().isoformat() as YYYY-MM-DD; return now.date().isoformat() unchanged for naive datetimes. Keep the ISO string branch, including timezone offsets, trailing Z/z, naive strings and invalid-string fallback to date.today() unchanged. Replace only the return now.date().isoformat() statement in _today_from_now."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v88\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

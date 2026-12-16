@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 0c54dc2a..f93ba0d5 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -625,7 +625,9 @@ def task_tag_audit_view(session_data: dict | None, limit: int = 10,
+         and (action == "all" or event["action"] == action)
+     ]
+     events = list(reversed(filtered))[:limit]
+-    stamp = (now.strftime("%Y-%m-%d %H:%M")
++    stamp = (now.astimezone().strftime("%Y-%m-%d %H:%M")
++             if isinstance(now, datetime) and now.tzinfo is not None
++             else now.strftime("%Y-%m-%d %H:%M")
+              if isinstance(now, datetime)
+              else str(now or time.strftime("%Y-%m-%d %H:%M")))
+     filters = []

@@ -411,11 +411,38 @@ Human-reviewed reference fixes for v83-v86 were applied to product with
 regression tests in `tests/test_real_issue_regressions.py` (v83 is recorded as
 0/1, not a gate pass). Targeted regression run: 157 passed.
 
+## Session v87-v89 (2026-12-16)
+
+After the Colab tunnel was re-established through the VPS (`/health` OK) with
+the same session key, the bounded session ran v87, v88, v89 with
+`--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v87", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v88", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v89", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 1.0, "wall_seconds": 251.4}
+```
+
+- v87: **1/1 PASS** (task 66.0 s, calls 2, edit steps 1): `_parse_due_date`
+  parses through `_parse_datetime(text)` first and returns `parsed.date()` for
+  offset/Z strings.
+- v88: **1/1 PASS** (task 61.1 s, calls 2, edit steps 1): `_today_from_now`
+  aware datetime branch normalizes with `astimezone()` before formatting.
+- v89: **1/1 PASS** (task 99.6 s, calls 2, edit steps 1): `task_tag_audit_view`
+  generated stamp converts aware `now` with `astimezone()` before formatting.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v89: **45/67**
+(v87 1/1 -> 43/65, v88 1/1 -> 44/66, v89 1/1 -> 45/67). Human-reviewed
+reference fixes for v87-v89 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (132 targeted tests passed).
+
 Queue status and constraints:
 
-- After v86, v87-v89 are validated/unconsumed packages (base `9149d9a4`,
-  preregs committed); v90+ candidates are being prepared in
-  `tmp/prepared_next_gates_v90plus/`.
+- After v89, there is no validated unconsumed gate package; v90+
+  candidates are being prepared in `tmp/prepared_next_gates_v90plus/` and
+  must be pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

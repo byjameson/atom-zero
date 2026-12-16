@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/proactive.py b/src/atomzero/proactive.py
+index e53cc94d..ebec676f 100644
+--- a/src/atomzero/proactive.py
++++ b/src/atomzero/proactive.py
+@@ -131,6 +131,9 @@ def _parse_due_date(value) -> date | None:
+     if not text:
+         return None
+     try:
++        parsed = _parse_datetime(text)
++        if parsed is not None:
++            return parsed.date()
+         return date.fromisoformat(text[:10])
+     except ValueError:
+         parsed = _parse_datetime(text)

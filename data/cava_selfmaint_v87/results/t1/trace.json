@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "atetime.combine(expected, time(12, 0))\n        session = {\"tasks\": [{\n            \"id\": 1,\n            \"text\": \"Submit report\",\n            \"status\": \"open\",\n            \"due\": raw,\n        }]}\n        candidate = proactive.build_candidate(session, now=moment)\n        assert candidate[\"due\"] is True\n>       assert candidate[\"reason\"] == proactive.REASON_DUE_TODAY\nE       AssertionError: assert 'tasks_due_soon' == 'tasks_due_today'\nE         \nE         - tasks_due_today\nE         ?           ^ ^^^\nE         + tasks_due_soon\nE         ?           ^ ^^\n\ntests\\test_prepared_proactive_due_date_offset_local_date_t1.py:40: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_proactive_due_date_offset_local_date_t1.py::test_offset_and_z_due_datetime_strings_use_local_calendar_date\nFAILED tests/test_prepared_proactive_due_date_offset_local_date_t1.py::test_public_build_candidate_uses_local_due_date\n2 failed, 1 passed in 0.19s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert proactive._parse_due_date(None) is None\n\n\nCurrent Code:\n```python\ndef _parse_due_date(text):\n    if isinstance(text, (date, datetime)):\n        return text.date() if isinstance(text, datetime) else text\n    try:\n        return date.fromisoformat(text[:10])\n    except ValueError:\n        pass\n    try:\n        return _parse_datetime(text).date()\n    except ValueError:\n        return None\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_parse_due_date` function must be modified to first parse the stripped string through `_parse_datetime(text)` before attempting to parse it as a date-only string. This change will ensure that ISO datetime strings with numeric offsets or trailing `Z`/`z` are correctly normalized to the host-local calendar date. The key edge cases include handling date-only strings, naive datetime strings, invalid strings, and ensuring that the function continues to return `None` for invalid inputs. The changes should be implemented in the `_parse_due_date` function itself."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/proactive.py",
+      "class_name": "",
+      "name": "_parse_due_date",
+      "selector": "find:return date.fromisoformat(text[:10])",
+      "raw": " ```python\n```python\nparsed = _parse_datetime(text)\nif parsed is not None:\n    return parsed.date()\nreturn date.fromisoformat(text[:10])\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/proactive.py",
+      "class_name": "",
+      "name": "_parse_due_date",
+      "selector": "lines:134:137",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.23s\n"
+    }
+  ],
+  "plan": "    assert proactive._parse_due_date(None) is None\n\n\nCurrent Code:\n```python\ndef _parse_due_date(text):\n    if isinstance(text, (date, datetime)):\n        return text.date() if isinstance(text, datetime) else text\n    try:\n        return date.fromisoformat(text[:10])\n    except ValueError:\n        pass\n    try:\n        return _parse_datetime(text).date()\n    except ValueError:\n        return None\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_parse_due_date` function must be modified to first parse the stripped string through `_parse_datetime(text)` before attempting to parse it as a date-only string. This change will ensure that ISO datetime strings with numeric offsets or trailing `Z`/`z` are correctly normalized to the host-local calendar date. The key edge cases include handling date-only strings, naive datetime strings, invalid strings, and ensuring that the function continues to return `None` for invalid inputs. The changes should be implemented in the `_parse_due_date` function itself.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/proactive.py",
+      "class_name": "",
+      "name": "_parse_due_date",
+      "selector": "lines:134:137"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.13s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

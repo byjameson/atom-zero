@@ -1433,3 +1433,60 @@ def test_tag_classifier_deep_copies_examples():
     assert clf.examples == original
     assert "new" not in clf.examples
     assert clf.examples["release"] == ["release", "ship"]
+
+
+def test_proactive_parse_due_date_normalizes_offset_and_z_strings():
+    from atomzero import proactive
+
+    for value in (
+        "2026-01-01T00:30:00+14:00",
+        "2025-12-31T23:30:00-12:00",
+        "2025-12-31T23:30:00.123456Z",
+        "2025-12-31T23:30:00.123456z",
+    ):
+        candidate = (
+            value[:-1] + "+00:00"
+            if value.endswith(("Z", "z"))
+            else value
+        )
+        expected = datetime.fromisoformat(candidate).astimezone().date()
+        assert proactive._parse_due_date(value) == expected
+    assert proactive._parse_due_date("2026-03-15") == date(2026, 3, 15)
+    assert proactive._parse_due_date(
+        "2026-03-15T18:54:31") == date(2026, 3, 15)
+    assert proactive._parse_due_date("not-a-date") is None
+
+
+def test_briefing_today_from_now_aware_datetime_local_date():
+    from datetime import timezone
+    from atomzero.briefing import _today_from_now
+
+    for value in (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    ):
+        assert _today_from_now(value) == value.astimezone().date().isoformat()
+    assert _today_from_now(datetime(2026, 3, 15, 23, 59)) == "2026-03-15"
+
+
+def test_briefing_tag_audit_view_aware_generated_local_time():
+    from datetime import timezone
+    from atomzero.briefing import task_tag_audit_view
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().strftime("%Y-%m-%d %H:%M")
+    for value in values:
+        view = task_tag_audit_view({"tag_audit": []}, now=value)
+        assert view["generated"] == expected
+    naive = datetime(2026, 1, 1, 11, 30)
+    assert task_tag_audit_view(
+        {"tag_audit": []}, now=naive)["generated"] == "2026-01-01 11:30"

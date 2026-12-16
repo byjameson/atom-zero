@@ -1,0 +1,3 @@
+ M src/atomzero/briefing.py
+?? ISSUE.md
+?? tests/test_prepared_briefing_today_from_now_datetime_local_date_t1.py

@@ -131,6 +131,9 @@ def _parse_due_date(value) -> date | None:
     if not text:
         return None
     try:
+        parsed = _parse_datetime(text)
+        if parsed is not None:
+            return parsed.date()
         return date.fromisoformat(text[:10])
     except ValueError:
         parsed = _parse_datetime(text)

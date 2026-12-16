@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index 0c54dc2a..fd9e5f8e 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -65,6 +65,8 @@ def _open_tasks(session_data: dict | None) -> list[dict]:
+ 
+ def _today_from_now(now=None) -> str:
+     if isinstance(now, datetime):
++        if now.tzinfo is not None:
++            now = now.astimezone()
+         return now.date().isoformat()
+     text = str(now or "").strip()
+     try:

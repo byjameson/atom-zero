@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 99.6,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_briefing_tag_audit_generated_aware_local_time_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/briefing.py:task_tag_audit_view:find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+    "--preserve",
+    "now",
+    "--preserve",
+    "datetime",
+    "--preserve",
+    "strftime",
+    "--preserve",
+    "time",
+    "--contract",
+    "In task_tag_audit_view, when now is a timezone-aware datetime, convert it with astimezone() before formatting the existing %Y-%m-%d %H:%M stamp; keep naive datetimes, explicit string now values and the default time.strftime fallback unchanged. Replace only the stamp assignment statement in task_tag_audit_view."
+  ],
+  "diff_lines": 15,
+  "trace": "data\\cava_selfmaint_v89\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
