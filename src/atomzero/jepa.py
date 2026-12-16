@@ -20,9 +20,9 @@ import torch.nn.functional as F
 
 from atomzero.transformer import Block
 
-__all__ = ["StepEncoder", "LatentPredictor", "jepa_loss", "ema_update",
-           "sigreg", "random_directions", "fit_linear_map", "rollout_latents",
-           "vicreg_terms"]
+__all__ = ["StepEncoder", "LatentPredictor", "HaltingHead", "jepa_loss",
+           "halting_loss", "ema_update", "sigreg", "random_directions",
+           "fit_linear_map", "rollout_latents", "vicreg_terms"]
 
 
 class StepEncoder(nn.Module):
@@ -85,6 +85,43 @@ def jepa_loss(prediction: torch.Tensor,
     if prediction.shape != target.shape:
         raise ValueError("prediction and target shapes must match")
     return F.mse_loss(prediction, target.detach())
+
+
+class HaltingHead(nn.Module):
+    """Predict a per-step stop probability from latent block means."""
+
+    def __init__(self, dim: int):
+        super().__init__()
+        self.proj = nn.Linear(int(dim), 1)
+
+    def forward(self, latents: torch.Tensor) -> torch.Tensor:
+        """(B, S, K, dim) latent blocks -> (B, S) stop probabilities."""
+        if latents.dim() != 4:
+            raise ValueError("latents must be (B, S, K, dim)")
+        means = latents.mean(dim=2)
+        return torch.sigmoid(self.proj(means)).squeeze(-1)
+
+
+def halting_loss(probabilities: torch.Tensor,
+                 lengths: torch.Tensor) -> torch.Tensor:
+    """Binary cross-entropy: stop at the last step of each example.
+
+    ``probabilities`` is ``(B, S)`` and ``lengths`` is ``(B,)`` with the
+    number of steps per example, so the target is 1 at index ``length - 1``
+    and 0 everywhere before it.
+    """
+    if probabilities.dim() != 2:
+        raise ValueError("probabilities must be (B, S)")
+    if lengths.shape != (probabilities.shape[0],):
+        raise ValueError("lengths must be (B,)")
+    steps = probabilities.shape[1]
+    if torch.any(lengths < 1) or torch.any(lengths > steps):
+        raise ValueError("lengths must be in 1..S")
+    targets = torch.zeros_like(probabilities)
+    targets[torch.arange(probabilities.shape[0], device=targets.device),
+            lengths - 1] = 1.0
+    return F.binary_cross_entropy(
+        probabilities.clamp(1e-6, 1 - 1e-6), targets)
 
 
 def rollout_latents(predictor: nn.Module, latents: torch.Tensor,

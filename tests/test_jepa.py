@@ -2,8 +2,9 @@ import pytest
 import torch
 
 from atomzero.jepa import (
-    LatentPredictor, StepEncoder, ema_update, fit_linear_map, jepa_loss,
-    random_directions, rollout_latents, sigreg, vicreg_terms)
+    HaltingHead, LatentPredictor, StepEncoder, ema_update, fit_linear_map,
+    halting_loss, jepa_loss, random_directions, rollout_latents, sigreg,
+    vicreg_terms)
 
 torch.manual_seed(0)
 
@@ -163,3 +164,27 @@ def test_vicreg_terms_reject_bad_shapes():
         vicreg_terms(torch.randn(5))
     variance, invariance = vicreg_terms(torch.randn(1, 4))
     assert float(variance) == 0.0 and float(invariance) == 0.0
+
+
+def test_halting_head_shapes_and_range():
+    torch.manual_seed(7)
+    head = HaltingHead(16)
+    latents = torch.randn(3, 5, 2, 16)
+    probabilities = head(latents)
+    assert probabilities.shape == (3, 5)
+    assert torch.all(probabilities > 0) and torch.all(probabilities < 1)
+    with pytest.raises(ValueError):
+        head(torch.randn(3, 5, 16))
+
+
+def test_halting_loss_prefers_the_correct_stop():
+    lengths = torch.tensor([2, 4])
+    good = torch.tensor([[0.01, 0.99, 0.01, 0.01],
+                         [0.01, 0.01, 0.01, 0.99]])
+    bad = torch.tensor([[0.99, 0.01, 0.01, 0.01],
+                        [0.99, 0.01, 0.01, 0.01]])
+    assert halting_loss(good, lengths) < halting_loss(bad, lengths)
+    with pytest.raises(ValueError):
+        halting_loss(good, torch.tensor([0, 4]))
+    with pytest.raises(ValueError):
+        halting_loss(good[0], lengths)
