@@ -1,0 +1,42 @@
+{
+  "gate": "cava_selfmaint_v95",
+  "base_commit": "5d7deb0b",
+  "started_at": "2026-12-16T04:57:39",
+  "wall_seconds": 164.9,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 159.7,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_timeline_dedup_provenance_key_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/timeline.py:extract_timeline:find:key = (event[\"source\"], event[\"date\"], event[\"text\"])",
+        "--preserve",
+        "key",
+        "--preserve",
+        "event",
+        "--contract",
+        "In extract_timeline, include page and section provenance in the event dedup key alongside source, date and text, so identical dated sentences on different pages or sections are kept while exact same-page/same-section duplicates still collapse; keep sorting, filtering and limits unchanged. Replace only the key assignment statement in extract_timeline."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v95\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

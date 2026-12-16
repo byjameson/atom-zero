@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "      \nE         - Berlin\nE         + Berlin. I like tea\n\ntests\\test_prepared_recall_city_sentence_boundary_t1.py:17: AssertionError\n_______ test_city_fact_stops_before_same_turn_question_and_extra_space ________\n\n    def test_city_fact_stops_before_same_turn_question_and_extra_space():\n        same_turn = route_recall(\"I live in Paris. What is my city?\")\n        assert same_turn[\"handled\"] is True\n>       assert same_turn[\"value\"] == \"Paris\"\nE       AssertionError: assert 'Paris. What is my city' == 'Paris'\nE         \nE         - Paris\nE         + Paris. What is my city\n\ntests\\test_prepared_recall_city_sentence_boundary_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_recall_city_sentence_boundary_t1.py::test_city_fact_stops_before_following_sentence\nFAILED tests/test_prepared_recall_city_sentence_boundary_t1.py::test_city_fact_stops_before_same_turn_question_and_extra_space\n2 failed, 1 passed in 0.18s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert plain[\"answer\"] == \"Hello! How are you today?\"\n\n\nCurrent Code:\n```python\ndef _facts(text):\n    # ... other fact extraction logic ...\n    match = re.search(r\"\\b_CITY\\b\", text)\n    if match:\n        facts[\"city\"] = _clean(match.group(1))\n    # ... other fact extraction logic ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_facts` function must be modified to trim the matched city value at the first sentence boundary (a period followed by whitespace) before applying `_clean`. This change should only affect the `facts[\"city\"]` assignment statement. Key edge cases include handling multiple spaces after the period, ensuring that other fact kinds remain unchanged, and maintaining the existing city phrasing and behavior for other recall facts."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/recall_router.py",
+      "class_name": "",
+      "name": "_facts",
+      "selector": "find:facts[\"city\"] = _clean(match.group(1))",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose, no shell commands, no tests.\n``` ```python\n```python\nfacts[\"city\"] = _clean(match.group(1).split('.')[0].strip())\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/recall_router.py",
+      "class_name": "",
+      "name": "_facts",
+      "selector": "lines:147:147",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.13s\n"
+    }
+  ],
+  "plan": "    assert plain[\"answer\"] == \"Hello! How are you today?\"\n\n\nCurrent Code:\n```python\ndef _facts(text):\n    # ... other fact extraction logic ...\n    match = re.search(r\"\\b_CITY\\b\", text)\n    if match:\n        facts[\"city\"] = _clean(match.group(1))\n    # ... other fact extraction logic ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_facts` function must be modified to trim the matched city value at the first sentence boundary (a period followed by whitespace) before applying `_clean`. This change should only affect the `facts[\"city\"]` assignment statement. Key edge cases include handling multiple spaces after the period, ensuring that other fact kinds remain unchanged, and maintaining the existing city phrasing and behavior for other recall facts.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/recall_router.py",
+      "class_name": "",
+      "name": "_facts",
+      "selector": "lines:147:147"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.14s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

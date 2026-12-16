@@ -1554,3 +1554,62 @@ def test_briefing_task_list_view_aware_generated_local_time():
     assert naive["generated"] == "2026-03-15 09:05"
     explicit = task_list_view(session, now="2026-03-15 09:05")
     assert explicit["generated"] == "2026-03-15 09:05"
+
+
+def test_copy_tool_bracket_blocks_ignore_quoted_brackets():
+    from atomzero.copy_tool import extract_pairs
+
+    text = 'a="x[y]"; b="[1, 2]"; c=3'
+    assert extract_pairs(text) == [
+        ("a", "x[y]"), ("b", "[1, 2]"), ("c", "3")]
+    escaped = r'note="he said \"see [x]\""; n=1'
+    assert extract_pairs(escaped) == [
+        ("note", 'he said "see [x]"'), ("n", "1")]
+    assert extract_pairs('[a="x[y]"; b=2]') == [
+        ("a", "x[y]"), ("b", "2")]
+
+
+def test_recall_city_capture_stops_at_sentence_boundary():
+    from atomzero.recall_router import route_recall
+
+    result = route_recall([
+        "I live in Berlin. I like tea.",
+        "What is my city?",
+    ])
+    assert result["handled"] is True
+    assert result["value"] == "Berlin"
+    assert result["answer"] == "Berlin."
+    same_turn = route_recall("I live in Paris. What is my city?")
+    assert same_turn["value"] == "Paris"
+    spaced = route_recall([
+        "I'm based in Lisbon.  I work remotely.",
+        "Where am I based?",
+    ])
+    assert spaced["value"] == "Lisbon"
+
+
+def test_timeline_dedup_keeps_page_and_section_provenance():
+    from atomzero.timeline import extract_timeline
+
+    class _Chunks:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def chunks(self, limit):
+            return list(self.rows)
+
+    sentence = "The launch was on 5 January 2020."
+    docs = _Chunks([
+        {"source": "report.txt", "title": "Report", "page": 1,
+         "section": "Intro", "chunk": sentence},
+        {"source": "report.txt", "title": "Report", "page": 3,
+         "section": "Appendix", "chunk": sentence},
+        {"source": "report.txt", "title": "Report", "page": 1,
+         "section": "Details", "chunk": sentence},
+    ])
+    result = extract_timeline(docs)
+    assert result["count"] == 3
+    assert sorted(
+        (event["page"], event["section"]) for event in result["events"]
+    ) == [(1, "Details"), (1, "Intro"), (3, "Appendix")]
+

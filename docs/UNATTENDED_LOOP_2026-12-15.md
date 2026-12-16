@@ -465,10 +465,38 @@ Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
 reference fixes for v90-v92 were applied to product with regression tests in
 `tests/test_real_issue_regressions.py` (132 targeted tests passed).
 
+## Session v93-v95 (2026-12-16)
+
+After re-establishing the tunnel with the session key and confirming `/health`
+OK, the bounded session ran v93, v94, v95 with `--threshold 0
+--max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v93", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v94", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v95", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 397.2}
+```
+
+- v93: **0/1** model failure (task 150.2 s, calls 3, edit steps 2): first edit
+  added `or quote is not None` to the outer scan condition without
+  initializing `quote`, causing `UnboundLocalError`; repair returned the same
+  block (`ValueError: edit produced no change`).
+- v94: **1/1 PASS** (task 63.2 s, calls 2, edit steps 1): `_facts` city capture
+  trimmed at the first sentence period before `_clean`.
+- v95: **1/1 PASS** (task 159.7 s, calls 2, edit steps 1): `extract_timeline`
+  dedup key includes page and section provenance.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v95: **49/73**
+(v93 0/1 -> 47/71, v94 1/1 -> 48/72, v95 1/1 -> 49/73). Human-reviewed
+reference fixes for v93-v95 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (144 targeted tests passed).
+
 Queue status and constraints:
 
-- After v92, there is no validated unconsumed gate package; v93+ candidates
-  are being prepared in `tmp/prepared_next_gates_v93plus/` and must be
+- After v95, there is no validated unconsumed gate package; v96+ candidates
+  are being prepared in `tmp/prepared_next_gates_v96plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

@@ -144,7 +144,8 @@ def _facts(turns: list[str]) -> dict[str, str]:
         for pattern in _CITY_PATTERNS:
             match = pattern.search(turn)
             if match:
-                facts["city"] = _clean(match.group(1))
+                facts["city"] = _clean(
+                    re.split(r"\.\s+", match.group(1), maxsplit=1)[0])
                 break
         for pattern in _LANG_SWITCH:
             match = pattern.search(turn)

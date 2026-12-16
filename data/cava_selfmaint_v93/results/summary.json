@@ -1,0 +1,52 @@
+{
+  "gate": "cava_selfmaint_v93",
+  "base_commit": "5d7deb0b",
+  "started_at": "2026-12-16T04:53:41",
+  "wall_seconds": 155.6,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 150.2,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_copy_tool_quoted_bracket_blocks_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/copy_tool.py:_bracket_blocks:find:while index < length:",
+        "--preserve",
+        "blocks",
+        "--preserve",
+        "index",
+        "--preserve",
+        "length",
+        "--preserve",
+        "text",
+        "--preserve",
+        "quote",
+        "--preserve",
+        "escaped",
+        "--contract",
+        "In _bracket_blocks, ignore '[' characters that occur inside quoted text outside a bracket block, respecting quote escapes and _opens_quote, while preserving existing bracket extraction, nested-bracket and unclosed-bracket errors, and quoted values inside brackets. Replace only the outer while scan loop statement in _bracket_blocks."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v93\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

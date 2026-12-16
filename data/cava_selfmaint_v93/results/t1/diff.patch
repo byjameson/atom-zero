@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/copy_tool.py b/src/atomzero/copy_tool.py
+index acb94450..77f328f4 100644
+--- a/src/atomzero/copy_tool.py
++++ b/src/atomzero/copy_tool.py
+@@ -216,7 +216,7 @@ def _bracket_blocks(text: str) -> list[str]:
+     index = 0
+     length = len(text)
+     while index < length:
+-        if text[index] != "[":
++        if text[index] != "[" or quote is not None:
+             index += 1
+             continue
+         start = index + 1

@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/recall_router.py b/src/atomzero/recall_router.py
+index 4ae69026..ad0dcfec 100644
+--- a/src/atomzero/recall_router.py
++++ b/src/atomzero/recall_router.py
+@@ -144,7 +144,7 @@ def _facts(turns: list[str]) -> dict[str, str]:
+         for pattern in _CITY_PATTERNS:
+             match = pattern.search(turn)
+             if match:
+-                facts["city"] = _clean(match.group(1))
++                facts["city"] = _clean(match.group(1).split('.')[0].strip())
+                 break
+         for pattern in _LANG_SWITCH:
+             match = pattern.search(turn)

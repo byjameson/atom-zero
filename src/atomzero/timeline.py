@@ -81,7 +81,10 @@ def extract_timeline(docs, source: str = "", source_prefix: str = "",
 
     deduped = {}
     for event in events:
-        key = (event["source"], event["date"], event["text"])
+        key = (
+            event["source"], event["date"], event["text"],
+            event["page"], event["section"],
+        )
         deduped.setdefault(key, event)
     values = list(deduped.values())
     if entity:

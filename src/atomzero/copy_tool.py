@@ -215,13 +215,29 @@ def _bracket_blocks(text: str) -> list[str]:
     blocks: list[str] = []
     index = 0
     length = len(text)
+    quote: str | None = None
+    escaped = False
     while index < length:
-        if text[index] != "[":
+        char = text[index]
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+        if char in "\"'" and _opens_quote(text, index):
+            quote = char
+            index += 1
+            continue
+        if char != "[":
             index += 1
             continue
         start = index + 1
         cursor = start
-        quote: str | None = None
+        quote = None
         escaped = False
         while cursor < length:
             char = text[cursor]
