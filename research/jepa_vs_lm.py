@@ -220,6 +220,7 @@ def main(argv=None) -> int:
                         default=True,
                         help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
+    parser.add_argument("--seed-start", type=int, default=0)
     parser.add_argument("--kinds", default="lm,jepa")
     parser.add_argument("--rollout", type=int, default=0)
     parser.add_argument("--regularizer",
@@ -236,7 +237,7 @@ def main(argv=None) -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     runs = []
     kinds = [kind.strip() for kind in args.kinds.split(",") if kind.strip()]
-    for seed in range(args.seeds):
+    for seed in range(args.seed_start, args.seed_start + args.seeds):
         for kind in kinds:
             run = train(kind, seed, args, device)
             print(json.dumps(run), flush=True)
