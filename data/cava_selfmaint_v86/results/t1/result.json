@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 58.2,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_tag_classifier_examples_copy_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/tag_classifier.py:TagClassifier.__init__:find:self.examples = examples",
+    "--preserve",
+    "examples",
+    "--preserve",
+    "threshold",
+    "--contract",
+    "In TagClassifier.__init__, deep-copy the caller examples mapping (including nested lists) instead of storing the caller dict by reference, so later caller mutation does not change classifier examples or fit results. Keep threshold and the idf/centroids initialization and fit/predict_tags behavior unchanged. Replace only the self.examples = examples statement."
+  ],
+  "diff_lines": 15,
+  "trace": "data\\cava_selfmaint_v86\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

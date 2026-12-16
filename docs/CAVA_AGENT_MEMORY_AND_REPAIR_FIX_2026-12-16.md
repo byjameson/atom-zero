@@ -102,3 +102,23 @@ or timed out (v82). Hardening after the session:
   previous-body cap 1600 keep prompts inside the 3072-token server cap.
 - Regression tests: `tests/test_region_edit.py` checks the no-helper hint and
   full hidden-test visibility up to 3000 chars.
+
+
+## Session v83-v86 follow-up (2026-12-16)
+
+After the v78-v83 failure analysis (`tmp/agent_failure_patterns_2026-12-16.md`),
+the agent prompts were hardened further (commit `12984f44`):
+
+- `REGION_SYSTEM` and `CONTRACT` now require catching `ValueError` and
+  `TypeError` inline when the issue asks for an invalid/missing-value fallback,
+  returning the contract's exact fallback, and never emitting a helper `def`
+  for parsing.
+- The applied-but-failing repair hint repeats the inline catch requirement and
+  forbids `def`/`class`/helper definitions.
+- `tests/test_region_edit.py` covers these prompt instructions.
+
+The v83-v86 session used the hardened `MAX_NEW_TOKENS=512` server with the
+new prompts: v84, v85 and v86 passed on the first edit (2 calls each, 58-73 s)
+while v83 failed (missing `datetime` import plus untouched `[:10]` truncation;
+repair repeated the identical block and produced no change). Tally after v86:
+42/64; no capability claim follows.

@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ts_aware_created_to_local_date ________\n\n    def test_default_generated_on_converts_aware_created_to_local_date():\n        values = {\"calibration_date\": \"2026-11-23\"}\n        created_values = (\n            \"2026-01-01T00:30:00+14:00\",\n            \"2025-12-31T23:30:00-12:00\",\n            \"2025-12-31T23:30:00.123456Z\",\n            \"2025-12-31T23:30:00.123456z\",\n        )\n        for created in created_values:\n>           assert aisc_spec._default_generated_on(\n                {\"created\": created}, values) == _expected_local_date(created)\nE           AssertionError: assert '2026-01-01' == '2025-12-31'\nE             \nE             - 2025-12-31\nE             + 2026-01-01\n\ntests\\test_prepared_aisc_default_generated_on_local_date_t1.py:25: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_converts_aware_created_to_local_date\n1 failed, 1 passed in 0.27s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert aisc_spec._default_generated_on({\"created\": None}, values) == \"2026-11-23\"\n\n\nCurrent Code:\n```python\ndef _default_generated_on(profile, values):\n    candidate = profile.get(\"created\")\n    if candidate is None:\n        return values[\"calibration_date\"]\n    if len(candidate) <= 10:\n        return candidate\n    try:\n        return date.fromisoformat(candidate).isoformat()\n    except ValueError:\n        return values[\"calibration_date\"]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_default_generated_on` function must be modified to correctly handle ISO datetime strings with offsets and fractional seconds, converting them to the host-local calendar date. The function should parse the `created` string as a full ISO datetime, normalize trailing Z/z to `+00:00`, accept offsets and fractional seconds, convert aware values with `astimezone()`, and return the host-local calendar date as `YYYY-MM-DD`. Key edge cases include handling date-only strings, naive datetime strings, and invalid/missing `created` values, which should fall back to `calibration_date` unchanged. The `return date.from"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/aisc_spec.py",
+      "class_name": "",
+      "name": "_default_generated_on",
+      "selector": "find:return date.fromisoformat(candidate).isoformat()",
+      "raw": "``` ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/aisc_spec.py",
+      "class_name": "",
+      "name": "_default_generated_on",
+      "selector": "lines:124:130",
+      "passed": false,
+      "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nraw = {'created': '2026-11-23'}, values = {'calibration_date': '2026-11-23'}\n\n    def _default_generated_on(raw: dict, values: dict) -> str:\n        \"\"\"Use the evidence profile's own date so the artifact is reproducible.\"\"\"\n        created = raw.get(\"created\")\n        if isinstance(created, str):\n            candidate = created.strip()[:10]\n            try:\n                try:\n>                   dt = datetime.fromisoformat(candidate)\n                         ^^^^^^^^\nE                   NameError: name 'datetime' is not defined\n\nsrc\\atomzero\\aisc_spec.py:125: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_converts_aware_created_to_local_date\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_keeps_date_naive_and_invalid_behavior\n2 failed in 0.18s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/aisc_spec.py",
+      "class_name": "",
+      "name": "_default_generated_on",
+      "selector": "lines:124:130",
+      "raw": " ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n``` ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n``` ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n``` ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n``` ```python\n```python\ntry:\n    dt = datetime.fromisoformat(candidate)\n    if dt.tzinfo is not None:\n        dt = dt.astimezone()\n    return dt.date().isoformat()\nexcept (ValueError, TypeError):\n    return values[\"calibration_date\"]\n``` ```python\n```python\ntry:\n    "
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/aisc_spec.py",
+      "class_name": "",
+      "name": "_default_generated_on",
+      "selector": "lines:124:130",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nraw = {'created': '2026-11-23'}, values = {'calibration_date': '2026-11-23'}\n\n    def _default_generated_on(raw: dict, values: dict) -> str:\n        \"\"\"Use the evidence profile's own date so the artifact is reproducible.\"\"\"\n        created = raw.get(\"created\")\n        if isinstance(created, str):\n            candidate = created.strip()[:10]\n            try:\n                try:\n>                   dt = datetime.fromisoformat(candidate)\n                         ^^^^^^^^\nE                   NameError: name 'datetime' is not defined\n\nsrc\\atomzero\\aisc_spec.py:125: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_converts_aware_created_to_local_date\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_keeps_date_naive_and_invalid_behavior\n2 failed in 0.19s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "    assert aisc_spec._default_generated_on({\"created\": None}, values) == \"2026-11-23\"\n\n\nCurrent Code:\n```python\ndef _default_generated_on(profile, values):\n    candidate = profile.get(\"created\")\n    if candidate is None:\n        return values[\"calibration_date\"]\n    if len(candidate) <= 10:\n        return candidate\n    try:\n        return date.fromisoformat(candidate).isoformat()\n    except ValueError:\n        return values[\"calibration_date\"]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `_default_generated_on` function must be modified to correctly handle ISO datetime strings with offsets and fractional seconds, converting them to the host-local calendar date. The function should parse the `created` string as a full ISO datetime, normalize trailing Z/z to `+00:00`, accept offsets and fractional seconds, convert aware values with `astimezone()`, and return the host-local calendar date as `YYYY-MM-DD`. Key edge cases include handling date-only strings, naive datetime strings, and invalid/missing `created` values, which should fall back to `calibration_date` unchanged. The `return date.from",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/aisc_spec.py",
+      "class_name": "",
+      "name": "_default_generated_on",
+      "selector": "lines:124:130"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nraw = {'created': '2026-11-23'}, values = {'calibration_date': '2026-11-23'}\n\n    def _default_generated_on(raw: dict, values: dict) -> str:\n        \"\"\"Use the evidence profile's own date so the artifact is reproducible.\"\"\"\n        created = raw.get(\"created\")\n        if isinstance(created, str):\n            candidate = created.strip()[:10]\n            try:\n                try:\n>                   dt = datetime.fromisoformat(candidate)\n                         ^^^^^^^^\nE                   NameError: name 'datetime' is not defined\n\nsrc\\atomzero\\aisc_spec.py:125: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_converts_aware_created_to_local_date\nFAILED tests/test_prepared_aisc_default_generated_on_local_date_t1.py::test_default_generated_on_keeps_date_naive_and_invalid_behavior\n2 failed in 0.19s\n",
+    "tests_passed": 0,
+    "tests_failed": 2
+  }
+}

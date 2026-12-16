@@ -19,7 +19,7 @@ import json
 import math
 import os
 import tempfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,11 +119,23 @@ def _default_generated_on(raw: dict, values: dict) -> str:
     """Use the evidence profile's own date so the artifact is reproducible."""
     created = raw.get("created")
     if isinstance(created, str):
-        candidate = created.strip()[:10]
+        text = created.strip()
+        candidate = (
+            text[:-1] + "+00:00"
+            if text.endswith(("Z", "z"))
+            else text
+        )
         try:
-            return date.fromisoformat(candidate).isoformat()
+            parsed = datetime.fromisoformat(candidate)
         except ValueError:
-            pass
+            try:
+                return date.fromisoformat(created.strip()[:10]).isoformat()
+            except ValueError:
+                pass
+        else:
+            if parsed.tzinfo is not None:
+                parsed = parsed.astimezone()
+            return parsed.date().isoformat()
     return values["calibration_date"]
 
 

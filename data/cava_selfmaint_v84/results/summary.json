@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v84",
+  "base_commit": "d2cb4c4e",
+  "started_at": "2026-12-16T03:59:44",
+  "wall_seconds": 78.2,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 72.6,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_weekly_largest_tiebreak_instant_order_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive.list:find:return (size, str(entry.get(\"exported_at\", \"\")))",
+        "--preserve",
+        "entry",
+        "--preserve",
+        "size",
+        "--preserve",
+        "order",
+        "--contract",
+        "In WeeklyReportArchive.list sort_key, when order == 'largest', tie-break equal-size entries by the UTC instant parsed from exported_at: normalize trailing Z/z to +00:00, accept offsets and fractional seconds, treat naive values as UTC, and map missing or invalid values before valid timestamps. Keep size_bytes as the primary descending key and return (size, float(\"-inf\")) for invalid timestamps. Replace only the return (size, str(entry.get(\"exported_at\", \"\"))) statement in the largest branch."
+      ],
+      "diff_lines": 24,
+      "trace": "data\\cava_selfmaint_v84\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

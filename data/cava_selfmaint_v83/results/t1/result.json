@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 167.7,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_aisc_default_generated_on_local_date_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/aisc_spec.py:_default_generated_on:find:return date.fromisoformat(candidate).isoformat()",
+    "--preserve",
+    "created",
+    "--preserve",
+    "candidate",
+    "--preserve",
+    "date",
+    "--contract",
+    "In _default_generated_on, parse the profile created string as a full ISO datetime after normalizing trailing Z/z to +00:00, accept offsets and fractional seconds, convert aware values with astimezone(), and return the host-local calendar date as YYYY-MM-DD. Date-only strings, naive datetime strings, and invalid or missing created fallback to calibration_date stay unchanged. Replace only the return date.fromisoformat(candidate).isoformat() statement."
+  ],
+  "diff_lines": 19,
+  "trace": "data\\cava_selfmaint_v83\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

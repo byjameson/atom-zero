@@ -1,0 +1,24 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index aaea974d..86e8b0f3 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -178,7 +178,18 @@ class WeeklyReportArchive:
+                     size = int(entry.get("size_bytes", 0) or 0)
+                 except (TypeError, ValueError):
+                     size = 0
+-                return (size, str(entry.get("exported_at", "")))
++                from datetime import datetime, timezone
++
++                raw = str(entry.get("exported_at", "") or "").strip()
++                if raw.endswith(("Z", "z")):
++                    raw = raw[:-1] + "+00:00"
++                try:
++                    moment = datetime.fromisoformat(raw)
++                except ValueError:
++                    return (size, float("-inf"))
++                if moment.tzinfo is None:
++                    moment = moment.replace(tzinfo=timezone.utc)
++                return (size, moment.timestamp())
+             from datetime import datetime, timezone
+             raw = str(entry.get("exported_at", "") or "").strip()
+             if raw.endswith(("Z", "z")):

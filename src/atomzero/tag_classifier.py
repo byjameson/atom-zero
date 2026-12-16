@@ -26,7 +26,9 @@ def _features(text: str) -> list[str]:
 class TagClassifier:
     def __init__(self, examples: dict[str, list[str]], *,
                  threshold: float = 0.25):
-        self.examples = examples
+        from copy import deepcopy
+
+        self.examples = deepcopy(examples)
         self.threshold = threshold
         self.idf: dict[str, float] = {}
         self.centroids: dict[str, dict[str, float]] = {}

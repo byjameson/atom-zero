@@ -1,0 +1,19 @@
+diff --git a/src/atomzero/aisc_spec.py b/src/atomzero/aisc_spec.py
+index c63c5fbe..78047240 100644
+--- a/src/atomzero/aisc_spec.py
++++ b/src/atomzero/aisc_spec.py
+@@ -121,7 +121,13 @@ def _default_generated_on(raw: dict, values: dict) -> str:
+     if isinstance(created, str):
+         candidate = created.strip()[:10]
+         try:
+-            return date.fromisoformat(candidate).isoformat()
++            try:
++                dt = datetime.fromisoformat(candidate)
++                if dt.tzinfo is not None:
++                    dt = dt.astimezone()
++                return dt.date().isoformat()
++            except (ValueError, TypeError):
++                return values["calibration_date"]
+         except ValueError:
+             pass
+     return values["calibration_date"]

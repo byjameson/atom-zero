@@ -1354,3 +1354,82 @@ def test_hybrid_rerank_tie_breaks_by_valid_from_instant():
     assert {item["id"] for item in ranked[:2]} == {"missing", "bad"}
     assert [item["id"] for item in ranked[2:]] == [
         "offset_earlier", "utc_later"]
+
+
+def test_aisc_default_generated_on_converts_aware_created_to_local_date():
+    from atomzero import aisc_spec
+
+    values = {"calibration_date": "2026-11-23"}
+    for created in (
+        "2026-01-01T00:30:00+14:00",
+        "2025-12-31T23:30:00-12:00",
+        "2025-12-31T23:30:00.123456Z",
+        "2025-12-31T23:30:00.123456z",
+    ):
+        candidate = (
+            created[:-1] + "+00:00"
+            if created.endswith(("Z", "z"))
+            else created
+        )
+        expected = datetime.fromisoformat(candidate).astimezone().date().isoformat()
+        assert aisc_spec._default_generated_on(
+            {"created": created}, values) == expected
+    assert aisc_spec._default_generated_on(
+        {"created": "2026-11-23"}, values) == "2026-11-23"
+    assert aisc_spec._default_generated_on(
+        {"created": "2026-11-23T18:54:31"}, values) == "2026-11-23"
+    assert aisc_spec._default_generated_on(
+        {"created": "not-a-date"}, values) == "2026-11-23"
+    assert aisc_spec._default_generated_on({}, values) == "2026-11-23"
+
+
+def test_weekly_largest_order_tie_breaks_by_exported_at_instant(tmp_path):
+    from atomzero.weekly_reports import WeeklyReportArchive
+
+    entries = [
+        {"id": "w0001", "name": "offset.md", "path": "",
+         "exported_at": "2026-11-22T10:30:00+02:00", "size_bytes": 10},
+        {"id": "w0002", "name": "utc.md", "path": "",
+         "exported_at": "2026-11-22T09:00:00Z", "size_bytes": 10},
+        {"id": "w0003", "name": "fractional.md", "path": "",
+         "exported_at": "2026-11-22T09:30:00.500+00:00", "size_bytes": 10},
+        {"id": "w0004", "name": "invalid.md", "path": "",
+         "exported_at": "not-a-date", "size_bytes": 10},
+        {"id": "w0005", "name": "missing.md", "path": "",
+         "exported_at": "", "size_bytes": 10},
+    ]
+    path = tmp_path / "weekly_reports.json"
+    path.write_text(json.dumps({"version": 1, "reports": entries}),
+                    encoding="utf-8")
+    archive = WeeklyReportArchive(path)
+    names = [item["name"] for item in archive.list(limit=5, order="largest")]
+    assert names[:3] == ["fractional.md", "utc.md", "offset.md"]
+    assert set(names[3:]) == {"invalid.md", "missing.md"}
+
+
+def test_resolve_now_datetime_aware_uses_local_calendar_date():
+    from datetime import timezone
+    from atomzero.freshness import _resolve_now
+
+    for value in (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    ):
+        assert value.astimezone().date() == _resolve_now(value)
+    assert _resolve_now(datetime(2026, 3, 15, 23, 59)) == date(2026, 3, 15)
+
+
+def test_tag_classifier_deep_copies_examples():
+    from atomzero.tag_classifier import TagClassifier
+
+    examples = {"release": ["release", "ship"], "gpu": ["gpu"]}
+    original = copy.deepcopy(examples)
+    clf = TagClassifier(examples).fit()
+    examples["release"].append("nebius gpu")
+    examples["new"] = ["memory"]
+    assert clf.examples == original
+    assert "new" not in clf.examples
+    assert clf.examples["release"] == ["release", "ship"]

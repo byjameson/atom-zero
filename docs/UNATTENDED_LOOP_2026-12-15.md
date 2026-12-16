@@ -373,10 +373,49 @@ CUDA-OOM -> 503; agent `MODEL_ATTEMPTS=1`, explicit no-`def`/no-helper repair
 hint, full hidden tests up to 3000 chars in prompt, graph 1200 and previous
 1600 caps. See `docs/CAVA_AGENT_MEMORY_AND_REPAIR_FIX_2026-12-16.md`.
 
+## Session v83-v86 (2026-12-16)
+
+After the Colab runtime had reset, the endpoint was restarted from the
+hardened `8c6e2230` server (`MAX_NEW_TOKENS=512`, 3072 prompt-token cap,
+generation lock) after reinstalling `bitsandbytes>=0.46.1`; the fresh model
+download completed and `/health` returned OK. With the local `18001 -> VPS
+18000 -> Colab 8000` tunnel up, the bounded session ran v83, v84, v85, v86
+with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v83", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v84", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v85", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v86", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.75, "wall_seconds": 396.5}
+```
+
+- v83: **0/1** model failure (task 167.7 s, calls 3, edit steps 2): first edit
+  replaced the return with `datetime.fromisoformat(candidate)` but did not
+  import `datetime` (`NameError`; hidden 0/2) and left the preceding
+  `candidate = created.strip()[:10]` truncation in place; the repair returned
+  the identical block (`ValueError: edit produced no change`).
+- v84: **1/1 PASS** (task 72.6 s, calls 2, edit steps 1): `largest` sort key
+  parses `exported_at` with Z/z normalization, UTC-naive handling and
+  `-inf` invalid fallback.
+- v85: **1/1 PASS** (task 65.6 s, calls 2, edit steps 1): `_resolve_now`
+  aware datetime branch returns `now.astimezone().date()`.
+- v86: **1/1 PASS** (task 58.2 s, calls 2, edit steps 1): `TagClassifier`
+  deep-copies `examples`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v86: **42/64**
+(v83 0/1 -> 39/61, v84 1/1 -> 40/62, v85 1/1 -> 41/63, v86 1/1 ->
+42/64).
+Human-reviewed reference fixes for v83-v86 were applied to product with
+regression tests in `tests/test_real_issue_regressions.py` (v83 is recorded as
+0/1, not a gate pass). Targeted regression run: 157 passed.
+
 Queue status and constraints:
 
-- After v82, v83 is a validated/unconsumed package; v84-v86 were pre-registered
-  and packaged from the issue_finder/audit branch after the session.
+- After v86, v87-v89 are validated/unconsumed packages (base `9149d9a4`,
+  preregs committed); v90+ candidates are being prepared in
+  `tmp/prepared_next_gates_v90plus/`.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

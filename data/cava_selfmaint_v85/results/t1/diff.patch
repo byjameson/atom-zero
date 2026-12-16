@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/freshness.py b/src/atomzero/freshness.py
+index 2c1fbbaf..06c6a6ed 100644
+--- a/src/atomzero/freshness.py
++++ b/src/atomzero/freshness.py
+@@ -36,7 +36,11 @@ def _resolve_now(now=None) -> date:
+     if now is None:
+         return date.today()
+     if isinstance(now, datetime):
+-        return now.date()
++        if isinstance(now, datetime):
++            if now.tzinfo is not None:
++                return now.astimezone().date()
++            else:
++                return now.date()
+     if isinstance(now, date):
+         return now
+     if isinstance(now, str):

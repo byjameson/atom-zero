@@ -36,6 +36,8 @@ def _resolve_now(now=None) -> date:
     if now is None:
         return date.today()
     if isinstance(now, datetime):
+        if now.tzinfo is not None:
+            return now.astimezone().date()
         return now.date()
     if isinstance(now, date):
         return now

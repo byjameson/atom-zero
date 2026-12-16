@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "gest_orders_equal_size0')\n\n    def test_largest_orders_equal_sizes_by_instant(tmp_path):\n        archive = _archive(tmp_path, (\n            (\"offset\", \"2026-12-09T00:00:00+02:00\"),\n            (\"utc\", \"2026-12-08T23:00:00Z\"),\n            (\"fractional\", \"2026-12-08T22:30:00.500+00:00\"),\n        ))\n        # UTC instants: utc 23:00 > fractional 22:30:00.5 > offset 22:00.\n>       assert [item[\"name\"] for item in archive.list(order=\"largest\")] == [\n            \"utc.md\", \"fractional.md\", \"offset.md\"]\nE       AssertionError: assert ['offset.md',...ractional.md'] == ['utc.md', 'f..., 'offset.md']\nE         \nE         At index 0 diff: 'offset.md' != 'utc.md'\nE         Use -v to get more diff\n\ntests\\test_prepared_weekly_largest_tiebreak_instant_order_t1.py:40: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_weekly_largest_tiebreak_instant_order_t1.py::test_largest_orders_equal_sizes_by_instant\n1 failed, 1 passed in 0.38s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `WeeklyReportArchive.list` method must be updated to correctly parse and compare `exported_at` timestamps for entries with equal sizes. Specifically, the `sort_key` function should parse `exported_at` as a full ISO datetime, normalize trailing Z/z to `+00:00`, accept offsets and fractional seconds, treat naive values as UTC, map missing/invalid values to `-inf`, and return `(size, moment.timestamp())`. This change will ensure that entries are sorted by their actual UTC instant rather than by the raw timestamp string. The key edge cases include handling naive timestamps, timestamps with offsets, fractional seconds, and invalid timestamps. The existing tests cover these scenarios, ensuring that the updated sorting logic maintains the correct order for entries with equal sizes."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "find:return (size, str(entry.get(\"exported_at\", \"\")))",
+      "raw": "```python\n```python\nfrom datetime import datetime, timezone\n\nraw = str(entry.get(\"exported_at\", \"\") or \"\").strip()\nif raw.endswith((\"Z\", \"z\")):\n    raw = raw[:-1] + \"+00:00\"\ntry:\n    moment = datetime.fromisoformat(raw)\nexcept ValueError:\n    return (size, float(\"-inf\"))\nif moment.tzinfo is None:\n    moment = moment.replace(tzinfo=timezone.utc)\nreturn (size, moment.timestamp())\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "lines:181:192",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.29s\n"
+    }
+  ],
+  "plan": "```\n\nThe `WeeklyReportArchive.list` method must be updated to correctly parse and compare `exported_at` timestamps for entries with equal sizes. Specifically, the `sort_key` function should parse `exported_at` as a full ISO datetime, normalize trailing Z/z to `+00:00`, accept offsets and fractional seconds, treat naive values as UTC, map missing/invalid values to `-inf`, and return `(size, moment.timestamp())`. This change will ensure that entries are sorted by their actual UTC instant rather than by the raw timestamp string. The key edge cases include handling naive timestamps, timestamps with offsets, fractional seconds, and invalid timestamps. The existing tests cover these scenarios, ensuring that the updated sorting logic maintains the correct order for entries with equal sizes.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "list",
+      "selector": "lines:181:192"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.28s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}
