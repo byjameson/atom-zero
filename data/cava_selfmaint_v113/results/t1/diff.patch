@@ -1,0 +1,32 @@
+diff --git a/src/atomzero/knowledge_graph.py b/src/atomzero/knowledge_graph.py
+index 658b4672..7b2c3fa6 100644
+--- a/src/atomzero/knowledge_graph.py
++++ b/src/atomzero/knowledge_graph.py
+@@ -282,10 +282,26 @@ def entity_sources(docs, entity: str, limit: int = 10) -> dict:
+         edge for edge in graph["edges"]
+         if entity.lower() in (edge["source"].lower(),
+                               edge["target"].lower())]
++    matched_chunks = 0
++    for item in docs.chunks(5000):
++        chunk = str(item.get("chunk", ""))
++        if needle not in chunk.lower():
++            continue
++        matched_chunks += 1
++        if len(sources) < limit:
++            sources.append({
++                "source": item.get("source", ""),
++                "title": item.get("title", ""),
++                "page": item.get("page"),
++                "section": item.get("section", ""),
++                "kind": item.get("kind", "document"),
++                "verified": bool(item.get("verified", True)),
++                "snippet": best_snippet(entity, chunk),
++            })
+     return {
+         "entity": entity,
+         "sources": sources,
+         "connections": connections[:20],
+-        "matched_chunks": len(sources),
++        "matched_chunks": matched_chunks,
+         "method": "literal entity match + chunk co-occurrence",
+     }

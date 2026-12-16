@@ -1,0 +1,42 @@
+{
+  "gate": "cava_selfmaint_v111",
+  "base_commit": "70c145fc",
+  "started_at": "2026-12-16T08:10:08",
+  "wall_seconds": 99.9,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 94.1,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_hungry_clean_question_question_mark_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/hungry.py:clean_question:find:return text[:300]",
+        "--preserve",
+        "text",
+        "--contract",
+        "In clean_question, keep the existing leading bullet/number stripping, whitespace collapsing, empty-input return, added '?' when missing, and minimum-length (<8) return. Replace only the final return so a truncated question still fits within 300 characters and always ends with '?'. Reserve one character for the terminal question mark, trim any trailing space before adding it, and keep shorter questions unchanged. A long question such as 'What ' followed by many x characters must return a 300-character string ending in '?', not a cut-off prefix without '?'."
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v111\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "gate": "cava_selfmaint_v113",
+  "base_commit": "70c145fc",
+  "started_at": "2026-12-16T08:14:56",
+  "wall_seconds": 190.0,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 183.9,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_knowledge_graph_entity_sources_matched_chunks_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/knowledge_graph.py:entity_sources:find:\"matched_chunks\": len(sources),",
+        "--preserve",
+        "entity",
+        "--preserve",
+        "sources",
+        "--preserve",
+        "connections",
+        "--preserve",
+        "matched_chunks",
+        "--preserve",
+        "method",
+        "--contract",
+        "In entity_sources, keep the literal case-insensitive chunk match, the capped sources list limited by limit, connections[:20], entity and method fields, and the existing validation and graph construction. Replace only the selected return statement so matched_chunks reports the total number of chunks in docs.chunks(5000) whose text contains the entity needle, not len(sources) when sources is capped by limit. Count every matching chunk while returning at most limit entries in sources. The output must still be a dict with the same keys and method string."
+      ],
+      "diff_lines": 32,
+      "trace": "data\\cava_selfmaint_v113\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

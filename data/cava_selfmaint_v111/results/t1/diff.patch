@@ -1,0 +1,14 @@
+diff --git a/src/atomzero/hungry.py b/src/atomzero/hungry.py
+index 4d59dd83..ccd08814 100644
+--- a/src/atomzero/hungry.py
++++ b/src/atomzero/hungry.py
+@@ -55,7 +55,8 @@ def clean_question(text: str) -> str:
+         text += "?"
+     if len(text) < 8:
+         return ""
+-    return text[:300]
++    text = text.rstrip()[:299].rstrip() + "?"
++    return text
+ 
+ 
+ def teacher_questions(teacher, topic: str, count: int = 3) -> list[str]:

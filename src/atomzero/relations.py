@@ -91,7 +91,7 @@ def extract_relations(docs, entity: str = "", relation: str = "",
             "unknown relation; expected one of: "
             + ", ".join(sorted(RELATION_NAMES)))
     try:
-        limit = max(1, min(int(limit), 500))
+        limit = max(1, min(int(limit), 5000))
     except (TypeError, ValueError):
         limit = 100
 

@@ -646,8 +646,44 @@ reference fixes for v108-v110 were applied to product with regression tests in
 
 Queue status and constraints:
 
-- After v110, there is no validated unconsumed gate package; v111+ candidates
-  are being prepared in `tmp/prepared_next_gates_v111plus/` and must be
+- After v110, v111-v113 candidates were pre-registered and consumed in the
+  next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v111-v113 (2026-12-16)
+
+The bounded session ran v111, v112, v113 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v111", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v112", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v113", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.3333, "wall_seconds": 392.1}
+```
+
+- v111: **0/1** model failure (task 94.1 s, calls 3, edit steps 2): first edit
+  fixed long truncation but always appended `?` (`What is X??`); repair made
+  no change (`ValueError: edit produced no change`).
+- v112: **1/1 PASS** (task 88.3 s, calls 2, edit steps 1): `extract_relations`
+  clamps `limit` to 5000.
+- v113: **0/1** model failure (task 183.9 s, calls 3, edit steps 2): first edit
+  added a second scan without removing the append effect on `sources`, so
+  `sources` duplicated entries (4 instead of 2); repair made no change
+  (`ValueError: edit produced no change`).
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v113: **59/91**
+(v111 0/1 -> 58/89, v112 1/1 -> 59/90, v113 0/1 -> 59/91).
+Human-reviewed reference fixes for v111-v113 were applied to product with
+regression tests in `tests/test_real_issue_regressions.py` (116 targeted tests
+passed).
+
+Queue status and constraints:
+
+- After v113, there is no validated unconsumed gate package; v114+ candidates
+  are being prepared in `tmp/prepared_next_gates_v114plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

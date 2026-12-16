@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v112",
+  "base_commit": "70c145fc",
+  "started_at": "2026-12-16T08:11:44",
+  "wall_seconds": 94.2,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 88.3,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_relations_extract_relations_limit_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/relations.py:extract_relations:find:limit = max(1, min(int(limit), 500))",
+        "--preserve",
+        "limit",
+        "--preserve",
+        "int",
+        "--preserve",
+        "max",
+        "--preserve",
+        "min",
+        "--contract",
+        "In extract_relations, raise only the upper limit clamp from 500 to 5000 so callers such as relation_path(docs, ..., limit=5000) can see relation triples beyond the first 500 sorted rows. Keep the lower clamp at 1, the invalid-value fallback at 100, filtering, deduplication, sorting, the returned limit field, count semantics, provenance fields and weights_changed=False unchanged. A corpus with more than 500 relations must let relation_path find a direct edge whose relation sorts after the first 500 rows. Replace only the limit assignment selected inside extract_relations."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v112\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

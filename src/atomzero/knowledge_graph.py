@@ -282,10 +282,14 @@ def entity_sources(docs, entity: str, limit: int = 10) -> dict:
         edge for edge in graph["edges"]
         if entity.lower() in (edge["source"].lower(),
                               edge["target"].lower())]
+    matched_chunks = 0
+    for item in docs.chunks(5000):
+        if needle in str(item.get("chunk", "")).lower():
+            matched_chunks += 1
     return {
         "entity": entity,
         "sources": sources,
         "connections": connections[:20],
-        "matched_chunks": len(sources),
+        "matched_chunks": matched_chunks,
         "method": "literal entity match + chunk co-occurrence",
     }

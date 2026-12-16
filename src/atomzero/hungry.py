@@ -55,7 +55,7 @@ def clean_question(text: str) -> str:
         text += "?"
     if len(text) < 8:
         return ""
-    return text[:300]
+    return text if len(text) <= 300 else text[:299].rstrip() + "?"
 
 
 def teacher_questions(teacher, topic: str, count: int = 3) -> list[str]:

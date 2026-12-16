@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "def test_long_question_retains_terminal_question_mark():\n        question = clean_question(\"What \" + (\"x\" * 320))\n        assert len(question) <= 300\n        assert len(question) == 300\n>       assert question.endswith(\"?\")\nE       AssertionError: assert False\nE        +  where False = <built-in method endswith of str object at 0x000001E7EBF3DBB0>('?')\nE        +    where <built-in method endswith of str object at 0x000001E7EBF3DBB0> = 'What xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'.endswith\n\ntests\\test_prepared_hungry_clean_question_question_mark_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_hungry_clean_question_question_mark_t1.py::test_long_question_retains_terminal_question_mark\n1 failed, 1 passed in 0.54s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert clean_question(boundary + \" \") == boundary + \"?\"\n\n\nCurrent Code:\n```python\ndef clean_question(text):\n    # ... (existing code)\n    return text[:300]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe return statement in `clean_question` must be modified to ensure the truncated question always ends with a `?`. This involves trimming the text to 299 characters, removing any trailing whitespace, and appending a `?`. The function `clean_question` implements this change. Key edge cases include handling questions that are exactly 300 characters long, questions that already end with a `?`, and ensuring that questions shorter than 8 characters are rejected or remain unchanged. Additionally, the function should handle cases where the input text is empty or contains only whitespace."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/hungry.py",
+      "class_name": "",
+      "name": "clean_question",
+      "selector": "find:return text[:300]",
+      "raw": "```python\n```python\ntext = text.rstrip()[:299].rstrip() + \"?\"\nreturn text\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/hungry.py",
+      "class_name": "",
+      "name": "clean_question",
+      "selector": "lines:58:59",
+      "passed": false,
+      "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n________ test_short_question_normalization_and_length_limits_unchanged ________\n\n    def test_short_question_normalization_and_length_limits_unchanged():\n        assert clean_question(\"\") == \"\"\n        assert clean_question(\"   \") == \"\"\n        assert clean_question(\"Hi?\") == \"\"\n>       assert clean_question(\"-  What   is   X?\") == \"What is X?\"\nE       AssertionError: assert 'What is X??' == 'What is X?'\nE         \nE         - What is X?\nE         + What is X??\nE         ?           +\n\ntests\\test_prepared_hungry_clean_question_question_mark_t1.py:26: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_hungry_clean_question_question_mark_t1.py::test_short_question_normalization_and_length_limits_unchanged\n1 failed, 1 passed in 0.54s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/hungry.py",
+      "class_name": "",
+      "name": "clean_question",
+      "selector": "lines:58:59",
+      "raw": " The block must contain only the replacement statements for the\nselected region. Do NOT return a function or class definition and do NOT define\nhelper functions; reuse module-level helpers shown in the prompt. No prose, no\nshell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing.\n``` ```python\n```python\ntext = text.rstrip()[:299].rstrip() + \"?\"\nreturn text\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/hungry.py",
+      "class_name": "",
+      "name": "clean_question",
+      "selector": "lines:58:59",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n________ test_short_question_normalization_and_length_limits_unchanged ________\n\n    def test_short_question_normalization_and_length_limits_unchanged():\n        assert clean_question(\"\") == \"\"\n        assert clean_question(\"   \") == \"\"\n        assert clean_question(\"Hi?\") == \"\"\n>       assert clean_question(\"-  What   is   X?\") == \"What is X?\"\nE       AssertionError: assert 'What is X??' == 'What is X?'\nE         \nE         - What is X?\nE         + What is X??\nE         ?           +\n\ntests\\test_prepared_hungry_clean_question_question_mark_t1.py:26: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_hungry_clean_question_question_mark_t1.py::test_short_question_normalization_and_length_limits_unchanged\n1 failed, 1 passed in 0.41s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert clean_question(boundary + \" \") == boundary + \"?\"\n\n\nCurrent Code:\n```python\ndef clean_question(text):\n    # ... (existing code)\n    return text[:300]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe return statement in `clean_question` must be modified to ensure the truncated question always ends with a `?`. This involves trimming the text to 299 characters, removing any trailing whitespace, and appending a `?`. The function `clean_question` implements this change. Key edge cases include handling questions that are exactly 300 characters long, questions that already end with a `?`, and ensuring that questions shorter than 8 characters are rejected or remain unchanged. Additionally, the function should handle cases where the input text is empty or contains only whitespace.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/hungry.py",
+      "class_name": "",
+      "name": "clean_question",
+      "selector": "lines:58:59"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n________ test_short_question_normalization_and_length_limits_unchanged ________\n\n    def test_short_question_normalization_and_length_limits_unchanged():\n        assert clean_question(\"\") == \"\"\n        assert clean_question(\"   \") == \"\"\n        assert clean_question(\"Hi?\") == \"\"\n>       assert clean_question(\"-  What   is   X?\") == \"What is X?\"\nE       AssertionError: assert 'What is X??' == 'What is X?'\nE         \nE         - What is X?\nE         + What is X??\nE         ?           +\n\ntests\\test_prepared_hungry_clean_question_question_mark_t1.py:26: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_hungry_clean_question_question_mark_t1.py::test_short_question_normalization_and_length_limits_unchanged\n1 failed, 1 passed in 0.41s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

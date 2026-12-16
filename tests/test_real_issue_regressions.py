@@ -1856,3 +1856,56 @@ def test_numeric_router_budget_amount_order():
     first = route_numeric(["My budget is $500, can I spend $300?"])
     assert first["answer"] == "Yes, $300 is within your $500 budget."
 
+
+def test_hungry_clean_question_truncation_keeps_question_mark():
+    from atomzero.hungry import clean_question
+
+    question = clean_question("What " + ("x" * 320))
+    assert len(question) <= 300
+    assert question.endswith("?")
+    assert clean_question("-  What   is   X?") == "What is X?"
+    assert clean_question("What is the capital of France?") == (
+        "What is the capital of France?")
+
+
+def test_relations_extract_relations_limit_allows_5000(tmp_path):
+    from atomzero.doc_memory import DocMemory
+    from atomzero.relations import extract_relations
+
+    docs = DocMemory(tmp_path / "docs.db")
+    sentences = [f"Node{i} was born in Place{i}." for i in range(500)]
+    sentences.append("Zeta is the capital of Yotta.")
+    docs.add_text("many.txt", "\n\n".join(sentences), title="Many relations")
+    try:
+        result = extract_relations(docs, limit=5000)
+        assert result["limit"] == 5000
+        assert result["count"] == 501
+        assert len(result["relations"]) == 501
+        assert result["weights_changed"] is False
+        default = extract_relations(docs)
+        assert default["limit"] == 100
+        assert len(default["relations"]) == 100
+    finally:
+        docs.close()
+
+
+def test_knowledge_graph_entity_sources_reports_total_matches(tmp_path):
+    from atomzero.doc_memory import DocMemory
+    from atomzero.knowledge_graph import entity_sources
+
+    docs = DocMemory(tmp_path / "docs.db")
+    try:
+        for index in range(5):
+            docs.add_text(f"doc{index}.txt", f"Ankara note {index}.",
+                          title=f"Doc {index}")
+        data = entity_sources(docs, "Ankara", limit=2)
+        assert len(data["sources"]) == 2
+        assert data["matched_chunks"] == 5
+        small = entity_sources(docs, "Ankara", limit=10)
+        assert small["matched_chunks"] == 5
+        assert len(small["sources"]) == 5
+        missing = entity_sources(docs, "Istanbul")
+        assert missing["matched_chunks"] == 0
+        assert missing["sources"] == []
+    finally:
+        docs.close()
