@@ -954,6 +954,14 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "finiteness with value != value or abs(value) == float(\"inf\"), "
             "or import math and call math.isfinite(value).\n"
         )
+    if "empty region block" in error:
+        repair_hint += (
+            "Repair hint: the previous answer contained no code statements "
+            "in its fenced block (empty fences or prose only). Return "
+            "exactly one ```python fenced block whose content is the "
+            "replacement statements for the selected region, indented as in "
+            "the file; do not repeat the prompt text.\n"
+        )
     helper_block = ""
     if helper_source.strip():
         helper_block = (

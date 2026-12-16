@@ -315,6 +315,20 @@ def test_region_prompt_adds_isfinite_hint():
     assert "math.isfinite(value)" in flat
 
 
+def test_region_prompt_adds_empty_block_hint():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan", "tests",
+        "Selected region to replace:\nif value < 0:\n    return None",
+        "ValueError: empty region block",
+        selector="find:if value < 0:", preserve=("value",),
+        previous="```python\n```", previous_rejected=False)
+    flat = " ".join(prompt.split())
+    assert "no code statements" in flat
+    assert "one ```python fenced block" in flat
+    assert "do not repeat the prompt text" in flat
+
+
 def test_region_lines_selector_supports_repair_reanchoring(tmp_path):
     from research.cava_function_agent import region_line_span, region_source
     source = (
