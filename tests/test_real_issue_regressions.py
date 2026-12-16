@@ -1490,3 +1490,67 @@ def test_briefing_tag_audit_view_aware_generated_local_time():
     naive = datetime(2026, 1, 1, 11, 30)
     assert task_tag_audit_view(
         {"tag_audit": []}, now=naive)["generated"] == "2026-01-01 11:30"
+
+
+def test_temporal_parse_date_aware_datetime_uses_local_date():
+    from datetime import timezone
+    from atomzero.temporal import parse_date
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().date()
+    for value in values:
+        assert value.astimezone().date() == expected
+        assert parse_date(value) == expected
+    assert parse_date(datetime(2026, 3, 15, 23, 59)) == date(2026, 3, 15)
+    assert parse_date(date(2026, 3, 15)) == date(2026, 3, 15)
+
+
+def test_briefing_task_tag_view_aware_generated_local_time():
+    from datetime import timezone
+    from atomzero.briefing import task_tag_view
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().strftime("%Y-%m-%d %H:%M")
+    session = {"tasks": [{"id": 1, "text": "t", "status": "open",
+                          "tags": ["work"]}]}
+    for value in values:
+        view = task_tag_view(session, now=value)
+        assert view["generated"] == expected
+    naive = task_tag_view(session, now=datetime(2026, 3, 15, 9, 5))
+    assert naive["generated"] == "2026-03-15 09:05"
+    explicit = task_tag_view(session, now="2026-03-15 09:05")
+    assert explicit["generated"] == "2026-03-15 09:05"
+
+
+def test_briefing_task_list_view_aware_generated_local_time():
+    from datetime import timezone
+    from atomzero.briefing import task_list_view
+
+    values = (
+        datetime(2025, 12, 31, 23, 30,
+                 tzinfo=timezone(timedelta(hours=-12))),
+        datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 14, 30,
+                 tzinfo=timezone(timedelta(hours=3))),
+    )
+    expected = values[0].astimezone().strftime("%Y-%m-%d %H:%M")
+    session = {"tasks": [{"id": 1, "text": "open task", "status": "open"}]}
+    for value in values:
+        view = task_list_view(session, now=value)
+        assert view["generated"] == expected
+    naive = task_list_view(session, now=datetime(2026, 3, 15, 9, 5))
+    assert naive["generated"] == "2026-03-15 09:05"
+    explicit = task_list_view(session, now="2026-03-15 09:05")
+    assert explicit["generated"] == "2026-03-15 09:05"

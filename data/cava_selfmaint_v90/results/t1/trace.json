@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": ", 31, 23, 30,\n                     tzinfo=timezone(timedelta(hours=-12))),\n            datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),\n            datetime(2026, 1, 1, 14, 30,\n                     tzinfo=timezone(timedelta(hours=3))),\n        )\n        expected = values[0].astimezone().date()\n        for value in values:\n            assert value.astimezone().date() == expected\n>           assert parse_date(value) == expected\nE           assert datetime.date(2025, 12, 31) == datetime.date(2026, 1, 1)\nE            +  where datetime.date(2025, 12, 31) = parse_date(datetime.datetime(2025, 12, 31, 23, 30, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=43200))))\n\ntests\\test_prepared_temporal_parse_date_datetime_local_date_t1.py:22: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_temporal_parse_date_datetime_local_date_t1.py::test_aware_datetime_uses_host_local_calendar_date\n1 failed, 1 passed in 0.18s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert parse_date(\"invalid-date\") == ValueError\n\n\nThe `parse_date` function in `src/atomzero/temporal.py` must be modified to handle timezone-aware datetime inputs by converting them to host-local time before extracting the date. This change should only affect the `return value.date()` statement when `value` is a timezone-aware datetime. The key edge cases include ensuring that naive datetimes, date instances, and ISO date/datetime strings continue to behave as they do currently, especially regarding invalid-value handling."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/temporal.py",
+      "class_name": "",
+      "name": "parse_date",
+      "selector": "find:return value.date()",
+      "raw": "```python\n```python\nif value.tzinfo is not None:\n    value = value.astimezone()\nreturn value.date()\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/temporal.py",
+      "class_name": "",
+      "name": "parse_date",
+      "selector": "lines:31:33",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.12s\n"
+    }
+  ],
+  "plan": "    assert parse_date(\"invalid-date\") == ValueError\n\n\nThe `parse_date` function in `src/atomzero/temporal.py` must be modified to handle timezone-aware datetime inputs by converting them to host-local time before extracting the date. This change should only affect the `return value.date()` statement when `value` is a timezone-aware datetime. The key edge cases include ensuring that naive datetimes, date instances, and ISO date/datetime strings continue to behave as they do currently, especially regarding invalid-value handling.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/temporal.py",
+      "class_name": "",
+      "name": "parse_date",
+      "selector": "lines:31:33"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.12s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

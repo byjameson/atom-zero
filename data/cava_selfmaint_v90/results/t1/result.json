@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 58.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_temporal_parse_date_datetime_local_date_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/temporal.py:parse_date:find:return value.date()",
+    "--preserve",
+    "value",
+    "--preserve",
+    "date",
+    "--contract",
+    "In parse_date, when value is a datetime instance with tzinfo set, convert the instant to host-local time with value.astimezone() before returning value.date(); keep naive datetime behavior unchanged. Keep date instances and ISO date/datetime strings, including invalid-value ValueError behavior, unchanged. Replace only the return value.date() statement in parse_date."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v90\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "                tzinfo=timezone(timedelta(hours=-12))),\n            datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),\n            datetime(2026, 1, 1, 14, 30,\n                     tzinfo=timezone(timedelta(hours=3))),\n        )\n        expected = values[0].astimezone().strftime(\"%Y-%m-%d %H:%M\")\n        for value in values:\n            assert value.astimezone().strftime(\"%Y-%m-%d %H:%M\") == expected\n            view = task_list_view(session, now=value)\n>           assert view[\"generated\"] == expected\nE           AssertionError: assert '2025-12-31 23:30' == '2026-01-01 14:30'\nE             \nE             - 2026-01-01 14:30\nE             + 2025-12-31 23:30\n\ntests\\test_prepared_briefing_task_list_generated_aware_local_time_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_briefing_task_list_generated_aware_local_time_t1.py::test_aware_datetime_generated_uses_host_local_wall_time\n1 failed, 1 passed in 0.43s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    default = task_list_view(session)\n    assert default[\"generated\"] == datetime.now().strftime(\"%Y-%m-%d %H:%M\")\n\n\nCurrent Code:\n```python\ndef task_list_view(session, now=None):\n    if now is None:\n        now = datetime.now()\n    stamp = now.strftime(\"%Y-%m-%d %H:%M\")\n    return {\n        \"generated\": stamp,\n        \"count\": len(session.get(\"tasks\", [])),\n    }\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `stamp` assignment in `task_list_view` must change to handle timezone-aware datetimes by converting them to host-local time before formatting. This should be implemented by modifying the `stamp = (...)` line in `task_list_view`. The key edge cases include ensuring that naive datetimes, explicit string `now` values, and the default `time.strftime` path remain unchanged. Additionally, the conversion should correctly handle different timezone offsets to ensure equivalent instants produce the same `generated` stamp."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose, no shell commands, no tests.\n``` ```python\n```python\nstamp = (now.astimezone().strftime(\"%Y-%m-%d %H:%M\")\n         if isinstance(now, datetime) and now.tzinfo is not None\n         else now.strftime(\"%Y-%m-%d %H:%M\"))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+      "error": "ValueError: collateral change: preserved region token missing: time"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+      "raw": " ``` ```python\n```python\nstamp = (now.astimezone().strftime(\"%Y-%m-%d %H:%M\")\n         if isinstance(now, datetime) and now.tzinfo is not None\n         else now.strftime(\"%Y-%m-%d %H:%M\"))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")",
+      "error": "ValueError: collateral change: preserved region token missing: time"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "                tzinfo=timezone(timedelta(hours=-12))),\n            datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),\n            datetime(2026, 1, 1, 14, 30,\n                     tzinfo=timezone(timedelta(hours=3))),\n        )\n        expected = values[0].astimezone().strftime(\"%Y-%m-%d %H:%M\")\n        for value in values:\n            assert value.astimezone().strftime(\"%Y-%m-%d %H:%M\") == expected\n            view = task_list_view(session, now=value)\n>           assert view[\"generated\"] == expected\nE           AssertionError: assert '2025-12-31 23:30' == '2026-01-01 14:30'\nE             \nE             - 2026-01-01 14:30\nE             + 2025-12-31 23:30\n\ntests\\test_prepared_briefing_task_list_generated_aware_local_time_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_briefing_task_list_generated_aware_local_time_t1.py::test_aware_datetime_generated_uses_host_local_wall_time\n1 failed, 1 passed in 0.37s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    default = task_list_view(session)\n    assert default[\"generated\"] == datetime.now().strftime(\"%Y-%m-%d %H:%M\")\n\n\nCurrent Code:\n```python\ndef task_list_view(session, now=None):\n    if now is None:\n        now = datetime.now()\n    stamp = now.strftime(\"%Y-%m-%d %H:%M\")\n    return {\n        \"generated\": stamp,\n        \"count\": len(session.get(\"tasks\", [])),\n    }\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `stamp` assignment in `task_list_view` must change to handle timezone-aware datetimes by converting them to host-local time before formatting. This should be implemented by modifying the `stamp = (...)` line in `task_list_view`. The key edge cases include ensuring that naive datetimes, explicit string `now` values, and the default `time.strftime` path remain unchanged. Additionally, the conversion should correctly handle different timezone offsets to ensure equivalent instants produce the same `generated` stamp.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/briefing.py",
+      "class_name": "",
+      "name": "task_list_view",
+      "selector": "find:stamp = (now.strftime(\"%Y-%m-%d %H:%M\")"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "                tzinfo=timezone(timedelta(hours=-12))),\n            datetime(2026, 1, 1, 11, 30, tzinfo=timezone.utc),\n            datetime(2026, 1, 1, 14, 30,\n                     tzinfo=timezone(timedelta(hours=3))),\n        )\n        expected = values[0].astimezone().strftime(\"%Y-%m-%d %H:%M\")\n        for value in values:\n            assert value.astimezone().strftime(\"%Y-%m-%d %H:%M\") == expected\n            view = task_list_view(session, now=value)\n>           assert view[\"generated\"] == expected\nE           AssertionError: assert '2025-12-31 23:30' == '2026-01-01 14:30'\nE             \nE             - 2026-01-01 14:30\nE             + 2025-12-31 23:30\n\ntests\\test_prepared_briefing_task_list_generated_aware_local_time_t1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_briefing_task_list_generated_aware_local_time_t1.py::test_aware_datetime_generated_uses_host_local_wall_time\n1 failed, 1 passed in 0.37s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

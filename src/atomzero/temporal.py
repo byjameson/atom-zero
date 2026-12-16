@@ -28,6 +28,8 @@ _STATUSES = ("valid", "expired", "not_yet", "undated")
 def parse_date(value, field: str = "date") -> date:
     """Bir date/datetime veya ISO tarih dizesini date'e çevirir."""
     if isinstance(value, datetime):
+        if value.tzinfo is not None:
+            value = value.astimezone()
         return value.date()
     if isinstance(value, date):
         return value

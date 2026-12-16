@@ -234,7 +234,8 @@ def task_list_view(session_data: dict | None, status="open", due="all",
                                 for task in tasks)
             if tasks else ("No tasks match." if filtered
                            else "There are no open tasks."))
-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+    stamp = ((now.astimezone() if now.tzinfo is not None else now)
+             .strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     return {
@@ -333,7 +334,8 @@ def task_tag_view(session_data: dict | None, now=None) -> dict:
             else:
                 open_tagged += 1
     tags = _tag_counts(tasks)
-    stamp = (now.strftime("%Y-%m-%d %H:%M")
+    stamp = ((now.astimezone() if now.tzinfo is not None else now)
+             .strftime("%Y-%m-%d %H:%M")
              if isinstance(now, datetime)
              else str(now or time.strftime("%Y-%m-%d %H:%M")))
     if not tasks:
