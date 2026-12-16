@@ -130,4 +130,4 @@ def variants(word: str) -> list[str]:
 def strip_query_stopwords(words) -> list[str]:
     """Drop Turkish function words from an already tokenized query."""
     return [word for word in words
-            if word.lower() not in TURKISH_STOPWORDS]
+            if turkish_lower(word) not in TURKISH_STOPWORDS]

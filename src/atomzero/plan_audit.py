@@ -204,12 +204,16 @@ def main(argv=None) -> int:
         print(json.dumps(runs, indent=2) if args.json
               else format_plan_runs(runs))
         return 0
-    if args.file:
-        raw = json.loads(open(args.file, encoding="utf-8").read())
-    elif args.steps:
-        raw = json.loads(args.steps)
-    else:
-        raw = json.loads(sys.stdin.read() or "[]")
+    try:
+        if args.file:
+            raw = json.loads(open(args.file, encoding="utf-8").read())
+        elif args.steps:
+            raw = json.loads(args.steps)
+        else:
+            raw = json.loads(sys.stdin.read() or "[]")
+    except (OSError, ValueError) as exc:
+        print(f"atomzero-plan: {exc}", file=sys.stderr)
+        return 2
     result = audit_plan(raw, confirm=args.confirm)
     print(json.dumps(result, indent=2) if args.json else format_audit(result))
     return 0 if result["allowed"] else 1

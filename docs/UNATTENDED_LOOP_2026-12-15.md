@@ -610,8 +610,44 @@ reference fixes for v105-v107 were applied to product with regression tests in
 
 Queue status and constraints:
 
-- After v107, there is no validated unconsumed gate package; v108+ candidates
-  are being prepared in `tmp/prepared_next_gates_v108plus/` and must be
+- After v107, v108-v110 candidates were prepared, pre-registered, validated
+  and consumed in the next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v108-v110 (2026-12-16)
+
+After the Colab runtime reset and model re-download, the bounded session ran
+v108, v109, v110 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v108", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v109", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v110", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 505.3}
+```
+
+- v108: **1/1 PASS** (task 93.2 s, calls 2, edit steps 1): `plan_audit.main`
+  wraps plan loading in `try/except (OSError, ValueError)` and returns 2 with
+  an `atomzero-plan:` stderr line.
+- v109: **1/1 PASS** (task 86.3 s, calls 2, edit steps 1):
+  `strip_query_stopwords` uses `turkish_lower(word)` so uppercase Turkish
+  stopwords are dropped.
+- v110: **0/1** model failure (task 294.2 s, calls 3, edit steps 2): both
+  outputs were long runs of empty fenced blocks, rejected as empty region
+  blocks; `diff_lines: 0`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v110: **58/88**
+(v108 1/1 -> 57/86, v109 1/1 -> 58/87, v110 0/1 -> 58/88). Human-reviewed
+reference fixes for v108-v110 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (132 targeted tests passed).
+
+Queue status and constraints:
+
+- After v110, there is no validated unconsumed gate package; v111+ candidates
+  are being prepared in `tmp/prepared_next_gates_v111plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

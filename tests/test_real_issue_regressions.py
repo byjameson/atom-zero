@@ -1814,3 +1814,45 @@ def test_instruction_check_scans_json_objects():
     assert check_reply(row, "no json here") == (False, "no_json")
     assert check_reply(row, "{oops}") == (False, "bad_json")
 
+
+def test_plan_audit_main_handles_bad_input(tmp_path, capsys):
+    from atomzero.plan_audit import main as plan_main
+
+    assert plan_main(["--steps", "{not-json"]) == 2
+    captured = capsys.readouterr()
+    assert "atomzero-plan:" in captured.err
+    assert "Traceback" not in captured.err
+
+    missing = tmp_path / "missing-plan.json"
+    assert plan_main(["--file", str(missing)]) == 2
+    captured = capsys.readouterr()
+    assert "atomzero-plan:" in captured.err
+    assert "Traceback" not in captured.err
+
+
+def test_morphology_strip_query_stopwords_folds_turkish_case():
+    from atomzero.morphology import strip_query_stopwords
+
+    words = ["\u0130\u00c7\u0130N", "G\u0130B\u0130", "DE\u011e\u0130L",
+             "\u00c7OK", "\u00d6NCE", "\u015eEY", "VE",
+             "K\u0130TAP", "Ankara"]
+    assert strip_query_stopwords(words) == ["K\u0130TAP", "Ankara"]
+    assert strip_query_stopwords(["\u0130le", "\u0130SE", "B\u0130R",
+                                  "Kitap"]) == ["Kitap"]
+
+
+def test_numeric_router_budget_amount_order():
+    from atomzero.numeric_router import route_numeric
+
+    result = route_numeric(["Can I spend $300 if my budget is $500?"])
+    assert result["limit"] == 500.0
+    assert result["value"] == 300.0
+    assert result["answer"] == "Yes, $300 is within your $500 budget."
+
+    over = route_numeric(["Can I spend $650 if my budget is $500?"])
+    assert over["limit"] == 500.0
+    assert over["answer"] == "No, $650 is over your $500 budget by $150."
+
+    first = route_numeric(["My budget is $500, can I spend $300?"])
+    assert first["answer"] == "Yes, $300 is within your $500 budget."
+

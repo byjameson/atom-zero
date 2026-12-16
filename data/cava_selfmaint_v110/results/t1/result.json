@@ -1,0 +1,41 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 294.2,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: empty region block",
+    "ValueError: empty region block"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_numeric_router_budget_amount_order_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/numeric_router.py:route_numeric:find:if _MONEY_ASK_RE.search(last):",
+    "--preserve",
+    "_MONEY_ASK_RE",
+    "--preserve",
+    "earlier_money",
+    "--preserve",
+    "_MONEY_RE",
+    "--preserve",
+    "last_money",
+    "--preserve",
+    "_MONEY_LIMIT_RE",
+    "--preserve",
+    "_amount",
+    "--preserve",
+    "limit",
+    "--preserve",
+    "spend",
+    "--preserve",
+    "_budget_answer",
+    "--contract",
+    "In route_numeric's budget block, keep the outer _MONEY_ASK_RE guard, the earlier-turn branch and the final _budget_answer call, but stop treating two amounts in the last turn as always limit-first and spend-last. Find the budget/limit marker with _MONEY_LIMIT_RE, search _MONEY_RE from the marker start, and when an amount follows the marker use it as limit and the other amount as spend. Keep the old limit=first, spend=last fallback when no amount is found. 'Can I spend $300 if my budget is $500?' and 'Can I spend $300? My budget is $500.' must answer Yes within the $500 budget; $650 against that budget must be over by $150. Keep the returned dict shape and the time branch unchanged. Replace only the selected budget if block."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v110\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

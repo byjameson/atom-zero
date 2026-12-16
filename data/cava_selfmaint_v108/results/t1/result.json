@@ -1,0 +1,32 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 93.2,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_plan_audit_cli_input_errors_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/plan_audit.py:main:find:if args.file:",
+    "--preserve",
+    "args.file",
+    "--preserve",
+    "args.steps",
+    "--preserve",
+    "json.loads",
+    "--preserve",
+    "sys.stdin",
+    "--preserve",
+    "raw",
+    "--preserve",
+    "encoding",
+    "--contract",
+    "In main, wrap the plan JSON loading branches for --file, --steps and stdin in one try/except (OSError, ValueError) so malformed JSON and missing or unreadable plan files print an 'atomzero-plan: {exc}' message to stderr and return 2 instead of raising. Keep the existing --file, --steps and stdin json.loads branches intact, keep successful audit_plan output and exit codes unchanged, and mirror the error shape already used by the --session branch. Replace only the selected if/elif/else loading block."
+  ],
+  "diff_lines": 28,
+  "trace": "data\\cava_selfmaint_v108\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

@@ -131,8 +131,16 @@ def route_numeric(messages) -> dict:
             limit = _amount(earlier_money[-1])
             spend = _amount(last_money[-1])
         elif len(last_money) >= 2 and _MONEY_LIMIT_RE.search(last):
-            limit = _amount(last_money[0])
-            spend = _amount(last_money[-1])
+            marker = _MONEY_LIMIT_RE.search(last)
+            after = _MONEY_RE.search(last, marker.start())
+            if after is not None:
+                limit = _amount(after.group(1))
+                spend = _amount(last_money[-1]
+                                if last_money[0] == after.group(1)
+                                else last_money[0])
+            else:
+                limit = _amount(last_money[0])
+                spend = _amount(last_money[-1])
         if limit is not None and spend is not None:
             return _budget_answer(limit, spend)
 

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": " extra item: 'DE��L'\nE         Use -v to get more diff\n\ntests\\test_prepared_morphology_turkish_stopwords_lower_t1.py:13: AssertionError\n________________ test_mixed_case_turkish_stopwords_are_dropped ________________\n\n    def test_mixed_case_turkish_stopwords_are_dropped():\n>       assert strip_query_stopwords([\"�le\", \"�SE\", \"B�R\", \"Kitap\"]) == [\"Kitap\"]\nE       AssertionError: assert ['�le', '�SE', 'B�R', 'Kitap'] == ['Kitap']\nE         \nE         At index 0 diff: '�le' != 'Kitap'\nE         Left contains 3 more items, first extra item: '�SE'\nE         Use -v to get more diff\n\ntests\\test_prepared_morphology_turkish_stopwords_lower_t1.py:17: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_morphology_turkish_stopwords_lower_t1.py::test_uppercase_turkish_stopwords_are_dropped\nFAILED tests/test_prepared_morphology_turkish_stopwords_lower_t1.py::test_mixed_case_turkish_stopwords_are_dropped\n2 failed, 1 passed in 0.18s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert strip_query_stopwords([\"gibi\", \"kitap\"]) == [\"kitap\"]\n\n\ndef test_non_turkish_stopwords_are_preserved():\n    assert strip_query_stopwords([\"and\", \"or\", \"not\", \"the\", \"a\", \"an\"]) == [\"and\", \"or\", \"not\", \"the\", \"a\", \"an\"]\n\n\nCurrent Code:\n```python\ndef strip_query_stopwords(tokens):\n    \"\"\"\n    Remove Turkish stopwords from a list of tokens.\n    \"\"\"\n    return [word for word in tokens if word.lower() not in TURKISH_STOPWORDS]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe membership check in the list comprehension of `strip_query_stopwords` must change to use `turkish_lower(word)` instead of `word.lower()`. This will ensure that uppercase Turkish stopwords are correctly identified and filtered out. The key edge cases to consider are mixed-case input, where some letters might be in uppercase or lowercase, and ensuring that non-Turkish stopwords are preserved. Additionally, the function should handle cases where the input list contains no stopwords or only stopwords, ensuring that the output list is correctly empty or contains only content words."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/morphology.py",
+      "class_name": "",
+      "name": "strip_query_stopwords",
+      "selector": "find:word.lower() not in TURKISH_STOPWORDS",
+      "raw": " The block must contain only the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing. Initialize\neach variable inside the block before use; never read a variable before its first\nassignment.\n``` ```python\n```python\nreturn [word for word in words if turkish_lower(word) not in TURKISH_STOPWORDS]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/morphology.py",
+      "class_name": "",
+      "name": "strip_query_stopwords",
+      "selector": "lines:132:132",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.15s\n"
+    }
+  ],
+  "plan": "    assert strip_query_stopwords([\"gibi\", \"kitap\"]) == [\"kitap\"]\n\n\ndef test_non_turkish_stopwords_are_preserved():\n    assert strip_query_stopwords([\"and\", \"or\", \"not\", \"the\", \"a\", \"an\"]) == [\"and\", \"or\", \"not\", \"the\", \"a\", \"an\"]\n\n\nCurrent Code:\n```python\ndef strip_query_stopwords(tokens):\n    \"\"\"\n    Remove Turkish stopwords from a list of tokens.\n    \"\"\"\n    return [word for word in tokens if word.lower() not in TURKISH_STOPWORDS]\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe membership check in the list comprehension of `strip_query_stopwords` must change to use `turkish_lower(word)` instead of `word.lower()`. This will ensure that uppercase Turkish stopwords are correctly identified and filtered out. The key edge cases to consider are mixed-case input, where some letters might be in uppercase or lowercase, and ensuring that non-Turkish stopwords are preserved. Additionally, the function should handle cases where the input list contains no stopwords or only stopwords, ensuring that the output list is correctly empty or contains only content words.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/morphology.py",
+      "class_name": "",
+      "name": "strip_query_stopwords",
+      "selector": "lines:132:132"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.10s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

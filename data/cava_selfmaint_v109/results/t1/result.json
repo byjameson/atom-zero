@@ -1,0 +1,26 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 1,
+  "elapsed_seconds": 86.3,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\cava_function_agent.py\", line 1552, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\cava_function_agent.py\", line 1547, in main\n    print(text[:3000])\n  File \"C:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\cp1254.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode characters in position 128-129: character maps to <undefined>\n",
+  "test_cmd": "python -m pytest tests/test_prepared_morphology_turkish_stopwords_lower_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/morphology.py:strip_query_stopwords:find:word.lower() not in TURKISH_STOPWORDS",
+    "--preserve",
+    "words",
+    "--preserve",
+    "word",
+    "--preserve",
+    "TURKISH_STOPWORDS",
+    "--contract",
+    "In strip_query_stopwords, replace the ASCII word.lower() membership check with the module's Turkish-aware turkish_lower helper so capital dotted İ and uppercase Turkish stopwords are normalized correctly. Keep the list-comprehension return, the original token casing in the returned list, and filtering against TURKISH_STOPWORDS. For example, uppercase stopwords such as İÇİN, GİBİ and DEĞİL must be dropped, while content words such as KİTAP and Ankara must stay. Replace only the selected return statement."
+  ],
+  "diff_lines": 11,
+  "trace": "data\\cava_selfmaint_v109\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
