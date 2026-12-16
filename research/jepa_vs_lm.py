@@ -163,12 +163,17 @@ def train(kind, seed, args, device):
         optimizer.step()
         last = float(loss.detach())
     elapsed = time.time() - started
+    with torch.no_grad():
+        tokens, _ = make_batch(256, args.depth, device)
+        hidden = model(tokens)["hidden"]
+        hidden_std = float(hidden.reshape(-1, args.dim).std(dim=0).mean())
     result = {
         "kind": kind,
         "seed": seed,
         "params": count(model),
         "final_loss": round(last, 4),
         "seconds": round(elapsed, 2),
+        "hidden_std": round(hidden_std, 4),
         "accuracy": {
             f"depth_{depth}": evaluate(model, kind, depth, device)
             for depth in args.eval_depths
@@ -192,6 +197,7 @@ def main(argv=None) -> int:
                         default=True,
                         help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
+    parser.add_argument("--kinds", default="lm,jepa")
     parser.add_argument("--eval-depths", type=int, nargs="+",
                         default=[4, 8, 12])
     parser.add_argument("--json", action="store_true")
@@ -199,14 +205,15 @@ def main(argv=None) -> int:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     runs = []
+    kinds = [kind.strip() for kind in args.kinds.split(",") if kind.strip()]
     for seed in range(args.seeds):
-        for kind in ("lm", "jepa"):
+        for kind in kinds:
             run = train(kind, seed, args, device)
             print(json.dumps(run), flush=True)
             runs.append(run)
 
     summary = {}
-    for kind in ("lm", "jepa"):
+    for kind in kinds:
         rows = [run for run in runs if run["kind"] == kind]
         summary[kind] = {
             "params": rows[0]["params"],
@@ -218,8 +225,9 @@ def main(argv=None) -> int:
                 for key in rows[0]["accuracy"]
             },
         }
-    gap = abs(summary["lm"]["params"] - summary["jepa"]["params"]) / max(
-        1, summary["lm"]["params"])
+    gap = (abs(summary["lm"]["params"] - summary["jepa"]["params"]) /
+           max(1, summary["lm"]["params"])
+           if "lm" in summary and "jepa" in summary else 0.0)
     report = {"device": str(device), "steps": args.steps,
               "train_depth": args.depth, "summary": summary,
               "param_gap": round(gap, 4)}

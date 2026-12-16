@@ -108,6 +108,22 @@ is one synthetic task with one or two seeds, not a verdict on JEPA; the
 StepJEPA recipe additionally relies on step-segmented traces, multi-step
 self-rollouts and adaptive halting, which are not implemented here yet.
 
+### SIGReg weight ablation
+
+JEPA with the step decoder, 4000 steps, one seed, only the SIGReg weight
+changes:
+
+| SIGReg weight | depth 4 | depth 8 | depth 12 |
+|---|---:|---:|---:|
+| 0.0 | 0.1172 | 0.0566 | 0.0625 |
+| 0.1 | 0.1484 | 0.0469 | 0.0645 |
+| 0.5 | 0.0762 | 0.0703 | 0.0527 |
+
+A moderate regularizer helps a little, a strong one hurts, and none collapses to
+a constant representation at this scale because the step decoder and answer
+loss already ground the latents. A proper collapse metric and several seeds are
+needed before reading anything into these differences.
+
 ## Next steps
 
 1. Add a small causal LM backbone and step-segmented traces, then replicate a
