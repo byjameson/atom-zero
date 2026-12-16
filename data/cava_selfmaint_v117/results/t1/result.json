@@ -1,0 +1,29 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 270.2,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: collateral change: preserved region token missing: MAX_BYTES, ValueError, raw",
+    "ValueError: collateral change: preserved region token missing: MAX_BYTES, ValueError, raw"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_web_research_redirect_recheck_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/web_research.py:fetch_url:find:if len(raw) > MAX_BYTES:",
+    "--preserve",
+    "MAX_BYTES",
+    "--preserve",
+    "ValueError",
+    "--preserve",
+    "raw",
+    "--contract",
+    "In fetch_url, keep the http/https scheme and hostname validation, the MAX_BYTES response-size limit, the UTF-8 decoding and the (final, text, ctype) return shape unchanged. After reading the response, revalidate the final URL returned by response.geturl() through the existing _check_public(final, allow_private) guard before returning. A public URL that redirects to a loopback, private, link-local or reserved address must raise the same ValueError as a direct private URL, while allow_private=True must still permit explicit private fetches and a redirect to another public URL must keep returning the page."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v117\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

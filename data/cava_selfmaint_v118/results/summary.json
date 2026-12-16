@@ -1,0 +1,42 @@
+{
+  "gate": "cava_selfmaint_v118",
+  "base_commit": "aae26e03",
+  "started_at": "2026-12-16T09:48:45",
+  "wall_seconds": 95.0,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 87.9,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_aisc_coverage_evidence_paths_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/aisc_coverage.py:evidence_files:find:lstrip(\"./\")",
+        "--preserve",
+        "normalized",
+        "--preserve",
+        "match",
+        "--contract",
+        "In evidence_files, keep the _EVIDENCE_RE extraction, the str(evidence) coercion, the empty-evidence early return, the seen-set deduplication, the output order and the returned path list unchanged. Replace only the normalization assignment so Windows separators still become '/', but a leading './' is removed only as a path prefix. Leading dots that belong to hidden file or directory names ('.hidden.py', '.tools/check.py') and parent-relative prefixes ('../shared/tool.py') must be preserved, so component_coverage checks the paths the evidence actually names."
+      ],
+      "diff_lines": 15,
+      "trace": "data\\cava_selfmaint_v118\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

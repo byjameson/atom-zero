@@ -161,5 +161,6 @@ def build_safety_filter(prefer_ml: bool = True,
         if preflight:
             head._embed("warmup")
         return HybridSafetyFilter(rules, head)
-    except (ModerationModelError, OSError, RuntimeError, ValueError):
+    except (ImportError, ModerationModelError, OSError, RuntimeError,
+            ValueError):
         return rules

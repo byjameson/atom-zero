@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________ test_public_redirect_to_loopback_is_rejected _________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014D3D154390>\n\n    def test_public_redirect_to_loopback_is_rejected(monkeypatch):\n        _install_fake_transport(monkeypatch, \"http://127.0.0.1/private\")\n>       with pytest.raises(ValueError, match=\"private/loopback\"):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_prepared_web_research_redirect_recheck_t1.py:51: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_web_research_redirect_recheck_t1.py::test_public_redirect_to_loopback_is_rejected\n1 failed, 2 passed in 0.20s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert ctype.endswith(\"; charset=utf-8\")\n\nCurrent Code:\n```python\ndef fetch_url(url, allow_private=False):\n    _check_public(url, allow_private)\n    response = urllib.request.urlopen(url, timeout=15)\n    final = response.geturl()\n    text = response.read(MAX_BYTES).decode('utf-8')\n    ctype = response.headers['Content-Type']\n    return final, text, ctype\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nTo address the issue, the `fetch_url` function must revalidate the final URL after following redirects. This involves calling `_check_public(final, allow_private)` after reading the response and before returning the results. The key edge cases include ensuring that an explicit private fetch is still permitted when `allow_private=True`, and that a redirect to a public URL still returns the page content correctly. Additionally, the function should reject any redirect that targets a private, loopback, link-local, or reserved host unless explicitly allowed."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/web_research.py",
+      "class_name": "",
+      "name": "fetch_url",
+      "selector": "find:if len(raw) > MAX_BYTES:",
+      "raw": "``` ```python\n```python\n# Your replacement code here\n``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/web_research.py",
+      "class_name": "",
+      "name": "fetch_url",
+      "selector": "find:if len(raw) > MAX_BYTES:",
+      "error": "ValueError: collateral change: preserved region token missing: MAX_BYTES, ValueError, raw"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/web_research.py",
+      "class_name": "",
+      "name": "fetch_url",
+      "selector": "find:if len(raw) > MAX_BYTES:",
+      "raw": " ``` ```python\n```python\n# Your replacement code here\n``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/web_research.py",
+      "class_name": "",
+      "name": "fetch_url",
+      "selector": "find:if len(raw) > MAX_BYTES:",
+      "error": "ValueError: collateral change: preserved region token missing: MAX_BYTES, ValueError, raw"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________ test_public_redirect_to_loopback_is_rejected _________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BAAF5BEC90>\n\n    def test_public_redirect_to_loopback_is_rejected(monkeypatch):\n        _install_fake_transport(monkeypatch, \"http://127.0.0.1/private\")\n>       with pytest.raises(ValueError, match=\"private/loopback\"):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_prepared_web_research_redirect_recheck_t1.py:51: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_web_research_redirect_recheck_t1.py::test_public_redirect_to_loopback_is_rejected\n1 failed, 2 passed in 0.17s\n",
+      "tests_passed": 2,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert ctype.endswith(\"; charset=utf-8\")\n\nCurrent Code:\n```python\ndef fetch_url(url, allow_private=False):\n    _check_public(url, allow_private)\n    response = urllib.request.urlopen(url, timeout=15)\n    final = response.geturl()\n    text = response.read(MAX_BYTES).decode('utf-8')\n    ctype = response.headers['Content-Type']\n    return final, text, ctype\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\nTo address the issue, the `fetch_url` function must revalidate the final URL after following redirects. This involves calling `_check_public(final, allow_private)` after reading the response and before returning the results. The key edge cases include ensuring that an explicit private fetch is still permitted when `allow_private=True`, and that a redirect to a public URL still returns the page content correctly. Additionally, the function should reject any redirect that targets a private, loopback, link-local, or reserved host unless explicitly allowed.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/web_research.py",
+      "class_name": "",
+      "name": "fetch_url",
+      "selector": "find:if len(raw) > MAX_BYTES:"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________ test_public_redirect_to_loopback_is_rejected _________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BAAF5BEC90>\n\n    def test_public_redirect_to_loopback_is_rejected(monkeypatch):\n        _install_fake_transport(monkeypatch, \"http://127.0.0.1/private\")\n>       with pytest.raises(ValueError, match=\"private/loopback\"):\nE       Failed: DID NOT RAISE ValueError\n\ntests\\test_prepared_web_research_redirect_recheck_t1.py:51: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_web_research_redirect_recheck_t1.py::test_public_redirect_to_loopback_is_rejected\n1 failed, 2 passed in 0.17s\n",
+    "tests_passed": 2,
+    "tests_failed": 1
+  }
+}

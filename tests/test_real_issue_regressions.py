@@ -1967,3 +1967,73 @@ def test_skill_tools_date_offset_huge_offsets():
     assert date_offset("2032-01-04", weeks=2) == "2032-01-18"
     with pytest.raises(SkillToolError):
         date_offset("2032-01-01", days=100000)
+def test_web_research_fetch_url_rechecks_redirect_target(monkeypatch):
+    import socket as socket_mod
+
+    from atomzero import web_research
+
+    class Response:
+        headers = {"Content-Type": "text/html; charset=utf-8"}
+
+        def __init__(self, final):
+            self._final = final
+
+        def read(self, limit=-1):
+            return b"<html><title>Demo</title><body>Hello</body></html>"
+
+        def geturl(self):
+            return self._final
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    real_getaddrinfo = socket_mod.getaddrinfo
+
+    def fake_getaddrinfo(host, *args, **kwargs):
+        if host == "public.example":
+            return [(socket_mod.AF_INET, socket_mod.SOCK_STREAM, 6, "",
+                     ("93.184.216.34", 0))]
+        return real_getaddrinfo(host, *args, **kwargs)
+
+    monkeypatch.setattr(web_research.socket, "getaddrinfo", fake_getaddrinfo)
+    monkeypatch.setattr(
+        web_research.urllib.request, "urlopen",
+        lambda request, timeout=15: Response("http://127.0.0.1/private"))
+
+    with pytest.raises(ValueError, match="private/loopback"):
+        web_research.fetch_url("http://public.example/page")
+
+    final, body, ctype = web_research.fetch_url(
+        "http://public.example/page", allow_private=True)
+    assert final == "http://127.0.0.1/private"
+    assert "Hello" in body
+    assert ctype.startswith("text/html")
+
+
+def test_aisc_coverage_evidence_files_preserve_dot_prefixes():
+    from atomzero.aisc_coverage import evidence_files
+
+    assert evidence_files(
+        ".hidden/config.py and .tools/check.py and ../shared/tool.py"
+    ) == [".hidden/config.py", ".tools/check.py", "../shared/tool.py"]
+    assert evidence_files(
+        "tests/test_a.py numeric case; tests\\test_b.py; "
+        "./src/atomzero/claims.py"
+    ) == ["tests/test_a.py", "tests/test_b.py", "src/atomzero/claims.py"]
+
+
+def test_ml_safety_build_safety_filter_import_fallback():
+    from atomzero.ml_safety import DEFAULT_HEAD, build_safety_filter
+    from atomzero.safety import SafetyFilter
+
+    class MissingTorchEncoder:
+        def embed(self, texts):
+            raise ImportError("optional torch backend is not installed")
+
+    result = build_safety_filter(
+        head_path=DEFAULT_HEAD, encoder=MissingTorchEncoder(), preflight=True)
+    assert type(result) is SafetyFilter
+    assert type(build_safety_filter(prefer_ml=False)) is SafetyFilter

@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 76.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_ml_safety_import_fallback_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/ml_safety.py:build_safety_filter:find:except (ModerationModelError, OSError, RuntimeError, ValueError):",
+    "--preserve",
+    "rules",
+    "--preserve",
+    "ModerationHead",
+    "--preserve",
+    "HybridSafetyFilter",
+    "--preserve",
+    "encoder",
+    "--contract",
+    "In build_safety_filter, keep the prefer_ml early return, the ModerationHead construction and load, the optional preflight embedding, the HybridSafetyFilter return and the existing rule fallback for ModerationModelError/OSError/RuntimeError/ValueError unchanged. Also fall back to the exact rule-based SafetyFilter when the optional encoder or its import raises ImportError/ModuleNotFoundError (for example when torch is not installed), so a missing ML backend never makes build_safety_filter raise instead of returning the rules filter."
+  ],
+  "diff_lines": 11,
+  "trace": "data\\cava_selfmaint_v119\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

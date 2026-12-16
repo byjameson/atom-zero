@@ -30,7 +30,9 @@ def evidence_files(evidence: str) -> list[str]:
     found = []
     seen = set()
     for match in _EVIDENCE_RE.findall(str(evidence)):
-        normalized = match.replace("\\", "/").lstrip("./")
+        normalized = match.replace("\\", "/")
+        while normalized.startswith("./"):
+            normalized = normalized[2:]
         if normalized not in seen:
             seen.add(normalized)
             found.append(normalized)

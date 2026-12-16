@@ -82,6 +82,7 @@ def fetch_url(url: str, allow_private: bool = False,
         ctype = response.headers.get("Content-Type", "")
         raw = response.read(MAX_BYTES + 1)
         final = response.geturl()
+    _check_public(final, allow_private)
     if len(raw) > MAX_BYTES:
         raise ValueError("page is too large")
     if "html" in ctype:

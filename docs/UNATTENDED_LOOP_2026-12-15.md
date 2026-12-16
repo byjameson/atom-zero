@@ -716,8 +716,41 @@ reference fixes for v114-v116 were applied to product with regression tests in
 
 Queue status and constraints:
 
-- After v116, there is no validated unconsumed gate package; v117+ candidates
-  are being prepared in `tmp/prepared_next_gates_v117plus/` and must be
+- After v116, v117-v119 candidates were pre-registered and consumed in the
+  next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v117-v119 (2026-12-16)
+
+The bounded session ran v117, v118, v119 with `--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v117", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v118", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v119", "passed": true, "passed_tasks": 1, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 466.9}
+```
+
+- v117: **0/1** model failure (task 270.2 s, calls 3, edit steps 2): both
+  edits dropped preserved tokens (`MAX_BYTES`, `ValueError`, `raw`) and were
+  rejected by the collateral-change guard; `diff_lines: 0`.
+- v118: **1/1 PASS** (task 87.9 s, calls 2, edit steps 1): `evidence_files`
+  strips only a leading `./` and keeps hidden-name and `../` prefixes.
+- v119: **1/1 PASS** (task 76.0 s, calls 2, edit steps 1): import failures
+  fall back to the rules `SafetyFilter`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v119: **63/97**
+(v117 0/1 -> 61/95, v118 1/1 -> 62/96, v119 1/1 -> 63/97). Human-reviewed
+reference fixes for v117-v119 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (124 targeted tests passed).
+
+Queue status and constraints:
+
+- After v119, there is no validated unconsumed gate package; v120+ candidates
+  are being prepared in `tmp/prepared_next_gates_v120plus/` and must be
   pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass

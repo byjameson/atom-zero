@@ -1,0 +1,11 @@
+diff --git a/src/atomzero/ml_safety.py b/src/atomzero/ml_safety.py
+index 576af1a7..9abac60f 100644
+--- a/src/atomzero/ml_safety.py
++++ b/src/atomzero/ml_safety.py
+@@ -161,5 +161,5 @@ def build_safety_filter(prefer_ml: bool = True,
+         if preflight:
+             head._embed("warmup")
+         return HybridSafetyFilter(rules, head)
+-    except (ModerationModelError, OSError, RuntimeError, ValueError):
++    except (ModerationModelError, OSError, RuntimeError, ValueError, ImportError, ModuleNotFoundError):
+         return rules

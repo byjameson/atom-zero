@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "est_prepared_ml_safety_import_fallback_t1.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\atomzero\\ml_safety.py:162: in build_safety_filter\n    head._embed(\"warmup\")\nsrc\\atomzero\\ml_safety.py:67: in _embed\n    vector = self._encoder.embed([str(text)])[0]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <test_prepared_ml_safety_import_fallback_t1._MissingTorchEncoder object at 0x0000021AB6E60D10>\ntexts = ['warmup']\n\n    def embed(self, texts):\n>       raise ImportError(\"optional torch backend is not installed\")\nE       ImportError: optional torch backend is not installed\n\ntests\\test_prepared_ml_safety_import_fallback_t1.py:13: ImportError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_ml_safety_import_fallback_t1.py::test_build_falls_back_to_rules_when_encoder_import_fails\n1 failed, 1 passed in 0.17s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert type(build_safety_filter(head_path=DEFAULT_HEAD, encoder=None,\n        preflight=False)) is SafetyFilter\n\n\nCurrent Code:\n```python\ndef build_safety_filter(head_path=None, encoder=None, preflight=True, prefer_ml=True):\n    if not prefer_ml:\n        return SafetyFilter()\n\n    try:\n        head = load_head(head_path)\n        if preflight:\n            _embed(encoder, [\"test\"])\n        return HybridSafetyFilter(head)\n    except (ModerationModelError, OSError, RuntimeError, ValueError):\n        return SafetyFilter()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `build_safety_filter` function in `src/atomzero/ml_safety.py` must catch `ImportError` and `ModuleNotFoundError` in addition to the existing exceptions. This will ensure that when the optional encoder cannot be imported (e.g., due to missing dependencies like `torch`), the function returns the exact rule-based `SafetyFilter` instead of raising an error. The key edge cases include ensuring that the function still correctly handles other types of exceptions (`ModerationModelError`, `OSError`, `RuntimeError`, `ValueError`) and that the `prefer_ml` early return and other"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/ml_safety.py",
+      "class_name": "",
+      "name": "build_safety_filter",
+      "selector": "find:except (ModerationModelError, OSError, RuntimeError, ValueError):",
+      "raw": " The block must be self-contained and syntactically correct.\n``` ```python\n```python\ntry:\n    head = ModerationHead(head_path, model_path, encoder=encoder)\n    head.load_head()\n    if preflight:\n        head._embed(\"warmup\")\n    return HybridSafetyFilter(rules, head)\nexcept (ModerationModelError, OSError, RuntimeError, ValueError, ImportError, ModuleNotFoundError):\n    return rules\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/ml_safety.py",
+      "class_name": "",
+      "name": "build_safety_filter",
+      "selector": "lines:158:165",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.17s\n"
+    }
+  ],
+  "plan": "    assert type(build_safety_filter(head_path=DEFAULT_HEAD, encoder=None,\n        preflight=False)) is SafetyFilter\n\n\nCurrent Code:\n```python\ndef build_safety_filter(head_path=None, encoder=None, preflight=True, prefer_ml=True):\n    if not prefer_ml:\n        return SafetyFilter()\n\n    try:\n        head = load_head(head_path)\n        if preflight:\n            _embed(encoder, [\"test\"])\n        return HybridSafetyFilter(head)\n    except (ModerationModelError, OSError, RuntimeError, ValueError):\n        return SafetyFilter()\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `build_safety_filter` function in `src/atomzero/ml_safety.py` must catch `ImportError` and `ModuleNotFoundError` in addition to the existing exceptions. This will ensure that when the optional encoder cannot be imported (e.g., due to missing dependencies like `torch`), the function returns the exact rule-based `SafetyFilter` instead of raising an error. The key edge cases include ensuring that the function still correctly handles other types of exceptions (`ModerationModelError`, `OSError`, `RuntimeError`, `ValueError`) and that the `prefer_ml` early return and other",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/ml_safety.py",
+      "class_name": "",
+      "name": "build_safety_filter",
+      "selector": "lines:158:165"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.14s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}
