@@ -847,8 +847,9 @@ Queue status and constraints:
 ## Session v126-v128 (2026-12-16)
 
 The bounded session ran v126 and v127 with `--threshold 0 --max-failures 2`;
-it stopped after two consecutive failures, so v128 was not run and its
-package stays unconsumed.
+it stopped after two consecutive failures, so v128 was not run in that loop.
+v128 was relaunched alone afterwards and also failed. All three packages are
+consumed.
 
 ```json
 {"ran": [{"gate": "cava_selfmaint_v126", "passed": false, "passed_tasks": 0, "total": 1},
@@ -863,6 +864,16 @@ package stays unconsumed.
   the edit called `delta.squeeze(1)` on an already 1-D delta
   (`IndexError` at `lora.py:469`) and duplicated the zeroing block; the repair
   was rejected as a no-op.
+- v128 (relaunched alone): **0/1** model failure (task 116.0 s, calls 3, edit
+  steps 2, diff 13): the edit kept only `if chosen < len(flat):`, so both the
+  de-duplicated case and the genuine repair were attributed to `format`; the
+  repair was rejected as a no-op.
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v128", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.0, "wall_seconds": 133.6}
+```
+
 - Model endpoint: the durable `kaggle/cava_14b_server_colab.ipynb` was opened in
   the main Chrome, a fresh T4 runtime was connected, the ephemeral
   `colab-tunnel-v73` key was added to the VPS `authorized_keys`, the reverse
@@ -872,18 +883,17 @@ package stays unconsumed.
 - Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
   `colab-tunnel-v73` keys).
 
-Real-issue tally after v127: **66/105** (v126 0/1 -> 66/104, v127 0/1 ->
-66/105). Human-reviewed reference fixes for v126-v127 were applied to product
-with regression tests in `tests/test_real_issue_regressions.py` (2 targeted
-tests passed; 31 related tests passed with
-`tests/test_verifier_pipeline.py`, `tests/test_qkv_lora.py`,
+Real-issue tally after v128: **66/106** (v126 0/1 -> 66/104, v127 0/1 ->
+66/105, v128 0/1 -> 66/106). Human-reviewed reference fixes for v126-v128 were
+applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (3 targeted tests passed; 31 related
+tests passed with `tests/test_verifier_pipeline.py`, `tests/test_qkv_lora.py`,
 `tests/test_lora_attn.py`, `tests/test_instruction_rejection.py`).
 
 Queue status and constraints:
 
-- v128 (`verifier_pipeline_repair_source_index`) is pre-registered, validated
-  and unconsumed; it can run in a later session. No new candidate is needed
-  until then.
+- No validated unconsumed gate package remains after v128; the next batch must
+  be prepared, pre-registered and validated before any run.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

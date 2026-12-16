@@ -2183,3 +2183,18 @@ def test_lora_merge_keeps_bias_adapter_without_base_bias():
     merge_lora(model)
     after, _ = attention(x, x, x)
     assert torch.allclose(before, after, atol=1e-6)
+
+
+def test_verifier_pipeline_source_survives_repair_dedupe(monkeypatch):
+    import atomzero.verifier_pipeline as vp
+
+    answers = {"base": "warm bread", "format": "warm bread",
+               "hard": "warm bread now"}
+    monkeypatch.setattr(
+        vp, "_generate",
+        lambda model, tokenizer, adapter, prompt, max_new, **kwargs:
+        answers[adapter])
+    result = vp.verify_prompt(
+        None, None, "Return exactly 3 words: 'warm bread now'", samples=0)
+    assert result["answer"] == "warm bread now"
+    assert result["source"] == "hard"
