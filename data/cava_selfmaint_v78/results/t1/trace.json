@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "    ]\n        path.write_text(json.dumps({\"version\": 1, \"reports\": entries}),\n                        encoding=\"utf-8\")\n        archive = WeeklyReportArchive(path)\n        preview = archive.keep_preview(2)\n        assert len(preview) == 2\n>       assert {item[\"name\"] for item in preview} == {\n            \"invalid.md\", \"missing.md\"}\nE       AssertionError: assert {'missing.md', 'old.md'} == {'invalid.md', 'missing.md'}\nE         \nE         Extra items in the left set:\nE         'old.md'\nE         Extra items in the right set:\nE         'invalid.md'\nE         Use -v to get more diff\n\ntests\\test_prepared_weekly_keep_split_instant_order_t1.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_weekly_keep_split_instant_order_t1.py::test_keep_split_selects_newest_by_utc_instant\nFAILED tests/test_prepared_weekly_keep_split_instant_order_t1.py::test_canonical_naive_and_invalid_timestamps_keep_behavior\n2 failed in 0.26s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert archive.keep(1) == 1\n    assert archive.keep_preview(1) == []\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = self._load()\n\n    def _load(self):\n        try:\n            with open(self.path, \"r\") as file:\n                data = json.load(file)\n                return data.get(\"reports\", [])\n        except FileNotFoundError:\n            return []\n\n    def record(self, report, review, exported_at=None):\n        new_report = {\n            \"id\": str(uuid.uuid4()),\n            \"name\": report.name,\n            \"path\": str(report),\n            \"exported_at\": exported_at or datetime.now().isoformat(),\n            \"size_bytes\": report.stat().st_size,\n            **review,\n        }\n        self.reports.append(new_report)\n        self._save()\n\n    def _save(self):\n        with open(self.path, \"w\") as file:\n            json.dump({\"version\": 1, \"reports\": self.reports}, file)\n\n    def keep_preview(self, limit):\n        ordered = sorted(self.reports, key=lambda x: x[\"exported_at\"])\n        return ordered[-limit:]\n\n    def keep"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "_keep_split",
+      "selector": "find:key=lambda item: str(item.get(\"exported_at\"",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests.\n``` ```python\n```python\nfrom datetime import datetime, timezone\n\nordered = sorted(\n    self.reports,\n    key=lambda item: datetime.fromisoformat(item.get(\"exported_at\", \"\")).astimezone(timezone.utc),\n    reverse=True\n)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "_keep_split",
+      "selector": "lines:214:220",
+      "passed": false,
+      "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\atomzero\\weekly_reports.py:226: in keep_preview\n    _, removed = self._keep_split(limit)\n                 ^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\atomzero\\weekly_reports.py:216: in _keep_split\n    ordered = sorted(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitem = {'id': 'w0003', 'name': 'invalid.md', 'path': '', 'exported_at': 'not-a-date', ...}\n\n>       key=lambda item: datetime.fromisoformat(item.get(\"exported_at\", \"\")).astimezone(timezone.utc),\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        reverse=True\n    )\nE   ValueError: Invalid isoformat string: 'not-a-date'\n\nsrc\\atomzero\\weekly_reports.py:218: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_weekly_keep_split_instant_order_t1.py::test_canonical_naive_and_invalid_timestamps_keep_behavior\n1 failed, 1 passed in 0.38s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "_keep_split",
+      "selector": "lines:214:220",
+      "raw": " ``` ```python\n```python\nfrom datetime import datetime, timezone\n\ndef parse_exported_at(item):\n    try:\n        dt = datetime.fromisoformat(item.get(\"exported_at\", \"\"))\n        if dt.tzinfo is None:\n            dt = dt.replace(tzinfo=timezone.utc)\n        return dt\n    except (ValueError, TypeError):\n        return datetime.min\n\nordered = sorted(\n    self.reports,\n    key=lambda item: parse_exported_at(item),\n    reverse=True\n)\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "_keep_split",
+      "selector": "lines:214:220",
+      "error": "ValueError: region block must contain statements, not a full function/class"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\atomzero\\weekly_reports.py:226: in keep_preview\n    _, removed = self._keep_split(limit)\n                 ^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\atomzero\\weekly_reports.py:216: in _keep_split\n    ordered = sorted(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitem = {'id': 'w0003', 'name': 'invalid.md', 'path': '', 'exported_at': 'not-a-date', ...}\n\n>       key=lambda item: datetime.fromisoformat(item.get(\"exported_at\", \"\")).astimezone(timezone.utc),\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        reverse=True\n    )\nE   ValueError: Invalid isoformat string: 'not-a-date'\n\nsrc\\atomzero\\weekly_reports.py:218: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_weekly_keep_split_instant_order_t1.py::test_canonical_naive_and_invalid_timestamps_keep_behavior\n1 failed, 1 passed in 0.28s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "    assert archive.keep(1) == 1\n    assert archive.keep_preview(1) == []\n\n\nCurrent Code:\n```python\nclass WeeklyReportArchive:\n    def __init__(self, path):\n        self.path = path\n        self.reports = self._load()\n\n    def _load(self):\n        try:\n            with open(self.path, \"r\") as file:\n                data = json.load(file)\n                return data.get(\"reports\", [])\n        except FileNotFoundError:\n            return []\n\n    def record(self, report, review, exported_at=None):\n        new_report = {\n            \"id\": str(uuid.uuid4()),\n            \"name\": report.name,\n            \"path\": str(report),\n            \"exported_at\": exported_at or datetime.now().isoformat(),\n            \"size_bytes\": report.stat().st_size,\n            **review,\n        }\n        self.reports.append(new_report)\n        self._save()\n\n    def _save(self):\n        with open(self.path, \"w\") as file:\n            json.dump({\"version\": 1, \"reports\": self.reports}, file)\n\n    def keep_preview(self, limit):\n        ordered = sorted(self.reports, key=lambda x: x[\"exported_at\"])\n        return ordered[-limit:]\n\n    def keep",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/weekly_reports.py",
+      "class_name": "WeeklyReportArchive",
+      "name": "_keep_split",
+      "selector": "lines:214:220"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\atomzero\\weekly_reports.py:226: in keep_preview\n    _, removed = self._keep_split(limit)\n                 ^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\atomzero\\weekly_reports.py:216: in _keep_split\n    ordered = sorted(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitem = {'id': 'w0003', 'name': 'invalid.md', 'path': '', 'exported_at': 'not-a-date', ...}\n\n>       key=lambda item: datetime.fromisoformat(item.get(\"exported_at\", \"\")).astimezone(timezone.utc),\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        reverse=True\n    )\nE   ValueError: Invalid isoformat string: 'not-a-date'\n\nsrc\\atomzero\\weekly_reports.py:218: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_weekly_keep_split_instant_order_t1.py::test_canonical_naive_and_invalid_timestamps_keep_behavior\n1 failed, 1 passed in 0.28s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

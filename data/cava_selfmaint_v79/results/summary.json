@@ -1,0 +1,44 @@
+{
+  "gate": "cava_selfmaint_v79",
+  "base_commit": "ef4a9245",
+  "started_at": "2026-12-16T03:10:36",
+  "wall_seconds": 516.5,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 510.5,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [
+        "RuntimeError: model request failed: timed out"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_briefing_today_local_date_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/briefing.py:_today_from_now:find:return date.fromisoformat(text[:10]).isoformat()",
+        "--preserve",
+        "text",
+        "--preserve",
+        "date",
+        "--contract",
+        "In the ISO string branch, parse full ISO datetime strings with datetime.fromisoformat after normalizing trailing Z/z to +00:00, convert aware values with astimezone(), and return the host-local calendar date as YYYY-MM-DD. Date-only strings, naive datetime strings, and the invalid-string fallback to date.today() stay unchanged. Replace only the return date.fromisoformat(text[:10]).isoformat() statement in _today_from_now."
+      ],
+      "diff_lines": 23,
+      "trace": "data\\cava_selfmaint_v79\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

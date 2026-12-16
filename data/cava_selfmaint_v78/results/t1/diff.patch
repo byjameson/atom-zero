@@ -1,0 +1,20 @@
+diff --git a/src/atomzero/weekly_reports.py b/src/atomzero/weekly_reports.py
+index c2187665..15b2f049 100644
+--- a/src/atomzero/weekly_reports.py
++++ b/src/atomzero/weekly_reports.py
+@@ -211,10 +211,13 @@ class WeeklyReportArchive:
+             raise WeeklyReportError("keep must be a positive integer")
+         with self._lock:
+             self._reload()
++            from datetime import datetime, timezone
++
+             ordered = sorted(
+                 self.reports,
+-                key=lambda item: str(item.get("exported_at", "")),
+-                reverse=True)
++                key=lambda item: datetime.fromisoformat(item.get("exported_at", "")).astimezone(timezone.utc),
++                reverse=True
++            )
+             return ordered[:limit], ordered[limit:]
+ 
+     def keep_preview(self, limit: int) -> list[dict]:

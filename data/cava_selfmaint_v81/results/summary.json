@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v81",
+  "base_commit": "56c448d0",
+  "started_at": "2026-12-16T03:20:21",
+  "wall_seconds": 103.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 98.0,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: region block must contain statements, not a full function/class"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_conversation_memory_neural_rerank_instant_order_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/conversation_memory.py:ConversationMemory._neural_rerank:find:scored.sort(key=lambda item: (-item[0], str(item[1][\"valid_from\"])))",
+        "--preserve",
+        "scored",
+        "--preserve",
+        "item",
+        "--preserve",
+        "valid_from",
+        "--contract",
+        "Sort equal-score reranked rows ascending by the UTC instant of valid_from: normalize trailing Z/z, accept ISO offsets and fractional seconds, treat naive values as UTC, and map missing or invalid values before valid ones. Keep the existing score-descending order and stable order on equal instants. Replace only the scored.sort(...) statement in ConversationMemory._neural_rerank."
+      ],
+      "diff_lines": 19,
+      "trace": "data\\cava_selfmaint_v81\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

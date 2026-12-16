@@ -1,0 +1,23 @@
+diff --git a/src/atomzero/briefing.py b/src/atomzero/briefing.py
+index ecfcdcdc..a762dd8e 100644
+--- a/src/atomzero/briefing.py
++++ b/src/atomzero/briefing.py
+@@ -68,7 +68,17 @@ def _today_from_now(now=None) -> str:
+         return now.date().isoformat()
+     text = str(now or "").strip()
+     try:
+-        return date.fromisoformat(text[:10]).isoformat()
++        try:
++            # Normalize trailing Z/z to +00:00
++            if text.endswith(('Z', 'z')):
++                text = text[:-1] + '+00:00'
++            now = datetime.fromisoformat(text)
++            # Convert aware values to host-local timezone
++            if now.tzinfo is not None:
++                now = now.astimezone()
++            return now.date().isoformat()
++        except (TypeError, ValueError):
++            return date.today().isoformat()
+     except (TypeError, ValueError):
+         return date.today().isoformat()
+ 

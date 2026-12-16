@@ -1,0 +1,19 @@
+diff --git a/src/atomzero/conversation_memory.py b/src/atomzero/conversation_memory.py
+index b4df9bd5..897fba4d 100644
+--- a/src/atomzero/conversation_memory.py
++++ b/src/atomzero/conversation_memory.py
+@@ -474,7 +474,13 @@ class ConversationMemory:
+         doc_vectors = embedder.embed(texts)
+         scores = (doc_vectors @ query_vector).tolist()
+         scored = list(zip(scores, rows))
+-        scored.sort(key=lambda item: (-item[0], str(item[1]["valid_from"])))
++        from datetime import datetime, timezone
++
++        # Replace the scored.sort(...) statement
++        scored.sort(key=lambda item: (
++            -item[0],
++            datetime.fromisoformat(item[1].get("valid_from", "0001-01-01T00:00:00Z")).astimezone(timezone.utc) if "valid_from" in item[1] else datetime.min.replace(tzinfo=timezone.utc)
++        ))
+         return [row for _, row in scored[:limit]]
+ 
+     @staticmethod

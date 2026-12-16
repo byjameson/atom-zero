@@ -37,7 +37,15 @@ def parse_date(value, field: str = "date") -> date:
             return date.fromisoformat(text)
         except ValueError:
             try:
-                return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+                candidate = (
+                    text[:-1] + "+00:00"
+                    if text.endswith(("Z", "z"))
+                    else text
+                )
+                parsed = datetime.fromisoformat(candidate)
+                if parsed.tzinfo is not None:
+                    parsed = parsed.astimezone()
+                return parsed.date()
             except ValueError as exc:
                 raise ValueError(f"{field} must be an ISO date") from exc
     raise ValueError(f"{field} must be an ISO date")

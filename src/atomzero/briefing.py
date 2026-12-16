@@ -68,7 +68,18 @@ def _today_from_now(now=None) -> str:
         return now.date().isoformat()
     text = str(now or "").strip()
     try:
-        return date.fromisoformat(text[:10]).isoformat()
+        candidate = (
+            text[:-1] + "+00:00"
+            if text.endswith(("Z", "z"))
+            else text
+        )
+        try:
+            parsed = datetime.fromisoformat(candidate)
+        except ValueError:
+            return date.fromisoformat(text[:10]).isoformat()
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone()
+        return parsed.date().isoformat()
     except (TypeError, ValueError):
         return date.today().isoformat()
 

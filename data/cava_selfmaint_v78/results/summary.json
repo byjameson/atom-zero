@@ -1,0 +1,48 @@
+{
+  "gate": "cava_selfmaint_v78",
+  "base_commit": "ef4a9245",
+  "started_at": "2026-12-16T03:01:58",
+  "wall_seconds": 121.8,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 116.0,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: region block must contain statements, not a full function/class"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_weekly_keep_split_instant_order_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/weekly_reports.py:WeeklyReportArchive._keep_split:find:key=lambda item: str(item.get(\"exported_at\"",
+        "--preserve",
+        "self",
+        "--preserve",
+        "reports",
+        "--preserve",
+        "exported_at",
+        "--preserve",
+        "ordered",
+        "--contract",
+        "Sort stored reports in _keep_split for keep/keep_preview by the UTC instant parsed from exported_at: normalize trailing Z/z, accept offsets and fractional seconds, treat naive values as UTC, and map missing or invalid values before valid ones so they are removed first. Keep canonical naive timestamps and the (kept, removed) return shape working. Replace only the ordered = sorted(...) statement in _keep_split."
+      ],
+      "diff_lines": 20,
+      "trace": "data\\cava_selfmaint_v78\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

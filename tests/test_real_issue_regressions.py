@@ -1200,3 +1200,127 @@ def test_resolve_now_offset_uses_local_calendar_date():
         expected = datetime.fromisoformat(candidate).astimezone().date()
         assert _resolve_now(value) == expected
     assert _resolve_now("2026-03-15") == date(2026, 3, 15)
+
+
+def test_briefing_today_from_now_converts_aware_iso_to_local_date():
+    from atomzero.briefing import _today_from_now
+
+    for value in (
+        "2026-01-01T00:30:00+14:00",
+        "2025-12-31T23:30:00-12:00",
+        "2025-12-31T23:30:00.123456Z",
+    ):
+        candidate = value[:-1] + "+00:00" if value.endswith(("Z", "z")) else value
+        expected = datetime.fromisoformat(candidate).astimezone().date().isoformat()
+        assert _today_from_now(value) == expected
+    assert _today_from_now("2026-03-15T12:34:56") == "2026-03-15"
+    assert _today_from_now("2026-03-15") == "2026-03-15"
+    assert _today_from_now("not-a-date") == date.today().isoformat()
+
+
+def test_temporal_parse_date_converts_aware_iso_to_local_date():
+    from atomzero.temporal import parse_date
+
+    for value in (
+        "2026-01-01T00:30:00+14:00",
+        "2025-12-31T23:30:00-12:00",
+        "2025-12-31T23:30:00.123456Z",
+    ):
+        candidate = value[:-1] + "+00:00" if value.endswith(("Z", "z")) else value
+        expected = datetime.fromisoformat(candidate).astimezone().date()
+        assert parse_date(value) == expected
+    assert parse_date("2026-03-15") == date(2026, 3, 15)
+    with pytest.raises(ValueError):
+        parse_date("not-a-date")
+
+
+def test_keep_split_orders_by_utc_instant_and_handles_invalid(tmp_path):
+    from atomzero.weekly_reports import WeeklyReportArchive
+    review = {
+        "generated": "2026-11-22 09:00",
+        "period_days": 7,
+        "task_counts": {"open": 1, "completed_recent": 1,
+                        "completed_total": 2},
+        "pending_gap_count": 0,
+        "recent_source_count": 1,
+        "graph": {"entities": [], "connections": []},
+    }
+    archive = WeeklyReportArchive(tmp_path / "weekly_reports.json")
+    for name, exported_at in (
+        ("offset", "2026-11-22T10:00:00+02:00"),
+        ("utc", "2026-11-22T09:00:00Z"),
+        ("fractional", "2026-11-22T08:30:00.500+00:00"),
+    ):
+        report = tmp_path / f"{name}.md"
+        report.write_text(f"# {name}\n", encoding="utf-8")
+        archive.record(report, review, exported_at=exported_at)
+    assert archive.keep(2) == 1
+    assert [item["name"] for item in archive.keep_preview(1)] == [
+        "fractional.md"]
+
+    path = tmp_path / "invalid.json"
+    entries = [
+        {"id": "w0001", "name": "old.md", "path": "",
+         "exported_at": "2026-11-21T09:00:00", "size_bytes": 1},
+        {"id": "w0002", "name": "new.md", "path": "",
+         "exported_at": "2026-11-22T09:00:00", "size_bytes": 1},
+        {"id": "w0003", "name": "invalid.md", "path": "",
+         "exported_at": "not-a-date", "size_bytes": 1},
+        {"id": "w0004", "name": "missing.md", "path": "",
+         "exported_at": "", "size_bytes": 1},
+    ]
+    path.write_text(json.dumps({"version": 1, "reports": entries}),
+                    encoding="utf-8")
+    archive = WeeklyReportArchive(path)
+    assert {item["name"] for item in archive.keep_preview(2)} == {
+        "invalid.md", "missing.md"}
+    assert archive.keep(2) == 2
+    assert archive.count() == 2
+    assert [item["name"] for item in archive.keep_preview(1)] == ["old.md"]
+
+
+def test_neural_rerank_tie_breaks_by_valid_from_instant():
+    from atomzero.conversation_memory import ConversationMemory
+
+    class _Vector:
+        def __init__(self, values):
+            self.vals = list(values)
+
+        def tolist(self):
+            return list(self.vals)
+
+    class _Matrix:
+        def __init__(self, rows):
+            self.rows = [_Vector(row) for row in rows]
+
+        def __getitem__(self, index):
+            return self.rows[index]
+
+        def __matmul__(self, other):
+            return _Vector([
+                sum(a * b for a, b in zip(row.vals, other.vals))
+                for row in self.rows])
+
+    class _Embedder:
+        def embed(self, texts):
+            return _Matrix([[1.0, 0.0] for _ in texts])
+
+    def row(row_id, valid_from=None):
+        item = {"id": row_id, "key": "same", "value": "same value",
+                "tags": "[]"}
+        if valid_from is not None:
+            item["valid_from"] = valid_from
+        return item
+
+    rows = [
+        row("utc_middle", "2026-12-03T00:30:00Z"),
+        row("offset_earlier", "2026-12-03T01:00:00+02:00"),
+        row("missing"),
+        row("bad", "not-a-date"),
+        row("fractional_later", "2026-12-03T00:45:00.500+00:00"),
+    ]
+    ranked = ConversationMemory._neural_rerank(
+        "anything", rows, 5, _Embedder())
+    assert {item["id"] for item in ranked[:2]} == {"missing", "bad"}
+    assert [item["id"] for item in ranked[2:]] == [
+        "offset_earlier", "utc_middle", "fractional_later"]

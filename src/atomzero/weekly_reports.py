@@ -221,10 +221,24 @@ class WeeklyReportArchive:
             raise WeeklyReportError("keep must be a positive integer")
         with self._lock:
             self._reload()
-            ordered = sorted(
-                self.reports,
-                key=lambda item: str(item.get("exported_at", "")),
-                reverse=True)
+            from datetime import datetime, timezone
+            parsed = []
+            for entry in self.reports:
+                raw = str(entry.get("exported_at", "") or "").strip()
+                if raw.endswith(("Z", "z")):
+                    raw = raw[:-1] + "+00:00"
+                try:
+                    moment = datetime.fromisoformat(raw)
+                except ValueError:
+                    stamp = float("-inf")
+                else:
+                    if moment.tzinfo is None:
+                        moment = moment.replace(tzinfo=timezone.utc)
+                    stamp = moment.timestamp()
+                parsed.append((stamp, entry))
+            ordered = [
+                entry for _, entry in sorted(
+                    parsed, key=lambda pair: pair[0], reverse=True)]
             return ordered[:limit], ordered[limit:]
 
     def keep_preview(self, limit: int) -> list[dict]:
