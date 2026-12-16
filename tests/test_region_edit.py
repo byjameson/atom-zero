@@ -256,6 +256,21 @@ def test_region_prompt_adds_repair_hint_for_full_function_error():
     assert "define helper functions" in prompt
 
 
+def test_prompts_require_inline_parse_fallback_without_helper_def():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan", "tests",
+        "Selected region to replace:\nreturn raw", "error",
+        selector="find:return raw", preserve=("raw",),
+        previous="try:\n    return parse(raw)\nexcept ValueError:\n    return None",
+        previous_rejected=False)
+    flat = " ".join(prompt.split())
+    assert "catch ValueError and TypeError inside the replacement statements" in flat
+    assert "never emit a helper def for parsing" in flat
+    assert "When parsing values, catch ValueError and TypeError" in prompt
+    assert "If parsing can fail on invalid input, catch ValueError and TypeError" in prompt
+
+
 def test_region_lines_selector_supports_repair_reanchoring(tmp_path):
     from research.cava_function_agent import region_line_span, region_source
     source = (

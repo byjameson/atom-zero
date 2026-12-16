@@ -50,7 +50,10 @@ REGION_SYSTEM = """You are a senior Python engineer. Reply with exactly one
 selected code region. Do NOT return a function or class definition and do NOT
 define helper functions; reuse module-level helpers shown in the prompt. No
 prose, no shell commands, no tests. You may include a local import statement
-inside the block only when it is needed and not already available."""
+inside the block only when it is needed and not already available. When the
+issue requires an invalid or missing-value fallback, catch ValueError and
+TypeError inside the replacement statements and return the exact fallback value;
+never emit a helper def for parsing."""
 
 PLAN_PROMPT = """You are planning one repository change. Read the issue, the
 failing tests and the current code, then answer with 2-4 short sentences: what
@@ -64,6 +67,9 @@ CONTRACT = """Exact contract:
   reimplementing it.
 - Do not lowercase, trim or otherwise normalize values unless the issue says
   so.
+- When parsing values, catch ValueError and TypeError and return the exact
+  invalid/missing fallback from the issue; let invalid inputs raise only when
+  the issue requires raising.
 - Use only existing module imports or the Python standard library; do not add
   third-party imports unless the issue explicitly requires them."""
 
@@ -924,7 +930,9 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "return a DIFFERENT body that fixes it. Return only replacement "
             "statements for the selected region: no `def`, no `class`, and no "
             "helper definitions; keep the fix inline using existing helpers "
-            "or expressions.\n"
+            "or expressions. If parsing can fail on invalid input, catch "
+            "ValueError and TypeError and return the contract's exact "
+            "fallback instead of letting it raise.\n"
         )
     helper_block = ""
     if helper_source.strip():
