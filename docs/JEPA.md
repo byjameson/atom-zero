@@ -127,11 +127,12 @@ needed before reading anything into these differences.
 ### Closed-loop rollout
 
 `rollout_latents` (in `src/atomzero/jepa.py`) feeds the predictor's own
-predictions back as prefix (detached), the StepJEPA-style remedy for exposure
-bias. JEPA with the step decoder, 4000 steps, one seed: depth 4 falls from
-0.1484 (no rollout) to 0.0762 with two rollout passes. Detached feedback did not
-help at this scale either; end-to-end rollout gradients and more seeds are the
-next thing to try.
+predictions back as prefix, the StepJEPA-style remedy for exposure bias. JEPA
+with the step decoder, 4000 steps, one seed: depth 4 falls from 0.1484 (no
+rollout) to 0.0762 with two detached rollout passes, and to 0.0469 when the
+gradients flow through both passes end to end. Rollout does not help at this
+scale; a lower learning rate or a stronger predictor may be needed before it
+does.
 
 ## Next steps
 

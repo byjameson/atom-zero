@@ -108,7 +108,7 @@ class JEPAModel(nn.Module):
         h = self.trunk(tokens)
         predicted = self.predictor(h)
         for _ in range(max(0, int(rollout))):
-            prefix = torch.cat([h[:, :1], predicted.detach()], dim=1)[:, :-1]
+            prefix = torch.cat([h[:, :1], predicted], dim=1)[:, :-1]
             predicted = self.predictor(prefix)
         predicted = self.ln(self.out(predicted))
         return {"hidden": h, "predicted": predicted,
