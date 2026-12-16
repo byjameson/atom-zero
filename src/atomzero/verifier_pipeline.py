@@ -248,8 +248,7 @@ def verify_prompt(model, tokenizer, prompt: str, *, samples: int = 0,
     if chosen is None:
         return {"source": "base", "answer": base_answer, "parsed": parsed,
                 "index": None, "retry_used": bool(retry_answers)}
-    if chosen < 3 and chosen < len(flat) \
-            and candidates[chosen] == flat[chosen]:
+    if chosen < len(flat) and candidates[chosen] == flat[chosen]:
         source = names[chosen]
     elif chosen < len(repaired):
         source = "repair"

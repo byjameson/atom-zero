@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ATCH SHUT\"\n        bad = \"KEEP THE HATCH SHUT\"\n        good = \"keep the hatch shut\"\n        monkeypatch.setattr(vp, \"generate_candidates\", lambda *args, **kwargs: {\n            \"base\": [bad, bad, bad, good],\n            \"format\": [bad, bad, bad, bad],\n            \"hard\": [bad, bad, bad, bad],\n        })\n        result = vp.verify_prompt(None, None, prompt, samples=3,\n                                  repair=False, retries=False)\n>       assert result[\"source\"] == \"base\"\nE       AssertionError: assert 'repair' == 'base'\nE         \nE         - base\nE         + repair\n\ntests\\test_prepared_verifier_pipeline_sample_source_label_t1.py:38: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_verifier_pipeline_sample_source_label_t1.py::test_sampled_format_candidate_is_labeled_format\nFAILED tests/test_prepared_verifier_pipeline_sample_source_label_t1.py::test_sampled_base_candidate_is_labeled_base\n2 failed, 1 passed in 0.26s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    assert result[\"index\"] == 0\n\n\nCurrent Code:\n```python\ndef verify_prompt(self, context, prompt, samples, repair, retries):\n    # ...\n    if chosen < 3:\n        source = \"base\"\n    elif chosen < 6:\n        source = \"format\"\n    else:\n        source = \"hard\"\n    # ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `if chosen < 3 ...` / `elif ...` / `else` source-label block in `verify_prompt` must be replaced with a check that treats any chosen entry within the original flattened list that still equals `flat[chosen]` as the original adapter `names[chosen]`. This change should be implemented in the `verify_prompt` function. The key edge cases include ensuring that sampled answers at indices 3 or later are correctly labeled as their respective adapter names (`\"base\"`, `\"format\"`, or `\"hard\"`), while maintaining the correct labeling for `\"repair\"` and retry labels. Additionally, the function must handle cases where `samples` is 0, ensuring that the original logic for `chosen < 3` remains intact."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/verifier_pipeline.py",
+      "class_name": "",
+      "name": "verify_prompt",
+      "selector": "find:if chosen < 3",
+      "raw": " ```python\n```python\nif chosen < len(flat) and candidates[chosen] == flat[chosen]:\n    source = names[chosen]\nelif chosen < len(repaired):\n    source = \"repair\"\nelse:\n    source = (\"json_retry\" if retry_kind == \"json_keys\"\n              else f\"{retry_kind or 'json'}_retry\")\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/verifier_pipeline.py",
+      "class_name": "",
+      "name": "verify_prompt",
+      "selector": "lines:251:257",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.13s\n"
+    }
+  ],
+  "plan": "    assert result[\"index\"] == 0\n\n\nCurrent Code:\n```python\ndef verify_prompt(self, context, prompt, samples, repair, retries):\n    # ...\n    if chosen < 3:\n        source = \"base\"\n    elif chosen < 6:\n        source = \"format\"\n    else:\n        source = \"hard\"\n    # ...\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `if chosen < 3 ...` / `elif ...` / `else` source-label block in `verify_prompt` must be replaced with a check that treats any chosen entry within the original flattened list that still equals `flat[chosen]` as the original adapter `names[chosen]`. This change should be implemented in the `verify_prompt` function. The key edge cases include ensuring that sampled answers at indices 3 or later are correctly labeled as their respective adapter names (`\"base\"`, `\"format\"`, or `\"hard\"`), while maintaining the correct labeling for `\"repair\"` and retry labels. Additionally, the function must handle cases where `samples` is 0, ensuring that the original logic for `chosen < 3` remains intact.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/verifier_pipeline.py",
+      "class_name": "",
+      "name": "verify_prompt",
+      "selector": "lines:251:257"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.12s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

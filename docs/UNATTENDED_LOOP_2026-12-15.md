@@ -546,11 +546,37 @@ Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
 reference fixes for v99-v101 were applied to product with regression tests in
 `tests/test_real_issue_regressions.py` (178 targeted tests passed).
 
+## Session v102-v104 (2026-12-16)
+
+After a fresh tunnel restart the bounded session ran v102, v103, v104 with
+`--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v102", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v103", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v104", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.3333, "wall_seconds": 573.9}
+```
+
+- v102: **0/1** model failure (task 276.8 s, calls 3, edit steps 2): both model
+  outputs were long runs of empty fenced blocks, rejected as empty region
+  blocks; `diff_lines: 0`.
+- v103: **1/1 PASS** (task 79.5 s, calls 2, edit steps 1): sampled verifier
+  candidates keep their adapter source label.
+- v104: **0/1** model failure (task 191.6 s, calls 3, edit steps 2): both edit
+  and repair dropped `uses_previous`, failing the preserve check;
+  `diff_lines: 0`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v104: **54/82**
+(v102 0/1 -> 53/80, v103 1/1 -> 54/81, v104 0/1 -> 54/82). Human-reviewed
+reference fixes for v102-v104 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (198 targeted tests passed).
+
 Queue status and constraints:
 
-- After v101, v102+ candidates are being prepared in
-  `tmp/prepared_next_gates_v102plus/` and must be pre-registered before
-  packaging; there is no validated unconsumed package yet.
+- After v104, there is no validated unconsumed gate package; new candidates
+  must be prepared and pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

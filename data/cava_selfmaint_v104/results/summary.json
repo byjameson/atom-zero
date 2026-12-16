@@ -1,0 +1,55 @@
+{
+  "gate": "cava_selfmaint_v104",
+  "base_commit": "c34aac90",
+  "started_at": "2026-12-16T06:43:48",
+  "wall_seconds": 197.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 191.6,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: collateral change: preserved region token missing: uses_previous",
+        "ValueError: collateral change: preserved region token missing: uses_previous"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_skills_chain_previous_placeholder_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/skills.py:execute_chain:find:if index and carry_context and not uses_previous:",
+        "--preserve",
+        "index",
+        "--preserve",
+        "carry_context",
+        "--preserve",
+        "uses_previous",
+        "--preserve",
+        "step_query",
+        "--preserve",
+        "previous",
+        "--preserve",
+        "results",
+        "--preserve",
+        "skill",
+        "--contract",
+        "In execute_chain, replace the index/carry_context/uses_previous if/elif block so that when index and carry_context are true, a {previous} placeholder in step_query is replaced with previous even when the skill prompt already uses {previous}; append the labelled previous-output block only when not uses_previous and step_query has no placeholder; preserve the no-carry replacement with an empty string and all other chain behavior. Replace only that if/elif statement."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v104\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

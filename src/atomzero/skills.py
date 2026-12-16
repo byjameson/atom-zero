@@ -256,10 +256,10 @@ def execute_chain(registry, steps, query: str, docs=None, generator=None,
         skill = by_name[step["name"]]
         step_query = step["query"] or query
         uses_previous = "{previous}" in str(skill.get("prompt", ""))
-        if index and carry_context and not uses_previous:
+        if index and carry_context:
             if "{previous}" in step_query:
                 step_query = step_query.replace("{previous}", previous)
-            else:
+            elif not uses_previous:
                 step_query += (
                     f"\n\nPrevious step ({results[-1]['skill']}) output:\n"
                     f"{previous}")

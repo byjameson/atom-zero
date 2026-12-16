@@ -1720,3 +1720,57 @@ def test_doc_memory_citation_refreshes_provenance():
     assert row["kind"] == "teacher"
     assert row["title"] == "Note"
 
+
+def test_instruction_verifier_main_resolves_repo_root(tmp_path):
+    import json
+    from atomzero import instruction_verifier as iv
+
+    out = tmp_path / "holdout37.json"
+    code = iv.main(["--holdout", "37", "--out", str(out)])
+    assert code == 0
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["h37"]["total"] > 0
+    assert report["h37"]["kind_ok"] > 0
+
+
+def test_verifier_pipeline_sampled_candidate_keeps_source_label(monkeypatch):
+    import atomzero.verifier_pipeline as vp
+
+    prompt = "Write this notice in lowercase: KEEP THE HATCH SHUT"
+    bad = "KEEP THE HATCH SHUT"
+    good = "keep the hatch shut"
+    monkeypatch.setattr(vp, "generate_candidates", lambda *args, **kwargs: {
+        "base": [bad, bad, bad],
+        "format": [bad, good, bad],
+        "hard": [bad, bad, bad],
+    })
+    result = vp.verify_prompt(None, None, prompt, samples=2,
+                              repair=False, retries=False)
+    assert result["source"] == "format"
+    assert result["answer"] == good
+    assert result["index"] == 4
+
+
+def test_skills_chain_previous_placeholder_with_previous_prompt():
+    from atomzero.skills import SkillRegistry, execute_chain
+
+    registry = SkillRegistry([
+        {"name": "first", "prompt": "A: {query}", "use_context": False,
+         "provider": False},
+        {"name": "second", "prompt": "B {query} | prev: {previous}",
+         "use_context": False, "provider": False},
+    ])
+    result = execute_chain(
+        registry,
+        [{"name": "first", "query": "hello"},
+         {"name": "second", "query": "Reuse: {previous}"}],
+        "start")
+    assert result["steps"][1]["query"] == "Reuse: A: hello"
+    no_carry = execute_chain(
+        registry,
+        [{"name": "first", "query": "hello"},
+         {"name": "second", "query": "Reuse: {previous}"}],
+        "start", carry_context=False)
+    assert no_carry["steps"][1]["query"].strip() == "Reuse:"
+    assert "{previous}" not in no_carry["steps"][1]["query"]
+

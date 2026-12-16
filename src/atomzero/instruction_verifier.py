@@ -674,6 +674,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
 
+    ROOT = Path(__file__).resolve().parents[2]
     report = {}
     if args.train:
         rows = []

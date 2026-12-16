@@ -1,0 +1,43 @@
+{
+  "gate": "cava_selfmaint_v102",
+  "base_commit": "c34aac90",
+  "started_at": "2026-12-16T06:39:01",
+  "wall_seconds": 283.1,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 276.8,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_instruction_verifier_main_repo_root_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/instruction_verifier.py:main:find:report = {}",
+        "--preserve",
+        "report",
+        "--contract",
+        "In main, define ROOT as Path(__file__).resolve().parents[2] before the report = {} initialization so both --train and --holdout resolve data files under the repository root. Keep the report initialization and all existing parsing and output behavior unchanged. Replace only the report assignment statement."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v102\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

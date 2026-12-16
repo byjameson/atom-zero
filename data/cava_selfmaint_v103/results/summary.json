@@ -1,0 +1,52 @@
+{
+  "gate": "cava_selfmaint_v103",
+  "base_commit": "c34aac90",
+  "started_at": "2026-12-16T06:40:28",
+  "wall_seconds": 85.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 79.5,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_verifier_pipeline_sample_source_label_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/verifier_pipeline.py:verify_prompt:find:if chosen < 3",
+        "--preserve",
+        "chosen",
+        "--preserve",
+        "candidates",
+        "--preserve",
+        "flat",
+        "--preserve",
+        "names",
+        "--preserve",
+        "repaired",
+        "--preserve",
+        "source",
+        "--preserve",
+        "retry_kind",
+        "--contract",
+        "In verify_prompt, replace the hard-coded chosen < 3 source-label block with a check on len(flat): when chosen < len(flat) and candidates[chosen] == flat[chosen], use names[chosen]; otherwise keep the existing repair and retry labels. Preserve candidates, flat, names, repaired, chosen, source and retry_kind behavior. Replace only that if/elif/else statement."
+      ],
+      "diff_lines": 14,
+      "trace": "data\\cava_selfmaint_v103\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
