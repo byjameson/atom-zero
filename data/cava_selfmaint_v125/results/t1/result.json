@@ -1,0 +1,25 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 335.3,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: empty region block",
+    "RuntimeError: model request failed: timed out"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_version_diff_summary_changed_count_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/version_diff.py:audit_document_diff:find:\"changed\": len(diff[\"changed\"]),",
+    "--preserve",
+    "unchanged",
+    "--contract",
+    "In audit_document_diff, keep the returned report keys, labels, changes, weights_changed and method unchanged. The summary must carry the boolean changed flag (true when anything was added, removed or changed) and a separate integer block count under a distinct key, so the count is not overwritten by the boolean. Keep unchanged and similarity values. Preserve the unchanged key. "
+  ],
+  "diff_lines": 17,
+  "trace": "data\\cava_selfmaint_v125\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

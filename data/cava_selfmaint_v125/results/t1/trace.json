@@ -1,0 +1,82 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "\"A\\n\\nC\")\n        summary = report[\"summary\"]\n        assert summary[\"changed\"] is True\n>       assert summary[\"changed_blocks\"] == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'changed_blocks'\n\ntests\\test_prepared_version_diff_summary_changed_count_t1.py:57: KeyError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_two_changed_blocks_keep_the_boolean_and_the_separate_count\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_identical_documents_report_no_changes\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_pure_addition_keeps_changed_true_with_zero_changed_blocks\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_one_changed_block_keeps_existing_summary_behavior\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_removed_paragraph_still_counts_as_removed\n5 failed in 0.13s\n",
+      "tests_passed": 0,
+      "tests_failed": 5
+    },
+    {
+      "phase": "plan",
+      "text": "    assert report[\"changes\"][\"changed\"] == []\n\n\nCurrent Code:\n```python\ndef audit_document_diff(old_text, new_text, old_label=None, new_label=None):\n    # ... (other code)\n    diff = calculate_diff(old_text, new_text)\n    changed = bool(diff[\"changed\"])\n    return {\n        \"summary\": {\n            \"changed\": changed,\n            \"changed\": len(diff[\"changed\"]),\n            \"added\": len(diff[\"added\"]),\n            \"removed\": len(diff[\"removed\"]),\n            \"weights_changed\": weights_changed,\n            \"method\": method,\n        },\n        \"changes\": {\n            \"changed\": diff[\"changed\"],\n            \"added\": diff[\"added\"],\n            \"removed\": diff[\"removed\"],\n        },\n        \"old_label\": old_label,\n        \"new_label\": new_label,\n    }\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `audit_document_diff` function in `src/atomzero/version_diff.py` must be modified to ensure that the `changed` key in the summary dictionary retains its boolean value while also reporting the count of changed blocks under a separate key, such as `changed_blocks`. This change will be implemented by modifying the return statement in the"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "audit_document_diff",
+      "selector": "find:\"changed\": len(diff[\"changed\"]),",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No\nprose, no shell commands, no tests. When the issue requires an invalid or\nmissing-value fallback, catch ValueError and TypeError inside the replacement\nstatements and return the exact fallback value; never emit a helper def for\nparsing. Initialize each variable inside the block before use; never read a\nvariable before its first assignment.\n``` ```python\n``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "audit_document_diff",
+      "selector": "find:\"changed\": len(diff[\"changed\"]),",
+      "error": "ValueError: empty region block"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "audit_document_diff",
+      "selector": "find:\"changed\": len(diff[\"changed\"]),",
+      "raw": " ``` ```python\n```python\nreturn {\n    \"old_label\": str(old_label or \"old\"),\n    \"new_label\": str(new_label or \"new\"),\n    \"changes\": diff,\n    \"summary\": {\n        \"old_blocks\": len(old_blocks),\n        \"new_blocks\": len(new_blocks),\n        \"added\": len(diff[\"added\"]),\n        \"removed\": len(diff[\"removed\"]),\n        \"unchanged\": unchanged,\n        \"similarity\": diff[\"similarity\"],\n        \"changed\": changed,\n        \"changed_blocks\": len(diff[\"changed\"]),\n    },\n    \"weights_changed\": False,\n    \"method\": \"deterministic_block_diff_v1\",\n}\n```"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "anged\": changed,\n                \"changed_blocks\": len(diff[\"changed\"]),\n            },\n            \"weights_changed\": False,\n            \"method\": \"deterministic_block_diff_v1\",\n        }\nE       NameError: name 'unchanged' is not defined\n\nsrc\\atomzero\\version_diff.py:100: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_two_changed_blocks_keep_the_boolean_and_the_separate_count\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_identical_documents_report_no_changes\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_pure_addition_keeps_changed_true_with_zero_changed_blocks\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_one_changed_block_keeps_existing_summary_behavior\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_removed_paragraph_still_counts_as_removed\n5 failed in 0.15s\n",
+      "tests_passed": 0,
+      "tests_failed": 5
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "audit_document_diff",
+      "selector": "lines:91:107",
+      "error": "RuntimeError: model request failed: timed out"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "anged\": changed,\n                \"changed_blocks\": len(diff[\"changed\"]),\n            },\n            \"weights_changed\": False,\n            \"method\": \"deterministic_block_diff_v1\",\n        }\nE       NameError: name 'unchanged' is not defined\n\nsrc\\atomzero\\version_diff.py:100: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_two_changed_blocks_keep_the_boolean_and_the_separate_count\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_identical_documents_report_no_changes\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_pure_addition_keeps_changed_true_with_zero_changed_blocks\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_one_changed_block_keeps_existing_summary_behavior\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_removed_paragraph_still_counts_as_removed\n5 failed in 0.13s\n",
+      "tests_passed": 0,
+      "tests_failed": 5
+    }
+  ],
+  "plan": "    assert report[\"changes\"][\"changed\"] == []\n\n\nCurrent Code:\n```python\ndef audit_document_diff(old_text, new_text, old_label=None, new_label=None):\n    # ... (other code)\n    diff = calculate_diff(old_text, new_text)\n    changed = bool(diff[\"changed\"])\n    return {\n        \"summary\": {\n            \"changed\": changed,\n            \"changed\": len(diff[\"changed\"]),\n            \"added\": len(diff[\"added\"]),\n            \"removed\": len(diff[\"removed\"]),\n            \"weights_changed\": weights_changed,\n            \"method\": method,\n        },\n        \"changes\": {\n            \"changed\": diff[\"changed\"],\n            \"added\": diff[\"added\"],\n            \"removed\": diff[\"removed\"],\n        },\n        \"old_label\": old_label,\n        \"new_label\": new_label,\n    }\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `audit_document_diff` function in `src/atomzero/version_diff.py` must be modified to ensure that the `changed` key in the summary dictionary retains its boolean value while also reporting the count of changed blocks under a separate key, such as `changed_blocks`. This change will be implemented by modifying the return statement in the",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "audit_document_diff",
+      "selector": "lines:91:107"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "anged\": changed,\n                \"changed_blocks\": len(diff[\"changed\"]),\n            },\n            \"weights_changed\": False,\n            \"method\": \"deterministic_block_diff_v1\",\n        }\nE       NameError: name 'unchanged' is not defined\n\nsrc\\atomzero\\version_diff.py:100: NameError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_two_changed_blocks_keep_the_boolean_and_the_separate_count\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_identical_documents_report_no_changes\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_pure_addition_keeps_changed_true_with_zero_changed_blocks\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_one_changed_block_keeps_existing_summary_behavior\nFAILED tests/test_prepared_version_diff_summary_changed_count_t1.py::test_removed_paragraph_still_counts_as_removed\n5 failed in 0.13s\n",
+    "tests_passed": 0,
+    "tests_failed": 5
+  }
+}

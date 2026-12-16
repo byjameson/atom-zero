@@ -1,0 +1,25 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 296.0,
+  "model_calls": 1,
+  "edit_steps": 2,
+  "errors": [
+    "RuntimeError: model request failed: timed out",
+    "RuntimeError: model request failed: timed out"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_instruction_verifier_parts_each_regex_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/instruction_verifier.py:_arithmetic:find:r\"\\b(\\d+)\\s+trays?\\s+hold\\s+(\\d+)\\s+parts?\\b\",",
+    "--preserve",
+    "first * second",
+    "--contract",
+    "In _arithmetic, add a product frame for '<n> trays, with <m> parts each' (comma optional, with/and/holding optional) before the bare '<m> parts each' pattern, so the tray count is used as the multiplier instead of no match or a wrong factor. Keep every existing product, sum and difference frame and the number-only cue/style checks unchanged. Preserve the first * second result. "
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v124\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

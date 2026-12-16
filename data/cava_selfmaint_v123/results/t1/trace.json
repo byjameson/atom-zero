@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "use _______________\n\n    def test_shadow_gate_without_profile_does_not_refuse():\n        gate = AnswerabilityGate(mode=\"shadow\", env={})\n        result = gate.evaluate(\"what is the launch code?\", [])\n        assert result[\"applied\"] is False\n        assert result[\"refused\"] is False\n>       assert result[\"reason\"] == \"no_profile\"\nE       AssertionError: assert 'below_threshold' == 'no_profile'\nE         \nE         - no_profile\nE         + below_threshold\n\ntests\\test_prepared_answerability_disabled_refusal_t1.py:48: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_answerability_disabled_refusal_t1.py::test_disabled_enforce_gate_does_not_refuse_without_a_profile\nFAILED tests/test_prepared_answerability_disabled_refusal_t1.py::test_off_gate_reports_disabled_not_below_threshold\nFAILED tests/test_prepared_answerability_disabled_refusal_t1.py::test_shadow_gate_without_profile_does_not_refuse\n3 failed, 3 passed in 0.27s\n",
+      "tests_passed": 3,
+      "tests_failed": 3
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `AnswerabilityGate.evaluate` method must be modified to check if the gate is enabled before computing the `refused` status. If the gate is disabled, it should return `applied=False`, `refused=False`, and the appropriate reason (`disabled`, `no_profile`, `invalid_profile: ...`). If the gate is enabled, it should continue to use the existing logic for determining `refused` based on the probability and threshold. The key edge cases to consider are when the gate is disabled due to no profile, an invalid profile, or explicitly set to off, and when the gate is enabled and the probability is either below or above the threshold."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/answerability.py",
+      "class_name": "AnswerabilityGate",
+      "name": "evaluate",
+      "selector": "find:\"applied\": self.enabled,",
+      "raw": "``` ```python\n```python\nif not self.enabled:\n    return {\n        \"applied\": False,\n        \"mode\": self.mode,\n        \"probability\": 0.0,\n        \"threshold\": round(self.threshold, 4),\n        \"refused\": False,\n        \"reason\": self.reason,\n        \"profile\": self.reason,\n    }\n\nprobability = self.probability(query, hits)\nreturn {\n    \"applied\": self.enabled,\n    \"mode\": self.mode,\n    \"probability\": round(probability, 4),\n    \"threshold\": round(self.threshold, 4),\n    \"refused\": (self.mode == \"enforce\" and probability < self.threshold),\n    \"reason\": (\"below_threshold\" if probability < self.threshold else \"above_threshold\"),\n    \"profile\": self.reason,\n}\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/answerability.py",
+      "class_name": "AnswerabilityGate",
+      "name": "evaluate",
+      "selector": "lines:380:400",
+      "passed": true,
+      "output": "......                                                                   [100%]\n6 passed in 0.21s\n"
+    }
+  ],
+  "plan": "```\n\nThe `AnswerabilityGate.evaluate` method must be modified to check if the gate is enabled before computing the `refused` status. If the gate is disabled, it should return `applied=False`, `refused=False`, and the appropriate reason (`disabled`, `no_profile`, `invalid_profile: ...`). If the gate is enabled, it should continue to use the existing logic for determining `refused` based on the probability and threshold. The key edge cases to consider are when the gate is disabled due to no profile, an invalid profile, or explicitly set to off, and when the gate is enabled and the probability is either below or above the threshold.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/answerability.py",
+      "class_name": "AnswerabilityGate",
+      "name": "evaluate",
+      "selector": "lines:380:400"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "......                                                                   [100%]\n6 passed in 0.20s\n",
+    "tests_passed": 6,
+    "tests_failed": 0
+  }
+}

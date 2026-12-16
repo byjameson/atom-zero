@@ -1,0 +1,17 @@
+diff --git a/src/atomzero/version_diff.py b/src/atomzero/version_diff.py
+index 80466df7..5bb76ee3 100644
+--- a/src/atomzero/version_diff.py
++++ b/src/atomzero/version_diff.py
+@@ -97,10 +97,10 @@ def audit_document_diff(
+             "new_blocks": len(new_blocks),
+             "added": len(diff["added"]),
+             "removed": len(diff["removed"]),
+-            "changed": len(diff["changed"]),
+-            "unchanged": diff["unchanged"],
++            "unchanged": unchanged,
+             "similarity": diff["similarity"],
+             "changed": changed,
++            "changed_blocks": len(diff["changed"]),
+         },
+         "weights_changed": False,
+         "method": "deterministic_block_diff_v1",

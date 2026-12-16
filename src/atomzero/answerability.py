@@ -377,8 +377,18 @@ class AnswerabilityGate:
 
     def evaluate(self, query: str, hits: list[dict]) -> dict:
         probability = self.probability(query, hits)
+        if not self.enabled:
+            return {
+                "applied": False,
+                "mode": self.mode,
+                "probability": round(probability, 4),
+                "threshold": round(self.threshold, 4),
+                "refused": False,
+                "reason": self.reason,
+                "profile": self.reason,
+            }
         return {
-            "applied": self.enabled,
+            "applied": True,
             "mode": self.mode,
             "probability": round(probability, 4),
             "threshold": round(self.threshold, 4),

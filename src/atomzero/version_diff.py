@@ -97,7 +97,7 @@ def audit_document_diff(
             "new_blocks": len(new_blocks),
             "added": len(diff["added"]),
             "removed": len(diff["removed"]),
-            "changed": len(diff["changed"]),
+            "changed_blocks": len(diff["changed"]),
             "unchanged": diff["unchanged"],
             "similarity": diff["similarity"],
             "changed": changed,

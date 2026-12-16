@@ -425,7 +425,7 @@ def _arithmetic(low: str) -> int | None:
         r"\b(\d+)\s+boxes?\s+of\s+(\d+)\b",
         r"\b(\d+)\s+units?\s+at\s+(\d+)\s+each\b",
         r"\b(\d+)\s+trays?\s+hold\s+(\d+)\s+parts?\b",
-        r"\b(\d+)\s+parts?\s+each\b",
+        r"\b(\d+)\s+trays?,?\s+(?:with\s+|and\s+|holding\s+)?(\d+)\s+parts?\s+each\b",
     ):
         match = re.search(pattern, low)
         if match:

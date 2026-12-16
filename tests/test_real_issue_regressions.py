@@ -2114,3 +2114,32 @@ def test_briefing_delete_task_tag_failure_is_atomic():
     assert ok["tag_delete_undo"]["tasks"] == [
         {"id": 1, "tags": ["work", "home"]}]
     assert ok["tag_audit"][-1]["action"] == "delete_tag"
+
+def test_answerability_disabled_enforce_gate_does_not_refuse():
+    from atomzero.answerability import AnswerabilityGate
+
+    gate = AnswerabilityGate(mode="enforce", env={})
+    assert gate.enabled is False
+    result = gate.evaluate("what is the launch code?", [])
+    assert result["applied"] is False
+    assert result["refused"] is False
+    assert result["reason"] == "no_profile"
+
+
+def test_instruction_verifier_trays_comma_parts_each_multiplies():
+    from atomzero.instruction_verifier import parse_check
+
+    prompt = ("A shelf has 6 trays, with 12 parts each. "
+              "Reply with the number only.")
+    assert parse_check(prompt) == ("number_only", {"value": 72})
+
+
+def test_version_diff_summary_reports_changed_blocks_count():
+    from atomzero.version_diff import audit_document_diff
+
+    report = audit_document_diff("A\n\nB", "C\n\nD")
+    summary = report["summary"]
+    assert summary["changed"] is True
+    assert summary["changed_blocks"] == 2
+    assert type(summary["changed_blocks"]) is int
+    assert len(report["changes"]["changed"]) == 2

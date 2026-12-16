@@ -1,0 +1,22 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 89.5,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_answerability_disabled_refusal_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/answerability.py:AnswerabilityGate.evaluate:find:\"applied\": self.enabled,",
+    "--preserve",
+    "refused",
+    "--contract",
+    "In AnswerabilityGate.evaluate, when the gate is not enabled (mode off, missing or invalid profile), report applied=False, refused=False and the gate reason (disabled, no_profile or invalid_profile...) instead of below_threshold, so a disabled gate never refuses. When the gate is enabled, keep mode, probability, threshold, the below_threshold/above_threshold reason and the enforce refusal rule unchanged. Preserve the refused and probability result keys. "
+  ],
+  "diff_lines": 35,
+  "trace": "data\\cava_selfmaint_v123\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

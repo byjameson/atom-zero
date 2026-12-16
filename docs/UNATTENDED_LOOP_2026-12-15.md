@@ -789,3 +789,57 @@ Queue status and constraints:
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.
+
+## Session v123-v125 (2026-12-16)
+
+The bounded session ran v123, v124, v125 with `--threshold 0 --max-failures 2`.
+The local harness cap (600 s) ended the first loop while v125 was still
+generating, so v125 was relaunched on its own; both runs are recorded.
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v123", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v124", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "local harness timeout at 600 s while v125 generated",
+ "pass_rate": 0.5, "wall_seconds": 393.8}
+```
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v125", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.0, "wall_seconds": 423.0}
+```
+
+- v123: **1/1 PASS** (task 89.5 s, calls 2, edit steps 1, diff 35 lines):
+  baseline `3 failed, 3 passed` (`below_threshold` instead of `no_profile`);
+  the edit block carried fenced-code noise, the harness resolved the selected
+  statement and the hidden suite reported `6 passed`.
+- v124: **0/1** model failure (task 296.0 s, calls 1 plus two failed requests,
+  edit steps 2, diff 0): baseline showed `IndexError: no such group` for the
+  single-group `parts each` frame; both the edit and the single repair request
+  ended with `RuntimeError: model request failed: timed out`.
+- v125: **0/1** model failure (task 335.3 s, calls 3, edit steps 2, diff 17):
+  the first edit was an empty region block; the repair applied a summary that
+  used an undefined `unchanged` name (`NameError` at `version_diff.py:100`) and
+  the second repair request timed out.
+- Model endpoint: the earlier Colab runtime had been reclaimed and its tab was
+  gone. A durable notebook `kaggle/cava_14b_server_colab.ipynb` (setup, server,
+  keygen, reverse tunnel, health wait) was added, a fresh T4 runtime was
+  started, the ephemeral key label `colab-tunnel-v73` was added to the VPS
+  `authorized_keys`, and the local `-L 18001:127.0.0.1:18000` forward was
+  re-established. Preflight `/health` and one `/generate` (7.6 s) succeeded
+  before the session.
+- The session's `--cleanup-cmd` did not run because the first loop was killed;
+  the tunnel was cleaned up manually afterwards.
+
+Real-issue tally after v125: **66/103** (v123 1/1 -> 66/101, v124 0/1 ->
+66/102, v125 0/1 -> 66/103). Human-reviewed reference fixes for v123-v125 were
+applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (132 targeted tests passed with
+`tests/test_version_diff.py`).
+
+Queue status and constraints:
+
+- No validated unconsumed gate package remains after v125; the next batch must
+  be prepared, pre-registered and validated before any run.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.

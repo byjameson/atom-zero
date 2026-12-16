@@ -1,0 +1,35 @@
+diff --git a/src/atomzero/answerability.py b/src/atomzero/answerability.py
+index a6371416..2cfecb80 100644
+--- a/src/atomzero/answerability.py
++++ b/src/atomzero/answerability.py
+@@ -376,16 +376,26 @@ class AnswerabilityGate:
+         return max(0.0, min(1.0, probability))
+ 
+     def evaluate(self, query: str, hits: list[dict]) -> dict:
++        probability = self.probability(query, hits)
++        if not self.enabled:
++            return {
++                "applied": False,
++                "mode": self.mode,
++                "probability": 0.0,
++                "threshold": round(self.threshold, 4),
++                "refused": False,
++                "reason": self.reason,
++                "profile": self.reason,
++            }
++
+         probability = self.probability(query, hits)
+         return {
+             "applied": self.enabled,
+             "mode": self.mode,
+             "probability": round(probability, 4),
+             "threshold": round(self.threshold, 4),
+-            "refused": (self.mode == "enforce"
+-                        and probability < self.threshold),
+-            "reason": ("below_threshold"
+-                       if probability < self.threshold else "above_threshold"),
++            "refused": (self.mode == "enforce" and probability < self.threshold),
++            "reason": ("below_threshold" if probability < self.threshold else "above_threshold"),
+             "profile": self.reason,
+         }
+ 
