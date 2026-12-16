@@ -1,0 +1,55 @@
+{
+  "gate": "cava_selfmaint_v107",
+  "base_commit": "148bfb8c",
+  "started_at": "2026-12-16T07:12:19",
+  "wall_seconds": 284.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 279.1,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_instruction_check_json_object_scan_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/instruction_check.py:check_reply:find:if kind == \"json_keys\":",
+        "--preserve",
+        "kind",
+        "--preserve",
+        "text",
+        "--preserve",
+        "check",
+        "--preserve",
+        "keys",
+        "--preserve",
+        "missing",
+        "--preserve",
+        "JSON_RE",
+        "--preserve",
+        "json",
+        "--contract",
+        "In check_reply, replace the json_keys block so it scans every '{' position with json.JSONDecoder().raw_decode, skips values that are not objects, and accepts the first object that contains all requested keys. Keep the existing lowercased-key comparison and the missing=... note for an object that lacks keys, and keep the no_json/bad_json fallback notes when no object can be decoded. Preserve kind, text, check, keys, missing, JSON_RE and json. Replace only that if block."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v107\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

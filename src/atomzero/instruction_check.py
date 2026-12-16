@@ -136,16 +136,24 @@ def check_reply(row: dict, reply: str,
         ok = ok and sentences(text) <= 1
         return ok, f"words={count}"
     if kind == "json_keys":
-        match = JSON_RE.search(text)
-        if not match:
-            return False, "no_json"
-        try:
-            obj = json.loads(match.group(0))
-        except Exception:
-            return False, "bad_json"
-        keys = [str(key).lower() for key in obj]
-        missing = [key for key in check["keys"] if key not in keys]
-        return not missing, f"missing={','.join(missing) or '-'}"
+        decoder = json.JSONDecoder()
+        best_missing = None
+        for match in re.finditer(r"\{", text):
+            try:
+                candidate, _end = decoder.raw_decode(text[match.start():])
+            except (TypeError, ValueError):
+                continue
+            if not isinstance(candidate, dict):
+                continue
+            keys = [str(key).lower() for key in candidate]
+            missing = [key for key in check["keys"] if key not in keys]
+            if not missing:
+                return True, "missing=-"
+            if best_missing is None or len(missing) < len(best_missing):
+                best_missing = missing
+        if best_missing is not None:
+            return False, f"missing={','.join(best_missing) or '-'}"
+        return False, ("bad_json" if JSON_RE.search(text) else "no_json")
     if kind == "number_only":
         value = int(check["value"])
         if not re.fullmatch(r"\d+", text):

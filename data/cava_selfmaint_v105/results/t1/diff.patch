@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/format_router.py b/src/atomzero/format_router.py
+index 4ee26ce6..679a8217 100644
+--- a/src/atomzero/format_router.py
++++ b/src/atomzero/format_router.py
+@@ -101,7 +101,7 @@ def _with_opener(reply: str, opener: str) -> str:
+     word = opener.strip()
+     if not text or not word:
+         return text
+-    if text.lower().startswith(word.lower()):
++    if re.match(rf"{re.escape(word)}(?![\w'])", text, re.IGNORECASE):
+         return text
+     return f"{word} \u2014 {text[0].lower() + text[1:] if text[:1].isupper() else text}"
+ 

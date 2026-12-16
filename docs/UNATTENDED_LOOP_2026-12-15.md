@@ -575,8 +575,44 @@ reference fixes for v102-v104 were applied to product with regression tests in
 
 Queue status and constraints:
 
-- After v104, there is no validated unconsumed gate package; new candidates
-  must be prepared and pre-registered before packaging.
+- After v104, v105-v107 candidates were prepared, pre-registered, validated
+  and consumed in the next session.
+- No ASI/RSI, capability or Terminal-Bench claim follows from these results;
+  consumed tasks are not reused; every gate requires base-fail/reference-pass
+  on frozen data.
+
+## Session v105-v107 (2026-12-16)
+
+After a fresh tunnel restart the bounded session ran v105, v106, v107 with
+`--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v105", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v106", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v107", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "completed", "pass_rate": 0.6667, "wall_seconds": 540.1}
+```
+
+- v105: **1/1 PASS** (task 82.0 s, calls 2, edit steps 1): `_with_opener` uses
+  a whole-word opener match (`Sure` no longer matches `Surely`).
+- v106: **1/1 PASS** (task 154.0 s, calls 2, edit steps 1): `date_matches`
+  validates real calendar dates via `datetime.date`, rejecting `2024-02-31`
+  and friends.
+- v107: **0/1** model failure (task 279.1 s, calls 3, edit steps 2): both
+  outputs were long runs of empty fenced blocks, rejected as empty region
+  blocks; `diff_lines: 0`.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v107: **56/85**
+(v105 1/1 -> 55/83, v106 1/1 -> 56/84, v107 0/1 -> 56/85). Human-reviewed
+reference fixes for v105-v107 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (150 targeted tests passed).
+
+Queue status and constraints:
+
+- After v107, there is no validated unconsumed gate package; v108+ candidates
+  are being prepared in `tmp/prepared_next_gates_v108plus/` and must be
+  pre-registered before packaging.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

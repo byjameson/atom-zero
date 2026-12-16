@@ -1774,3 +1774,43 @@ def test_skills_chain_previous_placeholder_with_previous_prompt():
     assert no_carry["steps"][1]["query"].strip() == "Reuse:"
     assert "{previous}" not in no_carry["steps"][1]["query"]
 
+
+def test_format_router_opener_requires_word_boundary():
+    from atomzero.format_router import route_format
+
+    out = route_format(
+        "Start your reply with 'Sure' and name a boat.",
+        "Surely the answer is a heron.")
+    assert out == "Sure \u2014 surely the answer is a heron."
+    no_out = route_format(
+        "Begin with 'No' and answer the question.",
+        "Nobody knows the answer.")
+    assert no_out == "No \u2014 nobody knows the answer."
+    assert route_format("Start with 'Sure'. Name a boat.",
+                        "Sure, how about Heron?") == "Sure, how about Heron?"
+
+
+def test_contradictions_date_matches_rejects_impossible_dates():
+    from atomzero.contradictions import date_matches
+
+    assert date_matches("The deadline is 2024-02-31.") == []
+    assert date_matches("The deadline is 31 April 2024.") == []
+    assert date_matches("The deadline is February 31, 2024.") == []
+    assert [item["date"] for item in
+            date_matches("The leap day is 2024-02-29.")] == ["2024-02-29"]
+    assert [item["date"] for item in
+            date_matches("The meeting is 31 December 2023.")] == ["2023-12-31"]
+
+
+def test_instruction_check_scans_json_objects():
+    from atomzero.instruction_check import check_reply
+
+    row = {"type": "json_keys", "check": {"keys": ["name", "price"]}}
+    reply = 'Draft {not json} then result: {"name": "Core A", "price": 12}'
+    assert check_reply(row, reply) == (True, "missing=-")
+    second = '{"name": "Core A"} then {"name": "Core A", "price": 12}'
+    assert check_reply(row, second) == (True, "missing=-")
+    assert check_reply(row, '{"name": "Core A"}') == (False, "missing=price")
+    assert check_reply(row, "no json here") == (False, "no_json")
+    assert check_reply(row, "{oops}") == (False, "bad_json")
+

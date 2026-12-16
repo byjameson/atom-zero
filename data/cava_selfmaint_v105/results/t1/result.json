@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 1,
+  "elapsed_seconds": 82.0,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\cava_function_agent.py\", line 1544, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\research\\cava_function_agent.py\", line 1539, in main\n    print(text[:3000])\n  File \"C:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\cp1254.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\ufffd' in position 544: character maps to <undefined>\n",
+  "test_cmd": "python -m pytest tests/test_prepared_format_router_opener_word_boundary_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/format_router.py:_with_opener:find:if text.lower().startswith(word.lower()):",
+    "--preserve",
+    "text",
+    "--preserve",
+    "word",
+    "--contract",
+    "In _with_opener, replace the startswith early return so the requested opener counts as already present only when it matches at the start as a complete word. A reply that merely starts with a longer word sharing the opener as a prefix (for example opener 'Sure' and reply 'Surely ...') must still receive the 'Sure — ' prefix. Keep the unchanged return for a real opener match, including punctuation after the opener, and keep the existing prepend path. Preserve text and word. Replace only that if statement."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v105\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

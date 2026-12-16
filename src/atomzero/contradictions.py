@@ -272,8 +272,12 @@ def date_matches(text: str) -> list[dict]:
                 month = int(raw_month)
             else:
                 month = MONTHS.get(raw_month.lower().rstrip("."), 0)
-            if not (1 <= month <= 12 and 1 <= day <= 31
-                    and 1000 <= year <= 2999):
+            if not (1 <= month <= 12 and 1000 <= year <= 2999):
+                continue
+            try:
+                from datetime import date as _date
+                _date(year, month, day)
+            except ValueError:
                 continue
             seen.add(span)
             found.append({

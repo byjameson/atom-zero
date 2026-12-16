@@ -101,7 +101,7 @@ def _with_opener(reply: str, opener: str) -> str:
     word = opener.strip()
     if not text or not word:
         return text
-    if text.lower().startswith(word.lower()):
+    if re.match(rf"{re.escape(word)}(?![\w'])", text, re.IGNORECASE):
         return text
     return f"{word} \u2014 {text[0].lower() + text[1:] if text[:1].isupper() else text}"
 

@@ -1,0 +1,20 @@
+diff --git a/src/atomzero/contradictions.py b/src/atomzero/contradictions.py
+index aa061932..ad1b6b2b 100644
+--- a/src/atomzero/contradictions.py
++++ b/src/atomzero/contradictions.py
+@@ -272,8 +272,13 @@ def date_matches(text: str) -> list[dict]:
+                 month = int(raw_month)
+             else:
+                 month = MONTHS.get(raw_month.lower().rstrip("."), 0)
+-            if not (1 <= month <= 12 and 1 <= day <= 31
+-                    and 1000 <= year <= 2999):
++            from datetime import date
++
++            if not (1 <= month <= 12 and 1000 <= year <= 2999):
++                continue
++            try:
++                date(year, month, day)
++            except ValueError:
+                 continue
+             seen.add(span)
+             found.append({
