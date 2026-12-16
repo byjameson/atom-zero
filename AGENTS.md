@@ -3,6 +3,15 @@
 These are durable operating rules for this repository's assistant. They exist
 because past sessions forgot them.
 
+## Repository publishing
+
+- Since 2026-12-17 this project is **local-only**: do not publish it anywhere -
+  no `git push` to GitHub, no PRs, no public Hugging Face/Kaggle uploads, no
+  social or blog posts about the code. Commit locally and keep working on
+  this PC. (This supersedes earlier release/posting rules.)
+- CI no longer runs on push; use the local full test suite
+  (`python -m pytest -q`) as the verification evidence.
+
 ## Browser and web sessions
 
 - Use the user's **main Chrome** through the `browse` MCP tools
