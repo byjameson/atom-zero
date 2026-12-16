@@ -18,7 +18,7 @@ classifiers = [
 ]
 dependencies = [
   "torch",
-  "tokenizers",
+  "tokenizers>=0.15,<1",
   "numpy",
   "pypdf>=4",
   "python-docx>=1.1",
