@@ -946,7 +946,13 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "Repair hint: the previous block removed an identifier that the "
             "selected region must preserve. Keep every identifier from the "
             "preserve rule, including the original fallback branch; do not "
-            "drop branches while adding a timezone conversion.\n"
+            "drop existing identifiers or branches while rewriting the block.\n"
+        )
+    if "has no attribute 'isfinite'" in error:
+        repair_hint += (
+            "Repair hint: Python floats have no isfinite method. Check "
+            "finiteness with value != value or abs(value) == float(\"inf\"), "
+            "or import math and call math.isfinite(value).\n"
         )
     helper_block = ""
     if helper_source.strip():

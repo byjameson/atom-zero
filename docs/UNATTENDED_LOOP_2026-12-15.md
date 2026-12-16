@@ -519,11 +519,38 @@ Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
 were applied to product with regression tests in
 `tests/test_real_issue_regressions.py` (128 targeted tests passed).
 
+## Session v99-v101 (2026-12-16)
+
+After a fresh tunnel restart the bounded session ran v99, v100, v101 with
+`--threshold 0 --max-failures 2`:
+
+```json
+{"ran": [{"gate": "cava_selfmaint_v99", "passed": true, "passed_tasks": 1, "total": 1},
+         {"gate": "cava_selfmaint_v100", "passed": false, "passed_tasks": 0, "total": 1},
+         {"gate": "cava_selfmaint_v101", "passed": false, "passed_tasks": 0, "total": 1}],
+ "stopped_reason": "too-many-failures", "pass_rate": 0.3333, "wall_seconds": 508.6}
+```
+
+- v99: **1/1 PASS** (task 79.2 s, calls 2, edit steps 1): `_render` prints
+  `len(report["changes"]["changed"])` instead of the boolean summary flag.
+- v100: **0/1** model failure (task 162.8 s, calls 3, edit steps 2): first edit
+  called nonexistent `value.isfinite()`; repair returned prompt text and
+  unparseable fences.
+- v101: **0/1** model failure (task 241.0 s, calls 4, edit steps 2): first edit
+  dropped the provenance `for field` loop (preserve rejection); repair kept
+  defaults so verified metadata never refreshed; second repair was empty.
+
+Cleanup ran at session end (`[cleanup] exit=0`, VPS `NO_TUNNEL_PORT`, zero
+`colab-tunnel-v72` keys after cleanup). Real-issue tally after v101: **53/79**
+(v99 1/1 -> 53/77, v100 0/1 -> 53/78, v101 0/1 -> 53/79). Human-reviewed
+reference fixes for v99-v101 were applied to product with regression tests in
+`tests/test_real_issue_regressions.py` (178 targeted tests passed).
+
 Queue status and constraints:
 
-- After v98, validated packages v99-v101 are prepared; they cover
-  `version_diff._render`, `self_improve._metric_number` and
-  `doc_memory.add_citation_source`, and await a new tunnel/session.
+- After v101, v102+ candidates are being prepared in
+  `tmp/prepared_next_gates_v102plus/` and must be pre-registered before
+  packaging; there is no validated unconsumed package yet.
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.

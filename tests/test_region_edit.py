@@ -298,7 +298,21 @@ def test_region_prompt_adds_preserved_token_hint():
     flat = " ".join(prompt.split())
     assert "removed an identifier" in flat
     assert "original fallback branch" in flat
-    assert "do not drop branches" in flat
+    assert "drop existing identifiers or branches" in flat
+
+
+def test_region_prompt_adds_isfinite_hint():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan", "tests",
+        "Selected region to replace:\nif value < 0:\n    return None",
+        "AttributeError: 'float' object has no attribute 'isfinite'",
+        selector="find:if value < 0:", preserve=("value",),
+        previous="if not value.isfinite():\n    return None",
+        previous_rejected=False)
+    flat = " ".join(prompt.split())
+    assert "Python floats have no isfinite method" in flat
+    assert "math.isfinite(value)" in flat
 
 
 def test_region_lines_selector_supports_repair_reanchoring(tmp_path):

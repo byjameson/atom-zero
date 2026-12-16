@@ -575,11 +575,11 @@ def add_citation_source(sources: dict, hit: dict) -> dict:
     if source is None:
         source = {"source": hit.get("source", ""),
                   "title": hit.get("title", "")}
-        for field in ("kind", "source_url", "teacher", "model", "verified",
-                      "reviewer", "verified_at"):
-            if field in hit:
-                source[field] = hit[field]
         sources[key] = source
+    for field in ("kind", "source_url", "teacher", "model", "verified",
+                  "reviewer", "verified_at"):
+        if field in hit:
+            source[field] = hit[field]
     page = hit.get("page")
     if page not in (None, ""):
         pages = source.setdefault("pages", [])

@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/self_improve.py b/src/atomzero/self_improve.py
+index 764d7923..fff79d4b 100644
+--- a/src/atomzero/self_improve.py
++++ b/src/atomzero/self_improve.py
+@@ -183,7 +183,7 @@ def _cleanup_worktree(repo_root, worktree, branch: str) -> dict:
+ 
+ def _metric_number(value):
+     """Return a finite numeric metric, or None for anything else."""
+-    if isinstance(value, bool) or not isinstance(value, (int, float)):
++    if isinstance(value, bool) or not isinstance(value, (int, float)) or not (isinstance(value, float) and value.isfinite()):
+         return None
+     return value
+ 

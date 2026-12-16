@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ount_t1.py:21: AssertionError\n__________ test_human_render_uses_zero_for_added_or_identical_blocks __________\n\n    def test_human_render_uses_zero_for_added_or_identical_blocks():\n        added = audit_document_diff(\"A\", \"A\\n\\nB\")\n        added_text = _render(added)\n        assert \"+1 -0\" in added_text\n>       assert \"~0 = 1\" in added_text\nE       AssertionError: assert '~0 = 1' in 'Document diff: old -> new\\nsimilarity 0.667; +1 -0 ~True = 1\\n+ B'\n\ntests\\test_prepared_version_diff_render_changed_count_t1.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_version_diff_render_changed_count_t1.py::test_human_render_reports_changed_block_count_not_boolean\nFAILED tests/test_prepared_version_diff_render_changed_count_t1.py::test_human_render_counts_multiple_changed_blocks\nFAILED tests/test_prepared_version_diff_render_changed_count_t1.py::test_human_render_uses_zero_for_added_or_identical_blocks\n3 failed in 0.18s\n",
+      "tests_passed": 0,
+      "tests_failed": 3
+    },
+    {
+      "phase": "plan",
+      "text": "    assert \"+0 -0\" in identical_text\n\n\nCurrent Code:\n```python\ndef _render(report):\n    summary = report[\"summary\"]\n    lines = [\n        f\"similarity {summary['similarity']:.3f};\",\n        f\"+{summary['added']} -{summary['removed']} ~{summary['changed']} = {summary['unchanged']}\",\n        json.dumps(report[\"changes\"], indent=2),\n    ]\n    return \"\\n\".join(lines)\n\ndef audit_document_diff(old_text, new_text):\n    # ... (implementation details)\n    summary = {\n        \"similarity\": similarity,\n        \"added\": added,\n        \"removed\": removed,\n        \"unchanged\": unchanged,\n        \"changed\": bool(changed),  # Backward compatibility\n    }\n    report = {\n        \"summary\": summary,\n        \"changes\": {\n            \"changed\": changed,\n            \"unchanged\": unchanged,\n        },\n    }\n    return report\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `lines` assignment in `_render` must change to use the length of `report[\"changes\"][\"changed\"]` instead of `summary['changed']`. This will ensure that"
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "_render",
+      "selector": "find:Document diff:",
+      "raw": "```python\n```python\nlines = [\n    f\"Document diff: {report['old_label']} -> {report['new_label']}\",\n    f\"similarity {summary['similarity']:.3f}; \"\n    f\"+{summary['added']} -{summary['removed']} \"\n    f\"~{len(report['changes']['changed'])} = {summary['unchanged']}\",\n]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "_render",
+      "selector": "lines:112:117",
+      "passed": true,
+      "output": "...                                                                      [100%]\n3 passed in 0.15s\n"
+    }
+  ],
+  "plan": "    assert \"+0 -0\" in identical_text\n\n\nCurrent Code:\n```python\ndef _render(report):\n    summary = report[\"summary\"]\n    lines = [\n        f\"similarity {summary['similarity']:.3f};\",\n        f\"+{summary['added']} -{summary['removed']} ~{summary['changed']} = {summary['unchanged']}\",\n        json.dumps(report[\"changes\"], indent=2),\n    ]\n    return \"\\n\".join(lines)\n\ndef audit_document_diff(old_text, new_text):\n    # ... (implementation details)\n    summary = {\n        \"similarity\": similarity,\n        \"added\": added,\n        \"removed\": removed,\n        \"unchanged\": unchanged,\n        \"changed\": bool(changed),  # Backward compatibility\n    }\n    report = {\n        \"summary\": summary,\n        \"changes\": {\n            \"changed\": changed,\n            \"unchanged\": unchanged,\n        },\n    }\n    return report\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `lines` assignment in `_render` must change to use the length of `report[\"changes\"][\"changed\"]` instead of `summary['changed']`. This will ensure that",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/version_diff.py",
+      "class_name": "",
+      "name": "_render",
+      "selector": "lines:112:117"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "...                                                                      [100%]\n3 passed in 0.10s\n",
+    "tests_passed": 3,
+    "tests_failed": 0
+  }
+}

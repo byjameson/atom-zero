@@ -183,7 +183,8 @@ def _cleanup_worktree(repo_root, worktree, branch: str) -> dict:
 
 def _metric_number(value):
     """Return a finite numeric metric, or None for anything else."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or value != value or abs(value) == float("inf")):
         return None
     return value
 

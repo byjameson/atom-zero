@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "result.write_text(\n            '{\"gate\": {\"status\": \"pass\", \"ok\": true}, '\n            '\"exact_match_rate\": Infinity, \"key_copy_rate\": NaN}',\n            encoding=\"utf-8\")\n        block = _run_adapter_curriculum(\n            command=[sys.executable, \"-c\", \"pass\"],\n            repo_root=tmp_path,\n            result_path=str(result),\n            min_exact_match=0.25,\n            min_key_copy_rate=0.25,\n            timeout=60)\n        assert block[\"returncode\"] == 0\n        assert block[\"gate_status\"] == \"pass\"\n>       assert block[\"exact_match\"] is None\nE       assert inf is None\n\ntests\\test_prepared_self_improve_metric_nonfinite_t1.py:42: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_nonfinite_metrics_are_treated_as_missing\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_curriculum_result_does_not_record_nonfinite_metrics\n2 failed, 1 passed in 0.29s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `_metric_number` function in `src/atomzero/self_improve.py` must be modified to reject non-finite floats by returning `None`. This change should be implemented in the existing `if` statement within `_metric_number`. Key edge cases include ensuring that finite integers and floats, as well as booleans and non-numeric values, maintain their current behavior while non-finite values like `Infinity`, `-Infinity`, and `NaN` are correctly treated as absent. The updated function should also ensure that the curriculum result does not record non-finite metrics, as demonstrated in the provided test case."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/self_improve.py",
+      "class_name": "",
+      "name": "_metric_number",
+      "selector": "find:not isinstance(value, (int, float))",
+      "raw": "``` ```python\n```python\nif isinstance(value, bool) or not isinstance(value, (int, float)) or not (isinstance(value, float) and value.isfinite()):\n    return None\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/self_improve.py",
+      "class_name": "",
+      "name": "_metric_number",
+      "selector": "lines:186:187",
+      "passed": false,
+      "output": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nvalue = inf\n\n    def _metric_number(value):\n        \"\"\"Return a finite numeric metric, or None for anything else.\"\"\"\n>       if isinstance(value, bool) or not isinstance(value, (int, float)) or not (isinstance(value, float) and value.isfinite()):\n                                                                                                               ^^^^^^^^^^^^^^\nE       AttributeError: 'float' object has no attribute 'isfinite'\n\nsrc\\atomzero\\self_improve.py:186: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_nonfinite_metrics_are_treated_as_missing\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_finite_and_invalid_values_keep_their_behavior\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_curriculum_result_does_not_record_nonfinite_metrics\n3 failed in 0.37s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/self_improve.py",
+      "class_name": "",
+      "name": "_metric_number",
+      "selector": "lines:186:187",
+      "raw": " The block must contain only the replacement statements for the\nselected region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No\nprose, no shell commands, no tests. When the issue requires an invalid or\nmissing-value fallback, catch ValueError and TypeError inside the replacement\nstatements and return the exact fallback value; never emit a helper def for\nparsing. Initialize each variable inside the block before use; never read a\nvariable before its first assignment.\n</pre>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/self_improve.py",
+      "class_name": "",
+      "name": "_metric_number",
+      "selector": "lines:186:187",
+      "error": "ValueError: region block does not parse: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nvalue = inf\n\n    def _metric_number(value):\n        \"\"\"Return a finite numeric metric, or None for anything else.\"\"\"\n>       if isinstance(value, bool) or not isinstance(value, (int, float)) or not (isinstance(value, float) and value.isfinite()):\n                                                                                                               ^^^^^^^^^^^^^^\nE       AttributeError: 'float' object has no attribute 'isfinite'\n\nsrc\\atomzero\\self_improve.py:186: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_nonfinite_metrics_are_treated_as_missing\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_finite_and_invalid_values_keep_their_behavior\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_curriculum_result_does_not_record_nonfinite_metrics\n3 failed in 0.43s\n",
+      "tests_passed": 0,
+      "tests_failed": 3
+    }
+  ],
+  "plan": "```\n\nThe `_metric_number` function in `src/atomzero/self_improve.py` must be modified to reject non-finite floats by returning `None`. This change should be implemented in the existing `if` statement within `_metric_number`. Key edge cases include ensuring that finite integers and floats, as well as booleans and non-numeric values, maintain their current behavior while non-finite values like `Infinity`, `-Infinity`, and `NaN` are correctly treated as absent. The updated function should also ensure that the curriculum result does not record non-finite metrics, as demonstrated in the provided test case.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/self_improve.py",
+      "class_name": "",
+      "name": "_metric_number",
+      "selector": "lines:186:187"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nvalue = inf\n\n    def _metric_number(value):\n        \"\"\"Return a finite numeric metric, or None for anything else.\"\"\"\n>       if isinstance(value, bool) or not isinstance(value, (int, float)) or not (isinstance(value, float) and value.isfinite()):\n                                                                                                               ^^^^^^^^^^^^^^\nE       AttributeError: 'float' object has no attribute 'isfinite'\n\nsrc\\atomzero\\self_improve.py:186: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_nonfinite_metrics_are_treated_as_missing\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_finite_and_invalid_values_keep_their_behavior\nFAILED tests/test_prepared_self_improve_metric_nonfinite_t1.py::test_curriculum_result_does_not_record_nonfinite_metrics\n3 failed in 0.43s\n",
+    "tests_passed": 0,
+    "tests_failed": 3
+  }
+}

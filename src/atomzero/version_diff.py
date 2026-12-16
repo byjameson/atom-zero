@@ -113,7 +113,8 @@ def _render(report: dict) -> str:
         f"Document diff: {report['old_label']} -> {report['new_label']}",
         f"similarity {summary['similarity']:.3f}; "
         f"+{summary['added']} -{summary['removed']} "
-        f"~{summary['changed']} = {summary['unchanged']}",
+        f"~{len(report['changes']['changed'])} = "
+        f"{summary['unchanged']}",
     ]
     for block in report["changes"]["added"]:
         lines.append(f"+ {block[:160]}")

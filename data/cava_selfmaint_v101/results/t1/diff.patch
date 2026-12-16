@@ -1,0 +1,32 @@
+diff --git a/src/atomzero/doc_memory.py b/src/atomzero/doc_memory.py
+index 6073109a..b2e1544a 100644
+--- a/src/atomzero/doc_memory.py
++++ b/src/atomzero/doc_memory.py
+@@ -573,13 +573,22 @@ def add_citation_source(sources: dict, hit: dict) -> dict:
+     key = str(hit.get("source", ""))
+     source = sources.get(key)
+     if source is None:
+-        source = {"source": hit.get("source", ""),
+-                  "title": hit.get("title", "")}
+-        for field in ("kind", "source_url", "teacher", "model", "verified",
+-                      "reviewer", "verified_at"):
++        source = {
++            "source": hit.get("source", ""),
++            "title": hit.get("title", ""),
++            "pages": [],
++            "sections": [],
++            "chunks": [],
++            "verified": False,
++            "reviewer": None,
++            "verified_at": None,
++            "source_url": None,
++            "kind": None,
++        }
++        sources[key] = source
++        for field in ("kind", "source_url", "teacher", "model", "verified", "reviewer", "verified_at"):
+             if field in hit:
+                 source[field] = hit[field]
+-        sources[key] = source
+     page = hit.get("page")
+     if page not in (None, ""):
+         pages = source.setdefault("pages", [])

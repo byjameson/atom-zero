@@ -1,0 +1,3 @@
+ M src/atomzero/self_improve.py
+?? ISSUE.md
+?? tests/test_prepared_self_improve_metric_nonfinite_t1.py

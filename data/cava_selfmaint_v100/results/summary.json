@@ -1,0 +1,50 @@
+{
+  "gate": "cava_selfmaint_v100",
+  "base_commit": "b20e50fc",
+  "started_at": "2026-12-16T06:09:22",
+  "wall_seconds": 168.6,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 162.8,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: region block does not parse: invalid syntax (<unknown>, line 1)"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_self_improve_metric_nonfinite_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/self_improve.py:_metric_number:find:not isinstance(value, (int, float))",
+        "--preserve",
+        "isinstance",
+        "--preserve",
+        "value",
+        "--preserve",
+        "int",
+        "--preserve",
+        "float",
+        "--preserve",
+        "None",
+        "--contract",
+        "In _metric_number, treat non-finite numeric metrics (positive or negative infinity and NaN) as absent by returning None while keeping finite ints/floats, booleans and non-numeric values unchanged. Replace only the rejection if statement."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v100\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

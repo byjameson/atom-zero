@@ -1674,3 +1674,49 @@ def test_self_code_diff_missing_line_defaults_to_zero():
     assert result["summary"]["resolved"] == 1
     assert result["ok"] is True
 
+
+def test_version_diff_render_reports_changed_block_count():
+    from atomzero.version_diff import _render, audit_document_diff
+
+    report = audit_document_diff("old text", "new text")
+    text = _render(report)
+    assert "~1 = 0" in text
+    assert "~True" not in text
+    assert "~False" not in text
+    multiple = audit_document_diff("A\n\nB", "C\n\nD")
+    assert "~2 = 0" in _render(multiple)
+    identical = audit_document_diff("A\n\nB", "A\n\nB")
+    assert "~0 = 2" in _render(identical)
+
+
+def test_self_improve_metric_number_rejects_nonfinite():
+    from atomzero.self_improve import _metric_number
+
+    assert _metric_number(float("inf")) is None
+    assert _metric_number(float("-inf")) is None
+    assert _metric_number(float("nan")) is None
+    assert _metric_number(0.25) == 0.25
+    assert _metric_number(3) == 3
+    assert _metric_number(True) is None
+    assert _metric_number("0.25") is None
+
+
+def test_doc_memory_citation_refreshes_provenance():
+    from atomzero.doc_memory import add_citation_source
+
+    sources = {}
+    add_citation_source(
+        sources, {"source": "note.txt", "title": "Note", "page": 1})
+    add_citation_source(
+        sources,
+        {"source": "note.txt", "page": 2, "verified": True,
+         "reviewer": "alice", "verified_at": "2026-01-01T00:00:00",
+         "source_url": "https://example.test/note", "kind": "teacher"})
+    row = sources["note.txt"]
+    assert row["pages"] == [1, 2]
+    assert row["verified"] is True
+    assert row["reviewer"] == "alice"
+    assert row["source_url"] == "https://example.test/note"
+    assert row["kind"] == "teacher"
+    assert row["title"] == "Note"
+

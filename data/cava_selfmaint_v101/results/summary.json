@@ -1,0 +1,51 @@
+{
+  "gate": "cava_selfmaint_v101",
+  "base_commit": "b20e50fc",
+  "started_at": "2026-12-16T06:13:31",
+  "wall_seconds": 247.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 241.0,
+      "model_calls": 4,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: collateral change: preserved region token missing: field",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_doc_memory_citation_provenance_refresh_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/doc_memory.py:add_citation_source:find:if source is None",
+        "--preserve",
+        "source",
+        "--preserve",
+        "sources",
+        "--preserve",
+        "hit",
+        "--preserve",
+        "title",
+        "--preserve",
+        "field",
+        "--contract",
+        "In add_citation_source, merge the provenance fields (kind, source_url, teacher, model, verified, reviewer, verified_at) from every hit, not only the first hit for a source, while creating the source row once, keeping the first title, and keeping page/section dedupe unchanged. Replace only the if source is None statement."
+      ],
+      "diff_lines": 32,
+      "trace": "data\\cava_selfmaint_v101\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

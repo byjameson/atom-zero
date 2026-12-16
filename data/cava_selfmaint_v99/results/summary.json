@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v99",
+  "base_commit": "b20e50fc",
+  "started_at": "2026-12-16T06:06:32",
+  "wall_seconds": 85.1,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 79.2,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_version_diff_render_changed_count_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/version_diff.py:_render:find:Document diff:",
+        "--preserve",
+        "Document",
+        "--preserve",
+        "summary",
+        "--preserve",
+        "report",
+        "--preserve",
+        "similarity",
+        "--contract",
+        "In _render, count the entries in report['changes']['changed'] for the human summary '~' field so the CLI prints the number of changed blocks instead of the summary boolean, while keeping the header, similarity, added/removed/unchanged counts, labels and JSON output unchanged. Replace only the lines assignment in _render."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v99\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
