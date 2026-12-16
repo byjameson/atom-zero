@@ -21,7 +21,7 @@ import torch.nn.functional as F
 from atomzero.transformer import Block
 
 __all__ = ["StepEncoder", "LatentPredictor", "jepa_loss", "ema_update",
-           "sigreg", "random_directions", "fit_linear_map"]
+           "sigreg", "random_directions", "fit_linear_map", "rollout_latents"]
 
 
 class StepEncoder(nn.Module):
@@ -84,6 +84,25 @@ def jepa_loss(prediction: torch.Tensor,
     if prediction.shape != target.shape:
         raise ValueError("prediction and target shapes must match")
     return F.mse_loss(prediction, target.detach())
+
+
+def rollout_latents(predictor: nn.Module, latents: torch.Tensor,
+                    steps: int = 1) -> torch.Tensor:
+    """Closed-loop latent rollout with detached feedback.
+
+    ``latents`` is a ``(B, T, K, dim)`` prefix of ground-truth blocks. The
+    predictor first runs teacher-forced; each extra pass replaces the prefix
+    with its own predictions (detached) except for the first block, so the
+    final output is trained on its own inputs without backpropagating through
+    the whole chain. ``steps=0`` is exactly one teacher-forced pass.
+    """
+    if steps < 0:
+        raise ValueError("steps must be >= 0")
+    output = predictor(latents)
+    for _ in range(steps):
+        prefix = torch.cat([latents[:, :1], output.detach()], dim=1)[:, :-1]
+        output = predictor(prefix)
+    return output
 
 
 @torch.no_grad()

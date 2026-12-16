@@ -124,6 +124,15 @@ a constant representation at this scale because the step decoder and answer
 loss already ground the latents. A proper collapse metric and several seeds are
 needed before reading anything into these differences.
 
+### Closed-loop rollout
+
+`rollout_latents` (in `src/atomzero/jepa.py`) feeds the predictor's own
+predictions back as prefix (detached), the StepJEPA-style remedy for exposure
+bias. JEPA with the step decoder, 4000 steps, one seed: depth 4 falls from
+0.1484 (no rollout) to 0.0762 with two rollout passes. Detached feedback did not
+help at this scale either; end-to-end rollout gradients and more seeds are the
+next thing to try.
+
 ## Next steps
 
 1. Add a small causal LM backbone and step-segmented traces, then replicate a
@@ -173,6 +182,48 @@ What it teaches this project: do not spend learned capacity on dynamics you
 can compute exactly; keep the learned model for the interaction. That is the
 same reason the gate harness keeps its deterministic checks separate from the
 model under test.
+
+## The JEPA landscape (2026)
+
+Grouped by what each family changes:
+
+- **Core latent-prediction backbones:** I-JEPA (masked image blocks),
+  V-JEPA / V-JEPA 2 / V-JEPA 2.1 (video, action-conditioned planning),
+  MC-JEPA (motion + content), CNN-JEPA, C-JEPA, Causal-JEPA (object-level
+  masks, counterfactuals), DSeq-JEPA.
+- **Language and multimodal:** LLM-JEPA (a latent JEPA objective next to
+  next-token prediction), VL-JEPA (predicts text embeddings, decodes
+  selectively), JEPA-T, TI-JEPA, BERT-JEPA, U-JEPA, TextCond-JEPA.
+- **Sequential, control and embodied world models:** DINO-WM, LeWM (15M,
+  SIGReg), INTACT (search-free intent-to-action), H-JEPA (hierarchy),
+  FlexiWorld, EgoExoWM (agent/environment factorization), seq-JEPA, ACT-JEPA,
+  TS-JEPA.
+- **Domain-specific:** ECG-JEPA, Signal-JEPA, HEP-JEPA, Audio-JEPA, Stem-JEPA,
+  3D-JEPA, Point-JEPA, SAR-JEPA.
+- **Reasoning:** StepJEPA (step-level latent reasoning in language models),
+  Platonic Reasoning (text JEPA aligned to a frozen modality anchor).
+- **Anti-collapse and theory:** EMA + stop-gradient (BYOL/I-JEPA), VICReg,
+  SIGReg (LeJEPA), Var-JEPA (variational KL), Sub-JEPA, VISReg, Weak-SIGReg,
+  SPHERE-JEPA, SADL (supply-demand mechanism), CWM (counterfactual residual
+  reuse).
+
+## Our JEPA design
+
+What a JEPA for Atom Zero should be, given this machine:
+
+1. **Text-first and step-level.** Language is the product surface, so the unit
+   of prediction is a logical step encoded as K latent slots (StepJEPA), not a
+   pixel patch.
+2. **Small.** 14M-50M parameters, trainable on the RTX 3050 in minutes; the
+   comparison in `research/jepa_vs_lm.py` is the current yardstick.
+3. **Explicit anti-collapse.** SIGReg is implemented; a SADL-style one-sided
+   regularizer and a variance/covariance term are the natural next additions,
+   with a collapse metric reported for every run.
+4. **Deterministic, testable modules.** Everything lives in
+   `src/atomzero/jepa.py` with unit tests; no hidden heuristics.
+5. **Honest evaluation.** Equal-budget token-LM and no-JEPA controls, several
+   seeds, depth extrapolation, and no capability claim from a single run. The
+   first comparison is negative; that is the starting point, not the verdict.
 
 ## Sources
 

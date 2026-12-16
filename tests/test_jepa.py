@@ -3,7 +3,7 @@ import torch
 
 from atomzero.jepa import (
     LatentPredictor, StepEncoder, ema_update, fit_linear_map, jepa_loss,
-    random_directions, sigreg)
+    random_directions, rollout_latents, sigreg)
 
 torch.manual_seed(0)
 
@@ -112,3 +112,27 @@ def test_fit_linear_map_rejects_bad_shapes():
         fit_linear_map(torch.randn(3, 2), torch.randn(4, 2))
     with pytest.raises(ValueError):
         fit_linear_map(torch.randn(0, 2), torch.randn(0, 2))
+
+
+def test_rollout_latents_zero_steps_is_the_direct_pass():
+    torch.manual_seed(3)
+    predictor = LatentPredictor(16, slots=2, heads=4)
+    latents = torch.randn(2, 5, 2, 16)
+    assert torch.allclose(
+        rollout_latents(predictor, latents, steps=0), predictor(latents))
+
+
+def test_rollout_latents_feeds_back_predictions():
+    torch.manual_seed(4)
+    predictor = LatentPredictor(16, slots=2, heads=4)
+    latents = torch.randn(2, 5, 2, 16)
+    direct = predictor(latents)
+    rolled = rollout_latents(predictor, latents, steps=2)
+    assert rolled.shape == latents.shape
+    assert not torch.allclose(rolled, direct)
+
+
+def test_rollout_latents_rejects_negative_steps():
+    with pytest.raises(ValueError):
+        rollout_latents(
+            LatentPredictor(8, slots=1), torch.randn(1, 3, 1, 8), steps=-1)

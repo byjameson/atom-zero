@@ -104,9 +104,13 @@ class JEPAModel(nn.Module):
         self.readout = nn.Linear(dim, STATES)
         self.step_decoder = nn.Linear(dim, STATES)
 
-    def forward(self, tokens):
+    def forward(self, tokens, rollout: int = 0):
         h = self.trunk(tokens)
-        predicted = self.ln(self.out(self.predictor(h)))
+        predicted = self.predictor(h)
+        for _ in range(max(0, int(rollout))):
+            prefix = torch.cat([h[:, :1], predicted.detach()], dim=1)[:, :-1]
+            predicted = self.predictor(prefix)
+        predicted = self.ln(self.out(predicted))
         return {"hidden": h, "predicted": predicted,
                 "decoded": self.step_decoder(predicted),
                 "answer": self.readout(h[:, -1])}
@@ -141,7 +145,8 @@ def train(kind, seed, args, device):
     last = None
     for step in range(args.steps):
         tokens, states = make_batch(args.batch, args.depth, device)
-        out = model(tokens)
+        out = (model(tokens, rollout=args.rollout)
+               if kind == "jepa" else model(tokens))
         answer_loss = F.cross_entropy(out["answer"], states[:, -1])
         if kind == "lm":
             aux = F.cross_entropy(
@@ -198,6 +203,7 @@ def main(argv=None) -> int:
                         help="train the JEPA step decoder on predicted latents")
     parser.add_argument("--seeds", type=int, default=2)
     parser.add_argument("--kinds", default="lm,jepa")
+    parser.add_argument("--rollout", type=int, default=0)
     parser.add_argument("--eval-depths", type=int, nargs="+",
                         default=[4, 8, 12])
     parser.add_argument("--json", action="store_true")
