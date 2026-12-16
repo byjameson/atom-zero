@@ -1,0 +1,139 @@
+"""Tests for the deterministic defect scanner."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+
+from atomzero.defect_scan import (  # noqa: E402
+    duplicate_dict_keys, regex_group_overreads, scan_paths, scan_source)
+
+
+DUP_SOURCE = '''
+def audit():
+    changed = True
+    return {
+        "summary": {
+            "changed": len([1, 2]),
+            "unchanged": 0,
+            "changed": changed,
+        },
+    }
+'''
+
+
+def test_duplicate_dict_key_is_reported():
+    findings = duplicate_dict_keys(DUP_SOURCE)
+    assert len(findings) == 1
+    assert findings[0]["kind"] == "duplicate_dict_key"
+    assert findings[0]["key"] == "changed"
+
+
+def test_unique_keys_produce_no_finding():
+    source = 'X = {"a": 1, "b": 2}\n'
+    assert duplicate_dict_keys(source) == []
+
+
+def test_computed_keys_are_ignored():
+    source = 'key = "a"\nX = {key: 1, "b": 2}\n'
+    assert duplicate_dict_keys(source) == []
+
+
+OVERREAD_SOURCE = r'''
+def _arithmetic(low):
+    for pattern in (
+        r"\b(\d+)\s+parts?\s+each\b",
+        r"\b(\d+)\s+trays?\s+hold\s+(\d+)\s+parts?\b",
+    ):
+        match = re.search(pattern, low)
+        if match:
+            first, second = int(match.group(1)), int(match.group(2))
+            return first * second
+'''
+
+
+def test_regex_group_overread_is_reported():
+    findings = regex_group_overreads(OVERREAD_SOURCE)
+    assert len(findings) == 1
+    assert findings[0]["kind"] == "regex_group_overread"
+    assert findings[0]["groups"] == 1
+    assert findings[0]["reads"] == 2
+    assert "parts?\\s+each" in findings[0]["pattern"]
+
+
+def test_two_group_patterns_are_clean():
+    source = r'''
+def f(low):
+    for pattern in (r"(\d+)\s+and\s+(\d+)",):
+        match = re.search(pattern, low)
+        if match:
+            return int(match.group(1)) * int(match.group(2))
+'''
+    assert regex_group_overreads(source) == []
+
+
+def test_loop_without_group_reads_is_clean():
+    source = r'''
+def f(low):
+    for pattern in (r"(\d+)",):
+        match = re.search(pattern, low)
+        if match:
+            return int(match.group(1))
+'''
+    assert regex_group_overreads(source) == []
+
+
+def test_broken_pattern_is_reported_as_compile_error():
+    source = r'''
+def f(low):
+    for pattern in (r"(\d+", r"(\d+)\s+(\d+)"):
+        match = re.search(pattern, low)
+        if match:
+            return int(match.group(1)) * int(match.group(2))
+'''
+    findings = regex_group_overreads(source)
+    kinds = [item["kind"] for item in findings]
+    assert kinds == ["regex_compile_error"]
+
+
+def test_scan_source_tags_path_and_check():
+    findings = scan_source(DUP_SOURCE, "pkg/mod.py")
+    assert findings[0]["path"] == "pkg/mod.py"
+    assert findings[0]["check"] == "duplicate_dict_keys"
+    assert isinstance(findings[0]["line"], int)
+
+
+def test_scan_paths_skips_unparsable_files(tmp_path):
+    good = tmp_path / "good.py"
+    good.write_text("X = {'a': 1, 'a': 2}\n", encoding="utf-8")
+    bad = tmp_path / "bad.py"
+    bad.write_text("def broken(:\n", encoding="utf-8")
+    report = scan_paths(tmp_path)
+    assert report["scanned"] == 2
+    assert len(report["findings"]) == 1
+    assert report["findings"][0]["path"].endswith("good.py")
+    assert len(report["skipped"]) == 1
+    assert report["skipped"][0]["path"].endswith("bad.py")
+
+
+def test_cli_prints_json_and_returns_zero_for_clean_tree(tmp_path):
+    clean = tmp_path / "clean.py"
+    clean.write_text("X = {'a': 1}\n", encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-m", "atomzero.defect_scan", str(clean)],
+        capture_output=True, text=True, encoding="utf-8",
+        cwd=str(REPO / "src"))
+    assert proc.returncode == 0
+    report = json.loads(proc.stdout)
+    assert report["findings"] == []
+
+
+@pytest.mark.parametrize("path", ["src/atomzero"])
+def test_current_tree_has_no_duplicate_keys(path):
+    report = scan_paths(REPO / path)
+    kinds = [item["kind"] for item in report["findings"]]
+    assert "duplicate_dict_key" not in kinds
