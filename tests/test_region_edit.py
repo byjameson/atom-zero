@@ -269,6 +269,21 @@ def test_prompts_require_inline_parse_fallback_without_helper_def():
     assert "never emit a helper def for parsing" in flat
     assert "When parsing values, catch ValueError and TypeError" in prompt
     assert "If parsing can fail on invalid input, catch ValueError and TypeError" in prompt
+    assert "Initialize each variable inside the block" in flat
+
+
+def test_region_prompt_adds_unbound_local_hint():
+    from research.cava_function_agent import build_prompt
+    prompt = build_prompt(
+        "replace_region", "m.py", "f", "", "issue", "plan", "tests",
+        "Selected region to replace:\nwhile i < n:\n    i += 1",
+        "UnboundLocalError: cannot access local variable 'quote'",
+        selector="find:while i < n:", preserve=("i", "n"),
+        previous="while i < n:\n    if quote:\n        i += 1",
+        previous_rejected=False)
+    flat = " ".join(prompt.split())
+    assert "read a local variable before assigning it" in flat
+    assert "Initialize every new variable before the loop" in flat
 
 
 def test_region_lines_selector_supports_repair_reanchoring(tmp_path):

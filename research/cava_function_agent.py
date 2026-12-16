@@ -53,7 +53,8 @@ prose, no shell commands, no tests. You may include a local import statement
 inside the block only when it is needed and not already available. When the
 issue requires an invalid or missing-value fallback, catch ValueError and
 TypeError inside the replacement statements and return the exact fallback value;
-never emit a helper def for parsing."""
+never emit a helper def for parsing. Initialize each variable inside the block
+before use; never read a variable before its first assignment."""
 
 PLAN_PROMPT = """You are planning one repository change. Read the issue, the
 failing tests and the current code, then answer with 2-4 short sentences: what
@@ -933,6 +934,12 @@ def build_prompt(action: str, path: str, name: str, class_name: str,
             "or expressions. If parsing can fail on invalid input, catch "
             "ValueError and TypeError and return the contract's exact "
             "fallback instead of letting it raise.\n"
+        )
+    if "UnboundLocalError" in error:
+        repair_hint += (
+            "Repair hint: the previous block read a local variable before "
+            "assigning it. Initialize every new variable before the loop or "
+            "branch that uses it.\n"
         )
     helper_block = ""
     if helper_source.strip():
