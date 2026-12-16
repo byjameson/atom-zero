@@ -217,9 +217,11 @@ What a JEPA for Atom Zero should be, given this machine:
    pixel patch.
 2. **Small.** 14M-50M parameters, trainable on the RTX 3050 in minutes; the
    comparison in `research/jepa_vs_lm.py` is the current yardstick.
-3. **Explicit anti-collapse.** SIGReg is implemented; a SADL-style one-sided
-   regularizer and a variance/covariance term are the natural next additions,
-   with a collapse metric reported for every run.
+3. **Explicit anti-collapse.** SIGReg and the VICReg variance/covariance terms
+   are both implemented (`sigreg`, `vicreg_terms`) and selectable in the
+   comparison with `--regularizer {sigreg,vicreg,none}`; a SADL-style
+   one-sided regularizer is the natural next addition, with a collapse metric
+   reported for every run.
 4. **Deterministic, testable modules.** Everything lives in
    `src/atomzero/jepa.py` with unit tests; no hidden heuristics.
 5. **Honest evaluation.** Equal-budget token-LM and no-JEPA controls, several
