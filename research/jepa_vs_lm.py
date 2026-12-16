@@ -1,0 +1,222 @@
+"""Equal-budget comparison: JEPA latent prediction vs token prediction.
+
+Both models share the same causal transformer trunk over the token sequence
+``[s0, o1, ..., oT]`` and the same final readout. The only difference is the
+auxiliary objective:
+
+- ``lm``: per-step cross-entropy on the state token at every step;
+- ``jepa``: predict the next step's stopped trunk representation with an MSE
+  transition loss, plus SIGReg isotropy regularization on the representations.
+
+The task composes affine maps on a 32-state ring
+(``s -> (a s + b) mod 32``), so the model must track the state through the
+operation sequence. Evaluation checks exact final-state accuracy at the
+training depth and at deeper unseen depths.
+
+Both models are trained on identical batches for identical steps; parameter
+counts are reported and kept within a few percent.
+
+    python research/jepa_vs_lm.py --steps 1500 --seeds 2 --json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import torch  # noqa: E402
+import torch.nn as nn  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+
+from atomzero.jepa import sigreg  # noqa: E402
+from atomzero.transformer import Block  # noqa: E402
+
+STATES = 32
+MAPS = ((1, 3), (3, 1), (5, 7), (7, -1))
+VOCAB = STATES + len(MAPS)
+A = torch.tensor([pair[0] for pair in MAPS])
+B = torch.tensor([pair[1] for pair in MAPS])
+
+
+def apply_ops(start: torch.Tensor, ops: torch.Tensor) -> torch.Tensor:
+    """(B,) start and (B, T) op ids -> (B, T+1) states."""
+    states = [start]
+    for step in range(ops.shape[1]):
+        previous = states[-1]
+        a = A.to(previous.device)[ops[:, step]]
+        b = B.to(previous.device)[ops[:, step]]
+        states.append((a * previous + b) % STATES)
+    return torch.stack(states, dim=1)
+
+
+def make_batch(batch: int, depth: int, device):
+    start = torch.randint(0, STATES, (batch,), device=device)
+    ops = torch.randint(0, len(MAPS), (batch, depth), device=device)
+    states = apply_ops(start, ops)
+    tokens = torch.cat([start.unsqueeze(1), ops + STATES], dim=1)
+    return tokens, states
+
+
+class Trunk(nn.Module):
+    def __init__(self, dim: int, layers: int, heads: int, ff: int):
+        super().__init__()
+        self.embed = nn.Embedding(VOCAB, dim)
+        self.blocks = nn.ModuleList(
+            [Block(dim, heads, ff) for _ in range(layers)])
+        self.ln = nn.LayerNorm(dim)
+
+    def forward(self, tokens):
+        length = tokens.shape[1]
+        mask = torch.triu(
+            torch.full((length, length), float("-inf"), device=tokens.device),
+            diagonal=1)
+        h = self.embed(tokens)
+        for block in self.blocks:
+            h = block(h, mask)
+        return self.ln(h)
+
+
+class LMModel(nn.Module):
+    def __init__(self, dim, layers, heads, ff):
+        super().__init__()
+        self.trunk = Trunk(dim, layers, heads, ff)
+        self.step_head = nn.Linear(dim, STATES)
+        self.readout = nn.Linear(dim, STATES)
+
+    def forward(self, tokens):
+        h = self.trunk(tokens)
+        return {"hidden": h, "steps": self.step_head(h),
+                "answer": self.readout(h[:, -1])}
+
+
+class JEPAModel(nn.Module):
+    def __init__(self, dim, layers, heads, ff):
+        super().__init__()
+        self.trunk = Trunk(dim, layers, heads, ff)
+        self.predictor = Block(dim, heads, ff)
+        self.out = nn.Linear(dim, dim)
+        self.ln = nn.LayerNorm(dim)
+        self.readout = nn.Linear(dim, STATES)
+
+    def forward(self, tokens):
+        h = self.trunk(tokens)
+        predicted = self.ln(self.out(self.predictor(h)))
+        return {"hidden": h, "predicted": predicted,
+                "answer": self.readout(h[:, -1])}
+
+
+def count(model):
+    return sum(p.numel() for p in model.parameters())
+
+
+def evaluate(model, kind, depth, device, samples=512):
+    model.eval()
+    with torch.no_grad():
+        tokens, states = make_batch(samples, depth, device)
+        out = model(tokens)
+        prediction = out["answer"].argmax(dim=-1)
+        accuracy = (prediction == states[:, -1]).float().mean().item()
+    model.train()
+    return round(accuracy, 4)
+
+
+def train(kind, seed, args, device):
+    torch.manual_seed(seed)
+    generator = torch.Generator().manual_seed(seed)
+    if kind == "lm":
+        model = LMModel(args.dim, args.layers, args.heads, args.ff).to(device)
+    else:
+        model = JEPAModel(
+            args.dim, max(1, args.layers - 1), args.heads, args.ff).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr,
+                                  weight_decay=0.01)
+    started = time.time()
+    last = None
+    for step in range(args.steps):
+        tokens, states = make_batch(args.batch, args.depth, device)
+        out = model(tokens)
+        answer_loss = F.cross_entropy(out["answer"], states[:, -1])
+        if kind == "lm":
+            aux = F.cross_entropy(
+                out["steps"].reshape(-1, STATES), states.reshape(-1))
+        else:
+            aux = (F.mse_loss(out["predicted"][:, :-1],
+                              out["hidden"][:, 1:].detach())
+                   + args.sigreg_weight * sigreg(
+                       out["hidden"].reshape(-1, args.dim))
+                   + args.sigreg_weight * sigreg(
+                       out["predicted"].reshape(-1, args.dim)))
+        loss = answer_loss + aux
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        last = float(loss.detach())
+    elapsed = time.time() - started
+    result = {
+        "kind": kind,
+        "seed": seed,
+        "params": count(model),
+        "final_loss": round(last, 4),
+        "seconds": round(elapsed, 2),
+        "accuracy": {
+            f"depth_{depth}": evaluate(model, kind, depth, device)
+            for depth in args.eval_depths
+        },
+    }
+    return result
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--steps", type=int, default=1500)
+    parser.add_argument("--batch", type=int, default=64)
+    parser.add_argument("--depth", type=int, default=4)
+    parser.add_argument("--dim", type=int, default=384)
+    parser.add_argument("--layers", type=int, default=8)
+    parser.add_argument("--heads", type=int, default=8)
+    parser.add_argument("--ff", type=int, default=1536)
+    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--sigreg-weight", type=float, default=0.1)
+    parser.add_argument("--seeds", type=int, default=2)
+    parser.add_argument("--eval-depths", type=int, nargs="+",
+                        default=[4, 8, 12])
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    runs = []
+    for seed in range(args.seeds):
+        for kind in ("lm", "jepa"):
+            run = train(kind, seed, args, device)
+            print(json.dumps(run), flush=True)
+            runs.append(run)
+
+    summary = {}
+    for kind in ("lm", "jepa"):
+        rows = [run for run in runs if run["kind"] == kind]
+        summary[kind] = {
+            "params": rows[0]["params"],
+            "seconds": round(sum(run["seconds"] for run in rows)
+                             / len(rows), 2),
+            "accuracy": {
+                key: round(sum(run["accuracy"][key] for run in rows)
+                           / len(rows), 4)
+                for key in rows[0]["accuracy"]
+            },
+        }
+    gap = abs(summary["lm"]["params"] - summary["jepa"]["params"]) / max(
+        1, summary["lm"]["params"])
+    report = {"device": str(device), "steps": args.steps,
+              "train_depth": args.depth, "summary": summary,
+              "param_gap": round(gap, 4)}
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
