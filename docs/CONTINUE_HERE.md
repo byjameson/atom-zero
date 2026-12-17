@@ -41,15 +41,18 @@
    yeniden baslatilabilir.
 
 ## Agent kolunda dogrulanmis bulgular (subagent + bagimsiz dogrulama)
-- v151 adayi: `_research` belge hafizasi yokken `ValueError` firlatiyordu; duzeltildi
-  (artik normal cevap donuyor) + regresyon testi.
-- Cozulmemis, dogrulanmis uc kusur:
-  1. Basarisiz bir onizleme (`delete task 99`) eski bekleyen silmeyi temizlemiyor;
-     sonraki `confirm task delete` yanlis gorevi siliyor
-     (`_preview_delete_task`, `_preview_tag_rename`, `_preview_tag_delete`).
-  2. `confirm plan` sirasinda `add_task`/`save` hatasi `chat()`'ten kaciyor; plan
-     tuketilmis, gorevler kismen uygulanmis oluyor (atomik degil).
-  3. `tag audit action delete extra` fazladan kelimeyi etiket filtresi sayiyor.
+- `_research` belge hafizasi yokken `ValueError` firlatiyordu; duzeltildi
+  (`d4e94157`).
+- Basarisiz onizleme eski bekleyen aksiyonu birakiyordu; `tag audit` fazladan
+  kelimeyi filtre saniyordu; `confirm plan` atomik degildi: hepsi duzeltildi
+  (`350ac9df`, `d56e55f4`) + regresyon testleri.
+- `skills.py`: sablon yer tutucularinin yeniden ikamesi ve string boolean'larin
+  ters cevrilmesi duzeltildi (`2e048faf`). Kalan dogrulanmis adaylar:
+  1. `execute_chain`: `{query}` icermeyen adim prompt'una onceki cevap
+     aktarilmiyor (sessiz kayip).
+  2. `SkillRegistry.match`: `_compiled` anahtarini ve `enabled` alanini
+     varsayiyor; `SkillRegistry(registry.list()).match(...)` KeyError veriyor.
+  3. `skills` CLI hata yollarinda exit 0 / "ok": true donduruyor.
 
 ## Temizlik (kapanmadan once)
 - Arka plan JEPA kosusu durduruldu (sonuc uretmeden).
