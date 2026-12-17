@@ -275,8 +275,13 @@ def _infer_lora_config(model: nn.Module) -> dict:
             group = "mlp"
         else:
             continue
-        found.setdefault(group, (module.r, int(round(
-            module.scaling * module.r))))
+        geometry = (module.r, int(round(module.scaling * module.r)))
+        previous = found.get(group)
+        if previous is not None and previous != geometry:
+            raise ValueError(
+                f"{group} LoRA geometry differs between modules: "
+                f"{previous} and {geometry}")
+        found[group] = geometry
     r_attn, alpha_attn = found.get("attn", (0, 0))
     r_mlp, alpha_mlp = found.get("mlp", (0, 0))
     config = {"r_attn": r_attn, "alpha_attn": alpha_attn,

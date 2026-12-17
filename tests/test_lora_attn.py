@@ -245,3 +245,19 @@ def test_apply_lora_with_all_zero_ranks_keeps_the_model_trainable():
     apply_lora(model, r_attn=0, r_mlp=0, r_qkv=0)
     assert [parameter.requires_grad
             for parameter in model.parameters()] == before
+
+
+def test_lora_config_rejects_mixed_geometry():
+    import pytest
+    import torch
+
+    from atomzero.lora import LoRALinear, _infer_lora_config
+
+    linear = torch.nn.Linear(4, 4)
+    attn = torch.nn.Module()
+    attn.add_module("q_proj", LoRALinear(linear, 2, 4))
+    attn.add_module("k_proj", LoRALinear(linear, 2, 8))
+    model = torch.nn.Module()
+    model.add_module("attn", attn)
+    with pytest.raises(ValueError):
+        _infer_lora_config(model)
