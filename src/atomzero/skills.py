@@ -23,6 +23,7 @@ import argparse
 import copy
 import json
 import re
+import sys
 from pathlib import Path
 
 from atomzero import __version__
@@ -224,7 +225,8 @@ def execute_skill(skill: dict, query: str, docs=None,
     try:
         answer = generator(prompt)
     except Exception as exc:
-        return {"reply": f"Skill provider failed: {exc}", **base}
+        return {"reply": f"Skill provider failed: {exc}", "provider_error":
+                str(exc), **base}
     if not answer:
         return {"reply": f"Skill '{skill['name']}' returned no answer.",
                 **base}
@@ -314,6 +316,7 @@ def execute_chain(registry, steps, query: str, docs=None, generator=None,
             "query": step_query,
             "reply": result.get("reply", ""),
             "provider_called": bool(result.get("provider_called")),
+            "provider_error": result.get("provider_error", ""),
             "sources": result.get("sources", []),
             "evidence": result.get("evidence", []),
         })
@@ -325,6 +328,9 @@ def execute_chain(registry, steps, query: str, docs=None, generator=None,
         "sources": sources,
         "evidence": evidence,
         "provider_calls": provider_calls,
+        "provider_error": next(
+            (step["provider_error"] for step in reversed(results)
+             if step["provider_error"]), ""),
         "carry_context": bool(carry_context),
         "weights_changed": False,
     }
@@ -410,6 +416,16 @@ def execute_chain_recipe(recipe: dict, query: str, skill_registry,
     return result
 
 
+def _emit(result: dict) -> int:
+    """Print one CLI result, failing when the provider failed."""
+    error = str(result.get("provider_error", "") or "")
+    payload = {"ok": not error, **result}
+    if error:
+        payload["error"] = error
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0 if not error else 1
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="atomzero-skills",
@@ -452,6 +468,10 @@ def main(argv=None) -> int:
     recipe.add_argument("--provider-label", default="openai-compatible")
     recipe.add_argument("--provider-timeout", type=int, default=60)
     args = parser.parse_args(argv)
+    if (args.cmd in ("run", "chain", "recipe")
+            and args.provider_url and not args.provider_model):
+        print("warning: --provider-url is ignored without "
+              "--provider-model", file=sys.stderr)
     try:
         registry = SkillRegistry.from_dir(args.dir)
     except SkillError as exc:
@@ -508,9 +528,7 @@ def main(argv=None) -> int:
                 print(json.dumps({"ok": False, "error": str(exc)},
                                  indent=2))
                 return 1
-            print(json.dumps({"ok": True, **result}, indent=2,
-                             ensure_ascii=False))
-            return 0
+            return _emit(result)
         finally:
             if docs is not None:
                 docs.close()
@@ -539,9 +557,7 @@ def main(argv=None) -> int:
                 print(json.dumps({"ok": False, "error": str(exc)},
                                  indent=2))
                 return 1
-            print(json.dumps({"ok": True, **result}, indent=2,
-                             ensure_ascii=False))
-            return 0
+            return _emit(result)
         finally:
             if docs is not None:
                 docs.close()
@@ -574,9 +590,7 @@ def main(argv=None) -> int:
                 print(json.dumps({"ok": False, "error": str(exc)},
                                  indent=2))
                 return 1
-            print(json.dumps({"ok": True, **result}, indent=2,
-                             ensure_ascii=False))
-            return 0
+            return _emit(result)
         finally:
             if docs is not None:
                 docs.close()

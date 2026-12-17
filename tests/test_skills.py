@@ -361,3 +361,37 @@ def test_chain_carries_context_into_a_prompt_without_query():
     ])
     result = execute_chain(registry, ["a", "b"], "hello")
     assert "A: hello" in result["steps"][1]["reply"]
+
+
+def test_cli_provider_failure_exits_nonzero(tmp_path, capsys):
+    import json as _json
+
+    from atomzero.skills import main
+
+    directory = tmp_path / "skills"
+    directory.mkdir()
+    (directory / "y.json").write_text(_json.dumps({
+        "name": "y", "triggers": ["hello"], "prompt": "P: {query}"}),
+        encoding="utf-8")
+    code = main(["--dir", str(directory), "run", "y", "hello",
+                 "--provider-url", "http://127.0.0.1:1/v1",
+                 "--provider-model", "m", "--provider-timeout", "2"])
+    assert code == 1
+    payload = _json.loads(capsys.readouterr().out)
+    assert payload["ok"] is False
+    assert payload["error"]
+
+
+def test_cli_success_exits_zero(tmp_path, capsys):
+    import json as _json
+
+    from atomzero.skills import main
+
+    directory = tmp_path / "skills"
+    directory.mkdir()
+    (directory / "x.json").write_text(_json.dumps({
+        "name": "x", "triggers": ["hello"], "prompt": "P: {query}",
+        "provider": False}), encoding="utf-8")
+    assert main(["--dir", str(directory), "run", "x", "hello"]) == 0
+    payload = _json.loads(capsys.readouterr().out)
+    assert payload["ok"] is True
