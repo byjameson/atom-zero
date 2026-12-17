@@ -65,7 +65,7 @@ def _markdown_blocks(text: str) -> list[dict]:
             current.append(line)
             continue
         heading = (None if in_fence
-                   else re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line))
+                   else re.match(r"^(#{1,6})\s+(.+?)(?:\s+#+)?\s*$", line))
         if heading:
             flush()
             section = heading.group(2).strip()

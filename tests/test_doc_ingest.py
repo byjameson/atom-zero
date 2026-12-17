@@ -372,3 +372,10 @@ def test_svg_title_does_not_pollute_the_document_title():
     html = (b"<html><head><title>Real</title></head><body>"
             b"<svg><title>icon</title></svg><p>Body text</p></body></html>")
     assert extract_bytes("p.html", html)["title"] == "Real"
+
+
+def test_markdown_heading_keeps_a_trailing_hash_without_space():
+    from atomzero.doc_ingest import extract_bytes
+
+    blocks = extract_bytes("x.md", b"# C#\n\nbody text")["blocks"]
+    assert blocks[0]["section"] == "C#"
