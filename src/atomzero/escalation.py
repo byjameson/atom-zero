@@ -342,6 +342,9 @@ def _decision_fields(decision) -> tuple[str, str]:
         if key in data and data[key] is not False:
             raise ValueError(
                 f"decision.{key} must be false; the router changes nothing")
+    if route == AGENT and data.get("requires_human") is not True:
+        raise ValueError(
+            "decision.requires_human must be true for an agent handoff")
     return route, reason
 
 
@@ -504,7 +507,7 @@ def _read_json(path: str, stdin_state: dict):
         if stdin_state["used"]:
             raise ValueError("stdin can only be read once")
         stdin_state["used"] = True
-        raw = sys.stdin.read()
+        raw = sys.stdin.read().lstrip("\ufeff")
         label = "stdin"
     else:
         raw = Path(path).read_text(encoding="utf-8-sig")

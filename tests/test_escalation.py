@@ -503,3 +503,25 @@ def test_cli_human_output(tmp_path, capsys):
     assert "external_call: false" in captured.out
     assert "auto_apply: false" in captured.out
     assert "weights_changed: false" in captured.out
+
+
+def test_agent_handoff_requires_the_human_gate():
+    from atomzero.escalation import record_escalation
+
+    with pytest.raises(ValueError):
+        record_escalation(
+            [], {"route": "agent", "reason_code": "bounded_code_handoff",
+                "requires_human": False},
+            outcome="success", now="2026-01-01T00:00:00Z")
+
+
+def test_stdin_accepts_a_utf8_bom(monkeypatch):
+    import io
+    import json
+
+    from atomzero.escalation import main
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(
+        "﻿" + json.dumps({"kind": "answer", "confidence": 0.9,
+                              "privacy": "public"})))
+    assert main(["--task-json", "-", "--json"]) == 0
