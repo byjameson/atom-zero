@@ -1239,6 +1239,29 @@ def test_agent_can_cancel_plan(tmp_path):
     docs.close()
 
 
+def test_agent_confirm_plan_rolls_back_on_save_failure(tmp_path):
+    docs = DocMemory(tmp_path / "docs.db")
+    docs.add_text("notes/warranty.txt",
+                  "The warranty period is 24 months.", title="Warranty")
+    agent = AgentSession("s-plan-3", tmp_path / "memory.json", docs=docs)
+    agent.chat("plan goal prepare the warranty page")
+    original = agent.human.save
+    calls = {"n": 0}
+
+    def flaky_save():
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise OSError("disk full")
+        return original()
+
+    agent.human.save = flaky_save
+    reply = agent.chat("confirm plan")
+    assert "still pending" in reply["reply"]
+    assert agent.human.data["tasks"] == []
+    assert agent.pending_plan is not None
+    docs.close()
+
+
 def test_agent_plan_confirmation_applies_previewed_tasks(
         tmp_path, monkeypatch):
     docs = DocMemory(tmp_path / "docs.db")

@@ -1616,10 +1616,25 @@ class AgentSession:
                     "tool_calls": [], "sources": [], "evidence": [],
                 }
             sources, evidence = self._plan_evidence(pending)
+            tasks_before = list(self.human.data.get("tasks", []))
             created = []
-            for text in suggested[:3]:
-                task_id = self.human.add_task(text)
-                created.append({"id": task_id, "text": text})
+            try:
+                for text in suggested[:3]:
+                    task_id = self.human.add_task(text)
+                    created.append({"id": task_id, "text": text})
+            except Exception as exc:
+                self.human.data["tasks"] = tasks_before
+                try:
+                    self.human.save()
+                except Exception:
+                    pass
+                self.pending_plan = pending
+                return {
+                    "reply": ("Could not create the planned tasks: "
+                              f"{exc}. The plan is still pending."),
+                    "tool_calls": [], "sources": sources,
+                    "evidence": evidence,
+                }
             lines = [f"Created {len(created)} task(s) from the plan:"]
             lines.extend(
                 f"- {item['id']}: {item['text']}" for item in created)
