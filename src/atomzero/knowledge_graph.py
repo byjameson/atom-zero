@@ -286,7 +286,7 @@ def entity_sources(docs, entity: str, limit: int = 10) -> dict:
         })
         if len(sources) >= limit:
             break
-    graph = build_graph(docs, limit_chunks=1000, max_entities=200)
+    graph = build_graph(docs, limit_chunks=5000, max_entities=200)
     connections = [
         edge for edge in graph["edges"]
         if entity.lower() in (edge["source"].lower(),

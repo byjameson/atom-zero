@@ -128,3 +128,14 @@ def test_build_graph_is_deterministic_and_keeps_codes():
     ids = [node["id"] for node in graph["nodes"]]
     assert "l-7781" in ids
     assert ids == [node["id"] for node in build_graph(docs)["nodes"]]
+
+
+def test_connections_use_the_same_window_as_sources():
+    from atomzero.knowledge_graph import entity_sources
+
+    chunks = [{"chunk": f"Turkey is Hub{i}", "source": f"s{i}"}
+              for i in range(1000)]
+    chunks.append({"chunk": "Ankara is Turkey", "source": "late"})
+    result = entity_sources(_StubDocs(chunks), "Ankara")
+    assert result["matched_chunks"] == 1
+    assert result["connections"]
