@@ -736,3 +736,16 @@ def test_summarize_collection_and_cli(tmp_path, capsys):
     output = json.loads(capsys.readouterr().out)
     assert "L-7781" in output["text"]
     assert output["source_prefix"] == "notes/"
+
+
+def test_failed_add_blocks_keeps_the_old_source(tmp_path):
+    mem = DocMemory(tmp_path / "docs.db")
+    try:
+        mem.add_text("s.txt", "old content")
+        with pytest.raises(OverflowError):
+            mem.add_blocks("s.txt", [{"text": "new content", "page": 10**30}])
+        assert mem.con.in_transaction is False
+        mem.prewarm_vectors()
+        assert [c["chunk"] for c in mem.chunks()] == ["old content"]
+    finally:
+        mem.close()

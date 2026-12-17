@@ -888,7 +888,7 @@ class DocMemory:
         block_texts = [str(block.get("text", "")) for block in blocks]
         sha = hashlib.sha256(
             "\n\n".join(block_texts).encode("utf-8")).hexdigest()
-        with self._lock:
+        with self._lock, self.con:
             if skip_if_unchanged:
                 existing = self.con.execute(
                     "SELECT MAX(sha) FROM docs WHERE source = ?",
