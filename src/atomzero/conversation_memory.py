@@ -214,6 +214,9 @@ class ConversationMemory:
             raise ValueError(f"unknown record type: {type}")
         if state not in ALLOWED[type]:
             raise ValueError(f"invalid {type} state: {state}")
+        if not ALLOWED[type][state]:
+            raise ValueError(
+                f"cannot create a record in terminal state: {state}")
         existing = self._active_by_key(session_id, type, key)
         if existing is not None:
             ev = json.loads(existing["evidence"])
@@ -224,6 +227,7 @@ class ConversationMemory:
                  existing["id"]))
             self.db.commit()
             return existing["id"]
+        tags = list(tags)
         record_id = "m_" + uuid.uuid4().hex[:16]
         now = _now()
         self.db.execute(

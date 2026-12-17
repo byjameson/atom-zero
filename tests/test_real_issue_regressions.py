@@ -2313,3 +2313,29 @@ def test_conversation_memory_long_tag_is_stored_once(tmp_path):
         assert json.loads(row["tags"]) == ["x" * 80]
     finally:
         mem.close()
+
+
+def test_conversation_memory_generator_tags_reach_the_index(tmp_path):
+    from atomzero.conversation_memory import ConversationMemory
+
+    mem = ConversationMemory(tmp_path / "memory.db")
+    try:
+        record_id = mem.add_record(
+            "s", "fact", "target", "v", tags=(t for t in ["alpha", "zeta"]))
+        row = mem.db.execute(
+            "SELECT tags FROM records_fts WHERE record_id=?",
+            (record_id,)).fetchone()
+        assert row["tags"] == "alpha zeta"
+    finally:
+        mem.close()
+
+
+def test_conversation_memory_rejects_terminal_initial_state(tmp_path):
+    from atomzero.conversation_memory import ConversationMemory
+
+    mem = ConversationMemory(tmp_path / "memory.db")
+    try:
+        with pytest.raises(ValueError):
+            mem.add_record("s", "constraint", "k", "v", state="revoked")
+    finally:
+        mem.close()
