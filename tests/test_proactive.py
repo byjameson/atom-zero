@@ -459,3 +459,20 @@ def test_claim_candidate_outranks_pending_gaps():
     candidate = p.build_candidate(session, now=datetime(2026, 11, 23, 12, 0))
     assert candidate["reason"] == "claim_gaps"
     assert candidate["priority"] == 65
+
+
+def test_acking_the_same_message_twice_counts_once():
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from atomzero import proactive as p
+
+    session = SimpleNamespace(human=SimpleNamespace(data={"tasks": [
+        {"id": 1, "text": "t", "status": "open", "due": "2026-11-20"}]}))
+    p.configure(session, enabled=True, min_interval_minutes=0, max_per_day=2,
+                quiet_start="00:00", quiet_end="00:00")
+    now = datetime(2026, 11, 23, 12, 0)
+    candidate = p.build_candidate(session, now=now)
+    p.ack(session, candidate["proactive_id"], now=now)
+    p.ack(session, candidate["proactive_id"], now=now)
+    assert p.proactive_state(session)["count"] == 1

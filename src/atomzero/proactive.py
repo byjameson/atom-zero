@@ -968,6 +968,16 @@ def _record_ack(session, proactive_id="", action="shown", now=None) -> dict:
     stamp = _stamp(moment)
     today = moment.date().isoformat()
 
+    history = _history(state)
+    if pid:
+        for row in history:
+            if not isinstance(row, dict):
+                continue
+            if (str(row.get("proactive_id", "")) == pid
+                    and str(row.get("at", ""))[:10] == today):
+                # The same message was already acknowledged today.
+                return copy.deepcopy(state)
+
     used = _count_today(state, moment)
     state["count"] = used + 1
     state["day"] = today
@@ -976,7 +986,6 @@ def _record_ack(session, proactive_id="", action="shown", now=None) -> dict:
     state["last_reason"] = reason
     state["last_proactive_id"] = pid
 
-    history = _history(state)
     history.append({
         "proactive_id": pid,
         "reason": reason,
