@@ -1,0 +1,537 @@
+# JEPA spike: joint-embedding prediction on this machine
+
+Status 2026-12-16: first research spike on branch `research/jepa-spike`. This is
+a local experiment, not a capability claim and not part of the gate tally.
+
+## What JEPA is
+
+A Joint-Embedding Predictive Architecture predicts the *representation* of a
+target from the representation of a context instead of reconstructing the
+input (LeCun, 2022). Three parts:
+
+- a **context encoder** that embeds the visible part;
+- a **target encoder** that embeds the full input (the targets);
+- a **predictor** that maps context embeddings to the target location.
+
+The loss is an L2 distance in embedding space; no pixel or token decoder is
+involved. The failure mode is representation collapse (both encoders output a
+constant), handled either by an EMA target encoder plus stop-gradient
+(I-JEPA, V-JEPA) or by an isotropic-Gaussian regularizer, SIGReg (LeJEPA).
+
+Published instantiations:
+
+| Model | Domain | Note |
+|---|---|---|
+| I-JEPA (Assran et al., 2023) | images | context block predicts masked target blocks |
+| V-JEPA / V-JEPA 2 (Bardes et al., 2024; 2025) | video | latent video prediction and planning |
+| LeJEPA (Balestriero and LeCun, 2025) | general | SIGReg replaces EMA anti-collapse |
+| StepJEPA (Elshabrawy et al., 2026) | language | step-level latent reasoning, 19M-164M |
+
+### StepJEPA
+
+StepJEPA (arXiv:2611.40377, v3 of 9 Dec 2026) compresses each logical reasoning
+step into a block of K latent vectors and trains one causal transformer to
+predict the next step's latents with a JEPA transition loss, plus SIGReg on
+both targets and predictions, a step decoder, and a halting head, with under 1%
+extra parameters over the backbone. It reports that a 19M model solves
+deductive logic from random initialization where explicit chain-of-thought and
+latent-CoT baselines stay at chance, that depth generalization scales with
+capacity (19M to 1B), and that removing only the JEPA loss collapses autonomous
+rollouts. Its compact scales are exactly the scales this machine can train.
+
+## What this machine can do
+
+- Local RTX 3050 (6 GB) plus CPU: small encoders and predictors, batch sizes of
+  tens, sequences of a few hundred tokens. The probe below runs in seconds.
+- Not feasible here: large-scale JEPA pretraining (ViT-Hundreds, million-hour
+  video), or serving a 14B model for gate runs (measured ~2.97 tokens/s).
+- StepJEPA-style training needs step-segmented traces. The repo has none yet,
+  so the first step is the building blocks and a synthetic transition task.
+
+## Spike contents
+
+- `src/atomzero/jepa.py`
+  - `StepEncoder`: attention-pools a step's token states into K
+    layer-normalized slots.
+  - `LatentPredictor`: causal transformer over prior slots; block `t` predicts
+    block `t + 1`.
+  - `jepa_loss`: MSE to a stopped target.
+  - `ema_update`: EMA target-encoder update.
+  - `sigreg`: sketched isotropic Gaussian regularization (Epps-Pulley
+    statistic over random projections).
+- `tests/test_jepa.py`: shapes, causality, stop-gradient, EMA, SIGReg
+  collapse penalty and determinism.
+- `research/jepa_probe.py`: a toy 8-state permutation `s -> (3s + 1) % 8`.
+  Steps are 3-token blocks; the predictor must forecast the next block's
+  latents. Nearest-target accuracy is compared with an identity baseline.
+
+## Probe result
+
+`python research/jepa_probe.py --steps 400` on the local RTX 3050:
+
+```json
+{"device": "cuda", "steps": 400, "final_loss": 0.006,
+ "jepa_accuracy": 1.0, "identity_accuracy": 0.0,
+ "target_std": 1.0411, "seconds": 3.24}
+```
+
+The predictor learns the latent transition (1.00) while copying the previous
+latent fails (0.00), and SIGReg keeps the target latents spread out
+(`target_std` 1.04), so this is not a collapsed solution.
+
+## First equal-budget comparison: JEPA vs token LM
+
+`research/jepa_vs_lm.py` trains two ~14.2M-parameter models (parameter gap
+about 1%) on identical batches for identical steps. Both share a causal
+transformer trunk over `[s0, o1, ..., oT]` and the same final readout; the only
+difference is the auxiliary objective:
+
+- `lm`: per-step cross-entropy on the state token;
+- `jepa`: MSE from the predictor to the stopped next-step representation,
+  SIGReg, and (optionally) a step decoder that maps predicted latents back to
+  state tokens.
+
+Task: compose affine maps on a 32-state ring, train at depth 4, evaluate exact
+final-state accuracy at depths 4, 8 and 12 (chance is 1/32 = 0.031).
+
+| Setting | depth 4 | depth 8 | depth 12 |
+|---|---:|---:|---:|
+| lm, 1500 steps, 2 seeds | 0.2617 | 0.0635 | 0.0645 |
+| jepa, no decoder, 1500 steps, 2 seeds | 0.0566 | 0.0703 | 0.0537 |
+| lm, 4000 steps, 2 seeds | 0.2959 | 0.0537 | 0.0595 |
+| jepa, step decoder, SIGReg, 4000 steps, 2 seeds | 0.1220 | 0.0547 | 0.0391 |
+| jepa, step decoder, VICReg, 4000 steps, 2 seeds | 0.2676 | 0.0605 | 0.0527 |
+
+Reading: the step decoder is essential for JEPA (chance to 0.15), but token
+cross-entropy is still stronger on this task and both models are at chance
+beyond the training depth. The JEPA run is also slower (209 s vs 162 s). This
+is one synthetic task with one or two seeds, not a verdict on JEPA; the
+StepJEPA recipe additionally relies on step-segmented traces, multi-step
+self-rollouts and adaptive halting, which are not implemented here yet.
+
+### Regularizer ablation
+
+JEPA with the step decoder, 4000 steps, one seed unless noted, only the
+anti-collapse mechanism changes:
+
+| Regularizer | depth 4 | depth 8 | depth 12 |
+|---|---:|---:|---:|
+| none (SIGReg weight 0) | 0.1172 | 0.0566 | 0.0625 |
+| SIGReg 0.1 | 0.1484 | 0.0469 | 0.0645 |
+| SIGReg 0.5 | 0.0762 | 0.0703 | 0.0527 |
+| VICReg, 1 seed | 0.3691 | 0.0586 | 0.0566 |
+| VICReg, 2 seeds | 0.2676 | 0.0605 | 0.0527 |
+| EMA target encoder, no regularizer, 4 seeds | 0.2959 | 0.0649 | 0.0625 |
+
+An EMA target encoder (I-JEPA/V-JEPA style, `--target ema`) is the strongest
+single mechanism: 0.2959 over four seeds (range 0.2480-0.3340), exactly matching
+the LM's 0.2959 over two seeds without passing it, at the cost of an extra
+frozen copy of the trunk (about 14.2M parameters that are never trained).
+VICReg is the best *regularizer* without that extra copy (0.2676 over two
+seeds). Every model stays at chance beyond the training depth, and seed
+variance is large, so more seeds are needed before any ranking is read into
+this.
+
+### Depth generalization
+
+With fixed-depth training (depth 4), both models score exactly 0.0 at depth 5:
+they lock onto the training length rather than learning length-general
+dynamics. Training on mixed depths 2-6 removes that exact-zero cliff but costs
+in-distribution accuracy after 4000 steps: LM drops from 0.3066 to 0.0508 and
+EMA JEPA from 0.3340 to 0.0605 at depth 4, with everything near chance at
+depths 5, 6 and 8. Longer training would be needed to tell whether mixed-depth
+data helps or just dilutes the budget. Positional jitter (the StepJEPA
+anti-shortcut trick) is worse still at this budget: with the halting auxiliary
+and positional embeddings, depth-4 accuracy collapses to 0.0664 and depth 5
+stays 0.0. The strongest configuration (VICReg + EMA + halting) reaches 1.000 at
+depth 4 in one seed yet still scores exactly 0.0 at depth 5 and chance (0.0293)
+at depth 6: better in-distribution fitting does not buy length generalization.
+
+### Predictor capacity
+
+Two predictor layers (16.2M parameters instead of 14.4M) lower EMA-JEPA depth-4
+accuracy to 0.1719 from 0.3340 at one seed: a stronger predictor did not help
+on this task.
+
+### Halting auxiliary and matched controls
+
+Adding a halting head (BCE target at the last step) raised EMA-JEPA depth-4
+accuracy from 0.3340 to 0.6699 (seed 0) and 0.8867 (seed 1); with the halt loss
+weight set to 0 the same code returns exactly 0.3340, and adding positional
+embeddings gives 0.875 (seed 0). The tempting reading is that latent reasoning
+suddenly works - but the same halting auxiliary on the token LM raises it from
+0.3066 to **0.8418** (seed 0, `cot_accuracy` 0.8047). With matched auxiliary
+losses the two objectives are at parity again. The jump came from the extra
+supervised objective (and the information it injects into the trunk), not from
+latent prediction. This is a cautionary result about comparing models with
+unmatched heads.
+
+Combining VICReg with the EMA target and the halting auxiliary reaches
+**0.9541** at depth 4 over two seeds. The matched controls matter: the token LM
+with the same halting auxiliary scores 0.8418 (one seed), and adding the same
+VICReg terms to it gives **0.6211** over two seeds - VICReg does not help the
+LM, while it is the strongest regularizer for JEPA. With both halting and
+VICReg in place, the JEPA objective (0.9541) leads the token objective (0.6211)
+on this task. At depth 4 the halting head always picks the last position, so
+the halted accuracy equals the answer accuracy; beyond depth 4 it halts at
+step 5 regardless (0.086 and 0.055). This is one synthetic task with two seeds,
+so it motivates more work rather than a general claim.
+
+### Closed-loop rollout
+
+`rollout_latents` (in `src/atomzero/jepa.py`) feeds the predictor's own
+predictions back as prefix, the StepJEPA-style remedy for exposure bias. JEPA
+with the step decoder, 4000 steps, one seed: depth 4 falls from 0.1484 (no
+rollout) to 0.0762 with two detached rollout passes, and to 0.0469 when the
+gradients flow through both passes end to end. Rollout does not help at this
+scale; a lower learning rate or a stronger predictor may be needed before it
+does.
+
+## Next steps
+
+1. Add a small causal LM backbone and step-segmented traces, then replicate a
+   minimal StepJEPA transition loss with a step decoder.
+2. Measure depth extrapolation on a synthetic multi-step task (train 3-4
+   steps, test 6-8) with a matched no-JEPA control.
+3. Keep the gate loop (`cava_selfmaint`) separate: it measures self-maintenance
+   edits, not JEPA research progress.
+
+## Platonic Reasoning (Balestriero and LeCun, 2026)
+
+Sources: arXiv:2611.41696 and github.com/galilai-group/platonic-reasoning.
+
+The paper asks how a language model can reason about a modality (EEG,
+histopathology, physics simulations) that has almost no paired text. The
+recipe needs four ingredients: a frozen encoder of the modality (the
+*anchor*), unpaired text about the modality, a generalist language model and a
+few pairs. It proves the anchor bounds how well any text encoder can align with
+it, and that every anchor admits a *Platonic JEPA* reaching that bound, trained
+on text alone with *Platonic views* found by Platonic View Search. Their
+109M-parameter Platonic JEPA, trained on Wikipedia alone, aligns with DINOv2
+better than language models up to 284B parameters. One linear map, fitted on
+about ten pairs, is the only component that ever sees a pair; a text decoder
+or an in-context reasoner then reads the mapped vector. With 10 pairs they
+report 66.2 on blind physics questions versus at most 51.3 for Qwen3.8 and
+Gemma 4 fine-tuned on the same pairs.
+
+What it teaches this project: a JEPA trained on text alone is a useful
+alignment target, the few paired examples only fit a linear map, and choosing
+good views is part of the method. `fit_linear_map` in `src/atomzero/jepa.py` is
+the first local ingredient of that recipe.
+
+## EgoExoWM (Goswami et al., 2026)
+
+Source: arXiv:2612.13857, raktimgg.github.io/egoexowm-website.
+
+A world model that factorizes the system into an agent (*ego*) and an
+environment (*exo*). The agent's motion is low-dimensional and often has known
+analytical dynamics, so EgoExoWM rolls the agent forward with an analytical ego
+model and learns only the agent-environment interaction, conditioned on the
+intended agent states. On OGBench Cube and Scene it beats strong world-model
+baselines by 13 points on average with about a third of their predictor
+parameters (2.02M and 6.30M predictors), and it adapts to controller changes
+without retraining.
+
+What it teaches this project: do not spend learned capacity on dynamics you
+can compute exactly; keep the learned model for the interaction. That is the
+same reason the gate harness keeps its deterministic checks separate from the
+model under test.
+
+## The JEPA landscape (2026)
+
+Grouped by what each family changes:
+- **Core latent-prediction backbones:** I-JEPA (masked image blocks),
+  V-JEPA / V-JEPA 2 / V-JEPA 2.1 (video, action-conditioned planning),
+  MC-JEPA (motion + content), CNN-JEPA, C-JEPA, Causal-JEPA (object-level
+  masks, counterfactuals), DSeq-JEPA.
+- **Language and multimodal:** LLM-JEPA (a latent JEPA objective next to
+  next-token prediction), VL-JEPA (predicts text embeddings, decodes
+  selectively), JEPA-T, TI-JEPA, BERT-JEPA, U-JEPA, TextCond-JEPA.
+- **Sequential, control and embodied world models:** DINO-WM, LeWM (15M,
+  SIGReg), INTACT (search-free intent-to-action), H-JEPA (hierarchy),
+  FlexiWorld, EgoExoWM (agent/environment factorization), seq-JEPA, ACT-JEPA,
+  TS-JEPA.
+- **Domain-specific:** ECG-JEPA, Signal-JEPA, HEP-JEPA, Audio-JEPA, Stem-JEPA,
+  3D-JEPA, Point-JEPA, SAR-JEPA.
+- **Reasoning:** StepJEPA (step-level latent reasoning in language models),
+  Platonic Reasoning (text JEPA aligned to a frozen modality anchor).
+- **Anti-collapse and theory:** EMA + stop-gradient (BYOL/I-JEPA), VICReg,
+  SIGReg (LeJEPA), Var-JEPA (variational KL), Sub-JEPA, VISReg, Weak-SIGReg,
+  SPHERE-JEPA, SADL (supply-demand mechanism), CWM (counterfactual residual
+  reuse).
+
+### Newest directions (Dec 2026)
+
+- **Preference optimization in latent space:** JEPO (arXiv:2612.21055) trains a
+  VL-JEPA predictor with a margin preference loss against a frozen Y-Encoder,
+  improving alignment from 58.5 to 66.6 while keeping grounding.
+- **Feature suppression:** temporal-discrimination and difficulty-prediction
+  auxiliaries (arXiv:2612.16728) keep JEPAs from discarding hard-to-predict but
+  relevant features.
+- **Stochastic latents:** S-JEPA (arXiv:2611.09302) turns the predictor's
+  latent variable into a proper posterior/prior pair; Var-JEPA
+  (arXiv:2603.20111) recasts JEPA as an ELBO without ad-hoc regularizers.
+- **World-model control:** Drift-JEPA (arXiv:2612.22331) trains against its own
+  autoregressive drift; Mid-JEPA (arXiv:2612.03235) decomposes goals at
+  temporal midpoints; SphereShift-JEPA (arXiv:2612.24306) shifts masks toward
+  hard regions; JEPA4R (arXiv:2611.19771) plans over 4D point clouds.
+- **Symbolic bridge:** Symbolic-JEPA (ACM TIST 2026) uses JEPA-style masked
+  span prediction for natural-language to first-order-logic conversion.
+- **Indexes to read next:** github.com/AbdelStark/awesome-jepa,
+  github.com/AI-in-Transportation-Lab/awesome-jepa (426 papers),
+  github.com/Linwei-Chen/jepa-research-atlas.
+
+What this tells us: the field's open axes are the target-encoder update
+(EMA/stop-gradient vs regularizer), the conditioning variable (deterministic vs
+stochastic), the hierarchy, and the evaluation protocol. Our spike touches the
+first two and has honest controls; it does not touch hierarchy or stochastic
+latents yet.
+
+## Recurrent JEPA generalizes in depth
+
+`research/jepa_recurrent.py` applies the same cell recurrently, one operation
+at a time (`z_t = cell(z_{t-1}, op_t)`), which is length-invariant by
+construction. With 1.73M parameters, trained only at depth 4 for 3000 steps
+(104 s on the RTX 3050), the answer readout scores **1.00 at depths 4, 5, 6, 8,
+12 and 16** in two runs; a third run of the same configuration gave 0.994 at
+depth 8, 0.883 at 12 and 0.787 at 16 (GPU kernels are not fully
+deterministic). Every run is far above chance (0.031), so the one-pass
+architecture, not the JEPA objective, was the depth bottleneck.
+
+The result survives scaling once the optimizer is tuned: at 3.87M parameters
+the default recipe (lr 1e-3, 3000 steps) is at chance (0.0449 at depth 4), but
+lr 5e-4 for 6000 steps gives **1.00 at depths 4, 8 and 16** (233 s). At 13.2M
+the untuned recipe and lr 5e-4 for 6000 steps are chance, but lr 2e-4 for 8000
+steps gives **1.00 at depths 4, 8 and 16** (684 s): reproducible at 1.7M, 4M
+and 13M once the optimizer is tuned.
+
+The generalization has a range: at 1.7M the same model scores 1.00 at depth 16
+(4x the training depth), 0.5918 at depth 32 (8x) and 0.0723 at depth 64 (16x),
+so it is exact to 4x, partial to 8x and gone at 16x as rollout error
+compounds. Three seeds (0, 1, 2) all reach 1.00 at depths 4, 8 and 16, so the
+4x result is not a seed accident.
+
+Multi-token step blocks (`--step-tokens 2`, each operation encoded as its
+a-component and b-component tokens) still solve the training depth (1.00) but
+extrapolate less: 0.5371 at depth 8 and 0.0645 at depth 16 (one seed). The
+one-token step remains the stronger design for depth generalization.
+
+Whether the 4x range is relative to the training depth is now testable and
+positive: training at depth 8 needs a longer schedule (20,000 steps at lr 3e-4,
+1275 s) but then scores **1.00 at depths 8, 16 and 32**. The exact range scales
+with the training depth rather than being fixed at 16 steps.
+
+A stochastic-latent variant (Gaussian NLL instead of MSE, S-JEPA-style,
+1.86M parameters) scores 0.0723 at depth 4 after 3000 steps, far below the
+deterministic 1.00: the probabilistic objective did not reproduce the result
+with this recipe.
+
+The halting head does not generalize on the affine task: it stops at step 4
+for every depth, because its target ("last step") is length-based. Switching to
+absorbing-zero maps (`--absorbing`) makes the target state-based: the halt step
+then matches the true first terminal step (or the last step when no terminal
+occurs) for **99.8% / 99.2% / 99.0%** of examples at depths 4 / 8 / 16, and the
+halt step grows with depth (3.87 to 12.75). The halted answer equals the final
+answer at every depth. The remaining caveat is that these maps make long
+sequences easier (the answer is often 0), so the answer accuracy (0.32 at
+depth 4 rising to 0.83 at 16) is not a clean generalization measure - but the
+halting criterion itself clearly transfers.
+
+## First text-level probe
+
+`research/jepa_text_probe.py` treats sentences from `docs/*.md` as steps and
+compares a sentence-level JEPA (context block + masked mean + latent predictor
++ SIGReg) with a `TransformerLM` at a matched budget (about 0.64M parameters
+each, the same sentence windows). Sentence representations are probed with a
+closed-form linear classifier for the source document (60 classes, chance
+0.0167):
+
+| steps | JEPA probe | LM probe |
+|---|---:|---:|
+| 800 (60 documents) | 0.2163 | 0.3057 |
+| 2000 (60 documents) | 0.2292 | 0.3045 |
+| 3000 (300 documents, 3 seeds) | 0.0802 | 0.0930 |
+
+JEPA learns useful sentence representations (24x chance) and the gap to the
+token LM narrows from about 0.08 to 0.013 as the corpus grows (300-document
+rows are means over seeds 0-2: JEPA 0.0776/0.0846/0.0785, LM
+0.0980/0.0902/0.0908), while the LM stays ahead at this scale. This is the
+first real-text result, and the starting point for step-segmented reasoning
+traces.
+
+The document-probe gap depends on where the feature is read. Probing the mean
+over the whole window instead of the last sentence gives JEPA 0.1405 against
+the LM's 0.1365 (300 documents, window 8, three seeds: JEPA
+0.1346/0.1529/0.1341, LM 0.1339/0.1369/0.1386), both far above the
+last-sentence probe (0.0861 / 0.1059). Pooled over the window the JEPA
+representation carries as much document identity as the LM's; the LM just
+concentrates it in the final sentence.
+
+Next-sentence retrieval (300 documents, 64 distractors, chance about 0.015)separates them more sharply. With the first mean-pooled sentence encoder, at
+3000 steps over three seeds (0, 1, 2) the LM hidden state identifies the true
+next sentence 33.0% of the time on average (0.3381 / 0.3539 / 0.2979) while the
+JEPA predicted latent reaches 9.5% (0.0520 / 0.1054 / 0.1275). Replacing the
+mean pooling with the masked multi-slot `StepEncoder` (`--slots 2`, the
+StepJEPA step encoding) lifts JEPA to **27.2%** (0.2658 / 0.2909 / 0.2602)
+against the LM's 32.0%, and the document probe moves from 0.078/0.091 to
+0.084/0.090. The step encoder closes most of the gap: richer step latents are
+what the text side needed. At 8000 steps the mean-pool JEPA reached 14.7%.
+Raising the slot count to 4 lowers retrieval back to 0.2400 (one seed), so two
+slots is the better setting so far (with the bag decoder, four slots give
+0.0885 doc probe and 0.3981 retrieval, still below two slots' 0.0919). A
+bag-of-tokens decoder on the predicted latent (weight 0.5) raises the document
+probe from 0.0839 to 0.0919 while retrieval stays at 0.3996 (one seed, window
+8): grounding the latent in token content helps the classification side
+without losing prediction quality.
+
+Lengthening the latent chain flips the comparison. With an 8-sentence window
+over six seeds, JEPA reaches **39.2%** retrieval against the LM's 37.9% (the
+first three seeds gave 39.1% vs 36.4%, so the lead shrinks with more seeds but
+stays positive); the LM still leads the document probe. At a 16-sentence
+window (three seeds) JEPA reaches **44.7%** retrieval (0.4321 / 0.4418 /
+0.4665) against the LM's 26.1% (0.2380 / 0.2307 / 0.3129), leading in all three
+seeds, and at 32 sentences (one seed) **53.8%** against the LM's 10.5% - the
+longer the chain, the larger the JEPA lead. The LM still leads the pooled
+window probe and the document probe (for example 0.4653 vs 0.3353 and 0.1991
+vs 0.1114 at window 32). The
+lead is fragile: at 600 documents (three seeds,
+window 8, chance 0.0017) the ordering reverses with JEPA at 32.5% against the
+LM's 42.8%, and with window 16 they are tied (0.3703 vs 0.3764). This is the
+first text metric where our JEPA was ahead of the matched token LM, but it is
+a single small corpus and does not scale with more documents, so it is not a
+general win.
+
+A code corpus points the same way. Using the functions of `src/atomzero`
+modules as steps (46 modules, window 8, 3000 steps, chance 0.0217), JEPA
+next-step retrieval over three seeds is **0.9982** (0.9982 / 0.9964 / 1.0)
+against the LM's **0.0740** (0.0686 / 0.0650 / 0.0884), while the LM leads the
+pooled window probe (0.6338 vs 0.5528 in the first seed) and the module probe
+(0.4296 vs 0.2993). The latent predictor is far better at forecasting the next
+step than the token model's hidden state, even though the token model's
+representation is better for identifying where a step came from. At a 16-function window the split is the same (one
+seed): JEPA next-step retrieval is 1.0 against the LM's 0.0881, while the LM
+leads the pooled window probe (0.8443 vs 0.7844) and the module probe (0.5509
+vs 0.4251).
+
+## Step-segmented arithmetic traces
+
+`research/jepa_steps_probe.py` generates text traces ("start N . step 1 add A
+gives M . ... . answer X") on a 100-state ring, trains a sentence-level JEPA
+and a token LM at about 0.6M parameters each for 1500 steps at depth 3, and
+reads the final number through a shared readout head. Both generalize: JEPA
+scores 1.00 at depths 3, 4, 5 and 6 while the LM scores 1.00 / 1.00 / 1.00 /
+0.9766. At 50 steps the LM is far behind (0.14 against JEPA's 0.74). The task
+is currently too easy to separate the objectives; harder traces (larger state
+space, deeper training) are the next step. Training at depth 6 for 1500 steps
+confirms it: JEPA scores 1.00 at depths 6, 9 and 12 while the LM scores 1.00 /
+1.00 / 0.9688.
+
+Enlarging the state ring to 1000 states finally separates the objectives
+(2000 steps, depth 6, three seeds): at the training depth JEPA averages 0.9675
+against the LM's 0.9075, and the gap grows with depth - 0.9740 vs 0.6224 at
+depth 9 and 0.9662 vs 0.5091 at depth 12. The JEPA is stable (0.957-0.984
+across seeds and depths) while the LM is not (0.0352 to 0.8633 at depth 12).
+The latent objective keeps reasoning accuracy where token prediction decays. Energy-based latent refinement (an energy
+head with a margin loss plus gradient-descent refinement at test time, in the
+spirit of EBR, arXiv:2611.08977) did not help at the range limit: at depth 64
+the baseline recurrent JEPA scores 0.084 and the energy-refined one 0.0293
+(one seed, depth-4 training). Refinement may need variable-depth training or
+more steps before it pays off.
+At depth 24 (4x the training depth, one seed) JEPA scores 0.9609 against the
+LM's 0.3672, at depth 48 (8x) it averages **0.9610** over three seeds
+(0.9727 / 0.9805 / 0.9297) against the LM's **0.1211** (0.1953 / 0.0547 /
+0.1133), and at depth 96 (16x) it averages **0.9635** over three seeds
+(0.9727 / 0.9531 / 0.9648) against the LM's **0.0912** (0.1133 / 0.0820 /
+0.0781). With a wider model (dim 128, 1.48M against 1.57M parameters) the
+same pattern holds but the gap narrows: the LM is slightly better
+in-distribution (0.9805 vs 0.9648 at depth 6) while JEPA leads at depth 9
+(0.9922 vs 0.9609) and depth 12 (0.9609 vs 0.9102).
+
+The recurrent cell that solved the state machine does not transfer to text:with `--recurrent` the step probe scores 0.8203 at depth 6 and collapses to
+0.0664 / 0.0703 at depths 9 / 12, against 0.9492 / 0.9844 / 0.9570 for the
+plain latent predictor. The simpler predictor is the better design here.
+
+Dropping SIGReg entirely (`--sigreg-weight 0`) leaves the step-probe numbers
+unchanged to four decimals (0.9492 / 0.9844 / 0.9570), so the OOD advantage
+does not depend on the isotropy regularizer at this scale.
+
+A step decoder on the predicted latents does not change the step-probe
+accuracy either: weight 0.5 reproduces the numbers exactly and weight 5.0 moves
+depth 48 from 0.9570 to 0.9609 (within noise). While adding it, two probe bugs
+were found and fixed: the answer sentence was missing from the decoder targets,
+and both models were initialized from one shared RNG stream, so changing the
+JEPA architecture silently changed the LM's initialization. Each model is now
+seeded separately, which makes the LM numbers reproducible across JEPA changes.
+
+The advantage is not specific to affine transitions. On a conditional family
+(rules such as "double if even else add 7") at 1000 states and depth 6 for 2000
+steps, both models tie in-distribution (0.9688), but over three seeds at depth
+12 JEPA averages 0.9766 against the LM's 0.4727, and at depth 48 (8x) 0.9727
+against 0.2057. JEPA stays in a 0.96-0.98 band while the LM ranges from 0.14 to
+0.62. From a depth-8 base the same holds: the LM is perfect in-distribution
+(1.0) against JEPA's 0.9727, but at depth 16 JEPA is 0.9844 against 0.457 and at
+depth 64 (8x) 0.9844 against 0.2109.
+
+A ten-times larger state ring (10000 states) is much harder: after 2000 steps
+(one seed) JEPA reaches only 0.4102 at depth 6 but keeps 0.4023 at depth 48
+(8x), while the LM scores 0.0195 and 0.0273. The absolute JEPA accuracy is low
+because the 10000-way readout is undertrained, but depth invariance holds.
+With 6000 steps the LM becomes strong in-distribution (0.9336 against JEPA's
+0.8047) yet still collapses at depth 48 (0.0117 against JEPA's 0.7891): more
+training helps both at the training depth but only JEPA keeps its accuracy
+when the chain gets long.
+
+## The 2x2 control: objective x architecture
+
+The earlier comparisons mixed two factors: the latent objective and the
+recurrent architecture (the token baseline was one-pass while the latent model
+was recurrent). Running the missing cell settles it: the recurrent cell
+trained with plain token cross-entropy (no JEPA loss, no SIGReg) also scores
+1.00 at depths 4 and 16 after 3000 steps. Together with the one-pass results
+(token 0.29 at depth 4 and chance at depth 8; latent 0.95 at depth 4 but chance
+at depth 8):
+
+| objective | one-pass | recurrent |
+|---|---|---|
+| token | fails beyond depth 4 | **1.00 at depth 16** |
+| latent | fails beyond depth 8 | **1.00 at depth 16** |
+
+The depth generalization comes from applying a shared cell once per step
+(length-invariant recurrence), not from latent prediction. This is scale-dependent: at 1.7M
+both recurrent cells reach 1.00 at depth 16, but at 30M (dim 768, four cell
+layers, 8000 steps, lr 2e-4) the latent cell stays at 1.00 while the token cell
+falls to 0.2578. As capacity grows the latent objective starts to matter for
+depth generalization again. The latent
+objective's demonstrated contribution is different: predicted latents are far
+better next-step representations than token hidden states (code corpus 0.998
+against 0.074). This corrects the earlier reading of the recurrent results.
+
+## Our JEPA design
+
+What a JEPA for Atom Zero should be, given this machine:
+1. **Text-first and step-level.** Language is the product surface, so the unit
+   of prediction is a logical step encoded as K latent slots (StepJEPA), not a
+   pixel patch.
+2. **Small.** 14M-50M parameters, trainable on the RTX 3050 in minutes; the
+   comparison in `research/jepa_vs_lm.py` is the current yardstick.
+3. **Explicit anti-collapse.** SIGReg and the VICReg variance/covariance terms
+   are both implemented (`sigreg`, `vicreg_terms`) and selectable in the
+   comparison with `--regularizer {sigreg,vicreg,none}`; a SADL-style
+   one-sided regularizer is the natural next addition, with a collapse metric
+   reported for every run.
+4. **Deterministic, testable modules.** Everything lives in
+   `src/atomzero/jepa.py` with unit tests; no hidden heuristics.
+5. **Honest evaluation.** Equal-budget token-LM and no-JEPA controls, several
+   seeds, depth extrapolation, and no capability claim from a single run. The
+   first comparison is negative; that is the starting point, not the verdict.
+
+## Sources
+
+- LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.
+- Assran et al., 2023, arXiv:2301.08243 (I-JEPA).
+- Bardes et al., 2024, arXiv:2404.08471 (V-JEPA); V-JEPA 2, arXiv:2506.09985.
+- Balestriero and LeCun, 2025, arXiv:2511.08544 (LeJEPA, SIGReg).
+- Elshabrawy, Utiyama, Aji, 2026, arXiv:2611.40377 (StepJEPA; v3, 9 Dec 2026).
+- Balestriero and LeCun, 2026, arXiv:2611.41696 (Platonic Reasoning).
+- Goswami, Krishnamurthy, Rabbat, Khorrami, LeCun, 2026, arXiv:2612.13857
+  (EgoExoWM).

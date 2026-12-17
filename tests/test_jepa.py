@@ -1,0 +1,217 @@
+import pytest
+import torch
+
+from atomzero.jepa import (
+    HaltingHead, LatentPredictor, StepEncoder, ema_update, fit_linear_map,
+    halt_steps, halting_loss, jepa_loss, random_directions, rollout_latents,
+    sigreg, vicreg_terms)
+
+torch.manual_seed(0)
+
+
+def test_step_encoder_shapes_and_canonical_slots():
+    encoder = StepEncoder(16, slots=3, heads=4)
+    out = encoder(torch.randn(5, 7, 16))
+    assert out.shape == (5, 3, 16)
+    assert torch.allclose(out.mean(dim=-1), torch.zeros(5, 3), atol=1e-5)
+    variance = out.var(dim=-1, unbiased=False)
+    assert torch.allclose(variance, torch.ones(5, 3), atol=5e-3)
+
+
+def test_step_encoder_rejects_bad_shape():
+    with pytest.raises(ValueError):
+        StepEncoder(16).forward(torch.randn(4, 16))
+
+
+def test_step_encoder_mask_ignores_padding():
+    torch.manual_seed(11)
+    encoder = StepEncoder(16, slots=2, heads=4)
+    real = torch.randn(1, 3, 16)
+    padded = torch.cat([real, torch.randn(1, 5, 16) * 10], dim=1)
+    mask = torch.tensor([[1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]])
+    assert torch.allclose(encoder(real), encoder(padded, mask), atol=1e-5)
+    with pytest.raises(ValueError):
+        encoder(padded, torch.zeros(1, 8))
+    with pytest.raises(ValueError):
+        encoder(padded, mask[:, :4])
+
+
+def test_predictor_shape_and_causality():
+    predictor = LatentPredictor(16, slots=2, heads=4)
+    latents = torch.randn(2, 5, 2, 16)
+    out = predictor(latents)
+    assert out.shape == latents.shape
+    changed = latents.clone()
+    changed[:, 3:] += 5.0
+    out_changed = predictor(changed)
+    assert torch.allclose(out[:, :3], out_changed[:, :3], atol=1e-5)
+    assert not torch.allclose(out[:, 4], out_changed[:, 4], atol=1e-3)
+
+
+def test_jepa_loss_stops_the_target_gradient():
+    prediction = torch.randn(3, 4, requires_grad=True)
+    target = torch.randn(3, 4, requires_grad=True)
+    jepa_loss(prediction, target).backward()
+    assert prediction.grad is not None
+    assert target.grad is None
+
+
+def test_jepa_loss_rejects_shape_mismatch():
+    with pytest.raises(ValueError):
+        jepa_loss(torch.zeros(2, 3), torch.zeros(2, 4))
+
+
+def test_ema_update_moves_target_toward_source():
+    target = torch.nn.Linear(4, 4)
+    source = torch.nn.Linear(4, 4)
+    with torch.no_grad():
+        for parameter in target.parameters():
+            parameter.zero_()
+    ema_update(target, source, decay=0.5)
+    for target_param, source_param in zip(target.parameters(),
+                                         source.parameters()):
+        assert torch.allclose(target_param, source_param.detach() * 0.5)
+
+
+def test_sigreg_penalizes_collapse():
+    gaussian = torch.randn(2000, 8)
+    collapsed = torch.ones(2000, 8)
+    directions = random_directions(8)
+    good = sigreg(gaussian, directions)
+    bad = sigreg(collapsed, directions)
+    assert bad > good * 5
+    assert bad > 0.05
+    assert good < 0.05
+
+
+def test_sigreg_is_deterministic_with_fixed_directions():
+    z = torch.randn(100, 4)
+    directions = random_directions(4)
+    assert torch.equal(sigreg(z, directions), sigreg(z, directions))
+
+
+def test_sigreg_edge_cases():
+    assert float(sigreg(torch.randn(1, 4))) == 0.0
+    with pytest.raises(ValueError):
+        sigreg(torch.randn(10))
+
+
+def test_fit_linear_map_recovers_a_known_map():
+    torch.manual_seed(1)
+    true_map = torch.randn(6, 4)
+    source = torch.randn(300, 6)
+    target = source @ true_map
+    learned = fit_linear_map(source, target, ridge=1e-8)
+    assert torch.allclose(learned, true_map, atol=1e-3)
+
+
+def test_fit_linear_map_beats_the_mean_on_held_out_pairs():
+    torch.manual_seed(2)
+    source = torch.randn(120, 8)
+    true_map = torch.randn(8, 5)
+    target = source @ true_map + 0.1 * torch.randn(120, 5)
+    train, test = slice(0, 100), slice(100, 120)
+    mapping = fit_linear_map(source[train], target[train], ridge=1e-2)
+    predicted = source[test] @ mapping
+    rival = target[train].mean(dim=0).expand_as(target[test])
+    assert torch.nn.functional.mse_loss(
+        predicted, target[test]) < torch.nn.functional.mse_loss(
+            rival, target[test])
+
+
+def test_fit_linear_map_rejects_bad_shapes():
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(3), torch.randn(3, 2))
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(3, 2), torch.randn(4, 2))
+    with pytest.raises(ValueError):
+        fit_linear_map(torch.randn(0, 2), torch.randn(0, 2))
+
+
+def test_rollout_latents_zero_steps_is_the_direct_pass():
+    torch.manual_seed(3)
+    predictor = LatentPredictor(16, slots=2, heads=4)
+    latents = torch.randn(2, 5, 2, 16)
+    assert torch.allclose(
+        rollout_latents(predictor, latents, steps=0), predictor(latents))
+
+
+def test_rollout_latents_feeds_back_predictions():
+    torch.manual_seed(4)
+    predictor = LatentPredictor(16, slots=2, heads=4)
+    latents = torch.randn(2, 5, 2, 16)
+    direct = predictor(latents)
+    rolled = rollout_latents(predictor, latents, steps=2)
+    assert rolled.shape == latents.shape
+    assert not torch.allclose(rolled, direct)
+
+
+def test_rollout_latents_rejects_negative_steps():
+    with pytest.raises(ValueError):
+        rollout_latents(
+            LatentPredictor(8, slots=1), torch.randn(1, 3, 1, 8), steps=-1)
+
+
+def test_vicreg_terms_penalize_collapse():
+    variance, invariance = vicreg_terms(torch.ones(500, 6))
+    assert variance > 0.5
+    assert invariance < 1e-6
+
+
+def test_vicreg_terms_are_small_for_isotropic_data():
+    torch.manual_seed(5)
+    variance, invariance = vicreg_terms(torch.randn(4000, 6))
+    assert variance < 0.01
+    assert invariance < 0.01
+
+
+def test_vicreg_terms_penalize_correlated_dimensions():
+    torch.manual_seed(6)
+    x = torch.randn(3000, 1)
+    _, invariance = vicreg_terms(torch.cat([x, 2 * x, -x], dim=1))
+    assert invariance > 0.1
+
+
+def test_vicreg_terms_reject_bad_shapes():
+    with pytest.raises(ValueError):
+        vicreg_terms(torch.randn(5))
+    variance, invariance = vicreg_terms(torch.randn(1, 4))
+    assert float(variance) == 0.0 and float(invariance) == 0.0
+
+
+def test_halting_head_shapes_and_range():
+    torch.manual_seed(7)
+    head = HaltingHead(16)
+    latents = torch.randn(3, 5, 2, 16)
+    probabilities = head(latents)
+    assert probabilities.shape == (3, 5)
+    assert torch.all(probabilities > 0) and torch.all(probabilities < 1)
+    with pytest.raises(ValueError):
+        head(torch.randn(3, 5, 16))
+
+
+def test_halting_loss_prefers_the_correct_stop():
+    lengths = torch.tensor([2, 4])
+    good = torch.tensor([[0.01, 0.99, 0.01, 0.01],
+                         [0.01, 0.01, 0.01, 0.99]])
+    bad = torch.tensor([[0.99, 0.01, 0.01, 0.01],
+                        [0.99, 0.01, 0.01, 0.01]])
+    assert halting_loss(good, lengths) < halting_loss(bad, lengths)
+    with pytest.raises(ValueError):
+        halting_loss(good, torch.tensor([0, 4]))
+    with pytest.raises(ValueError):
+        halting_loss(good[0], lengths)
+
+
+def test_halt_steps_picks_the_first_crossing():
+    probabilities = torch.tensor([[0.1, 0.9, 0.2], [0.1, 0.2, 0.3]])
+    assert halt_steps(probabilities, threshold=0.5) == [2, 3]
+    assert halt_steps(probabilities, threshold=0.95) == [3, 3]
+    assert halt_steps(probabilities, threshold=0.05) == [1, 1]
+
+
+def test_halt_steps_rejects_bad_input():
+    with pytest.raises(ValueError):
+        halt_steps(torch.randn(3))
+    with pytest.raises(ValueError):
+        halt_steps(torch.randn(2, 3), threshold=1.5)

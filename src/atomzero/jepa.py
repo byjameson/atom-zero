@@ -1,0 +1,270 @@
+"""Joint-Embedding Predictive Architecture (JEPA) building blocks.
+
+JEPA predicts the *representation* of a target from a context
+representation instead of reconstructing the input (LeCun, 2022; I-JEPA,
+Assran et al., 2023; V-JEPA, Bardes et al., 2024). Anti-collapse follows
+LeJEPA's SIGReg (Balestriero and LeCun, 2025), the same regularizer used by
+step-level JEPA for language models (StepJEPA, Elshabrawy et al., 2026,
+arXiv:2611.40377).
+
+Everything here is small and local: a step encoder that pools a block of token
+states into K canonical slots, a causal latent predictor over previous slots,
+the JEPA loss with a stopped target, EMA target updates and SIGReg. No model is
+downloaded and no weights are changed by importing this module.
+"""
+from __future__ import annotations
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from atomzero.transformer import Block
+
+__all__ = ["StepEncoder", "LatentPredictor", "HaltingHead", "jepa_loss",
+           "halting_loss", "ema_update", "sigreg", "random_directions",
+           "fit_linear_map", "rollout_latents", "vicreg_terms", "halt_steps"]
+
+
+class StepEncoder(nn.Module):
+    """Pool one step's token states into K layer-normalized latent slots."""
+
+    def __init__(self, dim: int, slots: int = 2, heads: int = 4):
+        super().__init__()
+        if dim % heads:
+            raise ValueError("dim must be divisible by heads")
+        if slots < 1:
+            raise ValueError("slots must be >= 1")
+        self.dim = int(dim)
+        self.slots = int(slots)
+        self.queries = nn.Parameter(torch.randn(slots, dim) * 0.02)
+        self.attn = nn.MultiheadAttention(
+            dim, heads, batch_first=True, dropout=0.0)
+        self.ln = nn.LayerNorm(dim, elementwise_affine=False)
+
+    def forward(self, tokens: torch.Tensor,
+                mask: torch.Tensor | None = None) -> torch.Tensor:
+        """(N, T, dim) token states -> (N, K, dim) canonical slots.
+
+        ``mask`` is an optional (N, T) 0/1 tensor; padded tokens are excluded
+        from the attention pooling.
+        """
+        if tokens.dim() != 3 or tokens.shape[-1] != self.dim:
+            raise ValueError("tokens must be (N, T, dim)")
+        query = self.queries.unsqueeze(0).expand(tokens.shape[0], -1, -1)
+        padding = None
+        if mask is not None:
+            if mask.shape != tokens.shape[:2]:
+                raise ValueError("mask must be (N, T)")
+            padding = ~mask.to(torch.bool)
+            if torch.all(padding):
+                raise ValueError("every token is masked out")
+        pooled, _ = self.attn(query, tokens, tokens, need_weights=False,
+                             key_padding_mask=padding)
+        return self.ln(pooled)
+
+
+class LatentPredictor(nn.Module):
+    """Causal predictor over a sequence of latent blocks.
+
+    The K output slots of block ``t`` have attended to every slot of blocks
+    ``0..t``, so they predict block ``t + 1``.
+    """
+
+    def __init__(self, dim: int, slots: int = 2, heads: int = 4,
+                 ff: int | None = None, layers: int = 1):
+        super().__init__()
+        self.slots = int(slots)
+        self.in_proj = nn.Linear(dim, dim)
+        self.blocks = nn.ModuleList(
+            [Block(dim, heads, ff or dim * 4, causal_sdpa=True)
+             for _ in range(layers)])
+        self.out_proj = nn.Linear(dim, dim)
+        self.ln = nn.LayerNorm(dim, elementwise_affine=False)
+
+    def forward(self, latents: torch.Tensor) -> torch.Tensor:
+        """(B, S, K, dim) prior latents -> (B, S, K, dim) next-step estimates."""
+        if latents.dim() != 4 or latents.shape[2] != self.slots:
+            raise ValueError("latents must be (B, S, K, dim)")
+        batch, steps, slots, dim = latents.shape
+        x = self.in_proj(latents.reshape(batch, steps * slots, dim))
+        for block in self.blocks:
+            x = block(x)
+        return self.ln(self.out_proj(x)).reshape(batch, steps, slots, dim)
+
+
+def jepa_loss(prediction: torch.Tensor,
+              target: torch.Tensor) -> torch.Tensor:
+    """MSE between a prediction and a stop-gradient target."""
+    if prediction.shape != target.shape:
+        raise ValueError("prediction and target shapes must match")
+    return F.mse_loss(prediction, target.detach())
+
+
+class HaltingHead(nn.Module):
+    """Predict a per-step stop probability from latent block means."""
+
+    def __init__(self, dim: int):
+        super().__init__()
+        self.proj = nn.Linear(int(dim), 1)
+
+    def forward(self, latents: torch.Tensor) -> torch.Tensor:
+        """(B, S, K, dim) latent blocks -> (B, S) stop probabilities."""
+        if latents.dim() != 4:
+            raise ValueError("latents must be (B, S, K, dim)")
+        means = latents.mean(dim=2)
+        return torch.sigmoid(self.proj(means)).squeeze(-1)
+
+
+def halting_loss(probabilities: torch.Tensor,
+                 lengths: torch.Tensor) -> torch.Tensor:
+    """Binary cross-entropy: stop at the last step of each example.
+
+    ``probabilities`` is ``(B, S)`` and ``lengths`` is ``(B,)`` with the
+    number of steps per example, so the target is 1 at index ``length - 1``
+    and 0 everywhere before it.
+    """
+    if probabilities.dim() != 2:
+        raise ValueError("probabilities must be (B, S)")
+    if lengths.shape != (probabilities.shape[0],):
+        raise ValueError("lengths must be (B,)")
+    steps = probabilities.shape[1]
+    if torch.any(lengths < 1) or torch.any(lengths > steps):
+        raise ValueError("lengths must be in 1..S")
+    targets = torch.zeros_like(probabilities)
+    targets[torch.arange(probabilities.shape[0], device=targets.device),
+            lengths - 1] = 1.0
+    return F.binary_cross_entropy(
+        probabilities.clamp(1e-6, 1 - 1e-6), targets)
+
+
+def halt_steps(probabilities: torch.Tensor,
+               threshold: float = 0.5) -> list[int]:
+    """Return the 1-based step where each example first stops.
+
+    ``probabilities`` is ``(B, S)`` from :class:`HaltingHead`. An example with
+    no probability above ``threshold`` halts at the last step ``S``.
+    """
+    if probabilities.dim() != 2:
+        raise ValueError("probabilities must be (B, S)")
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be in [0, 1]")
+    steps = []
+    for row in probabilities:
+        hits = (row > threshold).nonzero(as_tuple=False)
+        steps.append(int(hits[0]) + 1 if len(hits) else int(row.shape[0]))
+    return steps
+
+
+def rollout_latents(predictor: nn.Module, latents: torch.Tensor,
+                    steps: int = 1) -> torch.Tensor:
+    """Closed-loop latent rollout with detached feedback.
+
+    ``latents`` is a ``(B, T, K, dim)`` prefix of ground-truth blocks. The
+    predictor first runs teacher-forced; each extra pass replaces the prefix
+    with its own predictions (detached) except for the first block, so the
+    final output is trained on its own inputs without backpropagating through
+    the whole chain. ``steps=0`` is exactly one teacher-forced pass.
+    """
+    if steps < 0:
+        raise ValueError("steps must be >= 0")
+    output = predictor(latents)
+    for _ in range(steps):
+        prefix = torch.cat([latents[:, :1], output.detach()], dim=1)[:, :-1]
+        output = predictor(prefix)
+    return output
+
+
+@torch.no_grad()
+def ema_update(target: nn.Module, source: nn.Module,
+               decay: float = 0.996) -> None:
+    """Move ``target`` toward ``source`` (an EMA target encoder)."""
+    if not 0.0 <= decay <= 1.0:
+        raise ValueError("decay must be in [0, 1]")
+    for target_param, source_param in zip(target.parameters(),
+                                         source.parameters()):
+        target_param.mul_(decay).add_(source_param.detach(), alpha=1 - decay)
+
+
+def random_directions(dim: int, count: int = 256,
+                      seed: int = 0) -> torch.Tensor:
+    """Deterministic unit vectors used by :func:`sigreg`."""
+    generator = torch.Generator().manual_seed(int(seed))
+    vectors = torch.randn(int(count), int(dim), generator=generator)
+    return vectors / vectors.norm(dim=1, keepdim=True).clamp_min(1e-12)
+
+
+def fit_linear_map(source: torch.Tensor, target: torch.Tensor,
+                   ridge: float = 1e-3) -> torch.Tensor:
+    """Closed-form ridge map ``W`` with ``source @ W ~= target``.
+
+    ``source`` is ``(N, d_in)`` and ``target`` is ``(N, d_out)``; the result is
+    ``(d_in, d_out)``. This is the single linear map that Platonic Reasoning
+    fits on a handful of paired examples between a frozen anchor encoder and a
+    text-trained JEPA.
+    """
+    if source.dim() != 2 or target.dim() != 2:
+        raise ValueError("source and target must be 2-D")
+    if source.shape[0] != target.shape[0]:
+        raise ValueError("source and target must have the same rows")
+    if source.shape[0] == 0:
+        raise ValueError("at least one pair is required")
+    if ridge < 0:
+        raise ValueError("ridge must be >= 0")
+    x = source.to(torch.float64)
+    y = target.to(torch.float64)
+    gram = x.T @ x + float(ridge) * torch.eye(
+        x.shape[1], dtype=x.dtype, device=x.device)
+    weights = torch.linalg.solve(gram, x.T @ y)
+    return weights.to(source.dtype)
+
+
+def sigreg(z: torch.Tensor, directions: torch.Tensor | None = None,
+           knots: int = 17, t_max: float = 3.0) -> torch.Tensor:
+    """Sketched Isotropic Gaussian Regularization (LeJEPA).
+
+    Projects embeddings onto random unit directions and matches their
+    empirical characteristic function to a standard normal with the
+    Epps-Pulley statistic and a Gaussian weighting. A collapsed embedding
+    matrix (all rows equal) has a large value; an isotropic Gaussian sample
+    has a small one.
+    """
+    if z.dim() != 2:
+        raise ValueError("z must be (N, dim)")
+    if z.shape[0] < 2:
+        return z.new_zeros(())
+    if directions is None:
+        directions = random_directions(z.shape[1]).to(z)
+    elif directions.shape[1] != z.shape[1]:
+        raise ValueError("directions must be (M, dim)")
+    x = z @ directions.T
+    t = torch.linspace(0.0, float(t_max), int(knots),
+                      device=z.device, dtype=z.dtype)
+    tx = x.unsqueeze(2) * t.unsqueeze(0).unsqueeze(0)
+    cos = torch.cos(tx).mean(dim=0)
+    sin = torch.sin(tx).mean(dim=0)
+    target = torch.exp(-0.5 * t * t)
+    statistic = ((cos - target) ** 2 + sin ** 2) * target.unsqueeze(0)
+    return statistic.mean()
+
+
+def vicreg_terms(z: torch.Tensor,
+                 eps: float = 1e-4) -> tuple[torch.Tensor, torch.Tensor]:
+    """Variance and covariance terms of VICReg for ``(N, dim)`` embeddings.
+
+    The variance term is a hinge that keeps every dimension's standard
+    deviation at or above 1; the covariance term drives the off-diagonal
+    covariance to zero. Both are zero for a healthy, isotropic batch and
+    large for collapsed or redundant embeddings.
+    """
+    if z.dim() != 2:
+        raise ValueError("z must be (N, dim)")
+    if z.shape[0] < 2:
+        zero = z.new_zeros(())
+        return zero, zero
+    std = torch.sqrt(z.var(dim=0, unbiased=False) + eps)
+    variance = F.relu(1.0 - std).mean()
+    centered = z - z.mean(dim=0)
+    covariance = (centered.T @ centered) / (z.shape[0] - 1)
+    off_diagonal = covariance - torch.diag(torch.diagonal(covariance))
+    invariance = (off_diagonal ** 2).sum() / z.shape[1]
+    return variance, invariance
