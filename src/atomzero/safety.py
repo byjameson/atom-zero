@@ -193,7 +193,8 @@ def _tokens(value: str) -> list[str]:
 
 
 def _has(tokens: list[str], stems) -> bool:
-    return any(token.startswith(stem) for token in tokens
+    return any(token == stem or (len(stem) >= 3 and token.startswith(stem))
+               for token in tokens
                for stem in stems)
 
 

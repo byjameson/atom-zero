@@ -547,5 +547,5 @@ class WeeklyReportArchive:
                 f"report file not found: {entry.get('path', '')}")
         try:
             return entry, path.read_text(encoding="utf-8-sig")
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             raise WeeklyReportError(f"cannot read report: {exc}") from exc

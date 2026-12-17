@@ -26,7 +26,7 @@ DEFAULT_MEMORY = ROOT / "data/chat_human_memory.json"
 
 def extract_facts(text: str) -> list[tuple[str, str]]:
     patterns = [
-        ("name", r"\bmy name is ([A-Za-z][\w .'-]{0,40})"),
+        ("name", r"\bmy name is ([A-Za-z][\w'-]*(?-i:\s+[A-Z][\w'-]*){0,2})"),
         ("likes", r"\bi (?:like|love) ([^.!?\n]{1,80})"),
         ("location", r"\bi live in ([^.!?\n]{1,80})"),
         ("work", r"\bi work (?:as|at) ([^.!?\n]{1,80})"),

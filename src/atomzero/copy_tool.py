@@ -307,7 +307,7 @@ def extract_pairs(text: str) -> list[tuple[str, str]]:
             pairs.extend(_parse_body(block))
         _check_duplicates(pairs)
         return pairs
-    if blocks:
+    if blocks and not _looks_like_pairs(text):
         raise ValueError(
             "no key=value or key: value pairs found inside brackets")
     return _parse_body(text)

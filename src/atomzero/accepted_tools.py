@@ -108,6 +108,9 @@ def load_tools(path: str | Path | None = None) -> dict[str, dict]:
         payload = json.loads(source.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise AcceptedToolError(f"{source}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise AcceptedToolError(
+            f"{source}: accepted tools must be a JSON object")
     tools = {}
     for item in payload.get("tools", []):
         tool = _compile(item)

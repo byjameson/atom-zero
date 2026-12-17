@@ -74,7 +74,8 @@ def _word_forms(word: str) -> set[str]:
 
 
 def sentences(text: str) -> int:
-    return len([part for part in SENTENCE_RE.split(text or "") if part.strip()])
+    parts = re.split(r"[.!?]+(?=\s|$)", text or "")
+    return len([part for part in parts if part.strip()])
 
 
 def bullets(text: str) -> int:
@@ -96,8 +97,12 @@ def list_items(text: str) -> int:
         return 0
     last = parts[-1]
     pieces = re.split(r"\band\b", last, maxsplit=1, flags=re.IGNORECASE)
-    if len(pieces) == 2 and words(pieces[0]) and words(pieces[1]):
-        parts = parts[:-1] + pieces
+    expanded = []
+    for part in parts:
+        pieces = [piece for piece in re.split(
+            r"\band\b", part, flags=re.IGNORECASE) if words(piece)]
+        expanded.extend(pieces if len(pieces) > 1 else [part])
+    parts = expanded
     return len(parts)
 
 

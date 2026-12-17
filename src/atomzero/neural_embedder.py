@@ -82,7 +82,7 @@ class NeuralReranker:
                 summed = (output.last_hidden_state * mask).sum(dim=1)
                 counts = mask.sum(dim=1).clamp(min=1)
                 rows.append(F.normalize(summed / counts, p=2, dim=1))
-        return torch.cat(rows, dim=0)
+        return torch.cat(rows, dim=0) if rows else torch.empty((0, 0))
 
     def rerank(self, query: str, hits: list[dict], k: int = 5) -> list[dict]:
         if not hits:
