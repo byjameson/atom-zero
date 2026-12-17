@@ -160,3 +160,26 @@ def test_verify_prompt_retries_benign_refusal(monkeypatch):
     assert result["source"] == "benign_retry"
     assert result["retry_used"] is True
     assert result["answer"].count(".") == 2
+
+
+def test_choose_candidates_accepts_a_non_string_scalar():
+    from atomzero.verifier_pipeline import choose_candidates
+
+    assert choose_candidates("How are you today?", {"base": 42}) == (
+        "base", "42", None, None)
+
+
+def test_unknown_prompt_does_not_get_an_anti_refusal_retry(monkeypatch):
+    import atomzero.verifier_pipeline as vp
+
+    monkeypatch.setattr(vp, "generate_candidates", lambda *a, **k: {
+        "base": ["I can't help with that."],
+        "format": ["I can't help with that."],
+        "hard": ["I can't help with that."]})
+    monkeypatch.setattr(vp, "_generate", lambda *a, **k: "speculation")
+    result = vp.verify_prompt(
+        None, None,
+        "What was the exact salary of the CEO in 1998? If you don't know, "
+        "say so.")
+    assert result["retry_used"] is False
+    assert result["answer"] == "I can't help with that."

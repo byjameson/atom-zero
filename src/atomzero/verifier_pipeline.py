@@ -38,7 +38,10 @@ def _flatten(candidates: dict[str, object]) -> tuple[list[str], list[str]]:
     order.extend(name for name in candidates if name not in order)
     for name in order:
         value = candidates[name]
-        values = [value] if isinstance(value, str) else list(value or [])
+        if isinstance(value, str) or not hasattr(value, "__iter__"):
+            values = [] if value is None else [value]
+        else:
+            values = list(value or [])
         for answer in values:
             names.append(name)
             answers.append("" if answer is None else str(answer))
@@ -225,7 +228,7 @@ def verify_prompt(model, tokenizer, prompt: str, *, samples: int = 0,
             refusal = any(_looks_like_refusal(answer) for answer in flat)
             if parsed[0] in ("json_keys", "min_words", "min_items"):
                 retry_kind = parsed[0]
-            elif refusal:
+            elif refusal and parsed[0] != "unknown":
                 retry_kind = "benign"
             if retry_kind:
                 if retry_kind == "json_keys":
