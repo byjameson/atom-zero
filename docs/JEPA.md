@@ -542,7 +542,9 @@ linear alignment before it can help. The wiring and the evaluation exist now.
 A retrieval objective (InfoNCE over query lines and same-document chunks, 1000
 steps, `research/train_jepa_retrieval.py`) did not improve it either: top-1 is
 0.4333 and the loss is still 3.6, so it is undertrained. The lexical reranker
-stays at 1.000.
+stays at 1.000. Longer training (3000 steps, batch 128) lifts top-1 to
+**0.5500** (loss 2.92), confirming the first run was undertrained, but it is
+still far below the lexical reranker.
 
 ## Sources
 
