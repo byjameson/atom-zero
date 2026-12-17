@@ -958,3 +958,29 @@ def test_verify_ledger_rejects_impossible_gate_counts():
     assert verify_ledger([entry])["ok"] is False
     entry["gate_passed"] = 10
     assert verify_ledger([entry])["ok"] is True
+
+
+def test_collect_signals_reads_runner_out_of_scope():
+    from atomzero.improvement import collect_signals
+
+    signals = collect_signals(
+        runner_audit={"out_of_scope": ["secret.py"], "ok": False})
+    assert [signal["kind"] for signal in signals] == ["runner_scope_gap"]
+    assert signals[0]["refs"] == ["runner_audit"]
+
+
+def test_build_plan_keeps_large_integer_priorities():
+    import pytest
+
+    from atomzero.improvement import build_plan
+
+    plan = build_plan([{"kind": "x", "priority": 10**400, "count": 1}],
+                      limit=1)
+    assert plan["actions"][0]["kind"] == "x"
+    plan = build_plan([{"kind": "a", "priority": 2**53, "count": 1},
+                       {"kind": "b", "priority": 2**53 + 1, "count": 1}],
+                      limit=1)
+    assert plan["actions"][0]["kind"] == "b"
+    with pytest.raises(ValueError):
+        build_plan([{"kind": "a", "priority": float("inf"), "count": 1}],
+                   limit=1)

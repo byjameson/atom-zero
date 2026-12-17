@@ -554,11 +554,13 @@ def collect_signals(*, claim_audit=None, gaps=None, feedback=None,
                 ["scoreboard"]))
 
     if runner_audit is not None:
-        alerts = runner_audit.get("alerts")
+        alerts = runner_audit.get("out_of_scope")
+        if alerts is None:
+            alerts = runner_audit.get("alerts")
         if alerts is None:
             alerts = []
         if not isinstance(alerts, list):
-            raise ValueError("runner_audit.alerts must be a list")
+            raise ValueError("runner_audit.out_of_scope must be a list")
         if alerts:
             signals.append(_signal(
                 "runner_scope_gap", len(alerts), "Runner scope gap",
@@ -667,8 +669,8 @@ def build_plan(signals, limit=5) -> dict:
         if isinstance(priority, bool) or not isinstance(
                 priority, (int, float)):
             raise ValueError(f"signals[{index}].priority must be a number")
-        number = float(priority)
-        if not math.isfinite(number):
+        number = priority if isinstance(priority, int) else float(priority)
+        if isinstance(number, float) and not math.isfinite(number):
             raise ValueError(f"signals[{index}].priority must be finite")
         count = _non_negative_int(
             signal.get("count"), f"signals[{index}].count")
@@ -686,7 +688,7 @@ def build_plan(signals, limit=5) -> dict:
         })
 
     normalized.sort(
-        key=lambda item: (-float(item["priority"]), item["kind"]))
+        key=lambda item: (-item["priority"], item["kind"]))
     actions = []
     for position, signal in enumerate(normalized[:limit], start=1):
         actions.append({
