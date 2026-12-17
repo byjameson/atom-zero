@@ -456,9 +456,10 @@ def delete_task_tag(session_data: dict | None, tag) -> dict:
             if item == tag or item in kept:
                 continue
             kept.append(item)
+        if task_id is None:
+            continue
         planned.append((task, kept))
-        if task_id is not None:
-            updated.append(task_id)
+        updated.append(task_id)
     if not updated:
         raise ValueError(f"tag '{tag}' is not used")
     for task, kept in planned:
@@ -776,7 +777,8 @@ def overdue_view(session_data: dict | None, now=None,
          if str(task.get("due", "") or "").strip()
          and str(task["due"]) < today], sort)
     return {
-        "generated": (now.strftime("%Y-%m-%d %H:%M")
+        "generated": ((now.astimezone() if now.tzinfo is not None else now)
+                      .strftime("%Y-%m-%d %H:%M")
                       if isinstance(now, datetime)
                       else str(now or time.strftime("%Y-%m-%d %H:%M"))),
         "today": today,
@@ -845,7 +847,8 @@ def due_soon_view(session_data: dict | None, days: int = 7,
          if str(task.get("due", "") or "").strip()
          and today <= str(task["due"]) <= end], sort)
     return {
-        "generated": (now.strftime("%Y-%m-%d %H:%M")
+        "generated": ((now.astimezone() if now.tzinfo is not None else now)
+                      .strftime("%Y-%m-%d %H:%M")
                       if isinstance(now, datetime)
                       else str(now or time.strftime("%Y-%m-%d %H:%M"))),
         "today": today,
@@ -946,7 +949,8 @@ def task_search_view(session_data: dict | None, query: str,
         session_data, query, status=status, due=due,
         priority=priority, tag=tag, today=today), sort)))
     return {
-        "generated": (now.strftime("%Y-%m-%d %H:%M")
+        "generated": ((now.astimezone() if now.tzinfo is not None else now)
+                      .strftime("%Y-%m-%d %H:%M")
                       if isinstance(now, datetime)
                       else str(now or time.strftime("%Y-%m-%d %H:%M"))),
         "today": today,

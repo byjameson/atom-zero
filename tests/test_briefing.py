@@ -1738,3 +1738,26 @@ def test_build_briefing_returns_task_snapshots():
     brief = build_briefing(session, None, None)
     brief["tasks"][0]["text"] = "MUT"
     assert session["tasks"][0]["text"] == "a"
+
+
+def test_aware_now_is_localized_in_task_views():
+    from datetime import datetime, timedelta, timezone
+
+    from atomzero.briefing import task_search_view
+
+    now = datetime(2026, 1, 1, 0, 30, tzinfo=timezone(timedelta(hours=14)))
+    session = {"tasks": [{"id": 1, "text": "pay", "status": "open",
+                          "due": "2025-12-31"}]}
+    view = task_search_view(session, "pay", now=now)
+    assert view["generated"] == now.astimezone().strftime("%Y-%m-%d %H:%M")
+    assert view["today"] == "2025-12-31"
+
+
+def test_delete_tag_keeps_tasks_that_undo_cannot_restore():
+    from atomzero.briefing import delete_task_tag, undo_delete_task_tag
+
+    session = {"tasks": [{"id": 1, "tags": ["work"]},
+                         {"text": "no id", "tags": ["work"]}]}
+    delete_task_tag(session, "work")
+    undo_delete_task_tag(session)
+    assert [task["tags"] for task in session["tasks"]] == [["work"], ["work"]]
