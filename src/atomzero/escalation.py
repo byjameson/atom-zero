@@ -319,7 +319,7 @@ def _format_timestamp(now) -> str:
         raise ValueError("now must be an ISO-8601 datetime or datetime object")
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
-    stamp = stamp.astimezone(timezone.utc)
+    stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
     return stamp.isoformat().replace("+00:00", "Z")
 
 
@@ -338,13 +338,13 @@ def _decision_fields(decision) -> tuple[str, str]:
         raise ValueError(
             f"decision.reason_code {reason!r} is not valid for route "
             f"{route!r}")
+    if route == "agent" and data.get("requires_human") is not True:
+        raise ValueError(
+            "decision.requires_human must be true for an agent handoff")
     for key in ("external_call", "auto_apply", "weights_changed"):
         if key in data and data[key] is not False:
             raise ValueError(
                 f"decision.{key} must be false; the router changes nothing")
-    if route == AGENT and data.get("requires_human") is not True:
-        raise ValueError(
-            "decision.requires_human must be true for an agent handoff")
     return route, reason
 
 
@@ -364,11 +364,6 @@ def _event_fields(entry, index: int) -> dict:
     value = at if at is not None else timestamp
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{where}.at must be a non-empty string")
-    try:
-        _format_timestamp(value)
-    except ValueError as exc:
-        raise ValueError(
-            f"{where}.at must be an ISO-8601 timestamp") from exc
 
     route = data.get("route")
     if not isinstance(route, str) or route not in ROUTES:
@@ -512,7 +507,7 @@ def _read_json(path: str, stdin_state: dict):
         if stdin_state["used"]:
             raise ValueError("stdin can only be read once")
         stdin_state["used"] = True
-        raw = sys.stdin.read().lstrip("\ufeff")
+        raw = sys.stdin.read()
         label = "stdin"
     else:
         raw = Path(path).read_text(encoding="utf-8-sig")
