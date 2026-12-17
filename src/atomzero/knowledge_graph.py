@@ -165,16 +165,6 @@ def graph_path(docs, source: str, target: str,
     if not source or not target:
         raise ValueError("source and target are required")
     max_depth = _clamp(max_depth, 1, 6, 4)
-    if source.lower() == target.lower():
-        return {
-            "found": True,
-            "source": source,
-            "target": target,
-            "path": [source],
-            "edges": [],
-            "hops": 0,
-            "method": "co-occurrence BFS",
-        }
     graph = build_graph(
         docs, limit_chunks=limit_chunks, min_edge=1,
         max_entities=max_entities)
@@ -189,6 +179,16 @@ def graph_path(docs, source: str, target: str,
             "reason": "entity not present in the local graph",
             "available_entities": [node["name"]
                                    for node in graph["nodes"][:12]],
+            "method": "co-occurrence BFS",
+        }
+    if source.lower() == target.lower():
+        return {
+            "found": True,
+            "source": source,
+            "target": target,
+            "path": [nodes[source.lower()]["name"]],
+            "edges": [],
+            "hops": 0,
             "method": "co-occurrence BFS",
         }
     adjacency = defaultdict(list)
@@ -250,6 +250,15 @@ def graph_path(docs, source: str, target: str,
     }
 
 
+def _entity_in_chunk(needle: str, chunk: str) -> bool:
+    """Whole-word match so 'AI' does not match inside 'said'."""
+    if not needle:
+        return False
+    return re.search(
+        r"(?<!\w)" + re.escape(needle) + r"(?!\w)",
+        str(chunk).lower()) is not None
+
+
 def entity_sources(docs, entity: str, limit: int = 10) -> dict:
     """Return chunks and graph connections for one entity."""
     if docs is None:
@@ -264,7 +273,7 @@ def entity_sources(docs, entity: str, limit: int = 10) -> dict:
     sources = []
     for item in docs.chunks(5000):
         chunk = str(item.get("chunk", ""))
-        if needle not in chunk.lower():
+        if not _entity_in_chunk(needle, chunk):
             continue
         sources.append({
             "source": item.get("source", ""),
@@ -284,7 +293,7 @@ def entity_sources(docs, entity: str, limit: int = 10) -> dict:
                               edge["target"].lower())]
     matched_chunks = 0
     for item in docs.chunks(5000):
-        if needle in str(item.get("chunk", "")).lower():
+        if _entity_in_chunk(needle, str(item.get("chunk", ""))):
             matched_chunks += 1
     return {
         "entity": entity,

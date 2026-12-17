@@ -79,3 +79,33 @@ def test_cli_graph_and_entity(tmp_path, capsys):
     path = json.loads(capsys.readouterr().out)
     assert path["found"] is True
     assert path["hops"] == 1
+
+
+class _StubDocs:
+    def __init__(self, chunks):
+        self._chunks = chunks
+
+    def chunks(self, limit=500):
+        return self._chunks[:limit]
+
+
+def test_entity_sources_matches_whole_words():
+    from atomzero.knowledge_graph import entity_sources
+
+    docs = _StubDocs([{"chunk": "He said the main thing.",
+                       "source": "note.txt"}])
+    assert entity_sources(docs, "AI")["matched_chunks"] == 0
+    docs = _StubDocs([{"chunk": "Ankara is in Turkey.", "source": "geo"}])
+    assert entity_sources(docs, "Ankara")["matched_chunks"] == 1
+
+
+def test_graph_path_checks_presence_before_the_same_entity_shortcut():
+    from atomzero.knowledge_graph import graph_path
+
+    docs = _StubDocs([{"chunk": "Ankara is in Turkey.", "source": "geo"}])
+    ghost = graph_path(docs, "Ghost", "Ghost")
+    assert ghost["found"] is False
+    assert ghost["reason"]
+    same = graph_path(docs, "Ankara", "Ankara")
+    assert same["found"] is True
+    assert same["path"] == ["Ankara"]
