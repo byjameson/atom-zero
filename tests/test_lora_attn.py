@@ -233,3 +233,15 @@ def test_cli_rejects_zero_alpha_for_attention_rank():
             "--eval", "eval.jsonl", "--out", "adapter",
             "--rank-attn", "2", "--alpha-attn", "0",
         ])
+
+
+def test_apply_lora_with_all_zero_ranks_keeps_the_model_trainable():
+    import torch
+
+    from atomzero.lora import apply_lora
+
+    model = torch.nn.Sequential(torch.nn.Linear(4, 4))
+    before = [parameter.requires_grad for parameter in model.parameters()]
+    apply_lora(model, r_attn=0, r_mlp=0, r_qkv=0)
+    assert [parameter.requires_grad
+            for parameter in model.parameters()] == before

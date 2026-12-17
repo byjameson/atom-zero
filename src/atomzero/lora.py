@@ -378,6 +378,11 @@ def apply_lora(model: nn.Module, r_attn: int = 8, r_mlp: int = 0,
         setattr(parent, child, LoRALinear(module, r, int(alpha)))
     if r_qkv > 0:
         apply_qkv_lora(model, r_qkv, alpha_qkv, adapt_bias=qkv_bias)
+    if not any(isinstance(module, (LoRALinear, LoRAMultiheadAttention))
+               for module in model.modules()):
+        # Nothing to adapt: freezing the whole model would leave the caller
+        # with zero trainable parameters.
+        return model
     for param in model.parameters():
         param.requires_grad = False
     for module in model.modules():
