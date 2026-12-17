@@ -10,6 +10,8 @@ from __future__ import annotations
 import re
 from collections import deque
 
+from atomzero.morphology import turkish_lower
+
 ENTITY = (
     r"[A-ZÇĞİÖŞÜ][\wÇĞİÖŞÜçğıöşü.-]*"
     r"(?:\s+[A-ZÇĞİÖŞÜ][\wÇĞİÖŞÜçğıöşü.-]*)*"
@@ -52,6 +54,11 @@ RELATION_PATTERNS = (
         rf"['’]?(?:d[ae]|t[ae])\s+doğdu")),
 )
 RELATION_NAMES = frozenset(name for name, _ in RELATION_PATTERNS)
+
+
+def _fold(value) -> str:
+    """Turkish-aware case fold ("İ" and "I" both become "i")."""
+    return turkish_lower(value)
 _GENERIC = frozenset({
     "the", "a", "an", "this", "that", "it", "he", "she", "they", "we", "you",
     "his", "her", "their", "our",
@@ -95,7 +102,7 @@ def extract_relations(docs, entity: str = "", relation: str = "",
     except (TypeError, ValueError):
         limit = 100
 
-    entity_key = entity.casefold()
+    entity_key = _fold(entity)
     found = []
     matched_source = False
     for item in docs.chunks(5000):
@@ -114,10 +121,10 @@ def extract_relations(docs, entity: str = "", relation: str = "",
                     object_value = _clean(match.group("object"))
                     if not subject or not object_value:
                         continue
-                    if subject.casefold() == object_value.casefold():
+                    if _fold(subject) == _fold(object_value):
                         continue
-                    if entity_key and entity_key not in subject.casefold() \
-                            and entity_key not in object_value.casefold():
+                    if entity_key and entity_key not in _fold(subject) \
+                            and entity_key not in _fold(object_value):
                         continue
                     found.append({
                         "relation": name,
@@ -162,7 +169,7 @@ def extract_relations(docs, entity: str = "", relation: str = "",
 
 
 def _node_key(value: str) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+    return _fold(re.sub(r"\s+", " ", str(value or "")).strip())
 
 
 def relation_path(docs, source: str, target: str,

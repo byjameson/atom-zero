@@ -85,3 +85,25 @@ def test_relations_cli(tmp_path, capsys):
     assert output["relations"][0]["relation"] == "capital_of"
     assert output["relations"][0]["subject"] == "Ankara"
     assert output["relations"][0]["object"] == "Turkey"
+
+
+class _FoldDocs:
+    def __init__(self, chunks):
+        self._chunks = chunks
+
+    def chunks(self, limit=500):
+        return self._chunks[:limit]
+
+
+def _row(text):
+    return {"chunk": text, "source": "s", "title": "T", "page": 1,
+            "section": "", "kind": "document", "verified": True}
+
+
+def test_turkish_dotted_and_dotless_i_match():
+    from atomzero.relations import extract_relations
+
+    docs = _FoldDocs([_row("\u0130stanbul is in Turkey.")])
+    assert extract_relations(docs, entity="Istanbul")["count"] == 1
+    ascii_docs = _FoldDocs([_row("Istanbul is in Turkey.")])
+    assert extract_relations(ascii_docs, entity="\u0130stanbul")["count"] == 1
