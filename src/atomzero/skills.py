@@ -129,7 +129,16 @@ class SkillRegistry:
         best = None
         best_length = 0
         for skill in self.skills:
-            for pattern in skill["_compiled"]:
+            if not skill.get("enabled", True):
+                continue
+            compiled = skill.get("_compiled")
+            if compiled is None:
+                compiled = [
+                    (re.compile(str(trigger)[3:].strip(), re.IGNORECASE)
+                     if str(trigger).lower().startswith("re:")
+                     else re.compile(re.escape(str(trigger)), re.IGNORECASE))
+                    for trigger in skill.get("triggers", [])]
+            for pattern in compiled:
                 match = pattern.search(value)
                 if match and len(match.group(0)) > best_length:
                     best = skill
@@ -280,8 +289,18 @@ def execute_chain(registry, steps, query: str, docs=None, generator=None,
                     f"{previous}")
         elif "{previous}" in step_query:
             step_query = step_query.replace("{previous}", "")
+        call_skill = skill
+        template = str(skill.get("prompt", ""))
+        if (index and carry_context and not uses_previous
+                and "{query}" not in template):
+            # The prompt ignores {query}, so the labelled block appended above
+            # would never be rendered; hand the previous reply over directly.
+            call_skill = dict(skill)
+            call_skill["prompt"] = (
+                template + f"\n\nPrevious step ({results[-1]['skill']}) "
+                "output:\n{previous}")
         result = execute_skill(
-            skill, step_query, docs, generator,
+            call_skill, step_query, docs, generator,
             previous=previous if carry_context else "")
         provider_calls += 1 if result.get("provider_called") else 0
         for source in result.get("sources", []):

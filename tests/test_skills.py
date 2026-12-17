@@ -328,3 +328,36 @@ def test_string_booleans_are_read_as_written():
         _validate_skill(
             {"name": "x", "triggers": ["ab"], "prompt": "p",
              "enabled": "maybe"}, _Path("x.json"))
+
+
+def test_match_works_on_a_constructed_registry():
+    from atomzero.skills import SkillRegistry
+
+    registry = SkillRegistry(
+        [{"name": "x", "prompt": "p", "triggers": ["alpha"]}])
+    assert registry.match("alpha")["name"] == "x"
+    assert registry.match("beta") is None
+
+
+def test_match_skips_disabled_skills():
+    import re
+
+    from atomzero.skills import SkillRegistry
+
+    registry = SkillRegistry(
+        [{"name": "x", "prompt": "p", "enabled": False, "triggers": ["alpha"],
+          "_compiled": [re.compile("alpha")]}])
+    assert registry.match("alpha") is None
+
+
+def test_chain_carries_context_into_a_prompt_without_query():
+    from atomzero.skills import SkillRegistry, execute_chain
+
+    registry = SkillRegistry([
+        {"name": "a", "prompt": "A: {query}", "use_context": False,
+         "provider": False},
+        {"name": "b", "prompt": "B fixed", "use_context": False,
+         "provider": False},
+    ])
+    result = execute_chain(registry, ["a", "b"], "hello")
+    assert "A: hello" in result["steps"][1]["reply"]
