@@ -956,7 +956,8 @@ def _reason_for_ack(session, state: dict, proactive_id: str,
     for row in reversed(_history(state)):
         if str(row.get("proactive_id", "")) == proactive_id:
             return str(row.get("reason", ""))
-    return str(candidate.get("reason") or state.get("last_reason") or "")
+    # Unknown message: do not claim a reason that was never shown.
+    return ""
 
 
 def _record_ack(session, proactive_id="", action="shown", now=None) -> dict:

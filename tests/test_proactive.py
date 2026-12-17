@@ -321,7 +321,7 @@ def test_ack_history_is_bounded():
     assert state["day"] == "2026-11-23"
     assert state["date"] == "2026-11-23"
     assert state["last_at"] == "2026-11-23T12:24:00"
-    assert state["last_reason"] == proactive.REASON_OVERDUE
+    assert state["last_reason"] == ""
     assert len(state["history"]) == proactive.HISTORY_LIMIT
     assert state["history"][0]["proactive_id"] == "p_manual_5"
     assert state["history"][-1]["proactive_id"] == "p_manual_24"
