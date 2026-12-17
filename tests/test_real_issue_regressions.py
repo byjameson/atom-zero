@@ -2234,3 +2234,10 @@ def test_chat_human_fact_with_question_gets_an_answer(tmp_path):
     assert calls == ["My name is Ali, what is the capital of France?"]
     assert reply == "Paris is the capital."
     assert human.respond("My name is Ali.") == "I will remember that."
+
+
+def test_instruction_check_list_items_without_words():
+    from atomzero.instruction_check import check_reply
+
+    row = {"type": "min_items", "check": {"min_items": 1}}
+    assert check_reply(row, "**") == (False, "items=0")

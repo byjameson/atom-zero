@@ -202,3 +202,15 @@ def test_task_tag_update_returns_independent_copy(tmp_path):
     result = human.set_task_tags(tid, ["a", "b"])
     result["tags"].append("leak")
     assert human.data["tasks"][0]["tags"] == ["a", "b"]
+
+
+def test_thank_you_with_question_gets_an_answer(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    calls = []
+    human = ChatHuman(tmp_path / "memory.json")
+    human.generator = lambda text: calls.append(text) or "Paris is the capital."
+    reply = human.respond("Thank you! What is the capital of France?")
+    assert calls == ["Thank you! What is the capital of France?"]
+    assert reply == "Paris is the capital."
+    assert human.respond("Thank you!") == "You are welcome."

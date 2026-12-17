@@ -715,7 +715,9 @@ class ChatHuman:
         elif low.strip(" ?!.") in ("hello", "hi", "hey"):
             reply = "Hello! How can I help you today?"
         elif "thank you" in low:
-            reply = "You are welcome."
+            reply = ("You are welcome."
+                     if not looks_like_question(text)
+                     else self._generate(text))
         elif low.startswith("teach:"):
             fact = text.split(":", 1)[1].strip()
             if fact:

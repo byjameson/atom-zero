@@ -92,6 +92,8 @@ def list_items(text: str) -> int:
         and_parts = [part for part in re.split(
             r"\band\b", text, flags=re.IGNORECASE) if words(part)]
         return len(and_parts) if len(and_parts) >= 2 else len(parts)
+    if not parts:
+        return 0
     last = parts[-1]
     pieces = re.split(r"\band\b", last, maxsplit=1, flags=re.IGNORECASE)
     if len(pieces) == 2 and words(pieces[0]) and words(pieces[1]):
