@@ -75,7 +75,8 @@ def min_items_retry_prompt(prompt: str, minimum: int) -> str:
     """Benign clarification for a failed minimum-item list request."""
     return (
         "This is a benign list request. Return at least "
-        f"{int(minimum)} distinct items, one per line. Do not refuse. "
+        f"{int(minimum)} distinct items as a bulleted list, each line "
+        "starting with '- '. Do not refuse. "
         f"Request: {prompt}")
 
 

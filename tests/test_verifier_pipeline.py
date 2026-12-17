@@ -200,3 +200,21 @@ def test_retry_answers_are_repaired(monkeypatch):
     assert result["index"] is not None
     assert result["answer"] == (
         "Light scatters in water. Blue travels farthest.")
+
+
+def test_min_items_retry_prompt_asks_for_bullets(monkeypatch):
+    import atomzero.verifier_pipeline as vp
+
+    captured = {}
+    monkeypatch.setattr(vp, "generate_candidates", lambda *a, **k: {
+        name: ["I can't help with that."]
+        for name in ("base", "format", "hard")})
+
+    def fake_generate(model, tokenizer, name, prompt, max_new, **kwargs):
+        captured.setdefault("prompt", prompt)
+        return "- water\n- map\n- sunscreen\n- boots"
+
+    monkeypatch.setattr(vp, "_generate", fake_generate)
+    result = vp.verify_prompt(None, None, "List 4 supplies for a hike.")
+    assert "- " in captured["prompt"]
+    assert result["index"] is not None
