@@ -190,7 +190,7 @@ def task_list_view(session_data: dict | None, status="open", due="all",
              if isinstance(rows, list) else [])
     if status != "all":
         tasks = [task for task in tasks
-                 if str(task.get("status", "open")) == status]
+                 if str(task.get("status") or "open") == status]
     if due == "overdue":
         tasks = [task for task in tasks
                  if str(task.get("status", "open") or "open") == "open"
@@ -1140,11 +1140,11 @@ def build_briefing(session_data: dict | None, gaps, docs,
         "sort": sort,
         "tag": tag,
         "focus": focus,
-        "tasks": tasks[:5],
+        "tasks": json.loads(json.dumps(tasks[:5])),
         "open_task_count": len(tasks),
-        "overdue_tasks": overdue[:5],
+        "overdue_tasks": json.loads(json.dumps(overdue[:5])),
         "overdue_task_count": len(overdue),
-        "due_soon_tasks": due_soon[:5],
+        "due_soon_tasks": json.loads(json.dumps(due_soon[:5])),
         "due_soon_count": len(due_soon),
         "tags": brief_tags[:8],
         "tag_count": len(brief_tags),

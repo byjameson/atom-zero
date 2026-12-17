@@ -1722,3 +1722,19 @@ def test_cli_brief_and_goal(tmp_path, capsys):
 
 def test_load_session_missing_is_empty(tmp_path):
     assert load_session(tmp_path / "missing.json") == {}
+
+
+def test_task_list_view_treats_a_null_status_as_open():
+    from atomzero.briefing import task_list_view
+
+    session = {"tasks": [{"id": 1, "text": "alpha", "status": None}]}
+    assert task_list_view(session, status="open")["count"] == 1
+
+
+def test_build_briefing_returns_task_snapshots():
+    from atomzero.briefing import build_briefing
+
+    session = {"tasks": [{"id": 1, "text": "a", "status": "open"}]}
+    brief = build_briefing(session, None, None)
+    brief["tasks"][0]["text"] = "MUT"
+    assert session["tasks"][0]["text"] == "a"
