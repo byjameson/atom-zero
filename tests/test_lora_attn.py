@@ -261,3 +261,28 @@ def test_lora_config_rejects_mixed_geometry():
     model.add_module("attn", attn)
     with pytest.raises(ValueError):
         _infer_lora_config(model)
+
+
+def test_apply_adapter_failure_does_not_mutate_the_model(tmp_path):
+    import torch
+
+    from atomzero.lora import apply_adapter
+
+    class Block(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.attn = torch.nn.MultiheadAttention(8, 2)
+            self.mlp = torch.nn.Sequential(
+                torch.nn.Linear(8, 16), torch.nn.ReLU(),
+                torch.nn.Linear(16, 8))
+
+    model = torch.nn.Sequential(Block())
+    torch.save({"lora": {"not.a.module.A": torch.zeros(2, 8),
+                         "not.a.module.B": torch.zeros(8, 2)},
+                "config": {"r_attn": 2, "alpha_attn": 4}},
+               tmp_path / "adapter.pt")
+    with pytest.raises(ValueError):
+        apply_adapter(model, tmp_path)
+    assert type(model[0].attn.out_proj).__name__ == (
+        "NonDynamicallyQuantizableLinear")
+    assert any(p.requires_grad for p in model[0].mlp.parameters())

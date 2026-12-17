@@ -514,10 +514,31 @@ def save_adapter(model: nn.Module, out: str | Path, **config) -> Path:
     return out
 
 
+def _check_adapter_targets(model: nn.Module, tensors: dict) -> None:
+    """Fail before apply_lora mutates the model when a tensor has no target."""
+    for key in sorted(tensors):
+        prefix, _, name = key.rpartition(".")
+        try:
+            module = model.get_submodule(prefix) if prefix else model
+        except AttributeError as exc:
+            raise ValueError(
+                f"adapter tensor {key} has no target module {prefix!r} "
+                "in the model") from exc
+        if name in ("A", "B"):
+            if not isinstance(module, nn.Linear):
+                raise ValueError(
+                    f"adapter tensor {key} targets a non-linear module")
+        elif name in ("lora_A", "lora_B", "lora_bias_A", "lora_bias_B"):
+            if not isinstance(module, nn.MultiheadAttention):
+                raise ValueError(
+                    f"adapter tensor {key} targets a non-attention module")
+
+
 def apply_adapter(model: nn.Module, path: str | Path) -> dict:
     ck = torch.load(Path(path) / "adapter.pt", map_location="cpu",
                     weights_only=False)
     config = ck.get("config", {}) or {}
+    _check_adapter_targets(model, _lora_tensors(ck.get("lora", {})))
     apply_lora(model, r_attn=int(config.get("r_attn", 0) or 0),
                r_mlp=int(config.get("r_mlp", config.get("rank", 8)) or 0),
                alpha_attn=config.get("alpha_attn"),
