@@ -53,12 +53,11 @@
   2. `SkillRegistry.match`: `_compiled` anahtarini ve `enabled` alanini
      varsayiyor; `SkillRegistry(registry.list()).match(...)` KeyError veriyor.
   3. `skills` CLI hata yollarinda exit 0 / "ok": true donduruyor.
-- `doc_memory.py` (subagent + bagimsiz dogrulama): 5 kusur bulundu; 4'u
-  duzeltildi (`35f89b8d`): bayat vektor onbellegi, `kind` filtresinin FTS
-  isabetlerine uygulanmamasi, embedding isabetlerinde metadata eksikligi,
-  eklemenin provenance'i sifirlamasi. **Duzeltilmemis (yuksek onem)**:
-  `add_blocks_result` atomik degil - dogrulama hatasinda eski kaynak silinmis
-  kalir ve sonraki commit yarim kalan degisikligi yazar (veri kaybi).
+- `doc_memory.py` (subagent + bagimsiz dogrulama): 5 kusur bulundu, hepsi
+  duzeltildi (`35f89b8d`, `e834b3b4`): bayat vektor onbellegi, `kind`
+  filtresinin FTS isabetlerine uygulanmamasi, embedding isabetlerinde metadata
+  eksikligi, eklemenin provenance'i sifirlamasi ve `add_blocks_result`'in
+  atomik olmamasi (artik hata halinde rollback yapiliyor).
 
 ## Temizlik (kapanmadan once)
 - Arka plan JEPA kosusu durduruldu (sonuc uretmeden).
