@@ -107,3 +107,14 @@ def test_turkish_dotted_and_dotless_i_match():
     assert extract_relations(docs, entity="Istanbul")["count"] == 1
     ascii_docs = _FoldDocs([_row("Istanbul is in Turkey.")])
     assert extract_relations(ascii_docs, entity="\u0130stanbul")["count"] == 1
+
+
+def test_abbreviations_do_not_split_sentences():
+    from atomzero.relations import extract_relations
+
+    docs = _FoldDocs([_row("Acme Inc. was founded by Jane Doe. "
+                           "U.S. Army is in France.")])
+    relations = {(item["relation"], item["subject"], item["object"])
+                 for item in extract_relations(docs)["relations"]}
+    assert ("founded_by", "Acme Inc", "Jane Doe") in relations
+    assert ("located_in", "U.S. Army", "France") in relations

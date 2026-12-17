@@ -65,10 +65,31 @@ _GENERIC = frozenset({
 })
 
 
+_ABBREVIATIONS = {"inc", "ltd", "co", "corp", "dr", "mr", "mrs", "ms",
+                  "prof", "st", "jr", "sr", "vs", "etc", "no", "fig"}
+
+
+def _is_abbreviation_end(text: str) -> bool:
+    match = re.search(r"([A-Za-z.]+)\.$", str(text).strip())
+    if not match:
+        return False
+    word = match.group(1)
+    if word.lower() in _ABBREVIATIONS:
+        return True
+    return bool(re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]?", word))
+
+
 def _sentences(text: str) -> list[str]:
-    return [part.strip() for part in
-            re.split(r"(?<=[.!?])\s+|\n+", str(text or ""))
-            if part.strip()]
+    parts = [part.strip() for part in
+             re.split(r"(?<=[.!?])\s+|\n+", str(text or ""))
+             if part.strip()]
+    merged: list[str] = []
+    for part in parts:
+        if merged and _is_abbreviation_end(merged[-1]):
+            merged[-1] = merged[-1] + " " + part
+        else:
+            merged.append(part)
+    return merged
 
 
 def _clean(value: str) -> str:
