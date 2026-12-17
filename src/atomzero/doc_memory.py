@@ -897,6 +897,9 @@ class DocMemory:
                     return {"source": source, "title": title, "chunks": 0,
                             "skipped": True, "content_sha256": sha}
             if replace:
+                self.con.execute(
+                    "DELETE FROM doc_vectors WHERE doc_rowid IN "
+                    "(SELECT rowid FROM docs WHERE source = ?)", (source,))
                 self.con.execute("DELETE FROM docs WHERE source = ?",
                                  (source,))
             added = 0
@@ -933,8 +936,11 @@ class DocMemory:
                         (rowid, page, section, char_start, char_end))
                     cursor = char_end
                     added += 1
+            meta_statement = (
+                "INSERT OR REPLACE INTO doc_meta(" if replace
+                else "INSERT OR IGNORE INTO doc_meta(")
             self.con.execute(
-                "INSERT OR REPLACE INTO doc_meta("
+                meta_statement +
                 "source, kind, source_url, teacher, model, verified, created, "
                 "reviewer, verified_at) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -1680,7 +1686,11 @@ class DocMemory:
             **metas.get(row[2], {}),
             **chunk_metas.get(row[0], {}),
         } for row in rows]
+        if source or source_prefix or kind:
+            hits = [hit for hit in hits if allowed(hit)]
         for hit in embedding_hits:
+            hit.update(default)
+            hit.update(metas.get(hit.get("source", ""), {}))
             hit.update(chunk_metas.get(hit.get("_rowid"), {}))
         if not rerank:
             return dedupe_hits(hits, limit=k) if diverse else hits[:k]

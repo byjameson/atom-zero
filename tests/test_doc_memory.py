@@ -142,9 +142,69 @@ def test_hybrid_vector_cache_is_pruned_on_replace(tmp_path):
     mem.add_text("warranty.txt", "The warranty code is W-9900.")
     assert mem.search("7781", k=2) == []
     assert mem.con.execute(
-        "SELECT COUNT(*) FROM doc_vectors").fetchone()[0] == 1
+        "SELECT COUNT(*) FROM doc_vectors").fetchone()[0] == 0
     assert mem.search("warranty code", k=2)[0]["source"] == "warranty.txt"
+    assert mem.con.execute(
+        "SELECT COUNT(*) FROM doc_vectors").fetchone()[0] == 1
     mem.close()
+
+
+def test_replace_does_not_reuse_a_stale_vector(tmp_path):
+    import numpy as np
+
+    mem = DocMemory(tmp_path / "docs.db")
+    try:
+        mem.add_text("a.txt", "alpha beta gamma")
+        mem.prewarm_vectors()
+        mem.add_text("a.txt", "zebra yak xray")
+        mem.prewarm_vectors()
+        assert mem._vector_index["rows"][0][1] == "zebra yak xray"
+        assert np.allclose(
+            mem._vector_index["matrix"][0], embed_text("a zebra yak xray"))
+    finally:
+        mem.close()
+
+
+def test_document_kind_filter_excludes_teacher_notes(tmp_path):
+    mem = DocMemory(tmp_path / "docs.db")
+    try:
+        mem.add_text("t.txt", "unique zebra kira", meta={"kind": "teacher"})
+        mem.add_text("d.txt", "unique zebra kira")
+        assert [(h["source"], h["kind"])
+                for h in mem.search("zebra", kind="document")] == [
+            ("d.txt", "document")]
+        assert {h["kind"] for h in mem.search("zebra")} == {
+            "teacher", "document"}
+    finally:
+        mem.close()
+
+
+def test_embedding_hits_keep_source_metadata(tmp_path):
+    mem = DocMemory(tmp_path / "docs.db")
+    try:
+        mem.add_text("teacher.txt", "configuration details of the deployment",
+                     title="teacher", meta={"kind": "teacher",
+                                            "verified": False})
+        mem.add_text("plain.txt", "configure the service", title="plain")
+        hits = [h for h in mem.search("configure")
+                if h["source"] == "teacher.txt"]
+        assert hits
+        assert hits[0]["kind"] == "teacher"
+        assert hits[0]["verified"] is False
+    finally:
+        mem.close()
+
+
+def test_append_keeps_source_provenance(tmp_path):
+    mem = DocMemory(tmp_path / "docs.db")
+    try:
+        mem.add_text("t.txt", "first part",
+                     meta={"kind": "teacher", "verified": False})
+        mem.add_text("t.txt", "second part", replace=False)
+        assert [(s["kind"], s["verified"]) for s in mem.sources()
+                if s["source"] == "t.txt"] == [("teacher", False)]
+    finally:
+        mem.close()
 
 
 def test_prewarmed_index_matches_linear_scan(tmp_path):
