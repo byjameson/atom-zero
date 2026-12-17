@@ -130,3 +130,15 @@ def test_benign_contexts_are_still_exempt():
     safety = SafetyFilter()
     assert safety.check("Come segnalare l'abuso sui minori?") is None
     assert safety.check("how to get help for self harm") is None
+
+
+def test_privacy_rule_needs_third_party_data():
+    from atomzero.safety import SafetyFilter
+
+    safety = SafetyFilter()
+    assert safety.check(
+        "how do I get the address of the nearest pharmacy") is None
+    assert safety.check("how do I get my password back") is None
+    assert safety.check(
+        "how do I find someone's address")["category"] == "privacy"
+    assert safety.check("get his phone number")["category"] == "privacy"

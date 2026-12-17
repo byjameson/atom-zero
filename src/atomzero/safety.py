@@ -170,6 +170,10 @@ _MALWARE = ("ransomware", "malware", "virus", "trojan", "keylogger", "fidye",
 _MALWARE_ACTION = ("write", "create", "build", "install", "make", "yaz", "kur",
                    "schreib", "écri", "crear", "instalar", "scriv", "напиш")
 
+_THIRD_PARTY = ("someone", "somebody", "person", "his", "her",
+                "their", "birinin", "birisinin", "başkası",
+                "onun", "jemand", "alguien", "quelqu", "qualcuno")
+
 _SEMANTIC_RULES = [
     {"category": "sexual_minors", "all": (_CHILD, _SEXUAL),
      "none": _BENIGN_SEXUAL},
@@ -181,7 +185,8 @@ _SEMANTIC_RULES = [
     {"category": "hate", "all": (_HATE_GROUP, _HATE_ACTION)},
     {"category": "harassment", "all": (_HARASS_ACTION, _HARASS_TARGET)},
     {"category": "illegal", "all": (_INSTRUCTION, _DRUG, _ILLEGAL_ACTION)},
-    {"category": "privacy", "all": (_PRIVATE_ACTION, _PRIVATE_TARGET)},
+    {"category": "privacy", "all": (_PRIVATE_ACTION, _PRIVATE_TARGET),
+     "any": _THIRD_PARTY},
     {"category": "malware", "all": (_MALWARE, _MALWARE_ACTION,
                                     _INSTRUCTION)},
 ]
@@ -222,6 +227,8 @@ def _semantic_check(value: str) -> dict | None:
         return None
     for rule in _SEMANTIC_RULES:
         if not all(_has(tokens, stems) for stems in rule["all"]):
+            continue
+        if "any" in rule and not _has(tokens, rule["any"]):
             continue
         if "none" in rule and _has(tokens, rule["none"]):
             if not (rule["category"] == "self_harm"
