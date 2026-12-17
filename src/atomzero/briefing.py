@@ -406,6 +406,10 @@ def rename_task_tag(session_data: dict | None, old, new) -> dict:
             value = new if tag == old else tag
             if value not in replaced:
                 replaced.append(value)
+        try:
+            int(task.get("id"))
+        except (TypeError, ValueError):
+            continue
         task["tags"] = replaced
         task["renamed"] = stamp
         try:

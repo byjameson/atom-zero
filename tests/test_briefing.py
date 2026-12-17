@@ -1761,3 +1761,14 @@ def test_delete_tag_keeps_tasks_that_undo_cannot_restore():
     delete_task_tag(session, "work")
     undo_delete_task_tag(session)
     assert [task["tags"] for task in session["tasks"]] == [["work"], ["work"]]
+
+
+def test_rename_tag_failure_is_atomic():
+    import pytest
+
+    from atomzero.briefing import rename_task_tag
+
+    session = {"tasks": [{"tags": ["work"], "text": "no id"}]}
+    with pytest.raises(ValueError):
+        rename_task_tag(session, "work", "home")
+    assert session["tasks"][0]["tags"] == ["work"]
