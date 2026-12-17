@@ -505,11 +505,51 @@ def test_cli_human_output(tmp_path, capsys):
     assert "weights_changed: false" in captured.out
 
 
-def test_record_escalation_requires_the_human_gate_for_agent_handoffs():
+def test_agent_handoff_requires_the_human_gate():
     from atomzero.escalation import record_escalation
 
     with pytest.raises(ValueError):
         record_escalation(
             [], {"route": "agent", "reason_code": "bounded_code_handoff",
-                "requires_human": False}, outcome="success",
-            now="2026-01-01T00:00:00Z")
+                "requires_human": False},
+            outcome="success", now="2026-01-01T00:00:00Z")
+
+
+def test_stdin_accepts_a_utf8_bom(monkeypatch):
+    import io
+    import json
+
+    from atomzero.escalation import main
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(
+        "﻿" + json.dumps({"kind": "answer", "confidence": 0.9,
+                              "privacy": "public"})))
+    assert main(["--task-json", "-", "--json"]) == 0
+
+
+def test_summarize_growth_rejects_a_non_iso_timestamp():
+    from atomzero.escalation import decide, record_escalation, summarize_growth
+
+    base = record_escalation(
+        [], decide({"kind": "answer", "confidence": 0.9,
+                    "privacy": "public"}, policy={}),
+        outcome="success", now="2026-01-01T00:00:00Z")
+    bad = dict(base)
+    bad["at"] = "zzz user text"
+    with pytest.raises(ValueError):
+        summarize_growth([bad])
+
+
+def test_summarize_growth_keeps_sub_second_order():
+    from atomzero.escalation import decide, record_escalation, summarize_growth
+
+    base = record_escalation(
+        [], decide({"kind": "answer", "confidence": 0.9,
+                    "privacy": "public"}, policy={}),
+        outcome="success", now="2026-01-01T00:00:00Z")
+    early = dict(base)
+    early["at"] = "2026-01-01T00:00:00.100Z"
+    late = dict(base)
+    late["at"] = "2026-01-01T00:00:00.900Z"
+    assert summarize_growth([early, late])["last_at"] == (
+        "2026-01-01T00:00:00.900000Z")
