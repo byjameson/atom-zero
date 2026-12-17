@@ -62,3 +62,32 @@ def test_non_object_calibration_is_an_invalid_profile(tmp_path):
         "ATOMZERO_ANSWERABILITY_GATE": "shadow",
         "ATOMZERO_ANSWERABILITY_PROFILE": str(path)})
     assert gate.enabled is False
+
+
+def test_coverage_does_not_match_substrings():
+    from atomzero.answerability import extract_features
+
+    features = extract_features(
+        "cat", [{"chunk": "education", "rerank_score": 0.9}])
+    assert features["snippet_coverage"] == 0.0
+    assert features["top_coverage"] == 0.0
+
+
+def test_null_threshold_falls_back_to_default():
+    from atomzero.answerability import FEATURE_NAMES, AnswerabilityGate
+
+    gate = AnswerabilityGate(
+        profile={"features": list(FEATURE_NAMES),
+                 "coefficients": [0.0] * len(FEATURE_NAMES),
+                 "intercept": 0.0, "threshold": None},
+        mode="shadow", env={})
+    assert gate.threshold == 0.5
+
+
+def test_year_alignment_reads_the_year_inside_a_date():
+    from atomzero.answerability import extract_features
+
+    features = extract_features(
+        "When did it happen in 1990?",
+        [{"chunk": "It happened on January 5, 1990.", "rerank_score": 0.9}])
+    assert features["year_alignment"] == 1.0

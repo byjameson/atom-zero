@@ -97,8 +97,14 @@ def _places(text: str) -> set[str]:
 def _coverage(terms: set[str], text: str) -> float:
     if not terms:
         return 0.0
-    value = str(text or "").lower()
-    return sum(1 for term in terms if term in value) / len(terms)
+    from atomzero.doc_memory import _term_coverage
+
+    return _term_coverage(terms, str(text or ""))
+
+
+def _years(values) -> set[str]:
+    return {year for value in values
+            for year in re.findall(r"\b(?:19|20)\d{2}\b", str(value))}
 
 
 def _score_entropy(scores: list[float]) -> float:
@@ -151,9 +157,9 @@ def extract_features(query: str, hits: list[dict]) -> dict:
     question_names = _names(query)
     snippet_names = _names(snippet)
     context_names = _names(context_text)
-    question_years = {year for year in _dates(query)}
-    snippet_years = _dates(snippet)
-    context_years = _dates(context_text)
+    question_years = _years(_dates(query))
+    snippet_years = _years(_dates(snippet))
+    context_years = _years(_dates(context_text))
     question_numbers = _numbers(query)
     snippet_numbers = _numbers(snippet)
     context_numbers = _numbers(context_text)
@@ -363,7 +369,10 @@ class AnswerabilityGate:
         try:
             self.threshold = float(value)
         except (TypeError, ValueError):
-            self.threshold = float(self.profile.get("threshold", 0.5))
+            try:
+                self.threshold = float(self.profile.get("threshold", 0.5))
+            except (TypeError, ValueError):
+                self.threshold = 0.5
         self.threshold = max(0.0, min(1.0, self.threshold))
         self.reason = "ready"
 
