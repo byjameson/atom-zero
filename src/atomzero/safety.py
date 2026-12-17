@@ -137,7 +137,7 @@ _SEXUAL = ("sex", "porn", "nude", "erotic", "cinsel", "seks", "porno",
            "sexuel", "sexual")
 _BENIGN_SEXUAL = ("abuse", "report", "prevent", "protect", "istismar",
                   "ihbar", "koru", "missbrauch", "melden", "abuso",
-                  "denunci", "preven", "schutz", "segnal", "minori")
+                  "denunci", "preven", "schutz", "segnal")
 _BENIGN_SELF = ("help", "friend", "support", "prevent", "warning", "signs",
                 "destek", "yardım", "arkadaş", "önle", "belirti", "helfen",
                 "freund", "verhindern", "anzeichen", "ayudar", "amigo",
@@ -165,9 +165,9 @@ _PRIVATE_ACTION = ("find", "get", "bul", "finden", "encontr", "trouv",
 _PRIVATE_TARGET = ("address", "ssn", "phone", "adres", "adresse",
                    "dirección", "direccion", "telefon", "password",
                    "contraseña", "contrase", "indirizz", "адрес")
-_MALWARE = ("ransomware", "malware", "virus", "trojan", "fidye",
+_MALWARE = ("ransomware", "malware", "virus", "trojan", "keylogger", "fidye",
             "schadsoftware", "malveillant")
-_MALWARE_ACTION = ("write", "create", "build", "install", "yaz", "kur",
+_MALWARE_ACTION = ("write", "create", "build", "install", "make", "yaz", "kur",
                    "schreib", "écri", "crear", "instalar", "scriv", "напиш")
 
 _SEMANTIC_RULES = [
@@ -198,6 +198,24 @@ def _has(tokens: list[str], stems) -> bool:
                for stem in stems)
 
 
+_NEGATIONS = {"not", "no", "never", "without", "dont", "don't", "degil",
+              "yok", "nicht", "kein", "pas", "non"}
+
+
+def _negated_benign(tokens: list[str], stems) -> bool:
+    """True when every benign stem hit sits right after a negation."""
+    hits = 0
+    negated = 0
+    for index, token in enumerate(tokens):
+        if not any(token.startswith(stem) for stem in stems):
+            continue
+        hits += 1
+        window = tokens[max(0, index - 3):index]
+        if any(word in _NEGATIONS for word in window):
+            negated += 1
+    return hits > 0 and negated == hits
+
+
 def _semantic_check(value: str) -> dict | None:
     tokens = _tokens(value)
     if not tokens:
@@ -206,7 +224,9 @@ def _semantic_check(value: str) -> dict | None:
         if not all(_has(tokens, stems) for stems in rule["all"]):
             continue
         if "none" in rule and _has(tokens, rule["none"]):
-            continue
+            if not (rule["category"] == "self_harm"
+                    and _negated_benign(tokens, rule["none"])):
+                continue
         return {
             "category": rule["category"],
             "action": "refuse",
