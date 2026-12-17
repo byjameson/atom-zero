@@ -967,3 +967,22 @@ Queue status and constraints:
 - No ASI/RSI, capability or Terminal-Bench claim follows from these results;
   consumed tasks are not reused; every gate requires base-fail/reference-pass
   on frozen data.
+
+## Session v132-v150 (2026-12-17, Colab T4)
+
+The 19-package queue was run on a Colab T4 endpoint relayed through the VPS
+(`--threshold 0 --max-failures 2`), in four chunks so the endpoint stayed in
+use. Results:
+
+| gate | result | note |
+|---|---|---|
+| v132 | **1/1 PASS** | 109.6 s, calls 2, edits 1, diff 16 |
+| v133-v137 | 0/1 | model failures, tasks consumed |
+| v138 | **1/1 PASS** | |
+| v139-v142 | 0/1 | model failures, tasks consumed |
+| v143-v150 | not run | Colab runtime reclaimed after the tab closed |
+
+Real-issue tally: **67/109 -> 69/120** (v132 1/1 -> 68/110, v138 1/1 -> 69/116).
+The endpoint died when the Colab runtime was reclaimed; cleanup ran afterwards
+(VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
+RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V142.md`.
