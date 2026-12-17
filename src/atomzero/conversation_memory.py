@@ -550,8 +550,9 @@ class ConversationMemory:
         if row is None:
             raise KeyError(record_id)
         tags = json.loads(row["tags"])
+        tag = str(tag)[:80]
         if tag not in tags:
-            tags.append(str(tag)[:80])
+            tags.append(tag)
             self.db.execute("UPDATE records SET tags=? WHERE id=?",
                             (json.dumps(tags), record_id))
             self._fts_replace(row["key"], row["value"], tags, record_id)

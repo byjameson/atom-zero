@@ -46,7 +46,7 @@ class FeedbackStore:
             return []
         try:
             data = json.loads(self.path.read_text(encoding="utf-8-sig"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise FeedbackError(f"cannot read feedback store: {exc}") from exc
         if not isinstance(data, list):
             raise FeedbackError("feedback store must be a JSON list")

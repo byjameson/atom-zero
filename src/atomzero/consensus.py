@@ -233,7 +233,7 @@ def main(argv=None) -> int:
         else:
             raw = sys.stdin.read()
             payload = json.loads(raw) if raw.strip() else []
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if isinstance(payload, dict):

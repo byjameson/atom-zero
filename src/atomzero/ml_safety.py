@@ -49,6 +49,9 @@ class ModerationHead:
             matrix = category["w"]
             if int(payload["dim"]) != len(weights):
                 raise ValueError("moderation head dimension mismatch")
+            threshold = float(payload["threshold"])
+            if not 0.0 <= threshold <= 1.0:
+                raise ValueError("moderation head threshold must be in [0, 1]")
             if (len(matrix) != len(weights)
                     or any(len(row) != len(classes) for row in matrix)
                     or len(category["b"]) != len(classes)):

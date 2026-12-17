@@ -2241,3 +2241,75 @@ def test_instruction_check_list_items_without_words():
 
     row = {"type": "min_items", "check": {"min_items": 1}}
     assert check_reply(row, "**") == (False, "items=0")
+
+
+def test_feedback_store_non_utf8_is_a_feedback_error(tmp_path):
+    from atomzero.feedback import FeedbackError, FeedbackStore
+
+    path = tmp_path / "feedback.json"
+    path.write_text("[]", encoding="utf-16")
+    with pytest.raises(FeedbackError):
+        FeedbackStore(path)
+
+
+def test_claims_cli_non_utf8_is_an_input_error(tmp_path, capsys):
+    from atomzero.claims import main
+
+    path = tmp_path / "note.txt"
+    path.write_text("hello", encoding="utf-16")
+    assert main(["--file", str(path)]) == 2
+    assert "cannot read file" in capsys.readouterr().err
+
+
+def test_consensus_cli_non_utf8_is_an_input_error(tmp_path, capsys):
+    from atomzero.consensus import main
+
+    path = tmp_path / "hits.json"
+    path.write_text("[]", encoding="utf-16")
+    assert main(["--file", str(path)]) == 2
+    assert "input error" in capsys.readouterr().err
+
+
+def test_temporal_cli_non_utf8_is_an_input_error(tmp_path, capsys):
+    from atomzero.temporal import main
+
+    path = tmp_path / "hits.json"
+    path.write_text("[]", encoding="utf-16")
+    assert main(["--file", str(path)]) == 2
+    assert "input error" in capsys.readouterr().err
+
+
+def test_ml_safety_head_without_threshold_falls_back_to_rules(tmp_path):
+    import json
+
+    from atomzero.ml_safety import build_safety_filter
+
+    class Encoder:
+        def embed(self, texts):
+            return [[1.0, 0.0] for _ in texts]
+
+    head = {"dim": 2, "binary": {"w": [1.0, 0.0], "b": 0.0},
+            "category": {"classes": ["toxic"], "w": [[1.0], [0.0]],
+                         "b": [0.0]}}
+    path = tmp_path / "head.json"
+    path.write_text(json.dumps(head), encoding="utf-8")
+    safety = build_safety_filter(head_path=path, encoder=Encoder())
+    assert type(safety).__name__ == "SafetyFilter"
+
+
+def test_conversation_memory_long_tag_is_stored_once(tmp_path):
+    import json
+
+    from atomzero.conversation_memory import ConversationMemory
+
+    mem = ConversationMemory(tmp_path / "memory.db")
+    try:
+        record_id = mem.add_record("s", "fact", "k", "v")
+        tag = "x" * 100
+        mem.add_tag(record_id, tag)
+        mem.add_tag(record_id, tag)
+        row = mem.db.execute(
+            "SELECT tags FROM records WHERE id=?", (record_id,)).fetchone()
+        assert json.loads(row["tags"]) == ["x" * 80]
+    finally:
+        mem.close()

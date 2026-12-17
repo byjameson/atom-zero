@@ -332,7 +332,7 @@ def main(argv=None) -> int:
     elif args.file:
         try:
             text = Path(args.file).read_text(encoding="utf-8-sig")
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             print(f"cannot read file: {exc}", file=sys.stderr)
             return 2
     elif not sys.stdin.isatty():
