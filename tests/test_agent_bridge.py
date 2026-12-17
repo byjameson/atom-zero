@@ -124,3 +124,32 @@ def test_cli_invalid_exit_two(tmp_path):
                      "--check", "manual:review")
     assert result.returncode == 2
     assert "input error" in result.stderr
+
+
+def test_paths_reject_embedded_newlines():
+    import pytest
+
+    from atomzero.agent_bridge import build_task_packet
+
+    action = {"action_id": "imp-01", "kind": "k", "acceptance": "done",
+              "requires_human": True}
+    with pytest.raises(ValueError):
+        build_task_packet(action, allowed_files=["a.py\n## x"],
+                          checks=["manual:ok"])
+    with pytest.raises(ValueError):
+        build_task_packet(action, allowed_files=["a.py"],
+                          checks=["manual:ok\nrm -rf ."])
+
+
+def test_action_id_selection_normalizes_whitespace(monkeypatch):
+    import io
+    import json
+
+    from atomzero.agent_bridge import main
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps({"actions": [
+        {"action_id": " imp-01 ", "kind": "k", "acceptance": "done",
+         "requires_human": True}]})))
+    assert main(["--plan", "-", "--action-id", "imp-01",
+                 "--allowed-file", "a.py", "--check", "manual:ok",
+                 "--json"]) == 0

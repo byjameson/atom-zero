@@ -32,6 +32,9 @@ _KNOWN_CHECK_PREFIXES = ("pytest:", "aisc:", "manual:")
 
 def _repository_relative(value: str, label: str) -> None:
     """Reject paths the runner would refuse (absolute, drive, UNC, .., ~)."""
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        raise ValueError(
+            f"{label} must be one line without control characters: {value!r}")
     normalized = value.replace("\\", "/")
     windows = PureWindowsPath(value)
     if (windows.drive or windows.root or windows.is_absolute()
@@ -182,7 +185,8 @@ def main(argv=None) -> int:
             action = next(
                 (item for item in actions
                  if isinstance(item, dict)
-                 and item.get("action_id") == args.action_id), None)
+                 and str(item.get("action_id") or "").strip()
+                == str(args.action_id or "").strip()), None)
             if action is None:
                 raise ValueError(f"action not found: {args.action_id}")
         packet = build_task_packet(
