@@ -1,0 +1,95 @@
+"""Compare the lexical reranker with the saved docs JEPA reranker.
+
+The corpus is docs/*.md. Each query is a long line from one document, so the
+top-1 hit should come from that same source. Both rerankers see the same
+lexical candidate list from ``DocMemory.search``; only the ordering differs.
+
+    python research/jepa_vs_lexical_rerank.py
+"""
+from __future__ import annotations
+
+import json
+import random
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+import torch  # noqa: E402
+from tokenizers import Tokenizer  # noqa: E402
+
+from atomzero.doc_memory import DocMemory  # noqa: E402
+from atomzero.jepa import load_jepa  # noqa: E402
+from atomzero.jepa_rerank import JEPAReranker  # noqa: E402
+from research.jepa_text_probe import SentenceJEPA  # noqa: E402
+
+MAX_TOKENS = 32
+
+
+def load_embedder(tokenizer):
+    model = SentenceJEPA(tokenizer.get_vocab_size(), 64, 4, 256, slots=2)
+    metadata = load_jepa(ROOT / "models/jepa_docs.pt", model)
+    model.eval()
+
+    def embed(texts):
+        tokens = torch.zeros(len(texts), MAX_TOKENS, dtype=torch.long)
+        mask = torch.zeros(len(texts), MAX_TOKENS)
+        for row, text in enumerate(texts):
+            ids = tokenizer.encode(str(text)).ids[:MAX_TOKENS]
+            tokens[row, :len(ids)] = torch.tensor(ids)
+            mask[row, :len(ids)] = 1.0
+        with torch.no_grad():
+            latents = model.encode(tokens.unsqueeze(1), mask.unsqueeze(1))
+        return latents.mean(dim=(1, 2))
+
+    return embed, metadata
+
+
+def main() -> int:
+    random.seed(0)
+    tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
+    embed, metadata = load_embedder(tokenizer)
+    reranker = JEPAReranker(embed)
+    memory = DocMemory(Path(tempfile.mkdtemp()) / "docs.db")
+    paths = sorted((ROOT / "docs").glob("*.md"))[:60]
+    try:
+        for path in paths:
+            memory.add_text(str(path), path.read_text(
+                encoding="utf-8", errors="replace"))
+        queries = []
+        for path in paths:
+            lines = [line.strip() for line in path.read_text(
+                encoding="utf-8", errors="replace").splitlines()
+                if len(line.strip()) > 60]
+            if lines:
+                queries.append((random.choice(lines), str(path)))
+        lexical = jepa = 0
+        counted = 0
+        for query, source in queries:
+            hits = memory.search(query, k=8)
+            if not hits:
+                continue
+            counted += 1
+            lexical += hits[0]["source"] == source
+            reranked = reranker.rerank(query, hits, k=8)
+            jepa += reranked[0]["source"] == source
+    finally:
+        memory.close()
+    report = {
+        "documents": len(paths),
+        "queries": counted,
+        "lexical_top1": round(lexical / max(1, counted), 4),
+        "jepa_top1": round(jepa / max(1, counted), 4),
+        "jepa_checkpoint": {k: metadata.get(k) for k in
+                            ("documents", "dim", "slots", "steps",
+                             "final_loss")},
+    }
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

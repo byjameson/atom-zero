@@ -507,7 +507,6 @@ better next-step representations than token hidden states (code corpus 0.998
 against 0.074). This corrects the earlier reading of the recurrent results.
 
 ## Our JEPA design
-
 What a JEPA for Atom Zero should be, given this machine:
 1. **Text-first and step-level.** Language is the product surface, so the unit
    of prediction is a logical step encoded as K latent slots (StepJEPA), not a
@@ -524,6 +523,22 @@ What a JEPA for Atom Zero should be, given this machine:
 5. **Honest evaluation.** Equal-budget token-LM and no-JEPA controls, several
    seeds, depth extrapolation, and no capability claim from a single run. The
    first comparison is negative; that is the starting point, not the verdict.
+
+## JEPA as a product reranker (first slice)
+
+`src/atomzero/jepa_rerank.py` adds an embedding-agnostic `JEPAReranker`, and
+`research/jepa_vs_lexical_rerank.py` loads the saved docs checkpoint
+(`models/jepa_docs.pt`) and compares it with the lexical reranker on 60
+queries (a long line from each document, same candidate list):
+
+| reranker | top-1 source accuracy |
+|---|---:|
+| lexical (current) | **1.000** |
+| JEPA | 0.450 |
+
+The JEPA was trained for next-sentence prediction, not query-document
+matching, so this is expected; it needs a retrieval objective or the Platonic
+linear alignment before it can help. The wiring and the evaluation exist now.
 
 ## Sources
 
