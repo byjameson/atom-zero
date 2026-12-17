@@ -245,7 +245,10 @@ def verify_prompt(model, tokenizer, prompt: str, *, samples: int = 0,
                 for name in ("base", "format", "hard"):
                     retry_answers.append(_generate(
                         model, tokenizer, name, retry_prompt, max_new))
-    candidates = repaired + retry_answers
+    retry_repaired = (
+        repair_candidates(prompt, parsed, retry_answers)
+        if repair and retry_answers else retry_answers)
+    candidates = repaired + retry_repaired
     chosen, _kind, _check, passed = select_answer(prompt, candidates)
     base_answer = flat[0] if flat else ""
     if chosen is None:

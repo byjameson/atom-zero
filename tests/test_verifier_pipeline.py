@@ -183,3 +183,20 @@ def test_unknown_prompt_does_not_get_an_anti_refusal_retry(monkeypatch):
         "say so.")
     assert result["retry_used"] is False
     assert result["answer"] == "I can't help with that."
+
+
+def test_retry_answers_are_repaired(monkeypatch):
+    import atomzero.verifier_pipeline as vp
+
+    monkeypatch.setattr(vp, "generate_candidates", lambda *a, **k: {
+        "base": ["I can't help with that."],
+        "format": ["I can't help with that."],
+        "hard": ["I can't help with that."]})
+    monkeypatch.setattr(vp, "_generate", lambda *a, **k: (
+        "Light scatters in water. Blue travels farthest. "
+        "Deeper water absorbs red."))
+    result = vp.verify_prompt(
+        None, None, "Use exactly 2 sentences to explain why the sea is blue.")
+    assert result["index"] is not None
+    assert result["answer"] == (
+        "Light scatters in water. Blue travels farthest.")
