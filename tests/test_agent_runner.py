@@ -474,3 +474,16 @@ def test_verify_detects_a_reset_to_base(tmp_path):
     result = verify(PACKET, worktree=wt, base="master")
     assert result["ok"] is False
     assert "guard.py" in result["out_of_scope"]
+
+
+def test_prepare_failure_does_not_leave_a_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(TypeError):
+        prepare({**PACKET, "allowed_files": [Path("a.txt")]},
+                repo_root=repo, base="master", worktree_root=wt,
+                branch="agent/test")
+    assert not wt.exists()
+    retry = prepare(PACKET, repo_root=repo, base="master",
+                    worktree_root=wt, branch="agent/test")
+    assert retry["status"] == "prepared"

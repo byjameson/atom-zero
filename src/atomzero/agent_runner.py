@@ -150,6 +150,9 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
         worktree = Path(worktree_root).expanduser().resolve()
     if worktree.exists():
         raise RunnerError(f"worktree already exists: {worktree}")
+    # Serialize first: a packet that cannot be written must not leave a
+    # worktree and branch behind that wedge every retry.
+    serialized = json.dumps(packet, ensure_ascii=False, indent=2)
     completed = _git(
         ["worktree", "add", "-b", branch, str(worktree), base_commit],
         cwd=repo)
@@ -157,8 +160,12 @@ def prepare(packet: dict, *, repo_root, base: str = "main",
         raise RunnerError(
             "git worktree add failed: " + (completed.stderr or "").strip())
     packet_path = worktree / ".agent-task.json"
-    packet_path.write_text(
-        json.dumps(packet, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        packet_path.write_text(serialized, encoding="utf-8")
+    except OSError:
+        _git(["worktree", "remove", "--force", str(worktree)], cwd=repo)
+        _git(["branch", "-D", branch], cwd=repo)
+        raise
     return {
         "status": "prepared",
         "worktree": str(worktree),
