@@ -314,3 +314,61 @@ def test_http_pdf_upload_returns_page_citation(tmp_path):
         chat_server._state.clear()
         chat_server._state.update(old)
         docs.close()
+
+
+def test_encrypted_pdf_is_a_document_error():
+    import io
+
+    from pypdf import PdfWriter
+
+    from atomzero.doc_ingest import DocumentExtractError, extract_bytes
+
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.encrypt(user_password="secret", owner_password="owner")
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    with pytest.raises(DocumentExtractError):
+        extract_bytes("secret.pdf", buffer.getvalue())
+
+
+def test_docx_merged_cells_are_not_duplicated():
+    import io
+
+    import docx
+
+    from atomzero.doc_ingest import extract_bytes
+
+    document = docx.Document()
+    table = document.add_table(rows=1, cols=2)
+    table.cell(0, 0).text = "X"
+    table.cell(0, 0).merge(table.cell(0, 1))
+    buffer = io.BytesIO()
+    document.save(buffer)
+    assert [block["text"] for block in extract_bytes(
+        "t.docx", buffer.getvalue())["blocks"]] == ["X"]
+
+
+def test_heading_only_documents_are_kept():
+    import io
+
+    import docx
+
+    from atomzero.doc_ingest import extract_bytes
+
+    assert [block["text"] for block in extract_bytes(
+        "h.html", b"<h1>Only heading</h1>")["blocks"]] == ["Only heading"]
+    document = docx.Document()
+    document.add_heading("Only heading")
+    buffer = io.BytesIO()
+    document.save(buffer)
+    assert [block["text"] for block in extract_bytes(
+        "h.docx", buffer.getvalue())["blocks"]] == ["Only heading"]
+
+
+def test_svg_title_does_not_pollute_the_document_title():
+    from atomzero.doc_ingest import extract_bytes
+
+    html = (b"<html><head><title>Real</title></head><body>"
+            b"<svg><title>icon</title></svg><p>Body text</p></body></html>")
+    assert extract_bytes("p.html", html)["title"] == "Real"

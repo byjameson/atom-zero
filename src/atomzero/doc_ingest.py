@@ -107,7 +107,7 @@ class _HTMLBlocks(HTMLParser):
         tag = tag.lower()
         if tag in ("script", "style", "noscript", "svg"):
             self._skip += 1
-        elif tag == "title":
+        elif tag == "title" and not self._skip:
             self._in_title = True
         elif tag in self._HEADINGS:
             self._flush()
@@ -145,6 +145,10 @@ class _HTMLBlocks(HTMLParser):
 
     def finish(self) -> tuple[str, list[dict]]:
         self._flush()
+        if not self.blocks and self._section:
+            self.blocks.append({
+                "text": self._section, "page": None,
+                "section": self._section})
         return self.title.strip(), self.blocks
 
 
@@ -167,10 +171,13 @@ def _pdf_blocks(data: bytes) -> tuple[str, list[dict]]:
         raise DocumentExtractError(f"cannot read PDF: {exc}") from exc
     if getattr(reader, "is_encrypted", False):
         try:
-            reader.decrypt("")
+            decrypted = reader.decrypt("")
         except Exception as exc:
             raise DocumentExtractError(
                 "PDF is encrypted and cannot be read") from exc
+        if not decrypted:
+            raise DocumentExtractError(
+                "PDF is encrypted and cannot be read")
     blocks: list[dict] = []
     for number, page in enumerate(reader.pages, start=1):
         try:
@@ -248,14 +255,28 @@ def _docx_blocks(data: bytes) -> tuple[str, list[dict]]:
         # A table keeps its position relative to the paragraphs around it.
         flush()
         rows = []
+        seen_cells: list = []
         for row in item.rows:
-            cells = [(cell.text or "").strip() for cell in row.cells]
-            if any(cells):
-                rows.append(" | ".join(cells))
+            texts = []
+            for cell in row.cells:
+                element = cell._tc
+                if any(element is other for other in seen_cells):
+                    continue
+                seen_cells.append(element)
+                text = (cell.text or "").strip()
+                if text:
+                    texts.append(text)
+            if texts:
+                rows.append(" | ".join(texts))
         block = _block("\n".join(rows), section=section or "Table")
         if block:
             blocks.append(block)
     flush()
+
+    if not blocks and section:
+        block = _block(section, section=section)
+        if block:
+            blocks.append(block)
 
     if not blocks:
         raise DocumentExtractError("DOCX has no extractable text")
