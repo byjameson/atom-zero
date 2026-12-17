@@ -51,7 +51,8 @@ HISTORY_REJECTION_PENALTY = 3
 HISTORY_MAX_ADJUSTMENT = 12
 
 VALID_DECISIONS = frozenset({"approve", "reject", "defer"})
-CLOSED_GAP_STATUSES = frozenset({"done", "dismissed", "closed"})
+CLOSED_GAP_STATUSES = frozenset(
+    {"done", "dismissed", "closed", "known", "learned"})
 APPROVED_FEEDBACK_STATUSES = frozenset({"approved", "exported"})
 
 # Ordering follows the user-facing severity order used by the plan report.
@@ -928,6 +929,19 @@ def verify_ledger(ledger) -> dict:
                         or not entry["gate_method"].strip()):
                     errors.append(
                         f"{where}: gate_method must be a non-empty string")
+                total = entry["gate_total"]
+                passed = entry["gate_passed"]
+                if (not isinstance(total, bool)
+                        and not isinstance(passed, bool)
+                        and isinstance(total, int)
+                        and isinstance(passed, int)):
+                    if passed > total:
+                        errors.append(
+                            f"{where}: gate_passed cannot exceed gate_total")
+                    if entry["gate_ok"] is True and passed != total:
+                        errors.append(
+                            f"{where}: gate_ok requires gate_passed == "
+                            "gate_total")
                 if (entry.get("decision") == "approve"
                         and entry.get("gate_ok") is not True):
                     errors.append(

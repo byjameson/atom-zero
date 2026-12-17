@@ -934,3 +934,27 @@ def test_cli_human_output_includes_gate_and_flags(tmp_path, capsys):
     assert "weights_changed: false" in captured.out
     assert "requires human approval: true" in captured.out
     assert "acceptance:" in captured.out
+
+
+def test_collect_signals_ignores_resolved_gaps():
+    from atomzero.improvement import collect_signals
+
+    for status in ("learned", "known"):
+        assert collect_signals(
+            gaps=[{"id": "g1", "query": "Q", "status": status,
+                   "count": 4}]) == []
+
+
+def test_verify_ledger_rejects_impossible_gate_counts():
+    from atomzero.improvement import verify_ledger
+
+    entry = {"version": 1, "at": "2026-01-01T00:00:00Z",
+             "action_id": "imp-01-x", "kind": "x", "decision": "approve",
+             "note_id": "", "gate_ok": True, "gate_total": 10,
+             "gate_passed": 4,
+             "gate_method": "allowlisted_evaluation_gate_v1"}
+    assert verify_ledger([entry])["ok"] is False
+    entry["gate_passed"] = 12
+    assert verify_ledger([entry])["ok"] is False
+    entry["gate_passed"] = 10
+    assert verify_ledger([entry])["ok"] is True
