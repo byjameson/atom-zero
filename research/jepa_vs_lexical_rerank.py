@@ -29,9 +29,9 @@ from research.jepa_text_probe import SentenceJEPA  # noqa: E402
 MAX_TOKENS = 32
 
 
-def load_embedder(tokenizer):
+def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
     model = SentenceJEPA(tokenizer.get_vocab_size(), 64, 4, 256, slots=2)
-    metadata = load_jepa(ROOT / "models/jepa_docs.pt", model)
+    metadata = load_jepa(ROOT / checkpoint, model)
     model.eval()
 
     def embed(texts):
@@ -48,10 +48,15 @@ def load_embedder(tokenizer):
     return embed, metadata
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", default="models/jepa_docs.pt")
+    args = parser.parse_args(argv)
     random.seed(0)
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
-    embed, metadata = load_embedder(tokenizer)
+    embed, metadata = load_embedder(tokenizer, args.checkpoint)
     reranker = JEPAReranker(embed)
     memory = DocMemory(Path(tempfile.mkdtemp()) / "docs.db")
     paths = sorted((ROOT / "docs").glob("*.md"))[:60]
