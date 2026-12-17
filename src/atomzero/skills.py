@@ -33,6 +33,19 @@ class SkillError(ValueError):
     pass
 
 
+def _boolean(value, name: str) -> bool:
+    """Strict boolean: real booleans or the usual true/false strings."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in ("true", "1", "yes"):
+            return True
+        if text in ("false", "0", "no"):
+            return False
+    raise ValueError(f"{name} must be a boolean")
+
+
 def _validate_skill(data, path: Path) -> dict:
     if not isinstance(data, dict):
         raise SkillError(f"{path.name}: skill must be a JSON object")
@@ -73,10 +86,11 @@ def _validate_skill(data, path: Path) -> dict:
         "triggers": clean_triggers,
         "prompt": prompt,
         "system": str(data.get("system") or "")[:1000],
-        "use_context": bool(data.get("use_context", True)),
+        "use_context": _boolean(
+            data.get("use_context", True), "use_context"),
         "max_chunks": max_chunks,
-        "provider": bool(data.get("provider", True)),
-        "enabled": bool(data.get("enabled", True)),
+        "provider": _boolean(data.get("provider", True), "provider"),
+        "enabled": _boolean(data.get("enabled", True), "enabled"),
         "path": str(path),
         "_compiled": compiled,
     }
@@ -138,9 +152,10 @@ def render_skill(skill: dict, query: str, hits: list[dict],
             f"(source: {format_citation(hit)})")
     block = "\n".join(context) if context else "(no local context found)"
     prompt = str(skill.get("prompt", ""))
-    prompt = prompt.replace("{query}", str(query))
-    prompt = prompt.replace("{context}", block)
-    prompt = prompt.replace("{previous}", str(previous or ""))
+    values = {"query": str(query), "context": block,
+              "previous": str(previous or "")}
+    prompt = re.sub(r"\{(query|context|previous)\}",
+                    lambda match: values[match.group(1)], prompt)
     return prompt[:max_chars]
 
 
@@ -308,7 +323,8 @@ def _validate_recipe(data, path: Path) -> dict:
         "name": name,
         "description": str(data.get("description") or "")[:300],
         "steps": steps,
-        "carry_context": bool(data.get("carry_context", True)),
+        "carry_context": _boolean(
+            data.get("carry_context", True), "carry_context"),
         "path": str(path),
     }
 

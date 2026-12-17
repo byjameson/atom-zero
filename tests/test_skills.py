@@ -294,3 +294,37 @@ def test_skills_cli_list_and_validate(tmp_path, capsys):
     assert main(["--dir", str(tmp_path), "list"]) == 0
     listed = json.loads(capsys.readouterr().out)
     assert listed[0]["name"] == "daily-brief"
+
+
+def test_render_skill_does_not_resubstitute_placeholders():
+    from atomzero.skills import render_skill
+
+    prompt = render_skill(
+        {"prompt": "Q={query}"}, "{context}",
+        [{"chunk": "SECRET DOC TEXT", "source": "s.txt", "title": "t"}])
+    assert prompt == "Q={context}"
+    chained = render_skill(
+        {"prompt": "{context} | {query}"}, "q",
+        [{"chunk": "keep {previous} literal", "source": "s", "title": "t"}],
+        previous="STEP1")
+    assert chained == "- keep {previous} literal (source: s) | q"
+
+
+def test_string_booleans_are_read_as_written():
+    from pathlib import Path as _Path
+
+    from atomzero.skills import _validate_recipe, _validate_skill
+
+    skill = _validate_skill(
+        {"name": "x", "triggers": ["ab"], "prompt": "p",
+         "provider": "false", "enabled": "false"}, _Path("x.json"))
+    assert skill["provider"] is False
+    assert skill["enabled"] is False
+    recipe = _validate_recipe(
+        {"name": "r", "steps": ["a", "b"], "carry_context": "false"},
+        _Path("r.json"))
+    assert recipe["carry_context"] is False
+    with pytest.raises(ValueError):
+        _validate_skill(
+            {"name": "x", "triggers": ["ab"], "prompt": "p",
+             "enabled": "maybe"}, _Path("x.json"))
