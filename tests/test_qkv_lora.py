@@ -269,3 +269,26 @@ def test_apply_qkv_lora_wraps_a_root_attention():
     x = torch.randn(2, 5, 8)
     out, _ = wrapped(x, x, x)
     assert out.shape == (2, 5, 8)
+
+
+def test_set_qkv_state_rejects_bias_tensors_without_a_bias_target():
+    import pytest
+    import torch
+
+    from atomzero.lora import (apply_qkv_lora, qkv_lora_state_dict,
+                               set_qkv_lora_state_dict)
+
+    def make():
+        return torch.nn.Sequential(torch.nn.MultiheadAttention(8, 2))
+
+    source = make()
+    apply_qkv_lora(source, 2, 4, adapt_bias=True)
+    with torch.no_grad():
+        for parameter in source.parameters():
+            if parameter.requires_grad:
+                parameter.normal_()
+    state = qkv_lora_state_dict(source)
+    target = make()
+    apply_qkv_lora(target, 2, 4, adapt_bias=False)
+    with pytest.raises(ValueError):
+        set_qkv_lora_state_dict(target, state)

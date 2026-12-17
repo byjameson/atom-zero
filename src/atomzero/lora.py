@@ -452,6 +452,12 @@ def set_qkv_lora_state_dict(model: nn.Module, state: dict):
     missing = sorted(expected - tensors.keys())
     if missing:
         raise ValueError(f"QKV adapter is missing tensors: {missing}")
+    unsupported = sorted(
+        key for key in tensors
+        if key.endswith(("lora_bias_A", "lora_bias_B")) and key not in expected)
+    if unsupported:
+        raise ValueError(
+            f"QKV adapter has unsupported bias tensors: {unsupported}")
     model.load_state_dict({key: tensors[key] for key in expected},
                           strict=False)
 
