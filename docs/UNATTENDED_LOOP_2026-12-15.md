@@ -980,9 +980,11 @@ use. Results:
 | v133-v137 | 0/1 | model failures, tasks consumed |
 | v138 | **1/1 PASS** | |
 | v139-v142 | 0/1 | model failures, tasks consumed |
-| v143-v150 | not run | Colab runtime reclaimed after the tab closed |
+| **v143-v148** | **1/1 PASS** | all six passed on a second T4 session |
+| v149 | 0/1 | model failure |
+| v150 | 0/1 | model failure |
 
-Real-issue tally: **67/109 -> 69/120** (v132 1/1 -> 68/110, v138 1/1 -> 69/116).
-The endpoint died when the Colab runtime was reclaimed; cleanup ran afterwards
+Real-issue tally: **67/109 -> 75/128** (19 gates run: 8 passed, 11 failed).
+The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
-RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V142.md`.
+RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
