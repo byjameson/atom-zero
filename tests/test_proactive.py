@@ -427,3 +427,35 @@ def test_long_message_is_bounded():
     assert len(candidate["message"]) <= proactive.MAX_MESSAGE_CHARS
     assert candidate["message"].endswith("?")
     assert "sent" not in candidate["message"].lower()
+
+
+def test_infinite_count_is_defensive():
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from atomzero import proactive as p
+
+    session = SimpleNamespace(human=SimpleNamespace(data={}))
+    p.configure(session, enabled=True, min_interval_minutes=0, max_per_day=5,
+                quiet_start="00:00", quiet_end="00:00")
+    state = p.proactive_state(session)
+    state["day"] = "2026-11-23"
+    state["count"] = float("inf")
+    result = p.should_initiate(session, now=datetime(2026, 11, 23, 12, 0))
+    assert isinstance(result, dict)
+
+
+def test_claim_candidate_outranks_pending_gaps():
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from atomzero import proactive as p
+
+    session = SimpleNamespace(human=SimpleNamespace(data={}))
+    p.configure(session, enabled=True)
+    p.note_claim_audit(session, {"summary": {"single_source_clusters": 2}},
+                       now=datetime(2026, 11, 23, 12, 0))
+    session.human.data["gap_store"] = [{"query": "q", "status": "pending"}]
+    candidate = p.build_candidate(session, now=datetime(2026, 11, 23, 12, 0))
+    assert candidate["reason"] == "claim_gaps"
+    assert candidate["priority"] == 65

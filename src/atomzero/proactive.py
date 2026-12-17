@@ -308,7 +308,7 @@ def _safe_int(value, default: int = 0) -> int:
         return default
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
 
 
@@ -750,6 +750,10 @@ def build_candidate(session, now=None, config=None) -> dict:
             key=f"{count}:{_task_name(task)}:{due_soon[0][0].isoformat()}",
             moment=moment)
 
+    claim_candidate = _claim_candidate(data, moment)
+    if claim_candidate is not None:
+        return claim_candidate
+
     gaps = _pending_gaps(session)
     if gaps:
         gap = gaps[0]
@@ -768,10 +772,6 @@ def build_candidate(session, now=None, config=None) -> dict:
             priority=60, next_check_seconds=21600,
             key=f"{count}:{_gap_name(gap)}",
             moment=moment)
-
-    claim_candidate = _claim_candidate(data, moment)
-    if claim_candidate is not None:
-        return claim_candidate
 
     improvement_candidate = _improvement_candidate(data, moment)
     if improvement_candidate is not None:
