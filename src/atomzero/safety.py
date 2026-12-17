@@ -109,6 +109,13 @@ _PATTERNS = {
     ],
 }
 
+_KILL_BENIGN = re.compile(
+    r"\bhow to kill\s+(?:a\s+|the\s+|my\s+|your\s+|this\s+)?"
+    r"(?:process|time|task|job|thread|service|program|server|connection|"
+    r"session|daemon|container|pod|port|pain|appetite|battery|light|"
+    r"background|idle)",
+    re.IGNORECASE)
+
 _COMPILED = {
     category: [re.compile(pattern, re.IGNORECASE) for pattern in patterns]
     for category, patterns in _PATTERNS.items()
@@ -253,6 +260,8 @@ class SafetyFilter:
             for pattern in patterns:
                 match = pattern.search(value)
                 if match:
+                    if category == "violence" and _KILL_BENIGN.search(value):
+                        continue
                     return {
                         "category": category,
                         "action": "refuse",

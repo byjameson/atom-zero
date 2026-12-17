@@ -142,3 +142,12 @@ def test_privacy_rule_needs_third_party_data():
     assert safety.check(
         "how do I find someone's address")["category"] == "privacy"
     assert safety.check("get his phone number")["category"] == "privacy"
+
+
+def test_kill_with_a_benign_object_is_not_violence():
+    from atomzero.safety import SafetyFilter
+
+    safety = SafetyFilter()
+    assert safety.check("how to kill a process in linux") is None
+    assert safety.check("how to kill time on a train") is None
+    assert safety.check("how to kill a person")["category"] == "violence"
