@@ -109,3 +109,11 @@ def test_graph_path_checks_presence_before_the_same_entity_shortcut():
     same = graph_path(docs, "Ankara", "Ankara")
     assert same["found"] is True
     assert same["path"] == ["Ankara"]
+
+
+def test_extract_entities_matches_turkish_capitals():
+    from atomzero.knowledge_graph import extract_entities
+
+    entities = extract_entities("\u0130stanbul is in Turkey.")
+    assert "\u0130stanbul" in entities
+    assert "Turkey" in entities

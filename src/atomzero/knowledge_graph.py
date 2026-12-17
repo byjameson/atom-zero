@@ -19,8 +19,8 @@ from itertools import combinations
 from atomzero.doc_memory import _identifier_terms, best_snippet
 
 ENTITY_RE = re.compile(
-    r"\b[A-Z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*"
-    r"(?:\s+[A-Z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*){0,2}\b")
+    r"\b[A-ZÇĞİÖŞÜ][\w]*(?:-\w+)*"
+    r"(?:\s+[A-ZÇĞİÖŞÜ][\w]*(?:-\w+)*){0,2}\b")
 YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
 
 STOP_ENTITIES = {
