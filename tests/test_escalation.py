@@ -525,3 +525,31 @@ def test_stdin_accepts_a_utf8_bom(monkeypatch):
         "﻿" + json.dumps({"kind": "answer", "confidence": 0.9,
                               "privacy": "public"})))
     assert main(["--task-json", "-", "--json"]) == 0
+
+
+def test_summarize_growth_rejects_a_non_iso_timestamp():
+    from atomzero.escalation import decide, record_escalation, summarize_growth
+
+    base = record_escalation(
+        [], decide({"kind": "answer", "confidence": 0.9,
+                    "privacy": "public"}, policy={}),
+        outcome="success", now="2026-01-01T00:00:00Z")
+    bad = dict(base)
+    bad["at"] = "zzz user text"
+    with pytest.raises(ValueError):
+        summarize_growth([bad])
+
+
+def test_summarize_growth_keeps_sub_second_order():
+    from atomzero.escalation import decide, record_escalation, summarize_growth
+
+    base = record_escalation(
+        [], decide({"kind": "answer", "confidence": 0.9,
+                    "privacy": "public"}, policy={}),
+        outcome="success", now="2026-01-01T00:00:00Z")
+    early = dict(base)
+    early["at"] = "2026-01-01T00:00:00.100Z"
+    late = dict(base)
+    late["at"] = "2026-01-01T00:00:00.900Z"
+    assert summarize_growth([early, late])["last_at"] == (
+        "2026-01-01T00:00:00.900000Z")

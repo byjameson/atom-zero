@@ -319,7 +319,7 @@ def _format_timestamp(now) -> str:
         raise ValueError("now must be an ISO-8601 datetime or datetime object")
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
-    stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
+    stamp = stamp.astimezone(timezone.utc)
     return stamp.isoformat().replace("+00:00", "Z")
 
 
@@ -364,6 +364,11 @@ def _event_fields(entry, index: int) -> dict:
     value = at if at is not None else timestamp
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{where}.at must be a non-empty string")
+    try:
+        _format_timestamp(value)
+    except ValueError as exc:
+        raise ValueError(
+            f"{where}.at must be an ISO-8601 timestamp") from exc
 
     route = data.get("route")
     if not isinstance(route, str) or route not in ROUTES:
