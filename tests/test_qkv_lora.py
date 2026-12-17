@@ -256,3 +256,16 @@ def test_cli_rejects_zero_qkv_alpha_for_positive_rank():
             "--eval", "eval.jsonl", "--out", "adapter",
             "--qkv-rank", "2", "--qkv-alpha", "0",
         ])
+
+
+def test_apply_qkv_lora_wraps_a_root_attention():
+    import torch
+
+    from atomzero.lora import LoRAMultiheadAttention, apply_qkv_lora
+
+    attention = torch.nn.MultiheadAttention(8, 2, batch_first=True)
+    wrapped = apply_qkv_lora(attention, 2, 4)
+    assert isinstance(wrapped, LoRAMultiheadAttention)
+    x = torch.randn(2, 5, 8)
+    out, _ = wrapped(x, x, x)
+    assert out.shape == (2, 5, 8)

@@ -317,6 +317,11 @@ def apply_qkv_lora(model: nn.Module, rank: int = 8,
         raise ValueError(
             "QKV LoRA requested but model has no nn.MultiheadAttention "
             "modules with fused Q/K/V weights")
+    if len(targets) == 1 and not targets[0][0]:
+        # The model itself is the attention: hand back the wrapper instead of
+        # hiding it under the empty-string module name.
+        return LoRAMultiheadAttention(
+            targets[0][1], rank, int(alpha), adapt_bias=adapt_bias)
     for name, module in targets:
         parent_name, _, child = name.rpartition(".")
         parent = model.get_submodule(parent_name) if parent_name else model
