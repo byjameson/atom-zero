@@ -984,3 +984,13 @@ def test_build_plan_keeps_large_integer_priorities():
     with pytest.raises(ValueError):
         build_plan([{"kind": "a", "priority": float("inf"), "count": 1}],
                    limit=1)
+
+
+def test_verify_ledger_rejects_a_non_iso_timestamp():
+    from atomzero.improvement import verify_ledger
+
+    entry = {"version": 1, "at": "not-a-date", "action_id": "a",
+             "kind": "k", "decision": "defer", "note_id": ""}
+    assert verify_ledger([entry])["ok"] is False
+    entry["at"] = "2026-01-01T00:00:00Z"
+    assert verify_ledger([entry])["ok"] is True
