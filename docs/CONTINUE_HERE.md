@@ -63,3 +63,10 @@
 - Arka plan JEPA kosusu durduruldu (sonuc uretmeden).
 - Acik vast.ai instance yok; VPS'te tunel yok; 9GB'lik
   `qwen2.5-coder:14b` silindi.
+
+## lora.py (subagent + bagimsiz dogrulama)
+- Duzeltildi: sifir rank'ta tum modeli dondurma (`4f609b10`), kok attention
+  sarmalama (`dc4b47b8`), QKV bias tensorlerinin sessizce atilmasi
+  (`4a895637`), karisik LoRA geometrisinin sessizce yutulmasi (`d755893c`).
+- Duzeltilmemis (dogrulandi): `apply_adapter` atomik degil - basarisiz yukleme
+  sonrasi model sarmalanmis ve tum parametreler dondurulmus kalir.
