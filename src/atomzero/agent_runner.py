@@ -188,6 +188,17 @@ def _changed_files(worktree: Path, base_commit: str) -> list[str]:
             "git diff failed: " + (committed.stderr or "").strip())
     for value in committed.stdout.split("\0"):
         add(value)
+    # Two-dot diff: base commit against the working tree. This catches files
+    # reverted to the base with a reset, which both the committed diff and
+    # `git status` would miss.
+    working = _git(
+        ["diff", "--name-only", "--no-renames", "-z", base_commit],
+        cwd=worktree)
+    if working.returncode != 0:
+        raise RunnerError(
+            "git diff failed: " + (working.stderr or "").strip())
+    for value in working.stdout.split("\0"):
+        add(value)
     completed = _git(["status", "--porcelain", "-z", "-uall"], cwd=worktree)
     if completed.returncode != 0:
         raise RunnerError(
@@ -273,7 +284,7 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
         packet, repo_root=repo_root, base=base,
         worktree_root=worktree_root, branch=branch)
     worktree = Path(prepared["worktree"])
-    if runner_command:
+    if runner_command is not None:
         if isinstance(runner_command, str):
             command = shlex.split(runner_command)
         else:
@@ -282,9 +293,10 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
             raise RunnerError("runner command is empty")
         prompt = str(packet.get("goal") or packet.get("title") or "")
         command = [
-            arg.format(worktree=str(worktree),
-                       packet=str(prepared["packet_path"]),
-                       prompt=prompt) for arg in command]
+            arg.replace("{worktree}", str(worktree)).replace(
+                "{packet}", str(prepared["packet_path"])).replace(
+                "{prompt}", prompt)
+            for arg in command]
         try:
             completed = subprocess.run(
                 command, cwd=str(worktree), capture_output=True, text=True,
@@ -297,7 +309,8 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
                       if isinstance(exc.stderr, bytes) else (exc.stderr or ""))
             prepared["runner_returncode"] = None
             prepared["runner_output"] = (
-                f"runner timed out after {timeout}s\n{stdout}{stderr}")[-4000:]
+                f"runner timed out after {timeout}s\n"
+                + f"{stdout}{stderr}"[-3800:])
             prepared["status"] = "runner_timeout"
             return prepared
         prepared["runner_returncode"] = completed.returncode

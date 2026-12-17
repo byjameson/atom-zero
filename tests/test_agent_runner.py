@@ -438,3 +438,39 @@ def test_cli_parses_repeatable_runner_args(tmp_path, monkeypatch):
     assert code == 0
     assert captured["runner_command"] == [
         "opencode", "run", "--dir", "{worktree}", "implement"]
+
+
+def test_run_packet_rejects_an_empty_runner_list(tmp_path):
+    repo = _repo(tmp_path)
+    with pytest.raises(RunnerError):
+        run_packet(PACKET, opt_in=True, repo_root=repo, runner_command=[],
+                   base="master", worktree_root=tmp_path / "wt",
+                   branch="agent/test")
+
+
+def test_run_packet_keeps_literal_braces_in_runner_arguments(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    command = [sys.executable, "-c",
+               "import sys; open('args.txt', 'w').write(sys.argv[1])",
+               "print({'x': 1})"]
+    result = run_packet(
+        PACKET, opt_in=True, repo_root=repo, runner_command=command,
+        base="master", worktree_root=wt, branch="agent/test")
+    assert result["runner_returncode"] == 0
+    assert (wt / "args.txt").read_text(encoding="utf-8") == "print({'x': 1})"
+
+
+def test_verify_detects_a_reset_to_base(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / "guard.py").write_text("x = 1\n", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "guard"], cwd=repo, check=True)
+    wt = tmp_path / "wt"
+    prepare(PACKET, repo_root=repo, base="master", worktree_root=wt,
+            branch="agent/test")
+    subprocess.run(["git", "reset", "--hard", "HEAD~1"], cwd=wt, check=True,
+                   capture_output=True)
+    result = verify(PACKET, worktree=wt, base="master")
+    assert result["ok"] is False
+    assert "guard.py" in result["out_of_scope"]
