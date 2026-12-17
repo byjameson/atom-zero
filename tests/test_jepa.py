@@ -3,8 +3,8 @@ import torch
 
 from atomzero.jepa import (
     HaltingHead, LatentPredictor, StepEncoder, ema_update, fit_linear_map,
-    halt_steps, halting_loss, jepa_loss, random_directions, rollout_latents,
-    sigreg, vicreg_terms)
+    halt_steps, halting_loss, jepa_loss, load_jepa, random_directions,
+    rollout_latents, save_jepa, sigreg, vicreg_terms)
 
 torch.manual_seed(0)
 
@@ -215,3 +215,15 @@ def test_halt_steps_rejects_bad_input():
         halt_steps(torch.randn(3))
     with pytest.raises(ValueError):
         halt_steps(torch.randn(2, 3), threshold=1.5)
+
+
+def test_save_and_load_jepa_round_trip(tmp_path):
+    encoder = StepEncoder(16, slots=2, heads=4)
+    path = save_jepa(tmp_path / "model.pt", encoder, {"depth": 4})
+    restored = StepEncoder(16, slots=2, heads=4)
+    assert load_jepa(path, restored) == {"depth": 4}
+    for left, right in zip(encoder.state_dict().values(),
+                          restored.state_dict().values()):
+        assert torch.equal(left, right)
+    plain = save_jepa(tmp_path / "plain.pt", encoder)
+    assert load_jepa(plain, restored) == {}

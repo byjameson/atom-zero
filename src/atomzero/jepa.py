@@ -14,6 +14,8 @@ downloaded and no weights are changed by importing this module.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -22,7 +24,8 @@ from atomzero.transformer import Block
 
 __all__ = ["StepEncoder", "LatentPredictor", "HaltingHead", "jepa_loss",
            "halting_loss", "ema_update", "sigreg", "random_directions",
-           "fit_linear_map", "rollout_latents", "vicreg_terms", "halt_steps"]
+           "fit_linear_map", "rollout_latents", "vicreg_terms", "halt_steps",
+           "save_jepa", "load_jepa"]
 
 
 class StepEncoder(nn.Module):
@@ -268,3 +271,19 @@ def vicreg_terms(z: torch.Tensor,
     off_diagonal = covariance - torch.diag(torch.diagonal(covariance))
     invariance = (off_diagonal ** 2).sum() / z.shape[1]
     return variance, invariance
+
+
+def save_jepa(path, model: nn.Module, metadata: dict | None = None) -> Path:
+    """Persist a JEPA module and its metadata to ``path``."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"state": model.state_dict(), "metadata": dict(metadata or {})},
+               target)
+    return target
+
+
+def load_jepa(path, model: nn.Module) -> dict:
+    """Load a saved JEPA module into ``model``; returns its metadata."""
+    payload = torch.load(Path(path), map_location="cpu", weights_only=False)
+    model.load_state_dict(payload["state"])
+    return dict(payload.get("metadata") or {})
