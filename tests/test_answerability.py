@@ -29,3 +29,36 @@ def test_features_flag_answer_type_mismatch():
     result = features("who attended the meeting?", hit)
     assert result["who"] is True
     assert result["type_answer"] is False
+
+
+def test_dict_profile_is_validated_like_a_file():
+    from atomzero.answerability import AnswerabilityGate
+
+    gate = AnswerabilityGate(
+        profile={"coefficients": [1.0], "intercept": 0.0}, mode="shadow",
+        env={})
+    assert gate.enabled is False
+    assert gate.reason.startswith("invalid_profile")
+
+
+def test_non_object_calibration_is_an_invalid_profile(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.answerability import (
+        FEATURE_NAMES, AnswerabilityGate, load_profile)
+
+    path = tmp_path / "profile.json"
+    path.write_text(json.dumps({
+        "features": list(FEATURE_NAMES),
+        "coefficients": [0.0] * len(FEATURE_NAMES),
+        "intercept": 0.0,
+        "calibration": [1, 2],
+    }))
+    with pytest.raises(ValueError):
+        load_profile(path)
+    gate = AnswerabilityGate(env={
+        "ATOMZERO_ANSWERABILITY_GATE": "shadow",
+        "ATOMZERO_ANSWERABILITY_PROFILE": str(path)})
+    assert gate.enabled is False

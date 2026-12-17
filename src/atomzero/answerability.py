@@ -277,7 +277,11 @@ def _interpolate(x_values: list[float], y_values: list[float],
 
 
 def load_profile(path: str | Path) -> dict:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return _normalize_profile(
+        json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def _normalize_profile(data) -> dict:
     if not isinstance(data, dict):
         raise ValueError("answerability profile must be an object")
     if data.get("features") != list(FEATURE_NAMES):
@@ -288,6 +292,8 @@ def load_profile(path: str | Path) -> dict:
     data["coefficients"] = [float(value) for value in coefficients]
     data["intercept"] = float(data.get("intercept", 0.0))
     calibration = data.get("calibration") or {}
+    if not isinstance(calibration, dict):
+        raise ValueError("answerability calibration must be an object")
     x_values = calibration.get("x") or []
     y_values = calibration.get("y") or []
     if len(x_values) != len(y_values):
@@ -346,8 +352,9 @@ class AnswerabilityGate:
             self.reason = "no_profile"
             return
         try:
-            self.profile = load_profile(source) if isinstance(
-                source, (str, Path)) else source
+            self.profile = (load_profile(source)
+                            if isinstance(source, (str, Path))
+                            else _normalize_profile(source))
         except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
             self.reason = f"invalid_profile: {exc}"
             return
