@@ -223,9 +223,9 @@ Subagent madenciliği + bağımsız doğrulama ile:
   tokenizasyon doğrulandı.
 
 Test durumu:
-- `main`: son tam paket **3035 passed** (briefing düzeltmelerinden önce);
-  sonrasında `tests/test_briefing.py` 35 passed, `test_doc_memory.py` 39,
-  `test_improvement.py` 133. **Tam paket yeniden koşulmalı.**
+- `main`: son tam paket **3039 passed** (handoff öncesi, tüm agent düzeltmeleri
+  dahil). Hedefli: `test_briefing.py` 35, `test_doc_memory.py` 39,
+  `test_improvement.py` 133.
 - `research/jepa-spike`: son tam paket **3038 passed** (maske testinden önce);
   `tests/test_jepa.py` son 24 passed.
 
@@ -297,11 +297,9 @@ Test durumu:
    vast.ai bakiyesi yüklenince). Sonra T4 uç noktasını kur ve v132-v150'yi koştur.
 2. `proactive.py`'de doğrulanmış iki kusuru düzelt (`_safe_int`, öncelik sırası),
    her biri için regresyon testi ekle.
-3. `main` üzerinde tam test paketini yeniden koş (briefing düzeltmelerinden
-   sonra).
-4. JEPA dalında: doc-probe farkını kapatacak deneyleri sürdür (daha fazla seed,
+3. JEPA dalında: doc-probe farkını kapatacak deneyleri sürdür (daha fazla seed,
    adım segmentli izler), halting'i uzunluktan bağımsız hale getir.
-5. streamft veri hattını çöz; JEPA kaybını streamft'in akış eğiticisine entegre
+4. streamft veri hattını çöz; JEPA kaybını streamft'in akış eğiticisine entegre
    etmeyi değerlendir.
 
 ## 12. Komutlar
