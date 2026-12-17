@@ -276,13 +276,11 @@ Test durumu:
 
 - **v132-v150 gate'leri**: hiç koşulmadı; GPU gerekli.
 - **proactive.py** (subagent bulguları, doğrulama durumu):
-  - DOĞRULANDI ama DÜZELTİLMEDİ:
-    1. `_safe_int` `OverflowError` sızdırıyor: `state["count"] = float("inf")`
-       iken `should_initiate` çöküyor. Düzeltme: `except` içine
-       `OverflowError` eklemek.
-    2. `build_candidate` öncelik sırası çelişkisi: `pending_gaps` (priority 60)
-       `claim_gaps` (65) önünde dönüyor. Düzeltme: dal sırasını önceliklere
-       göre değiştirmek veya numaraları düzeltmek.
+  - DÜZELTİLDİ (`c41ba62e`):
+    1. `_safe_int` `OverflowError` sızdırıyordu (`state["count"] = inf` iken
+       `should_initiate` çöküyordu).
+    2. `build_candidate` öncelik sırası çelişkisi: `pending_gaps` (60)
+       `claim_gaps` (65) önünde dönüyordu.
   - DOĞRULANMADI (subagent raporu): config argümanı verilince ack nedeni
     kayboluyor; çift ack iki günlük limit harcıyor; bilinmeyen pid'de yanlış
     neden bastırılıyor.
