@@ -229,7 +229,8 @@ class AgentSession:
 
     def _research(self, query: str, limit: int = 2) -> dict:
         if self.docs is None:
-            raise ValueError("no document memory configured")
+            return {"reply": "no document memory configured",
+                    "tool_calls": [], "sources": []}
         pages = wikipedia_research(self.docs, query, self.wiki_lang, limit)
         if not pages:
             return {"reply": "I could not find a useful page.",

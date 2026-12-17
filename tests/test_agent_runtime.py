@@ -1324,6 +1324,13 @@ def test_agent_research_tool_uses_sources(tmp_path, monkeypatch):
     docs.close()
 
 
+def test_agent_research_without_docs_returns_a_reply(tmp_path):
+    agent = AgentSession("s7", tmp_path / "memory.json")
+    result = agent.chat("research Ankara")
+    assert "no document memory configured" in result["reply"]
+    assert result["sources"] == []
+
+
 def test_agent_context_provider_is_opt_in(tmp_path):
     captured = []
     agent = AgentSession("ctx", tmp_path / "memory.json")

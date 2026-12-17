@@ -40,6 +40,17 @@
    (sessionID `ses_d7ec9747bffeZHYPs9rQpt1Uo9`); PC kapaninca yarida kalir,
    yeniden baslatilabilir.
 
+## Agent kolunda dogrulanmis bulgular (subagent + bagimsiz dogrulama)
+- v151 adayi: `_research` belge hafizasi yokken `ValueError` firlatiyordu; duzeltildi
+  (artik normal cevap donuyor) + regresyon testi.
+- Cozulmemis, dogrulanmis uc kusur:
+  1. Basarisiz bir onizleme (`delete task 99`) eski bekleyen silmeyi temizlemiyor;
+     sonraki `confirm task delete` yanlis gorevi siliyor
+     (`_preview_delete_task`, `_preview_tag_rename`, `_preview_tag_delete`).
+  2. `confirm plan` sirasinda `add_task`/`save` hatasi `chat()`'ten kaciyor; plan
+     tuketilmis, gorevler kismen uygulanmis oluyor (atomik degil).
+  3. `tag audit action delete extra` fazladan kelimeyi etiket filtresi sayiyor.
+
 ## Temizlik (kapanmadan once)
 - Arka plan JEPA kosusu durduruldu (sonuc uretmeden).
 - Acik vast.ai instance yok; VPS'te tunel yok; 9GB'lik
