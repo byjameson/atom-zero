@@ -402,3 +402,14 @@ def test_cli_invalid_json_and_summary_exit_2(tmp_path, capsys):
     path.write_text('{"version": 1}\n', encoding="utf-8")
     assert main(["--file", str(path), "--summary"]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_load_jsonl_accepts_bom_and_unicode_line_separators(tmp_path):
+    import json
+
+    from atomzero.reliability import load_jsonl
+
+    path = tmp_path / "ledger.jsonl"
+    path.write_bytes(b"\xef\xbb\xbf" + json.dumps(
+        {"a": "x\u2028y"}, ensure_ascii=False).encode("utf-8") + b"\n")
+    assert load_jsonl(path) == [{"a": "x\u2028y"}]
