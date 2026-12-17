@@ -1203,6 +1203,7 @@ class AgentSession:
         }
 
     def _preview_delete_task(self, tid: int) -> dict:
+        self.pending_task_action = None
         task = next((item for item in self.human.data.get("tasks", [])
                      if int(item.get("id", 0)) == int(tid)), None)
         if task is None:
@@ -1251,6 +1252,7 @@ class AgentSession:
         }
 
     def _preview_tag_rename(self, old, new) -> dict:
+        self.pending_task_action = None
         try:
             old, new = normalize_tag_rename(old, new)
         except ValueError as exc:
@@ -1317,6 +1319,7 @@ class AgentSession:
         }
 
     def _preview_tag_delete(self, tag) -> dict:
+        self.pending_task_action = None
         try:
             tag = normalize_task_tag(tag)
         except ValueError as exc:
@@ -2070,8 +2073,11 @@ class AgentSession:
                     limit = int(tokens[index])
                     index += 1
                     continue
-                if tag == "all":
+                if tag == "all" and index == 0:
                     tag = tokens[index]
+                else:
+                    error = f"Unexpected word: {tokens[index]}"
+                    break
                 index += 1
             if error:
                 return {"reply": error, "tool_calls": [],

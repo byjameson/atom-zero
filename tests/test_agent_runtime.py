@@ -1331,6 +1331,29 @@ def test_agent_research_without_docs_returns_a_reply(tmp_path):
     assert result["sources"] == []
 
 
+def test_failed_task_preview_clears_the_pending_action(tmp_path):
+    agent = AgentSession("s8", tmp_path / "memory.json")
+    agent.chat("add task buy milk")
+    agent.chat("delete task 1")
+    assert agent.pending_task_action == {"action": "delete", "id": 1}
+    agent.chat("delete task 99")
+    assert agent.pending_task_action is None
+    reply = agent.chat("confirm task delete")["reply"]
+    assert "Deleted" not in reply
+    assert len(agent.human.data["tasks"]) == 1
+
+
+def test_tag_audit_rejects_a_trailing_word(tmp_path):
+    agent = AgentSession("s9", tmp_path / "memory.json")
+    agent.human.data["tag_audit"] = [
+        {"action": "delete_tag", "tag": "work", "ts": "t", "updated": 1,
+         "open": 1, "done": 0, "task_ids": [1]}]
+    assert agent.chat("tag audit action delete")["tag_audit"]["count"] == 1
+    extra = agent.chat("tag audit action delete extra")
+    assert "Unexpected word" in extra["reply"]
+    assert extra["tool_calls"] == []
+
+
 def test_agent_context_provider_is_opt_in(tmp_path):
     captured = []
     agent = AgentSession("ctx", tmp_path / "memory.json")
