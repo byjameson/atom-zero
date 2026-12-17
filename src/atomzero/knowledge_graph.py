@@ -100,7 +100,7 @@ def build_graph(docs, limit_chunks: int = 500, min_edge: int = 1,
     edges: dict[tuple[str, str], dict] = {}
 
     for item in chunks:
-        entities = extract_entities(item.get("chunk", ""))[:12]
+        entities = sorted(extract_entities(item.get("chunk", "")))[:12]
         if not entities:
             continue
         for name in entities:

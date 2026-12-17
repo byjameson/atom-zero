@@ -117,3 +117,14 @@ def test_extract_entities_matches_turkish_capitals():
     entities = extract_entities("\u0130stanbul is in Turkey.")
     assert "\u0130stanbul" in entities
     assert "Turkey" in entities
+
+
+def test_build_graph_is_deterministic_and_keeps_codes():
+    from atomzero.knowledge_graph import build_graph
+
+    docs = _StubDocs([{"chunk": " ".join(
+        f"Name{i} x" for i in range(12)) + " L-7781", "source": "s"}])
+    graph = build_graph(docs)
+    ids = [node["id"] for node in graph["nodes"]]
+    assert "l-7781" in ids
+    assert ids == [node["id"] for node in build_graph(docs)["nodes"]]
