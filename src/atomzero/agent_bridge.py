@@ -195,10 +195,12 @@ def main(argv=None) -> int:
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
-    if args.json:
-        print(json.dumps(packet, ensure_ascii=False, indent=2))
-    else:
-        print(render_markdown(packet))
+    text = (json.dumps(packet, ensure_ascii=False, indent=2)
+            if args.json else render_markdown(packet))
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        sys.stdout.buffer.write(text.encode("utf-8", "replace") + b"\n")
     return 0
 
 

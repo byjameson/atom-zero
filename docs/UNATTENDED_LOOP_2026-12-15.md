@@ -986,7 +986,9 @@ use. Results:
 
 Real-issue tally: **67/109 -> 75/128** (19 gates run: 8 passed, 11 failed).
 A later packaged gate, v151 (`knowledge_graph_connections_window`), then failed
-(0/1) on a fresh Colab T4 session: **75/129**.
+(0/1) on a fresh Colab T4 session: **75/129**. v152
+(`agent_bridge_stdout_encoding`) passed (1/1) on a Cloudflare-tunneled
+Colab T4 session: **76/130**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

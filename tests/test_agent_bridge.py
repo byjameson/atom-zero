@@ -153,3 +153,32 @@ def test_action_id_selection_normalizes_whitespace(monkeypatch):
     assert main(["--plan", "-", "--action-id", "imp-01",
                  "--allowed-file", "a.py", "--check", "manual:ok",
                  "--json"]) == 0
+
+
+def test_non_utf8_stdout_writes_utf8_bytes(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from atomzero.agent_bridge import main
+
+    class Cp1254:
+        encoding = "cp1254"
+
+        def __init__(self):
+            self.buffer = io.BytesIO()
+
+        def write(self, value):
+            value.encode("cp1254")
+
+        def flush(self):
+            pass
+
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"actions": [
+        {"action_id": "x", "kind": "k", "title": "caf\u00e9 \U0001F600",
+         "acceptance": "y", "requires_human": True}]}), encoding="utf-8")
+    fake = Cp1254()
+    monkeypatch.setattr(sys, "stdout", fake)
+    assert main(["--plan", str(plan), "--allowed-file", "a.py",
+                 "--check", "manual:review", "--json"]) == 0
+    assert "\U0001F600".encode("utf-8") in fake.buffer.getvalue()
