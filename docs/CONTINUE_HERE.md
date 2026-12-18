@@ -53,6 +53,28 @@
 - `answerability` and `safety` have a few low-severity findings recorded in
   the conversation only.
 
+## Update 2026-12-18 (agent/dev)
+
+- Gate loop: tally **76/130** (base 67/109). v132-v150 ran on Colab T4: 8 passed
+  (v132, v138, v143-v148) and 11 failed; v151 failed; v152 passed. The queue is
+  empty again - package new gates from verified defects.
+- Cloudflare quick tunnel replaced the VPS relay for Colab (see the notebook cell
+  committed in `77d35f60`); no SSH key management is needed.
+- Fixes landed with regression tests: verifier_pipeline (4), answerability (5),
+  scoreboard (4), jobs (3), copy_tool (4), agent_runner (5), agent_bridge (2),
+  proactive (2), knowledge_graph (3), relations (2), safety (4), ml_safety,
+  conversation_memory (3), feedback, claims, consensus, temporal, weekly_reports,
+  neural_embedder, accepted_tools, instruction_check, chat_human, lora (5),
+  doc_memory (5), skills (5), improvement (5), briefing (4), reliability,
+  escalation, agent_runtime (4) and streamft (5).
+- JEPA (branch `research/jepa-spike`): the text step probe now has a JEPA
+  advantage at 8x/16x depth (about 0.96 against 0.09-0.12 for the token LM) on
+  both affine and conditional families and on a code corpus (retrieval 0.998
+  against 0.074); the 2x2 control showed recurrence drives depth generalization
+  at 1.7M while the latent objective matters at 30M. The docs JEPA reranker is
+  still behind the lexical one (0.80 literal / 0.37 semantic against 1.000 /
+  0.600).
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
