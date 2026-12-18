@@ -160,3 +160,10 @@ def test_classic_arithmetic_is_routed_to_math():
     from atomzero.expert_router import route_text
 
     assert route_text("What is the sum of 2 and 3?")["expert"] == "math"
+
+
+def test_a_parenthesized_year_is_not_a_math_signal():
+    from atomzero.expert_router import guarded_route
+
+    assert guarded_route(
+        "What is the refund policy (2024)?")["expert"] == "document"

@@ -26,7 +26,7 @@ DOC_WEAK = ("question", "answer", "source", "section", "page", "claim")
 
 MATH_STRONG = ("calculate", "sum of", "plus", "times", "multiplied by",
                "divided by", "how much is")
-MATH_EXPR = re.compile(r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d|\(\s*\d")
+MATH_EXPR = re.compile(r"\d\s*(?:\+|-|\*|/|%|\*\*)\s*\d")
 CODE_HINTS = (".py", "python file", "tests:", "pytest",
               "return only the complete", "def ", "python function",
               "run the tests", "complete file")
