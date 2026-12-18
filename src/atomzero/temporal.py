@@ -111,6 +111,9 @@ def filter_as_of(hits, as_of=None, keep_undated: bool = True) -> dict:
             raise ValueError(f"hit {index} must be an object")
         entry = assess_validity(hit, moment)
         entry["source"], entry["title"] = _labels(hit, index)
+        for key in ("snippet", "section", "page", "chunk"):
+            if key in hit:
+                entry[key] = hit[key]
         assessed.append(entry)
     included = []
     excluded = []

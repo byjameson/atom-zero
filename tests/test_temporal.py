@@ -193,3 +193,15 @@ def test_keep_undated_must_be_a_boolean():
     assert filter_as_of(
         [{"source": "u"}], "2026-11-23",
         keep_undated=False)["summary"]["included"] == 0
+
+
+def test_filtered_entries_keep_the_evidence_fields():
+    from atomzero.temporal import filter_as_of
+
+    hit = {"source": "s", "snippet": "evidence", "section": "4",
+           "page": 2, "chunk": "c"}
+    entry = filter_as_of([hit], "2026-11-23")["included"][0]
+    assert entry["snippet"] == "evidence"
+    assert entry["section"] == "4"
+    assert entry["page"] == 2
+    assert entry["chunk"] == "c"
