@@ -628,3 +628,19 @@ def test_cli_export_cross_reports_family_counts(tmp_path, capsys):
 def test_summarize_rejects_content_keys():
     with pytest.raises(ValueError):
         summarize_adapter_ledger([{"status": "pass", "text": "secret"}])
+
+
+def test_summarize_ledger_validates_counts_and_promotion():
+    import pytest
+
+    from atomzero.adapter_candidates import summarize_adapter_ledger
+
+    with pytest.raises(ValueError):
+        summarize_adapter_ledger([{"status": "pass", "train_examples": -5}])
+    with pytest.raises(ValueError):
+        summarize_adapter_ledger([{"status": "pass", "eval_examples": True}])
+    assert summarize_adapter_ledger(
+        [{"status": "fail", "promotable": True}])["promotable"] == 0
+    assert summarize_adapter_ledger(
+        [{"status": "pass", "train_examples": 5,
+          "promotable": True}])["train_examples"] == 5

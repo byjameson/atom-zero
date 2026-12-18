@@ -971,13 +971,20 @@ def summarize_adapter_ledger(ledger) -> dict:
             counts["awaiting"] += 1
         else:
             counts["invalid"] += 1
-        if item.get("promotable") is True:
+        if item.get("promotable") is True and status == "pass":
             counts["promotable"] += 1
-        try:
-            train += int(item.get("train_examples") or 0)
-            eval_count += int(item.get("eval_examples") or 0)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"ledger[{index}] has invalid counts") from exc
+        for key in ("train_examples", "eval_examples"):
+            value = item.get(key, 0)
+            if value is None:
+                value = 0
+            if (isinstance(value, bool) or not isinstance(value, int)
+                    or value < 0):
+                raise ValueError(
+                    f"ledger[{index}].{key} must be a non-negative integer")
+            if key == "train_examples":
+                train += value
+            else:
+                eval_count += value
     return {
         **counts,
         "train_examples": train,
