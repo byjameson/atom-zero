@@ -452,3 +452,11 @@ def test_non_finite_tolerances_are_rejected():
             compare_profiles({"brier": 0.24, "ece": 0.13},
                              {"brier": 0.30, "ece": 0.13},
                              max_brier_increase=tolerance)
+
+
+def test_a_huge_count_does_not_overflow():
+    from atomzero.drift import compare_profiles
+
+    report = compare_profiles({"brier": 0.2, "ece": 0.1, "n": 10 ** 400},
+                              {"brier": 0.2, "ece": 0.1, "n": 10 ** 400})
+    assert report["status"] == "stable"

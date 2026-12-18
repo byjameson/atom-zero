@@ -64,7 +64,9 @@ def _number(profile: dict, key: str) -> float:
 def _count(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    return int(value) if float(value).is_integer() else value
+    if isinstance(value, int):
+        return value
+    return int(value) if value.is_integer() else value
 
 
 def _sample_size(profile: dict):
