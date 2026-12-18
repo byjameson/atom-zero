@@ -28,6 +28,10 @@ because past sessions forgot them.
 - Prefer free GPUs in this order: local RTX 3050, Colab, Kaggle.
 - Paid capacity (Vast/AWS) only when a run cannot be done free; destroy
   instances immediately afterwards. No Vast balance; AWS has a small credit.
+- For Colab endpoints prefer a Cloudflare quick tunnel (`cloudflared`, the
+  notebook's tunnel cell prints the public URL) over the VPS reverse tunnel.
+  The project does not publish the notebook, so paste the cell manually if the
+  GitHub copy is stale.
 
 ## When stuck
 
