@@ -153,7 +153,7 @@ def detect_copy_request(prompt: str) -> str | None:
     instruction = _instruction_text(text)
     if not instruction:
         return None
-    if _is_question(instruction) or _ANALYSIS_RE.search(instruction):
+    if _is_question(text) or _ANALYSIS_RE.search(text):
         return None
     if not _COPY_INTENT_RE.search(instruction):
         return None

@@ -207,3 +207,14 @@ def test_a_negated_format_is_not_selected():
             "Copy these pairs exactly: [a=1; b=2]. Do not use JSON, use YAML.",
             "Copy these pairs exactly: [a=1; b=2]. No JSON, output YAML."):
         assert route_copy(prompt)["format"] == "yaml"
+
+
+def test_a_trailing_question_or_summary_is_not_routed():
+    from atomzero.copy_router import route_copy
+
+    assert route_copy(
+        "Copy these pairs: a=1; b=2 - does that make sense?"
+    )["handled"] is False
+    assert route_copy(
+        "Copy these pairs: a=1; b=2 then summarize them")["handled"] is False
+    assert route_copy("Copy these pairs: a=1; b=2")["handled"] is True
