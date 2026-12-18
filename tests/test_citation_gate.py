@@ -101,3 +101,17 @@ def test_unscored_hit_does_not_disable_the_gate():
     accepted, meta = gate.filter([{"id": 1, "rerank_score": 0.1}, {"id": 2}])
     assert [hit["id"] for hit in accepted] == [2]
     assert meta["applied"] is True
+
+
+def test_filter_keeps_non_json_metadata():
+    from pathlib import Path
+
+    from atomzero.citation_gate import CitationGate
+
+    gate = CitationGate(
+        calibration={"x_thresholds": [0.0, 1.0], "y_thresholds": [0.0, 1.0]})
+    accepted, meta = gate.filter(
+        [{"rerank_score": 0.9, "where": Path("a"), "tags": ("a",)}])
+    assert meta["applied"] is True
+    assert accepted[0]["where"] == Path("a")
+    assert accepted[0]["tags"] == ("a",)

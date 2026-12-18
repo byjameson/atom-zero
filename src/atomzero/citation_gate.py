@@ -202,7 +202,9 @@ class CitationGate:
                 continue
             probability = self.probability(score)
             probabilities.append(probability)
-            item = json.loads(json.dumps(hit))
+            import copy
+
+            item = copy.deepcopy(hit)
             item["citation_probability"] = round(probability, 4)
             item["citation_threshold"] = round(self.threshold, 4)
             if self.mode == "shadow" or probability >= self.threshold:
