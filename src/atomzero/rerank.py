@@ -61,7 +61,7 @@ def score_candidate(text: str, user_text: str,
              and _trigram_repeat(text) <= 0.4 and not generic)
     hit = bool(prompt_words and reply_words
                and (set(reply_words) & prompt_words))
-    overlap = sum(1 for word in reply_words if word in prompt_words)
+    overlap = len(set(reply_words) & prompt_words)
     length = -abs(len(text.split()) - 16)
     return (int(useful), int(clean), int(hit), overlap,
             round(distinct, 3), length)

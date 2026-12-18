@@ -49,3 +49,12 @@ def test_the_first_trigram_is_not_a_repetition():
     from atomzero.rerank import _trigram_repeat
 
     assert _trigram_repeat("Alpha beta gamma delta") == 0.0
+
+
+def test_repetition_does_not_beat_a_real_answer():
+    from atomzero.rerank import pick_best
+
+    chosen, _meta = pick_best(
+        ["Launch launch launch code code here.",
+         "The launch code is L-7781."], "What is the launch code?")
+    assert chosen == "The launch code is L-7781."
