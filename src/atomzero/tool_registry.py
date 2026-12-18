@@ -30,8 +30,8 @@ def _validate_entry(data: dict, path: Path) -> dict:
     name = str(data.get("name", "")).strip()
     if not NAME_RE.fullmatch(name):
         raise ToolRegistryError(f"{path.name}: invalid name")
-    code = str(data.get("code", ""))
-    if not code.strip():
+    code = data.get("code")
+    if not isinstance(code, str) or not code.strip():
         raise ToolRegistryError(f"{path.name}: code is required")
     actual = code_sha256(code)
     if data.get("code_sha256") not in (None, actual):
@@ -42,13 +42,18 @@ def _validate_entry(data: dict, path: Path) -> dict:
     tests = data.get("tests") or {}
     if not isinstance(tests, dict):
         raise ToolRegistryError(f"{path.name}: tests must be an object")
+    triggers = data.get("triggers", [])
+    if triggers is None:
+        triggers = []
+    if not isinstance(triggers, (list, tuple)):
+        raise ToolRegistryError(f"{path.name}: triggers must be a list")
     return {
         "name": name,
         "version": int(data.get("version", 1)),
         "description": str(data.get("description", ""))[:300],
         "code": code,
         "code_sha256": actual,
-        "triggers": [str(item) for item in data.get("triggers", [])],
+        "triggers": [str(item) for item in triggers],
         "tests": tests,
         "provenance": dict(data.get("provenance") or {}),
         "status": status,
@@ -90,14 +95,17 @@ class ToolRegistry:
             raise ToolRegistryError("no registry directory")
         folder.mkdir(parents=True, exist_ok=True)
         payload = dict(entry)
-        payload["code_sha256"] = code_sha256(payload["code"])
-        path = folder / f"{payload['name']}.json"
+        name = str(payload.get("name", "")).strip()
+        if not NAME_RE.fullmatch(name):
+            raise ToolRegistryError(f"{name or '<unnamed>'}: invalid name")
+        payload["name"] = name
+        payload["code_sha256"] = code_sha256(str(payload.get("code", "")))
+        path = folder / f"{name}.json"
+        validated = _validate_entry(payload, path)
         tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        tmp.write_text(json.dumps(validated, indent=2, ensure_ascii=False) + "\n",
                        encoding="utf-8")
         os.replace(tmp, path)
-        validated = _validate_entry(
-            json.loads(path.read_text(encoding="utf-8")), path)
         self.tools = [item for item in self.tools
                       if item["name"] != validated["name"]]
         self.tools.append(validated)

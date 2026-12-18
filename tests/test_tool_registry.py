@@ -58,3 +58,49 @@ def test_invalid_name_is_rejected(tmp_path):
         assert "invalid name" in str(exc)
     else:
         raise AssertionError("invalid name was accepted")
+
+
+def test_save_validates_before_writing(tmp_path):
+    import pytest
+
+    from atomzero.tool_registry import ToolRegistry, ToolRegistryError
+
+    registry = ToolRegistry(directory=str(tmp_path / "reg"))
+    with pytest.raises(ToolRegistryError):
+        registry.save({"name": "../evil", "code": "x = 1"})
+    assert not (tmp_path / "evil.json").exists()
+    registry.save({"name": "ok", "code": "x = 1", "status": "accepted"})
+    with pytest.raises(ToolRegistryError):
+        registry.save({"name": "ok", "code": "x = 2", "status": "pending"})
+    assert ToolRegistry.from_dir(
+        str(tmp_path / "reg")).get("ok")["code"] == "x = 1"
+
+
+def test_save_normalizes_the_name(tmp_path):
+    from atomzero.tool_registry import ToolRegistry
+
+    registry = ToolRegistry(directory=str(tmp_path / "reg"))
+    registry.save({"name": " ok ", "code": "x = 1"})
+    registry.save({"name": "ok", "code": "x = 2"})
+    assert sorted(p.name for p in (tmp_path / "reg").glob("*.json")) == [
+        "ok.json"]
+    assert ToolRegistry.from_dir(
+        str(tmp_path / "reg")).get("ok")["code"] == "x = 2"
+
+
+def test_invalid_code_and_triggers_are_rejected(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.tool_registry import ToolRegistry, ToolRegistryError
+
+    (tmp_path / "t.json").write_text(
+        json.dumps({"name": "t", "code": None}), encoding="utf-8")
+    with pytest.raises(ToolRegistryError):
+        ToolRegistry.from_dir(str(tmp_path))
+    (tmp_path / "t.json").write_text(
+        json.dumps({"name": "t", "code": "x", "triggers": "deploy"}),
+        encoding="utf-8")
+    with pytest.raises(ToolRegistryError):
+        ToolRegistry.from_dir(str(tmp_path))
