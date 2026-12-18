@@ -566,7 +566,8 @@ queries, between the lexical 0.600 and the JEPA 0.650: blending does not beat
 the JEPA alone. Broadening the semantic templates to four phrasings (v8) lifts
 the JEPA to **0.6833** semantic (literal 0.7833): it now clearly leads the
 lexical 0.600 on semantic queries while still trailing on literal ones
-(1.000).
+(1.000). Training on 600 documents instead of 300 does not help - v9 gives
+0.5167 literal and 0.6167 semantic - so v8 stays the best checkpoint.
 
 ## Sources
 
