@@ -67,7 +67,7 @@ def main(argv=None) -> int:
             encoding="utf-8", errors="replace").splitlines()
             if len(line.strip()) > 60]
         if len(lines) >= 2:
-            lines_by_doc.append(lines)
+            lines_by_doc.append((path.stem, lines))
     if len(lines_by_doc) < 8:
         raise SystemExit("not enough documents with long lines")
     model = SentenceJEPA(tokenizer.get_vocab_size(), args.dim, args.heads,
@@ -76,9 +76,14 @@ def main(argv=None) -> int:
     last = None
     for step in range(args.steps):
         picked = [random.choice(lines_by_doc) for _ in range(args.batch)]
-        queries = [random.choice(lines) for lines in picked]
+        queries = []
+        for stem, lines in picked:
+            if random.random() < 0.5:
+                queries.append(f"What is {stem.replace('_', ' ')} about?")
+            else:
+                queries.append(random.choice(lines))
         positives = []
-        for line, lines in zip(queries, picked):
+        for line, (_stem, lines) in zip(queries, picked):
             other = random.choice(lines)
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
