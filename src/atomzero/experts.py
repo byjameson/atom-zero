@@ -155,13 +155,20 @@ class LocalRegistry:
         target = self._dir(manifest.name, manifest.version)
         if target.exists() and not overwrite:
             raise RegistryError(f"already published: {manifest.name}/{manifest.version}")
-        target.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(adapter, target / "adapter.safetensors")
-        (target / "manifest.json").write_text(
-            json.dumps(manifest.to_dict(), indent=2, sort_keys=True) + "\n",
-            encoding="utf-8")
-        (target / "manifest.sha256").write_text(
-            manifest.digest() + "\n", encoding="utf-8")
+        try:
+            if target.exists():
+                shutil.rmtree(target)
+            target.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(adapter, target / "adapter.safetensors")
+            (target / "manifest.json").write_text(
+                json.dumps(manifest.to_dict(), indent=2, sort_keys=True) + "\n",
+                encoding="utf-8")
+            (target / "manifest.sha256").write_text(
+                manifest.digest() + "\n", encoding="utf-8")
+        except OSError as exc:
+            raise RegistryError(
+                f"cannot publish {manifest.name}/{manifest.version}: {exc}"
+            ) from exc
         return target
 
     def list(self) -> list[dict]:

@@ -203,3 +203,31 @@ def test_name_rejects_a_trailing_newline():
                               base_sha256="a" * 64, adapter_sha256="b" * 64,
                               license="mit", data_statement="d")
     assert manifest.validate() == ["name must be a lowercase slug"]
+
+
+def test_publish_wraps_os_errors_and_replaces_on_overwrite(tmp_path):
+    import pytest
+
+    from atomzero.experts import (
+        ExpertManifest, LocalRegistry, RegistryError, sha256_file)
+
+    adapter = tmp_path / "adapter.bin"
+    adapter.write_bytes(b"weights")
+    registry = LocalRegistry(tmp_path / "reg")
+    manifest = ExpertManifest(
+        name="exp", version="1.0", base="b", base_sha256="a" * 64,
+        adapter_sha256=sha256_file(adapter), license="mit", data_statement="d")
+    target = registry.publish(manifest, adapter)
+    replaced = ExpertManifest(
+        name="exp", version="1.0", base="b", base_sha256="a" * 64,
+        adapter_sha256=sha256_file(adapter), license="apache",
+        data_statement="d")
+    registry.publish(replaced, adapter, overwrite=True)
+    assert registry.get("exp", "1.0").license == "apache"
+    shutil_target = registry._dir("exp", "1.0")
+    import shutil
+
+    shutil.rmtree(shutil_target)
+    shutil_target.write_text("x", encoding="utf-8")
+    with pytest.raises(RegistryError):
+        registry.publish(replaced, adapter, overwrite=True)
