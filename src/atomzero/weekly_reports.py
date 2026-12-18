@@ -40,7 +40,7 @@ class WeeklyReportArchive:
             return []
         try:
             data = json.loads(self.path.read_text(encoding="utf-8-sig"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise WeeklyReportError(
                 f"cannot read weekly report index: {exc}") from exc
         if isinstance(data, dict):
@@ -113,7 +113,7 @@ class WeeklyReportArchive:
             "path": str(path),
             "name": path.name,
             "generated": generated,
-            "exported_at": exported_at or time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "exported_at": exported_at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "period_days": int(review.get("period_days", 7) or 7),
             "tag": tag,
             "task_counts": counts if isinstance(counts, dict) else {},

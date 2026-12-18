@@ -347,3 +347,31 @@ def test_archive_rejects_bad_index(tmp_path):
     index_path.write_text("not-json", encoding="utf-8")
     with pytest.raises(WeeklyReportError):
         WeeklyReportArchive(index_path)
+
+
+def test_the_default_timestamp_is_utc(tmp_path):
+    import time
+
+    from atomzero.weekly_reports import WeeklyReportArchive
+
+    archive = WeeklyReportArchive(tmp_path / "index.json")
+    first = tmp_path / "a.md"
+    first.write_text("a", encoding="utf-8")
+    second = tmp_path / "b.md"
+    second.write_text("b", encoding="utf-8")
+    archive.record(first, {})
+    later = time.strftime(
+        "%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() + 3600)) + "Z"
+    archive.record(second, {}, exported_at=later)
+    assert [entry["name"] for entry in archive.list()] == ["b.md", "a.md"]
+
+
+def test_a_non_utf8_index_is_a_clean_error(tmp_path):
+    import pytest
+
+    from atomzero.weekly_reports import WeeklyReportArchive, WeeklyReportError
+
+    index = tmp_path / "index.json"
+    index.write_bytes('{"reports": []}'.encode("utf-16"))
+    with pytest.raises(WeeklyReportError):
+        WeeklyReportArchive(index)
