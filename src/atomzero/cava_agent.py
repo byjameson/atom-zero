@@ -61,6 +61,11 @@ class CavaAgent:
         regenerate it. Normal turns are delegated to ``AgentSession.chat``.
         """
         memory_reply = self.memory_answer(text, session_id=session_id)
+        if memory_reply is not None:
+            # Keep the transcript without letting the question create
+            # typed records (a query is not a task or a decision).
+            self.memory.add_event(session_id, "user", "user", text)
+            return memory_reply
         result = self.observe("user", text, session_id=session_id)
         if result["transitions"]:
             count = len(result["transitions"])
@@ -69,8 +74,6 @@ class CavaAgent:
                 "tool_calls": [], "sources": [],
                 "memory": result,
             }
-        if memory_reply is not None:
-            return memory_reply
         if self.session is None:
             return {
                 "reply": self.context(text, session_id=session_id),

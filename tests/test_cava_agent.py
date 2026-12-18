@@ -217,3 +217,13 @@ def test_the_returned_memory_includes_the_assistant_records():
     result = agent.respond("hello")
     ids = [record["id"] for record in agent.records()]
     assert result["memory"]["records"] == ids
+
+
+def test_a_memory_query_does_not_create_records():
+    from atomzero.cava_agent import CavaAgent
+
+    agent = CavaAgent()
+    agent.observe("user", "send the lunch report")
+    agent.respond("next")
+    assert [record["value"] for record in agent.views()["todo"]] == [
+        "send the lunch report"]
