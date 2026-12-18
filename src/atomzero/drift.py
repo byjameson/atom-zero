@@ -42,7 +42,11 @@ def load_profile(path) -> dict:
 
 
 def _is_number(value) -> bool:
-    return not isinstance(value, bool) and isinstance(value, (int, float))
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    if isinstance(value, int):
+        return True
+    return value == value and abs(value) != float("inf")
 
 
 def _number(profile: dict, key: str) -> float:

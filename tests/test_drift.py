@@ -429,3 +429,14 @@ def test_cli_accepts_real_transformer_profile():
     assert "ece_increased" in data["alerts"]
     assert data["current"]["brier"] == 0.276168
     assert data["current"]["n"] == 200
+
+
+def test_non_finite_metrics_are_rejected():
+    import pytest
+
+    from atomzero.drift import compare_profiles
+
+    for bad in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError):
+            compare_profiles({"brier": 0.24, "ece": 0.1},
+                             {"brier": bad, "ece": 0.1})
