@@ -94,6 +94,24 @@ def main(argv=None) -> int:
 
         counted, lexical, jepa = run_queries(queries)
         s_counted, s_lexical, s_jepa = run_queries(semantic)
+
+        def hybrid_top1(pairs, weight=0.5):
+            correct = total = 0
+            for query, source in pairs:
+                hits = memory.search(query, k=8)
+                if not hits:
+                    continue
+                scores = reranker.score(
+                    query, [hit.get("chunk", "") for hit in hits])
+                blended = [
+                    weight * (1.0 / (index + 1)) + (1 - weight) * score
+                    for index, score in enumerate(scores)]
+                best = max(range(len(hits)), key=lambda index: blended[index])
+                total += 1
+                correct += hits[best]["source"] == source
+            return round(correct / max(1, total), 4)
+
+        s_hybrid = hybrid_top1(semantic)
     finally:
         memory.close()
     report = {
@@ -104,6 +122,7 @@ def main(argv=None) -> int:
         "semantic_queries": s_counted,
         "semantic_lexical_top1": round(s_lexical / max(1, s_counted), 4),
         "semantic_jepa_top1": round(s_jepa / max(1, s_counted), 4),
+        "semantic_hybrid_top1": s_hybrid,
         "jepa_checkpoint": {k: metadata.get(k) for k in
                             ("documents", "dim", "slots", "steps",
                              "final_loss")},

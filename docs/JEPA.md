@@ -561,6 +561,9 @@ the JEPA improves to **0.7333** on literal queries and **0.4167** on semantic
 ones: the gap closes with scale but the lexical reranker is still ahead. Adding
 hard-negative mining (margin against the most similar wrong document) raises
 literal retrieval to **0.8000** but does not help semantic queries (0.3667).
+A 50/50 blend of the lexical rank and the JEPA score gives 0.6333 on semantic
+queries, between the lexical 0.600 and the JEPA 0.650: blending does not beat
+the JEPA alone.
 
 ## Sources
 
