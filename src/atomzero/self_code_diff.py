@@ -38,6 +38,11 @@ def _validate_report(report, label: str) -> list[dict]:
             raise ValueError(
                 f"{label}.findings[{index}].line must be a non-negative "
                 "integer")
+        severity = finding.get("severity")
+        if severity not in ("high", "medium", "low"):
+            raise ValueError(
+                f"{label}.findings[{index}].severity must be one of: "
+                "high, medium, low")
     return findings
 
 

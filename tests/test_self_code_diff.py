@@ -121,3 +121,15 @@ def test_an_escalated_finding_blocks_the_gate():
     report = compare_reports(before, after)
     assert report["ok"] is False
     assert report["summary"]["new_high"] == 1
+
+
+def test_an_unknown_severity_is_rejected():
+    import pytest
+
+    from atomzero.self_code_diff import compare_reports
+
+    with pytest.raises(ValueError):
+        compare_reports(
+            {"findings": []},
+            {"findings": [{"kind": "x", "severity": "High", "path": "m.py",
+                           "line": 1, "message": "m"}]})
