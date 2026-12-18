@@ -38,3 +38,13 @@ def test_turkish_capital_i_and_short_words_are_kept():
     assert classifier.predict_tags("\u0130zin") == ["work"]
     short = TagClassifier({"home": ["ev"], "misc": ["mutfak"]}).fit()
     assert short.predict_tags("ev") == ["home"]
+
+
+def test_out_of_vocabulary_words_do_not_dilute_a_match():
+    from atomzero.tag_classifier import TagClassifier
+
+    classifier = TagClassifier({"gpu": ["gpu"]}).fit()
+    text = ("gpu d\u0131\u015f\u0131nda bug\u00fcn hava \u00e7ok g\u00fczel ve "
+            "arkada\u015flarla parkta uzun bir y\u00fcr\u00fcy\u00fc\u015f yapt\u0131k")
+    assert classifier.predict_tags(text) == ["gpu"]
+    assert classifier.predict_tags("hava g\u00fczel") == []

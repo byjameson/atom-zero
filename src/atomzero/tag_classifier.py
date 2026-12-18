@@ -62,7 +62,7 @@ class TagClassifier:
 
     def scores(self, text: str) -> dict[str, float]:
         feats = Counter(_features(text))
-        vector = {term: count * self.idf.get(term, 1.0)
+        vector = {term: count * self.idf.get(term, 0.0)
                   for term, count in feats.items()}
         norm = math.sqrt(sum(value * value for value in vector.values()))
         if not norm:
