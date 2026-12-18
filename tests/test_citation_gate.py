@@ -115,3 +115,13 @@ def test_filter_keeps_non_json_metadata():
     assert meta["applied"] is True
     assert accepted[0]["where"] == Path("a")
     assert accepted[0]["tags"] == ("a",)
+
+
+def test_non_monotone_calibration_is_rejected():
+    import pytest
+
+    from atomzero.citation_gate import _normalize_calibration
+
+    with pytest.raises(ValueError):
+        _normalize_calibration({"x_thresholds": [0.0, 0.5, 1.0],
+                                "y_thresholds": [1.0, 0.0, 1.0]})

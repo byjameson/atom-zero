@@ -78,6 +78,8 @@ def _normalize_calibration(data) -> tuple[tuple[float, ...], tuple[float, ...]]:
         raise ValueError("calibration values must be finite")
     if list(x_values) != sorted(x_values):
         raise ValueError("calibration x_thresholds must be sorted")
+    if any(right < left for left, right in zip(y_values, y_values[1:])):
+        raise ValueError("calibration y_thresholds must be non-decreasing")
     return x_values, y_values
 
 

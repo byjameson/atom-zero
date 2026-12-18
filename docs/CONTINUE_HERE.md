@@ -55,10 +55,9 @@
 
 ## Update 2026-12-18 (agent/dev)
 
-- Gate loop: tally **77/131** (base 67/109). v132-v150 ran on Colab T4: 8 passed
+- Gate loop: tally **78/132** (base 67/109). v132-v150 ran on Colab T4: 8 passed
   (v132, v138, v143-v148) and 11 failed; v151 failed; v152 passed. The queue is
-  empty again - package new gates from verified defects. v151 failed, v152 and v153 passed, v154 is packaged
-  (and running at the time of writing).
+  empty again - package new gates from verified defects. v151 failed and v152-v154 passed.
 - Cloudflare quick tunnel replaced the VPS relay for Colab (see the notebook cell
   committed in `77d35f60`); no SSH key management is needed.
 - Fixes landed with regression tests: verifier_pipeline (4), answerability (5),
