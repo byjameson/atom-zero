@@ -158,3 +158,13 @@ def test_priority_answer_none_when_only_terminal_tasks() -> None:
     assert [row["id"] for row in views["done"]] == [done_id]
     assert [row["id"] for row in views["cancelled"]] == [cancelled_id]
     agent.close()
+
+
+def test_a_memory_question_does_not_answer_itself():
+    from atomzero.cava_agent import CavaAgent
+
+    agent = CavaAgent()
+    agent.observe("user", "send the lunch report")
+    reply = agent.respond("next")["reply"]
+    assert "next" not in reply
+    assert "send the lunch report" in reply
