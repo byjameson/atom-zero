@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import re
+
+from atomzero.morphology import turkish_lower
 from datetime import datetime, timezone
 
 PRIORITY_TAGS = {
@@ -28,7 +30,7 @@ _PRIORITY_RE = re.compile(
 
 def priority_tag(text: str) -> str | None:
     """Map explicit wording to one closed priority tag, or None."""
-    low = (text or "").lower()
+    low = turkish_lower(text or "")
     if re.search(r"\b(kritik|critical)\b", low):
         return "priority:critical"
     if re.search(r"\b(acil|urgent|asap|yüksek öncelik|high priority)\b", low):

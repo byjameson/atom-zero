@@ -143,3 +143,11 @@ def test_a_task_due_today_is_not_overdue():
     assert today["score"] == 3.5
     assert today["reasons"] == ["due:2026-12-09"]
     assert yesterday["score"] == 4.0
+
+
+def test_uppercase_turkish_priority_words_are_recognized():
+    from atomzero.priority import priority_tag
+
+    assert priority_tag("AC\u0130L: upload the dataset") == "priority:high"
+    assert priority_tag(
+        "KR\u0130T\u0130K: release gate") == "priority:critical"
