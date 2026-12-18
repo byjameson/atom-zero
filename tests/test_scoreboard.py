@@ -335,3 +335,24 @@ def test_cli_commit_fallback_fails_outside_git(tmp_path):
     assert result.returncode == 2
     assert "commit" in result.stderr
     assert not path.exists()
+
+
+def test_aisc_summary_with_errors_is_accepted():
+    assert parse_aisc_summary("summary: 2 specs, 0 pass, 2 fail, 2 error") == {
+        "aisc_passed": 0, "aisc_total": 2}
+
+
+def test_pytest_counts_accept_thousands_separators():
+    assert parse_pytest_summary("1,234 passed in 5.0s") == {
+        "tests_passed": 1234, "tests_failed": 0}
+
+
+def test_version_must_be_the_integer_one():
+    runs = []
+    record_run(runs, commit="514632e", tests_passed=1,
+               now="2026-11-23T12:00:00Z")
+    for bad in (True, 1.0):
+        broken = dict(runs[0])
+        broken["version"] = bad
+        assert verify_runs([broken])["ok"] is False
+    assert verify_runs(runs)["ok"] is True

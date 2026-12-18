@@ -51,7 +51,7 @@ _COMMIT_RE = re.compile(r"\A[0-9a-f]{7,40}\Z")
 _NOTE_RE = re.compile(r"\A(?:[0-9a-f]{1,64})?\Z")
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 _PYTEST_TOKEN_RE = re.compile(
-    r"(?<![\w.])(\d+)\s+(passed|failed|errors?|skipped|warnings?|"
+    r"(?<![\w.])(\d[\d,]*)\s+(passed|failed|errors?|skipped|warnings?|"
     r"xfailed|xpassed|deselected)\b",
     re.IGNORECASE)
 _PYTEST_TIME_RE = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
@@ -91,7 +91,8 @@ def _pytest_counts(line: str) -> dict | None:
             status = "error"
         elif status.startswith("warning"):
             status = "warning"
-        counts[status] = counts.get(status, 0) + int(number)
+        counts[status] = counts.get(status, 0) + int(
+            str(number).replace(",", ""))
     if not {"passed", "failed", "error"} & set(counts):
         return None
     return {
@@ -138,7 +139,7 @@ def parse_aisc_summary(text) -> dict:
     match = matches[-1]
     total = int(match.group(1))
     passed = int(match.group(2))
-    counted = passed + int(match.group(3)) + int(match.group(4) or 0)
+    counted = passed + int(match.group(3))
     if passed > total:
         raise ValueError("aisc_passed cannot exceed aisc_total")
     if counted > total:
@@ -210,7 +211,9 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
         unknown = sorted(set(entry) - RECORD_KEYS)
         if unknown:
             errors.append(f"{where}: unknown key(s): " + ", ".join(unknown))
-        if entry.get("version") != VERSION:
+        version = entry.get("version")
+        if (isinstance(version, bool) or not isinstance(version, int)
+                or version != VERSION):
             errors.append(f"{where}: version must be {VERSION}")
         if not isinstance(entry.get("at"), str) or not entry["at"].strip():
             errors.append(f"{where}: at must be a non-empty string")
