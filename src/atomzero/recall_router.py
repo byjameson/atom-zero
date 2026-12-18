@@ -41,6 +41,7 @@ _CITY_PATTERNS = (
 )
 
 _LANG = r"([A-Za-z][A-Za-z0-9+#.]{0,20})"
+_NOT_A_LANGUAGE = {"the", "a", "an", "this", "that"}
 _LANG_FIRST = (
     re.compile(r"\buse " + _LANG + r" for this project", re.IGNORECASE),
     re.compile(r"\bwe started in " + _LANG, re.IGNORECASE),
@@ -159,7 +160,10 @@ def _facts(turns: list[str]) -> dict[str, str]:
             for pattern in _LANG_FIRST:
                 match = pattern.search(turn)
                 if match:
-                    language = _clean(match.group(1))
+                    candidate = _clean(match.group(1))
+                    if candidate.lower() in _NOT_A_LANGUAGE:
+                        continue
+                    language = candidate
                     break
         for pattern in _PREF_PATTERNS:
             match = pattern.search(turn)

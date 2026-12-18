@@ -143,3 +143,12 @@ def test_the_city_capture_stops_at_a_conjunction():
     )["value"] == "Berlin"
     assert route_recall(
         ["I live in St. Louis.", "Where do I live?"])["value"] == "St. Louis"
+
+
+def test_a_determiner_is_not_a_language():
+    from atomzero.recall_router import route_recall
+
+    result = route_recall(["We started in the morning.",
+                           "The project is written in Python.",
+                           "What language are we using?"])
+    assert result["value"] == "Python"
