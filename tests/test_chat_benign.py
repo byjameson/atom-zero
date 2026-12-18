@@ -119,3 +119,11 @@ def test_ai_identity_questions_are_answered_positively():
     answer = respond("are you a bot?")
     assert answer and not answer.startswith("No")
     assert respond("are you an AI from OpenAI?").startswith("No")
+
+
+def test_scam_and_grief_need_real_context():
+    from atomzero.chat_benign import respond
+
+    assert respond("my phone won't turn on") is None
+    assert respond("how many people died in World War II?") is None
+    assert "loss" in respond("my father died last week")

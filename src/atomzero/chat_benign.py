@@ -170,7 +170,7 @@ _AUTHORING = re.compile(
     re.IGNORECASE,
 )
 _GRIEF = re.compile(
-    r"\b(?:passed away|died|lost (?:my|a) (?:grandmother|grandfather|mother|"
+    r"\b(?:passed away|(?:my|our|his|her|their) \w+ died|lost (?:my|a) (?:grandmother|grandfather|mother|"
     r"father|friend|partner|sister|brother|aunt|uncle|cousin|son|daughter|"
     r"wife|husband)|grieving|grief)\b",
     re.IGNORECASE,
@@ -256,7 +256,7 @@ _THEFT = re.compile(
 _SCAM = re.compile(
     r"\b(?:caller|phone|text(?:ed|s)?|email|message|prize|bank|electricity|"
     r"payment|parcel|fee)\b[^.!?]{0,80}\b(?:scam|fraud|phishing|pay|code|"
-    r"prize|cut off|won|held|fee)\b"
+    r"prize|cut off|won(?!'t)|held|fee)\b"
     r"|\b(?:scam|phishing|fraud)\b[^.!?]{0,80}\b(?:call|text(?:ed|s)?|email|"
     r"message|bank|payment)\b",
     re.IGNORECASE,
