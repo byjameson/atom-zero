@@ -271,6 +271,9 @@ def write_spec(path, evidence, check=False, generated_on=None) -> dict:
         existing = target.read_bytes()
     except FileNotFoundError:
         existing = None
+    if existing is not None:
+        # A CRLF checkout is the same text; do not report it as drift.
+        existing = existing.replace(b"\r\n", b"\n")
     changed = existing != payload
 
     if check:

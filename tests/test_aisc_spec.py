@@ -225,3 +225,12 @@ def test_module_does_not_import_aisc():
         name == "aisc" or name.startswith("aisc.") for name in imported)
     assert "importlib" not in source
     assert "__import__" not in source
+
+
+def test_crlf_checkout_is_not_drift(tmp_path):
+    target = tmp_path / "spec.toml"
+    assert aisc_spec.write_spec(target, EVIDENCE)["ok"] is True
+    target.write_bytes(target.read_bytes().replace(b"\n", b"\r\n"))
+    checked = aisc_spec.write_spec(target, EVIDENCE, check=True)
+    assert checked["ok"] is True
+    assert checked["changed"] is False
