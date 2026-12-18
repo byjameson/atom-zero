@@ -117,6 +117,19 @@ analysis guards.
 4. `"Here are the pairs: a=1; b=2. Copy them exactly."` is not routed because
    the copy instruction sits after the pairs.
 
+## self_code_diff.py remaining findings (subagent, verified by probe)
+
+1. Duplicate `finding_id`s make the greedy pairing order-dependent and can
+   flip `ok` to True for identical before-findings in a different list order.
+2. `_validate_report` accepts any severity; "High", "critical" or a missing
+   severity never blocks the gate (probe: ok True, new_high 0). Fixing it needs
+   a decision: reject unknown severities (breaks fixtures without severity) or
+   normalize case-insensitively and treat unknown values as blocking.
+3. A report without `findings` is treated as an empty report, so a truncated
+   after-file reads as "all resolved".
+4. The line-order zip can attribute a resolution to the wrong line when
+   duplicates persist.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
