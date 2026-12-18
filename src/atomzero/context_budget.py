@@ -16,7 +16,10 @@ DEFAULT_MAX_ITEMS = 3
 
 
 def estimate_tokens(text: str) -> int:
-    return max(1, (len(str(text or "")) + 3) // 4)
+    value = str(text or "")
+    if not value:
+        return 0
+    return max(1, (len(value) + 3) // 4)
 
 
 def plan_hits(hits: list[dict], max_chars: int = DEFAULT_MAX_CHARS,

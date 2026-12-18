@@ -64,3 +64,12 @@ def test_a_zero_cost_hit_is_not_dropped_for_the_budget():
     plan = plan_hits([{"chunk": "x" * 100}, {"chunk": ""}], max_chars=10)
     assert [hit.get("chunk") for hit in plan["hits"]] == ["x" * 100, ""]
     assert plan["dropped"] == []
+
+
+def test_empty_text_has_no_token_estimate():
+    from atomzero.context_budget import estimate_tokens, plan_hits
+
+    assert estimate_tokens("") == 0
+    assert estimate_tokens(None) == 0
+    assert estimate_tokens("") == plan_hits([])["used_tokens_estimate"]
+    assert estimate_tokens("abcd") == 1
