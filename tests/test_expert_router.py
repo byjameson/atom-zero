@@ -154,3 +154,9 @@ def test_an_imperative_code_request_is_routed_to_code():
 
     assert route_text(
         "Fix the test which fails on Windows")["expert"] == "code"
+
+
+def test_classic_arithmetic_is_routed_to_math():
+    from atomzero.expert_router import route_text
+
+    assert route_text("What is the sum of 2 and 3?")["expert"] == "math"

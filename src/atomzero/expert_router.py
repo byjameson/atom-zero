@@ -68,6 +68,8 @@ def route_text(text: str) -> dict:
         total = code + doc + math
     if code >= 3 and code >= max(doc, math) * 1.5:
         expert, top = "code", code
+    elif math >= 3 and math >= doc and math >= code:
+        expert, top = "math", math
     elif math >= 3 and math >= max(code, doc) * 1.5:
         expert, top = "math", math
     elif doc >= 3 and doc >= max(code, math) * 1.5:

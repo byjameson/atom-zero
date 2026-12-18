@@ -996,7 +996,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`teacher_verification_stdin_bom`) passed (1/1): **80/135**. v158
 (`teacher_provider_content_type`) failed (0/1): **80/136**. v159
 (`plan_audit_limit_before_filter`) passed (1/1): **81/137**. v160
-(`expert_router_code_intent`) failed (0/1): **81/138**.
+(`expert_router_code_intent`) failed (0/1): **81/138**. v161
+(`expert_router_math_tiebreak`) passed (1/1): **82/139**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
