@@ -414,3 +414,15 @@ def test_cli_rejects_empty_stdin(monkeypatch, capsys):
     assert code == 2
     assert captured.out == ""
     assert "empty JSON input: stdin" in captured.err
+
+
+def test_no_sources_result_is_a_valid_event():
+    from atomzero.teacher_verification import (
+        verification_event, verify_answer)
+
+    result = verify_answer("The Skyline battery lasts 8 hours.",
+                           [{"chunk": "The Skyline battery lasts 8 hours."}])
+    assert result["reason_code"] == "no_sources"
+    event = verification_event(result)
+    assert event["status"] == "unverified"
+    assert event["promotable"] is False

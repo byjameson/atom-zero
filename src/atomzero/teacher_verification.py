@@ -213,7 +213,11 @@ def _validated_result(result) -> tuple[str, str, bool, dict]:
         raise ValueError(
             "result.status must be one of: " + ", ".join(sorted(STATUSES)))
     reason = result.get("reason_code")
-    if reason != STATUS_REASONS[status]:
+    allowed = {STATUS_REASONS[status]}
+    if status == UNVERIFIED:
+        # A refusal to verify can come from weak evidence or from no sources.
+        allowed.add(NO_SOURCES)
+    if reason not in allowed:
         raise ValueError("result.reason_code is not valid for status")
     verified = result.get("verified")
     if not isinstance(verified, bool):
