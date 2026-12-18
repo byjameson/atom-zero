@@ -563,7 +563,10 @@ hard-negative mining (margin against the most similar wrong document) raises
 literal retrieval to **0.8000** but does not help semantic queries (0.3667).
 A 50/50 blend of the lexical rank and the JEPA score gives 0.6333 on semantic
 queries, between the lexical 0.600 and the JEPA 0.650: blending does not beat
-the JEPA alone.
+the JEPA alone. Broadening the semantic templates to four phrasings (v8) lifts
+the JEPA to **0.6833** semantic (literal 0.7833): it now clearly leads the
+lexical 0.600 on semantic queries while still trailing on literal ones
+(1.000).
 
 ## Sources
 
