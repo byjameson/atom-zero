@@ -94,7 +94,11 @@ class KnowledgeGapStore:
             for item in self.items:
                 if (item.get("status") in ("pending", "proposed")
                         and str(item.get("query", "")).lower() == normalized):
-                    item["count"] = int(item.get("count", 1)) + 1
+                    try:
+                        seen = int(item.get("count", 1))
+                    except (TypeError, ValueError):
+                        seen = 1
+                    item["count"] = seen + 1
                     item["last_seen"] = _now()
                     if session_id:
                         item["session_id"] = session_id
@@ -149,8 +153,11 @@ class KnowledgeGapStore:
             if item.get("status") != "pending":
                 raise KnowledgeGapError(
                     f"cannot propose a {item.get('status')} gap")
+            research_id = str(research_id or "").strip()
+            if not research_id:
+                raise KnowledgeGapError("research_id is required")
             item["status"] = "proposed"
-            item["research_id"] = str(research_id or "")
+            item["research_id"] = research_id
             item["proposed_at"] = _now()
             try:
                 self._save()

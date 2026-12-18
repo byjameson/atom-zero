@@ -78,3 +78,29 @@ def test_a_non_utf8_store_is_a_clean_error(tmp_path):
     path.write_bytes(b"\xff\xfe\x00garbage")
     with pytest.raises(KnowledgeGapError):
         KnowledgeGapStore(path)
+
+
+def test_mark_proposed_requires_a_research_id(tmp_path):
+    import pytest
+
+    from atomzero.knowledge_gaps import KnowledgeGapError, KnowledgeGapStore
+
+    store = KnowledgeGapStore(tmp_path / "gaps.json")
+    gap = store.add("unanswered question")
+    for value in ("", "   "):
+        with pytest.raises(KnowledgeGapError):
+            store.mark_proposed(gap["id"], value)
+    assert store.get(gap["id"])["status"] == "pending"
+    assert store.mark_proposed(gap["id"], "r0001")["research_id"] == "r0001"
+
+
+def test_a_non_integer_count_is_treated_as_one(tmp_path):
+    import json
+
+    from atomzero.knowledge_gaps import KnowledgeGapStore
+
+    path = tmp_path / "gaps.json"
+    path.write_text(json.dumps([{"id": "g0001", "query": "hello",
+                                 "status": "pending", "count": None}]),
+                    encoding="utf-8")
+    assert KnowledgeGapStore(path).add("hello")["count"] == 2
