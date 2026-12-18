@@ -153,6 +153,14 @@ analysis guards.
   knowledge_gaps / research_queue inter-process races, a few drift and
   format_router edge cases, and streamft's inspect base-geometry skip.
 
+## evaluation.run_check timeout (verified, not fixed)
+
+`subprocess.run(..., timeout=...)` only kills the direct child, then waits for
+EOF on the inherited pipes: with a grandchild holding them a `timeout=1` check
+took 6.2 s (unbounded if the grandchild never exits). Fixing it means a Popen +
+process-tree kill, which invalidates the seven tests that stub
+`evaluation.subprocess.run`; recorded instead of half-done.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
