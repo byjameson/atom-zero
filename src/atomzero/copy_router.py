@@ -105,7 +105,9 @@ def _is_question(instruction: str) -> bool:
 
 
 def _detect_format(instruction: str) -> str:
-    clean = _NEGATED_FORMAT_RE.sub(" ", instruction)
+    clean = re.sub(
+        r"\b(?:not|no|don't|do not|never)\s+(?:use\s+)?(?:json|yaml|yml|kv)\b",
+        " ", instruction, flags=re.IGNORECASE)
     if _JSON_RE.search(clean):
         return "json"
     if _YAML_RE.search(clean):

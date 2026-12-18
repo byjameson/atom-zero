@@ -198,3 +198,12 @@ def test_a_malformed_bracket_block_does_not_produce_a_fake_answer():
 
     result = route_copy("Copy exactly: [a=1; b=2; a=3]")
     assert result["handled"] is False
+
+
+def test_a_negated_format_is_not_selected():
+    from atomzero.copy_router import route_copy
+
+    for prompt in (
+            "Copy these pairs exactly: [a=1; b=2]. Do not use JSON, use YAML.",
+            "Copy these pairs exactly: [a=1; b=2]. No JSON, output YAML."):
+        assert route_copy(prompt)["format"] == "yaml"
