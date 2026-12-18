@@ -198,3 +198,14 @@ def test_a_falsy_non_list_plan_runs_is_rejected(tmp_path):
             load_session_plan_runs(path)
     path.write_text(json.dumps({"plan_runs": None}), encoding="utf-8")
     assert load_session_plan_runs(path) == []
+
+
+def test_the_limit_counts_only_valid_runs(tmp_path):
+    import json
+
+    from atomzero.plan_audit import load_session_plan_runs
+
+    path = tmp_path / "memory.json"
+    path.write_text(json.dumps({"plan_runs": [{"status": "ok"}, "corrupt"]}),
+                    encoding="utf-8")
+    assert load_session_plan_runs(path, 1) == [{"status": "ok"}]

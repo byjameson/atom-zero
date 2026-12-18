@@ -161,7 +161,8 @@ def load_session_plan_runs(path: str | Path, limit: int = 20) -> list[dict]:
     if not isinstance(runs, list):
         raise ValueError("plan_runs must be a list")
     limit = max(1, min(int(limit), 20))
-    return [dict(run) for run in runs[-limit:] if isinstance(run, dict)]
+    valid = [run for run in runs if isinstance(run, dict)]
+    return [dict(run) for run in valid[-limit:]]
 
 
 def _names(value) -> str:
