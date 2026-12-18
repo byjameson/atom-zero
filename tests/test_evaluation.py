@@ -218,3 +218,13 @@ def test_cli_json(monkeypatch):
 
 def test_cli_invalid_exit_two():
     assert evaluation.main(["--check", "bogus:x"]) == 2
+
+
+def test_load_archive_expands_the_home_prefix(tmp_path, monkeypatch):
+    from atomzero.evaluation import load_archive
+
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    (tmp_path / "gates.jsonl").write_text('{"version": 1}' + chr(10),
+                                          encoding="utf-8")
+    assert load_archive("~/gates.jsonl") == [{"version": 1}]

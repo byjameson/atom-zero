@@ -244,7 +244,7 @@ def verify_archive(entries) -> dict:
 
 
 def load_archive(path) -> list[dict]:
-    target = Path(path)
+    target = Path(path).expanduser()
     if not target.exists():
         return []
     entries = []
