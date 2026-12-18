@@ -176,7 +176,8 @@ def _resolve_generated_on(evidence: dict, generated_on) -> str:
 
 
 def _toml_string(value: str) -> str:
-    return json.dumps(value, ensure_ascii=False)
+    # JSON leaves DEL raw, but TOML forbids it inside a basic string.
+    return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007F")
 
 
 def build_spec(evidence, generated_on=None) -> str:

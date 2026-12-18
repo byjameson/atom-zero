@@ -234,3 +234,9 @@ def test_crlf_checkout_is_not_drift(tmp_path):
     checked = aisc_spec.write_spec(target, EVIDENCE, check=True)
     assert checked["ok"] is True
     assert checked["changed"] is False
+def test_del_is_escaped_in_the_generated_toml(tmp_path):
+    import tomllib
+
+    text = aisc_spec.build_spec(
+        {**EVIDENCE, "commit": "a\x7fb"}, generated_on="2026-11-23")
+    assert tomllib.loads(text)
