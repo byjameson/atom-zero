@@ -140,3 +140,15 @@ def test_a_failed_mark_releases_the_queue_item(tmp_path):
     assert [item["status"] for item in queue.list()] == ["rejected"]
     gaps.fail = False
     assert len(propose_from_gaps(gaps, queue)["proposed"]) == 1
+
+
+def test_a_zero_limit_returns_nothing():
+    from atomzero.curiosity import curiosity_items
+
+    class Q:
+        def list(self):
+            return [{"id": "r1", "kind": "curiosity"}]
+
+    assert curiosity_items(Q(), limit=0) == []
+    assert curiosity_items(Q(), limit=-5) == []
+    assert len(curiosity_items(Q(), limit=1)) == 1

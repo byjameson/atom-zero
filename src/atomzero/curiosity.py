@@ -80,4 +80,4 @@ def curiosity_items(queue, limit: int = 20) -> list[dict]:
         return []
     items = [item for item in queue.list()
              if item.get("kind") == "curiosity"]
-    return items[:max(1, int(limit))]
+    return items[:max(0, int(limit))]
