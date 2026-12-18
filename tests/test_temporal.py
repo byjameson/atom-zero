@@ -152,3 +152,19 @@ class FilterTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_out_of_range_timestamps_never_leak_os_error():
+    from datetime import datetime, timedelta, timezone
+
+    import pytest
+
+    from atomzero.temporal import parse_date
+
+    for value in ("1960-01-01T12:00:00Z", "9999-12-31T23:59:59Z"):
+        try:
+            parse_date(value)
+        except ValueError:
+            pass  # platforms whose localtime range is limited
+    with pytest.raises(ValueError):
+        parse_date(datetime(1, 1, 1, tzinfo=timezone(timedelta(hours=14))))

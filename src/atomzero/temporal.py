@@ -29,7 +29,12 @@ def parse_date(value, field: str = "date") -> date:
     """Bir date/datetime veya ISO tarih dizesini date'e çevirir."""
     if isinstance(value, datetime):
         if value.tzinfo is not None:
-            value = value.astimezone()
+            try:
+                value = value.astimezone()
+            except (OSError, OverflowError) as exc:
+                raise ValueError(
+                    f"{field} is outside the supported local date range"
+                ) from exc
         return value.date()
     if isinstance(value, date):
         return value
@@ -48,7 +53,7 @@ def parse_date(value, field: str = "date") -> date:
                 if parsed.tzinfo is not None:
                     parsed = parsed.astimezone()
                 return parsed.date()
-            except ValueError as exc:
+            except (ValueError, OSError, OverflowError) as exc:
                 raise ValueError(f"{field} must be an ISO date") from exc
     raise ValueError(f"{field} must be an ISO date")
 
