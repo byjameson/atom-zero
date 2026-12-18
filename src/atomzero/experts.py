@@ -187,8 +187,8 @@ class LocalRegistry:
                 row["error"] = "malformed manifest"
                 rows.append(row)
                 continue
-            row["name"] = payload.get("name")
-            row["version"] = payload.get("version")
+            row["name"] = payload.get("name") or row["name"]
+            row["version"] = payload.get("version") or row["version"]
             row["license"] = payload.get("license")
             rows.append(row)
         return rows

@@ -231,3 +231,18 @@ def test_publish_wraps_os_errors_and_replaces_on_overwrite(tmp_path):
     shutil_target.write_text("x", encoding="utf-8")
     with pytest.raises(RegistryError):
         registry.publish(replaced, adapter, overwrite=True)
+
+
+def test_list_keeps_the_directory_identity(tmp_path):
+    from atomzero.experts import ExpertManifest, LocalRegistry, sha256_file
+
+    adapter = tmp_path / "adapter.bin"
+    adapter.write_bytes(b"w")
+    registry = LocalRegistry(tmp_path / "reg")
+    manifest = ExpertManifest(
+        name="exp", version="1.0", base="b", base_sha256="a" * 64,
+        adapter_sha256=sha256_file(adapter), license="mit", data_statement="d")
+    target = registry.publish(manifest, adapter)
+    (target / "manifest.json").write_text("{}", encoding="utf-8")
+    row = registry.list()[0]
+    assert (row["name"], row["version"]) == ("exp", "1.0")
