@@ -69,6 +69,11 @@ def _parse_due(value: str) -> str:
 
 
 TASK_PRIORITIES = ("low", "normal", "high")
+_TAG_TEXT_STARTS = {
+    "in", "on", "at", "for", "with", "to", "of", "and", "or",
+    "the", "a", "an", "is", "are", "was", "from", "by", "as",
+    "into", "about",
+}
 TASK_TAG_LIMIT = 5
 
 
@@ -588,9 +593,8 @@ class ChatHuman:
                     invalid_tags = re.search(
                         r"\s+tags?\s+(.+)$", task, re.IGNORECASE)
                     if (invalid_tags
-                            and all(re.fullmatch(
-                                r"#?[A-Za-z0-9_-]{1,25}", piece.strip())
-                                for piece in invalid_tags.group(1).split(","))
+                            and invalid_tags.group(1).split()[0].lower()
+                            not in _TAG_TEXT_STARTS
                             and not re.search(
                                 r"\s+(?:due|priority)\s+",
                                 invalid_tags.group(1), re.IGNORECASE)):
