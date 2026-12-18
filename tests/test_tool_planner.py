@@ -248,3 +248,11 @@ def test_non_string_keys_are_plan_errors():
         validate_plan([{"tool": "time", "args": {1: 2}}])
     with pytest.raises(ToolPlanError):
         validate_plan([{1: 2, "tool": "time"}])
+
+
+def test_the_plan_object_is_preferred_over_earlier_fragments():
+    from atomzero.tool_planner import propose_plan
+
+    payload = 'Call time() with {} then: {"steps": [{"tool": "time"}]}'
+    assert propose_plan(lambda prompt: payload, "what time is it?") == [
+        {"tool": "time", "args": {}}]
