@@ -227,3 +227,13 @@ def test_a_trailing_format_instruction_is_honoured():
     assert as_json["format"] == "json"
     assert as_json["answer"] == '{"a":"1","b":"2"}'
     assert route_copy("Copy these pairs: a=1; b=2 into YAML")["format"] == "yaml"
+
+
+def test_a_copy_instruction_after_the_pairs_is_honoured():
+    from atomzero.copy_router import route_copy
+
+    for prompt in ("a=1; b=2 - copy these pairs exactly",
+                   "Here are the pairs: a=1; b=2. Copy them exactly."):
+        result = route_copy(prompt)
+        assert result["handled"] is True
+        assert result["answer"] == "a=1;b=2"

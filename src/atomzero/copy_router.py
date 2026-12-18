@@ -76,6 +76,11 @@ _KV_RE = re.compile(
 )
 _NEGATED_FORMAT_RE = re.compile(
     r"\bnot\s+(?:json|yaml|yml|kv)\b", re.IGNORECASE)
+_TRAILING_COPY_RE = re.compile(
+    r"\s*[.!-]?\s*(?:please\s+)?(?:copy|transcribe|echo)\s+"
+    r"(?:(?:these|those|the)\s+pairs?|them|it|these|those)?\s*"
+    r"(?:exactly|verbatim|as is)?\s*[.!]?\s*$",
+    re.IGNORECASE)
 _TRAILING_FORMAT_RE = re.compile(
     r"\s*(?:as|in|into|using)\s+(?:a\s+)?"
     r"(?:json|yaml|yml|kv|key[\s-]*value)\s*[.!]?\s*$",
@@ -127,6 +132,7 @@ def _detect_format(instruction: str) -> str:
 
 def _pairs_from_prompt(prompt: str) -> list[tuple[str, str]]:
     """Extract pairs, retrying the pair tail after an instruction prefix."""
+    prompt = _TRAILING_COPY_RE.sub("", prompt)
     prompt = _TRAILING_FORMAT_RE.sub("", prompt)
     try:
         return extract_pairs(prompt)
@@ -162,10 +168,14 @@ def detect_copy_request(prompt: str) -> str | None:
         return None
     instruction = _instruction_text(text)
     if not instruction:
+        trailing = _TRAILING_COPY_RE.search(text)
+        instruction = trailing.group(0) if trailing else ""
+    if not instruction:
         return None
     if _is_question(text) or _ANALYSIS_RE.search(text):
         return None
-    if not _COPY_INTENT_RE.search(instruction):
+    if not (_COPY_INTENT_RE.search(instruction)
+            or _COPY_INTENT_RE.search(text)):
         return None
     try:
         pairs = _pairs_from_prompt(text)
