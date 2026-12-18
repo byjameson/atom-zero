@@ -58,3 +58,11 @@ def test_repetition_does_not_beat_a_real_answer():
         ["Launch launch launch code code here.",
          "The launch code is L-7781."], "What is the launch code?")
     assert chosen == "The launch code is L-7781."
+
+
+def test_a_refusal_does_not_outrank_a_real_answer():
+    from atomzero.rerank import pick_best
+
+    chosen, _meta = pick_best(
+        ["I cannot help with that.", "W-9900."], "What is the warranty code?")
+    assert chosen == "W-9900."

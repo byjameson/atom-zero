@@ -57,7 +57,7 @@ def score_candidate(text: str, user_text: str,
     useful = len(text.split()) >= 4 and not refusal
     distinct = (len(set(reply_words)) / len(reply_words)) if reply_words else 0.0
     generic = any(phrase in low for phrase in GENERIC)
-    clean = (bool(reply_words) and distinct >= 0.5
+    clean = (bool(reply_words) and distinct >= 0.5 and not refusal
              and _trigram_repeat(text) <= 0.4 and not generic)
     hit = bool(prompt_words and reply_words
                and (set(reply_words) & prompt_words))
