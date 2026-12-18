@@ -75,6 +75,22 @@
   still behind the lexical one (0.80 literal / 0.37 semantic against 1.000 /
   0.600).
 
+## streamft (2026-12-18)
+
+- `streamft data --model Qwen/Qwen2.5-0.5B --out tmp/streamft_data` now works
+  after the line-aligned tokenization fix in `streamft/data.py`:
+  `wt2_train` 9.6 MB, `wt2_test`, `wt103_test`, `tinystories_valid`.
+- Fixed in streamft this session: empty LoRA trainables, batch-scaled chunked
+  loss, silently dropped adapter tensors, mixed ranks, peft-style keys and the
+  data tokenizer chunking (commits live in the `ai gelistir` parent repo).
+- Next: `streamft prepare --model <dir> --save-quant checkpoints/<name>`,
+  then `streamft train --model-dir checkpoints/<name> --data
+  tmp/streamft_data/wt2_train.pt --steps ...`.
+
+## Verification
+
+Full test suite on `agent/dev`: **3109 passed** (2026-12-18).
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
