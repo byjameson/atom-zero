@@ -51,7 +51,7 @@ _WORD_OPS = [
     (re.compile(r"\bplus\b", re.IGNORECASE), "+"),
     (re.compile(r"\bminus\b", re.IGNORECASE), "-"),
 ]
-_EXPR = re.compile(r"(\d{1,9})\s*([*+\-/xX])\s*(\d{1,9})")
+_EXPR = re.compile(r"(-?\d{1,9})\s*([*+\-/xX])\s*(\d{1,9})")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -61,6 +61,9 @@ def _arith(user_text: str) -> str | None:
         text = pattern.sub(f" {symbol} ", text)
     match = _EXPR.search(text)
     if not match:
+        return None
+    if re.match(r"\s*[*+\-/xX]", text[match.end():]):
+        # A longer expression follows: do not answer only its prefix.
         return None
     left, op, right = int(match.group(1)), match.group(2), int(match.group(3))
     if op in ("x", "X"):

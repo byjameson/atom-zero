@@ -63,3 +63,16 @@ def test_the_opener_keeps_the_reply_case():
     prompt = "Start with 'Sure'. Name a boat."
     assert route_format(prompt, "I think a heron.") == "Sure — I think a heron."
     assert route_format(prompt, "Paris is lovely.") == "Sure — Paris is lovely."
+
+
+def test_a_leading_minus_is_part_of_the_operand():
+    from atomzero.format_router import route_format
+
+    assert route_format("What is -5 plus 3? Number only.",
+                        "the answer is -2") == "-2"
+
+
+def test_an_ambiguous_expression_is_left_alone():
+    from atomzero.format_router import route_format
+
+    assert route_format("What is 2 + 2 * 3? Number only.", "8") == "8"
