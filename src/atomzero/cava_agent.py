@@ -77,7 +77,9 @@ class CavaAgent:
                 "memory": result,
             }
         answer = self.session.chat(text)
-        reply_text = str(answer.get("reply", ""))
+        raw_reply = answer.get("reply")
+        reply_text = "" if raw_reply is None else str(raw_reply)
+        answer["reply"] = reply_text
         if reply_text:
             self.observe("assistant", reply_text,
                          session_id=session_id, source="agent")

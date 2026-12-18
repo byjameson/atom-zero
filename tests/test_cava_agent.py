@@ -176,3 +176,17 @@ def test_a_tool_turn_is_recorded_as_a_tool_source():
     agent = CavaAgent()
     agent.observe("tool", "upload finished")
     assert agent.memory.export("default")["events"][-1]["source"] == "tool"
+
+
+def test_a_missing_reply_is_not_recorded_as_none():
+    from atomzero.cava_agent import CavaAgent
+
+    class S:
+        def chat(self, text):
+            return {"reply": None, "tool_calls": [], "sources": []}
+
+    agent = CavaAgent(session=S())
+    result = agent.respond("hello")
+    assert result["reply"] == ""
+    events = agent.memory.export("default")["events"]
+    assert [e["role"] for e in events] == ["user"]
