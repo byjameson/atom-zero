@@ -345,3 +345,14 @@ def test_out_of_range_now_never_leaks_overflow_error():
         assess_hit({"chunk": "x"}, now=edge)
     except ValueError:
         pass  # hosts whose local zone pushes the instant out of range
+
+
+def test_iso_timestamps_are_dated():
+    from atomzero.freshness import assess_hit
+
+    text = "Last modified 2025-12-01T10:00:00Z"
+    item = assess_hit({"source": "doc.md", "chunk": text}, now="2026-01-01")
+    assert item["date"] == "2025-12-01"
+    assert item["status"] == "fresh"
+    span = item["span"]
+    assert span and text[span[0]:span[1]] == "2025-12-01"

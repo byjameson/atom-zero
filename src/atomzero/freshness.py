@@ -17,6 +17,7 @@ import argparse
 import json
 import math
 import sys
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -28,6 +29,21 @@ METHOD = "deterministic_source_freshness_v1"
 DEFAULT_MAX_AGE_DAYS = 365
 DEFAULT_FRESH_DAYS = 90
 STATUSES = ("fresh", "aging", "stale", "future", "undated")
+_TIME_SUFFIX_RE = re.compile(
+    r"(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}(?::\d{2})?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?", re.IGNORECASE)
+
+
+def _mask_times(text: str) -> str:
+    """Blank an ISO time suffix so the date regex accepts it.
+
+    The replacement has the same length, so match spans stay valid
+    for the original text.
+    """
+    return _TIME_SUFFIX_RE.sub(
+        lambda found: " " * len(found.group(0)), text)
+
+
 TEXT_KEYS = ("chunk", "snippet", "title")
 
 
@@ -109,7 +125,7 @@ def _date_candidates(hit: dict) -> list[tuple[date, str, dict]]:
         text = hit.get(key)
         if not isinstance(text, str) or not text:
             continue
-        for match in date_matches(text):
+        for match in date_matches(_mask_times(text)):
             try:
                 parsed = date.fromisoformat(match["date"])
             except (TypeError, ValueError):
