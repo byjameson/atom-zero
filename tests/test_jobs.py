@@ -180,3 +180,24 @@ def test_run_job_refuses_unsafe_input_path(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="safe relative path"):
         run_job(item, workdir)
     assert not (workdir / "ran.txt").exists()
+
+
+def test_safe_relative_name_rejects_windows_aliases():
+    from atomzero.jobs import _safe_relative_name
+
+    assert _safe_relative_name("out.txt")
+    assert not _safe_relative_name(".. /secret.txt")
+    assert not _safe_relative_name("out.txt.")
+    assert not _safe_relative_name("dir /x")
+
+
+def test_missing_declared_output_fails_the_job(tmp_path):
+    import sys
+
+    from atomzero.jobs import JobSpec, run_job
+
+    spec = JobSpec(job_id="j", command=[sys.executable, "-c", "pass"],
+                   image="img", outputs=["out.txt"])
+    receipt = run_job(spec, tmp_path)
+    assert receipt.status == "failed"
+    assert receipt.outputs == {}

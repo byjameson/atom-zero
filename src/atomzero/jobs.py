@@ -53,7 +53,13 @@ def _safe_relative_name(value: object) -> bool:
         return False
     if value.startswith(("/", "\\")) or "\\" in value or ":" in value:
         return False
-    return all(part and part not in (".", "..") for part in value.split("/"))
+    for part in value.split("/"):
+        if not part or part in (".", ".."):
+            return False
+        # Windows strips trailing dots and spaces, so ".. " aliases "..".
+        if part != part.rstrip(" ."):
+            return False
+    return True
 
 
 @dataclass
@@ -261,11 +267,13 @@ def run_job(spec: JobSpec, workdir: str | Path, *,
         capture_output=True, timeout=spec.timeout_s)
     outputs = {name: sha256_file(root / name)
                for name in spec.outputs if (root / name).is_file()}
+    missing = [name for name in spec.outputs if name not in outputs]
     return JobReceipt(
         job_id=spec.job_id,
         spec_digest=spec.digest(),
         provider=provider,
-        status="ok" if result.returncode == 0 else "failed",
+        status=("ok" if result.returncode == 0 and not missing
+                else "failed"),
         returncode=result.returncode,
         outputs=outputs,
         started_at=started,
