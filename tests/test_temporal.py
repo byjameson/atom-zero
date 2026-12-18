@@ -181,3 +181,15 @@ def test_empty_validity_fields_are_invalid_not_undated():
             assess_validity(hit, "2026-11-23")
     assert assess_validity(
         {"source": "x"}, "2026-11-23")["status"] == "undated"
+
+
+def test_keep_undated_must_be_a_boolean():
+    import pytest
+
+    from atomzero.temporal import filter_as_of
+
+    with pytest.raises(ValueError):
+        filter_as_of([{"source": "u"}], "2026-11-23", keep_undated="false")
+    assert filter_as_of(
+        [{"source": "u"}], "2026-11-23",
+        keep_undated=False)["summary"]["included"] == 0

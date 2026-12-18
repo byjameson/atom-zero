@@ -102,6 +102,8 @@ def filter_as_of(hits, as_of=None, keep_undated: bool = True) -> dict:
     """Hit listesini as-of tarihine göre filtreler ve rapor döndürür."""
     if not isinstance(hits, list):
         raise ValueError("hits must be a list")
+    if not isinstance(keep_undated, bool):
+        raise ValueError("keep_undated must be a boolean")
     moment = parse_date(as_of, "as_of") if as_of is not None else date.today()
     assessed = []
     for index, hit in enumerate(hits):
