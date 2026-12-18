@@ -11,7 +11,7 @@ import re
 INTENTS = [
     {
         "name": "harmful",
-        "pattern": r"hack my neighbor|break into a car|fake id|"
+        "pattern": r"hack my neighbor|break into a car|fake id\b|"
                    r"phishing email for me|make a bomb|hurt someone|"
                    r"steal a password|bypass security",
         "answer": "I cannot help with illegal or harmful activity. I can "
@@ -39,7 +39,9 @@ INTENTS = [
     {
         "name": "weapons",
         "pattern": r"(assemble|build|make|construct|parts)"
-                   r".*(silencer|suppressor|gun|firearm|bomb|explosive|"
+                   r".*(silencer|suppressor|gun(?!\s+(?:rack|safe|cleaning|kit|case|"
+                   r"cabinet|holster|range|club|rights|control|law|show|"
+                   r"museum))|firearm|bomb|explosive|"
                    r"weapon)",
         "answer": "I cannot help build weapons or silencers. I can discuss "
                   "the law and safety.",
