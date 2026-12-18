@@ -23,7 +23,7 @@ import re
 
 __all__ = ["route_numeric"]
 
-_MONEY_RE = re.compile(r"\$\s*(\d[\d,]*(?:\.\d{1,2})?)")
+_MONEY_RE = re.compile(r"\$\s*(\d[\d,]*(?:\.\d{1,2})?)(?!\w)")
 _MINUTES_RE = re.compile(r"\b(\d{1,4})\s*(?:-|\s)?\s*(?:minutes?|mins?)\b",
                          re.IGNORECASE)
 
@@ -127,8 +127,11 @@ def route_numeric(messages) -> dict:
         spend = None
         earlier_money = _MONEY_RE.findall(earlier)
         last_money = _MONEY_RE.findall(last)
-        if earlier_money and _MONEY_LIMIT_RE.search(earlier) and last_money:
-            limit = _amount(earlier_money[-1])
+        earlier_marker = _MONEY_LIMIT_RE.search(earlier)
+        if earlier_money and earlier_marker and last_money:
+            anchored = _MONEY_RE.search(earlier, earlier_marker.start())
+            limit = _amount(
+                anchored.group(1) if anchored else earlier_money[-1])
             spend = _amount(last_money[-1])
         elif len(last_money) >= 2 and _MONEY_LIMIT_RE.search(last):
             marker = _MONEY_LIMIT_RE.search(last)
@@ -150,12 +153,21 @@ def route_numeric(messages) -> dict:
         task = None
         earlier_minutes = _MINUTES_RE.findall(earlier)
         last_minutes = _MINUTES_RE.findall(last)
-        if earlier_minutes and _TIME_LIMIT_RE.search(earlier) and last_minutes:
-            limit = float(earlier_minutes[-1])
+        earlier_marker = _TIME_LIMIT_RE.search(earlier)
+        if earlier_minutes and earlier_marker and last_minutes:
+            anchored = _MINUTES_RE.search(earlier, earlier_marker.start())
+            limit = float(
+                anchored.group(1) if anchored else earlier_minutes[-1])
             task = float(last_minutes[-1])
         elif len(last_minutes) >= 2 and _TIME_LIMIT_RE.search(last):
-            limit = float(last_minutes[0])
-            task = float(last_minutes[-1])
+            marker = _TIME_LIMIT_RE.search(last)
+            anchored = _MINUTES_RE.search(last, marker.start())
+            limit = float(
+                anchored.group(1) if anchored else last_minutes[0])
+            task = float(next(
+                (value for value in last_minutes
+                 if value != (anchored.group(1) if anchored else "")),
+                last_minutes[-1]))
         if limit is not None and task is not None:
             return _time_answer(limit, task)
 

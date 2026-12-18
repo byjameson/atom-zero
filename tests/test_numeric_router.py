@@ -99,3 +99,27 @@ def test_chat_server_wrapper() -> None:
 
 def test_chat_server_wrapper_ignores_plain_chat() -> None:
     assert numeric_answer([{"role": "user", "content": "Hello!"}]) is None
+
+
+def test_the_budget_is_the_amount_next_to_the_marker():
+    from atomzero.numeric_router import route_numeric
+
+    result = route_numeric(["My budget is $500 and the laptop costs $50.",
+                            "Can I spend $300?"])
+    assert result["answer"].startswith("Yes")
+    assert "$500" in result["answer"]
+
+
+def test_the_time_window_is_the_amount_next_to_the_marker():
+    from atomzero.numeric_router import route_numeric
+
+    result = route_numeric(
+        ["Can I fit a 45-minute task? My window is 60 minutes."])
+    assert result["answer"].startswith("Yes")
+
+
+def test_a_truncated_amount_is_not_reinterpreted():
+    from atomzero.numeric_router import route_numeric
+
+    assert route_numeric(
+        ["My budget is $2k. Can I spend $1500?"])["handled"] is False
