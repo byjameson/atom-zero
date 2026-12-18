@@ -5369,8 +5369,14 @@ class Handler(BaseHTTPRequestHandler):
                     _state["metrics"]["generated_tokens"] += max_new
                 stop = "hf"
             else:
-                best_of = max(1, int(req.get("best_of",
-                                             _state.get("best_of", 1))))
+                try:
+                    best_of = int(req.get("best_of",
+                                          _state.get("best_of", 1)))
+                except (TypeError, ValueError):
+                    best_of = 1
+                # Bound the work per request: each candidate is a full
+                # generation while the global lock is held.
+                best_of = max(1, min(best_of, 8))
                 user_text = doc_query or (
                     str(messages[-1].get("content", "")) if messages else "")
                 with _lock:
