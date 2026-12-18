@@ -115,6 +115,24 @@ def _truncate(value: str) -> str:
     return text[-_OUTPUT_LIMIT:]
 
 
+def _kill_process_tree(process) -> None:
+    """Kill the child and every process it spawned."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)],
+                           capture_output=True, check=False)
+        else:
+            import signal
+
+            os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+    except OSError:
+        pass
+    try:
+        process.kill()
+    except OSError:
+        pass
+
+
 def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
     """Run one bounded command and return a content-light result."""
     if isinstance(command, str):
@@ -131,38 +149,46 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
     if env is None:
         env = sanitized_env(workdir)
     started = time.monotonic()
+    options = {}
+    if os.name == "nt":
+        options["creationflags"] = getattr(
+            subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    else:
+        options["start_new_session"] = True
+    process = subprocess.Popen(
+        [str(part) for part in command], cwd=str(workdir), env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        encoding="utf-8", errors="replace", **options)
     try:
-        completed = subprocess.run(
-            [str(part) for part in command], cwd=str(workdir), env=env,
-            capture_output=True, text=True, encoding="utf-8",
-            errors="replace", timeout=timeout)
+        stdout, stderr = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        _kill_process_tree(process)
+        try:
+            stdout, stderr = process.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            stdout, stderr = "", ""
         elapsed = time.monotonic() - started
-        return {
-            "ok": completed.returncode == 0,
-            "returncode": completed.returncode,
-            "timed_out": False,
-            "elapsed_seconds": round(elapsed, 3),
-            "stdout": _truncate(completed.stdout),
-            "stderr": _truncate(completed.stderr),
-            "command": [str(part) for part in command],
-            "cwd": str(workdir),
-        }
-    except subprocess.TimeoutExpired as exc:
-        elapsed = time.monotonic() - started
-        stdout = exc.stdout.decode("utf-8", "replace") if isinstance(
-            exc.stdout, bytes) else (exc.stdout or "")
-        stderr = exc.stderr.decode("utf-8", "replace") if isinstance(
-            exc.stderr, bytes) else (exc.stderr or "")
         return {
             "ok": False,
             "returncode": None,
             "timed_out": True,
             "elapsed_seconds": round(elapsed, 3),
-            "stdout": _truncate(stdout),
-            "stderr": _truncate(stderr),
+            "stdout": _truncate(stdout or ""),
+            "stderr": _truncate(stderr or ""),
             "command": [str(part) for part in command],
             "cwd": str(workdir),
         }
+    elapsed = time.monotonic() - started
+    return {
+        "ok": process.returncode == 0,
+        "returncode": process.returncode,
+        "timed_out": False,
+        "elapsed_seconds": round(elapsed, 3),
+        "stdout": _truncate(stdout or ""),
+        "stderr": _truncate(stderr or ""),
+        "command": [str(part) for part in command],
+        "cwd": str(workdir),
+    }
 
 
 def run_tests(worktree, *, command=None, timeout: int = 900,

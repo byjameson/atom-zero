@@ -97,3 +97,18 @@ def test_invalid_command_and_cwd(tmp_path):
     with pytest.raises(ValueError):
         run_command([sys.executable, "-c", "pass"],
                     cwd=tmp_path / "missing")
+
+
+def test_timeout_kills_the_process_tree():
+    import sys
+    import time
+
+    from atomzero.sandbox import run_command
+
+    code = ("import subprocess, sys, time; "
+            "subprocess.Popen([sys.executable, '-c', "
+            "'import time; time.sleep(8)']); time.sleep(8)")
+    started = time.monotonic()
+    result = run_command([sys.executable, "-c", code], cwd=".", timeout=2)
+    assert result["timed_out"] is True
+    assert time.monotonic() - started < 7
