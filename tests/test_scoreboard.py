@@ -356,3 +356,14 @@ def test_version_must_be_the_integer_one():
         broken["version"] = bad
         assert verify_runs([broken])["ok"] is False
     assert verify_runs(runs)["ok"] is True
+
+
+def test_at_must_be_an_iso_timestamp():
+    runs = []
+    record_run(runs, commit="514632e", tests_passed=1,
+               now="2026-11-23T12:00:00Z")
+    broken = dict(runs[0])
+    broken["at"] = "2026-11-01 00:00 UTC"
+    report = verify_runs([broken])
+    assert report["ok"] is False
+    assert "ISO-8601" in report["errors"][0]

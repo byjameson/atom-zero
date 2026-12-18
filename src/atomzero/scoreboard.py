@@ -215,8 +215,14 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
         if (isinstance(version, bool) or not isinstance(version, int)
                 or version != VERSION):
             errors.append(f"{where}: version must be {VERSION}")
-        if not isinstance(entry.get("at"), str) or not entry["at"].strip():
+        at = entry.get("at")
+        if not isinstance(at, str) or not at.strip():
             errors.append(f"{where}: at must be a non-empty string")
+        else:
+            try:
+                datetime.fromisoformat(at.replace("Z", "+00:00"))
+            except ValueError:
+                errors.append(f"{where}: at must be an ISO-8601 timestamp")
         if not isinstance(entry.get("commit"), str) or not _COMMIT_RE.fullmatch(
                 entry["commit"]):
             errors.append(f"{where}: invalid commit")
