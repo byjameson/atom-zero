@@ -162,15 +162,24 @@ def load_session_plan_runs(path: str | Path, limit: int = 20) -> list[dict]:
     return [dict(run) for run in runs[-limit:] if isinstance(run, dict)]
 
 
+def _names(value) -> str:
+    if value is None:
+        return "-"
+    if isinstance(value, str):
+        return value or "-"
+    if not isinstance(value, (list, tuple)):
+        return str(value)
+    return ", ".join(str(item) for item in value) or "-"
+
+
 def format_plan_runs(runs: list[dict]) -> str:
     """Format a plan-run audit trail without tool arguments or outputs."""
     if not runs:
         return "No plan runs recorded."
     lines = [f"Plan runs (newest {len(runs)} kept):"]
     for run in reversed(runs):
-        tools = ", ".join(str(tool) for tool in run.get("tools") or []) or "-"
-        side = ", ".join(
-            str(tool) for tool in run.get("side_effects") or []) or "-"
+        tools = _names(run.get("tools"))
+        side = _names(run.get("side_effects"))
         error = run.get("error")
         error_text = str(error)[:120] if error else "-"
         lines.append(

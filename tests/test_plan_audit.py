@@ -169,3 +169,16 @@ def test_plan_run_history_missing_file_is_a_clean_error(tmp_path, capsys):
     captured = capsys.readouterr()
     assert "atomzero-plan:" in captured.err
     assert "No plan runs recorded." not in captured.out
+
+
+def test_malformed_run_entries_are_formatted_safely(tmp_path):
+    import json
+
+    from atomzero.plan_audit import format_plan_runs, main
+
+    assert "tools=5" in format_plan_runs([{"tools": 5, "status": "ok"}])
+    assert "tools=time" in format_plan_runs([{"tools": "time", "status": "ok"}])
+    path = tmp_path / "memory.json"
+    path.write_text(json.dumps({"plan_runs": [{"status": "ok", "tools": 5}]}),
+                    encoding="utf-8")
+    assert main(["--session", str(path)]) == 0
