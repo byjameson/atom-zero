@@ -72,8 +72,10 @@ def assess_validity(hit: dict, as_of=None) -> dict:
     source, title = _labels(hit, 0)
     from_value = hit.get("valid_from")
     until_value = hit.get("valid_until")
-    valid_from = parse_date(from_value, "valid_from") if from_value else None
-    valid_until = parse_date(until_value, "valid_until") if until_value else None
+    valid_from = (parse_date(from_value, "valid_from")
+                  if from_value is not None else None)
+    valid_until = (parse_date(until_value, "valid_until")
+                   if until_value is not None else None)
     if valid_from is None and valid_until is None:
         status = "undated"
     elif valid_from is not None and moment < valid_from:

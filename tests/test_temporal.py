@@ -168,3 +168,16 @@ def test_out_of_range_timestamps_never_leak_os_error():
             pass  # platforms whose localtime range is limited
     with pytest.raises(ValueError):
         parse_date(datetime(1, 1, 1, tzinfo=timezone(timedelta(hours=14))))
+
+
+def test_empty_validity_fields_are_invalid_not_undated():
+    import pytest
+
+    from atomzero.temporal import assess_validity
+
+    for hit in ({"source": "x", "valid_from": ""},
+                {"source": "x", "valid_until": ""}):
+        with pytest.raises(ValueError):
+            assess_validity(hit, "2026-11-23")
+    assert assess_validity(
+        {"source": "x"}, "2026-11-23")["status"] == "undated"
