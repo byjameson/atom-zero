@@ -99,7 +99,9 @@ def run_check(
             encoding="utf-8", errors="replace", timeout=timeout,
             env=env, check=False)
         duration = int((time.monotonic() - started) * 1000)
-        output = ((completed.stdout or "") + (completed.stderr or "")).strip()
+        parts = [part for part in ((completed.stdout or ""),
+                                   (completed.stderr or "")) if part]
+        output = "\n".join(parts).strip()
         return {
             "name": str(check.get("name") or check["target"]),
             "kind": kind,

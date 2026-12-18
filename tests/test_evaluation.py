@@ -228,3 +228,16 @@ def test_load_archive_expands_the_home_prefix(tmp_path, monkeypatch):
     (tmp_path / "gates.jsonl").write_text('{"version": 1}' + chr(10),
                                           encoding="utf-8")
     assert load_archive("~/gates.jsonl") == [{"version": 1}]
+
+
+def test_stdout_and_stderr_are_not_glued(monkeypatch):
+    import atomzero.evaluation as ev
+
+    class Done:
+        returncode = 1
+        stdout = "FAILED test_x"
+        stderr = "Traceback line"
+
+    monkeypatch.setattr(ev.subprocess, "run", lambda *a, **k: Done())
+    output = ev.run_check({"kind": "pytest", "target": "tests/test_x.py"})["output"]
+    assert output.splitlines() == ["FAILED test_x", "Traceback line"]
