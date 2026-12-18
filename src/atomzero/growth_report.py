@@ -27,7 +27,7 @@ METHOD = "content_free_growth_report_v1"
 
 def _load_jsonl(path: str) -> list[dict]:
     if path == "-":
-        raw = sys.stdin.read()
+        raw = sys.stdin.read().lstrip("\ufeff")
     else:
         raw = Path(path).expanduser().read_text(
             encoding="utf-8-sig", errors="replace")
@@ -47,7 +47,7 @@ def _load_jsonl(path: str) -> list[dict]:
 
 def _load_json(path: str) -> dict:
     if path == "-":
-        raw = sys.stdin.read()
+        raw = sys.stdin.read().lstrip("\ufeff")
     else:
         raw = Path(path).expanduser().read_text(
             encoding="utf-8-sig", errors="replace")

@@ -135,3 +135,15 @@ def test_cli_json_and_exit(tmp_path, capsys):
 
 def test_cli_rejects_two_stdin_sources():
     assert main(["--escalation-jsonl", "-", "--scoreboard-jsonl", "-"]) == 2
+
+
+def test_stdin_json_tolerates_a_bom(monkeypatch):
+    import io
+
+    from atomzero.growth_report import main
+
+    payload = '{"ok": true}'
+    monkeypatch.setattr("sys.stdin", io.StringIO("\ufeff" + payload))
+    first = main(["--self-code-diff-json", "-"])
+    monkeypatch.setattr("sys.stdin", io.StringIO(payload))
+    assert main(["--self-code-diff-json", "-"]) == first
