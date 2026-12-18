@@ -105,3 +105,15 @@ def test_hostile_outputs_fail_closed():
         + "}]") == [{"type": "fact", "value": "x", "confidence": 0.5}]
     assert parse_proposals("[" * 2000 + "]" * 2000) == []
     assert parse_proposals("[1" + "0" * 5000 + "]") == []
+
+
+def test_fence_stripping_is_linear_and_correct():
+    import time
+
+    from atomzero.memory_extractor import _first_json_array
+
+    assert _first_json_array("```json\n[{\"a\": 1}]\n```") == '[{"a": 1}]'
+    assert _first_json_array("```\n[1, 2]\n```") == "[1, 2]"
+    started = time.perf_counter()
+    _first_json_array("x" + " " * 200000)
+    assert time.perf_counter() - started < 2.0

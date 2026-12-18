@@ -36,7 +36,16 @@ _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
 
 def _first_json_array(raw: str) -> str | None:
-    text = _FENCE.sub("", (raw or "").strip())
+    text = (raw or "").strip()
+    # Strip a markdown fence by hand: the regex form is quadratic on long
+    # whitespace runs.
+    if text.startswith("```"):
+        text = text[3:]
+        if text[:4].lower() == "json":
+            text = text[4:]
+        text = text.lstrip()
+    if text.endswith("```"):
+        text = text[:-3].rstrip()
     start = text.find("[")
     if start == -1:
         return None
