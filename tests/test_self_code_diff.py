@@ -133,3 +133,16 @@ def test_an_unknown_severity_is_rejected():
             {"findings": []},
             {"findings": [{"kind": "x", "severity": "High", "path": "m.py",
                            "line": 1, "message": "m"}]})
+
+
+def test_a_report_without_findings_is_rejected():
+    import pytest
+
+    from atomzero.self_code_diff import compare_reports
+
+    before = {"findings": [{"kind": "k", "severity": "high", "path": "p",
+                            "line": 1, "message": "m"}]}
+    with pytest.raises(ValueError):
+        compare_reports(before, {})
+    with pytest.raises(ValueError):
+        compare_reports(before, {"findings": None})

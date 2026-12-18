@@ -23,7 +23,7 @@ def _validate_report(report, label: str) -> list[dict]:
         raise ValueError(f"{label} report must be an object")
     findings = report.get("findings")
     if findings is None:
-        findings = []
+        raise ValueError(f"{label}.findings must be a list")
     if not isinstance(findings, list):
         raise ValueError(f"{label}.findings must be a list")
     for index, finding in enumerate(findings):
