@@ -71,22 +71,29 @@ def main(argv=None) -> int:
             memory.add_text(str(path), path.read_text(
                 encoding="utf-8", errors="replace"))
         queries = []
+        semantic = []
         for path in paths:
             lines = [line.strip() for line in path.read_text(
                 encoding="utf-8", errors="replace").splitlines()
                 if len(line.strip()) > 60]
             if lines:
                 queries.append((random.choice(lines), str(path)))
-        lexical = jepa = 0
-        counted = 0
-        for query, source in queries:
-            hits = memory.search(query, k=8)
-            if not hits:
-                continue
-            counted += 1
-            lexical += hits[0]["source"] == source
-            reranked = reranker.rerank(query, hits, k=8)
-            jepa += reranked[0]["source"] == source
+                topic = path.stem.replace("_", " ").replace("-", " ")
+                semantic.append((f"What is {topic} about?", str(path)))
+        def run_queries(pairs):
+            lexical = jepa = counted = 0
+            for query, source in pairs:
+                hits = memory.search(query, k=8)
+                if not hits:
+                    continue
+                counted += 1
+                lexical += hits[0]["source"] == source
+                reranked = reranker.rerank(query, hits, k=8)
+                jepa += reranked[0]["source"] == source
+            return counted, lexical, jepa
+
+        counted, lexical, jepa = run_queries(queries)
+        s_counted, s_lexical, s_jepa = run_queries(semantic)
     finally:
         memory.close()
     report = {
@@ -94,6 +101,9 @@ def main(argv=None) -> int:
         "queries": counted,
         "lexical_top1": round(lexical / max(1, counted), 4),
         "jepa_top1": round(jepa / max(1, counted), 4),
+        "semantic_queries": s_counted,
+        "semantic_lexical_top1": round(s_lexical / max(1, s_counted), 4),
+        "semantic_jepa_top1": round(s_jepa / max(1, s_counted), 4),
         "jepa_checkpoint": {k: metadata.get(k) for k in
                             ("documents", "dim", "slots", "steps",
                              "final_loss")},

@@ -546,7 +546,10 @@ stays at 1.000. Longer training (3000 steps, batch 128) lifts top-1 to
 **0.5500** (loss 2.92), confirming the first run was undertrained, but it is
 still far below the lexical reranker. A wider model (dim 128, 3000 steps)
 reaches **0.5833** (loss 2.17). The evaluation now reads the architecture from
-the checkpoint metadata instead of assuming dim 64.
+the checkpoint metadata instead of assuming dim 64. On semantic queries
+("What is <module> about?" built from the file name) the lexical reranker
+drops to 0.600 while the JEPA reaches 0.3667: the JEPA is not yet competitive
+on either query type.
 
 ## Sources
 
