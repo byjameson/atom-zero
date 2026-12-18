@@ -544,7 +544,9 @@ steps, `research/train_jepa_retrieval.py`) did not improve it either: top-1 is
 0.4333 and the loss is still 3.6, so it is undertrained. The lexical reranker
 stays at 1.000. Longer training (3000 steps, batch 128) lifts top-1 to
 **0.5500** (loss 2.92), confirming the first run was undertrained, but it is
-still far below the lexical reranker. A wider model (dim 128, 3000 steps)
+still far below the lexical reranker. Six thousand steps with the same
+setup reaches 0.7167 literal and 0.3833 semantic, so the small JEPA
+reranker plateaus around 0.8 well below the lexical 1.000 / 0.600. A wider model (dim 128, 3000 steps)
 reaches **0.5833** (loss 2.17). The evaluation now reads the architecture from
 the checkpoint metadata instead of assuming dim 64. On semantic queries
 ("What is <module> about?" built from the file name) the lexical reranker
