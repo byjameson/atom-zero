@@ -109,8 +109,8 @@ _QUESTION = {
         r"what is the next day|and tomorrow|what follows today|"
         r"what day follows\b", re.IGNORECASE),
     "pet": re.compile(
-        r"\bwhat is my (?:dog|cat|pet)'?s name|what is my pet called|"
-        r"my pet'?s name\b", re.IGNORECASE),
+        r"\bwhat is my (?:dog|cat|pet)'?s name|what is my pet called",
+        re.IGNORECASE),
 }
 
 

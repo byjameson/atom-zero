@@ -152,3 +152,11 @@ def test_a_determiner_is_not_a_language():
                            "The project is written in Python.",
                            "What language are we using?"])
     assert result["value"] == "Python"
+
+
+def test_a_pet_name_statement_is_not_a_question():
+    from atomzero.recall_router import route_recall
+
+    assert route_recall(["My pet's name is Lucy."])["handled"] is False
+    assert route_recall(
+        ["My pet's name is Lucy.", "What is my pet's name?"])["value"] == "Lucy"
