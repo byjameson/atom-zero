@@ -124,3 +124,10 @@ def test_an_empty_spec_list_is_not_ok(monkeypatch):
     monkeypatch.setitem(sys.modules, "aisc", package)
     monkeypatch.setitem(sys.modules, "aisc.spec", module)
     assert coverage_report([])["ok"] is False
+
+
+def test_an_invalid_aisc_path_is_an_input_error(capsys):
+    from atomzero.aisc_coverage import main
+
+    assert main(["--aisc-path", "C:/definitely/not/here"]) == 2
+    assert "AISC package not found" in capsys.readouterr().err

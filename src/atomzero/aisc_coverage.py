@@ -198,7 +198,7 @@ def main(argv=None) -> int:
         return 2
     try:
         report = coverage_report(specs, args.aisc_path)
-    except RuntimeError as exc:
+    except (RuntimeError, SystemExit) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     if args.json:
