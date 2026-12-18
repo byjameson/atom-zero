@@ -349,12 +349,12 @@ def _run_adapter_curriculum(
     if gate.get("ok") is False:
         reasons.append("gate_not_ok")
     min_exact_match = _metric_number(min_exact_match)
-    if (exact_match is not None and min_exact_match is not None
-            and exact_match < min_exact_match):
+    if min_exact_match is not None and (
+            exact_match is None or exact_match < min_exact_match):
         reasons.append("exact_match_low")
     min_key_copy_rate = _metric_number(min_key_copy_rate)
-    if (key_copy is not None and min_key_copy_rate is not None
-            and key_copy < min_key_copy_rate):
+    if min_key_copy_rate is not None and (
+            key_copy is None or key_copy < min_key_copy_rate):
         reasons.append("key_copy_low")
     block["reasons"] = reasons
     block["status"] = "pass" if not reasons else "fail"

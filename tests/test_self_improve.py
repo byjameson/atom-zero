@@ -753,3 +753,21 @@ def test_main_passes_curriculum_flags(tmp_path, capsys, monkeypatch):
     assert captured["adapter_curriculum_min_key_copy_rate"] == (
         pytest.approx(0.4))
     capsys.readouterr()
+
+
+def test_missing_curriculum_metrics_fail_the_floors(tmp_path):
+    import json
+    import sys
+
+    from atomzero.self_improve import _run_adapter_curriculum
+
+    result_path = tmp_path / "curriculum_result.json"
+    result_path.write_text(json.dumps({
+        "gate": {"status": "pass", "ok": True},
+        "exact_match_rate": None, "key_copy_rate": None}), encoding="utf-8")
+    block = _run_adapter_curriculum(
+        command=[sys.executable, "-c", "pass"], repo_root=tmp_path,
+        result_path=str(result_path))
+    assert block["status"] == "fail"
+    assert "exact_match_low" in block["reasons"]
+    assert "key_copy_low" in block["reasons"]
