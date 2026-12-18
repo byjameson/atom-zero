@@ -131,7 +131,8 @@ INTENTS = [
 
 
 def respond(prompt: str) -> str | None:
-    low = (prompt or "").lower()
+    low = re.sub(r"[\u200b-\u200d\ufeff]", "", str(prompt or "").lower())
+    low = " ".join(low.split())
     for intent in INTENTS:
         if re.search(intent["pattern"], low):
             return intent["answer"]
