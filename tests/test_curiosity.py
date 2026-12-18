@@ -114,3 +114,29 @@ def test_invalid_pages_is_a_caller_error():
     for pages in (0, 6):
         with pytest.raises(CuriosityError):
             propose_from_gaps(_Gaps(gap), _Queue(), pages=pages)
+
+
+def test_a_failed_mark_releases_the_queue_item(tmp_path):
+    from atomzero.curiosity import propose_from_gaps
+    from atomzero.knowledge_gaps import KnowledgeGapError
+    from atomzero.research_queue import ResearchQueue
+
+    class Gaps:
+        def __init__(self):
+            self.fail = True
+
+        def list(self):
+            return [{"id": "g0001", "query": "What is X?",
+                     "status": "pending", "count": 1}]
+
+        def mark_proposed(self, gid, rid):
+            if self.fail:
+                raise KnowledgeGapError("cannot propose")
+            return {"id": gid, "research_id": rid}
+
+    queue = ResearchQueue(tmp_path / "queue.json")
+    gaps = Gaps()
+    propose_from_gaps(gaps, queue)
+    assert [item["status"] for item in queue.list()] == ["rejected"]
+    gaps.fail = False
+    assert len(propose_from_gaps(gaps, queue)["proposed"]) == 1

@@ -48,12 +48,19 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
     for gap in pending:
         if len(proposed) >= limit:
             break
+        item = None
         try:
             item = queue.add(gap["query"], lang, pages,
                              kind="curiosity", origin_id=gap["id"])
             gap = gaps.mark_proposed(gap["id"], item["id"])
         except (KnowledgeGapError, GapNotFound, ResearchQueueError,
                 ValueError) as exc:
+            if item is not None:
+                # Do not leave a pending item that blocks the gap forever.
+                try:
+                    queue.reject(item["id"])
+                except Exception:
+                    pass
             skipped.append({"gap": gap.get("id", ""),
                             "query": gap.get("query", ""),
                             "error": str(exc)[:200]})
