@@ -76,3 +76,10 @@ def test_an_ambiguous_expression_is_left_alone():
     from atomzero.format_router import route_format
 
     assert route_format("What is 2 + 2 * 3? Number only.", "8") == "8"
+
+
+def test_an_abbreviation_does_not_end_a_sentence():
+    from atomzero.format_router import route_format
+
+    reply = "Use e.g. a valve or a fuse."
+    assert route_format("Summarize in one sentence.", reply) == reply

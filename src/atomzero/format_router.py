@@ -52,7 +52,7 @@ _WORD_OPS = [
     (re.compile(r"\bminus\b", re.IGNORECASE), "-"),
 ]
 _EXPR = re.compile(r"(-?\d{1,9})\s*([*+\-/xX])\s*(\d{1,9})")
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(•])")
 
 
 def _arith(user_text: str) -> str | None:
