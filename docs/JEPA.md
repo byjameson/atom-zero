@@ -548,8 +548,9 @@ still far below the lexical reranker. A wider model (dim 128, 3000 steps)
 reaches **0.5833** (loss 2.17). The evaluation now reads the architecture from
 the checkpoint metadata instead of assuming dim 64. On semantic queries
 ("What is <module> about?" built from the file name) the lexical reranker
-drops to 0.600 while the JEPA reaches 0.3667: the JEPA is not yet competitive
-on either query type.
+drops to 0.600 while the JEPA reaches 0.3667. With batch 256 and 4000 steps
+the JEPA improves to **0.7333** on literal queries and **0.4167** on semantic
+ones: the gap closes with scale but the lexical reranker is still ahead.
 
 ## Sources
 
