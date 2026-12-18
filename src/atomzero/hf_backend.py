@@ -45,7 +45,12 @@ def normalize_messages(messages) -> list[dict]:
             out.append({"role": "user", "content": item})
         elif isinstance(item, dict):
             role = str(item.get("role", "user"))
-            content = str(item.get("content", "")).strip()
+            raw = item.get("content", "")
+            if isinstance(raw, list):
+                raw = " ".join(
+                    str(part.get("text", "")) for part in raw
+                    if isinstance(part, dict))
+            content = ("" if raw is None else str(raw)).strip()
             if content:
                 out.append({"role": role, "content": content})
         elif isinstance(item, (tuple, list)) and len(item) == 2:
@@ -112,19 +117,20 @@ class HFBackend:
     def chat(self, messages, *, max_new: int | None = None,
              temperature: float = 0.0, top_p: float = 0.9) -> str:
         """Generate one reply for a chat transcript."""
-        self._ensure_loaded()
         import torch
 
         chat = normalize_messages(messages)
         if not chat:
             return ""
+        self._ensure_loaded()
         if self.system and not any(message.get("role") == "system"
                                    for message in chat):
             chat = [{"role": "system", "content": self.system}] + chat
         text = self._tokenizer.apply_chat_template(
             chat, tokenize=False, add_generation_prompt=True)
-        enc = self._tokenizer(text, return_tensors="pt").to(self.device)
-        limit = int(max_new or self.max_new)
+        enc = self._tokenizer(
+            text, return_tensors="pt", add_special_tokens=False).to(self.device)
+        limit = int(self.max_new if max_new is None else max_new)
         with torch.no_grad():
             out = self._model.generate(
                 **enc, max_new_tokens=limit,

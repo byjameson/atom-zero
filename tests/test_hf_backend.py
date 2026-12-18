@@ -35,3 +35,16 @@ def test_resolve_device_explicit_wins():
 
 def test_resolve_device_default_is_known():
     assert resolve_device() in {"cuda", "cpu"}
+
+
+def test_normalize_messages_handles_none_and_content_parts():
+    from atomzero.hf_backend import normalize_messages
+
+    assert normalize_messages([
+        {"role": "user", "content": "hi"},
+        {"role": "assistant", "content": None}]) == [
+        {"role": "user", "content": "hi"}]
+    assert normalize_messages([
+        {"role": "user",
+         "content": [{"type": "text", "text": "hi"}]}]) == [
+        {"role": "user", "content": "hi"}]
