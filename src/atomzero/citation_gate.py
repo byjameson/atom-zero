@@ -113,22 +113,25 @@ class CitationGate:
         custom_path = env.get(ENV_CALIBRATION, "")
         calibration_data = calibration
         profile_label = ""
-        if calibration_data is None and custom_path:
-            loaded, profile_label = _load_calibration(custom_path)
-            if loaded is not None:
-                self.x, self.y = loaded
         if calibration_data is not None:
             try:
                 self.x, self.y = _normalize_calibration(calibration_data)
                 profile_label = "custom"
             except (ValueError, TypeError):
                 calibration_data = None
+        if calibration_data is None and custom_path:
+            loaded, label = _load_calibration(custom_path)
+            if loaded is not None:
+                self.x, self.y = loaded
+                profile_label = label
+            else:
+                profile_label = f"invalid:{Path(custom_path).name}"
         if not hasattr(self, "x"):
             name = selected_profile or DEFAULT_PROFILE
             if name not in PROFILES:
                 name = DEFAULT_PROFILE
             self.x, self.y = PROFILES[name]
-            profile_label = name
+            profile_label = profile_label or name
         self.profile = profile_label or self.profile_name()
         self.x = list(self.x)
         self.y = list(self.y)

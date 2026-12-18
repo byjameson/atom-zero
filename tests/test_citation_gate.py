@@ -125,3 +125,26 @@ def test_non_monotone_calibration_is_rejected():
     with pytest.raises(ValueError):
         _normalize_calibration({"x_thresholds": [0.0, 0.5, 1.0],
                                 "y_thresholds": [1.0, 0.0, 1.0]})
+
+
+def test_invalid_explicit_calibration_falls_back_to_the_env_file(tmp_path):
+    import json
+
+    from atomzero.citation_gate import CitationGate
+
+    path = tmp_path / "cal.json"
+    path.write_text(json.dumps({"x_thresholds": [0.0, 1.0],
+                                "y_thresholds": [0.0, 1.0]}))
+    gate = CitationGate(calibration={"x_thresholds": [0.0]},
+                        env={"ATOMZERO_CITATION_CALIBRATION": str(path)})
+    assert gate.profile == "custom:cal.json"
+    assert gate.probability(0.9) == 0.9
+
+
+def test_a_corrupt_env_calibration_is_labelled(tmp_path):
+    from atomzero.citation_gate import CitationGate
+
+    path = tmp_path / "bad.json"
+    path.write_text("{not json")
+    gate = CitationGate(env={"ATOMZERO_CITATION_CALIBRATION": str(path)})
+    assert gate.profile == "invalid:bad.json"
