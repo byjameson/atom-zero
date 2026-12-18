@@ -201,3 +201,26 @@ def test_an_empty_fetch_is_an_error(tmp_path):
         object(), fetcher=lambda memory, topic, lang, pages: [])
     assert ran[0]["status"] == "error"
     assert "no source pages" in ran[0]["error"]
+
+
+def test_a_bad_item_does_not_strand_the_batch(tmp_path):
+    import json
+
+    from atomzero.research_queue import ResearchQueue
+
+    path = tmp_path / "queue.json"
+    queue = ResearchQueue(path)
+    first = queue.add("Ankara")
+    second = queue.add("Istanbul")
+    queue.approve(first["id"])
+    queue.approve(second["id"])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data[0]["max_pages"] = None
+    path.write_text(json.dumps(data), encoding="utf-8")
+    rows = queue.run_approved(
+        object(), limit=2,
+        fetcher=lambda *args: [{"source": "https://x", "title": "t",
+                               "chunks": 1, "preview": "p"}])
+    statuses = {row["id"]: row["status"] for row in rows}
+    assert statuses[first["id"]] == "error"
+    assert statuses[second["id"]] == "done"

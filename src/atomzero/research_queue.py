@@ -275,13 +275,13 @@ class ResearchQueue:
 
         results: list[dict] = []
         for item_id in selected:
-            with self._lock:
-                self._reload()
-                item = self._find(item_id)
-                topic = str(item.get("topic", ""))
-                lang = str(item.get("lang", "en"))
-                pages = int(item.get("max_pages", 2))
             try:
+                with self._lock:
+                    self._reload()
+                    item = self._find(item_id)
+                    topic = str(item.get("topic", ""))
+                    lang = str(item.get("lang", "en"))
+                    pages = int(item.get("max_pages", 2))
                 found = fetcher(docs, topic, lang, pages)
             except Exception as exc:
                 with self._lock:
