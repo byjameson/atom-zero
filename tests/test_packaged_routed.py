@@ -114,3 +114,27 @@ def test_packaged_four_path_model_uses_identity_path():
                         content=content, identity=identity)
     assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 4.0
     assert base.calls == 0 and echo.calls == 0 and content.calls == 0
+
+
+def test_a_decode_failure_uses_the_base_path():
+    import torch
+
+    from atomzero.routed import RoutedModel
+
+    class BadTokenizer:
+        def decode(self, ids, skip_special_tokens=False):
+            raise ValueError("bad ids")
+
+    class Marker:
+        def __init__(self, marker):
+            self.marker = marker
+            self.calls = 0
+
+        def __call__(self, ids):
+            self.calls += 1
+            return torch.full((1, 1, 1), float(self.marker))
+
+    base, echo = Marker(1), Marker(2)
+    model = RoutedModel(base, echo, BadTokenizer())
+    assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 1.0
+    assert echo.calls == 0

@@ -125,7 +125,7 @@ class RoutedModel:
             except TypeError:
                 text = self.tokenizer.decode(row)
         except Exception:
-            text = ""
+            return self.base(ids)
         routed = self.content is not None or self.identity is not None
         target = route_target(text) if routed else route_text(text)
         if target == "content":
