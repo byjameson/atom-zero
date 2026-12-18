@@ -234,3 +234,18 @@ def test_feedback_exports_only_approved_and_deduplicates(tmp_path):
         {"user": "same", "assistant": "answer"},
         {"user": "same", "assistant": "better"},
     ]
+
+
+def test_malformed_entries_are_rejected_not_dropped(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.feedback import FeedbackError, FeedbackStore
+
+    path = tmp_path / "feedback.json"
+    path.write_text(json.dumps([{"id": "f0001", "status": "pending"},
+                                "legacy"]), encoding="utf-8")
+    with pytest.raises(FeedbackError):
+        FeedbackStore(path)
+    assert len(json.loads(path.read_text(encoding="utf-8"))) == 2

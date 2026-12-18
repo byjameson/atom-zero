@@ -50,7 +50,9 @@ class FeedbackStore:
             raise FeedbackError(f"cannot read feedback store: {exc}") from exc
         if not isinstance(data, list):
             raise FeedbackError("feedback store must be a JSON list")
-        return [item for item in data if isinstance(item, dict)]
+        if any(not isinstance(item, dict) for item in data):
+            raise FeedbackError("feedback entries must be JSON objects")
+        return data
 
     def _reload(self) -> None:
         self.items = self._load()
