@@ -332,3 +332,16 @@ def test_stdin_with_a_bom_is_accepted(monkeypatch):
     payload = json.dumps([{"source": "a", "chunk": "2025-12-01"}])
     monkeypatch.setattr("sys.stdin", io.StringIO("\ufeff" + payload))
     assert main(["--json"]) == 0
+
+
+def test_out_of_range_now_never_leaks_overflow_error():
+    from datetime import datetime, timedelta, timezone
+
+    from atomzero.freshness import assess_hit
+
+    edge = datetime(9999, 12, 31, 23, 59, 59,
+                    tzinfo=timezone(timedelta(hours=-12)))
+    try:
+        assess_hit({"chunk": "x"}, now=edge)
+    except ValueError:
+        pass  # hosts whose local zone pushes the instant out of range

@@ -37,7 +37,12 @@ def _resolve_now(now=None) -> date:
         return date.today()
     if isinstance(now, datetime):
         if now.tzinfo is not None:
-            return now.astimezone().date()
+            try:
+                return now.astimezone().date()
+            except (OSError, OverflowError) as exc:
+                raise ValueError(
+                    f"now is outside the supported local date range: "
+                    f"{now!r}") from exc
         return now.date()
     if isinstance(now, date):
         return now
@@ -55,7 +60,7 @@ def _resolve_now(now=None) -> date:
             )
             try:
                 return datetime.fromisoformat(candidate).astimezone().date()
-            except ValueError:
+            except (ValueError, OSError, OverflowError):
                 pass
     raise ValueError(
         f"now must be a date or ISO date/datetime string: {now!r}")
