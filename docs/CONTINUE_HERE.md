@@ -104,6 +104,19 @@ All need a temporary git-repo fixture to reproduce:
 5. Proposal severity matching is case-sensitive in the general branch
    (`self_code_High` never matches), unlike the `target_path` lookup.
 
+## copy_router.py remaining findings (subagent, not yet fixed)
+
+All share one root cause: `_instruction_text` cuts at the first pair tail, so the
+text after the pairs is invisible to format detection and to the question and
+analysis guards.
+1. `"Copy these pairs: a=1; b=2 as JSON"` renders kv and b absorbs "as JSON".
+2. `"Do not use JSON, use YAML"` is not honoured (the negation regex only
+   matches the adjacent `not <fmt>` form and JSON wins ties).
+3. `"Copy these pairs: a=1; b=2 - does that make sense?"` is routed although it
+   is a question.
+4. `"Here are the pairs: a=1; b=2. Copy them exactly."` is not routed because
+   the copy instruction sits after the pairs.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
