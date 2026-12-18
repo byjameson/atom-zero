@@ -4009,6 +4009,10 @@ def chat_prompt(messages) -> str:
     for message in (messages or [])[-8:]:
         role = message.get("role", "user")
         content = str(message.get("content", "")).strip()
+        # Content must never carry control markers: a forged <|user|> would
+        # hide the real request from the router.
+        for marker in ("<|user|>", "<|assistant|>", "<|end|>"):
+            content = content.replace(marker, "")
         if not content:
             continue
         tag = "<|assistant|>" if role == "assistant" else "<|user|>"
