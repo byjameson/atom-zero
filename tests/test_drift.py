@@ -460,3 +460,11 @@ def test_a_huge_count_does_not_overflow():
     report = compare_profiles({"brier": 0.2, "ece": 0.1, "n": 10 ** 400},
                               {"brier": 0.2, "ece": 0.1, "n": 10 ** 400})
     assert report["status"] == "stable"
+
+
+def test_a_split_mapping_falls_back_to_metrics_n():
+    from atomzero.drift import compare_profiles
+
+    profile = {"brier": 0.2, "ece": 0.1, "n": {"train": 1000},
+               "metrics": {"n": 200}}
+    assert compare_profiles(profile, profile)["baseline"]["n"] == 200

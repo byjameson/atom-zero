@@ -77,10 +77,10 @@ def _sample_size(profile: dict):
             resolved = _count(value.get(key))
             if resolved is not None:
                 return resolved
-        return None
-    resolved = _count(value)
-    if resolved is not None:
-        return resolved
+    else:
+        resolved = _count(value)
+        if resolved is not None:
+            return resolved
     metrics = profile.get("metrics")
     if isinstance(metrics, dict):
         return _count(metrics.get("n"))
