@@ -279,3 +279,46 @@ def test_a_ledger_failure_does_not_double_count(monkeypatch):
                           max_questions=3, max_provider_calls=6)
     assert summary["learned"] == 1
     assert summary["failed"] == 0
+
+
+def test_dry_run_does_not_touch_the_gap_store():
+    import atomzero.hungry as h
+
+    class Docs:
+        def search(self, q, k=6):
+            return []
+
+        def sources(self):
+            return []
+
+        def add_text(self, *a, **k):
+            return 1
+
+        def stats(self):
+            return {}
+
+    class Gaps:
+        def __init__(self):
+            self.added = []
+            self.item = {"id": "g1", "query": "x", "status": "pending"}
+
+        def list(self):
+            return [dict(self.item)]
+
+        def add(self, query, reason=""):
+            self.added.append(query)
+            return {"id": "g2", "query": query}
+
+        def mark_known(self, *a):
+            pass
+
+        def mark_learned(self, *a, **k):
+            pass
+
+        def stats(self):
+            return {}
+
+    gaps = Gaps()
+    h.run_hungry(Docs(), gaps, None, topics=["Ankara"], dry_run=True,
+                 max_questions=2)
+    assert gaps.added == []

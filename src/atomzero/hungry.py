@@ -240,11 +240,6 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
 
         if dry_run:
             skipped += 1
-            if not gap_id and gaps is not None:
-                try:
-                    gap_id = gaps.add(question, reason="hungry_mode")["id"]
-                except (KnowledgeGapError, ValueError):
-                    pass
             record = {
                 "ts": _now(), "question": question,
                 "origin": candidate["origin"], "status": "unknown",
