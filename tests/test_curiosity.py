@@ -70,3 +70,36 @@ def test_curiosity_limit_and_deduped_queue(tmp_path):
     assert len(second["proposed"]) == 1
     assert len(queue.list()) == 3
     assert all(item["kind"] == "curiosity" for item in queue.list())
+
+
+class _Gaps:
+    def __init__(self, items):
+        self.items = items
+
+    def list(self):
+        return [dict(item) for item in self.items]
+
+    def mark_proposed(self, gid, rid):
+        return {"id": gid}
+
+
+class _Queue:
+    def add(self, *a, **k):
+        return {"id": "r0001"}
+
+
+def test_a_gap_without_a_query_is_ignored():
+    from atomzero.curiosity import propose_from_gaps
+
+    result = propose_from_gaps(
+        _Gaps([{"id": "g1", "status": "pending", "count": 1}]), _Queue())
+    assert result["proposed"] == []
+
+
+def test_a_bad_count_is_treated_as_one():
+    from atomzero.curiosity import propose_from_gaps
+
+    result = propose_from_gaps(
+        _Gaps([{"id": "g1", "query": "q?", "status": "pending",
+                "count": None}]), _Queue())
+    assert len(result["proposed"]) == 1

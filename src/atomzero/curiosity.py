@@ -28,10 +28,17 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
         min_count = max(1, int(min_count))
     except (TypeError, ValueError) as exc:
         raise CuriosityError("limit/min_count must be integers") from exc
+    def gap_count(gap) -> int:
+        try:
+            return int(gap.get("count", 1))
+        except (TypeError, ValueError):
+            return 1
+
     pending = [gap for gap in gaps.list()
                if gap.get("status") == "pending"
-               and int(gap.get("count", 1)) >= min_count]
-    pending.sort(key=lambda gap: (-int(gap.get("count", 1)),
+               and str(gap.get("query") or "").strip()
+               and gap_count(gap) >= min_count]
+    pending.sort(key=lambda gap: (-gap_count(gap),
                                   str(gap.get("first_seen", ""))))
     proposed = []
     skipped = []
