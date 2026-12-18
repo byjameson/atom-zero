@@ -312,3 +312,23 @@ def test_cli_invalid_values_exit_two(tmp_path):
         "--max-age-days", "10", "--fresh-days", "20",
     ]) == 2
     assert main(["--file", str(path), "--now", "not-a-date"]) == 2
+
+
+def test_huge_threshold_is_a_value_error():
+    import pytest
+
+    from atomzero.freshness import assess_hit
+
+    with pytest.raises(ValueError):
+        assess_hit({}, max_age_days=10 ** 400)
+
+
+def test_stdin_with_a_bom_is_accepted(monkeypatch):
+    import io
+    import json
+
+    from atomzero.freshness import main
+
+    payload = json.dumps([{"source": "a", "chunk": "2025-12-01"}])
+    monkeypatch.setattr("sys.stdin", io.StringIO("\ufeff" + payload))
+    assert main(["--json"]) == 0

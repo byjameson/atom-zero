@@ -68,7 +68,10 @@ def _thresholds(max_age_days, fresh_days) -> tuple[float, float]:
             ("max_age_days", max_age_days), ("fresh_days", fresh_days)):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError(f"{name} must be a non-negative number")
-        number = float(value)
+        try:
+            number = float(value)
+        except OverflowError:
+            raise ValueError(f"{name} must be a non-negative number") from None
         if not math.isfinite(number) or number < 0:
             raise ValueError(f"{name} must be a non-negative number")
         values[name] = number
@@ -267,7 +270,7 @@ def main(argv=None) -> int:
             payload = json.loads(
                 args.file.read_text(encoding="utf-8-sig"))
         else:
-            raw = sys.stdin.read()
+            raw = sys.stdin.read().lstrip("\ufeff")
             payload = json.loads(raw) if raw.strip() else []
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
