@@ -43,7 +43,7 @@ def _first_json_array(raw: str) -> str | None:
     decoder = json.JSONDecoder()
     try:
         _, end = decoder.raw_decode(text[start:])
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
         return None
     return text[start:start + end]
 
@@ -55,7 +55,7 @@ def parse_proposals(raw: str, *, max_items: int = 8) -> list[dict]:
         return []
     try:
         items = json.loads(payload)
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
         return []
     if not isinstance(items, list):
         return []
@@ -77,7 +77,11 @@ def parse_proposals(raw: str, *, max_items: int = 8) -> list[dict]:
         if isinstance(confidence, bool) or not isinstance(
                 confidence, (int, float)):
             confidence = 0.5
-        confidence = min(1.0, max(0.0, float(confidence)))
+        try:
+            confidence = float(confidence)
+        except (OverflowError, TypeError, ValueError):
+            confidence = 0.5
+        confidence = min(1.0, max(0.0, confidence))
         key = (kind, value.casefold())
         if key in seen:
             continue

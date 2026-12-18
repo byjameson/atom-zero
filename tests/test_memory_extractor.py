@@ -95,3 +95,13 @@ def test_agent_without_extractor_returns_empty() -> None:
     agent = CavaAgent()
     assert agent.propose_records("upload the dataset") == []
     agent.close()
+
+
+def test_hostile_outputs_fail_closed():
+    from atomzero.memory_extractor import parse_proposals
+
+    assert parse_proposals(
+        '[{"type": "fact", "value": "x", "confidence": 1' + "0" * 400
+        + "}]") == [{"type": "fact", "value": "x", "confidence": 0.5}]
+    assert parse_proposals("[" * 2000 + "]" * 2000) == []
+    assert parse_proposals("[1" + "0" * 5000 + "]") == []
