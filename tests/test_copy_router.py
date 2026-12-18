@@ -218,3 +218,12 @@ def test_a_trailing_question_or_summary_is_not_routed():
     assert route_copy(
         "Copy these pairs: a=1; b=2 then summarize them")["handled"] is False
     assert route_copy("Copy these pairs: a=1; b=2")["handled"] is True
+
+
+def test_a_trailing_format_instruction_is_honoured():
+    from atomzero.copy_router import route_copy
+
+    as_json = route_copy("Copy these pairs: a=1; b=2 as JSON")
+    assert as_json["format"] == "json"
+    assert as_json["answer"] == '{"a":"1","b":"2"}'
+    assert route_copy("Copy these pairs: a=1; b=2 into YAML")["format"] == "yaml"

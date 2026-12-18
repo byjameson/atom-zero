@@ -76,6 +76,15 @@ _KV_RE = re.compile(
 )
 _NEGATED_FORMAT_RE = re.compile(
     r"\bnot\s+(?:json|yaml|yml|kv)\b", re.IGNORECASE)
+_TRAILING_FORMAT_RE = re.compile(
+    r"\s*(?:as|in|into|using)\s+(?:a\s+)?"
+    r"(?:json|yaml|yml|kv|key[\s-]*value)\s*[.!]?\s*$",
+    re.IGNORECASE)
+
+
+def _format_hint(text: str) -> str:
+    match = _TRAILING_FORMAT_RE.search(str(text or ""))
+    return match.group(0) if match else ""
 
 # Used only when normal parsing fails, to distinguish a malformed explicit
 # copy prompt (worth reporting) from ordinary prose.
@@ -118,6 +127,7 @@ def _detect_format(instruction: str) -> str:
 
 def _pairs_from_prompt(prompt: str) -> list[tuple[str, str]]:
     """Extract pairs, retrying the pair tail after an instruction prefix."""
+    prompt = _TRAILING_FORMAT_RE.sub("", prompt)
     try:
         return extract_pairs(prompt)
     except ValueError as first_error:
@@ -162,10 +172,10 @@ def detect_copy_request(prompt: str) -> str | None:
     except ValueError:
         if not _has_pair_evidence(text):
             return None
-        return _detect_format(instruction)
+        return _detect_format(instruction + " " + _format_hint(text))
     if not MIN_PAIRS <= len(pairs) <= MAX_PAIRS:
         return None
-    return _detect_format(instruction)
+    return _detect_format(instruction + " " + _format_hint(text))
 
 
 def route_copy(prompt: str) -> dict:
