@@ -66,7 +66,7 @@ def _count(value):
         return None
     if isinstance(value, int):
         return value
-    return int(value) if value.is_integer() else value
+    return int(value) if value.is_integer() else None
 
 
 def _sample_size(profile: dict):

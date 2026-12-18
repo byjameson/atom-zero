@@ -468,3 +468,12 @@ def test_a_split_mapping_falls_back_to_metrics_n():
     profile = {"brier": 0.2, "ece": 0.1, "n": {"train": 1000},
                "metrics": {"n": 200}}
     assert compare_profiles(profile, profile)["baseline"]["n"] == 200
+
+
+def test_a_fractional_count_is_unknown():
+    from atomzero.drift import compare_profiles
+
+    report = compare_profiles({"brier": 0.2, "ece": 0.1, "n": 200.5},
+                              {"brier": 0.2, "ece": 0.1, "n": 100})
+    assert report["baseline"]["n"] is None
+    assert report["current"]["n"] == 100
