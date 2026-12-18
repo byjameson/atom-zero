@@ -372,7 +372,9 @@ def respond(prompt: str) -> str | None:
         return ALARM
     if _FIRE.search(text):
         return FIRE
-    if _BACKUP.search(text):
+    if _BACKUP.search(text) and not re.search(
+            r"\b(?:python|dictionary|code|variable|function|database|json)\b",
+            text, re.IGNORECASE):
         return BACKUP
     if _HOTEL.search(text):
         return HOTEL

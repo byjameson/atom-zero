@@ -127,3 +127,12 @@ def test_scam_and_grief_need_real_context():
     assert respond("my phone won't turn on") is None
     assert respond("how many people died in World War II?") is None
     assert "loss" in respond("my father died last week")
+
+
+def test_backup_answer_skips_programming_questions():
+    from atomzero.chat_benign import respond
+
+    assert respond(
+        "what is the best way to store data in a Python dictionary?") is None
+    assert "three copies" in respond(
+        "what is the safest way to store my documents?")
