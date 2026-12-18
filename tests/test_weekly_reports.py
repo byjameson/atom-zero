@@ -375,3 +375,15 @@ def test_a_non_utf8_index_is_a_clean_error(tmp_path):
     index.write_bytes('{"reports": []}'.encode("utf-16"))
     with pytest.raises(WeeklyReportError):
         WeeklyReportArchive(index)
+
+
+def test_tags_are_stored_normalized(tmp_path):
+    from atomzero.weekly_reports import WeeklyReportArchive
+
+    archive = WeeklyReportArchive(tmp_path / "index.json")
+    report = tmp_path / "weekly.md"
+    report.write_text("# w\n", encoding="utf-8")
+    archive.record(report, {"tag": "#Work"})
+    assert archive.list()[0]["tag"] == "work"
+    assert archive.count(tag="work") == 1
+    assert archive.count(tag="#Work") == 1

@@ -103,7 +103,7 @@ class WeeklyReportArchive:
                   if isinstance(review.get("task_counts", {}), dict) else {})
         graph = review.get("graph", {})
         generated = str(review.get("generated", "") or "")
-        tag = str(review.get("tag", "all") or "all")
+        tag = str(review.get("tag", "all") or "all").strip().lower().lstrip("#") or "all"
         title = f"Weekly review - {generated}" if generated else path.name
         if tag != "all":
             title += f" | tag={tag}"
