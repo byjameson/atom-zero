@@ -242,3 +242,12 @@ def test_the_latest_name_wins(tmp_path):
     human.respond("my name is Bob")
     human.respond("my name is Alice")
     assert human.respond("what is my name") == "Your name is Alice."
+
+
+def test_tag_words_in_task_text_are_not_syntax(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    human = ChatHuman(tmp_path / "memory.json")
+    assert human.respond(
+        "add task fix tags in the UI") == "Added task 1: fix tags in the UI"
+    assert human.data["tasks"][0]["tags"] == []

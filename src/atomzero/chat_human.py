@@ -587,9 +587,13 @@ class ChatHuman:
                         continue
                     invalid_tags = re.search(
                         r"\s+tags?\s+(.+)$", task, re.IGNORECASE)
-                    if (invalid_tags and not re.search(
-                            r"\s+(?:due|priority)\s+",
-                            invalid_tags.group(1), re.IGNORECASE)):
+                    if (invalid_tags
+                            and all(re.fullmatch(
+                                r"#?[A-Za-z0-9_-]{1,25}", piece.strip())
+                                for piece in invalid_tags.group(1).split(","))
+                            and not re.search(
+                                r"\s+(?:due|priority)\s+",
+                                invalid_tags.group(1), re.IGNORECASE)):
                         try:
                             _normalize_tags(invalid_tags.group(1))
                         except ValueError as exc:
