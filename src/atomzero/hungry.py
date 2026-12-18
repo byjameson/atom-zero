@@ -294,10 +294,15 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
                 if not gap_id:
                     gap_id = gaps.add(
                         question, reason="hungry_mode")["id"]
-                gaps.mark_learned(
-                    gap_id, note["source"],
-                    getattr(teacher, "label", "teacher"),
-                    getattr(teacher, "model", ""))
+                try:
+                    gaps.mark_learned(
+                        gap_id, note["source"],
+                        getattr(teacher, "label", "teacher"),
+                        getattr(teacher, "model", ""))
+                except (KnowledgeGapError, ValueError) as exc:
+                    # The answer is stored; only the gap bookkeeping failed.
+                    errors.append({"stage": "gap", "question": question,
+                                   "error": str(exc)[:300]})
             learned += 1
             record = {
                 "ts": _now(), "question": question,

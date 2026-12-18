@@ -322,3 +322,59 @@ def test_dry_run_does_not_touch_the_gap_store():
     h.run_hungry(Docs(), gaps, None, topics=["Ankara"], dry_run=True,
                  max_questions=2)
     assert gaps.added == []
+
+
+def test_a_gap_save_failure_does_not_discard_the_answer():
+    import atomzero.hungry as h
+    from atomzero.knowledge_gaps import KnowledgeGapError
+
+    class Docs:
+        def __init__(self):
+            self.notes = []
+
+        def search(self, q, k=6):
+            return []
+
+        def sources(self):
+            return []
+
+        def add_text(self, source, text, title="", meta=None):
+            self.notes.append(source)
+            return 1
+
+        def stats(self):
+            return {}
+
+    class Gaps:
+        def __init__(self):
+            self.item = {"id": "g0001", "query": "What is the capital of France?",
+                         "status": "pending"}
+
+        def list(self):
+            return [dict(self.item)]
+
+        def add(self, query, reason=""):
+            return dict(self.item)
+
+        def mark_known(self, *a):
+            pass
+
+        def mark_learned(self, *a, **k):
+            raise KnowledgeGapError("save failed")
+
+        def stats(self):
+            return {}
+
+    class Teacher:
+        label, model = "fake", "m"
+
+        def ask(self, *a, **k):
+            return "Paris is the capital."
+
+    docs, gaps = Docs(), Gaps()
+    summary = h.run_hungry(docs, gaps, Teacher(), max_questions=5,
+                          max_provider_calls=8)
+    assert summary["learned"] == 1
+    assert summary["failed"] == 0
+    assert gaps.item["status"] == "pending"
+    assert [error["stage"] for error in summary["errors"]] == ["gap"]
