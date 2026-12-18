@@ -94,10 +94,17 @@ def _pair(old: list[dict], new: list[dict]):
     for old_group, new_group in groups.values():
         old_group.sort(key=lambda item: int(item.get("line", 0)))
         new_group.sort(key=lambda item: int(item.get("line", 0)))
-        for old_finding, new_finding in zip(old_group, new_group):
+        for new_finding in new_group:
+            if not old_group:
+                break
+            line = int(new_finding.get("line", 0))
+            match = min(
+                old_group,
+                key=lambda item: abs(int(item.get("line", 0)) - line))
             persisting.append(_simple(new_finding))
-            remaining_old.remove(old_finding)
+            remaining_old.remove(match)
             remaining_new.remove(new_finding)
+            old_group.remove(match)
 
     return (persisting, [_simple(item) for item in remaining_old],
             [_simple(item) for item in remaining_new])

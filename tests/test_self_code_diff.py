@@ -163,3 +163,20 @@ def test_duplicate_ids_pair_deterministically():
     assert first["ok"] is False
     assert second["ok"] is False
     assert first["summary"] == second["summary"]
+
+
+def test_pairing_prefers_the_same_line():
+    from atomzero.self_code_diff import compare_reports
+
+    message = "broad exception may hide a failure; narrow or re-raise"
+
+    def finding(line, finding_id):
+        return {"finding_id": finding_id, "kind": "broad_exception",
+                "severity": "medium", "path": "src/m.py", "line": line,
+                "message": message}
+
+    report = compare_reports(
+        {"findings": [finding(5, "sc-a5"), finding(9, "sc-b9")]},
+        {"findings": [finding(9, "sc-b9-edited")]})
+    assert [item["line"] for item in report["resolved"]] == [5]
+    assert [item["line"] for item in report["persisting"]] == [9]
