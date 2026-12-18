@@ -33,7 +33,7 @@ def plan_hits(hits: list[dict], max_chars: int = DEFAULT_MAX_CHARS,
     dropped = []
     used = 0
     for index, hit in enumerate(hits):
-        text = str(hit.get("chunk", ""))
+        text = str(hit.get("chunk") or "")
         cost = len(text)
         if len(selected) >= max_items:
             dropped.append({"index": index, "reason": "item_limit",

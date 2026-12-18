@@ -45,3 +45,14 @@ def test_grounded_answer_exposes_context_budget():
     assert result["refused"] is False
     assert result["context_budget"]["used_chars"] == len(hit["chunk"])
     assert result["context_budget"]["within_budget"] is False
+
+
+def test_a_none_chunk_costs_nothing():
+    from atomzero.context_budget import plan_hits
+
+    plan = plan_hits([{"chunk": None}], max_chars=3)
+    assert plan["used_chars"] == 0
+    assert plan["within_budget"] is True
+    plan = plan_hits([{"chunk": None}, {"chunk": "abcd"}], max_chars=4)
+    assert [hit.get("chunk") for hit in plan["hits"]] == [None, "abcd"]
+    assert plan["dropped"] == []
