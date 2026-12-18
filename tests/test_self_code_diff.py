@@ -105,3 +105,19 @@ def test_cli_json_and_exit_code(tmp_path, capsys):
     after.write_text(json.dumps(_report(
         _finding("sc-2", severity="high"))), encoding="utf-8")
     assert main([str(before), str(after)]) == 1
+
+
+def test_an_escalated_finding_blocks_the_gate():
+    from atomzero.self_code_diff import compare_reports
+
+    before = {"findings": [{"finding_id": "sc-1",
+                            "kind": "broad_exception",
+                            "severity": "medium", "path": "m.py",
+                            "line": 10, "message": "broad"}]}
+    after = {"findings": [{"finding_id": "sc-1",
+                           "kind": "broad_exception",
+                           "severity": "high", "path": "m.py",
+                           "line": 10, "message": "broad"}]}
+    report = compare_reports(before, after)
+    assert report["ok"] is False
+    assert report["summary"]["new_high"] == 1
