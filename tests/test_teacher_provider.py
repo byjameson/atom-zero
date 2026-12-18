@@ -90,3 +90,18 @@ def test_host_does_not_expose_url_credentials():
 
     provider = TeacherProvider("http://user:secret@example.com:8080/v1", "m")
     assert provider.host == "example.com:8080"
+
+
+def test_redirect_strips_the_authorization_header():
+    import urllib.request
+
+    from atomzero.teacher_provider import _RedirectWithoutAuth
+
+    request = urllib.request.Request(
+        "http://a/v1", data=b"{}", headers={"Authorization": "Bearer x"},
+        method="POST")
+    redirected = _RedirectWithoutAuth().redirect_request(
+        request, None, 302, "Found", {}, "http://b/v1")
+    assert redirected is not None
+    assert redirected.get_header("Authorization") is None
+    assert redirected.unredirected_hdrs.get("Authorization") is None

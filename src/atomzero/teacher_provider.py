@@ -15,6 +15,16 @@ USER_AGENT = "atomzero-local-assistant/0.1"
 MAX_RESPONSE_BYTES = 2_000_000
 
 
+class _RedirectWithoutAuth(urllib.request.HTTPRedirectHandler):
+    """Follow redirects but never forward the API key to the new host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None:
+            new.remove_header("Authorization")
+        return new
+
+
 class TeacherProviderError(RuntimeError):
     pass
 
@@ -73,8 +83,8 @@ class TeacherProvider:
             self.endpoint, data=json.dumps(body).encode("utf-8"),
             headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(
-                    request, timeout=self.timeout) as response:
+            opener = urllib.request.build_opener(_RedirectWithoutAuth)
+            with opener.open(request, timeout=self.timeout) as response:
                 raw = response.read(MAX_RESPONSE_BYTES + 1)
         except urllib.error.HTTPError as exc:
             try:
