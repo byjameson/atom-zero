@@ -144,7 +144,10 @@ def route_numeric(messages) -> dict:
             anchored = _MONEY_RE.search(earlier, earlier_marker.start())
             limit = _amount(
                 anchored.group(1) if anchored else earlier_money[-1])
-            spend = _amount(last_money[-1])
+            ask = _MONEY_ASK_RE.search(last)
+            spend_match = _MONEY_RE.search(last, ask.start()) if ask else None
+            spend = _amount(
+                spend_match.group(1) if spend_match else last_money[-1])
         elif len(last_money) >= 2 and _MONEY_LIMIT_RE.search(last):
             marker = _MONEY_LIMIT_RE.search(last)
             after = _MONEY_RE.search(last, marker.start())

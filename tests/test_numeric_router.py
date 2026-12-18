@@ -132,3 +132,14 @@ def test_compound_durations_are_summed():
                             "Can I fit a 45-minute task?"])
     assert result["answer"].startswith("Yes")
     assert "90-minute" in result["answer"]
+
+
+def test_the_spend_is_the_amount_next_to_the_ask():
+    from atomzero.numeric_router import route_numeric
+
+    over = route_numeric(["My budget is $100.",
+                          "Can I spend $300 on a $50 ticket?"])
+    assert over["answer"].startswith("No")
+    fits = route_numeric(["My budget is $100.",
+                          "Can I spend $30 on a $50 ticket?"])
+    assert fits["answer"].startswith("Yes")
