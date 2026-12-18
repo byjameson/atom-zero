@@ -39,6 +39,7 @@ class CavaAgent:
     def __init__(self, memory: ConversationMemory | None = None,
                  session=None, classifier=None, extractor=None):
         self.memory = memory or ConversationMemory(":memory:")
+        self._owns_memory = memory is None
         if classifier is not None:
             self.memory.set_classifier(classifier)
         self.session = session
@@ -212,4 +213,5 @@ class CavaAgent:
         return self.memory.clusters(session_id)
 
     def close(self) -> None:
-        self.memory.close()
+        if self._owns_memory:
+            self.memory.close()

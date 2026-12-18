@@ -190,3 +190,16 @@ def test_a_missing_reply_is_not_recorded_as_none():
     assert result["reply"] == ""
     events = agent.memory.export("default")["events"]
     assert [e["role"] for e in events] == ["user"]
+
+
+def test_close_leaves_an_injected_memory_open():
+    from atomzero.cava_agent import CavaAgent
+    from atomzero.conversation_memory import ConversationMemory
+
+    memory = ConversationMemory(":memory:")
+    first, second = CavaAgent(memory=memory), CavaAgent(memory=memory)
+    first.close()
+    try:
+        assert second.records() == []
+    finally:
+        memory.close()
