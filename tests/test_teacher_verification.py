@@ -439,3 +439,15 @@ def test_a_verified_result_cannot_carry_conflicts():
     bad["conflict_count"] = 1
     with pytest.raises(ValueError):
         verification_event(bad)
+
+
+def test_stdin_with_a_bom_is_accepted(monkeypatch):
+    import io
+
+    from atomzero.teacher_verification import main
+
+    payload = ('\ufeff{"answer": "The Skyline battery lasts 8 hours.", '
+               '"hits": [{"source": "a.md", '
+               '"chunk": "The Skyline battery lasts 8 hours."}]}')
+    monkeypatch.setattr("sys.stdin", io.StringIO(payload))
+    assert main(["--answer-json", "-", "--json"]) == 0

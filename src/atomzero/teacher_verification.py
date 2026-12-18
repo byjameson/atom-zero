@@ -269,7 +269,7 @@ def verification_event(result, *, outcome="success") -> dict:
 
 def _read_json(path: str):
     if path == "-":
-        raw = sys.stdin.read()
+        raw = sys.stdin.read().lstrip("\ufeff")
         label = "stdin"
     else:
         raw = Path(path).read_text(encoding="utf-8-sig")
