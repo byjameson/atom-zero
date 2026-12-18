@@ -314,7 +314,6 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
                 "answer_preview": answer[:200],
             }
             results.append(record)
-            _append_ledger(ledger_path, record)
         except Exception as exc:
             failed += 1
             errors.append({"stage": "store", "question": question,
@@ -328,6 +327,11 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
             results.append(record)
             _append_ledger(ledger_path, record)
             continue
+
+        try:
+            _append_ledger(ledger_path, record)
+        except OSError as exc:
+            errors.append({"stage": "ledger", "error": str(exc)[:300]})
 
         if (expand and teacher is not None
                 and provider_calls < max_provider_calls):

@@ -223,3 +223,59 @@ def test_a_failed_mark_is_not_counted_as_known():
     assert summary["known"] == 0
     assert summary["failed"] == 1
     assert gaps.item["status"] == "pending"
+
+
+def test_a_ledger_failure_does_not_double_count(monkeypatch):
+    import atomzero.hungry as h
+
+    class Docs:
+        def search(self, q, k=6):
+            return []
+
+        def sources(self):
+            return []
+
+        def add_text(self, *a, **k):
+            return 1
+
+        def stats(self):
+            return {}
+
+    class Gaps:
+        def __init__(self):
+            self.item = {"id": "g1", "query": "What is the capital of France?",
+                         "status": "pending"}
+
+        def list(self):
+            return [dict(self.item)]
+
+        def add(self, query, reason=""):
+            return dict(self.item)
+
+        def mark_known(self, *a):
+            pass
+
+        def mark_learned(self, *a, **k):
+            pass
+
+        def stats(self):
+            return {}
+
+    class Teacher:
+        label, model = "fake", "m"
+
+        def ask(self, *a, **k):
+            return "Paris is the capital."
+
+    calls = {"n": 0}
+
+    def flaky(path, record):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise OSError("disk full")
+
+    monkeypatch.setattr(h, "_append_ledger", flaky)
+    summary = h.run_hungry(Docs(), Gaps(), Teacher(), ledger_path="unused.jsonl",
+                          max_questions=3, max_provider_calls=6)
+    assert summary["learned"] == 1
+    assert summary["failed"] == 0
