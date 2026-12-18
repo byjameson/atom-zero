@@ -189,3 +189,15 @@ def test_queue_validates_topics_and_ids(tmp_path):
         queue.approve("r9999")
     with pytest.raises(ResearchQueueError):
         queue.run_approved(None)
+
+
+def test_an_empty_fetch_is_an_error(tmp_path):
+    from atomzero.research_queue import ResearchQueue
+
+    queue = ResearchQueue(tmp_path / "queue.json")
+    item = queue.add("Topic with no matching article")
+    queue.approve(item["id"])
+    ran = queue.run_approved(
+        object(), fetcher=lambda memory, topic, lang, pages: [])
+    assert ran[0]["status"] == "error"
+    assert "no source pages" in ran[0]["error"]

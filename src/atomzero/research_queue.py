@@ -344,9 +344,13 @@ class ResearchQueue:
                 with self._lock:
                     self._reload()
                     item = self._find(item_id)
-                    item["status"] = "done"
+                    if found:
+                        item["status"] = "done"
+                        item["error"] = ""
+                    else:
+                        item["status"] = "error"
+                        item["error"] = "no source pages found"
                     item["finished_at"] = _now()
-                    item["error"] = ""
                     item["sources"] = [
                         _page_row(page) for page in (found or [])]
                     if teacher is not None:
