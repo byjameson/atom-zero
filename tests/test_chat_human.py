@@ -214,3 +214,22 @@ def test_thank_you_with_question_gets_an_answer(tmp_path):
     assert calls == ["Thank you! What is the capital of France?"]
     assert reply == "Paris is the capital."
     assert human.respond("Thank you!") == "You are welcome."
+
+
+def test_add_task_accepts_any_case_and_plural(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    human = ChatHuman(tmp_path / "memory.json")
+    assert human.respond("Add task buy milk") == "Added task 1: buy milk"
+    assert human.respond("add tasks pay rent") == "Added task 2: pay rent"
+
+
+def test_a_question_does_not_complete_a_task(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    human = ChatHuman(tmp_path / "memory.json")
+    human.respond("add task write report")
+    human.respond("how do i complete task 1?")
+    assert human.data["tasks"][0]["status"] == "open"
+    human.respond("complete task 1")
+    assert human.data["tasks"][0]["status"] == "done"

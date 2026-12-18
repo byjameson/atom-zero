@@ -558,7 +558,9 @@ class ChatHuman:
             reply = ("You like " + ", ".join(likes) + "." if likes
                      else "I do not know what you like yet.")
         elif low.startswith("add task"):
-            task = text.split("add task", 1)[1].strip(" :")
+            stripped = text.strip()
+            match = re.match(r"add\s+tasks?", stripped, re.IGNORECASE)
+            task = (stripped[match.end():].strip(" :") if match else "")
             due = ""
             priority = "normal"
             tags = []
@@ -704,7 +706,7 @@ class ChatHuman:
                                  f"{task['priority']}.")
         elif "list tasks" in low:
             reply = self.build_task_list(text)["text"]
-        elif "complete task" in low:
+        elif re.match(r"complete\s+task\s*\d+", low):
             match = re.search(r"complete task\s*(\d+)", low)
             if match and self.complete_task(int(match.group(1))):
                 reply = f"Completed task {match.group(1)}."
