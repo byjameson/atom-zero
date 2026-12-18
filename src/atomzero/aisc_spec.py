@@ -20,7 +20,7 @@ import re
 import math
 import os
 import tempfile
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -142,7 +142,7 @@ def _default_generated_on(raw: dict, values: dict) -> str:
                 pass
         else:
             if parsed.tzinfo is not None:
-                parsed = parsed.astimezone()
+                parsed = parsed.astimezone(timezone.utc)
             return parsed.date().isoformat()
     return values["calibration_date"]
 

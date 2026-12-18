@@ -1356,7 +1356,7 @@ def test_hybrid_rerank_tie_breaks_by_valid_from_instant():
         "offset_earlier", "utc_later"]
 
 
-def test_aisc_default_generated_on_converts_aware_created_to_local_date():
+def test_aisc_default_generated_on_converts_aware_created_to_utc_date():
     from atomzero import aisc_spec
 
     values = {"calibration_date": "2026-11-23"}
@@ -1371,7 +1371,10 @@ def test_aisc_default_generated_on_converts_aware_created_to_local_date():
             if created.endswith(("Z", "z"))
             else created
         )
-        expected = datetime.fromisoformat(candidate).astimezone().date().isoformat()
+        from datetime import timezone
+
+        expected = datetime.fromisoformat(
+            candidate).astimezone(timezone.utc).date().isoformat()
         assert aisc_spec._default_generated_on(
             {"created": created}, values) == expected
     assert aisc_spec._default_generated_on(
