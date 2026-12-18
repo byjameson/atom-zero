@@ -160,3 +160,11 @@ def test_a_pet_name_statement_is_not_a_question():
     assert route_recall(["My pet's name is Lucy."])["handled"] is False
     assert route_recall(
         ["My pet's name is Lucy.", "What is my pet's name?"])["value"] == "Lucy"
+
+
+def test_the_day_question_needs_a_word_boundary():
+    from atomzero.recall_router import route_recall
+
+    assert route_recall(
+        ["Today is Monday.", "The command tomorrow needs review"]
+    )["handled"] is False
