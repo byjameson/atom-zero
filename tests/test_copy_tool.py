@@ -297,3 +297,13 @@ def test_benchmark_missing_dataset_exit_code(tmp_path):
         "research.benchmark_copy_tool", "--dataset", str(missing))
     assert result.returncode == 2
     assert "error:" in result.stderr
+
+
+def test_kv_and_yaml_round_trip_special_values():
+    from atomzero.copy_tool import parse_rendered, render_pairs
+
+    for pairs in ([("k", "[a=1]")], [("k", "[x")], [("k", "x 'y")],
+                  [("k", "v ")], [("k", "a\b;")], [("k", "a,b")]):
+        for fmt in ("kv", "yaml"):
+            rendered = render_pairs(pairs, fmt=fmt)
+            assert list(parse_rendered(rendered, fmt=fmt).items()) == pairs

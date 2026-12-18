@@ -58,6 +58,8 @@ _UNESCAPE = {
     "n": "\n",
     "r": "\r",
     "t": "\t",
+    "b": "\b",
+    "f": "\f",
     "\\": "\\",
     '"': '"',
     "'": "'",
@@ -94,6 +96,13 @@ def _unescape(text: str, quote: str) -> str:
                 out.append(quote)
                 index += 2
                 continue
+            if nxt == "u" and index + 6 <= len(text):
+                try:
+                    out.append(chr(int(text[index + 2:index + 6], 16)))
+                    index += 6
+                    continue
+                except ValueError:
+                    pass
             if nxt in _UNESCAPE:
                 out.append(_UNESCAPE[nxt])
                 index += 2
@@ -343,8 +352,8 @@ def _normalize_pairs(
 def _kv_value(value: str) -> str:
     needs_quotes = (
         value != value.strip()
-        or any(char in value for char in ';"\\\n\r')
-        or value[0] in "\"'"
+        or any(char in value for char in ';"\\\n\r,[]\'')
+        or (value and value[0] in "\"'")
     )
     if needs_quotes:
         return json.dumps(value, ensure_ascii=False)
@@ -361,7 +370,9 @@ def _yaml_key(key: str) -> str:
 
 def _yaml_value(value: str) -> str:
     if (_YAML_PLAIN_RE.fullmatch(value)
-            and value.lower() not in _YAML_RESERVED):
+            and value == value.strip()
+            and value.lower() not in _YAML_RESERVED
+            and not any(char in value for char in "[]")):
         return value
     return json.dumps(value, ensure_ascii=False)
 
