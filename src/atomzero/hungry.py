@@ -220,12 +220,14 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
         gap_id = candidate["gap_id"]
         hit, score = local_lookup(docs, question, min_confidence)
         if hit is not None:
-            known += 1
             if gap_id and gaps is not None:
                 try:
                     gaps.mark_known(gap_id, hit.get("source", ""))
-                except (KnowledgeGapError, ValueError):
-                    pass
+                except (KnowledgeGapError, ValueError) as exc:
+                    errors.append({"stage": "store", "error": str(exc)[:300]})
+                    failed += 1
+                    continue
+            known += 1
             record = {
                 "ts": _now(), "question": question,
                 "origin": candidate["origin"], "status": "known",

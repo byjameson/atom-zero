@@ -178,3 +178,48 @@ def test_a_run_with_only_errors_is_not_ok():
     summary = run_hungry(Docs(), Gaps(), Down(), topics=["Ankara"],
                          max_questions=2, max_provider_calls=5)
     assert summary["ok"] is False
+
+
+def test_a_failed_mark_is_not_counted_as_known():
+    import atomzero.hungry as h
+    from atomzero.knowledge_gaps import KnowledgeGapError
+
+    class Docs:
+        def search(self, q, k=6):
+            return [{"source": "x.txt", "chunk": q, "title": "",
+                     "rerank_score": 1.0}]
+
+        def sources(self):
+            return []
+
+        def add_text(self, *a, **k):
+            return 1
+
+        def stats(self):
+            return {}
+
+    class Gaps:
+        def __init__(self):
+            self.item = {"id": "g0001", "query": "What is Ankara?",
+                         "status": "pending"}
+
+        def list(self):
+            return [dict(self.item)]
+
+        def add(self, query, reason=""):
+            return dict(self.item)
+
+        def mark_known(self, gid, source=""):
+            raise KnowledgeGapError("cannot mark")
+
+        def mark_learned(self, *a, **k):
+            pass
+
+        def stats(self):
+            return {}
+
+    gaps = Gaps()
+    summary = h.run_hungry(Docs(), gaps, None, dry_run=True, max_questions=1)
+    assert summary["known"] == 0
+    assert summary["failed"] == 1
+    assert gaps.item["status"] == "pending"
