@@ -191,3 +191,10 @@ def test_copy_answer_helper_falls_back_for_normal_prompts():
     assert copy_answer("Summarize the document about Apollo.") is None
     assert copy_answer(
         "Copy these pairs exactly: [broken].") is None
+
+
+def test_a_malformed_bracket_block_does_not_produce_a_fake_answer():
+    from atomzero.copy_router import route_copy
+
+    result = route_copy("Copy exactly: [a=1; b=2; a=3]")
+    assert result["handled"] is False

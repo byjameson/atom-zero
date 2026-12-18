@@ -119,7 +119,7 @@ def _pairs_from_prompt(prompt: str) -> list[tuple[str, str]]:
     try:
         return extract_pairs(prompt)
     except ValueError as first_error:
-        match = _PAIR_TAIL_RE.search(prompt)
+        match = _PAIR_TAIL_RE.search(_BRACKET_RE.sub(" ", prompt))
         if match:
             try:
                 return extract_pairs(match.group("body"))
