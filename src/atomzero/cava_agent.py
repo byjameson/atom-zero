@@ -47,7 +47,9 @@ class CavaAgent:
     def observe(self, role: str, text: str, *,
                 session_id: str = "default", source: str | None = None) -> dict:
         """Record a user/agent/tool turn and apply state transitions."""
-        source = source or ("user" if role == "user" else "agent")
+        source = source or (
+            "user" if role == "user" else "tool" if role == "tool"
+            else "agent")
         return self.memory.add_turn(session_id, role, text, source=source)
 
     def respond(self, text: str, *, session_id: str = "default") -> dict:

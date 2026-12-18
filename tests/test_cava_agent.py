@@ -168,3 +168,11 @@ def test_a_memory_question_does_not_answer_itself():
     reply = agent.respond("next")["reply"]
     assert "next" not in reply
     assert "send the lunch report" in reply
+
+
+def test_a_tool_turn_is_recorded_as_a_tool_source():
+    from atomzero.cava_agent import CavaAgent
+
+    agent = CavaAgent()
+    agent.observe("tool", "upload finished")
+    assert agent.memory.export("default")["events"][-1]["source"] == "tool"
