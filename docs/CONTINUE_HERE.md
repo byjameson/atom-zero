@@ -130,6 +130,13 @@ analysis guards.
 4. The line-order zip can attribute a resolution to the wrong line when
    duplicates persist.
 
+## Recorded but unfixed (need a design change, not a one-line patch)
+
+- `knowledge_gaps`: the lock is per instance and `_save` uses one shared
+  `gaps.json.tmp`, so two processes can lose updates or write a corrupt file.
+- `freshness`: the reported `span` indexes the unstripped field and does not
+  say which field it belongs to.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
