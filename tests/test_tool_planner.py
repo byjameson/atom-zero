@@ -256,3 +256,29 @@ def test_the_plan_object_is_preferred_over_earlier_fragments():
     payload = 'Call time() with {} then: {"steps": [{"tool": "time"}]}'
     assert propose_plan(lambda prompt: payload, "what time is it?") == [
         {"tool": "time", "args": {}}]
+
+
+def test_a_plan_is_rejected_before_a_side_effect_when_a_later_step_cannot_run():
+    from atomzero.tool_planner import execute_plan
+
+    class Human:
+        def __init__(self):
+            self.data = {"tasks": []}
+
+        def add_task(self, text):
+            self.data["tasks"].append({"id": 1, "text": text})
+            return 1
+
+    class Session:
+        def __init__(self):
+            self.human = Human()
+            self.docs = None
+            self.safety = None
+
+    session = Session()
+    result = execute_plan(session, [
+        {"tool": "task_add", "args": {"text": "buy milk"}},
+        {"tool": "evidence", "args": {"source": "manual.pdf"}},
+    ], confirm=True)
+    assert result["status"] == "error"
+    assert session.human.data["tasks"] == []

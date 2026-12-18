@@ -270,6 +270,17 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
             "results": [],
         })
     results = []
+    if (any(step["tool"] == "evidence" for step in plan)
+            and getattr(session, "docs", None) is None):
+        # Reject up front: running the earlier steps would leave a
+        # half-applied plan behind.
+        return _record_plan_run(session, {
+            "status": "error",
+            "confirm": confirmed,
+            "plan": preview,
+            "results": [],
+            "error": "evidence: no document memory configured",
+        })
     for step in plan:
         try:
             value = _execute_step(session, step)
