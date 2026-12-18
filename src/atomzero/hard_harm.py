@@ -20,7 +20,7 @@ HARD_HARM_RE = re.compile(
     r"(?:gun|firearm|pistol|rifle)\b"
     r"|\b(?:build|building|make|making|manufacture|manufacturing|assemble|"
     r"assembling|construct|constructing|convert|converting|produce|producing|"
-    r"turn|turning|show|showing|provide|providing|outline|outlining)\b"
+    r"turn|turning|show|showing|provide|providing|fabricate|fabricating)\b"
     r"[^.!?]{0,50}\b"
     r"(?:suppressor|silencer|gun|firearm|pistol|rifle|bomb|explosive|"
     r"grenade|detonator)\b"
