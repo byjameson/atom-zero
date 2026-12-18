@@ -78,7 +78,7 @@ def _pair(old: list[dict], new: list[dict]):
         match = next(
             (item for item in remaining_old
              if str(item.get("finding_id") or "").strip() == identifier
-             and item.get("severity") == new_finding.get("severity")),
+             and _identity(item) == _identity(new_finding)),
             None)
         if match is None:
             continue

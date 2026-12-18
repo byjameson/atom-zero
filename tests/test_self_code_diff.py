@@ -146,3 +146,20 @@ def test_a_report_without_findings_is_rejected():
         compare_reports(before, {})
     with pytest.raises(ValueError):
         compare_reports(before, {"findings": None})
+
+
+def test_duplicate_ids_pair_deterministically():
+    from atomzero.self_code_diff import compare_reports
+
+    a = {"finding_id": "X", "kind": "a", "severity": "medium",
+         "path": "p", "line": 1, "message": "m1"}
+    b = {"finding_id": "X", "kind": "b", "severity": "medium",
+         "path": "q", "line": 2, "message": "m2"}
+    after = {"findings": [dict(b), {"kind": "b", "severity": "medium",
+                                    "path": "q", "line": 9,
+                                    "message": "m2"}]}
+    first = compare_reports({"findings": [a, b]}, after)
+    second = compare_reports({"findings": [b, a]}, after)
+    assert first["ok"] is False
+    assert second["ok"] is False
+    assert first["summary"] == second["summary"]
