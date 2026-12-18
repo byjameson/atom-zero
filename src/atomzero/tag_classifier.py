@@ -14,13 +14,15 @@ import math
 import re
 from collections import Counter
 
+from atomzero.morphology import turkish_lower
+
 WORD = re.compile(r"[a-z0-9çğıöşü_]+")
 
 
 def _features(text: str) -> list[str]:
     # Prefix stems are a cheap Turkish suffix normaliser for this baseline.
-    return [word[:5] for word in WORD.findall((text or "").lower())
-            if len(word) >= 3]
+    return [word[:5] for word in WORD.findall(turkish_lower(text))
+            if len(word) >= 2]
 
 
 class TagClassifier:

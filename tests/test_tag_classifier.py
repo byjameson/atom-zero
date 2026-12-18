@@ -29,3 +29,12 @@ def test_scores_are_bounded() -> None:
     scores = make().scores("gpu kiralama")
     assert scores
     assert all(0.0 <= score <= 1.0 for score in scores.values())
+
+
+def test_turkish_capital_i_and_short_words_are_kept():
+    from atomzero.tag_classifier import TagClassifier
+
+    classifier = TagClassifier({"work": ["izin"]}).fit()
+    assert classifier.predict_tags("\u0130zin") == ["work"]
+    short = TagClassifier({"home": ["ev"], "misc": ["mutfak"]}).fit()
+    assert short.predict_tags("ev") == ["home"]
