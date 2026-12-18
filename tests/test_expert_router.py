@@ -147,3 +147,10 @@ def test_code_questions_are_not_routed_to_documents():
 
     assert route_text("Why is my python function slow?")["expert"] != "document"
     assert route_text("What is the refund policy?")["expert"] == "document"
+
+
+def test_an_imperative_code_request_is_routed_to_code():
+    from atomzero.expert_router import route_text
+
+    assert route_text(
+        "Fix the test which fails on Windows")["expert"] == "code"

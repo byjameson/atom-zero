@@ -63,6 +63,9 @@ def route_text(text: str) -> dict:
                     "scores": {"code": 0, "doc": 0, "math": 0}}
         return {"expert": "abstain", "confidence": 0.0,
                 "scores": {"code": 0, "doc": 0, "math": 0}}
+    if CODE_PRIMARY.search(str(text).lower()):
+        code = max(code, 5)
+        total = code + doc + math
     if code >= 3 and code >= max(doc, math) * 1.5:
         expert, top = "code", code
     elif math >= 3 and math >= max(code, doc) * 1.5:
