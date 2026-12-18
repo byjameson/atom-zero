@@ -251,3 +251,11 @@ def test_the_check_kind_is_case_insensitive():
     command, _root = _command(
         {"kind": "PYTEST", "target": "tests/test_priority.py"}, "")
     assert command[:3] == [sys.executable, "-m", "pytest"]
+
+
+def test_archive_counts_are_derived_from_the_checks():
+    from atomzero.evaluation import archive_report
+
+    entry = archive_report({"ok": True, "method": "m", "checks": [
+        {"name": "a", "ok": True}, {"name": "b", "ok": False}]})
+    assert (entry["total"], entry["passed"], entry["failed"]) == (2, 1, 1)

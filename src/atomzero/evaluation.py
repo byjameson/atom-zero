@@ -200,8 +200,10 @@ def archive_report(report: dict, now=None) -> dict:
         "gate_id": gate_id,
         "ok": bool(report.get("ok")),
         "total": int(summary.get("total", len(checks))),
-        "passed": int(summary.get("passed", 0)),
-        "failed": int(summary.get("failed", 0)),
+        "passed": int(summary.get(
+            "passed", sum(1 for check in checks if check["ok"]))),
+        "failed": int(summary.get(
+            "failed", sum(1 for check in checks if not check["ok"]))),
         "manual_required": int(summary.get("manual_required", 0)),
         "method": str(report.get("method", ""))[:80],
         "checks": checks,
