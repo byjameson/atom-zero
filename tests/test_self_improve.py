@@ -771,3 +771,20 @@ def test_missing_curriculum_metrics_fail_the_floors(tmp_path):
     assert block["status"] == "fail"
     assert "exact_match_low" in block["reasons"]
     assert "key_copy_low" in block["reasons"]
+
+
+def test_proposal_severity_is_case_insensitive(tmp_path):
+    from atomzero.self_improve import run_loop
+
+    repo = _repo(tmp_path)
+    signals = {"self_code": {
+        "findings": [{"finding_id": "sc-1", "severity": "High",
+                      "path": "a.txt", "line": 1, "kind": "shell_true",
+                      "message": "m"}],
+        "proposals": [{"severity": "High", "path": "a.txt",
+                       "allowed_files": ["a.txt"],
+                       "checks": ["pytest:tests/test_dummy.py"]}]}}
+    result = run_loop(signals=signals, allowed_files=[], checks=[],
+                      opt_in=True, approve=False, repo_root=str(repo))
+    assert result["status"] == "awaiting_human"
+    assert result["packet"]["allowed_files"] == ["a.txt"]

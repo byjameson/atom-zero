@@ -567,7 +567,9 @@ def run_loop(
                 "proposals", []):
             if not isinstance(proposal, dict):
                 continue
-            wanted = action["kind"] == f"self_code_{proposal.get('severity')}"
+            wanted = action["kind"] == (
+                "self_code_"
+                + str(proposal.get("severity") or "").strip().lower())
             if not wanted:
                 continue
             if not allowed_files:
