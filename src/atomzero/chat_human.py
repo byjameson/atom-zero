@@ -548,7 +548,7 @@ class ChatHuman:
                      "I do not know. I am a research assistant, not a "
                      "general model.")
         elif "what is my name" in low or "who am i" in low:
-            name = next((f["value"] for f in self.data["facts"]
+            name = next((f["value"] for f in reversed(self.data["facts"])
                          if f["key"] == "name"), None)
             reply = (f"Your name is {name}." if name
                      else "I do not know your name yet.")

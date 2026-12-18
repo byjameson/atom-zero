@@ -233,3 +233,12 @@ def test_a_question_does_not_complete_a_task(tmp_path):
     assert human.data["tasks"][0]["status"] == "open"
     human.respond("complete task 1")
     assert human.data["tasks"][0]["status"] == "done"
+
+
+def test_the_latest_name_wins(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    human = ChatHuman(tmp_path / "memory.json")
+    human.respond("my name is Bob")
+    human.respond("my name is Alice")
+    assert human.respond("what is my name") == "Your name is Alice."
