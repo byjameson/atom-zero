@@ -23,7 +23,7 @@ NAME = "Atom Zero"
 CREATOR = "Gökhan Çava"
 
 _NAME = re.compile(
-    r"\b(?:what(?:'s| is) your name|who are you|what are you|"
+    r"\b(?:what(?:'s| is) your name|who are you|what are you(?=[?\s]*$)|"
     r"what should i call you)\b", re.IGNORECASE)
 _CREATOR = re.compile(
     r"\b(?:who (?:created|made|built|designed|trained|owns) you|"

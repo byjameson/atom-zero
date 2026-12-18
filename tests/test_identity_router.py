@@ -166,3 +166,12 @@ def test_identity_variants_are_handled() -> None:
         assert result["handled"] is True, prompt
         assert result["kind"] == kind, prompt
         assert "Atom Zero" in result["answer"], prompt
+
+
+def test_what_are_you_only_matches_the_identity_question():
+    from atomzero.identity_router import route_identity
+
+    doing = route_identity([{"role": "user", "content": "What are you doing?"}])
+    assert doing["handled"] is False
+    identity = route_identity([{"role": "user", "content": "What are you?"}])
+    assert identity["kind"] == "name"
