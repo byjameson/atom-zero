@@ -105,14 +105,17 @@ def build_report(*, escalation_ledger=None, scoreboard=None,
         if summary is not None and not isinstance(summary, dict):
             raise ValueError("self_code_diff.summary must be an object")
         summary = summary or {}
-        code = {
-            "ok": self_code_diff.get("ok") is True,
-            "resolved": int(summary.get("resolved", 0) or 0),
-            "introduced": int(summary.get("introduced", 0) or 0),
-            "persisting": int(summary.get("persisting", 0) or 0),
-            "new_high": int(summary.get("new_high", 0) or 0),
-            "new_medium": int(summary.get("new_medium", 0) or 0),
-        }
+        counts = {}
+        for key in ("resolved", "introduced", "persisting", "new_high",
+                    "new_medium"):
+            value = summary.get(key, 0)
+            if (isinstance(value, bool) or not isinstance(value, int)
+                    or value < 0):
+                raise ValueError(
+                    f"self_code_diff.summary.{key} must be a non-negative "
+                    "integer")
+            counts[key] = value
+        code = {"ok": self_code_diff.get("ok") is True, **counts}
         if not code["ok"]:
             reasons.append("self_code_regression")
 

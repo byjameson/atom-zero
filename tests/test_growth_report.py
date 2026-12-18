@@ -147,3 +147,15 @@ def test_stdin_json_tolerates_a_bom(monkeypatch):
     first = main(["--self-code-diff-json", "-"])
     monkeypatch.setattr("sys.stdin", io.StringIO(payload))
     assert main(["--self-code-diff-json", "-"]) == first
+
+
+def test_self_code_summary_counts_are_validated(monkeypatch):
+    import io
+
+    from atomzero.growth_report import main
+
+    for payload in ('{"summary": {"resolved": [2]}}',
+                    '{"summary": {"resolved": -3}}',
+                    '{"summary": {"resolved": true}}'):
+        monkeypatch.setattr("sys.stdin", io.StringIO(payload))
+        assert main(["--self-code-diff-json", "-"]) == 2
