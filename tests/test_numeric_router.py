@@ -123,3 +123,12 @@ def test_a_truncated_amount_is_not_reinterpreted():
 
     assert route_numeric(
         ["My budget is $2k. Can I spend $1500?"])["handled"] is False
+
+
+def test_compound_durations_are_summed():
+    from atomzero.numeric_router import route_numeric
+
+    result = route_numeric(["I have 1 hour and 30 minutes.",
+                            "Can I fit a 45-minute task?"])
+    assert result["answer"].startswith("Yes")
+    assert "90-minute" in result["answer"]

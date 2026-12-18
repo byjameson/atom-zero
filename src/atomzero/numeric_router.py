@@ -27,6 +27,18 @@ _MONEY_RE = re.compile(r"\$\s*(\d[\d,]*(?:\.\d{1,2})?)(?!\w)")
 _MINUTES_RE = re.compile(r"\b(\d{1,4})\s*(?:-|\s)?\s*(?:minutes?|mins?)\b",
                          re.IGNORECASE)
 
+_DURATION_RE = re.compile(
+    r"(?:(\d{1,3})\s*(?:hours?|hrs?)\s*(?:and\s+)?)?"
+    r"(\d{1,4})\s*(?:-|\s)?\s*(?:minutes?|mins?)\b",
+    re.IGNORECASE)
+
+
+def _durations(text: str) -> list[int]:
+    """Return every duration in minutes, combining hours and minutes."""
+    return [int(match.group(1) or 0) * 60 + int(match.group(2))
+            for match in _DURATION_RE.finditer(text)]
+
+
 _MONEY_LIMIT_RE = re.compile(
     r"(?:\bbudget\s*(?:is|of|=)|"
     r"\bcan\s+spend\s+up\s+to|"
@@ -151,22 +163,19 @@ def route_numeric(messages) -> dict:
     if _TIME_ASK_RE.search(last):
         limit = None
         task = None
-        earlier_minutes = _MINUTES_RE.findall(earlier)
-        last_minutes = _MINUTES_RE.findall(last)
+        earlier_minutes = _durations(earlier)
+        last_minutes = _durations(last)
         earlier_marker = _TIME_LIMIT_RE.search(earlier)
         if earlier_minutes and earlier_marker and last_minutes:
-            anchored = _MINUTES_RE.search(earlier, earlier_marker.start())
-            limit = float(
-                anchored.group(1) if anchored else earlier_minutes[-1])
+            after = _durations(earlier[earlier_marker.start():])
+            limit = float(after[0] if after else earlier_minutes[-1])
             task = float(last_minutes[-1])
         elif len(last_minutes) >= 2 and _TIME_LIMIT_RE.search(last):
             marker = _TIME_LIMIT_RE.search(last)
-            anchored = _MINUTES_RE.search(last, marker.start())
-            limit = float(
-                anchored.group(1) if anchored else last_minutes[0])
+            after = _durations(last[marker.start():])
+            limit = float(after[0] if after else last_minutes[0])
             task = float(next(
-                (value for value in last_minutes
-                 if value != (anchored.group(1) if anchored else "")),
+                (value for value in last_minutes if value != limit),
                 last_minutes[-1]))
         if limit is not None and task is not None:
             return _time_answer(limit, task)
