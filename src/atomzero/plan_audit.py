@@ -155,7 +155,9 @@ def load_session_plan_runs(path: str | Path, limit: int = 20) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("session memory must be a JSON object")
-    runs = data.get("plan_runs") or []
+    runs = data.get("plan_runs", [])
+    if runs is None:
+        runs = []
     if not isinstance(runs, list):
         raise ValueError("plan_runs must be a list")
     limit = max(1, min(int(limit), 20))

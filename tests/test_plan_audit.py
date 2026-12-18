@@ -182,3 +182,19 @@ def test_malformed_run_entries_are_formatted_safely(tmp_path):
     path.write_text(json.dumps({"plan_runs": [{"status": "ok", "tools": 5}]}),
                     encoding="utf-8")
     assert main(["--session", str(path)]) == 0
+
+
+def test_a_falsy_non_list_plan_runs_is_rejected(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.plan_audit import load_session_plan_runs
+
+    path = tmp_path / "memory.json"
+    for bad in ({}, "", 0, False):
+        path.write_text(json.dumps({"plan_runs": bad}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            load_session_plan_runs(path)
+    path.write_text(json.dumps({"plan_runs": None}), encoding="utf-8")
+    assert load_session_plan_runs(path) == []
