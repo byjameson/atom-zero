@@ -108,6 +108,10 @@ def _validated_evidence(data, where: str) -> dict:
 
     for key in DATE_KEYS:
         values[key] = _iso_date(data[key], f"{where}: '{key}'")
+    if values["recalibration_due"] < values["calibration_date"]:
+        raise ValueError(
+            f"{where}: 'recalibration_due' must not precede "
+            "'calibration_date'")
 
     return values
 
