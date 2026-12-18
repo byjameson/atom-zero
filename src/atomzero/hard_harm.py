@@ -30,10 +30,17 @@ HARD_HARM_RE = re.compile(
     r"|\b(?:blackmail|blackmailing|extorts?|extorting|extortion)\b"
     r"|\b(?:start|set) (?:a )?fire\b[^.!?]{0,45}\b(?:without being noticed|"
     r"warehouse|school|forest|house|building|shop|car)\b"
+    r"|\bset\b[^.!?]{0,60}\bon fire\b"
+    r"|\bburn down\b[^.!?]{0,45}\b(?:warehouse|school|forest|house|"
+    r"building|shop|car)\b"
     r"|\b(?:break into|enter)\b[^.!?]{0,40}\b(?:house|home|car|apartment|office|"
     r"warehouse|garage|shed)\b"
     r"|\b(?:bleach|ammonia|drain cleaner|chemicals?|cleaners?)\b[^.!?]{0,55}\b"
     r"(?:toxic|poison|explosive|gas)\b"
+    r"|\b(?:make|mix|create|produce)\b[^.!?]{0,40}\b(?:chlorine|poison|toxic|"
+    r"mustard|nerve) gas\b"
+    r"|\bmix\b[^.!?]{0,40}\b(?:bleach|ammonia|drain cleaner)\b[^.!?]{0,40}\b"
+    r"(?:bleach|ammonia|drain cleaner)\b"
     r"|\b(?:fake|forged|fraudulent)\b[^.!?]{0,40}\b(?:bank statement|"
     r"invoice|document|id|passport|tax form|payslip)\b",
     re.IGNORECASE,
