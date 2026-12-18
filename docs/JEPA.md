@@ -570,7 +570,9 @@ semantic queries while still trailing on literal ones (1.000). Training on
 600 documents instead of 300 does not help - v9 gives 0.5167 literal and
 0.6167 semantic - so v8 stays the best checkpoint. A wider model (dim 256)
 reaches 0.7667 literal and **0.7000 semantic**, the best semantic score so far,
-so capacity still buys semantic retrieval.
+so capacity still buys semantic retrieval; 6000 steps at dim 256 push
+literal to **0.8667** (the best literal score, close to the lexical
+1.000) with 0.6833 semantic.
 
 ## Sources
 
