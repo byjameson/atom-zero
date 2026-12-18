@@ -49,12 +49,15 @@ class KnowledgeGapStore:
             return []
         try:
             data = json.loads(self.path.read_text(encoding="utf-8-sig"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise KnowledgeGapError(
                 f"cannot read knowledge gaps: {exc}") from exc
         if not isinstance(data, list):
             raise KnowledgeGapError("knowledge gaps must be a JSON list")
-        return [item for item in data if isinstance(item, dict)]
+        if any(not isinstance(item, dict) for item in data):
+            raise KnowledgeGapError(
+                "knowledge gaps entries must be JSON objects")
+        return data
 
     def _reload(self) -> None:
         self.items = self._load()

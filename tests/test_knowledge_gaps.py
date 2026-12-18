@@ -51,3 +51,30 @@ def test_gap_store_validates_input_and_missing_ids(tmp_path):
         store.get("g9999")
     with pytest.raises(GapNotFound):
         store.dismiss("g9999")
+
+
+def test_malformed_entries_are_rejected_not_dropped(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.knowledge_gaps import KnowledgeGapError, KnowledgeGapStore
+
+    path = tmp_path / "gaps.json"
+    path.write_text(json.dumps([
+        {"id": "g0001", "query": "a", "status": "pending"},
+        "corrupt"]), encoding="utf-8")
+    with pytest.raises(KnowledgeGapError):
+        KnowledgeGapStore(path)
+    assert len(json.loads(path.read_text(encoding="utf-8"))) == 2
+
+
+def test_a_non_utf8_store_is_a_clean_error(tmp_path):
+    import pytest
+
+    from atomzero.knowledge_gaps import KnowledgeGapError, KnowledgeGapStore
+
+    path = tmp_path / "gaps.json"
+    path.write_bytes(b"\xff\xfe\x00garbage")
+    with pytest.raises(KnowledgeGapError):
+        KnowledgeGapStore(path)
