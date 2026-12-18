@@ -716,6 +716,13 @@ class ChatHuman:
                 reply = f"Completed task {match.group(1)}."
             else:
                 reply = "I could not find that task."
+        elif low.startswith("teach:"):
+            fact = text.split(":", 1)[1].strip()
+            if fact:
+                self.add_fact("note", fact)
+                reply = "I learned that."
+            else:
+                reply = "Tell me what to learn after 'teach:'."
         elif "how are you" in low:
             reply = "I am doing well, thank you. How are you?"
         elif low.strip(" ?!.") in ("hello", "hi", "hey"):
@@ -724,13 +731,6 @@ class ChatHuman:
             reply = ("You are welcome."
                      if not looks_like_question(text)
                      else self._generate(text))
-        elif low.startswith("teach:"):
-            fact = text.split(":", 1)[1].strip()
-            if fact:
-                self.add_fact("note", fact)
-                reply = "I learned that."
-            else:
-                reply = "Tell me what to learn after 'teach:'."
         elif extracted:
             reply = ("I will remember that."
                      if not looks_like_question(text)
