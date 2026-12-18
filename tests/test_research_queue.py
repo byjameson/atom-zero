@@ -224,3 +224,19 @@ def test_a_bad_item_does_not_strand_the_batch(tmp_path):
     statuses = {row["id"]: row["status"] for row in rows}
     assert statuses[first["id"]] == "error"
     assert statuses[second["id"]] == "done"
+
+
+def test_malformed_entries_are_rejected_not_dropped(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.research_queue import ResearchQueue, ResearchQueueError
+
+    path = tmp_path / "queue.json"
+    path.write_text(json.dumps([
+        {"id": "r0001", "topic": "Ankara", "status": "pending"},
+        "legacy-entry"]), encoding="utf-8")
+    with pytest.raises(ResearchQueueError):
+        ResearchQueue(path)
+    assert len(json.loads(path.read_text(encoding="utf-8"))) == 2

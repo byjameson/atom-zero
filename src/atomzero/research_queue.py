@@ -101,7 +101,10 @@ class ResearchQueue:
                 f"cannot read research queue: {exc}") from exc
         if not isinstance(data, list):
             raise ResearchQueueError("research queue must be a JSON list")
-        return [item for item in data if isinstance(item, dict)]
+        if any(not isinstance(item, dict) for item in data):
+            raise ResearchQueueError(
+                "research queue entries must be JSON objects")
+        return data
 
     def _reload(self) -> None:
         self.items = self._load()
