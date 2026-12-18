@@ -77,4 +77,4 @@ class TagClassifier:
         scores = [(tag, score) for tag, score in self.scores(text).items()
                   if score >= self.threshold]
         scores.sort(key=lambda item: item[1], reverse=True)
-        return [tag for tag, _ in scores[:max_tags]]
+        return [tag for tag, _ in scores[:max(0, max_tags)]]

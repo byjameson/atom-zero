@@ -57,3 +57,11 @@ def test_predicting_without_fitting_is_an_error():
 
     with pytest.raises(ValueError):
         TagClassifier({"a": ["alpha"]}).predict_tags("alpha")
+
+
+def test_a_negative_limit_returns_nothing():
+    from atomzero.tag_classifier import TagClassifier
+
+    classifier = TagClassifier({"a": ["alpha"], "b": ["bravo"]}).fit()
+    assert classifier.predict_tags("alpha bravo", max_tags=-1) == []
+    assert classifier.predict_tags("alpha bravo", max_tags=1) == ["a"]
