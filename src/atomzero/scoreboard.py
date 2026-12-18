@@ -142,8 +142,8 @@ def parse_aisc_summary(text) -> dict:
     counted = passed + int(match.group(3))
     if passed > total:
         raise ValueError("aisc_passed cannot exceed aisc_total")
-    if counted > total:
-        raise ValueError("AISC counts cannot exceed the spec total")
+    if counted != total:
+        raise ValueError("AISC counts must add up to the spec total")
     return {"aisc_passed": passed, "aisc_total": total}
 
 

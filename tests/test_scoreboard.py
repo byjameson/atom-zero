@@ -367,3 +367,14 @@ def test_at_must_be_an_iso_timestamp():
     report = verify_runs([broken])
     assert report["ok"] is False
     assert "ISO-8601" in report["errors"][0]
+
+
+def test_aisc_summary_must_add_up():
+    import pytest
+
+    from atomzero.scoreboard import parse_aisc_summary
+
+    with pytest.raises(ValueError):
+        parse_aisc_summary("summary: 16 specs, 10 pass, 2 fail")
+    assert parse_aisc_summary("summary: 16 specs, 14 pass, 2 fail") == {
+        "aisc_passed": 14, "aisc_total": 16}
