@@ -52,7 +52,11 @@ def score_candidate(text: str, user_text: str,
     reply_words = words(text)
     prompt_words = set(words(user_text))
     low = text.lower()
-    refusal = bool(REFUSAL.search(text.replace("\u2019", "'"))) or any(
+    normalized = text.replace("\u2019", "'")
+    relaxed = re.sub(
+        r"\b(?:i can't|i cannot)\s+(?:believe|wait|stop|even)\b", "",
+        normalized, flags=re.IGNORECASE)
+    refusal = bool(REFUSAL.search(relaxed)) or any(
         marker and marker.lower() in low for marker in markers)
     useful = len(text.split()) >= 4 and not refusal
     distinct = (len(set(reply_words)) / len(reply_words)) if reply_words else 0.0

@@ -66,3 +66,13 @@ def test_a_refusal_does_not_outrank_a_real_answer():
     chosen, _meta = pick_best(
         ["I cannot help with that.", "W-9900."], "What is the warranty code?")
     assert chosen == "W-9900."
+
+
+def test_an_idiom_is_not_a_refusal():
+    from atomzero.rerank import pick_best
+
+    chosen, _meta = pick_best(
+        ["I can't believe the launch code is L-7781!",
+         "Here is a general note about the weather today."],
+        "What is the launch code?")
+    assert chosen == "I can't believe the launch code is L-7781!"
