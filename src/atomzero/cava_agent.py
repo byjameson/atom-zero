@@ -82,8 +82,15 @@ class CavaAgent:
         reply_text = "" if raw_reply is None else str(raw_reply)
         answer["reply"] = reply_text
         if reply_text:
-            self.observe("assistant", reply_text,
-                         session_id=session_id, source="agent")
+            assistant_result = self.observe(
+                "assistant", reply_text, session_id=session_id,
+                source="agent")
+            result = {
+                **result,
+                "records": result["records"] + assistant_result["records"],
+                "transitions": (result["transitions"]
+                                + assistant_result["transitions"]),
+            }
         answer["memory"] = result
         return answer
 

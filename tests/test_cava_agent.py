@@ -203,3 +203,17 @@ def test_close_leaves_an_injected_memory_open():
         assert second.records() == []
     finally:
         memory.close()
+
+
+def test_the_returned_memory_includes_the_assistant_records():
+    from atomzero.cava_agent import CavaAgent
+
+    class S:
+        def chat(self, text):
+            return {"reply": "upload finished", "tool_calls": [],
+                    "sources": []}
+
+    agent = CavaAgent(session=S())
+    result = agent.respond("hello")
+    ids = [record["id"] for record in agent.records()]
+    assert result["memory"]["records"] == ids
