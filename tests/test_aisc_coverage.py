@@ -109,3 +109,18 @@ def test_evidence_files_keeps_spaces_and_rejects_lookalikes():
     assert evidence_files(
         "src/a.py and tests/test_a.py") == ["src/a.py", "tests/test_a.py"]
     assert evidence_files("https://example.com/tools/build.py") == []
+
+
+def test_an_empty_spec_list_is_not_ok(monkeypatch):
+    import sys
+    import types
+
+    from atomzero.aisc_coverage import coverage_report
+
+    package = types.ModuleType("aisc")
+    module = types.ModuleType("aisc.spec")
+    module.load_spec = lambda path: None
+    package.spec = module
+    monkeypatch.setitem(sys.modules, "aisc", package)
+    monkeypatch.setitem(sys.modules, "aisc.spec", module)
+    assert coverage_report([])["ok"] is False

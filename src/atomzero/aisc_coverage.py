@@ -154,7 +154,8 @@ def coverage_report(
             "specs_with_missing_evidence": missing,
             "specs_with_unverified_components": unverified,
         },
-        "ok": errors == 0 and missing == 0 and unverified == 0,
+        "ok": bool(entries) and errors == 0 and missing == 0
+        and unverified == 0,
     }
 
 
