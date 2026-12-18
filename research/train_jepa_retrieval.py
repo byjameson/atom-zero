@@ -79,7 +79,13 @@ def main(argv=None) -> int:
         queries = []
         for stem, lines in picked:
             if random.random() < 0.5:
-                queries.append(f"What is {stem.replace('_', ' ')} about?")
+                topic = stem.replace("_", " ")
+                queries.append(random.choice((
+                    f"What is {topic} about?",
+                    f"Explain {topic}.",
+                    f"Give me an overview of {topic}.",
+                    f"What does {topic} cover?",
+                )))
             else:
                 queries.append(random.choice(lines))
         positives = []
