@@ -568,7 +568,9 @@ lifts the JEPA to **0.6722** semantic over three seeds (0.6833 / 0.6333 /
 0.7000; literal 0.6889) against the lexical 0.600: it clearly leads on
 semantic queries while still trailing on literal ones (1.000). Training on
 600 documents instead of 300 does not help - v9 gives 0.5167 literal and
-0.6167 semantic - so v8 stays the best checkpoint.
+0.6167 semantic - so v8 stays the best checkpoint. A wider model (dim 256)
+reaches 0.7667 literal and **0.7000 semantic**, the best semantic score so far,
+so capacity still buys semantic retrieval.
 
 ## Sources
 
