@@ -811,3 +811,20 @@ def test_target_path_survives_the_plan_limit(tmp_path):
                       target_path="a.txt")
     assert result["status"] == "awaiting_human"
     assert result["packet"]["allowed_files"] == ["a.txt"]
+
+
+def test_an_invalid_ledger_is_not_written(tmp_path):
+    import json
+
+    import pytest
+
+    args = _args(tmp_path)
+    ledger = tmp_path / "ledger.jsonl"
+    ledger.write_text(json.dumps({"kind": "self_code_medium",
+                                  "decision": "approve"}) + "\n",
+                      encoding="utf-8")
+    before = ledger.read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        run_loop(**args)
+    assert ledger.read_text(encoding="utf-8") == before
+    assert not (tmp_path / "scoreboard.jsonl").exists()

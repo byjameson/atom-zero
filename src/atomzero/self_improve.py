@@ -677,6 +677,14 @@ def run_loop(
         ledger, action, "approve", gate,
         note=(f"self-improve loop: {action['action_id']} gate "
               f"{gate.get('gate_id', 'no-gate')} passed; {approved_by}"))
+    if after is not None and scoreboard_path:
+        runs = load_scoreboard(scoreboard_path)
+        record_run(runs, **after)
+        # Validate the trend before persisting anything.
+        trend = build_trend(ledger, runs)
+        write_scoreboard(scoreboard_path, runs)
+        result["scoreboard"] = runs
+        result["trend"] = trend
     if ledger_path:
         path = Path(ledger_path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -686,12 +694,6 @@ def run_loop(
                     for item in ledger), encoding="utf-8")
     result["decision"] = record
     result["ledger"] = ledger
-    if after is not None and scoreboard_path:
-        runs = load_scoreboard(scoreboard_path)
-        record_run(runs, **after)
-        write_scoreboard(scoreboard_path, runs)
-        result["scoreboard"] = runs
-        result["trend"] = build_trend(ledger, runs)
     if (autonomous and auto_merge
             and result.get("merge", {}).get("ok") is True
             and not result.get("merge", {}).get("skipped")):
