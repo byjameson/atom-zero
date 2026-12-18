@@ -150,8 +150,8 @@ def compare_profiles(
             ("max_coverage_drop", max_coverage_drop)):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError(f"{name} must be a number")
-        if value < 0:
-            raise ValueError(f"{name} must be non-negative")
+        if not 0 <= value < float("inf"):
+            raise ValueError(f"{name} must be a finite non-negative number")
 
     old_brier = _number(baseline, "brier")
     new_brier = _number(current, "brier")

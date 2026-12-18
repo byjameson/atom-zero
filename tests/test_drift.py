@@ -440,3 +440,15 @@ def test_non_finite_metrics_are_rejected():
         with pytest.raises(ValueError):
             compare_profiles({"brier": 0.24, "ece": 0.1},
                              {"brier": bad, "ece": 0.1})
+
+
+def test_non_finite_tolerances_are_rejected():
+    import pytest
+
+    from atomzero.drift import compare_profiles
+
+    for tolerance in (float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            compare_profiles({"brier": 0.24, "ece": 0.13},
+                             {"brier": 0.30, "ece": 0.13},
+                             max_brier_increase=tolerance)
