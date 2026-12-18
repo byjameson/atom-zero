@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import math
 import os
 import tempfile
@@ -66,6 +67,9 @@ MIN_ANSWERABLE_COVERAGE = 0.80
 
 def _iso_date(value, where: str) -> str:
     text = str(value).strip()
+    if (not isinstance(value, str)
+            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text)):
+        raise ValueError(f"{where} must be YYYY-MM-DD: {value!r}")
     try:
         parsed = date.fromisoformat(text)
     except ValueError as exc:
