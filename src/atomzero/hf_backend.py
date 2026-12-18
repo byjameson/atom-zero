@@ -110,8 +110,8 @@ class HFBackend:
                 ) from exc
             self._model = PeftModel.from_pretrained(
                 self._model, self.adapter_dir)
-        if not self.load_4bit and self.device == "cpu":
-            self._model.to("cpu")
+        if not self.load_4bit:
+            self._model.to(self.device)
         self._model.eval()
 
     def chat(self, messages, *, max_new: int | None = None,

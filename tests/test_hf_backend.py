@@ -48,3 +48,35 @@ def test_normalize_messages_handles_none_and_content_parts():
         {"role": "user",
          "content": [{"type": "text", "text": "hi"}]}]) == [
         {"role": "user", "content": "hi"}]
+
+
+def test_the_requested_device_is_applied(monkeypatch):
+    import sys
+    import types
+
+    import atomzero.hf_backend as hb
+
+    class Tok:
+        pad_token = None
+        eos_token = "<eos>"
+        eos_token_id = 2
+
+    class Model:
+        def __init__(self):
+            self.moved = []
+
+        def to(self, device):
+            self.moved.append(str(device))
+            return self
+
+        def eval(self):
+            return self
+
+    model = Model()
+    monkeypatch.setitem(sys.modules, "transformers", types.SimpleNamespace(
+        AutoTokenizer=types.SimpleNamespace(
+            from_pretrained=lambda *a, **k: Tok()),
+        AutoModelForCausalLM=types.SimpleNamespace(
+            from_pretrained=lambda *a, **k: model)))
+    hb.HFBackend("stub", device="mps")._ensure_loaded()
+    assert model.moved == ["mps"]
