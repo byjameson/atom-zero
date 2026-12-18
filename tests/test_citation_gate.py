@@ -81,3 +81,23 @@ def test_gate_off_preserves_legacy_answer():
     result = grounded_answer("capital of France", [_hit(0.01)], gate=gate)
     assert result["refused"] is False
     assert result["gate"]["applied"] is False
+
+
+def test_probability_interpolates_custom_x_outside_unit_range():
+    from atomzero.citation_gate import CitationGate
+
+    gate = CitationGate(
+        calibration={"x_thresholds": [0.0, 2.0], "y_thresholds": [0.0, 1.0]})
+    assert gate.probability(1.5) == 0.75
+    assert gate.probability(2.0) == 1.0
+
+
+def test_unscored_hit_does_not_disable_the_gate():
+    from atomzero.citation_gate import CitationGate
+
+    gate = CitationGate(
+        threshold=0.5,
+        calibration={"x_thresholds": [0.0, 1.0], "y_thresholds": [0.0, 1.0]})
+    accepted, meta = gate.filter([{"id": 1, "rerank_score": 0.1}, {"id": 2}])
+    assert [hit["id"] for hit in accepted] == [2]
+    assert meta["applied"] is True

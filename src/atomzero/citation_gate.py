@@ -145,7 +145,6 @@ class CitationGate:
             return 0.0
         if not math.isfinite(value):
             return 0.0
-        value = max(0.0, min(1.0, value))
         if value <= self.x[0]:
             return max(0.0, min(1.0, self.y[0]))
         if value >= self.x[-1]:
@@ -188,13 +187,19 @@ class CitationGate:
                 score = float(value)
             except (TypeError, ValueError):
                 score = None
-            if score is None or not math.isfinite(score):
-                metadata["reason"] = "no_rerank_scores"
-                return list(hits), metadata
+            if score is not None and not math.isfinite(score):
+                score = None
             scores.append(score)
+        if all(score is None for score in scores):
+            metadata["reason"] = "no_rerank_scores"
+            return list(hits), metadata
         accepted = []
         probabilities = []
         for hit, score in zip(hits, scores):
+            if score is None:
+                # No score: keep the hit, as documented, without a probability.
+                accepted.append(json.loads(json.dumps(hit)))
+                continue
             probability = self.probability(score)
             probabilities.append(probability)
             item = json.loads(json.dumps(hit))
@@ -206,7 +211,8 @@ class CitationGate:
             "applied": True,
             "accepted": len(accepted),
             "dropped": len(hits) - len(accepted),
-            "max_probability": round(max(probabilities), 4),
+            "max_probability": round(
+                max(probabilities) if probabilities else 0.0, 4),
         })
         if self.mode == "shadow":
             metadata["would_drop"] = sum(
