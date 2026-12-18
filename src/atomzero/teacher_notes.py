@@ -47,13 +47,20 @@ def add_teacher_note(docs, teacher, model, topic, answer,
         if parsed.scheme not in ("http", "https") or not parsed.hostname:
             raise ValueError("source_url must be an http(s) URL")
     text = f"Topic: {topic}\n\n{answer}" if topic else answer
+    # Match what the document store keeps, so the digest addresses it.
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
     raw = text.encode("utf-8")
     if len(raw) > MAX_TEACHER_BYTES:
         raise TeacherNoteTooLarge(
             f"teacher note is too large (max {MAX_TEACHER_BYTES} bytes)")
     safe = re.sub(r"[^A-Za-z0-9_.-]+", "-", teacher).strip("-")[:48]
     digest = hashlib.sha256(raw).hexdigest()
-    source = f"teacher://{safe or 'manual'}/{digest[:16]}"
+    # The source names the provenance, not only the text, so two notes with
+    # the same answer from different models or URLs do not overwrite each
+    # other.
+    identity = "\x00".join((teacher, model, source_url, topic, answer))
+    source = (f"teacher://{safe or 'manual'}/"
+              f"{hashlib.sha256(identity.encode('utf-8')).hexdigest()[:16]}")
     title = (f"Teacher note: {topic}" if topic
              else f"Teacher note ({teacher})")
     chunks = docs.add_text(source, text, title=title, meta={

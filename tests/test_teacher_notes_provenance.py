@@ -1,0 +1,37 @@
+import hashlib
+
+from atomzero.teacher_notes import add_teacher_note
+
+
+class _Docs:
+    def __init__(self):
+        self.notes = {}
+
+    def add_text(self, source, text, title=None, meta=None):
+        self.notes[source] = {"text": text, "meta": meta}
+        return 1
+
+
+def test_the_source_names_the_provenance():
+    docs = _Docs()
+    first = add_teacher_note(docs, "chatgpt", "gpt-4", "t", "same answer",
+                            "https://a.example")
+    second = add_teacher_note(docs, "chatgpt", "claude", "t", "same answer",
+                             "https://b.example")
+    assert first["source"] != second["source"]
+    assert len(docs.notes) == 2
+
+
+def test_the_digest_describes_the_stored_text():
+    docs = _Docs()
+    note = add_teacher_note(docs, "t", "m", "topic", "line1\r\nline2")
+    stored = docs.notes[note["source"]]["text"]
+    assert note["sha256"] == hashlib.sha256(stored.encode()).hexdigest()
+    assert note["bytes"] == len(stored.encode())
+
+
+def test_a_long_teacher_label_still_distinguishes_sources():
+    docs = _Docs()
+    first = add_teacher_note(docs, "x" * 48 + "AAA", "m1", "t", "ans")
+    second = add_teacher_note(docs, "x" * 48 + "BBB", "m2", "t", "ans")
+    assert first["source"] != second["source"]
