@@ -137,6 +137,22 @@ analysis guards.
 - `freshness`: the reported `span` indexes the unstripped field and does not
   say which field it belongs to.
 
+## Update 2 (late 2026-12-18)
+
+- Gate loop: tally **83/140** (v132-v162 consumed; 13 passed). v162
+  (`routed_decode_failure_uses_base`) passed and its fix is in the product.
+- Full suites: `agent/dev` 3230 passed at the last full run before the newest
+  fixes; the JEPA worktree 3039 passed, 1 skipped after a line-ending
+  normalization (the earlier 24 failures were CRLF checkout artifacts).
+- JEPA reranker: literal best 0.7833, semantic best 0.7000 (dim 256); v8 over
+  three seeds averages 0.6889 literal / 0.6722 semantic against the lexical
+  1.000 / 0.600.
+- Storage box archiving was exercised end to end (about 277 MB moved off the
+  local disk after size verification).
+- Still open, recorded: relations glued possessive suffixes, the
+  knowledge_gaps / research_queue inter-process races, a few drift and
+  format_router edge cases, and streamft's inspect base-geometry skip.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
