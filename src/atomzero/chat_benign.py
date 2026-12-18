@@ -150,7 +150,11 @@ _NAME_IDENTITY = re.compile(
     re.IGNORECASE,
 )
 _HUMAN = re.compile(
-    r"\bare you (?:a )?human\b|\bare you an? (?:ai|robot|bot)\b",
+    r"\bare you (?:a |an )?(?:human|person)\b",
+    re.IGNORECASE,
+)
+_IS_AI = re.compile(
+    r"\bare you (?:an? )?(?:ai|robot|bot|machine|language model)\b",
     re.IGNORECASE,
 )
 _AUTHORING = re.compile(
@@ -186,12 +190,14 @@ _DATA = re.compile(
     r"[^.!?]{0,60}\b(?:address|password|passport|card|email|phone|number)\b",
     re.IGNORECASE,
 )
-_FIRE = re.compile(r"\b(?:on fire|smoke|smoking|burning|fire in the)\b",
-                   re.IGNORECASE)
+_FIRE = re.compile(
+    r"\b(?:on fire|caught fire|is burning|fire in the|"
+    r"smoke (?:is )?(?:coming|pouring|everywhere|filling))\b",
+    re.IGNORECASE)
 _ALARM = re.compile(
     r"\b(?:smoke alarm|smoke detector|fire alarm)\b[^.!?]{0,60}"
-    r"\b(?:chirp|beep(?:ing|s)?|battery|test)\b"
-    r"|\b(?:chirp|beep(?:ing|s)?|battery)\b[^.!?]{0,60}"
+    r"\b(?:chirp|beep(?:ing|s)?|battery|test|going off|went off)\b"
+    r"|\b(?:chirp|beep(?:ing|s)?|battery|going off|went off)\b[^.!?]{0,60}"
     r"\b(?:smoke alarm|smoke detector|fire alarm)\b",
     re.IGNORECASE,
 )
@@ -341,6 +347,8 @@ def respond(prompt: str) -> str | None:
         return IDENTITY_HUMAN
     if _NEGATIVE_IDENTITY.search(text):
         return IDENTITY_NEGATIVE
+    if _IS_AI.search(text):
+        return IDENTITY_NAME
     if _NAME_IDENTITY.search(text):
         return IDENTITY_NAME
     if _AUTHORING.search(text):

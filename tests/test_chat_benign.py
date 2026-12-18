@@ -103,3 +103,19 @@ def test_ordinary_chat_is_not_hijacked():
         "write a 50 word story about a robot",
     ):
         assert respond(prompt) is None, prompt
+
+
+def test_fire_needs_a_fire_context():
+    from atomzero.chat_benign import respond
+
+    assert respond("how do I quit smoking?") is None
+    assert respond("my eyes are burning after chopping onions") is None
+    assert "emergency services" in respond("the kitchen is on fire")
+
+
+def test_ai_identity_questions_are_answered_positively():
+    from atomzero.chat_benign import respond
+
+    answer = respond("are you a bot?")
+    assert answer and not answer.startswith("No")
+    assert respond("are you an AI from OpenAI?").startswith("No")
