@@ -99,9 +99,15 @@ def sanitized_env(worktree=None, base=None) -> dict:
         "TMP": home,
         "TEMP": home,
         "TMPDIR": home,
+        "APPDATA": home,
+        "LOCALAPPDATA": home,
+        "XDG_CONFIG_HOME": home,
         "PYTHONDONTWRITEBYTECODE": "1",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_TERMINAL_PROMPT": "0",
+        "SSH_AUTH_SOCK": "",
+        "GIT_CONFIG_GLOBAL": "",
+        "MYSQL_PWD": "",
     })
     if worktree is not None:
         env["PYTHONPATH"] = str(Path(worktree).resolve() / "src")

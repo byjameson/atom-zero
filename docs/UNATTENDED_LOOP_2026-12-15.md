@@ -990,7 +990,8 @@ A later packaged gate, v151 (`knowledge_graph_connections_window`), then failed
 (`agent_bridge_stdout_encoding`) passed (1/1) on a Cloudflare-tunneled
 Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (1/1) on the same setup: **77/131**, and v154
-(`citation_gate_monotone_calibration`) passed (1/1) too: **78/132**.
+(`citation_gate_monotone_calibration`) passed (1/1) too: **78/132**. v155
+(`sandbox_env_credentials`) then failed (0/1): **78/133**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

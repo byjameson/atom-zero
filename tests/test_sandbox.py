@@ -137,3 +137,17 @@ def test_string_commands_drop_the_outer_quotes():
                          timeout=30)
     assert result["ok"] is True
     assert result["stdout"].strip() == "1"
+
+
+def test_sanitized_env_scrubs_profile_and_credentials():
+    from atomzero.sandbox import sanitized_env
+
+    env = sanitized_env(None, base={
+        "MYSQL_PWD": "s3cret",
+        "APPDATA": r"C:\Users\someone\AppData\Roaming",
+        "SSH_AUTH_SOCK": "/tmp/agent.sock",
+        "GIT_CONFIG_GLOBAL": r"C:\Users\someone\.gitconfig"})
+    assert env["MYSQL_PWD"] == ""
+    assert env["SSH_AUTH_SOCK"] == ""
+    assert env["GIT_CONFIG_GLOBAL"] == ""
+    assert env["APPDATA"] == env["HOME"]
