@@ -480,15 +480,23 @@ def summarize_growth(ledger) -> dict:
     routes = {route: 0 for route in (LOCAL, TEACHER, AGENT, REFUSE)}
     verified_teacher = 0
     last_at = ""
+    last_key = (-1, 0.0, "")
     for event in events:
         routes[event["route"]] += 1
         if event["growth_event"] == VERIFIED_TEACHER:
             verified_teacher += 1
         try:
+            moment = datetime.fromisoformat(
+                str(event["at"]).replace("Z", "+00:00"))
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=timezone.utc)
             stamp = _format_timestamp(event["at"])
+            key = (0, moment.timestamp(), "")
         except ValueError:
             stamp = str(event["at"])
-        if stamp > last_at:
+            key = (1, 0.0, stamp)
+        if key > last_key:
+            last_key = key
             last_at = stamp
     return {
         "total": len(events),

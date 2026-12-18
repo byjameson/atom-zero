@@ -553,3 +553,17 @@ def test_summarize_growth_keeps_sub_second_order():
     late["at"] = "2026-01-01T00:00:00.900Z"
     assert summarize_growth([early, late])["last_at"] == (
         "2026-01-01T00:00:00.900000Z")
+
+
+def test_sub_second_events_order_by_time_not_text():
+    from atomzero.escalation import decide, record_escalation, summarize_growth
+
+    decision = decide({"kind": "answer", "confidence": 0.9,
+                       "privacy": "public"}, policy={})
+    ledger = []
+    record_escalation(ledger, decision, outcome="success",
+                      now="2026-01-01T00:00:00Z")
+    record_escalation(ledger, decision, outcome="success",
+                      now="2026-01-01T00:00:00.500Z")
+    assert summarize_growth(
+        ledger)["last_at"] == "2026-01-01T00:00:00.500000Z"
