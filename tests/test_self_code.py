@@ -257,3 +257,14 @@ def test_shell_true_is_attributed_to_its_argument_line(tmp_path):
         "import subprocess\nsubprocess.run(\n    cmd,\n"
         "    shell=True)  # self-code: ignore shell_true\n", encoding="utf-8")
     assert audit_tree(tmp_path) == []
+
+
+def test_proposals_do_not_check_tests_outside_their_scope(tmp_path):
+    from atomzero.self_code import audit_report
+
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "notes.md").write_text("TODO: later\n",
+                                               encoding="utf-8")
+    proposals = audit_report(tmp_path, propose=True)["proposals"]
+    assert proposals
+    assert proposals[0]["checks"] == []

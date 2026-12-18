@@ -280,12 +280,14 @@ def propose_patch(finding: dict) -> dict:
         risk = "low"
     elif kind == "broad_exception":
         allowed = _allowed_with_test(path)
-        checks = [f"pytest:{_tests_for(path)}"]
+        test_file = _tests_for(path)
+        checks = [f"pytest:{test_file}"] if test_file in allowed else []
         goal = "narrow the broad exception or re-raise after logging"
         risk = "medium"
     elif kind == "todo_marker":
         allowed = _allowed_with_test(path)
-        checks = [f"pytest:{_tests_for(path)}"]
+        test_file = _tests_for(path)
+        checks = [f"pytest:{test_file}"] if test_file in allowed else []
         goal = "resolve or explicitly schedule the task marker"
         risk = "medium"
     elif kind in {"shell_true", "dangerous_builtin"}:
