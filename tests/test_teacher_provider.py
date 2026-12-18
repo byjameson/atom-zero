@@ -105,3 +105,40 @@ def test_redirect_strips_the_authorization_header():
     assert redirected is not None
     assert redirected.get_header("Authorization") is None
     assert redirected.unredirected_hdrs.get("Authorization") is None
+
+
+def test_content_parts_are_joined_and_non_text_is_rejected(monkeypatch):
+    import urllib.request
+
+    import pytest
+
+    from atomzero.teacher_provider import TeacherProvider, TeacherProviderError
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def read(self, n=-1):
+            return self.payload
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    class Opener:
+        payload = b""
+
+        def open(self, request, timeout=None):
+            return Response(self.payload)
+
+    opener = Opener()
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *a, **k: opener)
+    provider = TeacherProvider("http://example.com/v1", "m")
+    opener.payload = (b'{"choices": [{"message": {"content": '
+                      b'[{"type": "text", "text": "hi"}]}}]}')
+    assert provider.ask("q") == "hi"
+    opener.payload = b'{"choices": [{"message": {"content": 123}}]}'
+    with pytest.raises(TeacherProviderError):
+        provider.ask("q")

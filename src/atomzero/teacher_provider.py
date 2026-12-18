@@ -108,7 +108,14 @@ class TeacherProvider:
         except (KeyError, IndexError, TypeError) as exc:
             raise TeacherProviderError(
                 "teacher provider response has no message content") from exc
-        content = str(content or "").strip()
+        if isinstance(content, list):
+            content = " ".join(
+                str(part.get("text", "")) for part in content
+                if isinstance(part, dict))
+        if not isinstance(content, str):
+            raise TeacherProviderError(
+                "teacher provider returned invalid message content")
+        content = content.strip()
         if not content:
             raise TeacherProviderError("teacher provider returned an empty answer")
         return content
