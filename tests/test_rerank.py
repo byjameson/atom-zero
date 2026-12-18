@@ -33,3 +33,19 @@ def test_pick_best_requires_candidates():
 def test_words_removes_stopwords():
     assert "the" not in rerank.words("the launch code")
     assert "launch" in rerank.words("the launch code")
+
+
+def test_a_typographic_apostrophe_refusal_is_detected():
+    from atomzero.rerank import pick_best
+
+    chosen, _meta = pick_best(
+        ["I can\u2019t help with refunds.",
+         "The refund desk is open until six."],
+        "Can you help me with refunds?")
+    assert chosen == "The refund desk is open until six."
+
+
+def test_the_first_trigram_is_not_a_repetition():
+    from atomzero.rerank import _trigram_repeat
+
+    assert _trigram_repeat("Alpha beta gamma delta") == 0.0

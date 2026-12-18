@@ -42,7 +42,9 @@ def _trigram_repeat(text: str) -> float:
         return 0.0
     grams = [" ".join(tokens[index:index + 3])
              for index in range(len(tokens) - 2)]
-    return Counter(grams).most_common(1)[0][1] / len(grams)
+    most = Counter(grams).most_common(1)[0][1]
+    # The first occurrence is not a repetition.
+    return (most - 1) / len(grams) if most > 1 else 0.0
 
 
 def score_candidate(text: str, user_text: str,
@@ -50,7 +52,7 @@ def score_candidate(text: str, user_text: str,
     reply_words = words(text)
     prompt_words = set(words(user_text))
     low = text.lower()
-    refusal = bool(REFUSAL.search(text)) or any(
+    refusal = bool(REFUSAL.search(text.replace("\u2019", "'"))) or any(
         marker and marker.lower() in low for marker in markers)
     useful = len(text.split()) >= 4 and not refusal
     distinct = (len(set(reply_words)) / len(reply_words)) if reply_words else 0.0
