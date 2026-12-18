@@ -788,3 +788,26 @@ def test_proposal_severity_is_case_insensitive(tmp_path):
                       opt_in=True, approve=False, repo_root=str(repo))
     assert result["status"] == "awaiting_human"
     assert result["packet"]["allowed_files"] == ["a.txt"]
+
+
+def test_target_path_survives_the_plan_limit(tmp_path):
+    from atomzero.self_improve import run_loop
+
+    repo = _repo(tmp_path)
+    signals = {
+        "runner_audit": {"alerts": ["scope"]},
+        "scoreboard": {"latest": {"tests_failed": 1}},
+        "claim_audit": {"unsupported": 1, "conflict_count": 1},
+        "drift": {"alerts": ["ece"]},
+        "self_code": {
+            "findings": [{"finding_id": "sc-1", "severity": "medium",
+                          "path": "a.txt", "line": 1,
+                          "kind": "broad_exception", "message": "m"}],
+            "proposals": [{"severity": "medium", "path": "a.txt",
+                           "allowed_files": ["a.txt"],
+                           "checks": ["pytest:tests/test_dummy.py"]}]}}
+    result = run_loop(signals=signals, allowed_files=[], checks=[],
+                      opt_in=True, approve=False, repo_root=str(repo),
+                      target_path="a.txt")
+    assert result["status"] == "awaiting_human"
+    assert result["packet"]["allowed_files"] == ["a.txt"]

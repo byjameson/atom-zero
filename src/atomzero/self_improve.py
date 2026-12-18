@@ -457,7 +457,8 @@ def run_loop(
                 f"{target_severity or 'unknown'}")
     if not normalized:
         raise RunnerError("signals or self_code_root must provide an input")
-    plan = plan_from_inputs(**normalized)
+    plan = plan_from_inputs(
+        **normalized, limit=20 if target_path else 5)
     if not plan["actions"]:
         if target:
             raise RunnerError(
