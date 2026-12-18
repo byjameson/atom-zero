@@ -50,6 +50,7 @@ def main(argv=None) -> int:
     parser.add_argument("--heads", type=int, default=4)
     parser.add_argument("--slots", type=int, default=2)
     parser.add_argument("--temperature", type=float, default=0.07)
+    parser.add_argument("--margin", type=float, default=0.2)
     parser.add_argument("--limit-docs", type=int, default=300)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=0)
@@ -91,6 +92,16 @@ def main(argv=None) -> int:
         loss = (F.cross_entropy(logits, target)
                 + 0.1 * sigreg(torch.cat([query_vectors,
                                          positive_vectors])))
+        # Hard-negative mining: push away the most similar wrong document.
+        without_diagonal = logits.masked_fill(
+            torch.eye(len(queries), dtype=torch.bool, device=device),
+            float("-inf"))
+        hardest = without_diagonal.argmax(dim=1)
+        margin = F.relu(
+            (query_vectors * positive_vectors[hardest]).sum(dim=-1)
+            - (query_vectors * positive_vectors[target]).sum(dim=-1)
+            + args.margin).mean()
+        loss = loss + margin
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
