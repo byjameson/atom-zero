@@ -207,9 +207,12 @@ class WeeklyReportArchive:
 
         with self._lock:
             self._reload()
-            ordered = sorted(
-                self.reports, key=sort_key,
-                reverse=order in ("newest", "largest"))
+            if order == "oldest":
+                ordered = sorted(reversed(self.reports), key=sort_key)
+            else:
+                ordered = sorted(
+                    self.reports, key=sort_key,
+                    reverse=order in ("newest", "largest"))
             items = []
             for entry in ordered:
                 if not self._matches(entry, needle):

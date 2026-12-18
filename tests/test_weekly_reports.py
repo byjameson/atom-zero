@@ -402,3 +402,16 @@ def test_an_index_without_reports_is_rejected(tmp_path):
     with pytest.raises(WeeklyReportError):
         WeeklyReportArchive(index)
     assert index.read_text(encoding="utf-8") == original
+
+
+def test_oldest_reverses_ties(tmp_path):
+    from atomzero.weekly_reports import WeeklyReportArchive
+
+    archive = WeeklyReportArchive(tmp_path / "index.json")
+    for name in ("a", "b", "c"):
+        report = tmp_path / f"{name}.md"
+        report.write_text(name, encoding="utf-8")
+        archive.record(report, {}, exported_at="2026-11-01T00:00:00")
+    newest = [entry["name"] for entry in archive.list(order="newest")]
+    oldest = [entry["name"] for entry in archive.list(order="oldest")]
+    assert oldest == newest[::-1]
