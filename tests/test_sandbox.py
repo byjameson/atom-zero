@@ -112,3 +112,17 @@ def test_timeout_kills_the_process_tree():
     result = run_command([sys.executable, "-c", code], cwd=".", timeout=2)
     assert result["timed_out"] is True
     assert time.monotonic() - started < 7
+
+
+def test_run_command_cleans_its_temp_home():
+    import sys
+    import tempfile
+    from pathlib import Path
+
+    from atomzero.sandbox import run_command
+
+    root = Path(tempfile.gettempdir())
+    before = {item for item in root.glob("atomzero-sandbox-home-*")}
+    run_command([sys.executable, "-c", "pass"], cwd=".", timeout=10)
+    after = {item for item in root.glob("atomzero-sandbox-home-*")}
+    assert after - before == set()

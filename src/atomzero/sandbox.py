@@ -115,6 +115,15 @@ def _truncate(value: str) -> str:
     return text[-_OUTPUT_LIMIT:]
 
 
+def _drop_temp_home(path: str) -> None:
+    """Remove the temporary HOME that sanitized_env created."""
+    if not path:
+        return
+    target = Path(path)
+    if target.name.startswith("atomzero-sandbox-home-"):
+        shutil.rmtree(target, ignore_errors=True)
+
+
 def _kill_process_tree(process) -> None:
     """Kill the child and every process it spawned."""
     try:
@@ -146,8 +155,10 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
     workdir = Path(cwd).expanduser().resolve()
     if not workdir.is_dir():
         raise ValueError(f"cwd is not a directory: {workdir}")
+    created_home = ""
     if env is None:
         env = sanitized_env(workdir)
+        created_home = str(env.get("HOME") or env.get("USERPROFILE") or "")
     started = time.monotonic()
     options = {}
     if os.name == "nt":
@@ -168,6 +179,7 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
         except subprocess.TimeoutExpired:
             stdout, stderr = "", ""
         elapsed = time.monotonic() - started
+        _drop_temp_home(created_home)
         return {
             "ok": False,
             "returncode": None,
@@ -179,6 +191,7 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
             "cwd": str(workdir),
         }
     elapsed = time.monotonic() - started
+    _drop_temp_home(created_home)
     return {
         "ok": process.returncode == 0,
         "returncode": process.returncode,
