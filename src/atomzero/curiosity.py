@@ -26,8 +26,11 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
     try:
         limit = max(1, min(int(limit), 10))
         min_count = max(1, int(min_count))
+        pages = int(pages)
     except (TypeError, ValueError) as exc:
-        raise CuriosityError("limit/min_count must be integers") from exc
+        raise CuriosityError("limit/min_count/pages must be integers") from exc
+    if not 1 <= pages <= 5:
+        raise CuriosityError("pages must be between 1 and 5")
     def gap_count(gap) -> int:
         try:
             return int(gap.get("count", 1))

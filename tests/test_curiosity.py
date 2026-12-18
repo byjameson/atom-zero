@@ -103,3 +103,14 @@ def test_a_bad_count_is_treated_as_one():
         _Gaps([{"id": "g1", "query": "q?", "status": "pending",
                 "count": None}]), _Queue())
     assert len(result["proposed"]) == 1
+
+
+def test_invalid_pages_is_a_caller_error():
+    import pytest
+
+    from atomzero.curiosity import CuriosityError, propose_from_gaps
+
+    gap = [{"id": "g1", "query": "q?", "status": "pending", "count": 1}]
+    for pages in (0, 6):
+        with pytest.raises(CuriosityError):
+            propose_from_gaps(_Gaps(gap), _Queue(), pages=pages)
