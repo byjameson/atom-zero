@@ -37,3 +37,12 @@ def test_turkish_detection_and_variants():
     assert "ağac" in variants("ağaç")
     assert "sokağ" in variants("sokak")
     assert "şehr" in variants("şehir")
+
+
+def test_turkish_lower_folds_the_decomposed_dotted_i():
+    import unicodedata
+
+    from atomzero.morphology import turkish_lower
+
+    decomposed = unicodedata.normalize("NFD", "\u0130LE")
+    assert turkish_lower(decomposed) == "ile"

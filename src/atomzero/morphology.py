@@ -63,7 +63,8 @@ _WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
 def turkish_lower(text: str) -> str:
     """Lowercase Turkish text without splitting the capital dotted İ."""
-    return str(text or "").replace("İ", "i").replace("I", "i").lower()
+    return (str(text or "").replace("İ", "i").replace("I", "i")
+            .lower().replace("i\u0307", "i"))
 
 
 def _is_suffix_tail(tail: str) -> bool:
