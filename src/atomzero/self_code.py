@@ -47,7 +47,7 @@ def _iter_files(root: Path):
 
 
 def _finding(kind, severity, path, line, message, evidence=""):
-    key = f"{kind}|{path}|{line}|{message}"
+    key = f"{kind}|{path}|{line}|{message}|{evidence}"
     identifier = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
     return {
         "finding_id": f"sc-{identifier}",
@@ -146,7 +146,8 @@ def _ast_code_findings(rel: str, source: str, is_test: bool = False):
                             and isinstance(keyword.value, ast.Constant)
                             and keyword.value.value is True):
                         findings.append(_finding(
-                            "shell_true", "high", rel, node.lineno,
+                            "shell_true", "high", rel,
+                            keyword.value.lineno,
                             "shell=True executes through the platform shell",
                             ast.get_source_segment(source, node) or ""))
             if is_test and name in {"now", "today"}:

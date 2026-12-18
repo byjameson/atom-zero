@@ -235,3 +235,25 @@ def test_a_comment_marker_still_suppresses(tmp_path):
         "subprocess.run(cmd, shell=True)  # self-code: ignore\n",
         encoding="utf-8")
     assert audit_tree(tmp_path) == []
+
+
+def test_findings_on_one_line_get_distinct_ids(tmp_path):
+    from atomzero.self_code import audit_tree
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "mod.py").write_text(
+        "import subprocess\n"
+        "subprocess.run(['a'], shell=True); subprocess.run(['b'], shell=True)\n",
+        encoding="utf-8")
+    ids = [finding["finding_id"] for finding in audit_tree(tmp_path)]
+    assert len(ids) == len(set(ids))
+
+
+def test_shell_true_is_attributed_to_its_argument_line(tmp_path):
+    from atomzero.self_code import audit_tree
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "mod.py").write_text(
+        "import subprocess\nsubprocess.run(\n    cmd,\n"
+        "    shell=True)  # self-code: ignore shell_true\n", encoding="utf-8")
+    assert audit_tree(tmp_path) == []
