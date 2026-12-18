@@ -339,7 +339,7 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
                                "error": str(exc)[:300]})
 
     summary = {
-        "ok": failed == 0,
+        "ok": failed == 0 and not (errors and not results),
         "dry_run": bool(dry_run),
         "questions_attempted": attempted,
         "known": known,

@@ -135,3 +135,46 @@ def test_hungry_cli_dry_run(tmp_path, capsys):
     assert summary["dry_run"] is True
     assert summary["skipped"] == 1
     assert summary["provider_calls"] == 0
+
+
+def test_a_run_with_only_errors_is_not_ok():
+    from atomzero.hungry import run_hungry
+
+    class Docs:
+        def search(self, q, k=6):
+            return []
+
+        def sources(self):
+            return []
+
+        def add_text(self, *a, **k):
+            return 1
+
+        def stats(self):
+            return {}
+
+    class Gaps:
+        def list(self):
+            return []
+
+        def add(self, query, reason=""):
+            return {"id": "g1", "query": query}
+
+        def mark_known(self, *a, **k):
+            pass
+
+        def mark_learned(self, *a, **k):
+            pass
+
+        def stats(self):
+            return {}
+
+    class Down:
+        label, model = "fake", "m"
+
+        def ask(self, *a, **k):
+            raise RuntimeError("provider down")
+
+    summary = run_hungry(Docs(), Gaps(), Down(), topics=["Ankara"],
+                         max_questions=2, max_provider_calls=5)
+    assert summary["ok"] is False
