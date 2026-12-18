@@ -20,7 +20,10 @@ from pathlib import Path
 from atomzero.audit import discover_specs, resolve_aisc_path, resolve_spec_path
 
 ROOT = Path(__file__).resolve().parents[2]
-_EVIDENCE_RE = re.compile(r"[A-Za-z0-9_./\\-]+\.py")
+_EVIDENCE_RE = re.compile(r"[\w./\\-](?:[\w./\\ -]*[\w./\\-])?\.py(?!\w)",
+                          re.UNICODE)
+_PLAIN_EVIDENCE_RE = re.compile(r"[\w./\\-]+\.py(?!\w)", re.UNICODE)
+_EVIDENCE_SPLIT_RE = re.compile(r"\s+and\s+|\s*[,;]\s*", re.IGNORECASE)
 
 
 def evidence_files(evidence: str) -> list[str]:
@@ -30,12 +33,24 @@ def evidence_files(evidence: str) -> list[str]:
     found = []
     seen = set()
     for match in _EVIDENCE_RE.findall(str(evidence)):
-        normalized = match.replace("\\", "/")
-        while normalized.startswith("./"):
-            normalized = normalized[2:]
-        if normalized not in seen:
-            seen.add(normalized)
-            found.append(normalized)
+        # A match may span several paths ("a.py and b.py"); a path that really
+        # contains a space stays whole because it has no separator.
+        for piece in _EVIDENCE_SPLIT_RE.split(match):
+            piece = piece.strip()
+            if not piece:
+                continue
+            names = ([piece] if " " in piece
+                     else _PLAIN_EVIDENCE_RE.findall(piece)) or [piece]
+            for name in names:
+                normalized = name.replace("\\", "/")
+                while normalized.startswith("./"):
+                    normalized = normalized[2:]
+                if normalized.startswith("//"):
+                    # A URL is not a local path.
+                    continue
+                if normalized not in seen:
+                    seen.add(normalized)
+                    found.append(normalized)
     return found
 
 

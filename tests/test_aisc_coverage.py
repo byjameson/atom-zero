@@ -98,3 +98,14 @@ def test_coverage_report_propagates_unexpected_errors(monkeypatch, tmp_path):
     monkeypatch.setattr(aisc_coverage, "spec_coverage", boom)
     with pytest.raises(RuntimeError, match="boom"):
         coverage_report(["spec.toml"], project_root=tmp_path)
+
+
+def test_evidence_files_keeps_spaces_and_rejects_lookalikes():
+    from atomzero.aisc_coverage import evidence_files
+
+    assert evidence_files("docs/my notes.py") == ["docs/my notes.py"]
+    assert evidence_files("scripts/build.pyc") == []
+    assert evidence_files("stubs/x.pyi") == []
+    assert evidence_files(
+        "src/a.py and tests/test_a.py") == ["src/a.py", "tests/test_a.py"]
+    assert evidence_files("https://example.com/tools/build.py") == []
