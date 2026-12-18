@@ -39,7 +39,7 @@ def plan_hits(hits: list[dict], max_chars: int = DEFAULT_MAX_CHARS,
             dropped.append({"index": index, "reason": "item_limit",
                             "chars": cost})
             continue
-        if selected and used + cost > max_chars:
+        if selected and cost and used + cost > max_chars:
             dropped.append({"index": index, "reason": "char_budget",
                             "chars": cost})
             continue

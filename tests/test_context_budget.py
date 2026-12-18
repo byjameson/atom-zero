@@ -56,3 +56,11 @@ def test_a_none_chunk_costs_nothing():
     plan = plan_hits([{"chunk": None}, {"chunk": "abcd"}], max_chars=4)
     assert [hit.get("chunk") for hit in plan["hits"]] == [None, "abcd"]
     assert plan["dropped"] == []
+
+
+def test_a_zero_cost_hit_is_not_dropped_for_the_budget():
+    from atomzero.context_budget import plan_hits
+
+    plan = plan_hits([{"chunk": "x" * 100}, {"chunk": ""}], max_chars=10)
+    assert [hit.get("chunk") for hit in plan["hits"]] == ["x" * 100, ""]
+    assert plan["dropped"] == []
