@@ -39,7 +39,7 @@ class TeacherProvider:
             raise TeacherProviderError(
                 "teacher timeout must be an integer") from exc
         self.label = str(label or "openai-compatible")[:100]
-        self.host = parsed.netloc
+        self.host = parsed.netloc.rsplit("@", 1)[-1]
         self.endpoint = (
             self.base_url if self.base_url.endswith("/chat/completions")
             else self.base_url + "/chat/completions")

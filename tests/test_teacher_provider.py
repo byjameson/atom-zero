@@ -83,3 +83,10 @@ def test_teacher_provider_wraps_http_and_invalid_responses():
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def test_host_does_not_expose_url_credentials():
+    from atomzero.teacher_provider import TeacherProvider
+
+    provider = TeacherProvider("http://user:secret@example.com:8080/v1", "m")
+    assert provider.host == "example.com:8080"
