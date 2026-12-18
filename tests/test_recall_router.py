@@ -133,3 +133,13 @@ def test_preference_remind() -> None:
     result = _ask("Given a choice I take tea, not coffee.",
                   "Remind me which one I like.")
     assert result["answer"] == "tea."
+
+
+def test_the_city_capture_stops_at_a_conjunction():
+    from atomzero.recall_router import route_recall
+
+    assert route_recall(
+        ["I live in Berlin and I work at Acme.", "Where do I live?"]
+    )["value"] == "Berlin"
+    assert route_recall(
+        ["I live in St. Louis.", "Where do I live?"])["value"] == "St. Louis"
