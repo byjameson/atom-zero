@@ -137,12 +137,12 @@ def score_task(record: dict, *, now: datetime | None = None) -> dict:
 def _valid_from_sort_key(row: dict) -> tuple[int, float]:
     raw = str(row.get("valid_from") or "").strip()
     if not raw:
-        return (0, 0.0)
+        return (2, 0.0)
     text = raw[:-1] + "+00:00" if raw.endswith(("Z", "z")) else raw
     try:
         moment = datetime.fromisoformat(text)
     except ValueError:
-        return (0, 0.0)
+        return (2, 0.0)
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     return (1, moment.timestamp())

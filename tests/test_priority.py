@@ -151,3 +151,16 @@ def test_uppercase_turkish_priority_words_are_recognized():
     assert priority_tag("AC\u0130L: upload the dataset") == "priority:high"
     assert priority_tag(
         "KR\u0130T\u0130K: release gate") == "priority:critical"
+
+
+def test_an_unknown_valid_from_sorts_last():
+    from datetime import datetime, timezone
+
+    from atomzero.priority import rank_tasks
+
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    rows = rank_tasks([
+        {"id": "dated", "tags": [], "valid_from": "2026-12-09T00:00:00"},
+        {"id": "bad", "tags": [], "valid_from": "not-a-date"},
+    ], now=now)
+    assert [row["id"] for row in rows] == ["dated", "bad"]
