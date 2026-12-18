@@ -114,6 +114,8 @@ def _time_answer(limit: float, task: float) -> dict:
 def _turns(messages) -> list[str]:
     if isinstance(messages, str):
         return [messages]
+    if isinstance(messages, dict):
+        messages = [messages]
     if not messages:
         return []
     turns = []

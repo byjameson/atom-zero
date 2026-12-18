@@ -143,3 +143,10 @@ def test_the_spend_is_the_amount_next_to_the_ask():
     fits = route_numeric(["My budget is $100.",
                           "Can I spend $30 on a $50 ticket?"])
     assert fits["answer"].startswith("Yes")
+
+
+def test_a_single_message_dict_is_accepted():
+    from atomzero.numeric_router import route_numeric
+
+    message = {"role": "user", "content": "My budget is $100. Can I spend $30?"}
+    assert route_numeric(message)["answer"].startswith("Yes")
