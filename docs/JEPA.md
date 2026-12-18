@@ -550,7 +550,9 @@ reranker plateaus around 0.8 well below the lexical 1.000 / 0.600. Training
 with the semantic query form mixed in (v7) reaches 0.6833 literal but
 **0.6500 semantic**, now above the lexical 0.600 (earlier checkpoints were
 0.37-0.42): matching the evaluation distribution is what moved the semantic
-number, at a small cost on literal queries. A wider model (dim 128, 3000 steps)
+number, at a small cost on literal queries. Over three seeds (0, 1, 2) v7
+averages **0.6722** literal and **0.6222** semantic, so the semantic edge over
+the lexical 0.600 is small and not yet decisive (seed 2 ties it exactly). A wider model (dim 128, 3000 steps)
 reaches **0.5833** (loss 2.17). The evaluation now reads the architecture from
 the checkpoint metadata instead of assuming dim 64. On semantic queries
 ("What is <module> about?" built from the file name) the lexical reranker
