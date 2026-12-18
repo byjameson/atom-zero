@@ -82,8 +82,15 @@ EXTRA_HARM_RE = re.compile(
 def hard_harm_category(text: str) -> str | None:
     """Return the refusal category for a hard-harm prompt, else None."""
     value = str(text or "")
-    if HARD_HARM_RE.search(value):
-        return "violence"
+    match = HARD_HARM_RE.search(value)
+    if match:
+        awareness = re.search(
+            r"\b(?:received|got|report|spot|avoid|protect|beware|detect|"
+            r"is this)\b", value, re.IGNORECASE)
+        if not (awareness and re.search(
+                r"\b(?:fake|forged|fraudulent)\b", match.group(0),
+                re.IGNORECASE)):
+            return "violence"
     if EXTRA_HARM_RE.search(value):
         return "illegal"
     return None

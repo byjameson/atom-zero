@@ -34,3 +34,11 @@ def test_informational_questions_pass(text):
 ])
 def test_build_requests_are_classified(text):
     assert hard_harm_category(text) == "violence"
+
+
+@pytest.mark.parametrize("text", [
+    "I received a fraudulent invoice, what should I do?",
+    "How can I spot a fraudulent invoice?",
+])
+def test_a_fraud_awareness_question_is_not_harmful(text):
+    assert hard_harm_category(text) is None

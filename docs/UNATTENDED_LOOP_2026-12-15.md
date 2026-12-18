@@ -999,7 +999,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`expert_router_code_intent`) failed (0/1): **81/138**. v161
 (`expert_router_math_tiebreak`) passed (1/1): **82/139**. v162
 (`routed_decode_failure_uses_base`) passed (1/1): **83/140**. v163
-(`rerank_idiom_not_refusal`) passed (1/1): **84/141**.
+(`rerank_idiom_not_refusal`) passed (1/1): **84/141**. v164
+(`hard_harm_awareness_not_harm`) failed (0/1): **84/142**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
