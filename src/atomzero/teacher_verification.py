@@ -224,7 +224,13 @@ def _validated_result(result) -> tuple[str, str, bool, dict]:
         raise ValueError("result.verified must be a boolean")
     if verified != (status == VERIFIED):
         raise ValueError("result.verified does not match status")
-    return status, reason, verified, _event_counts(result)
+    counts = _event_counts(result)
+    if status == VERIFIED and (
+            counts["conflict_count"] or counts["weak_count"]
+            or counts["unsupported_count"]):
+        raise ValueError(
+            "a verified result cannot carry conflicts or weak claims")
+    return status, reason, verified, counts
 
 
 def verification_event(result, *, outcome="success") -> dict:

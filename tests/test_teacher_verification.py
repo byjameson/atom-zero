@@ -426,3 +426,16 @@ def test_no_sources_result_is_a_valid_event():
     event = verification_event(result)
     assert event["status"] == "unverified"
     assert event["promotable"] is False
+
+
+def test_a_verified_result_cannot_carry_conflicts():
+    import pytest
+
+    from atomzero.teacher_verification import verification_event, verify_answer
+
+    hit = {"source": "a.md", "chunk": "The Skyline battery lasts 8 hours."}
+    good = verify_answer("The Skyline battery lasts 8 hours.", [hit])
+    bad = dict(good)
+    bad["conflict_count"] = 1
+    with pytest.raises(ValueError):
+        verification_event(bad)
