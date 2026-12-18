@@ -61,6 +61,8 @@ class TagClassifier:
         return self
 
     def scores(self, text: str) -> dict[str, float]:
+        if not self.centroids:
+            raise ValueError("fit() first")
         feats = Counter(_features(text))
         vector = {term: count * self.idf.get(term, 0.0)
                   for term, count in feats.items()}

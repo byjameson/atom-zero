@@ -48,3 +48,12 @@ def test_out_of_vocabulary_words_do_not_dilute_a_match():
             "arkada\u015flarla parkta uzun bir y\u00fcr\u00fcy\u00fc\u015f yapt\u0131k")
     assert classifier.predict_tags(text) == ["gpu"]
     assert classifier.predict_tags("hava g\u00fczel") == []
+
+
+def test_predicting_without_fitting_is_an_error():
+    import pytest
+
+    from atomzero.tag_classifier import TagClassifier
+
+    with pytest.raises(ValueError):
+        TagClassifier({"a": ["alpha"]}).predict_tags("alpha")
