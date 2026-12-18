@@ -69,8 +69,9 @@ def route_text(text: str) -> dict:
         expert, top = "math", math
     elif doc >= 3 and doc >= max(code, math) * 1.5:
         expert, top = "document", doc
-    elif str(text).strip().endswith("?") and code < 3 and math < 3:
-        expert, top = "document", max(doc, 1)
+    elif (str(text).strip().endswith("?") and doc > code
+          and doc > math):
+        expert, top = "document", doc
     else:
         expert, top = "abstain", max(code, doc, math)
     return {

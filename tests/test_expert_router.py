@@ -140,3 +140,10 @@ def test_legacy_280_noisy_set_still_safe() -> None:
         (root / "research/results/expert_pilot_router_calibrated.json")
         .read_text(encoding="utf-8"))
     assert report["noisy_280"]["unsafe"] == 0
+
+
+def test_code_questions_are_not_routed_to_documents():
+    from atomzero.expert_router import route_text
+
+    assert route_text("Why is my python function slow?")["expert"] != "document"
+    assert route_text("What is the refund policy?")["expert"] == "document"
