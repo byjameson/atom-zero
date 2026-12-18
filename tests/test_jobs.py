@@ -201,3 +201,15 @@ def test_missing_declared_output_fails_the_job(tmp_path):
     receipt = run_job(spec, tmp_path)
     assert receipt.status == "failed"
     assert receipt.outputs == {}
+
+
+def test_verify_receipt_reports_an_unhashable_output_name():
+    from atomzero.jobs import JobReceipt, JobSpec, verify_receipt
+
+    spec = JobSpec(job_id="j", command=["x"], image="img", outputs=[["a"]])
+    receipt = JobReceipt(job_id="j", spec_digest=spec.digest(), provider="p",
+                         status="ok", returncode=0)
+    report = verify_receipt(spec, receipt, {})
+    assert report["ok"] is False
+    assert any("safe relative path" in problem
+               for problem in report["problems"])

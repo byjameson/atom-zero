@@ -224,6 +224,10 @@ def verify_receipt(spec: JobSpec, receipt: JobReceipt,
     output_names = spec.outputs if isinstance(spec.outputs, (list, tuple)) else []
     output_hashes = receipt.outputs if isinstance(receipt.outputs, dict) else {}
     for name in output_names:
+        if not isinstance(name, str):
+            # Already reported by spec.validate(); a non-string name cannot
+            # be looked up in the files mapping.
+            continue
         path = files.get(name)
         if path is None or not Path(path).is_file():
             problems.append(f"missing output: {name}")
