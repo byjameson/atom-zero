@@ -184,3 +184,22 @@ def test_verify_checks_manifest_name_binding(tmp_path: Path) -> None:
     result = registry.verify("tr-legal-qa", "1.0.0")
     assert not result["ok"]
     assert "manifest name mismatch" in result["problems"]
+
+
+def test_validate_does_not_mutate_an_invalid_manifest():
+    from atomzero.experts import ExpertManifest
+
+    manifest = ExpertManifest(name="Bad Name", version="1.0", base="b",
+                              base_sha256="a" * 64, adapter_sha256="b" * 64,
+                              license="mit", data_statement="d")
+    assert manifest.validate()
+    assert manifest.created_at == ""
+
+
+def test_name_rejects_a_trailing_newline():
+    from atomzero.experts import ExpertManifest
+
+    manifest = ExpertManifest(name="ab\n", version="1.0", base="b",
+                              base_sha256="a" * 64, adapter_sha256="b" * 64,
+                              license="mit", data_statement="d")
+    assert manifest.validate() == ["name must be a lowercase slug"]

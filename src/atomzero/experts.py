@@ -19,8 +19,8 @@ from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,79}$")
-VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,79}\Z")
+VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}\Z")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 _REQUIRED_FIELDS = ("name", "version", "base", "base_sha256",
@@ -93,7 +93,7 @@ class ExpertManifest:
         for label in ("author", "signature", "created_at"):
             if not isinstance(getattr(self, label), str):
                 errors.append(f"{label} must be a string")
-        if not self.created_at:
+        if not self.created_at and not errors:
             self.created_at = datetime.now(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")
         return errors
