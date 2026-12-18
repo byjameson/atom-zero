@@ -91,6 +91,19 @@
 
 Full test suite on `agent/dev`: **3109 passed** (2026-12-18).
 
+## self_improve.py findings (subagent, not yet verified by hand)
+
+All need a temporary git-repo fixture to reproduce:
+1. Post-merge rollback failure is ignored: `rolled_back_to` is reported even
+   when `git reset --hard` failed (the merge commit stays on main).
+2. The ledger and scoreboard are written before `build_trend` can raise, so a
+   failure leaves both files modified.
+3. A missing or non-numeric `exact_match_rate`/`key_copy_rate` satisfies the
+   curriculum floors (`is not None` guard).
+4. A `target_path` action can be dropped by the planner default limit of 5.
+5. Proposal severity matching is case-sensitive in the general branch
+   (`self_code_High` never matches), unlike the `target_path` lookup.
+
 ## Working rules
 - Local-only project: never push to GitHub, never publish.
 - Always `git status --short <file>` and `git diff HEAD -- <file>` before
