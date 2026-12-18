@@ -115,7 +115,9 @@ def skeleton(word: str) -> str:
             remaining = len(value) - len(suffix)
             minimum = 4 if len(suffix) <= 2 else 2
             if remaining < minimum:
-                continue
+                # Do not fall through to a shorter suffix: that
+                # leaves a dangling consonant (sutlu -> sutl).
+                break
             value = value[:-len(suffix)]
             break
         else:

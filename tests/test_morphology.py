@@ -55,3 +55,11 @@ def test_closed_class_words_are_not_stripped():
     assert skeleton("kent") == "kent"
     assert set(variants("kendi")) & set(variants("kent")) == set()
     assert skeleton("hangi") == "hangi"
+
+
+def test_long_rejected_suffix_does_not_fall_through():
+    from atomzero.morphology import skeleton
+
+    assert skeleton("s\u00fctl\u00fc") == "s\u00fctl\u00fc"
+    assert skeleton("g\u00fc\u00e7l\u00fc") == "g\u00fc\u00e7l\u00fc"
+    assert skeleton("kitab\u0131") == "kitap"
