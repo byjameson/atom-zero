@@ -106,6 +106,8 @@ def _with_opener(reply: str, opener: str) -> str:
         return text
     if re.match(rf"{re.escape(word)}(?![\w'])", text, re.IGNORECASE):
         return text
+    if text.lower().startswith(word.lower()):
+        text = text[0].lower() + text[1:]
     return f"{word} \u2014 {text}"
 
 
