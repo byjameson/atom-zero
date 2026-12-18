@@ -30,7 +30,13 @@ MAX_TOKENS = 32
 
 
 def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
-    model = SentenceJEPA(tokenizer.get_vocab_size(), 64, 4, 256, slots=2)
+    payload = torch.load(ROOT / checkpoint, map_location="cpu",
+                         weights_only=False)
+    meta = payload.get("metadata", {}) or {}
+    dim = int(meta.get("dim", 64))
+    model = SentenceJEPA(tokenizer.get_vocab_size(), dim,
+                         int(meta.get("heads", 4)), dim * 4,
+                         slots=int(meta.get("slots", 2)))
     metadata = load_jepa(ROOT / checkpoint, model)
     model.eval()
 
