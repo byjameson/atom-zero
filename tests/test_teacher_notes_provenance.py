@@ -35,3 +35,17 @@ def test_a_long_teacher_label_still_distinguishes_sources():
     first = add_teacher_note(docs, "x" * 48 + "AAA", "m1", "t", "ans")
     second = add_teacher_note(docs, "x" * 48 + "BBB", "m2", "t", "ans")
     assert first["source"] != second["source"]
+
+
+def test_control_characters_are_rejected_everywhere():
+    import pytest
+
+    from atomzero.teacher_notes import add_teacher_note
+
+    docs = _Docs()
+    for args in (("t", "m", "topic", "hello\x00world"),
+                 ("chat\x7f", "m", "topic", "a"),
+                 ("t", "m", "topic", "a", "http://example.com/\x00")):
+        with pytest.raises(ValueError):
+            add_teacher_note(docs, *args)
+    add_teacher_note(docs, "t", "m", "topic", "line1\nline2")

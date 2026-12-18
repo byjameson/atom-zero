@@ -35,8 +35,13 @@ def add_teacher_note(docs, teacher, model, topic, answer,
             ("topic", topic, MAX_TEACHER_TOPIC)):
         if len(value) > limit:
             raise ValueError(f"{label} is too long (max {limit} chars)")
-        if any(ord(ch) < 32 for ch in value):
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
             raise ValueError(f"{label} contains control characters")
+    if any((ord(ch) < 32 and ch not in "\r\n\t") or ord(ch) == 127
+           for ch in answer):
+        raise ValueError("answer contains control characters")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in source_url):
+        raise ValueError("source_url contains control characters")
     if not answer:
         raise ValueError("answer is required")
     if source_url:
