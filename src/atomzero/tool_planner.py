@@ -64,7 +64,7 @@ def _validate_args(tool: str, raw) -> dict:
     unknown = set(raw) - allowed
     if unknown:
         raise ToolPlanError(
-            f"unknown argument(s) for {tool}: {', '.join(sorted(unknown))}")
+            f"unknown argument(s) for {tool}: {', '.join(sorted(str(item) for item in unknown))}")
     if tool == "calculator":
         return {"expression": _text(raw.get("expression"), "expression", 80)}
     if tool == "search_docs":
@@ -103,7 +103,7 @@ def validate_plan(steps) -> list[dict]:
         if unknown:
             raise ToolPlanError(
                 f"step {index} has unknown field(s): "
-                f"{', '.join(sorted(unknown))}")
+                f"{', '.join(sorted(str(item) for item in unknown))}")
         tool = raw.get("tool")
         if not isinstance(tool, str) or tool not in TOOL_SPECS:
             raise ToolPlanError(f"step {index} has an unknown tool: {tool!r}")

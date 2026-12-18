@@ -237,3 +237,14 @@ def test_search_docs_forwards_k_when_supported():
     execute_plan(session, [{"tool": "search_docs",
                             "args": {"query": "warranty", "k": 1}}])
     assert session.calls == [("warranty", 1)]
+
+
+def test_non_string_keys_are_plan_errors():
+    import pytest
+
+    from atomzero.tool_planner import ToolPlanError, validate_plan
+
+    with pytest.raises(ToolPlanError):
+        validate_plan([{"tool": "time", "args": {1: 2}}])
+    with pytest.raises(ToolPlanError):
+        validate_plan([{1: 2, "tool": "time"}])
