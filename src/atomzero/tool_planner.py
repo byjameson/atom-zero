@@ -10,6 +10,7 @@ small model can propose a plan later, but it cannot bypass this validator.
 """
 from __future__ import annotations
 
+import inspect
 import json
 from datetime import datetime, timezone
 
@@ -199,6 +200,9 @@ def _execute_step(session, step: dict):
         return {"expression": expression, "value": calculate(expression)}
     if tool == "search_docs":
         _check_safety(session, args["query"])
+        if "k" in args and "k" in inspect.signature(
+                session._search_docs).parameters:
+            return session._search_docs(args["query"], k=args["k"])
         return session._search_docs(args["query"])
     if tool == "evidence":
         docs = getattr(session, "docs", None)

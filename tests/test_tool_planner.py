@@ -220,3 +220,20 @@ def test_completing_a_missing_task_is_an_error():
     result = execute_plan(Session(), [
         {"tool": "task_complete", "args": {"id": 7}}], confirm=True)
     assert result["status"] == "error"
+
+
+def test_search_docs_forwards_k_when_supported():
+    from atomzero.tool_planner import execute_plan
+
+    class Session:
+        def __init__(self):
+            self.calls = []
+
+        def _search_docs(self, query, k=6):
+            self.calls.append((query, k))
+            return {"reply": "hits"}
+
+    session = Session()
+    execute_plan(session, [{"tool": "search_docs",
+                            "args": {"query": "warranty", "k": 1}}])
+    assert session.calls == [("warranty", 1)]
