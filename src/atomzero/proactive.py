@@ -960,10 +960,11 @@ def _reason_for_ack(session, state: dict, proactive_id: str,
     return ""
 
 
-def _record_ack(session, proactive_id="", action="shown", now=None) -> dict:
+def _record_ack(session, proactive_id="", action="shown", now=None,
+                config=None) -> dict:
     moment = _now_local(now)
     state = proactive_state(session)
-    candidate = build_candidate(session, now=moment)
+    candidate = build_candidate(session, now=moment, config=config)
     pid = str(proactive_id or candidate.get("proactive_id") or "")[:80]
     reason = _reason_for_ack(session, state, pid, candidate)[:80]
     stamp = _stamp(moment)
@@ -1027,6 +1028,6 @@ def next_tick(session, now=None, config=None, ack=False) -> dict:
     }
     if ack and decision["due"]:
         _record_ack(session, proactive_id=candidate["proactive_id"],
-                    action="shown", now=moment)
+                    action="shown", now=moment, config=cfg)
         result["acked"] = True
     return result

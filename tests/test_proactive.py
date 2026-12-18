@@ -476,3 +476,19 @@ def test_acking_the_same_message_twice_counts_once():
     p.ack(session, candidate["proactive_id"], now=now)
     p.ack(session, candidate["proactive_id"], now=now)
     assert p.proactive_state(session)["count"] == 1
+
+
+def test_ack_with_a_transient_config_records_the_reason():
+    from datetime import datetime, timedelta
+    from types import SimpleNamespace
+
+    from atomzero import proactive as p
+
+    session = SimpleNamespace(human=SimpleNamespace(data={}))
+    config = {"enabled": True}
+    now = datetime(2026, 11, 23, 12, 0)
+    p.next_tick(session, now=now, config=config, ack=True)
+    assert p.proactive_state(session)["last_reason"] == "check_in"
+    later = p.next_tick(session, now=now + timedelta(minutes=181),
+                       config=config)
+    assert later["blocked_by"] == "duplicate"
