@@ -91,9 +91,9 @@ def _due_bonus(record: dict, now: datetime) -> tuple[float, str | None]:
         return 0.0, None
     due, raw = earliest
     days = (due - now).total_seconds() / 86400.0
-    if days < 0:
+    if due.date() < now.date():
         return 2.0, f"overdue:{raw}"
-    if days <= 1:
+    if due.date() == now.date() or days <= 1:
         return 1.5, f"due:{raw}"
     if days <= 3:
         return 1.0, f"due:{raw}"

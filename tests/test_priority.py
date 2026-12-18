@@ -128,3 +128,18 @@ def test_agent_priority_answer_excludes_done_tasks() -> None:
     assert [row["value"] for row in agent.views()["done"]] == [
         "Kritik: upload the release gate"]
     agent.close()
+
+
+def test_a_task_due_today_is_not_overdue():
+    from datetime import datetime, timezone
+
+    from atomzero.priority import score_task
+
+    now = datetime(2026, 12, 9, 12, 0, tzinfo=timezone.utc)
+    today = score_task({"id": "t", "tags": ["due:2026-12-09"],
+                        "valid_from": ""}, now=now)
+    yesterday = score_task({"id": "t", "tags": ["due:2026-12-08"],
+                            "valid_from": ""}, now=now)
+    assert today["score"] == 3.5
+    assert today["reasons"] == ["due:2026-12-09"]
+    assert yesterday["score"] == 4.0
