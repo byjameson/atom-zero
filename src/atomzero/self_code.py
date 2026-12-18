@@ -76,8 +76,22 @@ def _suppression_marker(line: str) -> set[str] | bool | None:
     return kinds or True
 
 
-def _suppression_map(lines) -> dict[int, set[str] | bool]:
+def _suppression_map(lines, source: str = "") -> dict[int, set[str] | bool]:
     suppressions = {}
+    comments = None
+    if source:
+        try:
+            tokens = tokenize.generate_tokens(io.StringIO(source).readline)
+            comments = {token.start[0]: token.string for token in tokens
+                        if token.type == tokenize.COMMENT}
+        except (tokenize.TokenError, IndentationError, SyntaxError):
+            comments = None
+    if comments is not None:
+        for number, comment in comments.items():
+            marker = _suppression_marker(comment)
+            if marker is not None:
+                suppressions[number] = marker
+        return suppressions
     for number, line in enumerate(lines, start=1):
         marker = _suppression_marker(line)
         if marker is not None:
@@ -188,7 +202,7 @@ def audit_tree(root=".", max_per_kind=20) -> list[dict]:
         except (OSError, UnicodeDecodeError):
             continue
         lines = source.splitlines()
-        suppressions = _suppression_map(lines)
+        suppressions = _suppression_map(lines, source)
 
         if is_python:
             for finding in _ast_code_findings(rel, source, is_test=is_test):

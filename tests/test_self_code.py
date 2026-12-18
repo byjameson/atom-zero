@@ -214,3 +214,24 @@ def test_per_kind_cap_keeps_the_best_ranked_findings(tmp_path):
     findings = audit_tree(tmp_path, max_per_kind=2)
     assert [finding["path"] for finding in findings] == [
         "src/mod.py", "docs/notes.md"]
+
+
+def test_a_string_marker_does_not_suppress(tmp_path):
+    from atomzero.self_code import audit_tree
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "mod.py").write_text(
+        'NOTE = "# self-code: ignore"\n'
+        "subprocess.run(cmd, shell=True)\n", encoding="utf-8")
+    assert [finding["kind"] for finding in audit_tree(tmp_path)] == [
+        "shell_true"]
+
+
+def test_a_comment_marker_still_suppresses(tmp_path):
+    from atomzero.self_code import audit_tree
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "mod.py").write_text(
+        "subprocess.run(cmd, shell=True)  # self-code: ignore\n",
+        encoding="utf-8")
+    assert audit_tree(tmp_path) == []
