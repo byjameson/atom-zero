@@ -215,7 +215,9 @@ def _execute_step(session, step: dict):
         return {"id": tid, "text": args["text"]}
     if tool == "task_complete":
         completed = session.human.complete_task(args["id"])
-        return {"id": args["id"], "completed": bool(completed)}
+        if not completed:
+            raise ToolPlanError(f"task not found: {args['id']}")
+        return {"id": args["id"], "completed": True}
     if tool == "research":
         _check_safety(session, args["query"])
         return session._research(args["query"])

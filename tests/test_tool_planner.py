@@ -200,3 +200,23 @@ def test_plan_audit_trail_persists(tmp_path):
     second = AgentSession("audit", path)
     assert second.human.data["plan_runs"][-1]["tools"] == ["time"]
 
+
+
+def test_completing_a_missing_task_is_an_error():
+    from atomzero.tool_planner import execute_plan
+
+    class Human:
+        def __init__(self):
+            self.data = {"tasks": []}
+
+        def complete_task(self, tid):
+            return False
+
+    class Session:
+        def __init__(self):
+            self.human = Human()
+            self.safety = None
+
+    result = execute_plan(Session(), [
+        {"tool": "task_complete", "args": {"id": 7}}], confirm=True)
+    assert result["status"] == "error"
