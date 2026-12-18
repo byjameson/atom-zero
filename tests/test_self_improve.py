@@ -828,3 +828,24 @@ def test_an_invalid_ledger_is_not_written(tmp_path):
         run_loop(**args)
     assert ledger.read_text(encoding="utf-8") == before
     assert not (tmp_path / "scoreboard.jsonl").exists()
+
+
+def test_a_failed_rollback_is_reported(tmp_path, monkeypatch):
+    import atomzero.self_improve as si
+
+    args = _args(tmp_path)
+    args.update({"autonomous": True, "auto_merge": True,
+                 "test_command": [sys.executable, "-c", "pass"]})
+    real_run_tests = si.run_tests
+
+    def fake_run_tests(root, *a, **k):
+        if str(root) == str(args["repo_root"]):
+            return {"ok": False, "output": "boom"}
+        return real_run_tests(root, *a, **k)
+
+    monkeypatch.setattr(si, "run_tests", fake_run_tests)
+    monkeypatch.setattr(si, "_reset_hard", lambda *a, **k: False)
+    result = si.run_loop(**args)
+    assert result["status"] == "post_merge_failed"
+    assert "rolled_back_to" not in result
+    assert result["rollback_failed"]

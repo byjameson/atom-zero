@@ -665,8 +665,11 @@ def run_loop(
                 repo_root, command=test_command, timeout=test_timeout)
             result["post_merge_verification"] = post
             if post.get("ok") is not True:
-                result["rolled_back_to"] = merge.get("before", "")
-                _reset_hard(repo_root, merge.get("before", ""))
+                before = merge.get("before", "")
+                if _reset_hard(repo_root, before):
+                    result["rolled_back_to"] = before
+                else:
+                    result["rollback_failed"] = before
                 result["status"] = "post_merge_failed"
                 return result
         else:
