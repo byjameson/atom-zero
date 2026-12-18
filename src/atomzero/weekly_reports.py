@@ -44,7 +44,10 @@ class WeeklyReportArchive:
             raise WeeklyReportError(
                 f"cannot read weekly report index: {exc}") from exc
         if isinstance(data, dict):
-            data = data.get("reports", [])
+            if "reports" not in data:
+                raise WeeklyReportError(
+                    "weekly report index object must contain 'reports'")
+            data = data["reports"]
         if not isinstance(data, list):
             raise WeeklyReportError(
                 "weekly report index must be a JSON list")

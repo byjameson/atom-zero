@@ -387,3 +387,18 @@ def test_tags_are_stored_normalized(tmp_path):
     assert archive.list()[0]["tag"] == "work"
     assert archive.count(tag="work") == 1
     assert archive.count(tag="#Work") == 1
+
+
+def test_an_index_without_reports_is_rejected(tmp_path):
+    import json
+
+    import pytest
+
+    from atomzero.weekly_reports import WeeklyReportArchive, WeeklyReportError
+
+    index = tmp_path / "index.json"
+    original = json.dumps({"entries": [{"id": "w0001"}]})
+    index.write_text(original, encoding="utf-8")
+    with pytest.raises(WeeklyReportError):
+        WeeklyReportArchive(index)
+    assert index.read_text(encoding="utf-8") == original
