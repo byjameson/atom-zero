@@ -241,3 +241,13 @@ def test_stdout_and_stderr_are_not_glued(monkeypatch):
     monkeypatch.setattr(ev.subprocess, "run", lambda *a, **k: Done())
     output = ev.run_check({"kind": "pytest", "target": "tests/test_x.py"})["output"]
     assert output.splitlines() == ["FAILED test_x", "Traceback line"]
+
+
+def test_the_check_kind_is_case_insensitive():
+    import sys
+
+    from atomzero.evaluation import _command
+
+    command, _root = _command(
+        {"kind": "PYTEST", "target": "tests/test_priority.py"}, "")
+    assert command[:3] == [sys.executable, "-m", "pytest"]

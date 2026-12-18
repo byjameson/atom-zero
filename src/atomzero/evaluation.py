@@ -43,12 +43,13 @@ def parse_check(value: str) -> dict:
 def _command(check: dict, aisc_path: str,
              project_root: str | Path = ROOT) -> tuple[list[str], Path]:
     root = Path(project_root).expanduser().resolve()
-    if check["kind"] == "pytest":
+    kind = str(check.get("kind") or "").strip().lower()
+    if kind == "pytest":
         target = Path(check["target"])
         if not target.is_absolute():
             target = root / target
         return ([sys.executable, "-m", "pytest", str(target), "-q"], root)
-    if check["kind"] == "aisc":
+    if kind == "aisc":
         base = Path(aisc_path).expanduser().resolve() if aisc_path else root
         target = Path(check["target"])
         if not target.is_absolute():
