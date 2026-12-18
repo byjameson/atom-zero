@@ -49,3 +49,16 @@ def test_control_characters_are_rejected_everywhere():
         with pytest.raises(ValueError):
             add_teacher_note(docs, *args)
     add_teacher_note(docs, "t", "m", "topic", "line1\nline2")
+
+
+def test_the_answer_must_be_text():
+    import pytest
+
+    from atomzero.teacher_notes import add_teacher_note
+
+    docs = _Docs()
+    add_teacher_note(docs, "t", "m", "topic", b"real bytes")
+    assert any("real bytes" in note["text"] for note in docs.notes.values())
+    for value in (["a", "b"], 42):
+        with pytest.raises(ValueError):
+            add_teacher_note(docs, "t", "m", "topic", value)

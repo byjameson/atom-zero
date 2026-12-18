@@ -27,7 +27,13 @@ def add_teacher_note(docs, teacher, model, topic, answer,
     teacher = str(teacher or "manual").strip() or "manual"
     model = str(model or "").strip()
     topic = str(topic or "").strip()
-    answer = str(answer or "").strip()
+    if answer is None:
+        answer = ""
+    if isinstance(answer, bytes):
+        answer = answer.decode("utf-8", "replace")
+    elif not isinstance(answer, str):
+        raise ValueError("answer must be a string")
+    answer = answer.strip()
     source_url = str(source_url or "").strip()
     for label, value, limit in (
             ("teacher", teacher, MAX_TEACHER_LABEL),
