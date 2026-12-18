@@ -103,7 +103,7 @@ def _with_opener(reply: str, opener: str) -> str:
         return text
     if re.match(rf"{re.escape(word)}(?![\w'])", text, re.IGNORECASE):
         return text
-    return f"{word} \u2014 {text[0].lower() + text[1:] if text[:1].isupper() else text}"
+    return f"{word} \u2014 {text}"
 
 
 def route_format(user_text: str, reply: str) -> str:

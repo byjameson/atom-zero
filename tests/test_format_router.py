@@ -55,3 +55,11 @@ def test_empty_inputs_are_no_ops():
 
 def test_number_only_answers_even_when_the_model_is_empty():
     assert route_format("What is 7 times 8? Number only.", "") == "56"
+
+
+def test_the_opener_keeps_the_reply_case():
+    from atomzero.format_router import route_format
+
+    prompt = "Start with 'Sure'. Name a boat."
+    assert route_format(prompt, "I think a heron.") == "Sure — I think a heron."
+    assert route_format(prompt, "Paris is lovely.") == "Sure — Paris is lovely."
