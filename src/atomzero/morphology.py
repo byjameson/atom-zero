@@ -25,6 +25,14 @@ TURKISH_HINTS = frozenset({
     "neden", "nedir", "nerede", "olan", "olarak", "önce", "şey", "şu",
     "sonra", "yok",
 })
+
+# Closed-class words that only look like stem + suffix (kendi -> kend+i).
+_CLOSED_CLASS = frozenset({
+    "kendi", "şimdi", "hangi", "belki", "çünkü", "gibi",
+    "kadar", "sonra", "önce", "üzere", "ancak", "fakat", "nasıl",
+    "neden", "niçin", "sanki", "madem", "oysa", "yani", "hatta", "bile",
+    "dahi", "daha", "pek", "hani", "bari",
+})
 _SUFFIXES = tuple(sorted({
     "larında", "lerinde", "larından", "lerinden", "larının", "lerinin",
     "lardan", "lerden", "larda", "lerde", "ların", "lerin", "ları", "leri",
@@ -98,6 +106,8 @@ def skeleton(word: str) -> str:
                 value[len(dropped):]):
             value = dropped
             break
+    if value in _CLOSED_CLASS:
+        return value
     for _ in range(2):
         for suffix in _SUFFIXES:
             if not value.endswith(suffix):

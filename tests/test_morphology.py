@@ -46,3 +46,12 @@ def test_turkish_lower_folds_the_decomposed_dotted_i():
 
     decomposed = unicodedata.normalize("NFD", "\u0130LE")
     assert turkish_lower(decomposed) == "ile"
+
+
+def test_closed_class_words_are_not_stripped():
+    from atomzero.morphology import skeleton, variants
+
+    assert skeleton("kendi") == "kendi"
+    assert skeleton("kent") == "kent"
+    assert set(variants("kendi")) & set(variants("kent")) == set()
+    assert skeleton("hangi") == "hangi"
