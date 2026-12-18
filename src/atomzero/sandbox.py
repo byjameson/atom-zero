@@ -145,7 +145,11 @@ def _kill_process_tree(process) -> None:
 def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
     """Run one bounded command and return a content-light result."""
     if isinstance(command, str):
-        command = shlex.split(command, posix=False)
+        command = [
+            part[1:-1]
+            if len(part) >= 2 and part[0] == part[-1] and part[0] in "\"'"
+            else part
+            for part in shlex.split(command, posix=False)]
     if not isinstance(command, (list, tuple)) or not command:
         raise ValueError("command must be a non-empty list or string")
     try:

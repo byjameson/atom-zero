@@ -126,3 +126,14 @@ def test_run_command_cleans_its_temp_home():
     run_command([sys.executable, "-c", "pass"], cwd=".", timeout=10)
     after = {item for item in root.glob("atomzero-sandbox-home-*")}
     assert after - before == set()
+
+
+def test_string_commands_drop_the_outer_quotes():
+    import sys
+
+    from atomzero.sandbox import run_command
+
+    result = run_command(f'{sys.executable} -c "print(1)"', cwd=".",
+                         timeout=30)
+    assert result["ok"] is True
+    assert result["stdout"].strip() == "1"
