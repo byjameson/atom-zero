@@ -265,12 +265,23 @@ def run_job(spec: JobSpec, workdir: str | Path, *,
     merged_env = os.environ.copy()
     merged_env.update(spec.env)
     merged_env.update(env or {})
+    before = {
+        name: (sha256_file(root / name) if (root / name).is_file() else None)
+        for name in spec.outputs}
     started = _now()
     result = subprocess.run(
         spec.command, cwd=root, env=merged_env, text=True,
         capture_output=True, timeout=spec.timeout_s)
-    outputs = {name: sha256_file(root / name)
-               for name in spec.outputs if (root / name).is_file()}
+    outputs = {}
+    for name in spec.outputs:
+        path = root / name
+        if not path.is_file():
+            continue
+        digest = sha256_file(path)
+        if before.get(name) == digest:
+            # Unchanged from a previous run: not this run's result.
+            continue
+        outputs[name] = digest
     missing = [name for name in spec.outputs if name not in outputs]
     return JobReceipt(
         job_id=spec.job_id,

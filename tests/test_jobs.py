@@ -213,3 +213,16 @@ def test_verify_receipt_reports_an_unhashable_output_name():
     assert report["ok"] is False
     assert any("safe relative path" in problem
                for problem in report["problems"])
+
+
+def test_stale_outputs_are_not_attributed_to_the_run(tmp_path):
+    import sys
+
+    from atomzero.jobs import JobSpec, run_job
+
+    (tmp_path / "out.txt").write_text("old result", encoding="utf-8")
+    spec = JobSpec(job_id="j", command=[sys.executable, "-c", "pass"],
+                   image="img", outputs=["out.txt"])
+    receipt = run_job(spec, tmp_path)
+    assert receipt.status == "failed"
+    assert receipt.outputs == {}
