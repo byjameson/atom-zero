@@ -83,3 +83,10 @@ def test_an_abbreviation_does_not_end_a_sentence():
 
     reply = "Use e.g. a valve or a fuse."
     assert route_format("Summarize in one sentence.", reply) == reply
+
+
+def test_a_year_range_is_not_a_subtraction():
+    from atomzero.format_router import route_format
+
+    assert route_format(
+        "In 2020-2021, what is 10 times 2? Number only.", "20") == "20"

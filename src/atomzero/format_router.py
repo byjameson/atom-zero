@@ -59,8 +59,16 @@ def _arith(user_text: str) -> str | None:
     text = user_text
     for pattern, symbol in _WORD_OPS:
         text = pattern.sub(f" {symbol} ", text)
-    match = _EXPR.search(text)
-    if not match:
+    match = None
+    for candidate in _EXPR.finditer(text):
+        left_value = int(candidate.group(1))
+        right_value = int(candidate.group(3))
+        if (candidate.group(2) == "-" and 1000 <= left_value <= 2999
+                and 1000 <= right_value <= 2999):
+            continue  # a year range, not a subtraction
+        match = candidate
+        break
+    if match is None:
         return None
     if re.match(r"\s*[*+\-/xX]", text[match.end():]):
         # A longer expression follows: do not answer only its prefix.
