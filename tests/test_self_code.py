@@ -200,3 +200,17 @@ def test_audit_report_summary_and_json(tmp_path, capsys):
     assert main(["--root", str(tmp_path), "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["counts"] == {"todo_marker": 1}
+
+
+def test_per_kind_cap_keeps_the_best_ranked_findings(tmp_path):
+    from atomzero.self_code import audit_tree
+
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "src").mkdir()
+    (tmp_path / "docs" / "notes.md").write_text("TODO a\nTODO b\n",
+                                               encoding="utf-8")
+    (tmp_path / "src" / "mod.py").write_text("# TODO src\n",
+                                            encoding="utf-8")
+    findings = audit_tree(tmp_path, max_per_kind=2)
+    assert [finding["path"] for finding in findings] == [
+        "src/mod.py", "docs/notes.md"]

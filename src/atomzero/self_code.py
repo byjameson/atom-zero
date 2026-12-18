@@ -177,11 +177,7 @@ def audit_tree(root=".", max_per_kind=20) -> list[dict]:
         "dangerous_builtin", "todo_marker")}
 
     def add(finding: dict) -> None:
-        kind = finding["kind"]
-        if seen.get(kind, 0) >= max_per_kind:
-            return
         findings.append(finding)
-        seen[kind] = seen.get(kind, 0) + 1
 
     for path in _iter_files(base):
         rel = path.relative_to(base).as_posix()
@@ -230,7 +226,15 @@ def audit_tree(root=".", max_per_kind=20) -> list[dict]:
                 item["kind"], path, item["line"])
 
     findings.sort(key=rank)
-    return findings
+    capped: list[dict] = []
+    counts: dict[str, int] = {}
+    for item in findings:
+        kind = item["kind"]
+        if counts.get(kind, 0) >= max_per_kind:
+            continue
+        counts[kind] = counts.get(kind, 0) + 1
+        capped.append(item)
+    return capped
 
 
 def _tests_for(path: str) -> str:
