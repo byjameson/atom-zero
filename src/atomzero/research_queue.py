@@ -261,6 +261,7 @@ class ResearchQueue:
             raise ResearchQueueError("limit must be an integer") from exc
 
         selected: list[str] = []
+        run_ids: dict[str, str] = {}
         with self._lock:
             self._reload()
             for item in self.items:
@@ -269,6 +270,8 @@ class ResearchQueue:
                     item["status"] = "running"
                     item["started_at"] = _now()
                     item["error"] = ""
+                    item["run_id"] = str(time.time_ns())
+                    run_ids[str(item["id"])] = item["run_id"]
                     selected.append(str(item["id"]))
             try:
                 self._save()
@@ -347,6 +350,12 @@ class ResearchQueue:
                 with self._lock:
                     self._reload()
                     item = self._find(item_id)
+                    if item.get("run_id") != run_ids.get(item_id):
+                        # Another run owns this item now (it was recovered and
+                        # re-run); do not overwrite its result.
+                        results.append({"id": item_id, "status": "stale",
+                                        "sources": []})
+                        continue
                     if found:
                         item["status"] = "done"
                         item["error"] = ""

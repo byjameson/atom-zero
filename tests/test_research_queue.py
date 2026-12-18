@@ -240,3 +240,31 @@ def test_malformed_entries_are_rejected_not_dropped(tmp_path):
     with pytest.raises(ResearchQueueError):
         ResearchQueue(path)
     assert len(json.loads(path.read_text(encoding="utf-8"))) == 2
+
+
+def test_a_stale_run_does_not_overwrite_a_newer_one(tmp_path):
+    import json
+
+    from atomzero.research_queue import ResearchQueue
+
+    path = tmp_path / "queue.json"
+    first = ResearchQueue(path)
+    second = ResearchQueue(path)
+    item = first.add("Ankara")
+    first.approve(item["id"])
+
+    def fetcher(memory, topic, lang, pages):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data[0]["started_at"] = "2000-01-01T00:00:00"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        second.recover_stale_running(60)
+        second.run_approved(object(), fetcher=lambda *args: [
+            {"source": "https://x", "title": "Ankara", "chunks": 1,
+             "preview": "Ankara"}])
+        return []
+
+    rows = first.run_approved(object(), fetcher=fetcher)
+    assert rows[0]["status"] == "stale"
+    entry = first.list()[0]
+    assert entry["status"] == "done"
+    assert entry["sources"]
