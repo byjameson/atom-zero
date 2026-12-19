@@ -204,7 +204,12 @@
   lex-score hybrid 0.6333, semantic 1.0; 660 lex 0.8333 / JEPA 0.85 /
   lex-score hybrid 0.85, semantic 0.8167 vs 0.6833. Fixed lex-score hybrid
   w=0.5 is at/above lexical literal on all four slices (ties 300/500, +1
-  360/660); semantic hybrid at/above all four; title-view caveat remains. Lexical
+  360/660); semantic hybrid at/above all four; title-view caveat remains.
+  qmax_hn2_lit_v1 (qmax + K=2 literal-only hard negatives, dim128 400, loss
+  0.2967, overlap 0) gives literal ties at best (300 .6833/.6667/.6833;
+  500 1.0 saturated; 360 .6667/.5833/.65-.6667; 660 .8167/.7333/.8167)
+  with semantic JEPA .9333/.1.0/.8 strong; hard negatives did not add
+  literal gain. Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65

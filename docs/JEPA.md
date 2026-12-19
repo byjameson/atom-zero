@@ -894,6 +894,19 @@ raw JEPA alone ties/beats lexical on 360/660 but trails by one query on
 query on drifting slices, so this is a consistent small lead, not a large or
 fully robust capability claim.
 
+Adding literal-only hard negatives K=2 to query-max-window training
+(dim-128 400 steps, loss 0.2967,
+`models/jepa_docs_retrieval_300_winloss_qmax_hn2_lit_v1.pt`,
+`hard_negatives=2`, `hard_negatives_literal_only=true`, overlap 0 all four
+slices) does not add literal gains: 300..360 lex 0.6833, JEPA 0.6667,
+hybrids 0.6833 (tie), semantic 1.0; 500..560 lex/JEPA/hybrids all 1.0
+(saturated), semantic JEPA **0.9333** vs 0.65 (lex-score hybrid 0.8833,
+rank 0.8667, score 0.75); fresh 360..420 lex 0.6667, JEPA 0.5833, raw/score
+hybrids 0.6667 tie and rank/lex-score 0.65 below, semantic JEPA 1.0 vs
+0.9667; fresh 660..720 lex 0.8167, JEPA 0.7333, all hybrids 0.8167 tie,
+semantic JEPA 0.80 vs 0.6667. Literal remains at best tied with lexical, so
+this combination did not close the raw literal gap.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
