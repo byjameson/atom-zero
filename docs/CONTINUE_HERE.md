@@ -36,9 +36,11 @@
   over alpha 1.0..0.0) gives no consistent held-out gain and is recorded in
   `docs/JEPA.md` (`e86c549f`); the two-seed 2000-step SADL ablation is in
   `docs/JEPA.md` on both branches (`61e29b9d`).
-- Queue is empty; verified, still unfixed candidate for the next gate:
-  `relations` `extract_relations` raises `SourceNotFound` for a source past
-  the 5000-chunk scan window.
+- Queue: `v173` (`relations_source_window`, base `199f0cca`) is packaged and
+  verified (`replace_region == reference: True`, base hidden 1 failed / 1
+  passed, reference 2 passed, `tests/test_relations.py` 6 passed) and
+  validates `verdict: ok`; it is **unrun**. Verified still-unfixed candidates
+  after it: none recorded yet (mine the next defect).
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
