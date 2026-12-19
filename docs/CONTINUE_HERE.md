@@ -31,11 +31,13 @@
   calls 2, edits 1, diff 15): the edit added `_as_score(score)` before
   `_interpolate`; the reference fix is applied to `src/atomzero/calibrate.py`
   with tests in `tests/test_calibrate.py` (7 passed).
-- Queue is empty; verified unfixed candidates for the next gates:
+- Queue: `v176` (`calibrate_numpy_fit`, base `3fc80282`) is packaged and
+  verified (`replace_region == reference: True`, base hidden 1 failed / 1
+  passed, reference 2 passed, `tests/test_calibrate.py` 7 passed) and
+  validates `verdict: ok`; it is **unrun**. Remaining verified candidates:
   `contradictions` numeric_mismatch dropped under date/identifier conflicts,
   negative sign lost, `compare_sources` all-sources `max_claims` slice;
-  `calibrate` mapping length/empty validation, threshold rounding,
-  `fit_isotonic` numpy truthiness.
+  `calibrate` mapping length/empty validation, threshold rounding.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
