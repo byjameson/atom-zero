@@ -64,15 +64,24 @@
 - Queue: `v180` (`calibrate_mapping_validation`, base `b95caf6f`, package
   `112f0d2c`) is packaged and verified (base hidden 14 failed / 1 passed,
   reference 15 passed, `tests/test_calibrate.py` 11 passed) and validates
-  `verdict: ok`; **unrun** (Colab T4 endpoint loading, errs 19). `v181`
-  (`conversation_memory_cancel_target_type`, base `6a5faa52`, package
+  `verdict: ok`; **running now** on Colab T4 endpoint `idol-integration-keyboards-today.trycloudflare.com`.
+  `v181` (`conversation_memory_cancel_target_type`, base `6a5faa52`, package
   `fdb1bfe5`) is packaged and verified (base hidden 1 failed / 1 passed,
   reference 2 passed, targeted `tests/test_conversation_memory.py` 29
-  passed) and validates `verdict: ok`; **unrun**. Remaining verified
-  candidates: `contradictions` numeric mismatch dropped under
-  date/identifier conflicts; `agent_runner.run_packet` empty runner creating
-  a worktree; `calibrate` threshold validation. `mapping or
-  fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
+  passed) and validates `verdict: ok`; **unrun**. `v182`
+  (`agent_runner_empty_command`, base `68895e65`, package `def494c7`) is
+  packaged and verified (base hidden 1 failed / 1 passed, reference 2
+  passed, targeted `tests/test_agent_runner.py` 44 passed) and validates
+  `verdict: ok`; **unrun**. Remaining verified candidates:
+  `contradictions` numeric mismatch dropped under date/identifier conflicts;
+  `calibrate` threshold validation. `mapping or fit_isotonic(...)` also
+  treats `{}` as no mapping, a separate limitation.
+  JEPA hybrid weight sweep 0.3-0.7: semantic lex-score hybrid beats lexical
+  at every weight on 500/360/660 for both provenance checkpoints
+  (`winloss_fix_v1`, `fix256`); literal is mixed (500 ahead, 660 2 behind for
+  fix1, fix256 1-2 behind on 360/660 except tie at 0.7 on 660). Evaluator
+  query sampling now uses a local `random.Random(0)` independent of model
+  loading.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic

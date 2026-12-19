@@ -751,6 +751,25 @@ agree: title/query-max hybrid semantic gains reproduce on fresh slices
 behind on fresh 660..720; raw JEPA literal alone still trails lexical by 2-4
 queries on 300/500/660.
 
+Hybrid-weight sweep (0.3, 0.4, 0.5, 0.6, 0.7) on the provenance-recorded
+checkpoints with title-view + query-max-window (`probe_lexscore_grid.py`,
+local query RNG after model load): on 500..560, 360..420 and 660..720 the
+lexical-score hybrid beats lexical semantic at **every** weight for both
+dim-128 (`winloss_fix_v1`: 500 semantic 0.8333-0.9667 vs 0.6167; 360
+0.9833-1.0 vs 0.9667; 660 0.7833-0.85 vs 0.7167) and dim-256 (`fix256`: 500
+0.8833-0.95 vs 0.6167; 360 1.0 vs 0.9667; 660 0.8167-0.85 vs 0.7167).
+Literal behaviour is mixed rather than weight-tuned: dim-256 `fix256` literal
+beats lexical on 500..560 (0.95-0.9667 vs 0.9333) and 300..360 at weight 0.7
+(0.7667 vs 0.75), ties 300 at 0.3-0.6 (0.75 vs 0.75), but is 1 query behind
+on 360..420 (0.6833-0.70 vs 0.7167) and 2 behind on 660..720 until 0.7
+(0.7833-0.8167 vs 0.8167); dim-128 `fix1` beats 500 literal at all weights
+(0.95-0.9667 vs 0.9333), ties 300 at 0.6-0.7, beats 360 at 0.6-0.7, and is 2
+queries behind 660 at every weight (0.7833 vs 0.8167). Query sampling was
+also made independent of model loading by using a local `random.Random(0)`
+in the evaluator; that gives slightly different literal lexical baselines on
+some slices (e.g. 300: 0.75 vs 0.7333 before), so only same-run comparisons
+are valid.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

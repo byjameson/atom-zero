@@ -154,7 +154,6 @@ def main(argv=None) -> int:
                              "and keep the maximum")
     parser.add_argument("--allow-train-overlap", action="store_true")
     args = parser.parse_args(argv)
-    random.seed(0)
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
     embed, metadata = load_embedder(
         tokenizer, args.checkpoint, scoring=args.scoring)
@@ -174,12 +173,13 @@ def main(argv=None) -> int:
                 encoding="utf-8", errors="replace"))
         queries = []
         semantic = []
+        query_rng = random.Random(0)
         for path in paths:
             lines = [line.strip() for line in path.read_text(
                 encoding="utf-8", errors="replace").splitlines()
                 if len(line.strip()) > 60]
             if lines:
-                queries.append((random.choice(lines), str(path)))
+                queries.append((query_rng.choice(lines), str(path)))
                 topic = path.stem.replace("_", " ").replace("-", " ")
                 semantic.append((f"What is {topic} about?", str(path)))
 
