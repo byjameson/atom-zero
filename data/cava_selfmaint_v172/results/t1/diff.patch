@@ -1,0 +1,37 @@
+diff --git a/src/atomzero/defect_scan.py b/src/atomzero/defect_scan.py
+index 6752abe7..2d3b1528 100644
+--- a/src/atomzero/defect_scan.py
++++ b/src/atomzero/defect_scan.py
+@@ -45,20 +45,18 @@ def duplicate_dict_keys(source: str) -> list[dict]:
+     tree = ast.parse(source)
+     findings = []
+     for node in ast.walk(tree):
+-        if not isinstance(node, ast.Dict):
+-            continue
+-        seen = set()
+-        for key in node.keys:
+-            value = _dict_key_value(key) if key is not None else None
+-            if value is None:
+-                continue
+-            if value in seen:
+-                findings.append({
+-                    "kind": "duplicate_dict_key",
+-                    "line": node.lineno,
+-                    "key": value,
+-                })
+-            seen.add(value)
++        if isinstance(node, ast.Dict):
++            seen_keys = set()
++            for key in node.keys:
++                value = _dict_key_value(key) if key is not None else None
++                if value is None:
++                    continue
++                if value in seen_keys:
++                    findings.append({
++                        "kind": "duplicate_dict_key",
++                        "key": value
++                    })
++                seen_keys.add(value)
+     return findings
+ 
+ 

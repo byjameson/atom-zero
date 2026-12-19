@@ -44,13 +44,36 @@ def duplicate_dict_keys(source: str) -> list[dict]:
     """Return duplicate constant keys inside dict literals."""
     tree = ast.parse(source)
     findings = []
+    missing = object()
+
+    def key_value(node):
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            operand = node.operand
+            if (isinstance(operand, ast.Constant)
+                    and isinstance(operand.value, (int, float))
+                    and not isinstance(operand.value, bool)):
+                value = -operand.value
+            else:
+                return missing
+        elif isinstance(node, ast.Constant):
+            value = node.value
+        else:
+            return missing
+        try:
+            hash(value)
+        except TypeError:
+            return missing
+        return value
+
     for node in ast.walk(tree):
         if not isinstance(node, ast.Dict):
             continue
         seen = set()
         for key in node.keys:
-            value = _dict_key_value(key) if key is not None else None
-            if value is None:
+            if key is None:
+                continue
+            value = key_value(key)
+            if value is missing:
                 continue
             if value in seen:
                 findings.append({

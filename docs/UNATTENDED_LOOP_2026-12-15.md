@@ -1006,7 +1006,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`timeline_abbreviated_month`) passed (1/1): **87/146**. v169
 (`timeline_year_with_full_date`) failed (0/1): **87/147**. v170
 (`relations_path_per_type`) passed (1/1): **88/148**. v171
-(`proactive_ack_pending_reason`) failed (0/1): **88/149**.
+(`proactive_ack_pending_reason`) failed (0/1): **88/149**. v172
+(`defect_scan_negative_none_keys`) failed (0/1): **88/150**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

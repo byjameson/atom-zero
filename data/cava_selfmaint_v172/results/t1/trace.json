@@ -1,0 +1,66 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "uplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {-1: 'a', -1: 'b'}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:5: AssertionError\n_____________________ test_none_key_duplicate_is_reported _____________________\n\n    def test_none_key_duplicate_is_reported():\n        from atomzero.defect_scan import duplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {None: 1, None: 2}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_negative_constant_key_duplicate_is_reported\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_none_key_duplicate_is_reported\n2 failed, 1 passed in 0.57s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "    source = 'X = {1: 1, 2: 2, 3: 3}\\n'\n    assert duplicate_dict_keys(source) == []\n\n\nCurrent Code:\n```python\ndef duplicate_dict_keys(source):\n    # ... (existing code)\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Dict):\n            for key, _ in node.keys:\n                if isinstance(key, ast.Constant) and key.value is not None:\n                    if key.value in seen_keys:\n                        findings.append({\n                            \"kind\": \"duplicate_dict_key\",\n                            \"key\": key.value\n                        })\n                    seen_keys.add(key.value)\n    return findings\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `duplicate_dict_keys` function must be updated to handle `ast.UnaryOp` nodes for negative numeric constants and treat `None` as a valid key to check for duplicates. The key edge cases include ensuring that computed keys and unique literals are not falsely flagged as duplicates, while correctly identifying duplicates of negative numeric constants and `None`. The function should also maintain its existing behavior for other types of keys."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/defect_scan.py",
+      "name": "duplicate_dict_keys",
+      "raw": "```python\n```python\ndef duplicate_dict_keys(source: str) -> list[dict]:\n    \"\"\"Return duplicate constant keys inside dict literals.\"\"\"\n    tree = ast.parse(source)\n    findings = []\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Dict):\n            seen_keys = set()\n            for key in node.keys:\n                value = _dict_key_value(key) if key is not None else None\n                if value is None:\n                    continue\n                if value in seen_keys:\n                    findings.append({\n                        \"kind\": \"duplicate_dict_key\",\n                        \"key\": value\n                    })\n                seen_keys.add(value)\n    return findings\n\ndef _dict_key_value(key):\n    if isinstance(key, ast.Constant):\n        return key.value\n    elif isinstance(key, ast.UnaryOp) and isinstance(key.operand, ast.Constant):\n        if isinstance(key.op, ast.USub):\n            return -key.operand.value\n    return None\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/defect_scan.py",
+      "name": "duplicate_dict_keys",
+      "passed": false,
+      "output": "uplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {-1: 'a', -1: 'b'}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:5: AssertionError\n_____________________ test_none_key_duplicate_is_reported _____________________\n\n    def test_none_key_duplicate_is_reported():\n        from atomzero.defect_scan import duplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {None: 1, None: 2}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_negative_constant_key_duplicate_is_reported\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_none_key_duplicate_is_reported\n2 failed, 1 passed in 0.63s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace",
+      "path": "src/atomzero/defect_scan.py",
+      "name": "duplicate_dict_keys",
+      "raw": " No prose, no shell commands, no tests, no import lines.\n```python\n```python\ndef duplicate_dict_keys(source: str) -> list[dict]:\n    \"\"\"Return duplicate constant keys inside dict literals.\"\"\"\n    tree = ast.parse(source)\n    findings = []\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Dict):\n            seen_keys = set()\n            for key in node.keys:\n                value = _dict_key_value(key) if key is not None else None\n                if value is None:\n                    continue\n                if value in seen_keys:\n                    findings.append({\n                        \"kind\": \"duplicate_dict_key\",\n                        \"key\": value\n                    })\n                seen_keys.add(value)\n    return findings\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace",
+      "path": "src/atomzero/defect_scan.py",
+      "name": "duplicate_dict_keys",
+      "error": "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "uplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {-1: 'a', -1: 'b'}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:5: AssertionError\n_____________________ test_none_key_duplicate_is_reported _____________________\n\n    def test_none_key_duplicate_is_reported():\n        from atomzero.defect_scan import duplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {None: 1, None: 2}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_negative_constant_key_duplicate_is_reported\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_none_key_duplicate_is_reported\n2 failed, 1 passed in 0.54s\n",
+      "tests_passed": 1,
+      "tests_failed": 2
+    }
+  ],
+  "plan": "    source = 'X = {1: 1, 2: 2, 3: 3}\\n'\n    assert duplicate_dict_keys(source) == []\n\n\nCurrent Code:\n```python\ndef duplicate_dict_keys(source):\n    # ... (existing code)\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Dict):\n            for key, _ in node.keys:\n                if isinstance(key, ast.Constant) and key.value is not None:\n                    if key.value in seen_keys:\n                        findings.append({\n                            \"kind\": \"duplicate_dict_key\",\n                            \"key\": key.value\n                        })\n                    seen_keys.add(key.value)\n    return findings\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `duplicate_dict_keys` function must be updated to handle `ast.UnaryOp` nodes for negative numeric constants and treat `None` as a valid key to check for duplicates. The key edge cases include ensuring that computed keys and unique literals are not falsely flagged as duplicates, while correctly identifying duplicates of negative numeric constants and `None`. The function should also maintain its existing behavior for other types of keys.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/defect_scan.py",
+      "name": "duplicate_dict_keys"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "uplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {-1: 'a', -1: 'b'}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:5: AssertionError\n_____________________ test_none_key_duplicate_is_reported _____________________\n\n    def test_none_key_duplicate_is_reported():\n        from atomzero.defect_scan import duplicate_dict_keys\n    \n        findings = duplicate_dict_keys(\"X = {None: 1, None: 2}\\n\")\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests\\test_prepared_defect_scan_negative_none_keys_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_negative_constant_key_duplicate_is_reported\nFAILED tests/test_prepared_defect_scan_negative_none_keys_t1.py::test_none_key_duplicate_is_reported\n2 failed, 1 passed in 0.54s\n",
+    "tests_passed": 1,
+    "tests_failed": 2
+  }
+}

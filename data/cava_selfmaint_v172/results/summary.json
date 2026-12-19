@@ -1,0 +1,40 @@
+{
+  "gate": "cava_selfmaint_v172",
+  "base_commit": "e25a8281",
+  "started_at": "2026-12-19T17:53:42",
+  "wall_seconds": 144.4,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 128.9,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: no-op guard: returned body is identical to the current function; change the failing condition instead of copying it"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_defect_scan_negative_none_keys_t1.py -q",
+      "targets": [
+        "--replace",
+        "src/atomzero/defect_scan.py:duplicate_dict_keys",
+        "--contract",
+        "Report duplicate negative numeric constant keys and duplicate None keys in dict literals; computed keys and unique literals must stay clean."
+      ],
+      "diff_lines": 37,
+      "trace": "data\\cava_selfmaint_v172\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
