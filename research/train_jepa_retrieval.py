@@ -42,6 +42,36 @@ def embed(model, tokenizer, texts, device):
     return latents.mean(dim=(1, 2))
 
 
+def same_source_mask(sources, device):
+    """True where two batch entries come from the same source document."""
+    if not sources:
+        return torch.zeros(0, 0, dtype=torch.bool, device=device)
+    return torch.tensor(
+        [[left == right for right in sources] for left in sources],
+        dtype=torch.bool, device=device)
+
+
+def append_hard_negatives(queries, sources, memory, cache,
+                          count, k=8):
+    """Return extra lexical hard-negative (text, source) pairs per query."""
+    if count <= 0 or memory is None:
+        return [], []
+    texts, owners = [], []
+    for query, source in zip(queries, sources):
+        cached = cache.get(query)
+        if cached is None:
+            hits = memory.search(query, k=max(k, count * 3 + 2))
+            cached = [(hit.get("source", ""), hit.get("chunk", ""))
+                      for hit in hits
+                      if hit.get("source") and hit.get("source") != source
+                      and hit.get("chunk")]
+            cache[query] = cached
+        for item_source, chunk in cached[:count]:
+            texts.append(chunk)
+            owners.append(item_source)
+    return texts, owners
+
+
 def encode_windows(model, tokenizer, texts, device, stride=16):
     """Encode every 32-token window, returning (vectors, owners)."""
     windows = []
@@ -100,6 +130,9 @@ def main(argv=None) -> int:
                         help="score each document by its best-matching "
                              "32-token window in InfoNCE, matching max-window "
                              "evaluation; implies chunk_windows metadata")
+    parser.add_argument("--hard-negatives", type=int, default=0,
+                        help="append K lexical-search hard-negative chunks "
+                             "per query as extra InfoNCE columns")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
 
@@ -108,6 +141,12 @@ def main(argv=None) -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
     from atomzero.doc_memory import _chunks
+    memory = None
+    hard_cache = {}
+    if args.hard_negatives > 0:
+        import tempfile
+        from atomzero.doc_memory import DocMemory
+        memory = DocMemory(Path(tempfile.mkdtemp()) / "train_docs.db")
     lines_by_doc = []
     for path in sorted((ROOT / "docs").glob("*.md"))[:args.limit_docs]:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -115,7 +154,10 @@ def main(argv=None) -> int:
                  if len(line.strip()) > 60]
         if len(lines) >= 2:
             lead = " ".join(text.split("\n\n")[0].split())
-            lines_by_doc.append((path.stem, lines, lead, _chunks(text)))
+            lines_by_doc.append((path.stem, lines, lead, _chunks(text),
+                                 str(path), text))
+            if memory is not None:
+                memory.add_text(str(path), text, title=path.stem)
     if len(lines_by_doc) < 8:
         raise SystemExit("not enough documents with long lines")
     model = SentenceJEPA(tokenizer.get_vocab_size(), args.dim, args.heads,
@@ -126,7 +168,7 @@ def main(argv=None) -> int:
         picked = [random.choice(lines_by_doc) for _ in range(args.batch)]
         queries = []
         semantic = []
-        for stem, lines, _lead, _chunks_list in picked:
+        for stem, lines, _lead, _chunks_list, _source, _text in picked:
             if random.random() < 0.5:
                 topic = stem.replace("_", " ")
                 queries.append(random.choice((
@@ -140,7 +182,8 @@ def main(argv=None) -> int:
                 queries.append(random.choice(lines))
                 semantic.append(False)
         positives = []
-        for line, is_topic, (_stem, lines, lead, chunks_list) in zip(
+        for line, is_topic, (_stem, lines, lead, chunks_list,
+                             _source, _text) in zip(
                 queries, semantic, picked):
             if args.topic_positive and is_topic and lead:
                 positives.append(lead)
@@ -155,16 +198,30 @@ def main(argv=None) -> int:
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
             positives.append(other)
+        sources = [item[0] for item in picked]
+        extra_texts, extra_sources = append_hard_negatives(
+            queries, [item[4] for item in picked], memory, hard_cache,
+            args.hard_negatives) if args.hard_negatives else ([], [])
+        column_texts = positives + extra_texts
+        column_sources = sources + extra_sources
         target = torch.arange(len(queries), device=device)
+        same_source = torch.tensor(
+            [[left == right for right in column_sources] for left in sources],
+            dtype=torch.bool, device=device)
+        confirm = torch.zeros(
+            len(queries), len(column_texts), dtype=torch.bool,
+            device=device)
+        confirm[target, target] = True
+        shared_source = same_source & ~confirm
         if args.window_loss:
             query_vectors = F.normalize(
                 embed_windows(model, tokenizer, queries, device), dim=-1)
             raw_vectors, owners = encode_windows(
-                model, tokenizer, positives, device)
+                model, tokenizer, column_texts, device)
             window_vectors = F.normalize(raw_vectors, dim=-1)
             totals = torch.zeros(
-                len(queries), raw_vectors.shape[-1], device=device)
-            counts = torch.zeros(len(queries), 1, device=device)
+                len(column_texts), raw_vectors.shape[-1], device=device)
+            counts = torch.zeros(len(column_texts), 1, device=device)
             totals.index_add_(0, owners, raw_vectors)
             counts.index_add_(
                 0, owners, torch.ones(len(raw_vectors), 1, device=device))
@@ -172,17 +229,17 @@ def main(argv=None) -> int:
                 totals / counts.clamp_min(1), dim=-1)
             similarities = query_vectors @ window_vectors.T
             doc_scores = torch.full(
-                (len(queries), len(queries)), float("-inf"), device=device)
+                (len(queries), len(column_texts)),
+                float("-inf"), device=device)
             doc_scores = doc_scores.scatter_reduce(
                 1, owners.unsqueeze(0).expand(len(queries), -1),
                 similarities, reduce="amax", include_self=True)
-            logits = doc_scores / args.temperature
+            logits = (doc_scores / args.temperature).masked_fill(
+                shared_source, float("-inf"))
             loss = (F.cross_entropy(logits, target)
-                    + 0.1 * sigreg(torch.cat([query_vectors,
-                                              mean_vectors])))
-            without_diagonal = logits.masked_fill(
-                torch.eye(len(queries), dtype=torch.bool, device=device),
-                float("-inf"))
+                    + 0.1 * sigreg(torch.cat([
+                        query_vectors, mean_vectors[:len(queries)]])))
+            without_diagonal = logits.masked_fill(confirm, float("-inf"))
             hardest = without_diagonal.argmax(dim=1)
             margin = F.relu(
                 doc_scores[target, hardest]
@@ -194,15 +251,16 @@ def main(argv=None) -> int:
             query_vectors = F.normalize(
                 embedder(model, tokenizer, queries, device), dim=-1)
             positive_vectors = F.normalize(
-                embedder(model, tokenizer, positives, device), dim=-1)
-            logits = query_vectors @ positive_vectors.T / args.temperature
+                embedder(model, tokenizer, column_texts, device), dim=-1)
+            logits = (query_vectors @ positive_vectors.T
+                      / args.temperature).masked_fill(
+                          shared_source, float("-inf"))
             loss = (F.cross_entropy(logits, target)
-                    + 0.1 * sigreg(torch.cat([query_vectors,
-                                             positive_vectors])))
+                    + 0.1 * sigreg(torch.cat([
+                        query_vectors,
+                        positive_vectors[:len(queries)]])))
             # Hard-negative mining: push away the most similar wrong document.
-            without_diagonal = logits.masked_fill(
-                torch.eye(len(queries), dtype=torch.bool, device=device),
-                float("-inf"))
+            without_diagonal = logits.masked_fill(confirm, float("-inf"))
             hardest = without_diagonal.argmax(dim=1)
             margin = F.relu(
                 (query_vectors * positive_vectors[hardest]).sum(dim=-1)
@@ -215,6 +273,8 @@ def main(argv=None) -> int:
         last = float(loss.detach())
         if step % 200 == 0:
             print(f"step {step:4d} loss {last:.4f}", flush=True)
+    if memory is not None:
+        memory.close()
     metadata = {
         "kind": "sentence_jepa_retrieval",
         "objective": "info_nce",
@@ -230,6 +290,8 @@ def main(argv=None) -> int:
         "literal_chunk": bool(args.literal_chunk),
         "chunk_windows": bool(args.window_embed or args.window_loss),
         "window_loss": bool(args.window_loss),
+        "hard_negatives": int(args.hard_negatives),
+        "same_source_masked": True,
         "final_loss": round(last, 4),
         "tokenizer": "data/chat_en_bpe8k.json",
     }
