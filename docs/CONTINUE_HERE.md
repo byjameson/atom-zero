@@ -167,7 +167,14 @@
   all four slices) with title-view+query-max: 300 lex-score hybrid 0.75/1.0;
   500 JEPA 0.90/0.9167, hybrid 0.9667/0.90; fresh 360 JEPA 0.65/1.0, hybrid
   0.6667/1.0; fresh 660 JEPA 0.80/0.8833, hybrid 0.85/0.8333 vs lexical
-  0.7333 (literal 1 query behind).
+  0.7333 (literal 1 query behind). Fixed literal-only K=2 hard-negative run
+  (`models/jepa_docs_retrieval_300_winloss_fix_hn2_lit_v1.pt`, dim128 400
+  steps, loss 0.5443, overlap 0 all slices) with title+query-max on drifted
+  corpus: 300 lex 0.65 / JEPA 0.5833 / literal hybrids 0.6333-0.6667;
+  500 lex 0.9833 / JEPA 0.9167 / literal hybrids 0.9833, semantic JEPA
+  0.9667 vs 0.65; 360 lex 0.6333 / JEPA 0.6 / literal 0.6167-0.6333, semantic
+  1.0 vs 0.9667; 660 lex 0.8333 / JEPA 0.8 / literal 0.8333-0.8667, semantic
+  0.85 vs 0.7. Literal gap not closed; semantic gains preserved.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

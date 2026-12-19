@@ -770,6 +770,22 @@ in the evaluator; that gives slightly different literal lexical baselines on
 some slices (e.g. 300: 0.75 vs 0.7333 before), so only same-run comparisons
 are valid.
 
+The fixed literal-only hard-negative K=2 run (`--hard-negatives 2
+--hard-negatives-literal-only`, dim-128 400 steps, loss 0.5443,
+`models/jepa_docs_retrieval_300_winloss_fix_hn2_lit_v1.pt`, training
+sources recorded, overlap 0 on all four slices) does not close the literal
+gap after the semantic-row masking fix and raw SIGReg. On the drifted
+current corpus (a new RESULT doc shifts slices) with title-view +
+query-max-window: 300..360 lexical 0.65, JEPA 0.5833, literal hybrids
+0.6333-0.6667, semantic lexical 1.0 = JEPA 1.0; 500..560 lexical 0.9833,
+JEPA 0.9167, literal hybrids 0.9833 (tie), semantic JEPA **0.9667** and
+lex-score hybrid 0.9 vs lexical 0.65; fresh 360..420 lexical 0.6333, JEPA
+0.6, literal hybrids 0.6167-0.6333, semantic JEPA 1.0 vs 0.9667; fresh
+660..720 lexical 0.8333, JEPA 0.8, literal raw/rank/score 0.8333 and
+lex-score 0.8667 (one query ahead), semantic JEPA 0.85 and lex-score 0.8167
+vs lexical 0.7. Literal still does not show broad JEPA superiority; K=2
+hard negatives mainly preserved the semantic gains.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
