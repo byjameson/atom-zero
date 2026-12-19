@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests\\test_prepared_calibrate_numpy_fit_t1.py:8: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nscores = array([0.1, 0.2, 0.3]), labels = array([0, 0, 1])\n\n    def fit_isotonic(scores, labels) -> dict:\n        \"\"\"Fit a monotonic score -> probability map with PAVA.\n    \n        Returns ``{\"x_thresholds\": [...], \"y_thresholds\": [...]}``. The map uses\n        the sorted unique scores as x thresholds and the pooled means as y values.\n        \"\"\"\n        if len(scores) != len(labels):\n            raise ValueError(\"scores and labels must have equal length\")\n>       if not scores:\nE       ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()\n\nsrc\\atomzero\\calibrate.py:71: ValueError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_calibrate_numpy_fit_t1.py::test_fit_isotonic_accepts_numpy_arrays\n1 failed, 1 passed in 0.87s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    with pytest.raises(ValueError):\n        fit_isotonic(np.array([]), np.array([]))\n\n\nCurrent Code:\n```python\ndef fit_isotonic(scores, labels):\n    if len(scores) != len(labels):\n        raise ValueError(\"Scores and labels must have the same length.\")\n    if not scores:\n        raise ValueError(\"Scores cannot be empty.\")\n    # ... rest of the function\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `fit_isotonic` function should use a length check instead of truthiness to handle NumPy array inputs correctly. This change will ensure that the function can process multi-element NumPy arrays without raising a `ValueError`. The key edge cases include handling empty inputs, which must still raise a `ValueError`, and ensuring that the function works correctly with both list and NumPy array inputs."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/calibrate.py",
+      "class_name": "",
+      "name": "fit_isotonic",
+      "selector": "find:if not scores:",
+      "raw": " The block must contain ONLY the replacement statements for the\nselected code region. Do NOT return a function or class definition and do NOT\ndefine helper functions; reuse module-level helpers shown in the prompt. No prose,\nno shell commands, no tests. When the issue requires an invalid or missing-value\nfallback, catch ValueError and TypeError inside the replacement statements and\nreturn the exact fallback value; never emit a helper def for parsing. Initialize\neach variable inside the block before use; never read a variable before its\nfirst assignment.\n``` ```python\n```python\nif len(scores) == 0:\n    raise ValueError(\"at least one sample is required\")\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/calibrate.py",
+      "class_name": "",
+      "name": "fit_isotonic",
+      "selector": "lines:71:72",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.62s\n"
+    }
+  ],
+  "plan": "    with pytest.raises(ValueError):\n        fit_isotonic(np.array([]), np.array([]))\n\n\nCurrent Code:\n```python\ndef fit_isotonic(scores, labels):\n    if len(scores) != len(labels):\n        raise ValueError(\"Scores and labels must have the same length.\")\n    if not scores:\n        raise ValueError(\"Scores cannot be empty.\")\n    # ... rest of the function\n```\n\nWhat must change, which function(s) or method(s) implement it, and the key edge cases?\n\nThe `fit_isotonic` function should use a length check instead of truthiness to handle NumPy array inputs correctly. This change will ensure that the function can process multi-element NumPy arrays without raising a `ValueError`. The key edge cases include handling empty inputs, which must still raise a `ValueError`, and ensuring that the function works correctly with both list and NumPy array inputs.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/calibrate.py",
+      "class_name": "",
+      "name": "fit_isotonic",
+      "selector": "lines:71:72"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.59s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

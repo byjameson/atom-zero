@@ -26,15 +26,17 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Gate tally: **89/153**. `v175` (`calibrate_predict_finite`, base
-  `51860708`, package `8085ade0`) **passed 1/1** on 2026-12-19 (task 73.1 s,
-  calls 2, edits 1, diff 15): the edit added `_as_score(score)` before
-  `_interpolate`; the reference fix is applied to `src/atomzero/calibrate.py`
-  with tests in `tests/test_calibrate.py` (7 passed).
-- Queue: `v176` (`calibrate_numpy_fit`, base `3fc80282`) is packaged and
-  verified (`replace_region == reference: True`, base hidden 1 failed / 1
-  passed, reference 2 passed, `tests/test_calibrate.py` 7 passed) and
-  validates `verdict: ok`; it is **unrun**. Remaining verified candidates:
+- Gate tally: **90/154**. `v176` (`calibrate_numpy_fit`, base `3fc80282`,
+  package `10b5333d`) **passed 1/1** on 2026-12-19 (task 96.6 s, calls 2,
+  edits 1, diff 13): the edit replaced `if not scores:` with
+  `if len(scores) == 0:`; the reference fix is applied to
+  `src/atomzero/calibrate.py` with tests in `tests/test_calibrate.py` (9
+  passed). JEPA: dim-256 literal-chunk + window-embed retrieval
+  (`models/jepa_docs_retrieval_300_literal_dim256.pt`) reaches held-out
+  literal 0.3667 / semantic 0.8667 on 300..360 and literal 0.6167 /
+  semantic 0.4333 on 500..560 (lexical 0.7167/1.0 and 0.9833/0.5833) - best
+  JEPA literal so far, lexical still ahead.
+- Queue is empty; verified unfixed candidates for the next gates:
   `contradictions` numeric_mismatch dropped under date/identifier conflicts,
   negative sign lost, `compare_sources` all-sources `max_claims` slice;
   `calibrate` mapping length/empty validation, threshold rounding.

@@ -68,7 +68,7 @@ def fit_isotonic(scores, labels) -> dict:
     """
     if len(scores) != len(labels):
         raise ValueError("scores and labels must have equal length")
-    if not scores:
+    if len(scores) == 0:
         raise ValueError("at least one sample is required")
     grouped = {}
     for score, label in zip(scores, labels):
