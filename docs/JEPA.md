@@ -620,6 +620,25 @@ checkpoint lifts `docs[500:560]` literal to 0.4667 but drops its semantic to
 objective learns title-to-document semantics on a new document family but has
 not solved literal or cross-family retrieval yet.
 
+## SADL ablation (first step-probe run)
+
+`research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every
+JEPA step: hidden = encoder states H, endpoint = predicted latents Z, demand
+D(Z) = SIGReg(Z) with D(0) = SIGReg(zeros), supply over excitation and
+transmission. Every run also reports `collapse_metrics`. At 800 steps, seed 0,
+depth 4 (14.38M parameters, RTX 3050):
+
+| run | final loss | hidden_std | eff. rank | energy frac. | mean cosine | depth 4 | depth 8 | seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| JEPA, no SADL | 4.545 | 0.647 | 4.19 | 0.858 | 0.139 | 0.084 | 0.0723 | 76.9 |
+| JEPA + SADL 0.1 | 4.598 | 0.780 | 18.27 | 0.840 | 0.159 | 0.107 | 0.0664 | 132.3 |
+
+SADL raises the encoder effective rank 4.4x (4.2 to 18.3) and lifts depth-4
+accuracy from 0.084 to 0.107, while depth-8 stays at chance (0.066 vs 0.072);
+one seed and 800 steps is only a collapse-diagnostic positive sign, not a
+capability result. The SADL run also takes 1.7x longer per step because the
+demand readout is recomputed twice per step.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.
