@@ -64,12 +64,14 @@
 - Queue: `v180` (`calibrate_mapping_validation`, base `b95caf6f`, package
   `112f0d2c`) is packaged and verified (base hidden 14 failed / 1 passed,
   reference 15 passed, `tests/test_calibrate.py` 11 passed) and validates
-  `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
-  numeric mismatch dropped under date/identifier conflicts; `calibrate`
-  threshold validation; Cava agent verified candidates
-  `agent_runner.run_packet` empty runner creating a worktree and
-  `ConversationMemory._match_active` explicit cancel target type overridden by
-  lexical overlap (both probe-verified by subagent). `mapping or
+  `verdict: ok`; **unrun** (Colab T4 endpoint loading, errs 19). `v181`
+  (`conversation_memory_cancel_target_type`, base `6a5faa52`, package
+  `fdb1bfe5`) is packaged and verified (base hidden 1 failed / 1 passed,
+  reference 2 passed, targeted `tests/test_conversation_memory.py` 29
+  passed) and validates `verdict: ok`; **unrun**. Remaining verified
+  candidates: `contradictions` numeric mismatch dropped under
+  date/identifier conflicts; `agent_runner.run_packet` empty runner creating
+  a worktree; `calibrate` threshold validation. `mapping or
   fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
@@ -149,6 +151,12 @@
   blends hit `rerank_score` with JEPA cosine and adds `hybrid_score`;
   `DocMemory.search` pre-fills lexical `rerank_score` before a hybrid active
   reranker; test_jepa_doc_memory.py integration; JEPA tests 23 passed.
+  Provenance-recorded dim-256 fixed trainer (800 steps, loss 0.012,
+  `models/jepa_docs_retrieval_300_winloss_fix_dim256_800.pt`, overlap 0 on
+  all four slices) with title-view+query-max: 300 lex-score hybrid 0.75/1.0;
+  500 JEPA 0.90/0.9167, hybrid 0.9667/0.90; fresh 360 JEPA 0.65/1.0, hybrid
+  0.6667/1.0; fresh 660 JEPA 0.80/0.8833, hybrid 0.85/0.8333 vs lexical
+  0.7333 (literal 1 query behind).
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

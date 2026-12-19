@@ -728,6 +728,29 @@ through `DocMemory.search`. JEPA-related tests:
 `test_jepa_rerank.py`, `test_jepa_eval_helpers.py`,
 `test_jepa_retrieval_train.py`, `test_jepa_doc_memory.py` -> 23 passed.
 
+Provenance-recorded dim-256 fixed trainer checkpoint
+(`--window-loss --dim 256 --heads 8 --steps 800`, loss 0.0120,
+`models/jepa_docs_retrieval_300_winloss_fix_dim256_800.pt`,
+`training_sources` recorded, `train_eval_overlap: 0` on all four slices)
+with `--title-view --query-max-window`:
+
+| slice | lex lit / sem | JEPA lit / sem | lex-score hybrid lit / sem |
+|---|---:|---:|---:|
+| 300..360 | 0.7333 / 1.0 | 0.7333 / 1.0 | 0.75 / 1.0 |
+| 500..560 | 0.95 / 0.6 | 0.90 / 0.9167 | 0.9667 / 0.90 |
+| fresh 360..420 | 0.6333 / 0.9667 | 0.65 / 1.0 | 0.6667 / 1.0 |
+| fresh 660..720 | 0.8667 / 0.7333 | 0.80 / 0.8833 | 0.85 / 0.8333 |
+
+Rank hybrid tracks the same pattern on 500..560 (0.9667 literal / 0.8833
+semantic) and fresh 360..420 (0.6667 / 0.9833). On fresh 660..720 literal raw
+hybrid ties lexical (0.8667), lex-score/score hybrids are 0.85 (one query
+behind) and rank is 0.8167 (three behind); semantic hybrids 0.7833-0.8333
+beat lexical 0.7333. Thus the dim-128 and dim-256 provenance-recorded runs
+agree: title/query-max hybrid semantic gains reproduce on fresh slices
+(500/360/660), while literal hybrid is parity on 300/500/360 and slightly
+behind on fresh 660..720; raw JEPA literal alone still trails lexical by 2-4
+queries on 300/500/660.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
