@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **91/161** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **91/162** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -90,12 +90,17 @@
   validation in `threshold_report`; hidden passed. Reference fix applied to
   `src/atomzero/calibrate.py` with the 10 hidden cases in
   `tests/test_calibrate.py` (36 passed); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V183.md`).
-- Queue: `v184` (`contradictions_measure_conflict_guard`, base `487ffc5b`,
-  package `652ecd9a`) is packaged and verified (base hidden 2 failed / 1
-  passed, reference 3 passed, `tests/test_contradictions.py` 12 passed) and
-  validates `verdict: ok`; **unrun**. `mapping or fit_isotonic(...)` also
-  treats `{}` as no mapping, a separate limitation.
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V183.md`). v184
+  `contradictions_measure_conflict_guard`, base `487ffc5b`, package
+  `652ecd9a`, failed **0/1**: task 333.7 s, calls 5, edits 4, diff 38;
+  partial edits on both functions and two no-op-guard repairs, final hidden
+  2 passed / 1 failed. Reference fix applied to
+  `src/atomzero/contradictions.py` with 3 tests in
+  `tests/test_contradictions.py` (29 passed across contradictions + claims +
+  contradiction_regression); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V184.md`).
+- Queue is empty. `mapping or fit_isotonic(...)` also treats `{}` as no
+  mapping, a separate limitation.
   JEPA hybrid weight sweep 0.3-0.7:
   semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed

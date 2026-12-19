@@ -252,9 +252,15 @@ def _numbers_without_dates_and_codes(text: str) -> set[str]:
     """Numbers that are not merely digits inside dates or code tokens."""
     value = _without_dates(str(text or ""))
     for code in sorted(_identifier_terms(value), key=len, reverse=True):
+        quantity = re.fullmatch(r"\d+(?:[.,]\d+)?[-_](?P<unit>[a-z]+)", code)
+        if quantity:
+            unit = quantity.group("unit")
+            singular = unit[:-1] if unit.endswith("s") else unit
+            if (unit in UNITS or singular in UNITS
+                    or unit in SCALES or singular in SCALES):
+                continue
         value = re.sub(re.escape(code), " ", value, flags=re.IGNORECASE)
     return _numbers(value)
-
 
 def _measures_by_dimension(measures) -> dict[str, set[str]]:
     grouped: dict[str, set[str]] = {}
@@ -387,6 +393,7 @@ def _conflict_reasons(left: dict, right: dict,
                       shared_terms: set[str],
                       shared_entities: set[str]) -> list[str]:
     reasons = []
+    measure_conflict = False
     numbers_left = set(left["numbers"])
     numbers_right = set(right["numbers"])
     if numbers_left and numbers_right:
@@ -400,6 +407,7 @@ def _conflict_reasons(left: dict, right: dict,
         only_left = measures_left[dimension] - measures_right[dimension]
         only_right = measures_right[dimension] - measures_left[dimension]
         if only_left and only_right:
+            measure_conflict = True
             if "numeric_mismatch" not in reasons:
                 reasons.append("numeric_mismatch")
             break
@@ -428,11 +436,11 @@ def _conflict_reasons(left: dict, right: dict,
         if left_text and right_text:
             left_numbers = _numbers_without_dates_and_codes(left_text)
             right_numbers = _numbers_without_dates_and_codes(right_text)
-            if not (left_numbers - right_numbers
-                    and right_numbers - left_numbers):
+            if not (measure_conflict
+                    or (left_numbers - right_numbers
+                        and right_numbers - left_numbers)):
                 reasons.remove("numeric_mismatch")
     return reasons
-
 
 def compare_sources(docs, source: str, against: str = "",
                     max_claims: int = 200) -> dict:
