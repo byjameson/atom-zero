@@ -71,12 +71,16 @@
   `ConversationMemory._match_active` explicit cancel target type overridden by
   lexical overlap (both probe-verified by subagent). `mapping or
   fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
-- JEPA max-window: `JEPAReranker` scored chunks by their best-matching
-  32-token window; dim-256 checkpoint held-out literal **0.65** / semantic
-  **1.0** on 300..360 and literal **0.95** / semantic **0.5833** on 500..560
-  (lexical 0.7167 / 1.0 and 0.9833 / 0.5833, scores shift as gate docs are
-  added). dim-128 literal_v1 with max-window gives 0.6667 / 0.9833 on 300..360
-  against lexical 0.75 / 1.0. Added `research/train_jepa_retrieval.py
+- JEPA max-window: `JEPAReranker` scores chunks by their best-matching
+  32-token window; on the current corpus with the fixed evaluator and
+  `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic
+  **1.0** on 300..360 and literal **0.9333** / semantic **0.6** on 500..560
+  (lexical 0.7333 / 1.0 and 0.95 / 0.6); earlier max-window numbers
+  (0.65/1.0, 0.95/0.5833) were on a smaller corpus and this old checkpoint
+  lacks `training_sources` so overlap could not be checked. Its literal
+  hybrids tie lexical (0.7333 / 0.95), while semantic 500..560 hybrids beat
+  lexical: rank fusion **0.70**, score fusion **0.6667** vs 0.6 (semantic
+  300..360 all 1.0). Added `research/train_jepa_retrieval.py
   --window-loss` (max-window document score InfoNCE, matching evaluation;
   metadata `window_loss`) with `tests/test_jepa_retrieval_train.py` (commit
   `2d1776a2`) and ran two local RTX 3050 experiments: dim-128 400 steps
