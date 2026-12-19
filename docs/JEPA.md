@@ -651,6 +651,18 @@ result so far: held-out 300..360 literal 0.3667 / semantic 0.8667 and
 0.9833 / 0.5833. Capacity lifts literal (0.55 to 0.6167) and semantic on
 300..360 (0.80 to 0.8667), but lexical still leads on both slices.
 
+Scoring a chunk by its **best-matching 32-token window** (max cosine over the
+16-stride windows against the query embedding, wired into `JEPAReranker` via
+`window_embed` and evaluated by `research/jepa_vs_lexical_rerank.py`) is a
+large jump for the same dim-256 checkpoint (`d94ca34c`). Held-out 300..360
+literal top-1 is **0.65** and semantic **1.0** (lexical 0.7167 / 1.0);
+held-out 500..560 literal top-1 is **0.95** and semantic **0.5833** (lexical
+0.9833 / 0.5833). Mean-window numbers were 0.3667 / 0.8667 and 0.6167 / 0.4333.
+This is the first JEPA retrieval setup that is nearly tied with the lexical
+baseline on both held-out slices; it remains behind by 0.0667 literal on
+300..360 and 0.0333 on 500..560, and semantic 500..560 equals lexical instead
+of beating it.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every
