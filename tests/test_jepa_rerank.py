@@ -108,3 +108,25 @@ def test_query_windows_takes_best_query_document_window_pair():
     assert query_reranker.score("q", ["doc a"])[0] == pytest.approx(1.0)
     with pytest.raises(ValueError):
         JEPAReranker(embed=_embed, query_windows=True)
+
+
+def test_lexical_weight_blends_rerank_score_and_flips_order():
+    def embed(texts):
+        mapping = {"q": [1.0, 0.0], "a": [1.0, 0.0], "b": [0.2, 0.98]}
+        return [mapping.get(text, [0.5, 0.5]) for text in texts]
+
+    hits = [{"chunk": "a", "rerank_score": 0.3},
+            {"chunk": "b", "rerank_score": 1.0}]
+    pure = JEPAReranker(embed=embed).rerank("q", hits)
+    assert pure[0]["chunk"] == "a"
+    assert "hybrid_score" not in pure[0]
+    blended = JEPAReranker(
+        embed=embed, lexical_weight=0.6).rerank("q", hits)
+    assert blended[0]["chunk"] == "b"
+    assert blended[0]["hybrid_score"] == pytest.approx(0.6 * 1.0 + 0.4 * 0.2)
+    assert blended[0]["rerank_score"] == 1.0
+    with pytest.raises(ValueError):
+        JEPAReranker(embed=embed, lexical_weight=1.5)
+    with pytest.raises(ValueError):
+        JEPAReranker(embed=embed).rerank(
+            "q", hits, lexical_weight=-0.1)

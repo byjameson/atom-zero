@@ -20,17 +20,21 @@ class JEPAReranker:
     """Score hits by cosine similarity to the query embedding."""
 
     def __init__(self, embed, window_embed=None, title_view=False,
-                 query_windows=False):
+                 query_windows=False, lexical_weight=None):
         if not callable(embed):
             raise ValueError("embed must be callable")
         if window_embed is not None and not callable(window_embed):
             raise ValueError("window_embed must be callable")
         if query_windows and window_embed is None:
             raise ValueError("query_windows requires window_embed")
+        if lexical_weight is not None and not 0.0 <= float(lexical_weight) <= 1.0:
+            raise ValueError("lexical_weight must be in [0, 1]")
         self.embed = embed
         self.window_embed = window_embed
         self.title_view = bool(title_view)
         self.query_windows = bool(query_windows)
+        self.lexical_weight = (None if lexical_weight is None
+                               else float(lexical_weight))
 
     def _vectors(self, texts):
         raw = self.embed([str(text) for text in texts])
@@ -79,8 +83,15 @@ class JEPAReranker:
         vectors = self._vectors([query, *texts])
         return (vectors[1:] @ vectors[0]).tolist()
 
-    def rerank(self, query, hits, k=None, key="chunk") -> list[dict]:
-        """Return hits ordered by JEPA score (ties keep the input order)."""
+    def rerank(self, query, hits, k=None, key="chunk",
+               lexical_weight=None) -> list[dict]:
+        """Return hits ordered by JEPA (or lexical-blended) score.
+
+        Ties keep the input order. With ``lexical_weight`` (constructor or
+        call override), the final ranking blends each hit's existing
+        ``rerank_score`` with the raw JEPA cosine; hits keep their original
+        ``rerank_score`` and gain ``jepa_score`` and ``hybrid_score``.
+        """
         hits = list(hits)
         if not hits:
             return []
@@ -97,13 +108,26 @@ class JEPAReranker:
                     else score
                     for index, (score, title_score) in enumerate(
                         zip(scores, title_scores))]
-        order = sorted(range(len(hits)), key=lambda index: (-scores[index],
-                                                           index))
+        weight = (self.lexical_weight if lexical_weight is None
+                  else (None if lexical_weight is None
+                        else float(lexical_weight)))
+        if weight is not None and not 0.0 <= weight <= 1.0:
+            raise ValueError("lexical_weight must be in [0, 1]")
+        blended = scores
+        if weight is not None:
+            blended = [
+                weight * float(hit.get("rerank_score") or 0.0)
+                + (1.0 - weight) * score
+                for hit, score in zip(hits, scores)]
+        order = sorted(range(len(hits)), key=lambda index: (
+            -blended[index], index))
         if k is not None:
             order = order[:max(0, int(k))]
         output = []
         for index in order:
             item = dict(hits[index])
             item["jepa_score"] = float(scores[index])
+            if weight is not None:
+                item["hybrid_score"] = float(blended[index])
             output.append(item)
         return output
