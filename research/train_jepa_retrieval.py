@@ -98,6 +98,16 @@ def regularization_loss(raw_queries, raw_positives):
     return 0.1 * sigreg(torch.cat([raw_queries, raw_positives[:count]]))
 
 
+def blocked_entries(shared_source, semantic, extra_start, literal_only,
+                    device):
+    """Mask same-source pairs and literal-only hard negatives on topic rows."""
+    blocked = shared_source.clone()
+    if literal_only and extra_start < blocked.shape[1] and any(semantic):
+        rows = torch.tensor(semantic, dtype=torch.bool, device=device)
+        blocked[rows, extra_start:] = True
+    return blocked
+
+
 def encode_windows(model, tokenizer, texts, device, stride=16):
     """Encode every 32-token window, returning (vectors, owners)."""
     windows = []
@@ -242,7 +252,10 @@ def main(argv=None) -> int:
             len(queries), len(column_texts), dtype=torch.bool,
             device=device)
         confirm[target, target] = True
-        shared_source = same_source & ~confirm
+        shared_source = blocked_entries(
+            same_source & ~confirm, semantic, len(positives),
+            args.hard_negatives_literal_only and args.hard_negatives > 0,
+            device)
         valid_negatives = ~shared_source & ~confirm
         if args.window_loss:
             raw_queries = embed_windows(model, tokenizer, queries, device)

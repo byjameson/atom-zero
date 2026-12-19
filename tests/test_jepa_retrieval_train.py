@@ -2,8 +2,9 @@
 import torch
 
 from research.train_jepa_retrieval import (
-    append_hard_negatives, encode_windows, hardest_negative_index,
-    regularization_loss, same_source_mask, same_source_matrix)
+    append_hard_negatives, blocked_entries, encode_windows,
+    hardest_negative_index, regularization_loss, same_source_mask,
+    same_source_matrix)
 
 
 class _Encoded:
@@ -115,3 +116,13 @@ def test_regularization_loss_distinguishes_collapsed_raw_embeddings():
     raw_collapsed = torch.full((64, 16), 0.1)
     assert regularization_loss(raw_collapsed, raw_collapsed) > 5 * (
         regularization_loss(raw_iso, raw_iso))
+
+
+def test_blocked_entries_masks_literal_only_extras_on_topic_rows():
+    shared = torch.tensor([[False, True, False, False],
+                           [False, False, False, False]])
+    blocked = blocked_entries(shared, [True, False], 2, True, "cpu")
+    assert blocked.tolist() == [[False, True, True, True],
+                                [False, False, False, False]]
+    plain = blocked_entries(shared, [True, False], 2, False, "cpu")
+    assert plain.tolist() == shared.tolist()
