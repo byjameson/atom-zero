@@ -846,6 +846,18 @@ lexical 0.90, JEPA 0.8167, raw hybrid 0.90 (tie), gated t=0.1/0.2
 literal slices, not broad superiority; the raw lexical-score hybrid captures
 most of it.
 
+Explicit version/numeric-identifier-aware hybrid probe
+(`probe_version_gate.py`: extract `V<digits>` tokens from the query and match
+them against candidate source/title/chunk, then (a) restrict to candidates
+containing all query version tokens or (b) add a +0.15 match bonus): on
+660..720, 780..840 and 840..900 for both `fix256` and `fix1`, both variants
+produce exactly the same top-1 as the raw lexical-score hybrid (fix256
+0.8667 / 0.8667 / 0.9333; fix1 0.8667 / 0.8833 / 0.90; lexical 0.8333 / 0.85
+/ 0.90). Versioned queries are 7/16/8 out of 60 per slice. Explicit version
+matching neither helps nor hurts; the general hybrid already captures those
+gains. Version/sayı kimliği duyarlı skorlama odaklı yeni bir hedef ek sinyal
+vermedi; literal açık için daha güçlü bir gösterim/negatif hedefi gerekli.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

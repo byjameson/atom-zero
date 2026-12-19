@@ -78,13 +78,16 @@
   conversation_memory + cava_agent + agent_runtime); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V181.md`).
 - Queue: `v182` (`agent_runner_empty_command`, base `68895e65`, package
-  `def494c7`) is
-  packaged and verified (base hidden 1 failed / 1 passed, reference 2
-  passed, targeted `tests/test_agent_runner.py` 44 passed) and validates
+  `def494c7`) is packaged and verified (base hidden 1 failed / 1 passed,
+  reference 2 passed, targeted `tests/test_agent_runner.py` 44 passed) and
+  validates `verdict: ok`; **unrun** (Colab T4 loading). `v183`
+  (`calibrate_threshold_report_validation`, base `ab1594e7`, package
+  `2a299707`) is packaged and verified (base hidden 9 failed / 1 passed,
+  reference 10 passed, `tests/test_calibrate.py` 26 passed) and validates
   `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
-  numeric mismatch dropped under date/identifier conflicts; `calibrate`
-  threshold validation. `mapping or fit_isotonic(...)` also treats `{}` as
-  no mapping, a separate limitation. JEPA hybrid weight sweep 0.3-0.7:
+  numeric mismatch dropped under date/identifier conflicts. `mapping or
+  fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
+  JEPA hybrid weight sweep 0.3-0.7:
   semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
   (500 ahead, 660 2 behind for fix1, fix256 1-2 behind on 360/660 except tie
