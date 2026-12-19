@@ -132,7 +132,13 @@
   document stems used to build the semantic queries, so title view is partly
   title lookup (lexical also uses title), not paraphrase semantics; fresh
   slice validation (360..420, 660..720) and overlap-provenance checkpoint
-  runs are in progress.
+  runs are in progress. Provenance-checked `winloss_fix_v1` with
+  title+query-max: 300 JEPA literal 0.7/semantic 1.0, hybrids 0.7333/1.0;
+  500 JEPA 0.8833/0.9667, hybrids literal 0.95 (rank 0.9667) and semantic
+  lex-score 0.9167 / rank 0.8167 / score 0.7167 vs 0.6; fresh 360..420
+  (overlap 0) JEPA 0.6167/1.0, hybrids literal lex-score 0.6667 / rank 0.65
+  vs 0.6333 and semantic 1.0 vs 0.9667: at/above lexical on all four metrics
+  across 300/500/360; 660..720 pending.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

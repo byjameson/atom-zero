@@ -693,6 +693,19 @@ JEPA cosine at weight 0.5):
   `training_sources`, so overlap is unverified; the provenance-recording
   `winloss_fix_v1` is being evaluated with the same views on fresh slices.
 
+Provenance-checked `winloss_fix_v1` with `--title-view --query-max-window`
+(fixed trainer, `training_sources` recorded, `train_eval_overlap: 0` on each
+checked slice): 300..360 JEPA literal 0.7 / semantic 1.0, literal hybrids
+0.7333 / semantic 1.0; 500..560 JEPA literal 0.8833 / semantic **0.9667**
+with literal rank hybrid **0.9667** (> lexical 0.95), other literal hybrids
+0.95, and semantic lex-score hybrid **0.9167**, rank 0.8167, score 0.7167 vs
+lexical 0.6; fresh slice 360..420 JEPA literal 0.6167 / semantic **1.0**,
+literal lex-score hybrid **0.6667**, rank 0.65 vs lexical **0.6333**,
+semantic hybrids **1.0** vs lexical 0.9667. Across 300..360, 500..560 and
+fresh 360..420, the weight-0.5 lexical-score hybrid is at or above lexical on
+all four literal/semantic metrics. Slice 660..720 and fresh slices for the
+older dim-256 checkpoint are still being measured.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
