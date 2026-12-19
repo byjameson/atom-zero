@@ -1,0 +1,13 @@
+diff --git a/src/atomzero/routed.py b/src/atomzero/routed.py
+index dd8fbbff..e5558e06 100644
+--- a/src/atomzero/routed.py
++++ b/src/atomzero/routed.py
+@@ -90,6 +90,8 @@ def route_target(text: str) -> str:
+         return "content"
+     if any(term in low for term in CONTENT):
+         return "content"
++    if any(term in low for term in IDENTITY):
++        return "identity"
+     if any(term in low for term in SUPPORT):
+         return "base"
+     if any(term in low for term in FACTUAL):

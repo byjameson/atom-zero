@@ -7,9 +7,23 @@
   the 17-18 Dec fixes and deleted 516 lines of regression tests. Restored all
   10 files plus `HANDOFF.md` from HEAD (`agent/dev`); full suite then
   **3318 passed**.
-- Gate tally: **85/143**. `v166` (`routed_identity_over_support`, base
-  `89041359`, package `3b27fbf4`) is packaged and `gate_loop --validate`
-  says `verdict: ok`, but it is **unrun**.
+- Gate tally: **86/144**. `v166` (`routed_identity_over_support`, base
+  `89041359`, package `3b27fbf4`) **passed 1/1** on 2026-12-19 on a Colab T4
+  endpoint through a Cloudflare quick tunnel (`--protocol http2`, URL in
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V166.md`); wall time task 172.9 s, model
+  calls 3, one empty-block repair round. The reference fix is applied to
+  `src/atomzero/routed.py` with a regression test in
+  `tests/test_packaged_routed.py`.
+- Verified for the next gate (subagents, 2026-12-19): `relations`
+  `extract_relations` raises `SourceNotFound` for a source past the 5000-chunk
+  scan window and its global 5000-relation cap drops a whole relation type
+  (`relation_path` false negative); `proactive.ack()` loses the reason for a
+  message shown with a transient `config` (duplicate suppression fails);
+  `timeline._sentences` splits `Jan. 5, 2020` and drops it to year precision,
+  and year-only mentions are skipped in sentences with a full date;
+  `defect_scan.regex_group_overreads` ignores group(1) reads (threshold skips
+  N=1) and `duplicate_dict_keys` misses negative/`None` keys. None fixed yet -
+  these are the v167 candidates.
 - Fixed and committed on `agent/dev` today (all with regression tests):
   - `500ac6b8` `conversation_memory.py` + `cava_agent.py`: 5 verified findings
     (rule leads including don't/do-not are constraints not cancels; a cancel

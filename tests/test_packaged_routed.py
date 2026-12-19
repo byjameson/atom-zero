@@ -138,3 +138,13 @@ def test_a_decode_failure_uses_the_base_path():
     model = RoutedModel(base, echo, BadTokenizer())
     assert float(model(torch.tensor([[1, 2, 3]]))[0, 0, 0]) == 1.0
     assert echo.calls == 0
+
+
+def test_an_explicit_identity_question_wins_over_support():
+    from atomzero.routed import route_target
+
+    assert route_target(
+        "<|user|> I am anxious. Who are you? <|assistant|>") == "identity"
+    assert route_target(
+        "<|user|> What should I say when a friend tells me they are "
+        "overwhelmed? <|assistant|>") == "base"

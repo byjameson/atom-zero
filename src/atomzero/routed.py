@@ -91,7 +91,8 @@ def route_target(text: str) -> str:
     if any(term in low for term in CONTENT):
         return "content"
     if any(term in low for term in SUPPORT):
-        return "base"
+        if not any(term in low for term in IDENTITY):
+            return "base"
     if any(term in low for term in FACTUAL):
         return "identity"
     if any(term in low for term in IDENTITY):
