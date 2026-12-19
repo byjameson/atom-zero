@@ -631,6 +631,15 @@ both checkpoints (topic model 1.000 on 300..360 and 0.35 on 500..560), while
 v11 literal reaches 0.4333/0.50 at some alphas but the topic model literal
 stays 0.30-0.3333; no setting approaches lexical's 0.70-0.9667 literal.
 
+Pairing literal queries with the real chunk that contains them
+(`--literal-chunk`) and embedding every text as the mean of 32-token windows
+(`--window-embed`, checkpoint `models/jepa_docs_retrieval_300_literal_v1.pt`,
+dim 128, 1200 steps, loss 0.61) raises held-out literal top-1 to 0.3333 on
+300..360 and **0.55** on 500..560 (previous checkpoints 0.17-0.28) while
+semantic is 0.7667 and 0.4333 (lexical 0.7333/0.95 literal and 1.0/0.5833
+semantic). This is the best JEPA literal result so far and narrows the
+semantic gap on 500..560, but lexical is still ahead on both slices.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

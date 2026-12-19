@@ -42,6 +42,33 @@ def embed(model, tokenizer, texts, device):
     return latents.mean(dim=(1, 2))
 
 
+def embed_windows(model, tokenizer, texts, device, stride=16):
+    """Mean of 32-token windows over the full text (differentiable)."""
+    windows = []
+    owners = []
+    for index, text in enumerate(texts):
+        ids = tokenizer.encode(str(text)).ids or [0]
+        parts = [ids[start:start + MAX_TOKENS]
+                 for start in range(0, len(ids), stride)
+                 if ids[start:start + MAX_TOKENS]]
+        for part in parts:
+            windows.append(part)
+            owners.append(index)
+    tokens = torch.zeros(len(windows), 1, MAX_TOKENS, dtype=torch.long)
+    mask = torch.zeros(len(windows), 1, MAX_TOKENS)
+    for row, part in enumerate(windows):
+        tokens[row, 0, :len(part)] = torch.tensor(part)
+        mask[row, 0, :len(part)] = 1.0
+    latents = model.encode(tokens.to(device), mask.to(device))
+    vectors = latents.mean(dim=(1, 2))
+    totals = torch.zeros(len(texts), vectors.shape[-1], device=device)
+    counts = torch.zeros(len(texts), 1, device=device)
+    index = torch.tensor(owners, device=device)
+    totals.index_add_(0, index, vectors)
+    counts.index_add_(0, index, torch.ones(len(windows), 1, device=device))
+    return totals / counts.clamp_min(1)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", type=int, default=1000)
@@ -57,6 +84,12 @@ def main(argv=None) -> int:
     parser.add_argument("--topic-positive", action="store_true",
                         help="pair semantic queries with the document lead "
                              "paragraph instead of a random line")
+    parser.add_argument("--literal-chunk", action="store_true",
+                        help="pair literal queries with the real chunk that "
+                             "contains the query line")
+    parser.add_argument("--window-embed", action="store_true",
+                        help="embed texts as the mean of 32-token windows "
+                             "and record chunk_windows in metadata")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
 
@@ -64,6 +97,7 @@ def main(argv=None) -> int:
     random.seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
+    from atomzero.doc_memory import _chunks
     lines_by_doc = []
     for path in sorted((ROOT / "docs").glob("*.md"))[:args.limit_docs]:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -71,7 +105,7 @@ def main(argv=None) -> int:
                  if len(line.strip()) > 60]
         if len(lines) >= 2:
             lead = " ".join(text.split("\n\n")[0].split())
-            lines_by_doc.append((path.stem, lines, lead))
+            lines_by_doc.append((path.stem, lines, lead, _chunks(text)))
     if len(lines_by_doc) < 8:
         raise SystemExit("not enough documents with long lines")
     model = SentenceJEPA(tokenizer.get_vocab_size(), args.dim, args.heads,
@@ -82,7 +116,7 @@ def main(argv=None) -> int:
         picked = [random.choice(lines_by_doc) for _ in range(args.batch)]
         queries = []
         semantic = []
-        for stem, lines, _lead in picked:
+        for stem, lines, _lead, _chunks_list in picked:
             if random.random() < 0.5:
                 topic = stem.replace("_", " ")
                 queries.append(random.choice((
@@ -96,18 +130,26 @@ def main(argv=None) -> int:
                 queries.append(random.choice(lines))
                 semantic.append(False)
         positives = []
-        for line, is_topic, (_stem, lines, lead) in zip(queries, semantic, picked):
+        for line, is_topic, (_stem, lines, lead, chunks_list) in zip(
+                queries, semantic, picked):
             if args.topic_positive and is_topic and lead:
                 positives.append(lead)
                 continue
+            if args.literal_chunk and not is_topic:
+                containing = next(
+                    (chunk for chunk in chunks_list if line in chunk), None)
+                if containing:
+                    positives.append(containing)
+                    continue
             other = random.choice(lines)
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
             positives.append(other)
+        embedder = embed_windows if args.window_embed else embed
         query_vectors = F.normalize(
-            embed(model, tokenizer, queries, device), dim=-1)
+            embedder(model, tokenizer, queries, device), dim=-1)
         positive_vectors = F.normalize(
-            embed(model, tokenizer, positives, device), dim=-1)
+            embedder(model, tokenizer, positives, device), dim=-1)
         logits = query_vectors @ positive_vectors.T / args.temperature
         target = torch.arange(len(queries), device=device)
         loss = (F.cross_entropy(logits, target)
@@ -141,6 +183,8 @@ def main(argv=None) -> int:
         "steps": args.steps,
         "seed": args.seed,
         "topic_positive": bool(args.topic_positive),
+        "literal_chunk": bool(args.literal_chunk),
+        "chunk_windows": bool(args.window_embed),
         "final_loss": round(last, 4),
         "tokenizer": "data/chat_en_bpe8k.json",
     }
