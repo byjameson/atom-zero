@@ -960,6 +960,18 @@ somewhat, but literal lex-score hybrid still trails by one on 360/660;
 plain qmax256 without title aux retains the better robustness (never below
 lexical on seven slices).
 
+Dim-256 title-aux 0.2 (`qmax_titleaux_w02_dim256_800.pt`, 800 steps, loss
+0.1724, overlap 0 on four slices): 300..360 lexical 0.6833, JEPA 0.70 (+1),
+lex-score hybrid 0.70, other hybrids 0.6833 tie, semantic 1.0; 500..560
+lexical 1.0, JEPA 0.9833, hybrids 1.0, semantic JEPA 0.9333 vs 0.65
+(lex-score 0.8667, rank 0.85, score 0.7167); fresh 360..420 lexical 0.6667,
+JEPA 0.6167, score/raw 0.6667 tie, rank/lex-score 0.65 below, semantic JEPA
+1.0; fresh 660..720 lexical 0.8167, JEPA 0.70, lex-score hybrid **0.8333**
+(+1), raw/rank 0.8167 tie, score 0.85? (0.8 actually: 0.8 below), semantic
+JEPA 0.80 vs 0.6667. Dim-256 capacity does not make title-aux uniform: it
+matches dim-128 title-aux 0.2 behavior and remains less robust than plain
+qmax256, which never fell below lexical on seven slices.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

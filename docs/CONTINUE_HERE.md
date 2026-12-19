@@ -239,7 +239,11 @@
   raw/lex .8667 tie, rank .8167/score .85 below; semantic JEPA
   1.0/.9333/1.0/.8/1.0/1.0/1.0. Weight 0.2 retains 300 gain (+2) and
   improves some high slices but still trails by 1 on 360/660 literal;
-  plain qmax256 remains more robust (never below lexical on 7 slices). Lexical
+  plain qmax256 remains more robust (never below lexical on 7 slices).
+  Dim-256 title-aux 0.2 (`qmax_titleaux_w02_dim256_800.pt`, 800 steps, loss
+  0.1724, overlap 0): 300 JEPA/lex .70 vs .6833 (+1); 500 1.0 tie, semantic
+  JEPA .9333; 360 .6667/.6167/.65-.6667; 660 lex .8167 / JEPA .70 /
+  lex-score .8333 (+1), raw/rank .8167 tie. Not better than plain qmax256. Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65
