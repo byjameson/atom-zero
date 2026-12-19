@@ -36,11 +36,14 @@
   the 600-doc topic-positive held-out run (literal 0.2333 / semantic 0.1167
   on docs[600:660] vs lexical 0.85 / 0.05) are recorded in `docs/JEPA.md`
   (`917680bf`, `e3354326`, worktree `126d9b1e`).
-- Queue is empty; verified, still unfixed candidates for the next gate:
-  `relations` `extract_relations` raises `SourceNotFound` for a source past
-  the 5000-chunk scan window; `proactive.ack()` loses the reason for a
-  message shown with a transient `config`; `defect_scan.duplicate_dict_keys`
-  misses negative and `None` keys.
+- Queue: `v171` (`proactive_ack_pending_reason`, base `41d746d3`) is
+  packaged and verified (`replace_region == reference: True`, base hidden 2
+  failed, reference 2 passed, `tests/test_proactive.py` 26 passed) and
+  validates `verdict: ok`; it is **unrun**.
+- Verified, still unfixed candidates for the next gate: `relations`
+  `extract_relations` raises `SourceNotFound` for a source past the 5000-chunk
+  scan window; `defect_scan.duplicate_dict_keys` misses negative and `None`
+  keys.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
