@@ -174,7 +174,16 @@
   500 lex 0.9833 / JEPA 0.9167 / literal hybrids 0.9833, semantic JEPA
   0.9667 vs 0.65; 360 lex 0.6333 / JEPA 0.6 / literal 0.6167-0.6333, semantic
   1.0 vs 0.9667; 660 lex 0.8333 / JEPA 0.8 / literal 0.8333-0.8667, semantic
-  0.85 vs 0.7. Literal gap not closed; semantic gains preserved.
+  0.85 vs 0.7. Literal gap not closed; semantic gains preserved. Lexical
+  candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
+  6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
+  literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65
+  tie and rank/lex-score 0.6333 below; 500 JEPA 0.90 vs 0.9833, literal
+  raw/score/lex 0.9833 tie and rank 0.9667 below, semantic JEPA 0.9667 vs
+  0.65; 360 JEPA 0.5833 vs 0.6333, literal raw/score tie, rank below,
+  lex-score 0.65 above, semantic JEPA 1.0 vs 0.9667; 660 JEPA 0.8 vs
+  0.8333, literal raw/score tie, rank below, lex-score 0.8667 above,
+  semantic JEPA 0.8 vs 0.7. Prototype lives in temp only.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

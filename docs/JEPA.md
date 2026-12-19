@@ -786,6 +786,21 @@ lex-score 0.8667 (one query ahead), semantic JEPA 0.85 and lex-score 0.8167
 vs lexical 0.7. Literal still does not show broad JEPA superiority; K=2
 hard negatives mainly preserved the semantic gains.
 
+Lexical candidate-list softmax prototype (`--candidate-loss-weight 0.5
+--candidates 6 --title-view`, dim-128 200 steps, loss 0.3662,
+`models/jepa_docs_retrieval_300_cand_v1.pt`, overlap 0 all slices) also does
+not close the literal gap. With title-view + query-max-window on the drifted
+corpus: 300..360 lexical 0.65, JEPA 0.5667, literal hybrids score/raw 0.65
+(tie) but rank/lex-score 0.6333 (below); 500..560 lexical 0.9833, JEPA 0.90,
+literal raw/score/lex-score 0.9833 tie and rank 0.9667 below, semantic JEPA
+**0.9667** vs lexical 0.65; fresh 360..420 lexical 0.6333, JEPA 0.5833,
+literal raw/score 0.6333 tie, rank 0.6167 below, lex-score 0.65 above,
+semantic JEPA 1.0 vs 0.9667; fresh 660..720 lexical 0.8333, JEPA 0.8,
+literal raw/score 0.8333 tie, rank 0.8167 below, lex-score 0.8667 above,
+semantic JEPA 0.8 and lex-score 0.8 vs 0.7. Candidate loss preserves strong
+semantic hologs but did not improve raw literal ranking after 200 steps; the
+prototype lives in the temp workspace and is not yet committed to the repo.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

@@ -241,7 +241,9 @@ def main(argv=None) -> int:
         "documents", "limit_docs", "dim", "slots", "steps", "final_loss",
         "chunk_windows", "window_loss", "scoring", "same_source_masked",
         "hard_negatives", "hard_negatives_literal_only", "topic_positive",
-        "literal_chunk", "seed", "training_sources_recorded")}
+        "literal_chunk", "seed", "training_sources_recorded",
+        "candidate_loss", "candidate_loss_weight", "candidate_margin_weight",
+        "candidates", "title_view", "candidate_scoring")}
     provenance["training_sources_recorded"] = isinstance(
         metadata.get("training_sources"), list)
     report = {
