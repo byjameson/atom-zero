@@ -1718,6 +1718,15 @@ class DocMemory:
                 hit["score"] = fallback
         rerank_limit = max(k * 3, 12) if diverse else k
         if active is not None:
+            if getattr(active, "lexical_weight", None) is not None:
+                lexical = rerank_hits(query, merged, len(merged))
+                lexical_scores = {
+                    (hit["source"], hit["chunk"]): hit.get("rerank_score", 0.0)
+                    for hit in lexical}
+                for hit in merged:
+                    key = (hit["source"], hit["chunk"])
+                    hit["rerank_score"] = lexical_scores.get(
+                        key, hit.get("rerank_score", 0.0))
             ranked = active.rerank(query, merged, rerank_limit)
         else:
             ranked = rerank_hits(query, merged, rerank_limit)
