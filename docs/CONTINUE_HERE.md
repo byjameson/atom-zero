@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/158** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **90/159** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -67,12 +67,18 @@
   (7 passed / 8 failed), repair hit the no-op guard. Reference fix applied
   to `src/atomzero/calibrate.py` with the 15 hidden cases in
   `tests/test_calibrate.py` (26 passed); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V180.md`).
-- Queue: `v181` (`conversation_memory_cancel_target_type`, base `6a5faa52`,
-  package `fdb1bfe5`) is packaged and verified (base hidden 1 failed /
-  1 passed, reference 2 passed, targeted `tests/test_conversation_memory.py`
-  29 passed) and validates `verdict: ok`; **unrun**. `v182`
-  (`agent_runner_empty_command`, base `68895e65`, package `def494c7`) is
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V180.md`. v181
+  `conversation_memory_cancel_target_type`, base `6a5faa52`, package
+  `fdb1bfe5`, failed **0/1**: task 119.6 s, calls 3, edits 2, diff 0; the
+  class-method selector `_match_active` is unsupported by the region resolver
+  (`ValueError: function not found: _match_active` on edit and repair), so
+  baseline/final hidden stayed 1 passed / 1 failed. Reference fix applied to
+  `src/atomzero/conversation_memory.py` with 2 tests in
+  `tests/test_conversation_memory.py` (31 passed; 90 passed across
+  conversation_memory + cava_agent + agent_runtime); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V181.md`).
+- Queue: `v182` (`agent_runner_empty_command`, base `68895e65`, package
+  `def494c7`) is
   packaged and verified (base hidden 1 failed / 1 passed, reference 2
   passed, targeted `tests/test_agent_runner.py` 44 passed) and validates
   `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
@@ -88,7 +94,9 @@
   lexical 186/240 for both fix256 and fix1; fresh slices 720..780 and
   780..840 give fix256 gated 106/120 vs lex 105/120, fix1 gated 108/120 vs
   105/120 (+3, raw hybrid 107) — small gains, not broad literal superiority.
-  v181 is **running** on Colab endpoint `nyc-lamps-bailey-thank.trycloudflare.com`.
+  v181 failed 0/1 (class-method selector unsupported) and its endpoint
+  `nyc-lamps-bailey-thank.trycloudflare.com` was closed afterwards; v182 is
+  the next queued gate.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic

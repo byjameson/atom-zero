@@ -404,6 +404,17 @@ class ConversationMemory:
             "SELECT * FROM records WHERE session_id=? AND valid_to IS NULL"
             " AND type IN (%s) ORDER BY valid_from DESC, rowid DESC" %
             ",".join("?" * len(types)), (session_id, *types)).fetchall()
+        low = text.lower()
+        explicit = None
+        if re.search(r"\b(rule|constraint|policy)\b", low):
+            explicit = "constraint"
+        elif re.search(r"\btask\b", low):
+            explicit = "task"
+        if explicit in types:
+            candidates = [row for row in candidates
+                          if row["type"] == explicit]
+            if not candidates:
+                return None
         best = None
         best_score = 0.0
         for row in candidates:
@@ -411,18 +422,11 @@ class ConversationMemory:
             score = len(words & cw) / max(len(words | cw), 1)
             if score > best_score:
                 best, best_score = row, score
-        if best_score < 0.12:
-            low = text.lower()
-            explicit = None
-            if re.search(r"\b(rule|constraint|policy)\b", low):
-                explicit = "constraint"
-            elif re.search(r"\btask\b", low):
-                explicit = "task"
-            if explicit in types:
-                for row in candidates:
-                    if row["type"] == explicit:
-                        return row
-        return best if best_score >= 0.12 else None
+        if best_score >= 0.12:
+            return best
+        if explicit in types:
+            return candidates[0] if candidates else None
+        return None
 
     # ------------------------------------------------------------------ search
     def search(self, session_id: str, query: str, limit: int = 10,
