@@ -61,3 +61,63 @@ def test_timeline_filters_limits_and_cli(tmp_path, capsys):
     output = json.loads(capsys.readouterr().out)
     assert output["events"][0]["date"] == "2020-01-05"
     assert output["events"][0]["title"] == "Event"
+
+
+def test_abbreviated_month_date_keeps_day_precision():
+    from atomzero.timeline import extract_timeline
+
+    class Docs:
+        def chunks(self, limit):
+            return [{
+                "source": "history.txt", "title": "History", "page": None,
+                "section": "",
+                "chunk": "The launch was on Jan. 5, 2020.",
+            }]
+
+    result = extract_timeline(Docs())
+    assert [(event["date"], event["precision"])
+            for event in result["events"]] == [("2020-01-05", "day")]
+
+
+def test_abbreviated_month_split_keeps_the_following_sentence():
+    from atomzero.timeline import _sentences
+
+    parts = _sentences(
+        "The launch was on Jan. 5, 2020. Next step was in 2021.")
+    assert len(parts) == 2
+    assert "Jan. 5, 2020" in parts[0]
+    assert parts[1] == "Next step was in 2021."
+
+
+def test_a_year_only_mention_next_to_a_full_date_is_kept():
+    from atomzero.timeline import extract_timeline
+
+    class Docs:
+        def chunks(self, limit):
+            return [{
+                "source": "history.txt", "title": "History", "page": None,
+                "section": "",
+                "chunk": ("The launch was on 5 January 2020 and a "
+                          "follow-up happened in 2021."),
+            }]
+
+    result = extract_timeline(Docs())
+    assert [(event["date"], event["precision"])
+            for event in result["events"]] == [
+        ("2020-01-05", "day"), ("2021", "year")]
+
+
+def test_the_year_inside_a_full_date_is_not_reported_twice():
+    from atomzero.timeline import extract_timeline
+
+    class Docs:
+        def chunks(self, limit):
+            return [{
+                "source": "history.txt", "title": "History", "page": None,
+                "section": "",
+                "chunk": "The launch was on 5 January 2020.",
+            }]
+
+    result = extract_timeline(Docs())
+    assert [(event["date"], event["precision"])
+            for event in result["events"]] == [("2020-01-05", "day")]

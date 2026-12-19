@@ -1,0 +1,35 @@
+diff --git a/src/atomzero/timeline.py b/src/atomzero/timeline.py
+index 72dd9b0d..8254ff3f 100644
+--- a/src/atomzero/timeline.py
++++ b/src/atomzero/timeline.py
+@@ -65,13 +65,24 @@ def extract_timeline(docs, source: str = "", source_prefix: str = "",
+             continue
+         matched_source = True
+         for sentence in _sentences(item.get("chunk", "")):
+-            matches = date_matches(sentence)
+-            if matches:
+-                for match in matches:
+-                    events.append(_event(item, match["date"], "day",
+-                                         sentence))
++            full_date_matches = date_matches(sentence)
++            if full_date_matches:
++                for match in full_date_matches:
++                    events.append(_event(item, match["date"], "day", sentence))
++                # Skip further processing for this sentence
+                 continue
+-            for year in sorted(set(YEAR_RE.findall(sentence))):
++
++            # Collect all year matches
++            year_matches = set(YEAR_RE.findall(sentence))
++            # Filter out years that fall within the span of a full date
++            filtered_years = []
++            for year in sorted(year_matches):
++                if not any(full_date_match["start"] <= sentence.index(year) <= full_date_match["end"]
++                           for full_date_match in full_date_matches):
++                    filtered_years.append(year)
++
++            # Append the filtered year events
++            for year in filtered_years:
+                 events.append(_event(item, year, "year", sentence))
+ 
+     if source and not matched_source:

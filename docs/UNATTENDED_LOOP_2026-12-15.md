@@ -1002,7 +1002,9 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`rerank_idiom_not_refusal`) passed (1/1): **84/141**. v164
 (`hard_harm_awareness_not_harm`) failed (0/1): **84/142**. v165
 (`routed_identity_over_support`) passed (1/1): **86/144**. v167
-(`defect_scan_group1_reads`) failed (0/1): **86/145**.
+(`defect_scan_group1_reads`) failed (0/1): **86/145**. v168
+(`timeline_abbreviated_month`) passed (1/1): **87/146**. v169
+(`timeline_year_with_full_date`) failed (0/1): **87/147**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

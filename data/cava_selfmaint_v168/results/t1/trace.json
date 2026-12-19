@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "ear') != ('2020-01-05', 'day')\nE         Use -v to get more diff\n\ntests\\test_prepared_timeline_abbreviated_month_t1.py:13: AssertionError\n__________ test_abbreviated_month_split_keeps_the_following_sentence __________\n\n    def test_abbreviated_month_split_keeps_the_following_sentence():\n        from atomzero.timeline import _sentences\n    \n        parts = _sentences(\n            \"The launch was on Jan. 5, 2020. Next step was in 2021.\")\n>       assert len(parts) == 2\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len(['The launch was on Jan.', '5, 2020.', 'Next step was in 2021.'])\n\ntests\\test_prepared_timeline_abbreviated_month_t1.py:22: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_timeline_abbreviated_month_t1.py::test_abbreviated_month_date_keeps_day_precision\nFAILED tests/test_prepared_timeline_abbreviated_month_t1.py::test_abbreviated_month_split_keeps_the_following_sentence\n2 failed in 0.94s\n",
+      "tests_passed": 0,
+      "tests_failed": 2
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `_sentences` function in `src/atomzero/timeline.py` must be modified to prevent splitting after a period when the next character is a digit. This change will ensure that abbreviated month dates like \"Jan. 5, 2020\" are not split into separate parts, thus maintaining the day precision during date extraction. The key edge cases to consider are ensuring that periods followed by digits (like dates) are not split, while periods followed by non-digit characters (like sentence boundaries) are still split correctly. Additionally, the function should handle cases where there are multiple periods in a row or periods at the end of a sentence without affecting the split logic."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "_sentences",
+      "selector": "find:return [part.strip() for part",
+      "raw": "``` ```python\n```python\nreturn [part.strip() for part in\n        re.split(r\"(?<=[.!?])\\s+|\\n+\", str(text or \"\"))\n        if part.strip()]\n``` ```python\n```python\nreturn [part.strip() for part in\n        re.split(r\"(?<=[.!?])\\s+(?!\\d)|\\n+\", str(text or \"\"))\n        if part.strip()]\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "_sentences",
+      "selector": "lines:18:20",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.70s\n"
+    }
+  ],
+  "plan": "```\n\nThe `_sentences` function in `src/atomzero/timeline.py` must be modified to prevent splitting after a period when the next character is a digit. This change will ensure that abbreviated month dates like \"Jan. 5, 2020\" are not split into separate parts, thus maintaining the day precision during date extraction. The key edge cases to consider are ensuring that periods followed by digits (like dates) are not split, while periods followed by non-digit characters (like sentence boundaries) are still split correctly. Additionally, the function should handle cases where there are multiple periods in a row or periods at the end of a sentence without affecting the split logic.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "_sentences",
+      "selector": "lines:18:20"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.73s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

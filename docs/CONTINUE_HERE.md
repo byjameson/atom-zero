@@ -7,32 +7,32 @@
   the 17-18 Dec fixes and deleted 516 lines of regression tests. Restored all
   10 files plus `HANDOFF.md` from HEAD (`agent/dev`); full suite then
   **3318 passed**.
-- Gate tally: **86/145**. `v166` (`routed_identity_over_support`, base
-  `89041359`, package `3b27fbf4`) **passed 1/1** on 2026-12-19 on a Colab T4
-  endpoint through a Cloudflare quick tunnel (`--protocol http2`, URL in
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V166.md`); wall time task 172.9 s, model
-  calls 3, one empty-block repair round. The reference fix is applied to
-  `src/atomzero/routed.py` with a regression test in
-  `tests/test_packaged_routed.py`. `v167` (`defect_scan_group1_reads`, base
-  `d662b892`, package `0202f1ee`) failed 0/1 on the same endpoint: the
-  model returned two empty region blocks (258.7 s, calls 3, edits 2, diff 0);
-  task consumed. The human-reviewed reference fix is applied to
-  `src/atomzero/defect_scan.py` with a test in `tests/test_defect_scan.py`
-  (13 passed).
-- `v168` (`timeline_abbreviated_month`, base `a87273bf`, package `4c236f05`)
-  is packaged and `gate_loop --validate` says `verdict: ok` (base hidden 2
-  failed, reference 2 passed, targeted `tests/test_timeline.py` 3 passed,
-  `replace_region == reference: True`); it is **unrun**.
-- `v169` (`timeline_year_with_full_date`, base `d63c73cf`, package on top of
-  it) is packaged and validates the same way (base hidden 1 failed / 1 passed,
-  reference 2 passed, targeted 3 passed, `replace_region == reference:
-  True`); it is **unrun**.
-- Verified and still unfixed for the next gate (subagents, 2026-12-19):
-  `relations` `extract_relations` raises `SourceNotFound` for a source past
-  the 5000-chunk scan window and its global 5000-relation cap drops a whole
-  relation type (`relation_path` false negative); `proactive.ack()` loses the
-  reason for a message shown with a transient `config` (duplicate suppression
-  fails); `defect_scan.duplicate_dict_keys` misses negative and `None` keys.
+- Gate tally: **87/147**. On 2026-12-19 a Colab T4 endpoint through a
+  Cloudflare quick tunnel (`--protocol http2`) ran four gates:
+  - `v166` (`routed_identity_over_support`, base `89041359`, package
+    `3b27fbf4`) **passed 1/1** (task 172.9 s, calls 3, diff 13); reference fix
+    applied to `routed.py` with a test in `tests/test_packaged_routed.py`.
+  - `v167` (`defect_scan_group1_reads`, base `d662b892`, package `0202f1ee`)
+    failed 0/1 (task 258.7 s, calls 3, edits 2, diff 0, two empty region
+    blocks); reference fix applied to `defect_scan.py` with tests in
+    `tests/test_defect_scan.py` (13 passed).
+  - `v168` (`timeline_abbreviated_month`, base `a87273bf`, package `4c236f05`)
+    **passed 1/1** (task 70.8 s, calls 2, edits 1, diff 13): the model changed
+    `_sentences` to `(?<=[.!?])\s+(?!\d)|\n+`; reference fix (`(?![0-9])`)
+    applied to `src/atomzero/timeline.py` with tests in
+    `tests/test_timeline.py` (7 passed).
+  - `v169` (`timeline_year_with_full_date`, base `d63c73cf`, package
+    `001423d6`) failed 0/1 (task 149.8 s, calls 3, edits 2, diff 35): the
+    edited loop kept the early `continue`, so the repair was rejected with
+    `edit produced no change`; reference fix applied to `timeline.py` with
+    tests (7 passed). Task consumed.
+- Queue is empty; verified, still unfixed candidates for the next gate
+  (subagents, 2026-12-19): `relations` `extract_relations` raises
+  `SourceNotFound` for a source past the 5000-chunk scan window and its global
+  5000-relation cap drops a whole relation type (`relation_path` false
+  negative); `proactive.ack()` loses the reason for a message shown with a
+  transient `config`; `defect_scan.duplicate_dict_keys` misses negative and
+  `None` keys.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

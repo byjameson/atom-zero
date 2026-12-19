@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "elf, limit):\n                return [{\n                    \"source\": \"history.txt\", \"title\": \"History\", \"page\": None,\n                    \"section\": \"\",\n                    \"chunk\": (\"The launch was on 5 January 2020 and a \"\n                              \"follow-up happened in 2021.\"),\n                }]\n    \n        result = extract_timeline(Docs())\n>       assert [(event[\"date\"], event[\"precision\"])\n                for event in result[\"events\"]] == [\n            (\"2020-01-05\", \"day\"), (\"2021\", \"year\")]\nE       AssertionError: assert [('2020-01-05', 'day')] == [('2020-01-05...021', 'year')]\nE         \nE         Right contains one more item: ('2021', 'year')\nE         Use -v to get more diff\n\ntests\\test_prepared_timeline_year_with_full_date_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_timeline_year_with_full_date_t1.py::test_a_year_only_mention_next_to_a_full_date_is_kept\n1 failed, 1 passed in 0.96s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe `extract_timeline` function in `src/atomzero/timeline.py` must be modified to ensure that year-only mentions are not dropped when they appear alongside full dates. Specifically, after recording full-date matches, the function should continue scanning the sentence for year-only mentions, but skip any year matches that fall within the span of a previously recorded full date. This adjustment will allow the function to correctly identify and record both full dates and year-only mentions without duplication. Key edge cases include sentences with multiple full dates followed by year-only mentions, and sentences where a year-only mention is immediately adjacent to a full date. The function must handle these scenarios to ensure accurate extraction of all relevant dates."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "extract_timeline",
+      "selector": "find:for sentence in _sentences",
+      "raw": " The block must be self-contained and syntactically correct.\n```python\n```python\nfor sentence in _sentences(item.get(\"chunk\", \"\")):\n    full_date_matches = date_matches(sentence)\n    if full_date_matches:\n        for match in full_date_matches:\n            events.append(_event(item, match[\"date\"], \"day\", sentence))\n        # Skip further processing for this sentence\n        continue\n\n    # Collect all year matches\n    year_matches = set(YEAR_RE.findall(sentence))\n    # Filter out years that fall within the span of a full date\n    filtered_years = []\n    for year in sorted(year_matches):\n        if not any(full_date_match[\"start\"] <= sentence.index(year) <= full_date_match[\"end\"]\n                   for full_date_match in full_date_matches):\n            filtered_years.append(year)\n\n    # Append the filtered year events\n    for year in filtered_years:\n        events.append(_event(item, year, \"year\", sentence))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "extract_timeline",
+      "selector": "lines:67:86",
+      "passed": false,
+      "output": "elf, limit):\n                return [{\n                    \"source\": \"history.txt\", \"title\": \"History\", \"page\": None,\n                    \"section\": \"\",\n                    \"chunk\": (\"The launch was on 5 January 2020 and a \"\n                              \"follow-up happened in 2021.\"),\n                }]\n    \n        result = extract_timeline(Docs())\n>       assert [(event[\"date\"], event[\"precision\"])\n                for event in result[\"events\"]] == [\n            (\"2020-01-05\", \"day\"), (\"2021\", \"year\")]\nE       AssertionError: assert [('2020-01-05', 'day')] == [('2020-01-05...021', 'year')]\nE         \nE         Right contains one more item: ('2021', 'year')\nE         Use -v to get more diff\n\ntests\\test_prepared_timeline_year_with_full_date_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_timeline_year_with_full_date_t1.py::test_a_year_only_mention_next_to_a_full_date_is_kept\n1 failed, 1 passed in 0.90s\n"
+    },
+    {
+      "phase": "repair_model",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "extract_timeline",
+      "selector": "lines:67:86",
+      "raw": " The block must be self-contained and syntactically correct.\n```python\n```python\nfor sentence in _sentences(item.get(\"chunk\", \"\")):\n    full_date_matches = date_matches(sentence)\n    if full_date_matches:\n        for match in full_date_matches:\n            events.append(_event(item, match[\"date\"], \"day\", sentence))\n        # Skip further processing for this sentence\n        continue\n\n    # Collect all year matches\n    year_matches = set(YEAR_RE.findall(sentence))\n    # Filter out years that fall within the span of a full date\n    filtered_years = []\n    for year in sorted(year_matches):\n        if not any(full_date_match[\"start\"] <= sentence.index(year) <= full_date_match[\"end\"]\n                   for full_date_match in full_date_matches):\n            filtered_years.append(year)\n\n    # Append the filtered year events\n    for year in filtered_years:\n        events.append(_event(item, year, \"year\", sentence))\n```"
+    },
+    {
+      "phase": "repair",
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "extract_timeline",
+      "selector": "lines:67:86",
+      "error": "ValueError: edit produced no change"
+    },
+    {
+      "phase": "repair_test",
+      "passed": false,
+      "output": "elf, limit):\n                return [{\n                    \"source\": \"history.txt\", \"title\": \"History\", \"page\": None,\n                    \"section\": \"\",\n                    \"chunk\": (\"The launch was on 5 January 2020 and a \"\n                              \"follow-up happened in 2021.\"),\n                }]\n    \n        result = extract_timeline(Docs())\n>       assert [(event[\"date\"], event[\"precision\"])\n                for event in result[\"events\"]] == [\n            (\"2020-01-05\", \"day\"), (\"2021\", \"year\")]\nE       AssertionError: assert [('2020-01-05', 'day')] == [('2020-01-05...021', 'year')]\nE         \nE         Right contains one more item: ('2021', 'year')\nE         Use -v to get more diff\n\ntests\\test_prepared_timeline_year_with_full_date_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_timeline_year_with_full_date_t1.py::test_a_year_only_mention_next_to_a_full_date_is_kept\n1 failed, 1 passed in 0.92s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    }
+  ],
+  "plan": "```\n\nThe `extract_timeline` function in `src/atomzero/timeline.py` must be modified to ensure that year-only mentions are not dropped when they appear alongside full dates. Specifically, after recording full-date matches, the function should continue scanning the sentence for year-only mentions, but skip any year matches that fall within the span of a previously recorded full date. This adjustment will allow the function to correctly identify and record both full dates and year-only mentions without duplication. Key edge cases include sentences with multiple full dates followed by year-only mentions, and sentences where a year-only mention is immediately adjacent to a full date. The function must handle these scenarios to ensure accurate extraction of all relevant dates.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/timeline.py",
+      "class_name": "",
+      "name": "extract_timeline",
+      "selector": "lines:67:86"
+    }
+  ],
+  "final": {
+    "passed": false,
+    "output": "elf, limit):\n                return [{\n                    \"source\": \"history.txt\", \"title\": \"History\", \"page\": None,\n                    \"section\": \"\",\n                    \"chunk\": (\"The launch was on 5 January 2020 and a \"\n                              \"follow-up happened in 2021.\"),\n                }]\n    \n        result = extract_timeline(Docs())\n>       assert [(event[\"date\"], event[\"precision\"])\n                for event in result[\"events\"]] == [\n            (\"2020-01-05\", \"day\"), (\"2021\", \"year\")]\nE       AssertionError: assert [('2020-01-05', 'day')] == [('2020-01-05...021', 'year')]\nE         \nE         Right contains one more item: ('2021', 'year')\nE         Use -v to get more diff\n\ntests\\test_prepared_timeline_year_with_full_date_t1.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_timeline_year_with_full_date_t1.py::test_a_year_only_mention_next_to_a_full_date_is_kept\n1 failed, 1 passed in 0.92s\n",
+    "tests_passed": 1,
+    "tests_failed": 1
+  }
+}

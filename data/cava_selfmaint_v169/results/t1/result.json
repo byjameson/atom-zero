@@ -1,0 +1,28 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 149.8,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: edit produced no change"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_timeline_year_with_full_date_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/timeline.py:extract_timeline:find:for sentence in _sentences",
+    "--preserve",
+    "date_matches",
+    "--preserve",
+    "YEAR_RE",
+    "--preserve",
+    "events",
+    "--contract",
+    "Keep the day events and the year-only events: a year mention outside any full-date span must be recorded, and the year inside a full date must not be recorded twice."
+  ],
+  "diff_lines": 35,
+  "trace": "data\\cava_selfmaint_v169\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}

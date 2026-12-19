@@ -16,7 +16,7 @@ YEAR_RE = re.compile(r"\b(?:1[0-9]{3}|20[0-9]{2})\b")
 
 def _sentences(text: str) -> list[str]:
     return [part.strip() for part in
-            re.split(r"(?<=[.!?])\s+|\n+", str(text or ""))
+            re.split(r"(?<=[.!?])\s+(?![0-9])|\n+", str(text or ""))
             if part.strip()]
 
 
@@ -66,13 +66,15 @@ def extract_timeline(docs, source: str = "", source_prefix: str = "",
         matched_source = True
         for sentence in _sentences(item.get("chunk", "")):
             matches = date_matches(sentence)
-            if matches:
-                for match in matches:
-                    events.append(_event(item, match["date"], "day",
-                                         sentence))
-                continue
-            for year in sorted(set(YEAR_RE.findall(sentence))):
-                events.append(_event(item, year, "year", sentence))
+            spans = [(match["start"], match["end"]) for match in matches]
+            for match in matches:
+                events.append(_event(item, match["date"], "day", sentence))
+            for found in YEAR_RE.finditer(sentence):
+                if any(start <= found.start() < end
+                       for start, end in spans):
+                    continue
+                events.append(_event(item, found.group(0), "year",
+                                     sentence))
 
     if source and not matched_source:
         from atomzero.doc_memory import SourceNotFound

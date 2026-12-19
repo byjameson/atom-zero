@@ -1,0 +1,24 @@
+{
+  "task": "t1",
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 70.8,
+  "model_calls": 2,
+  "edit_steps": 1,
+  "errors": [],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_timeline_abbreviated_month_t1.py -q",
+  "targets": [
+    "--replace-region",
+    "src/atomzero/timeline.py:_sentences:find:return [part.strip() for part",
+    "--preserve",
+    "part",
+    "--preserve",
+    "strip",
+    "--contract",
+    "Do not split after a period when the next character is a digit: an abbreviated month date such as Jan. 5, 2020 must stay whole and keep day precision, while ordinary sentence boundaries must still split."
+  ],
+  "diff_lines": 13,
+  "trace": "data\\cava_selfmaint_v168\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
