@@ -126,7 +126,13 @@ def extract_relations(docs, entity: str = "", relation: str = "",
     entity_key = _fold(entity)
     found = []
     matched_source = False
-    for item in docs.chunks(5000):
+    items = None
+    if source and hasattr(docs, "source_evidence"):
+        try:
+            items = docs.source_evidence(source, limit=50)["data"]
+        except Exception:
+            items = None
+    for item in (items if items is not None else docs.chunks(5000)):
         value = str(item.get("source", ""))
         if source and value != source:
             continue

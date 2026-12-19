@@ -26,21 +26,16 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Gate tally: **88/150**. `v172` (`defect_scan_negative_none_keys`, base
-  `e25a8281`, package `a92a6097`) failed 0/1 on 2026-12-19 (task 128.9 s,
-  calls 3, edits 2, diff 37): the edit kept `_dict_key_value` and the
-  `value is None` skip, and the repair was a no-op; task consumed. The
-  reference fix (local negative/None key predicate) is applied to
-  `src/atomzero/defect_scan.py` with tests in `tests/test_defect_scan.py`
-  (16 passed). JEPA: the chunk-embedding blend probe (first-32 + window mean
-  over alpha 1.0..0.0) gives no consistent held-out gain and is recorded in
-  `docs/JEPA.md` (`e86c549f`); the two-seed 2000-step SADL ablation is in
-  `docs/JEPA.md` on both branches (`61e29b9d`).
-- Queue: `v173` (`relations_source_window`, base `199f0cca`) is packaged and
-  verified (`replace_region == reference: True`, base hidden 1 failed / 1
-  passed, reference 2 passed, `tests/test_relations.py` 6 passed) and
-  validates `verdict: ok`; it is **unrun**. Verified still-unfixed candidates
-  after it: none recorded yet (mine the next defect).
+- Gate tally: **88/151**. `v173` (`relations_source_window`, base
+  `199f0cca`, package `2bc65da6`) failed 0/1 on 2026-12-19 (task 229.3 s,
+  calls 3, edits 2, diff 13): the edit iterated `docs.source_evidence(source)`
+  without taking `["data"]`, so the loop saw dict keys; the repair was a
+  no-op; task consumed. The reference fix (`source_evidence` `["data"]` when
+  a source is requested, else `chunks(5000)`) is applied to
+  `src/atomzero/relations.py` with tests in `tests/test_relations.py`
+  (8 passed).
+- Queue is empty; no verified unfixed candidate is recorded yet - mine the
+  next defect (subagent on an unmined module) to package v174.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

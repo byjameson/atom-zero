@@ -134,3 +134,37 @@ def test_a_relation_type_survives_a_crowd_of_another_type():
     assert result["found"] is True
     assert result["hops"] == 1
     assert [edge["relation"] for edge in result["edges"]] == ["capital_of"]
+
+
+class _LateSourceDocs:
+    def chunks(self, limit=500):
+        return [_row("nothing here.") for _ in range(5)]
+
+    def source_evidence(self, source, page=None, section="", limit=20):
+        from atomzero.doc_memory import SourceNotFound
+
+        if source != "late.txt":
+            raise SourceNotFound(f"no evidence for source: {source}")
+        return {"source": "late.txt", "page": None, "section": "",
+                "returned": 1,
+                "data": [{**_row("Ankara is the capital of Turkey."),
+                          "source": "late.txt"}]}
+
+
+def test_a_source_outside_the_scan_window_is_still_scanned():
+    from atomzero.relations import extract_relations
+
+    result = extract_relations(_LateSourceDocs(), source="late.txt")
+    assert result["count"] == 1
+    assert result["relations"][0]["subject"] == "Ankara"
+    assert result["relations"][0]["relation"] == "capital_of"
+
+
+def test_an_unknown_source_still_raises_not_found():
+    import pytest
+
+    from atomzero.doc_memory import SourceNotFound
+    from atomzero.relations import extract_relations
+
+    with pytest.raises(SourceNotFound):
+        extract_relations(_LateSourceDocs(), source="missing.txt")

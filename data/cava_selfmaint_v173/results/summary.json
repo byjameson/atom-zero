@@ -1,0 +1,46 @@
+{
+  "gate": "cava_selfmaint_v173",
+  "base_commit": "199f0cca",
+  "started_at": "2026-12-19T18:21:16",
+  "wall_seconds": 244.9,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 229.3,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: edit produced no change"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_relations_source_window_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/relations.py:extract_relations:find:for item in docs.chunks(5000):",
+        "--preserve",
+        "docs",
+        "--preserve",
+        "source",
+        "--preserve",
+        "matched_source",
+        "--contract",
+        "When source is requested and docs.source_evidence exists, scan that source's evidence chunks instead of only docs.chunks(5000); an unknown source must still raise SourceNotFound; keep the rest of the loop unchanged."
+      ],
+      "diff_lines": 13,
+      "trace": "data\\cava_selfmaint_v173\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}
