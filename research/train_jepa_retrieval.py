@@ -98,6 +98,28 @@ def regularization_loss(raw_queries, raw_positives):
     return 0.1 * sigreg(torch.cat([raw_queries, raw_positives[:count]]))
 
 
+def window_regularization_loss(raw_query_windows, raw_true_means):
+    """SIGReg over all raw query windows plus raw true-document means."""
+    return 0.1 * sigreg(torch.cat([raw_query_windows, raw_true_means]))
+
+
+def window_pair_scores(query_window_vectors, query_owners,
+                       doc_window_vectors, doc_owners, batch, columns):
+    """Max query-window x document-window cosine per (query row, column)."""
+    similarities = query_window_vectors @ doc_window_vectors.T
+    device = query_window_vectors.device
+    query_count = query_window_vectors.shape[0]
+    per_window = torch.full((query_count, columns), float("-inf"),
+                            device=device)
+    per_window = per_window.scatter_reduce(
+        1, doc_owners.unsqueeze(0).expand(query_count, -1),
+        similarities, reduce="amax", include_self=True)
+    scores = torch.full((batch, columns), float("-inf"), device=device)
+    return scores.scatter_reduce(
+        0, query_owners.unsqueeze(1).expand(-1, columns),
+        per_window, reduce="amax", include_self=True)
+
+
 def blocked_entries(shared_source, semantic, extra_start, literal_only,
                     device):
     """Mask same-source pairs and literal-only hard negatives on topic rows."""
@@ -166,6 +188,10 @@ def main(argv=None) -> int:
                         help="score each document by its best-matching "
                              "32-token window in InfoNCE, matching max-window "
                              "evaluation; implies chunk_windows metadata")
+    parser.add_argument("--query-max-window", action="store_true",
+                        help="score each query/document pair by max over "
+                             "query-window x document-window cosine "
+                             "(requires --window-loss)")
     parser.add_argument("--hard-negatives", type=int, default=0,
                         help="append K lexical-search hard-negative chunks "
                              "per query as extra InfoNCE columns")
@@ -174,6 +200,8 @@ def main(argv=None) -> int:
                              "queries, leaving semantic topic queries intact")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
+    if args.query_max_window and not args.window_loss:
+        parser.error("--query-max-window requires --window-loss")
 
     torch.manual_seed(args.seed)
     random.seed(args.seed)
@@ -258,8 +286,6 @@ def main(argv=None) -> int:
             device)
         valid_negatives = ~shared_source & ~confirm
         if args.window_loss:
-            raw_queries = embed_windows(model, tokenizer, queries, device)
-            query_vectors = F.normalize(raw_queries, dim=-1)
             raw_vectors, owners = encode_windows(
                 model, tokenizer, column_texts, device)
             window_vectors = F.normalize(raw_vectors, dim=-1)
@@ -270,18 +296,32 @@ def main(argv=None) -> int:
             counts.index_add_(
                 0, owners, torch.ones(len(raw_vectors), 1, device=device))
             raw_mean = totals / counts.clamp_min(1)
-            mean_vectors = F.normalize(raw_mean, dim=-1)
-            similarities = query_vectors @ window_vectors.T
-            doc_scores = torch.full(
-                (len(queries), len(column_texts)),
-                float("-inf"), device=device)
-            doc_scores = doc_scores.scatter_reduce(
-                1, owners.unsqueeze(0).expand(len(queries), -1),
-                similarities, reduce="amax", include_self=True)
+            if args.query_max_window:
+                raw_query_windows, query_owners = encode_windows(
+                    model, tokenizer, queries, device)
+                query_window_vectors = F.normalize(
+                    raw_query_windows, dim=-1)
+                doc_scores = window_pair_scores(
+                    query_window_vectors, query_owners,
+                    window_vectors, owners, len(queries),
+                    len(column_texts))
+                reg = window_regularization_loss(
+                    raw_query_windows, raw_mean[:len(queries)])
+            else:
+                raw_queries = embed_windows(
+                    model, tokenizer, queries, device)
+                query_vectors = F.normalize(raw_queries, dim=-1)
+                similarities = query_vectors @ window_vectors.T
+                doc_scores = torch.full(
+                    (len(queries), len(column_texts)),
+                    float("-inf"), device=device)
+                doc_scores = doc_scores.scatter_reduce(
+                    1, owners.unsqueeze(0).expand(len(queries), -1),
+                    similarities, reduce="amax", include_self=True)
+                reg = regularization_loss(raw_queries, raw_mean)
             logits = (doc_scores / args.temperature).masked_fill(
                 shared_source, float("-inf"))
-            loss = (F.cross_entropy(logits, target)
-                    + regularization_loss(raw_queries, raw_mean))
+            loss = F.cross_entropy(logits, target) + reg
             hardest, has_negative = hardest_negative_index(
                 logits, valid_negatives)
             margin_terms = F.relu(
@@ -342,6 +382,7 @@ def main(argv=None) -> int:
         "literal_chunk": bool(args.literal_chunk),
         "chunk_windows": bool(args.window_embed or args.window_loss),
         "window_loss": bool(args.window_loss),
+        "query_max_window": bool(args.query_max_window),
         "hard_negatives": int(args.hard_negatives),
         "hard_negatives_literal_only": bool(
             args.hard_negatives_literal_only),

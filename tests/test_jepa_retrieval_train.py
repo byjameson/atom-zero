@@ -1,10 +1,11 @@
 """Regression tests for the docs JEPA retrieval trainer helpers."""
+import pytest
 import torch
 
 from research.train_jepa_retrieval import (
     append_hard_negatives, blocked_entries, encode_windows,
     hardest_negative_index, regularization_loss, same_source_mask,
-    same_source_matrix)
+    same_source_matrix, window_pair_scores, window_regularization_loss)
 
 
 class _Encoded:
@@ -126,3 +127,24 @@ def test_blocked_entries_masks_literal_only_extras_on_topic_rows():
                                 [False, False, False, False]]
     plain = blocked_entries(shared, [True, False], 2, False, "cpu")
     assert plain.tolist() == shared.tolist()
+
+
+def test_window_pair_scores_takes_max_over_both_window_sets():
+    q = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]])
+    d = torch.tensor([[1.0, 0.0], [0.0, 1.0],
+                      torch.tensor([1.0, 1.0]) / (2 ** 0.5)])
+    scores = window_pair_scores(
+        q, torch.tensor([0, 0, 1]), d, torch.tensor([0, 1, 1]),
+        batch=2, columns=2)
+    assert scores[0, 0].item() == pytest.approx(1.0)
+    assert scores[0, 1].item() == pytest.approx(1.0)
+    assert scores[1, 0].item() == pytest.approx(1.0)
+    assert scores[1, 1].item() == pytest.approx(2 ** -0.5)
+
+
+def test_window_regularization_distinguishes_collapsed_windows():
+    torch.manual_seed(0)
+    iso = torch.randn(64, 16)
+    collapsed = torch.full((64, 16), 0.1)
+    assert window_regularization_loss(collapsed, collapsed) > 5 * (
+        window_regularization_loss(iso, iso))
