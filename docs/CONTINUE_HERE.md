@@ -26,25 +26,18 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Gate tally: **88/151**. `v173` (`relations_source_window`, base
-  `199f0cca`, package `2bc65da6`) failed 0/1 on 2026-12-19 (task 229.3 s,
-  calls 3, edits 2, diff 13): the edit iterated `docs.source_evidence(source)`
-  without taking `["data"]`, so the loop saw dict keys; the repair was a
-  no-op; task consumed. The reference fix (`source_evidence` `["data"]` when
-  a source is requested, else `chunks(5000)`) is applied to
-  `src/atomzero/relations.py` with tests in `tests/test_relations.py`
-  (8 passed).
-- Queue: `v174` (`contradictions_long_number`, base `3163c246`) is packaged
-  and verified (base hidden 2 failed, reference 2 passed,
-  `tests/test_contradictions.py` 6 passed) and validates `verdict: ok`; it is
-  **unrun**. Verified still-unfixed candidates after it: `contradictions`
-  numeric_mismatch dropped under date/identifier conflicts, negative number
-  sign lost, `compare_sources` all-sources `max_claims` slice; `calibrate`
-  mapping length/empty validation, `predict(NaN)`, threshold rounding,
-  `fit_isotonic` numpy truthiness. Full suite: 3350 passed on 2026-12-19
-  (623.6 s). JEPA: literal-chunk + window-embed retrieval reaches held-out
-  literal 0.3333/0.55 and semantic 0.7667/0.4333 (lexical 0.7333/0.95,
-  1.0/0.5833), commit `c43d31b4`.
+- Gate tally: **88/152**. `v174` (`contradictions_long_number`, base
+  `3163c246`, package `136d2c9b`) failed 0/1 on 2026-12-19 (task 98.2 s,
+  calls 3, edits 2, diff 0): the model's replacement had no final top-level
+  return (`shape check failed: final return/raise removed`) and kept
+  `.normalize()`; task consumed. The reference fix (`format(value, "f")` with
+  trailing-zero trimming) is applied to `src/atomzero/contradictions.py` with
+  tests in `tests/test_contradictions.py` (8 passed).
+- Queue is empty; verified unfixed candidates for the next gates:
+  `contradictions` numeric_mismatch dropped under date/identifier conflicts,
+  negative number sign lost, `compare_sources` all-sources `max_claims` slice;
+  `calibrate` mapping length/empty validation, `predict(NaN)`, threshold
+  rounding, `fit_isotonic` numpy truthiness (subagent probes, 2026-12-19).
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

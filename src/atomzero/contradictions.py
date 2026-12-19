@@ -159,9 +159,10 @@ def _sentences(text: str) -> list[str]:
 
 
 def _plain_number(value: Decimal) -> str:
-    if value == value.to_integral_value():
-        return str(value.quantize(Decimal(1)))
-    return format(value.normalize(), "f")
+    text = format(value, "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text or "0"
 
 
 def _number_value(raw: str, scale: str = "") -> Decimal | None:

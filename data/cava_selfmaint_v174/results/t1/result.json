@@ -1,0 +1,23 @@
+{
+  "task": "t1",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 98.2,
+  "model_calls": 3,
+  "edit_steps": 2,
+  "errors": [
+    "ValueError: shape check failed: final return/raise removed",
+    "ValueError: shape check failed: final return/raise removed"
+  ],
+  "stderr_tail": "",
+  "test_cmd": "python -m pytest tests/test_prepared_contradictions_long_number_t1.py -q",
+  "targets": [
+    "--replace",
+    "src/atomzero/contradictions.py:_plain_number",
+    "--contract",
+    "Format the exact Decimal without context-precision rounding and trim trailing fractional zeros so long numbers compare without crashing; normal number formatting must stay unchanged."
+  ],
+  "diff_lines": 0,
+  "trace": "data\\cava_selfmaint_v174\\results\\t1\\trace.json",
+  "in_progress_trace": false
+}
