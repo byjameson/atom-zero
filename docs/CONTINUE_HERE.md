@@ -207,8 +207,11 @@
   hybrids 0.95, semantic JEPA 0.9333 vs 0.65; 360 lex 0.6167 / JEPA 0.6167 /
   lex-score hybrid 0.6333, semantic 1.0; 660 lex 0.8333 / JEPA 0.85 /
   lex-score hybrid 0.85, semantic 0.8167 vs 0.6833. Fixed lex-score hybrid
-  w=0.5 is at/above lexical literal on all four slices (ties 300/500, +1
-  360/660); semantic hybrid at/above all four; title-view caveat remains.
+  w=0.5 is at/above lexical literal on all seven evaluated slices
+  (300/500/360/660/720/780/840; 5 ties, +1 on 360/660) and on semantic too
+  (4 gains, 3 ties); raw JEPA literal trails by 1-3 queries on fresh
+  720/780/840 (JEPA .8333/.80/.7833 vs lex .90/.85/.8833). Title-view
+  caveat remains; not raw-JEPA literal superiority.
   qmax_hn2_lit_v1 (qmax + K=2 literal-only hard negatives, dim128 400, loss
   0.2967, overlap 0) gives literal ties at best (300 .6833/.6667/.6833;
   500 1.0 saturated; 360 .6667/.5833/.65-.6667; 660 .8167/.7333/.8167)

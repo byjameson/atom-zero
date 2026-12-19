@@ -892,7 +892,18 @@ hybrid is at or above lexical literal top-1 on **all four slices** (ties on
 raw JEPA alone ties/beats lexical on 360/660 but trails by one query on
 300/500. Title-view semantic caveat still applies; literal margins are 0-1
 query on drifting slices, so this is a consistent small lead, not a large or
-fully robust capability claim.
+fully robust capability claim. On three further unseen slices, 720..780
+lexical 0.90, JEPA 0.8333, lexical-score hybrid 0.90 (tie; score hybrid
+0.8667 and rank 0.8833 below), semantic all 1.0; 780..840 lexical 0.85, JEPA
+0.80, score/raw/lex-score hybrids 0.85 (tie; rank 0.8167 below), semantic
+all 1.0; 840..900 lexical 0.8833, JEPA 0.7833, raw/score/lex-score hybrids
+0.8833 (tie; rank 0.8667 below), semantic JEPA 1.0 vs 0.9667 and hybrids
+0.9667-1.0. Across all seven evaluated slices (300/500/360/660/720/780/840),
+the fixed weight-0.5 lexical-score hybrid is never below lexical on literal
+or semantic top-1 (five ties, two +1 literal; semantic gains on four slices,
+ties on three); raw JEPA literal trails lexical by 1-3 queries on the three
+higher fresh slices. This is a regression-free hybrid result with small
+gains, not raw-JEPA literal superiority.
 
 Adding literal-only hard negatives K=2 to query-max-window training
 (dim-128 400 steps, loss 0.2967,
