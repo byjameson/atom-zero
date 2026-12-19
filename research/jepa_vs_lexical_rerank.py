@@ -163,7 +163,9 @@ def main(argv=None) -> int:
         "semantic_hybrid_top1": s_hybrid,
         "jepa_checkpoint": {k: metadata.get(k) for k in
                             ("documents", "dim", "slots", "steps",
-                             "final_loss")},
+                             "final_loss", "chunk_windows", "window_loss",
+                             "same_source_masked", "hard_negatives",
+                             "hard_negatives_literal_only")},
     }
     print(json.dumps(report, indent=2))
     return 0

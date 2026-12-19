@@ -711,6 +711,18 @@ literal **0.95** (run lexical 0.95, a tie) / semantic **0.4667** (0.6) on
 semantic top-1 and 300 literal; `--hard-negatives-literal-only` is added to
 keep semantic queries untouched for the next run.
 
+Restricting lexical negatives to literal queries (`--hard-negatives 1
+--hard-negatives-literal-only`, dim-128 400 steps, loss 0.4260,
+`models/jepa_docs_retrieval_300_winloss_hn1_lit_v1.pt`) recovers much of the
+semantic loss: held-out 300..360 literal **0.6667** (run lexical 0.7333) /
+semantic **0.85** (1.0), and 500..560 literal **0.9333** (0.95) / semantic
+**0.5333** (0.6). Relative to the all-query hard-negative run on the same
+current corpus, semantic rises 0.7 -> 0.85 and 0.4667 -> 0.5333 while literal
+moves 0.6833 -> 0.6667 and 0.95 -> 0.9333. On 500..560 both literal and
+semantic are now one query behind lexical; on 300..360 literal is 4 queries
+behind and semantic 9 queries behind. JEPA is still not ahead on either
+slice or metric.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

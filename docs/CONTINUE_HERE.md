@@ -95,7 +95,13 @@
   in the trainer with tests. dim-128 400-step hard-negatives=1 run (loss
   0.4980) gives held-out literal 0.6833 (0.7333) and semantik 0.7 (1.0) on
   300..360, literal 0.95 (0.95) and semantic 0.4667 (0.6) on 500..560: closes
-  the 500 literal gap to a tie but drops semantic and 300 literal.
+  the 500 literal gap to a tie but drops semantic and 300 literal. Restricting
+  hard negatives to literal queries (`--hard-negatives-literal-only`,
+  dim-128 400 steps, loss 0.4260,
+  `models/jepa_docs_retrieval_300_winloss_hn1_lit_v1.pt`) gives held-out
+  literal 0.6667 (0.7333) and semantic 0.85 (1.0) on 300..360, literal 0.9333
+  (0.95) and semantic 0.5333 (0.6) on 500..560: semantic recovers, 500 literal
+  and semantic are each one query behind lexical.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
