@@ -662,6 +662,21 @@ at 1500 steps is a consistent collapse-and-in-distribution accuracy signal on
 this synthetic task, not a capability result, and depth extrapolation is
 unchanged.
 
+At 2000 steps over seeds 0 and 1 (same model, depth 4):
+
+| seed | SADL | eff. rank | hidden_std | depth 4 | depth-4 halting | depth 8 | seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 7.88 | 0.658 | 0.1719 | 0.1758 | 0.0938 | 190.4 |
+| 1 | 0 | 4.81 | 0.617 | 0.1836 | 0.1738 | 0.0918 | 187.9 |
+| 0 | 0.1 | 27.62 | 0.785 | 0.2559 | 0.2520 | 0.0703 | 325.4 |
+| 1 | 0.1 | 30.90 | 0.859 | 0.2578 | 0.2734 | 0.0586 | 333.6 |
+
+The gain grows with training: effective rank mean rises from 6.35 to 29.26
+(~4.6x), depth-4 accuracy from 0.1778 to 0.2569 (+0.079) and the halting
+readout from 0.1748 to 0.2627 on both seeds; depth-8 stays near chance
+(0.0928 to 0.0645) and per-run time grows from 189 s to 329 s (1.74x). No
+depth-extrapolation gain is observed on this 32-state ring at these budgets.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.

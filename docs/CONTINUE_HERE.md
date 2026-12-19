@@ -26,24 +26,20 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Gate tally: **88/148**. `v170` (`relations_path_per_type`, base
-  `4e93746f`, package `c516097b`) **passed 1/1** on 2026-12-19 (task 78.1 s,
-  calls 2, edits 1, diff 16): the model looped `RELATION_NAMES` and called
-  `extract_relations(docs, relation=name)` per type; the reference fix is
-  applied to `src/atomzero/relations.py` with a test in
-  `tests/test_relations.py` (6 passed). JEPA: two-seed 1500-step SADL
-  ablation (effective rank 4.8-5.9 to 21-31, depth-4 0.1289 to 0.1807) and
-  the 600-doc topic-positive held-out run (literal 0.2333 / semantic 0.1167
-  on docs[600:660] vs lexical 0.85 / 0.05) are recorded in `docs/JEPA.md`
-  (`917680bf`, `e3354326`, worktree `126d9b1e`).
-- Queue: `v171` (`proactive_ack_pending_reason`, base `41d746d3`) is
-  packaged and verified (`replace_region == reference: True`, base hidden 2
-  failed, reference 2 passed, `tests/test_proactive.py` 26 passed) and
-  validates `verdict: ok`; it is **unrun**.
-- Verified, still unfixed candidates for the next gate: `relations`
-  `extract_relations` raises `SourceNotFound` for a source past the 5000-chunk
-  scan window; `defect_scan.duplicate_dict_keys` misses negative and `None`
-  keys.
+- Gate tally: **88/149**. `v171` (`proactive_ack_pending_reason`, base
+  `41d746d3`, package `3c7bba9f`) failed 0/1 on 2026-12-19 (task 409.7 s,
+  calls 7, edits 5, diff 29): the `_reason_for_ack` replacement was a no-op
+  and the `next_tick` edit left an unclosed brace; task consumed. The
+  reference fix (pending reason map + fallback) is applied to
+  `src/atomzero/proactive.py` with a regression test in
+  `tests/test_proactive.py` (27 passed). JEPA: two-seed 2000-step SADL
+  ablation raises effective rank 6.35 to 29.26 (~4.6x), depth-4 0.1778 to
+  0.2569 and halting 0.1748 to 0.2627 on both seeds; depth-8 stays near
+  chance (0.0928 to 0.0645), time 189 s to 329 s.
+- Queue is empty; verified, still unfixed candidates for the next gate:
+  `relations` `extract_relations` raises `SourceNotFound` for a source past
+  the 5000-chunk scan window; `defect_scan.duplicate_dict_keys` misses
+  negative and `None` keys.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

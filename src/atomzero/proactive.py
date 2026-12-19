@@ -952,10 +952,17 @@ def should_initiate(session, now=None, config=None) -> dict:
 def _reason_for_ack(session, state: dict, proactive_id: str,
                     candidate: dict) -> str:
     if not proactive_id or proactive_id == candidate.get("proactive_id"):
-        return str(candidate.get("reason") or "")
+        reason = str(candidate.get("reason") or "")
+        if reason:
+            return reason
     for row in reversed(_history(state)):
         if str(row.get("proactive_id", "")) == proactive_id:
             return str(row.get("reason", ""))
+    pending = state.get("pending")
+    if isinstance(pending, dict):
+        reason = str(pending.get(proactive_id, "") or "")
+        if reason:
+            return reason
     # Unknown message: do not claim a reason that was never shown.
     return ""
 
@@ -1026,6 +1033,14 @@ def next_tick(session, now=None, config=None, ack=False) -> dict:
         "blocked_by": decision["blocked_by"],
         "acked": False,
     }
+    if decision["due"]:
+        pending = state.get("pending")
+        if not isinstance(pending, dict):
+            pending = {}
+        pending[candidate["proactive_id"]] = str(
+            decision["reason"] or "")[:80]
+        state["pending"] = pending
+        _save(session)
     if ack and decision["due"]:
         _record_ack(session, proactive_id=candidate["proactive_id"],
                     action="shown", now=moment, config=cfg)

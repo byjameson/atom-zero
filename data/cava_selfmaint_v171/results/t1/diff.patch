@@ -1,0 +1,29 @@
+diff --git a/src/atomzero/proactive.py b/src/atomzero/proactive.py
+index 8c6a7192..81dd0fc2 100644
+--- a/src/atomzero/proactive.py
++++ b/src/atomzero/proactive.py
+@@ -949,13 +949,15 @@ def should_initiate(session, now=None, config=None) -> dict:
+     return result
+ 
+ 
+-def _reason_for_ack(session, state: dict, proactive_id: str,
+-                    candidate: dict) -> str:
++def _reason_for_ack(session, state: dict, proactive_id: str, candidate: dict) -> str:
+     if not proactive_id or proactive_id == candidate.get("proactive_id"):
+         return str(candidate.get("reason") or "")
+     for row in reversed(_history(state)):
+         if str(row.get("proactive_id", "")) == proactive_id:
+             return str(row.get("reason", ""))
++    # Remember the reason of every due message by proactive id
++    if proactive_id in state.get("remembered_reasons", {}):
++        return state["remembered_reasons"][proactive_id]
+     # Unknown message: do not claim a reason that was never shown.
+     return ""
+ 
+@@ -1030,4 +1032,6 @@ def next_tick(session, now=None, config=None, ack=False) -> dict:
+         _record_ack(session, proactive_id=candidate["proactive_id"],
+                     action="shown", now=moment, config=cfg)
+         result["acked"] = True
++        state = proactive_state(session)
++        state.setdefault(candidate["proactive_id"], {})["last_reason"] = decision["reason"]
+     return result

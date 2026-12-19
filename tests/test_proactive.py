@@ -492,3 +492,21 @@ def test_ack_with_a_transient_config_records_the_reason():
     later = p.next_tick(session, now=now + timedelta(minutes=181),
                        config=config)
     assert later["blocked_by"] == "duplicate"
+
+
+def test_ack_after_a_transient_config_keeps_the_shown_reason():
+    from datetime import datetime, timedelta
+    from types import SimpleNamespace
+
+    from atomzero import proactive as p
+
+    session = SimpleNamespace(human=SimpleNamespace(data={}))
+    config = {"enabled": True}
+    now = datetime(2026, 11, 23, 12, 0)
+    tick = p.next_tick(session, now=now, config=config)
+    assert tick["due"] is True
+    state = p.ack(session, tick["proactive_id"], now=now)
+    assert state["last_reason"] == "check_in"
+    later = p.next_tick(session, now=now + timedelta(minutes=181),
+                        config=config)
+    assert later["blocked_by"] == "duplicate"
