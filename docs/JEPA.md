@@ -892,7 +892,21 @@ hybrid is at or above lexical literal top-1 on **all four slices** (ties on
 raw JEPA alone ties/beats lexical on 360/660 but trails by one query on
 300/500. Title-view semantic caveat still applies; literal margins are 0-1
 query on drifting slices, so this is a consistent small lead, not a large or
-fully robust capability claim. On three further unseen slices, 720..780
+fully robust capability claim. A title-free paraphrase probe tests that
+caveat directly (`probe_paraphrase.py`, 25 hand-authored queries per slice,
+zero stem/title-token overlap, candidate recall@8 1.0 on both, qmax dim-256
+model with query max-window): on 300..360 lexical is 24/25 (0.96), raw JEPA
+22/25 (0.88) without title view and 22/25 with title view, lexical-score
+hybrid 0.5 is 25/25 (1.0) with or without title; on 500..560 lexical 23/25
+(0.92), raw JEPA 15/25 (0.60) no-title and 14/25 (0.56) title, lexical-score
+hybrid 22/25 (0.88) both. With query_windows=False results are lower (300:
+lex 0.96, raw JEPA 0.72, hybrid 0.96; 500: lex 0.92, raw 0.60, hybrid 0.88).
+The semantic-title sanity query still shows the title-view effect on 500
+(lexical 41/60=0.6833, no-title JEPA 33/60=0.55, title-view JEPA 56/60=
+0.9333). Title view does not help title-free paraphrases, so the earlier
+semantic hybrid gains are substantially title leakage; title-free semantic
+JEPA has no robust gain yet (hybrid only +1 on 300 and -1 on 500), though
+N=25 and one author who kept body terms limits strength. On three further unseen slices, 720..780
 lexical 0.90, JEPA 0.8333, lexical-score hybrid 0.90 (tie; score hybrid
 0.8667 and rank 0.8833 below), semantic all 1.0; 780..840 lexical 0.85, JEPA
 0.80, score/raw/lex-score hybrids 0.85 (tie; rank 0.8167 below), semantic

@@ -223,7 +223,12 @@
   (300/500/360/660/720/780/840; 5 ties, +1 on 360/660) and on semantic too
   (4 gains, 3 ties); raw JEPA literal trails by 1-3 queries on fresh
   720/780/840 (JEPA .8333/.80/.7833 vs lex .90/.85/.8833). Title-view
-  caveat remains; not raw-JEPA literal superiority.
+  caveat remains; not raw-JEPA literal superiority. Title-free paraphrase
+  probe (25 authored queries/slice, zero stem/title-token overlap, recall@8
+  1.0): 300 lex 24/25, raw JEPA 22/25, lex-hybrid 25/25; 500 lex 23/25, raw
+  JEPA 15/25 (title view no help), lex-hybrid 22/25. Semantic title-view
+  gains are substantially title leakage; no robust title-free semantic gain
+  yet (hybrid only +/-1 query; small N, author bias caveat).
   qmax_hn2_lit_v1 (qmax + K=2 literal-only hard negatives, dim128 400, loss
   0.2967, overlap 0) gives literal ties at best (300 .6833/.6667/.6833;
   500 1.0 saturated; 360 .6667/.5833/.65-.6667; 660 .8167/.7333/.8167)
