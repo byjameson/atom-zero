@@ -723,6 +723,28 @@ semantic are now one query behind lexical; on 300..360 literal is 4 queries
 behind and semantic 9 queries behind. JEPA is still not ahead on either
 slice or metric.
 
+Error-overlap diagnostics on the same corpus show where the remaining gap
+is. For the dim-128 400-step window-loss model on 300..360, lexical is
+correct on 44/60, JEPA on 43/60, with 43 in common: JEPA fixes 0 lexical
+misses and breaks 1 (`PREREG_..._V178.md` ranked below `_V172.md`), while 16
+queries fail for both. On 500..560 lexical is correct on 57/60, JEPA on
+56/60, with 54 in common: JEPA fixes 2 lexical misses (`RELEASE_3.2_SOCIAL`
+and `RELEASE_3.4_ARTICLE`) and breaks 3 (`REJECT_TERMINAL_TOOL_V33 ->
+_V35`, `_V35 -> _V36`, `RELEASE_3.3_SOCIAL -> RELEASE_3.3_EVIDENCE`). The
+literal-only hard-negative model has the same pattern (300: JEPA 40/60,
+fixes 0, breaks 4; 500: JEPA 56/60, fixes 2, breaks 3). Errors concentrate on
+near-duplicate PREREG/REJECT documents that differ mostly by version numbers
+and identifiers, where lexical exact matching is strong and mean-
+window/max-window JEPA latents mix away the distinguishing token.
+
+The low training loss is not collapse: `collapse_metrics` on held-out queries
+and lead windows gives effective rank 12.99 (query) / 12.80 (lead windows)
+with mean cosine 0.537 / 0.343 for dim-128 window-loss, 22.24 / 11.86 for the
+dim-256 2400-step checkpoint, 16.14 / 16.59 for dim-256 800-step window-loss,
+and 16.23 / 16.39 for its same-source-masked variant (energy fraction
+0.46-0.73). JEPA's remaining deficit is near-duplicate and exact-identifier
+discrimination, not representation collapse.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

@@ -101,7 +101,11 @@
   `models/jepa_docs_retrieval_300_winloss_hn1_lit_v1.pt`) gives held-out
   literal 0.6667 (0.7333) and semantic 0.85 (1.0) on 300..360, literal 0.9333
   (0.95) and semantic 0.5333 (0.6) on 500..560: semantic recovers, 500 literal
-  and semantic are each one query behind lexical.
+  and semantic are each one query behind lexical. Diagnostics: JEPA is not
+  collapsed (effective rank 13-22 on dims 128-256; energy 0.46-0.73); on
+  300..360 window-loss fixes 0 lexical misses and breaks 1 (V178->V172),
+  while on 500..560 it fixes 2 and breaks 3 (REJECT V33/V35/V36 and
+  RELEASE_3.3_SOCIAL); errors concentrate on near-duplicate versioned docs.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
