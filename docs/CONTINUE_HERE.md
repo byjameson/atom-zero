@@ -216,7 +216,13 @@
   0.2967, overlap 0) gives literal ties at best (300 .6833/.6667/.6833;
   500 1.0 saturated; 360 .6667/.5833/.65-.6667; 660 .8167/.7333/.8167)
   with semantic JEPA .9333/.1.0/.8 strong; hard negatives did not add
-  literal gain. Lexical
+  literal gain. Title-aux (`qmax_titleaux_v1`, dim128 400, title-aux-weight
+  0.5, title loss 0.5855, total loss 1.1308, overlap 0): 300 lex .6833 /
+  **raw JEPA .7333 (+3)** / lex-score hybrid .7333, semantic 1.0; 500 lex
+  1.0 / JEPA .9833 / hybrids 1.0, semantic JEPA .9333 vs .65; 360 lex .6667
+  / JEPA .6167 / hybrids .65-.6667; 660 lex .8167 / JEPA .7167 / rank
+  hybrid .8333 (+1), others .8167 tie, semantic .7833 vs .6667. Mixed
+  signal; 300 strong, other slices still behind; fresh slices pending. Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65

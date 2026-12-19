@@ -244,7 +244,10 @@ def main(argv=None) -> int:
         "literal_chunk", "seed", "training_sources_recorded",
         "candidate_loss", "candidate_loss_weight", "candidate_margin_weight",
         "candidates", "title_view", "candidate_scoring",
-        "query_max_window")}
+        "query_max_window", "title_aux", "title_aux_weight",
+        "title_aux_literal_only", "title_aux_mode",
+        "title_aux_same_source_masked", "title_aux_raw_sigreg",
+        "title_aux_final_loss")}
     provenance["training_sources_recorded"] = isinstance(
         metadata.get("training_sources"), list)
     report = {

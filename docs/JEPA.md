@@ -918,6 +918,23 @@ hybrids 0.6667 tie and rank/lex-score 0.65 below, semantic JEPA 1.0 vs
 semantic JEPA 0.80 vs 0.6667. Literal remains at best tied with lexical, so
 this combination did not close the raw literal gap.
 
+Title-auxiliary training (`--title-aux --title-aux-weight 0.5` on top of
+`--window-loss --query-max-window`, dim-128 400 steps, title loss 0.5855 at
+step 200, final total loss 1.1308,
+`models/jepa_docs_retrieval_300_winloss_qmax_titleaux_v1.pt`, overlap 0 on
+checked slices) produces a mixed but notable result with title-view +
+query-max-window: 300..360 lexical 0.6833, **raw JEPA 0.7333 (+3 queries)**,
+lex-score hybrid 0.7333, rank hybrid 0.70, score/raw hybrid 0.6833, semantic
+all 1.0; 500..560 lexical 1.0, JEPA 0.9833, hybrids 1.0, semantic JEPA
+**0.9333** vs 0.65 (lex-score 0.85, rank 0.8167, score 0.7667); fresh
+360..420 lexical 0.6667, JEPA 0.6167, raw/score hybrids 0.6667 tie, rank
+0.65 and lex-score 0.6333 below, semantic JEPA 1.0 vs 0.9667; fresh
+660..720 lexical 0.8167, JEPA 0.7167, rank hybrid **0.8333** (+1), other
+literal hybrids 0.8167 tie, semantic JEPA 0.7833 vs 0.6667. Raw JEPA gains
+3 queries on 300 but still trails by 1-5 on the other three slices, so
+title-aux is not a uniform fix; the 300 result is a positive signal worth a
+fresh-slice check and weight sweep.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
