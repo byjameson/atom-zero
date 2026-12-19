@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________ test_predict_rejects_non_finite_scores ____________________\n\n    def test_predict_rejects_non_finite_scores():\n        from atomzero.calibrate import predict\n    \n        mapping = _mapping()\n        for value in (float(\"nan\"), float(\"inf\"), float(\"-inf\")):\n            try:\n                predict(mapping, value)\n            except ValueError:\n                pass\n            else:\n>               raise AssertionError(f\"expected ValueError for {value!r}\")\nE               AssertionError: expected ValueError for nan\n\ntests\\test_prepared_calibrate_predict_finite_t1.py:17: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_calibrate_predict_finite_t1.py::test_predict_rejects_non_finite_scores\n1 failed, 1 passed in 0.55s\n",
+      "tests_passed": 1,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "    assert predict(mapping, 0.5) == 0.5\n\n\nWhat must change:\nThe `predict` function in `src/atomzero/calibrate.py` must validate the score using `_as_score` before calling `_interpolate`. This ensures that non-finite scores raise a `ValueError`, while finite scores are interpolated as usual.\n\nWhich function(s) or method(s) implement it:\nThe `predict` function in `src/atomzero/calibrate.py` should call `_as_score` to validate the score before proceeding with the interpolation.\n\nKey edge cases:\n- Non-finite scores (`NaN`, `+inf`, `-inf`) should raise a `ValueError`.\n- Finite scores should be interpolated correctly as per the existing behavior.\n- Ensure that the validation does not alter the interpolation logic for valid scores."
+    },
+    {
+      "phase": "model",
+      "action": "replace",
+      "path": "src/atomzero/calibrate.py",
+      "name": "predict",
+      "raw": "```python\n```python\nfrom __future__ import annotations\nimport argparse\nimport csv\nimport json\nimport math\nfrom pathlib import Path\n\ndef predict(mapping: dict, score: float) -> float:\n    _as_score(score)  # Validate the score\n    return _interpolate(mapping[\"x_thresholds\"], mapping[\"y_thresholds\"], score)\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace",
+      "path": "src/atomzero/calibrate.py",
+      "name": "predict",
+      "passed": true,
+      "output": "..                                                                       [100%]\n2 passed in 0.39s\n"
+    }
+  ],
+  "plan": "    assert predict(mapping, 0.5) == 0.5\n\n\nWhat must change:\nThe `predict` function in `src/atomzero/calibrate.py` must validate the score using `_as_score` before calling `_interpolate`. This ensures that non-finite scores raise a `ValueError`, while finite scores are interpolated as usual.\n\nWhich function(s) or method(s) implement it:\nThe `predict` function in `src/atomzero/calibrate.py` should call `_as_score` to validate the score before proceeding with the interpolation.\n\nKey edge cases:\n- Non-finite scores (`NaN`, `+inf`, `-inf`) should raise a `ValueError`.\n- Finite scores should be interpolated correctly as per the existing behavior.\n- Ensure that the validation does not alter the interpolation logic for valid scores.",
+  "targets": [
+    {
+      "action": "replace",
+      "path": "src/atomzero/calibrate.py",
+      "name": "predict"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": "..                                                                       [100%]\n2 passed in 0.37s\n",
+    "tests_passed": 2,
+    "tests_failed": 0
+  }
+}

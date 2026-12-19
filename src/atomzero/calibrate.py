@@ -119,7 +119,7 @@ def calibrate(scores, labels) -> list[tuple[float, float]]:
 
 def predict(mapping: dict, score: float) -> float:
     return _interpolate(mapping["x_thresholds"],
-                        mapping["y_thresholds"], score)
+                        mapping["y_thresholds"], _as_score(score))
 
 
 def metrics(scores, labels, mapping=None) -> dict:

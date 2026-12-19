@@ -1009,7 +1009,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`proactive_ack_pending_reason`) failed (0/1): **88/149**. v172
 (`defect_scan_negative_none_keys`) failed (0/1): **88/150**. v173
 (`relations_source_window`) failed (0/1): **88/151**. v174
-(`contradictions_long_number`) failed (0/1): **88/152**.
+(`contradictions_long_number`) failed (0/1): **88/152**. v175
+(`calibrate_predict_finite`) passed (1/1): **89/153**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

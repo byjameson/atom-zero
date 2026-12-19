@@ -67,3 +67,20 @@ def test_calibration_rejects_bad_input(tmp_path):
         load_csv(bad)
     with pytest.raises(ValueError):
         fit_isotonic([0.2], [1])
+
+
+def test_predict_rejects_non_finite_scores():
+    from atomzero.calibrate import fit_isotonic, predict
+
+    mapping = fit_isotonic([0.0, 1.0], [0, 1])
+    for value in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError):
+            predict(mapping, value)
+
+
+def test_predict_still_interpolates_finite_scores():
+    from atomzero.calibrate import fit_isotonic, predict
+
+    mapping = fit_isotonic([0.0, 1.0], [0, 1])
+    assert predict(mapping, 0.0) == 0.0
+    assert predict(mapping, 1.0) == 1.0

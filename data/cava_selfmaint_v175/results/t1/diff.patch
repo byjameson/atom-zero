@@ -1,0 +1,15 @@
+diff --git a/src/atomzero/calibrate.py b/src/atomzero/calibrate.py
+index d8591a6c..2b63f1ab 100644
+--- a/src/atomzero/calibrate.py
++++ b/src/atomzero/calibrate.py
+@@ -118,8 +118,8 @@ def calibrate(scores, labels) -> list[tuple[float, float]]:
+ 
+ 
+ def predict(mapping: dict, score: float) -> float:
+-    return _interpolate(mapping["x_thresholds"],
+-                        mapping["y_thresholds"], score)
++    _as_score(score)  # Validate the score
++    return _interpolate(mapping["x_thresholds"], mapping["y_thresholds"], score)
+ 
+ 
+ def metrics(scores, labels, mapping=None) -> dict:

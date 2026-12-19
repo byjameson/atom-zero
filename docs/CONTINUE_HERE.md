@@ -26,21 +26,16 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Gate tally: **88/152**. `v174` (`contradictions_long_number`, base
-  `3163c246`, package `136d2c9b`) failed 0/1 on 2026-12-19 (task 98.2 s,
-  calls 3, edits 2, diff 0): the model's replacement had no final top-level
-  return (`shape check failed: final return/raise removed`) and kept
-  `.normalize()`; task consumed. The reference fix (`format(value, "f")` with
-  trailing-zero trimming) is applied to `src/atomzero/contradictions.py` with
-  tests in `tests/test_contradictions.py` (8 passed).
-- Queue: `v175` (`calibrate_predict_finite`, base `51860708`) is packaged and
-  verified (base hidden 1 failed / 1 passed, reference 2 passed,
-  `tests/test_calibrate.py` 5 passed) and validates `verdict: ok`; it is
-  **unrun**. Remaining verified candidates: `contradictions` numeric_mismatch
-  dropped under date/identifier conflicts, negative sign lost,
-  `compare_sources` all-sources `max_claims` slice; `calibrate` mapping
-  length/empty validation, threshold rounding, `fit_isotonic` numpy
-  truthiness.
+- Gate tally: **89/153**. `v175` (`calibrate_predict_finite`, base
+  `51860708`, package `8085ade0`) **passed 1/1** on 2026-12-19 (task 73.1 s,
+  calls 2, edits 1, diff 15): the edit added `_as_score(score)` before
+  `_interpolate`; the reference fix is applied to `src/atomzero/calibrate.py`
+  with tests in `tests/test_calibrate.py` (7 passed).
+- Queue is empty; verified unfixed candidates for the next gates:
+  `contradictions` numeric_mismatch dropped under date/identifier conflicts,
+  negative sign lost, `compare_sources` all-sources `max_claims` slice;
+  `calibrate` mapping length/empty validation, threshold rounding,
+  `fit_isotonic` numpy truthiness.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

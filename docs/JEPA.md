@@ -638,7 +638,12 @@ dim 128, 1200 steps, loss 0.61) raises held-out literal top-1 to 0.3333 on
 300..360 and **0.55** on 500..560 (previous checkpoints 0.17-0.28) while
 semantic is 0.7667 and 0.4333 (lexical 0.7333/0.95 literal and 1.0/0.5833
 semantic). This is the best JEPA literal result so far and narrows the
-semantic gap on 500..560, but lexical is still ahead on both slices.
+semantic gap on 500..560, but lexical is still ahead on both slices. At
+2400 steps (same flags, `models/jepa_docs_retrieval_300_literal_v2.pt`, loss
+0.49) the held-out numbers are literal 0.35 / semantic 0.80 on 300..360 and
+literal 0.5667 / semantic 0.45 on 500..560 (lexical 0.65 / 1.0 and 0.9667 /
+0.60 in the current, grown docs corpus - the slice boundaries shift as new
+gate docs are added). More steps give only marginal literal gains.
 
 ## SADL ablation (first step-probe run)
 
