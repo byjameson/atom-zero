@@ -665,6 +665,34 @@ checkpoint's metadata predates `training_sources`, so `train_eval_overlap`
 could not be checked (audit warned that old checkpoints may have slice-drift
 overlap; the new `winloss_fix_v1` records overlap 0).
 
+Title-aware and query-window JEPA views (`dc9c937f`: `JEPAReranker(title_view,
+query_windows)` and evaluation `--title-view`, `--query-max-window`,
+`--hybrid-weight`; lex-score hybrid blends lexical `rerank_score` with raw
+JEPA cosine at weight 0.5):
+
+- `literal_dim256` with `--scoring max --title-view` (mean query, chunk
+  max-window, title added as a second view): 300..360 literal 0.6667 /
+  semantic 1.0 (hybrids tie lexical 0.7333 / 1.0); 500..560 literal 0.9333 /
+  semantic **0.9667**, like lexical 1.0 -> semantic lex-score hybrid
+  **0.8167**, rank hybrid 0.8333, score hybrid 0.6833 vs lexical 0.6; literal
+  hybrids 0.95.
+- `winloss_dim256_800` with `--title-view --query-max-window` (max over
+  query-window x document-window pairs plus title view): 300..360 JEPA
+  literal **0.7333** / semantic **1.0**; lexical-score hybrid **0.75** /
+  1.0 vs lexical 0.7333 / 1.0. 500..560 JEPA literal 0.90 / semantic
+  **0.95**; lexical-score hybrid **0.9667** / **0.8833** vs lexical
+  0.95 / 0.6 (rank hybrid 0.95 / 0.90, score hybrid 0.95 / 0.7667). At
+  weight 0.5 the lexical-score hybrid is at or above lexical on all four
+  metrics.
+- Caveat: titles are document stems and the semantic queries are generated
+  from those stems, so title-view semantic matching is partly title lookup
+  through JEPA embeddings (the lexical reranker also uses titles). It is not
+  evidence of paraphrase-level semantics; fresh-slice validation
+  (`docs[360:420]`, `docs[660:720]`) and title-gating/alpha are required
+  before product claims. The `winloss_dim256_800` checkpoint predates
+  `training_sources`, so overlap is unverified; the provenance-recording
+  `winloss_fix_v1` is being evaluated with the same views on fresh slices.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

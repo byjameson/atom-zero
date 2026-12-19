@@ -121,7 +121,18 @@
   sources recorded, overlap 0) gives literal 0.7 (0.7333) and semantic 0.95
   (1.0) on 300..360, literal 0.9167 (0.95) and semantic 0.4833 (0.6) on
   500..560, with semantic 500..560 rank hybrid 0.6667 / score hybrid 0.6333;
-  the raw-SIGReg fix did not raise raw top-1 versus `winloss_v1`.
+  the raw-SIGReg fix did not raise raw top-1 versus `winloss_v1`. Title-view
+  and query-max-window views (`dc9c937f`, `JEPAReranker(title_view,
+  query_windows)`, eval flags `--title-view --query-max-window`): with
+  `winloss_dim256_800` these give JEPA literal 0.7333/0.90 and semantic
+  1.0/0.95, and lexical-score hybrid (weight 0.5) 0.75/0.9667 literal and
+  1.0/0.8833 semantic vs lexical 0.7333/0.95 and 1.0/0.6; `literal_dim256`
+  with `--scoring max --title-view` gives semantic JEPA 0.9667 on 500..560
+  and lex-score hybrid 0.8167, literal hybrids 0.95. Caveat: titles are
+  document stems used to build the semantic queries, so title view is partly
+  title lookup (lexical also uses title), not paraphrase semantics; fresh
+  slice validation (360..420, 660..720) and overlap-provenance checkpoint
+  runs are in progress.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
