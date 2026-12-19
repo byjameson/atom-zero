@@ -180,3 +180,19 @@ def test_pairing_prefers_the_same_line():
         {"findings": [finding(9, "sc-b9-edited")]})
     assert [item["line"] for item in report["resolved"]] == [5]
     assert [item["line"] for item in report["persisting"]] == [9]
+
+
+def test_duplicate_ids_pair_the_nearest_line_regardless_of_order():
+    from atomzero.self_code_diff import compare_reports
+
+    message = "broad exception may hide a failure; narrow or re-raise"
+    low = {"finding_id": "sc-dup", "kind": "broad_exception",
+           "severity": "medium", "path": "src/m.py", "line": 5,
+           "message": message}
+    high = {**low, "line": 9}
+    for before in ([low, high], [high, low]):
+        report = compare_reports(
+            {"findings": list(before)},
+            {"findings": [dict(high)]})
+        assert [item["line"] for item in report["resolved"]] == [5]
+        assert [item["line"] for item in report["persisting"]] == [9]

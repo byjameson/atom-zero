@@ -75,13 +75,18 @@ def _pair(old: list[dict], new: list[dict]):
         identifier = str(new_finding.get("finding_id") or "").strip()
         if not identifier:
             continue
-        match = next(
-            (item for item in remaining_old
-             if str(item.get("finding_id") or "").strip() == identifier
-             and _identity(item) == _identity(new_finding)),
-            None)
-        if match is None:
+        candidates = [
+            item for item in remaining_old
+            if str(item.get("finding_id") or "").strip() == identifier
+            and _identity(item) == _identity(new_finding)]
+        if not candidates:
             continue
+        # Duplicate ids with the same identity: pair the nearest line so the
+        # attribution does not depend on list order.
+        new_line = int(new_finding.get("line", 0))
+        match = min(candidates, key=lambda item: (
+            abs(int(item.get("line", 0)) - new_line),
+            int(item.get("line", 0))))
         persisting.append(_simple(new_finding))
         remaining_old.remove(match)
         remaining_new.remove(new_finding)
