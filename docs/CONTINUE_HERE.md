@@ -87,10 +87,12 @@
 - Queue: `v183` (`calibrate_threshold_report_validation`, base `ab1594e7`,
   package `2a299707`) is packaged and verified (base hidden 9 failed / 1
   passed, reference 10 passed, `tests/test_calibrate.py` 26 passed) and
-  validates `verdict: ok`; **unrun**. Remaining verified candidates:
-  `contradictions` numeric mismatch dropped under date/identifier conflicts.
-  `mapping or fit_isotonic(...)` also treats `{}` as no mapping, a separate
-  limitation.
+  validates `verdict: ok`; **unrun**. `v184`
+  (`contradictions_measure_conflict_guard`, base `487ffc5b`, package
+  `652ecd9a`) is packaged and verified (base hidden 2 failed / 1 passed,
+  reference 3 passed, `tests/test_contradictions.py` 12 passed) and
+  validates `verdict: ok`; **unrun**. `mapping or fit_isotonic(...)` also
+  treats `{}` as no mapping, a separate limitation.
   JEPA hybrid weight sweep 0.3-0.7:
   semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
