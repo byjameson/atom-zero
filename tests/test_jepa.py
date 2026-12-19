@@ -2,9 +2,10 @@ import pytest
 import torch
 
 from atomzero.jepa import (
-    HaltingHead, LatentPredictor, StepEncoder, ema_update, fit_linear_map,
-    halt_steps, halting_loss, jepa_loss, load_jepa, random_directions,
-    rollout_latents, save_jepa, sigreg, vicreg_terms)
+    HaltingHead, LatentPredictor, StepEncoder, collapse_metrics, ema_update,
+    excitation, fit_linear_map, halt_steps, halting_loss, jepa_loss, load_jepa,
+    random_directions, rollout_latents, sadl_supply, save_jepa, sigreg,
+    transmission, vicreg_terms)
 
 torch.manual_seed(0)
 
@@ -227,3 +228,54 @@ def test_save_and_load_jepa_round_trip(tmp_path):
         assert torch.equal(left, right)
     plain = save_jepa(tmp_path / "plain.pt", encoder)
     assert load_jepa(plain, restored) == {}
+
+
+def test_excitation_scores_isotropic_high_and_collapsed_low():
+    torch.manual_seed(3)
+    gaussian = torch.randn(1000, 8)
+    collapsed = torch.ones(50, 8)
+    assert float(excitation(gaussian)) > 0.9
+    assert float(excitation(collapsed)) < 0.05
+    assert float(excitation(gaussian, gamma=2.0)) <= 1.0
+
+
+def test_transmission_reads_shared_variation_and_ignores_rescaling():
+    torch.manual_seed(4)
+    hidden = torch.randn(200, 8)
+    assert float(transmission(hidden, hidden, ridge=1e-3)) > 0.95
+    assert float(transmission(hidden, torch.randn(200, 8))) < 0.2
+    scaled = float(transmission(hidden * 50.0, hidden))
+    base = float(transmission(hidden, hidden))
+    assert abs(scaled - base) < 1e-3
+
+
+def test_sadl_supply_is_zero_when_supply_meets_demand():
+    torch.manual_seed(5)
+    embeddings = torch.randn(200, 8)
+    loss = sadl_supply(embeddings, embeddings, demand_reg=0.5,
+                       demand_zero=1.0)
+    assert float(loss) < 1e-4
+
+
+def test_sadl_supply_penalizes_a_near_collapsed_encoder_with_gradient():
+    torch.manual_seed(6)
+    near = (torch.ones(80, 8)
+            + 0.01 * torch.randn(80, 8)).requires_grad_(True)
+    loss = sadl_supply(near, torch.randn(80, 8), demand_reg=0.2,
+                       demand_zero=1.0)
+    assert float(loss.detach()) > 0.1
+    loss.backward()
+    assert near.grad is not None and torch.isfinite(near.grad).all()
+    assert float(near.grad.norm()) > 0
+
+
+def test_collapse_metrics_separate_healthy_and_collapsed_batches():
+    torch.manual_seed(7)
+    healthy = collapse_metrics(torch.randn(1000, 8))
+    collapsed = collapse_metrics(torch.ones(100, 8))
+    assert healthy["energy_fraction"] > 8e-1
+    assert healthy["effective_rank"] > 6.0
+    assert abs(healthy["mean_cosine"]) < 0.2
+    assert collapsed["energy_fraction"] < 0.05
+    assert collapsed["effective_rank"] < 1.0
+    assert collapsed["mean_cosine"] > 0.99

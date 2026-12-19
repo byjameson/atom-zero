@@ -513,11 +513,17 @@ What a JEPA for Atom Zero should be, given this machine:
    pixel patch.
 2. **Small.** 14M-50M parameters, trainable on the RTX 3050 in minutes; the
    comparison in `research/jepa_vs_lm.py` is the current yardstick.
-3. **Explicit anti-collapse.** SIGReg and the VICReg variance/covariance terms
-   are both implemented (`sigreg`, `vicreg_terms`) and selectable in the
-   comparison with `--regularizer {sigreg,vicreg,none}`; a SADL-style
-   one-sided regularizer is the natural next addition, with a collapse metric
-   reported for every run.
+3. **Explicit anti-collapse.** SIGReg, the VICReg variance/covariance terms
+   and the SADL demand-supply terms are implemented (`sigreg`, `vicreg_terms`,
+   `excitation`, `transmission`, `sadl_supply`) in `src/atomzero/jepa.py`;
+   `collapse_metrics` reports energy fraction, effective rank and mean cosine
+   for a batch, and the comparison with `--regularizer {sigreg,vicreg,none}`
+   covers the classic regularizers. SADL follows arXiv:2611.21596 (Paper:
+   demand capacity from the endpoint's excitation and regularizer readout;
+   supply capacity is the weaker of hidden excitation and canonical
+   correlation with the detached endpoint; a one-sided squared log deficit is
+   zero whenever supply meets demand). It is not yet wired into the step
+   probes or training runs.
 4. **Deterministic, testable modules.** Everything lives in
    `src/atomzero/jepa.py` with unit tests; no hidden heuristics.
 5. **Honest evaluation.** Equal-budget token-LM and no-JEPA controls, several
@@ -593,8 +599,14 @@ unseen documents: the reranker was memorising the 300 training files. This
 retracts the earlier product-level reading until a held-out run shows a gain.
 Averaging embeddings over 32-token windows improves the in-sample literal
 score (0.8667 to 0.9167) but not the held-out numbers, and grouping hits by
-source does not change k=8 results. The next run trains on 600 documents
-(held-out 600..660) to test whether more data is enough.
+source does not change k=8 results. The 600-document run (dim 128, 3000 steps,
+`models/jepa_docs_retrieval_600_v1.pt`, held-out docs[600:660]) does not close
+the gap either: literal 0.3167 and semantic 0.0833 against lexical 0.8667 and
+0.0333; v11 scores 0.4167 / 0.1000 on that slice. The slice is all
+`RELEASE_ATOMZERO_*` documents, so the semantic queries share almost all of
+their words and lexical itself falls to 0.0333; the absolute numbers are not
+comparable to the mixed-topic slices. More training documents alone did not
+produce a generalising reranker.
 
 ## Sources
 

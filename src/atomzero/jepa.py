@@ -25,7 +25,8 @@ from atomzero.transformer import Block
 __all__ = ["StepEncoder", "LatentPredictor", "HaltingHead", "jepa_loss",
            "halting_loss", "ema_update", "sigreg", "random_directions",
            "fit_linear_map", "rollout_latents", "vicreg_terms", "halt_steps",
-           "save_jepa", "load_jepa"]
+           "save_jepa", "load_jepa", "excitation", "transmission",
+           "sadl_supply", "collapse_metrics"]
 
 
 class StepEncoder(nn.Module):
@@ -287,3 +288,169 @@ def load_jepa(path, model: nn.Module) -> dict:
     payload = torch.load(Path(path), map_location="cpu", weights_only=False)
     model.load_state_dict(payload["state"])
     return dict(payload.get("metadata") or {})
+
+
+def _centered_covariance(z: torch.Tensor) -> torch.Tensor:
+    centered = z - z.mean(dim=0)
+    return centered.T @ centered / max(z.shape[0], 1)
+
+
+def excitation(z: torch.Tensor, gamma: float = 1.0,
+               eps: float = 1e-6) -> torch.Tensor:
+    """SADL excitation score F_exc in [0, 1].
+
+    Measures how much of the batch's energy is sample variation and how
+    isotropic that variation is: 1 for a full-rank isotropic batch, near 0
+    when a shared component dominates or the spread collapses.
+    """
+    if z.dim() != 2:
+        raise ValueError("z must be (N, dim)")
+    if gamma <= 0:
+        raise ValueError("gamma must be > 0")
+    if z.shape[0] < 2:
+        return z.new_zeros(())
+    samples, dim = z.shape
+    m = min(dim, samples - 1)
+    energy = z.pow(2).mean().clamp_min(eps)
+    cov = _centered_covariance(z)
+    eye = torch.eye(dim, dtype=z.dtype, device=z.device)
+    sign, logdet = torch.linalg.slogdet(eye + gamma * cov / energy)
+    denom = m * torch.log(
+        torch.tensor(1.0 + gamma * dim / m, dtype=z.dtype, device=z.device))
+    score = logdet / denom
+    return score.clamp(0.0, 1.0)
+
+
+def transmission(hidden: torch.Tensor, endpoint: torch.Tensor,
+                 gamma: float = 1.0, ridge: float = 0.1,
+                 eps: float = 1e-6) -> torch.Tensor:
+    """SADL transmission score F_tr in [0, 1] between ``hidden`` and
+    ``endpoint`` (endpoint is detached, as in SADL).
+
+    Reads regularized canonical correlations: 1 when the endpoint carries all
+    the sample variation of the hidden representation, 0 when they are
+    independent. The hidden side keeps its ridge-scale gradient so the score
+    is invariant to rescaling ``hidden``.
+    """
+    if hidden.dim() != 2 or endpoint.dim() != 2:
+        raise ValueError("hidden and endpoint must be 2-D")
+    if hidden.shape[0] != endpoint.shape[0]:
+        raise ValueError("hidden and endpoint must have the same rows")
+    if gamma <= 0 or ridge <= 0:
+        raise ValueError("gamma and ridge must be > 0")
+    hidden = hidden
+    endpoint = endpoint.detach()
+    samples = hidden.shape[0]
+    if samples < 2:
+        return hidden.new_zeros(())
+    centered_h = hidden - hidden.mean(dim=0)
+    centered_z = endpoint - endpoint.mean(dim=0)
+    cov_h = centered_h.T @ centered_h / samples
+    cov_z = centered_z.T @ centered_z / samples
+    eta_h = cov_h.diagonal().mean().clamp_min(eps)
+    eta_z = cov_z.diagonal().mean().clamp_min(eps)
+    eye_h = torch.eye(hidden.shape[1], dtype=hidden.dtype, device=hidden.device)
+    eye_z = torch.eye(endpoint.shape[1], dtype=endpoint.dtype,
+                      device=endpoint.device)
+    cross = centered_h.T @ centered_z / samples
+    # Canonical correlations via Cholesky whitening (stable gradients even
+    # when the hidden batch is rank-deficient).
+    chol_h = torch.linalg.cholesky(
+        cov_h + (ridge * eta_h + eps) * eye_h)
+    chol_z = torch.linalg.cholesky(
+        cov_z.detach() + (ridge * eta_z.detach() + eps) * eye_z)
+    whitened = torch.linalg.solve_triangular(chol_h, cross, upper=False)
+    canonical = torch.linalg.solve_triangular(
+        chol_z, whitened.T, upper=False).T
+    singular = torch.linalg.svdvals(canonical)
+    m = min(hidden.shape[1], endpoint.shape[1], samples - 1)
+    if m < 1:
+        return hidden.new_zeros(())
+    singular = singular[:m]
+    denominator = torch.log(
+        torch.tensor(1.0 + gamma, dtype=hidden.dtype, device=hidden.device))
+    score = torch.log1p(gamma * singular * singular).mean() / denominator
+    return score.clamp(0.0, 1.0)
+
+
+def sadl_supply(hidden: torch.Tensor, endpoint: torch.Tensor,
+                demand_reg: torch.Tensor | float,
+                demand_zero: torch.Tensor | float, *,
+                gamma: float = 1.0, ridge: float = 0.1,
+                alpha: float = 0.5, eps: float = 1e-6) -> torch.Tensor:
+    """SADL Supply Regularizer [log((q + eps)/(k + eps))]_+^2.
+
+    ``demand_reg`` is the demand regularizer D(Z) and ``demand_zero`` its
+    value on a zero input, D(0). The demand capacity q combines the regularizer
+    readout and the endpoint excitation with exponent ``alpha`` (0.5 in
+    SADL); the supply capacity k is the weaker of hidden excitation and
+    transmission. The loss is zero whenever supply meets demand and acts only
+    on ``hidden``.
+    """
+    if not 0.0 <= alpha <= 1.0:
+        raise ValueError("alpha must be in [0, 1]")
+    if hidden.dim() != 2 or endpoint.dim() != 2:
+        raise ValueError("hidden and endpoint must be 2-D")
+    if hidden.shape[0] != endpoint.shape[0]:
+        raise ValueError("hidden and endpoint must have the same rows")
+    with torch.no_grad():
+        zero_value = torch.as_tensor(
+            demand_zero, dtype=endpoint.dtype, device=endpoint.device)
+        if float(zero_value) <= 0:
+            raise ValueError("demand_zero must be positive")
+        reg_value = torch.as_tensor(
+            demand_reg, dtype=endpoint.dtype, device=endpoint.device)
+        q_reg = (1.0 - reg_value / zero_value).clamp(0.0, 1.0)
+        q_exc = excitation(endpoint, gamma=gamma, eps=eps)
+        if alpha == 0.5:
+            demand = torch.sqrt(q_reg * q_exc)
+        else:
+            demand = q_reg.pow(1.0 - alpha) * q_exc.pow(alpha)
+    supply_exc = excitation(hidden, gamma=gamma, eps=eps)
+    supply_tr = transmission(hidden, endpoint, gamma=gamma, ridge=ridge,
+                             eps=eps)
+    supply = torch.minimum(supply_exc, supply_tr)
+    deficit = torch.log((demand + eps) / (supply + eps)).clamp_min(0.0)
+    return deficit * deficit
+
+
+def collapse_metrics(z: torch.Tensor, eps: float = 1e-8) -> dict:
+    """Report how healthy an embedding batch is, following SADL's probe.
+
+    Returns ``samples``, ``dim``, ``energy_fraction`` (share of energy carried
+    by sample variation, ``tr(cov)/(dim * mean(z^2))``), ``effective_rank``
+    (exp of the covariance eigenvalue entropy) and ``mean_cosine`` (mean
+    off-diagonal cosine of the raw rows). A collapsed batch has
+    ``energy_fraction`` near 0, low ``effective_rank`` and ``mean_cosine``
+    near 1.
+    """
+    if z.dim() != 2:
+        raise ValueError("z must be (N, dim)")
+    z = z.detach()
+    samples, dim = z.shape
+    if samples < 2:
+        return {"samples": samples, "dim": dim, "energy_fraction": 0.0,
+                "effective_rank": 0.0, "mean_cosine": 1.0}
+    centered = z - z.mean(dim=0)
+    cov = centered.T @ centered / samples
+    energy = z.pow(2).mean().clamp_min(eps)
+    fraction = (cov.trace() / (dim * energy)).clamp(0.0, 1.0)
+    eigenvalues = torch.linalg.eigvalsh(cov).clamp_min(0.0)
+    total = eigenvalues.sum()
+    if float(total) <= eps:
+        effective_rank = 0.0
+    else:
+        probabilities = eigenvalues / total
+        entropy = -(probabilities * probabilities.clamp_min(eps).log()).sum()
+        effective_rank = float(torch.exp(entropy))
+    norms = z.norm(dim=1).clamp_min(eps)
+    unit = z / norms[:, None]
+    cosine = unit @ unit.T
+    mean_cosine = float((cosine.sum() - samples) / (samples * (samples - 1)))
+    return {
+        "samples": samples,
+        "dim": dim,
+        "energy_fraction": float(fraction),
+        "effective_rank": effective_rank,
+        "mean_cosine": mean_cosine,
+    }
