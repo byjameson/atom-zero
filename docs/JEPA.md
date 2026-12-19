@@ -624,7 +624,12 @@ instead (dim 128, 2000 steps, `--topic-positive`,
 slice (RELEASE documents) gives literal 0.2333 and semantic 0.1167 against
 lexical 0.85 and 0.05: the semantic gain over lexical repeats on a third
 document family, but literal stays far behind and both semantic scores are
-low on this near-duplicate family.
+low on this near-duplicate family. Blending the first-32-token chunk
+embedding with the mean of 32-token windows (alpha grid 1.0, 0.75, 0.5, 0.25,
+0.0) does not give a consistent held-out gain: semantic peaks at alpha 1.0 on
+both checkpoints (topic model 1.000 on 300..360 and 0.35 on 500..560), while
+v11 literal reaches 0.4333/0.50 at some alphas but the topic model literal
+stays 0.30-0.3333; no setting approaches lexical's 0.70-0.9667 literal.
 
 ## SADL ablation (first step-probe run)
 
