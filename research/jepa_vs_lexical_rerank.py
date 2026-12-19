@@ -47,32 +47,8 @@ def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
 
     def embed(texts):
         if metadata.get("chunk_windows"):
-            windows = []
-            owners = []
-            for row, text in enumerate(texts):
-                ids = tokenizer.encode(str(text)).ids or [0]
-                for start in range(0, len(ids), 16):
-                    part = ids[start:start + MAX_TOKENS]
-                    if not part:
-                        break
-                    windows.append(part)
-                    owners.append(row)
-            tokens = torch.zeros(len(windows), MAX_TOKENS, dtype=torch.long)
-            mask = torch.zeros(len(windows), MAX_TOKENS)
-            for index, part in enumerate(windows):
-                tokens[index, :len(part)] = torch.tensor(part)
-                mask[index, :len(part)] = 1.0
-            with torch.no_grad():
-                latents = model.encode(tokens.unsqueeze(1),
-                                       mask.unsqueeze(1))
-            vectors = latents.mean(dim=(1, 2))
-            totals = torch.zeros(len(texts), vectors.shape[-1])
-            counts = torch.zeros(len(texts), 1)
-            owners_tensor = torch.tensor(owners)
-            totals.index_add_(0, owners_tensor, vectors)
-            counts.index_add_(0, owners_tensor,
-                              torch.ones(len(windows), 1))
-            return totals / counts.clamp_min(1)
+            return torch.stack([window_vectors(text).mean(dim=0)
+                                for text in texts])
         tokens = torch.zeros(len(texts), MAX_TOKENS, dtype=torch.long)
         mask = torch.zeros(len(texts), MAX_TOKENS)
         for row, text in enumerate(texts):
@@ -82,6 +58,26 @@ def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
         with torch.no_grad():
             latents = model.encode(tokens.unsqueeze(1), mask.unsqueeze(1))
         return latents.mean(dim=(1, 2))
+
+    def window_vectors(text):
+        ids = tokenizer.encode(str(text)).ids or [0]
+        windows = []
+        for start in range(0, len(ids), 16):
+            part = ids[start:start + MAX_TOKENS]
+            if not part:
+                break
+            windows.append(part)
+        tokens = torch.zeros(len(windows), MAX_TOKENS, dtype=torch.long)
+        mask = torch.zeros(len(windows), MAX_TOKENS)
+        for index, part in enumerate(windows):
+            tokens[index, :len(part)] = torch.tensor(part)
+            mask[index, :len(part)] = 1.0
+        with torch.no_grad():
+            latents = model.encode(tokens.unsqueeze(1), mask.unsqueeze(1))
+        return latents.mean(dim=(1, 2))
+
+    embed.window_embed = (window_vectors
+                          if metadata.get("chunk_windows") else None)
 
     return embed, metadata
 
@@ -101,7 +97,8 @@ def main(argv=None) -> int:
     random.seed(0)
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
     embed, metadata = load_embedder(tokenizer, args.checkpoint)
-    reranker = JEPAReranker(embed)
+    reranker = JEPAReranker(
+        embed, window_embed=getattr(embed, "window_embed", None))
     memory = DocMemory(Path(tempfile.mkdtemp()) / "docs.db")
     paths = sorted((ROOT / "docs").glob("*.md"))[
         args.start:args.start + args.limit]

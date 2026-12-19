@@ -19,10 +19,13 @@ __all__ = ["JEPAReranker"]
 class JEPAReranker:
     """Score hits by cosine similarity to the query embedding."""
 
-    def __init__(self, embed):
+    def __init__(self, embed, window_embed=None):
         if not callable(embed):
             raise ValueError("embed must be callable")
+        if window_embed is not None and not callable(window_embed):
+            raise ValueError("window_embed must be callable")
         self.embed = embed
+        self.window_embed = window_embed
 
     def _vectors(self, texts):
         raw = self.embed([str(text) for text in texts])
@@ -38,6 +41,21 @@ class JEPAReranker:
         texts = list(texts)
         if not texts:
             return []
+        if self.window_embed is not None:
+            query_vector = self._vectors([query])[0]
+            scores = []
+            for text in texts:
+                windows = torch.as_tensor(
+                    self.window_embed(str(text)), dtype=torch.float32)
+                if (windows.dim() != 2 or windows.shape[0] < 1
+                        or windows.shape[1] != query_vector.numel()):
+                    raise ValueError(
+                        "window_embed must return (windows, dim) matching "
+                        f"the query width {query_vector.numel()}, got shape "
+                        f"{tuple(windows.shape)}")
+                windows = F.normalize(windows, dim=-1)
+                scores.append(float((windows @ query_vector).max()))
+            return scores
         vectors = self._vectors([query, *texts])
         return (vectors[1:] @ vectors[0]).tolist()
 

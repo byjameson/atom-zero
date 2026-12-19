@@ -46,3 +46,27 @@ def test_invalid_embed_and_bad_shape_are_rejected():
     reranker = JEPAReranker(embed=lambda texts: torch.zeros(3))
     with pytest.raises(ValueError):
         reranker.score("q", ["a", "b"])
+
+
+def test_window_score_takes_the_best_matching_window():
+    def embed(texts):
+        return [[1.0, 0.0] for _ in texts]
+
+    def windows(text):
+        if text == "target":
+            return [[0.0, 1.0], [1.0, 0.0]]
+        return [[0.0, 1.0], [0.6, 0.8]]
+
+    reranker = JEPAReranker(embed=embed, window_embed=windows)
+    scores = reranker.score("q", ["target", "other"])
+    assert scores[0] > scores[1]
+    ordered = reranker.rerank(
+        "q", [{"chunk": "other"}, {"chunk": "target"}])
+    assert ordered[0]["chunk"] == "target"
+
+
+def test_bad_window_shape_is_rejected():
+    reranker = JEPAReranker(
+        embed=_embed, window_embed=lambda text: torch.zeros(2))
+    with pytest.raises(ValueError):
+        reranker.score("q", ["a"])
