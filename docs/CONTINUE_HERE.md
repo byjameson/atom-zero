@@ -19,6 +19,10 @@
   task consumed. The human-reviewed reference fix is applied to
   `src/atomzero/defect_scan.py` with a test in `tests/test_defect_scan.py`
   (13 passed).
+- `v168` (`timeline_abbreviated_month`, base `a87273bf`) is packaged and
+  `gate_loop --validate` says `verdict: ok` (base hidden 2 failed, reference
+  2 passed, targeted `tests/test_timeline.py` 3 passed, `replace_region ==
+  reference: True`); it is **unrun** - package and base commits are local.
 - Verified and still unfixed for the next gate (subagents, 2026-12-19):
   `relations` `extract_relations` raises `SourceNotFound` for a source past
   the 5000-chunk scan window and its global 5000-relation cap drops a whole
