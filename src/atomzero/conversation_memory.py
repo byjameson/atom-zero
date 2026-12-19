@@ -142,6 +142,8 @@ PREF_RE = re.compile(
 CANCEL_RE = re.compile(
     r"(?i)\b(iptal|vazgeç|gerek yok|artık gerek yok|dur|"
     r"cancel|stop|don't do|no longer)\b")
+RULE_LEAD_RE = re.compile(
+    r"(?i)^\s*(asla|sakın|never|always|must)\b")
 PERMIT_RE = re.compile(
     r"(?i)\b(artık .*(yapabilirsin|yayınlayabilirsin|serbest|tamam)|"
     r"you (can|may) now|go ahead|allowed now)\b")
@@ -217,17 +219,26 @@ class ConversationMemory:
         if not ALLOWED[type][state]:
             raise ValueError(
                 f"cannot create a record in terminal state: {state}")
+        tags = [str(t) for t in tags]
         existing = self._active_by_key(session_id, type, key)
         if existing is not None:
             ev = json.loads(existing["evidence"])
             ev.extend(x for x in evidence if x and x not in ev)
+            merged = json.loads(existing["tags"])
+            added = False
+            for tag in tags:
+                if tag not in merged:
+                    merged.append(tag)
+                    added = True
             self.db.execute(
-                "UPDATE records SET evidence=?, confidence=? WHERE id=?",
+                "UPDATE records SET evidence=?, confidence=?, tags=? WHERE id=?",
                 (json.dumps(ev), max(confidence, existing["confidence"]),
-                 existing["id"]))
+                 json.dumps(merged), existing["id"]))
+            if added:
+                self._fts_replace(existing["key"], existing["value"], merged,
+                                  existing["id"])
             self.db.commit()
             return existing["id"]
-        tags = list(tags)
         record_id = "m_" + uuid.uuid4().hex[:16]
         now = _now()
         self.db.execute(
@@ -306,7 +317,7 @@ class ConversationMemory:
         transitions: list[dict] = []
 
         if role == "user":
-            if CANCEL_RE.search(text):
+            if CANCEL_RE.search(text) and not RULE_LEAD_RE.match(text):
                 target = self._match_active(session_id, text)
                 if target is not None:
                     new_state = "cancelled" if target["type"] == "task" else "revoked"
@@ -315,6 +326,11 @@ class ConversationMemory:
                         reason="user cancelled"))
                     return {"event": event_id, "records": created,
                             "transitions": transitions}
+                # A cancel with nothing to cancel is not a new rule; without
+                # this, phrases like "artık gerek yok" match CONSTRAINT_RE
+                # and stay active in every context.
+                return {"event": event_id, "records": created,
+                        "transitions": transitions}
             if PERMIT_RE.search(text):
                 target = self._match_active(session_id, text,
                                             types=("constraint",))
@@ -580,10 +596,11 @@ class ConversationMemory:
         if not summary:
             summary = "; ".join(dict.fromkeys(r["value"] for r in rows))[:600]
         cluster_id = "c_" + uuid.uuid4().hex[:16]
+        name = str(name)[:120]
         self.db.execute(
             "INSERT INTO clusters(id, session_id, name, summary, confidence,"
             " source, valid_from, tags) VALUES (?,?,?,?,?,?,?,?)",
-            (cluster_id, session_id, name[:120], summary, confidence,
+            (cluster_id, session_id, name, summary, confidence,
              source, _now(), json.dumps([name])))
         for row in rows:
             self.db.execute(
@@ -643,10 +660,12 @@ class ConversationMemory:
         existing = {c["name"] for c in self.clusters(session_id)}
         created: list[str] = []
         for name, ids in groups.items():
-            if len(ids) < min_size or name in existing:
+            stored = str(name)[:120]
+            if len(ids) < min_size or stored in existing:
                 continue
             created.append(self.propose_cluster(
-                session_id, name, ids, source="extractive"))
+                session_id, stored, ids, source="extractive"))
+            existing.add(stored)
         return created
 
     def records(self, session_id: str, type: str | None = None,

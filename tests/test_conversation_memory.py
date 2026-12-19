@@ -274,3 +274,47 @@ def test_pronoun_rule_cancels_latest_constraint() -> None:
     assert len(active) == 1
     assert "tests" in active[0]["value"]
     assert "GPU" not in active[0]["value"]
+
+
+def test_a_never_rule_does_not_cancel_a_task() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "run the tests")
+    memory.add_turn("s", "user", "Never stop the tests")
+    assert len(memory.records("s", "task", "open")) == 1
+    active = memory.records("s", "constraint", "active")
+    assert [row["value"] for row in active] == ["Never stop the tests"]
+
+
+def test_a_cancel_with_nothing_to_cancel_is_not_a_constraint() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "art\u0131k gerek yok")
+    assert memory.records("s") == []
+    memory.add_turn("s", "user", "gerekli raporu g\u00f6nder")
+    memory.add_turn("s", "user", "art\u0131k gerek yok")
+    assert len(memory.records("s", "task", "cancelled")) == 1
+    assert memory.records("s", "constraint") == []
+
+
+def test_merge_adds_new_tags_to_the_record_and_the_index() -> None:
+    memory = make()
+    record_id = memory.add_record(
+        "s", "fact", "k", "v", tags=["alpha"])
+    memory.add_record("s", "fact", "k", "v", tags=["beta"])
+    memory.add_record("s", "fact", "other", "beta other")
+    row = memory.db.execute(
+        "SELECT tags FROM records WHERE id=?", (record_id,)).fetchone()
+    assert "beta" in row["tags"]
+    hits = memory.search("s", "beta")
+    assert record_id in [hit["id"] for hit in hits]
+
+
+def test_consolidate_does_not_repeat_a_truncated_cluster_name() -> None:
+    memory = make()
+    tag = "x" * 130
+    for index in range(3):
+        memory.add_record("s", "fact", f"k{index}", f"v{index}",
+                          tags=[tag])
+    assert len(memory.consolidate("s", min_size=3)) == 1
+    assert memory.consolidate("s", min_size=3) == []
+    assert len(memory.clusters("s")) == 1
+    assert len(memory.clusters("s")[0]["name"]) == 120

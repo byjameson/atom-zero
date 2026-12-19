@@ -227,3 +227,16 @@ def test_a_memory_query_does_not_create_records():
     agent.respond("next")
     assert [record["value"] for record in agent.views()["todo"]] == [
         "send the lunch report"]
+
+
+def test_respond_applies_a_cancel_rule_transition():
+    from atomzero.cava_agent import CavaAgent
+
+    agent = CavaAgent()
+    agent.observe("user", "Always run the tests before publishing.")
+    result = agent.respond("Cancel that rule.")
+    assert "state transition" in result["reply"]
+    assert agent.records(type="constraint", state="active") == []
+    revoked = agent.records(type="constraint", state="revoked")
+    assert len(revoked) == 1
+

@@ -15,7 +15,11 @@ from __future__ import annotations
 
 import re
 
-from atomzero.conversation_memory import ConversationMemory
+from atomzero.conversation_memory import (
+    CANCEL_RE,
+    PERMIT_RE,
+    ConversationMemory,
+)
 from atomzero.priority import rank_tasks
 
 AGENT_NAME = "Cava Agent"
@@ -60,20 +64,34 @@ class CavaAgent:
         model: the state change is reported without asking a small model to
         regenerate it. Normal turns are delegated to ``AgentSession.chat``.
         """
+        result = None
+        if CANCEL_RE.search(text) or PERMIT_RE.search(text):
+            # A cancel/permit turn is a state transition, not a query; run
+            # it before memory_answer can intercept a word like "rule".
+            result = self.observe("user", text, session_id=session_id)
+            if result["transitions"]:
+                count = len(result["transitions"])
+                return {
+                    "reply": f"Memory updated ({count} state transition).",
+                    "tool_calls": [], "sources": [],
+                    "memory": result,
+                }
         memory_reply = self.memory_answer(text, session_id=session_id)
         if memory_reply is not None:
-            # Keep the transcript without letting the question create
-            # typed records (a query is not a task or a decision).
-            self.memory.add_event(session_id, "user", "user", text)
+            if result is None:
+                # Keep the transcript without letting the question create
+                # typed records (a query is not a task or a decision).
+                self.memory.add_event(session_id, "user", "user", text)
             return memory_reply
-        result = self.observe("user", text, session_id=session_id)
-        if result["transitions"]:
-            count = len(result["transitions"])
-            return {
-                "reply": f"Memory updated ({count} state transition).",
-                "tool_calls": [], "sources": [],
-                "memory": result,
-            }
+        if result is None:
+            result = self.observe("user", text, session_id=session_id)
+            if result["transitions"]:
+                count = len(result["transitions"])
+                return {
+                    "reply": f"Memory updated ({count} state transition).",
+                    "tool_calls": [], "sources": [],
+                    "memory": result,
+                }
         if self.session is None:
             return {
                 "reply": self.context(text, session_id=session_id),
