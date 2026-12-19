@@ -801,6 +801,23 @@ semantic JEPA 0.8 and lex-score 0.8 vs 0.7. Candidate loss preserves strong
 semantic hologs but did not improve raw literal ranking after 200 steps; the
 prototype lives in the temp workspace and is not yet committed to the repo.
 
+Lexical-confidence margin gating probe (`probe_lex_margin.py`): the lexical
+top-1 rerank score margin separates lexical correctness strongly. For
+`fix256` on 300/500/360, mean margin is 0.236-0.281 on lexical-correct
+queries vs 0.009-0.011 on lexical-wrong (`n wrong` 21/1/22); on fresh 660 it
+is 0.297 vs 0.0054 (`n wrong` 10). Gating (use lexical top when margin >= t,
+else use the lexical-score hybrid) at t=0.05 for `fix256` gives 300 0.65,
+500 0.9833, 360 0.6333 and fresh 660 **0.8833** vs lexical 0.8333 and raw
+hybrid 0.8667: a 3-query gain on fresh 660 without losses on the other three
+slices. For `fix1`, t=0.02-0.05 gives fresh 360 0.6667 vs lexical 0.6333 and
+raw hybrid 0.65; 500 ties 0.9833; fresh 660 raises 0.8333 to 0.8667; and on
+300 the gate lowers 0.65 to 0.6333. Totals over the four slices at t=0.05
+are **189/240** for both `fix256` and `fix1` vs lexical **186/240** (+3
+queries each), with per-slice losses on `fix1` 300 (-1) and gains on 360
+(+2) and 660 (+2). Confidence gating is a promising conservative hybrid but
+not uniformly safe; the inspected slices were used to form the hypothesis,
+so fresh slices beyond 720 (e.g. 720..780, 780..840) must confirm it.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
