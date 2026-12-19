@@ -608,6 +608,18 @@ their words and lexical itself falls to 0.0333; the absolute numbers are not
 comparable to the mixed-topic slices. More training documents alone did not
 produce a generalising reranker.
 
+Pairing each semantic query with the document's lead paragraph instead of a
+random line (`--topic-positive`, dim 128, 2500 steps, docs[:300],
+`models/jepa_docs_retrieval_300_topic_v1.pt`) does far better on held-out
+`docs[300:360]`: JEPA semantic top-1 is **1.000** (ties lexical 1.000; v11
+0.6833), while `docs[500:560]` gives 0.35 (lexical 0.4833; v11 0.3333).
+Literal stays low at 0.1667 and 0.2167 against lexical 0.70 and 0.9667.
+Embedding whole chunks as the mean of 32-token windows and rerunning the same
+checkpoint lifts `docs[500:560]` literal to 0.4667 but drops its semantic to
+0.30 (and lowers `docs[300:360]` semantic to 0.7167). The lead-positive
+objective learns title-to-document semantics on a new document family but has
+not solved literal or cross-family retrieval yet.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.

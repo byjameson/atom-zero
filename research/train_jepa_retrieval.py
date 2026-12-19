@@ -54,6 +54,9 @@ def main(argv=None) -> int:
     parser.add_argument("--limit-docs", type=int, default=300)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--topic-positive", action="store_true",
+                        help="pair semantic queries with the document lead "
+                             "paragraph instead of a random line")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
 
@@ -63,11 +66,12 @@ def main(argv=None) -> int:
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
     lines_by_doc = []
     for path in sorted((ROOT / "docs").glob("*.md"))[:args.limit_docs]:
-        lines = [line.strip() for line in path.read_text(
-            encoding="utf-8", errors="replace").splitlines()
-            if len(line.strip()) > 60]
+        text = path.read_text(encoding="utf-8", errors="replace")
+        lines = [line.strip() for line in text.splitlines()
+                 if len(line.strip()) > 60]
         if len(lines) >= 2:
-            lines_by_doc.append((path.stem, lines))
+            lead = " ".join(text.split("\n\n")[0].split())
+            lines_by_doc.append((path.stem, lines, lead))
     if len(lines_by_doc) < 8:
         raise SystemExit("not enough documents with long lines")
     model = SentenceJEPA(tokenizer.get_vocab_size(), args.dim, args.heads,
@@ -77,7 +81,8 @@ def main(argv=None) -> int:
     for step in range(args.steps):
         picked = [random.choice(lines_by_doc) for _ in range(args.batch)]
         queries = []
-        for stem, lines in picked:
+        semantic = []
+        for stem, lines, _lead in picked:
             if random.random() < 0.5:
                 topic = stem.replace("_", " ")
                 queries.append(random.choice((
@@ -86,10 +91,15 @@ def main(argv=None) -> int:
                     f"Give me an overview of {topic}.",
                     f"What does {topic} cover?",
                 )))
+                semantic.append(True)
             else:
                 queries.append(random.choice(lines))
+                semantic.append(False)
         positives = []
-        for line, (_stem, lines) in zip(queries, picked):
+        for line, is_topic, (_stem, lines, lead) in zip(queries, semantic, picked):
+            if args.topic_positive and is_topic and lead:
+                positives.append(lead)
+                continue
             other = random.choice(lines)
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
@@ -130,6 +140,7 @@ def main(argv=None) -> int:
         "max_tokens": MAX_TOKENS,
         "steps": args.steps,
         "seed": args.seed,
+        "topic_positive": bool(args.topic_positive),
         "final_loss": round(last, 4),
         "tokenizer": "data/chat_en_bpe8k.json",
     }
