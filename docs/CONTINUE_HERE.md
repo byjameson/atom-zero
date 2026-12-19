@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/160** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **91/161** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -83,14 +83,17 @@
   hidden 1 passed / 1 failed. Reference fix applied to
   `src/atomzero/agent_runner.py` with 2 tests in
   `tests/test_agent_runner.py` (46 passed); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V182.md`).
-- Queue: `v183` (`calibrate_threshold_report_validation`, base `ab1594e7`,
-  package `2a299707`) is packaged and verified (base hidden 9 failed / 1
-  passed, reference 10 passed, `tests/test_calibrate.py` 26 passed) and
-  validates `verdict: ok`; **unrun**. `v184`
-  (`contradictions_measure_conflict_guard`, base `487ffc5b`, package
-  `652ecd9a`) is packaged and verified (base hidden 2 failed / 1 passed,
-  reference 3 passed, `tests/test_contradictions.py` 12 passed) and
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V182.md`. v183
+  `calibrate_threshold_report_validation`, base `ab1594e7`, package
+  `2a299707`, **passed 1/1**: task 117.7 s, calls 2, edits 1, diff 27; the
+  edit added equal-length/non-empty checks and numeric finite 0..1 threshold
+  validation in `threshold_report`; hidden passed. Reference fix applied to
+  `src/atomzero/calibrate.py` with the 10 hidden cases in
+  `tests/test_calibrate.py` (36 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V183.md`).
+- Queue: `v184` (`contradictions_measure_conflict_guard`, base `487ffc5b`,
+  package `652ecd9a`) is packaged and verified (base hidden 2 failed / 1
+  passed, reference 3 passed, `tests/test_contradictions.py` 12 passed) and
   validates `verdict: ok`; **unrun**. `mapping or fit_isotonic(...)` also
   treats `{}` as no mapping, a separate limitation.
   JEPA hybrid weight sweep 0.3-0.7:
@@ -103,9 +106,10 @@
   lexical 186/240 for both fix256 and fix1; fresh slices 720..780 and
   780..840 give fix256 gated 106/120 vs lex 105/120, fix1 gated 108/120 vs
   105/120 (+3, raw hybrid 107) — small gains, not broad literal superiority.
-  v181 failed 0/1 (class-method selector unsupported) and v182 failed 0/1
-  (shape guard on run_packet edits); both endpoints were closed afterwards;
-  v183 is the next queued gate.
+  v181 failed 0/1 (class-method selector unsupported), v182 failed 0/1
+  (shape guard on run_packet edits), v183 passed 1/1
+  (threshold_report validation); endpoints were closed afterwards; v184 is
+  the next queued gate.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic

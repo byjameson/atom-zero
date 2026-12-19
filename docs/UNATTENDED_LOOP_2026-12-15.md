@@ -1017,7 +1017,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`contradictions_all_sources_max_claims`) failed (0/1): **90/157**. v180
 (`calibrate_mapping_validation`) failed (0/1): **90/158**. v181
 (`conversation_memory_cancel_target_type`) failed (0/1): **90/159**. v182
-(`agent_runner_empty_command`) failed (0/1): **90/160**.
+(`agent_runner_empty_command`) failed (0/1): **90/160**. v183
+(`calibrate_threshold_report_validation`) passed (1/1): **91/161**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

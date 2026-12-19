@@ -182,6 +182,16 @@ def threshold_report(scores, labels, mapping=None,
                      threshold: float = 0.5) -> dict:
     scores = [_as_score(value) for value in scores]
     labels = [_as_label(value) for value in labels]
+    if len(scores) != len(labels):
+        raise ValueError("scores and labels must have equal length")
+    if not scores:
+        raise ValueError("at least one sample is required")
+    try:
+        threshold = float(threshold)
+    except (TypeError, ValueError):
+        raise ValueError(f"invalid threshold: {threshold!r}")
+    if not math.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be finite and in 0..1")
     mapping = mapping or fit_isotonic(scores, labels)
     accepted = []
     for score, label in zip(scores, labels):
