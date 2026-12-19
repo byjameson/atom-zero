@@ -36,10 +36,13 @@
   ablation raises effective rank 6.35 to 29.26 (~4.6x), depth-4 0.1778 to
   0.2569 and halting 0.1748 to 0.2627 on both seeds; depth-8 stays near
   chance (0.0928 to 0.0645), time 189 s to 329 s.
-- Queue is empty; verified, still unfixed candidates for the next gate:
-  `relations` `extract_relations` raises `SourceNotFound` for a source past
-  the 5000-chunk scan window; `defect_scan.duplicate_dict_keys` misses
-  negative and `None` keys.
+- Queue: `v172` (`defect_scan_negative_none_keys`, base `e25a8281`) is
+  packaged and verified (base hidden 2 failed / 1 passed, reference 3 passed,
+  `tests/test_defect_scan.py` 13 passed) and validates `verdict: ok`; it is
+  **unrun**.
+- Verified, still unfixed candidate for the next gate: `relations`
+  `extract_relations` raises `SourceNotFound` for a source past the 5000-chunk
+  scan window.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
