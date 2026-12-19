@@ -1,0 +1,45 @@
+{
+  "gate": "cava_selfmaint_v167",
+  "base_commit": "d662b892",
+  "started_at": "2026-12-19T15:21:24",
+  "wall_seconds": 272.3,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 0,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 258.7,
+      "model_calls": 3,
+      "edit_steps": 2,
+      "errors": [
+        "ValueError: empty region block",
+        "ValueError: empty region block"
+      ],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_defect_scan_group1_reads_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/defect_scan.py:regex_group_overreads:find:if highest < 2:",
+        "--preserve",
+        "highest",
+        "--preserve",
+        "continue",
+        "--contract",
+        "Only lower the group-read guard so a loop that reads group(1) or higher inspects every tuple entry, a zero-group entry is reported as regex_group_overread, and a loop that reads only group(0) is still skipped with the same continue branch."
+      ],
+      "diff_lines": 0,
+      "trace": "data\\cava_selfmaint_v167\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

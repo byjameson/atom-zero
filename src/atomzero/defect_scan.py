@@ -99,7 +99,7 @@ def regex_group_overreads(source: str) -> list[dict]:
         if not patterns:
             continue
         highest = _group_reads(node.body)
-        if highest < 2:
+        if highest < 1:
             continue
         for item in patterns:
             try:
