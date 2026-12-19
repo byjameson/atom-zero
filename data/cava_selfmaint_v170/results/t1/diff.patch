@@ -1,0 +1,16 @@
+diff --git a/src/atomzero/relations.py b/src/atomzero/relations.py
+index be0e196f..37214f7a 100644
+--- a/src/atomzero/relations.py
++++ b/src/atomzero/relations.py
+@@ -205,7 +205,10 @@ def relation_path(docs, source: str, target: str,
+     except (TypeError, ValueError):
+         max_depth = 3
+     data = extract_relations(docs, limit=5000)
+-    relations = data.get("relations", [])
++    relations = []
++    for relation_type in RELATION_NAMES:
++        type_data = extract_relations(docs, relation=relation_type, limit=5000)
++        relations.extend(type_data.get("relations", []))
+     if not relations:
+         return {
+             "source": source, "target": target, "found": False,

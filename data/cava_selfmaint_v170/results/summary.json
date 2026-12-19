@@ -1,0 +1,40 @@
+{
+  "gate": "cava_selfmaint_v170",
+  "base_commit": "4e93746f",
+  "started_at": "2026-12-19T16:47:29",
+  "wall_seconds": 92.7,
+  "preflight": {
+    "ok": true,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  "passed": 1,
+  "total": 1,
+  "bands": {
+    "1": "real fix passes",
+    "0": "blocker"
+  },
+  "tasks": [
+    {
+      "task": "t1",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 78.1,
+      "model_calls": 2,
+      "edit_steps": 1,
+      "errors": [],
+      "stderr_tail": "",
+      "test_cmd": "python -m pytest tests/test_prepared_relations_path_per_type_t1.py -q",
+      "targets": [
+        "--replace-region",
+        "src/atomzero/relations.py:relation_path:find:relations = data.get(\"relations\", [])",
+        "--preserve",
+        "relations",
+        "--contract",
+        "Keep the graph build and BFS; make the path input include every relation type by extracting each type instead of a single capped sorted list."
+      ],
+      "diff_lines": 16,
+      "trace": "data\\cava_selfmaint_v170\\results\\t1\\trace.json",
+      "in_progress_trace": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "phase": "baseline",
+      "passed": false,
+      "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n____________ test_a_relation_type_survives_a_crowd_of_another_type ____________\n\n    def test_a_relation_type_survives_a_crowd_of_another_type():\n        from atomzero.relations import relation_path\n    \n        result = relation_path(_crowded_docs(), \"Zeta\", \"Yotta\")\n>       assert result[\"found\"] is True\nE       assert False is True\n\ntests\\test_prepared_relations_path_per_type_t1.py:27: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_prepared_relations_path_per_type_t1.py::test_a_relation_type_survives_a_crowd_of_another_type\n1 failed in 1.32s\n",
+      "tests_passed": 0,
+      "tests_failed": 1
+    },
+    {
+      "phase": "plan",
+      "text": "```\n\nThe current code in `src/atomzero/relations.py`:\n\n```python\ndef extract_relations(docs, limit=5000):\n    # Extract relations from documents\n    pass\n\ndef relation_path(docs, source, target):\n    relations = extract_relations(docs, limit=5000)\n    relations.sort(key=lambda x: x['name'])\n    relations = relations[:limit]\n    # Build graph and find path\n    pass\n```\n\nTo address the issue, the `extract_relations` function must change to handle each relation type separately before combining them. This will ensure that one crowded type does not remove others. The `relation_path` function should remain largely unchanged, focusing on building the graph and finding the path. Key edge cases include ensuring that all relation types are preserved, even if one type has a large number of entries, and maintaining the correct order and limit for each type."
+    },
+    {
+      "phase": "model",
+      "action": "replace_region",
+      "path": "src/atomzero/relations.py",
+      "class_name": "",
+      "name": "relation_path",
+      "selector": "find:relations = data.get(\"relations\", [])",
+      "raw": "``` ```python\n```python\nrelations = []\nfor relation_type in RELATION_NAMES:\n    type_data = extract_relations(docs, relation=relation_type, limit=5000)\n    relations.extend(type_data.get(\"relations\", []))\n```"
+    },
+    {
+      "phase": "edit",
+      "action": "replace_region",
+      "path": "src/atomzero/relations.py",
+      "class_name": "",
+      "name": "relation_path",
+      "selector": "lines:208:211",
+      "passed": true,
+      "output": ".                                                                        [100%]\n1 passed in 1.97s\n"
+    }
+  ],
+  "plan": "```\n\nThe current code in `src/atomzero/relations.py`:\n\n```python\ndef extract_relations(docs, limit=5000):\n    # Extract relations from documents\n    pass\n\ndef relation_path(docs, source, target):\n    relations = extract_relations(docs, limit=5000)\n    relations.sort(key=lambda x: x['name'])\n    relations = relations[:limit]\n    # Build graph and find path\n    pass\n```\n\nTo address the issue, the `extract_relations` function must change to handle each relation type separately before combining them. This will ensure that one crowded type does not remove others. The `relation_path` function should remain largely unchanged, focusing on building the graph and finding the path. Key edge cases include ensuring that all relation types are preserved, even if one type has a large number of entries, and maintaining the correct order and limit for each type.",
+  "targets": [
+    {
+      "action": "replace_region",
+      "path": "src/atomzero/relations.py",
+      "class_name": "",
+      "name": "relation_path",
+      "selector": "lines:208:211"
+    }
+  ],
+  "final": {
+    "passed": true,
+    "output": ".                                                                        [100%]\n1 passed in 1.95s\n",
+    "tests_passed": 1,
+    "tests_failed": 0
+  }
+}

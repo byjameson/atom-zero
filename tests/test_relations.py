@@ -118,3 +118,19 @@ def test_abbreviations_do_not_split_sentences():
                  for item in extract_relations(docs)["relations"]}
     assert ("founded_by", "Acme Inc", "Jane Doe") in relations
     assert ("located_in", "U.S. Army", "France") in relations
+
+
+def test_a_relation_type_survives_a_crowd_of_another_type():
+    from atomzero.relations import relation_path
+
+    rows = []
+    for index in range(2501):
+        text = (f"NodeA{index} was born in PlaceA{index}. "
+                f"NodeB{index} was born in PlaceB{index}.")
+        if index == 0:
+            text += " Zeta is the capital of Yotta."
+        rows.append(_row(text))
+    result = relation_path(_FoldDocs(rows), "Zeta", "Yotta")
+    assert result["found"] is True
+    assert result["hops"] == 1
+    assert [edge["relation"] for edge in result["edges"]] == ["capital_of"]

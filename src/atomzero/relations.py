@@ -205,7 +205,10 @@ def relation_path(docs, source: str, target: str,
     except (TypeError, ValueError):
         max_depth = 3
     data = extract_relations(docs, limit=5000)
-    relations = data.get("relations", [])
+    relations = []
+    for name in sorted(RELATION_NAMES):
+        part = extract_relations(docs, relation=name, limit=5000)
+        relations.extend(part.get("relations", []))
     if not relations:
         return {
             "source": source, "target": target, "found": False,
