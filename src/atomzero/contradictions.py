@@ -218,14 +218,25 @@ def _numbers_and_measures(text: str) -> tuple[set[str], set[str]]:
     numbers: set[str] = set()
     measures: set[str] = set()
     for match in MEASURE_RE.finditer(text):
+        raw = match.group("number")
         unit = match.group("unit") or ""
         scale = match.group("scale") or ""
+        negative = bool(re.search(
+            r"(?<![\w.])[-\u2212](?:[$\u20ac\u00a3\u00a5])?$",
+            text[:match.start()]))
         if unit:
-            measure = _canonical_measure(match.group("number"), scale, unit)
+            measure = _canonical_measure(raw, scale, unit)
             if measure is not None:
+                if negative:
+                    dimension, _, amount = measure.partition(":")
+                    if amount and amount != "0":
+                        measure = f"{dimension}:-{amount}"
                 measures.add(measure)
                 continue
-        numbers.add(_canonical_number(match.group("number"), scale))
+        number = _canonical_number(raw, scale)
+        if negative and number != "0":
+            number = f"-{number}"
+        numbers.add(number)
     return numbers, measures
 
 

@@ -40,23 +40,27 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/155** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **90/156** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
   changed size`; hidden 0 passed / 2 failed. Reference fix applied to
   `src/atomzero/calibrate.py` with 2 tests in `tests/test_calibrate.py`
-  (11 passed); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V177.md`).
-- Queue: `v178` (`contradictions_negative_sign`, base `fefd89b1`, package
-  `48d9c65b`) is packaged and verified (base hidden 2 failed, reference
-  2 passed, `tests/test_contradictions.py` 8 passed) and validates
-  `verdict: ok`; it is **unrun**. `v179`
-  (`contradictions_all_sources_max_claims`, base `2264a3b6`, package
-  `9219141c`) is
-  packaged and verified (base hidden 1 failed / 1 passed, reference 2 passed,
-  targeted 8 passed) and validates `verdict: ok`; unrun. Remaining verified
-  candidates from subagents: `contradictions` numeric mismatch dropped under
-  date/identifier conflicts; `calibrate` mapping and threshold validation.
+  (11 passed); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V177.md`.
+  v178 `contradictions_negative_sign`, base `fefd89b1`, package `48d9c65b`,
+  failed **0/1**: task 183.6 s, calls 3, edits 2, diff 22; the model only
+  hoisted `match.group("number")` without capturing the sign, repair hit the
+  no-op guard, hidden 0 passed / 2 failed. Reference fix applied to
+  `src/atomzero/contradictions.py` with 2 tests in
+  `tests/test_contradictions.py` (10 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V178.md`).
+- Queue: `v179` (`contradictions_all_sources_max_claims`, base `2264a3b6`,
+  package `9219141c`) is packaged and verified (base hidden 1 failed / 1
+  passed, reference 2 passed, targeted 8 passed) and validates
+  `verdict: ok`; **unrun**. `v180` (`calibrate_mapping_validation`) prepared
+  in `tmp/prepared_next_gates_v177plus/calibrate_mapping_validation`.
+  Remaining verified candidates: `contradictions` numeric mismatch dropped
+  under date/identifier conflicts; `calibrate` threshold validation.
   `mapping or fit_isotonic(...)` also treats `{}` as no mapping, a separate
   limitation.
 - JEPA max-window: `JEPAReranker` scored chunks by their best-matching
