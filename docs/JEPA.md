@@ -663,6 +663,27 @@ baseline on both held-out slices; it remains behind by 0.0667 literal on
 300..360 and 0.0333 on 500..560, and semantic 500..560 equals lexical instead
 of beating it.
 
+Training directly on max-window document scores (`--window-loss`, commit
+`2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
+matching evaluation; metadata `window_loss`) changes the picture:
+
+- dim 128, 400 steps, batch 16, seed 0
+  (`models/jepa_docs_retrieval_300_winloss_v1.pt`, final loss 0.1867):
+  held-out 300..360 literal **0.7167** (run lexical 0.75), semantic **0.9167**
+  (run lexical 1.0); 500..560 literal **0.8833** (0.9833), semantic **0.5167**
+  (0.5833). Max-window scoring of the mean-embedding dim-128 checkpoint
+  `literal_v1` on the current corpus gives literal 0.6667 / semantic 0.9833 on
+  300..360 (run lexical 0.75 / 1.0).
+- dim 256, 800 steps, batch 16, heads 8
+  (`models/jepa_docs_retrieval_300_winloss_dim256_800.pt`, loss 0.019):
+  300..360 literal **0.6667** (run lexical 0.7333), semantic **0.9167** (1.0);
+  500..560 literal **0.9167** (0.9833), semantic **0.55** (0.5833).
+
+Window-loss narrows the literal gap to 1-2 queries on both slices, but trades
+a small amount of semantic top-1 and still does not pass lexical on either
+metric; run lexical baselines drift as new `docs/*.md` files shift the slice
+boundaries, so only same-run comparisons are comparable.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

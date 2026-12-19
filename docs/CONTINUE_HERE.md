@@ -50,11 +50,15 @@
 - Queue: `v178` (`contradictions_negative_sign`, base `fefd89b1`, package
   `48d9c65b`) is packaged and verified (base hidden 2 failed, reference
   2 passed, `tests/test_contradictions.py` 8 passed) and validates
-  `verdict: ok`; it is **unrun**. Remaining verified candidates from
-  subagents: `contradictions` numeric mismatch dropped under date/identifier
-  conflicts, `compare_sources` all-sources `max_claims` slice; `calibrate`
-  mapping and threshold validation. `mapping or fit_isotonic(...)` also treats
-  `{}` as no mapping, a separate limitation.
+  `verdict: ok`; it is **unrun**. `v179`
+  (`contradictions_all_sources_max_claims`, base `2264a3b6`, package
+  `9219141c`) is
+  packaged and verified (base hidden 1 failed / 1 passed, reference 2 passed,
+  targeted 8 passed) and validates `verdict: ok`; unrun. Remaining verified
+  candidates from subagents: `contradictions` numeric mismatch dropped under
+  date/identifier conflicts; `calibrate` mapping and threshold validation.
+  `mapping or fit_isotonic(...)` also treats `{}` as no mapping, a separate
+  limitation.
 - JEPA max-window: `JEPAReranker` scored chunks by their best-matching
   32-token window; dim-256 checkpoint held-out literal **0.65** / semantic
   **1.0** on 300..360 and literal **0.95** / semantic **0.5833** on 500..560
@@ -63,7 +67,15 @@
   against lexical 0.75 / 1.0. Added `research/train_jepa_retrieval.py
   --window-loss` (max-window document score InfoNCE, matching evaluation;
   metadata `window_loss`) with `tests/test_jepa_retrieval_train.py` (commit
-  `2d1776a2`); unrun training experiment.
+  `2d1776a2`) and ran two local RTX 3050 experiments: dim-128 400 steps
+  (`models/jepa_docs_retrieval_300_winloss_v1.pt`, loss 0.1867) gives held-out
+  300..360 literal 0.7167 (run lexical 0.75) / semantic 0.9167 (1.0) and
+  500..560 literal 0.8833 (0.9833) / semantic 0.5167 (0.5833); dim-256
+  800 steps (`models/jepa_docs_retrieval_300_winloss_dim256_800.pt`, loss
+  0.019) gives 300..360 literal 0.6667 (0.7333) / semantic 0.9167 (1.0) and
+  500..560 literal 0.9167 (0.9833) / semantic 0.55 (0.5833). Window-loss
+  narrows the literal gap to 1-2 queries but slightly lowers semantic and
+  still trails lexical; results recorded in `docs/JEPA.md`.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
