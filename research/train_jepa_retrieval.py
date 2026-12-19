@@ -42,8 +42,8 @@ def embed(model, tokenizer, texts, device):
     return latents.mean(dim=(1, 2))
 
 
-def embed_windows(model, tokenizer, texts, device, stride=16):
-    """Mean of 32-token windows over the full text (differentiable)."""
+def encode_windows(model, tokenizer, texts, device, stride=16):
+    """Encode every 32-token window, returning (vectors, owners)."""
     windows = []
     owners = []
     for index, text in enumerate(texts):
@@ -61,11 +61,17 @@ def embed_windows(model, tokenizer, texts, device, stride=16):
         mask[row, 0, :len(part)] = 1.0
     latents = model.encode(tokens.to(device), mask.to(device))
     vectors = latents.mean(dim=(1, 2))
+    return vectors, torch.tensor(owners, device=device)
+
+
+def embed_windows(model, tokenizer, texts, device, stride=16):
+    """Mean of 32-token windows over the full text (differentiable)."""
+    vectors, owners = encode_windows(model, tokenizer, texts, device,
+                                     stride=stride)
     totals = torch.zeros(len(texts), vectors.shape[-1], device=device)
     counts = torch.zeros(len(texts), 1, device=device)
-    index = torch.tensor(owners, device=device)
-    totals.index_add_(0, index, vectors)
-    counts.index_add_(0, index, torch.ones(len(windows), 1, device=device))
+    totals.index_add_(0, owners, vectors)
+    counts.index_add_(0, owners, torch.ones(len(vectors), 1, device=device))
     return totals / counts.clamp_min(1)
 
 
@@ -90,6 +96,10 @@ def main(argv=None) -> int:
     parser.add_argument("--window-embed", action="store_true",
                         help="embed texts as the mean of 32-token windows "
                              "and record chunk_windows in metadata")
+    parser.add_argument("--window-loss", action="store_true",
+                        help="score each document by its best-matching "
+                             "32-token window in InfoNCE, matching max-window "
+                             "evaluation; implies chunk_windows metadata")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
 
@@ -145,26 +155,60 @@ def main(argv=None) -> int:
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
             positives.append(other)
-        embedder = embed_windows if args.window_embed else embed
-        query_vectors = F.normalize(
-            embedder(model, tokenizer, queries, device), dim=-1)
-        positive_vectors = F.normalize(
-            embedder(model, tokenizer, positives, device), dim=-1)
-        logits = query_vectors @ positive_vectors.T / args.temperature
         target = torch.arange(len(queries), device=device)
-        loss = (F.cross_entropy(logits, target)
-                + 0.1 * sigreg(torch.cat([query_vectors,
-                                         positive_vectors])))
-        # Hard-negative mining: push away the most similar wrong document.
-        without_diagonal = logits.masked_fill(
-            torch.eye(len(queries), dtype=torch.bool, device=device),
-            float("-inf"))
-        hardest = without_diagonal.argmax(dim=1)
-        margin = F.relu(
-            (query_vectors * positive_vectors[hardest]).sum(dim=-1)
-            - (query_vectors * positive_vectors[target]).sum(dim=-1)
-            + args.margin).mean()
-        loss = loss + margin
+        if args.window_loss:
+            query_vectors = F.normalize(
+                embed_windows(model, tokenizer, queries, device), dim=-1)
+            raw_vectors, owners = encode_windows(
+                model, tokenizer, positives, device)
+            window_vectors = F.normalize(raw_vectors, dim=-1)
+            totals = torch.zeros(
+                len(queries), raw_vectors.shape[-1], device=device)
+            counts = torch.zeros(len(queries), 1, device=device)
+            totals.index_add_(0, owners, raw_vectors)
+            counts.index_add_(
+                0, owners, torch.ones(len(raw_vectors), 1, device=device))
+            mean_vectors = F.normalize(
+                totals / counts.clamp_min(1), dim=-1)
+            similarities = query_vectors @ window_vectors.T
+            doc_scores = torch.full(
+                (len(queries), len(queries)), float("-inf"), device=device)
+            doc_scores = doc_scores.scatter_reduce(
+                1, owners.unsqueeze(0).expand(len(queries), -1),
+                similarities, reduce="amax", include_self=True)
+            logits = doc_scores / args.temperature
+            loss = (F.cross_entropy(logits, target)
+                    + 0.1 * sigreg(torch.cat([query_vectors,
+                                              mean_vectors])))
+            without_diagonal = logits.masked_fill(
+                torch.eye(len(queries), dtype=torch.bool, device=device),
+                float("-inf"))
+            hardest = without_diagonal.argmax(dim=1)
+            margin = F.relu(
+                doc_scores[target, hardest]
+                - doc_scores[target, target]
+                + args.margin).mean()
+            loss = loss + margin
+        else:
+            embedder = embed_windows if args.window_embed else embed
+            query_vectors = F.normalize(
+                embedder(model, tokenizer, queries, device), dim=-1)
+            positive_vectors = F.normalize(
+                embedder(model, tokenizer, positives, device), dim=-1)
+            logits = query_vectors @ positive_vectors.T / args.temperature
+            loss = (F.cross_entropy(logits, target)
+                    + 0.1 * sigreg(torch.cat([query_vectors,
+                                             positive_vectors])))
+            # Hard-negative mining: push away the most similar wrong document.
+            without_diagonal = logits.masked_fill(
+                torch.eye(len(queries), dtype=torch.bool, device=device),
+                float("-inf"))
+            hardest = without_diagonal.argmax(dim=1)
+            margin = F.relu(
+                (query_vectors * positive_vectors[hardest]).sum(dim=-1)
+                - (query_vectors * positive_vectors[target]).sum(dim=-1)
+                + args.margin).mean()
+            loss = loss + margin
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -184,7 +228,8 @@ def main(argv=None) -> int:
         "seed": args.seed,
         "topic_positive": bool(args.topic_positive),
         "literal_chunk": bool(args.literal_chunk),
-        "chunk_windows": bool(args.window_embed),
+        "chunk_windows": bool(args.window_embed or args.window_loss),
+        "window_loss": bool(args.window_loss),
         "final_loss": round(last, 4),
         "tokenizer": "data/chat_en_bpe8k.json",
     }
