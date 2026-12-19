@@ -832,7 +832,19 @@ JEPA 0.7833, raw hybrid and t=0.02-0.2 gated **0.90** (+2 queries). Combined
 fresh `fix1` total is 108/120 gated vs 105/120 lexical (+3) and 107/120 raw
 hybrid; across both checkpoints fresh 720/780 slices gating yields +4/8
 queries over two differential checkpoints/slices, still a small margin and
-not broad literal superiority.
+not broad literal superiority. On the additional unseen 840..900 slice,
+`fix256` gives lexical 0.90, JEPA 0.8833, raw hybrid and t=0.1/0.2 gated
+**0.9333** (+2 queries; t=0.05 is 0.90, tie). Across fresh 720/780/840 for
+`fix256`, raw hybrid totals 161/180 vs lexical 159/180 (+2); t=0.05 gated is
+160/180 and t=0.1/0.2 is 161/180, so gating does not consistently beat raw
+hybrid and the total gain remains 1-2 queries. `fix1` on 840..900:
+lexical 0.90, JEPA 0.8167, raw hybrid 0.90 (tie), gated t=0.1/0.2
+**0.9167** (+1 query) and t=0.05 0.90. Across all three unseen slices
+(720/780/840), both checkpoints combined: lexical **318/360**, raw hybrid
+**322/360** (+4), t=0.05 gated **322/360** (+4), t=0.1 gated **323/360**
+(+5). Margin gating is a small, consistent fresh-slice gain (~1.4%) on these
+literal slices, not broad superiority; the raw lexical-score hybrid captures
+most of it.
 
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
