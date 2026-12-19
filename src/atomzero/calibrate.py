@@ -187,7 +187,7 @@ def recommend_threshold(scores, labels, mapping=None,
     labels = [_as_label(value) for value in labels]
     mapping = mapping or fit_isotonic(scores, labels)
     candidates = {round(index / 100, 2) for index in range(101)}
-    candidates.update(round(predict(mapping, score), 4) for score in scores)
+    candidates.update(predict(mapping, score) for score in scores)
     reports = [threshold_report(scores, labels, mapping, threshold)
                for threshold in sorted(candidates)]
     feasible = [report for report in reports

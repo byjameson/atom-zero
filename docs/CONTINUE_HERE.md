@@ -40,16 +40,30 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Queue: `v177` (`calibrate_threshold_candidates`, base `a1ac9faa`) is
-  packaged and verified (base hidden 1 failed / 1 passed, reference 2 passed,
-  `tests/test_calibrate.py` 9 passed) and validates `verdict: ok`; it is
-  **unrun** (Colab T4 endpoint restarted after an interrupt killed the
-  server; waiting for model reload). Remaining verified candidates from
-  subagents: `contradictions` negative sign lost (`_numbers_and_measures`),
-  numeric mismatch dropped under date/identifier conflicts,
-  `compare_sources` all-sources `max_claims` slice; `calibrate` mapping and
-  threshold validation. `mapping or fit_isotonic(...)` also treats `{}` as no
-  mapping, a separate limitation.
+- Gate tally: **90/155** (v177 `calibrate_threshold_candidates`, base
+  `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
+  calls 3, edits 2, diff 14; the model added `math.nextafter` inside
+  `candidates.update(...)` while iterating the set -> `RuntimeError: Set
+  changed size`; hidden 0 passed / 2 failed. Reference fix applied to
+  `src/atomzero/calibrate.py` with 2 tests in `tests/test_calibrate.py`
+  (11 passed); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V177.md`).
+- Queue: `v178` (`contradictions_negative_sign`, base `fefd89b1`, package
+  `48d9c65b`) is packaged and verified (base hidden 2 failed, reference
+  2 passed, `tests/test_contradictions.py` 8 passed) and validates
+  `verdict: ok`; it is **unrun**. Remaining verified candidates from
+  subagents: `contradictions` numeric mismatch dropped under date/identifier
+  conflicts, `compare_sources` all-sources `max_claims` slice; `calibrate`
+  mapping and threshold validation. `mapping or fit_isotonic(...)` also treats
+  `{}` as no mapping, a separate limitation.
+- JEPA max-window: `JEPAReranker` scored chunks by their best-matching
+  32-token window; dim-256 checkpoint held-out literal **0.65** / semantic
+  **1.0** on 300..360 and literal **0.95** / semantic **0.5833** on 500..560
+  (lexical 0.7167 / 1.0 and 0.9833 / 0.5833, scores shift as gate docs are
+  added). dim-128 literal_v1 with max-window gives 0.6667 / 0.9833 on 300..360
+  against lexical 0.75 / 1.0. Added `research/train_jepa_retrieval.py
+  --window-loss` (max-window document score InfoNCE, matching evaluation;
+  metadata `window_loss`) with `tests/test_jepa_retrieval_train.py` (commit
+  `2d1776a2`); unrun training experiment.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
