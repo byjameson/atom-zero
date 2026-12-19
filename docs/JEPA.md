@@ -943,6 +943,23 @@ The 300 raw-JEPA gain does not generalize to fresh high slices (raw trails
 by 2-3 queries there); literal hybrid gives one +1 and otherwise ties or
 trails by one, so title-aux is not broadly superior yet.
 
+Title-aux weight 0.2 (`qmax_titleaux_w02_v1`, dim-128 400 steps, loss
+0.4421, overlap 0): 300..360 lexical 0.6833, JEPA 0.7167 (+2), lex-score
+0.7167 (+2), score/rank/raw 0.6833 tie, semantic 1.0; 500..560 lexical 1.0,
+JEPA 0.9833, hybrids 1.0, semantic JEPA 0.9333 vs 0.65; fresh 360..420
+lexical 0.6667, JEPA 0.6167, score/raw 0.6667 tie, rank 0.65 and lex-score
+0.6333 below, semantic JEPA 1.0; fresh 660..720 lexical 0.8167, JEPA 0.7333,
+raw/score 0.8167 tie, rank hybrid 0.8333 (+1), lex-score 0.8, semantic JEPA
+0.8; fresh 720..780 lexical 0.90, JEPA 0.7667, raw/score/lex-score 0.90
+tie, rank 0.8833, semantic 1.0; fresh 780..840 lexical 0.8667, JEPA 0.85,
+all hybrids 0.8667 tie, semantic 1.0; fresh 840..900 lexical 0.8667, JEPA
+0.7333, raw/lex-score 0.8667 tie, score 0.85 and rank 0.8167 below,
+semantic JEPA 1.0 vs 0.9667 and lex-score 1.0. Lowering title-aux weight
+keeps the 300 raw gain (+2 vs +3 at 0.5) and improves 660/840 hybrid scores
+somewhat, but literal lex-score hybrid still trails by one on 360/660;
+plain qmax256 without title aux retains the better robustness (never below
+lexical on seven slices).
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

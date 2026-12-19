@@ -231,7 +231,15 @@
   title/query-max: 720 lex .9 / JEPA .8 / lex-score hybrid .9167 (+1);
   780 lex .85 / JEPA .7833 / hybrids .85 tie; 840 lex .8833 / JEPA .7833 /
   raw .8833 tie, lex-score .8667 (1 behind); semantic JEPA 1.0/1.0/1.0.
-  Title-aux 300 gain did not generalize; raw trails 2-3 on fresh high slices. Lexical
+  Title-aux 300 gain did not generalize; raw trails 2-3 on fresh high slices.
+  Title-aux weight 0.2 (`qmax_titleaux_w02_v1`, dim128 400, loss 0.4421,
+  overlap 0): 300 JEPA/lex-score .7167 vs lex .6833 (+2); 500 1.0 tie;
+  360 score/raw .6667 tie, lex-score .6333 below; 660 rank .8333 (+1),
+  raw/score .8167 tie; 720 raw/score/lex .9 tie; 780 all .8667 tie; 840
+  raw/lex .8667 tie, rank .8167/score .85 below; semantic JEPA
+  1.0/.9333/1.0/.8/1.0/1.0/1.0. Weight 0.2 retains 300 gain (+2) and
+  improves some high slices but still trails by 1 on 360/660 literal;
+  plain qmax256 remains more robust (never below lexical on 7 slices). Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65
