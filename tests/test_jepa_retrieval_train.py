@@ -2,7 +2,8 @@
 import torch
 
 from research.train_jepa_retrieval import (
-    append_hard_negatives, encode_windows, same_source_mask)
+    append_hard_negatives, encode_windows, hardest_negative_index,
+    regularization_loss, same_source_mask, same_source_matrix)
 
 
 class _Encoded:
@@ -76,3 +77,41 @@ def test_append_hard_negatives_respects_literal_only_flags():
         eligible=[True, False])
     assert texts == ["wrong chunk"]
     assert owners == ["b"]
+
+
+def test_append_hard_negatives_cache_filters_each_own_source():
+    memory = _FakeMemory([
+        {"source": "a", "chunk": "a chunk"},
+        {"source": "b", "chunk": "b chunk"},
+    ])
+    cache = {}
+    texts, owners = append_hard_negatives(
+        ["same query", "same query"], ["a", "b"], memory, cache, 1)
+    assert texts == ["b chunk", "a chunk"]
+    assert owners == ["b", "a"]
+    assert memory.calls == 1
+
+
+def test_same_source_matrix_matches_full_path_hard_negatives():
+    rows = ["C:/docs/a.md", "C:/docs/b.md"]
+    columns = rows + ["C:/docs/b.md", "C:/docs/a.md"]
+    matrix = same_source_matrix(rows, columns, "cpu")
+    assert matrix[1, 2].item() is True
+    assert matrix[0, 3].item() is True
+    assert matrix[0, 1].item() is False
+
+
+def test_hardest_negative_index_skips_masked_columns():
+    scores = torch.tensor([[0.1, 0.9, 0.5], [0.1, 0.9, 0.5]])
+    valid = torch.tensor([[True, False, True], [False, False, False]])
+    hardest, has_negative = hardest_negative_index(scores, valid)
+    assert hardest.tolist()[0] == 2
+    assert has_negative.tolist() == [True, False]
+
+
+def test_regularization_loss_distinguishes_collapsed_raw_embeddings():
+    torch.manual_seed(0)
+    raw_iso = torch.randn(64, 16)
+    raw_collapsed = torch.full((64, 16), 0.1)
+    assert regularization_loss(raw_collapsed, raw_collapsed) > 5 * (
+        regularization_loss(raw_iso, raw_iso))

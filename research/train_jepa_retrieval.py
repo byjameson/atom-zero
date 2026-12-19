@@ -44,10 +44,17 @@ def embed(model, tokenizer, texts, device):
 
 def same_source_mask(sources, device):
     """True where two batch entries come from the same source document."""
-    if not sources:
-        return torch.zeros(0, 0, dtype=torch.bool, device=device)
+    return same_source_matrix(sources, sources, device)
+
+
+def same_source_matrix(row_sources, column_sources, device):
+    """Rectangular same-source mask for query rows vs candidate columns."""
+    if not row_sources:
+        return torch.zeros(0, len(column_sources), dtype=torch.bool,
+                           device=device)
     return torch.tensor(
-        [[left == right for right in sources] for left in sources],
+        [[left == right for right in column_sources]
+         for left in row_sources],
         dtype=torch.bool, device=device)
 
 
@@ -65,13 +72,30 @@ def append_hard_negatives(queries, sources, memory, cache,
             hits = memory.search(query, k=max(k, count * 3 + 2))
             cached = [(hit.get("source", ""), hit.get("chunk", ""))
                       for hit in hits
-                      if hit.get("source") and hit.get("source") != source
-                      and hit.get("chunk")]
+                      if hit.get("source") and hit.get("chunk")]
             cache[query] = cached
-        for item_source, chunk in cached[:count]:
+        chosen = [(item_source, chunk) for item_source, chunk in cached
+                  if item_source != source][:count]
+        for item_source, chunk in chosen:
             texts.append(chunk)
             owners.append(item_source)
     return texts, owners
+
+
+def hardest_negative_index(scores, valid_negatives):
+    """Index of the highest-scoring unmasked negative column per row."""
+    if scores.shape != valid_negatives.shape:
+        raise ValueError("scores and valid_negatives must have equal shape")
+    masked = scores.masked_fill(~valid_negatives, float("-inf"))
+    hardest = masked.argmax(dim=1)
+    has_negative = valid_negatives.any(dim=1)
+    return hardest, has_negative
+
+
+def regularization_loss(raw_queries, raw_positives):
+    """SIGReg on raw pre-normalization embeddings (not unit-normalized)."""
+    count = raw_queries.shape[0]
+    return 0.1 * sigreg(torch.cat([raw_queries, raw_positives[:count]]))
 
 
 def encode_windows(model, tokenizer, texts, device, stride=16):
@@ -203,9 +227,9 @@ def main(argv=None) -> int:
             while other == line and len(lines) > 1:
                 other = random.choice(lines)
             positives.append(other)
-        sources = [item[0] for item in picked]
+        sources = [item[4] for item in picked]
         extra_texts, extra_sources = append_hard_negatives(
-            queries, [item[4] for item in picked], memory, hard_cache,
+            queries, sources, memory, hard_cache,
             args.hard_negatives,
             eligible=([not flag for flag in semantic]
                       if args.hard_negatives_literal_only else None)
@@ -213,17 +237,16 @@ def main(argv=None) -> int:
         column_texts = positives + extra_texts
         column_sources = sources + extra_sources
         target = torch.arange(len(queries), device=device)
-        same_source = torch.tensor(
-            [[left == right for right in column_sources] for left in sources],
-            dtype=torch.bool, device=device)
+        same_source = same_source_matrix(sources, column_sources, device)
         confirm = torch.zeros(
             len(queries), len(column_texts), dtype=torch.bool,
             device=device)
         confirm[target, target] = True
         shared_source = same_source & ~confirm
+        valid_negatives = ~shared_source & ~confirm
         if args.window_loss:
-            query_vectors = F.normalize(
-                embed_windows(model, tokenizer, queries, device), dim=-1)
+            raw_queries = embed_windows(model, tokenizer, queries, device)
+            query_vectors = F.normalize(raw_queries, dim=-1)
             raw_vectors, owners = encode_windows(
                 model, tokenizer, column_texts, device)
             window_vectors = F.normalize(raw_vectors, dim=-1)
@@ -233,8 +256,8 @@ def main(argv=None) -> int:
             totals.index_add_(0, owners, raw_vectors)
             counts.index_add_(
                 0, owners, torch.ones(len(raw_vectors), 1, device=device))
-            mean_vectors = F.normalize(
-                totals / counts.clamp_min(1), dim=-1)
+            raw_mean = totals / counts.clamp_min(1)
+            mean_vectors = F.normalize(raw_mean, dim=-1)
             similarities = query_vectors @ window_vectors.T
             doc_scores = torch.full(
                 (len(queries), len(column_texts)),
@@ -245,35 +268,36 @@ def main(argv=None) -> int:
             logits = (doc_scores / args.temperature).masked_fill(
                 shared_source, float("-inf"))
             loss = (F.cross_entropy(logits, target)
-                    + 0.1 * sigreg(torch.cat([
-                        query_vectors, mean_vectors[:len(queries)]])))
-            without_diagonal = logits.masked_fill(confirm, float("-inf"))
-            hardest = without_diagonal.argmax(dim=1)
-            margin = F.relu(
+                    + regularization_loss(raw_queries, raw_mean))
+            hardest, has_negative = hardest_negative_index(
+                logits, valid_negatives)
+            margin_terms = F.relu(
                 doc_scores[target, hardest]
                 - doc_scores[target, target]
-                + args.margin).mean()
+                + args.margin)
+            margin = (margin_terms * has_negative.to(margin_terms.dtype)
+                      ).sum() / has_negative.sum().clamp_min(1)
             loss = loss + margin
         else:
             embedder = embed_windows if args.window_embed else embed
-            query_vectors = F.normalize(
-                embedder(model, tokenizer, queries, device), dim=-1)
-            positive_vectors = F.normalize(
-                embedder(model, tokenizer, column_texts, device), dim=-1)
+            raw_queries = embedder(model, tokenizer, queries, device)
+            query_vectors = F.normalize(raw_queries, dim=-1)
+            raw_positives = embedder(model, tokenizer, column_texts, device)
+            positive_vectors = F.normalize(raw_positives, dim=-1)
             logits = (query_vectors @ positive_vectors.T
                       / args.temperature).masked_fill(
                           shared_source, float("-inf"))
             loss = (F.cross_entropy(logits, target)
-                    + 0.1 * sigreg(torch.cat([
-                        query_vectors,
-                        positive_vectors[:len(queries)]])))
+                    + regularization_loss(raw_queries, raw_positives))
             # Hard-negative mining: push away the most similar wrong document.
-            without_diagonal = logits.masked_fill(confirm, float("-inf"))
-            hardest = without_diagonal.argmax(dim=1)
-            margin = F.relu(
+            hardest, has_negative = hardest_negative_index(
+                logits, valid_negatives)
+            margin_terms = F.relu(
                 (query_vectors * positive_vectors[hardest]).sum(dim=-1)
                 - (query_vectors * positive_vectors[target]).sum(dim=-1)
-                + args.margin).mean()
+                + args.margin)
+            margin = (margin_terms * has_negative.to(margin_terms.dtype)
+                      ).sum() / has_negative.sum().clamp_min(1)
             loss = loss + margin
         optimizer.zero_grad()
         loss.backward()
@@ -288,6 +312,13 @@ def main(argv=None) -> int:
         "objective": "info_nce",
         "temperature": args.temperature,
         "documents": len(lines_by_doc),
+        "limit_docs": args.limit_docs,
+        "training_sources": [
+            Path(item[4]).relative_to(ROOT).as_posix()
+            for item in lines_by_doc],
+        "scoring": ("max_window" if args.window_loss
+                    else ("mean_window" if args.window_embed
+                          else "first_window")),
         "dim": args.dim,
         "heads": args.heads,
         "slots": args.slots,
