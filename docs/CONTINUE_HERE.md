@@ -83,7 +83,12 @@
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
   (500 ahead, 660 2 behind for fix1, fix256 1-2 behind on 360/660 except tie
   at 0.7 on 660). Evaluator query sampling now uses a local
-  `random.Random(0)` independent of model loading.
+  `random.Random(0)` independent of model loading. Lex-margin confidence
+  gating probe: inspected 300/500/360/660 totals at t=0.05 are 189/240 vs
+  lexical 186/240 for both fix256 and fix1; fresh slices 720..780 and
+  780..840 give fix256 gated 106/120 vs lex 105/120, fix1 gated 108/120 vs
+  105/120 (+3, raw hybrid 107) — small gains, not broad literal superiority.
+  v181 is **running** on Colab endpoint `nyc-lamps-bailey-thank.trycloudflare.com`.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic
