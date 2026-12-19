@@ -684,14 +684,22 @@ a small amount of semantic top-1 and still does not pass lexical on either
 metric; run lexical baselines drift as new `docs/*.md` files shift the slice
 boundaries, so only same-run comparisons are comparable.
 
-Blending the lexical rank score with the JEPA score on the same held-out
-queries (weights 0.25, 0.5, 0.75) gives no top-1 gain over lexical alone on
-the current corpus. For the dim-128 400-step window-loss model, literal is
-0.7333 vs lexical 0.7333 at weights 0.5/0.75 on 300..360 and 0.9667 vs 0.9833
-at weight 0.5 (0.9833 at 0.75); semantic ties at weight 0.75 (1.0 / 0.5833).
-For the dim-256 best checkpoint, literal hybrid ties lexical at 0.7333 and
-0.9833 (weights 0.5/0.75), and semantic ties at 0.75 (1.0 / 0.5833). JEPA
-reranking therefore adds no held-out top-1 gain in this blend range yet.
+Hybrid blending was re-measured with the fixed per-source aggregation
+(`130c605d`); the earlier probe kept the lowest score when one source had
+multiple candidate chunks, so its "hybrid ties lexical" numbers were
+unreliable. At weight 0.5 on the current corpus, literal hybrids (raw,
+min-max normalized score, and rank fusion) tie lexical on both slices for
+the dim-128 400-step window-loss checkpoint (0.7333 on 300..360, 0.95 on
+500..560). On semantic 500..560, where JEPA alone is 0.55 (lexical 0.6),
+min-max score fusion reaches **0.65** and rank fusion **0.6333**, beating
+lexical; on semantic 300..360 rank/raw fusion ties lexical at 1.0 while
+score fusion is 0.9833. The raw-embedding-SIGReg retrain (`winloss_fix_v1`,
+loss 0.1598, training sources recorded, train/eval overlap verified 0)
+gives literal 0.7 / semantic 0.95 on 300..360 and literal 0.9167 / semantic
+0.4833 on 500..560; its semantic 500..560 hybrids also beat lexical (rank
+fusion 0.6667, score fusion 0.6333). So hybrid ranking now shows a small
+semantic gain on one held-out slice but does not yet beat lexical on both
+slices or on literal top-1.
 
 Masking same-source off-diagonal pairs as negatives in training
 (`b8e2c133`) did not improve the dim-256 800-step window-loss checkpoint

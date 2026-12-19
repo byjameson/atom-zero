@@ -110,7 +110,14 @@
   full-path same-source masks with per-source filtered cache, margin fallback,
   training_sources/limit_docs metadata, overlap-checked default start,
   explicit --scoring, per-source hybrid aggregation and normalized/rank
-  fusion hybrids.
+  fusion hybrids. Corrected hybrids at weight 0.5: for `winloss_v1`, literal
+  hybrids tie lexical (0.7333 / 0.95); semantic 500..560 score fusion 0.65
+  and rank fusion 0.6333 beat lexical 0.6 (semantic 300..360 score 0.9833 vs
+  1.0). Raw-SIGReg retrain `winloss_fix_v1` (400 steps, loss 0.1598, training
+  sources recorded, overlap 0) gives literal 0.7 (0.7333) and semantic 0.95
+  (1.0) on 300..360, literal 0.9167 (0.95) and semantic 0.4833 (0.6) on
+  500..560, with semantic 500..560 rank hybrid 0.6667 / score hybrid 0.6333;
+  the raw-SIGReg fix did not raise raw top-1 versus `winloss_v1`.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
