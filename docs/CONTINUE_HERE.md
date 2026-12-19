@@ -34,8 +34,17 @@
   a source is requested, else `chunks(5000)`) is applied to
   `src/atomzero/relations.py` with tests in `tests/test_relations.py`
   (8 passed).
-- Queue is empty; no verified unfixed candidate is recorded yet - mine the
-  next defect (subagent on an unmined module) to package v174.
+- Queue: `v174` (`contradictions_long_number`, base `3163c246`) is packaged
+  and verified (base hidden 2 failed, reference 2 passed,
+  `tests/test_contradictions.py` 6 passed) and validates `verdict: ok`; it is
+  **unrun**. Verified still-unfixed candidates after it: `contradictions`
+  numeric_mismatch dropped under date/identifier conflicts, negative number
+  sign lost, `compare_sources` all-sources `max_claims` slice; `calibrate`
+  mapping length/empty validation, `predict(NaN)`, threshold rounding,
+  `fit_isotonic` numpy truthiness. Full suite: 3350 passed on 2026-12-19
+  (623.6 s). JEPA: literal-chunk + window-embed retrieval reaches held-out
+  literal 0.3333/0.55 and semantic 0.7667/0.4333 (lexical 0.7333/0.95,
+  1.0/0.5833), commit `c43d31b4`.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
