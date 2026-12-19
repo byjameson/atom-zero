@@ -19,13 +19,18 @@ __all__ = ["JEPAReranker"]
 class JEPAReranker:
     """Score hits by cosine similarity to the query embedding."""
 
-    def __init__(self, embed, window_embed=None):
+    def __init__(self, embed, window_embed=None, title_view=False,
+                 query_windows=False):
         if not callable(embed):
             raise ValueError("embed must be callable")
         if window_embed is not None and not callable(window_embed):
             raise ValueError("window_embed must be callable")
+        if query_windows and window_embed is None:
+            raise ValueError("query_windows requires window_embed")
         self.embed = embed
         self.window_embed = window_embed
+        self.title_view = bool(title_view)
+        self.query_windows = bool(query_windows)
 
     def _vectors(self, texts):
         raw = self.embed([str(text) for text in texts])
@@ -42,19 +47,34 @@ class JEPAReranker:
         if not texts:
             return []
         if self.window_embed is not None:
-            query_vector = self._vectors([query])[0]
+            if self.query_windows:
+                raw_query = torch.as_tensor(
+                    self.window_embed(str(query)), dtype=torch.float32)
+                if raw_query.dim() != 2 or raw_query.shape[0] < 1:
+                    raise ValueError(
+                        "window_embed must return (windows, dim) for query, "
+                        f"got shape {tuple(raw_query.shape)}")
+                query_matrix = F.normalize(raw_query, dim=-1)
+                expected_width = query_matrix.shape[1]
+            else:
+                query_vector = self._vectors([query])[0]
+                expected_width = query_vector.numel()
             scores = []
             for text in texts:
                 windows = torch.as_tensor(
                     self.window_embed(str(text)), dtype=torch.float32)
                 if (windows.dim() != 2 or windows.shape[0] < 1
-                        or windows.shape[1] != query_vector.numel()):
+                        or windows.shape[1] != expected_width):
                     raise ValueError(
                         "window_embed must return (windows, dim) matching "
-                        f"the query width {query_vector.numel()}, got shape "
+                        f"the query width {expected_width}, got shape "
                         f"{tuple(windows.shape)}")
                 windows = F.normalize(windows, dim=-1)
-                scores.append(float((windows @ query_vector).max()))
+                if self.query_windows:
+                    scores.append(
+                        float((windows @ query_matrix.T).max()))
+                else:
+                    scores.append(float((windows @ query_vector).max()))
             return scores
         vectors = self._vectors([query, *texts])
         return (vectors[1:] @ vectors[0]).tolist()
@@ -65,6 +85,18 @@ class JEPAReranker:
         if not hits:
             return []
         scores = self.score(query, [hit.get(key, "") for hit in hits])
+        if self.title_view:
+            titles = [str(hit.get("title", "") or "").replace(
+                "_", " ").replace("-", " ") for hit in hits]
+            if any(title.strip() for title in titles):
+                safe_titles = [title if title.strip() else "untitled"
+                               for title in titles]
+                title_scores = self.score(query, safe_titles)
+                scores = [
+                    max(score, title_score) if titles[index].strip()
+                    else score
+                    for index, (score, title_score) in enumerate(
+                        zip(scores, title_scores))]
         order = sorted(range(len(hits)), key=lambda index: (-scores[index],
                                                            index))
         if k is not None:

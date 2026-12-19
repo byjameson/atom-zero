@@ -70,3 +70,41 @@ def test_bad_window_shape_is_rejected():
         embed=_embed, window_embed=lambda text: torch.zeros(2))
     with pytest.raises(ValueError):
         reranker.score("q", ["a"])
+
+
+def test_title_view_promotes_a_matching_title():
+    def embed(texts):
+        mapping = {
+            "q": [1.0, 0.0],
+            "chunk a": [0.9, 0.1],
+            "chunk b": [0.0, 1.0],
+            "doc a": [0.0, 1.0],
+            "doc b": [1.0, 0.0],
+        }
+        return [mapping.get(text, [0.5, 0.5]) for text in texts]
+
+    hits = [{"chunk": "chunk a", "title": "doc_a"},
+            {"chunk": "chunk b", "title": "doc_b"}]
+    plain = JEPAReranker(embed=embed).rerank("q", hits)
+    titled = JEPAReranker(embed=embed, title_view=True).rerank("q", hits)
+    assert plain[0]["chunk"] == "chunk a"
+    assert titled[0]["chunk"] == "chunk b"
+    assert titled[0]["jepa_score"] == pytest.approx(1.0)
+
+
+def test_query_windows_takes_best_query_document_window_pair():
+    def windows(text):
+        mapping = {
+            "q": [[1.0, 0.0], [0.0, 1.0]],
+            "doc a": [[0.0, 1.0]],
+        }
+        return mapping[text]
+
+    mean_reranker = JEPAReranker(embed=_embed, window_embed=windows)
+    query_reranker = JEPAReranker(
+        embed=_embed, window_embed=windows, query_windows=True)
+    assert mean_reranker.score("q", ["doc a"])[0] == pytest.approx(0.7071,
+                                                                    abs=1e-3)
+    assert query_reranker.score("q", ["doc a"])[0] == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        JEPAReranker(embed=_embed, query_windows=True)

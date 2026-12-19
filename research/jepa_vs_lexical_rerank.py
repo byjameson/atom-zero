@@ -147,6 +147,11 @@ def main(argv=None) -> int:
                         help="auto: max-window only for window-loss "
                              "checkpoints; legacy checkpoints need max")
     parser.add_argument("--hybrid-weight", type=float, default=0.5)
+    parser.add_argument("--title-view", action="store_true",
+                        help="also score the hit title as a JEPA view")
+    parser.add_argument("--query-max-window", action="store_true",
+                        help="score every query-window/document-window pair "
+                             "and keep the maximum")
     parser.add_argument("--allow-train-overlap", action="store_true")
     args = parser.parse_args(argv)
     random.seed(0)
@@ -154,7 +159,8 @@ def main(argv=None) -> int:
     embed, metadata = load_embedder(
         tokenizer, args.checkpoint, scoring=args.scoring)
     reranker = JEPAReranker(
-        embed, window_embed=getattr(embed, "window_embed", None))
+        embed, window_embed=getattr(embed, "window_embed", None),
+        title_view=args.title_view, query_windows=args.query_max_window)
     start = default_start(metadata) if args.start is None else args.start
     paths = sorted((ROOT / "docs").glob("*.md"))[start:start + args.limit]
     overlap = training_overlap(metadata, paths)
@@ -179,7 +185,8 @@ def main(argv=None) -> int:
 
         def run_queries(pairs):
             counts = {"counted": 0, "lexical": 0, "jepa": 0,
-                      "rank_hybrid": 0, "score_hybrid": 0, "raw_hybrid": 0}
+                      "rank_hybrid": 0, "score_hybrid": 0, "raw_hybrid": 0,
+                      "lex_score_hybrid": 0}
             weight = args.hybrid_weight
             for query, source in pairs:
                 hits = memory.search(query, k=args.k)
@@ -202,6 +209,13 @@ def main(argv=None) -> int:
                     key=lambda index: weight / (index + 1)
                     + (1 - weight) * raw_scores[index])
                 counts["raw_hybrid"] += hits[raw_best]["source"] == source
+                lex_scores = [float(hit.get("rerank_score") or 0.0)
+                              for hit in hits]
+                lex_best = max(
+                    range(len(hits)),
+                    key=lambda index: weight * lex_scores[index]
+                    + (1 - weight) * raw_scores[index])
+                counts["lex_score_hybrid"] += hits[lex_best]["source"] == source
                 rank_best = max(
                     range(len(hits)),
                     key=lambda index: weight / (index + 1)
@@ -240,13 +254,19 @@ def main(argv=None) -> int:
         "literal_rank_hybrid_top1": rate(literal_counts, "rank_hybrid"),
         "literal_score_hybrid_top1": rate(literal_counts, "score_hybrid"),
         "literal_raw_hybrid_top1": rate(literal_counts, "raw_hybrid"),
+        "literal_lex_score_hybrid_top1": rate(
+            literal_counts, "lex_score_hybrid"),
         "semantic_queries": semantic_counts["counted"],
         "semantic_lexical_top1": rate(semantic_counts, "lexical"),
         "semantic_jepa_top1": rate(semantic_counts, "jepa"),
         "semantic_hybrid_top1": rate(semantic_counts, "raw_hybrid"),
         "semantic_rank_hybrid_top1": rate(semantic_counts, "rank_hybrid"),
         "semantic_score_hybrid_top1": rate(semantic_counts, "score_hybrid"),
+        "semantic_lex_score_hybrid_top1": rate(
+            semantic_counts, "lex_score_hybrid"),
         "hybrid_weight": args.hybrid_weight,
+        "title_view": bool(args.title_view),
+        "query_max_window": bool(args.query_max_window),
         "scoring": args.scoring,
         "window_scoring_effective": getattr(
             embed, "window_scoring", "mean"),
