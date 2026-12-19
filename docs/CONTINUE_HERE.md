@@ -80,7 +80,11 @@
   0.019) gives 300..360 literal 0.6667 (0.7333) / semantic 0.9167 (1.0) and
   500..560 literal 0.9167 (0.9833) / semantic 0.55 (0.5833). Window-loss
   narrows the literal gap to 1-2 queries but slightly lowers semantic and
-  still trails lexical; results recorded in `docs/JEPA.md`.
+  still trails lexical; results recorded in `docs/JEPA.md`. Same-source
+  negative masking (`b8e2c133`, dim-256 800 steps, loss 0.0179) did not
+  improve held-out: literal 0.6667 (0.7333) and 0.8667 (0.95), semantic 0.90
+  (1.0) and 0.5333 (0.60); lexical hard-negative columns
+  (`--hard-negatives`) are implemented in the trainer with tests.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

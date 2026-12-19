@@ -693,6 +693,15 @@ For the dim-256 best checkpoint, literal hybrid ties lexical at 0.7333 and
 0.9833 (weights 0.5/0.75), and semantic ties at 0.75 (1.0 / 0.5833). JEPA
 reranking therefore adds no held-out top-1 gain in this blend range yet.
 
+Masking same-source off-diagonal pairs as negatives in training
+(`b8e2c133`) did not improve the dim-256 800-step window-loss checkpoint
+(loss 0.0179): on the current corpus its held-out numbers are literal
+0.6667 (same-run lexical 0.7333) and 0.8667 (0.95), semantic 0.90 (1.0) and
+0.5333 (0.60). On 300..360 literal is tied with the unmasked run and
+semantic is slightly lower (0.90 vs 0.9167); on 500..560 the gaps widen
+(literal 0.0833 vs 0.05, semantic 0.0667 vs 0.0333), so this change alone is
+not the missing signal. Lexical baselines drift as RESULT docs are added.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every
