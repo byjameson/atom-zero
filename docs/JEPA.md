@@ -684,6 +684,15 @@ a small amount of semantic top-1 and still does not pass lexical on either
 metric; run lexical baselines drift as new `docs/*.md` files shift the slice
 boundaries, so only same-run comparisons are comparable.
 
+Blending the lexical rank score with the JEPA score on the same held-out
+queries (weights 0.25, 0.5, 0.75) gives no top-1 gain over lexical alone on
+the current corpus. For the dim-128 400-step window-loss model, literal is
+0.7333 vs lexical 0.7333 at weights 0.5/0.75 on 300..360 and 0.9667 vs 0.9833
+at weight 0.5 (0.9833 at 0.75); semantic ties at weight 0.75 (1.0 / 0.5833).
+For the dim-256 best checkpoint, literal hybrid ties lexical at 0.7333 and
+0.9833 (weights 0.5/0.75), and semantic ties at 0.75 (1.0 / 0.5833). JEPA
+reranking therefore adds no held-out top-1 gain in this blend range yet.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

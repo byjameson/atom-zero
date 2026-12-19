@@ -57,12 +57,13 @@
 - Queue: `v179` (`contradictions_all_sources_max_claims`, base `2264a3b6`,
   package `9219141c`) is packaged and verified (base hidden 1 failed / 1
   passed, reference 2 passed, targeted 8 passed) and validates
-  `verdict: ok`; **unrun**. `v180` (`calibrate_mapping_validation`) prepared
-  in `tmp/prepared_next_gates_v177plus/calibrate_mapping_validation`.
-  Remaining verified candidates: `contradictions` numeric mismatch dropped
-  under date/identifier conflicts; `calibrate` threshold validation.
-  `mapping or fit_isotonic(...)` also treats `{}` as no mapping, a separate
-  limitation.
+  `verdict: ok`; **unrun**. `v180` (`calibrate_mapping_validation`, base
+  `b95caf6f`, package `112f0d2c`) is packaged and verified (base hidden
+  14 failed / 1 passed, reference 15 passed, `tests/test_calibrate.py` 11
+  passed) and validates `verdict: ok`; **unrun**. Remaining verified
+  candidates: `contradictions` numeric mismatch dropped under
+  date/identifier conflicts; `calibrate` threshold validation. `mapping or
+  fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
 - JEPA max-window: `JEPAReranker` scored chunks by their best-matching
   32-token window; dim-256 checkpoint held-out literal **0.65** / semantic
   **1.0** on 300..360 and literal **0.95** / semantic **0.5833** on 500..560
