@@ -858,6 +858,23 @@ matching neither helps nor hurts; the general hybrid already captures those
 gains. Version/sayı kimliği duyarlı skorlama odaklı yeni bir hedef ek sinyal
 vermedi; literal açık için daha güçlü bir gösterim/negatif hedefi gerekli.
 
+Training with query max-window late interaction (`--window-loss
+--query-max-window`, dim-128 400 steps, loss 0.0539,
+`models/jepa_docs_retrieval_300_winloss_qmax_v1.pt`, training sources
+recorded, overlap 0 on all four slices) aligns training with the
+title-view/query-max evaluation. Results on the drifted current corpus:
+300..360 lexical 0.6333, JEPA 0.55, literal rank/score/lex-score hybrids
+**0.65** (+1) while raw ties 0.6333, semantic all 1.0; 500..560 lexical
+0.95, JEPA 0.9333, literal raw/rank/score 0.95 tie (lex-score 0.9333 below),
+semantic JEPA **0.95** vs 0.65 (rank 0.8667, score 0.75, lex-score 0.8833);
+fresh 360..420 lexical 0.6167, JEPA 0.6, literal rank/score/lex-score
+**0.6333** (+1), raw ties, semantic JEPA 1.0 vs 0.9667; fresh 660..720
+lexical 0.8333, JEPA 0.8167, literal lex-score **0.8667** (+1), raw tie,
+rank/score 0.8167 below, semantic JEPA 0.8167 and lex-score 0.8 vs 0.6833.
+Late-interaction training yields small positive hybrid literal margins
+(+1 query on three of four slices) with semantic retained; raw JEPA literal
+still trails lexical, so it is a modest step rather than broad superiority.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
