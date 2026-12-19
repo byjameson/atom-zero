@@ -875,6 +875,25 @@ Late-interaction training yields small positive hybrid literal margins
 (+1 query on three of four slices) with semantic retained; raw JEPA literal
 still trails lexical, so it is a modest step rather than broad superiority.
 
+The dim-256 800-step `--query-max-window` checkpoint
+(`models/jepa_docs_retrieval_300_winloss_qmax_dim256_800.pt`, loss 0.0138,
+training sources recorded, overlap 0 on all four slices) with title-view +
+query-max-window evaluation: 300..360 lexical 0.6333, JEPA 0.6167, literal
+lex-score hybrid 0.6333 (tie) and score hybrid **0.6667** (+1), semantic all
+1.0; 500..560 lexical 0.95, JEPA 0.9333, literal raw/score/lex-score 0.95
+(tie, rank 0.9333 below), semantic JEPA **0.9333** vs 0.65 (lex-score hybrid
+0.9167, rank 0.8833, score 0.8); fresh 360..420 lexical 0.6167, JEPA 0.6167
+(tie), lex-score hybrid **0.6333** (+1), semantic JEPA 1.0 vs 0.9667;
+fresh 660..720 lexical 0.8333, raw JEPA **0.85** (+1), literal lex-score
+hybrid **0.85** (+1; raw/score 0.8333 tie, rank 0.8167 below), semantic JEPA
+0.8167 vs 0.6833 (lex-score 0.8167). The fixed weight-0.5 lexical-score
+hybrid is at or above lexical literal top-1 on **all four slices** (ties on
+300/500, +1 on 360/660), and semantic hybrid is at or above on all four;
+raw JEPA alone ties/beats lexical on 360/660 but trails by one query on
+300/500. Title-view semantic caveat still applies; literal margins are 0-1
+query on drifting slices, so this is a consistent small lead, not a large or
+fully robust capability claim.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:

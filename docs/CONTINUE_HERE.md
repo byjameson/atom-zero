@@ -194,7 +194,15 @@
   500 lex 0.9833 / JEPA 0.9167 / literal hybrids 0.9833, semantic JEPA
   0.9667 vs 0.65; 360 lex 0.6333 / JEPA 0.6 / literal 0.6167-0.6333, semantic
   1.0 vs 0.9667; 660 lex 0.8333 / JEPA 0.8 / literal 0.8333-0.8667, semantic
-  0.85 vs 0.7. Literal gap not closed; semantic gains preserved. Lexical
+  0.85 vs 0.7. Literal gap not closed; semantic gains preserved. Dim-256
+  qmax 800-step model (`models/jepa_docs_retrieval_300_winloss_qmax_dim256_800.pt`,
+  loss 0.0138, overlap 0 all four slices) with title+query-max: 300 lex
+  0.6333 / JEPA 0.6167 / score hybrid 0.6667; 500 lex 0.95 / JEPA 0.9333 /
+  hybrids 0.95, semantic JEPA 0.9333 vs 0.65; 360 lex 0.6167 / JEPA 0.6167 /
+  lex-score hybrid 0.6333, semantic 1.0; 660 lex 0.8333 / JEPA 0.85 /
+  lex-score hybrid 0.85, semantic 0.8167 vs 0.6833. Fixed lex-score hybrid
+  w=0.5 is at/above lexical literal on all four slices (ties 300/500, +1
+  360/660); semantic hybrid at/above all four; title-view caveat remains. Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65
