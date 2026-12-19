@@ -574,6 +574,28 @@ so capacity still buys semantic retrieval; 6000 steps at dim 256 push
 literal to **0.8667** (the best literal score, close to the lexical
 1.000) with 0.6833 semantic.
 
+### Held-out correction (2026-12-19)
+
+All the numbers above are **in-sample**: `train_jepa_retrieval.py` trains on
+`sorted(docs/*.md)[:300]` while `jepa_vs_lexical_rerank.py` evaluated
+`sorted(docs/*.md)[:60]`, a subset of the training documents. The evaluation
+script now defaults to the held-out range `docs[300:360]`. With the former
+best checkpoint (v11, dim 256, 6000 steps) the held-out numbers are:
+
+| documents | lexical literal | JEPA literal | lexical semantic | JEPA semantic |
+|---|---:|---:|---:|---:|
+| 0..60 (in-sample) | 1.000 | 0.8667 | 0.600 | 0.6833 |
+| 300..360 (held out) | 0.700 | 0.2500 | 1.000 | 0.6833 |
+| 500..560 (held out) | 0.9667 | 0.2833 | 0.4833 | 0.3333 |
+
+The semantic lead and the near-lexical literal score do not survive on
+unseen documents: the reranker was memorising the 300 training files. This
+retracts the earlier product-level reading until a held-out run shows a gain.
+Averaging embeddings over 32-token windows improves the in-sample literal
+score (0.8667 to 0.9167) but not the held-out numbers, and grouping hits by
+source does not change k=8 results. The next run trains on 600 documents
+(held-out 600..660) to test whether more data is enough.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.

@@ -4,7 +4,12 @@ The corpus is docs/*.md. Each query is a long line from one document, so the
 top-1 hit should come from that same source. Both rerankers see the same
 lexical candidate list from ``DocMemory.search``; only the ordering differs.
 
+``train_jepa_retrieval.py`` trains on the first ``--limit-docs`` documents
+(300 by default), so evaluating on ``docs[:60]`` is in-sample. This script
+defaults to the held-out range ``--start 300 --limit 60`` instead.
+
     python research/jepa_vs_lexical_rerank.py
+    python research/jepa_vs_lexical_rerank.py --start 0 --limit 60
 """
 from __future__ import annotations
 
@@ -58,14 +63,21 @@ def main(argv=None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", default="models/jepa_docs.pt")
+    parser.add_argument("--checkpoint",
+                        default="models/jepa_docs_retrieval_v11.pt")
+    parser.add_argument("--start", type=int, default=300,
+                        help="first document index (default: after the 300 "
+                             "documents the retrieval trainer uses)")
+    parser.add_argument("--limit", type=int, default=60)
+    parser.add_argument("--k", type=int, default=8)
     args = parser.parse_args(argv)
     random.seed(0)
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
     embed, metadata = load_embedder(tokenizer, args.checkpoint)
     reranker = JEPAReranker(embed)
     memory = DocMemory(Path(tempfile.mkdtemp()) / "docs.db")
-    paths = sorted((ROOT / "docs").glob("*.md"))[:60]
+    paths = sorted((ROOT / "docs").glob("*.md"))[
+        args.start:args.start + args.limit]
     try:
         for path in paths:
             memory.add_text(str(path), path.read_text(
@@ -83,12 +95,12 @@ def main(argv=None) -> int:
         def run_queries(pairs):
             lexical = jepa = counted = 0
             for query, source in pairs:
-                hits = memory.search(query, k=8)
+                hits = memory.search(query, k=args.k)
                 if not hits:
                     continue
                 counted += 1
                 lexical += hits[0]["source"] == source
-                reranked = reranker.rerank(query, hits, k=8)
+                reranked = reranker.rerank(query, hits, k=args.k)
                 jepa += reranked[0]["source"] == source
             return counted, lexical, jepa
 
@@ -98,7 +110,7 @@ def main(argv=None) -> int:
         def hybrid_top1(pairs, weight=0.5):
             correct = total = 0
             for query, source in pairs:
-                hits = memory.search(query, k=8)
+                hits = memory.search(query, k=args.k)
                 if not hits:
                     continue
                 scores = reranker.score(
@@ -116,6 +128,8 @@ def main(argv=None) -> int:
         memory.close()
     report = {
         "documents": len(paths),
+        "document_start": args.start,
+        "k": args.k,
         "queries": counted,
         "lexical_top1": round(lexical / max(1, counted), 4),
         "jepa_top1": round(jepa / max(1, counted), 4),
