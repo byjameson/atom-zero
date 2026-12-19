@@ -36,10 +36,13 @@
   literal 0.3667 / semantic 0.8667 on 300..360 and literal 0.6167 /
   semantic 0.4333 on 500..560 (lexical 0.7167/1.0 and 0.9833/0.5833) - best
   JEPA literal so far, lexical still ahead.
-- Queue is empty; verified unfixed candidates for the next gates:
-  `contradictions` numeric_mismatch dropped under date/identifier conflicts,
-  negative sign lost, `compare_sources` all-sources `max_claims` slice;
-  `calibrate` mapping length/empty validation, threshold rounding.
+- Queue: `v177` (`calibrate_threshold_candidates`, base `a1ac9faa`) is
+  packaged and verified (base hidden 1 failed / 1 passed, reference 2 passed,
+  `tests/test_calibrate.py` 9 passed) and validates `verdict: ok`; it is
+  **unrun**. Remaining verified candidates: `contradictions` numeric_mismatch
+  dropped under date/identifier conflicts, negative sign lost,
+  `compare_sources` all-sources `max_claims` slice; `calibrate` mapping
+  length/empty validation.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
