@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/157** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **90/158** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -60,28 +60,30 @@
   baseline/final hidden 1 passed / 1 failed. Reference fix applied to
   `src/atomzero/contradictions.py` with 2 tests in
   `tests/test_contradictions.py` (12 passed); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V179.md`).
-- Queue: `v180` (`calibrate_mapping_validation`, base `b95caf6f`, package
-  `112f0d2c`) is packaged and verified (base hidden 14 failed / 1 passed,
-  reference 15 passed, `tests/test_calibrate.py` 11 passed) and validates
-  `verdict: ok`; **running now** on Colab T4 endpoint `idol-integration-keyboards-today.trycloudflare.com`.
-  `v181` (`conversation_memory_cancel_target_type`, base `6a5faa52`, package
-  `fdb1bfe5`) is packaged and verified (base hidden 1 failed / 1 passed,
-  reference 2 passed, targeted `tests/test_conversation_memory.py` 29
-  passed) and validates `verdict: ok`; **unrun**. `v182`
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V179.md`. v180
+  `calibrate_mapping_validation`, base `b95caf6f`, package `112f0d2c`,
+  failed **0/1**: task 263.9 s, calls 3, edits 2, diff 35; the model used
+  `np.isfinite` without importing `numpy as np` -> NameError at line 133
+  (7 passed / 8 failed), repair hit the no-op guard. Reference fix applied
+  to `src/atomzero/calibrate.py` with the 15 hidden cases in
+  `tests/test_calibrate.py` (26 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V180.md`).
+- Queue: `v181` (`conversation_memory_cancel_target_type`, base `6a5faa52`,
+  package `fdb1bfe5`) is packaged and verified (base hidden 1 failed /
+  1 passed, reference 2 passed, targeted `tests/test_conversation_memory.py`
+  29 passed) and validates `verdict: ok`; **unrun**. `v182`
   (`agent_runner_empty_command`, base `68895e65`, package `def494c7`) is
   packaged and verified (base hidden 1 failed / 1 passed, reference 2
   passed, targeted `tests/test_agent_runner.py` 44 passed) and validates
-  `verdict: ok`; **unrun**. Remaining verified candidates:
-  `contradictions` numeric mismatch dropped under date/identifier conflicts;
-  `calibrate` threshold validation. `mapping or fit_isotonic(...)` also
-  treats `{}` as no mapping, a separate limitation.
-  JEPA hybrid weight sweep 0.3-0.7: semantic lex-score hybrid beats lexical
-  at every weight on 500/360/660 for both provenance checkpoints
-  (`winloss_fix_v1`, `fix256`); literal is mixed (500 ahead, 660 2 behind for
-  fix1, fix256 1-2 behind on 360/660 except tie at 0.7 on 660). Evaluator
-  query sampling now uses a local `random.Random(0)` independent of model
-  loading.
+  `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
+  numeric mismatch dropped under date/identifier conflicts; `calibrate`
+  threshold validation. `mapping or fit_isotonic(...)` also treats `{}` as
+  no mapping, a separate limitation. JEPA hybrid weight sweep 0.3-0.7:
+  semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
+  both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
+  (500 ahead, 660 2 behind for fix1, fix256 1-2 behind on 360/660 except tie
+  at 0.7 on 660). Evaluator query sampling now uses a local
+  `random.Random(0)` independent of model loading.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic

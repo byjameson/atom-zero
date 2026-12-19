@@ -118,8 +118,29 @@ def calibrate(scores, labels) -> list[tuple[float, float]]:
 
 
 def predict(mapping: dict, score: float) -> float:
-    return _interpolate(mapping["x_thresholds"],
-                        mapping["y_thresholds"], _as_score(score))
+    if not isinstance(mapping, dict):
+        raise ValueError("mapping must be a dict")
+    x_values = mapping.get("x_thresholds")
+    y_values = mapping.get("y_thresholds")
+    if x_values is None or y_values is None:
+        raise ValueError("mapping needs x_thresholds and y_thresholds")
+    if isinstance(x_values, (str, bytes)) or isinstance(y_values, (str, bytes)):
+        raise ValueError("mapping thresholds must be sequences of numbers")
+    try:
+        x_values = [_as_score(value) for value in x_values]
+        y_values = [_as_score(value) for value in y_values]
+    except TypeError as exc:
+        raise ValueError(
+            "mapping thresholds must be sequences of numbers") from exc
+    if len(x_values) != len(y_values) or len(x_values) < 2:
+        raise ValueError("mapping thresholds must have equal length >= 2")
+    if any(right < left for left, right in zip(x_values, x_values[1:])):
+        raise ValueError("mapping x_thresholds must be sorted")
+    if any(right < left for left, right in zip(y_values, y_values[1:])):
+        raise ValueError("mapping y_thresholds must be non-decreasing")
+    if any(value < 0.0 or value > 1.0 for value in y_values):
+        raise ValueError("mapping y_thresholds must be in 0..1")
+    return _interpolate(x_values, y_values, _as_score(score))
 
 
 def metrics(scores, labels, mapping=None) -> dict:
