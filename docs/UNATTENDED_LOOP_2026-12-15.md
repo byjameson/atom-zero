@@ -1013,7 +1013,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`calibrate_predict_finite`) passed (1/1): **89/153**. v176
 (`calibrate_numpy_fit`) passed (1/1): **90/154**. v177
 (`calibrate_threshold_candidates`) failed (0/1): **90/155**. v178
-(`contradictions_negative_sign`) failed (0/1): **90/156**.
+(`contradictions_negative_sign`) failed (0/1): **90/156**. v179
+(`contradictions_all_sources_max_claims`) failed (0/1): **90/157**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

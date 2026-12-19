@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/156** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **90/157** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -53,16 +53,23 @@
   no-op guard, hidden 0 passed / 2 failed. Reference fix applied to
   `src/atomzero/contradictions.py` with 2 tests in
   `tests/test_contradictions.py` (10 passed); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V178.md`).
-- Queue: `v179` (`contradictions_all_sources_max_claims`, base `2264a3b6`,
-  package `9219141c`) is packaged and verified (base hidden 1 failed / 1
-  passed, reference 2 passed, targeted 8 passed) and validates
-  `verdict: ok`; **unrun**. `v180` (`calibrate_mapping_validation`, base
-  `b95caf6f`, package `112f0d2c`) is packaged and verified (base hidden
-  14 failed / 1 passed, reference 15 passed, `tests/test_calibrate.py` 11
-  passed) and validates `verdict: ok`; **unrun**. Remaining verified
-  candidates: `contradictions` numeric mismatch dropped under
-  date/identifier conflicts; `calibrate` threshold validation. `mapping or
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V178.md`. v179
+  `contradictions_all_sources_max_claims`, base `2264a3b6`, package
+  `9219141c`, failed **0/1**: task 283.1 s, calls 3, edits 2, diff 0; both
+  edits were rejected by the shape guard (`return paths decreased 1 -> 0`),
+  baseline/final hidden 1 passed / 1 failed. Reference fix applied to
+  `src/atomzero/contradictions.py` with 2 tests in
+  `tests/test_contradictions.py` (12 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V179.md`).
+- Queue: `v180` (`calibrate_mapping_validation`, base `b95caf6f`, package
+  `112f0d2c`) is packaged and verified (base hidden 14 failed / 1 passed,
+  reference 15 passed, `tests/test_calibrate.py` 11 passed) and validates
+  `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
+  numeric mismatch dropped under date/identifier conflicts; `calibrate`
+  threshold validation; Cava agent verified candidates
+  `agent_runner.run_packet` empty runner creating a worktree and
+  `ConversationMemory._match_active` explicit cancel target type overridden by
+  lexical overlap (both probe-verified by subagent). `mapping or
   fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
 - JEPA max-window: `JEPAReranker` scored chunks by their best-matching
   32-token window; dim-256 checkpoint held-out literal **0.65** / semantic
@@ -84,7 +91,11 @@
   negative masking (`b8e2c133`, dim-256 800 steps, loss 0.0179) did not
   improve held-out: literal 0.6667 (0.7333) and 0.8667 (0.95), semantic 0.90
   (1.0) and 0.5333 (0.60); lexical hard-negative columns
-  (`--hard-negatives`) are implemented in the trainer with tests.
+  (`--hard-negatives`, plus `--hard-negatives-literal-only`) are implemented
+  in the trainer with tests. dim-128 400-step hard-negatives=1 run (loss
+  0.4980) gives held-out literal 0.6833 (0.7333) and semantik 0.7 (1.0) on
+  300..360, literal 0.95 (0.95) and semantic 0.4667 (0.6) on 500..560: closes
+  the 500 literal gap to a tie but drops semantic and 300 literal.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

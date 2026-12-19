@@ -447,7 +447,7 @@ def compare_sources(docs, source: str, against: str = "",
         max_claims = 200
     left_claims = extract_claims(docs, source)
     if against:
-        right_claims = extract_claims(docs, against)
+        right_claims = extract_claims(docs, against)[:max_claims]
         candidate_sources = [against]
     else:
         candidate_sources = sorted({
@@ -456,11 +456,11 @@ def compare_sources(docs, source: str, against: str = "",
         right_claims = []
         for candidate in candidate_sources:
             try:
-                right_claims.extend(extract_claims(docs, candidate))
+                right_claims.extend(
+                    extract_claims(docs, candidate)[:max_claims])
             except ValueError:
                 continue
     left_claims = left_claims[:max_claims]
-    right_claims = right_claims[:max_claims]
     conflicts = []
     for left in left_claims:
         for right in right_claims:
