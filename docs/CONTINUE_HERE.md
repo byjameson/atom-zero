@@ -1,4 +1,44 @@
-# Continue here - 2026-12-18 session state
+# Continue here - 2026-12-19 session state
+
+## Latest (2026-12-19)
+- Working-tree review: 5 source modules (`agent_runtime.py`, `doc_ingest.py`,
+  `doc_memory.py`, `improvement.py`, `skills.py`) and their 5 test files were
+  byte-identical to old commit blobs (22 Nov / 12 Dec / 16 Dec), which undid
+  the 17-18 Dec fixes and deleted 516 lines of regression tests. Restored all
+  10 files plus `HANDOFF.md` from HEAD (`agent/dev`); full suite then
+  **3318 passed**.
+- Gate tally: **85/143**. `v166` (`routed_identity_over_support`, base
+  `89041359`, package `3b27fbf4`) is packaged and `gate_loop --validate`
+  says `verdict: ok`, but it is **unrun**.
+- Fixed and committed on `agent/dev` today (all with regression tests):
+  - `500ac6b8` `conversation_memory.py` + `cava_agent.py`: 5 verified findings
+    (rule leads including don't/do-not are constraints not cancels; a cancel
+    with no target creates no record and still classifies the rest of the
+    turn; `add_record` merge keeps tags and refreshes FTS; cluster names are
+    truncated consistently; `respond` applies cancel transitions before
+    `memory_answer`).
+  - `16789081` 5 audit defects: hard-harm awareness exemption is per sentence
+    and never shields a make request; `chat_safety_filter` refuses `fake IDs`
+    and `fake identification`; `chat_human` treats `tags <prose>` as task
+    text unless it is tag-shaped; `cava_agent` only intercepts memory queries
+    that look like questions or short state queries.
+  - `3c967ead` `self_code_diff`: duplicate finding ids pair the nearest line.
+  - `11797eb2` JEPA reranker evaluation now defaults to held-out
+    `docs[300:360]`; `docs/JEPA.md` retracts the in-sample semantic lead
+    (held-out v11: 0.25 literal / 0.6833 semantic on 300..360, 0.2833 / 0.3333
+    on 500..560 vs lexical 0.70 / 1.00 and 0.9667 / 0.4833).
+  - `d9fc9591` `jepa.py` adds SADL terms (`excitation`, `transmission`,
+    `sadl_supply`) and `collapse_metrics` with tests. A 600-document run
+    (`models/jepa_docs_retrieval_600_v1.pt`, dim 128, 3000 steps) scores
+    0.3167 / 0.0833 on held-out `docs[600:660]` (all RELEASE docs; lexical
+    0.8667 / 0.0333) - more data alone did not produce a generalising
+    reranker.
+- Verified already fixed by subagents: `copy_router` 4 findings,
+  `self_improve` 5 findings, `self_code_diff` 3 of 4 (residual fixed above).
+- Next: run v166 on a fresh Colab T4 endpoint with a working tunnel; then
+  package v167 from the next verified defect. JEPA: held-out reranker still
+  trails lexical; consider a retrieved-target/contrastive design or SADL in
+  the step probes.
 
 ## Branches
 - `main`: shared product line (another agent session also commits here).
