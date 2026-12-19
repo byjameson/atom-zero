@@ -52,12 +52,14 @@ def same_source_mask(sources, device):
 
 
 def append_hard_negatives(queries, sources, memory, cache,
-                          count, k=8):
+                          count, k=8, eligible=None):
     """Return extra lexical hard-negative (text, source) pairs per query."""
     if count <= 0 or memory is None:
         return [], []
     texts, owners = [], []
-    for query, source in zip(queries, sources):
+    for index, (query, source) in enumerate(zip(queries, sources)):
+        if eligible is not None and not eligible[index]:
+            continue
         cached = cache.get(query)
         if cached is None:
             hits = memory.search(query, k=max(k, count * 3 + 2))
@@ -133,6 +135,9 @@ def main(argv=None) -> int:
     parser.add_argument("--hard-negatives", type=int, default=0,
                         help="append K lexical-search hard-negative chunks "
                              "per query as extra InfoNCE columns")
+    parser.add_argument("--hard-negatives-literal-only", action="store_true",
+                        help="only add lexical hard negatives for literal "
+                             "queries, leaving semantic topic queries intact")
     parser.add_argument("--out", default="models/jepa_docs_retrieval.pt")
     args = parser.parse_args(argv)
 
@@ -201,7 +206,10 @@ def main(argv=None) -> int:
         sources = [item[0] for item in picked]
         extra_texts, extra_sources = append_hard_negatives(
             queries, [item[4] for item in picked], memory, hard_cache,
-            args.hard_negatives) if args.hard_negatives else ([], [])
+            args.hard_negatives,
+            eligible=([not flag for flag in semantic]
+                      if args.hard_negatives_literal_only else None)
+        ) if args.hard_negatives else ([], [])
         column_texts = positives + extra_texts
         column_sources = sources + extra_sources
         target = torch.arange(len(queries), device=device)
@@ -291,6 +299,8 @@ def main(argv=None) -> int:
         "chunk_windows": bool(args.window_embed or args.window_loss),
         "window_loss": bool(args.window_loss),
         "hard_negatives": int(args.hard_negatives),
+        "hard_negatives_literal_only": bool(
+            args.hard_negatives_literal_only),
         "same_source_masked": True,
         "final_loss": round(last, 4),
         "tokenizer": "data/chat_en_bpe8k.json",

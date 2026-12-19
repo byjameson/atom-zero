@@ -702,6 +702,15 @@ semantic is slightly lower (0.90 vs 0.9167); on 500..560 the gaps widen
 (literal 0.0833 vs 0.05, semantic 0.0667 vs 0.0333), so this change alone is
 not the missing signal. Lexical baselines drift as RESULT docs are added.
 
+Lexical hard-negative columns (`--hard-negatives 1`) break the semantic
+trade-off in the other direction: dim-128 400 steps (loss 0.4980,
+`models/jepa_docs_retrieval_300_winloss_hn1_v1.pt`) gives held-out literal
+**0.6833** (run lexical 0.7333) / semantic **0.7** (1.0) on 300..360 and
+literal **0.95** (run lexical 0.95, a tie) / semantic **0.4667** (0.6) on
+500..560. The lexical negatives close the 500 literal gap to zero, but cost
+semantic top-1 and 300 literal; `--hard-negatives-literal-only` is added to
+keep semantic queries untouched for the next run.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

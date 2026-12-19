@@ -63,3 +63,16 @@ def test_append_hard_negatives_skips_same_source_and_caches():
     assert memory.calls == 1
     assert append_hard_negatives(["q"], ["a"], None, {}, 2) == ([], [])
     assert append_hard_negatives(["q"], ["a"], memory, {}, 0) == ([], [])
+
+
+def test_append_hard_negatives_respects_literal_only_flags():
+    memory = _FakeMemory([
+        {"source": "a", "chunk": "same source chunk"},
+        {"source": "b", "chunk": "wrong chunk"},
+        {"source": "c", "chunk": "other chunk"},
+    ])
+    texts, owners = append_hard_negatives(
+        ["literal", "semantic"], ["a", "b"], memory, {}, 1,
+        eligible=[True, False])
+    assert texts == ["wrong chunk"]
+    assert owners == ["b"]
