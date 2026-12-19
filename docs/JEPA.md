@@ -618,7 +618,13 @@ Embedding whole chunks as the mean of 32-token windows and rerunning the same
 checkpoint lifts `docs[500:560]` literal to 0.4667 but drops its semantic to
 0.30 (and lowers `docs[300:360]` semantic to 0.7167). The lead-positive
 objective learns title-to-document semantics on a new document family but has
-not solved literal or cross-family retrieval yet.
+not solved literal or cross-family retrieval yet. Trained on 600 documents
+instead (dim 128, 2000 steps, `--topic-positive`,
+`models/jepa_docs_retrieval_600_topic_v1.pt`), the held-out `docs[600:660]`
+slice (RELEASE documents) gives literal 0.2333 and semantic 0.1167 against
+lexical 0.85 and 0.05: the semantic gain over lexical repeats on a third
+document family, but literal stays far behind and both semantic scores are
+low on this near-duplicate family.
 
 ## SADL ablation (first step-probe run)
 
