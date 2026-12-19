@@ -745,6 +745,20 @@ and 16.23 / 16.39 for its same-source-masked variant (energy fraction
 0.46-0.73). JEPA's remaining deficit is near-duplicate and exact-identifier
 discrimination, not representation collapse.
 
+Pipeline audit fixes (`17a3e5af`, `130c605d`): same-source masking now uses
+full source paths everywhere and the hard-negative cache stores raw hits
+filtered per query source; margin skips rows with no unmasked negatives;
+SIGReg runs on raw pre-normalization embeddings (unit-normalized vectors made
+it nearly constant); checkpoints record `limit_docs`, `training_sources` and
+`scoring`. Evaluation derives the default start from the recorded training
+size, rejects train/eval overlap when training sources are recorded, and
+gates max-window scoring explicitly (`--scoring auto|max|mean`; legacy
+`--window-embed` checkpoints need `--scoring max` for max-window rescoring,
+which is how their earlier max-window numbers were obtained). The report now
+includes normalized-score and rank-fusion hybrids, and the per-source score
+map bug that kept the lowest score when one source had multiple candidate
+chunks was fixed; hybrid figures are recomputed with the fixed script.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

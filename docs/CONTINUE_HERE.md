@@ -106,6 +106,11 @@
   300..360 window-loss fixes 0 lexical misses and breaks 1 (V178->V172),
   while on 500..560 it fixes 2 and breaks 3 (REJECT V33/V35/V36 and
   RELEASE_3.3_SOCIAL); errors concentrate on near-duplicate versioned docs.
+  Audit fixes (17a3e5af training, 130c605d evaluation): raw-embedding SIGReg,
+  full-path same-source masks with per-source filtered cache, margin fallback,
+  training_sources/limit_docs metadata, overlap-checked default start,
+  explicit --scoring, per-source hybrid aggregation and normalized/rank
+  fusion hybrids.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
