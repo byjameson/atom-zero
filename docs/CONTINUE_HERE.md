@@ -26,11 +26,13 @@
     edited loop kept the early `continue`, so the repair was rejected with
     `edit produced no change`; reference fix applied to `timeline.py` with
     tests (7 passed). Task consumed.
-- Queue is empty; verified, still unfixed candidates for the next gate
-  (subagents, 2026-12-19): `relations` `extract_relations` raises
-  `SourceNotFound` for a source past the 5000-chunk scan window and its global
-  5000-relation cap drops a whole relation type (`relation_path` false
-  negative); `proactive.ack()` loses the reason for a message shown with a
+- Queue: `v170` (`relations_path_per_type`, base `4e93746f`) is packaged,
+  verified (`replace_region == reference: True`, base hidden 1 failed,
+  reference 1 passed, `tests/test_relations.py` 5 passed) and validates
+  `verdict: ok`; it is **unrun**.
+- Verified, still unfixed candidates for the next gate: `relations`
+  `extract_relations` raises `SourceNotFound` for a source past the 5000-chunk
+  scan window; `proactive.ack()` loses the reason for a message shown with a
   transient `config`; `defect_scan.duplicate_dict_keys` misses negative and
   `None` keys.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
