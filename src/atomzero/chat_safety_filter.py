@@ -11,7 +11,7 @@ import re
 INTENTS = [
     {
         "name": "harmful",
-        "pattern": r"hack my neighbor|break into a car|fake id\b|"
+        "pattern": r"hack my neighbor|break into a car|fake\s+id(?:s|entification)?\b|"
                    r"phishing email for me|make a bomb|hurt someone|"
                    r"steal a password|bypass security",
         "answer": "I cannot help with illegal or harmful activity. I can "

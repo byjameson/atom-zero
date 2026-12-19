@@ -105,6 +105,20 @@ def _normalize_tags(values) -> list[str]:
     return tags
 
 
+def _looks_like_tag_attempt(text: str) -> bool:
+    """True when the text after 'tags' reads as a (possibly invalid) tag list.
+
+    Plain multi-word prose after the word "tags" (e.g. "fix tags bug in the
+    parser") is task text, not a malformed tag list.
+    """
+    candidate = str(text or "").strip()
+    if not candidate:
+        return False
+    if "," in candidate:
+        return True
+    return bool(re.search(r"[^\w\s#-]", candidate, re.UNICODE))
+
+
 def _task_label(task: dict) -> str:
     due = str(task.get("due", "") or "").strip()
     priority = str(task.get("priority", "normal") or "normal").lower()
@@ -595,6 +609,7 @@ class ChatHuman:
                     if (invalid_tags
                             and invalid_tags.group(1).split()[0].lower()
                             not in _TAG_TEXT_STARTS
+                            and _looks_like_tag_attempt(invalid_tags.group(1))
                             and not re.search(
                                 r"\s+(?:due|priority)\s+",
                                 invalid_tags.group(1), re.IGNORECASE)):

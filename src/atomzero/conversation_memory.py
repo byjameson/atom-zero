@@ -129,7 +129,7 @@ ALLOWED = {
 
 CONSTRAINT_RE = re.compile(
     r"(?i)\b(asla|sakın|yapma|etme|kullanma|açma|ölçme|yayınlama|"
-    r"çalıştırma|gönderme|silme|dokunma|bitmeden|gerek yok|"
+    r"çalıştırma|gönderme|silme|dokunma|bitmeden|"
     r"never|don't|do not|must not|avoid|without|no paid|always|must)\b")
 TASK_RE = re.compile(
     r"(?i)\b(yap|çalıştır|başlat|bitir|gönder|yükle|dene|kontrol et|"
@@ -143,7 +143,8 @@ CANCEL_RE = re.compile(
     r"(?i)\b(iptal|vazgeç|gerek yok|artık gerek yok|dur|"
     r"cancel|stop|don't do|no longer)\b")
 RULE_LEAD_RE = re.compile(
-    r"(?i)^\s*(asla|sakın|never|always|must)\b")
+    r"(?i)^\s*(?:please\s+|lütfen\s+)?"
+    r"(asla|sakın|never|always|must|do not|don't)\b")
 PERMIT_RE = re.compile(
     r"(?i)\b(artık .*(yapabilirsin|yayınlayabilirsin|serbest|tamam)|"
     r"you (can|may) now|go ahead|allowed now)\b")
@@ -326,11 +327,10 @@ class ConversationMemory:
                         reason="user cancelled"))
                     return {"event": event_id, "records": created,
                             "transitions": transitions}
-                # A cancel with nothing to cancel is not a new rule; without
-                # this, phrases like "artık gerek yok" match CONSTRAINT_RE
-                # and stay active in every context.
-                return {"event": event_id, "records": created,
-                        "transitions": transitions}
+                # No target to cancel: fall through so compound instructions
+                # like "stop the old server and run the tests" still classify.
+                # CONSTRAINT_RE has no cancel phrases, so "artık gerek yok"
+                # alone creates no record.
             if PERMIT_RE.search(text):
                 target = self._match_active(session_id, text,
                                             types=("constraint",))

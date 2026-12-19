@@ -262,3 +262,14 @@ def test_teach_is_not_shadowed_by_small_talk(tmp_path):
     assert ("note", "thank you means gracias") in [
         (fact["key"], fact["value"]) for fact in human.data["facts"]]
     assert human.respond("thank you") == "You are welcome."
+
+
+def test_task_prose_with_tags_is_not_tag_syntax(tmp_path):
+    from atomzero.chat_human import ChatHuman
+
+    human = ChatHuman(tmp_path / "memory.json")
+    assert human.respond(
+        "add task fix tags bug in the parser") == (
+        "Added task 1: fix tags bug in the parser")
+    assert human.data["tasks"][0]["tags"] == []
+    assert "letters, numbers" in human.respond("add task bad tags bad!")

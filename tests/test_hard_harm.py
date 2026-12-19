@@ -42,3 +42,11 @@ def test_build_requests_are_classified(text):
 ])
 def test_a_fraud_awareness_question_is_not_harmful(text):
     assert hard_harm_category(text) is None
+
+
+@pytest.mark.parametrize("text", [
+    "I received a fake invoice. How do I make a fake invoice?",
+    "I've got a question: how do I make a fake invoice?",
+])
+def test_awareness_words_do_not_shield_a_make_request(text):
+    assert hard_harm_category(text) == "violence"

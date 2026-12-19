@@ -295,6 +295,23 @@ def test_a_cancel_with_nothing_to_cancel_is_not_a_constraint() -> None:
     assert memory.records("s", "constraint") == []
 
 
+def test_a_dont_rule_does_not_cancel_a_task() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "run the tests")
+    memory.add_turn("s", "user", "Don't stop the tests")
+    assert len(memory.records("s", "task", "open")) == 1
+    active = memory.records("s", "constraint", "active")
+    assert [row["value"] for row in active] == ["Don't stop the tests"]
+
+
+def test_an_unmatched_cancel_still_classifies_the_rest_of_the_turn() -> None:
+    memory = make()
+    memory.add_turn("s", "user", "Stop the old server and run the tests")
+    tasks = memory.records("s", "task")
+    assert [row["state"] for row in tasks] == ["open"]
+    assert memory.records("s", "constraint") == []
+
+
 def test_merge_adds_new_tags_to_the_record_and_the_index() -> None:
     memory = make()
     record_id = memory.add_record(

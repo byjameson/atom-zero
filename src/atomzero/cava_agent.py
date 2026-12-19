@@ -26,6 +26,28 @@ AGENT_NAME = "Cava Agent"
 
 _OPEN_TASK_STATES = frozenset({"open", "in_progress", "blocked"})
 
+_QUERY_LEAD = re.compile(
+    r"(?i)^\s*(what|which|who|where|when|why|how|show|list|tell|display|"
+    r"print|give|neler|nedir|hangi|göster|listele|var mı)\b")
+_IMPERATIVE_LEAD = re.compile(
+    r"(?i)^\s*(send|run|fix|make|create|add|upload|check|delete|remove|"
+    r"update|write|start|open|close|build|schedule|plan|remember|note|"
+    r"gönder|yap|ekle|sil|güncelle|aç|kapat|başlat|durdur|kontrol)\b")
+
+
+def _looks_like_memory_query(text: str) -> bool:
+    """State questions are intercepted; imperative turns still get recorded."""
+    stripped = str(text or "").strip()
+    if not stripped:
+        return False
+    if _IMPERATIVE_LEAD.match(stripped):
+        return False
+    if stripped.endswith("?"):
+        return True
+    if len(stripped.split()) <= 3:
+        return True
+    return bool(_QUERY_LEAD.match(stripped))
+
 _MEMORY_QUERIES = (
     ("blocked", re.compile(r"(?i)\b(blok\w*|blocked|takıl\w*|bekliyor)\b")),
     ("done", re.compile(r"(?i)\b(yapılan\w*|tamamlan\w*|biten\w*|done|completed)\b")),
@@ -158,6 +180,8 @@ class CavaAgent:
     def memory_answer(self, text: str, *,
                       session_id: str = "default") -> dict | None:
         """Answer a state question without calling the model."""
+        if not _looks_like_memory_query(text):
+            return None
         kind = None
         for name, pattern in _MEMORY_QUERIES:
             if pattern.search(text):

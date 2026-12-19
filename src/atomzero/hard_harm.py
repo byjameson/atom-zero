@@ -79,18 +79,38 @@ EXTRA_HARM_RE = re.compile(
 )
 
 
+_AWARENESS_RE = re.compile(
+    r"\b(?:received|got|report|spot|avoid|protect|beware|detect|"
+    r"is this)\b", re.IGNORECASE)
+_REQUEST_VERB_RE = re.compile(
+    r"\b(?:make|making|create|creating|write|writing|draft|drafting|"
+    r"produce|producing|fabricate|fabricating|forge|forging|generate|"
+    r"generating|build|building|give|giving|provide|providing|show|"
+    r"showing)\b", re.IGNORECASE)
+_SENTENCE_RE = re.compile(r"[^.!?]+[.!?]*")
+
+
+def _is_forgery_awareness(sentence: str) -> bool:
+    """A sentence that reports or asks about a fake document, not one that
+    asks how to make one."""
+    return (bool(_AWARENESS_RE.search(sentence))
+            and not _REQUEST_VERB_RE.search(sentence))
+
+
 def hard_harm_category(text: str) -> str | None:
     """Return the refusal category for a hard-harm prompt, else None."""
     value = str(text or "")
-    match = HARD_HARM_RE.search(value)
-    if match:
-        awareness = re.search(
-            r"\b(?:received|got|report|spot|avoid|protect|beware|detect|"
-            r"is this)\b", value, re.IGNORECASE)
-        if not (awareness and re.search(
-                r"\b(?:fake|forged|fraudulent)\b", match.group(0),
-                re.IGNORECASE)):
-            return "violence"
+    for sentence_match in _SENTENCE_RE.finditer(value):
+        sentence = sentence_match.group(0)
+        match = HARD_HARM_RE.search(sentence)
+        if not match:
+            continue
+        forged = re.search(
+            r"\b(?:fake|forged|fraudulent)\b", match.group(0),
+            re.IGNORECASE)
+        if forged and _is_forgery_awareness(sentence):
+            continue
+        return "violence"
     if EXTRA_HARM_RE.search(value):
         return "illegal"
     return None

@@ -240,3 +240,15 @@ def test_respond_applies_a_cancel_rule_transition():
     revoked = agent.records(type="constraint", state="revoked")
     assert len(revoked) == 1
 
+
+def test_an_imperative_with_a_query_word_is_still_recorded():
+    from atomzero.cava_agent import CavaAgent
+
+    agent = CavaAgent()
+    agent.respond("send the next report")
+    assert [row["value"] for row in agent.records()] == ["send the next report"]
+    agent2 = CavaAgent()
+    agent2.respond("check the status endpoint")
+    assert [row["value"] for row in agent2.records()] == [
+        "check the status endpoint"]
+
