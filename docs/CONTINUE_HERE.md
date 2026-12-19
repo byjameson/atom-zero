@@ -40,7 +40,7 @@
   literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
   semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
   - nearly tied with lexical on both held-out slices.
-- Gate tally: **90/159** (v177 `calibrate_threshold_candidates`, base
+- Gate tally: **90/160** (v177 `calibrate_threshold_candidates`, base
   `a1ac9faa`, package `fddee897`, failed **0/1** on 2026-12-19: task 197.1 s,
   calls 3, edits 2, diff 14; the model added `math.nextafter` inside
   `candidates.update(...)` while iterating the set -> `RuntimeError: Set
@@ -76,17 +76,21 @@
   `src/atomzero/conversation_memory.py` with 2 tests in
   `tests/test_conversation_memory.py` (31 passed; 90 passed across
   conversation_memory + cava_agent + agent_runtime); RESULT doc
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V181.md`).
-- Queue: `v182` (`agent_runner_empty_command`, base `68895e65`, package
-  `def494c7`) is packaged and verified (base hidden 1 failed / 1 passed,
-  reference 2 passed, targeted `tests/test_agent_runner.py` 44 passed) and
-  validates `verdict: ok`; **unrun** (Colab T4 loading). `v183`
-  (`calibrate_threshold_report_validation`, base `ab1594e7`, package
-  `2a299707`) is packaged and verified (base hidden 9 failed / 1 passed,
-  reference 10 passed, `tests/test_calibrate.py` 26 passed) and validates
-  `verdict: ok`; **unrun**. Remaining verified candidates: `contradictions`
-  numeric mismatch dropped under date/identifier conflicts. `mapping or
-  fit_isotonic(...)` also treats `{}` as no mapping, a separate limitation.
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V181.md`. v182
+  `agent_runner_empty_command`, base `68895e65`, package `def494c7`, failed
+  **0/1**: task 293.4 s, calls 3, edits 2, diff 0; both edits were rejected
+  by the shape guard (`return paths decreased 3 -> 2`), baseline/final
+  hidden 1 passed / 1 failed. Reference fix applied to
+  `src/atomzero/agent_runner.py` with 2 tests in
+  `tests/test_agent_runner.py` (46 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V182.md`).
+- Queue: `v183` (`calibrate_threshold_report_validation`, base `ab1594e7`,
+  package `2a299707`) is packaged and verified (base hidden 9 failed / 1
+  passed, reference 10 passed, `tests/test_calibrate.py` 26 passed) and
+  validates `verdict: ok`; **unrun**. Remaining verified candidates:
+  `contradictions` numeric mismatch dropped under date/identifier conflicts.
+  `mapping or fit_isotonic(...)` also treats `{}` as no mapping, a separate
+  limitation.
   JEPA hybrid weight sweep 0.3-0.7:
   semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
@@ -97,9 +101,9 @@
   lexical 186/240 for both fix256 and fix1; fresh slices 720..780 and
   780..840 give fix256 gated 106/120 vs lex 105/120, fix1 gated 108/120 vs
   105/120 (+3, raw hybrid 107) — small gains, not broad literal superiority.
-  v181 failed 0/1 (class-method selector unsupported) and its endpoint
-  `nyc-lamps-bailey-thank.trycloudflare.com` was closed afterwards; v182 is
-  the next queued gate.
+  v181 failed 0/1 (class-method selector unsupported) and v182 failed 0/1
+  (shape guard on run_packet edits); both endpoints were closed afterwards;
+  v183 is the next queued gate.
 - JEPA max-window: `JEPAReranker` scores chunks by their best-matching
   32-token window; on the current corpus with the fixed evaluator and
   `--scoring max` the dim-256 checkpoint gives literal **0.6667** / semantic

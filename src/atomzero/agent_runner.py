@@ -287,10 +287,7 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
     """Prepare, optionally run an external command, then verify the packet."""
     if opt_in is not True:
         raise RunnerError("opt-in is required")
-    prepared = prepare(
-        packet, repo_root=repo_root, base=base,
-        worktree_root=worktree_root, branch=branch)
-    worktree = Path(prepared["worktree"])
+    command = None
     if runner_command is not None:
         if isinstance(runner_command, str):
             command = shlex.split(runner_command)
@@ -298,6 +295,11 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
             command = [str(item) for item in runner_command]
         if not command:
             raise RunnerError("runner command is empty")
+    prepared = prepare(
+        packet, repo_root=repo_root, base=base,
+        worktree_root=worktree_root, branch=branch)
+    worktree = Path(prepared["worktree"])
+    if command is not None:
         prompt = str(packet.get("goal") or packet.get("title") or "")
         command = [
             arg.replace("{worktree}", str(worktree)).replace(
@@ -335,7 +337,6 @@ def run_packet(packet: dict, *, opt_in: bool, repo_root, runner_command=None,
         "runner_returncode": prepared.get("runner_returncode"),
     })
     return result
-
 
 def _load_packet(path: str) -> dict:
     raw = sys.stdin.read() if path == "-" else Path(path).read_text(

@@ -487,3 +487,32 @@ def test_prepare_failure_does_not_leave_a_worktree(tmp_path):
     retry = prepare(PACKET, repo_root=repo, base="master",
                     worktree_root=wt, branch="agent/test")
     assert retry["status"] == "prepared"
+
+
+def test_empty_runner_is_rejected_without_creating_a_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="runner command is empty"):
+        run_packet(PACKET, opt_in=True, repo_root=repo, runner_command=[],
+                   base="master", worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
+    branches = subprocess.run(
+        ["git", "branch", "--list", "agent/test"], cwd=repo,
+        capture_output=True, text=True, check=True).stdout.strip()
+    assert branches == ""
+    result = run_packet(
+        PACKET, opt_in=True, repo_root=repo,
+        runner_command=[sys.executable, "-c",
+                        "open('a.txt','w').write('ok\\n')"],
+        base="master", worktree_root=wt, branch="agent/test")
+    assert result["ok"] is True
+
+
+def test_run_packet_rejects_missing_opt_in_before_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    wt = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="opt-in"):
+        run_packet(PACKET, opt_in=False, repo_root=repo,
+                   runner_command=[], base="master",
+                   worktree_root=wt, branch="agent/test")
+    assert not wt.exists()
