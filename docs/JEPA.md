@@ -933,7 +933,15 @@ all 1.0; 500..560 lexical 1.0, JEPA 0.9833, hybrids 1.0, semantic JEPA
 literal hybrids 0.8167 tie, semantic JEPA 0.7833 vs 0.6667. Raw JEPA gains
 3 queries on 300 but still trails by 1-5 on the other three slices, so
 title-aux is not a uniform fix; the 300 result is a positive signal worth a
-fresh-slice check and weight sweep.
+fresh-slice check and weight sweep. On fresh 720..780 lexical 0.90, JEPA
+0.80, literal lex-score hybrid **0.9167** (+1), raw 0.90 tie, rank/score
+0.8833 below, semantic 1.0; on 780..840 lexical 0.85, JEPA 0.7833,
+raw/score/lex-score hybrids 0.85 tie, rank 0.8333 below, semantic 1.0; on
+840..900 lexical 0.8833, JEPA 0.7833, raw hybrid 0.8833 tie, rank/score/
+lex-score 0.8667 below, semantic JEPA 1.0 vs 0.9667 and hybrids 0.9667-1.0.
+The 300 raw-JEPA gain does not generalize to fresh high slices (raw trails
+by 2-3 queries there); literal hybrid gives one +1 and otherwise ties or
+trails by one, so title-aux is not broadly superior yet.
 
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,

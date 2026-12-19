@@ -222,7 +222,11 @@
   1.0 / JEPA .9833 / hybrids 1.0, semantic JEPA .9333 vs .65; 360 lex .6667
   / JEPA .6167 / hybrids .65-.6667; 660 lex .8167 / JEPA .7167 / rank
   hybrid .8333 (+1), others .8167 tie, semantic .7833 vs .6667. Mixed
-  signal; 300 strong, other slices still behind; fresh slices pending. Lexical
+  signal; 300 strong, other slices still behind. Fresh 720/780/840 with
+  title/query-max: 720 lex .9 / JEPA .8 / lex-score hybrid .9167 (+1);
+  780 lex .85 / JEPA .7833 / hybrids .85 tie; 840 lex .8833 / JEPA .7833 /
+  raw .8833 tie, lex-score .8667 (1 behind); semantic JEPA 1.0/1.0/1.0.
+  Title-aux 300 gain did not generalize; raw trails 2-3 on fresh high slices. Lexical
   candidate-list softmax prototype (`cand_v1`, dim128 200 steps, candidates
   6, title-view, loss 0.3662, overlap 0 all slices) also does not close the
   literal gap: 300 JEPA 0.5667 vs lex 0.65, literal hybrids score/raw 0.65
