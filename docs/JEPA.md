@@ -967,7 +967,7 @@ lexical 1.0, JEPA 0.9833, hybrids 1.0, semantic JEPA 0.9333 vs 0.65
 (lex-score 0.8667, rank 0.85, score 0.7167); fresh 360..420 lexical 0.6667,
 JEPA 0.6167, score/raw 0.6667 tie, rank/lex-score 0.65 below, semantic JEPA
 1.0; fresh 660..720 lexical 0.8167, JEPA 0.70, lex-score hybrid **0.8333**
-(+1), raw/rank 0.8167 tie, score 0.85? (0.8 actually: 0.8 below), semantic
+(+1), raw/rank 0.8167 tie, score 0.8 below, semantic
 JEPA 0.80 vs 0.6667. Dim-256 capacity does not make title-aux uniform: it
 matches dim-128 title-aux 0.2 behavior and remains less robust than plain
 qmax256, which never fell below lexical on seven slices.
