@@ -639,6 +639,23 @@ one seed and 800 steps is only a collapse-diagnostic positive sign, not a
 capability result. The SADL run also takes 1.7x longer per step because the
 demand readout is recomputed twice per step.
 
+At 1500 steps over seeds 0 and 1 (same 14.38M model, depth 4):
+
+| seed | SADL | eff. rank | hidden_std | depth 4 | depth-4 halting | depth 8 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 5.85 | 0.630 | 0.1328 | 0.1719 | 0.0742 |
+| 1 | 0 | 4.84 | 0.634 | 0.1250 | 0.1758 | 0.0566 |
+| 0 | 0.1 | 21.01 | 0.723 | 0.1504 | 0.1738 | 0.0742 |
+| 1 | 0.1 | 31.42 | 0.834 | 0.2109 | 0.2539 | 0.0527 |
+
+The SADL runs raise the encoder effective rank about 4.9x (4.8-5.9 to
+21-31) and depth-4 accuracy on both seeds (mean 0.1289 to 0.1807, +0.052);
+the halting readout moves 0.1739 to 0.2139. Depth-8 stays at chance (0.065
+to 0.064) and the SADL run costs 1.7x per step (142 s to 243 s). Two seeds
+at 1500 steps is a consistent collapse-and-in-distribution accuracy signal on
+this synthetic task, not a capability result, and depth extrapolation is
+unchanged.
+
 ## Sources
 
 - LeCun, 2022, *A Path Towards Autonomous Machine Intelligence*.
