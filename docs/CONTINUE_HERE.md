@@ -99,8 +99,15 @@
   `tests/test_contradictions.py` (29 passed across contradictions + claims +
   contradiction_regression); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V184.md`).
-- Queue is empty. `mapping or fit_isotonic(...)` also treats `{}` as no
-  mapping, a separate limitation.
+- Queue: `v185` (`relations_long_source_scan`, base `5eddd2cf`, package
+  `87f5572c`) is packaged and verified (base hidden 1 failed / 1 passed,
+  reference 2 passed, `tests/test_relations.py` 8 passed) and validates
+  `verdict: ok`; **unrun**. `v186`
+  (`proactive_build_candidate_ack`, base `9e1161e4`, package `8820f074`)
+  is packaged and verified (base hidden 1 failed / 1 passed, reference 2
+  passed, `tests/test_proactive.py` 27 passed) and validates `verdict: ok`;
+  **unrun**. `mapping or fit_isotonic(...)` also treats `{}` as no mapping,
+  a separate limitation.
   JEPA hybrid weight sweep 0.3-0.7:
   semantic lex-score hybrid beats lexical at every weight on 500/360/660 for
   both provenance checkpoints (`winloss_fix_v1`, `fix256`); literal is mixed
