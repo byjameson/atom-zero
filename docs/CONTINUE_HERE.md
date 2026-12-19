@@ -145,6 +145,10 @@
   of lexical 0.9667/0.7333, literal lex-score hybrid 0.6833 ahead on 360
   and 0.8667 tie on 660. Semantic hybrid gain reproduces on fresh slices;
   literal hybrid is parity on most slices but 2 queries behind on 660.
+  Product wiring (084bd71d, 8e4632ae): `JEPAReranker(lexical_weight=...)`
+  blends hit `rerank_score` with JEPA cosine and adds `hybrid_score`;
+  `DocMemory.search` pre-fills lexical `rerank_score` before a hybrid active
+  reranker; test_jepa_doc_memory.py integration; JEPA tests 23 passed.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at

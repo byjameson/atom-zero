@@ -716,6 +716,18 @@ both fresh slices for both checkpoints; literal hybrid is parity on most
 slices but still 2 queries behind lexical on fresh 660..720, not a broad
 literal win.
 
+Product wiring for the hybrid reranker (`084bd71d`, `8e4632ae`):
+`JEPAReranker` accepts optional `lexical_weight`; `rerank` blends each hit's
+lexical `rerank_score` with the raw JEPA cosine, preserves the original
+`rerank_score`, and adds `jepa_score`/`hybrid_score`. `DocMemory.search`
+populates lexical `rerank_score` values on candidates before calling an
+active hybrid reranker (`test_jepa_doc_memory.py`), so setting
+`memory.reranker = JEPAReranker(embed=..., window_embed=...,
+title_view=True, query_windows=True, lexical_weight=0.5)` works end to end
+through `DocMemory.search`. JEPA-related tests:
+`test_jepa_rerank.py`, `test_jepa_eval_helpers.py`,
+`test_jepa_retrieval_train.py`, `test_jepa_doc_memory.py` -> 23 passed.
+
 Training directly on max-window document scores (`--window-loss`, commit
 `2d1776a2`: each document is scored by its best 32-token window in InfoNCE,
 matching evaluation; metadata `window_loss`) changes the picture:
