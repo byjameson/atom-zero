@@ -1,4 +1,53 @@
-# Continue here - 2026-12-19 session state
+# Continue here - 2026-12-20 session state
+
+## Stop point (2026-12-20, before PC shutdown)
+- **Gate tally: 91/163.** `v185` (`relations_long_source_scan`, base
+  `5eddd2cf`, package `87f5572c`) ran on a fresh Colab T4 endpoint and
+  failed **0/1** (task 285.7 s, calls 3, edits 2, `diff_lines: 0`): baseline
+  hidden `1 passed / 1 failed`; both edit and repair failed edit parsing
+  with `ValueError: no fenced block with the requested function`; final
+  hidden stayed `1 passed / 1 failed`. Reference fix (supplement
+  `source_evidence(limit=50)` with matching `docs.chunks(5000)` rows deduped
+  by source/page/section/chunk) is applied to `src/atomzero/relations.py`;
+  the two hidden tests are added to `tests/test_relations.py` (10 passed);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V185.md`. Task consumed; no
+  capability claim.
+- **Queue: only `v186` remains, unrun.** `proactive_build_candidate_ack`,
+  base `9e1161e4`, package `8820f074`, verified locally (base hidden
+  1 failed / 1 passed, reference 2 passed, `tests/test_proactive.py`
+  27 passed, `gate_loop --validate` `verdict: ok`). Next session: open a
+  fresh Colab T4 via main Chrome `tools.browse.*`, inject HF token in server
+  cells, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
+  cloudflared QUIC tunnel cell (`http://127.0.0.1:8000`), poll `/health` 200,
+  then run `research/unattended_loop.py --gates cava_selfmaint_v186 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v186.json`; after result do RESULT doc, tally 91/164 or
+  92/164, reference fix in `src/atomzero/proactive.py` + hidden tests in
+  `tests/test_proactive.py`, cleanup runtime (`Runtime` -> `Disconnect and
+  delete runtime` -> `Yes`, wait for `Reconnect T4` and tunnel HTTP 530,
+  close tab), commit explicit paths.
+- **No Colab runtime/tunnel open at stop point** (runtime deleted, tab to be
+  closed; no local GPU job running; no vast.ai instance opened this session).
+- **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
+  (commit `53bb7791`): semantic title-view gains are largely title leakage;
+  no robust title-free semantic JEPA gain (300 lex 24/25 vs raw JEPA 22/25,
+  lex-hybrid 25/25; 500 lex 23/25 vs raw 15/25, hybrid 22/25; N=25 author
+  bias caveat). Literal gap remains unproven (dim-256 qmax + lex-score
+  hybrid 0.5 never below lexical on 7 slices: 5 ties, +1 on 360/660, but
+  raw JEPA trails lexical on fresh slices). Next JEPA work: title-free
+  body-derived query training/targeted literal-gap experiments and real
+  Atom Zero task (memory QA/agent planning) evaluation; no capability claims.
+- **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
+  fixes committed `10c962c` (wrapped adapter config meta preserved;
+  routing_diagnostics ignores padded -1 indices) and `5edc045`
+  (`TrainSampler.batch` max_start = len(tokens)-seq_len, minimal shard
+  works and last valid start reachable; `inspect_checkpoint` rejects
+  malformed optimizer state/param_groups instead of TypeError); new
+  regression tests in `tests/test_streamft_sampler_checkpoint.py`;
+  streamft suite **86 passed**. Never stage untracked `streamft/tmp/`.
+- **Working tree:** only commit explicit paths; unrelated pre-existing
+  modifications remain in `kaggle/` and `research/results/`; do not sweep
+  them in.
 
 ## Latest (2026-12-19)
 - Working-tree review: 5 source modules (`agent_runtime.py`, `doc_ingest.py`,
