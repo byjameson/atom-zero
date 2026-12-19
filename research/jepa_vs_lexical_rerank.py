@@ -34,7 +34,55 @@ from research.jepa_text_probe import SentenceJEPA  # noqa: E402
 MAX_TOKENS = 32
 
 
-def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
+def resolve_window_scoring(metadata: dict, scoring: str = "auto") -> bool:
+    """Resolve whether chunk scoring uses the best window or the mean.
+
+    ``auto`` enables max-window scoring only for checkpoints trained with
+    ``--window-loss`` (or explicitly marked ``scoring == "max_window"``);
+    legacy ``--window-embed`` checkpoints are mean-window unless ``max`` is
+    requested explicitly.
+    """
+    if scoring == "max":
+        return True
+    if scoring == "mean":
+        return False
+    if scoring == "auto":
+        return (bool(metadata.get("window_loss"))
+                or metadata.get("scoring") == "max_window")
+    raise ValueError(f"unknown scoring mode: {scoring}")
+
+
+def default_start(metadata: dict) -> int:
+    """Held-out default start derived from recorded training size."""
+    return int(metadata.get("limit_docs")
+               or metadata.get("documents")
+               or 300)
+
+
+def training_overlap(metadata: dict, eval_paths, root: Path = ROOT):
+    """Return overlapping relative sources, or None if not recorded."""
+    sources = metadata.get("training_sources")
+    if not isinstance(sources, list):
+        return None
+    eval_sources = {path.relative_to(root).as_posix() for path in eval_paths}
+    return sorted(set(str(item) for item in sources) & eval_sources)
+
+
+def best_source_ranks(ranked_hits):
+    """Map each source to its best (first) rank and highest JEPA score."""
+    ranks = {}
+    scores = {}
+    for index, hit in enumerate(ranked_hits):
+        source = hit["source"]
+        ranks.setdefault(source, index)
+        score = float(hit["jepa_score"])
+        if source not in scores or score > scores[source]:
+            scores[source] = score
+    return ranks, scores
+
+
+def load_embedder(tokenizer, checkpoint="models/jepa_docs_retrieval_v11.pt",
+                  scoring: str = "auto"):
     payload = torch.load(ROOT / checkpoint, map_location="cpu",
                          weights_only=False)
     meta = payload.get("metadata", {}) or {}
@@ -76,8 +124,9 @@ def load_embedder(tokenizer, checkpoint="models/jepa_docs.pt"):
             latents = model.encode(tokens.unsqueeze(1), mask.unsqueeze(1))
         return latents.mean(dim=(1, 2))
 
-    embed.window_embed = (window_vectors
-                          if metadata.get("chunk_windows") else None)
+    use_window_scoring = resolve_window_scoring(metadata, scoring)
+    embed.window_embed = window_vectors if use_window_scoring else None
+    embed.window_scoring = "max" if use_window_scoring else "mean"
 
     return embed, metadata
 
@@ -88,20 +137,31 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint",
                         default="models/jepa_docs_retrieval_v11.pt")
-    parser.add_argument("--start", type=int, default=300,
-                        help="first document index (default: after the 300 "
-                             "documents the retrieval trainer uses)")
+    parser.add_argument("--start", type=int, default=None,
+                        help="first document index (default: metadata "
+                             "limit_docs/documents, usually 300)")
     parser.add_argument("--limit", type=int, default=60)
     parser.add_argument("--k", type=int, default=8)
+    parser.add_argument("--scoring", choices=("auto", "max", "mean"),
+                        default="auto",
+                        help="auto: max-window only for window-loss "
+                             "checkpoints; legacy checkpoints need max")
+    parser.add_argument("--hybrid-weight", type=float, default=0.5)
+    parser.add_argument("--allow-train-overlap", action="store_true")
     args = parser.parse_args(argv)
     random.seed(0)
     tokenizer = Tokenizer.from_file(str(ROOT / "data/chat_en_bpe8k.json"))
-    embed, metadata = load_embedder(tokenizer, args.checkpoint)
+    embed, metadata = load_embedder(
+        tokenizer, args.checkpoint, scoring=args.scoring)
     reranker = JEPAReranker(
         embed, window_embed=getattr(embed, "window_embed", None))
+    start = default_start(metadata) if args.start is None else args.start
+    paths = sorted((ROOT / "docs").glob("*.md"))[start:start + args.limit]
+    overlap = training_overlap(metadata, paths)
+    if overlap and not args.allow_train_overlap:
+        raise SystemExit(
+            f"train/eval overlap: {len(overlap)} sources: {overlap[:3]}")
     memory = DocMemory(Path(tempfile.mkdtemp()) / "docs.db")
-    paths = sorted((ROOT / "docs").glob("*.md"))[
-        args.start:args.start + args.limit]
     try:
         for path in paths:
             memory.add_text(str(path), path.read_text(
@@ -116,56 +176,83 @@ def main(argv=None) -> int:
                 queries.append((random.choice(lines), str(path)))
                 topic = path.stem.replace("_", " ").replace("-", " ")
                 semantic.append((f"What is {topic} about?", str(path)))
+
         def run_queries(pairs):
-            lexical = jepa = counted = 0
+            counts = {"counted": 0, "lexical": 0, "jepa": 0,
+                      "rank_hybrid": 0, "score_hybrid": 0, "raw_hybrid": 0}
+            weight = args.hybrid_weight
             for query, source in pairs:
                 hits = memory.search(query, k=args.k)
                 if not hits:
                     continue
-                counted += 1
-                lexical += hits[0]["source"] == source
-                reranked = reranker.rerank(query, hits, k=args.k)
-                jepa += reranked[0]["source"] == source
-            return counted, lexical, jepa
+                counts["counted"] += 1
+                counts["lexical"] += hits[0]["source"] == source
+                ranked = reranker.rerank(query, hits, k=args.k)
+                counts["jepa"] += ranked[0]["source"] == source
+                jepa_rank, jepa_score = best_source_ranks(ranked)
+                fallback = min(jepa_score.values(), default=-1.0)
+                raw_scores = [jepa_score.get(hit["source"], fallback)
+                              for hit in hits]
+                low, high = min(raw_scores), max(raw_scores)
+                normalized = [
+                    (value - low) / (high - low) if high > low else 0.5
+                    for value in raw_scores]
+                raw_best = max(
+                    range(len(hits)),
+                    key=lambda index: weight / (index + 1)
+                    + (1 - weight) * raw_scores[index])
+                counts["raw_hybrid"] += hits[raw_best]["source"] == source
+                rank_best = max(
+                    range(len(hits)),
+                    key=lambda index: weight / (index + 1)
+                    + (1 - weight) / (jepa_rank.get(
+                        hits[index]["source"], len(hits)) + 1))
+                counts["rank_hybrid"] += hits[rank_best]["source"] == source
+                score_best = max(
+                    range(len(hits)),
+                    key=lambda index: weight / (index + 1)
+                    + (1 - weight) * normalized[index])
+                counts["score_hybrid"] += hits[score_best]["source"] == source
+            return counts
 
-        counted, lexical, jepa = run_queries(queries)
-        s_counted, s_lexical, s_jepa = run_queries(semantic)
-
-        def hybrid_top1(pairs, weight=0.5):
-            correct = total = 0
-            for query, source in pairs:
-                hits = memory.search(query, k=args.k)
-                if not hits:
-                    continue
-                scores = reranker.score(
-                    query, [hit.get("chunk", "") for hit in hits])
-                blended = [
-                    weight * (1.0 / (index + 1)) + (1 - weight) * score
-                    for index, score in enumerate(scores)]
-                best = max(range(len(hits)), key=lambda index: blended[index])
-                total += 1
-                correct += hits[best]["source"] == source
-            return round(correct / max(1, total), 4)
-
-        s_hybrid = hybrid_top1(semantic)
+        literal_counts = run_queries(queries)
+        semantic_counts = run_queries(semantic)
     finally:
         memory.close()
+
+    def rate(counts, key):
+        return round(counts[key] / max(1, counts["counted"]), 4)
+
+    provenance = {key: metadata.get(key) for key in (
+        "documents", "limit_docs", "dim", "slots", "steps", "final_loss",
+        "chunk_windows", "window_loss", "scoring", "same_source_masked",
+        "hard_negatives", "hard_negatives_literal_only", "topic_positive",
+        "literal_chunk", "seed", "training_sources_recorded")}
+    provenance["training_sources_recorded"] = isinstance(
+        metadata.get("training_sources"), list)
     report = {
         "documents": len(paths),
-        "document_start": args.start,
+        "document_start": start,
         "k": args.k,
-        "queries": counted,
-        "lexical_top1": round(lexical / max(1, counted), 4),
-        "jepa_top1": round(jepa / max(1, counted), 4),
-        "semantic_queries": s_counted,
-        "semantic_lexical_top1": round(s_lexical / max(1, s_counted), 4),
-        "semantic_jepa_top1": round(s_jepa / max(1, s_counted), 4),
-        "semantic_hybrid_top1": s_hybrid,
-        "jepa_checkpoint": {k: metadata.get(k) for k in
-                            ("documents", "dim", "slots", "steps",
-                             "final_loss", "chunk_windows", "window_loss",
-                             "same_source_masked", "hard_negatives",
-                             "hard_negatives_literal_only")},
+        "queries": literal_counts["counted"],
+        "lexical_top1": rate(literal_counts, "lexical"),
+        "jepa_top1": rate(literal_counts, "jepa"),
+        "literal_rank_hybrid_top1": rate(literal_counts, "rank_hybrid"),
+        "literal_score_hybrid_top1": rate(literal_counts, "score_hybrid"),
+        "literal_raw_hybrid_top1": rate(literal_counts, "raw_hybrid"),
+        "semantic_queries": semantic_counts["counted"],
+        "semantic_lexical_top1": rate(semantic_counts, "lexical"),
+        "semantic_jepa_top1": rate(semantic_counts, "jepa"),
+        "semantic_hybrid_top1": rate(semantic_counts, "raw_hybrid"),
+        "semantic_rank_hybrid_top1": rate(semantic_counts, "rank_hybrid"),
+        "semantic_score_hybrid_top1": rate(semantic_counts, "score_hybrid"),
+        "hybrid_weight": args.hybrid_weight,
+        "scoring": args.scoring,
+        "window_scoring_effective": getattr(
+            embed, "window_scoring", "mean"),
+        "train_eval_overlap_checked": overlap is not None,
+        "train_eval_overlap": len(overlap) if overlap is not None else None,
+        "jepa_checkpoint": provenance,
     }
     print(json.dumps(report, indent=2))
     return 0
