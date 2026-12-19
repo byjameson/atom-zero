@@ -34,15 +34,22 @@
   passed). JEPA: dim-256 literal-chunk + window-embed retrieval
   (`models/jepa_docs_retrieval_300_literal_dim256.pt`) reaches held-out
   literal 0.3667 / semantic 0.8667 on 300..360 and literal 0.6167 /
-  semantic 0.4333 on 500..560 (lexical 0.7167/1.0 and 0.9833/0.5833) - best
-  JEPA literal so far, lexical still ahead.
+  semantic 0.4333 on 500..560 (lexical 0.7167/1.0 and 0.9833/0.5833) with
+  mean-window scoring. Max-window scoring (`JEPAReranker(window_embed=...)`,
+  commit `d94ca34c`, `docs/JEPA.md` `c1510bc9`) lifts the same checkpoint to
+  literal **0.65** / semantic **1.0** on 300..360 and literal **0.95** /
+  semantic **0.5833** on 500..560 (lexical 0.7167 / 1.0 and 0.9833 / 0.5833)
+  - nearly tied with lexical on both held-out slices.
 - Queue: `v177` (`calibrate_threshold_candidates`, base `a1ac9faa`) is
   packaged and verified (base hidden 1 failed / 1 passed, reference 2 passed,
   `tests/test_calibrate.py` 9 passed) and validates `verdict: ok`; it is
-  **unrun**. Remaining verified candidates: `contradictions` numeric_mismatch
-  dropped under date/identifier conflicts, negative sign lost,
-  `compare_sources` all-sources `max_claims` slice; `calibrate` mapping
-  length/empty validation.
+  **unrun** (Colab T4 endpoint restarted after an interrupt killed the
+  server; waiting for model reload). Remaining verified candidates from
+  subagents: `contradictions` negative sign lost (`_numbers_and_measures`),
+  numeric mismatch dropped under date/identifier conflicts,
+  `compare_sources` all-sources `max_claims` slice; `calibrate` mapping and
+  threshold validation. `mapping or fit_isotonic(...)` also treats `{}` as no
+  mapping, a separate limitation.
 - JEPA today: SADL wired into `research/jepa_vs_lm.py` (`--sadl-weight`,
   collapse metrics reported); 800-step seed-0 depth-4 run raises encoder
   effective rank 4.19 to 18.27 and accuracy 0.084 to 0.107 (depth 8 at
