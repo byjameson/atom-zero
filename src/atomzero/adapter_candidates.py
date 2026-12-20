@@ -891,18 +891,30 @@ def promote_candidate(candidate, gate, adapter_dir, active_file,
             "gate must include a passing content and behavior audit "
             "(content_loss_improved, content_ppl_not_worse, exact_match_ok, "
             "key_copy_ok); missing: " + ", ".join(missing))
-    gate_min_exact = actual_gate.get("min_exact_match")
-    if gate_min_exact is not None:
-        gate_exact = actual_gate.get("adapter_exact_match")
-        if (isinstance(gate_exact, bool)
-                or not isinstance(gate_exact, (int, float))):
+    for threshold_key, value_key in (
+            ("min_exact_match", "adapter_exact_match"),
+            ("min_key_copy_rate", "adapter_key_copy_rate")):
+        gate_minimum = actual_gate.get(threshold_key)
+        if gate_minimum is None:
+            continue
+        if (isinstance(gate_minimum, bool)
+                or not isinstance(gate_minimum, (int, float))
+                or not math.isfinite(float(gate_minimum))
+                or not 0.0 <= float(gate_minimum) <= 1.0):
             raise ValueError(
-                "gate must include adapter_exact_match when min_exact_match "
-                "is set")
-        if float(gate_exact) < float(gate_min_exact):
+                f"gate {threshold_key} must be a finite rate in [0, 1]")
+        gate_value = actual_gate.get(value_key)
+        if (isinstance(gate_value, bool)
+                or not isinstance(gate_value, (int, float))
+                or not math.isfinite(float(gate_value))
+                or not 0.0 <= float(gate_value) <= 1.0):
             raise ValueError(
-                f"gate adapter_exact_match {gate_exact} is below "
-                f"min_exact_match {gate_min_exact}")
+                f"gate must include {value_key} as a finite rate in [0, 1] "
+                f"when {threshold_key} is set")
+        if float(gate_value) < float(gate_minimum):
+            raise ValueError(
+                f"gate {value_key} {gate_value} is below "
+                f"{threshold_key} {gate_minimum}")
     if metadata.get("family_separation") is not True:
         raise ValueError(
             "candidate must have family_separation: true for promotion")
