@@ -553,15 +553,19 @@
     `tests/test_web_research.py` **4 passed** (combined audit fixed copy 24
     passed). Contract: return [] without HTTP for non-positive/non-int/bool
     limit, preserving valid positive limits/title ranking/cap 5/extraction.
-- **Background active:** no Colab runtime active (v231 runtime deleted;
-  tunnel HTTP 530; tab closed). Cumulative full suite through v223-v225 fixes:
+- **Background active:** fresh Colab T4 tab `356145854` loading for v232
+  (connected, token injected, Run all confirmed). Cumulative full suite
+  through v223-v225 fixes:
   **3803 passed** (651.14 s); full suite after v226-v228 fixes: **3830 passed**
   (641.55 s); full suite after v229-v231 fixes: **3855 passed** (586.62 s).
   Targeted after v218 fix **28**, v219
   **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
   v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
   **30**, v231 **73** passed. JEPA round5 completed NO-GO (docs/JEPA.md);
-  local GPU idle.
+  local GPU idle. Audit round 9 running (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v235_audit`). Chrome browse
+  reconnected after user reopened debugging bar; existing Apple Developer tab
+  left untouched.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
