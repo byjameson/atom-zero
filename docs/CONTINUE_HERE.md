@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 92/167.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 93/168.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -61,34 +61,26 @@
   `_boolean`) applied to `src/atomzero/skills.py`; 4 hidden tests added to
   `tests/test_skills.py` (**24 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V189.md`. Task consumed.
-- **Queue: `v190` packaged and validated, unrun.**
-  `agent_runner_packet_allowed_files`, base `5b489398`, package commit
-  `7f4a3590`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V190.md`, selector
-  `--replace src/atomzero/agent_runner.py:_packet` (top-level, lines 67-91).
-  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  4 failed / 2 passed, reference hidden 6 passed), targeted
-  `tests/test_agent_runner.py` **46 passed**. Contract: `_packet` must reject
-  empty/blank or `~`-prefixed `allowed_files` entries as `RunnerError` before
-  repository/worktree work (including `prepare` and CLI), while preserving
-  valid relative paths with spaces and existing `Path` serialization failure
-  behavior. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
-  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
-  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
-  then `research/unattended_loop.py --gates cava_selfmaint_v190 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v190.json`); after result write RESULT, tally 92/168 or
-  93/168, apply `data/cava_selfmaint_v190/reference_patch.py` to
-  `src/atomzero/agent_runner.py` + hidden tests in `tests/test_agent_runner.py`
-  (46 -> 52 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v190; run another audit to refill
-  once the queue is consumed.
+- `v190` (`agent_runner_packet_allowed_files`, base `5b489398`, package
+  commit `7f4a3590`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V190.md`)
+  **passed 1/1** on a fresh Colab T4 endpoint
+  (`https://titten-eminem-aged-proceed.trycloudflare.com`, task 117.5 s,
+  calls 2, edits 1, `diff_lines: 16`, errors `[]`; baseline hidden
+  `2 passed / 4 failed`, edit passed and hidden 6/6 passed on first attempt).
+  Reference fix (`_packet` explicit blank check then
+  `_repository_relative(str(value), "allowed file")`) applied to
+  `src/atomzero/agent_runner.py`; hidden tests added to
+  `tests/test_agent_runner.py` (**52 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V190.md`. Task consumed.
+- **Queue: empty of packaged unrun gates.** v191 CPU audit subagent is
+  running; on its return package a candidate against current HEAD, validate
+  gate_loop, run on fresh Colab T4, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v189 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running (JEPA late-interaction prototype
-  finished; check nvidia-smi before any next GPU job). Full suite after v188
-  fix: **3426 passed** (613.41 s); targeted after v189 fix
-  `tests/test_skills.py` **24 passed**.
+  (`Reconnect T4` shown); v190 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v189 fix:
+  **3430 passed** (615.88 s); targeted after v190 fix
+  `tests/test_agent_runner.py` **52 passed**; full suite after v190 fix to
+  rerun with next background slot.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,

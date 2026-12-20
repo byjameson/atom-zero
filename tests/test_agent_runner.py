@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 import atomzero.agent_runner as agent_runner
-from atomzero.agent_runner import RunnerError, main, prepare, run_packet, verify
+from atomzero.agent_runner import (
+    RunnerError, _packet, main, prepare, run_packet, verify)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = {
@@ -516,3 +517,45 @@ def test_run_packet_rejects_missing_opt_in_before_worktree(tmp_path):
                    runner_command=[], base="master",
                    worktree_root=wt, branch="agent/test")
     assert not wt.exists()
+
+
+@pytest.mark.parametrize("value", ["", "   ", "~/escape"])
+def test_packet_rejects_empty_blank_and_tilde_allowed_files(value):
+    with pytest.raises(RunnerError, match="allowed file"):
+        _packet({**PACKET, "allowed_files": [value]})
+
+
+def test_prepare_rejects_bad_allowed_file_before_repo_or_worktree(tmp_path):
+    worktree = tmp_path / "wt"
+    with pytest.raises(RunnerError, match="allowed file"):
+        prepare(
+            {**PACKET, "allowed_files": [""]},
+            repo_root=tmp_path,
+            base="master",
+            worktree_root=worktree,
+            branch="agent/test",
+        )
+    assert not worktree.exists()
+
+
+def test_cli_prepare_reports_bad_allowed_file(tmp_path, capsys):
+    packet = tmp_path / "packet.json"
+    packet.write_text(
+        json.dumps({**PACKET, "allowed_files": [""]}), encoding="utf-8")
+    code = main([
+        "prepare", "--packet", str(packet), "--repo", str(tmp_path),
+        "--opt-in",
+    ])
+    captured = capsys.readouterr()
+    assert code == 2
+    assert "allowed file" in captured.err
+
+
+def test_valid_allowed_files_and_parent_escape_control():
+    packet = _packet({
+        **PACKET,
+        "allowed_files": ["space name.txt", "dir/file.py"],
+    })
+    assert packet["allowed_files"] == ["space name.txt", "dir/file.py"]
+    with pytest.raises(RunnerError, match="allowed file"):
+        _packet({**PACKET, "allowed_files": ["../escape.py"]})

@@ -83,9 +83,10 @@ def _packet(packet: dict) -> dict:
     if not isinstance(checks, list) or not checks:
         raise RunnerError("packet.checks must be a non-empty list")
     for value in files:
-        path = Path(str(value))
-        if path.is_absolute() or ".." in path.parts or not str(path).strip():
-            raise RunnerError(f"allowed file is not repository-relative: {value}")
+        if not str(value).strip():
+            raise RunnerError(
+                f"allowed file is not repository-relative: {value}")
+        _repository_relative(str(value), "allowed file")
     for value in checks:
         _check_entry(value)
     return packet
