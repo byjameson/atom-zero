@@ -269,36 +269,50 @@
   added to `tests/test_defect_scan.py` (**25 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V208.md`. Task consumed; no capability
   claim.
-- **Queue: `v209` packaged and validated, unrun.**
-  `skills_validate_recipe_name_type`, base `6a91d711`, package commit
-  `65e00930`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V209.md`, selector
-  `--replace-region
+- **v209 running (2026-12-20 21:48):** `skills_validate_recipe_name_type`,
+  base `6a91d711`, package commit `65e00930`, prereg
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V209.md`, selector `--replace-region
   src/atomzero/skills.py:_validate_recipe:lines:346:349` (complete name
-  statements). Verified locally: `gate_loop --validate` `verdict: ok` (base
-  hidden 12 failed / 7 passed, reference hidden 19 passed), selector span
-  `(346, 349)`, targeted skills+recipe **54 passed**. Contract: reject
-  non-string recipe name values (null, numbers, booleans, lists/objects)
-  with SkillError, preserving trimming/valid names/duplicate detection/other
-  validation. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
-  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
-  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
-  then `research/unattended_loop.py --gates cava_selfmaint_v209 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v209.json`); after result write RESULT, tally 100/187 or
-  101/187, apply `data/cava_selfmaint_v209/reference_patch.py` to
-  `src/atomzero/skills.py` + hidden tests in `tests/test_skills.py`
-  (52 -> 71 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidate for v210 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v209_audit`):**
-  `doc_memory.diverse_hits` returns one hit for limit<=0 (`--replace`
-  `src/atomzero/doc_memory.py:diverse_hits`, hidden 7 tests base 3 failed /
-  4 passed -> fixed 7 passed; doc_memory 64 passed).
-- **Endpoint cleanup:** v208 runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed; local GPU idle. Full suite after v208
-  fix: **3599 passed** (667.24 s); targeted after v208 fix
-  `tests/test_defect_scan.py` **25 passed**. Agent selector line-rebase fix
-  `d0148506` committed. v209 Colab T4 loading (58 URLError and counting).
+  statements). `gate_loop --validate` `verdict: ok` (base hidden 12 failed /
+  7 passed, reference hidden 19 passed), selector span `(346, 349)`,
+  targeted skills+recipe **54 passed**. Fresh Colab T4 endpoint
+  `https://status-administrator-spouse-presentation.trycloudflare.com`
+  reached `HEALTH {"ok":true,"model":"Qwen/Qwen2.5-Coder-14B-Instruct"}`
+  after 74 `URLError`; QUIC tunnel cell inserted as notebook cell 1,
+  `/health` 200. `research/unattended_loop.py --gates cava_selfmaint_v209
+  --url <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v209.json` preflight `OK`, `[t1] start` at 21:48:46
+  (background shell `sh_294c8c9df001LzIBqjsTYZ2zcH`). After result: write
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`, tally 100/187 or 101/187,
+  apply `data/cava_selfmaint_v209/reference_patch.py` to
+  `src/atomzero/skills.py` + append 19 hidden tests to `tests/test_skills.py`
+  (52 -> 71; watch module-global collisions), targeted tests, cleanup
+  (`Runtime` -> `Disconnect and delete runtime` -> `Yes` (maybe twice),
+  verify `Reconnect T4` + tunnel HTTP 530, close tab), commit, full suite.
+- **Queue next: `v210` packaged and validated, unrun.**
+  `doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
+  `d189829f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V210.md`, selector
+  `--replace src/atomzero/doc_memory.py:diverse_hits` (whole 25-line
+  function). Local validation: `gate_loop --validate` `verdict: ok` (base
+  hidden 3 failed / 4 passed, reference hidden 7 passed), selector resolves
+  full function (`def diverse_hits...` .. `return selected`, 25 lines),
+  targeted `tests/test_doc_memory.py` **64 passed**. Contract: `diverse_hits`
+  returns `[]` when `limit <= 0`, preserving positive-limit diversity,
+  duplicate-chunk suppression, `per_source` caps, ordering, empty input.
+  Next: fresh Colab T4 run after v209 cleanup.
+- **JEPA round2 subagent launched (RTX 3050, temp-only, session
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** freeze independent held-out
+  paraphrase-lite query slice from frozen mirror (docs disjoint from 113
+  discovery targets), evaluate baseline + existing paraphrase_lite seeds 0-2
+  + paraphrase_only seed0 on it, train controls (title_only 50/50/0,
+  paraphrase_only seed1 50/0/50, no_title_half_para 75/0/25), standard-slice
+  regression checks, `jepa_dense_aug/round2/REPORT.md` + `summary.json`.
+  Wait for background-result, then fold honest results into `docs/JEPA.md`.
+- **Endpoint cleanup (v208):** runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed. Full suite after v208 fix: **3599 passed**
+  (667.24 s); targeted after v208 fix `tests/test_defect_scan.py` **25
+  passed**. Agent selector line-rebase fix `d0148506` committed. v209 runtime
+  active until cleanup above.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
