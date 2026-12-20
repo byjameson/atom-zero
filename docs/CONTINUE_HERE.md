@@ -492,32 +492,48 @@
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V228.md`. Task consumed; no capability
   claim.
 - **Queue: `v228` running on live endpoint; no unrun gates left after it.**
-- **Queue: empty of packaged unrun gates.** Audit round 7 completed with three
-  validated candidates in temp `v229_audit` (not yet packaged; base current
-  HEAD after this commit):
-  - `priority_due_bucket_timezone` (`priority.py:score_task` lines 108-110,
-    normalize aware non-UTC now to UTC before due-date compare; base hidden
-    5 failed / 3 passed -> fixed 8 passed; targeted combined 98 passed;
-    selector `--replace-region src/atomzero/priority.py:score_task:lines:108:110`).
-  - `identity_router_single_message_dict` (`identity_router.py:_turns` lines
-    93-104, accept single message dict; base hidden 6 failed / 3 passed ->
-    fixed 9 passed; selector `--replace src/atomzero/identity_router.py:_turns`).
-  - `agent_session_plan_runs_limit` (`agent_runtime.py:AgentSession.plan_runs`
-    lines 227-232, return [] for limit <= 0; base hidden 4 failed / 4 passed
-    -> fixed 8 passed; selector `--replace-region
-    src/atomzero/agent_runtime.py:AgentSession.plan_runs:lines:227:232`).
-  Package as v229-v231.
-- **Background active:** **JEPA round5 running** (subagent
+- **Queue: three packaged + validated + unrun gates (v229-v231).** From audit
+  round 7 (temp `v229_audit`); run sequentially on live Colab T4 tab
+  `356145837` loading for v229.
+  - `v229` `priority_due_bucket_timezone`, base `74c63d23`, package commit
+    `bf8d1014`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V229.md`, selector
+    `--replace-region src/atomzero/priority.py:score_task:lines:108:110`
+    (3 lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 3
+    passed, reference hidden 8 passed, selector `(108, 110)`, targeted
+    `tests/test_priority.py` **12 passed**. Contract: normalize aware now to
+    UTC before due-date comparisons so same instant produces identical
+    score/reasons regardless of timezone offset; preserve naive-as-UTC, UTC
+    scoring, priority/state/age rules, rank_tasks determinism.
+  - `v230` `identity_router_single_message_dict`, base `bf8d1014`, package
+    commit `e92354ad`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V230.md`, selector `--replace
+    src/atomzero/identity_router.py:_turns` (whole 12-line function).
+    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 3 passed,
+    reference hidden 9 passed, targeted `tests/test_identity_router.py`
+    **21 passed**. Contract: accept single message mapping as one-item message
+    list extracting user content; preserve string/list inputs, assistant-turn
+    filtering, follow-up context, identity answers.
+  - `v231` `agent_session_plan_runs_limit`, base `e92354ad`, package commit
+    `338b2c60`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V231.md`, selector
+    `--replace-region
+    src/atomzero/agent_runtime.py:AgentSession.plan_runs:lines:227:232`
+    (6 lines). `gate_loop --validate` `verdict: ok`: base hidden 4 failed /
+    4 passed, reference hidden 8 passed, selector `(227, 232)`, targeted
+    `tests/test_agent_runtime.py tests/test_plan_audit.py` **65 passed**
+    (audit combined fixed copy 98 passed). Contract: return [] for limit <= 0,
+    preserve positive limits newest-first cap 20, default, non-list store
+    handling, dict-only filtering, deep-copied results.
+- **Background active:** fresh Colab T4 tab `356145837` loading for v229
+  (connected, token injected, Run all confirmed; 0 `URLError` so far).
+  **JEPA round5 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
   training hybrid_idf seeds/variant with validation selection prereg).
-  Audit round 7 completed (3 candidates v229-v231 pending packaging).
-  Cumulative full suite through v218-v222 fixes: **3769 passed** (613.57 s);
-  full suite after v223-v225 fixes: **3803 passed** (651.14 s). Targeted after
-  v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
-  **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**
-  passed. v228 Colab runtime deleted (`Reconnect T4` shown after old tab
-  disappeared, reopened as tab `356145833`), tunnel verified HTTP 530, tab
-  closing. Run cumulative full suite after v226-v228 fixes next.
+  Cumulative full suite through v223-v225 fixes: **3803 passed** (651.14 s);
+  full suite after v226-v228 fixes running
+  (`tmp/full_tests_after_v228.log`, shell
+  `sh_2958a4d04001Fr91bii3Kp1FSz`). Targeted after v218 fix **28**, v219
+  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
+  v225 **23**, v226 **46**, v227 **31**, v228 **72** passed.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
