@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 109/212.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 110/213.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -554,17 +554,17 @@
   appended to `tests/test_web_research.py` (**13 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V234.md`. Task consumed; no capability
   claim.
-- **Queue: `v235` running on live endpoint; `v236`-`v237` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145854`.
-  - `v235` `chat_prompt_nested_markers`, base `88922fe2`, package commit
-    `3e9b2a45`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V235.md`, selector
-    `--replace-region
-    src/atomzero/chat_server.py:chat_prompt:lines:4012:4015`; validate
-    `verdict: ok` base hidden 4 failed / 4 passed -> reference 8 passed,
-    selector `(4012, 4015)` 4 lines, targeted
-    `tests/test_chat_server.py tests/test_prompt_markers.py` **6 passed**
-    (audit combined five-file fixed copy 53 passed). Contract: strip nested
-    control markers until none reconstruct, preserving prompt formatting/roles/
-    last-8-turn slicing/empty fallback.
+- `v235` (`chat_prompt_nested_markers`, base `88922fe2`, package commit
+  `3e9b2a45`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://dressed-professional-tuning-summit.trycloudflare.com`, task 96.7
+  s, calls 2, edit steps 1, `diff_lines: 18`, errors `[]`). Model returned
+  while-any re-scan marker strip loop; baseline `4 passed / 4 failed` -> edit
+  passed hidden `8 passed`, no repair. Reference fix applied to
+  `src/atomzero/chat_server.py`; 8 hidden tests appended to
+  `tests/test_prompt_markers.py` (**14 passed** with chat_server tests);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V235.md`. Task consumed; no
+  capability claim.
+- **Queue: `v236` running on live endpoint; `v237` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145854`.
   - `v236` `instruction_repair_sentence_boundaries`, base `3e9b2a45`, package
     commit `bf70df25`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V236.md`, selector `--replace-region
@@ -582,19 +582,21 @@
     `tests/test_hf_backend.py tests/test_hf_chat.py` **10 passed** (combined
     53). Contract: top-level string/dict/pair treated as one message,
     preserving list normalization/empty input.
-- **Background active:** **v235 running** on the same live Colab T4 tab
+- **Background active:** **v236 running** on the same live Colab T4 tab
   `356145854` (endpoint
   `https://dressed-professional-tuning-summit.trycloudflare.com`, background
-  shell `sh_295bc9a17001X4KeQDycouJCqN`, log `tmp/unattended_v235.log`).
+  shell `sh_295be945e001Fkc6DVIrDm0ZXW`, log `tmp/unattended_v236.log`).
   Cumulative full suite through v226-v228 fixes: **3830 passed** (641.55 s);
-  full suite through v229-v231 fixes: **3855 passed** (586.62 s); full suite
-  after v232+ closures pending. Targeted after v218 fix **28**, v219 **22**,
-  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
-  **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
-  v231 **73**, v232 **21**, v233 **21**, v234 **13** passed. JEPA round5
-  completed NO-GO (`docs/JEPA.md`); local GPU idle. Audit round 10 running
-  (`v238_audit`, subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`); Streamft audit
-  running (subagent `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit`).
+  through v229-v231 fixes: **3855 passed** (586.62 s); full suite after
+  v232-v234 fixes running (`tmp/full_tests_after_v234.log`, shell
+  `sh_295bd2f62001mOwYQqFlAdyKZw`). Targeted after v218 fix **28**, v219
+  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
+  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
+  **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**
+  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Audit
+  round 10 running (`v238_audit`, subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); Streamft audit running (subagent
+  `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

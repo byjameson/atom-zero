@@ -4010,9 +4010,12 @@ def chat_prompt(messages) -> str:
         role = message.get("role", "user")
         content = str(message.get("content", "")).strip()
         # Content must never carry control markers: a forged <|user|> would
-        # hide the real request from the router.
-        for marker in ("<|user|>", "<|assistant|>", "<|end|>"):
-            content = content.replace(marker, "")
+        # hide the real request from the router. Re-scan because removing a
+        # nested marker can join its surrounding fragments into a new one.
+        markers = ("<|user|>", "<|assistant|>", "<|end|>")
+        while any(marker in content for marker in markers):
+            for marker in markers:
+                content = content.replace(marker, "")
         if not content:
             continue
         tag = "<|assistant|>" if role == "assistant" else "<|user|>"
