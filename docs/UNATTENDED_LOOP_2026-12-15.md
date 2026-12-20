@@ -1040,7 +1040,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`conversation_memory_lexical_no_match_fallback`) passed (1/1): **97/180**. v203
 (`improvement_render_plan_large_priority`) passed (1/1): **98/181**. v204
 (`calibrate_recommend_threshold_bounds`) failed (0/1): **98/182**. v205
-(`skills_validate_name_type`) passed (1/1): **99/183**.
+(`skills_validate_name_type`) passed (1/1): **99/183**. v206
+(`doc_memory_dedupe_stopword_limit`) failed (0/1): **99/184**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

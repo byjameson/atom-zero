@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 99/183.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 99/184.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -237,38 +237,32 @@
   applied to `src/atomzero/skills.py`; 19 hidden tests added to
   `tests/test_skills.py` (**52 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V205.md`. Task consumed.
-- **Queue: `v206` packaged and validated, unrun.**
-  `doc_memory_dedupe_stopword_limit`, base `021e8af5`, package commit
-  `4316fad5`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V206.md`, selector
-  `--replace-region
-  src/atomzero/doc_memory.py:dedupe_hits:lines:386:403` (complete statement
-  block). Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  3 failed / 3 passed, reference hidden 6 passed), selector span
-  `(386, 403)`, targeted doc_memory+jepa_doc_memory **60 passed**. Contract:
-  suppress identical chunks after whitespace/case normalization even for
-  stopword-only chunks, keep distinct chunks, return [] for limit<=0, and
-  preserve near-duplicate suppression/ordering/positive/None-limit behavior.
-  Next: run on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF
-  token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
-  cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v206 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v206.json`); after result write RESULT, tally 99/184 or
-  100/184, apply `data/cava_selfmaint_v206/reference_patch.py` to
-  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
-  (60 -> 66 across doc_memory+jepa), cleanup (`Runtime` -> `Disconnect and
-  delete runtime` -> `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530,
-  close tab), commit.
-- **Backup candidates for later:** improvement.verify_ledger float version
-  1.0 (`lines:899:901`, base 4f/7p -> fixed 11p, improvement 140 passed);
-  defect_scan.duplicate_dict_keys unary-plus/tuple keys (`--replace`,
-  base 7f/2p -> 9p, defect_scan 16 passed; v172 used same function, caution).
-- **Endpoint cleanup:** v205 runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed; JEPA multi-seed follow-up subagent may be
-  using local GPU (check nvidia-smi before next GPU job). Full suite after
-  v204 fix: **3554 passed** (622.73 s); targeted after v205 fix
-  `tests/test_skills.py` **52 passed**; run full suite after v205 fix next.
-  Agent selector line-rebase fix `d0148506` committed.
+- `v206` (`doc_memory_dedupe_stopword_limit`, base `021e8af5`, package
+  commit `4316fad5`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://configured-inquiry-satisfy-inclusive.trycloudflare.com`, task
+  161.2 s, calls 4, edit steps 2, `diff_lines: 32`). Model edits applied but
+  regressed hidden tests (baseline `3 passed / 3 failed` -> `1 passed /
+  5 failed`); final repair returned same block, no-op guard
+  `ValueError: edit produced no change`; final hidden `1 passed / 5 failed`.
+  Reference fix applied to `src/atomzero/doc_memory.py`; 6 hidden tests added
+  to `tests/test_doc_memory.py` (doc_memory **64 passed**, with jepa **66
+  passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V206.md`. Task
+  consumed; no capability claim.
+- **Queue: empty of packaged unrun gates.** Next backup candidate v207
+  `improvement.verify_ledger` float version 1.0 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v205_audit\candidate_verify`):
+  selector `--replace-region
+  src/atomzero/improvement.py:verify_ledger:lines:899:901`, hidden tests
+  base 4 failed / 7 passed -> fixed 11 passed; existing improvement 140
+  passed. Package against current HEAD after v206 fix commit, prereg,
+  validate, fresh Colab run. Other backup: defect_scan.duplicate_dict_keys
+  unary-plus/tuple keys (`--replace`, base 7f/2p -> 9p, defect_scan 16
+  passed; v172 reused same function, caution).
+- **Endpoint cleanup:** v206 runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed; local GPU idle (JEPA robustness subagent
+  finished). Full suite after v205 fix: **3573 passed** (658.13 s); targeted
+  after v206 fix doc_memory+jepa_doc_memory **66 passed**; run full suite
+  after v206 fix next. Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

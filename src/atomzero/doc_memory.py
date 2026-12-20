@@ -383,10 +383,15 @@ def dedupe_hits(hits: list[dict], limit: int | None = None,
     Long PDFs often repeat the same sentence in a header/footer or on adjacent
     pages. Showing three copies is noise, not stronger evidence.
     """
+    if limit is not None and limit <= 0:
+        return []
     selected = []
     seen_sets: list[set[str]] = []
+    seen_empty: set[str] = set()
     for hit in hits:
-        words = set(_query_terms(hit.get("chunk", "")))
+        chunk = hit.get("chunk", "")
+        words = set(_query_terms(chunk))
+        key = re.sub(r"\s+", " ", str(chunk or "")).strip().lower()
         duplicate = False
         if words:
             for previous in seen_sets:
@@ -394,10 +399,14 @@ def dedupe_hits(hits: list[dict], limit: int | None = None,
                 if union and len(words & previous) / len(union) >= threshold:
                     duplicate = True
                     break
+        else:
+            duplicate = key in seen_empty
         if duplicate:
             continue
         selected.append(hit)
         seen_sets.append(words)
+        if not words:
+            seen_empty.add(key)
         if limit is not None and len(selected) >= limit:
             break
     return selected
