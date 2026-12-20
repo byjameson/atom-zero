@@ -281,7 +281,7 @@
   `tests/test_skills.py` (65 collected); targeted skills+recipe regression
   **67 passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v210, v211, v212).**
+- **Queue: four packaged + validated + unrun gates (v210-v213).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
@@ -314,14 +314,24 @@
     rejects non-string queries (null/ints/floats/bools/lists/dicts/tuples)
     with `KnowledgeGapError` while preserving whitespace normalization,
     length/NUL checks, valid strings, dedupe/counting.
-  - Third validated audit candidate still unpacked (temp
-    `C:\Users\biris\AppData\Local\Temp\opencode\v211_audit`):
-    `weekly_reports_load_entry_validation` (`WeeklyReportArchive._load`
-    lines 38-54, bug line 54 silently drops non-dict entries; selector
-    `--replace-region src/atomzero/weekly_reports.py:WeeklyReportArchive._load:last_return`
-    or `lines:54:54`; base hidden 7 failed / 5 passed -> fixed 12 passed;
-    combined targeted fixed copy 44 passed). Package as v213 after v212 if
-    still unrun.
+  - `v213` `weekly_reports_load_entry_validation`, base `1fdf096a`, package
+    commit `40a252fd`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V213.md`, selector `--replace-region
+    src/atomzero/weekly_reports.py:WeeklyReportArchive._load:last_return`
+    (line 54 `return [item for item in data if isinstance(item, dict)]`).
+    `gate_loop --validate` `verdict: ok`: base hidden 7 failed / 5 passed,
+    reference hidden 12 passed, selector resolves `(54, 54)`, targeted
+    `tests/test_weekly_reports.py` **18 passed** (audit combined fixed copy
+    44 passed). Contract: `_load` rejects any non-object index entry with
+    `WeeklyReportError` without modifying the file, preserving valid object
+    entries, BOM/object-shape tolerance, empty/missing index handling,
+    invalid-JSON rejection.
+  - **v210 Colab runtime active (tab `356145775`, 2026-12-20):** fresh T4
+    connected, HF token injected into server-start cell, Run all confirmed
+    (2 Run anyway), setup running; waiting `HEALTH {"ok":true}` (0 URLError
+    so far) then insert cloudflared QUIC cell and run v210 via
+    `research/unattended_loop.py --gates cava_selfmaint_v210 --url <tunnel>/generate
+    --threshold 0 --max-failures 2 --out tmp/unattended_v210.json`.
 - **JEPA round2 subagent launched (RTX 3050, temp-only, session
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** freeze independent held-out
   paraphrase-lite query slice from frozen mirror (docs disjoint from 113
@@ -335,7 +345,7 @@
   subagent (do not start another local torch/GPU job until it finishes).
   Full suite after v208 fix: **3599 passed** (667.24 s); full suite after
   v209 fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
-  **67 passed**. v210-v212 validated and unrun.
+  **67 passed**. v210-v213 validated and unrun.
   Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
