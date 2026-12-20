@@ -354,7 +354,8 @@ def _event_fields(entry, index: int) -> dict:
     _reject_unknown(data, EVENT_KEYS, where)
 
     version = data.get("version")
-    if isinstance(version, bool) or version != VERSION:
+    if (isinstance(version, bool) or not isinstance(version, int)
+            or version != VERSION):
         raise ValueError(f"{where}.version must be {VERSION}")
 
     at = data.get("at")

@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 105/205.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 106/206.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -481,29 +481,43 @@
   `tests/test_tool_planner.py` (**31 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V227.md`. Task consumed; no capability
   claim.
+- `v228` (`escalation_event_version_integer`, base `2c76d1f2`, package
+  commit `1486cb25`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://tomorrow-tribes-rocket-boom.trycloudflare.com`, task 89.2 s,
+  calls 2, edit steps 1, `diff_lines: 15`, errors `[]`). Model returned
+  non-bool int version check rejecting float 1.0; baseline `4 passed / 3
+  failed` -> edit passed hidden `7 passed`, no repair. Reference fix applied
+  to `src/atomzero/escalation.py`; 7 hidden tests appended to
+  `tests/test_escalation.py` (**72 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V228.md`. Task consumed; no capability
+  claim.
 - **Queue: `v228` running on live endpoint; no unrun gates left after it.**
-  - `v228` `escalation_event_version_integer`, base `2c76d1f2`, package commit
-    `1486cb25`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V228.md`, selector
-    `--replace-region
-    src/atomzero/escalation.py:_event_fields:lines:356:358` (3 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 4 passed,
-    reference hidden 7 passed, selector `(356, 358)`, targeted
-    `tests/test_escalation.py` **65 passed**. Contract: require version
-    non-bool int equal to VERSION (reject float 1.0, bools, others ValueError),
-    preserving valid integer events/summaries/recording/CLI.
-- **Background active:** **v228 running** on the same live Colab T4 tab
-  `356145829` (endpoint
-  `https://tomorrow-tribes-rocket-boom.trycloudflare.com`, background shell
-  `sh_2958612e0001iDbiq82lfP1V5A`, log `tmp/unattended_v228.log`).
-  **JEPA round5 running** (subagent
+- **Queue: empty of packaged unrun gates.** Audit round 7 completed with three
+  validated candidates in temp `v229_audit` (not yet packaged; base current
+  HEAD after this commit):
+  - `priority_due_bucket_timezone` (`priority.py:score_task` lines 108-110,
+    normalize aware non-UTC now to UTC before due-date compare; base hidden
+    5 failed / 3 passed -> fixed 8 passed; targeted combined 98 passed;
+    selector `--replace-region src/atomzero/priority.py:score_task:lines:108:110`).
+  - `identity_router_single_message_dict` (`identity_router.py:_turns` lines
+    93-104, accept single message dict; base hidden 6 failed / 3 passed ->
+    fixed 9 passed; selector `--replace src/atomzero/identity_router.py:_turns`).
+  - `agent_session_plan_runs_limit` (`agent_runtime.py:AgentSession.plan_runs`
+    lines 227-232, return [] for limit <= 0; base hidden 4 failed / 4 passed
+    -> fixed 8 passed; selector `--replace-region
+    src/atomzero/agent_runtime.py:AgentSession.plan_runs:lines:227:232`).
+  Package as v229-v231.
+- **Background active:** **JEPA round5 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
-  training hybrid_idf seeds/variant with validation selection prereg);
-  **audit round 7 running** (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
-  `v229_audit`). Cumulative full suite through v218-v222 fixes: **3769 passed**
-  (613.57 s); full suite after v223-v225 fixes: **3803 passed** (651.14 s).
-  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222
-  **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**
-  passed. Run cumulative full suite after v226-v228 closures next.
+  training hybrid_idf seeds/variant with validation selection prereg).
+  Audit round 7 completed (3 candidates v229-v231 pending packaging).
+  Cumulative full suite through v218-v222 fixes: **3769 passed** (613.57 s);
+  full suite after v223-v225 fixes: **3803 passed** (651.14 s). Targeted after
+  v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
+  **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**
+  passed. v228 Colab runtime deleted (`Reconnect T4` shown after old tab
+  disappeared, reopened as tab `356145833`), tunnel verified HTTP 530, tab
+  closing. Run cumulative full suite after v226-v228 fixes next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
