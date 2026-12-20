@@ -143,9 +143,38 @@
   `tests/test_timeline.py` (**11 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V196.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** v197 CPU audit subagent is
-  running; on return package candidate against current HEAD, validate, fresh
-  Colab T4 run, record RESULT/tally/fix/tests/cleanup.
+- **Queue: `v197` packaged and validated, unrun.**
+  `doc_memory_sha_hex_validation`, base `d021c4ce`, package commit
+  `62a21792`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V197.md`, selector
+  `--replace-region
+  src/atomzero/doc_memory.py:DocMemory.find_by_content_sha:lines:1240:1242`
+  (complete statements; class method). Verified locally:
+  `gate_loop --validate` `verdict: ok` (base hidden 2 failed / 2 passed,
+  reference hidden 4 passed), selector span `(1240, 1242)`, targeted
+  `tests/test_doc_memory.py` + `tests/test_jepa_doc_memory.py` **56 passed**.
+  Contract: `find_by_content_sha` must reject 64-char non-hex strings with
+  `ValueError('sha must be a 64-character hex digest')` and match valid hex
+  case-insensitively, preserving valid/unknown/exclusion behavior. Next: run
+  on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF token, Run
+  all + confirm Run anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC
+  tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v197 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v197.json`); after result write RESULT, tally 94/175 or
+  95/175, apply `data/cava_selfmaint_v197/reference_patch.py` to
+  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
+  (54 -> 58 tests, doc_memory + jepa 56 -> 60), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v198 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v197_audit`):**
+  `contradictions.extract_claims` only scans capped first 5000 chunks
+  (`source_evidence` + chunks fallback needed; selector `--replace-region
+  src/atomzero/contradictions.py:extract_claims:lines:333:336` or `--replace`;
+  hidden `candidate1/hidden/test_t1.py`, base 2 failed / 3 passed, fixed
+  5 passed; targeted contradictions+claims 28 passed). Extra leads:
+  `calibrate.py` explicit `mapping={}` treated absent; `threshold_report`
+  rounded threshold vs unrounded acceptance mismatch.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v196 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v196 fix:
