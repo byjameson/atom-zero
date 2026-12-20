@@ -1,3 +1,57 @@
+# PAUSED 2026-12-21 (user going to sleep; resume tomorrow)
+
+- **Gate tally: 110/214.** Last committed product fixes through **v236**;
+  latest commit `0bf5fdfc` (v236 gate record). Working tree src/tests clean.
+- **v237 (`normalize_messages_top_level`, base `bf70df25`, package commit
+  `0da76617`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V237.md`, selector
+  `--replace-region src/atomzero/hf_backend.py:normalize_messages:lines:42:43`)
+  is STILL RUNNING / pending result** on Colab endpoint
+  `https://dressed-professional-tuning-summit.trycloudflare.com` (background
+  shell `sh_295c12876001HpaTtE3RoYnQxD`, log `tmp/unattended_v237.log`,
+  results dir `data/cava_selfmaint_v237/results/t1/` if finished). On resume:
+  check `tmp/unattended_v237.log` / `data/cava_selfmaint_v237/results/t1/result.json`;
+  if fail -> tally **110/215**, if pass -> **111/215**; apply
+  `data/cava_selfmaint_v237/reference_patch.py --repo .` to
+  `src/atomzero/hf_backend.py`; append 7 hidden tests from
+  `data/cava_selfmaint_v237/hidden/test_t1.py` to `tests/test_hf_backend.py`;
+  run `python -m pytest tests/test_hf_backend.py tests/test_hf_chat.py -q`
+  (pre-hidden targeted 10 passed); write
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V237.md`; update
+  `docs/UNATTENDED_LOOP_2026-12-15.md` + `docs/CONTINUE_HERE.md`; cleanup
+  Colab runtime (`Runtime` -> Disconnect and delete runtime -> Yes twice;
+  expect `Reconnect T4`; wait tunnel HTTP 530; close Colab tab `356145854` if
+  present; if tab gone but tunnel 200, reopen notebook and delete old runtime);
+  commit explicit paths. Queue after v237: empty.
+- **Cumulative full suite after v232-v234 fixes** was running at pause:
+  `tmp/full_tests_after_v234.log`, shell
+  `sh_295bd2f62001mOwYQqFlAdyKZw` (expected 3886 passed; earlier full suites:
+  3830 after v226-v228, 3855 after v229-v231). After v237 closure run another
+  cumulative full suite covering v235-v237 (expected **3909 passed**) and
+  record result.
+- **Audit round 10** running at pause: subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v238_audit` (`REPORT.md`/artifacts
+  there if finished). Package top candidates as v238+ with base current HEAD
+  after v237 closure, validate via `gate_loop --validate` + verify script,
+  commit package/prereg.
+- **Streamft audit** running at pause: subagent
+  `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit` (parent repo
+  `C:\Users\biris\Desktop\opencode\ai gelistir\streamft`, 103 tests
+  green baseline; temp-only, no parent edits). If candidates found, integrate
+  carefully in parent repo later (explicit paths only; never stage
+  `streamft/tmp/`).
+- **JEPA round5 result: NO-GO** (recorded in `docs/JEPA.md`); stop JEPA dense
+  integration work, keep lexical/BM25 primary; local GPU idle. Round3/4
+  recorded; no JEPA subagent active at pause.
+- **Chrome/browse:** user reconnected debugging bar; Colab tab `356145854`
+  existed at pause; unrelated Apple Developer tab `356145851` left untouched.
+- **Colab endpoint note:** tunnel URL
+  `https://dressed-professional-tuning-summit.trycloudflare.com` was healthy
+  for v232-v237 runs; runtime still active at pause for v237; must be
+  disconnected/deleted after v237 result.
+- **NVIDIA RTX 3050 idle**, no local torch jobs running.
+
+---
+
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
