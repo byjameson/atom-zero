@@ -357,6 +357,16 @@
   hybrid 340->336 (-4 slice 500). Still far below lexical (32/113 top1,
   69/113 recall@8); next JEPA: multi-seed + paraphrase-only ablation/cleaner
   generator; not integrated; no capability claims.
+  Robustness follow-up (`jepa_dense_aug\robustness`): paraphrase-lite seeds
+  0/1/2 dense top1 6/6/4 (mean 5.33 vs 3), recall@8 chunks 15/21/19 (mean
+  18.33 vs 10), distinct 16/21/19 (mean 18.67 vs 10; McNemar p not
+  significant); paraphrase-only seed0 top1 7, recall@8 23 (+13, nominal
+  p=.0106 only). Top1 hit sets disjoint across seeds, recall fixes mostly
+  seed-specific (only sem_080 common), slice-500 semantic lex-score hybrid
+  -4/-4/-3 for paraphrase-lite; paraphrase-only broad slice regressions
+  (semantic raw -16, semantic hybrid -9, literal raw -5). Direction
+  consistent, per-query noisy, not robust capability; next seeds/title-only
+  dose controls; not integrated; no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`

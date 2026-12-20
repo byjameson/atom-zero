@@ -1364,6 +1364,35 @@ lead, so paraphrase-only and multi-seed ablations are needed. First modest
 positive JEPA dense-recall signal; still far below lexical and not
 integrated; no capability claim.
 
+### Paraphrase-lite seeds and paraphrase-only ablation (2026-12-20)
+
+Robustness check on the same frozen 113-query benchmark; training runs
+sequential on RTX 3050 (239.5 s and 236.2 s for seeds 1/2; 243.1 s for
+paraphrase-only), generator stats/overlap verified. Paraphrase-lite seeds
+0/1/2 dense top-1 = 6/6/4 vs baseline 3 (mean 5.33, +2.33), recall@8 chunks
+15/21/19 vs 10 (mean 18.33, +8.33), distinct-source 16/21/19 vs 10 (mean
+18.67, +8.67); exact McNemar p top1 .508/1.0/.. (not significant), recall
+chunks .332/.052/.078 (distinct .238/.052/.078). Paraphrase-only seed 0
+(50% literal / 50% paraphrase, no title) gives top-1 7 (+4), recall@8
+chunks/distinct 23 (+13), McNemar p .289 top-1 and .0106 recall (nominal
+only, not Bonferroni-safe; 18 fixed / 5 broken). Caveats: top-1 hit sets
+are pairwise disjoint across seeds and all 3 paraphrase-lite seeds break all
+3 baseline top-1 hits; recall fixes are mostly seed-specific (only `sem_080`
+newly recalled in all 3 seeds; 32 fixes in exactly 1 seed; pairwise Jaccard
+0.08-0.21); median source rank 138 -> 72/71/70 (paraphrase-lite seeds) / 53
+(paraphrase-only); union lexical-top8+dense-top8 recall 72 -> 74/75/77/74;
+lexical-absent 44 dense top-8 recovery 3 -> 5/6/8/5. Standard slices
+(/360): paraphrase-lite seeds literal raw 280 -> 284/282/285, literal
+lex-score hybrid 303 -> 309/303/301, semantic raw 341 -> 341/340/342,
+semantic lex-score hybrid 340 -> 336/336/337 (all lose slice 500 56 ->
+52/52/53); paraphrase-only regresses broad slices (literal raw 275 -5,
+semantic raw 325 -16, semantic lex-score hybrid 331 -9). Verdict:
+aggregate dense recall direction is consistent across seeds and the
+paraphrase-only ablation supports paraphrase-lite as the driver, but the
+gain is noisy/per-query unstable and not a robust capability; further seeds,
+title-only/dose controls and slice trade-off accounting needed; not
+integrated.
+
 ### Learned lexical-channel prototype (2026-12-20)
 
 Temp `LexChannelJEPA` (`lexchan_jepa_lib.py`, `train_jepa_lexchan.py`,
