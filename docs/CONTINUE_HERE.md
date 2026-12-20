@@ -198,7 +198,7 @@
   claim.
 - **Queue: `v202` packaged and validated, unrun.**
   `conversation_memory_lexical_no_match_fallback`, base `ed179270`, package
-  commit pending-next, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V202.md`,
+  commit `f4a0731f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V202.md`,
   selector `--replace-region
   src/atomzero/conversation_memory.py:ConversationMemory.search:lines:455:481`
   (complete try/except+if block). Verified locally: `gate_loop --validate`
