@@ -217,22 +217,35 @@
   `src/atomzero/improvement.py`; 7 hidden tests added to
   `tests/test_improvement.py` (**140 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V203.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v204
-  `calibrate.recommend_threshold` invalid `target_precision`/`min_recall`
-  bounds (temp `C:\Users\biris\AppData\Local\Temp\opencode\v203_audit`):
-  non-numeric/None TypeError, NaN/inf silently unmatched, out-of-range values
-  accepted; selector `--replace-region
-  src/atomzero/calibrate.py:recommend_threshold:219:222`; hidden tests
-  base 23 failed / 4 passed, fixed 27 passed, existing calibrate 51 passed.
-  Package against current HEAD after v203 fix commit, prereg, validate,
-  fresh Colab T4 run.
-- **Endpoint cleanup:** v203 runtime disconnected/deleted (`Reconnect T4`
-  shown); tab closed; tunnel 530 verification pending repeat (first poll still
-  200). No local GPU job running except JEPA dense-augmentation subagent
-  (check nvidia-smi before next GPU job). Full suite after v202 test
-  adaptation: **3520 passed** (595.35 s); targeted after v203 fix
-  `tests/test_improvement.py` **140 passed**; run full suite after v203 fix
-  next. Agent selector line-rebase fix `d0148506`
+- **Queue: `v204` packaged and validated, unrun.**
+  `calibrate_recommend_threshold_bounds`, base `ae2d377a`, package commit
+  `6219ff69`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V204.md`, selector
+  `--replace-region
+  src/atomzero/calibrate.py:recommend_threshold:lines:219:222` (complete
+  score/label/mapping statements). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 23 failed / 4 passed, reference hidden 27
+  passed), selector span `(219, 222)`, targeted `tests/test_calibrate.py`
+  **51 passed**. Contract: reject non-numeric/bool/non-finite/out-of-range
+  target_precision/min_recall with ValueError (via calibrate_file/CLI too),
+  accept valid numeric/numeric-string bounds 0..1, preserve recommendation,
+  mapping validation, length/empty errors. Next: run on fresh Colab T4 via
+  main Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
+  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v204 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v204.json`); after result write RESULT, tally 98/182 or
+  99/182, apply `data/cava_selfmaint_v204/reference_patch.py` to
+  `src/atomzero/calibrate.py` + hidden tests in `tests/test_calibrate.py`
+  (51 -> 78 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v204; launch a new audit to refill.
+- **Endpoint cleanup:** v203 runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed. JEPA dense-augmentation subagent may be
+  using local GPU (check nvidia-smi before next GPU job). Full suite after
+  v202 test adaptation: **3520 passed** (595.35 s); targeted after v203 fix
+  `tests/test_improvement.py` **140 passed**; full suite after v203 fix
+  running in background. Agent selector line-rebase fix `d0148506`
   (`_shift_pending_line_selectors` + tests) committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
