@@ -358,9 +358,9 @@
   appended to `tests/test_teacher_notes_provenance.py` (**18 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V216.md`. Task consumed; no
   capability claim.
-- **Queue: three packaged + validated + unrun gates (v217-v219).** From
-  third audit round (temp `v217_audit`); run sequentially on fresh Colab T4
-  after reopening runtime.
+- **Queue: `v217` running; `v218`-`v220` packaged + validated, unrun.**
+  From third/fourth audit rounds; run sequentially on the live Colab T4 tab
+  `356145802`.
   - `v217` `answerability_profile_finite_values`, base `3901b336`, package
     commit `42184a43`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V217.md`,
     selector `--replace-region
@@ -390,11 +390,34 @@
     accept only actual int values in 1..5; reject bools, floats, numeric
     strings, None with ResearchQueueError without writing queue item,
     preserving valid integer pages/range errors.
-- **Background active:** audit round 4 (v220+ candidates) running (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v220_audit`). Cumulative full suite
-  after v212-v216 fixes: **3692 passed** (599.21 s). No Colab runtime active
-  yet; v217 fresh Colab T4 runtime is loading in tab `356145792` (HF token
-  injected, Run all confirmed, waiting for `HEALTH`).
+  - `v220` `scoreboard_stamp_timestamp_validation`, base `c6d63c3f`, package
+    commit `c4b090fe`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V220.md`,
+    selector `--replace src/atomzero/scoreboard.py:_stamp` (whole 7-line
+    function). `gate_loop --validate` `verdict: ok`: base hidden 9 failed /
+    3 passed, reference hidden 12 passed, targeted `tests/test_scoreboard.py`
+    **40 passed** (audit combined fixed copy 73 passed). Contract: `_stamp`
+    accepts only None, datetime (naive UTC), valid ISO-8601 strings; rejects
+    other/falsy non-timestamps/invalid ISO with ValueError without appending
+    to runs, preserving valid timestamp formatting and record validation.
+    Remaining audit round 4 candidates in temp `v220_audit`:
+    `tool_registry_entry_type_validation` (`_validate_entry` lines 27-61,
+    str/int coercion + raw TypeError/ValueError; base 11f/4p -> fixed 15p;
+    patch1/hidden1) and `jobs_reserved_device_path_validation`
+    (`_safe_relative_name` lines 50-62, Windows reserved device names; base
+    10f/3p -> fixed 13p; patch3/hidden3); combined targeted 73 passed.
+- **Background active:** **v217 running** on fresh Colab T4 tab `356145802`
+  (endpoint `https://deadline-taught-patrick-efforts.trycloudflare.com`,
+  tunnel `/health` 200, background shell `sh_29533566d001Dm48z7lYvhVZId`,
+  log `tmp/unattended_v217.log`). Cumulative full suite after v212-v216
+  fixes: **3692 passed** (599.21 s). Audit round 4 completed (3 candidates,
+  scoreboard packed as v220; tool_registry/jobs remain unpacked in temp
+  `v220_audit`). **JEPA round4 running** (subagent
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active
+  ~951 MiB/9% observed; do not start another local torch/GPU job until done):
+  diagnosis + new objective/hard-negative/chunk-supervision + refusal-safe
+  hybrid, frozen test sets unchanged. Also old tab `356145792` disappeared
+  while loading (no runtime started); fresh tab `356145802` auto-connected,
+  token injected, Run all confirmed.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
