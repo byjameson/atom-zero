@@ -1035,7 +1035,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`doc_memory_sha_hex_validation`) passed (1/1): **95/175**. v198
 (`contradictions_extract_claims_late_source`) failed (0/1): **95/176**. v199
 (`calibrate_threshold_precision`) passed (1/1): **96/177**. v200
-(`calibrate_explicit_falsy_mapping`) failed (0/1): **96/178**.
+(`calibrate_explicit_falsy_mapping`) failed (0/1): **96/178**. v201
+(`skills_provider_empty_exception`) failed (0/1): **96/179**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

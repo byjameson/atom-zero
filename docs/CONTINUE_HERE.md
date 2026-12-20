@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 96/178.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 96/179.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -185,44 +185,36 @@
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V200.md`. Task consumed; no capability
   claim. Lesson: multi-target line selectors in one file need line-count
   preserving replacements or stable `find`/`--replace` selectors.
-- **Queue: `v201` packaged and validated, unrun.**
-  `skills_provider_empty_exception`, base `d0148506`, package commit
-  `72d736c7`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V201.md`, selector
-  `--replace-region src/atomzero/skills.py:execute_skill:lines:228:229`
-  (complete return statement). Verified locally: `gate_loop --validate`
-  `verdict: ok` (base hidden 6 failed / 3 passed, reference hidden 9 passed),
-  selector span `(228, 229)`, targeted `tests/test_skills.py` **24 passed**.
-  Contract: turn every provider generator exception into a truthy
-  `provider_error` (exception class name fallback for empty str(exc)) so
-  `_emit`/`execute_chain`/CLI report failure while success/templates/missing
-  provider/empty answer stay unchanged. Next: run on fresh Colab T4 via main
-  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
-  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v201 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v201.json`); after result write RESULT, tally 96/179 or
-  97/179, apply `data/cava_selfmaint_v201/reference_patch.py` to
-  `src/atomzero/skills.py` + hidden tests in `tests/test_skills.py`
-  (24 -> 33 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidate for v202 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v201_audit`):**
-  `ConversationMemory.search` lexical FTS no-match falls back to latest
-  records (`elif not rows:` treats every empty result as FTS failure); add
-  `fts_failed` flag set only on `sqlite3.OperationalError`; selector
-  `--replace-region
+- `v201` (`skills_provider_empty_exception`, base `d0148506`, package
+  commit `72d736c7`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://naples-christmas-related-leone.trycloudflare.com`, task 320.9 s,
+  calls 2, edit steps 2, `diff_lines: 0`). First model request hit a read
+  timeout (`/health` still 200); repair returned fence-only empty blocks
+  (`ValueError: empty region block`); baseline/final hidden `3 passed /
+  6 failed`. Reference fix (`failure = str(exc) or type(exc).__name__`)
+  applied to `src/atomzero/skills.py`; 9 hidden tests added to
+  `tests/test_skills.py` (**33 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V201.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** Next is backup candidate v202
+  `ConversationMemory.search` lexical no-match (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v201_audit`):
+  `elif not rows:` treats every empty FTS result as failure and falls back to
+  latest unrelated records; add `fts_failed` flag only on
+  `sqlite3.OperationalError`; selector `--replace-region
   src/atomzero/conversation_memory.py:ConversationMemory.search:lines:455:481`
-  (complete try/except+if block, span verified); hidden test `B.../
-  hidden/test_t1.py` (base 2 failed / 3 passed, fixed 5 passed; existing
-  conversation_memory 34 + cava_agent 19 passed). Needs new base + prereg +
-  validate.
+  (complete try/except+if block, span verified), hidden
+  `B_conversation_memory_lexical_no_match/hidden/test_t1.py` (base 2 failed /
+  3 passed, fixed 5 passed; existing conversation_memory 34 + cava_agent 19
+  passed). Package against current HEAD after v201 fix commit, prereg,
+  validate, fresh Colab T4 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v200 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v199 fix:
-  **3494 passed** (581.56 s); targeted after v200 fix
-  `tests/test_calibrate.py` **51 passed**; run full suite after v200 fix
-  next.
+  (`Reconnect T4` shown); v201 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v200 fix:
+  **3504 passed** (582.13 s); targeted after v201 fix
+  `tests/test_skills.py` **33 passed**; run full suite after v201 fix next.
+  Agent selector line-rebase fix `d0148506`
+  (`_shift_pending_line_selectors` + tests) committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

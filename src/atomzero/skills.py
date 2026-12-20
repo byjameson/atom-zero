@@ -225,8 +225,9 @@ def execute_skill(skill: dict, query: str, docs=None,
     try:
         answer = generator(prompt)
     except Exception as exc:
-        return {"reply": f"Skill provider failed: {exc}", "provider_error":
-                str(exc), **base}
+        failure = str(exc) or type(exc).__name__
+        return {"reply": f"Skill provider failed: {failure}",
+                "provider_error": failure, **base}
     if not answer:
         return {"reply": f"Skill '{skill['name']}' returned no answer.",
                 **base}
