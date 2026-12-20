@@ -5,10 +5,10 @@
 - **v237 (`normalize_messages_top_level`, base `bf70df25`, package commit
   `0da76617`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V237.md`, selector
   `--replace-region src/atomzero/hf_backend.py:normalize_messages:lines:42:43`)
-  is STILL RUNNING / pending result** on Colab endpoint
-  `https://dressed-professional-tuning-summit.trycloudflare.com` (background
-  shell `sh_295c12876001HpaTtE3RoYnQxD`, log `tmp/unattended_v237.log`,
-  results dir `data/cava_selfmaint_v237/results/t1/` if finished). On resume:
+  FAILED 0/1** (background notification arrived after pause: calls 3, task
+  elapsed 204.9 s, wall 225.8 s; log `tmp/unattended_v237.log`, results
+  `data/cava_selfmaint_v237/results/t1/`); closure NOT yet done. Tally will
+  become **110/215**. On resume:
   check `tmp/unattended_v237.log` / `data/cava_selfmaint_v237/results/t1/result.json`;
   if fail -> tally **110/215**, if pass -> **111/215**; apply
   `data/cava_selfmaint_v237/reference_patch.py --repo .` to
