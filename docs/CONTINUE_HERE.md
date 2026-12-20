@@ -556,9 +556,8 @@
 - **Background active:** no Colab runtime active (v231 runtime deleted;
   tunnel HTTP 530; tab closed). Cumulative full suite through v223-v225 fixes:
   **3803 passed** (651.14 s); full suite after v226-v228 fixes: **3830 passed**
-  (641.55 s); full suite after v229-v231 fixes running
-  (`tmp/full_tests_after_v231.log`, shell
-  `sh_295a2a9bb0011RK1B3SIAQl9P4`). Targeted after v218 fix **28**, v219
+  (641.55 s); full suite after v229-v231 fixes: **3855 passed** (586.62 s).
+  Targeted after v218 fix **28**, v219
   **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
   v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
   **30**, v231 **73** passed. JEPA round5 completed NO-GO (docs/JEPA.md);
