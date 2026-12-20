@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 101/188.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 102/189.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -292,22 +292,21 @@
   `tests/test_doc_memory.py` (**71 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V210.md`. Task consumed; no capability
   claim.
-- **Queue: four packaged + validated + unrun gates (v211-v214).**
+- `v211` (`memory_ledger_read_limit`, base `3620313b`, package commit
+  `4b4a282f`) **passed 1/1** on fresh Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 89.7 s,
+  calls 2, edit steps 1, `diff_lines: 13`, errors `[]`). Model replacement
+  statements added `limit = int(limit)`, early `if limit <= 0: return []`,
+  and `entries[-limit:][::-1]`; baseline `5 passed / 6 failed` -> edit passed
+  hidden `11 passed`, no repair. Reference fix applied to
+  `src/atomzero/memory_ledger.py`; 11 hidden tests appended to
+  `tests/test_memory_ledger.py` (**30 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V211.md`. Task consumed; no capability
+  claim.
+- **Queue: three packaged + validated + unrun gates (v212-v214).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v211` `memory_ledger_read_limit`, base `3620313b` (includes v209 fix),
-    package commit `4b4a282f`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V211.md`, selector `--replace-region
-    src/atomzero/memory_ledger.py:MemoryLedger.read:last_return` (line 112
-    `return entries[-max(1, int(limit)):][::-1]`). `gate_loop --validate`
-    `verdict: ok`: base hidden 6 failed / 5 passed, reference hidden 11
-    passed, selector resolves `(112, 112)` exact return line, targeted
-    `tests/test_memory_ledger.py` **19 passed** (audit combined
-    memory_ledger+knowledge_gaps+weekly_reports fixed copy 44 passed).
-    Contract: `MemoryLedger.read` returns `[]` for `limit <= 0` (including
-    with `op`/`scope` filters) while preserving newest-first ordering,
-    positive/default limits, filtering, malformed-line validation.
   - `v212` `knowledge_gaps_clean_query_type`, base `4b4a282f`, package commit
     `39cb268f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V212.md`, selector
     `--replace src/atomzero/knowledge_gaps.py:_clean_query` (whole 9-line
@@ -375,12 +374,14 @@
   suite after v208 fix: **3599 passed** (667.24 s); full suite after v209
   fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
   **67 passed**; targeted after v210 fix `tests/test_doc_memory.py` **71
-  passed**; full suite after v210 fix: **3619 passed** (606.95 s). v211 is
-  running on fresh Colab T4 tab `356145779` (endpoint
-  `https://banners-high-upper-receptor.trycloudflare.com`, tunnel `/health`
-  200, background shell `sh_294f9b425001Nq8GBJDt7PqiR7`, log
-  `tmp/unattended_v211.log`); v212-v214 validated and unrun. Agent selector
-  line-rebase fix `d0148506` committed.
+  passed**; full suite after v210 fix: **3619 passed** (606.95 s); targeted
+  after v211 fix `tests/test_memory_ledger.py` **30 passed**; run full suite
+  after v211 fix next. v212 is running on the SAME live Colab T4 tab
+  `356145779` (endpoint
+  `https://banners-high-upper-receptor.trycloudflare.com`, background shell
+  `sh_294fba8d1001X45OTgixjZMW2R`, log `tmp/unattended_v212.log`);
+  v213-v214 validated and unrun. Agent selector line-rebase fix `d0148506`
+  committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

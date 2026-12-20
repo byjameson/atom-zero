@@ -109,7 +109,10 @@ class MemoryLedger:
             if scope and event.get("scope") != scope:
                 continue
             entries.append(event)
-        return entries[-max(1, int(limit)):][::-1]
+        limit = int(limit)
+        if limit <= 0:
+            return []
+        return entries[-limit:][::-1]
 
     def verify(self) -> dict:
         errors = []
