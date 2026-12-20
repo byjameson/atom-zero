@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 94/173.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 94/174.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -131,35 +131,26 @@
   `tests/test_doc_memory.py` (**54 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V195.md`. Task consumed; no capability
   claim.
-- **Queue: `v196` packaged and validated, unrun.**
-  `timeline_long_source_scan`, base `89a35c20`, package commit
-  `be4a108d`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V196.md`, selector
-  `--replace-region src/atomzero/timeline.py:extract_timeline:lines:58:60`
-  (complete statements). Verified locally: `gate_loop --validate`
-  `verdict: ok` (base hidden 1 failed / 3 passed, reference hidden 4 passed),
-  selector span `(58, 60)`, targeted `tests/test_timeline.py` **7 passed**.
-  Contract: `extract_timeline(source=...)` must scan source-specific evidence
-  (source_evidence + matching chunks, deduped) rather than only capped first
-  5000 global chunks, so an indexed source after that page still yields dated
-  events while missing sources still raise SourceNotFound and short-source
-  behavior is unchanged. Next: run on fresh Colab T4 via main Chrome
-  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
-  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v196 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v196.json`); after result write RESULT, tally 94/174 or
-  95/174, apply `data/cava_selfmaint_v196/reference_patch.py` to
-  `src/atomzero/timeline.py` + hidden tests in `tests/test_timeline.py`
-  (7 -> 11 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v196; run a new audit to refill.
+- `v196` (`timeline_long_source_scan`, base `89a35c20`, package commit
+  `be4a108d`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://characters-stickers-beach-remained.trycloudflare.com`, task
+  241.9 s, calls 3, edits 2, `diff_lines: 31`). First model region edit
+  applied a 31-line change but hidden moved from baseline 3 passed / 1 failed
+  to 2 passed / 2 failed; repair returned empty fence-only blocks
+  (`ValueError: empty region block`); final hidden `2 passed / 2 failed`.
+  Reference fix (source-specific evidence fallback for `extract_timeline`)
+  applied to `src/atomzero/timeline.py`; 4 hidden tests added to
+  `tests/test_timeline.py` (**11 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V196.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** v197 CPU audit subagent is
+  running; on return package candidate against current HEAD, validate, fresh
+  Colab T4 run, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v195 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v194 fix:
-  **3471 passed** (582.95 s); targeted after v195 fix
-  `tests/test_doc_memory.py` **54 passed**; run full suite after v195 fix
-  next.
+  (`Reconnect T4` shown); v196 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v195 fix:
+  **3476 passed** (606.91 s); targeted after v196 fix
+  `tests/test_timeline.py` **11 passed**; run full suite after v196 fix next.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
