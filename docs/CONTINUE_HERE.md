@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 95/176.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 96/177.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -163,40 +163,32 @@
   `tests/test_contradictions.py` (contradictions+claims **33 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V198.md`. Task consumed; no
   capability claim.
-- **Queue: `v199` packaged and validated, unrun.**
-  `calibrate_threshold_precision`, base `e28ad768`, package commit
-  `6b3f8e12`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V199.md`, selector
-  `--replace-region src/atomzero/calibrate.py:threshold_report:lines:204:210`
-  (complete return statement). Verified locally: `gate_loop --validate`
-  `verdict: ok` (base hidden 3 failed / 2 passed, reference hidden 5 passed),
-  selector span `(204, 210)`, targeted `tests/test_calibrate.py` **36
-  passed**. Contract: `threshold_report` returns exact threshold used for
-  acceptance evaluation so reported threshold (including via
-  `recommend_threshold`/`calibrate_file`) reproduces accepted/true_positive/
-  precision/recall when reapplied. Next: run on fresh Colab T4 via main
-  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
-  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v199 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v199.json`); after result write RESULT, tally 95/177 or
-  96/177, apply `data/cava_selfmaint_v199/reference_patch.py` to
-  `src/atomzero/calibrate.py` + hidden tests in `tests/test_calibrate.py`
-  (36 -> 41 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidate for v200 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v199_audit`):**
-  explicit falsy mapping `{}` treated as absent in `calibrate.metrics`,
-  `threshold_report`, `recommend_threshold` (`mapping or fit_isotonic` ->
-  only `mapping is None` fits); three `--replace-region` targets lines 153,
-  195, 219; `reference_patch_v199_A.py`, hidden
+- `v199` (`calibrate_threshold_precision`, base `e28ad768`, package commit
+  `6b3f8e12`) **passed 1/1** on a fresh Colab T4 endpoint
+  (`https://repository-keywords-yea-committed.trycloudflare.com`, task
+  72.7 s, calls 2, edits 1, `diff_lines: 13`, errors `[]`; baseline hidden
+  `2 passed / 3 failed`, edit passed and hidden 5/5 passed on first attempt).
+  Reference fix (`float(threshold)` instead of rounded 4-decimal threshold)
+  applied to `src/atomzero/calibrate.py`; 5 hidden tests added to
+  `tests/test_calibrate.py` (**41 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V199.md`. Task consumed.
+- **Queue: empty of packaged unrun gates.** Next is backup candidate v200
+  explicit falsy mapping (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v199_audit`):
+  `metrics` line 153, `threshold_report` line 195, `recommend_threshold`
+  line 219 in `src/atomzero/calibrate.py` each use `mapping = mapping or
+  fit_isotonic(...)`, so explicit `{}`/falsy non-dict is silently fitted
+  instead of rejected; patch `reference_patch_v199_A.py`, hidden
   `test_v199_calibrate_empty_mapping.py` (base 5 failed / 5 passed, fixed 46
-  with existing calibrate tests). Needs new base commit + prereg + validate.
+  with existing calibrate tests; selectors are three `--replace-region`
+  targets lines 153/195/219). Package against current HEAD after v199 fix
+  commit, prereg, validate, fresh Colab run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v198 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v197 fix:
-  **3484 passed** (605.45 s); targeted after v198 fix
-  contradictions+claims **33 passed**; run full suite after v198 fix next.
+  (`Reconnect T4` shown); v199 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v198 fix:
+  **3489 passed** (573.55 s); targeted after v199 fix
+  `tests/test_calibrate.py` **41 passed**; run full suite after v199 fix
+  next.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

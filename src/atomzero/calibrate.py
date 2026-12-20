@@ -202,7 +202,7 @@ def threshold_report(scores, labels, mapping=None,
     precision = (true_positive / len(accepted)) if accepted else 0.0
     recall = (true_positive / positives) if positives else 0.0
     return {
-        "threshold": round(float(threshold), 4),
+        "threshold": float(threshold),
         "accepted": len(accepted),
         "true_positive": true_positive,
         "precision": round(precision, 4),
