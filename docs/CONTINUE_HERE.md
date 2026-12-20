@@ -52,14 +52,39 @@
   syntactically complete statement/if-block (e.g. `lines:984:995` including
   the full `return {...}` dictionary), never a header that leaves braces
   open.
-- **Queue: empty of packaged unrun gates.** A v189 audit subagent is running
-  to refill candidates; check its report before packaging the next gate.
+- **Queue: `v189` packaged and validated, unrun.**
+  `skills_boolean_skill_error`, base `52028ed9`, package commit `4b243e87`,
+  prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V189.md`, selector `--replace
+  src/atomzero/skills.py:_boolean`. Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 3 failed / 1 passed, reference hidden 4 passed),
+  targeted `tests/test_skills.py` **20 passed**. Contract: invalid boolean
+  values in skill/recipe JSON must raise `SkillError` from
+  `SkillRegistry.from_dir` / `ChainRecipeRegistry.from_skills_dir` and make
+  the skills CLI return exit 1 with JSON error, while valid string booleans
+  and existing validation ValueError behavior stay intact. Next: run on
+  fresh Colab T4 via main Chrome `tools.browse.*` (inject HF token, Run all
+  + confirm Run anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC
+  tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v189 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v189.json`); after result write RESULT, tally 91/167 or
+  92/167, apply `data/cava_selfmaint_v189/reference_patch.py` to
+  `src/atomzero/skills.py` + hidden tests in `tests/test_skills.py`
+  (20 -> 24 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v190 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v189_audit`):**
+  `agent_runner._packet` accepts empty/blank or `~` `allowed_files` entries
+  (`Path("")` becomes `.`, bypassing blank check; no `~` guard) —
+  `reference_patch_agent_packet.py`, hidden `test_agent_packet_t1.py` (base
+  4 failed / 2 passed, fixed 6 passed; `tests/test_agent_runner.py` 46
+  passed), top-level selector `--replace src/atomzero/agent_runner.py:_packet`
+  (lines 67-91). Needs new base commit + prereg + validate before v190 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v188 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running (JEPA training finished). Full
-  suite after v187/DocMemory fixes (before v188 fix): **3423 passed**
-  (618.90 s); targeted after v188 fix **67 passed**; run full suite again
-  before/with next gate if feasible.
+  (`tabs: []`); local GPU used by JEPA token/slot late-interaction prototype
+  subagent (check nvidia-smi before any other GPU job). Full suite after v188
+  fix: **3426 passed** (613.41 s).
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
