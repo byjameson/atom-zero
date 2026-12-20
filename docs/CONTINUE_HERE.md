@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 107/207.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 108/208.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -502,18 +502,19 @@
   `tests/test_priority.py` (**20 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V229.md`. Task consumed; no capability
   claim.
-- **Queue: `v230` running on live endpoint; `v231` packaged + validated, unrun.** From audit
+- `v230` (`identity_router_single_message_dict`, base `bf8d1014`, package
+  commit `e92354ad`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://category-menu-constantly-normal.trycloudflare.com`, task 102.0 s,
+  calls 2, edit steps 1, `diff_lines: 13`, errors `[]`). Model module-shaped
+  snippet wrapped single dict as [messages]; baseline `3 passed / 6 failed`
+  -> edit passed hidden `9 passed`, no repair. Reference fix applied to
+  `src/atomzero/identity_router.py`; 9 hidden tests appended to
+  `tests/test_identity_router.py` (**30 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V230.md`. Task consumed; no capability
+  claim.
+- **Queue: `v231` running on live endpoint; no unrun gates left after it.** From audit
   round 7 (temp `v229_audit`); run sequentially on live Colab T4 tab
   `356145837` loading for v229.
-  - `v230` `identity_router_single_message_dict`, base `bf8d1014`, package
-    commit `e92354ad`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V230.md`, selector `--replace
-    src/atomzero/identity_router.py:_turns` (whole 12-line function).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 3 passed,
-    reference hidden 9 passed, targeted `tests/test_identity_router.py`
-    **21 passed**. Contract: accept single message mapping as one-item message
-    list extracting user content; preserve string/list inputs, assistant-turn
-    filtering, follow-up context, identity answers.
   - `v231` `agent_session_plan_runs_limit`, base `e92354ad`, package commit
     `338b2c60`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V231.md`, selector
     `--replace-region
@@ -524,17 +525,17 @@
     (audit combined fixed copy 98 passed). Contract: return [] for limit <= 0,
     preserve positive limits newest-first cap 20, default, non-list store
     handling, dict-only filtering, deep-copied results.
-- **Background active:** **v230 running** on the same live Colab T4 tab
+- **Background active:** **v231 running** on the same live Colab T4 tab
   `356145837` (endpoint
   `https://category-menu-constantly-normal.trycloudflare.com`, background
-  shell `sh_2959cb0fc00142DRK2uyWblpWo`, log `tmp/unattended_v230.log`).
+  shell `sh_2959ebbd20017TpvGQQzU5EykA`, log `tmp/unattended_v231.log`).
   Cumulative full suite through v223-v225 fixes: **3803 passed** (651.14 s);
   full suite after v226-v228 fixes: **3830 passed** (641.55 s). Targeted after
   v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
   **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
-  v229 **20** passed. JEPA round5 completed NO-GO; local GPU idle. Audit
-  round 8 running (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
-  `v232_audit`). Run cumulative full suite after v229+ closures next.
+  v229 **20**, v230 **30** passed. JEPA round5 completed NO-GO; local GPU
+  idle. Audit round 8 running (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
+  `v232_audit`). Run cumulative full suite after v229-v231 closures next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
