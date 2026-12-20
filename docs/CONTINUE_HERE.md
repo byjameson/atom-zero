@@ -1,50 +1,74 @@
 # Continue here - 2026-12-20 session state
 
-## Stop point (2026-12-20, before PC shutdown)
-- **Gate tally: 91/163.** `v185` (`relations_long_source_scan`, base
-  `5eddd2cf`, package `87f5572c`) ran on a fresh Colab T4 endpoint and
-  failed **0/1** (task 285.7 s, calls 3, edits 2, `diff_lines: 0`): baseline
-  hidden `1 passed / 1 failed`; both edit and repair failed edit parsing
-  with `ValueError: no fenced block with the requested function`; final
-  hidden stayed `1 passed / 1 failed`. Reference fix (supplement
-  `source_evidence(limit=50)` with matching `docs.chunks(5000)` rows deduped
-  by source/page/section/chunk) is applied to `src/atomzero/relations.py`;
-  the two hidden tests are added to `tests/test_relations.py` (10 passed);
-  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V185.md`. Task consumed; no
-  capability claim.
-- **Queue: only `v186` remains, unrun.** `proactive_build_candidate_ack`,
-  base `9e1161e4`, package `8820f074`, verified locally (base hidden
-  1 failed / 1 passed, reference 2 passed, `tests/test_proactive.py`
-  27 passed, `gate_loop --validate` `verdict: ok`). Next session: open a
-  fresh Colab T4 via main Chrome `tools.browse.*`, inject HF token in server
-  cells, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
-  cloudflared QUIC tunnel cell (`http://127.0.0.1:8000`), poll `/health` 200,
-  then run `research/unattended_loop.py --gates cava_selfmaint_v186 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v186.json`; after result do RESULT doc, tally 91/164 or
-  92/164, reference fix in `src/atomzero/proactive.py` + hidden tests in
-  `tests/test_proactive.py`, cleanup runtime (`Runtime` -> `Disconnect and
-  delete runtime` -> `Yes`, wait for `Reconnect T4` and tunnel HTTP 530,
-  close tab), commit explicit paths.
-- **No Colab runtime/tunnel open at stop point** (runtime deleted, tab to be
-  closed; no local GPU job running; no vast.ai instance opened this session).
+## Current state (2026-12-20, active session)
+- **Gate tally: 91/164.** `v185` (`relations_long_source_scan`, base
+  `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
+  edits 2, `diff_lines: 0`; both edits failed edit parsing with
+  `ValueError: no fenced block with the requested function`; baseline/final
+  hidden `1 passed / 1 failed`). Reference fix applied to
+  `src/atomzero/relations.py`; two hidden tests added to
+  `tests/test_relations.py` (10 passed); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V185.md`. Task consumed.
+- `v186` (`proactive_build_candidate_ack`, base `9e1161e4`, package
+  `8820f074`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://truth-net-terms-hawaiian.trycloudflare.com`, task 289.9 s,
+  calls 3, edits 2, `diff_lines: 0`; both edit/repair rejected by shape
+  guard `return paths decreased (9 -> 1); final return/raise removed`;
+  baseline/final hidden `1 passed / 1 failed`). Reference fix applied to
+  `src/atomzero/proactive.py` (record check-in reason in `state["pending"]`
+  inside `build_candidate`); two hidden tests added to
+  `tests/test_proactive.py` (**29 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V186.md`. Task consumed; no capability
+  claim. Full suite before v186 fix was **3417 passed** (604.16 s); rerun
+  full suite after fix as feasible.
+- **Queue:** no packaged unrun gate yet. Two verified candidates for `v187`
+  from audit subagent (temp root
+  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates`):
+  - Candidate A (preferred): `conversation_memory.ConversationMemory.add_record`
+    same-key merge does not persist incoming `value` or refresh FTS row;
+    probe/patch `patch_A.py`, hidden tests
+    `hidden\test_conversation_memory_value_loss.py` (base 2 failed / 1 passed,
+    fixed 3 passed; existing targeted 43 + 19 + 9 passed). Contract: persist
+    incoming value and refresh FTS on same-key merge while preserving
+    evidence/tag/confidence merge.
+  - Candidate B: `doc_memory.DocMemory.add_file_result` dedupe branch leaves
+    stale indexed source when synced file becomes duplicate; probe/patch
+    `patch_B.py`, hidden tests
+    `hidden\test_doc_memory_sync_stale_duplicate.py` (base 2 failed /
+    1 passed, fixed 3 passed; targeted 77 passed).
+  Next: package one candidate (e.g. A) as `data/cava_selfmaint_v187` against
+  current HEAD, verify base hidden fail/ref pass + `gate_loop --validate`
+  `verdict: ok`, run on fresh Colab T4 via main Chrome `tools.browse.*`
+  (inject HF token, Run all + confirm Run anyway, health wait, cloudflared
+  QUIC tunnel cell, `/health` 200, `unattended_loop.py --gates
+  cava_selfmaint_v187 --url <tunnel>/generate --threshold 0 --max-failures
+  2`), then RESULT/tally/fix/tests/cleanup.
+- **Endpoint cleanup:** v186 runtime was disconnected/deleted in Colab
+  (`Reconnect T4` shown); tunnel HTTP 530/completion and tab close to verify
+  before next run. No local GPU job is running (JEPA training finished).
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
-  (commit `53bb7791`): semantic title-view gains are largely title leakage;
-  no robust title-free semantic JEPA gain (300 lex 24/25 vs raw JEPA 22/25,
-  lex-hybrid 25/25; 500 lex 23/25 vs raw 15/25, hybrid 22/25; N=25 author
-  bias caveat). Literal gap remains unproven (dim-256 qmax + lex-score
-  hybrid 0.5 never below lexical on 7 slices: 5 ties, +1 on 360/660, but
-  raw JEPA trails lexical on fresh slices). Next JEPA work: title-free
-  body-derived query training/targeted literal-gap experiments and real
-  Atom Zero task (memory QA/agent planning) evaluation; no capability claims.
+  (commit `53bb7791`). New controlled experiment (temp
+  `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
+  subagent temp files): replacing stem-title semantic rows with title-free
+  body pseudo-queries gave **no gain** — fresh-slice aggregate over 360
+  queries: raw literal 281/360 vs baseline 284/360 (-3), raw semantic
+  338/360 vs 342/360 (-4), lex-hybrid semantic 333/360 vs 341/360 (-8),
+  hybrid literal tie 306/360; title-free probe 50 queries raw 36 vs 37
+  (-1), hybrid 48 vs 47 (+1). Do not commit as-is; generator had noisy
+  cross-doc boilerplate duplicates. Next JEPA ideas: clean/dedupe body
+  query generator or token-level late interaction/identifier-aware scoring
+  for literal gap, plus real Atom Zero task (memory QA/planning) eval; no
+  capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
-  routing_diagnostics ignores padded -1 indices) and `5edc045`
-  (`TrainSampler.batch` max_start = len(tokens)-seq_len, minimal shard
-  works and last valid start reachable; `inspect_checkpoint` rejects
-  malformed optimizer state/param_groups instead of TypeError); new
-  regression tests in `tests/test_streamft_sampler_checkpoint.py`;
-  streamft suite **86 passed**. Never stage untracked `streamft/tmp/`.
+  routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`
+  max_start = len(tokens)-seq_len; `inspect_checkpoint` malformed optimizer),
+  and `cac4082` (honor wrapped `alpha_attn`/`alpha_mlp` metadata in
+  geometry/apply/merge; validate RNG state structure in
+  `inspect_checkpoint`/doctor instead of marking malformed RNG
+  resume-ready). New tests `tests/test_streamft_sampler_checkpoint.py` and
+  `tests/test_streamft_alpha_rng_regressions.py`; streamft suite **93
+  passed**. Never stage untracked `streamft/tmp/`.
 - **Working tree:** only commit explicit paths; unrelated pre-existing
   modifications remain in `kaggle/` and `research/results/`; do not sweep
   them in.

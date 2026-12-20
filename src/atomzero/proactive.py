@@ -796,10 +796,18 @@ def build_candidate(session, now=None, config=None) -> dict:
         message = (
             "Just checking in. Nothing urgent is due; want a quick local "
             "recap of your tasks and notes?")
-        return _make_candidate(
+        candidate = _make_candidate(
             REASON_CHECK_IN, message, ["brief me", "list tasks"],
             priority=10, next_check_seconds=21600,
             key="fallback", moment=moment)
+        pending = state.get("pending")
+        if not isinstance(pending, dict):
+            pending = {}
+        pending[candidate["proactive_id"]] = str(
+            candidate.get("reason") or "")[:80]
+        state["pending"] = pending
+        _save(session)
+        return candidate
 
     return _empty_candidate()
 
