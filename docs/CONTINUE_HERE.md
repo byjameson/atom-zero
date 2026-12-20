@@ -425,23 +425,48 @@
   `tests/test_jobs.py` (**40 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V222.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** Fifth audit round (v223+
-  candidates) running in temp `v223_audit` (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); JEPA round4 running (session
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU).
-  Package v223+ when audit returns.
+- **Queue: three packaged + validated + unrun gates (v223-v225).** From fifth
+  audit round (temp `v223_audit`); run sequentially on live Colab T4.
+  - `v223` `copy_router_pair_content_detection`, base `24a585ec`, package
+    commit `affc41d9`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V223.md`,
+    selector `--replace src/atomzero/copy_router.py:detect_copy_request`
+    (whole 34-line function). `gate_loop --validate` `verdict: ok`: base
+    hidden 5 failed / 3 passed, reference hidden 8 passed, targeted
+    `tests/test_copy_router.py` **39 passed** (audit combined fixed copy 69
+    passed). Contract: question/analysis/copy-intent checks on bracket-stripped
+    text (`_BRACKET_RE.sub(" ", text)`), preserving real question/summary
+    rejection, bracket copy requests, trailing copy requests, format detection,
+    malformed-input handling.
+  - `v224` `evaluation_archive_ok_boolean_validation`, base `affc41d9`,
+    package commit `c3338d64`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V224.md`, selector `--replace
+    src/atomzero/evaluation.py:archive_report` (whole 42-line function).
+    `gate_loop --validate` `verdict: ok`: base hidden 9 failed / 4 passed,
+    reference hidden 13 passed, targeted `tests/test_evaluation.py` **20
+    passed** (combined 69). Contract: reject non-boolean report.ok/check.ok
+    with ValueError instead of bool coercion, preserving booleans, missing
+    default False, derived counts, timestamp/ID, content stripping.
+  - `v225` `agent_bridge_action_field_types`, base `c3338d64`, package commit
+    `664b926c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V225.md`, selector
+    `--replace src/atomzero/agent_bridge.py:build_task_packet` (whole 50-line
+    function). `gate_loop --validate` `verdict: ok`: base hidden 9 failed / 4
+    passed, reference hidden 13 passed, targeted `tests/test_agent_bridge.py`
+    **10 passed** (combined 69). Contract: require action_id/kind/title/detail/
+    acceptance strings (omitted/None optional title/detail defaults) rejecting
+    non-strings with ValueError, preserving trimming/defaults/requires_human/
+    path/check validation/custom constraints.
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-- **Background active:** no unrun gates; **JEPA round4 running** (subagent
+- **Background active:** fresh Colab T4 tab `356145815` loading for v223
+  (connected, token injected, Run all confirmed; 4 `URLError` so far; old tab
+  `356145802` disappeared again after v222). **JEPA round4 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active;
-  do not start another local torch/GPU job until done); audit round 5 running
-  (temp `v223_audit`, subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`).
-  Cumulative full suite through v217 fix: **3703 passed** (799.94 s);
-  targeted after v218 fix **28 passed**, v219 fix **22 passed**, v220 fix
-  **52 passed**, v221 fix **21 passed**, v222 fix **40 passed**. v222 Colab
-  runtime deleted (`Reconnect T4` shown after tab reappeared in new tab
-  `356145808`), tunnel verified HTTP 530, tab closed (no Colab tabs open).
-  Run cumulative full suite after v218-v222 fixes next.
+  do not start another local torch/GPU job until done). Cumulative full suite
+  through v217 fix: **3703 passed** (799.94 s); cumulative full suite after
+  v218-v222 fixes running (`tmp/full_tests_after_v222.log`, shell
+  `sh_2954ddf54001VJpNaN5FgXnWFU`); targeted after v218 fix **28 passed**,
+  v219 fix **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**,
+  v222 fix **40 passed**.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
