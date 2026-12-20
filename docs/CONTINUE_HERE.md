@@ -358,11 +358,42 @@
   appended to `tests/test_teacher_notes_provenance.py` (**18 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V216.md`. Task consumed; no
   capability claim.
-- **Queue: empty of packaged unrun gates.** Third audit round (v217+
-  candidates) running in temp `v217_audit` (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); JEPA round3 running (session
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round3`). Package
-  v217+ when audit returns.
+- **Queue: three packaged + validated + unrun gates (v217-v219).** From
+  third audit round (temp `v217_audit`); run sequentially on fresh Colab T4
+  after reopening runtime.
+  - `v217` `answerability_profile_finite_values`, base `3901b336`, package
+    commit `42184a43`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V217.md`,
+    selector `--replace-region
+    src/atomzero/answerability.py:_normalize_profile:lines:298:311`.
+    `gate_loop --validate` `verdict: ok`: base hidden 8 failed / 3 passed,
+    reference hidden 11 passed, selector `(298, 311)` 14 lines, targeted
+    `tests/test_answerability_gate.py` **6 passed** (audit combined fixed copy
+    30 passed). Contract: reject non-finite coefficients/intercept/calibration
+    x/y with ValueError (load_profile raises, AnswerabilityGate reports
+    invalid_profile), preserving valid profiles, calibration ordering/length,
+    prevalence/method validation, probability math.
+  - `v218` `memory_extractor_nonfinite_confidence`, base `42184a43`, package
+    commit `ee2a0a14`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V218.md`,
+    selector `--replace-region
+    src/atomzero/memory_extractor.py:parse_proposals:lines:85:93`.
+    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 10 passed,
+    reference hidden 15 passed, selector `(85, 93)` 9 lines, targeted
+    `tests/test_memory_extractor.py` **13 passed** (combined 30). Contract:
+    map non-finite confidence values to 0.5 while preserving finite
+    rounding/clamping, bool/non-numeric fallback, dedupe, max_items.
+  - `v219` `research_queue_clean_pages_integer_type`, base `ee2a0a14`, package
+    commit `4312cbaf`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V219.md`,
+    selector `--replace src/atomzero/research_queue.py:_clean_pages` (whole
+    8-line function). `gate_loop --validate` `verdict: ok`: base hidden
+    9 failed / 2 passed, reference hidden 11 passed, targeted
+    `tests/test_research_queue.py` **11 passed** (combined 30). Contract:
+    accept only actual int values in 1..5; reject bools, floats, numeric
+    strings, None with ResearchQueueError without writing queue item,
+    preserving valid integer pages/range errors.
+- **Background active:** JEPA round3 running (session
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round3`); cumulative
+  full suite after v212-v216 fixes running (`tmp/full_tests_after_v216.log`,
+  shell `sh_2951108ce001N4uwQSOPPN89Il`). No Colab tabs/runtime active.
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
