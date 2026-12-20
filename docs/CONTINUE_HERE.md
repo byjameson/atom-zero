@@ -148,9 +148,9 @@
   Colab T4 run, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v196 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v195 fix:
-  **3476 passed** (606.91 s); targeted after v196 fix
-  `tests/test_timeline.py` **11 passed**; run full suite after v196 fix next.
+  (`tabs: []`); no local GPU job running. Full suite after v196 fix:
+  **3480 passed** (573.10 s); targeted after v196 fix
+  `tests/test_timeline.py` **11 passed**.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
