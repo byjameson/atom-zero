@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 91/165.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 91/166.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -33,40 +33,33 @@
   jepa_rerank + doc_memory + neural_reranker); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V187.md`. Task consumed; no capability
   claim.
-- **Queue: `v188` packaged and validated, unrun.**
-  `doc_memory_sync_stale_duplicate`, base `a3c77238`, package commit
-  `39633a0f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V188.md`, selector
-  `--replace-region src/atomzero/doc_memory.py:DocMemory.add_file_result:lines:984:985`.
-  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  2 failed / 1 passed, reference hidden 3 passed), selector span resolves
-  `(984, 985)` to the `if duplicates: return {` header, targeted
-  `tests/test_doc_memory.py` + `tests/test_jepa_doc_memory.py` **41 passed**.
-  Contract: when `add_file_result` skips a cross-source duplicate under
-  `dedupe_across_sources=True`, clear any stale indexed copy previously
-  stored under that source locator (`self.forget(indexed_source)`, tolerating
-  `SourceNotFound`) so old chunks are not searchable/source_evidence and
-  unchanged-file sync stays intact. Next: run on fresh Colab T4 via main
-  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
-  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v188 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v188.json`); after result write RESULT, tally 91/166 or
-  92/166, apply `data/cava_selfmaint_v188/reference_patch.py` to
-  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
-  (targeted 41 -> 44 tests), cleanup (`Runtime` -> `Disconnect and delete
-  runtime` -> `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab),
-  commit explicit paths.
-- **Backup candidates:** none queued after v188; future audits can refill the
-  queue (prior candidate pool in temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates` is now
-  consumed as v187/v188).
+- `v188` (`doc_memory_sync_stale_duplicate`, base `a3c77238`, package
+  commit `39633a0f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V188.md`)
+  failed **0/1** on a fresh Colab T4 endpoint
+  (`https://cameron-ira-hat-coral.trycloudflare.com`, task 99.5 s, calls 3,
+  edits 2, `diff_lines: 0`). The model produced the intended `try:
+  self.forget(indexed_source)` / `except SourceNotFound: pass` / `return {`
+  block on both attempts, but selector `lines:984:985` cut the duplicate
+  return dictionary body so both edits failed `ValueError: region block does
+  not parse: '{' was never closed`; baseline/final hidden `1 passed /
+  2 failed`. Reference fix applied to `src/atomzero/doc_memory.py` (clear
+  stale indexed copy for `indexed_source` via `forget` before returning
+  duplicate result); 3 hidden tests added to `tests/test_doc_memory.py`
+  (44 passed across doc_memory + jepa_doc_memory; 67 passed across
+  doc_memory + jepa_doc_memory + doc_ingest + timeline); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V188.md`. Task consumed; no capability
+  claim. Selector lesson: for class-method `--replace-region` gates select a
+  syntactically complete statement/if-block (e.g. `lines:984:995` including
+  the full `return {...}` dictionary), never a header that leaves braces
+  open.
+- **Queue: empty of packaged unrun gates.** A v189 audit subagent is running
+  to refill candidates; check its report before packaging the next gate.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v187 tunnel verified HTTP 530 and tab closed
+  (`Reconnect T4` shown); v188 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running (JEPA training finished). Full
-  suite before latest v187/DocMemory fixes: **3419 passed** (581.88 s);
-  targeted after latest fixes **89 passed**; optional full-suite rerun after
-  next commit.
+  suite after v187/DocMemory fixes (before v188 fix): **3423 passed**
+  (618.90 s); targeted after v188 fix **67 passed**; run full suite again
+  before/with next gate if feasible.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,

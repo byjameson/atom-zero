@@ -1022,7 +1022,8 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`contradictions_measure_conflict_guard`) failed (0/1): **91/162**. v185
 (`relations_long_source_scan`) failed (0/1): **91/163**. v186
 (`proactive_build_candidate_ack`) failed (0/1): **91/164**. v187
-(`conversation_memory_add_record_value`) failed (0/1): **91/165**.
+(`conversation_memory_add_record_value`) failed (0/1): **91/165**. v188
+(`doc_memory_sync_stale_duplicate`) failed (0/1): **91/166**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

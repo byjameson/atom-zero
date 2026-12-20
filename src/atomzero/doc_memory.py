@@ -982,6 +982,10 @@ class DocMemory:
             duplicates = self.find_by_content_sha(
                 content_sha, exclude_source=indexed_source)
             if duplicates:
+                try:
+                    self.forget(indexed_source)
+                except SourceNotFound:
+                    pass
                 return {
                     "source": indexed_source,
                     "path": str(p),
