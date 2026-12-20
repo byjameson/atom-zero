@@ -208,19 +208,46 @@
   `tests/test_conversation_memory.py` (conversation_memory 39 passed; 58
   with cava_agent); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V202.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** v203 CPU audit subagent is
-  running; on return package candidate against current HEAD, validate, fresh
-  Colab T4 run, record RESULT/tally/fix/tests/cleanup.
+- **Queue: `v203` packaged and validated, unrun.**
+  `improvement_render_plan_large_priority`, base `660d5aca`, package commit
+  `d893bdc9`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V203.md`, selector
+  `--replace-region
+  src/atomzero/improvement.py:_render_plan:lines:1034:1036` (complete
+  `lines.append` statement). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 3 failed / 4 passed, reference hidden 7 passed),
+  selector span `(1034, 1036)`, targeted `tests/test_improvement.py` **133
+  passed**. Contract: render integer action priorities exactly with str()
+  without float conversion/overflow (`10**400`, `-(10**400)`, `2**53+1`)
+  while preserving float `:g` formatting, headers, acceptance/approval
+  lines, normal/empty plans. Next: run on fresh Colab T4 via main Chrome
+  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
+  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v203 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v203.json`); after result write RESULT, tally 97/181 or
+  98/181, apply `data/cava_selfmaint_v203/reference_patch.py` to
+  `src/atomzero/improvement.py` + hidden tests in `tests/test_improvement.py`
+  (133 -> 140 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v204 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v203_audit`):**
+  `calibrate.recommend_threshold` accepts invalid `target_precision` /
+  `min_recall` (non-numeric/None TypeError, NaN/inf silently unmatched,
+  out-of-range values); selector `--replace-region
+  src/atomzero/calibrate.py:recommend_threshold:lines:219:222` (complete
+  score/label/mapping statements), hidden
+  `cand2_calibrate_recommend_threshold/hidden/...` (base 23 failed / 4 passed,
+  fixed 27 passed; existing calibrate 51 passed). Also extra leads: skills
+  name null coercion, defect_scan duplicate unary/tuple keys,
+  improvement.verify_ledger float version, doc_memory dedupe stopword-only
+  chunks/limit=0. Package against current HEAD after v203 fix commit, prereg,
+  validate, fresh Colab run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v202 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v201 fix:
-  **3515 passed** (584.39 s); targeted after v202 fix
-  conversation_memory+cava_agent **58 passed**; initial full-suite run after
-  v202 failed existing `test_search_fallback_same_second` (expected old
-  working-FTS no-match fallback); test adapted to force FTS OperationalError,
-  targeted real_issue+conversation_memory+cava_agent **188 passed**; full
-  suite rerun after test adaptation next. Agent selector line-rebase fix
-  `d0148506` (`_shift_pending_line_selectors` + tests) committed.
+  (`Reconnect T4` shown); no local GPU job running. Full suite after v202
+  test adaptation: **3520 passed** (595.35 s). v203 Colab runtime loading
+  for gate. Agent selector line-rebase fix `d0148506`
+  (`_shift_pending_line_selectors` + tests) committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
