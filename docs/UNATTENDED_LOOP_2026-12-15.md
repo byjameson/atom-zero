@@ -1068,6 +1068,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`identity_router_single_message_dict`) passed (1/1): **108/208**.
 (`agent_session_plan_runs_limit`) passed (1/1): **109/209**.
 (`claims_link_evidence_finite_threshold`) failed (0/1): **109/210**.
+(`context_budget_plan_bounds`) failed (0/1): **109/211**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

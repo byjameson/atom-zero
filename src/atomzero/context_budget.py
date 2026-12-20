@@ -30,8 +30,12 @@ def plan_hits(hits: list[dict], max_chars: int = DEFAULT_MAX_CHARS,
     truncated by the caller's snippet logic rather than dropped, because an
     empty answer is worse than a bounded quote.
     """
-    max_chars = max(1, int(max_chars))
-    max_items = max(1, int(max_items))
+    if (isinstance(max_chars, bool) or not isinstance(max_chars, int)
+            or max_chars < 1):
+        raise ValueError("max_chars must be a positive integer")
+    if (isinstance(max_items, bool) or not isinstance(max_items, int)
+            or max_items < 1):
+        raise ValueError("max_items must be a positive integer")
     selected = []
     dropped = []
     used = 0
