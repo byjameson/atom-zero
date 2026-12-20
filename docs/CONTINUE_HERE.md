@@ -258,14 +258,27 @@
   `src/atomzero/improvement.py`; 11 hidden tests added to
   `tests/test_improvement.py` (**151 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V207.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v208
-  `defect_scan.duplicate_dict_keys` unary-plus/tuple constant keys (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v205_audit\candidate_defect`):
+- **Queue: `v208` packaged and validated, unrun.**
+  `defect_scan_duplicate_dict_constant_keys`, base `e9fb809a`, package
+  commit pending-next, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V208.md`,
   selector `--replace src/atomzero/defect_scan.py:duplicate_dict_keys`
-  (whole function; v172 used same function for negative/None keys, caution),
-  hidden tests base 7 failed / 2 passed -> fixed 9 passed; existing
-  defect_scan 16 passed. Package against current HEAD after v207 fix commit,
-  prereg, validate, fresh Colab T4 run.
+  (top-level whole function; v172 used same function for negative/None keys,
+  different defect). Verified locally: `gate_loop --validate` `verdict: ok`
+  (base hidden 7 failed / 2 passed, reference hidden 9 passed), targeted
+  `tests/test_defect_scan.py` **16 passed**. Contract: recognize all literal
+  constant keys Python accepts (unary plus/minus numbers, constant/nested
+  tuples), ignore computed/unhashable keys, preserve negative/None findings.
+  Next: run on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF
+  token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
+  cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v208 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v208.json`); after result write RESULT, tally 100/186 or
+  101/186, apply `data/cava_selfmaint_v208/reference_patch.py` to
+  `src/atomzero/defect_scan.py` + hidden tests in `tests/test_defect_scan.py`
+  (16 -> 25 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v208; launch a new audit to refill.
 - **Endpoint cleanup:** v207 runtime deleted (`Reconnect T4` shown); tunnel
   verified HTTP 530 and tab closed; local GPU idle. Full suite after v206
   fix: **3579 passed** (580.79 s); targeted after v207 fix
