@@ -1051,6 +1051,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`weekly_reports_load_entry_validation`) failed (0/1): **103/191**.
 (`curiosity_propose_nonpositive_limit`) passed (1/1): **104/192**.
 (`feedback_rating_integer_validation`) failed (0/1): **104/193**.
+(`teacher_notes_metadata_type_validation`) failed (0/1): **104/194**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

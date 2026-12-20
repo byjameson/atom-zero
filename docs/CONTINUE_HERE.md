@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/193.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/194.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -345,21 +345,27 @@
   tests appended to `tests/test_feedback.py` (**23 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V215.md`. Task consumed; no capability
   claim.
-- **Queue: `v216` packaged + validated, running; no unrun gates left after it.**
+- `v216` (`teacher_notes_metadata_type_validation`, base `3310897d`, package
+  commit `5ddcfeb5`) failed **0/1** on the same live Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 157.9 s,
+  calls 4, edit steps 2, `diff_lines: 18`). First model output put a helper
+  `def validate_string_or_none` inside the region block -> rejected
+  (`region block must contain statements, not a full function/class`); repair
+  emitted calls to the undefined helper -> applied bad edit made hidden
+  `0 passed / 13 failed`; next repair identical -> `edit produced no change`;
+  final hidden `0 passed / 13 failed` (baseline 4 passed / 9 failed).
+  Reference fix applied to `src/atomzero/teacher_notes.py`; 13 hidden tests
+  appended to `tests/test_teacher_notes_provenance.py` (**18 passed**);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V216.md`. Task consumed; no
+  capability claim.
+- **Queue: empty of packaged unrun gates.** Third audit round (v217+
+  candidates) running in temp `v217_audit` (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); JEPA round3 running (session
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round3`). Package
+  v217+ when audit returns.
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v216` `teacher_notes_metadata_type_validation`, base `3310897d`, package
-    commit `5ddcfeb5`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V216.md`, selector `--replace-region
-    src/atomzero/teacher_notes.py:add_teacher_note:lines:27:29` (three
-    coercion statements). `gate_loop --validate` `verdict: ok`: base hidden
-    9 failed / 4 passed, reference hidden 13 passed, selector resolves
-    `(27, 29)`, targeted `tests/test_teacher_notes_provenance.py` **5
-    passed**. Contract: `add_teacher_note` rejects non-string teacher/model/
-    topic/source_url with `ValueError` (preserving None/empty defaults) while
-    preserving valid metadata, provenance, bytes/answer handling, limits,
-    control-char checks, URL validation.
 - **JEPA round2 completed (temp `jepa_dense_aug/round2`, session
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** frozen independent held-out slices
   (200 semantic SHA `46b32d2a...`, 200 literal SHA `c9ca2d27...`; target docs
@@ -395,13 +401,14 @@
   `tests/test_knowledge_gaps.py` **21 passed**; targeted after v213 fix
   `tests/test_weekly_reports.py` **30 passed**; targeted after v214 fix
   `tests/test_curiosity.py` **17 passed**; targeted after v215 fix
-  `tests/test_feedback.py` **23 passed**; full suite after v211 fix:
-  **3630 passed** (800.48 s). v216 is running on the SAME live Colab T4 tab
-  `356145779` (endpoint
-  `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_2950b7319001pfgnqVbJlJL3vz`, log `tmp/unattended_v216.log`); run full
-  suite after v216 closure next. Agent selector line-rebase fix `d0148506`
-  committed.
+  `tests/test_feedback.py` **23 passed**; targeted after v216 fix
+  `tests/test_teacher_notes_provenance.py` **18 passed**; full suite after
+  v211 fix: **3630 passed** (800.48 s). v216 runtime deleted (`Reconnect T4`
+  shown after reopening the notebook tab since the old tab had disappeared
+  while the tunnel still answered HTTP 200); tunnel verified HTTP 530 and tab
+  closed (no Colab tabs open). Local GPU is BUSY with JEPA round3 subagent
+  until it finishes. Run cumulative full suite after v212-v216 fixes next.
+  Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

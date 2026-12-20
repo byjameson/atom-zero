@@ -24,6 +24,11 @@ def add_teacher_note(docs, teacher, model, topic, answer,
     """Validate and store a teacher answer with derived/unverified metadata."""
     if docs is None:
         raise ValueError("no document memory configured")
+    for label, value in (
+            ("teacher", teacher), ("model", model),
+            ("topic", topic), ("source_url", source_url)):
+        if value is not None and not isinstance(value, str):
+            raise ValueError(f"{label} must be a string")
     teacher = str(teacher or "manual").strip() or "manual"
     model = str(model or "").strip()
     topic = str(topic or "").strip()
