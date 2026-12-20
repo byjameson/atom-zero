@@ -79,8 +79,8 @@
   (`Reconnect T4` shown); v190 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v189 fix:
   **3430 passed** (615.88 s); targeted after v190 fix
-  `tests/test_agent_runner.py` **52 passed**; full suite after v190 fix to
-  rerun with next background slot.
+  `tests/test_agent_runner.py` **52 passed**; full suite after v190 fix:
+  **3436 passed** (653.23 s).
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
