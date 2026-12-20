@@ -1206,6 +1206,34 @@ the repo `docs/*.md` corpus was modified concurrently during evaluation
 between sessions; baseline/new were compared head-to-head on the same
 snapshot and the paraphrase baseline was frozen from recorded source paths.
 
+### Token/slot late-interaction prototype (2026-12-20)
+
+Temp prototype `train_jepa_late_slots8.py` (checkpoint
+`jepa_late_slots8_dim256_800.pt`, RTX 3050 158.4 s): `SentenceJEPA` dim 256,
+heads 8, slots 8 (baseline slots 2), same docs[0:300], 800 steps, batch 64,
+seed 0, lr 1e-3, window_loss + query_max_window + literal_chunk +
+topic_positive, InfoNCE T=0.07 + margin 0.2, SIGReg 0.1 on raw query slot
+vectors + raw column means; no slot mean-pooling; score is ColBERT-style slot
+MaxSim (mean over query (window,slot) vectors of max cosine over doc
+(window,slot) vectors). Training loss: 2.9511 at step 0, 0.0981 at 200,
+0.0383 at 700, final single-batch 0.3462 / last-50 mean 0.1363 (not directly
+comparable to baseline final 0.0138); training_sources 300, eval overlap 0.
+Because live `docs/` changed during the session, evaluation used a frozen
+960-doc corpus mirror; baseline was re-evaluated on the exact same snapshot
+with the unmodified harness (slice 300 parity verified). Head-to-head
+literal across slices 300/500/660/720/780/840 (360 queries, title_view,
+query_max_window, hybrid_weight 0.5): lexical 303; baseline raw 280; new raw
+285 (+5/360 but still 18 behind lexical; per-slice +2,+2,+5,-1,-1,-2);
+lex-score hybrid baseline 303, new 306 (+3/360 over lexical/baseline;
+per-slice +/-1 noise); raw-hybrid 303 both, rank hybrid 299 vs 297, score
+hybrid 301 vs 303. Semantic raw 341 -> 338 (-3), lex-score hybrid 340 -> 336
+(-4; lexical semantic 318). Frozen title-free paraphrase (50 authored):
+lexical 47; baseline raw/hybrid 37/36/47/47 -> new 35/35/48/48 (raw -2/-1,
+hybrid +1). Frozen semantic title sanity: no-title body raw improves on
+slice 500 (33 -> 41) but title-view/hybrid totals are unchanged. No genuine
+gain: 8 learned slots do not fix residual near-duplicate identifier errors
+and regress semantic probes slightly; no repo integration recommended.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

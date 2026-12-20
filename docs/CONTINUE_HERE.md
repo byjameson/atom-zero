@@ -123,9 +123,15 @@
   paraphrase primary raw 37 -> 36, hybrid 47 -> 47, supplemental raw
   33 -> 36/hybrid 46 -> 47). Caveat: repo docs corpus changed concurrently
   during evaluation (dashboard/session drift in sorted slices); compare
-  head-to-head and freeze probe source paths. Next JEPA: architecture change
-  for raw literal gap (pooling/identifier channel or denoised multi-positive
-  training) and broader real-task eval; no capability claims.
+  head-to-head and freeze probe source paths. Slot-MaxSim prototype (temp
+  `train_jepa_late_slots8.py`, slots 8, dim256 800 steps, RTX 3050 158.4 s,
+  frozen 960-doc mirror, overlap 0): raw literal 280 -> 285/360 (+5 vs
+  baseline but still -18 behind lexical 303; per-slice mixed -1/-1/-2 and
+  +2/+2/+5), lex-score hybrid 303 -> 306 (+3 over lexical/baseline, +/-1
+  per slice), semantic raw 341 -> 338 (-3), hybrid 340 -> 336 (-4),
+  title-free paraphrase raw 37 -> 35/hybrid 47 -> 48. No genuine gain; no
+  integration. Next JEPA: broader real-task eval or stronger identifier-aware
+  architecture/teacher signal; corpus slice drift noted; no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`
