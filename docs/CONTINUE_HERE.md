@@ -523,13 +523,16 @@
     (audit combined fixed copy 98 passed). Contract: return [] for limit <= 0,
     preserve positive limits newest-first cap 20, default, non-list store
     handling, dict-only filtering, deep-copied results.
-- **Background active:** fresh Colab T4 tab `356145837` loading for v229
-  (connected, token injected, Run all confirmed; last check 19 `URLError`).
-  Cumulative full suite through v223-v225 fixes: **3803 passed** (651.14 s);
-  full suite after v226-v228 fixes: **3830 passed** (641.55 s). Targeted after
-  v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
-  **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**
-  passed. JEPA round5 completed NO-GO; local GPU idle.
+- **Background active:** **v229 running** on fresh Colab T4 tab `356145837`
+  (endpoint `https://category-menu-constantly-normal.trycloudflare.com`,
+  tunnel `/health` 200, background shell
+  `sh_2959ac14c001YJxjAUaJLibdtN`, log `tmp/unattended_v229.log`). Cumulative
+  full suite through v223-v225 fixes: **3803 passed** (651.14 s); full suite
+  after v226-v228 fixes: **3830 passed** (641.55 s). Targeted after v218 fix
+  **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
+  v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72** passed.
+  JEPA round5 completed NO-GO; local GPU idle. Audit round 8 running
+  (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v232_audit`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
