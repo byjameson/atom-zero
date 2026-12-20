@@ -148,12 +148,25 @@ def parse_aisc_summary(text) -> dict:
 
 
 def _stamp(now=None) -> str:
-    moment = now or datetime.now(timezone.utc)
-    if isinstance(moment, datetime):
+    if now is None:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if isinstance(now, datetime):
+        moment = now
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=timezone.utc)
         return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return str(moment)
+    if isinstance(now, str):
+        text = now.strip()
+        if text:
+            candidate = (text[:-1] + "+00:00"
+                         if text.endswith(("Z", "z")) else text)
+            try:
+                datetime.fromisoformat(candidate)
+            except ValueError:
+                pass
+            else:
+                return now
+    raise ValueError("now must be a datetime or ISO-8601 timestamp")
 
 
 def record_run(runs, *, commit, tests_passed, tests_failed=0,

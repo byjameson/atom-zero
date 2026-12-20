@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/197.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/198.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -391,18 +391,20 @@
   appended to `tests/test_research_queue.py` (**22 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V219.md`. Task consumed; no capability
   claim.
-- **Queue: `v220` running on live endpoint; `v221`-`v222` packaged + validated, unrun.**
+- `v220` (`scoreboard_stamp_timestamp_validation`, base `c6d63c3f`, package
+  commit `c4b090fe`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 244.5 s,
+  calls 4, edit steps 1, `diff_lines: 45`). Model bodies fixed all 9 invalid
+  input tests but normalized valid ISO timestamp formatting (e.g. `+02:00`
+  -> UTC `Z`), failing valid-format control; later repair `dt.isoformat()`
+  failed 2 controls; final hidden `10 passed / 2 failed` (baseline 3 passed /
+  9 failed). Reference fix applied to `src/atomzero/scoreboard.py`; 12 hidden
+  tests appended to `tests/test_scoreboard.py` (**52 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V220.md`. Task consumed; no capability
+  claim.
+- **Queue: `v221` running on live endpoint; `v222` packaged + validated, unrun.**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v220` `scoreboard_stamp_timestamp_validation`, base `c6d63c3f`, package
-    commit `c4b090fe`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V220.md`,
-    selector `--replace src/atomzero/scoreboard.py:_stamp` (whole 7-line
-    function). `gate_loop --validate` `verdict: ok`: base hidden 9 failed /
-    3 passed, reference hidden 12 passed, targeted `tests/test_scoreboard.py`
-    **40 passed** (audit combined fixed copy 73 passed). Contract: `_stamp`
-    accepts only None, datetime (naive UTC), valid ISO-8601 strings; rejects
-    other/falsy non-timestamps/invalid ISO with ValueError without appending
-    to runs, preserving valid timestamp formatting and record validation.
   - `v221` `tool_registry_entry_type_validation`, base `ab0fc4ce`, package
     commit `9201f797`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V221.md`, selector `--replace
@@ -423,13 +425,13 @@
     AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
     component while preserving ordinary safe names, traversal/alias rejections,
     non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v220 running** on the same live Colab T4 tab
+- **Background active:** **v221 running** on the same live Colab T4 tab
   `356145802` (endpoint
   `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
-  shell `sh_2953dd94f001cb07OZof112h0Y`, log `tmp/unattended_v220.log`).
+  shell `sh_295423143001FvweIrKxx1AtHN`, log `tmp/unattended_v221.log`).
   Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
   targeted after v217 fix **17 passed**, v218 fix **28 passed**, v219 fix
-  **22 passed**; full suite after v217 fix running
+  **22 passed**, v220 fix **52 passed**; full suite after v217 fix running
   (`tmp/full_tests_after_v217.log`, shell `sh_29538cb5a001EVI2P26ZvB8Pet`).
   Audit round 4 completed (3 candidates, scoreboard packed as v220,
   tool_registry as v221, jobs as v222).
