@@ -1263,6 +1263,73 @@ lower). Frozen title-free paraphrase probe: aggregate raw no-title
 health/effective rank consistently but yields no genuine retrieval gain;
 not integrated.
 
+### Low-lexical semantic benchmark (2026-12-20)
+
+Temp `jepa_semantic_bench`: frozen 960-doc mirror, evaluation slice 300:960
+(660 held-out docs, 3,533 chunks; checkpoint training sources 0:300, zero
+overlap). 113 authored queries, one per distinct held-out doc (indices
+410-959), body content only, frozen before JEPA evaluation (sha256
+`a8f1be38...`): 0 stem/title-token violations, 0 digits, 0 code-like
+identifiers; mean exact body content-word overlap 7.41 (mostly generic),
+81/113 have at least one rarer body-word overlap, so paraphrase-hard rather
+than token-disjoint. Lexical baseline `DocMemory.search(query, k=8)` with no
+JEPA reranker: top-1 **32/113 (28.32%)**, candidate recall@8 **69/113
+(61.06%)**, target absent from top-8 entirely **44/113 (38.94%)**, in-pool
+lexical misses available to a reranker 37/113; same-pool reranking is capped
+at 61.06% recall. Results on the same 8-hit pool:
+
+| method | top-1 | fixed lexical misses | broke lexical hits | net |
+|---|---:|---:|---:|---:|
+| lexical baseline | **32/113** | - | - | - |
+| raw JEPA, qwin off | 20/113 | 11 | 23 | -12 |
+| raw JEPA, qwin on | 19/113 | 9 | 22 | -13 |
+| raw JEPA, title on (qwin off/on) | 19/113 | 10/9 | 23/22 | -13 |
+| hybrid 0.5, qwin off (title off/on) | 26/113 | 6 | 12 | -6 |
+| hybrid 0.5, qwin on (title off/on) | **31/113** | 5 | 6 | -1 |
+
+Best hybrid with query-windows is 31/113, still one below lexical; raw JEPA
+is 12-13 below; title view is effectively neutral; query-windows helps the
+hybrid (26 -> 31) but not enough. Conditional on target in pool, lexical
+top-1 32/69 (46.38%) vs best hybrid 31/69 (44.93%). The 44/113 queries with
+target absent from lexical top-8 cannot be fixed by same-pool reranking;
+recall@8 here measures lexical pool recall, not JEPA dense-retrieval recall.
+Caveats: one author, titled held-out docs not random, N=113 (69 in-pool, 37
+rerank-eligible), frozen snapshot, one checkpoint, lexical baseline includes
+DocMemory's deterministic hashed-char-ngram rerank rather than pure BM25. No
+capability claim. A genuinely different JEPA branch would need dense
+candidate generation to reach the 44 absent targets, not only reranking.
+
+### Learned lexical-channel prototype (2026-12-20)
+
+Temp `LexChannelJEPA` (`lexchan_jepa_lib.py`, `train_jepa_lexchan.py`,
+checkpoint `jepa_docs_retrieval_300_winloss_qmax_dim256_800_lexchan_hash256_gated.pt`,
+SHA256 `89a3630d...`): each 32-token window keeps the normal JEPA slot-mean
+(dim 256) and adds a trainable identifier-aware lexical residual inside the
+same embedding — fixed 256-bin signed hash of token unigrams + char trigrams
++ token bigrams with identifier prior (digits 2.5x, underscores 1.8x,
+all-caps 1.5x), L2-normalized, then trainable `Linear(256->256)` -> L2 ->
+per-dim gate (init 1.0); `z = slot_mean + gate * lex_unit`, jointly trained
+with the exact baseline objective/budget (300 docs, batch 64, 800 steps,
+seed 0, dim 256, window_loss + query_max_window + topic_positive +
+literal_chunk + SIGReg 0.1). RTX 3050 training 228.22 s, final loss 0.4144,
+last-50 mean 0.1371, training_sources 300, overlap 0 on all slices; evaluated
+head-to-head on the frozen 960-doc mirror. Learned lexical branch norm
+~0.97 vs JEPA norm ~15.99 (~6% of fused norm), gate absmean 0.967.
+Fresh-mirror literal top1 /360: lexical 303, baseline raw 280, new raw 276,
+baseline fixed lex-score hybrid 303, new fixed hybrid 305 (+2/360 = 0.56pp,
+noise; post-hoc fixed blend, not learned fusion); semantic raw 341 -> 340,
+lex-score hybrid 340 -> 338, semantic raw-hybrid 322 -> 318. Per-slice
+literal (lex / baseline raw / new raw / baseline hybrid / new hybrid):
+300 39/40/38/42/40; 500 59/57/56/59/60; 660 49/43/42/47/48;
+720 50/45/43/50/51; 780 57/53/51/57/56; 840 49/42/46/48/50. Gate-off
+ablation (same checkpoint, lexical gate zeroed): raw 279, fixed hybrid 304,
+semantic 340 — the lexical channel changes raw literal by -3 and fixed
+hybrid by +1; retrained backbone alone is 279 vs baseline 280. Frozen
+title-free paraphrase (50): lexical 47; baseline raw no-title/title 37/36
+-> new 32/32; lex-score hybrid 47/47 -> 48/48; semantic raw no-title
+87/120 -> 100/120 (+13 positive body-semantic signal) but title-view
+116 -> 115. Net negative/neutral; not integrated.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

@@ -194,6 +194,18 @@
   integrated. Next JEPA: broader real-task eval or stronger
   identifier-aware architecture/teacher signal; corpus slice drift noted;
   no capability claims.
+  Low-lexical semantic benchmark (temp `jepa_semantic_bench`, frozen 960-doc
+  mirror, 113 authored body-quality queries, zero stem/title-token
+  violations, recall@8 69/113): lexical top1 32/113, raw JEPA 19-20/113,
+  best hybrid qwin-on 31/113 (5 misses fixed / 6 hits broken; title neutral),
+  one below lexical; 44/113 targets absent from FTS top-8 cannot be fixed by
+  same-pool reranking. Learned lexical-channel `LexChannelJEPA` prototype:
+  raw literal 276 vs baseline 280/lexical 303, fixed hybrid 305 vs 303 (+2,
+  noise), semantic 340; title-free body-semantic raw 87->100/120 but
+  paraphrase raw 37->32 and hybrid only 47->48; not integrated.
+  Next JEPA: dense candidate generation for the 44 absent targets,
+  identifier-aware teacher/architecture, or broader real-task eval; no
+  capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`
