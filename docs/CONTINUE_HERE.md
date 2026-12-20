@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 91/164.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 91/165.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -19,37 +19,36 @@
   inside `build_candidate`); two hidden tests added to
   `tests/test_proactive.py` (**29 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V186.md`. Task consumed; no capability
-  claim. Full suite before v186 fix was **3417 passed** (604.16 s); rerun
-  full suite after fix as feasible.
-- **Queue: `v187` packaged and validated, unrun.**
-  `conversation_memory_add_record_value`, base `e76c844f`, package commit
-  `2204ab20`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V187.md`, selector
-  `--replace-region src/atomzero/conversation_memory.py:ConversationMemory.add_record:lines:234:240`.
-  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  2 failed / 1 passed, reference hidden 3 passed), selector span resolves
-  `(234, 240)`, targeted `tests/test_conversation_memory.py` **31 passed**.
-  Next: run on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF
-  token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
-  cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v187 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v187.json`); after result write RESULT, tally 91/165 or
-  92/165, apply `data/cava_selfmaint_v187/reference_patch.py` to
-  `src/atomzero/conversation_memory.py` + hidden tests in
-  `tests/test_conversation_memory.py` (31 -> 34 tests), cleanup (`Runtime` ->
-  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
-  tunnel HTTP 530, close tab), commit explicit paths.
-- **Backup candidate B** (temp root
+  claim. Full suite after v186 fix: **3419 passed** (581.88 s).
+- `v187` (`conversation_memory_add_record_value`, base `e76c844f`, package
+  commit `2204ab20`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V187.md`)
+  failed **0/1** on a fresh Colab T4 endpoint
+  (`https://waiting-analyzed-december-coffee.trycloudflare.com`, task
+  294.5 s, calls 3, edits 2, `diff_lines: 0`; both region edits failed with
+  `ValueError: empty region block`; baseline/final hidden `1 passed /
+  2 failed`). Reference fix applied to `src/atomzero/conversation_memory.py`
+  (persist `value` on same-key merge + refresh FTS when value changed); 3
+  hidden tests added to `tests/test_conversation_memory.py` (file **34
+  passed**; 89 passed across conversation_memory + jepa_doc_memory +
+  jepa_rerank + doc_memory + neural_reranker); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V187.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** Next candidate to package is
+  backup B (temp root
   `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates`,
   `patch_B.py`, hidden `test_doc_memory_sync_stale_duplicate.py`, base
-  2 failed / 1 passed, fixed 3 passed, targeted 77 passed):
+  2 failed / 1 passed, fixed 3 passed, targeted 77 passed): class-method
   `doc_memory.DocMemory.add_file_result` dedupe branch leaves stale indexed
-  source when a synced file becomes duplicate; also a class method, so a
-  future package needs `--replace-region` lines/find selector instead of
-  `--replace`.
-- **Endpoint cleanup:** v186 runtime was disconnected/deleted in Colab
-  (`Reconnect T4` shown); tunnel HTTP 530/completion and tab close to verify
-  before next run. No local GPU job is running (JEPA training finished).
+  source when a synced file becomes duplicate. Because it is a class method,
+  a v188 package must use `--replace-region` with a `Class.method` lines/find
+  selector on the chosen new base commit, plus prereg, `gate_loop
+  --validate`, fresh Colab T4 run and cleanup as above.
+- **Endpoint cleanup:** all Colab runtimes deleted/disconnected
+  (`Reconnect T4` shown); v187 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running (JEPA training finished). Full
+  suite before latest v187/DocMemory fixes: **3419 passed** (581.88 s);
+  targeted after latest fixes **89 passed**; optional full-suite rerun after
+  next commit.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
@@ -59,10 +58,29 @@
   338/360 vs 342/360 (-4), lex-hybrid semantic 333/360 vs 341/360 (-8),
   hybrid literal tie 306/360; title-free probe 50 queries raw 36 vs 37
   (-1), hybrid 48 vs 47 (+1). Do not commit as-is; generator had noisy
-  cross-doc boilerplate duplicates. Next JEPA ideas: clean/dedupe body
-  query generator or token-level late interaction/identifier-aware scoring
-  for literal gap, plus real Atom Zero task (memory QA/planning) eval; no
-  capability claims.
+  cross-doc boilerplate duplicates.
+  Real benchmark (subagent temp `jepa_doc_bench`, 100 questions, 10 docs):
+  lexical baseline 1.000 on source/locator/answer/citation/refusal; attached
+  raw JEPA 0.525 source / 0.4375 answer / refusal 0.0, hybrid 0.5 0.6625 /
+  0.575 / refusal 0.0, hybrid+title 0.675 / 0.5875 / refusal 0.0, title-only
+  0.525 / 0.4375 / refusal 0.0 (CPU latency 58-95 ms median vs ~6 ms). Root
+  cause: `JEPAReranker.embed` duck-typed `DocMemory` into neural dense
+  candidate mode, bypassing empty-FTS refusal and changing candidate pool.
+  Fixed in `src/atomzero/jepa_rerank.py` (`provides_candidates = False`) and
+  `src/atomzero/doc_memory.py` (`_vector_model_key`/`_embed_texts` ignore
+  non-provider embed), with test in `tests/test_jepa_doc_memory.py`. Isolated
+  rerank-only diagnostic: baseline 1.000 all; raw 0.675 source/0.5875
+  answer; hybrid 0.5 (and hybrid+title) 0.975 source/0.9375 answer/refusal
+  1.0; no variant beats lexical (authored benchmark ceiling + N=100).
+  Slot/identifier scoring probe (temp `probe_slot_id_qmax.py`, no retrain):
+  fresh literal 720/780/840 (180 queries) lexical 159, raw default 142,
+  slot_max 143, id_boost(lambda .01) 144, hybrid default 158, all hybrids
+  158; title-free paraphrase 50 queries lexical 47, raw default 37,
+  slot_max 37, id_boost 39, hybrid 47; fresh semantic all 180. No scoring-only
+  gain; residual errors are shared-boilerplate near-duplicate RESULT docs.
+  Next JEPA: dedupe/clean body-query generator or architecture change for
+  raw literal gap; confirm fixed benchmark behavior and broader real-task
+  eval; no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`

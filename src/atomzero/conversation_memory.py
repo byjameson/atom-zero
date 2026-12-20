@@ -232,11 +232,13 @@ class ConversationMemory:
                     merged.append(tag)
                     added = True
             self.db.execute(
-                "UPDATE records SET evidence=?, confidence=?, tags=? WHERE id=?",
-                (json.dumps(ev), max(confidence, existing["confidence"]),
+                "UPDATE records SET value=?, evidence=?, confidence=?, tags=?"
+                " WHERE id=?",
+                (value, json.dumps(ev),
+                 max(confidence, existing["confidence"]),
                  json.dumps(merged), existing["id"]))
-            if added:
-                self._fts_replace(existing["key"], existing["value"], merged,
+            if added or value != existing["value"]:
+                self._fts_replace(existing["key"], value, merged,
                                   existing["id"])
             self.db.commit()
             return existing["id"]
