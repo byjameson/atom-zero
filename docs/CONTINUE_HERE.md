@@ -498,9 +498,8 @@
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
   training hybrid_idf seeds/variant with validation selection prereg).
   Audit round 6 completed. Cumulative full suite through v218-v222 fixes:
-  **3769 passed** (613.57 s); full suite after v223-v225 fixes running
-  (`tmp/full_tests_after_v225.log`, shell
-  `sh_2956accd0001FWibBeL6aDVyof`). Targeted after v218 fix **28**, v219
+  **3769 passed** (613.57 s); full suite after v223-v225 fixes: **3803
+  passed** (651.14 s). Targeted after v218 fix **28**, v219
   **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
   v225 **23** passed. v225 Colab runtime deleted (`Reconnect T4` shown after
   old tab disappeared, reopened as tab `356145822`), tunnel verified HTTP
