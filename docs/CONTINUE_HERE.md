@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 95/175.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 95/176.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -152,37 +152,33 @@
   ValueError) applied to `src/atomzero/doc_memory.py`; 4 hidden tests added
   to `tests/test_doc_memory.py` (doc_memory + jepa_doc_memory **60 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V197.md`. Task consumed.
-- **Queue: `v198` packaged and validated, unrun.**
-  `contradictions_extract_claims_late_source`, base `4a7e355d`, package commit
-  `b966716f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V198.md`, selector
-  `--replace-region
-  src/atomzero/contradictions.py:extract_claims:lines:333:336` (complete
-  statements). Verified locally: `gate_loop --validate` `verdict: ok` (base
-  hidden 2 failed / 3 passed, reference hidden 5 passed), selector span
-  `(333, 336)`, targeted contradictions+claims **28 passed**. Contract:
-  `extract_claims(docs, source)` must find claims of a source indexed after
-  the first 5000 global chunks via source-specific evidence merged with the
-  generic scan, preserving missing-source error and short-source/fake-store
-  behavior. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
-  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
-  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
-  then `research/unattended_loop.py --gates cava_selfmaint_v198 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v198.json`); after result write RESULT, tally 95/176 or
-  96/176, apply `data/cava_selfmaint_v198/reference_patch.py` to
-  `src/atomzero/contradictions.py` + hidden tests in
-  `tests/test_contradictions.py` (29 -> 34 tests), cleanup (`Runtime` ->
-  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
-  tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v198. Extra calibration leads
-  (temp `v197_audit`): `calibrate.py` explicit `mapping={}` treated absent;
-  `threshold_report` rounded threshold vs unrounded acceptance mismatch.
+- `v198` (`contradictions_extract_claims_late_source`, base `4a7e355d`,
+  package commit `b966716f`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://chubby-fraction-graphics-marco.trycloudflare.com`, task 312.6 s,
+  calls 3, edits 2, `diff_lines: 0`). Both model/repair returned empty
+  fence-only blocks (`ValueError: empty region block`); baseline/final hidden
+  `3 passed / 2 failed`. Reference fix (source-specific evidence supplement
+  for `extract_claims`, deduped with generic chunks) applied to
+  `src/atomzero/contradictions.py`; 5 hidden tests added to
+  `tests/test_contradictions.py` (contradictions+claims **33 passed**);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V198.md`. Task consumed; no
+  capability claim.
+- **Queue: empty of packaged unrun gates.** v199 CPU audit subagent is
+  running (verifying calibrate `mapping={}` and threshold_report rounding
+  leads plus new candidates); package on return against current HEAD,
+  validate, fresh Colab T4 run, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v197 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); local GPU idle (streamft audit CPU subagent running). Full
-  suite after v196 fix: **3480 passed** (573.10 s); targeted after v197 fix
-  doc_memory + jepa_doc_memory **60 passed**; run full suite after v197 fix
-  next.
+  (`Reconnect T4` shown); v198 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v197 fix:
+  **3484 passed** (605.45 s); targeted after v198 fix
+  contradictions+claims **33 passed**; run full suite after v198 fix next.
+- **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
+  held-out eval rows skips eval instead of RuntimeError; spiking samplers
+  RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
+  and minimal-shard handling); new tests
+  `tests/test_streamft_cpu_eval_empty.py` and
+  `tests/test_streamft_spiking_sampler_bounds.py`; streamft suite **103
+  passed**.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,

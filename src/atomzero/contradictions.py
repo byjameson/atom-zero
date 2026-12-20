@@ -330,8 +330,32 @@ def extract_claims(docs, source: str) -> list[dict]:
     source = str(source or "").strip()
     if not source:
         raise ValueError("source is required")
-    chunks = [item for item in docs.chunks(5000)
-              if item.get("source") == source]
+    chunks = None
+    if hasattr(docs, "source_evidence"):
+        try:
+            chunks = list(docs.source_evidence(source, limit=50)["data"])
+        except Exception:
+            chunks = None
+    if chunks is not None and hasattr(docs, "chunks"):
+        try:
+            extra = [item for item in docs.chunks(5000)
+                     if item.get("source") == source]
+        except Exception:
+            extra = []
+        seen = {
+            (str(item.get("source", "")), item.get("page"),
+             item.get("section", ""), str(item.get("chunk", "")))
+            for item in chunks
+        }
+        for item in extra:
+            key = (str(item.get("source", "")), item.get("page"),
+                   item.get("section", ""), str(item.get("chunk", "")))
+            if key not in seen:
+                seen.add(key)
+                chunks.append(item)
+    if chunks is None:
+        chunks = [item for item in docs.chunks(5000)
+                  if item.get("source") == source]
     if not chunks:
         raise ValueError(f"source not found: {source}")
     claims = []
