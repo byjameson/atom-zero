@@ -51,7 +51,10 @@ class WeeklyReportArchive:
         if not isinstance(data, list):
             raise WeeklyReportError(
                 "weekly report index must be a JSON list")
-        return [item for item in data if isinstance(item, dict)]
+        if any(not isinstance(item, dict) for item in data):
+            raise WeeklyReportError(
+                "weekly report entries must be JSON objects")
+        return data
 
     def _reload(self) -> None:
         self.reports = self._load()

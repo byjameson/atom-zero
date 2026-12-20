@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 103/190.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 103/191.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -315,22 +315,20 @@
   `tests/test_knowledge_gaps.py` (**21 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V212.md`. Task consumed; no capability
   claim.
-- **Queue: two packaged + validated + unrun gates (v213-v214).**
+- `v213` (`weekly_reports_load_entry_validation`, base `1fdf096a`, package
+  commit `40a252fd`) failed **0/1** on the same live Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 277.7 s,
+  calls 3, edit steps 2, `diff_lines: 0`). Model raw was 1,200 chars of
+  repeated fenced python openers; both edit and repair raised
+  `ValueError: empty region block`; hidden stayed baseline `5 passed /
+  7 failed`. Reference fix applied to `src/atomzero/weekly_reports.py`;
+  12 hidden tests appended to `tests/test_weekly_reports.py` (**30 passed**);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V213.md`. Task consumed; no
+  capability claim.
+- **Queue: one packaged + validated + unrun gate (v214).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v213` `weekly_reports_load_entry_validation`, base `1fdf096a`, package
-    commit `40a252fd`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V213.md`, selector `--replace-region
-    src/atomzero/weekly_reports.py:WeeklyReportArchive._load:last_return`
-    (line 54 `return [item for item in data if isinstance(item, dict)]`).
-    `gate_loop --validate` `verdict: ok`: base hidden 7 failed / 5 passed,
-    reference hidden 12 passed, selector resolves `(54, 54)`, targeted
-    `tests/test_weekly_reports.py` **18 passed** (audit combined fixed copy
-    44 passed). Contract: `_load` rejects any non-object index entry with
-    `WeeklyReportError` without modifying the file, preserving valid object
-    entries, BOM/object-shape tolerance, empty/missing index handling,
-    invalid-JSON rejection.
   - `v214` `curiosity_propose_nonpositive_limit`, base `6aa52237`, package
     commit `8a2b8841`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V214.md`, selector `--replace-region
@@ -381,11 +379,12 @@
   after v211 fix `tests/test_memory_ledger.py` **30 passed**; run full suite
   after v211 fix running in background (`tmp/full_tests_after_v211.log`,
   shell `sh_294fc5715001thTwBazHqORy4L`); targeted after v212 fix
-  `tests/test_knowledge_gaps.py` **21 passed**. v213 is running on the SAME
+  `tests/test_knowledge_gaps.py` **21 passed**; targeted after v213 fix
+  `tests/test_weekly_reports.py` **30 passed**. v214 is running on the SAME
   live Colab T4 tab `356145779` (endpoint
   `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_294fdae66001x48Nc4I9wFl1l3`, log `tmp/unattended_v213.log`); v214
-  validated and unrun. Agent selector line-rebase fix `d0148506` committed.
+  `sh_295029ee0001RycfOmUZG0N33S`, log `tmp/unattended_v214.log`). Agent
+  selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
