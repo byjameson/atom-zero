@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 96/179.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 97/180.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -196,35 +196,27 @@
   `tests/test_skills.py` (**33 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V201.md`. Task consumed; no capability
   claim.
-- **Queue: `v202` packaged and validated, unrun.**
-  `conversation_memory_lexical_no_match_fallback`, base `ed179270`, package
-  commit `f4a0731f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V202.md`,
-  selector `--replace-region
-  src/atomzero/conversation_memory.py:ConversationMemory.search:lines:455:481`
-  (complete try/except+if block). Verified locally: `gate_loop --validate`
-  `verdict: ok` (base hidden 2 failed / 3 passed, reference hidden 5 passed),
-  selector span `(455, 481)`, targeted conversation_memory + cava_agent
-  **53 passed**. Contract: return [] on working lexical FTS zero matches,
-  restrict latest-record SQL fallback to actual sqlite3.OperationalError, keep
-  matching lexical/hybrid/neural/empty-query/context behavior. Next: run on
-  fresh Colab T4 via main Chrome `tools.browse.*` (inject HF token, Run all +
-  confirm Run anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel
-  cell `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v202 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v202.json`); after result write RESULT, tally 96/180 or
-  97/180, apply `data/cava_selfmaint_v202/reference_patch.py` to
-  `src/atomzero/conversation_memory.py` + hidden tests in
-  `tests/test_conversation_memory.py` (34 -> 39 tests), cleanup (`Runtime` ->
-  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
-  tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v202; launch a new audit to refill.
+- `v202` (`conversation_memory_lexical_no_match_fallback`, base
+  `ed179270`, package commit `f4a0731f`) **passed 1/1** on a fresh Colab T4
+  endpoint
+  (`https://ceiling-performances-mating-employees.trycloudflare.com`, task
+  115.4 s, calls 2, edits 1, `diff_lines: 24`, errors `[]`; baseline hidden
+  `3 passed / 2 failed`, edit passed and hidden 5/5 passed on first attempt).
+  Reference fix (`fts_failed` only on `sqlite3.OperationalError`;
+  `elif not rows and fts_failed:`) applied to
+  `src/atomzero/conversation_memory.py`; 5 hidden tests added to
+  `tests/test_conversation_memory.py` (conversation_memory 39 passed; 58
+  with cava_agent); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V202.md`. Task consumed.
+- **Queue: empty of packaged unrun gates.** v203 CPU audit subagent is
+  running; on return package candidate against current HEAD, validate, fresh
+  Colab T4 run, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v201 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v200 fix:
-  **3504 passed** (582.13 s); targeted after v201 fix
-  `tests/test_skills.py` **33 passed**; run full suite after v201 fix next.
-  Agent selector line-rebase fix `d0148506`
+  (`Reconnect T4` shown); v202 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v201 fix:
+  **3515 passed** (584.39 s); targeted after v202 fix
+  conversation_memory+cava_agent **58 passed**; run full suite after v202 fix
+  next. Agent selector line-rebase fix `d0148506`
   (`_shift_pending_line_selectors` + tests) committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers

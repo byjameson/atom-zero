@@ -452,6 +452,7 @@ class ConversationMemory:
         if mode in ("hybrid", "neural"):
             pool = max(limit * 5, 20)
         match = " OR ".join(words)
+        fts_failed = False
         try:
             rows = self.db.execute(
                 "SELECT r.* FROM records_fts JOIN records r"
@@ -461,6 +462,7 @@ class ConversationMemory:
                 (match, session_id, pool)).fetchall()
         except sqlite3.OperationalError:
             rows = []
+            fts_failed = True
         if mode in ("hybrid", "neural"):
             seen = {row["id"] for row in rows}
             extra = self.db.execute(
@@ -474,7 +476,7 @@ class ConversationMemory:
             else:
                 rows = self._neural_rerank(
                     query, rows, limit, self._get_neural_embedder())
-        elif not rows:
+        elif not rows and fts_failed:
             rows = self.db.execute(
                 "SELECT * FROM records WHERE session_id=? "
                 "ORDER BY valid_from DESC, rowid DESC"
