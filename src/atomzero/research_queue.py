@@ -47,10 +47,8 @@ def _clean_lang(lang: str) -> str:
 
 
 def _clean_pages(pages) -> int:
-    try:
-        pages = int(pages)
-    except (TypeError, ValueError) as exc:
-        raise ResearchQueueError("pages must be an integer") from exc
+    if isinstance(pages, bool) or not isinstance(pages, int):
+        raise ResearchQueueError("pages must be an integer")
     if not 1 <= pages <= 5:
         raise ResearchQueueError("pages must be between 1 and 5")
     return pages

@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/196.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/197.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -380,18 +380,20 @@
   `tests/test_memory_extractor.py` (**28 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V218.md`. Task consumed; no capability
   claim.
-- **Queue: `v219` running on live endpoint; `v220`-`v222` packaged + validated, unrun.**
+- `v219` (`research_queue_clean_pages_integer_type`, base `ee2a0a14`, package
+  commit `4312cbaf`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 120.9 s,
+  calls 4, edit steps 2, `diff_lines: 19`). Model `_clean_pages` omitted bool
+  rejection (isinstance(pages, int) accepts True) -> hidden improved baseline
+  `2 passed / 9 failed` to `9 passed / 2 failed`; repairs kept bool bug and
+  then identical body rejected no-op guard; final `9 passed / 2 failed`.
+  Reference fix applied to `src/atomzero/research_queue.py`; 11 hidden tests
+  appended to `tests/test_research_queue.py` (**22 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V219.md`. Task consumed; no capability
+  claim.
+- **Queue: `v220` running on live endpoint; `v221`-`v222` packaged + validated, unrun.**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v219` `research_queue_clean_pages_integer_type`, base `ee2a0a14`, package
-    commit `4312cbaf`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V219.md`,
-    selector `--replace src/atomzero/research_queue.py:_clean_pages` (whole
-    8-line function). `gate_loop --validate` `verdict: ok`: base hidden
-    9 failed / 2 passed, reference hidden 11 passed, targeted
-    `tests/test_research_queue.py` **11 passed** (combined 30). Contract:
-    accept only actual int values in 1..5; reject bools, floats, numeric
-    strings, None with ResearchQueueError without writing queue item,
-    preserving valid integer pages/range errors.
   - `v220` `scoreboard_stamp_timestamp_validation`, base `c6d63c3f`, package
     commit `c4b090fe`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V220.md`,
     selector `--replace src/atomzero/scoreboard.py:_stamp` (whole 7-line
@@ -421,15 +423,14 @@
     AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
     component while preserving ordinary safe names, traversal/alias rejections,
     non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v219 running** on the same live Colab T4 tab
+- **Background active:** **v220 running** on the same live Colab T4 tab
   `356145802` (endpoint
   `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
-  shell `sh_2953b47e3001GkqvWbwrKriqDi`, log `tmp/unattended_v219.log`).
+  shell `sh_2953dd94f001cb07OZof112h0Y`, log `tmp/unattended_v220.log`).
   Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
-  targeted after v217 fix `tests/test_answerability_gate.py` **17 passed**;
-  targeted after v218 fix `tests/test_memory_extractor.py` **28 passed**;
-  full suite after v217 fix running (`tmp/full_tests_after_v217.log`, shell
-  `sh_29538cb5a001EVI2P26ZvB8Pet`).
+  targeted after v217 fix **17 passed**, v218 fix **28 passed**, v219 fix
+  **22 passed**; full suite after v217 fix running
+  (`tmp/full_tests_after_v217.log`, shell `sh_29538cb5a001EVI2P26ZvB8Pet`).
   Audit round 4 completed (3 candidates, scoreboard packed as v220,
   tool_registry as v221, jobs as v222).
   **JEPA round4 running** (subagent

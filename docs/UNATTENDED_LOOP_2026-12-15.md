@@ -1054,6 +1054,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`teacher_notes_metadata_type_validation`) failed (0/1): **104/194**.
 (`answerability_profile_finite_values`) failed (0/1): **104/195**.
 (`memory_extractor_nonfinite_confidence`) failed (0/1): **104/196**.
+(`research_queue_clean_pages_integer_type`) failed (0/1): **104/197**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
