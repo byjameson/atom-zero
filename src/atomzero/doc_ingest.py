@@ -72,6 +72,10 @@ def _markdown_blocks(text: str) -> list[dict]:
             continue
         current.append(line)
     flush()
+    if not blocks and section:
+        block = _block(section, section=section)
+        if block:
+            blocks.append(block)
     if not blocks:
         block = _block(text)
         if block:
