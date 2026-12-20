@@ -906,7 +906,31 @@ The semantic-title sanity query still shows the title-view effect on 500
 0.9333). Title view does not help title-free paraphrases, so the earlier
 semantic hybrid gains are substantially title leakage; title-free semantic
 JEPA has no robust gain yet (hybrid only +1 on 300 and -1 on 500), though
-N=25 and one author who kept body terms limits strength. On three further unseen slices, 720..780
+N=25 and one author who kept body terms limits strength.
+
+A controlled title-free *training* variant (2026-12-20, temp
+`train_jepa_titlefree.py`, checkpoint temp `jepa_titlefree_dim256_800.pt`,
+RTX 3050: same dim 256 / 800 steps / batch 64 / seed 0 /
+window_loss + query_max_window + literal_chunk + SIGReg, but the 50%
+stem-title semantic rows were replaced by 6 title-free body
+pseudo-queries per doc paired with the best-overlap source chunk; 1800
+queries, 0 stem-title token overlap, high query noise with cross-doc
+boilerplate duplicates, final loss 0.3729 vs baseline 0.0138, 256.9 s)
+also gave **no genuine gain**. Fresh-slice evaluator (`--limit 60
+--title-view --query-max-window --hybrid-weight 0.5`, 360 queries each,
+train/eval overlap 0 on all six slices 300/500/660/720/780/840):
+literal lexical 308/360, raw JEPA 281/360 vs baseline 284/360 (-3),
+lex-score hybrid 306/360 (tie); semantic lexical 318/360, raw JEPA
+338/360 vs baseline 342/360 (-4), lex-score hybrid 333/360 vs 341/360
+(-8). On the 50-query title-free paraphrase probe, raw no-title 36 vs 37
+(-1) and lex-score hybrid 48 vs 47 (+1); the title-free 500 slice improved
+raw/hybrid only by 1-2 queries while 300 was flat, and the semantic
+title-view sanity hybrid on 500 fell 55/60 -> 48/60 (-7). The body-query
+generator must first be cleaned up (dedupe cross-doc boilerplate, avoid
+paragraph reuse, mix title/body rows) before retraining; this variant is
+not committed. No capability claim; small N and noisy generator caveat.
+
+On three further unseen slices, 720..780
 lexical 0.90, JEPA 0.8333, lexical-score hybrid 0.90 (tie; score hybrid
 0.8667 and rank 0.8833 below), semantic all 1.0; 780..840 lexical 0.85, JEPA
 0.80, score/raw/lex-score hybrids 0.85 (tie; rank 0.8167 below), semantic
