@@ -1759,3 +1759,71 @@ hybrid encoder direction merits small further validation work (more seeds,
 validation top1 gain, much closer freeform/union performance, standard-slice
 non-regression, applied end-to-end gain without refusal/latency cost);
 otherwise keep lexical/BM25 primary.
+
+## Round5 hybrid_idf validation selection: NO-GO (2026-12-21, temp-only)
+
+Round5 pre-registered a validation-only selection plan (`round5/PREREG.md`,
+SHA-256 `cd66511e...a921`) with all seven frozen slice SHAs verified unchanged
+before/after and 300-train/660-eval partition overlap 0. All work is temp-only
+under `C:\Users\biris\AppData\Local\Temp\opencode\jepa_dense_aug\round5`
+(`REPORT.md`, `summary.json`, `commands_round5.md`, `verification_round5.json`
+`ok: true`). No repo edits, no integration, no capability/ASI/Terminal-Bench
+claim.
+
+### Training (4 sequential RTX 3050 runs, nvidia-smi checked)
+
+| checkpoint | final loss | last-50 mean | gate | train s | notes |
+|---|---:|---:|---:|---:|---|
+| hybrid_idf_seed2 | .2250 | .1969 | .8731 | 239.4 | 2nd-seed extension |
+| hybrid_idf_seed3 | .0713 | .1802 | .8856 | 249.9 | 3rd-seed extension |
+| hybrid_idf_seed4 | .2259 | .1824 | .8772 | 245.8 | 4th-seed extension |
+| hybrid_idf_chunkneg_seed0 | .2003 | .2415 | .8808 | 367.4 | 51,027/51,200 of rows (99.66%) extra same-doc chunk negative, distinct-doc batches, positive same-source mask kept, extra columns unmasked |
+
+All frozen dense/applied target slices have 0 train overlap and query SHAs
+verified. `hybrid_idf_chunkneg` also adds a same-doc chunk negative per row;
+it got 3/60 validation top1 but only 5/60 rec@8.
+
+### Pre-registered validation selection (60 queries; baseline dense top1 2, rec@8 5; lexical 14/32)
+
+- Exact seeds 2/3/4 validation top1 `2/2/1`; 5-seed ensemble
+  `ensemble_hybrid_all5` `4/60` top1, `9/60` rec@8;
+  `ensemble_hybrid_round4_2` `3/11`; `new3` `3/10`.
+- Stage A selected `ensemble_hybrid_all5`; **Stage B failed**: semantic
+  `lex_score hybrid 337/360 < 340` and semantic `raw hybrid 320/360 < 322`
+  (standard-slice non-regression gate). `final_selected: null`,
+  `selection_outcome: no_selection_stage_b_failed`. No confirmatory variant
+  was selected.
+
+### Exploratory frozen dense results (negative only; no confirmatory selection)
+
+| protocol (baseline dense; lexical) | ensemble_hybrid_all5 top1/rec@8 | seeds0-4 mean top1/rec@8 |
+|---|---:|---:|
+| freeform 120 (0/5; 30/66) | 10/31 | 5.0/17.0 |
+| discovery 113 (3/10; 32/69) | 16/42 | 7.8/23.4 |
+| round2 semantic 200 (67/108; 129/159) | 125/169 | 106.4/162.8 |
+| round2 literal 200 (130/168; 156/188) | 134/173 | 132.0/172.0 |
+
+120 candidate x slice x metric exact McNemar tests vs baseline dense were
+uncorrected: 80 nominal p<.05, 46 pass approximate Bonferroni .00041667, but
+Stage B failure means **no confirmatory capability claim**. The ensemble
+still trails lexical top1 on every frozen slice (freeform 10 vs 30, discovery
+16 vs 32, round2 semantic 125 vs 129, literal 134 vs 156).
+
+### Applied end-to-end (ensemble; calibrated ONLY on round4 validation slice)
+
+Policy SHA `2e9ad0cc...5c29` (lexical_weight .8, confidence threshold .4253):
+validation accuracy +.05 on source/locator/answer/citation; on frozen round3
+harder slice tied lexical on source `.425`, locator `.3583`, citation `.325`,
+refusal `.35`; answer `.375 -> .3833` (+1/120); latency regressed median
+`46.626 -> 70.515 ms`, p95 `67.215 -> 122.906 ms`; OOV probe
+`qxvblorp zzzz flurbwibble` 0 hits/refused. Validation gain did not replicate
+end-to-end.
+
+**Verdict (2026-12-21): NO-GO.** Stop JEPA dense integration work; keep
+lexical/BM25 primary. The lexical-aware hybrid encoder direction improved
+dense recall but failed pre-registered validation Stage B, remained far below
+lexical top1 on every frozen slice, and did not replicate applied gains
+without latency regression. Further JEPA work for Atom Zero would require a
+genuinely new architecture/objective (not generator augmentation or this
+hybrid head) with validation top1 gains, standard-slice non-regression, and
+end-to-end applied gains without refusal/latency cost.

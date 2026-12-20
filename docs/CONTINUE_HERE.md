@@ -524,16 +524,12 @@
     preserve positive limits newest-first cap 20, default, non-list store
     handling, dict-only filtering, deep-copied results.
 - **Background active:** fresh Colab T4 tab `356145837` loading for v229
-  (connected, token injected, Run all confirmed; 0 `URLError` so far).
-  **JEPA round5 running** (subagent
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
-  training hybrid_idf seeds/variant with validation selection prereg).
+  (connected, token injected, Run all confirmed; last check 19 `URLError`).
   Cumulative full suite through v223-v225 fixes: **3803 passed** (651.14 s);
-  full suite after v226-v228 fixes running
-  (`tmp/full_tests_after_v228.log`, shell
-  `sh_2958a4d04001Fr91bii3Kp1FSz`). Targeted after v218 fix **28**, v219
-  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
-  v225 **23**, v226 **46**, v227 **31**, v228 **72** passed.
+  full suite after v226-v228 fixes: **3830 passed** (641.55 s). Targeted after
+  v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
+  **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**
+  passed. JEPA round5 completed NO-GO; local GPU idle.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
@@ -571,6 +567,29 @@
   Terminal-Bench claim**; only lexical-aware hybrid encoder direction merits
   further small validation; else lexical/BM25 primary. Details `docs/JEPA.md`;
   `round4/REPORT.md` + `summary.json`. Local GPU idle.
+- **JEPA round5 completed (2026-12-21, temp `jepa_dense_aug/round5`):**
+  pre-registered validation-only selection (`PREREG.md` sha `cd66511e...`;
+  all 7 frozen SHAs unchanged; overlap 0). Trained hybrid_idf seeds 2/3/4
+  (last-50 .1969/.1802/.1824, gates .873/.886/.877) + hybrid_idf_chunkneg
+  seed0 (last-50 .2415, 99.66% rows extra same-doc chunk negative). Validation
+  top1 seeds 2/3/4 `2/2/1` (baseline 2); chunkneg 3 top1/5 rec; ensembles:
+  all5 `4/9`, round4_2 `3/11`, new3 `3/10`. Stage A selected
+  `ensemble_hybrid_all5`; **Stage B failed** semantic lex_score hybrid
+  337/360 < 340 and semantic raw hybrid 320/360 < 322 -> `final_selected:
+  null`, `no_selection_stage_b_failed`. Exploratory frozen dense all5:
+  freeform 10/31 top1/rec@8 vs baseline 0/5 and lexical 30/66; discovery
+  16/42 vs 3/10 (lex 32/69); round2 semantic 125/169 vs 67/108 (lex
+  129/159); literal 134/173 vs 130/168 (lex 156/188); seeds0-4 means
+  freeform 5.0/17.0, discovery 7.8/23.4, semantic 106.4/162.8, literal
+  132.0/172.0; 80 nominal p<.05/46 pass Bonferroni but no confirmatory claim;
+  still below lexical top1 every slice. Applied calibrated ensemble (round4
+  val slice only; policy sha `2e9ad0cc...`, weight .8/thresh .4253): val
+  accuracy +.05; frozen round3 harder slice tied lexical source .425/locator
+  .3583/citation .325/refusal .35; answer .375->.3833 (+1/120); latency
+  median 46.6->70.5 ms, p95 67.2->122.9; OOV 0 hits/refused. **Verdict:
+  NO-GO ? stop JEPA dense integration work; keep lexical/BM25 primary.**
+  No integration/capability/ASI/Terminal-Bench claim. Details `docs/JEPA.md`;
+  `round5/REPORT.md` + `summary.json`. Local GPU idle.
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
