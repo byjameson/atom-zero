@@ -27,7 +27,10 @@ def code_sha256(code: str) -> str:
 def _validate_entry(data: dict, path: Path) -> dict:
     if not isinstance(data, dict):
         raise ToolRegistryError(f"{path.name}: entry must be an object")
-    name = str(data.get("name", "")).strip()
+    raw_name = data.get("name")
+    if not isinstance(raw_name, str):
+        raise ToolRegistryError(f"{path.name}: invalid name")
+    name = raw_name.strip()
     if not NAME_RE.fullmatch(name):
         raise ToolRegistryError(f"{path.name}: invalid name")
     code = data.get("code")
@@ -47,9 +50,12 @@ def _validate_entry(data: dict, path: Path) -> dict:
         triggers = []
     if not isinstance(triggers, (list, tuple)):
         raise ToolRegistryError(f"{path.name}: triggers must be a list")
+    raw_version = data.get("version", 1)
+    if isinstance(raw_version, bool) or not isinstance(raw_version, int):
+        raise ToolRegistryError(f"{path.name}: version must be an integer")
     return {
         "name": name,
-        "version": int(data.get("version", 1)),
+        "version": raw_version,
         "description": str(data.get("description", ""))[:300],
         "code": code,
         "code_sha256": actual,

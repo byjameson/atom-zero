@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/198.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/199.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -402,19 +402,20 @@
   tests appended to `tests/test_scoreboard.py` (**52 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V220.md`. Task consumed; no capability
   claim.
-- **Queue: `v221` running on live endpoint; `v222` packaged + validated, unrun.**
+- `v221` (`tool_registry_entry_type_validation`, base `ab0fc4ce`, package
+  commit `9201f797`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 293.9 s,
+  calls 3, edit steps 2, `diff_lines: 0`). Both edit and repair returned
+  `ToolRegistryError`/`ToolRegistry` class stubs with omitted/incorrect
+  `_validate_entry` signature -> `ValueError: signature changed` twice;
+  hidden stayed baseline `4 passed / 11 failed`. Reference fix applied to
+  `src/atomzero/tool_registry.py`; 15 hidden tests appended to
+  `tests/test_tool_registry.py` (**21 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V221.md`. Task consumed; no capability
+  claim.
+- **Queue: no unrun gates left after v222 (running on live endpoint).**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v221` `tool_registry_entry_type_validation`, base `ab0fc4ce`, package
-    commit `9201f797`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V221.md`, selector `--replace
-    src/atomzero/tool_registry.py:_validate_entry` (whole 35-line function).
-    `gate_loop --validate` `verdict: ok`: base hidden 11 failed / 4 passed,
-    reference hidden 15 passed, targeted `tests/test_tool_registry.py` **6
-    passed** (audit combined fixed copy 73 passed). Contract: require name str
-    and version non-bool int raising ToolRegistryError, preserving trimming,
-    defaults, valid entries, status/triggers/code/hash validation, malformed
-    JSON/non-object rejection.
   - `v222` `jobs_reserved_device_path_validation`, base `9201f797`, package
     commit `4614548f`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V222.md`, selector `--replace
@@ -425,15 +426,15 @@
     AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
     component while preserving ordinary safe names, traversal/alias rejections,
     non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v221 running** on the same live Colab T4 tab
+- **Background active:** **v222 running** on the same live Colab T4 tab
   `356145802` (endpoint
   `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
-  shell `sh_295423143001FvweIrKxx1AtHN`, log `tmp/unattended_v221.log`).
+  shell `sh_295474f69001G6Yrme5mP3vxdp`, log `tmp/unattended_v222.log`).
   Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
   targeted after v217 fix **17 passed**, v218 fix **28 passed**, v219 fix
-  **22 passed**, v220 fix **52 passed**; full suite after v217 fix: **3703
-  passed** (799.94 s). Run cumulative full suite after v218-v222 fixes once
-  endpoint work finishes.
+  **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**; full suite
+  after v217 fix: **3703 passed** (799.94 s). Run cumulative full suite after
+  v218-v222 fixes once endpoint work finishes.
   Audit round 4 completed (3 candidates, scoreboard packed as v220,
   tool_registry as v221, jobs as v222).
   **JEPA round4 running** (subagent
