@@ -223,6 +223,10 @@
   Next JEPA: dense candidate generation for the 44 absent targets,
   identifier-aware teacher/architecture, or broader real-task eval; no
   capability claims.
+  Dense-pool probe (`jepa_dense_pool`, frozen mirror + same 113 queries):
+  dense-only JEPA top1 3/113, recall@8 10/113; dense top8 surfaces 3/44
+  lexical-absent targets and union pool recall 69->72/113, but union hybrid
+  top1 23/113 vs lexical 32/113 (3 fixed/12 broken); not integrated.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`

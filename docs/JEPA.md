@@ -1299,6 +1299,31 @@ DocMemory's deterministic hashed-char-ngram rerank rather than pure BM25. No
 capability claim. A genuinely different JEPA branch would need dense
 candidate generation to reach the 44 absent targets, not only reranking.
 
+### Dense candidate-pool probe (2026-12-20)
+
+Temp `jepa_dense_pool` on the same frozen mirror and 113-query low-lexical
+set (query SHA `a8f1be38...` verified; lexical baseline reproduced exactly
+32/113 top-1, 69/113 recall@8, 44/113 targets absent). Dense-only JEPA over
+all 3,533 chunks / 55,853 windows: top-1 **3/113**, recall@8 **10/113**;
+the three dense top-1 hits were already lexical top-1 hits, so dense fixed 0
+and broke 29. Dense top-8 surfaced **3/44** lexical-absent targets
+(`sem_033` rank 1, `sem_082` rank 3, `sem_111` rank 3); only 4/44 were in
+dense top-16 and 8/44 in top-32, median absent-target rank 138. Union pools:
+`lex8+dense8` mean size 15.88 (14-16), `lex8+dense4` 11.91 (10-12),
+`lex8+dsrc8` 15.89; pool recall 69 -> **72/113**. Union reranking
+(`lex8+dense8`): lexical 32/113 top-1; raw JEPA 3/113 (-29); hybrid 0.5
+23/113 (-9) with 3 fixed (1 absent + 2 in-pool) / 12 broken, net -9; hybrid
+using original lexical scores 22/113 (-10). `lex8+dense4` gives the same
+top-1 23/22 with only 2 absent targets entering the pool. The union hybrid
+does recover `sem_033` to top-1 and ranks `sem_082`/`sem_111` at rank 1, but
+breaks 12 lexical top-1 hits (including same-pool fixes). Same-pool hybrid
+with original lexical scores remains 31/113; recomputing lexical scores over
+the 8-hit pool gives 33/113. Dense candidate generation can surface a few
+lexical-absent targets, but precision/ranking is not sufficient; not
+integrated. Caveats: N=113 (one recovered top-1), one checkpoint, frozen
+mirror, source-level metric, max-window long-chunk bias, dense-only has no
+BM25 component; no capability claim.
+
 ### Learned lexical-channel prototype (2026-12-20)
 
 Temp `LexChannelJEPA` (`lexchan_jepa_lib.py`, `train_jepa_lexchan.py`,
