@@ -260,7 +260,7 @@
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V207.md`. Task consumed.
 - **Queue: `v208` packaged and validated, unrun.**
   `defect_scan_duplicate_dict_constant_keys`, base `e9fb809a`, package
-  commit pending-next, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V208.md`,
+  commit `22666cfa`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V208.md`,
   selector `--replace src/atomzero/defect_scan.py:duplicate_dict_keys`
   (top-level whole function; v172 used same function for negative/None keys,
   different defect). Verified locally: `gate_loop --validate` `verdict: ok`
