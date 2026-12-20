@@ -418,6 +418,8 @@ def retrieval_confidence(query: str, hits: list[dict]) -> dict:
         top_score = float(top.get("rerank_score") or 0.0)
     except (TypeError, ValueError):
         top_score = 0.0
+    if not math.isfinite(top_score):
+        top_score = 0.0
     terms = _query_terms(query)
     coverage = _term_coverage(
         terms, f"{top.get('title', '')} {top.get('section', '')} "
@@ -427,6 +429,8 @@ def retrieval_confidence(query: str, hits: list[dict]) -> dict:
         try:
             second = float(hits[1].get("rerank_score") or 0.0)
         except (TypeError, ValueError):
+            second = 0.0
+        if not math.isfinite(second):
             second = 0.0
     margin = max(0.0, min(1.0, top_score - second))
     score = max(0.0, min(

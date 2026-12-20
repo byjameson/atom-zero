@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 93/168.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 93/169.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -72,28 +72,23 @@
   `src/atomzero/agent_runner.py`; hidden tests added to
   `tests/test_agent_runner.py` (**52 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V190.md`. Task consumed.
-- **Queue: `v191` packaged and validated, unrun.**
-  `doc_memory_retrieval_confidence_finite`, base `4bd0dec6`, package commit
-  `e04260de`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V191.md`, selector
-  `--replace src/atomzero/doc_memory.py:retrieval_confidence` (top-level,
-  lines 406-441). Verified locally: `gate_loop --validate` `verdict: ok`
-  (base hidden 6 failed / 1 passed, reference hidden 7 passed), targeted
-  `tests/test_doc_memory.py` **42 passed**. Contract: treat non-finite
-  `rerank_score` values (NaN or +/-inf, including numeric strings) as zero
-  for both the winning hit and runner-up before score/margin, so malformed
-  scores cannot yield high/1.0 confidence, while preserving finite-score
-  calculations and empty-hit behavior. Next: run on fresh Colab T4 via main
-  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
-  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v191 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v191.json`); after result write RESULT, tally 93/169 or
-  94/169, apply `data/cava_selfmaint_v191/reference_patch.py` to
-  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
-  (42 -> 49 tests, doc_memory + jepa_doc_memory 44 -> 51), cleanup
-  (`Runtime` -> `Disconnect and delete runtime` -> `Yes`; expect `Reconnect
-  T4`, wait tunnel HTTP 530, close tab), commit.
+- `v191` (`doc_memory_retrieval_confidence_finite`, base `4bd0dec6`, package
+  commit `e04260de`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://spreading-cooperative-evans-brian.trycloudflare.com`, task
+  283.0 s, calls 3, edits 2, `diff_lines: 0`). Both model/repair edits
+  returned module-level blocks instead of the function and failed shape guard
+  `return paths decreased (2 -> 1); final return/raise removed`; baseline/
+  final hidden `1 passed / 6 failed`. Reference fix (`math.isfinite` guards
+  for top and runner-up rerank scores) applied to `src/atomzero/doc_memory.py`;
+  hidden tests added to `tests/test_doc_memory.py` (doc_memory +
+  jepa_doc_memory **51 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V191.md`. Task consumed; no capability
+  claim. Note: `stderr_tail` showed cp1254 `UnicodeEncodeError` printing
+  model text containing U+FFFD in `cava_function_agent.main` after the run
+  (exit was already 1; guard output encoding separately).
+- **Queue: empty of packaged unrun gates.** Next package is backup candidate
+  for v192 (`agent_runtime.calculate`); needs new base commit after v191
+  product fix commit, prereg, validate, fresh Colab T4 run.
 - **Backup candidate for v192 (temp
   `C:\Users\biris\AppData\Local\Temp\opencode\v191_audit`):**
   `agent_runtime.calculate` returns oversized literals/unary values beyond
@@ -103,11 +98,11 @@
   8 passed; `tests/test_agent_runtime.py` 40 passed). Needs new base commit
   + prereg + validate before v192 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v190 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v189 fix:
-  **3430 passed** (615.88 s); targeted after v190 fix
-  `tests/test_agent_runner.py` **52 passed**; full suite after v190 fix:
-  **3436 passed** (653.23 s).
+  (`Reconnect T4` shown); v191 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v190 fix:
+  **3436 passed** (653.23 s); targeted after v191 fix doc_memory +
+  jepa_doc_memory **51 passed**; run full suite after v191 fix with next
+  background slot.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
