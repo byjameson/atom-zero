@@ -358,7 +358,7 @@
   appended to `tests/test_teacher_notes_provenance.py` (**18 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V216.md`. Task consumed; no
   capability claim.
-- **Queue: `v217` running; `v218`-`v220` packaged + validated, unrun.**
+- **Queue: `v217` running; `v218`-`v222` packaged + validated, unrun.**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
   - `v217` `answerability_profile_finite_values`, base `3901b336`, package
@@ -399,19 +399,33 @@
     accepts only None, datetime (naive UTC), valid ISO-8601 strings; rejects
     other/falsy non-timestamps/invalid ISO with ValueError without appending
     to runs, preserving valid timestamp formatting and record validation.
-    Remaining audit round 4 candidates in temp `v220_audit`:
-    `tool_registry_entry_type_validation` (`_validate_entry` lines 27-61,
-    str/int coercion + raw TypeError/ValueError; base 11f/4p -> fixed 15p;
-    patch1/hidden1) and `jobs_reserved_device_path_validation`
-    (`_safe_relative_name` lines 50-62, Windows reserved device names; base
-    10f/3p -> fixed 13p; patch3/hidden3); combined targeted 73 passed.
+  - `v221` `tool_registry_entry_type_validation`, base `ab0fc4ce`, package
+    commit `9201f797`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V221.md`, selector `--replace
+    src/atomzero/tool_registry.py:_validate_entry` (whole 35-line function).
+    `gate_loop --validate` `verdict: ok`: base hidden 11 failed / 4 passed,
+    reference hidden 15 passed, targeted `tests/test_tool_registry.py` **6
+    passed** (audit combined fixed copy 73 passed). Contract: require name str
+    and version non-bool int raising ToolRegistryError, preserving trimming,
+    defaults, valid entries, status/triggers/code/hash validation, malformed
+    JSON/non-object rejection.
+  - `v222` `jobs_reserved_device_path_validation`, base `9201f797`, package
+    commit `4614548f`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V222.md`, selector `--replace
+    src/atomzero/jobs.py:_safe_relative_name` (whole 13-line function).
+    `gate_loop --validate` `verdict: ok`: base hidden 10 failed / 3 passed,
+    reference hidden 13 passed, targeted `tests/test_jobs.py` **27 passed**
+    (combined 73). Contract: reject Windows reserved device names CON/PRN/
+    AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
+    component while preserving ordinary safe names, traversal/alias rejections,
+    non-string rejection, valid JobSpec/JobReceipt validation.
 - **Background active:** **v217 running** on fresh Colab T4 tab `356145802`
   (endpoint `https://deadline-taught-patrick-efforts.trycloudflare.com`,
   tunnel `/health` 200, background shell `sh_29533566d001Dm48z7lYvhVZId`,
   log `tmp/unattended_v217.log`). Cumulative full suite after v212-v216
   fixes: **3692 passed** (599.21 s). Audit round 4 completed (3 candidates,
-  scoreboard packed as v220; tool_registry/jobs remain unpacked in temp
-  `v220_audit`). **JEPA round4 running** (subagent
+  scoreboard packed as v220, tool_registry as v221, jobs as v222).
+  **JEPA round4 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active
   ~951 MiB/9% observed; do not start another local torch/GPU job until done):
   diagnosis + new objective/hard-negative/chunk-supervision + refusal-safe
