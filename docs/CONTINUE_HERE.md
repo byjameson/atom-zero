@@ -172,17 +172,29 @@
   applied to `src/atomzero/calibrate.py`; 5 hidden tests added to
   `tests/test_calibrate.py` (**41 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V199.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v200
-  explicit falsy mapping (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v199_audit`):
-  `metrics` line 153, `threshold_report` line 195, `recommend_threshold`
-  line 219 in `src/atomzero/calibrate.py` each use `mapping = mapping or
-  fit_isotonic(...)`, so explicit `{}`/falsy non-dict is silently fitted
-  instead of rejected; patch `reference_patch_v199_A.py`, hidden
-  `test_v199_calibrate_empty_mapping.py` (base 5 failed / 5 passed, fixed 46
-  with existing calibrate tests; selectors are three `--replace-region`
-  targets lines 153/195/219). Package against current HEAD after v199 fix
-  commit, prereg, validate, fresh Colab run.
+- **Queue: `v200` packaged and validated, unrun.**
+  `calibrate_explicit_falsy_mapping`, base `b299a5cc`, package commit
+  `8160bc4a`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V200.md`, selectors
+  three `--replace-region` statements:
+  `src/atomzero/calibrate.py:metrics:lines:153:153`,
+  `src/atomzero/calibrate.py:threshold_report:lines:195:195`,
+  `src/atomzero/calibrate.py:recommend_threshold:lines:219:219`. Verified
+  locally: `gate_loop --validate` `verdict: ok` (base hidden 5 failed /
+  5 passed, reference hidden 10 passed), all selector spans matched, targeted
+  `tests/test_calibrate.py` **41 passed**. Contract: only `mapping=None` fits
+  a default map; explicit falsy/malformed mappings raise ValueError, valid
+  explicit mappings preserved. Next: run on fresh Colab T4 via main Chrome
+  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
+  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v200 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v200.json`); after result write RESULT, tally 96/178 or
+  97/178, apply `data/cava_selfmaint_v200/reference_patch.py` to
+  `src/atomzero/calibrate.py` + hidden tests in `tests/test_calibrate.py`
+  (41 -> 51 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v200; launch a new audit to refill.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v199 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v198 fix:
