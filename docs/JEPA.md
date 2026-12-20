@@ -1485,3 +1485,99 @@ depth-extrapolation gain is observed on this 32-state ring at these budgets.
 - Balestriero and LeCun, 2026, arXiv:2611.41696 (Platonic Reasoning).
 - Goswami, Krishnamurthy, Rabbat, Khorrami, LeCun, 2026, arXiv:2612.13857
   (EgoExoWM).
+
+## Round2 held-out slices and dose/title controls (2026-12-20, temp-only)
+
+Following the exploratory paraphrase-lite signal, round2 froze **before any
+scoring/training** two independent held-out slices over the reconstructed
+960-doc mirror: 200 semantic paraphrase-lite queries (SHA-256
+`46b32d2a12953f25f24400107acaf03d519426530e9f2a57ec79b7edaa15019d`) and
+200 literal queries (SHA-256
+`c9ca2d276e502faf8c3266caf9af57f8994c5fac754adee1dc308246bc344340`), with
+target docs sampled from the 547 eval docs disjoint from all 113 discovery
+target docs (0 discovery/train/target overlaps, 0 duplicate or forbidden-title
+queries; discovery SHA `a8f1be38...` unchanged). All artifacts are temp-only
+under `C:\Users\biris\AppData\Local\Temp\opencode\jepa_dense_aug\round2`
+(`REPORT.md`, `summary.json`, provenance/eval/slice artifacts). No repo code
+changed and no integration or capability claim follows.
+
+### New checkpoints (same architecture, 800 steps, RTX 3050, sequential)
+
+| checkpoint | mix L/T/P | seed | train s | final loss | last-50 mean |
+|---|---:|---:|---:|---:|---:|
+| lite s0/s1/s2 (existing) | 32/16/16 | 0/1/2 | 249/240/236 | .260/.234/.270 | .224/.224/.217 |
+| paraphrase_only s0 (existing) | 32/0/32 | 0 | 243 | .194 | .203 |
+| title_only (new) | 32/32/0 | 0 | 233 | .161 | .143 |
+| paraphrase_only seed1 (new) | 32/0/32 | 1 | 257 | .182 | .226 |
+| no_title_half_para (new) | 48/0/16 | 0 | 280 | .417 | .245 |
+| paraphrase_lite seed3 (new) | 32/16/16 | 3 | 275 | .108 | .211 |
+
+All runs verified overlap 0 against all three slices. Caveat: role mix fixes
+per-batch fractions rather than baseline's random per-row 50/50, and no
+literal-only control was trained.
+
+### Held-out semantic 200 (baseline dense 67 top1, 108 rec@8 chunks / 109 distinct; lexical 129/159/159)
+
+| variant | top1 | rec@8 chunks | rec@8 distinct | exact p top1 / chunks / distinct |
+|---|---:|---:|---:|---|
+| lite s0 | 102 (+35) | 158 (+50) | 159 (+50) | 5.1e-6 / 3.2e-12 / 1.0e-11 |
+| lite s1 | 99 (+32) | 156 (+48) | 156 (+47) | 1.4e-5 / 5.6e-10 / 2.1e-9 |
+| lite s2 | 98 (+31) | 154 (+46) | 154 (+45) | 3.3e-5 / 1.2e-10 / 5.7e-10 |
+| lite s3 | 108 (+41) | 152 (+44) | 153 (+44) | 1.7e-7 / 2.4e-9 / 5.2e-9 |
+| **lite 4-seed mean** | **101.75 (+34.75)** | **155.0 (+47.0)** | **155.5 (+46.5)** | all above baseline |
+| paraphrase_only s0 | 107 (+40) | 159 (+51) | 159 (+50) | 4.7e-8 / 5.7e-12 / 3.0e-11 |
+| paraphrase_only s1 | 103 (+36) | 159 (+51) | 159 (+50) | 4.8e-6 / 1.7e-12 / 1.0e-11 |
+| title_only s0 | 77 (+10) | 122 (+14) | 123 (+14) | 0.143 / 0.029 / 0.029 (uncorrected) |
+| no_title_half_para s0 | 106 (+39) | 160 (+52) | 160 (+51) | 1.5e-7 / 9.1e-13 / 5.7e-12 |
+
+- Hit identity is shared here across seeds: lite 4-seed top1 pairwise
+  intersections 79-86, 67 queries hit by all 4, 24 newly fixed in all 4, only
+  `held_sem_109/125/149` broken in all 4; recall chunks 122 hit by all 4,
+  31 fixed in all 4, only `held_sem_160` broken in all 4. Paraphrase-only s0/s1
+  share 86 top1 hits and 45 newly fixed recall chunks.
+- Title is not necessary: `title_only` gains only +10 top1 (ns) and +14 recall
+  (nominal p=.029) and is worse than baseline on discovery (1 top1 / 9 rec);
+  `no_title_half_para` with fixed 12,800 paraphrase draws and no title reaches
+  106 top1 / 160 rec. Doubling paraphrase to 25,600 (paraphrase-only) adds no
+  held-out semantic gain beyond 12,800 (159 rec) and worsens slices.
+- Caveat: this slice is generator-in-distribution (same paraphrase-lite
+  generator family as training, ~50% content words retained verbatim,
+  positive overlap mean .9905). Dense top1 108/200 still trails lexical
+  129/200, though lexical top8 + dense top8 union recall grows from 159 to
+  171-180 (+12..+21).
+
+### Discovery 113 and held-out literal control
+
+- Discovery 113: lite 4-seed mean top1 5.0 vs baseline 3, rec@8 18.25 vs 10
+  (seed3 4/18; s0 6/15, s1 6/21, s2 4/19); hit identity remains seed-specific
+  (0 top1 hit by all 4 seeds; all 3 baseline top1 hits broken; 4 recall chunks
+  broken in all 4; only 1 chunk fixed in all 4). paraphrase_only s0/s1 7/23 and
+  9/23 top1/rec (s1 nominal p=.024 chunks / .016 distinct); title_only 1/9/10
+  (no gain); no_title_half_para 5/19/19.
+- Held-out literal 200 (baseline 130 top1, 168 rec; lexical 156/188): lite
+  s0-3 top1 135/135/128/130 (+5/+5/-2/0; p .33/.33/.83/1.0), rec@8 chunks
+  171/171/175/172 (+3/+3/+7/+4; only s2 p=.039 nominal). Paraphrase-only s0/s1
+  top1 126/127 (-4/-3); title_only 136, no_title 131. No systematic literal
+  regression on this slice.
+
+### Standard-slice regression check (360 literal + 360 semantic / slice set)
+
+| /360 top-1 | base | lite s0 | s1 | s2 | s3 | title | no-title | para-only s0 | para-only s1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| literal raw JEPA | 280 | 284 | 282 | 285 | 281 | 285 | 279 | 275 | 278 |
+| literal lex_score hybrid | 303 | 309 | 303 | 301 | 304 | 305 | 303 | 302 | 300 |
+| semantic raw JEPA | 341 | 341 | 340 | 342 | 342 | 342 | 336 | 325 | 333 |
+| semantic lex_score hybrid | 340 | 336 | 336 | 337 | 339 | 336 | 331 | 331 | 329 |
+| semantic raw hybrid | 322 | 324 | 321 | 319 | 322 | 320 | 318 | 319 | 319 |
+
+Paraphrase-lite has a small consistent semantic lex_score hybrid regression
+(-4/-4/-3/-1, mean -3/360) despite positive literal raw (+1..+5) and neutral
+semantic raw; paraphrase-only and no-title carry broader semantic regressions
+(semantic raw -5/-8/-16; hybrid -9/-9/-11). No variant is integrated.
+
+**Verdict (2026-12-20):** the held-out slice confirms strong
+in-distribution generator-fit gains for paraphrase-bearing JEPA training, with
+shared hit identity across seeds on held-out queries; but authored-query hits
+remain seed-specific, dense top1 still trails lexical, and standard-slice
+trade-offs persist. This warrants follow-up on free-form/abstractive queries
+and applied candidate-union evaluation, not integration or any capability claim.

@@ -1045,6 +1045,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`improvement_verify_ledger_int_version`) passed (1/1): **100/185**. v208
 (`defect_scan_duplicate_dict_constant_keys`) failed (0/1): **100/186**.
 (`skills_validate_recipe_name_type`) failed (0/1): **100/187**.
+(`doc_memory_diverse_hits_limit`) passed (1/1): **101/188**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

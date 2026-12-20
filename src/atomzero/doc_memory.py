@@ -357,6 +357,8 @@ def diverse_hits(hits: list[dict], limit: int = 3,
     makes the answer look more supported than it is. This is deliberately
     simple and deterministic.
     """
+    if limit <= 0:
+        return []
     selected = []
     counts: dict[str, int] = {}
     seen: set[str] = set()

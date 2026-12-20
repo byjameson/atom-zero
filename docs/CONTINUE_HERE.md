@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 100/187.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 101/188.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -281,18 +281,21 @@
   `tests/test_skills.py` (65 collected); targeted skills+recipe regression
   **67 passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`. Task
   consumed; no capability claim.
-- **Queue: four packaged + validated + unrun gates (v210-v213).**
+- `v210` (`doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
+  `d189829f`) **passed 1/1** on fresh Colab T4 endpoint
+  (`https://thriller-convergence-orchestra-billion.trycloudflare.com`, task
+  107.4 s, calls 2, edit steps 1, `diff_lines: 23`, errors `[]`). Model
+  returned the whole `diverse_hits` function with early
+  `if limit <= 0: return []`; baseline `4 passed / 3 failed` -> edit passed
+  hidden `7 passed`, no repair. Reference fix applied to
+  `src/atomzero/doc_memory.py`; 7 hidden tests appended to
+  `tests/test_doc_memory.py` (**71 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V210.md`. Task consumed; no capability
+  claim.
+- **Queue: four packaged + validated + unrun gates (v211-v214).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v210` `doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
-    `d189829f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V210.md`, selector
-    `--replace src/atomzero/doc_memory.py:diverse_hits` (whole 25-line
-    function). `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 4
-    passed, reference hidden 7 passed, targeted `tests/test_doc_memory.py` **64
-    passed**. Contract: `diverse_hits` returns `[]` when `limit <= 0`,
-    preserving positive-limit diversity, duplicate-chunk suppression,
-    `per_source` caps, ordering, empty input.
   - `v211` `memory_ledger_read_limit`, base `3620313b` (includes v209 fix),
     package commit `4b4a282f`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V211.md`, selector `--replace-region
@@ -326,27 +329,54 @@
     `WeeklyReportError` without modifying the file, preserving valid object
     entries, BOM/object-shape tolerance, empty/missing index handling,
     invalid-JSON rejection.
-  - **v210 Colab runtime active (tab `356145775`, 2026-12-20):** fresh T4
-    connected, HF token injected into server-start cell, Run all confirmed
-    (2 Run anyway), setup running; waiting `HEALTH {"ok":true}` (0 URLError
-    so far) then insert cloudflared QUIC cell and run v210 via
-    `research/unattended_loop.py --gates cava_selfmaint_v210 --url <tunnel>/generate
-    --threshold 0 --max-failures 2 --out tmp/unattended_v210.json`.
-- **JEPA round2 subagent launched (RTX 3050, temp-only, session
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** freeze independent held-out
-  paraphrase-lite query slice from frozen mirror (docs disjoint from 113
-  discovery targets), evaluate baseline + existing paraphrase_lite seeds 0-2
-  + paraphrase_only seed0 on it, train controls (title_only 50/50/0,
-  paraphrase_only seed1 50/0/50, no_title_half_para 75/0/25), standard-slice
-  regression checks, `jepa_dense_aug/round2/REPORT.md` + `summary.json`.
-  Wait for background-result, then fold honest results into `docs/JEPA.md`.
-- **Endpoint cleanup:** v209 runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed; local GPU is BUSY with JEPA round2
-  subagent (do not start another local torch/GPU job until it finishes).
-  Full suite after v208 fix: **3599 passed** (667.24 s); full suite after
-  v209 fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
-  **67 passed**. v210-v213 validated and unrun.
-  Agent selector line-rebase fix `d0148506` committed.
+  - `v214` `curiosity_propose_nonpositive_limit`, base `6aa52237`, package
+    commit `8a2b8841`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V214.md`, selector `--replace-region
+    src/atomzero/curiosity.py:propose_from_gaps:lines:27:27` (line 27
+    `limit = max(1, min(int(limit), 10))`). `gate_loop --validate`
+    `verdict: ok`: base hidden 5 failed / 4 passed, reference hidden 9
+    passed, selector resolves `(27, 27)`, targeted `tests/test_curiosity.py`
+    **8 passed** (audit combined fixed copy 22 passed). Contract:
+    `propose_from_gaps` returns `proposed: []` with no `queue.add` /
+    `gaps.mark_proposed` calls for `limit <= 0`, preserving positive-limit
+    ordering/capping, `min_count`, and `pages` validation.
+    Other v214 audit candidates unpacked in temp `v214_audit`:
+    `feedback_rating_integer_validation` (`FeedbackStore.add` lines 92-95,
+    int coercion accepts bools/floats/numeric strings; base 8f/6p -> fixed
+    14p; combined targeted 22p) and
+    `teacher_notes_metadata_type_validation` (`add_teacher_note` lines
+    27-29, str coercion of non-string teacher/model/topic/source_url; base
+    9f/4p -> fixed 13p; combined targeted 22p).
+- **JEPA round2 completed (temp `jepa_dense_aug/round2`, session
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** frozen independent held-out slices
+  (200 semantic SHA `46b32d2a...`, 200 literal SHA `c9ca2d27...`; target docs
+  disjoint from 113 discovery targets, 0 train/target overflow) + controls
+  trained (`title_only`, `paraphrase_only_seed1`, `no_title_half_para`,
+  `paraphrase_lite_seed3`). On held-out semantic 200: baseline dense top1
+  67 / rec@8 108 vs lite s0-3 top1 102/99/98/108 (mean 101.75, +34.75) and
+  rec@8 158/156/154/152 (mean 155, +47), all p<=5.5e-10; shared hit identity
+  (67 top1 in all 4 seeds, 122 recall chunks in all 4). Title-only only
+  77/+10 top1 (ns), 122/+14 rec (nominal p=.0288) and worse on discovery;
+  `no_title_half_para` 106/160 shows title not necessary, paraphrase dose
+  drives; doubling paraphrase (para-only) adds no held-out semantic gain
+  and worsens slices. Discovery 113: lite 4-seed mean 5.0 top1 / 18.25 rec
+  vs 3/10, hit identity still seed-specific; para-only s1 9 top1 / 23 rec
+  (nominal p .024/.016). Held-out literal control: no systematic regression
+  beyond nominal seed2 rec p=.039. Standard slices: lite semantic lex_score
+  hybrid -4/-4/-3/-1 (mean -3/360), literal raw +1..+5; para-only/no-title
+  broader regressions. Verdict: large in-distribution generator-fit gains
+  replicate, but dense top1 still below lexical (108 vs 129) and authored
+  queries remain seed-specific -> **no integration, no capability/ASI/
+  Terminal-Bench claim**. Report `round2/REPORT.md` + `summary.json`;
+  summarized in `docs/JEPA.md`.
+- **Endpoint cleanup:** v210 runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed (no Colab tabs open); local GPU idle after
+  JEPA round2 finished (check nvidia-smi before next local torch job). Full
+  suite after v208 fix: **3599 passed** (667.24 s); full suite after v209
+  fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
+  **67 passed**; targeted after v210 fix `tests/test_doc_memory.py` **71
+  passed**; run full suite after v210 fix next. v211-v214 validated and
+  unrun. Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
