@@ -431,8 +431,9 @@
   shell `sh_295423143001FvweIrKxx1AtHN`, log `tmp/unattended_v221.log`).
   Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
   targeted after v217 fix **17 passed**, v218 fix **28 passed**, v219 fix
-  **22 passed**, v220 fix **52 passed**; full suite after v217 fix running
-  (`tmp/full_tests_after_v217.log`, shell `sh_29538cb5a001EVI2P26ZvB8Pet`).
+  **22 passed**, v220 fix **52 passed**; full suite after v217 fix: **3703
+  passed** (799.94 s). Run cumulative full suite after v218-v222 fixes once
+  endpoint work finishes.
   Audit round 4 completed (3 candidates, scoreboard packed as v220,
   tool_registry as v221, jobs as v222).
   **JEPA round4 running** (subagent
