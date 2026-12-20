@@ -458,15 +458,12 @@
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
 - **Background active:** fresh Colab T4 tab `356145815` loading for v223
-  (connected, token injected, Run all confirmed; 4 `URLError` so far; old tab
-  `356145802` disappeared again after v222). **JEPA round4 running** (subagent
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active;
-  do not start another local torch/GPU job until done). Cumulative full suite
-  through v217 fix: **3703 passed** (799.94 s); cumulative full suite after
-  v218-v222 fixes running (`tmp/full_tests_after_v222.log`, shell
-  `sh_2954ddf54001VJpNaN5FgXnWFU`); targeted after v218 fix **28 passed**,
-  v219 fix **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**,
-  v222 fix **40 passed**.
+  (connected, token injected, Run all confirmed; last check 14 `URLError`;
+  old tab `356145802` disappeared after v222). Cumulative full suite after
+  v218-v222 fixes: **3769 passed** (613.57 s). Targeted after v218 fix **28
+  passed**, v219 fix **22 passed**, v220 fix **52 passed**, v221 fix **21
+  passed**, v222 fix **40 passed**. JEPA round4 completed; local GPU idle.
+  Queue v223-v225 validated unrun.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
@@ -488,6 +485,22 @@
   lexical/union without refusal collapse.** Details in `docs/JEPA.md`;
   report `round3/REPORT.md` + `summary.json` + `applied_eval_report.json`.
   Local GPU idle.
+- **JEPA round4 completed (2026-12-21, temp `jepa_dense_aug/round4`, GPU
+  training + CPU eval):** diagnosed dense under-use of content-word lexical
+  evidence (top1 chunk overlap .0835 vs target .2613; no title/hub bias) and
+  trained paired-hard-neg + `HybridJEPA` token-IDF head variants (seeds 0-1,
+  800 steps). Hybrid freeform mean top1 4.0 / rec@8 20.0 vs lite 12.25 and
+  baseline 5; discovery top1 8.5/23 vs 3/10; round2 semantic 107/163.5 vs
+  67/108; round2 literal 132/172.5 vs 130/168; validation top1 flat 2/2 vs
+  baseline 2/5; top1 hits seed-specific (6+2 disjoint freeform hits); 48
+  tests Bonferroni only hybrid s0 freeform rec@8 .000855 survives; standard
+  slices mild semantic lex_score hybrid -3/-4 (literal/semantic raw neutral);
+  applied calibrated lexical-anchored hybrid tied lexical on frozen test
+  (.425/.358/.375/.325 refusal .35, 0 wins/0 losses, latency 40.9 vs 36.1 ms
+  median, OOV refused). Verdict: **no integration, no capability/ASI/
+  Terminal-Bench claim**; only lexical-aware hybrid encoder direction merits
+  further small validation; else lexical/BM25 primary. Details `docs/JEPA.md`;
+  `round4/REPORT.md` + `summary.json`. Local GPU idle.
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.

@@ -1670,3 +1670,92 @@ Atom Zero DocMemory evaluation shows no accuracy gain and refusal/latency
 risks for dense-enabled variants. **No integration, no capability claim;**
 further work needs a different objective/embedding that clears frozen
 free-form and real-doc accuracy vs lexical/union without refusal collapse.
+
+## Round4 lexical-aware hybrids, hard negatives, diagnosis and applied calibration (2026-12-21, temp-only)
+
+Round4 diagnosed the free-form gap and tried two genuinely different
+objectives on the local RTX 3050 (800 steps, seeds 0-1): paired hard-negative
+contrast (32 lexical-IDF-neighbor pairs per batch, top-3 margin) and
+`HybridJEPA` (`hybrid_idf_head`: learned `lex_proj(512->256)` over a hashed
+token-IDF vector + gate, added to slot latents). All artifacts are temp-only
+under `C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_dense_aug\\round4`
+(`REPORT.md`, `summary.json`, provenance/eval/slice/hybrid artifacts). No repo
+edits, no integration, no capability/ASI/Terminal-Bench claim.
+
+### Frozen validation slice and diagnosis
+
+New 60-query/60-doc validation slice (30 factual + 30 abstractive; docs
+disjoint from training, discovery, round2 and round3 targets; SHA-256
+`d6ce87cf65de543d245ccef0b6d8c456a967cd177a9dd5d5861ba38f1e613509`, applied
+slice `288e3093c9877cbea1ca597cacc5c6fde330e6c7cec8c9d34c8726b6bdbff847`;
+all prior SHAs unchanged; content overlap target doc .3302/chunk .2613).
+Diagnosis on validation (post-hoc same pattern on frozen round3 freeform):
+- Dense under-uses content-word lexical evidence: baseline top1 predicted
+  chunk overlap .0835 vs target chunk .2613; failures .0738 vs .2577. Top1
+  score mean .610 vs target .353, margin .2575 (stays .255-.269 across
+  paraphrase variants); paraphrase fixes median source rank 261 -> 134-175
+  but not margin/top1.
+- Target evidence chunk is best chunk in its own doc only 37-53% of the time;
+  target chunk vs source rank correlation .996-.999.
+- Not title/lead-chunk/hub/boilerplate bias (top1 first-chunk rate .12-.23,
+  title overlap ~0, 50-58 unique top1 docs/60).
+
+### New checkpoints and frozen dense protocol tables (top1 / rec@8 chunks)
+
+| protocol (baseline; lexical) | paired_hardneg s0 | paired_hardneg s1 | hybrid_idf s0 | hybrid_idf s1 | prior lite 4-seed mean |
+|---|---:|---:|---:|---:|---:|
+| freeform 120 (0/5; 30/66) | 1/12 | 0/10 | **6/21** | 2/19 | 3.75/12.25 |
+| discovery 113 (3/10; 32/69) | 4/17 | 5/26 | 6/23 | 11/25 | 5.0/18.25 |
+| round2 semantic 200 (67/108; 129/159) | 109/162 | 95/159 | 106/163 | 108/164 | 101.75/155 |
+| round2 literal 200 (130/168; 156/188) | 136/172 | 131/172 | 132/173 | 131/172 | 132/172.25 |
+| validation 60 (2/5; 14/32) | 1/3 | 0/4 | 2/9 | 2/3 | 0-1/4-6 |
+
+- Hybrid mean freeform top1 4.0 / rec@8 20.0 vs lite 12.25 and baseline 5
+  (s0 p=.0313 top1 / .000855 rec; s1 p .50 / .00434); hybrid top1 6+2/120
+  hits are disjoint across seeds; recall shares 9 queries / 8 fixed in both
+  (`ff_024, 075, 079` broken in both). Paired hard-negatives mean 0.5 top1 /
+  11.0 rec@8 on freeform (validation flat), though discovery/round2 recall
+  improves.
+- 4 variants x 3 metrics x 4 frozen test slices = 48 tests (Bonferroni
+  .00104): only hybrid s0 freeform rec@8 (.000855) barely survives plus
+  round2 semantic rec p's; freeform top1, discovery rec (.0025-.011), hybrid
+  s1 freeform do not. Absolute freeform level remains weak: hybrid mean 4
+  top1 / 20 rec@8 vs lexical 30/66 (best dense 6/21), 3.3%/16.7% vs
+  25%/55%; union pool lexical 66 only reaches ~70-77.
+- Standard slices (360 literal + 360 semantic): all four new checkpoints keep
+  literal raw neutral (0/+1) and semantic raw neutral (0/+1) with the same
+  mild semantic lex_score hybrid regression **-3/-4** as prior paraphrase-lite;
+  lexical/literal raw hybrid/semantic lexical unchanged (303/303/318); no
+  broad regression.
+- Training: paired s0/s1 238/296 s (last-50 loss .2267/.2035, NCE .208/.187,
+  margin .018/.016); hybrid s0/s1 248/311 s (last-50 .1887/.1967, NCE
+  .169/.176, margin .020/.021; lex gate .75 -> .878/.881); all 50/25/25,
+  overlap 0 on all slices, query SHAs verified.
+
+### Applied refusal-safe calibrated hybrid
+
+Hybrid policy calibrated ONLY on validation applied slice (60 docs/60q/20
+no-answer), then frozen on round3 harder slice (120 docs/971 chunks/120q/20
+no-answer) with repo `JEPAReranker.provides_candidates=False` and lexical
+precheck returning `[]` on empty FTS. Selected baseline_dense lexical_weight
+.95, confidence threshold .3878 (changed fraction .30; policy SHA
+`20a1282e...`): validation source .5833 (+.0333), locator .5167, answer
+.5000, citation .4833, refusal .55 unchanged, OOV refused.
+On frozen test: lexical and calibrated hybrid both **.425 source / .3583
+locator / .375 answer / .325 citation / .35 refusal**; 37/140 queries
+reranked, 0 top1 source wins / 0 losses; latency median 40.94 ms vs 36.08,
+p95 272.6 vs 48.9, OOV probe 0 hits/refused. Candidate pool recall@8/@20
+lexical .75/.85 -> lexical+dense union .80/.917 (seed0) but end-to-end top1
+unchanged. **Validation gain did not replicate; no applied gain.**
+
+**Verdict (2026-12-21):** hybrid token-IDF head is the first JEPA variant
+improving every frozen dense protocol (freeform rec@8 mean 20.0 vs 12.25
+lite and 5 baseline; discovery top1 8.5 vs 3; round2 semantic 107/163.5 vs
+67/108), but validation top1 is flat (2/2), absolute freeform remains far
+below lexical (4/30 top1, 20/66 rec@8), top1 hits seed-specific, and applied
+hybrid ties lexical with latency cost. JEPA dense is not competitive enough
+for Atom Zero integration or a capability claim; only the lexical-aware
+hybrid encoder direction merits small further validation work (more seeds,
+validation top1 gain, much closer freeform/union performance, standard-slice
+non-regression, applied end-to-end gain without refusal/latency cost);
+otherwise keep lexical/BM25 primary.
