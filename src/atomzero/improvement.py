@@ -897,7 +897,8 @@ def verify_ledger(ledger) -> dict:
             errors.append(
                 f"{where}: unknown key(s): " + ", ".join(unknown))
         version = entry.get("version")
-        if isinstance(version, bool) or version != VERSION:
+        if (isinstance(version, bool) or not isinstance(version, int)
+                or version != VERSION):
             errors.append(f"{where}: version must be {VERSION}")
         at = entry.get("at")
         if not isinstance(at, str) or not at.strip():
