@@ -61,18 +61,28 @@
   `_boolean`) applied to `src/atomzero/skills.py`; 4 hidden tests added to
   `tests/test_skills.py` (**24 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V189.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Backup candidate for v190 is
-  ready in temp (see next bullet); package it against current HEAD after
-  committing v189 product fix, validate gate_loop, then fresh Colab T4 run
-  and cleanup.
-- **Backup candidate for v190 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v189_audit`):**
-  `agent_runner._packet` accepts empty/blank or `~` `allowed_files` entries
-  (`Path("")` becomes `.`, bypassing blank check; no `~` guard) —
-  `reference_patch_agent_packet.py`, hidden `test_agent_packet_t1.py` (base
-  4 failed / 2 passed, fixed 6 passed; `tests/test_agent_runner.py` 46
-  passed), top-level selector `--replace src/atomzero/agent_runner.py:_packet`
-  (lines 67-91). Needs new base commit + prereg + validate before v190 run.
+- **Queue: `v190` packaged and validated, unrun.**
+  `agent_runner_packet_allowed_files`, base `5b489398`, package commit
+  `7f4a3590`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V190.md`, selector
+  `--replace src/atomzero/agent_runner.py:_packet` (top-level, lines 67-91).
+  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
+  4 failed / 2 passed, reference hidden 6 passed), targeted
+  `tests/test_agent_runner.py` **46 passed**. Contract: `_packet` must reject
+  empty/blank or `~`-prefixed `allowed_files` entries as `RunnerError` before
+  repository/worktree work (including `prepare` and CLI), while preserving
+  valid relative paths with spaces and existing `Path` serialization failure
+  behavior. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
+  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
+  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
+  then `research/unattended_loop.py --gates cava_selfmaint_v190 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v190.json`); after result write RESULT, tally 92/168 or
+  93/168, apply `data/cava_selfmaint_v190/reference_patch.py` to
+  `src/atomzero/agent_runner.py` + hidden tests in `tests/test_agent_runner.py`
+  (46 -> 52 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v190; run another audit to refill
+  once the queue is consumed.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v189 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running (JEPA late-interaction prototype
