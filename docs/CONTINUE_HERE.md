@@ -131,15 +131,29 @@
   `tests/test_doc_memory.py` (**54 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V195.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v196
-  timeline long-source scan (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v195_audit`):
-  selector `--replace-region
-  src/atomzero/timeline.py:extract_timeline:lines:58:60`,
-  `reference_patch_timeline.py`, hidden `test_timeline_long.py` (base
-  1 failed / 3 passed, fixed 4 passed; targeted timeline + doc_memory +
-  real_issue 186 passed). Package against current HEAD after v195 fix
-  commit, prereg, validate, fresh Colab T4 run.
+- **Queue: `v196` packaged and validated, unrun.**
+  `timeline_long_source_scan`, base `89a35c20`, package commit
+  `be4a108d`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V196.md`, selector
+  `--replace-region src/atomzero/timeline.py:extract_timeline:lines:58:60`
+  (complete statements). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 1 failed / 3 passed, reference hidden 4 passed),
+  selector span `(58, 60)`, targeted `tests/test_timeline.py` **7 passed**.
+  Contract: `extract_timeline(source=...)` must scan source-specific evidence
+  (source_evidence + matching chunks, deduped) rather than only capped first
+  5000 global chunks, so an indexed source after that page still yields dated
+  events while missing sources still raise SourceNotFound and short-source
+  behavior is unchanged. Next: run on fresh Colab T4 via main Chrome
+  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
+  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v196 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v196.json`); after result write RESULT, tally 94/174 or
+  95/174, apply `data/cava_selfmaint_v196/reference_patch.py` to
+  `src/atomzero/timeline.py` + hidden tests in `tests/test_timeline.py`
+  (7 -> 11 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v196; run a new audit to refill.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v195 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v194 fix:
