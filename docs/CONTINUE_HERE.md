@@ -21,28 +21,32 @@
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V186.md`. Task consumed; no capability
   claim. Full suite before v186 fix was **3417 passed** (604.16 s); rerun
   full suite after fix as feasible.
-- **Queue:** no packaged unrun gate yet. Two verified candidates for `v187`
-  from audit subagent (temp root
-  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates`):
-  - Candidate A (preferred): `conversation_memory.ConversationMemory.add_record`
-    same-key merge does not persist incoming `value` or refresh FTS row;
-    probe/patch `patch_A.py`, hidden tests
-    `hidden\test_conversation_memory_value_loss.py` (base 2 failed / 1 passed,
-    fixed 3 passed; existing targeted 43 + 19 + 9 passed). Contract: persist
-    incoming value and refresh FTS on same-key merge while preserving
-    evidence/tag/confidence merge.
-  - Candidate B: `doc_memory.DocMemory.add_file_result` dedupe branch leaves
-    stale indexed source when synced file becomes duplicate; probe/patch
-    `patch_B.py`, hidden tests
-    `hidden\test_doc_memory_sync_stale_duplicate.py` (base 2 failed /
-    1 passed, fixed 3 passed; targeted 77 passed).
-  Next: package one candidate (e.g. A) as `data/cava_selfmaint_v187` against
-  current HEAD, verify base hidden fail/ref pass + `gate_loop --validate`
-  `verdict: ok`, run on fresh Colab T4 via main Chrome `tools.browse.*`
-  (inject HF token, Run all + confirm Run anyway, health wait, cloudflared
-  QUIC tunnel cell, `/health` 200, `unattended_loop.py --gates
-  cava_selfmaint_v187 --url <tunnel>/generate --threshold 0 --max-failures
-  2`), then RESULT/tally/fix/tests/cleanup.
+- **Queue: `v187` packaged and validated, unrun.**
+  `conversation_memory_add_record_value`, base `e76c844f`, package commit
+  `2204ab20`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V187.md`, selector
+  `--replace-region src/atomzero/conversation_memory.py:ConversationMemory.add_record:lines:234:240`.
+  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
+  2 failed / 1 passed, reference hidden 3 passed), selector span resolves
+  `(234, 240)`, targeted `tests/test_conversation_memory.py` **31 passed**.
+  Next: run on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF
+  token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
+  cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v187 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v187.json`); after result write RESULT, tally 91/165 or
+  92/165, apply `data/cava_selfmaint_v187/reference_patch.py` to
+  `src/atomzero/conversation_memory.py` + hidden tests in
+  `tests/test_conversation_memory.py` (31 -> 34 tests), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit explicit paths.
+- **Backup candidate B** (temp root
+  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates`,
+  `patch_B.py`, hidden `test_doc_memory_sync_stale_duplicate.py`, base
+  2 failed / 1 passed, fixed 3 passed, targeted 77 passed):
+  `doc_memory.DocMemory.add_file_result` dedupe branch leaves stale indexed
+  source when a synced file becomes duplicate; also a class method, so a
+  future package needs `--replace-region` lines/find selector instead of
+  `--replace`.
 - **Endpoint cleanup:** v186 runtime was disconnected/deleted in Colab
   (`Reconnect T4` shown); tunnel HTTP 530/completion and tab close to verify
   before next run. No local GPU job is running (JEPA training finished).
