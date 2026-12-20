@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 96/177.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 96/178.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -172,34 +172,27 @@
   applied to `src/atomzero/calibrate.py`; 5 hidden tests added to
   `tests/test_calibrate.py` (**41 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V199.md`. Task consumed.
-- **Queue: `v200` packaged and validated, unrun.**
-  `calibrate_explicit_falsy_mapping`, base `b299a5cc`, package commit
-  `8160bc4a`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V200.md`, selectors
-  three `--replace-region` statements:
-  `src/atomzero/calibrate.py:metrics:lines:153:153`,
-  `src/atomzero/calibrate.py:threshold_report:lines:195:195`,
-  `src/atomzero/calibrate.py:recommend_threshold:lines:219:219`. Verified
-  locally: `gate_loop --validate` `verdict: ok` (base hidden 5 failed /
-  5 passed, reference hidden 10 passed), all selector spans matched, targeted
-  `tests/test_calibrate.py` **41 passed**. Contract: only `mapping=None` fits
-  a default map; explicit falsy/malformed mappings raise ValueError, valid
-  explicit mappings preserved. Next: run on fresh Colab T4 via main Chrome
-  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
-  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v200 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v200.json`); after result write RESULT, tally 96/178 or
-  97/178, apply `data/cava_selfmaint_v200/reference_patch.py` to
-  `src/atomzero/calibrate.py` + hidden tests in `tests/test_calibrate.py`
-  (41 -> 51 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v200; launch a new audit to refill.
+- `v200` (`calibrate_explicit_falsy_mapping`, base `b299a5cc`, package
+  commit `8160bc4a`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://wars-diffs-dispatched-pink.trycloudflare.com`, task 220.1 s,
+  calls 10, edit steps 8, `diff_lines: 39`). Model produced correct
+  `if mapping is None: mapping = fit_isotonic(...)` 2-line blocks for all
+  three selectors, but one-line `lines:` regions expanded by +1 and shifted
+  later fixed selectors (`lines region outside function`, `SyntaxError`,
+  no-op repairs); final hidden `5 passed / 5 failed`. Reference fix applied
+  to `src/atomzero/calibrate.py`; 10 hidden tests added to
+  `tests/test_calibrate.py` (**51 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V200.md`. Task consumed; no capability
+  claim. Lesson: multi-target line selectors in one file need line-count
+  preserving replacements or stable `find`/`--replace` selectors.
+- **Queue: empty of packaged unrun gates.** v201 CPU audit subagent is
+  running; on return package candidate against current HEAD, validate, fresh
+  Colab T4 run, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v199 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v198 fix:
-  **3489 passed** (573.55 s); targeted after v199 fix
-  `tests/test_calibrate.py` **41 passed**; run full suite after v199 fix
+  (`Reconnect T4` shown); v200 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v199 fix:
+  **3494 passed** (581.56 s); targeted after v200 fix
+  `tests/test_calibrate.py` **51 passed**; run full suite after v200 fix
   next.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers

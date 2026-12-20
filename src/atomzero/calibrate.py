@@ -150,7 +150,8 @@ def metrics(scores, labels, mapping=None) -> dict:
         raise ValueError("scores and labels must have equal length")
     if not scores:
         raise ValueError("at least one sample is required")
-    mapping = mapping or fit_isotonic(scores, labels)
+    if mapping is None:
+        mapping = fit_isotonic(scores, labels)
     predictions = [predict(mapping, score) for score in scores]
     brier = sum((prob - label) ** 2
                 for prob, label in zip(predictions, labels)) / len(labels)
@@ -192,7 +193,8 @@ def threshold_report(scores, labels, mapping=None,
         raise ValueError(f"invalid threshold: {threshold!r}")
     if not math.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
         raise ValueError("threshold must be finite and in 0..1")
-    mapping = mapping or fit_isotonic(scores, labels)
+    if mapping is None:
+        mapping = fit_isotonic(scores, labels)
     accepted = []
     for score, label in zip(scores, labels):
         if predict(mapping, score) >= threshold:
@@ -216,7 +218,8 @@ def recommend_threshold(scores, labels, mapping=None,
     """Pick the highest-recall threshold meeting the precision target."""
     scores = [_as_score(value) for value in scores]
     labels = [_as_label(value) for value in labels]
-    mapping = mapping or fit_isotonic(scores, labels)
+    if mapping is None:
+        mapping = fit_isotonic(scores, labels)
     candidates = {round(index / 100, 2) for index in range(101)}
     candidates.update(predict(mapping, score) for score in scores)
     reports = [threshold_report(scores, labels, mapping, threshold)
