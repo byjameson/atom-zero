@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 93/169.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 93/170.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -86,36 +86,27 @@
   claim. Note: `stderr_tail` showed cp1254 `UnicodeEncodeError` printing
   model text containing U+FFFD in `cava_function_agent.main` after the run
   (exit was already 1; guard output encoding separately).
-- **Queue: `v192` packaged and validated, unrun.**
-  `agent_runtime_calculate_result_bounds`, base `f7f46dca`, package commit
-  `787a5346`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V192.md`, selector
-  `--replace src/atomzero/agent_runtime.py:calculate` (top-level, lines 63-73).
-  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  6 failed / 2 passed, reference hidden 8 passed), targeted
-  `tests/test_agent_runtime.py` **40 passed**. Contract: validate evaluated
-  value before stringifying, reject non-real/complex and magnitude >10**12
-  including bare literals/unary expressions, while preserving valid
-  arithmetic, 10**12 boundary, existing 9**9**9 rejection, and 1/0
-  ZeroDivisionError. Next: run on fresh Colab T4 via main Chrome
-  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
-  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v192 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v192.json`); after result write RESULT, tally 93/170 or
-  94/170, apply `data/cava_selfmaint_v192/reference_patch.py` to
-  `src/atomzero/agent_runtime.py` + hidden tests in
-  `tests/test_agent_runtime.py` (40 -> 48 tests), cleanup (`Runtime` ->
-  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
-  tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v192; run a new audit to refill the
-  queue.
+- `v192` (`agent_runtime_calculate_result_bounds`, base `f7f46dca`, package
+  commit `787a5346`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://certified-tickets-bumper-most.trycloudflare.com`, task 223.9 s,
+  calls 3, edits 2, `diff_lines: 0`). Both model/repair returned
+  `def calculate(self, expression: str)` class-method signatures instead of
+  the top-level function and failed with `ValueError: signature changed`;
+  baseline/final hidden `2 passed / 6 failed`. Reference fix (non-real/bool
+  rejection and `abs(value) > 10**12` check before stringifying) applied to
+  `src/atomzero/agent_runtime.py`; 8 hidden tests added to
+  `tests/test_agent_runtime.py` (**48 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V192.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** v193 CPU audit subagent is
+  running; on its return package a candidate against current HEAD, validate
+  gate_loop, run fresh Colab T4, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v191 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); no local GPU job running. Full suite after v190 fix:
-  **3436 passed** (653.23 s); targeted after v191 fix doc_memory +
-  jepa_doc_memory **51 passed**; run full suite after v191 fix with next
-  background slot.
+  (`Reconnect T4` shown); v192 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v191 fix:
+  **3443 passed** (583.38 s); targeted after v192 fix
+  `tests/test_agent_runtime.py` **48 passed**; run full suite after v192 fix
+  with next background slot.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,

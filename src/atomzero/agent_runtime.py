@@ -68,6 +68,10 @@ def calculate(expression: str) -> str:
     if not _MATH_CHARS.fullmatch(expr):
         raise ValueError("only numbers and + - * / % ** are allowed")
     value = _eval_math(ast.parse(expr, mode="eval"))
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        raise ValueError("result is not a real number")
+    if abs(value) > 10**12:
+        raise ValueError("result is too large")
     if isinstance(value, float) and value.is_integer():
         value = int(value)
     return str(value)
