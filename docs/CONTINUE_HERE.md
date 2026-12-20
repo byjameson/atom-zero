@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 94/171.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 94/172.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -108,37 +108,28 @@
   `src/atomzero/doc_ingest.py`; 4 hidden tests added to
   `tests/test_doc_ingest.py` (**20 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V193.md`. Task consumed.
-- **Queue: `v194` packaged and validated, unrun.**
-  `memory_ledger_read_filter_validation`, base `f4e9728e`, package commit
-  `220fe3d6`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V194.md`, selector
-  `--replace-region
-  src/atomzero/memory_ledger.py:MemoryLedger.read:lines:104:110`
-  (complete statements; span verified `(104, 110)`). Verified locally:
-  `gate_loop --validate` `verdict: ok` (base hidden 13 failed / 2 passed,
-  reference hidden 15 passed), targeted `tests/test_memory_ledger.py`
-  **4 passed**. Contract: validate every parsed ledger line is a JSON object
-  before applying `op`/`scope` filters, raising `MemoryLedgerError` with the
-  line number for non-object entries regardless of filters, preserving valid
-  filtered reads and malformed-JSON handling. Next: run on fresh Colab T4 via
-  main Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
-  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
-  `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v194 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v194.json`); after result write RESULT, tally 94/172 or
-  95/172, apply `data/cava_selfmaint_v194/reference_patch.py` to
-  `src/atomzero/memory_ledger.py` + hidden tests in
-  `tests/test_memory_ledger.py` (4 -> 19 tests), cleanup (`Runtime` ->
-  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
-  tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v194; run a new audit to refill.
+- `v194` (`memory_ledger_read_filter_validation`, base `f4e9728e`, package
+  commit `220fe3d6`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://generators-baskets-sku-figured.trycloudflare.com`, task 267.5 s,
+  calls 3, edits 2, `diff_lines: 0`). Both model/repair returned
+  empty/fence-only region blocks (`ValueError: empty region block`);
+  baseline/final hidden `2 passed / 13 failed`. Reference fix (validate
+  `isinstance(event, dict)` before op/scope filters, raising
+  `MemoryLedgerError` with line number) applied to
+  `src/atomzero/memory_ledger.py`; 15 hidden tests added to
+  `tests/test_memory_ledger.py` (**19 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V194.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** v195 CPU audit subagent is
+  running; on return package a candidate against current HEAD, validate,
+  run fresh Colab T4, record RESULT/tally/fix/tests/cleanup.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v193 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); local GPU used by JEPA learned lexical-channel subagent
-  (check nvidia-smi before next GPU job; CPU semantic benchmark subagent also
-  running). Full suite after v192 fix: **3451 passed** (590.55 s); targeted
-  after v193 fix `tests/test_doc_ingest.py` **20 passed**; full suite after
-  v193 fix to run next.
+  (`Reconnect T4` shown); v194 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); local GPU idle (JEPA LexChannel subagent finished negative;
+  CPU semantic benchmark finished negative). Full suite after v193 fix:
+  **3456 passed** (673.02 s); targeted after v194 fix
+  `tests/test_memory_ledger.py` **19 passed**; run full suite after v194 fix
+  next.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,

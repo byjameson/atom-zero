@@ -101,13 +101,13 @@ class MemoryLedger:
             except json.JSONDecodeError as exc:
                 raise MemoryLedgerError(
                     f"{self.path}:{line_no}: invalid JSON: {exc}") from exc
+            if not isinstance(event, dict):
+                raise MemoryLedgerError(
+                    f"{self.path}:{line_no}: ledger entry must be a JSON object")
             if op and event.get("op") != op:
                 continue
             if scope and event.get("scope") != scope:
                 continue
-            if not isinstance(event, dict):
-                raise MemoryLedgerError(
-                    f"{self.path}:{line_no}: ledger entry must be a JSON object")
             entries.append(event)
         return entries[-max(1, int(limit)):][::-1]
 
