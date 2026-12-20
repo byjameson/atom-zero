@@ -1064,6 +1064,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`adapter_promote_gate_thresholds`) failed (0/1): **105/204**.
 (`tool_planner_plan_atomicity`) failed (0/1): **105/205**.
 (`escalation_event_version_integer`) passed (1/1): **106/206**.
+(`priority_due_bucket_timezone`) passed (1/1): **107/207**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
