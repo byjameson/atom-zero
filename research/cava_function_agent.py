@@ -642,6 +642,30 @@ def parse_region_targets(values: list[str]) -> list[tuple[str, str, str, str]]:
     return out
 
 
+def _shift_pending_line_selectors(edits, current, path, old_end, delta):
+    """Rebase line-number selectors of later pending edits after line drift."""
+    if not delta:
+        return
+    for other in edits:
+        if other is current or other.get("path") != path:
+            continue
+        if other.get("action") != "replace_region":
+            continue
+        selector = str(other.get("selector", ""))
+        if not selector.startswith("lines:"):
+            continue
+        parts = selector.split(":")
+        if len(parts) != 3:
+            continue
+        try:
+            start = int(parts[1])
+            end = int(parts[2])
+        except ValueError:
+            continue
+        if start > old_end:
+            other["selector"] = f"lines:{start + delta}:{end + delta}"
+
+
 def parse_helper_targets(values: list[str]) -> dict[str, list[str]]:
     """Parse ``path:function`` helper specs into a path -> names map."""
     out: dict[str, list[str]] = {}
@@ -1430,13 +1454,14 @@ def main(argv=None) -> int:
             steps.append({"phase": "model", **edit, "raw": block[:1200]})
             checkpoint()
             start_line = 0
+            old_end = 0
             if edit["action"] == "replace_region":
                 try:
-                    start_line, _ = region_line_span(
+                    start_line, old_end = region_line_span(
                         (workspace / path).read_text(encoding="utf-8-sig"),
                         class_name, name, selector)
                 except Exception:  # noqa: BLE001
-                    start_line = 0
+                    start_line = old_end = 0
             new_text = apply_edit(workspace, edit["action"], path, name,
                                   class_name, block, requires, require_new,
                                   selector, require_changed_returns,
@@ -1444,6 +1469,9 @@ def main(argv=None) -> int:
             if edit["action"] == "replace_region" and start_line:
                 block_lines = extract_region_block(block).splitlines()
                 if block_lines:
+                    delta = len(block_lines) - (old_end - start_line + 1)
+                    _shift_pending_line_selectors(
+                        edits, edit, path, old_end, delta)
                     edit["selector"] = (
                         f"lines:{start_line}:"
                         f"{start_line + len(block_lines) - 1}")
@@ -1516,12 +1544,13 @@ def main(argv=None) -> int:
                               "raw": block[:1200]})
                 checkpoint()
                 start_line = 0
+                old_end = 0
                 if edit["action"] == "replace_region":
                     try:
-                        start_line, _ = region_line_span(
+                        start_line, old_end = region_line_span(
                             full_text, class_name, name, selector)
                     except Exception:  # noqa: BLE001
-                        start_line = 0
+                        start_line = old_end = 0
                 new_text = apply_edit(workspace, edit["action"], path, name,
                                       class_name, block, requires, require_new,
                                       selector, require_changed_returns,
@@ -1529,6 +1558,9 @@ def main(argv=None) -> int:
                 if edit["action"] == "replace_region" and start_line:
                     block_lines = extract_region_block(block).splitlines()
                     if block_lines:
+                        delta = len(block_lines) - (old_end - start_line + 1)
+                        _shift_pending_line_selectors(
+                            edits, edit, path, old_end, delta)
                         edit["selector"] = (
                             f"lines:{start_line}:"
                             f"{start_line + len(block_lines) - 1}")
