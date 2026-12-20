@@ -27,7 +27,9 @@ def _now() -> str:
 
 
 def _clean_query(query: str) -> str:
-    query = re.sub(r"\s+", " ", str(query or "")).strip()
+    if not isinstance(query, str):
+        raise KnowledgeGapError("query must be a string")
+    query = re.sub(r"\s+", " ", query).strip()
     if not query:
         raise KnowledgeGapError("query is required")
     if len(query) > 500:

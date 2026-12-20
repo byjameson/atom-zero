@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 102/189.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 103/190.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -303,19 +303,22 @@
   `tests/test_memory_ledger.py` (**30 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V211.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v212-v214).**
+- `v212` (`knowledge_gaps_clean_query_type`, base `4b4a282f`, package
+  commit `39cb268f`) **passed 1/1** on the same live Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 97.9 s,
+  calls 2, edit steps 1, `diff_lines: 14`, errors `[]`). Model emitted a
+  653-char double-fenced module-shaped snippet whose `_clean_query` added
+  `if not isinstance(query, str): raise KnowledgeGapError("query must be a
+  string")`; harness extracted replacement; baseline `4 passed / 10 failed` ->
+  edit passed hidden `14 passed`, no repair. Reference fix applied to
+  `src/atomzero/knowledge_gaps.py`; 14 hidden tests appended to
+  `tests/test_knowledge_gaps.py` (**21 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V212.md`. Task consumed; no capability
+  claim.
+- **Queue: two packaged + validated + unrun gates (v213-v214).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v212` `knowledge_gaps_clean_query_type`, base `4b4a282f`, package commit
-    `39cb268f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V212.md`, selector
-    `--replace src/atomzero/knowledge_gaps.py:_clean_query` (whole 9-line
-    function). `gate_loop --validate` `verdict: ok`: base hidden 10 failed /
-    4 passed, reference hidden 14 passed, targeted
-    `tests/test_knowledge_gaps.py` **7 passed**. Contract: `_clean_query`
-    rejects non-string queries (null/ints/floats/bools/lists/dicts/tuples)
-    with `KnowledgeGapError` while preserving whitespace normalization,
-    length/NUL checks, valid strings, dedupe/counting.
   - `v213` `weekly_reports_load_entry_validation`, base `1fdf096a`, package
     commit `40a252fd`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V213.md`, selector `--replace-region
@@ -376,12 +379,13 @@
   **67 passed**; targeted after v210 fix `tests/test_doc_memory.py` **71
   passed**; full suite after v210 fix: **3619 passed** (606.95 s); targeted
   after v211 fix `tests/test_memory_ledger.py` **30 passed**; run full suite
-  after v211 fix next. v212 is running on the SAME live Colab T4 tab
-  `356145779` (endpoint
+  after v211 fix running in background (`tmp/full_tests_after_v211.log`,
+  shell `sh_294fc5715001thTwBazHqORy4L`); targeted after v212 fix
+  `tests/test_knowledge_gaps.py` **21 passed**. v213 is running on the SAME
+  live Colab T4 tab `356145779` (endpoint
   `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_294fba8d1001X45OTgixjZMW2R`, log `tmp/unattended_v212.log`);
-  v213-v214 validated and unrun. Agent selector line-rebase fix `d0148506`
-  committed.
+  `sh_294fdae66001x48Nc4I9wFl1l3`, log `tmp/unattended_v213.log`); v214
+  validated and unrun. Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
