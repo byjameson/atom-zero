@@ -170,15 +170,22 @@ def archive_report(report: dict, now=None) -> dict:
     """Build a content-free archive entry from an evaluation report."""
     if not isinstance(report, dict) or not isinstance(report.get("checks"), list):
         raise ValueError("report.checks must be a list")
+    report_ok = report.get("ok", False)
+    if not isinstance(report_ok, bool):
+        raise ValueError("report.ok must be a boolean")
     checks = []
     for index, item in enumerate(report["checks"]):
         if not isinstance(item, dict):
             raise ValueError(f"report.checks[{index}] must be a mapping")
+        check_ok = item.get("ok", False)
+        if not isinstance(check_ok, bool):
+            raise ValueError(
+                f"report.checks[{index}].ok must be a boolean")
         checks.append({
             "name": str(item.get("name") or ""),
             "kind": str(item.get("kind") or ""),
             "status": str(item.get("status") or ""),
-            "ok": bool(item.get("ok")),
+            "ok": check_ok,
             "duration_ms": int(item.get("duration_ms") or 0),
         })
     summary = report.get("summary") if isinstance(
@@ -198,7 +205,7 @@ def archive_report(report: dict, now=None) -> dict:
         "version": 1,
         "at": at,
         "gate_id": gate_id,
-        "ok": bool(report.get("ok")),
+        "ok": report_ok,
         "total": int(summary.get("total", len(checks))),
         "passed": int(summary.get(
             "passed", sum(1 for check in checks if check["ok"]))),

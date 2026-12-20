@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/201.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/202.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -436,17 +436,20 @@
   `tests/test_copy_router.py` (**47 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V223.md`. Task consumed; no capability
   claim.
-- **Queue: `v224` running on live endpoint; `v225` packaged + validated, unrun.** From fifth
+- `v224` (`evaluation_archive_ok_boolean_validation`, base `affc41d9`,
+  package commit `c3338d64`) failed **0/1** on the live Colab T4 endpoint
+  (`https://seminars-les-bid-annotation.trycloudflare.com`, task 254.7 s,
+  calls 3, edit steps 2, `diff_lines: 36`). Model rejected non-bool ok but
+  required field present (no False default) -> hidden improved baseline
+  `4 passed / 9 failed` to `12 passed / 1 failed` (missing-field default
+  control); repair returned repeated fences -> `ValueError: no fenced block
+  with the requested function`; final `12 passed / 1 failed`. Reference fix
+  applied to `src/atomzero/evaluation.py`; 13 hidden tests appended to
+  `tests/test_evaluation.py` (**33 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V224.md`. Task consumed; no capability
+  claim.
+- **Queue: `v225` running on live endpoint; no unrun gates left after it.** From fifth
   audit round (temp `v223_audit`); run sequentially on live Colab T4.
-  - `v224` `evaluation_archive_ok_boolean_validation`, base `affc41d9`,
-    package commit `c3338d64`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V224.md`, selector `--replace
-    src/atomzero/evaluation.py:archive_report` (whole 42-line function).
-    `gate_loop --validate` `verdict: ok`: base hidden 9 failed / 4 passed,
-    reference hidden 13 passed, targeted `tests/test_evaluation.py` **20
-    passed** (combined 69). Contract: reject non-boolean report.ok/check.ok
-    with ValueError instead of bool coercion, preserving booleans, missing
-    default False, derived counts, timestamp/ID, content stripping.
   - `v225` `agent_bridge_action_field_types`, base `c3338d64`, package commit
     `664b926c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V225.md`, selector
     `--replace src/atomzero/agent_bridge.py:build_task_packet` (whole 50-line
@@ -458,14 +461,14 @@
     path/check validation/custom constraints.
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-- **Background active:** **v224 running** on the same live Colab T4 tab
+- **Background active:** **v225 running** on the same live Colab T4 tab
   `356145815` (endpoint
   `https://seminars-les-bid-annotation.trycloudflare.com`, background shell
-  `sh_295610844001WU3V5A6tS5q4R1`, log `tmp/unattended_v224.log`).
+  `sh_295655b56001lzwOJ4jZnLg8fv`, log `tmp/unattended_v225.log`).
   Cumulative full suite after v218-v222 fixes: **3769 passed** (613.57 s).
   Targeted after v218 fix **28 passed**, v219 fix **22 passed**, v220 fix
   **52 passed**, v221 fix **21 passed**, v222 fix **40 passed**, v223 fix
-  **47 passed**. **JEPA round5 running** (subagent
+  **47 passed**, v224 fix **33 passed**. **JEPA round5 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
   training hybrid_idf seeds/variant with validation selection prereg);
   **audit round 6 running** (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
