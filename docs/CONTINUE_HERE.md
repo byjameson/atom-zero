@@ -86,17 +86,30 @@
   claim. Note: `stderr_tail` showed cp1254 `UnicodeEncodeError` printing
   model text containing U+FFFD in `cava_function_agent.main` after the run
   (exit was already 1; guard output encoding separately).
-- **Queue: empty of packaged unrun gates.** Next package is backup candidate
-  for v192 (`agent_runtime.calculate`); needs new base commit after v191
-  product fix commit, prereg, validate, fresh Colab T4 run.
-- **Backup candidate for v192 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v191_audit`):**
-  `agent_runtime.calculate` returns oversized literals/unary values beyond
-  `10**12` and complex results (`(-1) ** 0.5`); top-level selector
-  `--replace src/atomzero/agent_runtime.py:calculate` (lines 63-73);
-  `reference_patch.py`, hidden `test_t1.py` (base 6 failed / 2 passed, fixed
-  8 passed; `tests/test_agent_runtime.py` 40 passed). Needs new base commit
-  + prereg + validate before v192 run.
+- **Queue: `v192` packaged and validated, unrun.**
+  `agent_runtime_calculate_result_bounds`, base `f7f46dca`, package commit
+  `787a5346`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V192.md`, selector
+  `--replace src/atomzero/agent_runtime.py:calculate` (top-level, lines 63-73).
+  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
+  6 failed / 2 passed, reference hidden 8 passed), targeted
+  `tests/test_agent_runtime.py` **40 passed**. Contract: validate evaluated
+  value before stringifying, reject non-real/complex and magnitude >10**12
+  including bare literals/unary expressions, while preserving valid
+  arithmetic, 10**12 boundary, existing 9**9**9 rejection, and 1/0
+  ZeroDivisionError. Next: run on fresh Colab T4 via main Chrome
+  `tools.browse.*` (inject HF token, Run all + confirm Run anyway, wait
+  `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v192 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v192.json`); after result write RESULT, tally 93/170 or
+  94/170, apply `data/cava_selfmaint_v192/reference_patch.py` to
+  `src/atomzero/agent_runtime.py` + hidden tests in
+  `tests/test_agent_runtime.py` (40 -> 48 tests), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v192; run a new audit to refill the
+  queue.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v191 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v190 fix:
