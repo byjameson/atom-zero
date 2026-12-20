@@ -335,17 +335,21 @@
   appended to `tests/test_curiosity.py` (**17 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V214.md`. Task consumed; no capability
   claim.
-- **Queue: no unrun gates left after v215 (audit candidates remaining).**
+- **Queue: `v216` packaged + validated, unrun; v215 running.**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-    The remaining unpacked validated candidate from temp `v214_audit` is
-    `teacher_notes_metadata_type_validation` (`add_teacher_note` lines 27-29,
-    str coercion of non-string teacher/model/topic/source_url; base hidden
-    9 failed / 4 passed -> fixed 13 passed; combined targeted fixed copy 22
-    passed; selector `--replace-region
-    src/atomzero/teacher_notes.py:add_teacher_note:lines:27:29`). Package it as
-    v216 after v215 if still unrun.
+  - `v216` `teacher_notes_metadata_type_validation`, base `3310897d`, package
+    commit `5ddcfeb5`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V216.md`, selector `--replace-region
+    src/atomzero/teacher_notes.py:add_teacher_note:lines:27:29` (three
+    coercion statements). `gate_loop --validate` `verdict: ok`: base hidden
+    9 failed / 4 passed, reference hidden 13 passed, selector resolves
+    `(27, 29)`, targeted `tests/test_teacher_notes_provenance.py` **5
+    passed**. Contract: `add_teacher_note` rejects non-string teacher/model/
+    topic/source_url with `ValueError` (preserving None/empty defaults) while
+    preserving valid metadata, provenance, bytes/answer handling, limits,
+    control-char checks, URL validation.
 - **v215 running:** `feedback_rating_integer_validation`, base `0d6f6c08`,
   package commit `0aed1b16`, prereg
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V215.md`, selector `--replace-region
