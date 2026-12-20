@@ -33,6 +33,14 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _safe_print(text: str) -> None:
+    """Print without failing on consoles whose encoding lacks a character."""
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        print(text.encode("ascii", "backslashreplace").decode("ascii"))
 for path in (ROOT, ROOT / "src"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
@@ -1544,7 +1552,7 @@ def main(argv=None) -> int:
     text = json.dumps(final, indent=2, ensure_ascii=False)
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
-    print(text[:3000])
+    _safe_print(text[:3000])
     return 0 if final["passed"] else 1
 
 
