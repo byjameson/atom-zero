@@ -163,10 +163,35 @@
   `tests/test_contradictions.py` (contradictions+claims **33 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V198.md`. Task consumed; no
   capability claim.
-- **Queue: empty of packaged unrun gates.** v199 CPU audit subagent is
-  running (verifying calibrate `mapping={}` and threshold_report rounding
-  leads plus new candidates); package on return against current HEAD,
-  validate, fresh Colab T4 run, record RESULT/tally/fix/tests/cleanup.
+- **Queue: `v199` packaged and validated, unrun.**
+  `calibrate_threshold_precision`, base `e28ad768`, package commit
+  `6b3f8e12`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V199.md`, selector
+  `--replace-region src/atomzero/calibrate.py:threshold_report:lines:204:210`
+  (complete return statement). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 3 failed / 2 passed, reference hidden 5 passed),
+  selector span `(204, 210)`, targeted `tests/test_calibrate.py` **36
+  passed**. Contract: `threshold_report` returns exact threshold used for
+  acceptance evaluation so reported threshold (including via
+  `recommend_threshold`/`calibrate_file`) reproduces accepted/true_positive/
+  precision/recall when reapplied. Next: run on fresh Colab T4 via main
+  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
+  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v199 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v199.json`); after result write RESULT, tally 95/177 or
+  96/177, apply `data/cava_selfmaint_v199/reference_patch.py` to
+  `src/atomzero/calibrate.py` + hidden tests in `tests/test_calibrate.py`
+  (36 -> 41 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v200 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v199_audit`):**
+  explicit falsy mapping `{}` treated as absent in `calibrate.metrics`,
+  `threshold_report`, `recommend_threshold` (`mapping or fit_isotonic` ->
+  only `mapping is None` fits); three `--replace-region` targets lines 153,
+  195, 219; `reference_patch_v199_A.py`, hidden
+  `test_v199_calibrate_empty_mapping.py` (base 5 failed / 5 passed, fixed 46
+  with existing calibrate tests). Needs new base commit + prereg + validate.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v198 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v197 fix:
