@@ -457,13 +457,18 @@
     path/check validation/custom constraints.
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-- **Background active:** fresh Colab T4 tab `356145815` loading for v223
-  (connected, token injected, Run all confirmed; last check 14 `URLError`;
-  old tab `356145802` disappeared after v222). Cumulative full suite after
-  v218-v222 fixes: **3769 passed** (613.57 s). Targeted after v218 fix **28
-  passed**, v219 fix **22 passed**, v220 fix **52 passed**, v221 fix **21
-  passed**, v222 fix **40 passed**. JEPA round4 completed; local GPU idle.
-  Queue v223-v225 validated unrun.
+- **Background active:** **v223 running** on fresh Colab T4 tab `356145815`
+  (endpoint `https://seminars-les-bid-annotation.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_2955e8934001Sr0KzpCaUqdfzI`, log
+  `tmp/unattended_v223.log`). Cumulative full suite after v218-v222 fixes:
+  **3769 passed** (613.57 s). Targeted after v218 fix **28 passed**, v219 fix
+  **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**, v222 fix
+  **40 passed**. JEPA round4 completed (recorded in `docs/JEPA.md`); **JEPA
+  round5 running** (subagent `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp
+  `jepa_dense_aug/round5`, GPU training hybrid_idf seeds/variant with
+  validation selection prereg); **audit round 6 running** (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v226_audit`). Queue v224-v225
+  validated unrun.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
