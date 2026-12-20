@@ -44,7 +44,7 @@ def _boolean(value, name: str) -> bool:
             return True
         if text in ("false", "0", "no"):
             return False
-    raise ValueError(f"{name} must be a boolean")
+    raise SkillError(f"{name} must be a boolean")
 
 
 def _validate_skill(data, path: Path) -> dict:
