@@ -100,7 +100,9 @@ def _truncate_sentences(text: str, limit: int) -> str:
     text = text or ""
     seen = 0
     chunk_start = 0
-    for match in _SENTENCE_END_RE.finditer(text):
+    boundary = re.compile(
+        r"[.!?]+(?=(?:[\"')\]\u2019\u201d])*(?:\s|$))")
+    for match in boundary.finditer(text):
         if text[chunk_start:match.start()].strip():
             seen += 1
             if seen == limit:
