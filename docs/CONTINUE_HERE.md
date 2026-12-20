@@ -375,8 +375,12 @@
   suite after v208 fix: **3599 passed** (667.24 s); full suite after v209
   fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
   **67 passed**; targeted after v210 fix `tests/test_doc_memory.py` **71
-  passed**; run full suite after v210 fix next. v211-v214 validated and
-  unrun. Agent selector line-rebase fix `d0148506` committed.
+  passed**; full suite after v210 fix: **3619 passed** (606.95 s). v211 is
+  running on fresh Colab T4 tab `356145779` (endpoint
+  `https://banners-high-upper-receptor.trycloudflare.com`, tunnel `/health`
+  200, background shell `sh_294f9b425001Nq8GBJDt7PqiR7`, log
+  `tmp/unattended_v211.log`); v212-v214 validated and unrun. Agent selector
+  line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
