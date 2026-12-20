@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 109/211.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 109/212.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -543,13 +543,18 @@
   `tests/test_context_budget.py` (**21 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V233.md`. Task consumed; no capability
   claim.
-- **Queue: `v234` running on live endpoint; `v235`-`v237` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145854`.
-  - `v234` `wikipedia_research_limit_bounds`, base `0143c3c6`, package commit
-    `b52d5842`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V234.md`, selector
-    `--replace-region
-    src/atomzero/web_research.py:wikipedia_research:lines:114:114`; validate
-    `verdict: ok` base hidden 6 failed / 3 passed -> reference 9 passed,
-    selector `(114, 114)`, targeted `tests/test_web_research.py` **4 passed**.
+- `v234` (`wikipedia_research_limit_bounds`, base `0143c3c6`, package commit
+  `b52d5842`) failed **0/1** on the live Colab T4 endpoint
+  (`https://dressed-professional-tuning-summit.trycloudflare.com`, task 92.6
+  s, calls 3, edit steps 2, `diff_lines: 18`). Model `int(limit)` coercion +
+  <=0 rejected numbers/False but accepted True as 1 -> hidden improved
+  baseline `3 passed / 6 failed` to `5 passed / 4 failed`; repair same body
+  -> `ValueError: edit produced no change`; final `5 passed / 4 failed`.
+  Reference fix applied to `src/atomzero/web_research.py`; 9 hidden tests
+  appended to `tests/test_web_research.py` (**13 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V234.md`. Task consumed; no capability
+  claim.
+- **Queue: `v235` running on live endpoint; `v236`-`v237` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145854`.
   - `v235` `chat_prompt_nested_markers`, base `88922fe2`, package commit
     `3e9b2a45`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V235.md`, selector
     `--replace-region
@@ -577,19 +582,19 @@
     `tests/test_hf_backend.py tests/test_hf_chat.py` **10 passed** (combined
     53). Contract: top-level string/dict/pair treated as one message,
     preserving list normalization/empty input.
-- **Background active:** **v234 running** on the same live Colab T4 tab
+- **Background active:** **v235 running** on the same live Colab T4 tab
   `356145854` (endpoint
   `https://dressed-professional-tuning-summit.trycloudflare.com`, background
-  shell `sh_295bab6af001avSKqNdtQSMNfg`, log `tmp/unattended_v234.log`).
+  shell `sh_295bc9a17001X4KeQDycouJCqN`, log `tmp/unattended_v235.log`).
   Cumulative full suite through v226-v228 fixes: **3830 passed** (641.55 s);
   full suite through v229-v231 fixes: **3855 passed** (586.62 s); full suite
   after v232+ closures pending. Targeted after v218 fix **28**, v219 **22**,
   v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
   **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
-  v231 **73**, v232 **21**, v233 **21** passed. JEPA round5 completed NO-GO
-  (`docs/JEPA.md`); local GPU idle. Audit round 9 completed (v235-v237
-  packaged); no audit round active. Chrome browse reconnected (Apple
-  Developer tab left untouched).
+  v231 **73**, v232 **21**, v233 **21**, v234 **13** passed. JEPA round5
+  completed NO-GO (`docs/JEPA.md`); local GPU idle. Audit round 10 running
+  (`v238_audit`, subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`); Streamft audit
+  running (subagent `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
