@@ -218,6 +218,20 @@ def recommend_threshold(scores, labels, mapping=None,
     """Pick the highest-recall threshold meeting the precision target."""
     scores = [_as_score(value) for value in scores]
     labels = [_as_label(value) for value in labels]
+    for name, value in (("target_precision", target_precision),
+                        ("min_recall", min_recall)):
+        if isinstance(value, bool):
+            raise ValueError(f"invalid {name}: {value!r}")
+        try:
+            number = float(value)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"invalid {name}: {value!r}") from exc
+        if not math.isfinite(number) or not 0.0 <= number <= 1.0:
+            raise ValueError(f"{name} must be finite and in 0..1")
+        if name == "target_precision":
+            target_precision = number
+        else:
+            min_recall = number
     if mapping is None:
         mapping = fit_isotonic(scores, labels)
     candidates = {round(index / 100, 2) for index in range(101)}
