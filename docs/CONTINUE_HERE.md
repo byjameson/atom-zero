@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/199.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/200.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -413,37 +413,35 @@
   `tests/test_tool_registry.py` (**21 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V221.md`. Task consumed; no capability
   claim.
-- **Queue: no unrun gates left after v222 (running on live endpoint).**
+- `v222` (`jobs_reserved_device_path_validation`, base `9201f797`, package
+  commit `4614548f`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 224.9 s,
+  calls 3, edit steps 2, `diff_lines: 25`). Model added uppercase reserved set
+  but checked full part (`part.upper() in set`) without stripping extensions:
+  hidden improved baseline `3 passed / 10 failed` to `9 passed / 4 failed`
+  (`con.txt`, `aux.log`, `sub/CON.txt`, JobReceipt `aux.log`); repair same
+  body rejected no-op guard; final `9 passed / 4 failed`. Reference fix
+  applied to `src/atomzero/jobs.py`; 13 hidden tests appended to
+  `tests/test_jobs.py` (**40 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V222.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** Fifth audit round (v223+
+  candidates) running in temp `v223_audit` (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); JEPA round4 running (session
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU).
+  Package v223+ when audit returns.
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v222` `jobs_reserved_device_path_validation`, base `9201f797`, package
-    commit `4614548f`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V222.md`, selector `--replace
-    src/atomzero/jobs.py:_safe_relative_name` (whole 13-line function).
-    `gate_loop --validate` `verdict: ok`: base hidden 10 failed / 3 passed,
-    reference hidden 13 passed, targeted `tests/test_jobs.py` **27 passed**
-    (combined 73). Contract: reject Windows reserved device names CON/PRN/
-    AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
-    component while preserving ordinary safe names, traversal/alias rejections,
-    non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v222 running** on the same live Colab T4 tab
-  `356145802` (endpoint
-  `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
-  shell `sh_295474f69001G6Yrme5mP3vxdp`, log `tmp/unattended_v222.log`).
-  Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
-  targeted after v217 fix **17 passed**, v218 fix **28 passed**, v219 fix
-  **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**; full suite
-  after v217 fix: **3703 passed** (799.94 s). Run cumulative full suite after
-  v218-v222 fixes once endpoint work finishes.
-  Audit round 4 completed (3 candidates, scoreboard packed as v220,
-  tool_registry as v221, jobs as v222).
-  **JEPA round4 running** (subagent
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active
-  ~951 MiB/9% observed; do not start another local torch/GPU job until done):
-  diagnosis + new objective/hard-negative/chunk-supervision + refusal-safe
-  hybrid, frozen test sets unchanged. Also old tab `356145792` disappeared
-  while loading (no runtime started); fresh tab `356145802` auto-connected,
-  token injected, Run all confirmed.
+- **Background active:** no unrun gates; **JEPA round4 running** (subagent
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active;
+  do not start another local torch/GPU job until done); audit round 5 running
+  (temp `v223_audit`, subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`).
+  Cumulative full suite through v217 fix: **3703 passed** (799.94 s);
+  targeted after v218 fix **28 passed**, v219 fix **22 passed**, v220 fix
+  **52 passed**, v221 fix **21 passed**, v222 fix **40 passed**. v222 Colab
+  runtime deleted (`Reconnect T4` shown after tab reappeared in new tab
+  `356145808`), tunnel verified HTTP 530, tab closed (no Colab tabs open).
+  Run cumulative full suite after v218-v222 fixes next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

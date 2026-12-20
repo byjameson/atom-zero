@@ -53,11 +53,21 @@ def _safe_relative_name(value: object) -> bool:
         return False
     if value.startswith(("/", "\\")) or "\\" in value or ":" in value:
         return False
+    reserved = {
+        "con", "prn", "aux", "nul",
+        "com1", "com2", "com3", "com4", "com5",
+        "com6", "com7", "com8", "com9",
+        "lpt1", "lpt2", "lpt3", "lpt4", "lpt5",
+        "lpt6", "lpt7", "lpt8", "lpt9",
+    }
     for part in value.split("/"):
         if not part or part in (".", ".."):
             return False
         # Windows strips trailing dots and spaces, so ".. " aliases "..".
         if part != part.rstrip(" ."):
+            return False
+        stem = part.split(".", 1)[0].rstrip(" ").lower()
+        if stem in reserved:
             return False
     return True
 

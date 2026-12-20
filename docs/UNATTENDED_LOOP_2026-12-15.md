@@ -1057,6 +1057,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`research_queue_clean_pages_integer_type`) failed (0/1): **104/197**.
 (`scoreboard_stamp_timestamp_validation`) failed (0/1): **104/198**.
 (`tool_registry_entry_type_validation`) failed (0/1): **104/199**.
+(`jobs_reserved_device_path_validation`) failed (0/1): **104/200**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
