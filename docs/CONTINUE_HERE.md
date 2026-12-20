@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/200.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/201.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -425,18 +425,19 @@
   `tests/test_jobs.py` (**40 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V222.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v223-v225).** From fifth
+- `v223` (`copy_router_pair_content_detection`, base `24a585ec`, package
+  commit `affc41d9`) failed **0/1** on the fresh Colab T4 endpoint
+  (`https://seminars-les-bid-annotation.trycloudflare.com`, task 131.5 s,
+  calls 3, edit steps 2, `diff_lines: 0`). Both edit and repair returned
+  `def detect_copy_request(text: str) -> Optional[str]` (renamed parameter/
+  altered signature) -> `ValueError: signature changed` twice; hidden stayed
+  baseline `3 passed / 5 failed`. Reference fix applied to
+  `src/atomzero/copy_router.py`; 8 hidden tests appended to
+  `tests/test_copy_router.py` (**47 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V223.md`. Task consumed; no capability
+  claim.
+- **Queue: `v224` running on live endpoint; `v225` packaged + validated, unrun.** From fifth
   audit round (temp `v223_audit`); run sequentially on live Colab T4.
-  - `v223` `copy_router_pair_content_detection`, base `24a585ec`, package
-    commit `affc41d9`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V223.md`,
-    selector `--replace src/atomzero/copy_router.py:detect_copy_request`
-    (whole 34-line function). `gate_loop --validate` `verdict: ok`: base
-    hidden 5 failed / 3 passed, reference hidden 8 passed, targeted
-    `tests/test_copy_router.py` **39 passed** (audit combined fixed copy 69
-    passed). Contract: question/analysis/copy-intent checks on bracket-stripped
-    text (`_BRACKET_RE.sub(" ", text)`), preserving real question/summary
-    rejection, bracket copy requests, trailing copy requests, format detection,
-    malformed-input handling.
   - `v224` `evaluation_archive_ok_boolean_validation`, base `affc41d9`,
     package commit `c3338d64`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V224.md`, selector `--replace
@@ -457,18 +458,18 @@
     path/check validation/custom constraints.
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-- **Background active:** **v223 running** on fresh Colab T4 tab `356145815`
-  (endpoint `https://seminars-les-bid-annotation.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_2955e8934001Sr0KzpCaUqdfzI`, log
-  `tmp/unattended_v223.log`). Cumulative full suite after v218-v222 fixes:
-  **3769 passed** (613.57 s). Targeted after v218 fix **28 passed**, v219 fix
-  **22 passed**, v220 fix **52 passed**, v221 fix **21 passed**, v222 fix
-  **40 passed**. JEPA round4 completed (recorded in `docs/JEPA.md`); **JEPA
-  round5 running** (subagent `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp
-  `jepa_dense_aug/round5`, GPU training hybrid_idf seeds/variant with
-  validation selection prereg); **audit round 6 running** (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v226_audit`). Queue v224-v225
-  validated unrun.
+- **Background active:** **v224 running** on the same live Colab T4 tab
+  `356145815` (endpoint
+  `https://seminars-les-bid-annotation.trycloudflare.com`, background shell
+  `sh_295610844001WU3V5A6tS5q4R1`, log `tmp/unattended_v224.log`).
+  Cumulative full suite after v218-v222 fixes: **3769 passed** (613.57 s).
+  Targeted after v218 fix **28 passed**, v219 fix **22 passed**, v220 fix
+  **52 passed**, v221 fix **21 passed**, v222 fix **40 passed**, v223 fix
+  **47 passed**. **JEPA round5 running** (subagent
+  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
+  training hybrid_idf seeds/variant with validation selection prereg);
+  **audit round 6 running** (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
+  `v226_audit`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

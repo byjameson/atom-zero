@@ -172,10 +172,11 @@ def detect_copy_request(prompt: str) -> str | None:
         instruction = trailing.group(0) if trailing else ""
     if not instruction:
         return None
-    if _is_question(text) or _ANALYSIS_RE.search(text):
+    check_text = _BRACKET_RE.sub(" ", text)
+    if _is_question(check_text) or _ANALYSIS_RE.search(check_text):
         return None
     if not (_COPY_INTENT_RE.search(instruction)
-            or _COPY_INTENT_RE.search(text)):
+            or _COPY_INTENT_RE.search(check_text)):
         return None
     try:
         pairs = _pairs_from_prompt(text)
