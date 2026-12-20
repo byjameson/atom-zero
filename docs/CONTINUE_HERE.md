@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 109/209.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 109/210.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -522,52 +522,70 @@
   appended to `tests/test_agent_runtime.py` (**73 passed** with
   test_plan_audit); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V231.md`.
   Task consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v232-v234).** From audit
-  round 8 (temp `v232_audit`); run sequentially on fresh Colab T4 after
-  cleanup.
-  - `v232` `claims_link_evidence_finite_threshold`, base `b0ba2f5c`, package
-    commit `ccb412e9`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V232.md`, selector `--replace-region
-    src/atomzero/claims.py:link_evidence:lines:143:147` (5 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 3 passed,
-    reference hidden 8 passed, selector `(143, 147)`, targeted
-    `tests/test_claims.py` **13 passed**. Contract: fall back to
-    DEFAULT_MIN_COVERAGE for non-finite min_coverage (NaN/Infinity),
-    preserving finite threshold clamping and supported/weak/unsupported
-    behavior.
-  - `v233` `context_budget_plan_bounds`, base `2f4f6610`, package commit
-    `0143c3c6`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V233.md`, selector
-    `--replace-region src/atomzero/context_budget.py:plan_hits:lines:33:34`
-    (2 lines). `gate_loop --validate` `verdict: ok`: base hidden 10 failed /
-    4 passed, reference hidden 14 passed, selector `(33, 34)`, targeted
-    `tests/test_context_budget.py` **7 passed**. Contract: require positive
-    integer max_chars/max_items (reject bool/float/string/non-positive with
-    ValueError), preserving valid budget selection, first-hit retention,
-    dropped reasons, token estimates.
+- `v232` (`claims_link_evidence_finite_threshold`, base `b0ba2f5c`, package
+  commit `ccb412e9`) failed **0/1** on the fresh Colab T4 endpoint
+  (`https://dressed-professional-tuning-summit.trycloudflare.com`, task 311.0
+  s, calls 3, edit steps 2, `diff_lines: 0`). Both edit and repair emitted
+  1,200 chars of repeated fenced openers -> `ValueError: empty region block`
+  twice; hidden stayed baseline `3 passed / 5 failed`. Reference fix applied
+  to `src/atomzero/claims.py`; 8 hidden tests appended to
+  `tests/test_claims.py` (**21 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V232.md`. Task consumed; no capability
+  claim.
+- **Queue: `v233` running on live endpoint; `v234`-`v237` packaged +
+  validated, unrun.** Sequential on the same live Colab T4 tab `356145854`.
+  - `v233` `context_budget_plan_bounds` (running) base `2f4f6610`, package
+    commit `0143c3c6`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V233.md`,
+    selector `--replace-region
+    src/atomzero/context_budget.py:plan_hits:lines:33:34`; validate `verdict:
+    ok` base hidden 10 failed / 4 passed -> reference 14 passed, selector
+    `(33, 34)`, targeted `tests/test_context_budget.py` **7 passed**.
   - `v234` `wikipedia_research_limit_bounds`, base `0143c3c6`, package commit
     `b52d5842`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V234.md`, selector
     `--replace-region
-    src/atomzero/web_research.py:wikipedia_research:lines:114:114` (1 line).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 3 passed,
-    reference hidden 9 passed, selector `(114, 114)`, targeted
-    `tests/test_web_research.py` **4 passed** (combined audit fixed copy 24
-    passed). Contract: return [] without HTTP for non-positive/non-int/bool
-    limit, preserving valid positive limits/title ranking/cap 5/extraction.
-- **Background active:** **v232 running** on fresh Colab T4 tab `356145854`
-  (endpoint `https://dressed-professional-tuning-summit.trycloudflare.com`,
-  tunnel `/health` 200, background shell
-  `sh_295b2a3bc001voJ2T50xK0Ts9h`, log `tmp/unattended_v232.log`).
-  Cumulative full suite through v223-v225 fixes:
-  **3803 passed** (651.14 s); full suite after v226-v228 fixes: **3830 passed**
-  (641.55 s); full suite after v229-v231 fixes: **3855 passed** (586.62 s).
-  Targeted after v218 fix **28**, v219
-  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
-  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
-  **30**, v231 **73** passed. JEPA round5 completed NO-GO (docs/JEPA.md);
-  local GPU idle. Audit round 9 running (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v235_audit`). Chrome browse
-  reconnected after user reopened debugging bar; existing Apple Developer tab
-  left untouched.
+    src/atomzero/web_research.py:wikipedia_research:lines:114:114`; validate
+    `verdict: ok` base hidden 6 failed / 3 passed -> reference 9 passed,
+    selector `(114, 114)`, targeted `tests/test_web_research.py` **4 passed**.
+  - `v235` `chat_prompt_nested_markers`, base `88922fe2`, package commit
+    `3e9b2a45`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V235.md`, selector
+    `--replace-region
+    src/atomzero/chat_server.py:chat_prompt:lines:4012:4015`; validate
+    `verdict: ok` base hidden 4 failed / 4 passed -> reference 8 passed,
+    selector `(4012, 4015)` 4 lines, targeted
+    `tests/test_chat_server.py tests/test_prompt_markers.py` **6 passed**
+    (audit combined five-file fixed copy 53 passed). Contract: strip nested
+    control markers until none reconstruct, preserving prompt formatting/roles/
+    last-8-turn slicing/empty fallback.
+  - `v236` `instruction_repair_sentence_boundaries`, base `3e9b2a45`, package
+    commit `bf70df25`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V236.md`, selector `--replace-region
+    src/atomzero/instruction_repair.py:_truncate_sentences:lines:101:103`;
+    validate `verdict: ok` base hidden 4 failed / 4 passed -> reference 8
+    passed, selector `(101, 103)` 3 lines, targeted
+    `tests/test_instruction_repair.py` **37 passed**. Contract: sentence
+    boundaries consistent with instruction_check so decimals/URLs don't split,
+    preserving standard truncation/closing quotes/exact-count/invalid-limit.
+  - `v237` `normalize_messages_top_level`, base `bf70df25`, package commit
+    `0da76617`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V237.md`, selector
+    `--replace-region src/atomzero/hf_backend.py:normalize_messages:lines:42:43`;
+    validate `verdict: ok` base hidden 4 failed / 3 passed -> reference 7
+    passed, selector `(42, 43)`, targeted
+    `tests/test_hf_backend.py tests/test_hf_chat.py` **10 passed** (combined
+    53). Contract: top-level string/dict/pair treated as one message,
+    preserving list normalization/empty input.
+- **Background active:** **v233 running** on the same live Colab T4 tab
+  `356145854` (endpoint
+  `https://dressed-professional-tuning-summit.trycloudflare.com`, background
+  shell `sh_295b88466001svoD30q7HcdFji`, log `tmp/unattended_v233.log`).
+  Cumulative full suite through v226-v228 fixes: **3830 passed** (641.55 s);
+  full suite through v229-v231 fixes: **3855 passed** (586.62 s); full suite
+  after v232+ closures pending. Targeted after v218 fix **28**, v219 **22**,
+  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
+  **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
+  v231 **73**, v232 **21** passed. JEPA round5 completed NO-GO
+  (`docs/JEPA.md`); local GPU idle. Audit round 9 completed (v235-v237
+  packaged); no audit round active. Chrome browse reconnected (Apple
+  Developer tab left untouched).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

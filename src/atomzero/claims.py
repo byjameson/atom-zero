@@ -144,6 +144,8 @@ def link_evidence(claims: list[dict], hits: list[dict],
         threshold = float(min_coverage)
     except (TypeError, ValueError):
         threshold = DEFAULT_MIN_COVERAGE
+    if not (threshold == threshold and abs(threshold) != float("inf")):
+        threshold = DEFAULT_MIN_COVERAGE
     threshold = max(0.0, min(1.0, threshold))
     hit_list = [hit for hit in (hits or []) if isinstance(hit, dict)]
     linked = []
