@@ -126,10 +126,9 @@
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v194 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); local GPU idle (JEPA LexChannel subagent finished negative;
-  CPU semantic benchmark finished negative). Full suite after v193 fix:
-  **3456 passed** (673.02 s); targeted after v194 fix
-  `tests/test_memory_ledger.py` **19 passed**; run full suite after v194 fix
-  next.
+  CPU semantic benchmark finished negative). Full suite after v194 fix:
+  **3471 passed** (582.95 s); targeted after v194 fix
+  `tests/test_memory_ledger.py` **19 passed**.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
