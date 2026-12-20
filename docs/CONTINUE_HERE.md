@@ -281,17 +281,47 @@
   `tests/test_skills.py` (65 collected); targeted skills+recipe regression
   **67 passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`. Task
   consumed; no capability claim.
-- **Queue: `v210` packaged and validated, unrun.**
-  `doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
-  `d189829f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V210.md`, selector
-  `--replace src/atomzero/doc_memory.py:diverse_hits` (whole 25-line
-  function). Local validation: `gate_loop --validate` `verdict: ok` (base
-  hidden 3 failed / 4 passed, reference hidden 7 passed), selector resolves
-  full function (`def diverse_hits...` .. `return selected`, 25 lines),
-  targeted `tests/test_doc_memory.py` **64 passed**. Contract: `diverse_hits`
-  returns `[]` when `limit <= 0`, preserving positive-limit diversity,
-  duplicate-chunk suppression, `per_source` caps, ordering, empty input.
-  Next: fresh Colab T4 run after v209 cleanup.
+- **Queue: three packaged + validated + unrun gates (v210, v211, v212).**
+  Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
+  runtime; the same endpoint can serve multiple gates if healthy, but each
+  gate consumes its task permanently.
+  - `v210` `doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
+    `d189829f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V210.md`, selector
+    `--replace src/atomzero/doc_memory.py:diverse_hits` (whole 25-line
+    function). `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 4
+    passed, reference hidden 7 passed, targeted `tests/test_doc_memory.py` **64
+    passed**. Contract: `diverse_hits` returns `[]` when `limit <= 0`,
+    preserving positive-limit diversity, duplicate-chunk suppression,
+    `per_source` caps, ordering, empty input.
+  - `v211` `memory_ledger_read_limit`, base `3620313b` (includes v209 fix),
+    package commit `4b4a282f`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V211.md`, selector `--replace-region
+    src/atomzero/memory_ledger.py:MemoryLedger.read:last_return` (line 112
+    `return entries[-max(1, int(limit)):][::-1]`). `gate_loop --validate`
+    `verdict: ok`: base hidden 6 failed / 5 passed, reference hidden 11
+    passed, selector resolves `(112, 112)` exact return line, targeted
+    `tests/test_memory_ledger.py` **19 passed** (audit combined
+    memory_ledger+knowledge_gaps+weekly_reports fixed copy 44 passed).
+    Contract: `MemoryLedger.read` returns `[]` for `limit <= 0` (including
+    with `op`/`scope` filters) while preserving newest-first ordering,
+    positive/default limits, filtering, malformed-line validation.
+  - `v212` `knowledge_gaps_clean_query_type`, base `4b4a282f`, package commit
+    `39cb268f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V212.md`, selector
+    `--replace src/atomzero/knowledge_gaps.py:_clean_query` (whole 9-line
+    function). `gate_loop --validate` `verdict: ok`: base hidden 10 failed /
+    4 passed, reference hidden 14 passed, targeted
+    `tests/test_knowledge_gaps.py` **7 passed**. Contract: `_clean_query`
+    rejects non-string queries (null/ints/floats/bools/lists/dicts/tuples)
+    with `KnowledgeGapError` while preserving whitespace normalization,
+    length/NUL checks, valid strings, dedupe/counting.
+  - Third validated audit candidate still unpacked (temp
+    `C:\Users\biris\AppData\Local\Temp\opencode\v211_audit`):
+    `weekly_reports_load_entry_validation` (`WeeklyReportArchive._load`
+    lines 38-54, bug line 54 silently drops non-dict entries; selector
+    `--replace-region src/atomzero/weekly_reports.py:WeeklyReportArchive._load:last_return`
+    or `lines:54:54`; base hidden 7 failed / 5 passed -> fixed 12 passed;
+    combined targeted fixed copy 44 passed). Package as v213 after v212 if
+    still unrun.
 - **JEPA round2 subagent launched (RTX 3050, temp-only, session
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** freeze independent held-out
   paraphrase-lite query slice from frozen mirror (docs disjoint from 113
@@ -303,8 +333,9 @@
 - **Endpoint cleanup:** v209 runtime deleted (`Reconnect T4` shown); tunnel
   verified HTTP 530 and tab closed; local GPU is BUSY with JEPA round2
   subagent (do not start another local torch/GPU job until it finishes).
-  Full suite after v208 fix: **3599 passed** (667.24 s); targeted after v209
-  fix skills+recipe **67 passed**; full suite after v209 fix running next.
+  Full suite after v208 fix: **3599 passed** (667.24 s); full suite after
+  v209 fix: **3612 passed** (648.95 s); targeted after v209 fix skills+recipe
+  **67 passed**. v210-v212 validated and unrun.
   Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
