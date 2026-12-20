@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 100/186.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 100/187.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -269,27 +269,19 @@
   added to `tests/test_defect_scan.py` (**25 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V208.md`. Task consumed; no capability
   claim.
-- **v209 running (2026-12-20 21:48):** `skills_validate_recipe_name_type`,
-  base `6a91d711`, package commit `65e00930`, prereg
-  `docs/PREREG_CAVA_AGENT_SELFMAINT_V209.md`, selector `--replace-region
-  src/atomzero/skills.py:_validate_recipe:lines:346:349` (complete name
-  statements). `gate_loop --validate` `verdict: ok` (base hidden 12 failed /
-  7 passed, reference hidden 19 passed), selector span `(346, 349)`,
-  targeted skills+recipe **54 passed**. Fresh Colab T4 endpoint
-  `https://status-administrator-spouse-presentation.trycloudflare.com`
-  reached `HEALTH {"ok":true,"model":"Qwen/Qwen2.5-Coder-14B-Instruct"}`
-  after 74 `URLError`; QUIC tunnel cell inserted as notebook cell 1,
-  `/health` 200. `research/unattended_loop.py --gates cava_selfmaint_v209
-  --url <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v209.json` preflight `OK`, `[t1] start` at 21:48:46
-  (background shell `sh_294c8c9df001LzIBqjsTYZ2zcH`). After result: write
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`, tally 100/187 or 101/187,
-  apply `data/cava_selfmaint_v209/reference_patch.py` to
-  `src/atomzero/skills.py` + append 19 hidden tests to `tests/test_skills.py`
-  (52 -> 71; watch module-global collisions), targeted tests, cleanup
-  (`Runtime` -> `Disconnect and delete runtime` -> `Yes` (maybe twice),
-  verify `Reconnect T4` + tunnel HTTP 530, close tab), commit, full suite.
-- **Queue next: `v210` packaged and validated, unrun.**
+- `v209` (`skills_validate_recipe_name_type`, base `6a91d711`, package
+  commit `65e00930`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://status-administrator-spouse-presentation.trycloudflare.com`,
+  task 162.0 s, calls 3, edit steps 2, `diff_lines: 13`). First model edit
+  placed `isinstance(name, str)` after `str(...)` coercion so non-string names
+  still passed; hidden stayed baseline `7 passed / 12 failed`; repair returned
+  unchanged body rejected with `ValueError: edit produced no change`; final
+  hidden `7 passed / 12 failed`. Reference fix (validate raw name is `str`)
+  applied to `src/atomzero/skills.py`; 19 hidden tests appended to
+  `tests/test_skills.py` (65 collected); targeted skills+recipe regression
+  **67 passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V209.md`. Task
+  consumed; no capability claim.
+- **Queue: `v210` packaged and validated, unrun.**
   `doc_memory_diverse_hits_limit`, base `ffabdbe6`, package commit
   `d189829f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V210.md`, selector
   `--replace src/atomzero/doc_memory.py:diverse_hits` (whole 25-line
@@ -308,11 +300,12 @@
   paraphrase_only seed1 50/0/50, no_title_half_para 75/0/25), standard-slice
   regression checks, `jepa_dense_aug/round2/REPORT.md` + `summary.json`.
   Wait for background-result, then fold honest results into `docs/JEPA.md`.
-- **Endpoint cleanup (v208):** runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed. Full suite after v208 fix: **3599 passed**
-  (667.24 s); targeted after v208 fix `tests/test_defect_scan.py` **25
-  passed**. Agent selector line-rebase fix `d0148506` committed. v209 runtime
-  active until cleanup above.
+- **Endpoint cleanup:** v209 runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed; local GPU is BUSY with JEPA round2
+  subagent (do not start another local torch/GPU job until it finishes).
+  Full suite after v208 fix: **3599 passed** (667.24 s); targeted after v209
+  fix skills+recipe **67 passed**; full suite after v209 fix running next.
+  Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

@@ -343,7 +343,10 @@ def execute_chain(registry, steps, query: str, docs=None, generator=None,
 def _validate_recipe(data, path: Path) -> dict:
     if not isinstance(data, dict):
         raise SkillError(f"{path.name}: recipe must be a JSON object")
-    name = str(data.get("name", "")).strip()
+    raw_name = data.get("name")
+    if not isinstance(raw_name, str):
+        raise SkillError(f"{path.name}: recipe name must be a string")
+    name = raw_name.strip()
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
         raise SkillError(
             f"{path.name}: recipe name must match [A-Za-z0-9_-]{{1,64}}")
