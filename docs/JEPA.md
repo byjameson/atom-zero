@@ -1234,6 +1234,35 @@ slice 500 (33 -> 41) but title-view/hybrid totals are unchanged. No genuine
 gain: 8 learned slots do not fix residual near-duplicate identifier errors
 and regress semantic probes slightly; no repo integration recommended.
 
+### SADL retrieval-training probe (2026-12-20)
+
+Temp trainer `train_jepa_retrieval_sadl.py` / checkpoint
+`jepa_docs_retrieval_300_winloss_qmax_dim256_800_sadl0.1.pt` on the same
+frozen 960-doc mirror, identical baseline config (dim256, slots2, heads8,
+800 steps, batch64, seed0, topic_positive, literal_chunk, window_loss,
+query_max_window) plus SADL weight 0.1 (`hidden = raw_query_windows`,
+`endpoint = raw_mean[:64][query_owners]`,
+`demand_reg = sigreg(endpoint.detach())`,
+`demand_zero = sigreg(zeros_like(endpoint))`, loss += 0.1*sadl_supply;
+endpoint detached). Training 192.0 s on RTX 3050, final total loss 0.4392,
+last-50 means total 0.1531 / base 0.1327 / sadl 0.2034; training_sources
+300, eval overlap 0. Held-out head-to-head on slices 300/500/660/720/780/840
+(360 queries each, title_view, query_max_window, hybrid_weight 0.5):
+literal raw JEPA 280 -> 281 (+1; slice 840 +6 offset by -5 elsewhere);
+literal lexical 303 both, literal raw-hybrid 303 both; literal lex-score
+hybrid 303 -> 307 (+4, driven by 500/720/780/840, -1 at 300; score hybrid
+301 -> 300, rank hybrid 299 -> 295); semantic raw 341 -> 340 (-1), semantic
+lex-score hybrid 340 -> 338 (-2), lexical semantic 318 both, semantic raw
+hybrid 322 -> 319. Effective-rank/isostasy diagnostics on held-out mirror
+docs 300:360 improved consistently: semantic query means 16.69 -> 19.84,
+literal query means 31.49 -> 35.47, lead doc means 17.26 -> 20.36, doc lead
+windows 14.92 -> 21.07, literal query windows 39.82 -> 47.69 (mean cosine
+lower). Frozen title-free paraphrase probe: aggregate raw no-title
+37 -> 35, title 36 -> 35, lex-score hybrid no-title 47 -> 47 and with title
+47 -> 47; slice 300 raw -4, slice 500 raw +2. SADL improves embedding
+health/effective rank consistently but yields no genuine retrieval gain;
+not integrated.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

@@ -153,8 +153,16 @@
   +2/+2/+5), lex-score hybrid 303 -> 306 (+3 over lexical/baseline, +/-1
   per slice), semantic raw 341 -> 338 (-3), hybrid 340 -> 336 (-4),
   title-free paraphrase raw 37 -> 35/hybrid 47 -> 48. No genuine gain; no
-  integration. Next JEPA: broader real-task eval or stronger identifier-aware
-  architecture/teacher signal; corpus slice drift noted; no capability claims.
+  integration. SADL retrieval probe (temp `train_jepa_retrieval_sadl.py`,
+  weight 0.1, frozen 960-doc mirror, 192.0 s RTX 3050, overlap 0): literal
+  raw 280 -> 281/360, literal lex-score hybrid 303 -> 307/360 (+4 noise,
+  score/rank hybrids flat/worse), semantic raw 341 -> 340, semantic
+  lex-score hybrid 340 -> 338; effective rank rises in every probed batch
+  (doc lead windows 14.92 -> 21.07, literal query windows 39.82 -> 47.69)
+  but frozen paraphrase raw 37 -> 35, hybrid 47 -> 47. No genuine gain; not
+  integrated. Next JEPA: broader real-task eval or stronger
+  identifier-aware architecture/teacher signal; corpus slice drift noted;
+  no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`
