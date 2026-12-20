@@ -72,9 +72,36 @@
   `src/atomzero/agent_runner.py`; hidden tests added to
   `tests/test_agent_runner.py` (**52 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V190.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** v191 CPU audit subagent is
-  running; on its return package a candidate against current HEAD, validate
-  gate_loop, run on fresh Colab T4, record RESULT/tally/fix/tests/cleanup.
+- **Queue: `v191` packaged and validated, unrun.**
+  `doc_memory_retrieval_confidence_finite`, base `4bd0dec6`, package commit
+  `e04260de`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V191.md`, selector
+  `--replace src/atomzero/doc_memory.py:retrieval_confidence` (top-level,
+  lines 406-441). Verified locally: `gate_loop --validate` `verdict: ok`
+  (base hidden 6 failed / 1 passed, reference hidden 7 passed), targeted
+  `tests/test_doc_memory.py` **42 passed**. Contract: treat non-finite
+  `rerank_score` values (NaN or +/-inf, including numeric strings) as zero
+  for both the winning hit and runner-up before score/margin, so malformed
+  scores cannot yield high/1.0 confidence, while preserving finite-score
+  calculations and empty-hit behavior. Next: run on fresh Colab T4 via main
+  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
+  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v191 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v191.json`); after result write RESULT, tally 93/169 or
+  94/169, apply `data/cava_selfmaint_v191/reference_patch.py` to
+  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
+  (42 -> 49 tests, doc_memory + jepa_doc_memory 44 -> 51), cleanup
+  (`Runtime` -> `Disconnect and delete runtime` -> `Yes`; expect `Reconnect
+  T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v192 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v191_audit`):**
+  `agent_runtime.calculate` returns oversized literals/unary values beyond
+  `10**12` and complex results (`(-1) ** 0.5`); top-level selector
+  `--replace src/atomzero/agent_runtime.py:calculate` (lines 63-73);
+  `reference_patch.py`, hidden `test_t1.py` (base 6 failed / 2 passed, fixed
+  8 passed; `tests/test_agent_runtime.py` 40 passed). Needs new base commit
+  + prereg + validate before v192 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v190 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v189 fix:
