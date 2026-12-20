@@ -390,10 +390,32 @@
     accept only actual int values in 1..5; reject bools, floats, numeric
     strings, None with ResearchQueueError without writing queue item,
     preserving valid integer pages/range errors.
-- **Background active:** JEPA round3 running (session
-  `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round3`); cumulative
-  full suite after v212-v216 fixes running (`tmp/full_tests_after_v216.log`,
-  shell `sh_2951108ce001N4uwQSOPPN89Il`). No Colab tabs/runtime active.
+- **Background active:** audit round 4 (v220+ candidates) running (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v220_audit`). Cumulative full suite
+  after v212-v216 fixes: **3692 passed** (599.21 s). No Colab runtime active
+  yet; v217 fresh Colab T4 runtime is loading in tab `356145792` (HF token
+  injected, Run all confirmed, waiting for `HEALTH`).
+- **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
+  frozen free-form slice 120 queries / 120 docs disjoint from training,
+  discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
+  templates; content-word overlap .3811 doc, max verbatim run 3) + frozen
+  applied slice 120 answerable + 20 no-answer over 120 docs/971 chunks (SHA
+  `5f18689d...`). Free-form dense: lexical 30 top1/66 rec@8 vs baseline dense
+  0/5; lite s0-3 top1 5/3/3/4 (mean 3.75), rec@8 14/8/12/15 (mean 12.25);
+  para-only s0/s1 6/2 top1; title-only 0/9; no-title 4/10; no p survives
+  24-test Bonferroni (smallest raw .0309); top1 hits seed-specific (0 shared
+  across 4 seeds); union pool 66->max 70. Applied DocMemory: saturated bench
+  lexical 1.000, repo JEPA hybrid best .975/.9625; harder slice lexical
+  .425/.358/.375/.325 refusal .35 vs best repo hybrid .325/.275/.292/.258
+  (lite s0 .350/.283/.325/.267); temp dense-enabled hybrids <= .342 and
+  refusal collapses to .05-.20; JEPA latency 103-208 ms vs lexical 38.6 ms;
+  OOV empty-FTS refusal preserved by repo (`provides_candidates=False`) but
+  bypassed by temp dense subclass on harder corpus. **Verdict: no
+  integration, no capability/ASI/Terminal-Bench claim; further work needs a
+  different objective/embedding clearing frozen free-form/real-doc accuracy vs
+  lexical/union without refusal collapse.** Details in `docs/JEPA.md`;
+  report `round3/REPORT.md` + `summary.json` + `applied_eval_report.json`.
+  Local GPU idle.
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.

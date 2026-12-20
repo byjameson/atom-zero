@@ -1581,3 +1581,92 @@ shared hit identity across seeds on held-out queries; but authored-query hits
 remain seed-specific, dense top1 still trails lexical, and standard-slice
 trade-offs persist. This warrants follow-up on free-form/abstractive queries
 and applied candidate-union evaluation, not integration or any capability claim.
+
+## Round3 free-form transfer and applied DocMemory evaluation (2026-12-20, temp-only, CPU-only)
+
+Round3 tested whether the round2 in-distribution paraphrase gain transfers to
+free-form queries and to actual Atom Zero DocMemory retrieval. All work is
+temp-only under
+`C:\Users\biris\AppData\Local\Temp\opencode\jepa_dense_aug\round3`
+(`REPORT.md`, `summary.json`, `applied_eval_report.json`, `freeform_queries.json`,
+`freeform_provenance.json`, `applied_harder_slice.json`). No repo changes, no
+integration, no capability/ASI/Terminal-Bench claim.
+
+### Frozen free-form slice (frozen before scoring)
+
+120 queries (60 factual + 60 abstractive) over 120 distinct mirror docs chosen
+from the 347 docs disjoint from discovery 113 and round2 200 targets (all
+train/discovery/round2 target overlaps 0; query-string overlap 0; duplicate 0;
+forbidden title overlap 0; no paraphrase_lite template/mask machinery).
+Freeze script SHA `69ccf22e...`; queries SHA-256
+`559573bb01a981b9b8153c134573790489c7b9783f7403a68b1d94eaf31fbc8a`.
+Content-word overlap with target doc mean .3811 (mask-like 61.9%), chunk mean
+.2778 (72.2%), longest verbatim run mean 1.74 / max 3. Discovery and round2
+query SHAs verified unchanged before/after every eval; all 8 checkpoints
+reproduced discovery and round2 reports 100% exactly and had overlap 0.
+
+Applied slice: 120 answerable free-form queries over 120 real mirror docs
+(971 DocMemory chunks) + 20 out-of-corpus no-answer queries, frozen SHA-256
+`5f18689d1dbab82c00b99a2e09b0b93849ae01de10561c40d03af40d28f98fdd`.
+
+### Free-form dense results (120 queries; lexical baseline top1 30, rec@8 66, absent 54)
+
+| variant | top1 | rec@8 chunks | rec@8 distinct | exact p top1 / chunks / distinct |
+|---|---:|---:|---:|---|
+| baseline dense | 0 | 5 | 5 | ? |
+| lite s0 | 5 (+5) | 14 (+9) | 14 (+9) | .0625 / .0490 / .0490 |
+| lite s1 | 3 (+3) | 8 (+3) | 8 (+3) | .250 / .581 / .581 |
+| lite s2 | 3 (+3) | 12 (+7) | 13 (+8) | .250 / .144 / .0963 |
+| lite s3 | 4 (+4) | 15 (+10) | 15 (+10) | .125 / .0309 / .0309 |
+| lite 4-seed mean | 3.75 | 12.25 | 12.5 | all above baseline, none Bonferroni |
+| paraphrase-only s0/s1 | 6 / 2 | 13 / 7 | 13 / 7 | s0 top1 .0313 |
+| title-only | 0 | 9 | 9 | 1.0 / .388 / .388 |
+| no-title half-para | 4 | 10 | 10 | .125 / .267 / .267 |
+
+- 8 variants x 3 metrics = 24 uncorrected tests; Bonferroni threshold .0021,
+  **none survives** (smallest raw p .0309). Top1 hits are seed-specific: 0 of
+  120 hit by all 4 lite seeds, only 11 hit by any (8 in one seed); recall
+  chunks 0 in all 4, 36 in any; all 4 break the same 4 of 5 baseline hits.
+- Absolute level remains weak: best dense 6/120 top1 and 15/120 rec@8 vs
+  lexical 30/66; union pool lexical top8 + dense top8 moves only 66 -> max 70;
+  dense top1 on 54 lexical-absent queries is at most 1. Factual/abstractive
+  tiers both tiny (lexical top1 17/13; lite mean ~1.5/2.25).
+- **Interpretation:** the large round2 generator-in-distribution gain does
+  not transfer into meaningful free-form/abstractive retrieval capability.
+
+### Applied DocMemory evaluation (CPU-only; CUDA disabled)
+
+Current repo `JEPAReranker.provides_candidates=False` was used (`repo_*`); a
+temp-only subclass with `provides_candidates=True` (`temp_dense_*`) was used
+to expose JEPA dense candidates. All three checkpoints (baseline dense, lite
+s0, lite s3) load cleanly via `load_embedder`/`SentenceJEPA`/`load_jepa` with
+0 benchmark-doc/target overlap.
+
+- Saturated `atomzero-document-v1` (10 docs, 80 answerable + 20 no-answer):
+  lexical baseline **1.000** on source/locator/answer/citation/refusal. Repo
+  JEPA-only baseline .675/.5875/.5875/.5875, hybrid .975/.9375/.9375/.9375,
+  hybrid+title same; lite s0 repo hybrid .9625 all four; lite s3 repo hybrid
+  .975/.9625; temp dense hybrid with refusal-enabled subclass collapses
+  refusal to .50-.85 and still <= lexical. No gain; JEPA-only/hybrid add 27-49
+  ms median.
+- Frozen harder real-mirror slice (120 answerable + 20 no-answer; 120 docs,
+  971 chunks): lexical **.425 source / .3583 locator / .375 answer / .325
+  citation / .35 refusal**. Best repo hybrid baseline .325/.275/.292/.258/
+  .35 (JEPA-only .108); lite s0 repo hybrid .350/.283/.325/.267/.35;
+  lite s3 repo hybrid .317/.233/.275/.217/.35 (JEPA-only .208). Temp
+  dense-enabled hybrids reach at most .342/.275/.300/.258 but refusal
+  collapses to .05-.20. No variant beats lexical on any end-to-end metric;
+  JEPA variants 103-208 ms median vs lexical 38.6 ms. Candidate-pool
+  recall@8/@20 union adds only ~+.05 source@8/+ .07 source@20 over lexical
+  (.75/.85 -> .80/.917 seed0) but pool remains weak and end-to-end loses.
+- Empty-FTS OOV probe (`qxvblorp zzzz flurbwibble`): current repo lexical +
+  JEPAReranker variants all return 0 hits on both corpora (refusal preserved);
+  temp dense-enabled subclass returns 0 on benchmark but 2/2/1 hits on harder
+  corpus (refusal bypass). Parse errors 0, missing fields 0, all scores finite.
+
+**Verdict (2026-12-20):** free-form transfer is small, seed-specific and not
+statistically significant after multiple-comparison correction; applied
+Atom Zero DocMemory evaluation shows no accuracy gain and refusal/latency
+risks for dense-enabled variants. **No integration, no capability claim;**
+further work needs a different objective/embedding that clears frozen
+free-form and real-doc accuracy vs lexical/union without refusal collapse.
