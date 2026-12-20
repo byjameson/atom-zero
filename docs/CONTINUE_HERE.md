@@ -553,9 +553,11 @@
     `tests/test_web_research.py` **4 passed** (combined audit fixed copy 24
     passed). Contract: return [] without HTTP for non-positive/non-int/bool
     limit, preserving valid positive limits/title ranking/cap 5/extraction.
-- **Background active:** fresh Colab T4 tab `356145854` loading for v232
-  (connected, token injected, Run all confirmed). Cumulative full suite
-  through v223-v225 fixes:
+- **Background active:** **v232 running** on fresh Colab T4 tab `356145854`
+  (endpoint `https://dressed-professional-tuning-summit.trycloudflare.com`,
+  tunnel `/health` 200, background shell
+  `sh_295b2a3bc001voJ2T50xK0Ts9h`, log `tmp/unattended_v232.log`).
+  Cumulative full suite through v223-v225 fixes:
   **3803 passed** (651.14 s); full suite after v226-v228 fixes: **3830 passed**
   (641.55 s); full suite after v229-v231 fixes: **3855 passed** (586.62 s).
   Targeted after v218 fix **28**, v219
