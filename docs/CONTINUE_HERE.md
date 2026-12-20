@@ -28,11 +28,24 @@
   3830 after v226-v228, 3855 after v229-v231). After v237 closure run another
   cumulative full suite covering v235-v237 (expected **3909 passed**) and
   record result.
-- **Audit round 10** running at pause: subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v238_audit` (`REPORT.md`/artifacts
-  there if finished). Package top candidates as v238+ with base current HEAD
-  after v237 closure, validate via `gate_loop --validate` + verify script,
-  commit package/prereg.
+- **Audit round 10 completed after pause** (subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v238_audit`, `REPORT.md` available;
+  not yet packaged). Three verified candidates (combined targeted fixed copy
+  60 passed):
+  - `quickstart_reset_ordering` (`src/atomzero/quickstart.py:main` lines
+    164-195; validate CLI/assets before destructive `--reset-demo`; base 4
+    failed / 4 passed -> fixed 8 passed; selector `--replace-region
+    src/atomzero/quickstart.py:main:lines:164:195`).
+  - `chat_benign_device_grief` (`source/atomzero/chat_benign.py:respond`
+    lines 361-362; don't classify device failures like "my phone died" as
+    grief; base 5 failed / 3 passed -> fixed 8 passed; selector
+    `--replace-region src/atomzero/chat_benign.py:respond:lines:361:362`).
+  - `reliability_rounded_status` (`src/atomzero/reliability.py:summarize`
+    lines 285-302; compute status from rounded support_ratio; base 4 failed /
+    3 passed -> fixed 7 passed; selector `--replace-region
+    src/atomzero/reliability.py:summarize:lines:285:302`).
+  Package as v238-v240 after v237 closure (base latest HEAD, validate +
+  verify script, commit package/prereg).
 - **Streamft audit** running at pause: subagent
   `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit` (parent repo
   `C:\Users\biris\Desktop\opencode\ai gelistir\streamft`, 103 tests
