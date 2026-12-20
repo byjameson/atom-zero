@@ -1031,9 +1031,13 @@ def _render_plan(plan: dict) -> str:
         lines.append("No improvement actions: no positive weakness signals.")
         return "\n".join(lines)
     for action in plan["actions"]:
+        priority = action["priority"]
+        priority_text = (str(priority) if isinstance(priority, int)
+                         and not isinstance(priority, bool)
+                         else f"{priority:g}")
         lines.append(
             f"{action['action_id']} [{action['kind']}] priority="
-            f"{action['priority']:g}")
+            f"{priority_text}")
         lines.append(f"  {action['title']}")
         lines.append(f"  {action['detail']}")
         lines.append("  requires human approval: true")
