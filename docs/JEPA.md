@@ -1324,6 +1324,46 @@ integrated. Caveats: N=113 (one recovered top-1), one checkpoint, frozen
 mirror, source-level metric, max-window long-chunk bias, dense-only has no
 BM25 component; no capability claim.
 
+### Paraphrase-lite query augmentation dense probe (2026-12-20)
+
+Temp `jepa_dense_aug` on the frozen 113-query / 3,533-chunk low-lexical
+benchmark. Mirror-integrity note: the shared `jepa_late_mirror/docs` had
+drifted to 457 docs (missing 104/113 query targets and 191/300 baseline
+training docs); an exact 960-doc snapshot was reconstructed under the temp
+dir from repo docs minus post-freeze PREREG/RESULT docs plus surviving old
+mirror copies, validated against baseline `training_sources` 300/300,
+query SHA `a8f1be38...` unchanged, 3,533 chunks / 55,853 windows and cached
+baseline doc-window embeddings bit-identical (max diff 0.0), baseline dense
+report reproduced exactly (3/113 top-1, 10/113 recall@8).
+
+Trainer `train_jepa_paraphrase_lite.py` + `paraphrase_lite.py`: same
+architecture/objective as qmax baseline (dim256, heads8, slots2, 800 steps,
+batch64, seed0, InfoNCE + margin 0.2 + window_loss + query_max_window +
+SIGReg 0.1, same-source masking), RTX 3050 249.14 s, final loss 0.2599,
+last-50 mean 0.2237; query mix 50% literal / 25% original title / 25%
+paraphrase-lite (mask ~50% content words: 53.7% drop, 45.2% generic
+placeholder, 1.1% simple synonym; 2,400 candidates from 300 train docs, zero
+title-token overlap, zero literal duplicate; training_sources 300, eval
+overlap 0). Dense evaluation on the 113 low-lexical queries: baseline dense
+top-1 3/113, recall@8 10/113 (chunk-list and distinct-source) vs paraphrase-
+lite **top-1 6/113 (+3)**, **recall@8 15/113 chunk-list (+5) / 16/113
+distinct-source (+6)**; lexical baseline remains 32/113 top-1, 69/113
+recall@8, 44 absent. McNemar exact two-sided p=0.508 (top-1, 9 discordant)
+and p=0.238 (distinct-source recall@8, 18 discordant): modest single-seed
+exploratory signal, not statistically secure. Target source median rank
+138 -> 72; lexical-absent 44 recovered into dense top-8: 3/44 baseline ->
+5/44 new (2 dense top-1); union pool recall lexical 69 -> baseline 72 ->
+new 74/113. Same-pool standard slices (fresh baseline vs new, 360+360):
+literal raw JEPA 280 -> 284 (+4), literal lex-score hybrid 303 -> 309 (+6),
+literal raw-hybrid 303 tie, semantic raw 341 tie, semantic lex-score hybrid
+340 -> 336 (-4; slice 500 56 -> 52), semantic raw-hybrid 322 -> 324 (+2).
+Caveats: single seed, rule-based templates occasionally ungrammatical with
+leftover digits/identifiers, synonyms only ~1% of masked tokens, and title
+queries now use body-lead chunk positives rather than baseline title-heading
+lead, so paraphrase-only and multi-seed ablations are needed. First modest
+positive JEPA dense-recall signal; still far below lexical and not
+integrated; no capability claim.
+
 ### Learned lexical-channel prototype (2026-12-20)
 
 Temp `LexChannelJEPA` (`lexchan_jepa_lib.py`, `train_jepa_lexchan.py`,

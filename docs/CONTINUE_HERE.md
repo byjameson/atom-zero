@@ -325,6 +325,16 @@
   dense-only JEPA top1 3/113, recall@8 10/113; dense top8 surfaces 3/44
   lexical-absent targets and union pool recall 69->72/113, but union hybrid
   top1 23/113 vs lexical 32/113 (3 fixed/12 broken); not integrated.
+  Paraphrase-lite dense augmentation (`jepa_dense_aug`, temp-only; shared
+  mirror had drifted to 457 docs, exact 960 snapshot reconstructed and
+  baseline embeddings verified bit-identical): first modest positive dense
+  signal — top1 3->6/113, dense recall@8 10->15/113 chunk-list (16/113
+  distinct-source), absent-target recovery 3->5/44, union recall 69->74;
+  McNemar p .508/.238 (single seed, not secure). Standard slices literal
+  raw 280->284, lex-score hybrid 303->309, semantic raw tie, semantic
+  hybrid 340->336 (-4 slice 500). Still far below lexical (32/113 top1,
+  69/113 recall@8); next JEPA: multi-seed + paraphrase-only ablation/cleaner
+  generator; not integrated; no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`
