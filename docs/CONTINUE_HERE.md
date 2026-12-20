@@ -152,17 +152,31 @@
   ValueError) applied to `src/atomzero/doc_memory.py`; 4 hidden tests added
   to `tests/test_doc_memory.py` (doc_memory + jepa_doc_memory **60 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V197.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v198
-  `contradictions.extract_claims` late-source scan (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v197_audit\candidate1`):
-  selector `--replace-region
-  src/atomzero/contradictions.py:extract_claims:lines:333:336` (or
-  `--replace`), `reference_patch.py`, hidden `hidden/test_t1.py` (base
-  2 failed / 3 passed, fixed 5 passed; targeted contradictions+claims 28
-  passed). Package against current HEAD after v197 fix commit, prereg,
-  validate, fresh Colab T4 run. Extra leads noted: `calibrate.py` explicit
-  `mapping={}` treated absent; `threshold_report` rounded threshold vs
-  unrounded acceptance mismatch.
+- **Queue: `v198` packaged and validated, unrun.**
+  `contradictions_extract_claims_late_source`, base `4a7e355d`, package commit
+  `b966716f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V198.md`, selector
+  `--replace-region
+  src/atomzero/contradictions.py:extract_claims:lines:333:336` (complete
+  statements). Verified locally: `gate_loop --validate` `verdict: ok` (base
+  hidden 2 failed / 3 passed, reference hidden 5 passed), selector span
+  `(333, 336)`, targeted contradictions+claims **28 passed**. Contract:
+  `extract_claims(docs, source)` must find claims of a source indexed after
+  the first 5000 global chunks via source-specific evidence merged with the
+  generic scan, preserving missing-source error and short-source/fake-store
+  behavior. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
+  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
+  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
+  then `research/unattended_loop.py --gates cava_selfmaint_v198 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v198.json`); after result write RESULT, tally 95/176 or
+  96/176, apply `data/cava_selfmaint_v198/reference_patch.py` to
+  `src/atomzero/contradictions.py` + hidden tests in
+  `tests/test_contradictions.py` (29 -> 34 tests), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v198. Extra calibration leads
+  (temp `v197_audit`): `calibrate.py` explicit `mapping={}` treated absent;
+  `threshold_report` rounded threshold vs unrounded acceptance mismatch.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v197 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); local GPU idle (streamft audit CPU subagent running). Full
