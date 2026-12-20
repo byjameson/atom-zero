@@ -215,9 +215,12 @@
   (`Reconnect T4` shown); v202 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v201 fix:
   **3515 passed** (584.39 s); targeted after v202 fix
-  conversation_memory+cava_agent **58 passed**; run full suite after v202 fix
-  next. Agent selector line-rebase fix `d0148506`
-  (`_shift_pending_line_selectors` + tests) committed.
+  conversation_memory+cava_agent **58 passed**; initial full-suite run after
+  v202 failed existing `test_search_fallback_same_second` (expected old
+  working-FTS no-match fallback); test adapted to force FTS OperationalError,
+  targeted real_issue+conversation_memory+cava_agent **188 passed**; full
+  suite rerun after test adaptation next. Agent selector line-rebase fix
+  `d0148506` (`_shift_pending_line_selectors` + tests) committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

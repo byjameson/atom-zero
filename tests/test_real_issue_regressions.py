@@ -93,6 +93,8 @@ def test_search_fallback_same_second(monkeypatch):
     try:
         memory.add_record("s", "fact", "a", "alpha")
         memory.add_record("s", "fact", "b", "beta")
+        memory.db.execute("DROP TABLE records_fts")
+        memory.db.commit()
         assert [row["value"] for row in memory.search("s", "zzz")] == [
             "beta", "alpha"]
     finally:

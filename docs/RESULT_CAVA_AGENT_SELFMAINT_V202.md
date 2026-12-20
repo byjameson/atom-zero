@@ -37,4 +37,13 @@ product; no broader capability claim follows.
   `tests/test_conversation_memory.py` (39 passed; 58 with cava_agent).
 - Real-issue tally after v202: **97/180** (v201 96/179, v202 1/1).
 
+Post-gate suite note: the first full-suite run after applying the fix flagged
+existing `tests/test_real_issue_regressions.py::test_search_fallback_same_second`,
+which expected the old latest-record fallback even when a working lexical FTS
+query matched zero rows. That test was adapted to trigger the intended
+fallback ordering case by forcing FTS `sqlite3.OperationalError` (`DROP TABLE
+records_fts`), while a working no-match now returns `[]` per the v202
+contract. Targeted `test_real_issue_regressions.py` +
+`test_conversation_memory.py` + `test_cava_agent.py`: **188 passed**.
+
 Artifacts: `data/cava_selfmaint_v202/results/`.
