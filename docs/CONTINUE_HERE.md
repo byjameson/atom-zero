@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 103/191.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/192.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -325,28 +325,37 @@
   12 hidden tests appended to `tests/test_weekly_reports.py` (**30 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V213.md`. Task consumed; no
   capability claim.
-- **Queue: one packaged + validated + unrun gate (v214).**
+- `v214` (`curiosity_propose_nonpositive_limit`, base `6aa52237`, package
+  commit `8a2b8841`) **passed 1/1** on the same live Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 106.2 s,
+  calls 2, edit steps 1, `diff_lines: 13`, errors `[]`). Model returned early
+  `if limit <= 0: return {"proposed": [], "skipped": [], "next": ""}` then the
+  clamp; baseline `4 passed / 5 failed` -> edit passed hidden `9 passed`, no
+  repair. Reference fix applied to `src/atomzero/curiosity.py`; 9 hidden tests
+  appended to `tests/test_curiosity.py` (**17 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V214.md`. Task consumed; no capability
+  claim.
+- **Queue: no unrun gates left after v215 (audit candidates remaining).**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
-  - `v214` `curiosity_propose_nonpositive_limit`, base `6aa52237`, package
-    commit `8a2b8841`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V214.md`, selector `--replace-region
-    src/atomzero/curiosity.py:propose_from_gaps:lines:27:27` (line 27
-    `limit = max(1, min(int(limit), 10))`). `gate_loop --validate`
-    `verdict: ok`: base hidden 5 failed / 4 passed, reference hidden 9
-    passed, selector resolves `(27, 27)`, targeted `tests/test_curiosity.py`
-    **8 passed** (audit combined fixed copy 22 passed). Contract:
-    `propose_from_gaps` returns `proposed: []` with no `queue.add` /
-    `gaps.mark_proposed` calls for `limit <= 0`, preserving positive-limit
-    ordering/capping, `min_count`, and `pages` validation.
-    Other v214 audit candidates unpacked in temp `v214_audit`:
-    `feedback_rating_integer_validation` (`FeedbackStore.add` lines 92-95,
-    int coercion accepts bools/floats/numeric strings; base 8f/6p -> fixed
-    14p; combined targeted 22p) and
-    `teacher_notes_metadata_type_validation` (`add_teacher_note` lines
-    27-29, str coercion of non-string teacher/model/topic/source_url; base
-    9f/4p -> fixed 13p; combined targeted 22p).
+    The remaining unpacked validated candidate from temp `v214_audit` is
+    `teacher_notes_metadata_type_validation` (`add_teacher_note` lines 27-29,
+    str coercion of non-string teacher/model/topic/source_url; base hidden
+    9 failed / 4 passed -> fixed 13 passed; combined targeted fixed copy 22
+    passed; selector `--replace-region
+    src/atomzero/teacher_notes.py:add_teacher_note:lines:27:29`). Package it as
+    v216 after v215 if still unrun.
+- **v215 running:** `feedback_rating_integer_validation`, base `0d6f6c08`,
+  package commit `0aed1b16`, prereg
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V215.md`, selector `--replace-region
+  src/atomzero/feedback.py:FeedbackStore.add:lines:92:95` (four-line int
+  coercion block). `gate_loop --validate` `verdict: ok`: base hidden 8 failed
+  / 6 passed, reference hidden 14 passed, selector resolves `(92, 95)`,
+  targeted `tests/test_feedback.py` **9 passed**. Running on the same live
+  Colab T4 tab `356145779` (endpoint
+  `https://banners-high-upper-receptor.trycloudflare.com`, background shell
+  `sh_295061b35001GmDEvqAGmjrNR0`, log `tmp/unattended_v215.log`).
 - **JEPA round2 completed (temp `jepa_dense_aug/round2`, session
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** frozen independent held-out slices
   (200 semantic SHA `46b32d2a...`, 200 literal SHA `c9ca2d27...`; target docs
@@ -380,10 +389,11 @@
   after v211 fix running in background (`tmp/full_tests_after_v211.log`,
   shell `sh_294fc5715001thTwBazHqORy4L`); targeted after v212 fix
   `tests/test_knowledge_gaps.py` **21 passed**; targeted after v213 fix
-  `tests/test_weekly_reports.py` **30 passed**. v214 is running on the SAME
-  live Colab T4 tab `356145779` (endpoint
+  `tests/test_weekly_reports.py` **30 passed**; targeted after v214 fix
+  `tests/test_curiosity.py` **17 passed**. v215 is running on the SAME live
+  Colab T4 tab `356145779` (endpoint
   `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_295029ee0001RycfOmUZG0N33S`, log `tmp/unattended_v214.log`). Agent
+  `sh_295061b35001GmDEvqAGmjrNR0`, log `tmp/unattended_v215.log`). Agent
   selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers

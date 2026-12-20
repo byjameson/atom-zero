@@ -24,7 +24,8 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
     if gaps is None or queue is None:
         raise CuriosityError("knowledge gaps and research queue are required")
     try:
-        limit = max(1, min(int(limit), 10))
+        limit = int(limit)
+        limit = max(0, min(limit, 10))
         min_count = max(1, int(min_count))
         pages = int(pages)
     except (TypeError, ValueError) as exc:
