@@ -89,9 +89,18 @@
   158; title-free paraphrase 50 queries lexical 47, raw default 37,
   slot_max 37, id_boost 39, hybrid 47; fresh semantic all 180. No scoring-only
   gain; residual errors are shared-boilerplate near-duplicate RESULT docs.
-  Next JEPA: dedupe/clean body-query generator or architecture change for
-  raw literal gap; confirm fixed benchmark behavior and broader real-task
-  eval; no capability claims.
+  Boilerplate label-noise probe (subagent temp `train_jepa_unique_lines.py`,
+  RTX 3050): 14,212 long-line occurrences in docs[0:300], 7.57% duplicated
+  across docs (13,136 unique), PREREG boilerplate shared by 58-69 docs;
+  restricting literal training queries to doc-unique lines gave no gain
+  (head-to-head same snapshot, 360 queries: raw literal 280 -> 279, hybrid
+  300 -> 299, raw semantic 342 -> 341, hybrid semantic 341 -> 338; frozen
+  paraphrase primary raw 37 -> 36, hybrid 47 -> 47, supplemental raw
+  33 -> 36/hybrid 46 -> 47). Caveat: repo docs corpus changed concurrently
+  during evaluation (dashboard/session drift in sorted slices); compare
+  head-to-head and freeze probe source paths. Next JEPA: architecture change
+  for raw literal gap (pooling/identifier channel or denoised multi-positive
+  training) and broader real-task eval; no capability claims.
 - **Streamft (parent repo `C:\Users\biris\Desktop\opencode\ai gelistir`):**
   fixes committed `10c962c` (wrapped adapter config meta preserved;
   routing_diagnostics ignores padded -1), `5edc045` (`TrainSampler.batch`

@@ -1171,6 +1171,41 @@ for every variant. No scoring-only change beats lexical or improves the
 hybrid; residual errors are near-duplicate RESULT_CAVA_AGENT_SELFMAINT
 documents sharing boilerplate lines with no unique numeric/technical token.
 
+### Boilerplate label-noise and unique-line training probe (2026-12-20)
+
+Stats on `docs[0:300]` long lines (`len > 60`): 14,212 occurrences, 13,136
+unique to one training doc (92.43%), 1,076 duplicated across >=2 docs
+(7.57%); 182 distinct long lines are duplicated (1.37% of distinct lines),
+with PREREG boilerplate lines shared by 58-69 docs each. Unique long lines
+per doc: min 1, median 21.5, mean 43.79. Held-out literal queries whose
+selected line is already present in train docs: slice 300 13/60 (all
+duplicated), 500 1/60, 660 0/60, 720 5/60 (none duplicated), 780 and 840
+0/60. Hypothesis: an identical boilerplate line used as a query from doc A
+is treated as a negative when it appears in doc B.
+
+Controlled variant (temp `train_jepa_unique_lines.py`, checkpoint
+`jepa_unique_lines_dim256_800.pt`, RTX 3050 170.4 s / wall 179.1 s, final
+loss 0.0706 vs baseline 0.0138 not directly comparable; same 300 docs,
+800 steps, batch 64, dim 256, heads 8, slots 2, seed 0, topic_positive,
+literal_chunk, window_loss, query_max_window, train/eval overlap 0):
+literal queries restricted to doc-unique lines (fallback least-shared lines
+unused; semantic stem-title/lead rows and baseline RNG draw preserved).
+Head-to-head on the same corpus snapshot (slices 300/500/660/720/780/840,
+360 queries each; lexical literal 300/360 both, semantic 319/360 both):
+raw literal JEPA 280/360 -> 279/360 (-1; slice 300 40->38, 500 59->58,
+660 43->45, 720 flat 45, 780 flat 52, 840 flat 41); lex-score hybrid
+300/360 -> 299/360 (-1; 300 42->39, 660 46->47, 840 46->47); raw semantic
+342 -> 341 (-1); hybrid semantic 341 -> 338 (-3). Frozen title-free
+paraphrase probe (reconstructed exact original slices; baseline reproduced
+bit-for-bit): primary raw no-title 37 -> 36, lex-score hybrid 47 -> 47;
+supplemental query_windows=False raw 33 -> 36 (+3), hybrid 46 -> 47 (+1);
+semantic-title sanity primary a/b/c/d 87/116/105/115 -> 98/115/110/112
+(title-view hybrid slightly lower). No genuine gain; not committed. Caveat:
+the repo `docs/*.md` corpus was modified concurrently during evaluation
+(958 docs then changed again at 12:24), so sorted slice indices drift
+between sessions; baseline/new were compared head-to-head on the same
+snapshot and the paraphrase baseline was frozen from recorded source paths.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every
