@@ -281,6 +281,35 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
             "results": [],
             "error": "evidence: no document memory configured",
         })
+    human = getattr(session, "human", None)
+    human_data = getattr(human, "data", None)
+    tasks = (human_data.get("tasks", [])
+             if isinstance(human_data, dict) else [])
+    known_ids = set()
+    for task in tasks:
+        try:
+            known_ids.add(int(task.get("id")))
+        except (AttributeError, TypeError, ValueError):
+            continue
+    try:
+        next_id = (int(human_data.get("next_task", 0))
+                   if isinstance(human_data, dict) else None)
+    except (TypeError, ValueError):
+        next_id = None
+    for step in plan:
+        if step["tool"] == "task_add" and next_id is not None:
+            known_ids.add(next_id)
+            next_id += 1
+        elif (step["tool"] == "task_complete"
+                and step["args"]["id"] not in known_ids):
+            return _record_plan_run(session, {
+                "status": "error",
+                "confirm": confirmed,
+                "plan": preview,
+                "results": [],
+                "error": (f"task_complete: task not found: "
+                          f"{step['args']['id']}"),
+            })
     for step in plan:
         try:
             value = _execute_step(session, step)
