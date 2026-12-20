@@ -50,7 +50,10 @@ def _boolean(value, name: str) -> bool:
 def _validate_skill(data, path: Path) -> dict:
     if not isinstance(data, dict):
         raise SkillError(f"{path.name}: skill must be a JSON object")
-    name = str(data.get("name", "")).strip()
+    raw_name = data.get("name")
+    if not isinstance(raw_name, str):
+        raise SkillError(f"{path.name}: name must be a string")
+    name = raw_name.strip()
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
         raise SkillError(f"{path.name}: name must match [A-Za-z0-9_-]{{1,64}}")
     triggers = data.get("triggers")
