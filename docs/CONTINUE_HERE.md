@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/195.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/196.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -369,18 +369,20 @@
   11 hidden tests appended to `tests/test_answerability_gate.py` (**17
   passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V217.md`. Task
   consumed; no capability claim.
-- **Queue: `v218` running on live endpoint; `v219`-`v222` packaged + validated, unrun.**
+- `v218` (`memory_extractor_nonfinite_confidence`, base `42184a43`, package
+  commit `ee2a0a14`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 160.1 s,
+  calls 3, edit steps 2, `diff_lines: 13`). Applied edit used undefined
+  `math.isfinite` (module imports only json/re) -> hidden `0 passed / 15
+  failed`; repair repeated same block -> `ValueError: edit produced no
+  change`; final `0/15` (baseline 10 passed / 5 failed). Reference fix
+  applied to `src/atomzero/memory_extractor.py`; 15 hidden tests appended to
+  `tests/test_memory_extractor.py` (**28 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V218.md`. Task consumed; no capability
+  claim.
+- **Queue: `v219` running on live endpoint; `v220`-`v222` packaged + validated, unrun.**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v218` `memory_extractor_nonfinite_confidence`, base `42184a43`, package
-    commit `ee2a0a14`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V218.md`,
-    selector `--replace-region
-    src/atomzero/memory_extractor.py:parse_proposals:lines:85:93`.
-    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 10 passed,
-    reference hidden 15 passed, selector `(85, 93)` 9 lines, targeted
-    `tests/test_memory_extractor.py` **13 passed** (combined 30). Contract:
-    map non-finite confidence values to 0.5 while preserving finite
-    rounding/clamping, bool/non-numeric fallback, dedupe, max_items.
   - `v219` `research_queue_clean_pages_integer_type`, base `ee2a0a14`, package
     commit `4312cbaf`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V219.md`,
     selector `--replace src/atomzero/research_queue.py:_clean_pages` (whole
@@ -419,13 +421,15 @@
     AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
     component while preserving ordinary safe names, traversal/alias rejections,
     non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v218 running** on the same live Colab T4 tab
+- **Background active:** **v219 running** on the same live Colab T4 tab
   `356145802` (endpoint
   `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
-  shell `sh_295381cc6001avCdgRAE2qfB0y`, log `tmp/unattended_v218.log`).
+  shell `sh_2953b47e3001GkqvWbwrKriqDi`, log `tmp/unattended_v219.log`).
   Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
   targeted after v217 fix `tests/test_answerability_gate.py` **17 passed**;
-  run cumulative full suite after v217+ closures when endpoint work finishes.
+  targeted after v218 fix `tests/test_memory_extractor.py` **28 passed**;
+  full suite after v217 fix running (`tmp/full_tests_after_v217.log`, shell
+  `sh_29538cb5a001EVI2P26ZvB8Pet`).
   Audit round 4 completed (3 candidates, scoreboard packed as v220,
   tool_registry as v221, jobs as v222).
   **JEPA round4 running** (subagent

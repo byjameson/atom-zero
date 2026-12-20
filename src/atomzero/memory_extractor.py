@@ -90,6 +90,9 @@ def parse_proposals(raw: str, *, max_items: int = 8) -> list[dict]:
             confidence = float(confidence)
         except (OverflowError, TypeError, ValueError):
             confidence = 0.5
+        if not (confidence == confidence
+                and abs(confidence) != float("inf")):
+            confidence = 0.5
         confidence = min(1.0, max(0.0, confidence))
         key = (kind, value.casefold())
         if key in seen:
