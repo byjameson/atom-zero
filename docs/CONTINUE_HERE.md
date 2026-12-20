@@ -459,8 +459,9 @@
   `tests/test_agent_bridge.py` (**23 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V225.md`. Task consumed; no capability
   claim.
-- **Queue: `v226` packaged + validated, unrun.** From sixth audit round (temp
-  `v226_audit`); run on fresh Colab T4 next.
+- **Queue: three packaged + validated + unrun gates (v226-v228).** From
+  sixth audit round (temp `v226_audit`); run sequentially on fresh Colab T4
+  next.
   - `v226` `adapter_promote_gate_thresholds`, base `938aa457`, package commit
     `b59bf19c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V226.md`, selector
     `--replace-region
@@ -473,22 +474,37 @@
     below-threshold with ValueError without writing active registry,
     preserving optional thresholds/boundary equality/existing gate checks/
     valid promotion records.
-  - Remaining audit round 6 candidates unpacked in temp `v226_audit`:
-    `tool_planner_plan_atomicity` (`tool_planner.py:execute_plan` lines
-    272-284, preflight task_complete target IDs before mutation; base 3 failed
-    / 4 passed -> fixed 7 passed) and `escalation_event_version_integer`
-    (`escalation.py:_event_fields` lines 356-358, reject float 1.0 version;
-    base 3 failed / 4 passed -> fixed 7 passed); combined fixed-copy targeted
-    tests 122 passed. Package as v227/v228 if needed.
+  - `v227` `tool_planner_plan_atomicity`, base `485a3c98`, package commit
+    `2c76d1f2`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V227.md`, selector
+    `--replace-region
+    src/atomzero/tool_planner.py:execute_plan:lines:272:284` (13 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 4 passed,
+    reference hidden 7 passed, selector `(272, 284)`, targeted
+    `tests/test_tool_planner.py` **24 passed**. Contract: reject up front
+    (error, results [], no task changes) when a task_complete target is
+    neither already present nor allocated by an earlier task_add, preserving
+    valid add-then-complete, existing completion, missing-task errors,
+    evidence preflight, confirmation-required.
+  - `v228` `escalation_event_version_integer`, base `2c76d1f2`, package commit
+    `1486cb25`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V228.md`, selector
+    `--replace-region
+    src/atomzero/escalation.py:_event_fields:lines:356:358` (3 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 4 passed,
+    reference hidden 7 passed, selector `(356, 358)`, targeted
+    `tests/test_escalation.py` **65 passed**. Contract: require version
+    non-bool int equal to VERSION (reject float 1.0, bools, others ValueError),
+    preserving valid integer events/summaries/recording/CLI.
 - **Background active:** **JEPA round5 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
   training hybrid_idf seeds/variant with validation selection prereg).
   Audit round 6 completed. Cumulative full suite through v218-v222 fixes:
-  **3769 passed** (613.57 s); targeted after v218 fix **28**, v219 **22**,
-  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
-  **23** passed. v225 Colab runtime deleted (`Reconnect T4` shown after old
-  tab disappeared, reopened as tab `356145822`), tunnel verified HTTP 530,
-  tab closed. Run cumulative full suite after v223-v225 fixes next.
+  **3769 passed** (613.57 s); full suite after v223-v225 fixes running
+  (`tmp/full_tests_after_v225.log`, shell
+  `sh_2956accd0001FWibBeL6aDVyof`). Targeted after v218 fix **28**, v219
+  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
+  v225 **23** passed. v225 Colab runtime deleted (`Reconnect T4` shown after
+  old tab disappeared, reopened as tab `356145822`), tunnel verified HTTP
+  530, tab closed (no Colab tabs open).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
