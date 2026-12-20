@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/202.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 105/203.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -448,31 +448,47 @@
   `tests/test_evaluation.py` (**33 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V224.md`. Task consumed; no capability
   claim.
-- **Queue: `v225` running on live endpoint; no unrun gates left after it.** From fifth
-  audit round (temp `v223_audit`); run sequentially on live Colab T4.
-  - `v225` `agent_bridge_action_field_types`, base `c3338d64`, package commit
-    `664b926c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V225.md`, selector
-    `--replace src/atomzero/agent_bridge.py:build_task_packet` (whole 50-line
-    function). `gate_loop --validate` `verdict: ok`: base hidden 9 failed / 4
-    passed, reference hidden 13 passed, targeted `tests/test_agent_bridge.py`
-    **10 passed** (combined 69). Contract: require action_id/kind/title/detail/
-    acceptance strings (omitted/None optional title/detail defaults) rejecting
-    non-strings with ValueError, preserving trimming/defaults/requires_human/
-    path/check validation/custom constraints.
-  From third/fourth audit rounds; run sequentially on the live Colab T4 tab
-  `356145802`.
-- **Background active:** **v225 running** on the same live Colab T4 tab
-  `356145815` (endpoint
-  `https://seminars-les-bid-annotation.trycloudflare.com`, background shell
-  `sh_295655b56001lzwOJ4jZnLg8fv`, log `tmp/unattended_v225.log`).
-  Cumulative full suite after v218-v222 fixes: **3769 passed** (613.57 s).
-  Targeted after v218 fix **28 passed**, v219 fix **22 passed**, v220 fix
-  **52 passed**, v221 fix **21 passed**, v222 fix **40 passed**, v223 fix
-  **47 passed**, v224 fix **33 passed**. **JEPA round5 running** (subagent
+- `v225` (`agent_bridge_action_field_types`, base `c3338d64`, package commit
+  `664b926c`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://seminars-les-bid-annotation.trycloudflare.com`, task 168.0 s,
+  calls 2, edit steps 1, `diff_lines: 51`, errors `[]`). Model returned the
+  complete `build_task_packet` with string checks for action_id/kind,
+  optional title/detail None-or-str, acceptance str; baseline `4 passed /
+  9 failed` -> edit passed hidden `13 passed`, no repair. Reference fix
+  applied to `src/atomzero/agent_bridge.py`; 13 hidden tests appended to
+  `tests/test_agent_bridge.py` (**23 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V225.md`. Task consumed; no capability
+  claim.
+- **Queue: `v226` packaged + validated, unrun.** From sixth audit round (temp
+  `v226_audit`); run on fresh Colab T4 next.
+  - `v226` `adapter_promote_gate_thresholds`, base `938aa457`, package commit
+    `b59bf19c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V226.md`, selector
+    `--replace-region
+    src/atomzero/adapter_candidates.py:promote_candidate:lines:894:905`
+    (exact-match threshold block). `gate_loop --validate` `verdict: ok`: base
+    hidden 9 failed / 4 passed, reference hidden 13 passed, selector resolves
+    `(894, 905)` 12 lines, targeted `tests/test_adapter_candidates.py` **33
+    passed**. Contract: validate exact-match and key-copy rate thresholds/
+    values as finite numbers in [0,1], reject non-finite/out-of-range/missing/
+    below-threshold with ValueError without writing active registry,
+    preserving optional thresholds/boundary equality/existing gate checks/
+    valid promotion records.
+  - Remaining audit round 6 candidates unpacked in temp `v226_audit`:
+    `tool_planner_plan_atomicity` (`tool_planner.py:execute_plan` lines
+    272-284, preflight task_complete target IDs before mutation; base 3 failed
+    / 4 passed -> fixed 7 passed) and `escalation_event_version_integer`
+    (`escalation.py:_event_fields` lines 356-358, reject float 1.0 version;
+    base 3 failed / 4 passed -> fixed 7 passed); combined fixed-copy targeted
+    tests 122 passed. Package as v227/v228 if needed.
+- **Background active:** **JEPA round5 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round5`, GPU
-  training hybrid_idf seeds/variant with validation selection prereg);
-  **audit round 6 running** (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
-  `v226_audit`).
+  training hybrid_idf seeds/variant with validation selection prereg).
+  Audit round 6 completed. Cumulative full suite through v218-v222 fixes:
+  **3769 passed** (613.57 s); targeted after v218 fix **28**, v219 **22**,
+  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
+  **23** passed. v225 Colab runtime deleted (`Reconnect T4` shown after old
+  tab disappeared, reopened as tab `356145822`), tunnel verified HTTP 530,
+  tab closed. Run cumulative full suite after v223-v225 fixes next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

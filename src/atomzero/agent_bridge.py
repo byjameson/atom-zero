@@ -87,8 +87,12 @@ def build_task_packet(
     """Build a content-light task packet for an external coding agent."""
     if not isinstance(action, dict):
         raise ValueError("action must be an object")
-    action_id = str(action.get("action_id") or "").strip()
-    kind = str(action.get("kind") or "").strip()
+    raw_action_id = action.get("action_id")
+    raw_kind = action.get("kind")
+    if not isinstance(raw_action_id, str) or not isinstance(raw_kind, str):
+        raise ValueError("action_id and kind must be strings")
+    action_id = raw_action_id.strip()
+    kind = raw_kind.strip()
     if not action_id or not kind:
         raise ValueError("action_id and kind are required")
     if action.get("requires_human") is not True:
@@ -102,9 +106,18 @@ def build_task_packet(
     constraint_list = (
         list(DEFAULT_CONSTRAINTS) if constraints is None
         else _strings(constraints, "constraints"))
-    title = str(action.get("title") or kind.replace("_", " ").capitalize())
-    detail = str(action.get("detail") or "").strip()
-    acceptance = str(action.get("acceptance") or "").strip()
+    raw_title = action.get("title")
+    if raw_title is not None and not isinstance(raw_title, str):
+        raise ValueError("action.title must be a string")
+    raw_detail = action.get("detail")
+    if raw_detail is not None and not isinstance(raw_detail, str):
+        raise ValueError("action.detail must be a string")
+    raw_acceptance = action.get("acceptance")
+    if not isinstance(raw_acceptance, str):
+        raise ValueError("action.acceptance must be a string")
+    title = str(raw_title or kind.replace("_", " ").capitalize())
+    detail = str(raw_detail or "").strip()
+    acceptance = raw_acceptance.strip()
     if not acceptance:
         raise ValueError("action.acceptance is required")
     return {
