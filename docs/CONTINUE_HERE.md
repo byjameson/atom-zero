@@ -98,9 +98,37 @@
   `tests/test_agent_runtime.py` (**48 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V192.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** v193 CPU audit subagent is
-  running; on its return package a candidate against current HEAD, validate
-  gate_loop, run fresh Colab T4, record RESULT/tally/fix/tests/cleanup.
+- **Queue: `v193` packaged and validated, unrun.**
+  `doc_ingest_markdown_heading_only`, base `4246fc19`, package commit
+  `261674ee`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V193.md`, selector
+  `--replace src/atomzero/doc_ingest.py:_markdown_blocks` (top-level, lines
+  48-79). Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
+  2 failed / 2 passed, reference hidden 4 passed), targeted
+  `tests/test_doc_ingest.py` **16 passed**. Contract: heading-only Markdown
+  docs must produce a block with the final heading text (no raw # markup) and
+  matching section, consistent with HTML/DOCX, preserving heading+body and
+  plain Markdown. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
+  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
+  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
+  then `research/unattended_loop.py --gates cava_selfmaint_v193 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v193.json`); after result write RESULT, tally 93/171 or
+  94/171, apply `data/cava_selfmaint_v193/reference_patch.py` to
+  `src/atomzero/doc_ingest.py` + hidden tests in `tests/test_doc_ingest.py`
+  (16 -> 20 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v194 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v193_audit`):**
+  `MemoryLedger.read` validates `op`/`scope` filters before checking that a
+  parsed ledger line is a JSON object, so non-object entries raise
+  `AttributeError` when filters are supplied instead of `MemoryLedgerError`;
+  selector `--replace-region
+  src/atomzero/memory_ledger.py:MemoryLedger.read:lines:104:110` (complete
+  statements, region span verified `(104, 110)`),
+  `reference_patch_memory_ledger.py`, hidden
+  `test_memory_ledger_read_filters.py` (base 13 failed / 2 passed, fixed
+  15 passed; `tests/test_memory_ledger.py` 4 passed + real_issue ledger 2
+  passed). Needs new base commit + prereg + validate before v194 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v192 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v191 fix:
