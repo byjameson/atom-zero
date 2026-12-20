@@ -1237,8 +1237,9 @@ class DocMemory:
 
     def find_by_content_sha(self, sha: str, exclude_source: str = "") -> list[dict]:
         """Find indexed sources with the same extracted-content hash."""
-        sha = str(sha or "").strip()
-        if len(sha) != 64:
+        sha = str(sha or "").strip().lower()
+        if len(sha) != 64 or any(
+                ch not in "0123456789abcdef" for ch in sha):
             raise ValueError("sha must be a 64-character hex digest")
         with self._lock:
             rows = self.con.execute(
