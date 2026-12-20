@@ -295,10 +295,10 @@
   `src/atomzero/doc_memory.py:diverse_hits`, hidden 7 tests base 3 failed /
   4 passed -> fixed 7 passed; doc_memory 64 passed).
 - **Endpoint cleanup:** v208 runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed; local GPU idle. Full suite after v207
-  fix: **3590 passed** (639.03 s); targeted after v208 fix
-  `tests/test_defect_scan.py` **25 passed**; run full suite after v208 fix
-  next. Agent selector line-rebase fix `d0148506` committed.
+  verified HTTP 530 and tab closed; local GPU idle. Full suite after v208
+  fix: **3599 passed** (667.24 s); targeted after v208 fix
+  `tests/test_defect_scan.py` **25 passed**. Agent selector line-rebase fix
+  `d0148506` committed. v209 Colab T4 loading (58 URLError and counting).
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds
