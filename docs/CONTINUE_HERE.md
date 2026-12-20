@@ -228,12 +228,37 @@
   to `tests/test_calibrate.py` with `V204_` global names to avoid collisions
   (**78 passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V204.md`.
   Task consumed; no capability claim.
-- **Queue: empty of packaged unrun gates.** v205 CPU audit subagent is
-  running; on return package candidate against current HEAD, validate, fresh
-  Colab T4 run, record RESULT/tally/fix/tests/cleanup. JEPA dense
-  augmentation signal recorded (`5766d5d8`): paraphrase-lite dense recall@8
-  10->15/113, top1 3->6/113, exploratory single-seed; needs multi-seed and
-  paraphrase-only ablation.
+- **Queue: `v205` packaged and validated, unrun.**
+  `skills_validate_name_type`, base `a4d77904`, package commit `8dfc5d05`,
+  prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V205.md`, selector
+  `--replace-region src/atomzero/skills.py:_validate_skill:lines:53:53`
+  (complete assignment statement). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 12 failed / 7 passed, reference hidden 19
+  passed), selector span `(53, 53)`, targeted `tests/test_skills.py` **33
+  passed**. Contract: reject non-string `name` values (null, numbers,
+  booleans, lists/objects) with `SkillError`, preserving trimming, valid
+  names, duplicate detection, other validation. Next: run on fresh Colab T4
+  via main Chrome `tools.browse.*` (inject HF token, Run all + confirm Run
+  anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v205 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v205.json`); after result write RESULT, tally 98/183 or
+  99/183, apply `data/cava_selfmaint_v205/reference_patch.py` to
+  `src/atomzero/skills.py` + hidden tests in `tests/test_skills.py`
+  (33 -> 52 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v206 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v205_audit`):**
+  `doc_memory.dedupe_hits` returns all identical stopword-only chunks and
+  non-empty result for limit<=0; selector `--replace-region
+  src/atomzero/doc_memory.py:dedupe_hits:lines:386:403` (or `--replace`
+  whole function), hidden candidate_dedupe hidden tests (base 3 failed /
+  3 passed, fixed 6 passed; existing doc_memory+jepa_doc_memory 60 passed).
+  Other verified backups: improvement.verify_ledger float version 1.0
+  (`lines:899:901`, base 4f/7p -> fixed 11p, improvement 140 passed);
+  defect_scan.duplicate_dict_keys unary-plus/tuple keys (`--replace`,
+  base 7f/2p -> 9p, defect_scan 16 passed; v172 used same function, caution).
 - **Endpoint cleanup:** v204 runtime deleted (`Reconnect T4` shown); tunnel
   verified HTTP 530 and tab closed; local GPU idle. Full suite after v203
   fix: **3527 passed** (677.99 s); targeted after v204 fix
