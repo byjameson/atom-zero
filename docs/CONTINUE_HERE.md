@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/192.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/193.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -335,7 +335,17 @@
   appended to `tests/test_curiosity.py` (**17 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V214.md`. Task consumed; no capability
   claim.
-- **Queue: `v216` packaged + validated, unrun; v215 running.**
+- `v215` (`feedback_rating_integer_validation`, base `0d6f6c08`, package
+  commit `0aed1b16`) failed **0/1** on the same live Colab T4 endpoint
+  (`https://banners-high-upper-receptor.trycloudflare.com`, task 280.8 s,
+  calls 3, edit steps 2, `diff_lines: 0`). Model raw was 1,200 chars of
+  repeated fenced python openers; both edit and repair raised
+  `ValueError: empty region block`; hidden stayed baseline `6 passed /
+  8 failed`. Reference fix applied to `src/atomzero/feedback.py`; 14 hidden
+  tests appended to `tests/test_feedback.py` (**23 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V215.md`. Task consumed; no capability
+  claim.
+- **Queue: `v216` packaged + validated, running; no unrun gates left after it.**
   Run sequentially on fresh Colab T4 endpoint(s) after cleanup of the previous
   runtime; the same endpoint can serve multiple gates if healthy, but each
   gate consumes its task permanently.
@@ -350,16 +360,6 @@
     topic/source_url with `ValueError` (preserving None/empty defaults) while
     preserving valid metadata, provenance, bytes/answer handling, limits,
     control-char checks, URL validation.
-- **v215 running:** `feedback_rating_integer_validation`, base `0d6f6c08`,
-  package commit `0aed1b16`, prereg
-  `docs/PREREG_CAVA_AGENT_SELFMAINT_V215.md`, selector `--replace-region
-  src/atomzero/feedback.py:FeedbackStore.add:lines:92:95` (four-line int
-  coercion block). `gate_loop --validate` `verdict: ok`: base hidden 8 failed
-  / 6 passed, reference hidden 14 passed, selector resolves `(92, 95)`,
-  targeted `tests/test_feedback.py` **9 passed**. Running on the same live
-  Colab T4 tab `356145779` (endpoint
-  `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_295061b35001GmDEvqAGmjrNR0`, log `tmp/unattended_v215.log`).
 - **JEPA round2 completed (temp `jepa_dense_aug/round2`, session
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`):** frozen independent held-out slices
   (200 semantic SHA `46b32d2a...`, 200 literal SHA `c9ca2d27...`; target docs
@@ -394,11 +394,14 @@
   shell `sh_294fc5715001thTwBazHqORy4L`); targeted after v212 fix
   `tests/test_knowledge_gaps.py` **21 passed**; targeted after v213 fix
   `tests/test_weekly_reports.py` **30 passed**; targeted after v214 fix
-  `tests/test_curiosity.py` **17 passed**. v215 is running on the SAME live
-  Colab T4 tab `356145779` (endpoint
+  `tests/test_curiosity.py` **17 passed**; targeted after v215 fix
+  `tests/test_feedback.py` **23 passed**; full suite after v211 fix:
+  **3630 passed** (800.48 s). v216 is running on the SAME live Colab T4 tab
+  `356145779` (endpoint
   `https://banners-high-upper-receptor.trycloudflare.com`, background shell
-  `sh_295061b35001GmDEvqAGmjrNR0`, log `tmp/unattended_v215.log`). Agent
-  selector line-rebase fix `d0148506` committed.
+  `sh_2950b7319001pfgnqVbJlJL3vz`, log `tmp/unattended_v216.log`); run full
+  suite after v216 closure next. Agent selector line-rebase fix `d0148506`
+  committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
   RandomWindows/fixed_windows/MixtureWindows/fixed_batches max-start bounds

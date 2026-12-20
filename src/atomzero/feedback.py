@@ -89,10 +89,8 @@ class FeedbackStore:
             raise FeedbackError("user text is required")
         if not assistant and not corrected:
             raise FeedbackError("assistant or corrected text is required")
-        try:
-            rating = int(rating)
-        except (TypeError, ValueError) as exc:
-            raise FeedbackError("rating must be an integer") from exc
+        if isinstance(rating, bool) or not isinstance(rating, int):
+            raise FeedbackError("rating must be an integer")
         if rating not in (-1, 0, 1):
             raise FeedbackError("rating must be -1, 0 or 1")
         with self._lock:
