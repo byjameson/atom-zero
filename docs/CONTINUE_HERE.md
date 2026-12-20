@@ -108,16 +108,30 @@
   `src/atomzero/doc_ingest.py`; 4 hidden tests added to
   `tests/test_doc_ingest.py` (**20 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V193.md`. Task consumed.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v194
-  `MemoryLedger.read` validation order (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v193_audit`): selector
-  `--replace-region src/atomzero/memory_ledger.py:MemoryLedger.read:lines:104:110`
-  (complete statements, span verified `(104, 110)`),
-  `reference_patch_memory_ledger.py`, hidden
-  `test_memory_ledger_read_filters.py` (base 13 failed / 2 passed, fixed
-  15 passed; `tests/test_memory_ledger.py` 4 passed + real_issue ledger 2
-  passed). Package against current HEAD after v193 fix commit, add prereg,
-  validate, fresh Colab T4 run.
+- **Queue: `v194` packaged and validated, unrun.**
+  `memory_ledger_read_filter_validation`, base `f4e9728e`, package commit
+  `220fe3d6`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V194.md`, selector
+  `--replace-region
+  src/atomzero/memory_ledger.py:MemoryLedger.read:lines:104:110`
+  (complete statements; span verified `(104, 110)`). Verified locally:
+  `gate_loop --validate` `verdict: ok` (base hidden 13 failed / 2 passed,
+  reference hidden 15 passed), targeted `tests/test_memory_ledger.py`
+  **4 passed**. Contract: validate every parsed ledger line is a JSON object
+  before applying `op`/`scope` filters, raising `MemoryLedgerError` with the
+  line number for non-object entries regardless of filters, preserving valid
+  filtered reads and malformed-JSON handling. Next: run on fresh Colab T4 via
+  main Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
+  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v194 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v194.json`); after result write RESULT, tally 94/172 or
+  95/172, apply `data/cava_selfmaint_v194/reference_patch.py` to
+  `src/atomzero/memory_ledger.py` + hidden tests in
+  `tests/test_memory_ledger.py` (4 -> 19 tests), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v194; run a new audit to refill.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v193 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); local GPU used by JEPA learned lexical-channel subagent
