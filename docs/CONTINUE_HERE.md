@@ -269,17 +269,31 @@
   added to `tests/test_defect_scan.py` (**25 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V208.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** Next backup candidate v209
-  `skills._validate_recipe` non-string recipe name (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v209_audit`): reference
-  patch `reference_patch_t1.py`, hidden `hidden_t1.py` (19 tests; base 12
-  failed / 7 passed -> fixed 19 passed; existing skills/recipe tests 54
-  passed). Selector `--replace-region
-  src/atomzero/skills.py:_validate_recipe:lines:346:349` (complete
-  statements; or `--replace` whole function); prereg, validate, fresh Colab
-  T4 run. Other candidate: `doc_memory.diverse_hits` returns one hit for
-  limit<=0 (`--replace`, hidden 7 tests base 3f/4p -> fixed 7p; doc_memory
-  64 passed).
+- **Queue: `v209` packaged and validated, unrun.**
+  `skills_validate_recipe_name_type`, base `6a91d711`, package commit
+  `65e00930`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V209.md`, selector
+  `--replace-region
+  src/atomzero/skills.py:_validate_recipe:lines:346:349` (complete name
+  statements). Verified locally: `gate_loop --validate` `verdict: ok` (base
+  hidden 12 failed / 7 passed, reference hidden 19 passed), selector span
+  `(346, 349)`, targeted skills+recipe **54 passed**. Contract: reject
+  non-string recipe name values (null, numbers, booleans, lists/objects)
+  with SkillError, preserving trimming/valid names/duplicate detection/other
+  validation. Next: run on fresh Colab T4 via main Chrome `tools.browse.*`
+  (inject HF token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`,
+  add cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200,
+  then `research/unattended_loop.py --gates cava_selfmaint_v209 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v209.json`); after result write RESULT, tally 100/187 or
+  101/187, apply `data/cava_selfmaint_v209/reference_patch.py` to
+  `src/atomzero/skills.py` + hidden tests in `tests/test_skills.py`
+  (52 -> 71 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
+  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
+- **Backup candidate for v210 (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v209_audit`):**
+  `doc_memory.diverse_hits` returns one hit for limit<=0 (`--replace`
+  `src/atomzero/doc_memory.py:diverse_hits`, hidden 7 tests base 3 failed /
+  4 passed -> fixed 7 passed; doc_memory 64 passed).
 - **Endpoint cleanup:** v208 runtime deleted (`Reconnect T4` shown); tunnel
   verified HTTP 530 and tab closed; local GPU idle. Full suite after v207
   fix: **3590 passed** (639.03 s); targeted after v208 fix
