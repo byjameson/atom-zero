@@ -196,18 +196,29 @@
   `tests/test_skills.py` (**33 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V201.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** Next is backup candidate v202
-  `ConversationMemory.search` lexical no-match (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v201_audit`):
-  `elif not rows:` treats every empty FTS result as failure and falls back to
-  latest unrelated records; add `fts_failed` flag only on
-  `sqlite3.OperationalError`; selector `--replace-region
+- **Queue: `v202` packaged and validated, unrun.**
+  `conversation_memory_lexical_no_match_fallback`, base `ed179270`, package
+  commit pending-next, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V202.md`,
+  selector `--replace-region
   src/atomzero/conversation_memory.py:ConversationMemory.search:lines:455:481`
-  (complete try/except+if block, span verified), hidden
-  `B_conversation_memory_lexical_no_match/hidden/test_t1.py` (base 2 failed /
-  3 passed, fixed 5 passed; existing conversation_memory 34 + cava_agent 19
-  passed). Package against current HEAD after v201 fix commit, prereg,
-  validate, fresh Colab T4 run.
+  (complete try/except+if block). Verified locally: `gate_loop --validate`
+  `verdict: ok` (base hidden 2 failed / 3 passed, reference hidden 5 passed),
+  selector span `(455, 481)`, targeted conversation_memory + cava_agent
+  **53 passed**. Contract: return [] on working lexical FTS zero matches,
+  restrict latest-record SQL fallback to actual sqlite3.OperationalError, keep
+  matching lexical/hybrid/neural/empty-query/context behavior. Next: run on
+  fresh Colab T4 via main Chrome `tools.browse.*` (inject HF token, Run all +
+  confirm Run anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel
+  cell `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v202 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v202.json`); after result write RESULT, tally 96/180 or
+  97/180, apply `data/cava_selfmaint_v202/reference_patch.py` to
+  `src/atomzero/conversation_memory.py` + hidden tests in
+  `tests/test_conversation_memory.py` (34 -> 39 tests), cleanup (`Runtime` ->
+  `Disconnect and delete runtime` -> `Yes`; expect `Reconnect T4`, wait
+  tunnel HTTP 530, close tab), commit.
+- **Backup candidates:** none queued after v202; launch a new audit to refill.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v201 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running. Full suite after v200 fix:
