@@ -224,7 +224,10 @@ class AgentSession:
 
     def plan_runs(self, limit: int = 20) -> list[dict]:
         """Return a copy of the newest plan-run audit records."""
-        limit = max(1, min(int(limit), 20))
+        limit = int(limit)
+        if limit <= 0:
+            return []
+        limit = min(limit, 20)
         runs = self.human.data.get("plan_runs") or []
         if not isinstance(runs, list):
             return []

@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 108/208.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 109/209.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -512,30 +512,47 @@
   `tests/test_identity_router.py` (**30 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V230.md`. Task consumed; no capability
   claim.
-- **Queue: `v231` running on live endpoint; no unrun gates left after it.** From audit
-  round 7 (temp `v229_audit`); run sequentially on live Colab T4 tab
-  `356145837` loading for v229.
-  - `v231` `agent_session_plan_runs_limit`, base `e92354ad`, package commit
-    `338b2c60`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V231.md`, selector
-    `--replace-region
-    src/atomzero/agent_runtime.py:AgentSession.plan_runs:lines:227:232`
-    (6 lines). `gate_loop --validate` `verdict: ok`: base hidden 4 failed /
-    4 passed, reference hidden 8 passed, selector `(227, 232)`, targeted
-    `tests/test_agent_runtime.py tests/test_plan_audit.py` **65 passed**
-    (audit combined fixed copy 98 passed). Contract: return [] for limit <= 0,
-    preserve positive limits newest-first cap 20, default, non-list store
-    handling, dict-only filtering, deep-copied results.
-- **Background active:** **v231 running** on the same live Colab T4 tab
-  `356145837` (endpoint
-  `https://category-menu-constantly-normal.trycloudflare.com`, background
-  shell `sh_2959ebbd20017TpvGQQzU5EykA`, log `tmp/unattended_v231.log`).
-  Cumulative full suite through v223-v225 fixes: **3803 passed** (651.14 s);
-  full suite after v226-v228 fixes: **3830 passed** (641.55 s). Targeted after
-  v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
-  **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
-  v229 **20**, v230 **30** passed. JEPA round5 completed NO-GO; local GPU
-  idle. Audit round 8 running (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp
-  `v232_audit`). Run cumulative full suite after v229-v231 closures next.
+- `v231` (`agent_session_plan_runs_limit`, base `e92354ad`, package commit
+  `338b2c60`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://category-menu-constantly-normal.trycloudflare.com`, task 95.5 s,
+  calls 2, edit steps 1, `diff_lines: 15`, errors `[]`). Model added
+  `limit = max(0, min(int(limit), 20))` + early `if limit <= 0: return []`;
+  baseline `4 passed / 4 failed` -> edit passed hidden `8 passed`, no repair.
+  Reference fix applied to `src/atomzero/agent_runtime.py`; 8 hidden tests
+  appended to `tests/test_agent_runtime.py` (**73 passed** with
+  test_plan_audit); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V231.md`.
+  Task consumed; no capability claim.
+- **Queue: `v232` packaged + validated, unrun.** From audit round 8 (temp
+  `v232_audit`); run on fresh Colab T4 next.
+  - `v232` `claims_link_evidence_finite_threshold`, base `b0ba2f5c`, package
+    commit `ccb412e9`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V232.md`, selector `--replace-region
+    src/atomzero/claims.py:link_evidence:lines:143:147` (5 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 3 passed,
+    reference hidden 8 passed, selector `(143, 147)` 5 lines, targeted
+    `tests/test_claims.py` **13 passed**. Contract: fall back to
+    DEFAULT_MIN_COVERAGE for non-finite min_coverage (NaN/Infinity),
+    preserving finite threshold clamping and supported/weak/unsupported
+    behavior.
+  - Remaining audit round 8 candidates unpacked in temp `v232_audit`:
+    `context_budget_plan_bounds` (`context_budget.py:plan_hits` lines 33-34,
+    require positive int max_chars/max_items rejecting bool/float/str/non-
+    positive; base 10 failed / 4 passed -> fixed 14 passed;
+    `--replace-region src/atomzero/context_budget.py:plan_hits:lines:33:34`)
+    and `wikipedia_research_limit_bounds` (`web_research.py:wikipedia_research`
+    line 114, return [] without HTTP for non-positive/non-int/bool limit;
+    base 6 failed / 3 passed -> fixed 9 passed; `--replace-region
+    src/atomzero/web_research.py:wikipedia_research:lines:114:114`). Combined
+    targeted fixed copy 24 passed. Package as v233/v234.
+- **Background active:** no unrun gates beyond v232; **JEPA round5 completed
+  NO-GO** (local GPU idle); no audit round active. Cumulative full suite
+  through v223-v225 fixes: **3803 passed** (651.14 s); full suite after
+  v226-v228 fixes: **3830 passed** (641.55 s). Targeted after v218 fix **28**,
+  v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224
+  **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
+  v230 **30**, v231 **73** passed. v231 Colab runtime deleted (`Reconnect T4`
+  shown), tunnel verified HTTP 530, tab closed (no Colab tabs open). Run
+  cumulative full suite after v229-v231 fixes next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
