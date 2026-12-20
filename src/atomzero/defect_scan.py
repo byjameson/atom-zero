@@ -47,17 +47,10 @@ def duplicate_dict_keys(source: str) -> list[dict]:
     missing = object()
 
     def key_value(node):
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
-            operand = node.operand
-            if (isinstance(operand, ast.Constant)
-                    and isinstance(operand.value, (int, float))
-                    and not isinstance(operand.value, bool)):
-                value = -operand.value
-            else:
-                return missing
-        elif isinstance(node, ast.Constant):
-            value = node.value
-        else:
+        try:
+            value = ast.literal_eval(node)
+        except (ValueError, TypeError, SyntaxError, MemoryError,
+                RecursionError):
             return missing
         try:
             hash(value)

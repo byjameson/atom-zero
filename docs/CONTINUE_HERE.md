@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 100/185.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 100/186.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -258,31 +258,32 @@
   `src/atomzero/improvement.py`; 11 hidden tests added to
   `tests/test_improvement.py` (**151 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V207.md`. Task consumed.
-- **Queue: `v208` packaged and validated, unrun.**
-  `defect_scan_duplicate_dict_constant_keys`, base `e9fb809a`, package
-  commit `22666cfa`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V208.md`,
-  selector `--replace src/atomzero/defect_scan.py:duplicate_dict_keys`
-  (top-level whole function; v172 used same function for negative/None keys,
-  different defect). Verified locally: `gate_loop --validate` `verdict: ok`
-  (base hidden 7 failed / 2 passed, reference hidden 9 passed), targeted
-  `tests/test_defect_scan.py` **16 passed**. Contract: recognize all literal
-  constant keys Python accepts (unary plus/minus numbers, constant/nested
-  tuples), ignore computed/unhashable keys, preserve negative/None findings.
-  Next: run on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF
-  token, Run all + confirm Run anyway, wait `HEALTH {"ok":true}`, add
-  cloudflared QUIC tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v208 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v208.json`); after result write RESULT, tally 100/186 or
-  101/186, apply `data/cava_selfmaint_v208/reference_patch.py` to
-  `src/atomzero/defect_scan.py` + hidden tests in `tests/test_defect_scan.py`
-  (16 -> 25 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidates:** none queued after v208; launch a new audit to refill.
-- **Endpoint cleanup:** v207 runtime deleted (`Reconnect T4` shown); tunnel
-  verified HTTP 530 and tab closed; local GPU idle. Full suite after v206
-  fix: **3579 passed** (580.79 s); targeted after v207 fix
-  `tests/test_improvement.py` **151 passed**; run full suite after v207 fix
+- `v208` (`defect_scan_duplicate_dict_constant_keys`, base `e9fb809a`,
+  package commit `22666cfa`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://sas-gallery-enclosure-kijiji.trycloudflare.com`, task 313.7 s,
+  calls 4, edit steps 2, `diff_lines: 22`). Partial model edits improved
+  hidden from baseline `2 passed / 7 failed` to `5 passed / 4 failed`;
+  final repair returned identical body rejected by no-op guard; final hidden
+  `5 passed / 4 failed`. Reference fix (`ast.literal_eval` hashable key
+  normalization) applied to `src/atomzero/defect_scan.py`; 9 hidden tests
+  added to `tests/test_defect_scan.py` (**25 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V208.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** Next backup candidate v209
+  `skills._validate_recipe` non-string recipe name (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v209_audit`): reference
+  patch `reference_patch_t1.py`, hidden `hidden_t1.py` (19 tests; base 12
+  failed / 7 passed -> fixed 19 passed; existing skills/recipe tests 54
+  passed). Selector `--replace-region
+  src/atomzero/skills.py:_validate_recipe:lines:346:349` (complete
+  statements; or `--replace` whole function); prereg, validate, fresh Colab
+  T4 run. Other candidate: `doc_memory.diverse_hits` returns one hit for
+  limit<=0 (`--replace`, hidden 7 tests base 3f/4p -> fixed 7p; doc_memory
+  64 passed).
+- **Endpoint cleanup:** v208 runtime deleted (`Reconnect T4` shown); tunnel
+  verified HTTP 530 and tab closed; local GPU idle. Full suite after v207
+  fix: **3590 passed** (639.03 s); targeted after v208 fix
+  `tests/test_defect_scan.py` **25 passed**; run full suite after v208 fix
   next. Agent selector line-rebase fix `d0148506` committed.
 - **Streamft (parent repo):** new fixes committed `883df51` (cpu with no
   held-out eval rows skips eval instead of RuntimeError; spiking samplers
