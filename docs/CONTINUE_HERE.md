@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 104/194.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 104/195.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -358,20 +358,20 @@
   appended to `tests/test_teacher_notes_provenance.py` (**18 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V216.md`. Task consumed; no
   capability claim.
-- **Queue: `v217` running; `v218`-`v222` packaged + validated, unrun.**
+- `v217` (`answerability_profile_finite_values`, base `3901b336`, package
+  commit `42184a43`) failed **0/1** on the live Colab T4 endpoint
+  (`https://deadline-taught-patrick-efforts.trycloudflare.com`, task 267.3 s,
+  calls 3, edit steps 2, `diff_lines: 26`). First edit filtered non-finite
+  coefficients and replaced non-finite intercept with 0.0 instead of raising
+  -> hidden stayed baseline `3 passed / 8 failed`; repair output had no usable
+  statements -> `ValueError: edit produced no change`; final hidden `3 passed
+  / 8 failed`. Reference fix applied to `src/atomzero/answerability.py`;
+  11 hidden tests appended to `tests/test_answerability_gate.py` (**17
+  passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V217.md`. Task
+  consumed; no capability claim.
+- **Queue: `v218` running on live endpoint; `v219`-`v222` packaged + validated, unrun.**
   From third/fourth audit rounds; run sequentially on the live Colab T4 tab
   `356145802`.
-  - `v217` `answerability_profile_finite_values`, base `3901b336`, package
-    commit `42184a43`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V217.md`,
-    selector `--replace-region
-    src/atomzero/answerability.py:_normalize_profile:lines:298:311`.
-    `gate_loop --validate` `verdict: ok`: base hidden 8 failed / 3 passed,
-    reference hidden 11 passed, selector `(298, 311)` 14 lines, targeted
-    `tests/test_answerability_gate.py` **6 passed** (audit combined fixed copy
-    30 passed). Contract: reject non-finite coefficients/intercept/calibration
-    x/y with ValueError (load_profile raises, AnswerabilityGate reports
-    invalid_profile), preserving valid profiles, calibration ordering/length,
-    prevalence/method validation, probability math.
   - `v218` `memory_extractor_nonfinite_confidence`, base `42184a43`, package
     commit `ee2a0a14`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V218.md`,
     selector `--replace-region
@@ -419,12 +419,15 @@
     AUX/NUL/COM1-9/LPT1-9 case-insensitively with extensions in any path
     component while preserving ordinary safe names, traversal/alias rejections,
     non-string rejection, valid JobSpec/JobReceipt validation.
-- **Background active:** **v217 running** on fresh Colab T4 tab `356145802`
-  (endpoint `https://deadline-taught-patrick-efforts.trycloudflare.com`,
-  tunnel `/health` 200, background shell `sh_29533566d001Dm48z7lYvhVZId`,
-  log `tmp/unattended_v217.log`). Cumulative full suite after v212-v216
-  fixes: **3692 passed** (599.21 s). Audit round 4 completed (3 candidates,
-  scoreboard packed as v220, tool_registry as v221, jobs as v222).
+- **Background active:** **v218 running** on the same live Colab T4 tab
+  `356145802` (endpoint
+  `https://deadline-taught-patrick-efforts.trycloudflare.com`, background
+  shell `sh_295381cc6001avCdgRAE2qfB0y`, log `tmp/unattended_v218.log`).
+  Cumulative full suite after v212-v216 fixes: **3692 passed** (599.21 s);
+  targeted after v217 fix `tests/test_answerability_gate.py` **17 passed**;
+  run cumulative full suite after v217+ closures when endpoint work finishes.
+  Audit round 4 completed (3 candidates, scoreboard packed as v220,
+  tool_registry as v221, jobs as v222).
   **JEPA round4 running** (subagent
   `ses_d6b3e3efaffelmqXK2QbnvlrRq`, temp `jepa_dense_aug/round4`, GPU active
   ~951 MiB/9% observed; do not start another local torch/GPU job until done):

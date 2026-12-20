@@ -295,8 +295,13 @@ def _normalize_profile(data) -> dict:
     coefficients = data.get("coefficients")
     if not isinstance(coefficients, list) or len(coefficients) != len(FEATURE_NAMES):
         raise ValueError("answerability profile coefficients mismatch")
-    data["coefficients"] = [float(value) for value in coefficients]
-    data["intercept"] = float(data.get("intercept", 0.0))
+    coefficients = [float(value) for value in coefficients]
+    intercept = float(data.get("intercept", 0.0))
+    if not math.isfinite(intercept) or any(
+            not math.isfinite(value) for value in coefficients):
+        raise ValueError("answerability profile values must be finite")
+    data["coefficients"] = coefficients
+    data["intercept"] = intercept
     calibration = data.get("calibration") or {}
     if not isinstance(calibration, dict):
         raise ValueError("answerability calibration must be an object")
@@ -307,6 +312,8 @@ def _normalize_profile(data) -> dict:
     if x_values:
         x_values = [float(value) for value in x_values]
         y_values = [float(value) for value in y_values]
+        if any(not math.isfinite(value) for value in x_values + y_values):
+            raise ValueError("answerability calibration values must be finite")
         if x_values != sorted(x_values):
             raise ValueError("answerability calibration x must be sorted")
     data["calibration"] = {"x": x_values, "y": y_values}
