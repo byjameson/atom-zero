@@ -1114,6 +1114,63 @@ includes normalized-score and rank-fusion hybrids, and the per-source score
 map bug that kept the lowest score when one source had multiple candidate
 chunks was fixed; hybrid figures are recomputed with the fixed script.
 
+### Real document benchmark and integration fix (2026-12-20)
+
+`research/benchmark_documents.py` (authored 100-question benchmark: 10
+synthetic docs md/pdf/docx/html, 80 answerable + 20 no-answer, k=3) run
+CPU-only with the dim-256 qmax checkpoint. Lexical baseline is 1.000 on
+top1_source, top1_locator, top1_answer, citation_complete and
+no_answer_refusal (median 5.6-6.4 ms). Attached directly as
+`docs.reranker = JEPAReranker(...)` (pre-fix wiring), every JEPA variant
+fails all accuracy/refusal metrics:
+
+| variant | top1_source | top1_answer | citation | refusal | median ms |
+|---|---:|---:|---:|---:|---:|
+| lexical baseline | 1.000 | 1.000 | 1.000 | 1.000 | 5.6 |
+| raw JEPA, no title/blend | 0.525 | 0.4375 | 0.4375 | 0.000 | 68.5 |
+| lex-score hybrid 0.5 | 0.6625 | 0.575 | 0.575 | 0.000 | 58.1 |
+| hybrid 0.5 + title view | 0.675 | 0.5875 | 0.5875 | 0.000 | 95.0 |
+| title view only | 0.525 | 0.4375 | 0.4375 | 0.000 | 72.5 |
+
+Root cause: `DocMemory._vector_model_key` duck-typed any object exposing
+`.embed` as a neural dense candidate provider. `JEPAReranker` stores its
+scoring callable as `self.embed`, so attaching it flipped DocMemory into
+neural dense-candidate mode, changed the merged candidate pool, and let
+JEPA vectors answer empty-FTS no-answer queries (all 20 false positives).
+Fixed 2026-12-20: `JEPAReranker.provides_candidates = False`, and
+`DocMemory._vector_model_key` / `_embed_texts` ignore `.embed` when
+`provides_candidates is False`, so JEPA is a pure reranker over the normal
+candidate pool (test `test_jepa_reranker_does_not_enable_dense_candidates_or_bypass_refusal`
+in `tests/test_jepa_doc_memory.py`).
+
+An isolated rerank-only diagnostic (proxy exposing only `rerank`, baseline
+candidate pool) shows the honest signal before/after the wiring fix:
+lexical 1.000 all; raw JEPA 0.675 source / 0.5875 answer / refusal 1.000;
+lex-score hybrid 0.5 (with or without title view) 0.975 source / 0.9375
+answer / refusal 1.000; title-only 0.675 source / 0.5875 answer. No variant
+beats or ties lexical (the benchmark questions are authored with exact
+lexical anchors from section text, so lexical is at ceiling; N=100, 10
+synthetic docs, no direct train-doc overlap). CPU JEPA reranking is ~10-17x
+slower (28-95 ms median vs ~6 ms lexical). This is a negative result for
+JEPA as the default Atom Zero document retriever; no capability claim.
+
+### Slot/identifier scoring probe (2026-12-20)
+
+No-retrain CPU probe (`probe_slot_id_qmax.py`) on the same qmax dim-256
+checkpoint tested slot-level max similarity (max over query-slot x
+doc-slot pairs), slot mean cosine, and an identifier/number-overlap boost
+(calibrated on disjoint slice 660:720 where raw/hybrid were flat for every
+lambda). On fresh literal slices 720/780/840 (180 queries): lexical 159,
+default raw JEPA 142, slot_max 143, slot_mean_cos 142,
+id_boost(lambda=.01) 144; lex-score hybrid default 158 and every hybrid
+variant 158 (one below lexical). Lambda sensitivity only lifted raw up to
+152 at lambda=.2, never hybrid. On the 50-query title-free paraphrase probe
+(no title): lexical 47, raw default 37, slot_max 37, id_boost 39, hybrid
+default/slot_max/id_boost all 47. Fresh semantic (title-view) stays 180/180
+for every variant. No scoring-only change beats lexical or improves the
+hybrid; residual errors are near-duplicate RESULT_CAVA_AGENT_SELFMAINT
+documents sharing boilerplate lines with no unique numeric/technical token.
+
 ## SADL ablation (first step-probe run)
 
 `research/jepa_vs_lm.py --sadl-weight` now applies `sadl_supply` to every

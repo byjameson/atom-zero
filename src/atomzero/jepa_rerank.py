@@ -19,6 +19,11 @@ __all__ = ["JEPAReranker"]
 class JEPAReranker:
     """Score hits by cosine similarity to the query embedding."""
 
+    # ``DocMemory`` treats objects with ``.embed`` as dense candidate
+    # providers by duck typing. JEPA only reranks candidates; its embeddings
+    # must not replace FTS candidates or bypass empty-FTS refusal.
+    provides_candidates = False
+
     def __init__(self, embed, window_embed=None, title_view=False,
                  query_windows=False, lexical_weight=None):
         if not callable(embed):

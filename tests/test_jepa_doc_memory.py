@@ -35,3 +35,21 @@ def test_doc_memory_search_populates_lexical_scores_for_jepa_hybrid(tmp_path):
         assert hit["hybrid_score"] == pytest.approx(
             0.5 * float(hit["rerank_score"]) + 0.5 * hit["jepa_score"])
     assert results[0]["source"] == "b.txt"
+
+
+def test_jepa_reranker_does_not_enable_dense_candidates_or_bypass_refusal(
+        tmp_path):
+    docs = DocMemory(tmp_path / "docs.db")
+    try:
+        docs.add_text("a.txt", "The launch code is L-7781. Unrelated prose.")
+        reranker = JEPAReranker(
+            embed=lambda texts: np.ones((len(texts), 2), dtype=np.float32))
+        docs.reranker = reranker
+        assert docs._vector_model_key(reranker) == docs._vector_model_key(
+            None)
+        assert docs.search("zzzz absent query xyzzy", k=3) == []
+        hits = docs.search("launch code", k=2)
+        assert hits and hits[0]["source"] == "a.txt"
+        assert "jepa_score" in hits[0]
+    finally:
+        docs.close()

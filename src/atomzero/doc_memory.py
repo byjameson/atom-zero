@@ -1253,7 +1253,8 @@ class DocMemory:
 
     @staticmethod
     def _vector_model_key(active) -> str:
-        if active is None or not hasattr(active, "embed"):
+        if (active is None or not hasattr(active, "embed")
+                or getattr(active, "provides_candidates", True) is False):
             return HASHED_CACHE_KEY
         key = getattr(active, "cache_key", "")
         if key:
@@ -1265,7 +1266,8 @@ class DocMemory:
 
     @staticmethod
     def _embed_texts(active, texts: list[str]) -> list[list[float]]:
-        if active is not None and hasattr(active, "embed"):
+        if (active is not None and hasattr(active, "embed")
+                and getattr(active, "provides_candidates", True) is not False):
             vectors = active.embed(texts)
             return [[float(value) for value in row] for row in vectors.tolist()]
         return [embed_text(text) for text in texts]
