@@ -33,16 +33,34 @@
   jepa_rerank + doc_memory + neural_reranker); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V187.md`. Task consumed; no capability
   claim.
-- **Queue: empty of packaged unrun gates.** Next candidate to package is
-  backup B (temp root
-  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates`,
-  `patch_B.py`, hidden `test_doc_memory_sync_stale_duplicate.py`, base
-  2 failed / 1 passed, fixed 3 passed, targeted 77 passed): class-method
-  `doc_memory.DocMemory.add_file_result` dedupe branch leaves stale indexed
-  source when a synced file becomes duplicate. Because it is a class method,
-  a v188 package must use `--replace-region` with a `Class.method` lines/find
-  selector on the chosen new base commit, plus prereg, `gate_loop
-  --validate`, fresh Colab T4 run and cleanup as above.
+- **Queue: `v188` packaged and validated, unrun.**
+  `doc_memory_sync_stale_duplicate`, base `a3c77238`, package commit
+  `39633a0f`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V188.md`, selector
+  `--replace-region src/atomzero/doc_memory.py:DocMemory.add_file_result:lines:984:985`.
+  Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
+  2 failed / 1 passed, reference hidden 3 passed), selector span resolves
+  `(984, 985)` to the `if duplicates: return {` header, targeted
+  `tests/test_doc_memory.py` + `tests/test_jepa_doc_memory.py` **41 passed**.
+  Contract: when `add_file_result` skips a cross-source duplicate under
+  `dedupe_across_sources=True`, clear any stale indexed copy previously
+  stored under that source locator (`self.forget(indexed_source)`, tolerating
+  `SourceNotFound`) so old chunks are not searchable/source_evidence and
+  unchanged-file sync stays intact. Next: run on fresh Colab T4 via main
+  Chrome `tools.browse.*` (inject HF token, Run all + confirm Run anyway,
+  wait `HEALTH {"ok":true}`, add cloudflared QUIC tunnel cell
+  `http://127.0.0.1:8000`, `/health` 200, then
+  `research/unattended_loop.py --gates cava_selfmaint_v188 --url
+  <tunnel>/generate --threshold 0 --max-failures 2 --out
+  tmp/unattended_v188.json`); after result write RESULT, tally 91/166 or
+  92/166, apply `data/cava_selfmaint_v188/reference_patch.py` to
+  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
+  (targeted 41 -> 44 tests), cleanup (`Runtime` -> `Disconnect and delete
+  runtime` -> `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab),
+  commit explicit paths.
+- **Backup candidates:** none queued after v188; future audits can refill the
+  queue (prior candidate pool in temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\cava_v187_candidates` is now
+  consumed as v187/v188).
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
   (`Reconnect T4` shown); v187 tunnel verified HTTP 530 and tab closed
   (`tabs: []`); no local GPU job running (JEPA training finished). Full
