@@ -1644,9 +1644,14 @@ class DocMemory:
         if source_prefix:
             clauses.append("substr(source, 1, ?) = ?")
             params.extend([len(source_prefix), source_prefix])
-        if kind and kind != "document":
-            clauses.append(
-                "source IN (SELECT source FROM doc_meta WHERE kind = ?)")
+        if kind:
+            if kind == "document":
+                clauses.append(
+                    "(source IN (SELECT source FROM doc_meta WHERE kind = ?)"
+                    " OR source NOT IN (SELECT source FROM doc_meta))")
+            else:
+                clauses.append(
+                    "source IN (SELECT source FROM doc_meta WHERE kind = ?)")
             params.append(kind)
         sql = ("SELECT rowid, chunk, source, title, bm25(docs) AS score "
                "FROM docs WHERE " + " AND ".join(clauses) +

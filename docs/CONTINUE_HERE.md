@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 94/172.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 94/173.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -120,42 +120,32 @@
   `tests/test_memory_ledger.py` (**19 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V194.md`. Task consumed; no capability
   claim.
-- **Queue: `v195` packaged and validated, unrun.**
-  `doc_memory_kind_document_filter`, base `54354964`, package commit
-  `6af3edac`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V195.md`, selector
-  `--replace-region
-  src/atomzero/doc_memory.py:DocMemory.search:lines:1647:1650` (complete `if`
-  block). Verified locally: `gate_loop --validate` `verdict: ok` (base hidden
-  1 failed / 4 passed, reference hidden 5 passed), selector span
-  `(1647, 1650)`, targeted `tests/test_doc_memory.py` **49 passed**.
-  Contract: `search(kind="document")` must apply the document filter before
-  the FTS candidate limit so docs are returned behind many teacher notes,
-  preserving teacher filtering and legacy docs without `doc_meta`. Next: run
-  on fresh Colab T4 via main Chrome `tools.browse.*` (inject HF token, Run
-  all + confirm Run anyway, wait `HEALTH {"ok":true}`, add cloudflared QUIC
-  tunnel cell `http://127.0.0.1:8000`, `/health` 200, then
-  `research/unattended_loop.py --gates cava_selfmaint_v195 --url
-  <tunnel>/generate --threshold 0 --max-failures 2 --out
-  tmp/unattended_v195.json`); after result write RESULT, tally 94/173 or
-  95/173, apply `data/cava_selfmaint_v195/reference_patch.py` to
-  `src/atomzero/doc_memory.py` + hidden tests in `tests/test_doc_memory.py`
-  (49 -> 54 tests), cleanup (`Runtime` -> `Disconnect and delete runtime` ->
-  `Yes`; expect `Reconnect T4`, wait tunnel HTTP 530, close tab), commit.
-- **Backup candidate for v196 (temp
-  `C:\Users\biris\AppData\Local\Temp\opencode\v195_audit`):**
-  `timeline.extract_timeline(source=...)` only scans the first 5000 global
-  chunks; source-specific evidence fallback needed (same pattern as fixed
-  relations), selector `--replace-region
+- `v195` (`doc_memory_kind_document_filter`, base `54354964`, package
+  commit `6af3edac`) failed **0/1** on a fresh Colab T4 endpoint
+  (`https://meetings-fax-opposed-pink.trycloudflare.com`, task 324.8 s,
+  calls 3, edits 2, `diff_lines: 0`). Both model/repair returned fence-only
+  empty region blocks (`ValueError: empty region block`); baseline/final
+  hidden `4 passed / 1 failed`. Reference fix (SQL document-kind filter
+  including legacy sources without doc_meta) applied to
+  `src/atomzero/doc_memory.py`; 5 hidden tests added to
+  `tests/test_doc_memory.py` (**54 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V195.md`. Task consumed; no capability
+  claim.
+- **Queue: empty of packaged unrun gates.** Next is backup candidate v196
+  timeline long-source scan (temp
+  `C:\Users\biris\AppData\Local\Temp\opencode\v195_audit`):
+  selector `--replace-region
   src/atomzero/timeline.py:extract_timeline:lines:58:60`,
   `reference_patch_timeline.py`, hidden `test_timeline_long.py` (base
-  1 failed / 3 passed, fixed 4 passed; targeted timeline+doc_memory+real_issue
-  186 passed). Needs new base + prereg + validate.
+  1 failed / 3 passed, fixed 4 passed; targeted timeline + doc_memory +
+  real_issue 186 passed). Package against current HEAD after v195 fix
+  commit, prereg, validate, fresh Colab T4 run.
 - **Endpoint cleanup:** all Colab runtimes deleted/disconnected
-  (`Reconnect T4` shown); v194 tunnel verified HTTP 530 and tab closed
-  (`tabs: []`); local GPU idle (JEPA LexChannel subagent finished negative;
-  CPU semantic benchmark finished negative). Full suite after v194 fix:
-  **3471 passed** (582.95 s); targeted after v194 fix
-  `tests/test_memory_ledger.py` **19 passed**.
+  (`Reconnect T4` shown); v195 tunnel verified HTTP 530 and tab closed
+  (`tabs: []`); no local GPU job running. Full suite after v194 fix:
+  **3471 passed** (582.95 s); targeted after v195 fix
+  `tests/test_doc_memory.py` **54 passed**; run full suite after v195 fix
+  next.
 - **JEPA state:** title-free paraphrase probe recorded in `docs/JEPA.md`
   (commit `53bb7791`). New controlled experiment (temp
   `train_jepa_titlefree.py`, checkpoint `jepa_titlefree_dim256_800.pt`,
