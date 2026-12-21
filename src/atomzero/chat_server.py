@@ -228,9 +228,12 @@ def resolve_adapter(adapter: str,
     path = Path(active_file)
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         return ""
-    return str(payload.get("path", ""))
+    if not isinstance(payload, dict):
+        return ""
+    value = payload.get("path", "")
+    return value if isinstance(value, str) else ""
 
 
 PAGE = """<!doctype html><meta charset="utf-8">
