@@ -753,25 +753,54 @@
   targeted both **19 passed** (8 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V252.md`. Task consumed; no capability
   claim.
-- **Queue: empty from audit round 14; all v250-v252 gates consumed.** Audit
-  round 15 (`v253_audit`, CPU subagent) running; package its verified
-  candidates as v253+ on a fresh Colab T4 next.
-- **Background active:** no Colab runtime active; no Colab tabs open (v252
-  runtime deleted on tab `356145915`, tunnel HTTP 530, tab closed). Cumulative
-  full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
-  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); **v250-v252
-  fixes: 4019 passed** (601.12 s; `tmp/full_tests_after_v252.log`). Targeted after v218
-  fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
-  v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
-  v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
-  v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**,
-  v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19** passed.
-  JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft
-  integrated parent commit `59ebb90`; docs
-  `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 14 completed
-  (v250-v252 packaged + validated, commit `44e8fc98`); audit round 15
-  (`v253_audit`, CPU subagent) running.
+- **Queue: three packaged + validated + unrun gates (v253-v255).** From audit
+  round 15 (temp `v253_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v253` `experts_hash_newline_accept`, base `cd4bdc8e`, package commit
+    `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V253.md`, selector
+    `--replace-region
+    src/atomzero/experts.py:ExpertManifest.validate:lines:82:85` (4 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 4 passed,
+    reference hidden 10 passed, selector `(82, 85)`, targeted
+    `tests/test_experts.py` **18 passed**. Contract: reject
+    base_sha256/adapter_sha256 with trailing newline via fullmatch; preserve
+    valid/short/slug/digest/publish/verify behavior.
+  - `v254` `scoreboard_load_jsonl_separators`, base `cd4bdc8e`, package commit
+    `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V254.md`, selector
+    `--replace-region
+    src/atomzero/scoreboard.py:load_jsonl:lines:320:323` (4 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 4 passed,
+    reference hidden 9 passed, selector `(320, 323)`, targeted
+    `tests/test_scoreboard.py` **52 passed**. Contract: split JSONL records on
+    actual LF newlines only, preserve U+2028/U+2029/U+0085 in strings/keys and
+    missing/blank/CRLF/malformed controls.
+  - `v255` `verifier_generate_samples_guard`, base `cd4bdc8e`, package commit
+    `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V255.md`, selector
+    `--replace-region
+    src/atomzero/verifier_pipeline.py:generate_candidates:lines:167:168` (2
+    lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 4
+    passed, reference hidden 9 passed, selector `(167, 168)`, targeted
+    `tests/test_verifier_pipeline.py` **18 passed**. Contract: reject bool /
+    non-integer / string / None / negative samples with ValueError before any
+    `_generate` call, preserve valid int samples (0 greedy control).
+  - Hidden tests for v253-v255: place in separate files if any name collision
+    (v253 `_manifest`, v254 load_jsonl import, v255 `_install_fake`) or append
+    as appropriate after run.
+- **Background active:** fresh Colab T4 loading next for v253 (tab not yet
+  opened at this doc update). Cumulative full suites: v241-v243 fixes **3950
+  passed** (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249
+  fixes: 3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s).
+  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
+  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
+  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
+  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
+  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
+  v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
+  v252 **19** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
+  idle. Streamft integrated parent commit `59ebb90`; docs
+  `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 15 completed
+  (v253-v255 packaged + validated, commit `2404d861`); Streamft audit round 2
+  (`streamft_audit2`, CPU subagent) running.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
