@@ -1,5 +1,9 @@
 # Continue here - 2026-12-20 session state
 
+> **End-of-day handoff (2026-12-22):** `docs/HANDOFF_2026-12-22.md` has the
+> exact pending jobs, next steps and commands. Current tally: **120/251**; HEAD
+> `41793ea1`; pending full pytest expected 4243 + audit 22 + streamft audit 6.
+
 ## Current state (2026-12-20, active session)
 - **Gate tally: 120/251.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
