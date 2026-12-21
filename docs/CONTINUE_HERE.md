@@ -875,10 +875,10 @@
   `18954971`; all 9 runs complete -> all gates false **NO-GO** recorded branch
   commits `12be3c32` (`docs/JEPA_ROUND6.md`,
   `research/results/jepa_round6_summary.json`), lr3 exploratory + per-step
-  diagnostics `bd2e3f04`/`cb8871f5`. Streamft audit rounds 2-4 integrated
-  parent commits `7639963`, `919d31d`, `6c66f0d`; all streamft tests **213
-  passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`; Streamft
-  audit round 5 (`streamft_audit5`) running. Audit round 17 completed
+  diagnostics `bd2e3f04`/`cb8871f5`. Streamft audit rounds 2-5 integrated
+  parent commits `7639963`, `919d31d`, `6c66f0d`, `013674b`; all streamft tests
+  **242 passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`;
+  Streamft audit round 5 completed. Audit round 17 completed
   (v259-v261 packaged + validated, commit `4bccd519`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
