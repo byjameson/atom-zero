@@ -611,21 +611,28 @@
     `tests/test_reliability.py` **40 passed** (audit combined fixed copy 60
     passed). Contract: compute source/totals status from the same rounded
     support_ratio reported, preserving exact threshold/weighted-weak/filtering.
-  - Streamft audit completed in temp `streamft_audit` (subagent
-    `ses_d6a4434cfffeC7kn4X710wVW3Y`): 23 hidden tests pass on fixed copy,
-    18 existing streamft files 103 passed; patch/hidden tests ready for parent
-    repo integration later.
-- **Background active:** fresh Colab T4 tab `356145880` ready for v238
-  (`HEALTH ok`). Cumulative full suite through v223-v225: **3803 passed**
-  (651.14 s); through v226-v228: **3830 passed** (641.55 s); through
-  v229-v231: **3855 passed** (586.62 s); **full suite after v232-v237 fixes:
-  3909 passed** (609.92 s). Targeted after v218
+  - Streamft audit **integrated in parent repo** (temp `streamft_audit`,
+    subagent `ses_d6a4434cfffeC7kn4X710wVW3Y`): parent commit `59ebb90`
+    (`streamft: reject invalid chunk/loss_chunk and negative/bool token
+    limits`) touching `streamft/evals.py`, `spiking_cli.py`, `spiking_ingest.py`,
+    `stream_quant_lora.py`, `stream_train.py` + `tests/test_streamft_bounds_limits.py`;
+    hidden tests **23 passed**, 18 streamft test files **126 passed** (103 old
+    +23 hidden), spiking regression **20 passed**; `streamft/tmp/` left
+    untracked/unstaged.
+- **Background active:** **v238 running** on Colab T4 tab `356145880`
+  (endpoint `https://pet-chairman-adipex-vcr.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_2993917d8001qJpThe2IC21rVf`, log
+  `tmp/unattended_v238.log`). Cumulative full suite through v223-v225:
+  **3803 passed** (651.14 s); through v226-v228: **3830 passed** (641.55 s);
+  through v229-v231: **3855 passed** (586.62 s); **full suite after
+  v232-v237 fixes: 3909 passed** (609.92 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
   **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
   v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234
   **13**, v235 **14**, v236 **45**, v237 **17** passed. JEPA round5 completed
   NO-GO (`docs/JEPA.md`); local GPU idle. Audit round 10 completed; Streamft
-  audit completed (not yet integrated).
+  integrated (parent `59ebb90`); audit round 11 running (`v241_audit`, subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
