@@ -712,11 +712,10 @@
     only None or non-bool finite numeric in [0,1], rejecting bool/string/
     non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
     and other constructor checks.
-- **Background active:** no Colab runtime active; no Colab tabs open (v246
-  runtime deleted, tunnel HTTP 530, tab `356145900` closed). Cumulative full
-  suites: v241-v243 fixes **3950 passed** (597.16 s); full suite after
-  v244-v246 fixes running (`tmp/full_tests_after_v246.log`, shell
-  `sh_299885703001Yjhs37qFCwT1l1`, expected 3972 passed). Targeted after v218
+- **Background active:** fresh Colab T4 tab `356145904` loading for v247
+  (connected, token injected, Run all confirmed; last check 17 `URLError`).
+  Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
+  **v244-v246 fixes: 3972 passed** (587.38 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
