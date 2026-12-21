@@ -225,6 +225,26 @@ def _validated_result(result) -> tuple[str, str, bool, dict]:
     if verified != (status == VERIFIED):
         raise ValueError("result.verified does not match status")
     counts = _event_counts(result)
+    if status == EMPTY and (
+            counts["claim_count"] or counts["conflict_count"]
+            or counts["source_count"]):
+        raise ValueError(
+            "an empty result cannot carry claims, conflicts or sources")
+    if status == CONFLICTED and (
+            not counts["conflict_count"] or not counts["claim_count"]):
+        raise ValueError(
+            "a conflicted result must carry claims and a conflict")
+    if (status == UNVERIFIED and reason == INSUFFICIENT_SUPPORT
+            and not (counts["weak_count"] or counts["unsupported_count"])):
+        raise ValueError(
+            "insufficient_support requires a weak or unsupported claim")
+    if (status == UNVERIFIED and reason == NO_SOURCES
+            and (counts["source_count"] or counts["weak_count"]
+                 or counts["unsupported_count"])):
+        raise ValueError(
+            "no_sources requires supported claims without sources")
+    if status == VERIFIED and not counts["claim_count"]:
+        raise ValueError("a verified result must carry at least one claim")
     if status == VERIFIED and (
             counts["conflict_count"] or counts["weak_count"]
             or counts["unsupported_count"]):

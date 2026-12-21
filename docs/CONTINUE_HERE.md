@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 117/242.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 117/243.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -884,15 +884,20 @@
   `tests/test_audit_invalid_aisc_path.py`; targeted both **16 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V264.md`. Task
   consumed; no capability claim.
-- **Queue: `v265` running on live endpoint; validated gates queued v266-v267.**
-  From audit rounds 18 (`v262_audit`) and 19 (`v265_audit`):
-  - `v265` `teacher_event_status_count_validation`, base `9b66358d`, package
-    commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V265.md`,
-    selector `--replace-region
-    src/atomzero/teacher_verification.py:_validated_result:lines:227:233` (7
-    lines). Validate ok: base hidden 8 failed / 6 passed, reference 14 passed,
-    selector `(227, 233)`, targeted `tests/test_teacher_verification.py` **42
-    passed**. Contract: reject inconsistent result shapes before event.
+- `v265` (`teacher_event_status_count_validation`, base `9b66358d`, package
+  commit `f3660b64`) failed **0/1** on live endpoint
+  `https://unlock-cage-ste-reduces.trycloudflare.com` (task 273.8 s, calls 4,
+  edit steps 2, `diff_lines: 30`, errors `["ValueError: edit produced no
+  change"]`). Edit omitted no_sources weak/unsupported guard -> `9p/5f`;
+  repair added local extraction -> `13 passed / 1 failed`
+  (`test_no_sources_rejects_weak_claim`); repeated repair rejected no-change.
+  Reference fix applied to `src/atomzero/teacher_verification.py`; hidden
+  tests in NEW `tests/test_teacher_event_status_validation.py`; targeted both
+  **56 passed** (14 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V265.md`. Task consumed; no capability
+  claim.
+- **Queue: `v266` running on live endpoint; `v267` validated and unrun.**
+  From audit round 19 (`v265_audit`):
   - `v266` `lora_merge_rank_integer_validation`, base `9b66358d`, package
     commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V266.md`,
     selector `--replace-region
@@ -900,19 +905,19 @@
     Validate ok: base hidden 5 failed / 9 passed, reference 14 passed, selector
     `(940, 949)`, targeted `tests/test_adapter_soup.py` **10 passed**.
     Contract: validate rank integer before loading adapters; preserve valid
-    ranks/None/bounds/mode/empty checks.
+    ranks/None/bounds/mode/empty checks. Hidden fixture `_adapters` -> separate
+    new file.
   - `v267` `drift_huge_int_metric_overflow`, base `9b66358d`, package commit
     `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V267.md`, selector
     `--replace-region src/atomzero/drift.py:compare_profiles:lines:158:169`
     (12 lines). Validate ok: base hidden 6 failed / 6 passed, reference 12
     passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
     Contract: huge ints -> ValueError/CLI error 2 preserving normal checks.
-  - Hidden tests for v265-v267: place in separate files (`_valid_result`,
-    `_adapters`, `_write` collision risk).
-- **Background active:** **v265 running** on Colab T4 tab `356145959`
+    Hidden fixture `_write` -> separate new file.
+- **Background active:** **v266 running** on Colab T4 tab `356145959`
   (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a70c721001D1q8VCT24l1fqJ`, log
-  `tmp/unattended_v265.log`, output `tmp/unattended_v265.json`). Cumulative
+  `/health` 200, background shell `sh_29a75659a001sGdIOeov4Y3lGW`, log
+  `tmp/unattended_v266.log`, output `tmp/unattended_v266.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -927,7 +932,7 @@
   v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
   v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
   v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44**, v262
-  **96**, v263 **58**, v264 **16** passed. JEPA
+  **96**, v263 **58**, v264 **16**, v265 **56** passed. JEPA
   round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
   in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
   `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`
