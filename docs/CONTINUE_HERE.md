@@ -761,8 +761,8 @@
   runtime deleted on tab `356145904` -> reopened tab `356145911`, deleted
   runtime, tunnel HTTP 530, tab closed). Cumulative full suites: v241-v243
   fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
-  (587.38 s); full suite after v247-v249 fixes running (`tmp/full_tests_after_v249.log`,
-  shell `sh_299a72bd50012EpKgKFUQWFipo`, expected 3997).
+  (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s;
+  `tmp/full_tests_after_v249.log`).
   Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
   v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
   v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
