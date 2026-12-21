@@ -785,9 +785,39 @@
   NEW `tests/test_verifier_samples_guard.py`; targeted both **27 passed** (9
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V255.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 15; all v253-v255 gates consumed.** Audit
-  round 16 (`v256_audit`, CPU subagent) running; package its verified
-  candidates as v256+ on a fresh Colab T4 next.
+- **Queue: three packaged + validated + unrun gates (v256-v258).** From audit
+  round 16 (temp `v256_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v256` `chat_human_import_entry_validation`, base `34302722`, package
+    commit `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V256.md`,
+    selector `--replace-region
+    src/atomzero/chat_human.py:ChatHuman.import_memory:lines:259:267` (9
+    lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 4
+    passed, reference hidden 9 passed, selector `(259, 267)`, targeted
+    `tests/test_chat_human.py tests/test_real_issue_regressions.py` **143
+    passed**. Contract: reject non-object entries inside facts/episodes/tasks
+    with ValueError before replacing self.data or writing memory.
+  - `v257` `copy_tool_parse_json_constants`, base `34302722`, package commit
+    `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V257.md`, selector
+    `--replace-region src/atomzero/copy_tool.py:parse_rendered:lines:421:424`
+    (4 lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 5
+    passed, reference hidden 10 passed, selector `(421, 424)`, targeted
+    `tests/test_copy_tool.py` **34 passed**. Contract: reject NaN/Infinity/
+    -Infinity non-standard JSON constants with ValueError while preserving
+    valid JSON, duplicate-key, non-object, malformed and KV/YAML behavior.
+  - `v258` `instruction_single_json_key_parse`, base `34302722`, package commit
+    `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V258.md`, selector
+    `--replace-region
+    src/atomzero/instruction_verifier.py:_parse_json_keys:lines:105:121` (17
+    lines). `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 4
+    passed, reference hidden 10 passed, selector `(105, 121)`, targeted
+    `tests/test_instruction_verifier.py tests/test_verifier_pipeline.py` **95
+    passed**. Contract: parse_check recognizes JSON instructions with a single
+    requested key/field -> ("json_keys", {"keys": [...]}) preserving multi-key
+    and non-JSON behavior.
+  - Hidden tests for v256-v258: place in separate files (v256 `_seeded` +
+    research.chat_human binding, v257 parse_rendered, v258
+    research.instruction_verifier binding collisions).
 - **Background active:** no Colab runtime active; no Colab tabs open (v255
   runtime deleted on tab `356145919`, tunnel HTTP 530, tab closed). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
