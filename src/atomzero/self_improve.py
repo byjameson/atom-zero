@@ -294,7 +294,7 @@ def _run_adapter_curriculum(
     except FileNotFoundError:
         read_reason = "result_missing"
         block["error"] = "curriculum runner did not write its result JSON"
-    except OSError:
+    except (OSError, UnicodeError):
         read_reason = "result_unreadable"
         block["error"] = "curriculum result JSON could not be read"
     else:
