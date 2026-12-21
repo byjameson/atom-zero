@@ -593,7 +593,7 @@ def _load_examples(path: str) -> list[dict]:
     else:
         raw = Path(path).read_text(encoding="utf-8-sig")
     rows = []
-    for number, line in enumerate(raw.splitlines(), start=1):
+    for number, line in enumerate(raw.split("\n"), start=1):
         if not line.strip():
             continue
         try:

@@ -1098,6 +1098,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`evaluation_load_archive_unicode_split`) passed (1/1): **116/238**.
 (`accepted_tools_load_tools_entries`) failed (0/1): **116/239**.
 (`safety_benign_kill_phrase_bypass`) failed (0/1): **116/240**.
+(`adapter_load_examples_unicode_split`) passed (1/1): **117/241**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

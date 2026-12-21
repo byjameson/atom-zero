@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 116/240.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 117/241.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -864,17 +864,17 @@
   search per match); hidden tests in NEW `tests/test_safety_benign_kill_bypass.py`;
   targeted both **96 passed** (10 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V262.md`. Task consumed; no capability claim.
-- **Queue: `v263` running on live endpoint; validated gates queued v264-v267.**
+- `v263` (`adapter_load_examples_unicode_split`, base `b58c7ce2`, package
+  commit `98fd63d4`) **passed 1/1** on live endpoint
+  `https://unlock-cage-ste-reduces.trycloudflare.com` (task 72.1 s, calls 2,
+  edit steps 1, `diff_lines: 13`, errors `[]`). Single edit changed
+  `splitlines()` to `split('\n')`; hidden `12 passed`, no repair. Reference fix
+  applied to `src/atomzero/adapter_candidates.py`; hidden tests in NEW
+  `tests/test_adapter_load_examples_unicode.py`; targeted both **58 passed**
+  (12 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V263.md`. Task
+  consumed; no capability claim.
+- **Queue: `v264` running on live endpoint; validated gates queued v265-v267.**
   From audit rounds 18 (`v262_audit`) and 19 (`v265_audit`):
-  - `v263` `adapter_load_examples_unicode_split`, base `b58c7ce2`, package
-    commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V263.md`,
-    selector `--replace-region
-    src/atomzero/adapter_candidates.py:_load_examples:lines:596:598` (3 lines).
-    Validate ok: base hidden 6 failed / 6 passed, reference 12 passed, selector
-    `(596, 598)`, targeted `tests/test_adapter_candidates.py` **46 passed**.
-    Contract: split JSONL on LF only preserving Unicode separators for files
-    and stdin, preserve BOM/blank/CRLF/no-trailing-newline/malformed/non-object/
-    empty controls.
   - `v264` `audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package
     commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V264.md`,
     selector `--replace-region src/atomzero/audit.py:main:lines:140:158` (19
@@ -903,13 +903,12 @@
     (12 lines). Validate ok: base hidden 6 failed / 6 passed, reference 12
     passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
     Contract: huge ints -> ValueError/CLI error 2 preserving normal checks.
-  - Hidden tests for v263-v267: place in separate files (helper/import collision
-    risk: `_row/_write`, `_run/_missing`, `_valid_result`, `_adapters`,
-    `_write`).
-- **Background active:** **v263 running** on Colab T4 tab `356145959`
+  - Hidden tests for v264-v267: place in separate files (`_run/_missing`,
+    `_valid_result`, `_adapters`, `_write` collision risk).
+- **Background active:** **v264 running** on Colab T4 tab `356145959`
   (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a6d0d94001wyJpZSBb8BAHT3`, log
-  `tmp/unattended_v263.log`, output `tmp/unattended_v263.json`). Cumulative
+  `/health` 200, background shell `sh_29a6e90fb001n1VuI5D7WuViuL`, log
+  `tmp/unattended_v264.log`, output `tmp/unattended_v264.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -924,7 +923,7 @@
   v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
   v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
   v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44**, v262
-  **96** passed. JEPA
+  **96**, v263 **58** passed. JEPA
   round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
   in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
   `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`
