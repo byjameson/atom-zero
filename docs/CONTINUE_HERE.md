@@ -681,7 +681,7 @@
   collision); targeted both **11 passed**; RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V246.md`. Task consumed; no capability
   claim.
-- **Queue: two packaged + validated + unrun gates (v247-v248).** From audit
+- **Queue: three packaged + validated + unrun gates (v247-v249).** From audit
   round 13 (temp `v247_audit`); run sequentially on fresh Colab T4.
   - `v247` `jepa_rerank_hit_aliasing`, base `e917ad8c`, package commit
     `8ac6d485`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V247.md`, selector
@@ -698,20 +698,26 @@
     `--replace-region src/atomzero/transformer.py:generate:lines:95:99` (5
     lines). `gate_loop --validate` `verdict: ok`: base hidden 7 failed / 3
     passed, reference hidden 10 passed, selector `(95, 99)`, targeted
-    `tests/test_transformer_causal.py` **2 passed** (audit combined fixed copy
-    13 passed). Contract: reject bool/non-numeric/non-finite/non-positive
-    repetition_penalty with ValueError before generation; preserve valid
-    outputs/sampling controls/banned_ids/stop.
-  - Remaining audit round 13 candidate unpacked in `v247_audit`:
-    `jepa_rerank_lexical_weight` (`JEPAReranker.__init__` lines 35-42; reject
-    bool/string/non-numeric/non-finite/out-of-range lexical_weight with
-    ValueError, preserve None/finite [0,1]; base 6 failed / 3 passed -> fixed 9
-    passed). Package as v249 if needed.
-- **Background active:** v246 Colab T4 tab `356145900` disconnect/delete
-  verified (output); tunnel HTTP 530 probe + close tab next. Cumulative full
-  suite through v241-v243 fixes: **3950 passed** (597.16 s); full suite after
-  v244-v246 fixes running next (expected 3972). Targeted after v218 fix
-  **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
+    `tests/test_transformer_causal.py` **2 passed**. Contract: reject
+    bool/non-numeric/non-finite/non-positive repetition_penalty with ValueError
+    before generation; preserve valid outputs/sampling controls/banned_ids/
+    stop.
+  - `v249` `jepa_rerank_lexical_weight`, base `11094db4`, package commit
+    `4d6fda66`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V249.md`, selector
+    `--replace-region
+    src/atomzero/jepa_rerank.py:JEPAReranker.__init__:lines:35:42` (8 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 3 passed,
+    reference hidden 9 passed, selector `(35, 42)`, targeted
+    `tests/test_jepa_rerank.py` **9 passed**. Contract: accept lexical_weight
+    only None or non-bool finite numeric in [0,1], rejecting bool/string/
+    non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
+    and other constructor checks.
+- **Background active:** no Colab runtime active; no Colab tabs open (v246
+  runtime deleted, tunnel HTTP 530, tab `356145900` closed). Cumulative full
+  suites: v241-v243 fixes **3950 passed** (597.16 s); full suite after
+  v244-v246 fixes running (`tmp/full_tests_after_v246.log`, shell
+  `sh_299885703001Yjhs37qFCwT1l1`, expected 3972 passed). Targeted after v218
+  fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
@@ -719,7 +725,7 @@
   JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft
   integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 13 completed
-  (v247-v248 packaged, one candidate unpacked).
+  (v247-v249 packaged); no audit active.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
