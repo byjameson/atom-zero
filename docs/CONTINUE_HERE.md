@@ -839,8 +839,10 @@
   passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
   research branch `research/jepa-round6` created at worktree temp
   `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate `18954971`;
-  `asjepa` + `recce` 3-seed runs near chance, `tokenlm` 3-seed running
-  (background shell `sh_29a0d4d77001Q3fAhzWROKZvB2`). Streamft audit rounds 2-4
+  `asjepa`/`recce`/`tokenlm` 3-seed runs complete -> all gates false **NO-GO**
+  recorded branch commit `12be3c32` (`docs/JEPA_ROUND6.md`,
+  `research/results/jepa_round6_summary.json`); post-hoc exploratory lr=3e-3
+  runs running (`sh_29a1b9aae001OgqLfkfQQCEgbw`). Streamft audit rounds 2-4
   integrated parent commits `7639963`, `919d31d`, `6c66f0d`; all streamft tests
   **213 passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit
   round 16 completed (v256-v258 packaged + validated, commit `0f3e7f0c`);
