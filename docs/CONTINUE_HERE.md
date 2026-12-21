@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 111/225.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 111/226.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -694,17 +694,20 @@
   targeted both **15 passed**; RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V247.md`. Task consumed; no capability
   claim.
-- **Queue: two packaged + validated gates (v248 running, v249 unrun).** From
-  audit round 13 (temp `v247_audit`); run sequentially on the live Colab T4.
-  - `v248` `transformer_generate_penalty`, base `8ac6d485`, package commit
-    `3360f347`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V248.md`, selector
-    `--replace-region src/atomzero/transformer.py:generate:lines:95:99` (5
-    lines). `gate_loop --validate` `verdict: ok`: base hidden 7 failed / 3
-    passed, reference hidden 10 passed, selector `(95, 99)`, targeted
-    `tests/test_transformer_causal.py` **2 passed**. Contract: reject
-    bool/non-numeric/non-finite/non-positive repetition_penalty with ValueError
-    before generation; preserve valid outputs/sampling controls/banned_ids/
-    stop.
+- `v248` (`transformer_generate_penalty`, base `8ac6d485`, package commit
+  `3360f347`) failed **0/1** on the live Colab T4 endpoint
+  (`https://yen-miss-leg-helps.trycloudflare.com`, task 301.9 s, calls 3,
+  edit steps 2, `diff_lines: 0`, errors `["ValueError: edit produced no
+  change", "ValueError: edit produced no change"]`). Both edit and repair
+  echoed the original 5-line region block with repeated fence noise; hidden
+  stayed baseline `3 passed / 7 failed`. Reference fix applied to
+  `src/atomzero/transformer.py` (non-bool finite numeric > 0 check raising
+  ValueError before `dev = ...`); hidden tests in NEW
+  `tests/test_transformer_generate_penalty.py`; targeted both **12 passed**
+  (10 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V248.md`. Task
+  consumed; no capability claim.
+- **Queue: `v249` running on live endpoint; no unrun gates left after it.**
+  From audit round 13 (temp `v247_audit`).
   - `v249` `jepa_rerank_lexical_weight`, base `11094db4`, package commit
     `4d6fda66`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V249.md`, selector
     `--replace-region
@@ -714,20 +717,22 @@
     `tests/test_jepa_rerank.py` **9 passed**. Contract: accept lexical_weight
     only None or non-bool finite numeric in [0,1], rejecting bool/string/
     non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
-    and other constructor checks.
-- **Background active:** **v248 running** on Colab T4 tab `356145904`
+    and other constructor checks. Hidden tests define `_embed` -> place in
+    separate new file (e.g. `tests/test_jepa_rerank_lexical_weight.py`).
+- **Background active:** **v249 running** on Colab T4 tab `356145904`
   (endpoint `https://yen-miss-leg-helps.trycloudflare.com`, tunnel `/health`
-  200, background shell `sh_2999a84c40012ELMgtzMwcDsie`, log
-  `tmp/unattended_v248.log`, output `tmp/unattended_v248.json`).
+  200, background shell `sh_2999f89db001iQ45GsobKY2K2J`, log
+  `tmp/unattended_v249.log`, output `tmp/unattended_v249.json`).
   Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
-  **v244-v246 fixes: 3972 passed** (587.38 s). Targeted after v218
+  **v244-v246 fixes: 3972 passed** (587.38 s); full suite after v247-v249
+  fixes pending once v249 closes (expected 3997). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**
-  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
-  Streamft integrated parent commit `59ebb90`; docs
+  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**,
+  v248 **12** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
+  idle. Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 13 completed
   (v247-v249 packaged); audit round 14 (`v250_audit`, CPU subagent
   `ses_d6b3442f1ffejMC3sKPqmbNm0t`) running.

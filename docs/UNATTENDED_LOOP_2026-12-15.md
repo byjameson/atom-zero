@@ -1083,6 +1083,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`trend_load_ledger_separators`) failed (0/1): **111/223**.
 (`hf_chat_history_cap`) failed (0/1): **111/224**.
 (`jepa_rerank_hit_aliasing`) failed (0/1): **111/225**.
+(`transformer_generate_penalty`) failed (0/1): **111/226**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

@@ -92,6 +92,14 @@ def generate(model, tok, prompt: str, max_new: int = 80,
              temperature: float = 0.8, top_k: int = 40,
              repetition_penalty: float = 1.1, banned_ids=(),
              device=None) -> tuple[str, str]:
+    import math
+
+    if (isinstance(repetition_penalty, bool)
+            or not isinstance(repetition_penalty, (int, float))
+            or not math.isfinite(float(repetition_penalty))
+            or repetition_penalty <= 0):
+        raise ValueError(
+            "repetition_penalty must be a finite number greater than 0")
     dev = device or next(model.parameters()).device
     model.eval()
     end_id = tok.token_to_id("<|end|>")
