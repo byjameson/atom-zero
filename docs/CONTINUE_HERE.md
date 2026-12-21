@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 115/235.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 115/236.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -807,46 +807,46 @@
   `tests/test_copy_tool_json_constants.py`; targeted both **44 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V257.md`. Task
   consumed; no capability claim.
-- **Queue: `v258` running on live endpoint; no unrun gates left after it.**
-  From audit round 16 (temp `v256_audit`).
-  - `v258` `instruction_single_json_key_parse`, base `34302722`, package commit
-    `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V258.md`, selector
-    `--replace-region
-    src/atomzero/instruction_verifier.py:_parse_json_keys:lines:105:121` (17
-    lines). `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 4
-    passed, reference hidden 10 passed, selector `(105, 121)`, targeted
-    `tests/test_instruction_verifier.py tests/test_verifier_pipeline.py` **95
-    passed**. Contract: parse_check recognizes JSON instructions with a single
-    requested key/field -> ("json_keys", {"keys": [...]}) preserving multi-key
-    and non-JSON behavior. Hidden tests import atomzero.instruction_verifier
-    -> place in separate new file.
-- **Background active:** **v258 running** on Colab T4 tab `356145934`
-  (endpoint `https://levels-actively-chicago-entertaining.trycloudflare.com`,
-  tunnel `/health` 200, background shell `sh_29a198950001YsAOi9hFTzXaiu`, log
-  `tmp/unattended_v258.log`, output `tmp/unattended_v258.json`). Cumulative
+- `v258` (`instruction_single_json_key_parse`, base `34302722`, package commit
+  `0f3e7f0c`) failed **0/1** on the live Colab T4 endpoint
+  (`https://levels-actively-chicago-entertaining.trycloudflare.com`, task
+  195.8 s, calls 3, edit steps 2, `diff_lines: 0`, errors `["IndentationError:
+  expected an indented block after function definition on line 104
+  (<unknown>, line 111)", ...]`). Both model and repair returned placeholder
+  `# Your replacement code here` fences -> edit/repair rejected
+  IndentationError; hidden stayed baseline `4 passed / 6 failed`. Reference
+  fix applied to `src/atomzero/instruction_verifier.py` (single-key fallback
+  when `_KEY_RUN_RE` empty and prompt mentions json); hidden tests in NEW
+  `tests/test_instruction_single_json_key.py`; targeted both **105 passed**
+  (10 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V258.md`. Task
+  consumed; no capability claim.
+- **Queue: empty from audit round 16; all v256-v258 gates consumed.** Next:
+  full suite after v256-v258 fixes running (expected 4076); launch new audit
+  round for v259+ next.
+- **Background active:** no Colab runtime active; no Colab tabs open (v258
+  runtime deleted on tab `356145934`, tunnel HTTP 530, tab closed). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
-  (615.16 s); full suite after v256-v258 fixes pending once v258 closes
-  (expected 4047+9+10+10 = 4076). Targeted after v218 fix **28**, v219 **22**,
-  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225 **23**,
-  v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**, v231 **73**,
-  v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**, v237 **17**,
-  v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**, v243 **36**,
-  v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**, v249 **24**,
-  v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
-  v256 **152**, v257 **44**
-  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
-  research branch `research/jepa-round6` created at worktree temp
-  `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate `18954971`;
-  `asjepa`/`recce`/`tokenlm` 3-seed runs complete -> all gates false **NO-GO**
-  recorded branch commit `12be3c32` (`docs/JEPA_ROUND6.md`,
-  `research/results/jepa_round6_summary.json`); post-hoc exploratory lr=3e-3
-  runs running (`sh_29a1b9aae001OgqLfkfQQCEgbw`). Streamft audit rounds 2-4
-  integrated parent commits `7639963`, `919d31d`, `6c66f0d`; all streamft tests
-  **213 passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit
-  round 16 completed (v256-v258 packaged + validated, commit `0f3e7f0c`);
-  no audit active.
+  (615.16 s); full suite after v256-v258 fixes running
+  (`tmp/full_tests_after_v258.log`, expected 4047+9+10+10 = 4076). Targeted
+  after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
+  v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
+  v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
+  v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**,
+  v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**,
+  v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
+  v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**
+  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA research branch
+  `research/jepa-round6` created at worktree temp `jepa_round6_wt` from
+  `230799a8`, prereg `8395581f`, aggregate `18954971`; all 9 runs complete ->
+  all gates false **NO-GO** recorded branch commit `12be3c32`
+  (`docs/JEPA_ROUND6.md`, `research/results/jepa_round6_summary.json`);
+  post-hoc exploratory lr=3e-3 runs running (`sh_29a1b9aae001OgqLfkfQQCEgbw`).
+  Streamft audit rounds 2-4 integrated parent commits `7639963`, `919d31d`,
+  `6c66f0d`; all streamft tests **213 passed**; docs
+  `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit round 16 completed
+  (v256-v258 packaged + validated, commit `0f3e7f0c`); no audit active.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

@@ -104,7 +104,11 @@ _KEY_POST_MARKERS = ("as fields", "as keys", "as its fields", "as its keys",
 def _parse_json_keys(low: str) -> dict | None:
     if not re.search(r"\bjson\b|\bkeys?\b|\bfields?\b", low):
         return None
-    for match in _KEY_RUN_RE.finditer(low):
+    matches = list(_KEY_RUN_RE.finditer(low))
+    if not matches and re.search(r"\bjson\b", low):
+        matches = list(re.finditer(
+            r"\b(?:" + "|".join(JSON_KEYS) + r")\b", low))
+    for match in matches:
         start, end = match.span()
         prefix = low[max(0, start - 48):start]
         suffix = low[end:end + 32]

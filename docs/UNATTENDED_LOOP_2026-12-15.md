@@ -1093,6 +1093,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`verifier_generate_samples_guard`) failed (0/1): **114/233**.
 (`chat_human_import_entry_validation`) passed (1/1): **115/234**.
 (`copy_tool_parse_json_constants`) failed (0/1): **115/235**.
+(`instruction_single_json_key_parse`) failed (0/1): **115/236**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
