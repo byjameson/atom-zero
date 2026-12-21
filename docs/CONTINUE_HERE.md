@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 111/226.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 111/227.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -706,36 +706,51 @@
   `tests/test_transformer_generate_penalty.py`; targeted both **12 passed**
   (10 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V248.md`. Task
   consumed; no capability claim.
-- **Queue: `v249` running on live endpoint; no unrun gates left after it.**
-  From audit round 13 (temp `v247_audit`).
-  - `v249` `jepa_rerank_lexical_weight`, base `11094db4`, package commit
-    `4d6fda66`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V249.md`, selector
-    `--replace-region
-    src/atomzero/jepa_rerank.py:JEPAReranker.__init__:lines:35:42` (8 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 3 passed,
-    reference hidden 9 passed, selector `(35, 42)`, targeted
-    `tests/test_jepa_rerank.py` **9 passed**. Contract: accept lexical_weight
-    only None or non-bool finite numeric in [0,1], rejecting bool/string/
-    non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
-    and other constructor checks. Hidden tests define `_embed` -> place in
-    separate new file (e.g. `tests/test_jepa_rerank_lexical_weight.py`).
-- **Background active:** **v249 running** on Colab T4 tab `356145904`
-  (endpoint `https://yen-miss-leg-helps.trycloudflare.com`, tunnel `/health`
-  200, background shell `sh_2999f89db001iQ45GsobKY2K2J`, log
-  `tmp/unattended_v249.log`, output `tmp/unattended_v249.json`).
-  Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
-  **v244-v246 fixes: 3972 passed** (587.38 s); full suite after v247-v249
-  fixes pending once v249 closes (expected 3997). Targeted after v218
-  fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
-  v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
-  v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
-  v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**,
-  v248 **12** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
-  idle. Streamft integrated parent commit `59ebb90`; docs
-  `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 13 completed
-  (v247-v249 packaged); audit round 14 (`v250_audit`, CPU subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`) running.
+- `v249` (`jepa_rerank_lexical_weight`, base `11094db4`, package commit
+  `4d6fda66`) failed **0/1** on the live Colab T4 endpoint
+  (`https://yen-miss-leg-helps.trycloudflare.com`, task 287.3 s, calls 3,
+  edit steps 2, `diff_lines: 0`, errors `["ValueError: empty region block",
+  "ValueError: empty region block"]`). Both edit and repair emitted
+  1,200-char repeated fence noise; hidden stayed baseline `3 passed / 6
+  failed`. Reference fix applied to `src/atomzero/jepa_rerank.py` (guard
+  lexical_weight with bool/type checks); hidden tests in NEW
+  `tests/test_jepa_rerank_lexical_weight.py` (`_embed` collision avoided);
+  targeted `tests/test_jepa_rerank.py`, `test_jepa_rerank_deepcopy.py`,
+  `test_jepa_rerank_lexical_weight.py` **24 passed**; RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V249.md`. Task consumed; no capability
+  claim.
+- **Queue: audit round 14 completed (temp `v250_audit`), 3 verified candidates
+  to package as v250-v252 on fresh Colab T4.**
+  - `v250` `format_router_refusal_precedence`: `src/atomzero/format_router.py:route_format`
+    lines 126-133, selector `--replace-region
+    src/atomzero/format_router.py:route_format:lines:126:133`; base hidden 4
+    failed / 3 passed -> fixed 7 passed; targeted `tests/test_format_router.py`
+    part of 43 passed. Contract: return refusal/safety-filtered replies
+    unchanged before number-only arithmetic.
+  - `v251` `version_diff_split_blocks_separators`: `src/atomzero/version_diff.py:split_blocks`
+    line 38, selector `--replace-region
+    src/atomzero/version_diff.py:split_blocks:lines:38:38`; base hidden 4
+    failed / 3 passed -> fixed 7 passed. Contract: preserve U+2028/U+2029/
+    U+0085 inside blocks, only split on real newlines.
+  - `v252` `hungry_run_hungry_string_topics`: `src/atomzero/hungry.py:run_hungry`
+    lines 173-177, selector `--replace-region
+    src/atomzero/hungry.py:run_hungry:lines:173:177`; base hidden 4 failed /
+    4 passed -> fixed 8 passed. Contract: single string topics treated as one
+    topic, preserve list/tuple/dedup/dry-run/budget behavior.
+- **Background active:** no Colab runtime active; no Colab tabs open (v249
+  runtime deleted on tab `356145904` -> reopened tab `356145911`, deleted
+  runtime, tunnel HTTP 530, tab closed). Cumulative full suites: v241-v243
+  fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
+  (587.38 s); full suite after v247-v249 fixes starting (expected 3997).
+  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
+  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
+  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
+  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
+  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
+  v246 **11**, v247 **15**, v248 **12**, v249 **24** passed. JEPA round5
+  completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft integrated parent
+  commit `59ebb90`; docs `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit
+  round 14 completed (3 verified candidates for v250-v252); packaging next.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

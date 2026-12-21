@@ -32,8 +32,11 @@ class JEPAReranker:
             raise ValueError("window_embed must be callable")
         if query_windows and window_embed is None:
             raise ValueError("query_windows requires window_embed")
-        if lexical_weight is not None and not 0.0 <= float(lexical_weight) <= 1.0:
-            raise ValueError("lexical_weight must be in [0, 1]")
+        if lexical_weight is not None:
+            if (isinstance(lexical_weight, bool)
+                    or not isinstance(lexical_weight, (int, float))
+                    or not 0.0 <= float(lexical_weight) <= 1.0):
+                raise ValueError("lexical_weight must be in [0, 1]")
         self.embed = embed
         self.window_embed = window_embed
         self.title_view = bool(title_view)
