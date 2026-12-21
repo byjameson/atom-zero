@@ -820,9 +820,37 @@
   `tests/test_instruction_single_json_key.py`; targeted both **105 passed**
   (10 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V258.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 16; all v256-v258 gates consumed.** Next:
-  full suite after v256-v258 fixes running (expected 4076); launch new audit
-  round for v259+ next.
+- **Queue: three packaged + validated + unrun gates (v259-v261).** From audit
+  round 17 (temp `v259_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v259` `sandbox_run_tests_temp_home_cleanup`, base `e5bd6176`, package
+    commit `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V259.md`,
+    selector `--replace-region
+    src/atomzero/sandbox.py:run_tests:lines:223:225` (3 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 5 passed,
+    reference hidden 9 passed, selector `(223, 225)`, targeted
+    `tests/test_sandbox.py` **12 passed**. Contract: clean up default
+    `atomzero-sandbox-home-*` temp HOME on success/failure/timeout/invalid
+    worktree, preserve explicit env/summary/fields/sanitized_env ownership.
+  - `v260` `evaluation_load_archive_unicode_split`, base `e5bd6176`, package
+    commit `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V260.md`,
+    selector `--replace-region
+    src/atomzero/evaluation.py:load_archive:lines:263:266` (4 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 6 passed,
+    reference hidden 12 passed, selector `(263, 266)`, targeted
+    `tests/test_evaluation.py` **33 passed**. Contract: split JSONL only on
+    actual LF newlines preserving U+2028/U+2029/U+0085 and
+    missing/blank/CRLF/malformed controls.
+  - `v261` `accepted_tools_load_tools_entries`, base `e5bd6176`, package commit
+    `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V261.md`, selector
+    `--replace-region src/atomzero/accepted_tools.py:load_tools:lines:114:116`
+    (3 lines). `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 7
+    passed, reference hidden 13 passed, selector `(114, 116)`, targeted
+    `tests/test_accepted_tools.py` **19 passed**. Contract: reject non-list
+    tools container and non-object entries with AcceptedToolError preserving
+    valid loading/routing/duplicate/hash/field/top-level checks.
+  - Hidden tests for v259-v261: place in separate files (v259 `home_spy`, v260
+    `_entry/_encode_line/_write_records`, v261 `_entry/_write` collisions).
 - **Background active:** no Colab runtime active; no Colab tabs open (v258
   runtime deleted on tab `356145934`, tunnel HTTP 530, tab closed). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
