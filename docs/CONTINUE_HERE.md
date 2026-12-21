@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 114/233.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 115/234.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -785,18 +785,18 @@
   NEW `tests/test_verifier_samples_guard.py`; targeted both **27 passed** (9
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V255.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v256-v258).** From audit
-  round 16 (temp `v256_audit`, artifacts `reference_patch_{1..3}.py`,
-  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
-  - `v256` `chat_human_import_entry_validation`, base `34302722`, package
-    commit `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V256.md`,
-    selector `--replace-region
-    src/atomzero/chat_human.py:ChatHuman.import_memory:lines:259:267` (9
-    lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 4
-    passed, reference hidden 9 passed, selector `(259, 267)`, targeted
-    `tests/test_chat_human.py tests/test_real_issue_regressions.py` **143
-    passed**. Contract: reject non-object entries inside facts/episodes/tasks
-    with ValueError before replacing self.data or writing memory.
+- `v256` (`chat_human_import_entry_validation`, base `34302722`, package
+  commit `0f3e7f0c`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://levels-actively-chicago-entertaining.trycloudflare.com`, task
+  113.8 s, calls 2, edit steps 1, `diff_lines: 27`, errors `[]`). Single edit
+  rejected non-object entries with `ValueError(f"{key} entries must be
+  objects")` before assignment; hidden `9 passed`, no repair. Reference fix
+  applied to `src/atomzero/chat_human.py`; hidden tests in NEW
+  `tests/test_chat_human_import_memory.py`; targeted both + regressions **152
+  passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V256.md`. Task
+  consumed; no capability claim.
+- **Queue: `v257` running on live endpoint; `v258` validated and unrun.**
+  From audit round 16 (temp `v256_audit`).
   - `v257` `copy_tool_parse_json_constants`, base `34302722`, package commit
     `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V257.md`, selector
     `--replace-region src/atomzero/copy_tool.py:parse_rendered:lines:421:424`
@@ -815,39 +815,32 @@
     passed**. Contract: parse_check recognizes JSON instructions with a single
     requested key/field -> ("json_keys", {"keys": [...]}) preserving multi-key
     and non-JSON behavior.
-  - Hidden tests for v256-v258: place in separate files (v256 `_seeded` +
-    research.chat_human binding, v257 parse_rendered, v258
-    research.instruction_verifier binding collisions).
-- **Background active:** no Colab runtime active; no Colab tabs open (v255
-  runtime deleted on tab `356145919`, tunnel HTTP 530, tab closed). Cumulative
+  - Hidden tests for v257-v258: place in separate files (v257 `parse_rendered`,
+    v258 `research.instruction_verifier` binding collision).
+- **Background active:** **v257 running** on Colab T4 tab `356145934`
+  (endpoint `https://levels-actively-chicago-entertaining.trycloudflare.com`,
+  tunnel `/health` 200, background shell `sh_29a16e3dc0011tyDJgpGUkULTJ`, log
+  `tmp/unattended_v257.log`, output `tmp/unattended_v257.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
-  (615.16 s; `tmp/full_tests_after_v255.log`). Targeted after v218 fix **28**,
-  v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
-  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
-  v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**,
-  v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**,
-  v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**,
-  v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**,
-  v255 **27** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
-  idle. Streamft audit round 2 integrated parent commit `7639963` (targeted 54
-  passed, all streamft **157 passed**); docs
-  `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`. Streamft audit round 3
-  integrated parent commit `919d31d` (grow_width module preservation +
-  scale_dim, verify bounds, merge adapter load errors; 33 new tests passed,
-  all streamft **190 passed**); docs
-  `docs/RESULT_STREAMFT_AUDIT3_2026-12-21.md`. Streamft audit round 4
-  integrated parent commit `6c66f0d` (review unknown doc ids, evaluate_bpb
-  empty tokens, quantize_adapter bits/group validation; 23 new tests passed,
-  all streamft **213 passed**); docs
-  `docs/RESULT_STREAMFT_AUDIT4_2026-12-21.md`. Audit round 15 completed
-  (v253-v255 packaged + validated, commit `2404d861`); audit round 16
-  (`v256_audit`, CPU subagent) running. JEPA research branch
-  `research/jepa-round6` created from `230799a8` in separate worktree
-  (`C:\Users\biris\AppData\Local\Temp\opencode\jepa_round6_wt`);
-  prereg/code committed `8395581f`, aggregate `18954971`; asjepa 3-seed
-  training running.
+  (615.16 s); full suite after v256-v258 fixes pending once v258 closes
+  (expected 4047+9+10+10 = 4076). Targeted after v218 fix **28**, v219 **22**,
+  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225 **23**,
+  v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**, v231 **73**,
+  v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**, v237 **17**,
+  v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**, v243 **36**,
+  v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**, v249 **24**,
+  v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
+  v256 **152** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
+  research branch `research/jepa-round6` created at worktree temp
+  `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate `18954971`;
+  `asjepa` + `recce` 3-seed runs near chance, `tokenlm` 3-seed running
+  (background shell `sh_29a0d4d77001Q3fAhzWROKZvB2`). Streamft audit rounds 2-4
+  integrated parent commits `7639963`, `919d31d`, `6c66f0d`; all streamft tests
+  **213 passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit
+  round 16 completed (v256-v258 packaged + validated, commit `0f3e7f0c`);
+  no audit active.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

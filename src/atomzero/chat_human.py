@@ -263,8 +263,9 @@ class ChatHuman:
                 raise ValueError(f"{key} must be a list")
             if len(rows) > limit:
                 raise ValueError(f"{key} is too large")
-            clean[key] = [copy.deepcopy(row) for row in rows
-                          if isinstance(row, dict)]
+            if any(not isinstance(row, dict) for row in rows):
+                raise ValueError(f"{key} entries must be objects")
+            clean[key] = [copy.deepcopy(row) for row in rows]
         try:
             clean["next_task"] = max(1, int(data.get("next_task", 1)))
         except (TypeError, ValueError):
