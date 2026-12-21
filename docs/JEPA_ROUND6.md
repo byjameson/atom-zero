@@ -81,3 +81,10 @@ whether the optimization failure was lr-limited:
 Higher lr also failed to learn the input mapping; this does not change the
 NO-GO and points to needing a different training signal/curriculum/capacity
 before another pre-registered attempt.
+
+A further 300-step CPU diagnostic (recce, lr 3e-3) showed only step 1
+partially moving (CE 3.56 -> 2.83, accuracy .047 -> .141 on 256 fresh traces)
+while steps 2-6 stayed at the marginal CE (~3.3-3.4), indicating the first
+transition is weakly learnable but compositional state tracking is not being
+acquired at this scale; the fixed-batch overfit result above confirms no
+implementation crash.
