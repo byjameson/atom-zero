@@ -22,12 +22,13 @@
   expect `Reconnect T4`; wait tunnel HTTP 530; close Colab tab `356145854` if
   present; if tab gone but tunnel 200, reopen notebook and delete old runtime);
   commit explicit paths. Queue after v237: empty.
-- **Cumulative full suite after v232-v234 fixes** was running at pause:
-  `tmp/full_tests_after_v234.log`, shell
-  `sh_295bd2f62001mOwYQqFlAdyKZw` (expected 3886 passed; earlier full suites:
-  3830 after v226-v228, 3855 after v229-v231). After v237 closure run another
-  cumulative full suite covering v235-v237 (expected **3909 passed**) and
-  record result.
+- **Cumulative full suite after v232-v234 fixes** (shell
+  `sh_295bd2f62001mOwYQqFlAdyKZw`, log `tmp/full_tests_after_v234.log`)
+  TIMED OUT after 900 s with SIGTERM/exit 143 and no output (likely CPU
+  contention while audits ran at pause); rerun it tomorrow (expected 3886
+  passed). Earlier full suites: 3830 after v226-v228, 3855 after v229-v231.
+  After v237 closure run a cumulative full suite covering v235-v237 (expected
+  **3909 passed**) and record result.
 - **Audit round 10 completed after pause** (subagent
   `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v238_audit`, `REPORT.md` available;
   not yet packaged). Three verified candidates (combined targeted fixed copy
