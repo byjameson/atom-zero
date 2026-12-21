@@ -677,13 +677,12 @@
     Contract: trim interactive history so every backend.chat call receives at
     most 12 messages, preserving latest user turn/alternating roles/prompt
     mode/short conversations/exit/EOF.
-- **Background active:** no Colab runtime active; no Colab tabs open (v243
-  runtime deleted, tunnel HTTP 530, tab `356145892` closed). Cumulative full
-  suites: v223-v225 **3803** (651.14 s); v226-v228 **3830** (641.55 s);
-  v229-v231 **3855** (586.62 s); v232-v237 **3909** (609.92 s); **v238-v240
-  3932 passed** (632.67 s); full suite after v241-v243 fixes running
-  (`tmp/full_tests_after_v243.log`, shell
-  `sh_2996913e10017yAy1mQkr9p8wv`, expected 3950 passed). Targeted after v218
+- **Background active:** fresh Colab T4 tab `356145896` loading for v244
+  (connected, token injected, Run all confirmed; 4 `URLError` so far).
+  Cumulative full suites: v223-v225 **3803** (651.14 s); v226-v228 **3830**
+  (641.55 s); v229-v231 **3855** (586.62 s); v232-v237 **3909** (609.92 s);
+  v238-v240 **3932 passed** (632.67 s); **v241-v243 fixes: 3950 passed**
+  (597.16 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
