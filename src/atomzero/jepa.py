@@ -184,8 +184,16 @@ def ema_update(target: nn.Module, source: nn.Module,
     """Move ``target`` toward ``source`` (an EMA target encoder)."""
     if not 0.0 <= decay <= 1.0:
         raise ValueError("decay must be in [0, 1]")
-    for target_param, source_param in zip(target.parameters(),
-                                         source.parameters()):
+    target_params = list(target.parameters())
+    source_params = list(source.parameters())
+    if len(target_params) != len(source_params):
+        raise ValueError(
+            "target and source must have the same number of parameters")
+    for target_param, source_param in zip(target_params, source_params):
+        if target_param.shape != source_param.shape:
+            raise ValueError(
+                "target and source parameter shapes must match")
+    for target_param, source_param in zip(target_params, source_params):
         target_param.mul_(decay).add_(source_param.detach(), alpha=1 - decay)
 
 
