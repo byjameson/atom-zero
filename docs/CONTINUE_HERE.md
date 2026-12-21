@@ -854,62 +854,92 @@
   `tests/test_accepted_tools_load_entries.py`; targeted both **32 passed**
   (13 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V261.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v262-v264).** From audit
-  round 18 (temp `v262_audit`, artifacts `reference_patch_{1..3}.py`,
-  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+- **Queue: v262 running on live endpoint; validated gates queued v263-v267.**
+  From audit round 18 (`v262_audit`, package commit `98fd63d4`) and audit round
+  19 (`v265_audit`, package commit `f3660b64`); run sequentially on live Colab
+  T4 tab `356145959` endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`.
   - `v262` `safety_benign_kill_phrase_bypass`, base `b58c7ce2`, package commit
     `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V262.md`, selector
     `--replace-region src/atomzero/safety.py:SafetyFilter.check:lines:259:269`
-    (11 lines). `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 6
-    passed, reference hidden 10 passed, selector `(259, 269)`, targeted
-    `tests/test_safety.py` **86 passed**. Contract: benign kill phrase only
-    exempts a violence match at the same start position, preserving direct
-    violence refusals/benign process/filter_reply/other categories.
+    (11 lines). Validate ok: base hidden 4 failed / 6 passed, reference hidden
+    10 passed, selector `(259, 269)`, targeted `tests/test_safety.py` **86
+    passed**. Contract: benign kill phrase exempts only a violence match at
+    same start position; preserve benign process/time, direct refusals,
+    filter_reply, other categories.
   - `v263` `adapter_load_examples_unicode_split`, base `b58c7ce2`, package
     commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V263.md`,
     selector `--replace-region
     src/atomzero/adapter_candidates.py:_load_examples:lines:596:598` (3 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 6 passed,
-    reference hidden 12 passed, selector `(596, 598)`, targeted
-    `tests/test_adapter_candidates.py` **46 passed**. Contract: split JSONL only
-    on LF preserving U+2028/U+2029/U+0085 for files and stdin, keeping BOM/
-    blank/CRLF/no-trailing-newline/malformed/non-object/empty controls.
-  - `v264` `audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package commit
-    `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V264.md`, selector
-    `--replace-region src/atomzero/audit.py:main:lines:140:158` (19 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 6 passed,
-    reference hidden 10 passed, selector `(140, 158)`, targeted
-    `tests/test_audit.py` **6 passed**. Contract: invalid --aisc-path returns
-    stderr input error code 2 in normal/coverage/json modes instead of
-    uncaught SystemExit, preserving resolve_aisc_path/valid/runtime/summary/
-    coverage behavior.
-  - Hidden tests for v262-v264: place in separate files (v262 SafetyFilter
-    import, v263 `_row/_write`, v264 `_run/_missing` collisions risk).
-- **Background active:** fresh Colab T4 loading for v262 (opened next).
-  Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
-  **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed**
-  (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes:
-  4047 passed** (615.16 s); **v256-v258 fixes: 4076 passed** (601.01 s);
-  **v259-v261 fixes: 4110 passed** (633.12 s; `tmp/full_tests_after_v261.log`).
-  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
-  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
-  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
-  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
-  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
-  v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
-  v252 **19**, v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**,
-  v258 **105**, v259 **21**, v260 **45**, v261 **32** passed. JEPA round5
-  completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp
-  worktree from `230799a8`: Round6 prereg `8395581f`, aggregate `18954971`,
-  NO-GO `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code
-  `6427524c` (small mod-8 ring + curriculum, eval SHA `60365e12...`), asjepa
-  and recce 3-seed runs done (both far below gates: depth1 ~.32-.39, depth3
-  ~.14-.17, depth16 ~.13-.18), tokenlm 3-seed running
-  (`sh_29a55c7c3001He9Fu1HOehzuj4`); aggregate after tokenlm. Streamft audit
-  rounds 2-5 integrated parent commits `7639963`, `919d31d`, `6c66f0d`,
+    Validate ok: base hidden 6 failed / 6 passed, reference 12 passed, selector
+    `(596, 598)`, targeted `tests/test_adapter_candidates.py` **46 passed**.
+    Contract: split JSONL on LF only preserving Unicode separators for files
+    and stdin, preserve BOM/blank/CRLF/no-trailing-newline/malformed/non-object/
+    empty controls.
+  - `v264` `audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package
+    commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V264.md`,
+    selector `--replace-region src/atomzero/audit.py:main:lines:140:158` (19
+    lines). Validate ok: base hidden 4 failed / 6 passed, reference 10 passed,
+    selector `(140, 158)`, targeted `tests/test_audit.py` **6 passed**.
+    Contract: invalid --aisc-path returns stderr input error code 2 in
+    normal/coverage/json modes instead of uncaught SystemExit, preserve
+    resolve_aisc_path/valid/runtime/summary/coverage behavior.
+  - `v265` `teacher_event_status_count_validation`, base `9b66358d`, package
+    commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V265.md`,
+    selector `--replace-region
+    src/atomzero/teacher_verification.py:_validated_result:lines:227:233` (7
+    lines). Validate ok: base hidden 8 failed / 6 passed, reference 14 passed,
+    selector `(227, 233)`, targeted `tests/test_teacher_verification.py` **42
+    passed**. Contract: reject inconsistent empty/conflicted/
+    insufficient_support/no_sources/verified result shapes before event.
+  - `v266` `lora_merge_rank_integer_validation`, base `9b66358d`, package
+    commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V266.md`,
+    selector `--replace-region
+    src/atomzero/lora.py:merge_adapter_state_dicts:lines:940:949` (10 lines).
+    Validate ok: base hidden 5 failed / 9 passed, reference 14 passed, selector
+    `(940, 949)`, targeted `tests/test_adapter_soup.py` **10 passed**.
+    Contract: validate rank integer before adapter loading, reject bool/string/
+    non-integral/non-finite floats with AdapterMergeError, preserve valid
+    ranks/None/bounds/mode/empty checks.
+  - `v267` `drift_huge_int_metric_overflow`, base `9b66358d`, package commit
+    `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V267.md`, selector
+    `--replace-region src/atomzero/drift.py:compare_profiles:lines:158:169`
+    (12 lines). Validate ok: base hidden 6 failed / 6 passed, reference 12
+    passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
+    Contract: huge int metrics/threshold/policy convert to ValueError/CLI error
+    2 instead of OverflowError, preserve normal comparisons/alerts/sample sizes/
+    nan/inf checks.
+  - Hidden tests v262-v267: place in separate files to avoid helper/import
+    collisions (`SafetyFilter`, `_row/_write`, `_run/_missing`, `_valid_result`,
+    `_adapters`, `_write`).
+- **Background active:** **v262 running** on Colab T4 tab `356145959`
+  (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_29a69f482001ziG9vqQs8GIK57`, log
+  `tmp/unattended_v262.log`, output `tmp/unattended_v262.json`). Cumulative
+  full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
+  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
+  **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
+  (615.16 s); **v256-v258 fixes: 4076 passed** (601.01 s); **v259-v261 fixes:
+  4110 passed** (633.12 s); full suite after v262-v267 fixes pending (expected
+  4110+10+12+10+14+14+12 = 4182). Targeted after v218 fix **28**, v219 **22**,
+  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225 **23**,
+  v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**, v231 **73**,
+  v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**, v237 **17**,
+  v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**, v243 **36**,
+  v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**, v249 **24**,
+  v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
+  v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
+  v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44** passed. JEPA
+  round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
+  in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
+  `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`
+  (mod-8 curriculum, eval SHA `60365e12...`), all 9 runs complete **NO-GO**
+  (`docs/JEPA_ROUND7.md`, summary `research/results/jepa_round7_summary.json`,
+  branch commit `33e79a98`, lr3 exploratory addendum `9b81af16`; TokenLM depth1/2
+  1.000 vs recurrent near chance; JEPA research paused per bound). Streamft
+  audit rounds 2-5 integrated parent commits `7639963`, `919d31d`, `6c66f0d`,
   `013674b`; all streamft tests **242 passed**; docs
-  `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 18 completed
-  (v262-v264 packaged + validated, commit `98fd63d4`); no audit active.
+  `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 19 completed
+  (v265-v267 packaged + validated, commit `f3660b64`); no audit active.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
