@@ -1107,6 +1107,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`aisc_spec_main_error_exit_overflow`) passed (1/1): **118/247**.
 (`self_improve_curriculum_result_encoding`) failed (0/1): **118/248**.
 (`chat_server_resolve_adapter_metadata`) passed (1/1): **119/249**.
+(`knowledge_graph_clamp_nonfinite_bounds`) passed (1/1): **120/250**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

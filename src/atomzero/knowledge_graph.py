@@ -83,7 +83,7 @@ def extract_entities(text: str) -> list[str]:
 def _clamp(value, low: int, high: int, default: int) -> int:
     try:
         return max(low, min(int(value), high))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
 
 

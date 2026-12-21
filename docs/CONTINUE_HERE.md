@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 119/249.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 120/250.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -964,16 +964,17 @@
   `tests/test_chat_server_resolve_adapter.py`; targeted + new **66 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V271.md`. Task
   consumed; no capability claim.
-- **Queue: `v272` running on live endpoint; `v273` validated and unrun.**
+- `v272` (`knowledge_graph_clamp_nonfinite_bounds`, base `87f1f013`, package
+  commit `21029361`) **passed 1/1** on live endpoint
+  `https://charged-flex-spot-riders.trycloudflare.com` (task 70.1 s, calls 2,
+  edit steps 1, `diff_lines: 13`, errors `[]`). Single edit added OverflowError
+  to _clamp except tuple; hidden `10 passed`, no repair. Reference fix applied
+  to `src/atomzero/knowledge_graph.py`; hidden tests in NEW
+  `tests/test_knowledge_graph_clamp_bounds.py`; targeted both **19 passed** (10
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V272.md`. Task
+  consumed; no capability claim.
+- **Queue: `v273` running on live endpoint; no unrun gates left after it.**
   From audit round 21 (`v271_audit`):
-  - `v272` `knowledge_graph_clamp_nonfinite_bounds`, base `87f1f013`, package
-    commit `21029361`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V272.md`,
-    selector `--replace-region src/atomzero/knowledge_graph.py:_clamp:lines:84:87`
-    (4 lines). Validate ok: base hidden 5 failed / 5 passed, reference 10
-    passed, selector `(84, 87)`, targeted `tests/test_knowledge_graph.py` **9
-    passed**. Contract: inf/-inf bounds fall back to defaults 500/1/80 without
-    OverflowError; preserve finite clamping/graph construction. Hidden
-    `_StubDocs` helpers -> separate file.
   - `v273` `agent_runtime_tag_audit_unicode_digits`, base `87f1f013`, package
     commit `21029361`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V273.md`,
     selector `--replace-region
@@ -983,10 +984,10 @@
     passed**. Contract: tag-audit accepts only int()-parsable decimal digits,
     returning existing error replies for isdigit-only U+00B2/U+00B3/U+2460;
     preserve valid commands/other routes. Hidden `_agent` fixture -> separate.
-- **Background active:** **v272 running** on Colab T4 tab `356145993`
+- **Background active:** **v273 running** on Colab T4 tab `356145993`
   (endpoint `https://charged-flex-spot-riders.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29ab0f06b001G21mJ0KcJ7pOcd`, log
-  `tmp/unattended_v272.log`, output `tmp/unattended_v272.json`); **v268-v270 fixes: 4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`).
+  `/health` 200, background shell `sh_29ab28666001K6Qz7ORj9Z7iWo`, log
+  `tmp/unattended_v273.log`, output `tmp/unattended_v273.json`); **v268-v270 fixes: 4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`).
   Prior v270 cleanup: v270 runtime deleted after tab
   `356145982` vanished, reopened tab deleted runtime, tunnel HTTP 530 check, tab
   closed). Prior v267
@@ -1005,7 +1006,7 @@
   v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
   v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**,
   v259 **21**, v260 **45**, v261 **32**, v262 **96**, v263 **58**, v264 **16**,
-  v265 **56**, v266 **24**, v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66** passed. JEPA round5 completed NO-GO
+  v265 **56**, v266 **24**, v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66**, v272 **19** passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
   Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
   diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs
