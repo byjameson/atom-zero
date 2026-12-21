@@ -828,8 +828,8 @@
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
-  (615.16 s); full suite after v256-v258 fixes running
-  (`tmp/full_tests_after_v258.log`, expected 4047+9+10+10 = 4076). Targeted
+  (615.16 s); **v256-v258 fixes: 4076 passed**
+  (601.01 s; `tmp/full_tests_after_v258.log`). Targeted
   after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
   v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
   v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
@@ -842,7 +842,7 @@
   `230799a8`, prereg `8395581f`, aggregate `18954971`; all 9 runs complete ->
   all gates false **NO-GO** recorded branch commit `12be3c32`
   (`docs/JEPA_ROUND6.md`, `research/results/jepa_round6_summary.json`);
-  post-hoc exploratory lr=3e-3 runs running (`sh_29a1b9aae001OgqLfkfQQCEgbw`).
+  post-hoc exploratory lr=3e-3 runs also constant-majority (recorded branch commit `bd2e3f04`).
   Streamft audit rounds 2-4 integrated parent commits `7639963`, `919d31d`,
   `6c66f0d`; all streamft tests **213 passed**; docs
   `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit round 16 completed
