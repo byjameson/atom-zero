@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 115/237.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 116/238.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -832,17 +832,19 @@
   targeted both **21 passed** (9 hidden; base hidden was 5p/4f per verify);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V259.md`. Task consumed; no
   capability claim.
-- **Queue: `v260` running on live endpoint; `v261` validated and unrun.**
+- `v260` (`evaluation_load_archive_unicode_split`, base `e5bd6176`, package
+  commit `4bccd519`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://palm-commented-wait-atlantic.trycloudflare.com`, task 129.3 s,
+  calls 4, edit steps 1, `diff_lines: 13`, errors `[]`). First edit used
+  `split(b'\n')` on str -> hidden regressed to `1 passed / 11 failed`; repair
+  1 partial `6 passed / 6 failed`; repair 2 `split("\n")` -> hidden `12
+  passed`. Reference fix applied to `src/atomzero/evaluation.py`; hidden tests
+  in NEW `tests/test_evaluation_load_archive_unicode.py`; targeted both **45
+  passed** (12 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V260.md`. Task consumed; no capability
+  claim.
+- **Queue: `v261` running on live endpoint; no unrun gates left after it.**
   From audit round 17 (temp `v259_audit`).
-  - `v260` `evaluation_load_archive_unicode_split`, base `e5bd6176`, package
-    commit `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V260.md`,
-    selector `--replace-region
-    src/atomzero/evaluation.py:load_archive:lines:263:266` (4 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 6 passed,
-    reference hidden 12 passed, selector `(263, 266)`, targeted
-    `tests/test_evaluation.py` **33 passed**. Contract: split JSONL only on
-    actual LF newlines preserving U+2028/U+2029/U+0085 and
-    missing/blank/CRLF/malformed controls.
   - `v261` `accepted_tools_load_tools_entries`, base `e5bd6176`, package commit
     `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V261.md`, selector
     `--replace-region src/atomzero/accepted_tools.py:load_tools:lines:114:116`
@@ -850,13 +852,12 @@
     passed, reference hidden 13 passed, selector `(114, 116)`, targeted
     `tests/test_accepted_tools.py` **19 passed**. Contract: reject non-list
     tools container and non-object entries with AcceptedToolError preserving
-    valid loading/routing/duplicate/hash/field/top-level checks.
-  - Hidden tests for v260-v261: place in separate files (`_entry`,
-    `_encode_line`, `_write_records` collisions).
-- **Background active:** **v260 running** on Colab T4 tab `356145948`
+    valid loading/routing/duplicate/hash/field/top-level checks. Hidden tests
+    define `_entry`/`_write` -> separate new file.
+- **Background active:** **v261 running** on Colab T4 tab `356145948`
   (endpoint `https://palm-commented-wait-atlantic.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a4151440016CNu4yC6oP8fDp`, log
-  `tmp/unattended_v260.log`, output `tmp/unattended_v260.json`). Cumulative
+  `/health` 200, background shell `sh_29a43b7c2001WXqLSoR9PB2Nzv`, log
+  `tmp/unattended_v261.log`, output `tmp/unattended_v261.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -869,7 +870,8 @@
   v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
   v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
   v252 **19**, v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**,
-  v258 **105**, v259 **21** passed. JEPA round5 completed NO-GO
+  v258 **105**, v259 **21**, v260 **45**
+  passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA research branch `research/jepa-round6` created at
   worktree temp `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate
   `18954971`; all 9 runs complete -> all gates false **NO-GO** recorded branch
