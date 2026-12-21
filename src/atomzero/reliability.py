@@ -284,7 +284,7 @@ def summarize(ledger: list[dict], min_observations: int = 1) -> dict:
             continue
         ratio = _support_ratio(row["supported"], row["weak"], row["claims"])
         row["support_ratio"] = round(ratio, 4)
-        row["status"] = _status(ratio)
+        row["status"] = _status(row["support_ratio"])
         sources.append(row)
 
     totals = {
@@ -299,7 +299,7 @@ def summarize(ledger: list[dict], min_observations: int = 1) -> dict:
     total_ratio = _support_ratio(
         totals["supported"], totals["weak"], totals["claims"])
     totals["support_ratio"] = round(total_ratio, 4)
-    totals["status"] = _status(total_ratio)
+    totals["status"] = _status(totals["support_ratio"])
 
     return {
         "sources": sources,

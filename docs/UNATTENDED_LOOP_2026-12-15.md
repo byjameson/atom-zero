@@ -1075,6 +1075,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`normalize_messages_top_level`) failed (0/1): **110/215**.
 (`quickstart_reset_ordering`) failed (0/1): **110/216**.
 (`chat_benign_device_grief`) failed (0/1): **110/217**.
+(`reliability_rounded_status`) failed (0/1): **110/218**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
