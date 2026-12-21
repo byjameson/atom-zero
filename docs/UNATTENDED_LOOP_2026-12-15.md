@@ -1102,6 +1102,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`audit_main_invalid_aisc_path_exit`) failed (0/1): **117/242**.
 (`teacher_event_status_count_validation`) failed (0/1): **117/243**.
 (`lora_merge_rank_integer_validation`) failed (0/1): **117/244**.
+(`drift_huge_int_metric_overflow`) failed (0/1): **117/245**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

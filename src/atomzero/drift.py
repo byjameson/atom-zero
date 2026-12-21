@@ -155,18 +155,25 @@ def compare_profiles(
         if not 0 <= value < float("inf"):
             raise ValueError(f"{name} must be a finite non-negative number")
 
-    old_brier = _number(baseline, "brier")
-    new_brier = _number(current, "brier")
-    old_ece = _number(baseline, "ece")
-    new_ece = _number(current, "ece")
-    old_n = _sample_size(baseline)
-    new_n = _sample_size(current)
-    old_threshold = _threshold(baseline)
-    new_threshold = _threshold(current)
-    old_policy = {key: _policy_number(baseline, key)
-                  for key in POLICY_METRICS}
-    new_policy = {key: _policy_number(current, key)
-                  for key in POLICY_METRICS}
+    try:
+        old_brier = _number(baseline, "brier")
+        new_brier = _number(current, "brier")
+        old_ece = _number(baseline, "ece")
+        new_ece = _number(current, "ece")
+        old_n = _sample_size(baseline)
+        new_n = _sample_size(current)
+        old_threshold = _threshold(baseline)
+        new_threshold = _threshold(current)
+        for threshold in (old_threshold, new_threshold):
+            if threshold is not None:
+                float(threshold)
+        old_policy = {key: _policy_number(baseline, key)
+                      for key in POLICY_METRICS}
+        new_policy = {key: _policy_number(current, key)
+                      for key in POLICY_METRICS}
+    except OverflowError as exc:
+        raise ValueError(
+            "profile metrics must be finite numbers") from exc
     alerts = []
     if new_brier > old_brier + max_brier_increase:
         alerts.append("brier_increased")

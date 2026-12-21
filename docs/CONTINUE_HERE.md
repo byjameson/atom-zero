@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 117/244.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 117/245.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -909,45 +909,46 @@
   **24 passed** (14 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V266.md`. Task consumed; no capability
   claim.
-- **Queue: `v267` running on live endpoint; no unrun gates left after it.**
-  From audit round 19 (`v265_audit`):
-  - `v267` `drift_huge_int_metric_overflow`, base `9b66358d`, package commit
-    `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V267.md`, selector
-    `--replace-region src/atomzero/drift.py:compare_profiles:lines:158:169`
-    (12 lines). Validate ok: base hidden 6 failed / 6 passed, reference 12
-    passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
-    Contract: huge ints -> ValueError/CLI error 2 preserving normal checks.
-    Hidden fixture `_write` -> separate new file.
-- **Background active:** **v267 running** on Colab T4 tab `356145959`
-  (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a7a5439001qZRK82vW31Q2AX`, log
-  `tmp/unattended_v267.log`, output `tmp/unattended_v267.json`). Cumulative
-  full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
-  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
-  **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
-  (615.16 s); **v256-v258 fixes: 4076 passed** (601.01 s); **v259-v261 fixes:
-  4110 passed** (633.12 s); full suite after v262-v267 fixes pending (expected
-  4110+10+12+10+14+14+12 = 4182). Targeted after v218 fix **28**, v219 **22**,
-  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225 **23**,
-  v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**, v231 **73**,
-  v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**, v237 **17**,
-  v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**, v243 **36**,
-  v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**, v249 **24**,
-  v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
-  v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
-  v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44**, v262
-  **96**, v263 **58**, v264 **16**, v265 **56**, v266 **24** passed. JEPA
-  round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
-  in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
-  `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`
-  (mod-8 curriculum, eval SHA `60365e12...`), all 9 runs complete **NO-GO**
-  (`docs/JEPA_ROUND7.md`, summary `research/results/jepa_round7_summary.json`,
-  branch commit `33e79a98`, lr3 exploratory addendum `9b81af16`; TokenLM depth1/2
-  1.000 vs recurrent near chance; JEPA research paused per bound). Streamft
-  audit rounds 2-5 integrated parent commits `7639963`, `919d31d`, `6c66f0d`,
-  `013674b`; all streamft tests **242 passed**; docs
-  `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 19 completed
-  (v265-v267 packaged + validated, commit `f3660b64`); no audit active.
+- `v267` (`drift_huge_int_metric_overflow`, base `9b66358d`, package commit
+  `f3660b64`) failed **0/1** on live endpoint
+  `https://unlock-cage-ste-reduces.trycloudflare.com` (task 287.5 s, calls 4,
+  edit steps 1, `diff_lines: 81`, errors `[]`). Model wrapped each conversion in
+  try/except (ValueError, OverflowError) -> generic `ValueError("finite")`,
+  regressing hidden baseline `6 passed / 6 failed` to `5 passed / 7 failed`;
+  repairs repeated same body. Reference fix applied to `src/atomzero/drift.py`
+  (single OverflowError catch + threshold float conversion); hidden tests in
+  NEW `tests/test_drift_huge_int_validation.py`; targeted both **56 passed**
+  (12 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V267.md`. Task
+  consumed; no capability claim.
+- **Queue: empty from audit round 19; all v262-v267 gates consumed.** Full
+  suite after v262-v267 fixes running (expected 4110+10+12+10+14+14+12 = 4182);
+  audit round 20 (`v268_audit`, CPU subagent) running; package candidates next.
+- **Background active:** no Colab runtime active (v267 runtime deleted on tab
+  `356145959`, reopened tab `356145978` deleted runtime, tunnel HTTP 530 check,
+  tab closed). Cumulative full suites: v241-v243 fixes **3950 passed**
+  (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249 fixes:
+  3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s);
+  **v253-v255 fixes: 4047 passed** (615.16 s); **v256-v258 fixes: 4076 passed**
+  (601.01 s); **v259-v261 fixes: 4110 passed** (633.12 s); full suite after
+  v262-v267 fixes starting (expected 4110+10+12+10+14+14+12 = 4182). Targeted
+  after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
+  v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
+  v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
+  v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**,
+  v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**,
+  v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
+  v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**,
+  v259 **21**, v260 **45**, v261 **32**, v262 **96**, v263 **58**, v264 **16**,
+  v265 **56**, v266 **24**, v267 **56** passed. JEPA round5 completed NO-GO
+  (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
+  Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
+  diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs
+  NO-GO `33e79a98`, lr3 addendum `9b81af16` (`docs/JEPA_ROUND7.md`); JEPA
+  research paused per bound. Streamft audit rounds 2-5 integrated parent commits
+  `7639963`, `919d31d`, `6c66f0d`, `013674b`; all streamft tests **242 passed**;
+  docs `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 19
+  completed (v265-v267 packaged + validated, commit `f3660b64`; v262-v264 commit
+  `98fd63d4`); audit round 20 (`v268_audit`, CPU subagent) running.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
