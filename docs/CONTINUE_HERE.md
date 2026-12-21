@@ -873,10 +873,12 @@
   v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**,
   v255 **27**, v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**,
   v261 **32** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
-  research branch `research/jepa-round6` -> switched to `research/jepa-round7`
-  in temp worktree from `230799a8`; Round6 prereg `8395581f`, aggregate
+  research branch `research/jepa-round7` in temp worktree from `230799a8`
+  (Round6 branch history retained); Round6 prereg `8395581f`, aggregate
   `18954971`, all 9 runs NO-GO `12be3c32`, lr3/per-step diagnostics
-  `bd2e3f04`/`cb8871f5`; Round7 small-ring curriculum script drafting next.
+  `bd2e3f04`/`cb8871f5`; Round7 small-ring curriculum prereg/code committed
+  `6427524c` (`docs/JEPA_ROUND7_PREREG.md`, eval SHA `60365e12...`), asjepa
+  3-seed training running (`sh_29a4c462d001ZsuIojXV67xjBS`).
   Streamft audit rounds 2-5 integrated parent commits `7639963`, `919d31d`,
   `6c66f0d`, `013674b`; all streamft tests **242 passed**; docs
   `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 17 completed
