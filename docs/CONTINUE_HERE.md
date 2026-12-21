@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 117/243.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 117/244.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -896,17 +896,21 @@
   **56 passed** (14 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V265.md`. Task consumed; no capability
   claim.
-- **Queue: `v266` running on live endpoint; `v267` validated and unrun.**
+- `v266` (`lora_merge_rank_integer_validation`, base `9b66358d`, package
+  commit `f3660b64`) failed **0/1** on live endpoint
+  `https://unlock-cage-ste-reduces.trycloudflare.com` (task 294.8 s, calls 4,
+  edit steps 2, `diff_lines: 24`, errors `["ValueError: region block does not
+  parse: invalid syntax (<unknown>, line 1)", "ValueError: empty region
+  block"]`). First edit unparseable; repair still used int(rank) coercion
+  (accepting fractional floats/strings) -> hidden stayed baseline `9 passed / 5
+  failed`; next repair empty fences; final `9 passed / 5 failed`. Reference fix
+  applied to `src/atomzero/lora.py` (float finite/integral + non-int rejection);
+  hidden tests in NEW `tests/test_lora_merge_rank_validation.py`; targeted both
+  **24 passed** (14 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V266.md`. Task consumed; no capability
+  claim.
+- **Queue: `v267` running on live endpoint; no unrun gates left after it.**
   From audit round 19 (`v265_audit`):
-  - `v266` `lora_merge_rank_integer_validation`, base `9b66358d`, package
-    commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V266.md`,
-    selector `--replace-region
-    src/atomzero/lora.py:merge_adapter_state_dicts:lines:940:949` (10 lines).
-    Validate ok: base hidden 5 failed / 9 passed, reference 14 passed, selector
-    `(940, 949)`, targeted `tests/test_adapter_soup.py` **10 passed**.
-    Contract: validate rank integer before loading adapters; preserve valid
-    ranks/None/bounds/mode/empty checks. Hidden fixture `_adapters` -> separate
-    new file.
   - `v267` `drift_huge_int_metric_overflow`, base `9b66358d`, package commit
     `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V267.md`, selector
     `--replace-region src/atomzero/drift.py:compare_profiles:lines:158:169`
@@ -914,10 +918,10 @@
     passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
     Contract: huge ints -> ValueError/CLI error 2 preserving normal checks.
     Hidden fixture `_write` -> separate new file.
-- **Background active:** **v266 running** on Colab T4 tab `356145959`
+- **Background active:** **v267 running** on Colab T4 tab `356145959`
   (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a75659a001sGdIOeov4Y3lGW`, log
-  `tmp/unattended_v266.log`, output `tmp/unattended_v266.json`). Cumulative
+  `/health` 200, background shell `sh_29a7a5439001qZRK82vW31Q2AX`, log
+  `tmp/unattended_v267.log`, output `tmp/unattended_v267.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -932,7 +936,7 @@
   v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
   v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
   v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44**, v262
-  **96**, v263 **58**, v264 **16**, v265 **56** passed. JEPA
+  **96**, v263 **58**, v264 **16**, v265 **56**, v266 **24** passed. JEPA
   round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
   in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
   `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`

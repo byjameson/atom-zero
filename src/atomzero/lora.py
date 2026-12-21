@@ -940,11 +940,14 @@ def merge_adapter_state_dicts(adapters: list[str | Path], weights=None,
     if rank is not None:
         if isinstance(rank, bool):
             raise AdapterMergeError(f"rank must be an integer, got {rank!r}")
-        try:
+        if isinstance(rank, float):
+            if not math.isfinite(rank) or not rank.is_integer():
+                raise AdapterMergeError(
+                    f"rank must be an integer, got {rank!r}")
             rank = int(rank)
-        except (TypeError, ValueError) as exc:
+        elif not isinstance(rank, int):
             raise AdapterMergeError(
-                f"rank must be an integer, got {rank!r}") from exc
+                f"rank must be an integer, got {rank!r}")
         if rank < 1:
             raise AdapterMergeError(f"rank must be >= 1, got {rank}")
     loaded = [load_adapter(path) for path in adapters]
