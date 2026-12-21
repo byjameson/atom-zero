@@ -2085,13 +2085,13 @@ class AgentSession:
                     continue
                 if token == "limit":
                     if (index + 1 >= len(tokens)
-                            or not tokens[index + 1].isdigit()):
+                            or not tokens[index + 1].isdecimal()):
                         error = "Limit filter needs a number."
                         break
                     limit = int(tokens[index + 1])
                     index += 2
                     continue
-                if tokens[index].isdigit():
+                if tokens[index].isdecimal():
                     limit = int(tokens[index])
                     index += 1
                     continue

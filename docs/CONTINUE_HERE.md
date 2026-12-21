@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 120/250.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 120/251.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -973,40 +973,39 @@
   `tests/test_knowledge_graph_clamp_bounds.py`; targeted both **19 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V272.md`. Task
   consumed; no capability claim.
-- **Queue: `v273` running on live endpoint; no unrun gates left after it.**
-  From audit round 21 (`v271_audit`):
-  - `v273` `agent_runtime_tag_audit_unicode_digits`, base `87f1f013`, package
-    commit `21029361`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V273.md`,
-    selector `--replace-region
-    src/atomzero/agent_runtime.py:AgentSession._chat:lines:2086:2097` (12
-    lines). Validate ok: base hidden 5 failed / 5 passed, reference 10 passed,
-    selector `(2086, 2097)`, targeted `tests/test_agent_runtime.py` **56
-    passed**. Contract: tag-audit accepts only int()-parsable decimal digits,
-    returning existing error replies for isdigit-only U+00B2/U+00B3/U+2460;
-    preserve valid commands/other routes. Hidden `_agent` fixture -> separate.
-- **Background active:** **v273 running** on Colab T4 tab `356145993`
-  (endpoint `https://charged-flex-spot-riders.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29ab28666001K6Qz7ORj9Z7iWo`, log
-  `tmp/unattended_v273.log`, output `tmp/unattended_v273.json`); **v268-v270 fixes: 4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`).
-  Prior v270 cleanup: v270 runtime deleted after tab
-  `356145982` vanished, reopened tab deleted runtime, tunnel HTTP 530 check, tab
-  closed). Prior v267
-  cleanup: v267 runtime deleted on tab
-  `356145959`, reopened tab `356145978` deleted runtime, tunnel HTTP 530 check,
-  tab closed). Cumulative full suites: v241-v243 fixes **3950 passed**
-  (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249 fixes:
-  3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s);
-  **v253-v255 fixes: 4047 passed** (615.16 s); **v256-v258 fixes: 4076 passed**
-  (601.01 s); **v259-v261 fixes: 4110 passed** (633.12 s); **v262-v267 fixes: 4182 passed** (622.00 s; `tmp/full_tests_after_v267.log`); **v268-v270 fixes: 4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`). Targeted
-  after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
-  v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
-  v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
-  v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**,
-  v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**,
-  v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
-  v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**,
-  v259 **21**, v260 **45**, v261 **32**, v262 **96**, v263 **58**, v264 **16**,
-  v265 **56**, v266 **24**, v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66**, v272 **19** passed. JEPA round5 completed NO-GO
+- `v273` (`agent_runtime_tag_audit_unicode_digits`, base `87f1f013`, package
+  commit `21029361`) failed **0/1** on live endpoint
+  `https://charged-flex-spot-riders.trycloudflare.com` (task 219.9 s, calls 3,
+  edit steps 2, `diff_lines: 30`, errors `["ValueError: edit produced no
+  change"]`). Edit replaced tag-audit block with try/int only -> hidden
+  improved baseline `5p/5f` to `6p/4f` (valid/keyword limits and trailing-word
+  controls failed); repair same body rejected no change. Reference fix applied
+  to `src/atomzero/agent_runtime.py` (isdecimal checks); hidden tests in NEW
+  `tests/test_agent_runtime_unicode_digits.py`; targeted both **66 passed** (10
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V273.md`. Task
+  consumed; no capability claim.
+- **Queue: empty from audit round 21; all v271-v273 gates consumed.** Full
+  suite after v271-v273 fixes starting (expected 4213+10+10+10 = 4243); audit
+  round 22 (`v274_audit`, CPU subagent) running; package its candidates next.
+- **Background active:** no Colab runtime active (v273 runtime deleted on tab
+  `356145993`, tunnel HTTP 530 verified, tab closed). Cumulative full suites:
+  v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
+  (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); **v250-v252 fixes:
+  4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed** (615.16 s);
+  **v256-v258 fixes: 4076 passed** (601.01 s); **v259-v261 fixes: 4110 passed**
+  (633.12 s); **v262-v267 fixes: 4182 passed** (622.00 s); **v268-v270 fixes:
+  4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`); full suite after
+  v271-v273 fixes starting (expected 4243). Targeted after v218 fix **28**,
+  v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
+  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
+  v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**,
+  v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**,
+  v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**,
+  v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**,
+  v255 **27**, v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**,
+  v261 **32**, v262 **96**, v263 **58**, v264 **16**, v265 **56**, v266 **24**,
+  v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66**, v272 **19**,
+  v273 **66** passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
   Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
   diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs
