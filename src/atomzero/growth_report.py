@@ -32,7 +32,7 @@ def _load_jsonl(path: str) -> list[dict]:
         raw = Path(path).expanduser().read_text(
             encoding="utf-8-sig", errors="replace")
     entries = []
-    for number, line in enumerate(raw.splitlines(), start=1):
+    for number, line in enumerate(raw.split("\n"), start=1):
         if not line.strip():
             continue
         try:

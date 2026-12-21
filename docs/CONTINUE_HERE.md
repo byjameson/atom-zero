@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 110/219.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 110/220.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -626,15 +626,19 @@
   `src/atomzero/doctor.py`; 6 hidden tests appended to `tests/test_doctor.py`
   (**15 passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V241.md`. Task
   consumed; no capability claim.
-- **Queue: `v242` running on live endpoint; `v243` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145888`.
-  - `v242` `growth_report_jsonl_separators`, base `03723249`, package commit
-    `b1a4b72b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V242.md`, selector
-    `--replace-region src/atomzero/growth_report.py:_load_jsonl:lines:35:35`
-    (1 line). `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 2
-    passed, reference hidden 6 passed, selector `(35, 35)`, targeted
-    `tests/test_growth_report.py` **11 passed**. Contract: split only on real
-    newlines so U+2028/U+2029/U+0085 inside JSON strings work, preserving
-    blank/CRLF/BOM/invalid-entry behavior.
+- `v242` (`growth_report_jsonl_separators`, base `03723249`, package commit
+  `b1a4b72b`) failed **0/1** on the live Colab T4 endpoint
+  (`https://thinking-day-inline-head.trycloudflare.com`, task 150.8 s, calls
+  4, edit steps 1, `diff_lines: 22`, errors `[]`). First raw 480 chars
+  included full loop body + `raw.split("
+")` -> hidden regressed baseline `2
+  passed / 4 failed` to `1 passed / 5 failed`; repairs keepends=True/false also
+  `1 passed / 5 failed`; final `1 passed / 5 failed`. Reference fix applied to
+  `src/atomzero/growth_report.py`; 6 hidden tests appended to
+  `tests/test_growth_report.py` (**17 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V242.md`. Task consumed; no capability
+  claim.
+- **Queue: `v243` running on live endpoint; no unrun gates left after it.** Sequential on the same live Colab T4 tab `356145888`.
   - `v243` `jepa_ema_update_shapes`, base `b1a4b72b`, package commit
     `be225770`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V243.md`, selector
     `--replace-region src/atomzero/jepa.py:ema_update:lines:185:189` (5
@@ -644,11 +648,10 @@
     Contract: validate target/source parameter counts and shapes before
     mutating, raising ValueError on mismatch while preserving valid decay
     updates.
-- **Background active:** **v242 running** on the same live Colab T4 tab
+- **Background active:** **v243 running** on the same live Colab T4 tab
   `356145888` (endpoint
   `https://thinking-day-inline-head.trycloudflare.com`, background shell
-  `sh_299571344001ZSl5pODu0u1J4f` completed v241; v242 log
-  `tmp/unattended_v242.log`). Cumulative full suites: through v223-v225
+  `sh_2996226be001OL0StPfsCDh8BD`, log `tmp/unattended_v243.log`). Cumulative full suites: through v223-v225
   **3803 passed** (651.14 s); v226-v228 **3830 passed** (641.55 s); v229-v231
   **3855 passed** (586.62 s); v232-v237 **3909 passed** (609.92 s); **v238-v240
   fixes: 3932 passed** (632.67 s). Targeted after v218 fix **28**, v219
@@ -656,7 +659,7 @@
   v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
   **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241
-  **15** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
+  **15**, v242 **17** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
   Streamft integrated parent commit `59ebb90` + docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 11 completed;
   v243 validated unrun.
