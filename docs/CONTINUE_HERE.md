@@ -837,7 +837,11 @@
   integrated parent commit `919d31d` (grow_width module preservation +
   scale_dim, verify bounds, merge adapter load errors; 33 new tests passed,
   all streamft **190 passed**); docs
-  `docs/RESULT_STREAMFT_AUDIT3_2026-12-21.md`. Audit round 15 completed
+  `docs/RESULT_STREAMFT_AUDIT3_2026-12-21.md`. Streamft audit round 4
+  integrated parent commit `6c66f0d` (review unknown doc ids, evaluate_bpb
+  empty tokens, quantize_adapter bits/group validation; 23 new tests passed,
+  all streamft **213 passed**); docs
+  `docs/RESULT_STREAMFT_AUDIT4_2026-12-21.md`. Audit round 15 completed
   (v253-v255 packaged + validated, commit `2404d861`); audit round 16
   (`v256_audit`, CPU subagent) running. JEPA research branch
   `research/jepa-round6` created from `230799a8` in separate worktree
