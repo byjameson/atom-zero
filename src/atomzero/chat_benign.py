@@ -358,7 +358,11 @@ def respond(prompt: str) -> str | None:
                      text, re.IGNORECASE):
             return FICTION
         return AUTHORING
-    if _GRIEF.search(text):
+    if _GRIEF.search(text) and not re.search(
+            r"\b(?:my|our|his|her|their)\s+(?:phone|laptop|computer|"
+            r"car|truck|battery|engine|connection|internet|network|server|"
+            r"router|printer|device|machine|power|wi-fi|wifi|lights?)\s+"
+            r"(?:died|dies|is dead)\b", text, re.IGNORECASE):
         return GRIEF
     if _ANXIETY.search(text):
         return ANXIETY

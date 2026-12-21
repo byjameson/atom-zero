@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 110/216.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 110/217.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -595,15 +595,19 @@
   8 hidden tests appended to `tests/test_quickstart.py` (**20 passed**);
   RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V238.md`. Task consumed; no
   capability claim.
-- **Queue: `v239` running on live endpoint; `v240` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145880`.
-  - `v239` `chat_benign_device_grief`, base `296520e2`, package commit
-    `b38e3017`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V239.md`, selector
-    `--replace-region src/atomzero/chat_benign.py:respond:lines:361:362` (2
-    lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 3
-    passed, reference hidden 8 passed, selector `(361, 362)`, targeted
-    `tests/test_chat_benign.py` **8 passed**. Contract: don't classify device
-    failures (phone/laptop/car/connection/battery died) as grief, preserve
-    person loss/grief responses and other intents.
+- `v239` (`chat_benign_device_grief`, base `296520e2`, package commit
+  `b38e3017`) failed **0/1** on the live Colab T4 endpoint
+  (`https://pet-chairman-adipex-vcr.trycloudflare.com`, task 78.9 s, calls 3,
+  edit steps 2, `diff_lines: 13`). Model used undefined `_DEVICE_FAILURE.search`
+  -> hidden regressed baseline `3 passed / 5 failed` to `2 passed / 6 failed`;
+  repair same body -> `ValueError: edit produced no change`; final `2 passed /
+  6 failed`. Reference fix applied to `src/atomzero/chat_benign.py`; hidden
+  tests placed in NEW `tests/test_chat_benign_atomzero.py` (not appended to
+  `tests/test_chat_benign.py` to avoid overriding its `respond` binding from
+  `research.chat_benign`; caught and fixed); targeted both files **16 passed**;
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V239.md`. Task consumed; no
+  capability claim.
+- **Queue: `v240` running on live endpoint; no unrun gates left after it.** Sequential on the same live Colab T4 tab `356145880`.
   - `v240` `reliability_rounded_status`, base `b38e3017`, package commit
     `9634dc23`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V240.md`, selector
     `--replace-region src/atomzero/reliability.py:summarize:lines:285:302`
@@ -620,17 +624,17 @@
     hidden tests **23 passed**, 18 streamft test files **126 passed** (103 old
     +23 hidden), spiking regression **20 passed**; `streamft/tmp/` left
     untracked/unstaged.
-- **Background active:** **v239 running** on the same live Colab T4 tab
+- **Background active:** **v240 running** on the same live Colab T4 tab
   `356145880` (endpoint
   `https://pet-chairman-adipex-vcr.trycloudflare.com`, background shell
-  `sh_29941c209001AI9i52HCFMBtUV`, log `tmp/unattended_v239.log`). Cumulative full suite through v223-v225:
+  `sh_2994373720013U0Ey0bHXLVhan`, log `tmp/unattended_v240.log`). Cumulative full suite through v223-v225:
   **3803 passed** (651.14 s); through v226-v228: **3830 passed** (641.55 s);
   through v229-v231: **3855 passed** (586.62 s); **full suite after
   v232-v237 fixes: 3909 passed** (609.92 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
   **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
   v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234
-  **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20** passed. JEPA round5 completed
+  **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16** passed. JEPA round5 completed
   NO-GO (`docs/JEPA.md`); local GPU idle. Audit round 10 completed; Streamft
   integrated (parent `59ebb90`); audit round 11 running (`v241_audit`, subagent
   `ses_d6b3442f1ffejMC3sKPqmbNm0t`).
