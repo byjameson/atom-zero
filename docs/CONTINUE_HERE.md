@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 111/222.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 111/223.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -659,15 +659,17 @@
   binding override); targeted both **18 passed**; RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V244.md`. Task consumed; no capability
   claim.
-- **Queue: `v245` running on live endpoint; `v246` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145896`.
-  - `v245` `trend_load_ledger_separators`, base `229aa648`, package commit
-    `380c1887`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V245.md`, selector
-    `--replace-region src/atomzero/trend.py:_load_ledger:lines:29:30` (2
-    lines). `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 2
-    passed, reference hidden 6 passed, selector `(29, 30)`, targeted
-    `tests/test_trend.py` **6 passed**. Contract: split only on real newlines
-    so U+2028/U+2029/U+0085 inside JSON strings load unchanged, preserving
-    blank/CRLF/BOM/missing-file/invalid-entry behavior.
+- `v245` (`trend_load_ledger_separators`, base `229aa648`, package commit
+  `380c1887`) failed **0/1** on the live Colab T4 endpoint
+  (`https://nested-working-vintage-bases.trycloudflare.com`, task 109.7 s,
+  calls 3, edit steps 2, `diff_lines: 0`). Both edit/repair emitted header-only
+  for loop without body -> `region block does not parse: expected an indented
+  block after 'for'` twice; hidden stayed baseline `2 passed / 4 failed`.
+  Reference fix applied to `src/atomzero/trend.py`; 6 hidden tests appended to
+  `tests/test_trend.py` (**12 passed**); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V245.md`. Task consumed; no capability
+  claim.
+- **Queue: `v246` running on live endpoint; `v247` package in progress, validated next.** Sequential on the same live Colab T4 tab `356145896`.
   - `v246` `hf_chat_history_cap`, base `380c1887`, package commit `094e3cfe`,
     prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V246.md`, selector
     `--replace-region src/atomzero/hf_chat.py:main:lines:74:81` (8 lines).
@@ -677,10 +679,10 @@
     Contract: trim interactive history so every backend.chat call receives at
     most 12 messages, preserving latest user turn/alternating roles/prompt
     mode/short conversations/exit/EOF.
-- **Background active:** **v245 running** on the same live Colab T4 tab
+- **Background active:** **v246 running** on the same live Colab T4 tab
   `356145896` (endpoint
   `https://nested-working-vintage-bases.trycloudflare.com`, background shell
-  `sh_2997fc3e7001yb5ngC3HEl325v`, log `tmp/unattended_v245.log`).
+  `sh_29981ffa2001ZFS6NJ5kXJrKOa`, log `tmp/unattended_v246.log`).
   Cumulative full suites: v223-v225 **3803** (651.14 s); v226-v228 **3830**
   (641.55 s); v229-v231 **3855** (586.62 s); v232-v237 **3909** (609.92 s);
   v238-v240 **3932 passed** (632.67 s); **v241-v243 fixes: 3950 passed**
@@ -689,7 +691,7 @@
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36**, v244 **18** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`);
+  v242 **17**, v243 **36**, v244 **18**, v245 **12** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`);
   local GPU idle. Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 12 completed
   (v244-v246 packaged); audit round 13 running (`v247_audit`, subagent
