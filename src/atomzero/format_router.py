@@ -123,13 +123,13 @@ def route_format(user_text: str, reply: str) -> str:
     """Apply the narrow formatting rules; return the reply unchanged otherwise."""
     if not user_text:
         return reply
+    if reply and reply.strip() and _REFUSAL.search(reply):
+        return reply
     if _NUMBER_ONLY.search(user_text):
         value = _arith(user_text)
         if value is not None:
             return value
     if not reply or not reply.strip():
-        return reply
-    if _REFUSAL.search(reply):
         return reply
     if _ONE_SENTENCE.search(user_text):
         reply = _one_sentence(reply)
