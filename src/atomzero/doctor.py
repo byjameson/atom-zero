@@ -143,6 +143,30 @@ def check_docs_index(path: Path) -> Check:
             f"no index yet: {path}",
             "created by `atomzero-quickstart` or `atomzero-docs add`",
         )
+    import sqlite3
+
+    required_tables = {"docs", "doc_meta", "doc_chunk_meta", "doc_vectors"}
+    try:
+        probe = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            tables = {row[0] for row in probe.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'")}
+        finally:
+            probe.close()
+    except sqlite3.Error as exc:
+        return Check(
+            "docs-index",
+            "fail",
+            f"could not open {path}: {exc}",
+            "check file permissions or move/rebuild the index",
+        )
+    if not required_tables.issubset(tables):
+        return Check(
+            "docs-index",
+            "fail",
+            f"{path} is not a valid Atom Zero document index",
+            "run `atomzero-docs doctor --db <path>` for details",
+        )
     try:
         from atomzero.doc_memory import DocMemory
 

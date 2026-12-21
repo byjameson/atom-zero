@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 110/218.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 110/219.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -617,17 +617,16 @@
   `tests/test_reliability.py` (**47 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V240.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v241-v243).** From audit
-  round 11 (temp `v241_audit`); run sequentially on fresh Colab T4 tab
-  `356145888` loading for v241.
-  - `v241` `doctor_docs_index_mutation`, base `25d3a517`, package commit
-    `bada8a9d`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V241.md`, selector
-    `--replace-region src/atomzero/doctor.py:check_docs_index:lines:146:160`
-    (15 lines). `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 3
-    passed, reference hidden 6 passed, selector `(146, 160)`, targeted
-    `tests/test_doctor.py` **9 passed**. Contract: validate existing index
-    without creating tables/modifying bytes; fail empty/unrelated-SQLite/
-    partial-schema files; preserve ok/fail for valid indexes.
+- `v241` (`doctor_docs_index_mutation`, base `25d3a517`, package commit
+  `bada8a9d`) failed **0/1** on the fresh Colab T4 endpoint
+  (`https://thinking-day-inline-head.trycloudflare.com`, task 297.1 s, calls
+  3, edit steps 2, `diff_lines: 0`). Both edit and repair emitted 1,200 chars
+  fence noise -> `ValueError: empty region block` twice; hidden stayed
+  baseline `3 passed / 3 failed`. Reference fix applied to
+  `src/atomzero/doctor.py`; 6 hidden tests appended to `tests/test_doctor.py`
+  (**15 passed**); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V241.md`. Task
+  consumed; no capability claim.
+- **Queue: `v242` running on live endpoint; `v243` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145888`.
   - `v242` `growth_report_jsonl_separators`, base `03723249`, package commit
     `b1a4b72b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V242.md`, selector
     `--replace-region src/atomzero/growth_report.py:_load_jsonl:lines:35:35`
@@ -645,22 +644,22 @@
     Contract: validate target/source parameter counts and shapes before
     mutating, raising ValueError on mismatch while preserving valid decay
     updates.
-- **Background active:** **v241 running** on Colab T4 tab `356145888`
-  (endpoint `https://thinking-day-inline-head.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_299571344001ZSl5pODu0u1J4f`, log
-  `tmp/unattended_v241.log`). Cumulative full suite through v223-v225: **3803
-  passed** (651.14 s); through v226-v228: **3830 passed** (641.55 s); through
-  v229-v231: **3855 passed** (586.62 s); through v232-v237 fixes: **3909
-  passed** (609.92 s); cumulative full suite after v238-v240 fixes running
-  (`tmp/full_tests_after_v240.log`, shell
-  `sh_29952de2f001OY3cxwbfdZQXsR`, expected 3932 passed). Targeted after v218
-  fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
-  v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229
-  **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
-  v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**
-  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
-  Streamft integrated parent commit `59ebb90`. Audit round 11 completed
-  (v241-v243 packaged); no audit active.
+- **Background active:** **v242 running** on the same live Colab T4 tab
+  `356145888` (endpoint
+  `https://thinking-day-inline-head.trycloudflare.com`, background shell
+  `sh_299571344001ZSl5pODu0u1J4f` completed v241; v242 log
+  `tmp/unattended_v242.log`). Cumulative full suites: through v223-v225
+  **3803 passed** (651.14 s); v226-v228 **3830 passed** (641.55 s); v229-v231
+  **3855 passed** (586.62 s); v232-v237 **3909 passed** (609.92 s); **v238-v240
+  fixes: 3932 passed** (632.67 s). Targeted after v218 fix **28**, v219
+  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
+  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
+  **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
+  v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241
+  **15** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
+  Streamft integrated parent commit `59ebb90` + docs
+  `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 11 completed;
+  v243 validated unrun.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
