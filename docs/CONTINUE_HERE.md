@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 115/236.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 115/237.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -820,18 +820,20 @@
   `tests/test_instruction_single_json_key.py`; targeted both **105 passed**
   (10 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V258.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v259-v261).** From audit
-  round 17 (temp `v259_audit`, artifacts `reference_patch_{1..3}.py`,
-  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
-  - `v259` `sandbox_run_tests_temp_home_cleanup`, base `e5bd6176`, package
-    commit `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V259.md`,
-    selector `--replace-region
-    src/atomzero/sandbox.py:run_tests:lines:223:225` (3 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 5 passed,
-    reference hidden 9 passed, selector `(223, 225)`, targeted
-    `tests/test_sandbox.py` **12 passed**. Contract: clean up default
-    `atomzero-sandbox-home-*` temp HOME on success/failure/timeout/invalid
-    worktree, preserve explicit env/summary/fields/sanitized_env ownership.
+- `v259` (`sandbox_run_tests_temp_home_cleanup`, base `e5bd6176`, package
+  commit `4bccd519`) failed **0/1** on the live Colab T4 endpoint
+  (`https://palm-commented-wait-atlantic.trycloudflare.com`, task 250.7 s,
+  calls 3, edit steps 2, `diff_lines: 17`, errors `["ValueError: edit
+  produced no change"]`). First edit kept inline `sanitized_env` and added
+  post-hoc `result["env"]` rmtree cleanup -> hidden stayed baseline `5 passed
+  / 4 failed`; repair same body rejected no-change. Reference fix applied to
+  `src/atomzero/sandbox.py` (`env=env` so run_command cleans its own default
+  temp home); hidden tests in NEW `tests/test_sandbox_temp_home_cleanup.py`;
+  targeted both **21 passed** (9 hidden; base hidden was 5p/4f per verify);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V259.md`. Task consumed; no
+  capability claim.
+- **Queue: `v260` running on live endpoint; `v261` validated and unrun.**
+  From audit round 17 (temp `v259_audit`).
   - `v260` `evaluation_load_archive_unicode_split`, base `e5bd6176`, package
     commit `4bccd519`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V260.md`,
     selector `--replace-region
@@ -849,32 +851,35 @@
     `tests/test_accepted_tools.py` **19 passed**. Contract: reject non-list
     tools container and non-object entries with AcceptedToolError preserving
     valid loading/routing/duplicate/hash/field/top-level checks.
-  - Hidden tests for v259-v261: place in separate files (v259 `home_spy`, v260
-    `_entry/_encode_line/_write_records`, v261 `_entry/_write` collisions).
-- **Background active:** no Colab runtime active; no Colab tabs open (v258
-  runtime deleted on tab `356145934`, tunnel HTTP 530, tab closed). Cumulative
+  - Hidden tests for v260-v261: place in separate files (`_entry`,
+    `_encode_line`, `_write_records` collisions).
+- **Background active:** **v260 running** on Colab T4 tab `356145948`
+  (endpoint `https://palm-commented-wait-atlantic.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_29a4151440016CNu4yC6oP8fDp`, log
+  `tmp/unattended_v260.log`, output `tmp/unattended_v260.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
-  (615.16 s); **v256-v258 fixes: 4076 passed**
-  (601.01 s; `tmp/full_tests_after_v258.log`). Targeted
-  after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
-  v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
-  v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
-  v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**,
-  v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**,
-  v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
-  v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**
-  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA research branch
-  `research/jepa-round6` created at worktree temp `jepa_round6_wt` from
-  `230799a8`, prereg `8395581f`, aggregate `18954971`; all 9 runs complete ->
-  all gates false **NO-GO** recorded branch commit `12be3c32`
-  (`docs/JEPA_ROUND6.md`, `research/results/jepa_round6_summary.json`);
-  post-hoc exploratory lr=3e-3 runs also constant-majority (recorded branch commit `bd2e3f04`).
-  Streamft audit rounds 2-4 integrated parent commits `7639963`, `919d31d`,
-  `6c66f0d`; all streamft tests **213 passed**; docs
-  `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`. Audit round 16 completed
-  (v256-v258 packaged + validated, commit `0f3e7f0c`); no audit active.
+  (615.16 s); **v256-v258 fixes: 4076 passed** (601.01 s); full suite after
+  v259-v261 fixes pending once v261 closes (expected 4076+9+12+13 = 4110).
+  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
+  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
+  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
+  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
+  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
+  v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
+  v252 **19**, v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**,
+  v258 **105**, v259 **21** passed. JEPA round5 completed NO-GO
+  (`docs/JEPA.md`); JEPA research branch `research/jepa-round6` created at
+  worktree temp `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate
+  `18954971`; all 9 runs complete -> all gates false **NO-GO** recorded branch
+  commits `12be3c32` (`docs/JEPA_ROUND6.md`,
+  `research/results/jepa_round6_summary.json`), lr3 exploratory + per-step
+  diagnostics `bd2e3f04`/`cb8871f5`. Streamft audit rounds 2-4 integrated
+  parent commits `7639963`, `919d31d`, `6c66f0d`; all streamft tests **213
+  passed**; docs `docs/RESULT_STREAMFT_AUDIT2/3/4_2026-12-21.md`; Streamft
+  audit round 5 (`streamft_audit5`) running. Audit round 17 completed
+  (v259-v261 packaged + validated, commit `4bccd519`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

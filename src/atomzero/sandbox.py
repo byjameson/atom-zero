@@ -222,7 +222,7 @@ def run_tests(worktree, *, command=None, timeout: int = 900,
         command = [sys.executable, "-m", "pytest", "tests", "-q"]
     result = run_command(
         command, cwd=workdir, timeout=timeout,
-        env=env if env is not None else sanitized_env(workdir))
+        env=env)
     counts = {"tests_passed": 0, "tests_failed": 0}
     try:
         counts = parse_pytest_summary(result["stdout"])
