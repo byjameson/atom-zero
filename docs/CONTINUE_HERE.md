@@ -615,13 +615,11 @@
     `ses_d6a4434cfffeC7kn4X710wVW3Y`): 23 hidden tests pass on fixed copy,
     18 existing streamft files 103 passed; patch/hidden tests ready for parent
     repo integration later.
-- **Background active:** no Colab runtime active; no Colab tabs open (v237
-  runtime expired after pause; tunnel returned 000; tab `356145876` closed).
-  Cumulative full suite through v223-v225: **3803 passed** (651.14 s);
-  through v226-v228: **3830 passed** (641.55 s); through v229-v231: **3855
-  passed** (586.62 s); full suite after v232-v237 fixes running
-  (`tmp/full_tests_after_v237.log`, shell
-  `sh_299264c7c001Omt7Fzxh1mW0BP`, expected 3909 passed). Targeted after v218
+- **Background active:** fresh Colab T4 tab `356145880` ready for v238
+  (`HEALTH ok`). Cumulative full suite through v223-v225: **3803 passed**
+  (651.14 s); through v226-v228: **3830 passed** (641.55 s); through
+  v229-v231: **3855 passed** (586.62 s); **full suite after v232-v237 fixes:
+  3909 passed** (609.92 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223
   **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
   v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234
