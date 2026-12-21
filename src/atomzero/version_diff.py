@@ -35,7 +35,7 @@ def split_blocks(text: str) -> list[str]:
     blocks = []
     for raw in _BLANK_LINE_RE.split(normalized):
         block = "\n".join(
-            _SPACE_RE.sub(" ", line).strip() for line in raw.splitlines()
+            _SPACE_RE.sub(" ", line).strip() for line in raw.split("\n")
         ).strip()
         if block:
             blocks.append(block)

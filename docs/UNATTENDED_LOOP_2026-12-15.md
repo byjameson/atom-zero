@@ -1086,6 +1086,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`transformer_generate_penalty`) failed (0/1): **111/226**.
 (`jepa_rerank_lexical_weight`) failed (0/1): **111/227**.
 (`format_router_refusal_precedence`) passed (1/1): **112/228**.
+(`version_diff_split_blocks_separators`) failed (0/1): **112/229**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
