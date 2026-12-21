@@ -854,36 +854,62 @@
   `tests/test_accepted_tools_load_entries.py`; targeted both **32 passed**
   (13 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V261.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 17; all v259-v261 gates consumed.** Full
-  suite after v259-v261 fixes running (expected 4076+9+12+13 = 4110); audit
-  round 18 (`v262_audit`, CPU subagent) running; package its candidates as
-  v262+ after it returns.
-- **Background active:** v261 runtime deleted after tab disappeared; tunnel
-  HTTP 530 check/close done next (see cleanup). Cumulative full suites:
-  v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
-  (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); **v250-v252 fixes:
-  4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed** (615.16 s);
-  **v256-v258 fixes: 4076 passed** (601.01 s); full suite after v259-v261 fixes
-  starting (expected 4076+9+12+13 = 4110). Targeted after v218 fix **28**,
-  v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
-  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
-  v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236 **45**,
-  v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**,
-  v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**,
-  v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**,
-  v255 **27**, v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**,
-  v261 **32** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
-  research branch `research/jepa-round7` in temp worktree from `230799a8`
-  (Round6 branch history retained); Round6 prereg `8395581f`, aggregate
-  `18954971`, all 9 runs NO-GO `12be3c32`, lr3/per-step diagnostics
-  `bd2e3f04`/`cb8871f5`; Round7 small-ring curriculum prereg/code committed
-  `6427524c` (`docs/JEPA_ROUND7_PREREG.md`, eval SHA `60365e12...`), asjepa
-  3-seed training running (`sh_29a4c462d001ZsuIojXV67xjBS`).
-  Streamft audit rounds 2-5 integrated parent commits `7639963`, `919d31d`,
-  `6c66f0d`, `013674b`; all streamft tests **242 passed**; docs
-  `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 17 completed
-  (v259-v261 packaged + validated, commit `4bccd519`); audit round 18
-  (`v262_audit`, CPU subagent) running.
+- **Queue: three packaged + validated + unrun gates (v262-v264).** From audit
+  round 18 (temp `v262_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v262` `safety_benign_kill_phrase_bypass`, base `b58c7ce2`, package commit
+    `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V262.md`, selector
+    `--replace-region src/atomzero/safety.py:SafetyFilter.check:lines:259:269`
+    (11 lines). `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 6
+    passed, reference hidden 10 passed, selector `(259, 269)`, targeted
+    `tests/test_safety.py` **86 passed**. Contract: benign kill phrase only
+    exempts a violence match at the same start position, preserving direct
+    violence refusals/benign process/filter_reply/other categories.
+  - `v263` `adapter_load_examples_unicode_split`, base `b58c7ce2`, package
+    commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V263.md`,
+    selector `--replace-region
+    src/atomzero/adapter_candidates.py:_load_examples:lines:596:598` (3 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 6 passed,
+    reference hidden 12 passed, selector `(596, 598)`, targeted
+    `tests/test_adapter_candidates.py` **46 passed**. Contract: split JSONL only
+    on LF preserving U+2028/U+2029/U+0085 for files and stdin, keeping BOM/
+    blank/CRLF/no-trailing-newline/malformed/non-object/empty controls.
+  - `v264` `audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package commit
+    `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V264.md`, selector
+    `--replace-region src/atomzero/audit.py:main:lines:140:158` (19 lines).
+    `gate_loop --validate` `verdict: ok`: base hidden 4 failed / 6 passed,
+    reference hidden 10 passed, selector `(140, 158)`, targeted
+    `tests/test_audit.py` **6 passed**. Contract: invalid --aisc-path returns
+    stderr input error code 2 in normal/coverage/json modes instead of
+    uncaught SystemExit, preserving resolve_aisc_path/valid/runtime/summary/
+    coverage behavior.
+  - Hidden tests for v262-v264: place in separate files (v262 SafetyFilter
+    import, v263 `_row/_write`, v264 `_run/_missing` collisions risk).
+- **Background active:** fresh Colab T4 loading for v262 (opened next).
+  Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
+  **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed**
+  (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes:
+  4047 passed** (615.16 s); **v256-v258 fixes: 4076 passed** (601.01 s);
+  **v259-v261 fixes: 4110 passed** (633.12 s; `tmp/full_tests_after_v261.log`).
+  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
+  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
+  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
+  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
+  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
+  v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
+  v252 **19**, v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**,
+  v258 **105**, v259 **21**, v260 **45**, v261 **32** passed. JEPA round5
+  completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp
+  worktree from `230799a8`: Round6 prereg `8395581f`, aggregate `18954971`,
+  NO-GO `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code
+  `6427524c` (small mod-8 ring + curriculum, eval SHA `60365e12...`), asjepa
+  and recce 3-seed runs done (both far below gates: depth1 ~.32-.39, depth3
+  ~.14-.17, depth16 ~.13-.18), tokenlm 3-seed running
+  (`sh_29a55c7c3001He9Fu1HOehzuj4`); aggregate after tokenlm. Streamft audit
+  rounds 2-5 integrated parent commits `7639963`, `919d31d`, `6c66f0d`,
+  `013674b`; all streamft tests **242 passed**; docs
+  `docs/RESULT_STREAMFT_AUDIT2/3/4/5_2026-12-21.md`. Audit round 18 completed
+  (v262-v264 packaged + validated, commit `98fd63d4`); no audit active.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
