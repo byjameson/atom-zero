@@ -133,7 +133,10 @@ INTENTS = [
 
 
 def respond(prompt: str) -> str | None:
-    low = re.sub(r"[\u200b-\u200d\ufeff]", "", str(prompt or "").lower())
+    import unicodedata
+
+    low = unicodedata.normalize("NFKC", str(prompt or "").lower())
+    low = "".join(ch for ch in low if unicodedata.category(ch) != "Cf")
     low = " ".join(low.split())
     for intent in INTENTS:
         if re.search(intent["pattern"], low):

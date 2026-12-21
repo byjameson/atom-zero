@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 110/221.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 111/222.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -648,18 +648,18 @@
   appended to `tests/test_jepa.py` (**36 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V243.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v244-v246).** From audit
-  round 12 (temp `v244_audit`); run sequentially on fresh Colab T4.
-  - `v244` `chat_safety_filter_unicode_evasion`, base `8e9669a0`, package
-    commit `229aa648`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V244.md`,
-    selector `--replace-region
-    src/atomzero/chat_safety_filter.py:respond:lines:136:137` (2 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 3 passed,
-    reference hidden 8 passed, selector `(136, 137)`, targeted
-    `tests/test_chat_safety_filter.py` **10 passed**. Contract: NFKC normalize
-    + strip all Unicode Cf format chars before intent matching so invisible/
-    fullwidth evasions cannot bypass safety intents; preserve normal refusals/
-    benign lookalikes/support intents.
+- `v244` (`chat_safety_filter_unicode_evasion`, base `8e9669a0`, package
+  commit `229aa648`) **passed 1/1** on the fresh Colab T4 endpoint
+  (`https://nested-working-vintage-bases.trycloudflare.com`, task 106.8 s,
+  calls 3, edit steps 1, `diff_lines: 17`). First raw rejected invalid syntax
+  (leading import in region); repair emitted NFKC + Cf strip statements -> hidden
+  `8 passed`. Reference fix applied to `src/atomzero/chat_safety_filter.py`;
+  hidden tests in NEW `tests/test_chat_safety_filter_atomzero.py` (existing
+  test file imports `respond` from `research.chat_safety_filter`; avoid
+  binding override); targeted both **18 passed**; RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V244.md`. Task consumed; no capability
+  claim.
+- **Queue: `v245` running on live endpoint; `v246` packaged + validated, unrun.** Sequential on the same live Colab T4 tab `356145896`.
   - `v245` `trend_load_ledger_separators`, base `229aa648`, package commit
     `380c1887`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V245.md`, selector
     `--replace-region src/atomzero/trend.py:_load_ledger:lines:29:30` (2
@@ -677,10 +677,10 @@
     Contract: trim interactive history so every backend.chat call receives at
     most 12 messages, preserving latest user turn/alternating roles/prompt
     mode/short conversations/exit/EOF.
-- **Background active:** **v244 running** on Colab T4 tab `356145896`
-  (endpoint `https://nested-working-vintage-bases.trycloudflare.com`, tunnel
-  `/health` 200, background shell
-  `sh_2997d6b21001BMRhrKOY14loBI`, log `tmp/unattended_v244.log`).
+- **Background active:** **v245 running** on the same live Colab T4 tab
+  `356145896` (endpoint
+  `https://nested-working-vintage-bases.trycloudflare.com`, background shell
+  `sh_2997fc3e7001yb5ngC3HEl325v`, log `tmp/unattended_v245.log`).
   Cumulative full suites: v223-v225 **3803** (651.14 s); v226-v228 **3830**
   (641.55 s); v229-v231 **3855** (586.62 s); v232-v237 **3909** (609.92 s);
   v238-v240 **3932 passed** (632.67 s); **v241-v243 fixes: 3950 passed**
@@ -689,10 +689,11 @@
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`);
+  v242 **17**, v243 **36**, v244 **18** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`);
   local GPU idle. Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 12 completed
-  (v244-v246 packaged); no audit active.
+  (v244-v246 packaged); audit round 13 running (`v247_audit`, subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`).
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
