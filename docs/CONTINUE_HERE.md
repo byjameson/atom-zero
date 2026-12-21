@@ -954,7 +954,7 @@
   `tests/test_self_improve_result_encoding.py`; targeted both **51 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V270.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v271-v273).** From audit
+- **Queue: `v271` running on live endpoint; validated gates v272-v273 queued.** From audit
   round 21 (temp `v271_audit`, artifacts `reference_patch_{1..3}.py`,
   `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
   - `v271` `chat_server_resolve_adapter_metadata`, base `87f1f013`, package
@@ -984,8 +984,10 @@
     preserve valid commands/other routes.
   - Hidden tests v271-v273: place in separate files (`_write`, `_StubDocs`,
     `_agent` helper collisions).
-- **Background active:** fresh Colab T4 loading for v271 next; full suite after
-  v268-v270 fixes running (`tmp/full_tests_after_v270.log`, expected 4213).
+- **Background active:** **v271 running** on Colab T4 tab `356145993`
+  (endpoint `https://charged-flex-spot-riders.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_29aaebcd00011j9O173uhJFhVq`, log
+  `tmp/unattended_v271.log`, output `tmp/unattended_v271.json`); **v268-v270 fixes: 4213 passed** (616.81 s; `tmp/full_tests_after_v270.log`).
   Prior v270 cleanup: v270 runtime deleted after tab
   `356145982` vanished, reopened tab deleted runtime, tunnel HTTP 530 check, tab
   closed). Prior v267
