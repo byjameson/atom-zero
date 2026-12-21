@@ -111,8 +111,14 @@ def load_tools(path: str | Path | None = None) -> dict[str, dict]:
     if not isinstance(payload, dict):
         raise AcceptedToolError(
             f"{source}: accepted tools must be a JSON object")
+    entries = payload.get("tools", [])
+    if not isinstance(entries, list):
+        raise AcceptedToolError(f"{source}: tools must be a list")
     tools = {}
-    for item in payload.get("tools", []):
+    for item in entries:
+        if not isinstance(item, dict):
+            raise AcceptedToolError(
+                f"{source}: each tool must be a JSON object")
         tool = _compile(item)
         if tool["function"] in tools:
             raise AcceptedToolError(f"duplicate tool: {tool['function']}")
