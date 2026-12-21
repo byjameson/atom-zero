@@ -72,6 +72,8 @@ def main(argv=None) -> int:
         if text.lower() in {"exit", "quit"}:
             return 0
         messages.append({"role": "user", "content": text})
+        if len(messages) > 11:
+            messages = messages[-11:]
         answer = reply(
             backend, messages, temperature=args.temperature,
             top_p=args.top_p)
