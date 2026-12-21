@@ -171,6 +171,8 @@ def run_hungry(docs, gaps, teacher=None, *, topics=None,
                               str(gap.get("id", "")))
 
     seed_topics = []
+    if isinstance(topics, str):
+        topics = [topics]
     for topic in topics or []:
         value = str(topic or "").strip()
         if value:
