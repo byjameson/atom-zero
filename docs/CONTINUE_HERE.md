@@ -920,9 +920,37 @@
   NEW `tests/test_drift_huge_int_validation.py`; targeted both **56 passed**
   (12 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V267.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 19; all v262-v267 gates consumed.** Full
-  suite after v262-v267 fixes running (expected 4110+10+12+10+14+14+12 = 4182);
-  audit round 20 (`v268_audit`, CPU subagent) running; package candidates next.
+- **Queue: three packaged + validated + unrun gates (v268-v270).** From audit
+  round 20 (temp `v268_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v268` `cava_cancel_permit_memory_query_precedence`, base `dee28784`,
+    package commit `62d57e9b`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V268.md`, selector `--replace-region
+    src/atomzero/cava_agent.py:CavaAgent.respond:lines:101:101` (1 line).
+    Validate ok: base hidden 5 failed / 6 passed, reference hidden 11 passed,
+    selector `(101, 101)`, targeted `tests/test_cava_agent.py` **19 passed**.
+    Contract: skip memory_answer when turn already observed as cancel/permit so
+    it delegates to session/context; preserve active transitions/memory/plain.
+  - `v269` `aisc_spec_main_error_exit_overflow`, base `dee28784`, package
+    commit `62d57e9b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V269.md`,
+    selector `--replace-region src/atomzero/aisc_spec.py:main:lines:314:322`
+    (9 lines). Validate ok: base hidden 5 failed / 5 passed, reference 10
+    passed, selector `(314, 322)`, targeted
+    `tests/test_aisc_spec.py tests/test_aisc_date_order.py
+    tests/test_aisc_date_validation.py` **37 passed**. Contract: return code 2
+    stderr error for invalid profile/date/huge-int metric instead of
+    SystemExit/OverflowError; preserve valid check/write/json.
+  - `v270` `self_improve_curriculum_result_encoding`, base `dee28784`, package
+    commit `62d57e9b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V270.md`,
+    selector `--replace-region
+    src/atomzero/self_improve.py:_run_adapter_curriculum:lines:292:299` (8
+    lines). Validate ok: base hidden 4 failed / 6 passed, reference 10 passed,
+    selector `(292, 299)`, targeted `tests/test_self_improve.py` **41 passed**.
+    Contract: unreadable UTF-8 result JSON -> structured result_unreadable error
+    instead of UnicodeDecodeError; preserve missing/invalid/non-object/
+    failed/threshold/valid-pass behavior.
+  - Hidden tests v268-v270: place in separate files (`_Session/_agent`,
+    `_profile/_write/_run`, `_run` helper collisions).
 - **Background active:** no Colab runtime active (v267 runtime deleted on tab
   `356145959`, reopened tab `356145978` deleted runtime, tunnel HTTP 530 check,
   tab closed). Cumulative full suites: v241-v243 fixes **3950 passed**
