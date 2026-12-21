@@ -66,3 +66,18 @@ a clearly-labeled exploratory diagnosis of optimization (higher lr, longer
 training, curriculum, and train-batch accuracy on fresh samples) for the same
 architecture, or choose a different objective; the dense retrieval JEPA NO-GO
 remains unchanged.
+
+## Post-hoc exploratory addendum (not gating; recorded after outcome)
+
+After the frozen gate outcome, seed 0 `recce` and `asjepa` were retrained with
+`lr=3e-3` (all other settings unchanged: 1500 steps, batch 64, dim 64) to test
+whether the optimization failure was lr-limited:
+
+| model (seed 0, lr 3e-3) | sec | final CE parts | accuracies d4..d32 | collapse (eff rank / energy) |
+|---|---:|---|---|---|
+| recce | 170.0 | CE 3.171 | same constant-majority (.1133/.1035/.0938/.1113/.1113/.1055/.1113) | 11.63 / 0.079 |
+| asjepa | 243.0 | CE 3.192, JEPA .958, SIGReg .057 | same constant-majority | 8.75 / 0.167 |
+
+Higher lr also failed to learn the input mapping; this does not change the
+NO-GO and points to needing a different training signal/curriculum/capacity
+before another pre-registered attempt.
