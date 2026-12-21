@@ -52,3 +52,14 @@ learning-rate limited; see addendum below. Regardless, the pre-registered
 Round7 gates are false and Round7 is recorded as a failed experiment. The
 dense-retrieval JEPA NO-GO (`docs/JEPA.md`) remains unchanged; lexical/BM25
 stays primary.
+
+## Post-hoc exploratory addendum (not gating; recorded after outcome)
+
+Seed 0 `recce` and `asjepa` with `lr=3e-3` (all other settings frozen:
+mod-8, curriculum, 1000 steps) were also run (74.7 s / 99.4 s) and gave the same
+near-chance accuracies (recce depth1 .3867, depth3 .1523, depth16 .1484,
+depth32 .1641; asjepa .3887/.1699/.1484/.1641) with CE ~1.63-1.64. The failure
+is therefore not lr-limited for this recurrent architecture; TokenLM's
+in-distribution depth1/2=1.000 shows the task/prompt format is learnable.
+JEPA research is paused per the Round7 bound; reopen only with a genuinely new
+architecture/objective and a separate pre-registered applied gate.
