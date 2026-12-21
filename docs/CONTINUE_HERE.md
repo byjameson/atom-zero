@@ -677,8 +677,10 @@
     Contract: trim interactive history so every backend.chat call receives at
     most 12 messages, preserving latest user turn/alternating roles/prompt
     mode/short conversations/exit/EOF.
-- **Background active:** fresh Colab T4 tab `356145896` loading for v244
-  (connected, token injected, Run all confirmed; 4 `URLError` so far).
+- **Background active:** **v244 running** on Colab T4 tab `356145896`
+  (endpoint `https://nested-working-vintage-bases.trycloudflare.com`, tunnel
+  `/health` 200, background shell
+  `sh_2997d6b21001BMRhrKOY14loBI`, log `tmp/unattended_v244.log`).
   Cumulative full suites: v223-v225 **3803** (651.14 s); v226-v228 **3830**
   (641.55 s); v229-v231 **3855** (586.62 s); v232-v237 **3909** (609.92 s);
   v238-v240 **3932 passed** (632.67 s); **v241-v243 fixes: 3950 passed**
