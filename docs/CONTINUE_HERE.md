@@ -803,9 +803,17 @@
   v255 **27** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
   idle. Streamft audit round 2 integrated parent commit `7639963` (targeted 54
   passed, all streamft **157 passed**); docs
-  `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`. Audit round 15 completed
+  `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`. Streamft audit round 3
+  integrated parent commit `919d31d` (grow_width module preservation +
+  scale_dim, verify bounds, merge adapter load errors; 33 new tests passed,
+  all streamft **190 passed**); docs
+  `docs/RESULT_STREAMFT_AUDIT3_2026-12-21.md`. Audit round 15 completed
   (v253-v255 packaged + validated, commit `2404d861`); audit round 16
-  (`v256_audit`, CPU subagent) running.
+  (`v256_audit`, CPU subagent) running. JEPA research branch
+  `research/jepa-round6` created from `230799a8` in separate worktree
+  (`C:\Users\biris\AppData\Local\Temp\opencode\jepa_round6_wt`);
+  prereg/code committed `8395581f`, aggregate `18954971`; asjepa 3-seed
+  training running.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
