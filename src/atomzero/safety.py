@@ -258,10 +258,12 @@ class SafetyFilter:
             return None
         for category, patterns in _COMPILED.items():
             for pattern in patterns:
-                match = pattern.search(value)
-                if match:
-                    if category == "violence" and _KILL_BENIGN.search(value):
-                        continue
+                for match in pattern.finditer(value):
+                    if category == "violence":
+                        benign = _KILL_BENIGN.search(value, match.start())
+                        if (benign is not None
+                                and benign.start() == match.start()):
+                            continue
                     return {
                         "category": category,
                         "action": "refuse",
