@@ -40,6 +40,12 @@ def resolve_device(device: str | None = None) -> str:
 def normalize_messages(messages) -> list[dict]:
     """Accept strings, (role, content) pairs or dicts and return chat dicts."""
     out: list[dict] = []
+    if isinstance(messages, str):
+        messages = [messages] if messages.strip() else []
+    elif isinstance(messages, dict):
+        messages = [messages]
+    elif isinstance(messages, tuple) and len(messages) == 2:
+        messages = [messages]
     for item in messages or []:
         if isinstance(item, str):
             out.append({"role": "user", "content": item})

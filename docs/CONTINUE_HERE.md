@@ -1,75 +1,7 @@
-# PAUSED 2026-12-21 (user going to sleep; resume tomorrow)
-
-- **Gate tally: 110/214.** Last committed product fixes through **v236**;
-  latest commit `0bf5fdfc` (v236 gate record). Working tree src/tests clean.
-- **v237 (`normalize_messages_top_level`, base `bf70df25`, package commit
-  `0da76617`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V237.md`, selector
-  `--replace-region src/atomzero/hf_backend.py:normalize_messages:lines:42:43`)
-  FAILED 0/1** (background notification arrived after pause: calls 3, task
-  elapsed 204.9 s, wall 225.8 s; log `tmp/unattended_v237.log`, results
-  `data/cava_selfmaint_v237/results/t1/`); closure NOT yet done. Tally will
-  become **110/215**. On resume:
-  check `tmp/unattended_v237.log` / `data/cava_selfmaint_v237/results/t1/result.json`;
-  if fail -> tally **110/215**, if pass -> **111/215**; apply
-  `data/cava_selfmaint_v237/reference_patch.py --repo .` to
-  `src/atomzero/hf_backend.py`; append 7 hidden tests from
-  `data/cava_selfmaint_v237/hidden/test_t1.py` to `tests/test_hf_backend.py`;
-  run `python -m pytest tests/test_hf_backend.py tests/test_hf_chat.py -q`
-  (pre-hidden targeted 10 passed); write
-  `docs/RESULT_CAVA_AGENT_SELFMAINT_V237.md`; update
-  `docs/UNATTENDED_LOOP_2026-12-15.md` + `docs/CONTINUE_HERE.md`; cleanup
-  Colab runtime (`Runtime` -> Disconnect and delete runtime -> Yes twice;
-  expect `Reconnect T4`; wait tunnel HTTP 530; close Colab tab `356145854` if
-  present; if tab gone but tunnel 200, reopen notebook and delete old runtime);
-  commit explicit paths. Queue after v237: empty.
-- **Cumulative full suite after v232-v234 fixes** (shell
-  `sh_295bd2f62001mOwYQqFlAdyKZw`, log `tmp/full_tests_after_v234.log`)
-  TIMED OUT after 900 s with SIGTERM/exit 143 and no output (likely CPU
-  contention while audits ran at pause); rerun it tomorrow (expected 3886
-  passed). Earlier full suites: 3830 after v226-v228, 3855 after v229-v231.
-  After v237 closure run a cumulative full suite covering v235-v237 (expected
-  **3909 passed**) and record result.
-- **Audit round 10 completed after pause** (subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`, temp `v238_audit`, `REPORT.md` available;
-  not yet packaged). Three verified candidates (combined targeted fixed copy
-  60 passed):
-  - `quickstart_reset_ordering` (`src/atomzero/quickstart.py:main` lines
-    164-195; validate CLI/assets before destructive `--reset-demo`; base 4
-    failed / 4 passed -> fixed 8 passed; selector `--replace-region
-    src/atomzero/quickstart.py:main:lines:164:195`).
-  - `chat_benign_device_grief` (`source/atomzero/chat_benign.py:respond`
-    lines 361-362; don't classify device failures like "my phone died" as
-    grief; base 5 failed / 3 passed -> fixed 8 passed; selector
-    `--replace-region src/atomzero/chat_benign.py:respond:lines:361:362`).
-  - `reliability_rounded_status` (`src/atomzero/reliability.py:summarize`
-    lines 285-302; compute status from rounded support_ratio; base 4 failed /
-    3 passed -> fixed 7 passed; selector `--replace-region
-    src/atomzero/reliability.py:summarize:lines:285:302`).
-  Package as v238-v240 after v237 closure (base latest HEAD, validate +
-  verify script, commit package/prereg).
-- **Streamft audit** running at pause: subagent
-  `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit` (parent repo
-  `C:\Users\biris\Desktop\opencode\ai gelistir\streamft`, 103 tests
-  green baseline; temp-only, no parent edits). If candidates found, integrate
-  carefully in parent repo later (explicit paths only; never stage
-  `streamft/tmp/`).
-- **JEPA round5 result: NO-GO** (recorded in `docs/JEPA.md`); stop JEPA dense
-  integration work, keep lexical/BM25 primary; local GPU idle. Round3/4
-  recorded; no JEPA subagent active at pause.
-- **Chrome/browse:** user reconnected debugging bar; Colab tab `356145854`
-  existed at pause; unrelated Apple Developer tab `356145851` left untouched.
-- **Colab endpoint note:** tunnel URL
-  `https://dressed-professional-tuning-summit.trycloudflare.com` was healthy
-  for v232-v237 runs; runtime still active at pause for v237; must be
-  disconnected/deleted after v237 result.
-- **NVIDIA RTX 3050 idle**, no local torch jobs running.
-
----
-
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 110/214.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 110/215.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -642,30 +574,48 @@
   to `tests/test_instruction_repair.py` (**45 passed**); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V236.md`. Task consumed; no capability
   claim.
-- **Queue: `v237` running on live endpoint; no unrun gates left after it.** Sequential on the same live Colab T4 tab `356145854`.
-  - `v237` `normalize_messages_top_level`, base `bf70df25`, package commit
-    `0da76617`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V237.md`, selector
-    `--replace-region src/atomzero/hf_backend.py:normalize_messages:lines:42:43`;
-    validate `verdict: ok` base hidden 4 failed / 3 passed -> reference 7
-    passed, selector `(42, 43)`, targeted
-    `tests/test_hf_backend.py tests/test_hf_chat.py` **10 passed** (combined
-    53). Contract: top-level string/dict/pair treated as one message,
-    preserving list normalization/empty input.
-- **Background active:** **v237 running** on the same live Colab T4 tab
-  `356145854` (endpoint
-  `https://dressed-professional-tuning-summit.trycloudflare.com`, background
-  shell `sh_295c12876001HpaTtE3RoYnQxD`, log `tmp/unattended_v237.log`).
-  Cumulative full suite through v226-v228 fixes: **3830 passed** (641.55 s);
-  through v229-v231 fixes: **3855 passed** (586.62 s); full suite after
-  v232-v234 fixes running (`tmp/full_tests_after_v234.log`, shell
-  `sh_295bd2f62001mOwYQqFlAdyKZw`). Targeted after v218 fix **28**, v219
-  **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**,
-  v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230
-  **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
-  v236 **45** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
-  idle. Audit round 10 running (`v238_audit`, subagent
-  `ses_d6b3442f1ffejMC3sKPqmbNm0t`); Streamft audit running (subagent
-  `ses_d6a4434cfffeC7kn4X710wVW3Y`, temp `streamft_audit`).
+- `v237` (`normalize_messages_top_level`, base `bf70df25`, package commit
+  `0da76617`) failed **0/1** on the live Colab T4 endpoint
+  (`https://dressed-professional-tuning-summit.trycloudflare.com`, task 204.9
+  s, calls 3, edit steps 2, `diff_lines: 0`). First edit 1,200 chars fence
+  noise -> `ValueError: empty region block`; repair 1,060 chars mispasted
+  branch/duplicated body -> `IndentationError: unexpected indent (<unknown>,
+  line 67)`; hidden stayed baseline `3 passed / 4 failed`. Reference fix
+  applied to `src/atomzero/hf_backend.py`; 7 hidden tests appended to
+  `tests/test_hf_backend.py` (**17 passed** with `tests/test_hf_chat.py`);
+  RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V237.md`. Task consumed; no
+  capability claim.
+- **Queue: empty of packaged unrun gates.** Audit round 10 completed in temp
+  `v238_audit` (subagent `ses_d6b3442f1ffejMC3sKPqmbNm0t`):
+  - `quickstart_reset_ordering` (`quickstart.py:main` lines 164-195;
+    validate assets/options before destructive `--reset-demo`; base 4 failed /
+    4 passed -> fixed 8 passed; selector `--replace-region
+    src/atomzero/quickstart.py:main:lines:164:195`).
+  - `chat_benign_device_grief` (`chat_benign.py:respond` lines 361-362; don't
+    classify device failures like "my phone died" as bereavement grief; base
+    5 failed / 3 passed -> fixed 8 passed; selector `--replace-region
+    src/atomzero/chat_benign.py:respond:lines:361:362`).
+  - `reliability_rounded_status` (`reliability.py:summarize` lines 285-302;
+    compute status from rounded support_ratio; base 4 failed / 3 passed ->
+    fixed 7 passed; selector `--replace-region
+    src/atomzero/reliability.py:summarize:lines:285:302`).
+  Combined fixed-copy targeted tests 60 passed. Package as v238-v240 next.
+  Streamft audit completed in temp `streamft_audit` (subagent
+  `ses_d6a4434cfffeC7kn4X710wVW3Y`): 23 hidden tests pass on fixed copy,
+  18 existing streamft files 103 passed; patch/hidden tests ready for parent
+  repo integration later.
+- **Background active:** no Colab runtime active (v237 tunnel returned 000;
+  fresh notebook tab `356145876` showed Connect T4 new runtime and was closed;
+  no Colab tabs open). Cumulative full suite through v223-v225 fixes: **3803
+  passed** (651.14 s); through v226-v228: **3830 passed** (641.55 s); through
+  v229-v231: **3855 passed** (586.62 s); v232-v234 suite timed out at 900 s
+  under audit CPU contention; run cumulative full suite covering v232-v237
+  next (expected 3909 passed). Targeted after v218 fix **28**, v219 **22**,
+  v220 **52**, v221 **21**, v222 **40**, v223 **47**, v224 **33**, v225
+  **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**, v230 **30**,
+  v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**, v236
+  **45**, v237 **17** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`);
+  local GPU idle.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

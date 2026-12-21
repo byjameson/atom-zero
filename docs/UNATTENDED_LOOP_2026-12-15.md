@@ -1072,6 +1072,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`wikipedia_research_limit_bounds`) failed (0/1): **109/212**.
 (`chat_prompt_nested_markers`) passed (1/1): **110/213**.
 (`instruction_repair_sentence_boundaries`) failed (0/1): **110/214**.
+(`normalize_messages_top_level`) failed (0/1): **110/215**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
