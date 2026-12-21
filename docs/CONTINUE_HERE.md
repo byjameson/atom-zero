@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 115/234.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 115/235.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -795,16 +795,20 @@
   `tests/test_chat_human_import_memory.py`; targeted both + regressions **152
   passed**; RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V256.md`. Task
   consumed; no capability claim.
-- **Queue: `v257` running on live endpoint; `v258` validated and unrun.**
+- `v257` (`copy_tool_parse_json_constants`, base `34302722`, package commit
+  `0f3e7f0c`) failed **0/1** on the live Colab T4 endpoint
+  (`https://levels-actively-chicago-entertaining.trycloudflare.com`, task
+  142.2 s, calls 4, edit steps 2, `diff_lines: 17`, errors `["ValueError:
+  edit produced no change"]`). First edit added parse_float/parse_int without
+  constant rejection -> hidden stayed baseline `5 passed / 5 failed`; repair
+  top-level isnan/isinf scan worsened to `2 passed / 8 failed`; repeated body
+  rejected no change. Reference fix applied to `src/atomzero/copy_tool.py`
+  (`parse_constant` rejection); hidden tests in NEW
+  `tests/test_copy_tool_json_constants.py`; targeted both **44 passed** (10
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V257.md`. Task
+  consumed; no capability claim.
+- **Queue: `v258` running on live endpoint; no unrun gates left after it.**
   From audit round 16 (temp `v256_audit`).
-  - `v257` `copy_tool_parse_json_constants`, base `34302722`, package commit
-    `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V257.md`, selector
-    `--replace-region src/atomzero/copy_tool.py:parse_rendered:lines:421:424`
-    (4 lines). `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 5
-    passed, reference hidden 10 passed, selector `(421, 424)`, targeted
-    `tests/test_copy_tool.py` **34 passed**. Contract: reject NaN/Infinity/
-    -Infinity non-standard JSON constants with ValueError while preserving
-    valid JSON, duplicate-key, non-object, malformed and KV/YAML behavior.
   - `v258` `instruction_single_json_key_parse`, base `34302722`, package commit
     `0f3e7f0c`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V258.md`, selector
     `--replace-region
@@ -814,13 +818,12 @@
     `tests/test_instruction_verifier.py tests/test_verifier_pipeline.py` **95
     passed**. Contract: parse_check recognizes JSON instructions with a single
     requested key/field -> ("json_keys", {"keys": [...]}) preserving multi-key
-    and non-JSON behavior.
-  - Hidden tests for v257-v258: place in separate files (v257 `parse_rendered`,
-    v258 `research.instruction_verifier` binding collision).
-- **Background active:** **v257 running** on Colab T4 tab `356145934`
+    and non-JSON behavior. Hidden tests import atomzero.instruction_verifier
+    -> place in separate new file.
+- **Background active:** **v258 running** on Colab T4 tab `356145934`
   (endpoint `https://levels-actively-chicago-entertaining.trycloudflare.com`,
-  tunnel `/health` 200, background shell `sh_29a16e3dc0011tyDJgpGUkULTJ`, log
-  `tmp/unattended_v257.log`, output `tmp/unattended_v257.json`). Cumulative
+  tunnel `/health` 200, background shell `sh_29a198950001YsAOi9hFTzXaiu`, log
+  `tmp/unattended_v258.log`, output `tmp/unattended_v258.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -832,7 +835,8 @@
   v238 **20**, v239 **16**, v240 **47**, v241 **15**, v242 **17**, v243 **36**,
   v244 **18**, v245 **12**, v246 **11**, v247 **15**, v248 **12**, v249 **24**,
   v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
-  v256 **152** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
+  v256 **152**, v257 **44**
+  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); JEPA
   research branch `research/jepa-round6` created at worktree temp
   `jepa_round6_wt` from `230799a8`, prereg `8395581f`, aggregate `18954971`;
   `asjepa` + `recce` 3-seed runs near chance, `tokenlm` 3-seed running

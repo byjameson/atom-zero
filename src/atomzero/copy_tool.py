@@ -419,7 +419,10 @@ def parse_rendered(text: str, fmt: str = "json") -> dict[str, Any]:
         raise ValueError(f"text must be a string, got {type(text).__name__}")
     if canonical == "json":
         try:
-            parsed = json.loads(text, object_pairs_hook=_json_no_duplicates)
+            parsed = json.loads(
+                text, object_pairs_hook=_json_no_duplicates,
+                parse_constant=lambda value: (_ for _ in ()).throw(
+                    ValueError(f"invalid JSON constant: {value}")))
         except json.JSONDecodeError as exc:
             raise ValueError(f"invalid JSON: {exc}") from exc
         if not isinstance(parsed, dict):
