@@ -645,13 +645,15 @@
     Contract: validate target/source parameter counts and shapes before
     mutating, raising ValueError on mismatch while preserving valid decay
     updates.
-- **Background active:** fresh Colab T4 tab `356145888` loading for v241
-  (connected, token injected, Run all confirmed; last check 7 `URLError`).
-  Cumulative full suite through v223-v225: **3803 passed** (651.14 s); through
-  v226-v228: **3830 passed** (641.55 s); through v229-v231: **3855 passed**
-  (586.62 s); through v232-v237 fixes: **3909 passed** (609.92 s); cumulative
-  full suite after v238-v240 fixes running
-  (`tmp/full_tests_after_v240.log`, expected 3932 passed). Targeted after v218
+- **Background active:** **v241 running** on Colab T4 tab `356145888`
+  (endpoint `https://thinking-day-inline-head.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_299571344001ZSl5pODu0u1J4f`, log
+  `tmp/unattended_v241.log`). Cumulative full suite through v223-v225: **3803
+  passed** (651.14 s); through v226-v228: **3830 passed** (641.55 s); through
+  v229-v231: **3855 passed** (586.62 s); through v232-v237 fixes: **3909
+  passed** (609.92 s); cumulative full suite after v238-v240 fixes running
+  (`tmp/full_tests_after_v240.log`, shell
+  `sh_29952de2f001OY3cxwbfdZQXsR`, expected 3932 passed). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229
   **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
