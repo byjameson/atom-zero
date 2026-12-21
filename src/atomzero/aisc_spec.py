@@ -317,8 +317,10 @@ def main(argv=None) -> int:
         result = write_spec(
             args.out, evidence, check=args.check,
             generated_on=args.generated_on)
-    except (OSError, ValueError) as exc:
-        parser.exit(2, f"error: {exc}\n")
+    except (OSError, ValueError, OverflowError) as exc:
+        import sys
+
+        print(f"error: {exc}", file=sys.stderr)
         return 2
 
     if args.json:

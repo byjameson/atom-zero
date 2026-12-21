@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 117/246.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 118/247.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -931,17 +931,19 @@
   `tests/test_cava_agent_cancel_precedence.py`; targeted both **30 passed**
   (11 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V268.md`. Task
   consumed; no capability claim.
-- **Queue: `v269` running on live endpoint; `v270` validated and unrun.**
+- `v269` (`aisc_spec_main_error_exit_overflow`, base `dee28784`, package
+  commit `62d57e9b`) **passed 1/1** on live endpoint
+  `https://hawk-advertisements-findlaw-std.trycloudflare.com` (task 106.5 s,
+  calls 2, edit steps 1, `diff_lines: 16`, errors `[]`). Single edit replaced
+  parser.exit with stderr write + return 2 catching (OSError, ValueError,
+  SystemExit, OverflowError); hidden `10 passed`, no repair. Reference fix
+  applied to `src/atomzero/aisc_spec.py` (catch OverflowError + print stderr);
+  hidden tests in NEW `tests/test_aisc_spec_main_errors.py`; targeted + new
+  **47 passed** (10 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V269.md`. Task consumed; no capability
+  claim.
+- **Queue: `v270` running on live endpoint; no unrun gates left after it.**
   From audit round 20 (`v268_audit`):
-  - `v269` `aisc_spec_main_error_exit_overflow`, base `dee28784`, package
-    commit `62d57e9b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V269.md`,
-    selector `--replace-region src/atomzero/aisc_spec.py:main:lines:314:322`
-    (9 lines). Validate ok: base hidden 5 failed / 5 passed, reference 10
-    passed, selector `(314, 322)`, targeted `tests/test_aisc_spec.py
-    tests/test_aisc_date_order.py tests/test_aisc_date_validation.py` **37
-    passed**. Contract: return code 2 stderr error for invalid profile/date/
-    huge-int metric instead of SystemExit/OverflowError; preserve valid
-    check/write/json.
   - `v270` `self_improve_curriculum_result_encoding`, base `dee28784`, package
     commit `62d57e9b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V270.md`,
     selector `--replace-region
@@ -950,13 +952,11 @@
     selector `(292, 299)`, targeted `tests/test_self_improve.py` **41 passed**.
     Contract: unreadable UTF-8 result JSON -> structured result_unreadable
     error instead of UnicodeDecodeError; preserve missing/invalid/non-object/
-    failed/threshold/valid-pass behavior.
-  - Hidden tests v269-v270: place in separate files (`_profile/_write/_run`,
-    `_run` helper collisions).
-- **Background active:** **v269 running** on Colab T4 tab `356145982`
+    failed/threshold/valid-pass behavior. Hidden `_run` helper -> separate file.
+- **Background active:** **v270 running** on Colab T4 tab `356145982`
   (endpoint `https://hawk-advertisements-findlaw-std.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a94d227002mpBKLh2Ed5kimn`, log
-  `tmp/unattended_v269.log`, output `tmp/unattended_v269.json`). Prior v267
+  `/health` 200, background shell `sh_29a96dcf7001XjTM9yKcuPsGb1`, log
+  `tmp/unattended_v270.log`, output `tmp/unattended_v270.json`). Prior v267
   cleanup: v267 runtime deleted on tab
   `356145959`, reopened tab `356145978` deleted runtime, tunnel HTTP 530 check,
   tab closed). Cumulative full suites: v241-v243 fixes **3950 passed**
@@ -973,7 +973,7 @@
   v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**,
   v253 **28**, v254 **61**, v255 **27**, v256 **152**, v257 **44**, v258 **105**,
   v259 **21**, v260 **45**, v261 **32**, v262 **96**, v263 **58**, v264 **16**,
-  v265 **56**, v266 **24**, v267 **56**, v268 **30** passed. JEPA round5 completed NO-GO
+  v265 **56**, v266 **24**, v267 **56**, v268 **30**, v269 **47** passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
   Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
   diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs
