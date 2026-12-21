@@ -954,11 +954,39 @@
   `tests/test_self_improve_result_encoding.py`; targeted both **51 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V270.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 20; all v268-v270 gates consumed.** Full
-  suite after v268-v270 fixes running (expected 4182+11+10+10 = 4213);
-  audit round 21 completed with 3 candidates in `v271_audit` to package as
-  v271-v273 next.
-- **Background active:** no Colab runtime active (v270 runtime deleted after tab
+- **Queue: three packaged + validated + unrun gates (v271-v273).** From audit
+  round 21 (temp `v271_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+  - `v271` `chat_server_resolve_adapter_metadata`, base `87f1f013`, package
+    commit `21029361`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V271.md`, selector `--replace-region
+    src/atomzero/chat_server.py:resolve_adapter:lines:228:233` (6 lines).
+    Validate ok: base hidden 5 failed / 5 passed, reference hidden 10 passed,
+    selector `(228, 233)`, targeted
+    `tests/test_chat_server.py tests/test_chat_server_docs.py` **56 passed**.
+    Contract: malformed/non-UTF-8/non-object active-adapter file or
+    missing/null/non-string path -> ""; preserve explicit names/valid strings.
+  - `v272` `knowledge_graph_clamp_nonfinite_bounds`, base `87f1f013`, package
+    commit `21029361`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V272.md`,
+    selector `--replace-region src/atomzero/knowledge_graph.py:_clamp:lines:84:87`
+    (4 lines). Validate ok: base hidden 5 failed / 5 passed, reference 10
+    passed, selector `(84, 87)`, targeted `tests/test_knowledge_graph.py` **9
+    passed**. Contract: inf/-inf bounds fall back to defaults 500/1/80 without
+    OverflowError; preserve finite clamping/graph construction.
+  - `v273` `agent_runtime_tag_audit_unicode_digits`, base `87f1f013`, package
+    commit `21029361`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V273.md`,
+    selector `--replace-region
+    src/atomzero/agent_runtime.py:AgentSession._chat:lines:2086:2097` (12
+    lines). Validate ok: base hidden 5 failed / 5 passed, reference 10 passed,
+    selector `(2086, 2097)`, targeted `tests/test_agent_runtime.py` **56
+    passed**. Contract: tag-audit accepts only int()-parsable decimal digits,
+    returning existing error replies for isdigit-only U+00B2/U+00B3/U+2460;
+    preserve valid commands/other routes.
+  - Hidden tests v271-v273: place in separate files (`_write`, `_StubDocs`,
+    `_agent` helper collisions).
+- **Background active:** fresh Colab T4 loading for v271 next; full suite after
+  v268-v270 fixes running (`tmp/full_tests_after_v270.log`, expected 4213).
+  Prior v270 cleanup: v270 runtime deleted after tab
   `356145982` vanished, reopened tab deleted runtime, tunnel HTTP 530 check, tab
   closed). Prior v267
   cleanup: v267 runtime deleted on tab
