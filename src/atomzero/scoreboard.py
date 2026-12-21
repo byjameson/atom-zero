@@ -318,7 +318,7 @@ def load_jsonl(path) -> list[dict]:
         return []
     entries = []
     for number, line in enumerate(
-            target.read_text(encoding="utf-8-sig").splitlines(), start=1):
+            target.read_text(encoding="utf-8-sig").split("\n"), start=1):
         if not line.strip():
             continue
         try:

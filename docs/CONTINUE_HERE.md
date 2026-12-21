@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 113/231.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 114/232.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -764,17 +764,17 @@
   `tests/test_experts_hash_newline.py`; targeted both **28 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V253.md`. Task
   consumed; no capability claim.
-- **Queue: `v254` running on live endpoint; `v255` validated and unrun.**
+- `v254` (`scoreboard_load_jsonl_separators`, base `cd4bdc8e`, package commit
+  `2404d861`) **passed 1/1** on the live Colab T4 endpoint
+  (`https://swing-question-mass-joke.trycloudflare.com`, task 73.3 s, calls 2,
+  edit steps 1, `diff_lines: 14`, errors `[]`). Single edit changed
+  `splitlines()` to `split('\n')`; hidden `9 passed` on first attempt, no
+  repair. Reference fix applied to `src/atomzero/scoreboard.py`; hidden tests
+  in NEW `tests/test_scoreboard_load_jsonl.py`; targeted both **61 passed**
+  (9 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V254.md`. Task
+  consumed; no capability claim.
+- **Queue: `v255` running on live endpoint; no unrun gates left after it.**
   From audit round 15 (temp `v253_audit`).
-  - `v254` `scoreboard_load_jsonl_separators`, base `cd4bdc8e`, package commit
-    `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V254.md`, selector
-    `--replace-region
-    src/atomzero/scoreboard.py:load_jsonl:lines:320:323` (4 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 5 failed / 4 passed,
-    reference hidden 9 passed, selector `(320, 323)`, targeted
-    `tests/test_scoreboard.py` **52 passed**. Contract: split JSONL records on
-    actual LF newlines only, preserve U+2028/U+2029/U+0085 in strings/keys and
-    missing/blank/CRLF/malformed controls.
   - `v255` `verifier_generate_samples_guard`, base `cd4bdc8e`, package commit
     `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V255.md`, selector
     `--replace-region
@@ -783,14 +783,12 @@
     passed, reference hidden 9 passed, selector `(167, 168)`, targeted
     `tests/test_verifier_pipeline.py` **18 passed**. Contract: reject bool /
     non-integer / string / None / negative samples with ValueError before any
-    `_generate` call, preserve valid int samples (0 greedy control).
-  - Hidden tests for v254-v255: place in separate files if any name collision
-    (v254 load_jsonl import, v255 `_install_fake`) or append as appropriate
-    after run.
-- **Background active:** **v254 running** on Colab T4 tab `356145919`
+    `_generate` call, preserve valid int samples (0 greedy control). Hidden
+    tests define `_install_fake` -> place in separate new file.
+- **Background active:** **v255 running** on Colab T4 tab `356145919`
   (endpoint `https://swing-question-mass-joke.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_299e0508e001z4NAizsrAlIqPC`, log
-  `tmp/unattended_v254.log`, output `tmp/unattended_v254.json`). Cumulative
+  `/health` 200, background shell `sh_299e1e1a2001UZ7zLWpV500Nr4`, log
+  `tmp/unattended_v255.log`, output `tmp/unattended_v255.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); full suite after v253-v255 fixes
@@ -800,7 +798,7 @@
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
   v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**,
-  v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**
+  v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**
   passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft
   audit round 2 integrated parent commit `7639963` (targeted 54 passed, all
   streamft **157 passed**); docs `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`.

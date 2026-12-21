@@ -1089,6 +1089,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`version_diff_split_blocks_separators`) failed (0/1): **112/229**.
 (`hungry_run_hungry_string_topics`) passed (1/1): **113/230**.
 (`experts_hash_newline_accept`) failed (0/1): **113/231**.
+(`scoreboard_load_jsonl_separators`) passed (1/1): **114/232**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
