@@ -164,8 +164,9 @@ def generate_candidates(model, tokenizer, prompt: str, *,
     Seeds are derived from the prompt, adapter and sample index, so a rerun of
     the same prompt reproduces the same candidates.
     """
-    if samples < 0:
-        raise ValueError("samples must be >= 0")
+    if (isinstance(samples, bool) or not isinstance(samples, int)
+            or samples < 0):
+        raise ValueError("samples must be a non-negative integer")
     out: dict[str, list[str]] = {}
     for name in adapters:
         answers = [_generate(model, tokenizer, name, prompt, max_new)]
