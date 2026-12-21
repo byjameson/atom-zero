@@ -712,8 +712,10 @@
     only None or non-bool finite numeric in [0,1], rejecting bool/string/
     non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
     and other constructor checks.
-- **Background active:** fresh Colab T4 tab `356145904` loading for v247
-  (connected, token injected, Run all confirmed; last check 17 `URLError`).
+- **Background active:** **v247 running** on Colab T4 tab `356145904`
+  (endpoint `https://yen-miss-leg-helps.trycloudflare.com`, tunnel `/health`
+  200, background shell `sh_29997aa7c001lPwsDa876VSnb3`, log
+  `tmp/unattended_v247.log`).
   Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
   **v244-v246 fixes: 3972 passed** (587.38 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
