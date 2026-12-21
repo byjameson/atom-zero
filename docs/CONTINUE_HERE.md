@@ -920,7 +920,7 @@
   NEW `tests/test_drift_huge_int_validation.py`; targeted both **56 passed**
   (12 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V267.md`. Task
   consumed; no capability claim.
-- **Queue: three packaged + validated + unrun gates (v268-v270).** From audit
+- **Queue: fresh Colab T4 loading next; three validated unrun gates (v268-v270).** From audit
   round 20 (temp `v268_audit`, artifacts `reference_patch_{1..3}.py`,
   `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
   - `v268` `cava_cancel_permit_memory_query_precedence`, base `dee28784`,
@@ -957,8 +957,8 @@
   (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249 fixes:
   3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s);
   **v253-v255 fixes: 4047 passed** (615.16 s); **v256-v258 fixes: 4076 passed**
-  (601.01 s); **v259-v261 fixes: 4110 passed** (633.12 s); full suite after
-  v262-v267 fixes starting (expected 4110+10+12+10+14+14+12 = 4182). Targeted
+  (601.01 s); **v259-v261 fixes: 4110 passed** (633.12 s); **v262-v267 fixes: 4182 passed**
+  (622.00 s; `tmp/full_tests_after_v267.log`). Targeted
   after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**,
   v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**,
   v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**,
