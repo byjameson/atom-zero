@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 113/230.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 113/231.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -753,18 +753,19 @@
   targeted both **19 passed** (8 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V252.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v253-v255).** From audit
-  round 15 (temp `v253_audit`, artifacts `reference_patch_{1..3}.py`,
-  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
-  - `v253` `experts_hash_newline_accept`, base `cd4bdc8e`, package commit
-    `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V253.md`, selector
-    `--replace-region
-    src/atomzero/experts.py:ExpertManifest.validate:lines:82:85` (4 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 6 failed / 4 passed,
-    reference hidden 10 passed, selector `(82, 85)`, targeted
-    `tests/test_experts.py` **18 passed**. Contract: reject
-    base_sha256/adapter_sha256 with trailing newline via fullmatch; preserve
-    valid/short/slug/digest/publish/verify behavior.
+- `v253` (`experts_hash_newline_accept`, base `cd4bdc8e`, package commit
+  `2404d861`) failed **0/1** on the live Colab T4 endpoint
+  (`https://swing-question-mass-joke.trycloudflare.com`, task 157.0 s, calls 3,
+  edit steps 2, `diff_lines: 14`, errors `["ValueError: edit produced no
+  change"]`). Model stripped trailing newline (`rstrip("\n")`) before
+  `HEX64_RE.match`, accepting newline hashes; hidden stayed baseline `4 passed
+  / 6 failed`; repair same body rejected no change. Reference fix applied to
+  `src/atomzero/experts.py` (`fullmatch`); hidden tests in NEW
+  `tests/test_experts_hash_newline.py`; targeted both **28 passed** (10
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V253.md`. Task
+  consumed; no capability claim.
+- **Queue: `v254` running on live endpoint; `v255` validated and unrun.**
+  From audit round 15 (temp `v253_audit`).
   - `v254` `scoreboard_load_jsonl_separators`, base `cd4bdc8e`, package commit
     `2404d861`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V254.md`, selector
     `--replace-region
@@ -783,29 +784,28 @@
     `tests/test_verifier_pipeline.py` **18 passed**. Contract: reject bool /
     non-integer / string / None / negative samples with ValueError before any
     `_generate` call, preserve valid int samples (0 greedy control).
-  - Hidden tests for v253-v255: place in separate files if any name collision
-    (v253 `_manifest`, v254 load_jsonl import, v255 `_install_fake`) or append
-    as appropriate after run.
-- **Background active:** **v253 running** on fresh Colab T4 tab `356145919`
+  - Hidden tests for v254-v255: place in separate files if any name collision
+    (v254 load_jsonl import, v255 `_install_fake`) or append as appropriate
+    after run.
+- **Background active:** **v254 running** on Colab T4 tab `356145919`
   (endpoint `https://swing-question-mass-joke.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_299dd70a1001gwRdzPfmLS7HQ3`, log
-  `tmp/unattended_v253.log`, output `tmp/unattended_v253.json`). Cumulative full suites: v241-v243 fixes **3950
-  passed** (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249
-  fixes: 3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s).
-  Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
-  v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
-  v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
-  v234 **13**, v235 **14**, v236 **45**, v237 **17**, v238 **20**, v239 **16**,
-  v240 **47**, v241 **15**, v242 **17**, v243 **36**, v244 **18**, v245 **12**,
-  v246 **11**, v247 **15**, v248 **12**, v249 **24**, v250 **22**, v251 **24**,
-  v252 **19** passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU
-  idle. Streamft integrated parent commit `59ebb90`; docs
-  `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 15 completed
-  (v253-v255 packaged + validated, commit `2404d861`); Streamft audit round 2
-  (`streamft_audit2`) integrated in parent repo commit `7639963` (fixed_batches
-  limits, data window bounds, append_jsonl bare path); targeted 54 passed, all
-  streamft tests **157 passed**; RESULT doc
-  `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`.
+  `/health` 200, background shell `sh_299e0508e001z4NAizsrAlIqPC`, log
+  `tmp/unattended_v254.log`, output `tmp/unattended_v254.json`). Cumulative
+  full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
+  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
+  **v250-v252 fixes: 4019 passed** (601.12 s); full suite after v253-v255 fixes
+  pending once v255 closes (expected 4019+10+9+9 = 4047). Targeted after v218
+  fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
+  v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
+  v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
+  v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
+  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**,
+  v248 **12**, v249 **24**, v250 **22**, v251 **24**, v252 **19**, v253 **28**
+  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft
+  audit round 2 integrated parent commit `7639963` (targeted 54 passed, all
+  streamft **157 passed**); docs `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`.
+  Audit round 15 completed (v253-v255 packaged + validated, commit `2404d861`);
+  audit round 16 (`v256_audit`, CPU subagent) running.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator

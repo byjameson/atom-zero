@@ -81,7 +81,7 @@ class ExpertManifest:
             errors.append("base is required")
         for label, value in (("base_sha256", self.base_sha256),
                              ("adapter_sha256", self.adapter_sha256)):
-            if not isinstance(value, str) or not HEX64_RE.match(value.lower()):
+            if not isinstance(value, str) or not HEX64_RE.fullmatch(value.lower()):
                 errors.append(f"{label} must be 64 lowercase hex chars")
         if not isinstance(self.license, str) or not self.license.strip():
             errors.append("license is required")
