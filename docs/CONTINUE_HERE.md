@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 117/241.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 117/242.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -873,15 +873,19 @@
   `tests/test_adapter_load_examples_unicode.py`; targeted both **58 passed**
   (12 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V263.md`. Task
   consumed; no capability claim.
-- **Queue: `v264` running on live endpoint; validated gates queued v265-v267.**
+- `v264` (`audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package
+  commit `98fd63d4`) failed **0/1** on live endpoint
+  `https://unlock-cage-ste-reduces.trycloudflare.com` (task 118.7 s, calls 3,
+  edit steps 2, `diff_lines: 0`, errors `["ValueError: shape check failed:
+  return paths decreased (6 -> 4)", ...]`). Edit and repair proposed local
+  resolve_aisc_path try/except block; shape guard rejected both; hidden stayed
+  baseline `6 passed / 4 failed`. Reference fix applied to
+  `src/atomzero/audit.py` (catch RuntimeError+SystemExit); hidden tests in NEW
+  `tests/test_audit_invalid_aisc_path.py`; targeted both **16 passed** (10
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V264.md`. Task
+  consumed; no capability claim.
+- **Queue: `v265` running on live endpoint; validated gates queued v266-v267.**
   From audit rounds 18 (`v262_audit`) and 19 (`v265_audit`):
-  - `v264` `audit_main_invalid_aisc_path_exit`, base `b58c7ce2`, package
-    commit `98fd63d4`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V264.md`,
-    selector `--replace-region src/atomzero/audit.py:main:lines:140:158` (19
-    lines). Validate ok: base hidden 4 failed / 6 passed, reference 10 passed,
-    selector `(140, 158)`, targeted `tests/test_audit.py` **6 passed**.
-    Contract: invalid --aisc-path returns stderr input error code 2 in
-    normal/coverage/json modes instead of uncaught SystemExit.
   - `v265` `teacher_event_status_count_validation`, base `9b66358d`, package
     commit `f3660b64`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V265.md`,
     selector `--replace-region
@@ -903,12 +907,12 @@
     (12 lines). Validate ok: base hidden 6 failed / 6 passed, reference 12
     passed, selector `(158, 169)`, targeted `tests/test_drift.py` **44 passed**.
     Contract: huge ints -> ValueError/CLI error 2 preserving normal checks.
-  - Hidden tests for v264-v267: place in separate files (`_run/_missing`,
-    `_valid_result`, `_adapters`, `_write` collision risk).
-- **Background active:** **v264 running** on Colab T4 tab `356145959`
+  - Hidden tests for v265-v267: place in separate files (`_valid_result`,
+    `_adapters`, `_write` collision risk).
+- **Background active:** **v265 running** on Colab T4 tab `356145959`
   (endpoint `https://unlock-cage-ste-reduces.trycloudflare.com`, tunnel
-  `/health` 200, background shell `sh_29a6e90fb001n1VuI5D7WuViuL`, log
-  `tmp/unattended_v264.log`, output `tmp/unattended_v264.json`). Cumulative
+  `/health` 200, background shell `sh_29a70c721001D1q8VCT24l1fqJ`, log
+  `tmp/unattended_v265.log`, output `tmp/unattended_v265.json`). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
   3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s);
   **v250-v252 fixes: 4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed**
@@ -923,7 +927,7 @@
   v250 **22**, v251 **24**, v252 **19**, v253 **28**, v254 **61**, v255 **27**,
   v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**, v261 **32**,
   v262-264 targeted **86/46/6**, v265-267 targeted **42/10/44**, v262
-  **96**, v263 **58** passed. JEPA
+  **96**, v263 **58**, v264 **16** passed. JEPA
   round5 completed NO-GO (`docs/JEPA.md`); JEPA branch `research/jepa-round7`
   in temp worktree: Round6 prereg `8395581f`, aggregate `18954971`, NO-GO
   `12be3c32`, diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`

@@ -141,7 +141,7 @@ def main(argv=None) -> int:
         try:
             from atomzero.aisc_coverage import coverage_report
             report = coverage_report(specs, args.aisc_path)
-        except RuntimeError as exc:
+        except (RuntimeError, SystemExit) as exc:
             print(str(exc), file=sys.stderr)
             return 2
         if args.json:
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
     try:
         results = run_audit(
             specs, args.aisc_path, args.strict, args.require_calibration)
-    except RuntimeError as exc:
+    except (RuntimeError, SystemExit) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     summary = summarize_results(results)
