@@ -786,8 +786,10 @@
   - Hidden tests for v253-v255: place in separate files if any name collision
     (v253 `_manifest`, v254 load_jsonl import, v255 `_install_fake`) or append
     as appropriate after run.
-- **Background active:** fresh Colab T4 loading next for v253 (tab not yet
-  opened at this doc update). Cumulative full suites: v241-v243 fixes **3950
+- **Background active:** **v253 running** on fresh Colab T4 tab `356145919`
+  (endpoint `https://swing-question-mass-joke.trycloudflare.com`, tunnel
+  `/health` 200, background shell `sh_299dd70a1001gwRdzPfmLS7HQ3`, log
+  `tmp/unattended_v253.log`, output `tmp/unattended_v253.json`). Cumulative full suites: v241-v243 fixes **3950
   passed** (597.16 s); **v244-v246 fixes: 3972 passed** (587.38 s); **v247-v249
   fixes: 3997 passed** (591.31 s); **v250-v252 fixes: 4019 passed** (601.12 s).
   Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
@@ -800,7 +802,8 @@
   idle. Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 15 completed
   (v253-v255 packaged + validated, commit `2404d861`); Streamft audit round 2
-  (`streamft_audit2`, CPU subagent) running.
+  (`streamft_audit2`) completed with 3 verified candidates (fixed_batches limits,
+  data window bounds, append_jsonl bare path) ready to integrate in parent repo.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
