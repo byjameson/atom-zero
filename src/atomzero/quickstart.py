@@ -161,8 +161,6 @@ def main(argv=None) -> int:
                         help="delete the demo document DB before seeding")
     args = parser.parse_args(argv)
 
-    if args.reset_demo:
-        reset_demo(args.docs)
     repo = args.model_repo.strip().strip("/")
     if not repo or repo.count("/") != 1:
         parser.error("--model-repo must look like owner/name")
@@ -192,6 +190,8 @@ def main(argv=None) -> int:
             cache = Path(args.cache)
             assets = ensure_assets(
                 cache, download=not args.no_download, hf_base=hf_base)
+    if args.reset_demo:
+        reset_demo(args.docs)
     chunks = seed_demo(args.docs)
     print(f"demo corpus: {args.docs} ({chunks} chunks)", flush=True)
     url = f"http://{args.host}:{args.port}"
