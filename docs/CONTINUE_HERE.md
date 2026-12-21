@@ -759,8 +759,8 @@
 - **Background active:** no Colab runtime active; no Colab tabs open (v252
   runtime deleted on tab `356145915`, tunnel HTTP 530, tab closed). Cumulative
   full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
-  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); full
-  suite after v250-v252 fixes starting (expected 4019). Targeted after v218
+  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); **v250-v252
+  fixes: 4019 passed** (601.12 s; `tmp/full_tests_after_v252.log`). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
