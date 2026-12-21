@@ -128,9 +128,11 @@ class JEPAReranker:
             -blended[index], index))
         if k is not None:
             order = order[:max(0, int(k))]
+        from copy import deepcopy
+
         output = []
         for index in order:
-            item = dict(hits[index])
+            item = deepcopy(hits[index])
             item["jepa_score"] = float(scores[index])
             if weight is not None:
                 item["hybrid_score"] = float(blended[index])

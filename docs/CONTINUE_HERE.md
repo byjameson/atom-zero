@@ -1,7 +1,7 @@
 # Continue here - 2026-12-20 session state
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 111/224.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 111/225.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -681,18 +681,21 @@
   collision); targeted both **11 passed**; RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V246.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v247-v249).** From audit
-  round 13 (temp `v247_audit`); run sequentially on fresh Colab T4.
-  - `v247` `jepa_rerank_hit_aliasing`, base `e917ad8c`, package commit
-    `8ac6d485`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V247.md`, selector
-    `--replace-region
-    src/atomzero/jepa_rerank.py:JEPAReranker.rerank:lines:131:134` (4 lines).
-    `gate_loop --validate` `verdict: ok`: base hidden 3 failed / 3 passed,
-    reference hidden 6 passed, selector `(131, 134)`, targeted
-    `tests/test_jepa_rerank.py` **9 passed**. Contract: return independent
-    deep copies of hits so mutating nested metadata/lists in returned hits
-    cannot modify caller input; preserve ordering/tie order/scores/k/lexical
-    blend.
+- `v247` (`jepa_rerank_hit_aliasing`, base `e917ad8c`, package commit
+  `8ac6d485`) failed **0/1** on the live Colab T4 endpoint
+  (`https://yen-miss-leg-helps.trycloudflare.com`, task 148.4 s, calls 3,
+  edit steps 2, `diff_lines: 22`, errors `["ValueError: edit produced no
+  change"]`). First raw was a dedented module-level snippet with duplicated
+  fence opener; applied edit duplicated entries in returned list and hidden
+  stayed baseline `3 passed / 3 failed`; repair same body -> no change; final
+  `3 passed / 3 failed`. Reference fix applied to `src/atomzero/jepa_rerank.py`
+  (deepcopy instead of dict copy); hidden tests in NEW
+  `tests/test_jepa_rerank_deepcopy.py` (existing test file defines `_embed`);
+  targeted both **15 passed**; RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V247.md`. Task consumed; no capability
+  claim.
+- **Queue: two packaged + validated gates (v248 running, v249 unrun).** From
+  audit round 13 (temp `v247_audit`); run sequentially on the live Colab T4.
   - `v248` `transformer_generate_penalty`, base `8ac6d485`, package commit
     `3360f347`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V248.md`, selector
     `--replace-region src/atomzero/transformer.py:generate:lines:95:99` (5
@@ -712,21 +715,22 @@
     only None or non-bool finite numeric in [0,1], rejecting bool/string/
     non-numeric/non-finite/out-of-range with ValueError; preserve valid weights
     and other constructor checks.
-- **Background active:** **v247 running** on Colab T4 tab `356145904`
+- **Background active:** **v248 running** on Colab T4 tab `356145904`
   (endpoint `https://yen-miss-leg-helps.trycloudflare.com`, tunnel `/health`
-  200, background shell `sh_29997aa7c001lPwsDa876VSnb3`, log
-  `tmp/unattended_v247.log`).
+  200, background shell `sh_2999a84c40012ELMgtzMwcDsie`, log
+  `tmp/unattended_v248.log`, output `tmp/unattended_v248.json`).
   Cumulative full suites: v241-v243 fixes **3950 passed** (597.16 s);
   **v244-v246 fixes: 3972 passed** (587.38 s). Targeted after v218
   fix **28**, v219 **22**, v220 **52**, v221 **21**, v222 **40**, v223 **47**,
   v224 **33**, v225 **23**, v226 **46**, v227 **31**, v228 **72**, v229 **20**,
   v230 **30**, v231 **73**, v232 **21**, v233 **21**, v234 **13**, v235 **14**,
   v236 **45**, v237 **17**, v238 **20**, v239 **16**, v240 **47**, v241 **15**,
-  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11** passed.
-  JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft
-  integrated parent commit `59ebb90`; docs
+  v242 **17**, v243 **36**, v244 **18**, v245 **12**, v246 **11**, v247 **15**
+  passed. JEPA round5 completed NO-GO (`docs/JEPA.md`); local GPU idle.
+  Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 13 completed
-  (v247-v249 packaged); no audit active.
+  (v247-v249 packaged); audit round 14 (`v250_audit`, CPU subagent
+  `ses_d6b3442f1ffejMC3sKPqmbNm0t`) running.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
