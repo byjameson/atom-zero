@@ -719,9 +719,9 @@
   `test_jepa_rerank_lexical_weight.py` **24 passed**; RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V249.md`. Task consumed; no capability
   claim.
-- **Queue: three packaged + validated + unrun gates (v250-v252).** From audit
-  round 14 (temp `v250_audit`, artifacts `reference_patch_{1..3}.py`,
-  `hidden_{1..3}.py`); run sequentially on a fresh Colab T4.
+- **Queue: `v250` running on live endpoint; v251-v252 validated and unrun.**
+  From audit round 14 (temp `v250_audit`, artifacts `reference_patch_{1..3}.py`,
+  `hidden_{1..3}.py`); run sequentially on live Colab T4 tab `356145915`.
   - `v250` `format_router_refusal_precedence`, base `e2a765dd`, package commit
     `44e8fc98`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V250.md`, selector
     `--replace-region
@@ -757,12 +757,12 @@
   - Hidden tests for v250-v252: place in separate files if any name collision
     (v250 route_format, v251 split_blocks, v252 `_questions`) or append as
     appropriate after run.
-- **Background active:** no Colab runtime active; no Colab tabs open (v249
-  runtime deleted on tab `356145904` -> reopened tab `356145911`, deleted
-  runtime, tunnel HTTP 530, tab closed). Cumulative full suites: v241-v243
-  fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
-  (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s;
-  `tmp/full_tests_after_v249.log`).
+- **Background active:** **v250 running** on fresh Colab T4 tab `356145915`
+  (endpoint `https://mysimon-configurations-publicly-december.trycloudflare.com`,
+  tunnel `/health` 200, background shell `sh_299b98744001qkR30PilRGWM3V`, log
+  `tmp/unattended_v250.log`, output `tmp/unattended_v250.json`). Cumulative
+  full suites: v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes:
+  3972 passed** (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s).
   Targeted after v218 fix **28**, v219 **22**, v220 **52**, v221 **21**,
   v222 **40**, v223 **47**, v224 **33**, v225 **23**, v226 **46**, v227 **31**,
   v228 **72**, v229 **20**, v230 **30**, v231 **73**, v232 **21**, v233 **21**,
@@ -771,8 +771,8 @@
   v246 **11**, v247 **15**, v248 **12**, v249 **24** passed. JEPA round5
   completed NO-GO (`docs/JEPA.md`); local GPU idle. Streamft integrated parent
   commit `59ebb90`; docs `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit
-  round 14 completed (v250-v252 packaged + validated, commit `44e8fc98`); no
-  audit active.
+  round 14 completed (v250-v252 packaged + validated, commit `44e8fc98`);
+  audit round 15 (`v253_audit`, CPU subagent) launched.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
