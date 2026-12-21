@@ -98,7 +98,9 @@ class CavaAgent:
                     "tool_calls": [], "sources": [],
                     "memory": result,
                 }
-        memory_reply = self.memory_answer(text, session_id=session_id)
+        memory_reply = (
+            None if result is not None
+            else self.memory_answer(text, session_id=session_id))
         if memory_reply is not None:
             if result is None:
                 # Keep the transcript without letting the question create
