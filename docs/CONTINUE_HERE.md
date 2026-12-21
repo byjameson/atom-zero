@@ -802,8 +802,10 @@
   idle. Streamft integrated parent commit `59ebb90`; docs
   `docs/RESULT_STREAMFT_BOUNDS_2026-12-21.md`. Audit round 15 completed
   (v253-v255 packaged + validated, commit `2404d861`); Streamft audit round 2
-  (`streamft_audit2`) completed with 3 verified candidates (fixed_batches limits,
-  data window bounds, append_jsonl bare path) ready to integrate in parent repo.
+  (`streamft_audit2`) integrated in parent repo commit `7639963` (fixed_batches
+  limits, data window bounds, append_jsonl bare path); targeted 54 passed, all
+  streamft tests **157 passed**; RESULT doc
+  `docs/RESULT_STREAMFT_AUDIT2_2026-12-21.md`.
 - **JEPA round3 completed (2026-12-20, temp `jepa_dense_aug/round3`, CPU-only):**
   frozen free-form slice 120 queries / 120 docs disjoint from training,
   discovery and round2 targets (SHA `559573bb...`; overlap 0; no generator
