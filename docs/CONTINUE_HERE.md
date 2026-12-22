@@ -7,7 +7,7 @@
 > **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 120/251.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 120/252.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -990,11 +990,47 @@
   `tests/test_agent_runtime_unicode_digits.py`; targeted both **66 passed** (10
   hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V273.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 21; all v271-v273 gates consumed.** Full
-  suite after v271-v273 fixes starting (expected 4213+10+10+10 = 4243); audit
-  round 22 (`v274_audit`, CPU subagent) running; package its candidates next.
-- **Background active:** no Colab runtime active (v273 runtime deleted on tab
-  `356145993`, tunnel HTTP 530 verified, tab closed). Cumulative full suites:
+- `v274` (`chat_server_improvement_ledger_unicode_split`, base `52a245a6`,
+  package commit `63986b02`) failed **0/1** on live endpoint
+  `https://farmers-chemistry-forget-elsewhere.trycloudflare.com` (task 242.2 s,
+  calls 3, edit steps 2, `diff_lines: 23`, errors `["ValueError: edit
+  produced no change"]`). Edit switched split('\n') but swallowed malformed
+  JSON with try/except continue -> hidden `10p/1f` (malformed control); repair
+  same body rejected no-change; final `10p/1f`. Reference fix applied to
+  `src/atomzero/chat_server.py` (split('\n') without swallowing); hidden tests
+  in NEW `tests/test_chat_server_improvement_ledger_unicode.py`; targeted + new
+  **67 passed** (11 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V274.md`. Task consumed; no capability
+  claim.
+- **Queue: `v275` running on live endpoint; `v276` validated and unrun.**
+  From audit round 22 (`v274_audit`):
+  - `v275` `lora_normalize_adapter_weights_count_validation`, base `52a245a6`,
+    package commit `63986b02`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V275.md`, selector `--replace-region
+    src/atomzero/lora.py:normalize_adapter_weights:lines:775:776` (2 lines).
+    Validate ok: base hidden 5 failed / 6 passed, reference hidden 11 passed,
+    selector `(775, 776)`, targeted `tests/test_adapter_soup.py
+    tests/test_lora_attn.py tests/test_lora_merge_rank_validation.py
+    tests/test_qkv_lora.py` **42 passed**. Contract: reject bool/non-int/
+    non-finite/non-positive count with AdapterMergeError before arithmetic;
+    preserve weight normalization/existing errors.
+  - `v276` `improvement_format_timestamp_utc_overflow`, base `52a245a6`,
+    package commit `63986b02`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V276.md`, selector `--replace-region
+    src/atomzero/improvement.py:_format_timestamp:lines:745:748` (4 lines).
+    Validate ok: base hidden 5 failed / 3 passed, reference hidden 8 passed,
+    selector `(745, 748)`, targeted `tests/test_improvement.py` **151 passed**.
+    Contract: out-of-range aware datetime/offset string -> ValueError (not
+    OverflowError), preserve UTC Z formatting/unchanged ledger.
+  - Hidden tests v275-v276: place in separate files (v276 imports datetime/
+    improvement names; no helper `_format_timestamp` collision expected, but
+    separate files are safer).
+- **Background active:** **v275 running** on Colab T4 tab `356146010`
+  (endpoint `https://farmers-chemistry-forget-elsewhere.trycloudflare.com`,
+  tunnel `/health` 200, background shell `sh_29cf534a0001Bfou09MsQr7fCm`, log
+  `tmp/unattended_v275.log`, output `tmp/unattended_v275.json`). Prior v273
+  cleanup: no Colab runtime active (tab `356145993` closed). Cumulative full
+  suites:
   v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
   (587.38 s); **v247-v249 fixes: 3997 passed** (591.31 s); **v250-v252 fixes:
   4019 passed** (601.12 s); **v253-v255 fixes: 4047 passed** (615.16 s);
