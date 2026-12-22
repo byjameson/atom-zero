@@ -262,7 +262,20 @@ def _parse_starts_with(low: str) -> dict | None:
     # (or an equivalent "opener"/"front"/"beginning" phrasing).
     if not _START_CUE_RE.search(low):
         return None
-    word = quotes[0].group(1).strip().lower()
+    chosen = quotes[0]
+    for quote in quotes:
+        before = low[max(0, quote.start() - 48):quote.start()]
+        after = low[quote.end():quote.end() + 48]
+        if (re.search(
+                r"\b(?:start|begin|open|lead|kick|first|opening|opener|"
+                r"front|beginning)\b[^.!?]{0,30}$", before, re.I)
+                or re.match(
+                    r"\s*(?:first\b|comes?\b|opens?\b|"
+                    r"(?:at\s+the\s+)?(?:front|opener|opening|beginning)\b)",
+                    after, re.I)):
+            chosen = quote
+            break
+    word = chosen.group(1).strip().lower()
     if not word:
         return None
     return {"word": word}

@@ -1168,3 +1168,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`instruction_repair_exact_words_double_quotes`) failed (0/1): **151/305**.
 (`jobs_jobreceipt_validate_digest_newline`) passed (1/1): **152/306**.
 (`research_queue_stats_total_status_collision`) failed (0/1): **152/307**.
+(`instruction_verifier_starts_with_multiple_quotes`) failed (0/1): **152/308**.
