@@ -1172,3 +1172,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`tool_planner_extract_json_nested_plan_bypass`) failed (0/1): **152/309**.
 (`web_research_html_to_text_svg_title_leak`) passed (1/1): **153/310**.
 (`skills_chain_recipe_non_utf8_decode_error`) passed (1/1): **154/311**.
+(`contradictions_leading_zero_decimal_grouping`) failed (0/1): **154/312**.

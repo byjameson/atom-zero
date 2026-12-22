@@ -167,9 +167,9 @@ def _plain_number(value: Decimal) -> str:
 
 def _number_value(raw: str, scale: str = "") -> Decimal | None:
     value = raw
-    if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", value):
+    if re.fullmatch(r"[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?", value):
         value = value.replace(",", "")
-    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", value):
+    elif re.fullmatch(r"[1-9]\d{0,2}(?:\.\d{3})+,\d+", value):
         value = value.replace(".", "").replace(",", ".")
     else:
         value = value.replace(",", ".")
