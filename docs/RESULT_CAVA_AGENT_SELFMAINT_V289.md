@@ -25,8 +25,7 @@ product. No capability claim follows.
   `ATOMZERO_MODEL_TIMEOUT=120`, preflight `OK`.
 - Wall time: task 107.6 s; wall 124.6 s; model calls 2, edit steps 1,
   `diff_lines: 19`, errors `[]`.
-- Trace: baseline `6 failed, 2 passed`-range `6 failed, 4 passed`; plan; model
-  edit wrapped `float(value)` in `try/except (OverflowError, ValueError,
+- Trace: baseline `6 failed, 4 passed`; plan; model edit wrapped `float(value)` in `try/except (OverflowError, ValueError,
   TypeError)` raising the documented `ValueError` and added a finite/range
   check (leaving duplicate unreachable original check lines after `return
   number`); edit passed and hidden was `10 passed`; no repair needed.
