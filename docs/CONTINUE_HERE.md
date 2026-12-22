@@ -7,7 +7,7 @@
 > **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 120/252.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 121/253.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -1002,18 +1002,19 @@
   **67 passed** (11 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V274.md`. Task consumed; no capability
   claim.
-- **Queue: `v275` running on live endpoint; `v276` validated and unrun.**
+- `v275` (`lora_normalize_adapter_weights_count_validation`, base `52a245a6`,
+  package commit `63986b02`) **passed 1/1** on live endpoint
+  `https://farmers-chemistry-forget-elsewhere.trycloudflare.com` (task 118.4 s,
+  calls 3, edit steps 1, `diff_lines: 15`, errors `[]`). First edit validated
+  int/>0/finite but missed bool -> hidden `10p/1f`; repair added bool rejection
+  -> hidden `11 passed`; no errors. Reference fix applied to
+  `src/atomzero/lora.py` (bool + non-int + <1 AdapterMergeError); hidden tests
+  in NEW `tests/test_lora_normalize_count_validation.py`; targeted + new **53
+  passed** (11 hidden); RESULT doc
+  `docs/RESULT_CAVA_AGENT_SELFMAINT_V275.md`. Task consumed; no capability
+  claim.
+- **Queue: `v276` running on live endpoint; no unrun gates left after it.**
   From audit round 22 (`v274_audit`):
-  - `v275` `lora_normalize_adapter_weights_count_validation`, base `52a245a6`,
-    package commit `63986b02`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V275.md`, selector `--replace-region
-    src/atomzero/lora.py:normalize_adapter_weights:lines:775:776` (2 lines).
-    Validate ok: base hidden 5 failed / 6 passed, reference hidden 11 passed,
-    selector `(775, 776)`, targeted `tests/test_adapter_soup.py
-    tests/test_lora_attn.py tests/test_lora_merge_rank_validation.py
-    tests/test_qkv_lora.py` **42 passed**. Contract: reject bool/non-int/
-    non-finite/non-positive count with AdapterMergeError before arithmetic;
-    preserve weight normalization/existing errors.
   - `v276` `improvement_format_timestamp_utc_overflow`, base `52a245a6`,
     package commit `63986b02`, prereg
     `docs/PREREG_CAVA_AGENT_SELFMAINT_V276.md`, selector `--replace-region
@@ -1022,13 +1023,10 @@
     selector `(745, 748)`, targeted `tests/test_improvement.py` **151 passed**.
     Contract: out-of-range aware datetime/offset string -> ValueError (not
     OverflowError), preserve UTC Z formatting/unchanged ledger.
-  - Hidden tests v275-v276: place in separate files (v276 imports datetime/
-    improvement names; no helper `_format_timestamp` collision expected, but
-    separate files are safer).
-- **Background active:** **v275 running** on Colab T4 tab `356146010`
+- **Background active:** **v276 running** on Colab T4 tab `356146010`
   (endpoint `https://farmers-chemistry-forget-elsewhere.trycloudflare.com`,
-  tunnel `/health` 200, background shell `sh_29cf534a0001Bfou09MsQr7fCm`, log
-  `tmp/unattended_v275.log`, output `tmp/unattended_v275.json`). Prior v273
+  tunnel `/health` 200, background shell `sh_29cf7879a001A7RFNRhnLxth2O`, log
+  `tmp/unattended_v276.log`, output `tmp/unattended_v276.json`). Prior v273
   cleanup: no Colab runtime active (tab `356145993` closed). Cumulative full
   suites:
   v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
@@ -1047,7 +1045,7 @@
   v255 **27**, v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**,
   v261 **32**, v262 **96**, v263 **58**, v264 **16**, v265 **56**, v266 **24**,
   v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66**, v272 **19**,
-  v273 **66** passed. JEPA round5 completed NO-GO
+  v273 **66**, v274 **67**, v275 **53** passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
   Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
   diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs

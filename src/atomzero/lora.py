@@ -772,8 +772,9 @@ def normalize_adapter_weights(weights, count: int) -> list[float]:
     ``weights=None`` gives equal weights. Zero weights skip an adapter; the
     remaining weights are renormalized.
     """
-    if count <= 0:
-        raise AdapterMergeError("at least one adapter is required")
+    if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+        raise AdapterMergeError(
+            f"adapter count must be a positive integer, got {count!r}")
     if weights is None:
         return [1.0 / count] * count
     if isinstance(weights, (str, bytes)):
