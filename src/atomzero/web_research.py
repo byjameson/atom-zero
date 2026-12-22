@@ -51,6 +51,7 @@ class _Text(HTMLParser):
 def html_to_text(html: str) -> tuple[str, str]:
     parser = _Text()
     parser.feed(html)
+    parser.close()
     text = "\n\n".join(parser.parts)
     return parser.title.strip(), text
 

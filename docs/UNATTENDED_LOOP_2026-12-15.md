@@ -1181,3 +1181,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`knowledge_graph_extract_entities_turkish_dedup`) failed (0/1): **155/318**.
 (`doc_ingest_html_inline_tag_spacing`) failed (0/1): **155/319**.
 (`citation_gate_probability_huge_int_overflow`) passed (1/1): **156/320**.
+(`chat_human_looks_like_question_word_boundary`) failed (0/1): **156/321**.
+(`web_research_html_to_text_eof_flush`) passed (1/1): **157/322**.
+(`chat_human_list_task_priority_word_order`) failed (0/1): **157/323**.

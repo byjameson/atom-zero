@@ -175,9 +175,13 @@ def _parse_list_task_filters(text: str) -> tuple[str, str, str, str, str]:
             due = last
             tokens = tokens[:-2]
             continue
-        if (len(tokens) >= 2 and tokens[-2].lower() == "priority"
-                and last in priority_words):
-            priority = last
+        if (len(tokens) >= 2 and (
+                (tokens[-2].lower() == "priority"
+                 and last in priority_words)
+                or (tokens[-2].lower() in priority_words
+                    and last == "priority"))):
+            priority = (tokens[-2].lower() if last == "priority"
+                        else last)
             tokens = tokens[:-2]
             continue
         if (len(tokens) >= 2 and tokens[-2].lower() in {"tag", "tags"}):
@@ -210,7 +214,12 @@ def _parse_list_task_filters(text: str) -> tuple[str, str, str, str, str]:
 
 def looks_like_question(text: str) -> bool:
     low = str(text or "").strip().lower()
-    return low.endswith("?") or low.startswith(_QUESTION_STARTS)
+    if low.endswith("?"):
+        return True
+    return any(
+        low.startswith(prefix) if prefix.endswith(" ")
+        else low == prefix or low.startswith(prefix + " ")
+        for prefix in _QUESTION_STARTS)
 
 
 class ChatHuman:
