@@ -149,3 +149,11 @@ BUDA Docker GPU jobs? (2) Are there currently any GPU-capable BUDA volunteer
 hosts with working NVIDIA Container Toolkit/CDI or Docker GPU support, or is a
 newer docker_wrapper / client-side Podman CDI setup needed? We can re-run the
 tiny probe batch after a fix or with a host hint.
+
+
+## Final disposition (2026-12-23, user decision)
+
+User decision: "CPU da verimsiz olursa hi? kullanma BOINC'i bu etapta" ? BOINC
+Central is **not to be used at this stage**. All probe batches (295, 296, 297)
+were aborted; no further BOINC submissions. Continue with local RTX 3050 +
+Lium + Colab/Kaggle for GPU work.
