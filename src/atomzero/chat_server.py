@@ -4743,10 +4743,13 @@ class Handler(BaseHTTPRequestHandler):
                 "active_adapter_file", "data/active_adapter.json"))
             if active_path.exists():
                 try:
-                    active = str(json.loads(
-                        active_path.read_text(encoding="utf-8")).get("path", ""))
-                except (OSError, json.JSONDecodeError):
-                    active = ""
+                    payload = json.loads(
+                        active_path.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                    payload = None
+                value = (payload.get("path", "")
+                         if isinstance(payload, dict) else "")
+                active = value if isinstance(value, str) else ""
             self._json(200, {
                 "data": entries, "active": active,
                 "history": str(history), "active_file": str(active_path),

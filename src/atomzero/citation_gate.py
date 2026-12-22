@@ -87,7 +87,7 @@ def _load_calibration(path: str):
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         return _normalize_calibration(data), f"custom:{Path(path).name}"
-    except (OSError, ValueError, TypeError):
+    except (OSError, ValueError, TypeError, OverflowError):
         return None, ""
 
 

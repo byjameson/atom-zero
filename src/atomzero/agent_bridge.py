@@ -42,7 +42,8 @@ def _repository_relative(value: str, label: str) -> None:
             or normalized.startswith("//")):
         raise ValueError(f"{label} is not repository-relative: {value}")
     parts = normalized.split("/")
-    if any(part in ("", ".", "..") for part in parts):
+    if any(part in ("", ".", "..") or part != part.rstrip(" .")
+           or ":" in part for part in parts):
         raise ValueError(f"{label} must name a repository-relative path: {value}")
     if any(part.startswith("~") for part in parts):
         raise ValueError(f"{label} must not use '~': {value}")

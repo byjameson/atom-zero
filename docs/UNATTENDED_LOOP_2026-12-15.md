@@ -1136,3 +1136,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`numeric_router_large_amount_overflow`) failed (0/1): **131/273**.
 (`version_diff_non_utf8_input`) passed (1/1): **132/274**.
 (`accepted_tools_compile_version_validation`) failed (0/1): **132/275**.
+(`chat_server_adapters_active_json_validation`) failed (0/1): **132/276**.
+(`citation_gate_env_calibration_overflow`) passed (1/1): **133/277**.
+(`agent_bridge_windows_path_segment_validation`) passed (1/1): **134/278**.
