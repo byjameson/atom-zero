@@ -48,14 +48,22 @@ def _command(check: dict, aisc_path: str,
         target = Path(check["target"])
         if not target.is_absolute():
             target = root / target
+        target = target.resolve()
+        if not target.is_relative_to(root):
+            raise ValueError(
+                f"check target escapes project root: {check['target']}")
         return ([sys.executable, "-m", "pytest", str(target), "-q"], root)
     if kind == "aisc":
         base = Path(aisc_path).expanduser().resolve() if aisc_path else root
         target = Path(check["target"])
         if not target.is_absolute():
             target = root / target
+        target = target.resolve()
+        if not target.is_relative_to(root):
+            raise ValueError(
+                f"check target escapes project root: {check['target']}")
         return ([sys.executable, "-m", "aisc", "check",
-                 str(target.resolve()), "--strict"], base)
+                 str(target), "--strict"], base)
     raise ValueError("manual checks have no command")
 
 

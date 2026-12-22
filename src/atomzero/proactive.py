@@ -103,7 +103,7 @@ def _parse_datetime(value) -> datetime | None:
     candidate = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
     try:
         return _as_local(datetime.fromisoformat(candidate))
-    except ValueError:
+    except (ValueError, OSError, OverflowError):
         pass
     for pattern in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
         try:

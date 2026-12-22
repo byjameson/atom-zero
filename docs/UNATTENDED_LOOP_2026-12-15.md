@@ -1162,3 +1162,5 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`ml_safety_moderation_threshold_validation`) failed (0/1): **149/299**.
 (`safety_negated_benign_contractions`) failed (0/1): **149/300**.
 (`memory_ledger_non_mapping_content_bypass`) passed (1/1): **150/301**.
+(`evaluation_check_target_escape`) failed (0/1): **150/302**.
+(`proactive_parse_datetime_offset_overflow`) passed (1/1): **151/303**.
