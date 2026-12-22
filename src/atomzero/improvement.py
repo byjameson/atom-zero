@@ -744,7 +744,11 @@ def _format_timestamp(now) -> str:
         raise ValueError("now must be an ISO-8601 datetime or datetime object")
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
-    stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
+    try:
+        stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
+    except (OSError, OverflowError) as exc:
+        raise ValueError(
+            "now is outside the supported UTC date range") from exc
     return stamp.isoformat().replace("+00:00", "Z")
 
 

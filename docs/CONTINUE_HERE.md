@@ -7,7 +7,7 @@
 > **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 121/253.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 121/254.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -1013,20 +1013,22 @@
   passed** (11 hidden); RESULT doc
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V275.md`. Task consumed; no capability
   claim.
-- **Queue: `v276` running on live endpoint; no unrun gates left after it.**
-  From audit round 22 (`v274_audit`):
-  - `v276` `improvement_format_timestamp_utc_overflow`, base `52a245a6`,
-    package commit `63986b02`, prereg
-    `docs/PREREG_CAVA_AGENT_SELFMAINT_V276.md`, selector `--replace-region
-    src/atomzero/improvement.py:_format_timestamp:lines:745:748` (4 lines).
-    Validate ok: base hidden 5 failed / 3 passed, reference hidden 8 passed,
-    selector `(745, 748)`, targeted `tests/test_improvement.py` **151 passed**.
-    Contract: out-of-range aware datetime/offset string -> ValueError (not
-    OverflowError), preserve UTC Z formatting/unchanged ledger.
-- **Background active:** **v276 running** on Colab T4 tab `356146010`
-  (endpoint `https://farmers-chemistry-forget-elsewhere.trycloudflare.com`,
-  tunnel `/health` 200, background shell `sh_29cf7879a001A7RFNRhnLxth2O`, log
-  `tmp/unattended_v276.log`, output `tmp/unattended_v276.json`). Prior v273
+- `v276` (`improvement_format_timestamp_utc_overflow`, base `52a245a6`,
+  package commit `63986b02`) **passed 1/1** on live endpoint
+  `https://farmers-chemistry-forget-elsewhere.trycloudflare.com` (task 100.6 s,
+  calls 2, edit steps 1, `diff_lines: 16`, errors `[]`). Single edit wrapped
+  astimezone in try/except (OverflowError, ValueError) raising ValueError;
+  hidden `8 passed`, no repair. Reference fix applied to
+  `src/atomzero/improvement.py`; hidden tests in NEW
+  `tests/test_improvement_timestamp_overflow.py`; targeted + new **159 passed**
+  (8 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V276.md`. Task
+  consumed; no capability claim.
+- **Queue: empty from audit round 22; all v274-v276 gates consumed.** Full
+  suite after v274-v276 fixes starting (expected 4243+11+11+8 = 4273); audit
+  round 23 (`v277_audit`) and Streamft audit round 7 (`streamft_audit7`) running;
+  package/integrate their candidates next.
+- **Background active:** no Colab runtime active (v276 runtime deleted on tab
+  `356146010`, tunnel HTTP 530 verified, tab closed). Prior v273
   cleanup: no Colab runtime active (tab `356145993` closed). Cumulative full
   suites:
   v241-v243 fixes **3950 passed** (597.16 s); **v244-v246 fixes: 3972 passed**
@@ -1045,7 +1047,7 @@
   v255 **27**, v256 **152**, v257 **44**, v258 **105**, v259 **21**, v260 **45**,
   v261 **32**, v262 **96**, v263 **58**, v264 **16**, v265 **56**, v266 **24**,
   v267 **56**, v268 **30**, v269 **47**, v270 **51**, v271 **66**, v272 **19**,
-  v273 **66**, v274 **67**, v275 **53** passed. JEPA round5 completed NO-GO
+  v273 **66**, v274 **67**, v275 **53**, v276 **159** passed. JEPA round5 completed NO-GO
   (`docs/JEPA.md`); JEPA branch `research/jepa-round7` in temp worktree:
   Round6 prereg `8395581f`, aggregate `18954971`, NO-GO `12be3c32`,
   diagnostics `bd2e3f04`/`cb8871f5`; Round7 prereg/code `6427524c`, all 9 runs
