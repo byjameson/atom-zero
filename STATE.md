@@ -10,103 +10,86 @@
   entegre edip karşılaştırmak. Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Son commit (main `agent/dev`): `1ee2e576` + STATE commit'i; repo local-only.
-- Gate tally: **156/320**. Son kapanan: v340 FAIL, v341 FAIL, v342 PASS
-  (`6efa1364`, `b291400a`, `fa765de2`).
-- v343-v345 paketleme+doğrulama arka planda (audit45; base `1ee2e576`/güncel HEAD).
+- Atom repo (`agent/dev`) son commit: `fc4e48da` (RESULT_STREAMFT_AUDIT31).
+  Gate tally: **156/320**; v343-v345 paketlendi/doğrulandı (`7fb6781d`),
+  çalıştırma bekliyor.
+- Parent repo (streamft) son commit: `441112b` (audit 31 entegre, tüm streamft
+  testleri **1188 passed**).
 - Tam test suite (v340-v342 sonrası): **5170 passed** (754.60 s;
   `tmp/full_tests_after_v342.log`).
-- JEPA: Round14 PASS `17b0ee6d`, Round15 PASS `2ce1d204`, Round16 PASS
-  `03f0681c` (arith+date; rolejepa .9141/.8037 vs rolece .6408/.7215, dense
-  .8855/.7615, tokenlm .0504/.7067; G1-G4 true, G2/G3 combined rule).
 - Applied JEPA Round1 (`research/jepa-applied-round1`, `6f183386`, worktree
   `jepa_applied_round1_wt`): 12 final koşu lokal RTX 3050'de arka planda
   (`jepa_applied_round1_artifacts`). rolece_dense s0 arith .1194/date .0250,
   s1 .1333/.0111 (dense anchor düşük -> gate muhtemelen NO-GO; frozen eval
-  üzerinde tuning yok, tüm koşular tamamlanacak).
-- Streamft: audit 30 entegre parent `83c196b` (1149 streamft testi); audit 31
-  tamamlandı (39 hidden, entegrasyon bekliyor). Parent son commit `83c196b`;
-  atom-zero-clean son commit `1ee2e576` (+STATE).
-- Lium: pod yok (`lium ps` boş), bakiye **$99.2702**; CLI yapılandırılmış
-  (key değeri yazılmaz). Colab GPU kotası dolu; Kaggle AUP/batch uygun değil.
-- BOINC Central: değerlendirildi; CPU yavaş, CUDA probe 2 GPU hostunda Podman
-  `--gpus all`/CDI hatasıyla 10/10 fail; batch 295/296/297 iptal; şu an
-  kullanılmıyor (karar asistan yetkisinde, gerekirse yeniden bakılır).
+  tuning yok).
+- Lium pod12 `cosmic-shark-95` (atomzero-gates12, gentle-orbit-cf, $0.31/h,
+  2h TTL) açıldı; server.py+setup.sh yüklendi, setup arka planda çalışıyor;
+  v343-v345 koşulunca hemen destroy edilecek. Önceki bakiye $99.2702.
+- BOINC Central: kullanılmıyor (CPU yavaş, CUDA probe Podman/CDI hatası;
+  batch 295/296/297 iptal). Colab GPU kotası dolu; Kaggle AUP/batch uygun değil.
 
 ## Son yapılanlar (son 5-10 madde)
-- JEPA Round16 tüm 12 koşu + aggregate PASS; `docs/JEPA_ROUND16.md` +
-  `research/results/jepa_round16_summary.json` commit `03f0681c`.
-- Applied JEPA tasarım raporu `docs/JEPA_APPLIED_DESIGN_2026-12-23.md`
-  (`f3f8fb74`); Round1 prereg/kod/manifest/contract testleri `6f183386`;
-  final koşular başlatıldı.
-- v340 FAIL, v341 FAIL, v342 PASS kapatıldı (fix/hidden test/RESULT/ledger).
-- Streamft audit 29 entegre (`69d2635`, 1109 test), audit 30 entegre
-  (`83c196b`, 1149 test); audit 31 tamamlandı (39 hidden).
-- v337-v339 FAIL kapatıldı (tally 155/317 -> sonra v342 ile 156/320).
-- BOINC CUDA probe sonucu ve BOINC ekibine önerilen mesaj dokümante edildi;
-  tüm BOINC batch'leri iptal edildi.
-- Full suite 5080 -> v334-v336 sonrası; 5125 -> v337-v339 sonrası; 5170 ->
-  v340-v342 sonrası passed.
+- Streamft audit 31 entegre: `disk_quant_store.fix_rotary` explicit head_dim
+  fallback, `spiking_grow.grow_checkpoint` dim validation, `easy.synth_main`
+  arg validation; 39 yeni hidden test, parent `441112b`, 1188 passed;
+  `docs/RESULT_STREAMFT_AUDIT31_2026-12-22.md` (`fc4e48da`).
+- v343-v345 audit45 paketlendi+doğrulandı (`7fb6781d`): v343
+  chat_human.looks_like_question word boundary, v344 web_research.html_to_text
+  EOF flush, v345 chat_human._parse_list_task_filters priority word order.
+- Tam test suite v340-v342 sonrası: 5170 passed (`1ee2e576`).
+- STATE.md eklendi (`562f3347`).
+- JEPA Applied Round1 final 12 koşu başlatıldı; rolece_dense s0/s1 bitti.
+- v340 FAIL, v341 FAIL, v342 PASS kapatıldı; Streamft audit 30 entegre
+  (`83c196b`, 1149 test); BOINC CUDA probe sonuçları kaydedildi.
 
 ## Sıradaki adımlar
-1. v343-v345 doğrulama bitince commit et, Lium pod12 aç, gate'leri koştur,
-   sonuçları kapat (RESULT/tally/fix/hidden test) ve pod'u yok et.
+1. Pod12 server health hazır olunca v343-v345 gate'lerini `unattended_loop.py`
+   ile 18001 endpoint'ine karşı koştur; sonuçları kapat (fix/hidden/RESULT/
+   tally), pod12'yi destroy et ve `lium ps` boş + bakiye doğrula.
 2. Applied Round1 12 koşu bitince `jepa_applied_round1_aggregate.py` +
-   `jepa_applied_round1_product_eval.py`; sonucu (muhtemelen NO-GO) commit et;
-   train-only tanı ile nedenini kaydet, frozen eval tuning yapma.
-3. Streamft audit 31'i entegre et (parent `83c196b`), tüm streamft testlerini
-   koştur, RESULT doc + commit; yeni audit (Streamft 32 / Cava 46) başlat.
-4. Uygun olduğunda full suite'i yeniden koştur, CONTINUE_HERE/HANDOFF/STATE
-   güncelle; Lium/AWS/Colab/Kaggle kaynaklarını kullanmadan önce durumu kontrol et.
+   `jepa_applied_round1_product_eval.py`; sonucu commit et (muhtemelen NO-GO),
+   train-only teşhis yaz, frozen eval tuning yapma.
+3. Streamft audit 32 ve Cava audit 46 subagent sonuçlarını işle (entegrasyon /
+   paketleme).
+4. Uygun olduğunda full suite yeniden koştur, CONTINUE_HERE/HANDOFF/STATE/
+   UNATTENDED_LOOP ledger güncelle.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen veri SHA olmadan ürün
   entegrasyonu/yetenek iddiası yok. JEPA applied gate PASS etmeden `src/atomzero`
   değişmez.
 - Applied Round1'de holdout/mix dosyaları worktree'den çıkarıldı; sadece
-  `arith_train`/`date_train`/manifest kullanılıyor. Bu D silmeleri commit'e
-  eklenmeyecek.
+  `arith_train`/`date_train`/manifest kullanılıyor; D silmeleri commit edilmez.
 - Lium gate koşuları: aynı `cava_14b_server.py` 4-bit nf4, SSH port-forward
   (`18001 -> pod:8000`); her batch sonrası pod derhal rm, `lium ps` boş kontrol.
-- BOINC şu an kullanılmıyor (CPU verimsiz, GPU container Podman/CDI hatası).
-- Subagent çağrılarında model `opendesign/deepseek-v4.1-flash-1214` kullanılıyor.
+- BOINC şu an kullanılmıyor. Subagent modeli `opendesign/deepseek-v4.1-flash-1214`.
 
 ## Değişen dosyalar (son commit'ler)
-- `STATE.md` (bu dosya), `docs/CONTINUE_HERE.md`, `docs/HANDOFF_2026-12-22.md`,
-  `docs/BOINC_CENTRAL_2026-12-22.md`, `AGENTS.md`.
-- Gate closure: `src/atomzero/{knowledge_graph,doc_ingest,citation_gate}.py`,
-  yeni `tests/test_*` hidden dosyaları, `docs/RESULT_CAVA_AGENT_SELFMAINT_V340..V342.md`,
-  `docs/UNATTENDED_LOOP_2026-12-15.md`.
-- Streamft parent: `streamft/{spiking_knowledge,checkpoint,spiking}.py` + yeni
-  `tests/test_streamft_audit30_*.py`, `docs/RESULT_STREAMFT_AUDIT30_2026-12-22.md`.
-- Applied JEPA worktree: `research/jepa_applied_round1_*.py`, `eval_manifest`,
+- Atom: `STATE.md`, `docs/CONTINUE_HERE.md`, `docs/RESULT_STREAMFT_AUDIT31_2026-12-22.md`,
+  `data/cava_selfmaint_v343..345/`, `docs/PREREG_CAVA_AGENT_SELFMAINT_V343..345.md`.
+- Parent: `streamft/{disk_quant_store,spiking_grow,easy}.py`,
+  `tests/test_streamft_audit31_*.py`.
+- Applied JEPA worktree: `research/jepa_applied_round1_*.py`, manifest,
   `tests/test_jepa_applied_round1_contracts.py`, `docs/JEPA_APPLIED_ROUND1_PREREG.md`.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Full suite: `python -m pytest -q` -> **5170 passed** (v340-v342 sonrası,
-  `tmp/full_tests_after_v342.log`).
-- Streamft: `python -m pytest -q tests/test_streamft*.py` -> **1149 passed**
-  (audit 30 entegrasyonu sonrası parent `83c196b`).
-- Round16 aggregate: PASS (G1-G4 true; problems []).
-- Applied Round1 contracts: `pytest tests/test_jepa_applied_round1_contracts.py -q`
-  -> 9 passed; `test_jepa.py` -> 36 passed (subagent raporu).
+- Full suite: `python -m pytest -q` -> **5170 passed** (v340-v342 sonrası).
+- Streamft: parent `tests/test_streamft*.py` -> **1188 passed** (audit31 sonrası).
+- Streamft audit31 yeni hidden: 39 passed. v343-v345 validate: problems [],
+  base_passed false, reference_passed true.
+- Applied Round1 contracts: 9 passed + test_jepa 36 passed.
 
 ## Bilinen hatalar/riskler
-- Applied Round1 dense anchor şu an çok düşük (.1194/.0250, .1333/.0111):
-  gerçek `skills_v24` train split'i 2500-step from-scratch 1.3M model için zor;
-  gate NO-GO olabilir. Frozen eval üzerinde tuning yasak; sonuç kaydedilip
-  train-only teşhis ile sonraki round planlanmalı.
-- Lium pod'ları mail/ödeme riski: her kullanımdan sonra `lium ps` boş ve
-  `lium rm` doğrulanmalı. Colab GPU şu an usage-limit; Kaggle batch GPU queue
-  ve AUP nedeniyle endpoint için uygun değil.
-- Çalışma ağacında önceden var olan ilgisiz değişiklikler/untracked dosyalar
-  var (kaggle/*, research/results/*, docs/drafts/*, docs/BATCH_1.7.0_PLAN.md);
-  yalnızca açık path'ler stage edilmeli.
-- Uzun süren arka plan komutları/alt agent'lar tamamlanınca STATE güncellenmeli.
+- Applied Round1 dense anchor çok düşük (.1194/.0250, .1333/.0111): gate NO-GO
+  olası; frozen eval tuning yasak, train-only teşhis + yeni prereg planlanmalı.
+- Lium pod12 aktif: her kullanımdan sonra `lium ps` boş ve destroy doğrulanmalı.
+- Çalışma ağacında ilgisiz değişiklik/untracked dosyalar var (kaggle/*,
+  research/results/*, docs/drafts/*, docs/BATCH_1.7.0_PLAN.md, dist_*); sadece
+  açık path'ler stage edilmeli; `data/` gitignored -> gate paketleri `git add -f`.
 
 ## Açık sorular
-- Applied Round1 NO-GO çıkarsa: Round17 için daha güçlü eğitim bütçesi/mimari mi,
-  yoksa daha dar görev mi (ör. date-only/template sınırı) seçilmeli? Karar
-  train-only teşhis + yeni prereg ile verilecek.
-- Lium kredisi (~$99.27) büyük model deneyi (300M/1.5B QLoRA) için ne zaman
-  kullanılmalı? Şu an gate'ler için küçük tutuluyor.
+- Applied Round1 NO-GO çıkarsa Round17 için daha güçlü bütçe/mimari mi, daha
+  dar görev mi (date-only/template sınırı) seçilmeli? Train-only teşhis + yeni
+  prereg ile karar verilecek.
+- Lium kredisi (~$99.27) büyük model deneyi için ne zaman kullanılmalı? Şimdilik
+  gate koşuları için küçük tutuluyor.
