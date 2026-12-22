@@ -732,7 +732,7 @@ def set_task_priority(session_data: dict | None, tid, priority) -> dict:
     """Update one task's priority in a session dict."""
     try:
         tid = int(tid)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError("task ID must be an integer") from exc
     priority = str(priority or "").strip().lower()
     if priority not in TASK_PRIORITIES:
