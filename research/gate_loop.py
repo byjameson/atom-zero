@@ -244,7 +244,12 @@ def main(argv=None) -> int:
             return 2
         summary = run_gate(gate, args.url, args.timeout)
         print(json.dumps(summary, indent=2, ensure_ascii=False)[:3000])
-        return 0 if summary.get("passed") == summary.get("total") else 1
+        total = summary.get("total")
+        passed = summary.get("passed")
+        return 0 if (isinstance(total, int)
+                      and not isinstance(total, bool)
+                      and total > 0
+                      and passed == total) else 1
     print("nothing to do; use --list, --validate or --run", file=sys.stderr)
     return 2
 

@@ -1041,8 +1041,19 @@ def _function_node(text: str, name: str, class_name: str = ""):
 
 def _arg_names(node) -> list[str]:
     args = node.args
-    return [item.arg for item in
-            (*args.posonlyargs, *args.args, *args.kwonlyargs)]
+    names = []
+    for kind, items in (("posonly", args.posonlyargs),
+                        ("arg", args.args),
+                        ("kwonly", args.kwonlyargs)):
+        names.extend(f"{kind}:{item.arg}" for item in items)
+    names.append("*:" + (args.vararg.arg if args.vararg else ""))
+    names.append("**:" + (args.kwarg.arg if args.kwarg else ""))
+    names.extend("default:" + ast.dump(item, include_attributes=False)
+                 for item in args.defaults)
+    names.extend("kwdefault:" + (ast.dump(item, include_attributes=False)
+                                 if item is not None else "")
+                 for item in args.kw_defaults)
+    return names
 
 
 def _own_return_dumps(node) -> list[str]:
@@ -1120,10 +1131,18 @@ def _has_token(text: str, token: str) -> bool:
 
 
 def _has_type_guard(test) -> bool:
-    for item in ast.walk(test):
-        if (isinstance(item, ast.Call) and isinstance(item.func, ast.Name)
-                and item.func.id in {"isinstance", "hasattr"}):
-            return True
+    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+        return False
+    if isinstance(test, ast.BoolOp):
+        checks = [_has_type_guard(value) for value in test.values]
+        if isinstance(test.op, ast.And):
+            return any(checks)
+        if isinstance(test.op, ast.Or):
+            return all(checks)
+        return False
+    if (isinstance(test, ast.Call) and isinstance(test.func, ast.Name)
+            and test.func.id in {"isinstance", "hasattr"}):
+        return True
     return False
 
 
