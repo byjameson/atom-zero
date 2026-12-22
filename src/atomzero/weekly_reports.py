@@ -30,7 +30,7 @@ class WeeklyReportArchive:
         self.path = Path(path)
         try:
             self.max_entries = max(1, min(int(max_entries), 500))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             self.max_entries = 50
         self._lock = threading.RLock()
         self.reports = self._load()

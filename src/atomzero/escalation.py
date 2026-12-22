@@ -131,7 +131,11 @@ def _reject_unknown(data: dict, allowed, name: str) -> None:
 def _unit_number(value, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a number between 0 and 1")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(
+            f"{name} must be a number between 0 and 1") from exc
     if not math.isfinite(number) or not 0.0 <= number <= 1.0:
         raise ValueError(f"{name} must be a number between 0 and 1")
     return number

@@ -1127,3 +1127,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`chat_human_parse_due_huge_days_overflow`) failed (0/1): **125/264**.
 (`chat_human_add_task_duplicate_id`) failed (0/1): **125/265**.
 (`web_research_index_url_content_type_case`) passed (1/1): **126/266**.
+(`escalation_unit_number_huge_int_overflow`) passed (1/1): **127/267**.
+(`weekly_reports_init_max_entries_overflow`) passed (1/1): **128/268**.
+(`feedback_stats_status_total_collision`) passed (1/1): **129/269**.

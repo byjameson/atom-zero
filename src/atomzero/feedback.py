@@ -132,7 +132,7 @@ class FeedbackStore:
         for item in items:
             status = str(item.get("status", "unknown"))
             counts[status] = counts.get(status, 0) + 1
-        return {"total": len(items), **counts}
+        return {**counts, "total": len(items)}
 
     def approve(self, item_id: str) -> dict:
         with self._lock:
