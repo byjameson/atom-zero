@@ -127,3 +127,25 @@ GPU allocation:
   need BOINC team / volunteer client fix (Podman CDI/nvidia-container-toolkit or
   updated docker_wrapper) before retesting. CPU-only conclusion still holds for
   usable compute today.
+
+
+## Suggested message to BOINC Central team
+
+We created a CUDA-plan-class BUDA probe (`atomzero_gpu_probe`, variant
+`intel_cuda`, plan_class `cuda`, batch 297). The scheduler dispatched all 10
+jobs within ~20 s to two Linux x86_64 GPU-capable hosts (Computers 46218 and
+57988; the jobs used Universal Docker app v1.30 (docker), `docker_wrapper`
+reported `use GPU: yes`, device peak 227.29 GFLOPS). All 10 jobs failed before
+running our program:
+
+- Computer 46218: `podman create ... --gpus all ...` -> `create command failed:
+  -1` (no container created; 4-6 s runtimes).
+- Computer 57988: Podman image build/create succeeded, then `podman start` ->
+  `Error: unable to start container ...: setting up CDI devices: unresolvable
+  CDI devices nvidia.com/gpu=all` (5-14 s runtimes).
+
+Questions: (1) is `plan_class=cuda` the correct/current variant plan class for
+BUDA Docker GPU jobs? (2) Are there currently any GPU-capable BUDA volunteer
+hosts with working NVIDIA Container Toolkit/CDI or Docker GPU support, or is a
+newer docker_wrapper / client-side Podman CDI setup needed? We can re-run the
+tiny probe batch after a fix or with a host hint.
