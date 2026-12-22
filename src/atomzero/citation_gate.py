@@ -146,7 +146,7 @@ class CitationGate:
         """Piecewise-linear isotonic interpolation, clamped to 0..1."""
         try:
             value = float(raw_score)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return 0.0
         if not math.isfinite(value):
             return 0.0

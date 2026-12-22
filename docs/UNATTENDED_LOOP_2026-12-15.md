@@ -1180,3 +1180,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`expert_router_marker_word_boundaries`) failed (0/1): **155/317**.
 (`knowledge_graph_extract_entities_turkish_dedup`) failed (0/1): **155/318**.
 (`doc_ingest_html_inline_tag_spacing`) failed (0/1): **155/319**.
+(`citation_gate_probability_huge_int_overflow`) passed (1/1): **156/320**.
