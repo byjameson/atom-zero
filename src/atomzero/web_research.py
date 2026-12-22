@@ -29,7 +29,7 @@ class _Text(HTMLParser):
         tag = tag.lower()
         if tag in ("script", "style", "noscript", "svg"):
             self._skip += 1
-        if tag == "title":
+        elif tag == "title" and not self._skip:
             self._in_title = True
 
     def handle_endtag(self, tag):

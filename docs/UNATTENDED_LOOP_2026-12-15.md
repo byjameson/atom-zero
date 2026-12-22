@@ -1169,3 +1169,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`jobs_jobreceipt_validate_digest_newline`) passed (1/1): **152/306**.
 (`research_queue_stats_total_status_collision`) failed (0/1): **152/307**.
 (`instruction_verifier_starts_with_multiple_quotes`) failed (0/1): **152/308**.
+(`tool_planner_extract_json_nested_plan_bypass`) failed (0/1): **152/309**.
+(`web_research_html_to_text_svg_title_leak`) passed (1/1): **153/310**.
+(`skills_chain_recipe_non_utf8_decode_error`) passed (1/1): **154/311**.

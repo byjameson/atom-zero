@@ -143,17 +143,22 @@ def _extract_json(payload):
     if not isinstance(payload, str):
         raise ToolPlanError("provider must return JSON text or an object")
     first = None
-    for start, char in enumerate(payload):
-        if char not in "[{":
-            continue
-        try:
-            value, _ = json.JSONDecoder().raw_decode(payload[start:])
-        except ValueError:
-            continue
-        if isinstance(value, dict) and "steps" in value:
-            return value
-        if first is None:
-            first = value
+    index = 0
+    while index < len(payload):
+        char = payload[index]
+        if char in "[{":
+            try:
+                value, end = json.JSONDecoder().raw_decode(payload[index:])
+            except ValueError:
+                pass
+            else:
+                if isinstance(value, dict) and "steps" in value:
+                    return value
+                if first is None:
+                    first = value
+                index += end
+                continue
+        index += 1
     if first is not None:
         return first
     raise ToolPlanError("provider did not return valid JSON")

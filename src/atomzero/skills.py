@@ -381,7 +381,7 @@ class ChainRecipeRegistry:
         for path in sorted(folder.glob("*.json")):
             try:
                 data = json.loads(path.read_text(encoding="utf-8-sig"))
-            except (OSError, json.JSONDecodeError) as exc:
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 raise SkillError(f"{path.name}: {exc}") from exc
             recipe = _validate_recipe(data, path)
             if recipe["name"] in names:
