@@ -105,7 +105,10 @@ GPU allocation:
   ctypes `libcuda.so.1` `cuInit`/`cuDeviceGetCount`/device names, plus input
   echo, into `output.json`.
 - Batch **297** (`buda_40248_1797973367`, `gpu_probe10.zip`, 10 jobs)
-  submitted 21:02:47 UTC; at 21:03 UTC all 10 jobs were `unsent` (CPU probe
-  batches were sent within ~1-2 minutes). Will observe whether the scheduler
-  dispatches them to GPU-capable hosts; if they stay unsent, this indicates no
-  matching GPU-capable BUDA clients currently online (or plan-class mismatch).
+  submitted 21:02:47 UTC. At 21:03 UTC all 10 were unsent; by ~21:04 UTC all 10
+  moved to **in progress** and were sent within ~20 s to a Linux x86_64 host
+  (result 2891625, Computer ID 46218, Device peak FLOPS 227.29 GFLOPS,
+  application version Universal Docker app v1.30 (docker)); client state New
+  at 21:07 UTC. This confirms the scheduler matches the `cuda` plan-class
+  variant to at least one GPU-capable host; output.json will tell whether
+  nvidia-smi/libcuda are actually exposed inside the Docker container.
