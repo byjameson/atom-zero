@@ -1498,7 +1498,7 @@ def main(argv=None) -> int:
         lowered = result["output"].lower()
         targets = [edit for edit in edits
                    if edit["name"].lower() in lowered
-                   or str(edit.get("class_name", "")).lower() in lowered]
+                   or (bool(edit.get("class_name")) and str(edit.get("class_name", "")).lower() in lowered)]
         targets = targets or edits
         for edit in targets:
             path = edit["path"]

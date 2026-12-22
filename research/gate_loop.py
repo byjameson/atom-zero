@@ -101,7 +101,7 @@ def expected_verdict(base_passed: bool, reference_passed: bool) -> str:
 
 def base_commit(gate: Gate) -> str | None:
     try:
-        text = (gate.path / "run_gate.py").read_text(encoding="utf-8")
+        text = (gate.path / "run_gate.py").read_text(encoding="utf-8-sig")
     except OSError:
         return None
     match = re.search(r'^BASE_COMMIT = "([0-9a-f]{6,40})"', text, re.M)

@@ -63,7 +63,7 @@ def run_session(gates: list, url: str, threshold: float = 0.8,
                              / len(executed) < threshold):
                 stopped_reason = "below-threshold"
                 break
-            if consecutive_failures >= max_failures:
+            if not passed and consecutive_failures >= max_failures:
                 stopped_reason = "too-many-failures"
                 break
     finally:
