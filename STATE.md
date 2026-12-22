@@ -19,10 +19,7 @@
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V346..348.md` oluşturuldu ama **validate
   başarısız: C: diski doldu** (`No space left on device` worktree add sırasında).
   Paketler/prereg'ler henüz commit edilmedi; doğrulama tekrarı gerek.
-- Applied JEPA Round1: 12 koşudan 5'i bitti (rolece_dense s0-2:
-  .1194/.0250, .1333/.0111, .1194/.0139; rolejepa_final s0 .1083/.0111,
-  s1 .0944/.0167). 7 koşu kaldı (~45-50 dk); sonra aggregate + product_eval
-  (gate muhtemelen NO-GO; frozen eval tuning yok).
+- Applied JEPA Round1: 12 kosudan **8'i bitti** (rolece_dense s0-2, rolejepa_final s0-2, rolece_final s0-1; artifact JSON'lari `jepa_applied_round1_artifacts`). Kalan **4 kosu**: rolece_final s2, tokenlm s0-2 (~26 dk GPU). Egitim kullanici istegiyle durduruldu (PC kapanisi); yarin kalan 4 kosuyu calistirip aggregate + product_eval al (gate muhtemelen NO-GO; frozen eval tuning yok).
 - Lium: pod yok, bakiye **$99.2136**. BOINC kullanılmıyor.
 - Diskte yer yok (C: dolu): yarın önce temizlik şart. Adaylar: temp
   `integrate_streamft*`, `streamft_audit*/base|fixed` mirror'ları, eski audit
@@ -43,7 +40,7 @@
   `invalid-base`; commit edilmedi.
 - Tam pytest v343-v345 sonras?: **5214 passed, 1 failed** (781.52 s; disk dolu `OSError: [Errno 28] No space left on device` in `test_self_improve.py::test_autonomous_loop_verifies_and_merges`) -> `tmp/full_tests_after_v345.log`; disk temizli?i sonras? tekrar ko?.
   PC kapanınca yarıda kalmış olabilir, yarın kontrol et.
-- Applied JEPA Round1 5/12 koşu tamamlandı (detay yukarıda).
+- Applied JEPA Round1 8/12 kosu tamamlandi; aktif egitim durduruldu (kullanici PC kapatiyor).
 
 ## Sıradaki adımlar
 1. Disk temizliği (C: dolu) -> `python research/gate_loop.py --gate
