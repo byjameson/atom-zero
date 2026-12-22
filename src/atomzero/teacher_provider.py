@@ -37,8 +37,17 @@ class TeacherProvider:
         if not base_url or not model:
             raise TeacherProviderError(
                 "teacher base URL and model are required")
-        parsed = urllib.parse.urlparse(base_url)
-        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        try:
+            parsed = urllib.parse.urlparse(base_url)
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError as exc:
+            raise TeacherProviderError(
+                f"teacher URL is invalid: {exc}") from exc
+        if (parsed.scheme not in ("http", "https") or not hostname
+                or (port is not None and not 1 <= port <= 65535)
+                or any(char.isspace() or ord(char) < 32 or ord(char) == 127
+                       for char in parsed.netloc)):
             raise TeacherProviderError("teacher URL must be an http(s) URL")
         self.base_url = base_url.rstrip("/")
         self.model = model
