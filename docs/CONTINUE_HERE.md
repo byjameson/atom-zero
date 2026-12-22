@@ -11,7 +11,7 @@
 > **Update 3 (2026-12-22 resume):** v277-v279 packages validated (commit `8432081b`, base `4c6ab6ac`); new Colab T4 tab `356146019` endpoint `https://joins-pickup-jane-logs.trycloudflare.com`; **v277 running**. JEPA **Round8 PARTIAL** on branch `research/jepa-round8` (role-slot recurrent executor: rolejepa 1.000 all depths 1..32 across 3 seeds, rolece ~.995, tokenlm collapses d4+; G1/G2/G4 true, G3 false; docs `docs/JEPA_ROUND8.md`, summary `research/results/jepa_round8_summary.json`, commit `91bf8d49`); not integrated, no capability claim. Audits 24 (`v280_audit`) and Streamft 8 (`streamft_audit8`) running.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 121/254.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 121/255.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final
@@ -1027,10 +1027,31 @@
   `tests/test_improvement_timestamp_overflow.py`; targeted + new **159 passed**
   (8 hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V276.md`. Task
   consumed; no capability claim.
-- **Queue: empty from audit round 22; all v274-v276 gates consumed.** Full
-  suite after v274-v276 fixes starting (expected 4243+11+11+8 = 4273); audit
-  round 23 (`v277_audit`) and Streamft audit round 7 (`streamft_audit7`) running;
-  package/integrate their candidates next.
+- `v277` (`chat_server_do_post_query_route`, base `4c6ab6ac`, package commit
+  `8432081b`) failed **0/1** on live endpoint
+  `https://joins-pickup-jane-logs.trycloudflare.com` (task 340.7 s, calls 3,
+  edit steps 2, `diff_lines: 14`, errors `["ValueError: empty region block"]`).
+  Edit replaced branch with placeholder comment deleting docs lookup -> hidden
+  `4p/7f`; repair empty fences rejected; final `4p/7f`. Reference fix applied to
+  `src/atomzero/chat_server.py` (`if route ==`); hidden tests in NEW
+  `tests/test_chat_server_query_route.py`; targeted + new **88 passed** (11
+  hidden); RESULT doc `docs/RESULT_CAVA_AGENT_SELFMAINT_V277.md`. Task
+  consumed; no capability claim.
+- **Queue: `v278` running on live endpoint; `v279` validated and unrun.**
+  From audit round 23 (`v277_audit`):
+  - `v278` `lora_adapter_int_nonfinite_overflow`, base `4c6ab6ac`, package
+    commit `8432081b`, prereg `docs/PREREG_CAVA_AGENT_SELFMAINT_V278.md`,
+    selector `--replace-region src/atomzero/lora.py:_adapter_int:lines:590:594`
+    (5 lines). Validate ok: base hidden 5 failed / 9 passed, reference 14
+    passed, selector `(590, 594)`, targeted lora files **53 passed**. Contract:
+    reject non-finite values with AdapterMergeError instead of OverflowError.
+  - `v279` `reliability_format_timestamp_utc_overflow`, base `4c6ab6ac`,
+    package commit `8432081b`, prereg
+    `docs/PREREG_CAVA_AGENT_SELFMAINT_V279.md`, selector `--replace-region
+    src/atomzero/reliability.py:_format_timestamp:lines:95:95` (1 line).
+    Validate ok: base hidden 5 failed / 4 passed, reference 9 passed, selector
+    `(95, 95)`, targeted `tests/test_reliability.py` **47 passed**. Contract:
+    UTC overflow -> ValueError preserving formatting/ledger.
 - **Background active:** no Colab runtime active (v276 runtime deleted on tab
   `356146010`, tunnel HTTP 530 verified, tab closed). Prior v273
   cleanup: no Colab runtime active (tab `356145993` closed). Cumulative full

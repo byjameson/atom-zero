@@ -1112,6 +1112,7 @@ Colab T4 session: **76/130**. v153 (`citation_gate_metadata_copy`) passed
 (`chat_server_improvement_ledger_unicode_split`) failed (0/1): **120/252**.
 (`lora_normalize_adapter_weights_count_validation`) passed (1/1): **121/253**.
 (`improvement_format_timestamp_utc_overflow`) passed (1/1): **121/254**.
+(`chat_server_do_post_query_route`) failed (0/1): **121/255**.
 The endpoint was reclaimed twice; cleanup ran afterwards
 (VPS `NO_TUNNEL_PORT`, zero `colab-tunnel-v73` keys, local forward closed).
 RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.

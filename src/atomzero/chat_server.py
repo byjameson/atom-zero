@@ -4964,7 +4964,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._memory_export(req)
             if route == "/v1/memory/import":
                 return self._memory_import(req)
-            if self.path == "/v1/documents/search":
+            if route == "/v1/documents/search":
                 docs = _state.get("docs")
                 query = str(req.get("query", ""))
                 try:
