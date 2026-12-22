@@ -1,0 +1,594 @@
+{
+  "round": 16,
+  "name": "jepa_round16_multifamily_arith_date_latent_jepa",
+  "prereg": "docs/JEPA_ROUND16_PREREG.md",
+  "data_dir": "data",
+  "split_version": "skills_v24_generated_multifamily_stratified_v4",
+  "split_seed": 16,
+  "split_fractions": {
+    "train": 0.7,
+    "dev": 0.15,
+    "eval": 0.15
+  },
+  "holdout_usage": "none: no skills_v24 data/mix/holdout file is opened; rows are generated deterministically by the pinned research/skill_acquisition_v24.py arith_train and date_prompt generators with seed 1616, train-domain date pool (TRAIN_DATES month-days in years [2003, 2005, 2006, 2007, 2009, 2010, 2011, 2013, 2014, 2015, 2017, 2018, 2019, 2021, 2022, 2023, 2025, 2026, 2027], holdout=False, disjoint from HOLDOUT_DATES), and split {'train': 0.7, 'dev': 0.15, 'eval': 0.15}",
+  "generator": {
+    "path": "research/skill_acquisition_v24.py",
+    "sha256": "388b64bf0a2b7c07e05a087466c39509eb5d0c85954c6e7f3d50de6d82d8f462",
+    "seed": 1616,
+    "rows_total": 12000,
+    "arith": {
+      "function": "arith_train",
+      "rows": 6000,
+      "templates": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8"
+      ],
+      "max_multiplication_factor": 9
+    },
+    "date": {
+      "function": "date_prompt",
+      "rows": 6000,
+      "templates": [
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "pool": "TRAIN_DATES month-days in 2003/2005/2006/2007/2009/2010/2011/2013/2014/2015/2017/2018/2019/2021/2022/2023/2025/2026/2027",
+      "pool_years": [
+        2003,
+        2005,
+        2006,
+        2007,
+        2009,
+        2010,
+        2011,
+        2013,
+        2014,
+        2015,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2025,
+        2026,
+        2027
+      ],
+      "pool_size": 228,
+      "holdout": false,
+      "raw_train_dates_unique_prompt_cap": 3240,
+      "calibration_mixture": {
+        "same_month_rows": 4800,
+        "cross_month_rows": 1200,
+        "note": "pilot-calibrated date difficulty; see docs/JEPA_ROUND16_PREREG.md"
+      }
+    }
+  },
+  "input_shas": {
+    "generator_script": "388b64bf0a2b7c07e05a087466c39509eb5d0c85954c6e7f3d50de6d82d8f462",
+    "generated_source_arith": "164e641975b11749d3a035def78e2ffa55fcb3785b28ee2836e02000cc58b6fe",
+    "generated_source_date": "c9bedcc003aa06b0ab9473a0d7ad78d1dd5fe053e992b8f111fd33a55c774d4a",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+  },
+  "tokenizer": {
+    "path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "base_vocab": 8192,
+    "vocab": 8193,
+    "mask_token": "<mask>",
+    "mask_token_id": 8192,
+    "pad_token_id": 0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "separator": "newline token ids from tokenizer.encode('\\n').ids"
+  },
+  "counts": {
+    "arith_source": 6000,
+    "date_source": 6000,
+    "arith_train": 4200,
+    "arith_dev": 900,
+    "arith_eval": 900,
+    "date_train": 4200,
+    "date_dev": 900,
+    "date_eval": 900
+  },
+  "templates": {
+    "arith_train": {
+      "a1": 628,
+      "a2": 765,
+      "a3": 417,
+      "a4": 436,
+      "a5": 539,
+      "a6": 465,
+      "a7": 462,
+      "a8": 488
+    },
+    "arith_dev": {
+      "a1": 135,
+      "a2": 164,
+      "a3": 90,
+      "a4": 93,
+      "a5": 116,
+      "a6": 99,
+      "a7": 99,
+      "a8": 104
+    },
+    "arith_eval": {
+      "a1": 135,
+      "a2": 164,
+      "a3": 90,
+      "a4": 93,
+      "a5": 116,
+      "a6": 99,
+      "a7": 99,
+      "a8": 104
+    },
+    "date_train": {
+      "d1": 1740,
+      "d2": 1533,
+      "d3": 490,
+      "d4": 437
+    },
+    "date_dev": {
+      "d1": 373,
+      "d2": 328,
+      "d3": 105,
+      "d4": 94
+    },
+    "date_eval": {
+      "d1": 373,
+      "d2": 328,
+      "d3": 105,
+      "d4": 94
+    }
+  },
+  "strata": {
+    "arith_train": {
+      "a1|steps=2": 628,
+      "a2|steps=2": 765,
+      "a3|steps=2": 417,
+      "a4|steps=2": 436,
+      "a5|steps=2": 539,
+      "a6|steps=2": 465,
+      "a7|steps=2": 462,
+      "a8|steps=2": 488
+    },
+    "arith_dev": {
+      "a1|steps=2": 135,
+      "a2|steps=2": 164,
+      "a3|steps=2": 90,
+      "a4|steps=2": 93,
+      "a5|steps=2": 116,
+      "a6|steps=2": 99,
+      "a7|steps=2": 99,
+      "a8|steps=2": 104
+    },
+    "arith_eval": {
+      "a1|steps=2": 135,
+      "a2|steps=2": 164,
+      "a3|steps=2": 90,
+      "a4|steps=2": 93,
+      "a5|steps=2": 116,
+      "a6|steps=2": 99,
+      "a7|steps=2": 99,
+      "a8|steps=2": 104
+    },
+    "date_train": {
+      "d1": 1740,
+      "d2": 1533,
+      "d3": 490,
+      "d4": 437
+    },
+    "date_dev": {
+      "d1": 373,
+      "d2": 328,
+      "d3": 105,
+      "d4": 94
+    },
+    "date_eval": {
+      "d1": 373,
+      "d2": 328,
+      "d3": 105,
+      "d4": 94
+    }
+  },
+  "split_audit": {
+    "split_version": "skills_v24_generated_multifamily_stratified_v4",
+    "split_seed": 16,
+    "fractions": {
+      "train": 0.7,
+      "dev": 0.15,
+      "eval": 0.15
+    },
+    "family_counts": {
+      "arith": {
+        "train": 4200,
+        "dev": 900,
+        "eval": 900
+      },
+      "date": {
+        "train": 4200,
+        "dev": 900,
+        "eval": 900
+      }
+    },
+    "source_counts": {
+      "arith_train": 6000,
+      "date_train": 6000
+    },
+    "normalized_prompt_overlap": 0,
+    "normalized_prompt_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "date_train_dev": 0,
+      "date_train_eval": 0,
+      "date_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "id_overlap": 0,
+    "id_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "date_train_dev": 0,
+      "date_train_eval": 0,
+      "date_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "unique_prompts": {
+      "arith_train": 4200,
+      "arith_dev": 900,
+      "arith_eval": 900,
+      "date_train": 4200,
+      "date_dev": 900,
+      "date_eval": 900
+    },
+    "unique_prompt_total": 12000,
+    "jaccard": 0.0,
+    "pairwise_jaccard": {
+      "all_train_dev": 0.0,
+      "all_train_eval": 0.0,
+      "all_dev_eval": 0.0
+    },
+    "templates": {
+      "arith_train": {
+        "a1": 628,
+        "a2": 765,
+        "a3": 417,
+        "a4": 436,
+        "a5": 539,
+        "a6": 465,
+        "a7": 462,
+        "a8": 488
+      },
+      "arith_dev": {
+        "a1": 135,
+        "a2": 164,
+        "a3": 90,
+        "a4": 93,
+        "a5": 116,
+        "a6": 99,
+        "a7": 99,
+        "a8": 104
+      },
+      "arith_eval": {
+        "a1": 135,
+        "a2": 164,
+        "a3": 90,
+        "a4": 93,
+        "a5": 116,
+        "a6": 99,
+        "a7": 99,
+        "a8": 104
+      },
+      "date_train": {
+        "d1": 1740,
+        "d2": 1533,
+        "d3": 490,
+        "d4": 437
+      },
+      "date_dev": {
+        "d1": 373,
+        "d2": 328,
+        "d3": 105,
+        "d4": 94
+      },
+      "date_eval": {
+        "d1": 373,
+        "d2": 328,
+        "d3": 105,
+        "d4": 94
+      }
+    },
+    "strata": {
+      "arith_train": {
+        "a1|steps=2": 628,
+        "a2|steps=2": 765,
+        "a3|steps=2": 417,
+        "a4|steps=2": 436,
+        "a5|steps=2": 539,
+        "a6|steps=2": 465,
+        "a7|steps=2": 462,
+        "a8|steps=2": 488
+      },
+      "arith_dev": {
+        "a1|steps=2": 135,
+        "a2|steps=2": 164,
+        "a3|steps=2": 90,
+        "a4|steps=2": 93,
+        "a5|steps=2": 116,
+        "a6|steps=2": 99,
+        "a7|steps=2": 99,
+        "a8|steps=2": 104
+      },
+      "arith_eval": {
+        "a1|steps=2": 135,
+        "a2|steps=2": 164,
+        "a3|steps=2": 90,
+        "a4|steps=2": 93,
+        "a5|steps=2": 116,
+        "a6|steps=2": 99,
+        "a7|steps=2": 99,
+        "a8|steps=2": 104
+      },
+      "date_train": {
+        "d1": 1740,
+        "d2": 1533,
+        "d3": 490,
+        "d4": 437
+      },
+      "date_dev": {
+        "d1": 373,
+        "d2": 328,
+        "d3": 105,
+        "d4": 94
+      },
+      "date_eval": {
+        "d1": 373,
+        "d2": 328,
+        "d3": 105,
+        "d4": 94
+      }
+    },
+    "strata_coverage_matched": {
+      "arith_train": true,
+      "arith_dev": true,
+      "arith_eval": true,
+      "date_train": true,
+      "date_dev": true,
+      "date_eval": true
+    },
+    "strata_max_deviation": {
+      "arith": 0.9,
+      "date": 0.7
+    },
+    "step_counts": {
+      "arith": {
+        "train": {
+          "2": 4200
+        },
+        "dev": {
+          "2": 900
+        },
+        "eval": {
+          "2": 900
+        }
+      },
+      "date": {
+        "train": {
+          "1": 4200
+        },
+        "dev": {
+          "1": 900
+        },
+        "eval": {
+          "1": 900
+        }
+      }
+    },
+    "year_stats": {
+      "arith": {},
+      "date": {
+        "train": {
+          "start_years": {
+            "2003": 223,
+            "2005": 233,
+            "2006": 233,
+            "2007": 210,
+            "2009": 223,
+            "2010": 238,
+            "2011": 219,
+            "2013": 224,
+            "2014": 229,
+            "2015": 230,
+            "2017": 200,
+            "2018": 235,
+            "2019": 216,
+            "2021": 216,
+            "2022": 220,
+            "2023": 218,
+            "2025": 203,
+            "2026": 206,
+            "2027": 224
+          },
+          "result_years": {
+            "2002": 3,
+            "2003": 217,
+            "2004": 3,
+            "2005": 230,
+            "2006": 236,
+            "2007": 205,
+            "2008": 8,
+            "2009": 223,
+            "2010": 230,
+            "2011": 217,
+            "2012": 7,
+            "2013": 226,
+            "2014": 232,
+            "2015": 225,
+            "2016": 3,
+            "2017": 199,
+            "2018": 236,
+            "2019": 208,
+            "2020": 13,
+            "2021": 209,
+            "2022": 223,
+            "2023": 211,
+            "2024": 5,
+            "2025": 202,
+            "2026": 203,
+            "2027": 222,
+            "2028": 4
+          }
+        },
+        "dev": {
+          "start_years": {
+            "2003": 46,
+            "2005": 49,
+            "2006": 38,
+            "2007": 53,
+            "2009": 55,
+            "2010": 48,
+            "2011": 30,
+            "2013": 51,
+            "2014": 43,
+            "2015": 54,
+            "2017": 53,
+            "2018": 45,
+            "2019": 56,
+            "2021": 44,
+            "2022": 45,
+            "2023": 56,
+            "2025": 43,
+            "2026": 48,
+            "2027": 43
+          },
+          "result_years": {
+            "2003": 45,
+            "2004": 5,
+            "2005": 46,
+            "2006": 37,
+            "2007": 52,
+            "2008": 1,
+            "2009": 56,
+            "2010": 47,
+            "2011": 28,
+            "2012": 2,
+            "2013": 49,
+            "2014": 46,
+            "2015": 53,
+            "2016": 1,
+            "2017": 50,
+            "2018": 49,
+            "2019": 53,
+            "2020": 1,
+            "2021": 45,
+            "2022": 46,
+            "2023": 53,
+            "2024": 2,
+            "2025": 45,
+            "2026": 45,
+            "2027": 43
+          }
+        },
+        "eval": {
+          "start_years": {
+            "2003": 51,
+            "2005": 43,
+            "2006": 46,
+            "2007": 54,
+            "2009": 40,
+            "2010": 48,
+            "2011": 59,
+            "2013": 56,
+            "2014": 50,
+            "2015": 44,
+            "2017": 49,
+            "2018": 44,
+            "2019": 36,
+            "2021": 51,
+            "2022": 47,
+            "2023": 47,
+            "2025": 42,
+            "2026": 48,
+            "2027": 45
+          },
+          "result_years": {
+            "2003": 51,
+            "2005": 44,
+            "2006": 46,
+            "2007": 53,
+            "2009": 37,
+            "2010": 49,
+            "2011": 60,
+            "2012": 3,
+            "2013": 55,
+            "2014": 49,
+            "2015": 44,
+            "2017": 48,
+            "2018": 45,
+            "2019": 34,
+            "2020": 3,
+            "2021": 49,
+            "2022": 49,
+            "2023": 44,
+            "2024": 2,
+            "2025": 42,
+            "2026": 49,
+            "2027": 42,
+            "2028": 2
+          }
+        }
+      }
+    },
+    "final_token_len_stats": {
+      "arith": {
+        "train": {
+          "1": 2711,
+          "2": 1489
+        },
+        "dev": {
+          "1": 578,
+          "2": 322
+        },
+        "eval": {
+          "1": 565,
+          "2": 335
+        }
+      },
+      "date": {
+        "train": {
+          "6": 1349,
+          "7": 2248,
+          "8": 603
+        },
+        "dev": {
+          "6": 292,
+          "7": 496,
+          "8": 112
+        },
+        "eval": {
+          "6": 286,
+          "7": 476,
+          "8": 138
+        }
+      }
+    }
+  },
+  "masking_spec": "prompt unchanged; parses row['answer'] before '. Answer:'; arith splits on ';' into per-operation steps; date keeps one step block 'Start <date>; <op> = <result>'; result span after last '=' replaced by <mask>; in arith steps after the first every standalone occurrence of the previous result in lhs replaced by <mask>; gold step strings (real results/operands) used only as dense/target labels; final target tokens = tokenize(final) + [EOS].",
+  "step_schema": "multi-family (Round16): arith answers = 'lhs; lhs. Answer: final' (2 steps, templates a1-a8, first-step multiplication operands <= 9); date answers = 'Start <date>; <op> = <result>. Answer: <iso date>' (1 step, templates d1-d4, train-domain date pool). Both families are trained mixed (half/half batches) and evaluated per family.",
+  "eval_sha256": "13e3d71fb2468935bf998b7b57fdba821e741dce93058f1acd2d0b70bfe592e4"
+}
