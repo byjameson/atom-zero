@@ -82,9 +82,18 @@ class ModerationHead:
             head["binary"]["b"])
         probability = 1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, logit))))
         if threshold is None:
-            threshold = (float(self.threshold_override)
+            threshold = (self.threshold_override
                          if self.threshold_override is not None
-                         else float(head["threshold"]))
+                         else head["threshold"])
+        if isinstance(threshold, bool):
+            raise ValueError("threshold must be a number between 0 and 1")
+        try:
+            threshold = float(threshold)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(
+                "threshold must be a number between 0 and 1") from exc
+        if not math.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
+            raise ValueError("threshold must be a number between 0 and 1")
         if probability < threshold:
             return None
         category = head["category"]
