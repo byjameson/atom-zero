@@ -1121,3 +1121,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`doc_memory_integrity_transaction_lock`) failed (0/1): **123/258**.
 (`agent_runtime_preview_delete_task_malformed`) failed (0/1): **123/259**.
 (`agent_runtime_preview_prune_reports_cap`) failed (0/1): **123/260**.
+(`answerability_extract_features_nonfinite_scores`) failed (0/1, endpoint 502/530): **123/261**.

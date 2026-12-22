@@ -138,9 +138,12 @@ def extract_features(query: str, hits: list[dict]) -> dict:
     scores = []
     for hit in hits:
         try:
-            scores.append(float(hit.get("rerank_score") or 0.0))
-        except (TypeError, ValueError):
-            scores.append(0.0)
+            score = float(hit.get("rerank_score") or 0.0)
+        except (TypeError, ValueError, OverflowError):
+            score = 0.0
+        if not math.isfinite(score):
+            score = 0.0
+        scores.append(score)
     top_score = scores[0] if scores else 0.0
     second_score = scores[1] if len(scores) > 1 else 0.0
     margin = max(0.0, top_score - second_score)
