@@ -15,7 +15,7 @@
   fix commit `7cd51018`). Gate tally: **157/323** (v343 FAIL 0/1, v344 PASS
   1/1, v345 FAIL 0/1 kapandı).
 - Parent repo (streamft) son commit: `441112b` (audit 31 entegre, tüm streamft
-  testleri **1188 passed**; RESULT_STRESMFT_AUDIT31 atom docs `fc4e48da`).
+  testleri **1188 passed**; RESULT_STREAMFT_AUDIT31 atom docs `fc4e48da`).
 - Tam test suite v340-v342 sonrası: **5170 passed** (754.60 s;
   `tmp/full_tests_after_v342.log`); v343-v345 sonrası suite çalışıyor
   (`tmp/full_tests_after_v345.log`).
