@@ -3,6 +3,8 @@
 > **End-of-day handoff (2026-12-22):** `docs/HANDOFF_2026-12-22.md` has the
 > exact pending jobs, next steps and commands. Current tally: **120/251**; HEAD
 > `41793ea1`; pending full pytest expected 4243 + audit 22 + streamft audit 6.
+>
+> **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 
 ## Current state (2026-12-20, active session)
 - **Gate tally: 120/251.** `v185` (`relations_long_source_scan`, base
