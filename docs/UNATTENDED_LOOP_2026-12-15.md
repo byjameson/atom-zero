@@ -1179,3 +1179,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`consensus_turkish_dotted_i_overlap`) failed (0/1): **155/316**.
 (`expert_router_marker_word_boundaries`) failed (0/1): **155/317**.
 (`knowledge_graph_extract_entities_turkish_dedup`) failed (0/1): **155/318**.
+(`doc_ingest_html_inline_tag_spacing`) failed (0/1): **155/319**.

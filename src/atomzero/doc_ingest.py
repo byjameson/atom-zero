@@ -101,7 +101,7 @@ class _HTMLBlocks(HTMLParser):
         self._buffer: list[str] = []
 
     def _flush(self) -> None:
-        text = " ".join(" ".join(self._buffer).split())
+        text = " ".join("".join(self._buffer).split())
         if text:
             self.blocks.append({
                 "text": text, "page": None, "section": self._section})
