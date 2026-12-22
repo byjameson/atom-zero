@@ -1122,3 +1122,5 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`agent_runtime_preview_delete_task_malformed`) failed (0/1): **123/259**.
 (`agent_runtime_preview_prune_reports_cap`) failed (0/1): **123/260**.
 (`answerability_extract_features_nonfinite_scores`) failed (0/1, endpoint 502/530): **123/261**.
+(`research_queue_load_non_utf8_queue`) passed (1/1): **124/262**.
+(`citation_gate_init_explicit_calibration_overflow`) passed (1/1): **125/263**.

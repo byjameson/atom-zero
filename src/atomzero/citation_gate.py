@@ -117,7 +117,7 @@ class CitationGate:
             try:
                 self.x, self.y = _normalize_calibration(calibration_data)
                 profile_label = "custom"
-            except (ValueError, TypeError):
+            except (ValueError, TypeError, OverflowError):
                 calibration_data = None
         if calibration_data is None and custom_path:
             loaded, label = _load_calibration(custom_path)
