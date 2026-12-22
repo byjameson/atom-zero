@@ -209,7 +209,7 @@ class ResearchQueue:
         for item in items:
             status = str(item.get("status", "unknown"))
             counts[status] = counts.get(status, 0) + 1
-        return {"total": len(items), **counts}
+        return {**counts, "total": len(items)}
 
     def recover_stale_running(self, stale_seconds: int = 21600) -> list[str]:
         """Return interrupted ``running`` items to ``approved`` for a retry."""
