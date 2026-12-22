@@ -101,7 +101,7 @@ class JobSpec:
                 if not _safe_relative_name(name):
                     errors.append(
                         f"input path must be a safe relative path: {name!r}")
-                if not isinstance(value, str) or not HEX64_RE.match(value.lower()):
+                if not isinstance(value, str) or not HEX64_RE.fullmatch(value.lower()):
                     errors.append(f"input hash invalid: {name}")
         if not isinstance(self.outputs, (list, tuple)):
             errors.append("outputs must be a list")

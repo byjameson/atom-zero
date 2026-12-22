@@ -191,10 +191,22 @@ def _decode_value(raw: str, index: int) -> str:
     if not value:
         raise ValueError(f"pair {index}: missing value after the separator")
     if value[0] in "\"'":
-        if len(value) < 2 or value[-1] != value[0]:
+        quote = value[0]
+        escaped = False
+        closing = -1
+        for position in range(1, len(value)):
+            char = value[position]
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                closing = position
+                break
+        if closing < 0 or closing != len(value) - 1:
             raise ValueError(
                 f"pair {index}: unterminated quoted value {_preview(value)!r}")
-        return _unescape(value[1:-1], value[0])
+        return _unescape(value[1:-1], quote)
     return value
 
 

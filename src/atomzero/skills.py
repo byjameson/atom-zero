@@ -118,7 +118,7 @@ class SkillRegistry:
         for path in sorted(folder.glob("*.json")):
             try:
                 data = json.loads(path.read_text(encoding="utf-8-sig"))
-            except (OSError, json.JSONDecodeError) as exc:
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 raise SkillError(f"{path.name}: {exc}") from exc
             skill = _validate_skill(data, path)
             if skill["name"] in names:

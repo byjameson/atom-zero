@@ -1139,3 +1139,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`chat_server_adapters_active_json_validation`) failed (0/1): **132/276**.
 (`citation_gate_env_calibration_overflow`) passed (1/1): **133/277**.
 (`agent_bridge_windows_path_segment_validation`) passed (1/1): **134/278**.
+(`skills_from_dir_non_utf8_skill_error`) passed (1/1): **135/279**.
+(`copy_tool_malformed_quoted_value`) passed (1/1): **136/280**.
+(`jobs_spec_input_hash_trailing_newline`) passed (1/1): **137/281**.
