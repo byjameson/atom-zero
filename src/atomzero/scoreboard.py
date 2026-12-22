@@ -193,9 +193,12 @@ def record_run(runs, *, commit, tests_passed, tests_failed=0,
     if not isinstance(note, str):
         raise ValueError("note must be a string")
     trimmed = note.strip()
+    stamp = _stamp(now).strip()
+    if stamp.endswith("z"):
+        stamp = stamp[:-1] + "Z"
     record = {
         "version": VERSION,
-        "at": _stamp(now),
+        "at": stamp,
         "commit": commit,
         **values,
         "note_id": (
