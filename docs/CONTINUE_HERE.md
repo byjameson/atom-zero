@@ -6,7 +6,7 @@
 >
 > **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 >
-> **Update 2:** gate tally **121/254** (v274 0/1, v275 1/1, v276 1/1); Streamft audit 7 integrated parent commit `04d090d` (43 new tests, all streamft tests **319 passed**); full suite after v274-v276 fixes running (`tmp/full_tests_after_v276.log`, expected 4273); audit 23 (`v277_audit`) running.
+> **Update 2:** gate tally **121/254** (v274 0/1, v275 1/1, v276 1/1); Streamft audit 7 integrated parent commit `04d090d` (43 new tests, all streamft tests **319 passed**); full suite after v274-v276 fixes **4273 passed** (638.49 s; `tmp/full_tests_after_v276.log`); audit 23 (`v277_audit`) running.
 
 ## Current state (2026-12-20, active session)
 - **Gate tally: 121/254.** `v185` (`relations_long_source_scan`, base
