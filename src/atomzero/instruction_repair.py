@@ -153,8 +153,11 @@ def _exact_words_candidate(prompt: str, check: dict) -> list[str]:
     count = _int_value(check, "count")
     if count is None or count <= 0:
         return []
-    for match in _QUOTED_PHRASE_RE.finditer(prompt or ""):
-        phrase = " ".join(match.group(1).split())
+    quoted = re.compile(
+        r"(?<![\w])(?:\"([^\"\n]{1,300})\"|'([^'\n]{1,300})')(?![\w])")
+    for match in quoted.finditer(prompt or ""):
+        raw = match.group(1) if match.group(1) is not None else match.group(2)
+        phrase = " ".join((raw or "").split())
         if phrase and len(_words(phrase)) == count:
             return [phrase]
     return []
