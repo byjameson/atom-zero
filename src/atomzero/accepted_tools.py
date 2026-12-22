@@ -96,8 +96,11 @@ def _compile(item: dict) -> dict:
     fn = namespace.get(function)
     if not callable(fn):
         raise AcceptedToolError(f"{name}: function {function} is missing")
+    raw_version = item.get("version", 1)
+    if isinstance(raw_version, bool) or not isinstance(raw_version, int):
+        raise AcceptedToolError(f"{name}: version must be an integer")
     return {"name": name, "function": function, "fn": fn,
-            "version": int(item.get("version", 1)),
+            "version": raw_version,
             "provenance": dict(item.get("provenance") or {})}
 
 

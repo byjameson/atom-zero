@@ -69,7 +69,11 @@ _TIME_ASK_RE = re.compile(
 
 
 def _amount(text: str) -> float:
-    return float(text.replace(",", ""))
+    from decimal import Decimal, InvalidOperation
+    try:
+        return Decimal(text.replace(",", ""))
+    except InvalidOperation as exc:
+        raise ValueError(f"invalid amount: {text!r}") from exc
 
 
 def _money(value: float) -> str:

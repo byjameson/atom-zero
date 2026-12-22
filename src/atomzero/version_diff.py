@@ -141,7 +141,7 @@ def main(argv=None) -> int:
     try:
         old_text = _read(args.old)
         new_text = _read(args.new)
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     report = audit_document_diff(
