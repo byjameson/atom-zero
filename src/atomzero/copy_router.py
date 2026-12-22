@@ -120,7 +120,13 @@ def _is_question(instruction: str) -> bool:
 
 def _detect_format(instruction: str) -> str:
     clean = re.sub(
-        r"\b(?:not|no|don't|do not|never)\s+(?:use\s+)?(?:json|yaml|yml|kv)\b",
+        r"\b(?:not|no|don't|do not|never)\s+(?:use\s+)?"
+        r"(?:(?:in|as|into|of)\s+)?"
+        r"(?:json|yaml|yml|kv)\b"
+        r"(?:\s*(?:,|or|nor|and)\s*(?:json|yaml|yml|kv)\b)*"
+        r"|\b(?:instead\s+of|rather\s+than)\s+"
+        r"(?:json|yaml|yml|kv)\b"
+        r"(?:\s*(?:,|or|nor|and)\s*(?:json|yaml|yml|kv)\b)*",
         " ", instruction, flags=re.IGNORECASE)
     if _JSON_RE.search(clean):
         return "json"
