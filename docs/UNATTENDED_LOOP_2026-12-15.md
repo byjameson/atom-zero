@@ -1124,3 +1124,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`answerability_extract_features_nonfinite_scores`) failed (0/1, endpoint 502/530): **123/261**.
 (`research_queue_load_non_utf8_queue`) passed (1/1): **124/262**.
 (`citation_gate_init_explicit_calibration_overflow`) passed (1/1): **125/263**.
+(`chat_human_parse_due_huge_days_overflow`) failed (0/1): **125/264**.
+(`chat_human_add_task_duplicate_id`) failed (0/1): **125/265**.
+(`web_research_index_url_content_type_case`) passed (1/1): **126/266**.

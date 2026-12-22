@@ -61,7 +61,12 @@ def _parse_due(value: str) -> str:
         return (date.today() + timedelta(days=1)).isoformat()
     match = re.fullmatch(r"(?:in\s+)?(\d+)\s+days?", value)
     if match:
-        return (date.today() + timedelta(days=int(match.group(1)))).isoformat()
+        try:
+            return (
+                date.today() + timedelta(days=int(match.group(1)))
+            ).isoformat()
+        except (OverflowError, ValueError):
+            return ""
     try:
         return date.fromisoformat(value).isoformat()
     except ValueError:
@@ -340,7 +345,17 @@ class ChatHuman:
                  priority: str = "normal", tags=None) -> int:
         priority = _normalize_priority(priority)
         tags = _normalize_tags(tags)
-        tid = int(self.data.get("next_task", 1))
+        try:
+            tid = int(self.data.get("next_task", 1))
+        except (TypeError, ValueError, OverflowError):
+            tid = 1
+        for task in self.data.get("tasks", []):
+            if not isinstance(task, dict):
+                continue
+            try:
+                tid = max(tid, int(task.get("id")) + 1)
+            except (TypeError, ValueError, OverflowError):
+                continue
         self.data["next_task"] = tid + 1
         self.data["tasks"].append({
             "id": tid, "text": text, "status": "open",

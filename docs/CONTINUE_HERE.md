@@ -21,9 +21,11 @@
 > **Update 8 (2026-12-22):** gate tally **125/263** (v283 0/1 endpoint outage; v284 1/1 PASS, v285 1/1 PASS on fresh Colab T4 endpoint; fixes + hidden tests applied, targeted 32/21 passed; RESULT docs V283-V285). Streamft audit 9 integrated parent commit `b9a2376` (29 new tests, all streamft tests **376 passed**; docs `RESULT_STREAMFT_AUDIT9_2026-12-22.md`). Agent tooling audit 1 integrated commit `d4938e0b` (3 fixes, 18 hidden + 17/55 targeted tests; docs `RESULT_AGENT_TOOLING_AUDIT1_2026-12-22.md`). JEPA Round11 **PASS** (`research/jepa-round11`, commit `3b831635`): depth6/500step sparse, rolejepa d6/d16/d32 .9368/.9206/.9277 vs rolece .7923/.8112/.8223 (gaps +.1445/+.1094/+.1054), dense 1.0, tokenlm ~.12; synthetic only, no product claim. JEPA Round12-apply real-token skill executor subagent running in worktree `jepa_apply_wt` branch `research/jepa-round12-apply`. **v283-v285 + agent tooling fixes: 4387 passed** (619.37 s; `tmp/full_tests_after_v285.log`).
 >
 > **Update 9 (2026-12-22):** JEPA Round12-apply (`research/jepa-round12-apply`, prereg `64afd2e0`, result `90295a4c`) **NO-GO**: real-token skill-trace executor on skills_v24; dense anchor rolece_dense arith exact .0367/date .0000, rolejepa_final .0300/0, rolece_final .0200/0, tokenlm 0/0 (G1/G2/G3 false, G4 true); no holdout tuning, holdout not reused; train-only diagnostic in progress. Streamft audit 10 integrated parent commit `905f9e8` (30 hidden tests; all streamft tests **406 passed**; docs `RESULT_STREAMFT_AUDIT10_2026-12-22.md`). Audit 26 (`v286_audit`) running.
+>
+> **Update 10 (2026-12-22):** gate tally **126/266** (v286 0/1 FAIL, v287 0/1 FAIL, v288 1/1 PASS on Colab T4 endpoint `plc-longitude-chemistry-wonder`; fixes + hidden tests applied; chat_human combined targeted 28 passed, web_research targeted 21 passed; RESULT docs V286-V288). Round12 diagnostic confirmed no code bug (under-training/capacity + year/template/step shift; train-only fixed-batch overfit works); Round13 new train-only split/LR-schedule/pilot preparation running in `research/jepa-round13`. Audits 27 (`v289_audit`) and Streamft 11 running. Full suite after v286-v288 fixes running.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 125/263.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 126/266.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final

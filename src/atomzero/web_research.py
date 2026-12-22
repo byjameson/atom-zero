@@ -95,7 +95,7 @@ def fetch_url(url: str, allow_private: bool = False,
 def index_url(memory, url: str, title: str = "",
               allow_private: bool = False) -> dict:
     final, body, ctype = fetch_url(url, allow_private=allow_private)
-    if "html" in ctype:
+    if "html" in str(ctype or "").lower():
         parsed_title, text = html_to_text(body)
     else:
         parsed_title, text = "", body
