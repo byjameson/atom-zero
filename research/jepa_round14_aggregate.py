@@ -22,7 +22,7 @@ import jepa_round14_state_latent as r13  # noqa: E402
 
 EXPECTED_EVAL_SHA = (
     "70f08356ba58e4a35bc302209d7423a751d3a24f3579cd54297670cb6a35d252")
-EXPECTED_MANIFEST_REL = "research/jepa_round13_eval_manifest.json"
+EXPECTED_MANIFEST_REL = "research/jepa_round14_eval_manifest.json"
 EXPECTED_INPUT_SHAS = dict(r13.SOURCE_SHAS_EXPECTED)
 MODELS = r13.MODELS
 SEEDS = r13.SEEDS
@@ -489,7 +489,7 @@ def main(argv=None) -> int:
     runs, run_problems = load_runs(args.artifacts)
     problems = list(manifest_problems) + list(run_problems)
     summary = {
-        "prereg": "docs/JEPA_ROUND13_PREREG.md",
+        "prereg": "docs/JEPA_ROUND14_PREREG.md",
         "eval_sha256": EXPECTED_EVAL_SHA,
         "manifest": EXPECTED_MANIFEST_REL,
         "models": {},
