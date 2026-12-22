@@ -1178,3 +1178,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`memory_extractor_prose_bracket_json_array`) failed (0/1): **155/315**.
 (`consensus_turkish_dotted_i_overlap`) failed (0/1): **155/316**.
 (`expert_router_marker_word_boundaries`) failed (0/1): **155/317**.
+(`knowledge_graph_extract_entities_turkish_dedup`) failed (0/1): **155/318**.

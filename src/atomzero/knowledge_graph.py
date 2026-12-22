@@ -69,10 +69,11 @@ def extract_entities(text: str) -> list[str]:
         if cleaned:
             found.append(cleaned)
     # Stable, case-insensitive de-duplication.
+    from atomzero.morphology import turkish_lower
     seen = set()
     result = []
     for entity in found:
-        key = entity.lower()
+        key = turkish_lower(entity)
         if key in seen:
             continue
         seen.add(key)
