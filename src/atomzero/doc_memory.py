@@ -2068,8 +2068,14 @@ class DocMemory:
                 "WHERE kind = 'teacher' AND verified = 0").fetchone()[0]
             fts_error = ""
             try:
-                self.con.execute(
-                    "INSERT INTO docs(docs) VALUES('integrity-check')")
+                self.con.execute("SAVEPOINT atomzero_integrity_check")
+                try:
+                    self.con.execute(
+                        "INSERT INTO docs(docs) VALUES('integrity-check')")
+                finally:
+                    self.con.execute(
+                        "ROLLBACK TO atomzero_integrity_check")
+                    self.con.execute("RELEASE atomzero_integrity_check")
             except sqlite3.DatabaseError as exc:
                 fts_error = str(exc)
         issues = []

@@ -1211,8 +1211,25 @@ class AgentSession:
 
     def _preview_delete_task(self, tid: int) -> dict:
         self.pending_task_action = None
-        task = next((item for item in self.human.data.get("tasks", [])
-                     if int(item.get("id", 0)) == int(tid)), None)
+        tasks = self.human.data.get("tasks", [])
+        if not isinstance(tasks, list):
+            tasks = []
+        try:
+            target_id = int(tid)
+        except (TypeError, ValueError, OverflowError):
+            target_id = None
+        task = None
+        if target_id is not None:
+            for item in tasks:
+                if not isinstance(item, dict):
+                    continue
+                try:
+                    item_id = int(item.get("id", 0))
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                if item_id == target_id:
+                    task = item
+                    break
         if task is None:
             return {"reply": "I could not find that task.",
                     "tool_calls": [], "sources": [], "evidence": []}
