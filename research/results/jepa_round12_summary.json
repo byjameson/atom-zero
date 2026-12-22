@@ -1,0 +1,1321 @@
+{
+  "prereg": "docs/JEPA_ROUND12_PREREG.md",
+  "eval_sha256": "b087df4e9dae25c711b4411c089d3282164689a96db7f03684cbbbf6ecbde586",
+  "manifest": "research/jepa_round12_eval_manifest.json",
+  "models": {
+    "rolejepa_final": {
+      "params": [
+        1880961,
+        1880961,
+        1880961
+      ],
+      "trainable": [
+        1248129,
+        1248129,
+        1248129
+      ],
+      "seconds": [
+        109.1,
+        110.8,
+        109.6
+      ],
+      "seconds_mean": 109.8,
+      "families": {
+        "arith": {
+          "exact": {
+            "mean": 0.03,
+            "seeds": [
+              0.05,
+              0.0,
+              0.04
+            ],
+            "min": 0.0,
+            "max": 0.05
+          },
+          "extraction_rate": {
+            "mean": 0.9767,
+            "seeds": [
+              0.95,
+              1.0,
+              0.98
+            ],
+            "min": 0.95,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0543,
+                "seeds": [
+                  0.093,
+                  0.0,
+                  0.0698
+                ],
+                "min": 0.0,
+                "max": 0.093
+              },
+              "extraction_rate": {
+                "mean": 0.9922,
+                "seeds": [
+                  0.9767,
+                  1.0,
+                  1.0
+                ],
+                "min": 0.9767,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9867,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  0.96
+                ],
+                "min": 0.96,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0267,
+                "seeds": [
+                  0.04,
+                  0.0,
+                  0.04
+                ],
+                "min": 0.0,
+                "max": 0.04
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.7619,
+                "seeds": [
+                  0.4286,
+                  1.0,
+                  0.8571
+                ],
+                "min": 0.4286,
+                "max": 1.0
+              }
+            }
+          }
+        },
+        "date": {
+          "exact": {
+            "mean": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extraction_rate": {
+            "mean": 0.9967,
+            "seeds": [
+              1.0,
+              1.0,
+              0.99
+            ],
+            "min": 0.99,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9872,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  0.9615
+                ],
+                "min": 0.9615,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            }
+          }
+        }
+      },
+      "combined": {
+        "exact": {
+          "mean": 0.015,
+          "seeds": [
+            0.025,
+            0.0,
+            0.02
+          ],
+          "min": 0.0,
+          "max": 0.025
+        },
+        "extraction_rate": {
+          "mean": 0.9867,
+          "seeds": [
+            0.975,
+            1.0,
+            0.985
+          ],
+          "min": 0.975,
+          "max": 1.0
+        }
+      },
+      "collapse_mean": {
+        "effective_rank": 9.2076,
+        "energy_fraction": 0.5414,
+        "mean_cosine": 0.4577
+      },
+      "collapse_seeds": [
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.6201792359352112,
+          "effective_rank": 11.443872451782227,
+          "mean_cosine": 0.37979114055633545
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.41473519802093506,
+          "effective_rank": 5.401111125946045,
+          "mean_cosine": 0.5842797756195068
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.5892103910446167,
+          "effective_rank": 10.777765274047852,
+          "mean_cosine": 0.4089723229408264
+        }
+      ],
+      "last_loss_parts": [
+        {
+          "ce": 0.9145355820655823,
+          "jepa": 0.24976131319999695,
+          "sigreg": 0.03764573857188225
+        },
+        {
+          "ce": 0.9558964371681213,
+          "jepa": 0.21096131205558777,
+          "sigreg": 0.056962788105010986
+        },
+        {
+          "ce": 0.8985744118690491,
+          "jepa": 0.21341538429260254,
+          "sigreg": 0.03771613910794258
+        }
+      ]
+    },
+    "rolece_final": {
+      "params": [
+        1248129,
+        1248129,
+        1248129
+      ],
+      "trainable": [
+        1248129,
+        1248129,
+        1248129
+      ],
+      "seconds": [
+        104.7,
+        108.1,
+        106.5
+      ],
+      "seconds_mean": 106.4,
+      "families": {
+        "arith": {
+          "exact": {
+            "mean": 0.02,
+            "seeds": [
+              0.02,
+              0.03,
+              0.01
+            ],
+            "min": 0.01,
+            "max": 0.03
+          },
+          "extraction_rate": {
+            "mean": 0.9867,
+            "seeds": [
+              0.99,
+              0.97,
+              1.0
+            ],
+            "min": 0.97,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0233,
+                "seeds": [
+                  0.0233,
+                  0.0233,
+                  0.0233
+                ],
+                "min": 0.0233,
+                "max": 0.0233
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0267,
+                "seeds": [
+                  0.0,
+                  0.08,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.08
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0133,
+                "seeds": [
+                  0.04,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.04
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.8095,
+                "seeds": [
+                  0.8571,
+                  0.5714,
+                  1.0
+                ],
+                "min": 0.5714,
+                "max": 1.0
+              }
+            }
+          }
+        },
+        "date": {
+          "exact": {
+            "mean": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extraction_rate": {
+            "mean": 0.98,
+            "seeds": [
+              0.96,
+              1.0,
+              0.98
+            ],
+            "min": 0.96,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9487,
+                "seeds": [
+                  0.8462,
+                  1.0,
+                  1.0
+                ],
+                "min": 0.8462,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9683,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  0.9048
+                ],
+                "min": 0.9048,
+                "max": 1.0
+              }
+            }
+          }
+        }
+      },
+      "combined": {
+        "exact": {
+          "mean": 0.01,
+          "seeds": [
+            0.01,
+            0.015,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.015
+        },
+        "extraction_rate": {
+          "mean": 0.9833,
+          "seeds": [
+            0.975,
+            0.985,
+            0.99
+          ],
+          "min": 0.975,
+          "max": 0.99
+        }
+      },
+      "collapse_mean": {
+        "effective_rank": 5.909,
+        "energy_fraction": 0.6968,
+        "mean_cosine": 0.3011
+      },
+      "collapse_seeds": [
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.6890011429786682,
+          "effective_rank": 5.42556095123291,
+          "mean_cosine": 0.30864351987838745
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.6641538143157959,
+          "effective_rank": 5.614836692810059,
+          "mean_cosine": 0.3341078460216522
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.7372734546661377,
+          "effective_rank": 6.686743259429932,
+          "mean_cosine": 0.2605702877044678
+        }
+      ],
+      "last_loss_parts": [
+        {
+          "ce": 0.8471489548683167
+        },
+        {
+          "ce": 0.8448294997215271
+        },
+        {
+          "ce": 0.8400900363922119
+        }
+      ]
+    },
+    "rolece_dense": {
+      "params": [
+        1248129,
+        1248129,
+        1248129
+      ],
+      "trainable": [
+        1248129,
+        1248129,
+        1248129
+      ],
+      "seconds": [
+        100.5,
+        101.2,
+        99.4
+      ],
+      "seconds_mean": 100.4,
+      "families": {
+        "arith": {
+          "exact": {
+            "mean": 0.0367,
+            "seeds": [
+              0.05,
+              0.02,
+              0.04
+            ],
+            "min": 0.02,
+            "max": 0.05
+          },
+          "extraction_rate": {
+            "mean": 1.0,
+            "seeds": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0465,
+                "seeds": [
+                  0.0698,
+                  0.0233,
+                  0.0465
+                ],
+                "min": 0.0233,
+                "max": 0.0698
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0267,
+                "seeds": [
+                  0.04,
+                  0.0,
+                  0.04
+                ],
+                "min": 0.0,
+                "max": 0.04
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.04,
+                "seeds": [
+                  0.04,
+                  0.04,
+                  0.04
+                ],
+                "min": 0.04,
+                "max": 0.04
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            }
+          }
+        },
+        "date": {
+          "exact": {
+            "mean": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extraction_rate": {
+            "mean": 0.9533,
+            "seeds": [
+              1.0,
+              0.95,
+              0.91
+            ],
+            "min": 0.91,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9583,
+                "seeds": [
+                  1.0,
+                  0.875,
+                  1.0
+                ],
+                "min": 0.875,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.8974,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  0.6923
+                ],
+                "min": 0.6923,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9524,
+                "seeds": [
+                  1.0,
+                  0.9048,
+                  0.9524
+                ],
+                "min": 0.9048,
+                "max": 1.0
+              }
+            }
+          }
+        }
+      },
+      "combined": {
+        "exact": {
+          "mean": 0.0183,
+          "seeds": [
+            0.025,
+            0.01,
+            0.02
+          ],
+          "min": 0.01,
+          "max": 0.025
+        },
+        "extraction_rate": {
+          "mean": 0.9767,
+          "seeds": [
+            1.0,
+            0.975,
+            0.955
+          ],
+          "min": 0.955,
+          "max": 1.0
+        }
+      },
+      "collapse_mean": {
+        "effective_rank": 8.5305,
+        "energy_fraction": 0.7948,
+        "mean_cosine": 0.203
+      },
+      "collapse_seeds": [
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.7922809720039368,
+          "effective_rank": 8.399479866027832,
+          "mean_cosine": 0.20524637401103973
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.808860182762146,
+          "effective_rank": 7.816951751708984,
+          "mean_cosine": 0.18889962136745453
+        },
+        {
+          "samples": 293,
+          "dim": 64,
+          "energy_fraction": 0.7831305861473083,
+          "effective_rank": 9.375184059143066,
+          "mean_cosine": 0.21487772464752197
+        }
+      ],
+      "last_loss_parts": [
+        {
+          "ce": 0.7626654505729675
+        },
+        {
+          "ce": 0.8291360139846802
+        },
+        {
+          "ce": 0.7910923361778259
+        }
+      ]
+    },
+    "tokenlm": {
+      "params": [
+        1148673,
+        1148673,
+        1148673
+      ],
+      "trainable": [
+        1148673,
+        1148673,
+        1148673
+      ],
+      "seconds": [
+        24.8,
+        27.6,
+        26.2
+      ],
+      "seconds_mean": 26.2,
+      "families": {
+        "arith": {
+          "exact": {
+            "mean": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extraction_rate": {
+            "mean": 0.9967,
+            "seeds": [
+              0.99,
+              1.0,
+              1.0
+            ],
+            "min": 0.99,
+            "max": 1.0
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9922,
+                "seeds": [
+                  0.9767,
+                  1.0,
+                  1.0
+                ],
+                "min": 0.9767,
+                "max": 1.0
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 1.0,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": 1.0,
+                "max": 1.0
+              }
+            }
+          }
+        },
+        "date": {
+          "exact": {
+            "mean": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extraction_rate": {
+            "mean": 0.7167,
+            "seeds": [
+              0.61,
+              0.73,
+              0.81
+            ],
+            "min": 0.61,
+            "max": 0.81
+          },
+          "by_template": {
+            "h1": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.7778,
+                "seeds": [
+                  0.7917,
+                  0.8333,
+                  0.7083
+                ],
+                "min": 0.7083,
+                "max": 0.8333
+              }
+            },
+            "h2": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.3793,
+                "seeds": [
+                  0.0345,
+                  0.4138,
+                  0.6897
+                ],
+                "min": 0.0345,
+                "max": 0.6897
+              }
+            },
+            "h3": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.9103,
+                "seeds": [
+                  0.9231,
+                  0.8846,
+                  0.9231
+                ],
+                "min": 0.8846,
+                "max": 0.9231
+              }
+            },
+            "h4": {
+              "exact": {
+                "mean": 0.0,
+                "seeds": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min": 0.0,
+                "max": 0.0
+              },
+              "extraction_rate": {
+                "mean": 0.873,
+                "seeds": [
+                  0.8095,
+                  0.8571,
+                  0.9524
+                ],
+                "min": 0.8095,
+                "max": 0.9524
+              }
+            }
+          }
+        }
+      },
+      "combined": {
+        "exact": {
+          "mean": 0.0,
+          "seeds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "extraction_rate": {
+          "mean": 0.8567,
+          "seeds": [
+            0.8,
+            0.865,
+            0.905
+          ],
+          "min": 0.8,
+          "max": 0.905
+        }
+      },
+      "collapse_mean": null,
+      "collapse_seeds": null,
+      "last_loss_parts": [
+        {
+          "ce": 1.0344070196151733
+        },
+        {
+          "ce": 1.0041718482971191
+        },
+        {
+          "ce": 0.9981625080108643
+        }
+      ]
+    }
+  },
+  "problems": [],
+  "baselines": {
+    "method": "deterministic trivial baselines on frozen holdout rows",
+    "families": {
+      "arith": {
+        "n": 100,
+        "majority": {
+          "answer": "106",
+          "exact": 2,
+          "exact_rate": 0.02
+        },
+        "copy_first_prompt_integer": {
+          "exact": 0,
+          "exact_rate": 0.0
+        },
+        "copy_last_prompt_integer": {
+          "exact": 0,
+          "exact_rate": 0.0
+        }
+      },
+      "date": {
+        "n": 100,
+        "majority": {
+          "answer": "2028-11-12",
+          "exact": 2,
+          "exact_rate": 0.02
+        },
+        "copy_prompt_date": {
+          "exact": 0,
+          "exact_rate": 0.0
+        }
+      }
+    },
+    "historical_references": {
+      "source": "docs/V24_EXPERIMENT_LOG.md (reference only; not tuned)",
+      "v11b_s23": {
+        "arith": "3/100",
+        "date": "4/100"
+      },
+      "v24_A": {
+        "arith": "86/100",
+        "date": "1/100"
+      },
+      "v24_AB": {
+        "arith": "89/100",
+        "date": "15/100"
+      }
+    }
+  },
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": true
+  },
+  "gate_details": {
+    "G1": {
+      "exact": {
+        "arith": 0.0367,
+        "date": 0.0
+      },
+      "extraction_rate": {
+        "arith": 1.0,
+        "date": 0.9533
+      }
+    },
+    "G2": {
+      "family_gaps": {
+        "arith": 0.01,
+        "date": 0.0
+      },
+      "combined_gap": 0.005,
+      "each_family_rule": false,
+      "combined_rule": false,
+      "ceiling_triggered": false
+    },
+    "G3": {
+      "family_gaps": {
+        "arith": 0.03,
+        "date": 0.0
+      },
+      "combined_gap": 0.015,
+      "each_family_rule": false,
+      "combined_rule": false
+    },
+    "G4": {
+      "collapse": {
+        "effective_rank": 9.2076,
+        "energy_fraction": 0.5414,
+        "mean_cosine": 0.4577
+      },
+      "effective_rank": 9.2076,
+      "energy_fraction": 0.5414,
+      "collapse_ok": true,
+      "extraction_rate": {
+        "arith": 0.9767,
+        "date": 0.9967
+      },
+      "extraction_ok": true
+    },
+    "ceiling_rule": {
+      "threshold": 0.9,
+      "triggered": false,
+      "families": [],
+      "rule": "if rolece_final family mean >= .90, that family's G2 is uninformative and outcome is NO-GO/INCONCLUSIVE; no holdout tuning"
+    }
+  },
+  "ceiling_rule": {
+    "threshold": 0.9,
+    "triggered": false,
+    "families": [],
+    "rule": "if rolece_final family mean >= .90, that family's G2 is uninformative and outcome is NO-GO/INCONCLUSIVE; no holdout tuning"
+  },
+  "outcome": "NO-GO"
+}
