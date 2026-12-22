@@ -87,3 +87,25 @@ User granted access to BOINC Central (`https://boinc.berkeley.edu/central/`).
   possible future CPU-batch tests. No GPU-variant capability was verified;
   BUDA allows a plan class field technically, but there is no evidence of
   Docker-GPU volunteers on BOINC Central.
+
+
+## CUDA / GPU probe (2026-12-22 21:03 UTC, after BOINC team note)
+
+BOINC team told the user GPU tasks are experimental with a small number of
+compatible client hosts, so a CUDA-plan-class probe was created to test actual
+GPU allocation:
+
+- App `atomzero_gpu_probe` ("Atom Zero JEPA GPU probe"), input `input.json`,
+  output `output.json` (1 MB, 2 days, keyword 16).
+- Variant `intel_cuda` created with plan_class `cuda`: Dockerfile
+  `Dockerfile_gpu_probe_v1` (`FROM python:3.13-slim`, WORKDIR /app, CMD
+  `/bin/sh ./gpu_main.sh ${ARGS}`); app files `gpu_main.sh`,
+  `gpu_probe_main.py`. The script reports platform/env, `/dev/nvidia*`,
+  `nvidia-smi -L` / query output, `/proc/driver/nvidia/version`, and
+  ctypes `libcuda.so.1` `cuInit`/`cuDeviceGetCount`/device names, plus input
+  echo, into `output.json`.
+- Batch **297** (`buda_40248_1797973367`, `gpu_probe10.zip`, 10 jobs)
+  submitted 21:02:47 UTC; at 21:03 UTC all 10 jobs were `unsent` (CPU probe
+  batches were sent within ~1-2 minutes). Will observe whether the scheduler
+  dispatches them to GPU-capable hosts; if they stay unsent, this indicates no
+  matching GPU-capable BUDA clients currently online (or plan-class mismatch).
