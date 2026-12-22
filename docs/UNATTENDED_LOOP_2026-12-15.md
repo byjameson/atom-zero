@@ -1160,3 +1160,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`web_research_non_public_ip_blocking`) passed (1/1): **148/297**.
 (`tool_registry_from_dir_decode_error`) passed (1/1): **149/298**.
 (`ml_safety_moderation_threshold_validation`) failed (0/1): **149/299**.
+(`safety_negated_benign_contractions`) failed (0/1): **149/300**.

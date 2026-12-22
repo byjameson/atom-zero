@@ -216,6 +216,15 @@ _NEGATIONS = {"not", "no", "never", "without", "dont", "don't", "degil",
 
 def _negated_benign(tokens: list[str], stems) -> bool:
     """True when every benign stem hit sits right after a negation."""
+    negation_words = _NEGATIONS | {
+        "cannot", "cant", "wont", "isnt", "arent", "doesnt", "didnt",
+        "wasnt", "werent", "couldnt", "shouldnt", "wouldnt", "havent",
+        "hasnt", "hadnt",
+    }
+    contractions = {
+        "don", "doesn", "isn", "aren", "wasn", "weren", "won", "can",
+        "couldn", "shouldn", "wouldn", "didn", "haven", "hasn", "hadn",
+    }
     hits = 0
     negated = 0
     for index, token in enumerate(tokens):
@@ -223,7 +232,14 @@ def _negated_benign(tokens: list[str], stems) -> bool:
             continue
         hits += 1
         window = tokens[max(0, index - 3):index]
-        if any(word in _NEGATIONS for word in window):
+        negated_hit = any(word in negation_words for word in window)
+        if not negated_hit:
+            for offset in range(len(window) - 1):
+                if (window[offset] in contractions
+                        and window[offset + 1] == "t"):
+                    negated_hit = True
+                    break
+        if negated_hit:
             negated += 1
     return hits > 0 and negated == hits
 
