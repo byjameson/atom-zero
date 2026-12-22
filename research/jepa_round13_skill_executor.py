@@ -1731,8 +1731,9 @@ def main(argv=None) -> int:
             verify_manifest_against_data(manifest, data_dir)
         train_examples = load_split_examples(
             raw_splits, tokenizer, ("train",))["train"]
-        eval_examples = (eval_by_family["arith"]
-                         + eval_by_family["date"])
+        eval_examples = []
+        for family in FAMILIES:
+            eval_examples.extend(eval_by_family[family])
         train_fit_examples = None
         diagnostic_callback = None
     load_seconds = round(time.time() - started_load, 1)
