@@ -92,7 +92,11 @@ def _format_timestamp(value) -> str:
         stamp = _parse_datetime(value, "now")
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
-    stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
+    try:
+        stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
+    except (OSError, OverflowError) as exc:
+        raise ValueError(
+            "timestamp is outside the supported UTC date range") from exc
     return stamp.isoformat().replace("+00:00", "Z")
 
 
