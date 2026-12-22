@@ -64,11 +64,13 @@ def _word_forms(word: str) -> set[str]:
         forms.add(value[:-3] + "y")
     if value.endswith("y") and len(value) > 2:
         forms.add(value[:-1] + "ies")
+    if value.endswith(("s", "x", "z", "ch", "sh")):
+        forms.add(value + "es")
     if value.endswith("es") and len(value) > 2:
         forms.add(value[:-2])
     if value.endswith("s") and len(value) > 2:
         forms.add(value[:-1])
-    else:
+    elif not value.endswith(("s", "x", "z", "ch", "sh")):
         forms.add(value + "s")
     return forms
 
