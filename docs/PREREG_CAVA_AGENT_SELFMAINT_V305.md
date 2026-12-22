@@ -29,3 +29,7 @@ human-authored from the prepared audit-32 candidate.
 |---:|---|
 | 1 | the real fix passes |
 | 0 | blocker |
+
+## Endpoint addendum (frozen 2026-12-22, before run)
+
+Colab GPU quota returned a usage-limit block and Kaggle batch GPU sessions were not schedulable (plus Kaggle AUP excludes hosted LLM endpoints), so this gate is run on a rented Lium RTX 4090 pod using the identical `kaggle/cava_14b_server.py` Qwen2.5-Coder-14B-Instruct 4-bit nf4 server and a Cloudflare quick tunnel. Model, prompt, MAX_NEW, timeout and decision bands are unchanged.
