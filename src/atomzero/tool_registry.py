@@ -85,7 +85,7 @@ class ToolRegistry:
         for path in sorted(folder.glob("*.json")):
             try:
                 data = json.loads(path.read_text(encoding="utf-8-sig"))
-            except (OSError, json.JSONDecodeError) as exc:
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 raise ToolRegistryError(f"{path.name}: {exc}") from exc
             entry = _validate_entry(data, path)
             if entry["name"] in names:

@@ -1158,3 +1158,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`knowledge_gaps_stats_status_total_collision`) failed (0/1): **146/295**.
 (`briefing_set_task_priority_id_overflow`) passed (1/1): **147/296**.
 (`web_research_non_public_ip_blocking`) passed (1/1): **148/297**.
+(`tool_registry_from_dir_decode_error`) passed (1/1): **149/298**.
