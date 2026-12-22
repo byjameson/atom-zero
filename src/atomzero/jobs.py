@@ -168,7 +168,7 @@ class JobReceipt:
         if not isinstance(self.job_id, str) or not self.job_id.strip():
             errors.append("job_id is required")
         if not isinstance(self.spec_digest, str) or \
-                not HEX64_RE.match(self.spec_digest.lower()):
+                not HEX64_RE.fullmatch(self.spec_digest.lower()):
             errors.append("spec_digest must be 64 lowercase hex chars")
         if not isinstance(self.provider, str) or not self.provider.strip():
             errors.append("provider is required")

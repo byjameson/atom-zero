@@ -1166,3 +1166,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`proactive_parse_datetime_offset_overflow`) passed (1/1): **151/303**.
 (`copy_router_negated_format_phrase`) failed (0/1): **151/304**.
 (`instruction_repair_exact_words_double_quotes`) failed (0/1): **151/305**.
+(`jobs_jobreceipt_validate_digest_newline`) passed (1/1): **152/306**.
