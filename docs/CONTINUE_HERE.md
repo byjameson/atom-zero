@@ -13,9 +13,11 @@
 > **Update 4 (2026-12-22):** gate tally **123/257** (v277 0/1, v278 1/1, v279 1/1; fixes/tests applied; RESULT docs V277-V279). Streamft audit 8 integrated parent commit `dec275f` (28 new tests, all streamft tests **347 passed**; docs `docs/RESULT_STREAMFT_AUDIT8_2026-12-22.md`). **v277-v279 fixes: 4307 passed** (625.94 s; `tmp/full_tests_after_v279.log`). JEPA Round9 prereg/code `dbedae39`; `rolejepa_final` 3-seed results 1.000 all depths 1..32; `rolece_final` training running. No JEPA integration/capability claim.
 >
 > **Update 5 (2026-12-22):** gate tally **123/259** (v280 0/1 FAIL, v281 0/1 FAIL; reference fixes + hidden tests applied, targeted 83/80 passed; RESULT docs V280/V281; v282 remains unconsumed because max-failures 2 stopped the session, endpoint still live). JEPA Round10 **PASS** (`research/jepa-round10` commit `15087cc8`): fixed-depth-4 sparse supervision, `rolejepa_final` d4/d16/d32 1.000/.9967/.9987 vs `rolece_final` .8965/.8379/.8040 (gaps .1035/.1588/.1947 >= .10), dense 1.0; first prereg JEPA-specific causal win, synthetic only, no product/capability claim. Next JEPA harder-task diagnostics running; audits 25/Streamft 9/agent tooling 1 and JEPA branch design running.
+>
+> **Update 6 (2026-12-22):** gate tally **123/260** (v282 0/1 FAIL separately after max-failures stop; reference fix + 7 hidden tests applied, targeted 87 passed; RESULT V282). v283-v285 packages from audit 25 validated (`gate_loop --validate` ok; base hidden 7/4/5 fails, reference 11/10/10 pass; selectors verified; base `ccea9bc7`) and committed. Colab T4 endpoint `https://laugh-states-medium-seeking.trycloudflare.com` still live for v283-v285. JEPA Round10 PASS (`15087cc8`); harder-task diagnostics show depth6/500step gives rolejepa .85-.96 vs rolece .53-.73 with dense 1.0 (depth8/dim32/budget350/mod16/ops8 not suitable); applied JEPA branch design proposal in temp `jepa_branch_design/PROPOSAL.md`. Streamft audit 9 completed (3 candidates, base/fixed hidden verified, all 347 prior streamft tests pass) pending parent integration.
 
 ## Current state (2026-12-20, active session)
-- **Gate tally: 123/259.** `v185` (`relations_long_source_scan`, base
+- **Gate tally: 123/260.** `v185` (`relations_long_source_scan`, base
   `5eddd2cf`, package `87f5572c`) failed **0/1** (task 285.7 s, calls 3,
   edits 2, `diff_lines: 0`; both edits failed edit parsing with
   `ValueError: no fenced block with the requested function`; baseline/final

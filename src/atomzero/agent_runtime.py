@@ -1027,8 +1027,11 @@ class AgentSession:
         self.pending_report_action = None
         try:
             archive = WeeklyReportArchive(self.weekly_reports_path)
-            entries = [item for item in archive.list(limit=100)
-                       if not item.get("exists")]
+            entries = []
+            for item in archive.reports:
+                raw = str(item.get("path", "") or "")
+                if not raw or not Path(raw).is_file():
+                    entries.append({**item, "exists": False})
         except (WeeklyReportError, OSError) as exc:
             return {"reply": f"report archive error: {exc}",
                     "tool_calls": [], "sources": [], "evidence": []}
