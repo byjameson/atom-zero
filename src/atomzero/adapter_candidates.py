@@ -319,6 +319,9 @@ def _metric_pair(comparison: dict) -> tuple[dict, dict, str, int | None]:
     if "baseline" in comparison and "adapter" in comparison:
         baseline = comparison["baseline"]
         adapter = comparison["adapter"]
+        if not isinstance(baseline, dict) or not isinstance(adapter, dict):
+            raise ValueError(
+                "comparison baseline and adapter must be objects")
         label = str(comparison.get("adapter_label") or "adapter")
         return baseline, adapter, label, examples
     models = comparison.get("models")

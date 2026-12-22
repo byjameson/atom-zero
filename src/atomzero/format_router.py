@@ -97,8 +97,17 @@ def _one_sentence(reply: str, limit: int = 35) -> str:
     text = reply.strip()
     if not text:
         return text
-    parts = _SENTENCE_END.split(text, maxsplit=1)
-    first = parts[0].strip()
+    first = text
+    for boundary in _SENTENCE_END.finditer(text):
+        prefix = text[:boundary.start()].rstrip()
+        token = prefix.rsplit(None, 1)[-1] if prefix else ""
+        if re.fullmatch(
+                r"(?:dr|mr|mrs|ms|prof|sr|jr|st|vs|etc)\.|(?:[a-z]\.)+",
+                token, re.IGNORECASE):
+            continue
+        first = prefix
+        break
+    first = first.strip()
     words = first.split()
     if len(words) > limit:
         first = " ".join(words[:limit]).rstrip(",;:") + "."

@@ -103,7 +103,11 @@ def _hits(value) -> list[dict]:
 def _min_support(value) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError("min_support must be a number between 0 and 1")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(
+            "min_support must be a number between 0 and 1") from exc
     if not math.isfinite(number) or not 0.0 <= number <= 1.0:
         raise ValueError("min_support must be a number between 0 and 1")
     return number

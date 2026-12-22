@@ -1130,3 +1130,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`escalation_unit_number_huge_int_overflow`) passed (1/1): **127/267**.
 (`weekly_reports_init_max_entries_overflow`) passed (1/1): **128/268**.
 (`feedback_stats_status_total_collision`) passed (1/1): **129/269**.
+(`format_router_one_sentence_abbreviation`) failed (0/1): **129/270**.
+(`adapter_candidates_metric_pair_object_validation`) passed (1/1): **130/271**.
+(`teacher_verification_min_support_overflow`) passed (1/1): **131/272**.
