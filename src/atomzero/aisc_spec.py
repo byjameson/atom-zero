@@ -95,7 +95,10 @@ def _validated_evidence(data, where: str) -> dict:
         raw = data[key]
         if isinstance(raw, bool) or not isinstance(raw, (int, float)):
             raise ValueError(f"{where}: '{key}' must be a number")
-        number = float(raw)
+        try:
+            number = float(raw)
+        except OverflowError as exc:
+            raise ValueError(f"{where}: '{key}' must be a number") from exc
         if not math.isfinite(number) or not 0.0 <= number <= 1.0:
             raise ValueError(f"{where}: '{key}' must be within [0, 1]")
         values[key] = number
