@@ -43,11 +43,15 @@ MATH_PRIMARY = re.compile(
 
 def _score(text: str) -> tuple[int, int, int]:
     low = (text or "").lower()
-    code = sum(3 for marker in CODE_STRONG if marker in low)
-    code += sum(1 for marker in CODE_WEAK if marker in low)
-    doc = sum(3 for marker in DOC_STRONG if marker in low)
-    doc += sum(1 for marker in DOC_WEAK if marker in low)
-    math = sum(3 for marker in MATH_STRONG if marker in low)
+    hit = lambda marker: re.search(
+        (r"(?<!\w)" if marker[0].isalnum() else "")
+        + re.escape(marker)
+        + (r"(?!\w)" if marker[-1].isalnum() else ""), low) is not None
+    code = sum(3 for marker in CODE_STRONG if hit(marker))
+    code += sum(1 for marker in CODE_WEAK if hit(marker))
+    doc = sum(3 for marker in DOC_STRONG if hit(marker))
+    doc += sum(1 for marker in DOC_WEAK if hit(marker))
+    math = sum(3 for marker in MATH_STRONG if hit(marker))
     if MATH_EXPR.search(low):
         math += 3
     return code, doc, math

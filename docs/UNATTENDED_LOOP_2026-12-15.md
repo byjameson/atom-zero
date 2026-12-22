@@ -1176,3 +1176,5 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`agent_runner_windows_path_alias_validation`) failed (0/1): **154/313**.
 (`scoreboard_record_run_timestamp_normalization`) passed (1/1): **155/314**.
 (`memory_extractor_prose_bracket_json_array`) failed (0/1): **155/315**.
+(`consensus_turkish_dotted_i_overlap`) failed (0/1): **155/316**.
+(`expert_router_marker_word_boundaries`) failed (0/1): **155/317**.

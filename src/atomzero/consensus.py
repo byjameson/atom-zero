@@ -50,8 +50,10 @@ def _numbers(text: str) -> set[str]:
 
 
 def _overlap(left: str, right: str) -> float:
-    a = _tokens(left)
-    b = _tokens(right)
+    from atomzero.morphology import turkish_lower
+
+    a = {turkish_lower(token) for token in _tokens(left)}
+    b = {turkish_lower(token) for token in _tokens(right)}
     if not a or not b:
         return 0.0
     return len(a & b) / min(len(a), len(b))
