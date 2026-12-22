@@ -140,7 +140,7 @@ def build_candidate(examples, *, eval_ratio=DEFAULT_EVAL_RATIO,
     try:
         eval_ratio = float(eval_ratio)
         seed = int(seed)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError("eval_ratio and seed must be numeric") from exc
     if not 0.0 <= eval_ratio < 1.0:
         raise ValueError("eval_ratio must be in [0, 1)")

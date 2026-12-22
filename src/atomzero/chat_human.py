@@ -491,11 +491,17 @@ class ChatHuman:
         numbers = ["one", "two", "three", "four", "five", "six", "seven",
                    "eight", "nine", "ten", "eleven", "twelve"]
         match = re.search(
-            r"count (?:from one )?to (\d+|one|two|three|four|five|six|"
-            r"seven|eight|nine|ten|eleven|twelve)", low)
+            r"\bcount (?:from one )?to (\d+|one|two|three|four|five|six|"
+            r"seven|eight|nine|ten|eleven|twelve)\b", low)
         if match:
             value = match.group(1)
-            n = int(value) if value.isdigit() else numbers.index(value) + 1
+            if value.isdigit():
+                try:
+                    n = int(value)
+                except ValueError:
+                    n = 0
+            else:
+                n = numbers.index(value) + 1
             if 1 <= n <= len(numbers):
                 return ", ".join(numbers[:n]).capitalize() + "."
         if low.startswith("be very brief:"):

@@ -1148,3 +1148,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`escalation_format_timestamp_utc_overflow`) passed (1/1): **139/285**.
 (`aisc_spec_validated_evidence_huge_int`) failed (0/1): **139/286**.
 (`instruction_check_word_forms_sibilant_plural`) passed (1/1): **140/287**.
+(`recall_router_single_message_mapping`) passed (1/1): **141/288**.
+(`adapter_candidates_build_candidate_numeric_overflow`) passed (1/1): **142/289**.
+(`chat_human_format_skill_count_boundary`) passed (1/1): **143/290**.
