@@ -26,8 +26,20 @@ because past sessions forgot them.
 ## Free compute
 
 - Prefer free GPUs in this order: local RTX 3050, Colab, Kaggle.
-- Paid capacity (Vast/AWS) only when a run cannot be done free; destroy
-  instances immediately afterwards. No Vast balance; AWS has a small credit.
+- **BOINC Central** (`https://boinc.berkeley.edu/central/`, BUDA Docker jobs):
+  main Chrome (browser `chrome-this-computer-2`) is logged in as user
+  `atomzero` with job-submitter rights (sandbox / science apps / batches;
+  `buda.php`, `sandbox.php`, `buda_submit.php`). Volunteer pool is CPU-only
+  (~700-900 active hosts, ~3.4 TFLOPS aggregate, no GPU tasks reported), so use
+  it for embarrassingly parallel CPU research batches (JEPA sweeps, evaluations,
+  synthetic data/search) rather than interactive/GPU jobs. Probe app
+  `atomzero_probe` + variant `intel_cpu` created; batch 295 submitted
+  2026-12-22. Keep volumes small (input/output MB), no public/secret data, and
+  retire batches when done.
+- Paid capacity (Vast/AWS/Lium) only when a run cannot be done free; destroy
+  instances immediately afterwards. No Vast balance; AWS has a small credit;
+  Lium sponsorship balance ~$99.44 with `lium` CLI configured (`~/.lium/config.ini`,
+  API key scoped Read/Rent/Manage; verify `lium ps` empty after use).
 - For Colab endpoints prefer a Cloudflare quick tunnel (`cloudflared`, the
   notebook's tunnel cell prints the public URL) over the VPS reverse tunnel.
   The project does not publish the notebook, so paste the cell manually if the
