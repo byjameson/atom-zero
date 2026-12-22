@@ -109,6 +109,21 @@ GPU allocation:
   moved to **in progress** and were sent within ~20 s to a Linux x86_64 host
   (result 2891625, Computer ID 46218, Device peak FLOPS 227.29 GFLOPS,
   application version Universal Docker app v1.30 (docker)); client state New
-  at 21:07 UTC. This confirms the scheduler matches the `cuda` plan-class
-  variant to at least one GPU-capable host; output.json will tell whether
-  nvidia-smi/libcuda are actually exposed inside the Docker container.
+  at 21:07 UTC. **Result: all 10 jobs failed with Computation error** (no
+  output.json). Scheduler/GPU dispatch worked (plan class `cuda` matched GPU
+  hosts), but client-side Podman GPU setup failed on both hosts:
+  - Computer 46218 (3 jobs): wrapper ran `podman create ... --gpus all` and got
+    `create command failed: -1` (podman Podman create rejected GPU flags; no
+    container started; runtimes 4-6 s).
+  - Computer 57988 (7 jobs): `podman create ... --gpus all` succeeded and built
+    the image, but `podman start` failed with `setting up CDI devices:
+    unresolvable CDI devices nvidia.com/gpu=all` (NVIDIA Container Toolkit CDI
+    spec missing/broken on the volunteer WSL/Podman host); runtimes 5-14 s.
+  - All 10 jobs priority 1 / Compute error; batch 297 was aborted after
+    collecting evidence.
+  **Conclusion:** BOINC Central GPU path exists at scheduler level and reaches
+  GPU-capable volunteers (2 hosts matched), but actual GPU containers fail on
+  current volunteer clients (experimental GPU setup). No GPU compute obtained;
+  need BOINC team / volunteer client fix (Podman CDI/nvidia-container-toolkit or
+  updated docker_wrapper) before retesting. CPU-only conclusion still holds for
+  usable compute today.
