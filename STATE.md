@@ -22,10 +22,7 @@
   (`jepa_applied_round1_artifacts`). rolece_dense s0 arith .1194/date .0250,
   s1 .1333/.0111 (dense anchor düşük -> gate muhtemelen NO-GO; frozen eval
   tuning yok).
-- Lium pod12 `cosmic-shark-95` (atomzero-gates12, gentle-orbit-cf, $0.31/h, 2h TTL):
-  server health OK, SSH forward 18001 aktif, v343-v345 gate'leri
-  `unattended_loop.py` ile calisiyor (log `tmp/unattended_v343_345.log`);
-  bitince hemen destroy edilecek. Onceki bakiye $99.2702.
+- Lium: pod yok (`lium ps` bos), bakiye **$99.2136**; pod12 v343-v345 sonrasi destroy edildi (12m ~$0.06). Onceki pod12: gentle-orbit-cf $0.31/h.
 - BOINC Central: kullanılmıyor (CPU yavaş, CUDA probe Podman/CDI hatası;
 - Streamft audit 32 + Cava audit 46 subagent'lari arka planda baslatildi.
   batch 295/296/297 iptal). Colab GPU kotası dolu; Kaggle AUP/batch uygun değil.
