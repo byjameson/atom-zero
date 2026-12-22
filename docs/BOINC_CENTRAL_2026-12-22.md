@@ -153,7 +153,10 @@ tiny probe batch after a fix or with a host hint.
 
 ## Final disposition (2026-12-23, user decision)
 
-User decision: "CPU da verimsiz olursa hi? kullanma BOINC'i bu etapta" ? BOINC
-Central is **not to be used at this stage**. All probe batches (295, 296, 297)
-were aborted; no further BOINC submissions. Continue with local RTX 3050 +
-Lium + Colab/Kaggle for GPU work.
+User clarified (2026-12-23) the decision is delegated to the assistant: use
+BOINC only if it is clearly worthwhile. Current assessment remains: BOINC
+Central CPU pool is inefficient and the GPU container path is broken on
+current volunteers, so all probe batches (295, 296, 297) were aborted and no
+BOINC jobs are active. Revisit only if the BOINC team fixes/points to working
+GPU hosts or a clearly useful CPU-cheap batch need arises. Continue with local
+RTX 3050 + Lium (~$100 GPU credit) + Colab/Kaggle for GPU work.

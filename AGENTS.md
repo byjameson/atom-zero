@@ -26,12 +26,15 @@ because past sessions forgot them.
 ## Free compute
 
 - Prefer free GPUs in this order: local RTX 3050, Colab, Kaggle.
-- **BOINC Central ? DO NOT USE at this stage (user decision 2026-12-23):**
-  evaluated 2026-12-22; GPU probe showed scheduler dispatches CUDA plan-class
-  jobs to 2 GPU hosts but all failed Podman/CDI GPU setup; CPU pool is slow
-  (~3.4 TFLOPS aggregate across sporadic hosts) and not worth integrating now.
-  Batches 295/296/297 were aborted; do not submit more BOINC jobs unless the
-  user explicitly revisits this. Details: `docs/BOINC_CENTRAL_2026-12-22.md`.
+- **BOINC Central** (`https://boinc.berkeley.edu/central/`, BUDA Docker jobs):
+  evaluated 2026-12-22; main Chrome (browser `chrome-this-computer-2`) is
+  logged in as `atomzero` job submitter. Current state: CPU pool is slow
+  (~3.4 TFLOPS aggregate across sporadic hosts) and the CUDA probe dispatched
+  to 2 GPU hosts but all jobs failed Podman/CDI GPU setup (`--gpus all` /
+  `unresolvable CDI devices nvidia.com/gpu=all`). Probe batches 295/296/297
+  were aborted; no BOINC jobs active. User delegates the decision: use only if
+  clearly worthwhile (e.g. GPU volunteers get fixed or a genuinely useful
+  CPU-cheap sweep appears). Details: `docs/BOINC_CENTRAL_2026-12-22.md`.
 - Paid capacity (Vast/AWS/Lium) only when a run cannot be done free; destroy
   instances immediately afterwards. No Vast balance; AWS has a small credit;
   Lium sponsorship balance ~$99.44 with `lium` CLI configured (`~/.lium/config.ini`,
