@@ -1155,3 +1155,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`answerability_gate_threshold_nonfinite`) passed (1/1): **145/292**.
 (`teacher_provider_malformed_url`) failed (0/1): **145/293**.
 (`citation_gate_threshold_overflow`) passed (1/1): **146/294**.
+(`knowledge_gaps_stats_status_total_collision`) failed (0/1): **146/295**.

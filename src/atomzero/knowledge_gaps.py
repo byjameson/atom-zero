@@ -146,7 +146,7 @@ class KnowledgeGapStore:
         for item in self.list():
             status = str(item.get("status", "unknown"))
             counts[status] = counts.get(status, 0) + 1
-        return {"total": sum(counts.values()), **counts}
+        return {**counts, "total": sum(counts.values())}
 
     def mark_proposed(self, item_id: str, research_id: str) -> dict:
         with self._lock:
