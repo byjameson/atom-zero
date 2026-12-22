@@ -54,7 +54,7 @@ ENV_MODE = "ATOMZERO_CITATION_GATE"
 def _parse_threshold(value, default: float) -> float:
     try:
         number = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
     if not math.isfinite(number):
         return default

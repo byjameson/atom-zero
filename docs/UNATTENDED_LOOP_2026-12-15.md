@@ -1154,3 +1154,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`calibrate_as_score_numeric_overflow`) passed (1/1): **144/291**.
 (`answerability_gate_threshold_nonfinite`) passed (1/1): **145/292**.
 (`teacher_provider_malformed_url`) failed (0/1): **145/293**.
+(`citation_gate_threshold_overflow`) passed (1/1): **146/294**.
