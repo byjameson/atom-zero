@@ -65,3 +65,25 @@ User granted access to BOINC Central (`https://boinc.berkeley.edu/central/`).
   variants) in parallel across volunteer CPUs.
 - Keep batch inputs/outputs small, use only non-sensitive research data, and
   retire batches after collecting outputs.
+
+
+## Verdict (2026-12-22, after probe dispatch)
+
+- BOINC Central is **not a GPU resource in practice**: no GPU tasks have been
+  reported, existing BUDA apps have only CPU variants, and the aggregate CPU
+  throughput is only ~3.4 TFLOPS across ~731 active sporadic hosts with a large
+  (~32k unsent) queue. Our probe jobs were assigned to hosts (`client state:
+  New`/in progress) but did not complete quickly; host availability is
+  sporadic.
+- For our current priorities (14B LLM gate endpoints, JEPA GPU training,
+  Lium/Colab/local RTX 3050 experiments) BOINC Central provides **little or no
+  speedup** and should not be relied on. Its only plausible niche is
+  embarrassingly parallel, CPU-cheap research batches (tiny synthetic sweeps,
+  dataset generation, evaluations, search) rewritten to run on ~4-6 GFLOPS
+  single-CPU Docker jobs; that would be a separate engineering effort.
+- Probe batches 295 (1 job) and 296 (50 jobs) were **aborted** after evaluation
+  to avoid wasting volunteer compute; no BOINC jobs are left in progress.
+  Science app/variant `atomzero_probe`/`intel_cpu` remain in the account for
+  possible future CPU-batch tests. No GPU-variant capability was verified;
+  BUDA allows a plan class field technically, but there is no evidence of
+  Docker-GPU volunteers on BOINC Central.

@@ -27,15 +27,15 @@ because past sessions forgot them.
 
 - Prefer free GPUs in this order: local RTX 3050, Colab, Kaggle.
 - **BOINC Central** (`https://boinc.berkeley.edu/central/`, BUDA Docker jobs):
-  main Chrome (browser `chrome-this-computer-2`) is logged in as user
-  `atomzero` with job-submitter rights (sandbox / science apps / batches;
-  `buda.php`, `sandbox.php`, `buda_submit.php`). Volunteer pool is CPU-only
-  (~700-900 active hosts, ~3.4 TFLOPS aggregate, no GPU tasks reported), so use
-  it for embarrassingly parallel CPU research batches (JEPA sweeps, evaluations,
-  synthetic data/search) rather than interactive/GPU jobs. Probe app
-  `atomzero_probe` + variant `intel_cpu` created; batch 295 submitted
-  2026-12-22. Keep volumes small (input/output MB), no public/secret data, and
-  retire batches when done.
+  evaluated 2026-12-22; main Chrome (browser `chrome-this-computer-2`) logged
+  in as `atomzero` job submitter. Volunteer pool is **CPU-only in practice**
+  (~731 active sporadic hosts, ~3.4 TFLOPS aggregate, no GPU tasks reported,
+  ~32k unsent backlog). Not useful for GPU/LLM/JEPA-GPU work; only a niche for
+  CPU-cheap embarrassingly parallel research batches if explicitly designed
+  for ~4-6 GFLOPS single-CPU Docker jobs. Probe app `atomzero_probe`/variant
+  `intel_cpu` exists; batches 295/296 were aborted after evaluation. Details:
+  `docs/BOINC_CENTRAL_2026-12-22.md`. Keep volumes small, no public/secret
+  data, retire batches.
 - Paid capacity (Vast/AWS/Lium) only when a run cannot be done free; destroy
   instances immediately afterwards. No Vast balance; AWS has a small credit;
   Lium sponsorship balance ~$99.44 with `lium` CLI configured (`~/.lium/config.ini`,
