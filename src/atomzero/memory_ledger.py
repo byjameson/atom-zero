@@ -75,6 +75,11 @@ class MemoryLedger:
         if content:
             raise MemoryLedgerError(
                 f"ledger event contains content field: {content}")
+        for label, value in (("before", before), ("after", after),
+                             ("meta", meta)):
+            if value is not None and not isinstance(value, dict):
+                raise MemoryLedgerError(
+                    f"ledger event {label} must be a mapping")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         line = json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n"
         with self._lock:

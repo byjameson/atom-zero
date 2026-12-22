@@ -1161,3 +1161,4 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`tool_registry_from_dir_decode_error`) passed (1/1): **149/298**.
 (`ml_safety_moderation_threshold_validation`) failed (0/1): **149/299**.
 (`safety_negated_benign_contractions`) failed (0/1): **149/300**.
+(`memory_ledger_non_mapping_content_bypass`) passed (1/1): **150/301**.
