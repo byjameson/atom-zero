@@ -41,7 +41,7 @@
   case; base hidden 6f/4f/5f -> fixed 9/10/8 passed; targeted 30/50/34.
 - v346-v348 paketleme scripti çalıştı ama validate disk dolu nedeniyle
   `invalid-base`; commit edilmedi.
-- Tam pytest v343-v345 sonrası başlatıldı (`tmp/full_tests_after_v345.log`);
+- Tam pytest v343-v345 sonras?: **5214 passed, 1 failed** (781.52 s; disk dolu `OSError: [Errno 28] No space left on device` in `test_self_improve.py::test_autonomous_loop_verifies_and_merges`) -> `tmp/full_tests_after_v345.log`; disk temizli?i sonras? tekrar ko?.
   PC kapanınca yarıda kalmış olabilir, yarın kontrol et.
 - Applied JEPA Round1 5/12 koşu tamamlandı (detay yukarıda).
 
@@ -89,7 +89,7 @@
 - Streamft: parent `tests/test_streamft*.py` -> **1219 passed** (audit32 sonrası).
 - v343-v345 targeted+hidden: 67/66/67 passed; validate ok.
 - v346-v348 validate: **invalid-base (disk dolu)**, tekrar gerek.
-- Full suite: en son doğrulanmış 5170 passed (v342 sonrası); v345 sonrası log
+- Full suite v343-v345 sonras?: **5214 passed, 1 failed** (disk dolu OSError; kod regresyonu de?il).
   yarım olabilir.
 - Applied Round1 contracts: 9 passed + test_jepa 36 passed.
 
