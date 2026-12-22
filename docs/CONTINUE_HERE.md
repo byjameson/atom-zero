@@ -7,6 +7,8 @@
 > **Resume update (2026-12-22):** gate tally 120/251; v274-v276 packages validated/unrun (commit `63986b02`); Streamft audit 6 integrated parent `c46ecb1` (all streamft tests 276 passed); full suite after v271-v273 fixes **4243 passed**; fresh Colab T4 loading for v274; audit 23 + Streamft audit 7 running. See `docs/HANDOFF_2026-12-22.md`.
 >
 > **Update 2:** gate tally **121/254** (v274 0/1, v275 1/1, v276 1/1); Streamft audit 7 integrated parent commit `04d090d` (43 new tests, all streamft tests **319 passed**); full suite after v274-v276 fixes **4273 passed** (638.49 s; `tmp/full_tests_after_v276.log`); audit 23 (`v277_audit`) running.
+>
+> **Update 3 (2026-12-22 resume):** v277-v279 packages validated (commit `8432081b`, base `4c6ab6ac`); new Colab T4 tab `356146019` endpoint `https://joins-pickup-jane-logs.trycloudflare.com`; **v277 running**. JEPA **Round8 PARTIAL** on branch `research/jepa-round8` (role-slot recurrent executor: rolejepa 1.000 all depths 1..32 across 3 seeds, rolece ~.995, tokenlm collapses d4+; G1/G2/G4 true, G3 false; docs `docs/JEPA_ROUND8.md`, summary `research/results/jepa_round8_summary.json`, commit `91bf8d49`); not integrated, no capability claim. Audits 24 (`v280_audit`) and Streamft 8 (`streamft_audit8`) running.
 
 ## Current state (2026-12-20, active session)
 - **Gate tally: 121/254.** `v185` (`relations_long_source_scan`, base
