@@ -179,10 +179,10 @@ def parse_exact_skill(prompt: str) -> dict | None:
             match = pattern.fullmatch(core)
             if not match:
                 continue
-            nums = [int(value) for value in match.groups()]
             try:
+                nums = [int(value) for value in match.groups()]
                 value = _arith_value(template, nums)
-            except SkillToolError:
+            except (SkillToolError, ValueError, OverflowError):
                 return None
             if value <= 0 or abs(value) > MAX_ABS:
                 return None

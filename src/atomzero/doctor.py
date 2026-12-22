@@ -199,8 +199,11 @@ def check_docs_index(path: Path) -> Check:
 def check_port(host: str, port: int) -> Check:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         try:
+            if (isinstance(port, bool) or not isinstance(port, int)
+                    or not 0 <= port <= 65535):
+                raise OSError(f"port must be between 0 and 65535: {port!r}")
             sock.bind((host, port))
-        except OSError as exc:
+        except (OSError, OverflowError) as exc:
             return Check(
                 "port",
                 "fail",

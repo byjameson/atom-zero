@@ -70,6 +70,15 @@ def _arith(user_text: str) -> str | None:
         break
     if match is None:
         return None
+    if (match.start() > 0
+            and (text[match.start() - 1].isdigit()
+                 or text[match.start() - 1] == ".")):
+        return None
+    if match.end() < len(text):
+        tail = text[match.end():]
+        if tail[0].isdigit() or (
+                tail[0] == "." and len(tail) > 1 and tail[1].isdigit()):
+            return None
     if re.match(r"\s*[*+\-/xX]", text[match.end():]):
         # A longer expression follows: do not answer only its prefix.
         return None

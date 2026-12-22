@@ -1142,3 +1142,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`skills_from_dir_non_utf8_skill_error`) passed (1/1): **135/279**.
 (`copy_tool_malformed_quoted_value`) passed (1/1): **136/280**.
 (`jobs_spec_input_hash_trailing_newline`) passed (1/1): **137/281**.
+(`format_router_arith_operand_boundaries`) failed (0/1): **137/282**.
+(`doctor_check_port_invalid_port`) passed (1/1): **138/283**.
+(`skill_tools_parse_huge_numeric_operand`) failed (0/1): **138/284**.
