@@ -46,15 +46,18 @@ def _first_json_array(raw: str) -> str | None:
         text = text.lstrip()
     if text.endswith("```"):
         text = text[:-3].rstrip()
-    start = text.find("[")
-    if start == -1:
-        return None
     decoder = json.JSONDecoder()
-    try:
-        _, end = decoder.raw_decode(text[start:])
-    except (ValueError, RecursionError):
-        return None
-    return text[start:start + end]
+    position = text.find("[")
+    while position != -1:
+        try:
+            _, end = decoder.raw_decode(text[position:])
+        except RecursionError:
+            return None
+        except ValueError:
+            position = text.find("[", position + 1)
+            continue
+        return text[position:position + end]
+    return None
 
 
 def parse_proposals(raw: str, *, max_items: int = 8) -> list[dict]:
