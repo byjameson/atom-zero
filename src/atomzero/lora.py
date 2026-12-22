@@ -589,7 +589,7 @@ def _adapter_int(value, label: str) -> int:
         raise AdapterMergeError(f"{label} must be an integer, got {value!r}")
     try:
         number = int(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise AdapterMergeError(
             f"{label} must be an integer, got {value!r}") from exc
     if number != value:
