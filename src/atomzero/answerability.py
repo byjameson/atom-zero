@@ -377,10 +377,16 @@ class AnswerabilityGate:
         self.enabled = True
         value = threshold if threshold is not None else env.get(ENV_THRESHOLD)
         try:
-            self.threshold = float(value)
+            number = float(value)
+            if not math.isfinite(number):
+                raise ValueError("threshold must be finite")
+            self.threshold = number
         except (TypeError, ValueError):
             try:
-                self.threshold = float(self.profile.get("threshold", 0.5))
+                fallback = float(self.profile.get("threshold", 0.5))
+                if not math.isfinite(fallback):
+                    raise ValueError("threshold must be finite")
+                self.threshold = fallback
             except (TypeError, ValueError):
                 self.threshold = 0.5
         self.threshold = max(0.0, min(1.0, self.threshold))

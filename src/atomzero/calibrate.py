@@ -37,7 +37,7 @@ def _as_label(value) -> int:
 def _as_score(value) -> float:
     try:
         number = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         raise ValueError(f"invalid score: {value!r}")
     if not math.isfinite(number):
         raise ValueError(f"score must be finite: {value!r}")

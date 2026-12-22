@@ -1151,3 +1151,5 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`recall_router_single_message_mapping`) passed (1/1): **141/288**.
 (`adapter_candidates_build_candidate_numeric_overflow`) passed (1/1): **142/289**.
 (`chat_human_format_skill_count_boundary`) passed (1/1): **143/290**.
+(`calibrate_as_score_numeric_overflow`) passed (1/1): **144/291**.
+(`answerability_gate_threshold_nonfinite`) passed (1/1): **145/292**.
