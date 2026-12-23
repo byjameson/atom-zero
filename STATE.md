@@ -19,7 +19,7 @@
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V346..348.md` oluşturuldu ama **validate
   başarısız: C: diski doldu** (`No space left on device` worktree add sırasında).
   Paketler/prereg'ler henüz commit edilmedi; doğrulama tekrarı gerek.
-- Applied JEPA Round1: 8/12 kosu tamam; tokenizer `data/chat_en_bpe8k.json` worktree'ye kopyalandi (SHA 158f9fc2... dogrulandi), kalan 4 kosu (rolece_final s2, tokenlm s0-2, ~26 dk) lokal RTX 3050'de yeniden baslatildi; bitince aggregate + product_eval.
+- Applied JEPA Round1: 8/12 kosu tamam; worktree `data/` altinda silinmis olan `skills_v24/{arith_train,date_train,manifest}.json` + `chat_en_bpe8k.json` ana repodan geri kopyalandi (SHA'lar dogrulandi; holdout/mix silinmis kaldi); kalan 4 kosu (rolece_final s2, tokenlm s0-2) lokal RTX 3050'de calisiyor. Biten ara sonuclar: rolejepa_final s0-2 arith .1083/.0944/.0778, date .0111/.0167/.0250; rolece_final s0-1 arith .0222/.0250, date .0250/.0250 -> G1 dense .119-.133 arith, .011-.025 date (esigin cok altinda, NO-GO bekleniyor).
 - Lium: pod yok, bakiye **$99.2136**. BOINC kullanılmıyor.
 - Diskte yer yok (C: dolu): yarın önce temizlik şart. Adaylar: temp
   `integrate_streamft*`, `streamft_audit*/base|fixed` mirror'ları, eski audit
