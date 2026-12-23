@@ -16,9 +16,9 @@
   x4, base `726700d2`). Gate tally: **180/365** (v384 PASS, v385 PASS,
   v386 FAIL, v387 PASS); v388-v391 pod23'te koşuyor; Cava audit 58 (v392-v395)
   arka planda.
-- Parent repo (streamft) son commit: `6bc70fc` (audit 40: 36 hidden passed;
-  tüm streamft **1495 passed** in 137s). RESULT_STREAMFT_AUDIT40 atom doc.
-  Streamft audit 41 arka planda.
+- Parent repo (streamft) son commit: `1fee271` (audit 41: 35 hidden passed;
+  tüm streamft **1530 passed** in 185s). RESULT_STREAMFT_AUDIT41 atom doc.
+  Streamft audit 42 arka planda.
 - Full suite (v375 closure sonrası): **5499 passed in 903s**
   (`tmp/full_tests_after_v375.log`).
 - JEPA Round1: **NO-GO** (G1/G2/G3 false; dense .124/.017, ezber).
@@ -52,8 +52,9 @@
   pip cache, eski JEPA worktree'leri, tamamlanmış audit temp'leri temizlendi;
   scratch_corpus_v6 Storage Box'a arka planda yükleniyor (doğrulama sonrası
   lokal silinecek).
-- Streamft audit 40 entegre (`6bc70fc`, 36 hidden, tüm streamft 1495 passed);
-  Streamft audit 41 başlatıldı.
+- Streamft audit 41 entegre (`1fee271`, 35 hidden, tüm streamft 1530 passed);
+  Streamft audit 42 başlatıldı.
+- Streamft audit 40 entegre (`6bc70fc`, 36 hidden, tüm streamft 1495 passed).
 - Cava audit 57 (v388-v391) başlatıldı.
 - Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed).
 - Streamft audit 38 entegre (`a29b033`, 55 hidden, tüm streamft 1430 passed).
@@ -66,7 +67,7 @@
 1. Pod23 koşusu (v388-v391) bitince destroy/bakiye doğrula; sonuçları kapat
    (fix+hidden+RESULT+ledger+commit).
 2. Cava audit 58 (v392-v395) gelince paketle+validate+commit; sıradaki audit 59.
-3. Streamft audit 41 gelince entegre et (patch+hidden+test+RESULT+commit);
+3. Streamft audit 42 gelince entegre et (patch+hidden+test+RESULT+commit);
    yeni Streamft audit turu başlat.
 4. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
 5. Disk temizliği: scratch_corpus_v6 upload doğrulaması + rapor
@@ -95,7 +96,7 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND{1,2,3}*.md`, Round1/2 results.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 40 hidden 36 passed; tüm streamft **1495 passed** in 136.93s.
+- Streamft: audit 41 hidden 35 passed; tüm streamft **1530 passed** in 184.77s.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
 - v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
