@@ -33,8 +33,8 @@ eval mode restore, lm_resume step accounting)`).
   - the single failure was the unrelated server test
   `test_streamft_audit22_verify_server_request_validation.py::test_control_unknown_path_returns_404_without_verify`,
   which passed 13/13 standalone immediately afterwards (transient). A clean
-  full rerun was started in background (log `streamft36_full_rerun.log` in the
-  parent repo) and its outcome is to be recorded.
+  full rerun of all 124 `tests/test_streamft*.py` files: **1343 passed,
+  14 warnings in 151.32 s** (`streamft36_full_rerun.log` in the parent repo).
 - Audit evidence: base->fixed hidden counts 4f/5p->9p (query color copy),
   7f/3p->10p (lm_resume step accounting), 4f/4p->8p (easy eval mode restore);
   targeted existing tests 37/65/41 passed on base and fixed mirrors; fixed
