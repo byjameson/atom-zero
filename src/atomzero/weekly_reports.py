@@ -400,7 +400,7 @@ class WeeklyReportArchive:
                 raw = str(entry.get("path", "") or "")
                 try:
                     old_size = int(entry.get("size_bytes"))
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, OverflowError):
                     old_size = None
                 old_sha = str(entry.get("sha256", "") or "")
                 new_size = None

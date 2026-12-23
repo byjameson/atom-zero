@@ -168,11 +168,15 @@ def graph_path(docs, source: str, target: str,
     if not source or not target:
         raise ValueError("source and target are required")
     max_depth = _clamp(max_depth, 1, 6, 4)
+    from atomzero.morphology import turkish_lower
+
     graph = build_graph(
         docs, limit_chunks=limit_chunks, min_edge=1,
         max_entities=max_entities)
-    nodes = {node["name"].lower(): node for node in graph["nodes"]}
-    if source.lower() not in nodes or target.lower() not in nodes:
+    nodes = {turkish_lower(node["name"]): node for node in graph["nodes"]}
+    source_key = turkish_lower(source)
+    target_key = turkish_lower(target)
+    if source_key not in nodes or target_key not in nodes:
         return {
             "found": False,
             "source": source,
@@ -184,12 +188,12 @@ def graph_path(docs, source: str, target: str,
                                    for node in graph["nodes"][:12]],
             "method": "co-occurrence BFS",
         }
-    if source.lower() == target.lower():
+    if source_key == target_key:
         return {
             "found": True,
             "source": source,
             "target": target,
-            "path": [nodes[source.lower()]["name"]],
+            "path": [nodes[source_key]["name"]],
             "edges": [],
             "hops": 0,
             "method": "co-occurrence BFS",
@@ -197,14 +201,14 @@ def graph_path(docs, source: str, target: str,
     adjacency = defaultdict(list)
     edge_map = {}
     for edge in graph["edges"]:
-        left = edge["source"].lower()
-        right = edge["target"].lower()
+        left = turkish_lower(edge["source"])
+        right = turkish_lower(edge["target"])
         adjacency[left].append(right)
         adjacency[right].append(left)
         edge_map[(left, right)] = edge
         edge_map[(right, left)] = edge
-    start = source.lower()
-    goal = target.lower()
+    start = source_key
+    goal = target_key
     best_path = None
     queue = deque([[start]])
     seen = {start}

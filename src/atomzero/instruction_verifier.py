@@ -168,19 +168,41 @@ def _word_limits(low: str) -> tuple[int | None, int | None]:
         if value is None:
             continue
         start, end = match.span()
-        window = low[max(0, start - 90):min(len(low), end + 35)]
+        window_start = max(0, start - 90)
+        window = low[window_start:min(len(low), end + 35)]
+        rel_start = start - window_start
+        rel_end = end - window_start
         if "exactly" in low[max(0, start - 12):start]:
             continue
+
+        def nearest(cues):
+            best = None
+            for cue in cues:
+                pos = window.find(cue)
+                while pos != -1:
+                    cue_end = pos + len(cue)
+                    if cue_end <= rel_start:
+                        distance = rel_start - cue_end
+                    elif pos >= rel_end:
+                        distance = pos - rel_end
+                    else:
+                        distance = 0
+                    if best is None or distance < best:
+                        best = distance
+                    pos = window.find(cue, pos + 1)
+            return best
+
+        min_distance = nearest(_MIN_CUES)
+        max_distance = nearest(_MAX_CUES)
         # "N-word description/note/snapshot/budget" is a maximum frame.
         tail = low[end:end + 30]
-        min_hit = any(cue in window for cue in _MIN_CUES)
-        max_hit = any(cue in window for cue in _MAX_CUES)
         if re.search(r"[- ]word\s+(?:description|note|snapshot|summary|"
                      r"answer|paragraph|version|budget|max|cap)\b", tail):
-            max_hit = True
-        if min_hit:
+            max_distance = 0
+        if min_distance is not None and (
+                max_distance is None or min_distance < max_distance):
             min_value = value
-        elif max_hit:
+        elif max_distance is not None:
             max_value = value
     return max_value, min_value
 

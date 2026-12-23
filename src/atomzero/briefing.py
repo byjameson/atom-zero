@@ -138,7 +138,7 @@ def _task_list_label(task: dict, today: str) -> str:
     tag_text = f" [tags: {', '.join(tags)}]" if tags else ""
     suffix = ""
     if due:
-        is_open = task.get("status", "open") == "open"
+        is_open = str(task.get("status", "open") or "open") == "open"
         overdue = ", overdue" if due < today and is_open else ""
         suffix = f" (due {due}{overdue})"
     return (f"{task.get('id')}{priority_tag} {task.get('text', '')}"

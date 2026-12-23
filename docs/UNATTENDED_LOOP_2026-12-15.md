@@ -1234,3 +1234,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`consensus_compatible_numeric_equivalence`) failed (0/1): **183/371**.
 (`relations_extract_relations_turkish_fold_dedup_sort`) failed (0/1): **183/372**.
 (`audit_run_audit_overflow_error_escape`) failed (0/1): **183/373**.
+(`knowledge_graph_graph_path_turkish_dotted_i_identity`) failed (0/1): **183/374**.
+(`instruction_verifier_word_limits_nearest_cue`) failed (0/1): **183/375**.
+(`briefing_task_list_label_null_status_overdue`) passed (1/1): **184/376**.
+(`weekly_reports_repair_nonfinite_size_overflow`) failed (0/1): **184/377**.
