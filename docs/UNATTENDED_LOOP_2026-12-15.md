@@ -1202,3 +1202,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`quickstart_malformed_hf_spec`) failed (0/1): **167/339**.
 (`jepa_fit_linear_map_ridge_validation`) failed (0/1): **167/340**.
 (`growth_report_load_json_invalid_utf8`) passed (1/1): **168/341**.
+(`jepa_rerank_override_lexical_weight_validation`) failed (0/1): **168/342**.
+(`reliability_support_ratio_huge_int_overflow`) passed (1/1): **169/343**.
+(`teacher_verification_reason_code_unhashable`) passed (1/1): **170/344**.
+(`teacher_notes_source_url_malformed_authority`) failed (0/1): **170/345**.

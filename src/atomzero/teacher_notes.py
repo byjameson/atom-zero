@@ -62,6 +62,13 @@ def add_teacher_note(docs, teacher, model, topic, answer,
         parsed = urllib.parse.urlparse(source_url)
         if parsed.scheme not in ("http", "https") or not parsed.hostname:
             raise ValueError("source_url must be an http(s) URL")
+        try:
+            parsed.port
+        except ValueError as exc:
+            raise ValueError(
+                "source_url must be an http(s) URL") from exc
+        if any(ch.isspace() for ch in parsed.netloc):
+            raise ValueError("source_url must be an http(s) URL")
     text = f"Topic: {topic}\n\n{answer}" if topic else answer
     # Match what the document store keeps, so the digest addresses it.
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip()

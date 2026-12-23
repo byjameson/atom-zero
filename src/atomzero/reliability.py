@@ -239,7 +239,7 @@ def add_observation(
 def _support_ratio(supported: int, weak: int, claims: int) -> float:
     if claims <= 0:
         return 0.0
-    return (supported + 0.5 * weak) / claims
+    return (2 * supported + weak) / (2 * claims)
 
 
 def _status(ratio: float) -> str:

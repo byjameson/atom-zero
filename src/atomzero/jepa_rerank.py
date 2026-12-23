@@ -116,9 +116,17 @@ class JEPAReranker:
                     else score
                     for index, (score, title_score) in enumerate(
                         zip(scores, title_scores))]
-        weight = (self.lexical_weight if lexical_weight is None
-                  else (None if lexical_weight is None
-                        else float(lexical_weight)))
+        if lexical_weight is None:
+            weight = self.lexical_weight
+        else:
+            if (isinstance(lexical_weight, bool)
+                    or not isinstance(lexical_weight, (int, float))):
+                raise ValueError("lexical_weight must be in [0, 1]")
+            try:
+                weight = float(lexical_weight)
+            except (OverflowError, ValueError, TypeError) as exc:
+                raise ValueError(
+                    "lexical_weight must be in [0, 1]") from exc
         if weight is not None and not 0.0 <= weight <= 1.0:
             raise ValueError("lexical_weight must be in [0, 1]")
         blended = scores

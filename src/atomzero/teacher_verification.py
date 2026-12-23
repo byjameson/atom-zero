@@ -221,7 +221,7 @@ def _validated_result(result) -> tuple[str, str, bool, dict]:
     if status == UNVERIFIED:
         # A refusal to verify can come from weak evidence or from no sources.
         allowed.add(NO_SOURCES)
-    if reason not in allowed:
+    if not isinstance(reason, str) or reason not in allowed:
         raise ValueError("result.reason_code is not valid for status")
     verified = result.get("verified")
     if not isinstance(verified, bool):
