@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 13:25.
+> Son güncelleme: 2026-12-23 13:54.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,12 +12,11 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `c74f67d6` (v352-v355 closure). Gate
-  tally: **165/333** (v352-v355 hepsi PASS 1/1 kapandı; v356-v359 paketlendi+
-  validate `5a83b258`, base `b9dc6cb2`, verdict ok x4).
-- Parent repo (streamft) son commit: `c9092d8` (audit 34; 1285 passed).
-  **Audit 35** fix'leri uygulandı, 31 yeni hidden test geçti; tüm streamft
-  testleri arka planda koşuyor (`streamft35_full.log`), commit bekliyor.
+- Atom repo (`agent/dev`) son commit: `a042a2ca` (v356-v359 closure). Gate
+  tally: **167/337** (v356 FAIL, v357 PASS, v358 FAIL, v359 PASS; v360-v363
+  paketlendi+validate `4dd7a16a`, base `a7b987b9`, verdict ok x4).
+- Parent repo (streamft) son commit: `eb9ec4b` (audit 35; 1316 passed).
+  RESULT_STREAMFT_AUDIT35 atom docs `a7b987b9`. Streamft audit 36 arka planda.
 - Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval CPU simülasyonu bitti: noninterference
@@ -26,9 +25,9 @@
   branch'te `e218204b`; main docs `5eb670f3`, düzeltme commit'i.
 - JEPA train/dev teşhisi (branch `bc018a12`): train_fit exact arith 1.000/
   date .52-.70; dev exact arith .03-.08/date .01-.02 -> belirgin ezber.
-- Lium: pod14 destroy ($0.09); pod15 `cosmic-matrix-54` v352-v355 koşusu
-  tamamlandıktan sonra destroy edildi (35m ~$0.15; `lium ps` boş; bakiye
-  **$98.8968**). Pod16 (`atomzero-gates16`) retry döngüsü arka planda.
+- Lium: pod15 destroy ($0.15). Pod16 `lunar-comet-35` v356-v359 koşusundan
+  sonra destroy edildi (26m ~$0.11; `lium ps` boş; bakiye **$98.7904**).
+  Pod17 (`atomzero-gates17`) retry döngüsü arka planda; açılınca v360-v363.
 - JEPA Applied Round2 (`research/jepa-applied-round2`, worktree
   `jepa_applied_round2_wt`, commit `d8cbef07`) prereg+generator+manifest+aggregate
   hazır: train-only 6000 arith + 4000 date augmentation (dev/eval prompt
