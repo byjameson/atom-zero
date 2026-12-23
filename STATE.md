@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 20:44.
+> Son güncelleme: 2026-12-23 20:45.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,11 +12,11 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `73a002f2` (Streamft audit45 doc).
-  Önceki: `3717f16c` (STATE), `57cd4f04` (v404-v407 kapatıldı: v404/v407 PASS,
-  v405/v406 FAIL; 4 fix + 4 hidden; hidden 51; targeted 102/163/240/218; gate
-  tally **186/385**), `39c67733` (subagent config), `65905179` (v404-v407 paket,
-  base `f0edd412`).
+- Atom repo (`agent/dev`) son commit: `29042cf1` (JEPA Round3 non-gating
+  train/dev diagnosis doc). Önceki: `6ca82679` (STATE), `73a002f2` (Streamft
+  audit45 doc), `3717f16c` (STATE), `57cd4f04` (v404-v407 kapatıldı: v404/v407
+  PASS, v405/v406 FAIL; hidden 51; targeted 102/163/240/218; gate tally
+  **186/385**).
 - Full suite v404-v407 closure sonrası: **5852 passed in 861.50s**
   (`tmp/full_tests_after_v407.log`, exit 0, 0 failed).
 - Parent repo (streamft) son commit: `17b665b` (audit 45: 34 hidden passed; tüm
@@ -47,10 +47,14 @@
   (arith/date): dense .6602/.3408, rolejepa .6870/.4333, rolece .4472/.4472,
   tokenlm .0324/.0389. G2 yalnız combined gap .1130 ile geçti (date farkı
   -.0139); frozen eval SHA `1d54792e...` korundu; `src/atomzero` dokunulmadı.
-- Disk temizliği 2026-12-23: C: boş ~118.6GB; scratch_corpus_v6 Storage Box
-  upload aktif: remote `tokens.bin` 7,400,325,120 / 12,000,007,500 byte
-  (20:06), `manifest.json` 1743 byte; log tamponlu 0 byte; `ARCHIVE_OK`
-  doğrulaması sonrası lokal kopya silinecek. BOINC yok.
+- JEPA Round3 diagnosis (`docs/JEPA_APPLIED_ROUND3_DIAGNOSIS.md`, `29042cf1`,
+  temp `jepa_round4_diag.py/json`, frozen eval yüklenmedi): dense dev arith
+  .625-.672 / date .297-.400; aug_fit arith .733-.800 / date .425-.558;
+  date hatalarının %57-68'i same_month_wrong_day -> underfitting, capacity/
+  optimization ana kaldıraç; Round4 prereg gerekli.
+- Disk temizliği 2026-12-23: C: boş ~118.5GB; scratch_corpus_v6 Storage Box
+  upload aktif (son ölçüm 20:06: remote `tokens.bin` 7.4/12.0GB; log buffered);
+  `ARCHIVE_OK` sonrası lokal silinecek. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
 - Full suite v404-v407 closure sonrası: **5852 passed in 861.50s** (exit 0).
@@ -72,17 +76,17 @@
   triggers file decode/ValueError, adapter sidecar decoding; hidden 37; probe
   3/3; targeted 188; tüm streamft **1645 passed** in 206.83s.
 - JEPA Round3 12/12 bitti + aggregate NO-GO (G1 dense date .3408); branch doc +
-  summary `36121ec9`, main doc `77d7eb0a`.
+  summary `36121ec9`, main doc `77d7eb0a`; non-gating train/dev diagnosis
+  `29042cf1` (underfitting, day-precision errors).
 - Disk temizliği: Qwen2.5-* (~73GB) + HF cache (~23GB) + pip cache + eski JEPA
   temp'leri + eski audit temp'leri silindi; scratch_corpus_v6 upload sürüyor.
 
 ## Sıradaki adımlar
-1. Cava audit 62 (v408-v411): 4 yeni untargeted deterministic defect üret;
-   body-only selector kuralına uy; hidden+patch mirror doğrula; paketle +
-   validate x4 + commit; yeni pod koşusu.
-2. JEPA Round4: Round3 checkpoint'lerinde train/dev diagnosis (dev/train/aug
-   fit + date hata kırılımı, frozen eval'a dokunmadan), yeni prereg, aynı eval
-   SHA ile koş.
+1. Cava audit 62 (v408-v411): subagent aday raporları gelince 4 untargeted
+   deterministic defect seç; body-only selector; hidden+patch mirror doğrula;
+   paketle + validate x4 + commit; yeni pod koşusu.
+2. JEPA Round4: diagnosis sonuçlarına göre (underfitting -> capacity/steps)
+   prereg yaz; aynı frozen eval SHA ve train-only augmentation ile 12 koşu.
 3. Streamft audit 46: 3 yeni deterministic defect üret, hidden+patch, mirror
    doğrula, parent'a explicit-path entegre et, atom RESULT doc + commit.
 4. Disk temizliği: scratch_corpus_v6 upload doğrulaması (ARCHIVE_OK) + rapor
@@ -105,7 +109,7 @@
   Eski `opendesign/deepseek-v4.1-flash-1214` override'i kaldırıldı.
 
 ## Değişen dosyalar (son commit'ler)
-- Atom: `STATE.md`, `AGENTS.md`, `docs/JEPA_APPLIED_ROUND3.md`,
+- Atom: `STATE.md`, `AGENTS.md`, `docs/JEPA_APPLIED_ROUND3*.md`,
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V400..V407.md`,
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V404..V407.md`,
   `docs/RESULT_STREAMFT_AUDIT44/45_2026-12-23.md`,
