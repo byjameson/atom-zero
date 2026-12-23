@@ -91,8 +91,13 @@ class WeeklyReportArchive:
         highest = 0
         for item in reports:
             match = re.fullmatch(r"w(\d+)", str(item.get("id", "")))
-            if match:
-                highest = max(highest, int(match.group(1)))
+            if not match:
+                continue
+            try:
+                number = int(match.group(1))
+            except ValueError:
+                continue
+            highest = max(highest, number)
         return f"w{highest + 1:04d}"
 
     def record(self, report_path: str | Path, review: dict,

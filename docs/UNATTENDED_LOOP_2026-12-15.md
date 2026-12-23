@@ -1238,3 +1238,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`instruction_verifier_word_limits_nearest_cue`) failed (0/1): **183/375**.
 (`briefing_task_list_label_null_status_overdue`) passed (1/1): **184/376**.
 (`weekly_reports_repair_nonfinite_size_overflow`) failed (0/1): **184/377**.
+(`research_queue_page_row_nonfinite_chunks`) failed (0/1): **184/378**.
+(`weekly_reports_next_id_oversized_stored_id`) failed (0/1): **184/379**.
+(`knowledge_gaps_next_id_oversized_stored_id`) failed (0/1): **184/380**.
+(`experts_registry_get_oversized_int_json`) failed (0/1): **184/381**.

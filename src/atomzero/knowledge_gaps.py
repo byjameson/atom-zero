@@ -82,8 +82,12 @@ class KnowledgeGapStore:
         nums = []
         for item in self.items:
             match = re.fullmatch(r"g(\d+)", str(item.get("id", "")))
-            if match:
+            if not match:
+                continue
+            try:
                 nums.append(int(match.group(1)))
+            except ValueError:
+                continue
         return f"g{max(nums, default=0) + 1:04d}"
 
     def add(self, query: str, session_id: str = "",

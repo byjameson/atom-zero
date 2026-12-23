@@ -205,7 +205,7 @@ class LocalRegistry:
             raise RegistryError(f"manifest not found: {name}/{version}")
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
             raise RegistryError(
                 f"invalid manifest: {name}/{version}: {exc}") from exc
         try:

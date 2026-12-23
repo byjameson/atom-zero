@@ -56,10 +56,14 @@ def _clean_pages(pages) -> int:
 
 def _page_row(page) -> dict:
     page = page if isinstance(page, dict) else {}
-    try:
-        chunks = int(page.get("chunks", 0))
-    except (TypeError, ValueError):
+    raw = page.get("chunks", 0)
+    if isinstance(raw, bool):
         chunks = 0
+    else:
+        try:
+            chunks = max(0, int(raw))
+        except (TypeError, ValueError, OverflowError):
+            chunks = 0
     return {"source": str(page.get("source", "")),
             "title": str(page.get("title", "")),
             "chunks": chunks,
