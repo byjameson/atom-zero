@@ -42,7 +42,13 @@ def _canonical(payload: dict) -> bytes:
 
 def _json_safe(value: object) -> bool:
     """True if ``value`` round-trips as strict, deterministic JSON."""
-    if value is None or isinstance(value, (str, bool, int)):
+    if value is None or isinstance(value, (str, bool)):
+        return True
+    if isinstance(value, int):
+        try:
+            json.dumps(value, allow_nan=False)
+        except (TypeError, ValueError):
+            return False
         return True
     if isinstance(value, float):
         return math.isfinite(value)

@@ -98,7 +98,7 @@ class KnowledgeGapStore:
                         and str(item.get("query", "")).lower() == normalized):
                     try:
                         seen = int(item.get("count", 1))
-                    except (TypeError, ValueError):
+                    except (TypeError, ValueError, OverflowError):
                         seen = 1
                     item["count"] = seen + 1
                     item["last_seen"] = _now()

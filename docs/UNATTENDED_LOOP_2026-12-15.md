@@ -1210,3 +1210,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`sandbox_run_command_infinite_timeout_overflow`) passed (1/1): **171/347**.
 (`tool_planner_execute_plan_infinite_task_values_overflow`) passed (1/1): **172/348**.
 (`feedback_next_id_malformed_stored_id_value_error`) failed (0/1): **172/349**.
+(`briefing_sort_tasks_infinite_id_overflow`) passed (1/1): **173/350**.
+(`knowledge_gaps_add_infinite_count_overflow`) passed (1/1): **174/351**.
+(`research_queue_run_approved_infinite_limit_overflow`) passed (1/1): **175/352**.
+(`experts_json_safe_huge_int_serialization`) failed (0/1): **175/353**.

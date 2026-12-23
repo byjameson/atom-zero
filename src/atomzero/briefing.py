@@ -166,7 +166,7 @@ def sort_tasks(tasks, sort="default") -> list[dict]:
         due = str(task.get("due", "") or "").strip() or "9999-12-31"
         try:
             task_id = int(task.get("id", 0))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             task_id = 0
         return ranks.get(priority, 1), due, task_id
 

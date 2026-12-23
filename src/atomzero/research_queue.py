@@ -255,7 +255,7 @@ class ResearchQueue:
             fetcher = wikipedia_research
         try:
             limit = max(1, min(int(limit), 5))
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             raise ResearchQueueError("limit must be an integer") from exc
 
         selected: list[str] = []
