@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `6d84d768` (v368-v371 closure). Gate
-  tally: **172/349** (v368 FAIL, v369 PASS, v370 PASS, v371 FAIL); v372-v375
-  paket `c94c1b5a` (validate ok x4, base `bf076d37`), pod19 açılıyor.
+- Atom repo (`agent/dev`) son commit: `126c4481` (v372-v375 closure). Gate
+  tally: **175/353** (v372 PASS, v373 PASS, v374 PASS, v375 FAIL); v376-v379
+  paket `1e4d9f32` (validate ok x4, base `27543f01`), pod20 bekleniyor.
 - Parent repo (streamft) son commit: `e66acf9` (audit 37: 32 hidden passed;
   tüm streamft **1375 passed** in 172s). RESULT_STREAMFT_AUDIT37 atom doc
   `4fa88f08`. Streamft audit 38 arka planda.
@@ -29,23 +29,28 @@
   date .1195; eşik >=.50), G2 true (gaps .1972/.0842, combined .1408),
   G3 true, G4 true. Model sonuçları: dense .4231/.1195, rolejepa .3944/.1907,
   rolece .1972/.1065, tokenlm .0120/.0102 (Round1'e göre büyük artış).
-  Round3: subagent train/dev teşhisi + prereg/script hazırlığı yapıyor.
-- Lium: pod18 `calm-hawk-f6` destroy edildi (21m ~$0.09; `lium ps` boş;
-  bakiye **$98.5648**). Pod19 `zesty-eagle-2a` / `atomzero-gates19` RUNNING:
-  setup + SSH tünel + v372-v375 watcher kuruldu; bitince otomatik destroy.
-  Pod17-18 koşuları: v360-v363 0/0/0/1, v364-v367 0/1/1/0, v368-v371 0/1/1/0.
+- JEPA Applied Round3 (`research/jepa-applied-round3` head `5ef73a49`, worktree
+  `jepa_applied_round3_wt`): subagent teşhisi dense'in ezber değil veri/adım
+  sınırlı olduğunu ve date hatalarının gün hassasiyetinde olduğunu buldu.
+  Round3: train-only 10k arith + 10k date (balanced, genişletilmiş), steps
+  8000, aynı model/threshold/frozen eval; 12 koşu RTX 3050'de background
+  (`jepa_applied_round3_artifacts`), tahmini ~3.5 saat.
+- Lium: pod19 `zesty-eagle-2a` destroy edildi (22m ~$0.09; `lium ps` boş;
+  bakiye **$98.4770**). Pod20 retry döngüsü arka planda; açılınca v376-v379.
+  Koşular: v360-363 0/0/0/1, v364-367 0/1/1/0, v368-371 0/1/1/0,
+  v372-375 1/1/1/0.
 - Disk: C: boş alan ~5.7GB. Streamft audit 37 ve Cava audit 52 (v368-v371)
   subagent'ları arka planda. BOINC kullanılmıyor.
 
 ## Son yapılanlar (son 10 madde)
-- JEPA Round2 12/12 koşu tamam, aggregate **NO-GO** (G1 false; dense .4231/
-  .1195); branch `64cd82c8`, main doc `c06681a6`; Round3 hazırlık subagent'ı.
-- v368-v371 kapatıldı (`6d84d768`): v368 FAIL, v369 PASS, v370 PASS, v371 FAIL;
-  fix'ler + 4 hidden dosya; targeted 77/31/60/44 passed; ledger 172/349.
-- Pod18 destroy (21m ~$0.09, bakiye $98.5648, `lium ps` boş); pod19 açıldı,
-  setup+tunnel+watcher kuruldu (v372-v375).
-- Cava audit 53 v372-v375 paketlendi+validate ok x4 (`c94c1b5a`, base `bf076d37`).
-- Cava audit 54 (v376-v379) başlatıldı.
+- v372-v375 kapatıldı (`126c4481`): v372 PASS, v373 PASS, v374 PASS, v375 FAIL;
+  fix'ler + 4 hidden dosya; targeted 69/43/56/40 passed; ledger 175/353.
+- Pod19 destroy (22m ~$0.09, bakiye $98.4770, `lium ps` boş); pod20 retry
+  döngüsü başladı; Cava audit 55 (v380-v383) başlatıldı.
+- Cava audit 54 v376-v379 paketlendi+validate ok x4 (`1e4d9f32`, base `27543f01`).
+- JEPA Round2 NO-GO (G1 false; dense .4231/.1195); main doc `c06681a6`.
+- JEPA Round3 hazırlık tamam (`5ef73a49`): teşhis + genişletilmiş aug + steps
+  8000 + prereg; 12 koşu RTX 3050'de başlatıldı.
 - Streamft audit 37 entegre (`e66acf9`): cli masked eval restore,
   spiking_server falsy messages validation, autotune tied-head GPU flag;
   32 hidden passed, tüm streamft 1375 passed; RESULT + Streamft 38 başlatıldı.
@@ -59,14 +64,13 @@
 - JEPA Round2 seed 0 tamam, seed 1 devam ediyor.
 
 ## Sıradaki adımlar
-1. Pod19 v372-v375 bitince destroy/`lium ps` boş/bakiye; sonuçları kapat
-   (fix+hidden+RESULT+ledger+commit).
-2. Streamft audit 38 gelince entegre et (mirror+patch+hidden+tüm streamft+RESULT+
-   parent commit); Cava audit 54 (v376-v379) gelince paketle+validate.
-3. JEPA Round3 subagent sonucu gelince 12 koşuyu RTX 3050'de başlat; aggregate
-   sonrası dürüst sonuç yaz.
-4. Yeni audit turları (Streamft 39, Cava 55) başlat; STATE/CONTINUE_HERE güncelle.
-5. Full pytest'i son closure'lardan sonra yeniden koştur.
+1. Pod20 açılınca setup+tünel+watcher kur, v376-v379 koştur; bitince destroy +
+   `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
+2. Streamft audit 38 gelince entegre et; Cava audit 55 (v380-v383) gelince
+   paketle+validate; yeni turlar (Streamft 39, Cava 56) başlat.
+3. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
+4. Full pytest'i son closure'lardan sonra yeniden koştur; STATE/CONTINUE_HERE
+   güncelle.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -95,8 +99,9 @@
 - v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
-- v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed; ledger 172/349.
-- v360-v375 paketleri validate ok x4.
+- v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
+- v372-v375 koşu 1/1/1/0; targeted 69/43/56/40 passed; ledger 175/353.
+- v360-v379 paketleri validate ok x4.
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
 - Applied Round2: aggregate NO-GO (G1 false: dense .4231/.1195; G0/G2/G3/G4 true).
 - Full suite: son doğrulanmış 5270 passed in 1042s (v351 sonrası).
