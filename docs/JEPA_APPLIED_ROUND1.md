@@ -66,10 +66,10 @@ copy prompt date 0.0.
   probes unchanged; base/safety/format probes fallback invocations 0/20;
   720 eval rows deterministic-unhandled, route mismatches 0, prompt-only
   masked-step mismatches 0 -> `noninterference_ok: true`.
-- Product metrics match run rows (run_row_mismatches 0 except one known seed1
-  date row mismatch recorded by product_eval check; fallback_exact per family
-  equals aggregate values; extraction .9519/.9611 rolejepa, .9204/.9630
-  rolece_final).
+- Product metrics match run rows (run_row_mismatches 0 except rolejepa date
+  seed1 = 1 and rolece_final date seeds0/1 = 2 each out of 360; fallback_exact
+  per family equals aggregate values; extraction .9519/.9611 rolejepa,
+  .9204/.9630 rolece_final).
 - **Latency budget: FAILED** (`latency_ok: false`): CPU median/p95 for tiny
   executor exceeded pre-registered median <= 50 ms and p95 <= 150 ms
   (rolejepa_final mean median 53.3 ms / mean p95 376.3 ms; rolece_final mean
