@@ -18,9 +18,9 @@
   `9b70bdae` (v424-v427 paketi, validate ok x4, base `471eec0e`),
   `471eec0e` (STATE JEPA Round5 PASS), `d6ca7cc2` (JEPA Round5 PASS doc),
   `2a8aa9cd` (v420-v423 closure 2/4 PASS, tally 193/401).
-- Full atom pytest v424-v427 closure sonrası **çalışıyor** (PID 57356,
-  `tmp/full_tests_after_v427.log`). Önceki closure: **6027 passed in 798.35s**
-  (`tmp/full_tests_after_v423.log`).
+- Full atom pytest v424-v427 closure sonrası: **6076 passed in 746.56s**
+  (0 failed, exit 0, `tmp/full_tests_after_v427.log`). Önceki closure:
+  **6027 passed in 798.35s** (`tmp/full_tests_after_v423.log`).
 - Cava audit 66 (v424-v427) koşuldu ve kapatıldı: **0/4 PASS** —
   v424 FAIL 97.1s (`ValueError: region block does not parse` x2),
   v425 FAIL 85.0s (diff 1 satır, sıkı thousands regex; hidden kontrol fail),
@@ -60,7 +60,7 @@
 
 ## Son yapılanlar (son 10 madde)
 - v424-v427 kapatıldı (`08c2feec`): 0/4 PASS, hidden 49, targeted 683,
-  ledger 193/405, gates32 destroy; full pytest başlatıldı.
+  ledger 193/405, gates32 destroy; full pytest **6076 passed in 746.56s**.
 - Product wiring implementation commit `d0f98e5d` (`skill_latent.py`,
   `chat_server.py` hook, 66+67 test pass); E1/gate subagent başlatıldı.
 - Product wiring prereg commit `66ffbd63`; branch
@@ -76,12 +76,10 @@
 - JEPA Round4 NO-GO branch `0d3f11fa` / main `103267cd`; pod destroy.
 
 ## Sıradaki adımlar
-1. Full atom pytest (`tmp/full_tests_after_v427.log`) bitince sonucu STATE'e
-   işle ve commit et.
-2. Product wiring E1/gate subagent bitince: script/manifest/addendum SHA'larını
+1. Product wiring E1/gate subagent bitince: script/manifest/addendum SHA'larını
    incele; `tests/test_jepa_product_eval.py`, `tests/test_jepa_product_gate.py`
    çalıştır; product branch'e commit et (66ffbd63 prereg + d0f98e5d impl +
-   E1/gate commit).
+   E1/gate commit). Full pytest v427 sonucu işlendi (6076 passed).
 3. Fresh seed 3,4,5 retrain/export (frozen Round5 trainer/config, Lium veya
    local; pod iş bitince destroy) + export parity + E1 product gate çalıştır;
    PASS/NO-GO'yu dürüstçe belgele (`JEPA_PRODUCT_WIRING.md`,
@@ -129,8 +127,9 @@
 - Uncommitted docs: `STATE.md` (bu güncelleme).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Full pytest v420-v423 closure sonrası: **6027 passed in 798.35s**; v424-v427
-  closure sonrası çalışıyor (`tmp/full_tests_after_v427.log`).
+- Full pytest v424-v427 closure sonrası: **6076 passed in 746.56s** (0 failed,
+  exit 0, `tmp/full_tests_after_v427.log`).
+- Full pytest v420-v423 closure sonrası: **6027 passed in 798.35s**.
 - Audit66 koşu 0/4 PASS; hidden 49; targeted 37/234/305/107=683; ledger
   193/405; session wall 496.6s; gates32 destroy ~$0.08.
 - Audit66 paket: hidden base 22 fail/27 pass -> fixed 49; targeted 24/211/202/95
