@@ -26,8 +26,16 @@
 - JEPA train/dev teşhisi (branch `bc018a12`): train_fit exact arith 1.000/
   date .52-.70; dev exact arith .03-.08/date .01-.02 -> belirgin ezber.
 - Lium: pod14 v349-v351 sonrası destroy edildi (`lium ps` boş, 22m ~$0.09);
-  bakiye **$99.0394**. Pod15 (`atomzero-gates15`) retry döngüsü arka planda;
-  açılınca setup + v352-v355 koşusu yapılacak, sonra derhal `lium rm`.
+  bakiye **$99.0394**. **Pod15 `cosmic-matrix-54`/`atomzero-gates15` RUNNING**
+  (RTX4090 105.30.48.146 ssh 20031, forward PID 23872 18001->8000, setup
+  çalışıyor/model indiriliyor 12:50'de başladı); health watcher v352-v355
+  koşusunu otomatik başlatacak. Bitişte derhal `lium rm cosmic-matrix-54 -y`.
+- JEPA Applied Round2 (`research/jepa-applied-round2`, worktree
+  `jepa_applied_round2_wt`, commit `d8cbef07`) prereg+generator+manifest+aggregate
+  hazır: train-only 6000 arith + 4000 date augmentation (dev/eval prompt
+  overlap 0, kanonik SHA 6ad45550...), steps=3500, aynı model/frozen eval.
+  12 koşu lokal RTX 3050'de arka planda başladı (artifacts
+  `jepa_applied_round2_artifacts`, log `train.log`).
 - Disk: C: boş alan ~5.7GB. Streamft audit 35 ve Cava audit 49 (v356-v359)
   subagent'ları arka planda. Full suite `tmp/full_tests_after_v351.log`'da
   arka planda koşuyor (önceki koşu %6'da düştü).
