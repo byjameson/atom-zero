@@ -52,11 +52,13 @@
   .9991/.9981. Summary SHA `d52e18f3...`; local artifact'lar
   `...\jepa_applied_round5_artifacts` (12 JSON). Ürün entegrasyonu ayrı
   product-wiring branch+gate'e bağlı; ASI/yetenek iddiası yok.
-- JEPA product-wiring önerisi (read-only subagent): default-off CPU-only
-  `skill_latent.py` + `chat_server.py --skill-latent-model` fallback; fresh
-  seed 3,4,5 retrain/export + fresh E1 product eval (720 rows) +
-  non-interference/latency/safety gates G0-G4; default-off flag; PASS olmadan
-  ürün değişikliği yok. Henüz branch/prereg/implementasyon yok.
+- JEPA product-wiring branch **`product/jepa-skill-fallback`** oluşturuldu
+  (worktree `...\jepa_product_wiring_wt`, base `8a40571b`); prereg
+  `docs/JEPA_PRODUCT_WIRING_PREREG.md` commit **`66ffbd63`** ile donduruldu
+  (default-off CPU-only `skill_latent.py` + `chat_server --skill-latent-model`,
+  fresh seed 3,4,5 retrain/export, fresh E1 720 rows, G0-G4). Subagent
+  `skill_latent.py` + `chat_server.py` hook + `tests/test_skill_latent.py`
+  implementasyonu üzerinde çalışıyor; fresh-seed retrain/gate henüz yok.
 - JEPA Round1/2/3/4 NO-GO; Round5 PASS. Streamft proaktif geliştirme
   duraklatıldı (`e9364c69`); yalnız Atom Zero ihtiyaç duyarsa dönülecek.
 - Disk: Storage Box arşivi tamam (`ARCHIVE_OK`; remote 2 dosya /
