@@ -17,9 +17,9 @@
   `ba0c4239` (STATE JEPA4 NO-GO/audit64), `103267cd` (JEPA Round4 doc),
   `ec9482b1` (v416-v419 paketi, validate ok x4, base `abdbfd72`), `1ffd949c`
   (v412-v415 closure, tally 190/393), `da780f29` (v412-v415 paket).
-- Full atom pytest v416-v419 closure sonrası **çalışıyor** (PID 38960,
-  `tmp/full_tests_after_v419.log`); önceki closure: **5940 passed in 797.70s**
-  (`tmp/full_tests_after_v415.log`).
+- Full atom pytest v416-v419 closure sonrası: **5984 passed in 780.11s**
+  (0 failed, exit 0, `tmp/full_tests_after_v419.log`). Önceki closure:
+  **5940 passed in 797.70s** (`tmp/full_tests_after_v415.log`).
 - Cava audit 64 (v416-v419) koşuldu ve kapatıldı: **1/4 PASS** —
   v416 PASS 79.9s (jobs verify_receipt extra outputs; model ekstra check ile
   geçti), v417 FAIL 96.8s (empty region block x2), v418 FAIL 129.0s
@@ -57,8 +57,12 @@
   C: ~133.7GB boş; `docs/STORAGE_2026-12-23.md`). BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Full atom pytest v416-v419 closure sonrası: **5984 passed in 780.11s**.
 - v416-v419 kapatıldı (`44965478`): 1/4 PASS (v416), hidden 44, targeted
   88/222/95/87=492, RESULT doc x4, ledger 191/397, gates30 destroy.
+- JEPA Round5 prereg/scripts/tests freeze (`31c556c2`); ilk pod run'ı driver
+  bug'ıyla kaybedildi (~$0.04); driver düzeltildi, yeni podla 12 koşu başladı
+  (23:15:55; ilk run valid, `runs=1`).
 - v416-v419 audit-64 paketi (`ec9482b1`) + validate x4; mirror hidden 44,
   targeted 448 both, probe 4/4, fresh==fixed.
 - JEPA Round5 prereg/scripts/tests freeze (`31c556c2`); ilk pod run'ı driver
@@ -75,9 +79,7 @@
 - Full pytest v408-v411 closure + audit46: 5895 passed (1065.57s).
 
 ## Sıradaki adımlar
-1. Full atom pytest (`tmp/full_tests_after_v419.log`) bitince sonucu STATE'e
-   işle ve commit et.
-2. JEPA Round5 watcher bitince (`jepa5_watch.log`): 12 run JSON indirildi mi,
+1. JEPA Round5 watcher bitince (`jepa5_watch.log`): 12 run JSON indirildi mi,
    pod destroy + `lium ps` boş + balance kontrol; aggregate sonucu
    `jepa_applied_round5_summary.json`; sonucu branch'e dürüstçe commit et +
    `docs/JEPA_APPLIED_ROUND5.md` + main doc, STATE.
@@ -135,9 +137,10 @@
 - Uncommitted docs: `STATE.md` (bu güncelleme).
 
 ## Test/doğrulama komutları ve son sonuçlar
+- Full pytest v416-v419 closure sonrası: **5984 passed in 780.11s** (0 failed,
+  exit 0, `tmp/full_tests_after_v419.log`).
 - Full pytest v412-v415 closure sonrası: **5940 passed in 797.70s** (0 failed,
   exit 0, `tmp/full_tests_after_v415.log`).
-- v416-v419 kapanışı sonrası full pytest çalışıyor (`tmp/full_tests_after_v419.log`).
 - v416-v419 audit-64: hidden base 21 fail/23 pass -> fixed **44 passed**;
   targeted 88/222/95/87 = **492 passed**; probe 4/4; fixed==fresh; validate x4 ok.
 - v416-v419 koşu 1/4 PASS (v416); hidden 44; session wall 500.1s; gates30
