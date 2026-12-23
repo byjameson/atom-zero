@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `126c4481` (v372-v375 closure). Gate
-  tally: **175/353** (v372 PASS, v373 PASS, v374 PASS, v375 FAIL); v376-v379
-  paket `1e4d9f32` (validate ok x4, base `27543f01`), pod20 bekleniyor.
+- Atom repo (`agent/dev`) son commit: `1beaf13d` (v380-v383 paketleme). Gate
+  tally: **175/353** (v372-v375 kapatıldı); v376-v379 paket `1e4d9f32` (pod20
+  koşuyor), v380-v383 paket `1beaf13d` (validate ok x4, base `6efe6f2a`).
 - Parent repo (streamft) son commit: `a29b033` (audit 38: 55 hidden passed;
   tüm streamft **1430 passed** in 193s). RESULT_STREAMFT_AUDIT38 atom doc.
   Streamft audit 39 arka planda.
@@ -49,6 +49,7 @@
 - Pod19 destroy (22m ~$0.09, bakiye $98.4770, `lium ps` boş); pod20 retry
   döngüsü başladı; Cava audit 55 (v380-v383) başlatıldı.
 - Cava audit 54 v376-v379 paketlendi+validate ok x4 (`1e4d9f32`, base `27543f01`).
+- Cava audit 55 v380-v383 paketlendi+validate ok x4 (`1beaf13d`, base `6efe6f2a`).
 - JEPA Round2 NO-GO (G1 false; dense .4231/.1195); main doc `c06681a6`.
 - JEPA Round3 hazırlık tamam (`5ef73a49`): teşhis + genişletilmiş aug + steps
   8000 + prereg; 12 koşu RTX 3050'de başlatıldı.
