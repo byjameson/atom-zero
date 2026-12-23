@@ -344,7 +344,7 @@ class WeeklyReportArchive:
                         actual_sha = hashlib.sha256(data).hexdigest()
                         if actual_size != stored_size:
                             problems.append("size_mismatch")
-                        if stored_sha and actual_sha != stored_sha:
+                        if not stored_sha or actual_sha != stored_sha:
                             problems.append("hash_mismatch")
                 if not problems:
                     status = "ok"

@@ -61,8 +61,10 @@ def _overlap(left: str, right: str) -> float:
 
 def _compatible(left: str, right: str) -> bool:
     """Aynı kümede birleşmeden önce sayısal çelişkiyi engeller."""
-    a = _numbers(left)
-    b = _numbers(right)
+    from atomzero.contradictions import _number_value
+
+    a = {_number_value(value) for value in _numbers(left)}
+    b = {_number_value(value) for value in _numbers(right)}
     return not (a and b and a != b)
 
 

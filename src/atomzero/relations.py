@@ -193,14 +193,14 @@ def extract_relations(docs, entity: str = "", relation: str = "",
 
     deduped = {}
     for item in found:
-        key = (item["relation"], item["subject"].casefold(),
-               item["object"].casefold(), item["source"], item["page"],
+        key = (item["relation"], _fold(item["subject"]),
+               _fold(item["object"]), item["source"], item["page"],
                item["section"])
         deduped.setdefault(key, item)
     ordered = sorted(
         deduped.values(),
-        key=lambda item: (item["relation"], item["subject"].casefold(),
-                          item["object"].casefold(), item["source"],
+        key=lambda item: (item["relation"], _fold(item["subject"]),
+                          _fold(item["object"]), item["source"],
                           item["page"] or 0, item["section"]))
     return {
         "entity": entity,
