@@ -12,9 +12,10 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `3a978e1b` (v388-v391 closure). Gate
-  tally: **183/369** (v388 FAIL, v389 PASS, v390 PASS, v391 PASS); Cava audit
-  58 (v392-v395) arka planda; sıradaki pod için v392-v395 paketi bekleniyor.
+- Atom repo (`agent/dev`) son commit: `a7dcdebe` (v392-v395 paket, validate ok
+  x4, base `80600378`). Gate tally: **183/369** (v388 FAIL, v389 PASS,
+  v390 PASS, v391 PASS); pod24 açılıyor (v392-v395); Cava audit 59
+  (v396-v399) arka planda.
 - Parent repo (streamft) son commit: `1fee271` (audit 41: 35 hidden passed;
   tüm streamft **1530 passed** in 185s). RESULT_STREAMFT_AUDIT41 atom doc.
   Streamft audit 42 arka planda.
@@ -39,6 +40,8 @@
   scratch_corpus_v6 Storage Box'a arka planda yükleniyor). BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Cava audit 58 tamamlandı; v392-v395 paketlendi + validate ok x4 (`a7dcdebe`,
+  base `80600378`); pod24 açılıyor; Cava audit 59 başlatıldı.
 - v388-v391 kapatıldı (`3a978e1b`): v388 FAIL, v389 PASS, v390 PASS, v391 PASS;
   4 fix + 4 hidden dosya; targeted 52/106/79/91 passed; ledger 183/369.
 - Pod23 destroy (22m ~$0.09, bakiye $98.1037, `lium ps` boş); v388-v391 koşusu
@@ -65,8 +68,9 @@
 - Tam pytest (v375 sonrası): 5499 passed in 903s.
 
 ## Sıradaki adımlar
-1. Cava audit 58 (v392-v395) gelince paketle+validate+commit; sıradaki audit 59;
-   yeni pod açıp v392-v395 koştur (bitince derhal destroy + bakiye).
+1. Pod24 açılınca setup+tünel+watcher kur, v392-v395 koştur; bitince destroy +
+   `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
+2. Cava audit 59 (v396-v399) gelince paketle+validate+commit; sıradaki audit 60.
 3. Streamft audit 42 gelince entegre et (patch+hidden+test+RESULT+commit);
    yeni Streamft audit turu başlat.
 4. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
