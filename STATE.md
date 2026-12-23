@@ -19,8 +19,8 @@
 - Parent repo (streamft) son commit: `d81947e` (audit 42: 35 hidden passed;
   tüm streamft **1565 passed** in 266s; ilk koşuda 1 geçici socket hatası).
   RESULT_STREAMFT_AUDIT42 atom doc. Streamft audit 43 arka planda.
-- Full suite (v375 closure sonrası): **5499 passed in 903s**
-  (`tmp/full_tests_after_v375.log`).
+- Full suite (v395 closure sonrası, 18:01): **5702 passed in 889.52s**
+  (`tmp/full_tests_after_v395.log`, 0 failed).
 - JEPA Round1: **NO-GO** (G1/G2/G3 false; dense .124/.017, ezber).
   `docs/JEPA_APPLIED_ROUND1.md`, branch `e218204b`.
 - JEPA Round2 (`research/jepa-applied-round2` head `64cd82c8`, main doc
@@ -110,7 +110,7 @@
   ledger 183/373.
 - v360-v399 paketleri validate ok x4 (v396-v399 base `69fd98de`).
 - Applied Round2: aggregate NO-GO (G1 false: dense .4231/.1195; G0/G2/G3/G4 true).
-- Full suite: **5499 passed in 903.12s** (v375 closure sonrası, 0 failed).
+- Full suite: **5702 passed in 889.52s** (v395 closure sonrası, 0 failed).
 
 ## Bilinen hatalar/riskler
 - JEPA G1 (dense anchor >= .50 iki ailede) Round1/2'de geçilemedi; Round3
