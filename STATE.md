@@ -12,10 +12,13 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: **`b57c5afa`** (v408-v411 closure, 2/4 PASS,
-  tally **188/389**, 4 fix + 4 RESULT + 43 hidden test). Öncesi: `da5187e2`
-  (STATE), `0f676202` (JEPA Round4 design), `a82195ee` (v408-v411 paketi, base
+- Atom repo (`agent/dev`) son commit: **`d03a8bba`** (STATE + Streamft audit 46
+  RESULT doc). Öncesi: `b57c5afa` (v408-v411 closure, 2/4 PASS, tally
+  **188/389**, 4 fix + 4 RESULT + 43 hidden test), `da5187e2` (STATE),
+  `0f676202` (JEPA Round4 design), `a82195ee` (v408-v411 paketi, base
   `f5163c74`), `57cd4f04` (v404-v407 closure, tally 186/385).
+- Full atom pytest v408-v411 closure + audit46 sonrası: **5895 passed in
+  1065.57s** (0 failed, exit 0; `tmp/full_tests_after_v411.log`).
 - Cava audit 62 (v408-v411) pod28'de koşuldu ve kapatıldı: **2/4 PASS**
   (v408 PASS 77.7s, v409 FAIL 71.8s SyntaxError, v410 FAIL 104.3s region
   parse, v411 PASS 80.3s); hidden 43; targeted 104/81/46/87 = 318 passed;
@@ -23,7 +26,8 @@
   **$97.66331113053049**.
 - Full atom pytest v408-v411 closure sonrası **çalışıyor** (PID 46108,
   `tmp/full_tests_after_v411.log`, beklenen ~15 dk); sonuç gelince STATE'e işle.
-- Parent streamft audit 46 entegre edildi (henüz commit yok):
+- Parent streamft audit 46 entegre edildi (parent commit **`ceaf187`**, atom
+  RESULT doc `docs/RESULT_STREAMFT_AUDIT46_2026-12-23.md`):
   `streamft/lora.py` alpha OverflowError, `streamft/spiking_ingest.py` registry
   decode `(OSError, ValueError)`, `streamft/disk_quant_store.py` index/metadata/
   total_size validation. Hidden 35 ayrı dosyada (`tests/test_streamft_audit46_*.py`)
