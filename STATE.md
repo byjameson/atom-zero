@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 22:39.
+> Son güncelleme: 2026-12-23 23:00.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,89 +12,100 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: **`1ffd949c`** (v412-v415 closure, 2/4
-  PASS, tally **190/393**, 4 fix + 4 RESULT + 45 hidden test). Öncesi:
-  `9f368ea6` (STATE+STORAGE), `da780f29` (v412-v415 paketi, validate ok x4,
-  base `a97832b9`), `a97832b9` (STATE full suite+audit46), `d03a8bba` (audit46
-  RESULT), `b57c5afa` (v408-v411 closure, tally 188/389).
-- Full atom pytest v412-v415 closure sonrası **çalışıyor** (PID 11964,
-  `tmp/full_tests_after_v415.log`, beklenen ~18 dk); sonuç gelince STATE'e işle.
-  Önceki closure sonrası: **5895 passed in 1065.57s** (0 failed, exit 0).
-- Parent streamft audit 46 entegre: parent commit **`ceaf187`**; atom RESULT
-  `docs/RESULT_STREAMFT_AUDIT46_2026-12-23.md`; hidden 35; full streamft
-  **1714 passed in 260.91s** (ilk koşuda 1 flaky Windows ConnectionAbortedError;
-  ilgili test tek başına pass, temiz rerun yeşil).
-- Cava audit 62 (v408-v411) kapandı: 2/4 PASS (v408/v411), hidden 43,
-  targeted 104/81/46/87=318, ledger 188/389, pod28 destroy, bakiye o an
-  $97.66331113053049.
-- Cava audit 63 (v412-v415) **koşuldu ve kapatıldı (`1ffd949c`)**: **2/4
-  PASS** — v412 PASS 96.8s (wall 122.7s; model `prefix or
-  root.resolve().name`), v413 FAIL 73.6s (shape check `return paths decreased
-  (2 -> 1)`), v414 FAIL 100.4s (region full function + SyntaxError line 206),
-  v415 PASS 89.3s (model DEL check; diff 14 satır). Hidden 45; targeted
-  115/50/42/89 = **296 passed**; session wall 489.5s; pod `atomzero-gates29` /
-  `noble-orbit-0f` destroy (11m ~$0.06); `lium ps` yalnız JEPA podu; bakiye
-  **$97.54619156946104**. Ledger **190/393**.
-- JEPA Applied Round4 (C1b) **frozen**: branch `research/jepa-applied-round4`,
-  commit `bf969b1a` + **addendum `26f1bb2f`** (compute transport Lium).
-  `dim=128, steps=16000`, aynı Round3 augmentation manifesti (`f107c02a...`),
-  aynı eval SHA'ları (`aa30e93c...` / `1d54792e...`), expected params dense
-  1,725,952 / rolejepa 1,791,872 / rolece_final 1,725,952 / tokenlm 1,330,304.
-  Local deneme `rolece_dense` seed0 12500/16000'da (2349.2s) durduruldu;
-  partial log `...\jepa_applied_round4_artifacts_local_partial`, skorlanmadı,
-  aggregate dışı. **Final 12 koşu Lium RTX 4090'da**:
-  pod `atomzero-jepa4` / `eager-lion-f9` id
-  `a1deda29-6bfb-4a2e-8488-117735d7b0d9`, $0.25/h, TTL 6h (local 04:20),
-  SSH `105.30.48.146:20031`; remote `/workspace/jepa4` hash `CHECK_OK`
-  (torch 2.12.0+cu130 CUDA, tokenizers 0.23.3); driver 22:23:15'te başladı;
-  ilk run `rolece_dense s0` **3m06s** sürdü (~89 step/s); 22:37'de 5/12 run
-  tamamdı (rolejepa_final s1 çalışıyor); 12 koşu tahmini ~35-45 dk (bitiş
-  ~23:00-23:08). Remote `/workspace/jepa4/artifacts`; lokal watcher
-  (`jepa4_watch.py`, log `jepa4_watch.log`) dakikada bir kontrol ediyor;
-  bitince JSON'ları indirip pod'u destroy, `lium ps` + balance, sonra
-  aggregate çalıştıracak.
-- Audit 64 adayları için 3 yeni read-only subagent çalışıyor
-  (instruction/eval, jepa/model/chat, self/dev/misc; v412-v415 fonksiyonları
-  ve önceki hedefler hariç).
-- JEPA Round1/2/3 hepsi NO-GO; Round3 G1 false (dense arith .6602, date .3408);
-  diagnosis underfitting + date day-precision (frozen eval yüklenmedi).
-- Disk: Storage Box arşivi **tamamlandı**: `scratch_corpus_v6` remote
-  `/atomzero-archive/2026-12-23/scratch_corpus_v6` 2 dosya / 12,000,009,243
-  byte / 0 mismatch; lokal silindi (`ARCHIVE_OK` 22:14:44;
-  `docs/STORAGE_2026-12-23.md`). BOINC yok.
+- Atom repo (`agent/dev`) son commit: **`103267cd`** (JEPA Applied Round4 NO-GO
+  doc). Öncesi: `ec9482b1` (v416-v419 audit-64 paketi, validate ok x4, base
+  `abdbfd72`), `abdbfd72` (STATE v412-v415 closure), `1ffd949c` (v412-v415
+  closure 2/4 PASS, tally **190/393**), `da780f29` (v412-v415 paket),
+  `9f368ea6` (STATE+STORAGE), `d03a8bba` (Streamft audit46 RESULT).
+- Full atom pytest v412-v415 closure sonrası: **5940 passed in 797.70s**
+  (0 failed, exit 0; `tmp/full_tests_after_v415.log`).
+- Cava audit 63 (v412-v415) kapandı: 2/4 PASS (v412/v415), hidden 45,
+  targeted 115/50/42/89=296, ledger 190/393, session wall 489.5s; gates29
+  podu destroy (11m ~$0.06).
+- Cava audit 64 (v416-v419) **paketlendi (`ec9482b1`)**: mirror hidden **44**
+  (base 21 failed/23 passed -> fixed 44 passed), targeted
+  77/211/85/75 = **448 both**, probe 4/4, `fixed==fresh_apply`, base!=fixed
+  sadece 4 modül; `gate_loop --validate` x4 verdict ok (`tmp/validate_v416..419.json`).
+  - v416 `jobs_verify_receipt_undeclared_outputs` (`verify_receipt` 256;
+    receipt'ta spec dışı output hash'leri kabul ediliyor)
+  - v417 `answerability_years_drops_pre1900` (`_years` 106:107; DATE_RE
+    1000-2099 kabul ederken `(19|20)xx` filtresi 1066/1776'yı düşürüyor)
+  - v418 `jepa_sadl_supply_nan_demand_zero` (`sadl_supply` 411; NaN/+inf
+    demand_zero pozitiflik kontrolünü geçiyor -> NaN loss)
+  - v419 `instruction_repair_sentence_count_decimal_url` (`_sentence_count`
+    88:89; ondalık/URL noktalarını cümle sanıp spurious repair üretiyor)
+  - Audit 64 pod: `atomzero-gates30` / `brave-orbit-c0` id
+    `d878c57c-3076-47a6-ac50-fd61775eb3d7`, RTX 4090 $0.25/h, TTL 2h,
+    SSH `105.30.48.146:20031`; setup 22:58'de başladı (`gates30_setup.log`),
+    health bekleniyor; hazır olunca tunnel + unattended v416-v419 koşulacak.
+- JEPA Applied Round4 (C1b) **tamamlandı: NO-GO (honest, frozen eval)**;
+  branch `research/jepa-applied-round4` head **`0d3f11fa`** (prereg `bf969b1a`,
+  addendum `26f1bb2f`); main result doc `docs/JEPA_APPLIED_ROUND4.md`
+  (`103267cd`). 12/12 run Lium RTX 4090'da ~30 dk hesapla tamamlandı
+  (toplam pod 35 dk ~$0.15, destroy; `lium ps` o an yalnız gates30; bakiye
+  JEPA sonrası **$97.46267755418327**). Sonuç: G0/G2/G3/G4 **true**,
+  **G1 false** — rolece_dense arith **.7574** (>=.50), date **.4926**
+  (<.50, 0.0074 altında); rolejepa .7972/.6537, rolece_final .6408/.5111,
+  tokenlm .0398/.1139; G2 family gaps arith .1564 / date .1426 (each-family +
+  combined true), G3 gaps .7574/.5398, G4 effective rank 16.2849 / energy
+  .8965 / cosine .1049 / extraction 1.0-0.9991. Frozen eval SHA'ları korundu
+  (`aa30e93c...`/`1d54792e...`), summary SHA `ee7d5adb...`; local partial
+  koşu addendumla dışlandı; artifact'lar
+  `...\jepa_applied_round4_artifacts` (12 run JSON). Round3 -> Round4:
+  dense .6602/.3408 -> .7574/.4926; rolejepa .6870/.4333 -> .7972/.6537.
+- JEPA Round1/2/3/4 hepsi NO-GO; ürün entegrasyonu hâlâ bloklu.
+- Disk: Storage Box arşivi tamam (`ARCHIVE_OK` 22:14:44; remote 2 dosya /
+  12,000,009,243 byte / 0 mismatch; lokal `scratch_corpus_v6` silindi;
+  C: boş ~133.7GB; `docs/STORAGE_2026-12-23.md`). BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
-- v412-v415 kapatıldı (`1ffd949c`): 2/4 PASS (v412/v415), hidden 45,
-  targeted 115/50/42/89=296, RESULT doc x4, ledger 190/393, gates29 destroy.
-- v412-v415 audit-63 koşusu `atomzero-gates29` podunda tamamlandı; pod
-  destroy (11m ~$0.06), bakiye $97.54619156946104.
-- STATE + STORAGE `ARCHIVE_OK` commit (`9f368ea6`); v412-v415 paketi +
-  validate x4 (`da780f29`); local JEPA partial durduruldu.
-- JEPA Round4 Lium'a taşındı: addendum `26f1bb2f`, pod `atomzero-jepa4`,
-  remote driver + lokal watcher başladı (22:23; 22:37'de 5/12 run).
-- Storage Box upload `ARCHIVE_OK`: remote 2 dosya 12.0GB doğrulandı, lokal
-  `scratch_corpus_v6` silindi; C: boş 133.7 GB.
-- Full atom pytest 5895 passed (1065.57s) ve STATE commit `a97832b9`.
-- Streamft audit 46 parent commit `ceaf187` + atom RESULT doc `d03a8bba`;
-  full streamft 1714 passed.
-- v408-v411 kapatıldı (`b57c5afa`): 2/4 PASS, hidden 43, ledger 188/389.
-- JEPA Round4 prereg/script/aggregate/test freeze (`bf969b1a`); 7 test pass.
-- v404-v407 kapatıldı (`57cd4f04`): 2/4 PASS; full suite 5852 passed.
+- JEPA Round4 sonucu branch'e (`0d3f11fa`) ve main docs'a (`103267cd`) yazıldı:
+  NO-GO; G1 dense date .4926 (<.50), diğer gate'ler true; pod destroy
+  (35m ~$0.15), balance kaydı.
+- Audit64 (v416-v419) paketlendi (`ec9482b1`, validate ok x4); gates30 pod
+  setup başlatıldı.
+- Full atom pytest v412-v415 closure sonrası: **5940 passed in 797.70s**.
+- v412-v415 kapatıldı (`1ffd949c`): 2/4 PASS, hidden 45, targeted
+  115/50/42/89=296, ledger 190/393, gates29 destroy.
+- v412-v415 audit-63 paketi (`da780f29`), validate x4; dört aday seçildi ve
+  mirror/probe doğrulandı (hidden 45, targeted 251, fresh==fixed).
+- STATE + STORAGE `ARCHIVE_OK` commit (`9f368ea6`); local scratch silindi,
+  C: 133.7GB boş.
+- JEPA Round4 Lium'a taşındı (addendum `26f1bb2f`), 12 run 35 dk'da bitti,
+  JSON'lar indirildi, pod destroy, aggregate çalıştırıldı.
+- Streamft audit 46 entegre (`ceaf187`); full streamft 1714 passed;
+  RESULT doc `d03a8bba`.
+- Full atom pytest v408-v411 closure + audit46 sonrası 5895 passed (1065.57s).
+- Audit63 için 5 subagent + Audit64 için 3 subagent aday taraması yapıldı.
 
 ## Sıradaki adımlar
-1. JEPA watcher bitince (`jepa4_watch.log`/notification): indirilen 12 run
-   JSON, aggregate sonucu (`jepa_applied_round4_summary.json`), `lium ps` boş
-   ve balance kontrol; sonucu branch'e dürüstçe commit et + `docs/
-   JEPA_APPLIED_ROUND4.md`; NO-GO/PASS'e göre Round5 kararı.
-2. Full atom pytest (`tmp/full_tests_after_v415.log`) bitince sonucu STATE'e
-   işle ve STATE commit et.
-3. Audit 64: 3 subagent adaylarını doğrula/ele; 4 yeni untargeted defect seç;
-   hidden+reference patch+mirror (base/fixed/fresh_apply+probe) + validate x4;
-   paketle ve Lium pod ile koş.
-4. Storage Box sonrası disk temizliği adayları: non-keep-list checkpoints
-   (~37GB), atom-zero-clean/tmp (~10.3GB) review/archive.
-5. STATE/CONTINUE_HERE güncel tut; JEPA podu kapandıktan sonra `lium ps` boş
-   doğrula; gates29 kapandı (kontrol edildi).
+1. gates30 setup bitince (`gates30_setup.log`) SSH tunnel `18001->8000`,
+   health preflight, `ATOMZERO_MODEL_TIMEOUT=120 python research/
+   unattended_loop.py --gates cava_selfmaint_v416,cava_selfmaint_v417,
+   cava_selfmaint_v418,cava_selfmaint_v419 --url http://127.0.0.1:18001/
+   generate --threshold 0 --max-failures 4 --out tmp/unattended_v416_419.json`;
+   bitince pod destroy + `lium ps` boş + balance.
+2. v416-v419 kapat: 4 reference patch'i uygula, hidden testleri
+   `tests/test_jobs_verify_receipt_undeclared_outputs.py`,
+   `tests/test_answerability_years_drops_pre1900.py`,
+   `tests/test_jepa_sadl_supply_nan_demand_zero.py`,
+   `tests/test_instruction_repair_sentence_count_decimal_url.py` olarak kopyala;
+   targeted 77/211/85/75 + combined çalıştır; 4 RESULT doc + ledger güncelle;
+   commit; sonra full atom pytest + STATE.
+3. JEPA Round5 planı: G1 dense date .4926 (<.50) sadece 0.0074 farkla kaçtı;
+   non-gating train/dev date teşhisi + tek pre-registered train-only değişiklik
+   (ör. date odaklı augmentation/schedule) tasarla; frozen eval'a dokunma.
+4. Audit65 adayları: audit64 subagent'larından kalan untargeted güçlü adaylar
+   (`instruction_verifier_select_answer_default_unknown_patterns`,
+   `answerability_numbers_multi_separator`, `chat_human_retrieve_nonpositive_k`,
+   `neural_reranker_rerank_negative_k`, `lora_parameters_non_lora_trainable`,
+   `jepa_sigreg_directions_shape_validation`, `defect_scan_group_reads_multiarg`,
+   `audit_summarize_results_error_ok`, `self_code_audit_tree_max_per_kind_type`,
+   `briefing_plan_goal_nonfinite_max_steps`, `instruction_repair_int_value_overflow`,
+   `instruction_verifier_one_sentence_numeric`, vb.) içinden seçilebilir.
+5. Storage/disk: non-keep-list checkpoints (~37GB) ve atom-zero-clean/tmp
+   (~10.3GB) review/archive adayları; pod bırakma (`lium ps` boş doğrula).
+6. STATE/CONTINUE_HERE güncel tut.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -104,9 +115,9 @@
   dahil edilirse model edit'i strict-region tarafından reddediliyor.
 - Frozen eval üzerinde tuning yasak; NO-GO olduğu gibi kaydedilir.
 - JEPA Round4 tek frozen değişiklik C1b: dim 96->128 + steps 8000->16000
-  (confounded capacity+optimization; PASS/NO-GO'da tek faktöre atıf yok).
-  Compute transport Lium addendumu 26f1bb2f: config/script/eval/gate aynı,
-  tüm final 12 koşu aynı RTX 4090'da; local partial skorlanmadı/aggregate dışı.
+  (confounded capacity+optimization; tek faktöre atıf yok). Compute transport
+  addendumu `26f1bb2f`: config/script/eval/gate aynı, tüm final 12 koşu aynı
+  RTX 4090'da; local partial skorlanmadı/aggregate dışı.
 - Lium gate koşuları: aynı `cava_14b_server.py` 4-bit nf4, SSH forward
   18001->pod:8000; her batch sonrası pod derhal rm, `lium ps` boş doğrula.
 - `data/` gitignored -> gate paketleri `git add -f`; ilgisiz untracked dosyalar
@@ -116,64 +127,57 @@
   parametresi verilmez (`opencode-go/deepseek-v4.1-flash`).
 
 ## Değişen dosyalar (son commit'ler)
+- Atom (`103267cd`): `docs/JEPA_APPLIED_ROUND4.md`; (`ec9482b1`):
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V416..V419.md`,
+  `data/cava_selfmaint_v416..v419/{hidden/test_t1.py,issues/t1_task_atomicity.md,
+  reference_patch.py,run_gate.py}`.
 - Atom (`1ffd949c`): `docs/RESULT_CAVA_AGENT_SELFMAINT_V412..V415.md`,
   `docs/UNATTENDED_LOOP_2026-12-15.md`,
   `src/atomzero/{doc_memory,conversation_memory,claims,tool_planner}.py`,
-  `tests/test_doc_memory_sync_directory_dot_empty_prefix.py`,
-  `tests/test_conversation_memory_apply_classifier_malformed_return.py`,
-  `tests/test_claims_comparison_features_turkish_entity_fold.py`,
-  `tests/test_tool_planner_text_del_control_char.py`.
-- Atom (`da780f29`): `docs/PREREG_CAVA_AGENT_SELFMAINT_V412..V415.md`,
-  `data/cava_selfmaint_v412..v415/{hidden/test_t1.py,issues/t1_task_atomicity.md,
-  reference_patch.py,run_gate.py}`.
-- Atom (`9f368ea6`): `STATE.md`, `docs/STORAGE_2026-12-23.md`; (`a97832b9`):
-  `STATE.md`; (`d03a8bba`): `docs/RESULT_STREAMFT_AUDIT46_2026-12-23.md`,
-  `STATE.md`.
-- JEPA branch (`research/jepa-applied-round4` @ `26f1bb2f`):
-  `docs/JEPA_APPLIED_ROUND4_PREREG_ADDENDUM.md`;
-  `bf969b1a`: `docs/JEPA_APPLIED_ROUND4_PREREG.md`,
-  `research/jepa_applied_round4_{skill_fallback,aggregate}.py`,
-  `research/jepa_applied_round4_aug_manifest.json`,
-  `tests/test_jepa_applied_round4_contracts.py`.
+  dört yeni hidden test dosyası.
+- Atom (`9f368ea6`): `STATE.md`, `docs/STORAGE_2026-12-23.md`.
+- JEPA branch (`research/jepa-applied-round4` @ `0d3f11fa`):
+  `docs/JEPA_APPLIED_ROUND4.md`,
+  `research/results/jepa_applied_round4_summary.json`;
+  `26f1bb2f`: `docs/JEPA_APPLIED_ROUND4_PREREG_ADDENDUM.md`;
+  `bf969b1a`: prereg/scripts/aug manifest/tests.
 - Uncommitted docs: `STATE.md` (bu güncelleme).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Full pytest v408-v411 closure + audit46 sonrası: **5895 passed in 1065.57s**
-  (0 failed, exit 0, `tmp/full_tests_after_v411.log`).
-- v412-v415 kapanışı sonrası full pytest çalışıyor (`tmp/
-  full_tests_after_v415.log`); sonuç gelince STATE'e işle.
+- Full pytest v412-v415 closure sonrası: **5940 passed in 797.70s** (0 failed,
+  exit 0, `tmp/full_tests_after_v415.log`).
+- v416-v419 audit-64: hidden base 21 fail/23 pass -> fixed **44 passed**;
+  targeted 77/211/85/75 = **448 passed** both mirrors; probe 4/4
+  DEFECT_PRESENT -> FIXED; fixed==fresh_apply; validate x4 ok.
+- JEPA Round4 aggregate: **NO-GO**, G1 false; rolece_dense .7574/.4926,
+  rolejepa .7972/.6537, rolece_final .6408/.5111, tokenlm .0398/.1139;
+  summary SHA `ee7d5adb...`; 12/12 run integrity_ok true.
 - v412-v415 koşu 2/4 PASS; hidden 45; targeted 115/50/42/89=296; ledger
-  190/393; session wall 489.5s; pod destroy $0.06.
-- v412-v415 audit-63: hidden base 20 fail/25 pass -> fixed 45 passed;
-  targeted 104/39/31/77=251 both mirrors; probe 4/4 DEFECT_PRESENT -> FIXED;
-  fixed==fresh_apply; validate x4 verdict ok (`tmp/validate_v412..415.json`).
-- JEPA Round4 contracts: 7 passed in 30.38s; freeze-aug SHA `f107c02a...`.
-- JEPA remote ölçüm: `rolece_dense s0` 6500/16000 73.2s (~89 step/s).
-- Streamft audit 46: hidden 35 passed; full streamft **1714 passed, 260.91s**.
-- v408-v411 koşu 2/4 PASS; hidden 43; targeted 104/81/46/87=318;
-  ledger 188/389; session wall 477.3s.
+  190/393; session wall 489.5s; gates29 destroy $0.06.
+- Streamft audit 46: hidden 35 passed; full streamft 1714 passed 260.91s.
 - Streamft audit 45: hidden 34; full 1679 passed; audit 44: hidden 37; full 1645.
+- Full pytest v408-v411 closure + audit46: 5895 passed in 1065.57s.
 
 ## Bilinen hatalar/riskler
-- Tek Lium podu aktif: JEPA `eager-lion-f9` ($0.25/h, TTL 6h/spend cap $1.50;
-  watcher bitince destroy edecek). gates29 kapatıldı (`lium rm` + ps kontrol).
+- Tek Lium podu aktif: gates30 `brave-orbit-c0` ($0.25/h, TTL 2h, spend cap
+  $0.50); v416-v419 koşusu bitince manuel/otomatik destroy edilmeli. JEPA podu
+  destroy edildi (35m ~$0.15); `lium ps` JEPA sonrası yalnız gates30 gösterdi.
 - Gate modeli (14B 4-bit) v404-v407, v408-v411 ve v412-v415'te 2/4 PASS
-  verdi (v405/v409 SyntaxError, v406 partial edit, v410 region parse,
-  v413 shape check return paths 2->1, v414 full function/SyntaxError);
-  body-only selector kuralı korunmalı.
-- JEPA G1 (dense anchor >= .50 iki ailede) 3 turdur geçilemedi (date .3408);
-  Round4 C1b devam ediyor; G2 kırılgan; PASS garanti değil. Local partial
-  koşu addendum ile geçersiz/dışlanmış durumda.
-- Parent full streamft ilk koşuda 1 flaky Windows ConnectionAbortedError verdi
-  (`test_streamft_audit22_*`); tek başına pass, temiz rerun 1714 passed.
+  verdi; v413 shape check, v414 full function/SyntaxError, v409 SyntaxError,
+  v406 partial edit, v410 region parse. Body-only selector kuralı korunmalı.
+- JEPA G1 4 turdur geçilemedi; Round4'te dense date .4926 <.50 (fark .0074);
+  G2 bu tur each-family + combined true; NO-GO dürüstçe kaydedildi; Round5
+  için train-only değişiklik pre-register edilmeli; G1 hâlâ riskli.
+- Full testlerde Windows HTTP/port flaky ConnectionAbortedError görülebiliyor
+  (tek test rerun / temiz suite ile doğrulanmalı).
 - JEPA worktree'sinde LF'e çevrilen tracked dosyalar git'te M görünür
   (line-ending); eval/aug manifest SHA'ları LF working copy'ye göre doğru;
   commit'lere ilgisiz dosya eklenmez.
 
 ## Açık sorular
-- JEPA Round4 sonucu G1'i geçecek mi; değilse Round5 için hangi train-only
-  değişiklik (arch/objective/data) pre-register edilmeli?
-- Audit 63 (v412-v415) model başarısı ne olacak; audit 64 adayları için hangi
-  yeni subagent kapsamları açılmalı?
+- JEPA Round5 için hangi tek train-only değişiklik G1 dense date'i .50 üstüne
+  taşır (date odaklı augmentation/schedule/uzun training)? Frozen eval'a
+  dokunmadan pre-register edilmeli.
+- Audit64 koşu sonucu ve audit65 aday seçimi (kalan subagent havuzundan).
 - Disk cleanup: non-keep-list checkpoints (~37GB) ve atom-zero-clean/tmp
   (~10.3GB) için archive/sil kararı.
