@@ -224,9 +224,12 @@ def _validate(runs) -> tuple[list[str], list[dict]]:
         if forbidden:
             errors.append(
                 f"{where}: content key(s) not allowed: " + ", ".join(forbidden))
-        unknown = sorted(set(entry) - RECORD_KEYS)
+        unknown = sorted((key for key in set(entry) - RECORD_KEYS),
+                         key=str)
         if unknown:
-            errors.append(f"{where}: unknown key(s): " + ", ".join(unknown))
+            errors.append(
+                f"{where}: unknown key(s): "
+                + ", ".join(str(key) for key in unknown))
         version = entry.get("version")
         if (isinstance(version, bool) or not isinstance(version, int)
                 or version != VERSION):

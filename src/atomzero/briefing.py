@@ -571,7 +571,9 @@ def undo_delete_task_tag(session_data: dict | None) -> dict:
 
 
 def _tag_audit_event_line(event: dict) -> str:
-    ids = ", ".join(f"#{value}" for value in event.get("task_ids", []))
+    raw_ids = event.get("task_ids", [])
+    ids = ", ".join(f"#{value}" for value in
+                    (raw_ids if isinstance(raw_ids, (list, tuple)) else []))
     if event.get("action") == "delete_tag":
         detail = (f"{event.get('updated', 0)} task(s) "
                   f"({event.get('open', 0)} open, "

@@ -45,7 +45,7 @@ def _tags(record: dict) -> set[str]:
     if isinstance(raw, str):
         try:
             raw = json.loads(raw)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, ValueError):
             raw = []
     if not isinstance(raw, (list, tuple, set)):
         return set()
