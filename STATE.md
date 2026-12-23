@@ -15,9 +15,9 @@
 - Atom repo (`agent/dev`) son commit: `a4264712` (v376-v379 closure). Gate
   tally: **176/357** (v376 FAIL, v377 PASS, v378 FAIL, v379 FAIL); v380-v383
   paket `1beaf13d` (validate ok x4, base `6efe6f2a`), pod21 bekleniyor.
-- Parent repo (streamft) son commit: `a29b033` (audit 38: 55 hidden passed;
-  tüm streamft **1430 passed** in 193s). RESULT_STREAMFT_AUDIT38 atom doc.
-  Streamft audit 39 arka planda.
+- Parent repo (streamft) son commit: `ad693cb` (audit 39: 29 hidden passed;
+  tüm streamft **1459 passed** in 164s). RESULT_STREAMFT_AUDIT39 atom doc.
+  Streamft audit 40 başlatılıyor.
 - Full suite (v375 closure sonrası): **5499 passed in 903s**
   (`tmp/full_tests_after_v375.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
@@ -54,9 +54,10 @@
 - JEPA Round2 NO-GO (G1 false; dense .4231/.1195); main doc `c06681a6`.
 - JEPA Round3 hazırlık tamam (`5ef73a49`): teşhis + genişletilmiş aug + steps
   8000 + prereg; 12 koşu RTX 3050'de başlatıldı.
-- Streamft audit 38 entegre (`a29b033`): nf4 head materialization,
-  samples_from_tokens seed, token contraction normalization; 55 hidden passed,
-  tüm streamft 1430 passed; RESULT + Streamft 39 başlatıldı.
+- Streamft audit 39 entegre (`ad693cb`): warm-start per-target alpha,
+  generate eval-mode restore, sidecar targets check; 29 hidden passed, tüm
+  streamft 1459 passed; RESULT + Streamft 40 başlatıldı.
+- Streamft audit 38 entegre (`a29b033`): 55 hidden, tüm streamft 1430 passed.
 - Streamft audit 37 entegre (`e66acf9`): 32 hidden, tüm streamft 1375 passed.
 - v360-v363 kapatıldı (`c33946fc`): 0/0/0/1; targeted 57/31/87/25 passed.
 - Cava audit 50 v360-v363 paket+validate ok x4 (`4dd7a16a`).
@@ -98,7 +99,7 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND1.md`, Round1 results (`e218204b`).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 38 hidden 55 passed; tüm streamft **1430 passed** in 192.85s.
+- Streamft: audit 39 hidden 29 passed; tüm streamft **1459 passed** in 164.27s.
 - v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
