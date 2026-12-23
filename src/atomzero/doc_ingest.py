@@ -111,7 +111,10 @@ class _HTMLBlocks(HTMLParser):
         tag = tag.lower()
         if tag in ("script", "style", "noscript", "svg"):
             self._skip += 1
-        elif tag == "title" and not self._skip:
+            return
+        if self._skip:
+            return
+        if tag == "title":
             self._in_title = True
         elif tag in self._HEADINGS:
             self._flush()

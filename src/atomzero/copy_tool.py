@@ -344,6 +344,10 @@ def _normalize_pairs(
             raise ValueError(
                 f"pair {index}: expected a (key, value) pair")
         raw_key, raw_value = pair
+        if raw_key is None:
+            raise ValueError(f"pair {index}: missing key")
+        if raw_value is None:
+            raise ValueError(f"pair {index}: missing value")
         key = str(raw_key).strip()
         value = raw_value if isinstance(raw_value, str) else str(raw_value)
         if not key:

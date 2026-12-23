@@ -76,6 +76,8 @@ def _is_abbreviation_end(text: str) -> bool:
     word = match.group(1)
     if word.lower() in _ABBREVIATIONS:
         return True
+    if len(word) == 1 and word.isalpha():
+        return True
     return bool(re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]?", word))
 
 
