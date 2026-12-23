@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 13:54.
+> Son güncelleme: 2026-12-23 14:12.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,58 +12,50 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `a042a2ca` (v356-v359 closure). Gate
-  tally: **167/337** (v356 FAIL, v357 PASS, v358 FAIL, v359 PASS; v360-v363
-  paketlendi+validate `4dd7a16a`, base `a7b987b9`, verdict ok x4).
-- Parent repo (streamft) son commit: `eb9ec4b` (audit 35; 1316 passed).
-  RESULT_STREAMFT_AUDIT35 atom docs `a7b987b9`. Streamft audit 36 arka planda.
+- Atom repo (`agent/dev`) son commit: `17969f7f` (RESULT audit36 doc). Gate
+  tally: **167/337**; v356-v359 kapandı (`a042a2ca`); v360-v363 paket
+  `4dd7a16a`, v364-v367 paket `b6991613` (validate ok x4, base `a38a1326`).
+- Parent repo (streamft) son commit: `e4a5ab0` (audit 36: 27 hidden passed;
+  tüm streamft ilk koşu 1342 passed + 1 transient verify_server fail,
+  rerun arka planda `streamft36_full_rerun.log`). RESULT_STREAMFT_AUDIT36 doc.
 - Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
-  G1/G2/G3 false, G4 true). Product eval CPU simülasyonu bitti: noninterference
-  ok, latency budget FAILED, `integrity_ok: false`, `product_checks.all_ok:
-  false`. `docs/JEPA_APPLIED_ROUND1.md` + product_eval + train/dev teşhis
-  branch'te `e218204b`; main docs `5eb670f3`, düzeltme commit'i.
-- JEPA train/dev teşhisi (branch `bc018a12`): train_fit exact arith 1.000/
-  date .52-.70; dev exact arith .03-.08/date .01-.02 -> belirgin ezber.
-- Lium: pod15 destroy ($0.15). Pod16 `lunar-comet-35` v356-v359 koşusundan
-  sonra destroy edildi (26m ~$0.11; `lium ps` boş; bakiye **$98.7904**).
-  Pod17 (`atomzero-gates17`) retry döngüsü arka planda; açılınca v360-v363.
+  G1/G2/G3 false, G4 true). Product eval: noninterference ok, latency FAILED.
+  `docs/JEPA_APPLIED_ROUND1.md`; branch `e218204b`.
+- JEPA train/dev teşhisi: train_fit exact arith 1.000/date .52-.70 vs dev
+  exact arith .03-.08/date .01-.02 -> ezber.
 - JEPA Applied Round2 (`research/jepa-applied-round2`, worktree
-  `jepa_applied_round2_wt`, commit `d8cbef07`) prereg+generator+manifest+aggregate
-  hazır: train-only 6000 arith + 4000 date augmentation (dev/eval prompt
-  overlap 0, kanonik SHA 6ad45550...), steps=3500, aynı model/frozen eval.
-  12 koşu lokal RTX 3050'de arka planda başladı (artifacts
-  `jepa_applied_round2_artifacts`, log `train.log`).
-- Disk: C: boş alan ~5.7GB. Streamft audit 35 ve Cava audit 49 (v356-v359)
-  subagent'ları arka planda. Full suite `tmp/full_tests_after_v351.log`'da
-  arka planda koşuyor (önceki koşu %6'da düştü).
-- BOINC kullanılmıyor.
+  `jepa_applied_round2_wt`, commit `d8cbef07`): train-only 6000 arith + 4000
+  date augmentation (overlap 0, kanonik SHA 6ad45550...), steps=3500, aynı
+  model/frozen eval. 12 koşu RTX 3050'de arka planda; seed 0 tamam, seed 1
+  rolejepa_final 2750/3500. Artifacts `jepa_applied_round2_artifacts`.
+- Lium: pod16 destroy (26m ~$0.11, bakiye **$98.7904**). Pod17
+  `eager-wolf-2f` / `atomzero-gates17` RUNNING (~$0.25/h), model 26G indi;
+  SSH tünel 18001 + health watcher v360-v363 koşusunu otomatik başlatacak;
+  koşu bitince DERHAL `lium rm eager-wolf-2f -y`, `lium ps` boş doğrula.
+- Disk: C: boş alan ~5.7GB. Streamft audit 37 ve Cava audit 52 (v368-v371)
+  subagent'ları arka planda. BOINC kullanılmıyor.
 
 ## Son yapılanlar (son 10 madde)
-- v349 PASS/v350 FAIL/v351 PASS kapatıldı (`ceca2abe`): reference fix'ler
-  uygulandı, yeni hidden test dosyaları, targeted+hidden 47/16/29 passed,
-  RESULT V349-V351, ledger 161/329.
-- Pod14 v349-v351 koşusu tamamlandı ve destroy edildi (22m ~$0.09, bakiye
-  $99.0394, `lium ps` boş).
-- Streamft audit 34 entegre (`c9092d8`): 3 fix, 30 hidden test (30 passed),
-  tüm streamft 1285 passed; RESULT_STREAMFT_AUDIT34 (`0a28e8c4`).
-- Cava audit 48 tamamlandı ve v352-v355 paketlendi+validate (`849b1c1f`).
-- JEPA Applied Round1 doc/product_eval/train_dev_diag branch'e commit (`e218204b`);
-  main docs senkron.
-- JEPA train/dev teşhis script'i (`bc018a12`) çalıştırıldı; ezber doğrulandı.
-- Hook v349-v351 otomatik health-watcher + unattended_loop ile çalıştırıldı.
+- v356-v359 kapatıldı (`a042a2ca`): v356 FAIL, v357 PASS, v358 FAIL, v359 PASS;
+  fix'ler + 4 hidden dosya; targeted 81/70/59/76 passed; ledger 167/337.
+- Pod16 destroy; pod17 açıldı, setup+tunnel+watcher kurulu (v360-v363).
+- Cava audit 50 v360-v363 paket+validate ok x4 (`4dd7a16a`).
+- Cava audit 51 v364-v367 paket+validate ok x4 (`b6991613`, base `a38a1326`).
+- Streamft audit 36 entegre (`e4a5ab0`): spiking query_color_copy guard,
+  lm_resume step accounting, easy eval-mode restore; 27 hidden passed.
+- RESULT_STREAMFT_AUDIT36 yazıldı (`17969f7f`).
+- Streamft audit 37 ve Cava audit 52 (v368-v371) başlatıldı.
+- JEPA Round2 seed 0 tamam, seed 1 devam ediyor.
 
 ## Sıradaki adımlar
-1. Pod15 açılınca setup + v352-v355 unattended_loop koştur, kapat (fix+hidden+
-   RESULT+ledger+commit), pod15 destroy + `lium ps` boş + bakiye kaydet.
-2. JEPA Round17: train-only augmentation (v24 generator, date/arith aralık
-   genişletme, dev/eval prompt dedup) + yeni prereg + yeni branch; 12 koşu
-   RTX 3050'de, aggregate. Freeze edilmiş eval aynı kalır.
-3. Streamft audit 35 gelince entegre et (mirror+patch+hidden+tüm streamft+
-   RESULT+parent commit); Cava audit 49 gelince v356-v359 paketle/validate et.
-4. Full suite sonucunu STATE/CONTINUE_HERE/HANDOFF'a işle; disk gerekirse
-   storage box'a taşı.
-5. Yeni audit turlarını (Streamft 36, Cava 50) sırayla başlat.
+1. Pod17 v360-v363 bitince destroy + `lium ps` boş + bakiye; sonuçları kapat
+   (fix+hidden+RESULT+ledger+commit).
+2. Streamft 36 full rerun sonucunu RESULT'a işle.
+3. Streamft audit 37 gelince entegre et; Cava audit 52 gelince v368-v371 paketle.
+4. JEPA Round2 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
+5. Yeni audit turları (Streamft 38, Cava 53) başlat; STATE/CONTINUE_HERE güncelle.
+6. Full pytest'i son closure'lardan sonra yeniden koştur.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -78,34 +70,31 @@
 - Subagent modeli: `opendesign/deepseek-v4.1-flash-1214`.
 
 ## Değişen dosyalar (son commit'ler)
-- Atom: `STATE.md`, `docs/CONTINUE_HERE.md`, `docs/RESULT_*`,
-  `docs/UNATTENDED_LOOP_2026-12-15.md`, `docs/PREREG_CAVA_AGENT_SELFMAINT_V352..V355.md`,
-  `src/atomzero/{copy_tool,relations,doc_ingest}.py`, yeni hidden testler.
-- Parent: `streamft/{adapter,easy,spiking}.py`, `tests/test_streamft_audit34_*.py`
-  (`c9092d8`).
-- JEPA branch: `docs/JEPA_APPLIED_ROUND1.md`,
-  `research/results/jepa_applied_round1_{summary,product_eval,train_dev_diag}.json`,
-  `research/jepa_applied_round1_train_dev_diag.py` (`e218204b`).
+- Atom: `STATE.md`, `docs/RESULT_CAVA_AGENT_SELFMAINT_V356..V359.md`,
+  `docs/RESULT_STREAMFT_AUDIT36_2026-12-23.md`,
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V360..V367.md`,
+  `docs/UNATTENDED_LOOP_2026-12-15.md`, `src/atomzero/*`, yeni hidden testler.
+- Parent: `streamft/{spiking,easy,lm_resume}.py`,
+  `tests/test_streamft_audit36_*.py` (`e4a5ab0`).
+- JEPA branch: `docs/JEPA_APPLIED_ROUND1.md`, Round1 results (`e218204b`).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: parent 118 dosya `tests/test_streamft*.py` -> **1285 passed**.
-- v349-v351 targeted+hidden: 47/16/29 passed; validate ok x3; koşu 1/0/1.
-- v352-v355 validate: verdict ok x4 (base `0a28e8c4`).
+- Streamft: audit 36 hidden 27 passed; tüm streamft 1342 passed + 1 transient
+  fail (verify_server 13/13 rerun); rerun arka planda.
+- v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
+- v360-v363 ve v364-v367 validate ok x4 (base `a7b987b9` / `a38a1326`).
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
-- Full suite: son doğrulanmış 5214 passed 1 failed (v343-v345, disk OSError);
-  v349-v351 sonrası koşu arka planda.
+- Full suite: son doğrulanmış 5270 passed in 1042s (v351 sonrası).
 
 ## Bilinen hatalar/riskler
-- Applied Round1 dense anchor .124/.017 -> NO-GO; train/dev teşhisi ezberi
-  doğruladı (train 1.0 arith vs dev .03-.08); Round17 train-only augmentation
-  gerekli.
+- Applied Round1 NO-GO; Round2 train-only augmentation ile ezberi kırmayı test ediyor.
 - Disk C: ~5.7GB boş; büyük işler öncesi izle (HF cache 24.7GB,
   scratch_corpus_v6 11.2GB aday).
-- Lium GPU bulunurluğu değişken; retry döngüsü kullanılıyor, pod açık kalırsa
-  hemen destroy.
-- Full pytest paralel audit'lerle çakışınca bir kez %6'da düştü; sonuç henüz yok.
+- Lium GPU bulunurluğu değişken; pod17 açık kaldıkça ücret işler, bitince kapat.
+- Streamft full suite'te bir kez verify_server 404 control testi transient düştü;
+  rerun sonucu izlenmeli.
+- JEPA Round2 seed 1 yavaş (~10 dk/koşu); toplam ~1.5 saat daha sürebilir.
 
 ## Açık sorular
-- Round17 veri büyüklüğü/adım sayısı: v24 generator ile train-only 20k/12k
-  arith/date + 4000-6000 step mi, yoksa daha dar görev mi? Prereg ile karar.
+- Streamft 36 rerun temiz geçerse transient olarak kaydedilecek mi?
 - Diskteki HF cache / scratch_corpus_v6 için storage box'a taşıma planı.
