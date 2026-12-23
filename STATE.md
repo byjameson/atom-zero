@@ -116,6 +116,11 @@
   stage edilmez.
 - Subagent modeli: parent OpenCode oturum modelini miras alır; `model`
   parametresi verilmez (`opencode-go/deepseek-v4.1-flash`).
+- **Streamft geliştirmesi duraklatıldı** (kullanıcı kararı, 2026-12-23):
+  Atom Zero'nun Streamft'ye fiilen ihtiyaç duyduğu bir nokta olmadıkça yeni
+  Streamft audit/geliştirme turu açılmayacak; token/efor Atom Zero gate'leri,
+  ajan tooling ve JEPA'ya odaklanacak. Mevcut Streamft işleri (audit 44-46,
+  full suite 1714 passed) tamamlanmış durumda.
 
 ## Değişen dosyalar (son commit'ler)
 - Atom (`44965478`): `docs/RESULT_CAVA_AGENT_SELFMAINT_V416..V419.md`,
