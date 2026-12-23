@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 14:12.
+> Son güncelleme: 2026-12-23 14:28.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `17969f7f` (RESULT audit36 doc). Gate
-  tally: **167/337**; v356-v359 kapandı (`a042a2ca`); v360-v363 paket
-  `4dd7a16a`, v364-v367 paket `b6991613` (validate ok x4, base `a38a1326`).
+- Atom repo (`agent/dev`) son commit: `c33946fc` (v360-v363 closure). Gate
+  tally: **168/341** (v360 FAIL, v361 FAIL, v362 FAIL, v363 PASS); v364-v367
+  paket `b6991613` (validate ok x4, base `a38a1326`), pod17'de koşuyor.
 - Parent repo (streamft) son commit: `e4a5ab0` (audit 36: 27 hidden passed;
   tüm streamft ilk koşu 1342 passed + 1 transient verify_server fail; temiz
   rerun **1343 passed** in 151s). RESULT_STREAMFT_AUDIT36 doc.
@@ -30,16 +30,18 @@
   model/frozen eval. 12 koşu RTX 3050'de arka planda; seed 0 tamam, seed 1
   rolejepa_final 2750/3500. Artifacts `jepa_applied_round2_artifacts`.
 - Lium: pod16 destroy (26m ~$0.11, bakiye **$98.7904**). Pod17
-  `eager-wolf-2f` / `atomzero-gates17` RUNNING (~$0.25/h), model 26G indi;
-  SSH tünel 18001 + health watcher v360-v363 koşusunu otomatik başlatacak;
-  koşu bitince DERHAL `lium rm eager-wolf-2f -y`, `lium ps` boş doğrula.
+  `eager-wolf-2f` / `atomzero-gates17` RUNNING: v360-v363 tamamlandı
+  (0/0/0/1); şu an v364-v367 koşuyor; ikinci watcher bitince podu otomatik
+  destroy edip SSH tüneli kapatacak; `lium ps` boş + bakiye doğrula.
 - Disk: C: boş alan ~5.7GB. Streamft audit 37 ve Cava audit 52 (v368-v371)
   subagent'ları arka planda. BOINC kullanılmıyor.
 
 ## Son yapılanlar (son 10 madde)
-- v356-v359 kapatıldı (`a042a2ca`): v356 FAIL, v357 PASS, v358 FAIL, v359 PASS;
-  fix'ler + 4 hidden dosya; targeted 81/70/59/76 passed; ledger 167/337.
-- Pod16 destroy; pod17 açıldı, setup+tunnel+watcher kurulu (v360-v363).
+- v360-v363 kapatıldı (`c33946fc`): v360 FAIL, v361 FAIL, v362 FAIL, v363 PASS;
+  fix'ler + 4 hidden dosya; targeted 57/31/87/25 passed; ledger 168/341.
+- Streamft audit 37 entegrasyonu: patch'ler uygulandı, 32 hidden passed; tam
+  streamft suite arka planda (`streamft37_full.log`), commit bekliyor.
+- Pod17 v360-v363 koşusu tamam (0/0/0/1), v364-v367 başladı.
 - Cava audit 50 v360-v363 paket+validate ok x4 (`4dd7a16a`).
 - Cava audit 51 v364-v367 paket+validate ok x4 (`b6991613`, base `a38a1326`).
 - Streamft audit 36 entegre (`e4a5ab0`): spiking query_color_copy guard,
@@ -49,12 +51,12 @@
 - JEPA Round2 seed 0 tamam, seed 1 devam ediyor.
 
 ## Sıradaki adımlar
-1. Pod17 v360-v363 bitince destroy + `lium ps` boş + bakiye; sonuçları kapat
-   (fix+hidden+RESULT+ledger+commit).
-2. Streamft 36 full rerun sonucunu RESULT'a işle.
-3. Streamft audit 37 gelince entegre et; Cava audit 52 gelince v368-v371 paketle.
+1. Pod17 v364-v367 bitince destroy/`lium ps` boş/bakiye doğrula; sonuçları
+   kapat (fix+hidden+RESULT+ledger+commit).
+2. Streamft audit 37 tam suite sonucu gelince RESULT_STREAMFT_AUDIT37 yaz + commit.
+3. Cava audit 52 (v368-v371) gelince paketle+validate; Streamft 38 başlat.
 4. JEPA Round2 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
-5. Yeni audit turları (Streamft 38, Cava 53) başlat; STATE/CONTINUE_HERE güncelle.
+5. Yeni audit turları (Cava 53) başlat; STATE/CONTINUE_HERE güncelle.
 6. Full pytest'i son closure'lardan sonra yeniden koştur.
 
 ## Önemli kararlar ve gerekçeleri
@@ -82,6 +84,7 @@
 - Streamft: audit 36 hidden 27 passed; tüm streamft temiz rerun **1343 passed**
   in 151.32s (ilk koşuda 1 transient verify_server fail, tek başına 13/13).
 - v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
+- v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed; ledger 168/341.
 - v360-v363 ve v364-v367 validate ok x4 (base `a7b987b9` / `a38a1326`).
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
 - Full suite: son doğrulanmış 5270 passed in 1042s (v351 sonrası).
