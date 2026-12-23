@@ -408,7 +408,7 @@ def sadl_supply(hidden: torch.Tensor, endpoint: torch.Tensor,
     with torch.no_grad():
         zero_value = torch.as_tensor(
             demand_zero, dtype=endpoint.dtype, device=endpoint.device)
-        if float(zero_value) <= 0:
+        if not bool(torch.isfinite(zero_value)) or float(zero_value) <= 0:
             raise ValueError("demand_zero must be positive")
         reg_value = torch.as_tensor(
             demand_reg, dtype=endpoint.dtype, device=endpoint.device)

@@ -104,7 +104,8 @@ def _coverage(terms: set[str], text: str) -> float:
 
 def _years(values) -> set[str]:
     return {year for value in values
-            for year in re.findall(r"\b(?:19|20)\d{2}\b", str(value))}
+            for year in re.findall(
+                r"\b(?:1[0-9]{3}|20[0-9]{2})\b", str(value))}
 
 
 def _score_entropy(scores: list[float]) -> float:

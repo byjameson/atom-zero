@@ -1254,3 +1254,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`conversation_memory_apply_classifier_malformed_return`) failed (0/1): **189/391**.
 (`claims_comparison_features_turkish_entity_fold`) failed (0/1): **189/392**.
 (`tool_planner_text_del_control_char`) passed (1/1): **190/393**.
+(`jobs_verify_receipt_undeclared_outputs`) passed (1/1): **191/394**.
+(`answerability_years_drops_pre1900`) failed (0/1): **191/395**.
+(`jepa_sadl_supply_nan_demand_zero`) failed (0/1): **191/396**.
+(`instruction_repair_sentence_count_decimal_url`) failed (0/1): **191/397**.

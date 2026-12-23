@@ -253,6 +253,10 @@ def verify_receipt(spec: JobSpec, receipt: JobReceipt,
             continue
         if actual_hash != expected_hash.lower():
             problems.append(f"output hash mismatch: {name}")
+    declared = {name for name in output_names if isinstance(name, str)}
+    for name in output_hashes:
+        if name not in declared:
+            problems.append(f"unexpected output: {name}")
     return {"ok": not problems, "problems": problems}
 
 

@@ -85,8 +85,9 @@ def _words(text: str) -> list[str]:
 
 
 def _sentence_count(text: str) -> int:
-    return len([part for part in _SENTENCE_END_RE.split(text or "")
-                if part.strip()])
+    return len([part for part in re.split(
+        r"[.!?]+(?=(?:[\"')\]\u2019\u201d])*(?:\s|$))",
+        text or "") if part.strip()])
 
 
 def _has_trailing_period(text: str) -> bool:
