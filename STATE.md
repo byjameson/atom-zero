@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 20:45.
+> Son güncelleme: 2026-12-23 21:08.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,23 +12,27 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `29042cf1` (JEPA Round3 non-gating
-  train/dev diagnosis doc). Önceki: `6ca82679` (STATE), `73a002f2` (Streamft
-  audit45 doc), `3717f16c` (STATE), `57cd4f04` (v404-v407 kapatıldı: v404/v407
-  PASS, v405/v406 FAIL; hidden 51; targeted 102/163/240/218; gate tally
-  **186/385**).
+- Atom repo (`agent/dev`) son commit: `a82195ee` (v408-v411 audit-62 paketi,
+  validate ok x4, base `f5163c74`). Önceki: `29042cf1` (JEPA Round3 train/dev
+  diagnosis doc), `f5163c74` (STATE), `6ca82679` (STATE), `73a002f2` (Streamft
+  audit45 doc), `57cd4f04` (v404-v407 closure).
 - Full suite v404-v407 closure sonrası: **5852 passed in 861.50s**
   (`tmp/full_tests_after_v407.log`, exit 0, 0 failed).
 - Parent repo (streamft) son commit: `17b665b` (audit 45: 34 hidden passed; tüm
   streamft **1679 passed** in 206.56s; RESULT_STREAMFT_AUDIT45 atom doc
   `73a002f2`). Önceki `d483636` audit 44; audit45 öncesi full 1645.
 - Cava audit 61 (v404-v407) koşuldu ve kapatıldı (`57cd4f04`), **2/4 PASS**:
-  - v404 `briefing_tag_audit_event_line_non_list_task_ids` PASS 72.5s (20-line diff)
-  - v405 `priority_tags_json_value_error_fallback` FAIL 66.6s (SyntaxError line 48)
-  - v406 `scoreboard_validate_nonstring_entry_keys` FAIL 98.4s (partial diff return None)
-  - v407 `research_queue_next_id_oversized_stored_id` PASS 64.9s (18-line diff)
-  - Body-only selector bölgeleri strict-region reddini çözdü; session wall
-    419.0s, stopped_reason completed, pass_rate 0.5.
+  v404 PASS 72.5s, v405 FAIL 66.6s (SyntaxError), v406 FAIL 98.4s, v407 PASS
+  64.9s; hidden 51; session wall 419.0s. Body-only selector strict-region
+  reddini çözdü.
+- Cava audit 62 (v408-v411) paketlendi (`a82195ee`, base `f5163c74`):
+  - v408 `doc_memory_extractive_summary_nonfinite_max_sentences` (region 468:471)
+  - v409 `copy_tool_main_text_file_unicode_error` (region 491:491)
+  - v410 `freshness_main_oversized_int_json` (region 296:296)
+  - v411 `knowledge_gaps_load_oversized_int_json` (region 52:56)
+  - hidden 43 test (11/10/11/11): base 20 failed/23 passed -> fixed 43 passed;
+    targeted 337 passed (93/133/35/76); probe 4/4; fresh_apply == fixed
+    (92 src); validate ok x4. Pod28 setup sürüyor; koşu henüz yapılmadı.
 - Parent repo (streamft) son commit: `d483636` (audit 44: 37 hidden passed;
   tüm streamft **1645 passed** in 206.83s; RESULT_STREAMFT_AUDIT44 atom doc).
   Audit 43 öncesi `264a675`; audit 43 tüm streamft 1608 passed.
@@ -37,10 +41,12 @@
   içerdiği için strict region semantiği reddetti (`lines region outside
   function` / `region block must contain statements, not a full
   function/class`); diff 0. Ders: audit 61'de selector body-only (def hariç).
-- Lium: pod27 `golden-orbit-b0` destroy edildi (21m ~$0.09, $0.25/h; `lium ps`
-  boş; bakiye **$97.75479355796105**). Pod26 `brave-hawk-7a` destroy edilmişti
-  (23m ~$0.10; bakiye $97.84032384296104). v404-v407 koşusu 2/4 PASS, wall
-  419.0s (`tmp/unattended_v404_407.json`, stopped_reason completed).
+- Lium: pod27 `golden-orbit-b0` destroy edildi (21m ~$0.09, $0.25/h; bakiye
+  **$97.75479355796105**). Pod28 `calm-comet-27` (id
+  `863efd23-08e7-461b-abf5-50f874975197`, $0.25/h, SSH
+  `105.30.48.146:20031`) açıldı (21:05); `server.py`/`setup.sh` yüklendi,
+  setup arka planda (pip/HF). v408-v411 koşusu setup bitince başlayacak;
+  sonrasında derhal destroy edilecek.
 - JEPA Round1/2/3: **hepsi NO-GO**; Round3 (`research/jepa-applied-round3`
   head `36121ec9`, main doc `77d7eb0a`): 12/12 koşu bitti, G0/G2/G3/G4 true,
   **G1 false** (dense arith .6602 >= .50, date .3408 < .50). Modeller
@@ -57,41 +63,41 @@
   `ARCHIVE_OK` sonrası lokal silinecek. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- JEPA Round3 non-gating train/dev diagnosis (`29042cf1`): dense underfit
+  (aug_fit arith .733-.800/date .425-.558), dev date hatalarının %57-68'i
+  same_month_wrong_day; frozen eval yüklenmedi; Round4 prereg yönü capacity/steps.
+- Cava audit 62 (v408-v411) üretildi/paketlendi: hidden 43, base 20 fail -> 43
+  pass, targeted 337, probe 4/4, fresh apply eşleşti; validate ok x4
+  (`a82195ee`, base `f5163c74`); pod28 setup sürüyor.
 - Full suite v404-v407 closure sonrası: **5852 passed in 861.50s** (exit 0).
 - Streamft audit 45 entegre (`17b665b`): spiking_watch state decode, disk_quant
   `_head_dim` overflow, checkpoint sidecar decode; hidden 34; probe 3/3;
   targeted 282; tüm streamft **1679 passed** in 206.56s; RESULT doc `73a002f2`.
 - v404-v407 kapatıldı (`57cd4f04`): **2/4 PASS** (v404/v407 PASS, v405/v406
-  FAIL); 4 fix + 4 hidden; hidden 51; targeted 102/163/240/218; ledger
-  **186/385**; pod27 destroy $0.09.
+  FAIL); hidden 51; targeted 102/163/240/218; ledger **186/385**; pod27 destroy $0.09.
 - Full suite v400-v403 closure sonrası: **5801 passed in 752.69s** (exit 0).
-- Subagent fix (`39c67733`): AGENTS/STATE güncellendi; subagent'lar parent
-  OpenCode modelini miras alıyor; smoke test `SUBAGENT_OK` döndü.
+- Subagent fix (`39c67733`): AGENTS/STATE; subagent'lar parent OpenCode
+  modelini miras alıyor; smoke test `SUBAGENT_OK`.
 - Cava audit 61 (v404-v407) üretildi/paketlendi: hidden 51, base 28 fail -> 51
-  pass, targeted 542, probe 4/4, fresh apply eşleşti; validate ok x4
-  (`65905179`, base `f0edd412`); body-only selector.
+  pass, targeted 542, probe 4/4; validate ok x4 (`65905179`).
 - v400-v403 kapatıldı (`3036fa57`): 4 FAIL (0/0/0/0); hidden 53; targeted
   205/80/76/93; ledger 184/381; pod26 destroy $0.10.
-- Streamft audit 44 entegre (`d483636`): serve nonfinite max_tokens, verify
-  triggers file decode/ValueError, adapter sidecar decoding; hidden 37; probe
-  3/3; targeted 188; tüm streamft **1645 passed** in 206.83s.
-- JEPA Round3 12/12 bitti + aggregate NO-GO (G1 dense date .3408); branch doc +
-  summary `36121ec9`, main doc `77d7eb0a`; non-gating train/dev diagnosis
-  `29042cf1` (underfitting, day-precision errors).
-- Disk temizliği: Qwen2.5-* (~73GB) + HF cache (~23GB) + pip cache + eski JEPA
-  temp'leri + eski audit temp'leri silindi; scratch_corpus_v6 upload sürüyor.
+- Streamft audit 44 entegre (`d483636`): hidden 37; tüm streamft 1645 passed.
 
 ## Sıradaki adımlar
-1. Cava audit 62 (v408-v411): subagent aday raporları gelince 4 untargeted
-   deterministic defect seç; body-only selector; hidden+patch mirror doğrula;
-   paketle + validate x4 + commit; yeni pod koşusu.
-2. JEPA Round4: diagnosis sonuçlarına göre (underfitting -> capacity/steps)
-   prereg yaz; aynı frozen eval SHA ve train-only augmentation ile 12 koşu.
-3. Streamft audit 46: 3 yeni deterministic defect üret, hidden+patch, mirror
-   doğrula, parent'a explicit-path entegre et, atom RESULT doc + commit.
-4. Disk temizliği: scratch_corpus_v6 upload doğrulaması (ARCHIVE_OK) + rapor
+1. Pod28 setup bitince SSH tüneli + `unattended_loop.py` ile v408-v411 koştur;
+   bitince pod destroy + `lium ps` boş + bakiye; 4 gate'i kapat (fix+hidden+
+   RESULT+ledger+commit); full pytest sonucunu STATE'e işle.
+2. Streamft audit 46: subagent aday raporu gelince 3 deterministic defect seç,
+   hidden+patch yaz, mirror doğrula, parent'a explicit-path entegre et, atom
+   RESULT doc + commit.
+3. JEPA Round4: design subagent önerisi + mevcut diagnosis sonuçlarına göre
+   prereg yaz (capacity/steps; frozen eval SHA aynı), branch aç, 12 koşu planla.
+4. Cava audit 63 (v412-v415): 4 yeni untargeted defect; body-only selector;
+   paketle+validate+commit.
+5. Disk temizliği: scratch_corpus_v6 upload doğrulaması (ARCHIVE_OK) + rapor
    (`docs/STORAGE_2026-12-23.md`); checkpoints/tmp arşiv adaylarını gözden geçir.
-5. STATE/CONTINUE_HERE güncelle; pod açık kalmasın (`lium ps` boş).
+6. STATE/CONTINUE_HERE güncelle; pod açık kalmasın (`lium ps` boş).
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -111,13 +117,13 @@
 ## Değişen dosyalar (son commit'ler)
 - Atom: `STATE.md`, `AGENTS.md`, `docs/JEPA_APPLIED_ROUND3*.md`,
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V400..V407.md`,
-  `docs/PREREG_CAVA_AGENT_SELFMAINT_V404..V407.md`,
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V404..V411.md`,
   `docs/RESULT_STREAMFT_AUDIT44/45_2026-12-23.md`,
-  `docs/UNATTENDED_LOOP_2026-12-15.md`, `data/cava_selfmaint_v404..v407/*`,
+  `docs/UNATTENDED_LOOP_2026-12-15.md`, `data/cava_selfmaint_v408..v411/*`,
   `src/atomzero/{briefing,priority,scoreboard,research_queue}.py`, yeni
   `tests/test_*`.
 - Parent: `streamft/{spiking_watch,disk_quant_store,checkpoint}.py`,
-  `tests/test_streamft_audit45_*.py` (`17b665b`); önceki audit44 `d483636`.
+  `tests/test_streamft_audit45_*.py` (`17b665b`).
 - JEPA branch: `docs/JEPA_APPLIED_ROUND3.md`,
   `research/results/jepa_applied_round3_summary.json` (`36121ec9`).
 
@@ -126,6 +132,8 @@
 - Full pytest v400-v403 sonrası: **5801 passed in 752.69s** (0 failed).
 - Streamft audit 45: hidden 34 passed; tüm streamft **1679 passed** in 206.56s.
 - Streamft audit 44: hidden 37 passed; tüm streamft **1645 passed** in 206.83s.
+- v408-v411 audit: hidden base 20 fail/23 pass -> fixed 43 passed; targeted
+  337 passed; probes 4/4; validate ok x4 (`a82195ee`).
 - v404-v407 koşu 2/4 PASS (v404, v407); hidden 51; targeted 102/163/240/218;
   ledger 186/385; pod27 wall 419.0s.
 - v404-v407 audit: hidden base 28 fail/23 pass -> fixed 51 passed; targeted
@@ -135,20 +143,17 @@
   .6870/.4333, rolece .4472/.4472, tokenlm .0324/.0389.
 
 ## Bilinen hatalar/riskler
-- Gate modeli (14B 4-bit) v404-v407'de body-only selector ile 2/4 PASS aldı;
-  v405 SyntaxError, v406 hatalı kısmi edit (`return None`) yaptı; body-only
-  kuralı korunmalı.
+- Gate modeli (14B 4-bit) v404-v407'de 2/4 PASS aldı (v405 SyntaxError, v406
+  hatalı kısmi edit); body-only selector kuralı korunmalı.
 - JEPA G1 (dense anchor >= .50 iki ailede) 3 turdur geçilemedi (date .3408);
-  Round4 prereg gerekli; rolejepa date rolece_final'in altında (-.0139).
-- Subagent'lar artık parent OpenCode modelini miras alıyor (model parametresi
-  verilmiyor); eski OpenDesign `insufficient_balance` engeli kalktı, audit'ler
-  gerektiğinde subagent ile paralelleştirilebilir.
-- Disk C: ~118.6GB boş; scratch_corpus_v6 upload aktif (remote `tokens.bin`
-  ~7.4/12.0GB at 20:06; log buffered); ARCHIVE_OK sonrası lokal silinecek
+  Round3 diagnosis underfitting gösteriyor; Round4 prereg gerekli.
+- Lium pod28 açık ($0.25/h, TTL 2h, setup sürüyor); iş bitince derhal destroy
+  edilmeli; bakiye $97.7548.
+- Disk C: ~118.5GB boş; scratch_corpus_v6 upload aktif (son ölçüm 20:06: remote
+  `tokens.bin` 7.4/12.0GB; log buffered); ARCHIVE_OK sonrası lokal silinecek
   (`tmp/archive_scratch_v6_2026-12-23.log`).
 - JEPA Round3 branch worktree'sinde manifest görünürde M kalıyor (SHA doğru
   `aa30e93...`); commit edilmedi, dosyaya dokunma.
-- Tüm streamft hidden testleri yeni test dosyalarıyla büyüyor; tam suite ~3-4 dk.
 
 ## Açık sorular
 - JEPA Round4'te G1 için yalnız train-only veri/step stratejisi mi, yoksa
