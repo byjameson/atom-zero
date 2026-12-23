@@ -1184,3 +1184,6 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`chat_human_looks_like_question_word_boundary`) failed (0/1): **156/321**.
 (`web_research_html_to_text_eof_flush`) passed (1/1): **157/322**.
 (`chat_human_list_task_priority_word_order`) failed (0/1): **157/323**.
+(`numeric_router_pure_hour_durations`) failed (0/1): **157/324**.
+(`briefing_task_overdue_null_status`) passed (1/1): **158/325**.
+(`knowledge_graph_entity_in_chunk_case`) passed (1/1): **159/326**.

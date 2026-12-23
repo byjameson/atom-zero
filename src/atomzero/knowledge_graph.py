@@ -256,7 +256,7 @@ def _entity_in_chunk(needle: str, chunk: str) -> bool:
     if not needle:
         return False
     return re.search(
-        r"(?<!\w)" + re.escape(needle) + r"(?!\w)",
+        r"(?<!\w)" + re.escape(str(needle).lower()) + r"(?!\w)",
         str(chunk).lower()) is not None
 
 

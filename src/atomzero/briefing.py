@@ -255,8 +255,8 @@ def task_list_view(session_data: dict | None, status="open", due="all",
 
 def _task_overdue(task: dict, today: str) -> bool:
     due = str(task.get("due", "") or "").strip()
-    return (task.get("status", "open") == "open"
-            and bool(due) and due < today)
+    status = str(task.get("status", "open") or "open")
+    return (status == "open" and bool(due) and due < today)
 
 
 def render_task_list_csv(view: dict) -> str:

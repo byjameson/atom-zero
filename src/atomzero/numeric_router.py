@@ -35,8 +35,19 @@ _DURATION_RE = re.compile(
 
 def _durations(text: str) -> list[int]:
     """Return every duration in minutes, combining hours and minutes."""
-    return [int(match.group(1) or 0) * 60 + int(match.group(2))
-            for match in _DURATION_RE.finditer(text)]
+    pattern = re.compile(
+        r"(?:(\d{1,3})\s*(?:-|\s)?\s*(?:hours?|hrs?)\s*(?:and\s+)?)?"
+        r"(\d{1,4})\s*(?:-|\s)?\s*(?:minutes?|mins?)\b"
+        r"|(\d{1,3})\s*(?:-|\s)?\s*(?:hours?|hrs?)\b",
+        re.IGNORECASE)
+    values = []
+    for match in pattern.finditer(text):
+        if match.group(3) is not None:
+            values.append(int(match.group(3)) * 60)
+        else:
+            values.append(int(match.group(1) or 0) * 60
+                          + int(match.group(2)))
+    return values
 
 
 _MONEY_LIMIT_RE = re.compile(
