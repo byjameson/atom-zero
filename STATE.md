@@ -16,9 +16,9 @@
   x4, base `80600378`). Gate tally: **183/369** (v388 FAIL, v389 PASS,
   v390 PASS, v391 PASS); pod24 açılıyor (v392-v395); Cava audit 59
   (v396-v399) arka planda.
-- Parent repo (streamft) son commit: `1fee271` (audit 41: 35 hidden passed;
-  tüm streamft **1530 passed** in 185s). RESULT_STREAMFT_AUDIT41 atom doc.
-  Streamft audit 42 arka planda.
+- Parent repo (streamft) son commit: `d81947e` (audit 42: 35 hidden passed;
+  tüm streamft **1565 passed** in 266s; ilk koşuda 1 geçici socket hatası).
+  RESULT_STREAMFT_AUDIT42 atom doc. Streamft audit 43 arka planda.
 - Full suite (v375 closure sonrası): **5499 passed in 903s**
   (`tmp/full_tests_after_v375.log`).
 - JEPA Round1: **NO-GO** (G1/G2/G3 false; dense .124/.017, ezber).
@@ -56,8 +56,9 @@
   pip cache, eski JEPA worktree'leri, tamamlanmış audit temp'leri temizlendi;
   scratch_corpus_v6 Storage Box'a arka planda yükleniyor (doğrulama sonrası
   lokal silinecek).
-- Streamft audit 41 entegre (`1fee271`, 35 hidden, tüm streamft 1530 passed);
-  Streamft audit 42 başlatıldı.
+- Streamft audit 42 entegre (`d81947e`, 35 hidden, tüm streamft 1565 passed);
+  Streamft audit 43 başlatıldı.
+- Streamft audit 41 entegre (`1fee271`, 35 hidden, tüm streamft 1530 passed).
 - Streamft audit 40 entegre (`6bc70fc`, 36 hidden, tüm streamft 1495 passed).
 - Cava audit 57 (v388-v391) başlatıldı.
 - Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed).
@@ -71,7 +72,7 @@
 1. Pod24 açılınca setup+tünel+watcher kur, v392-v395 koştur; bitince destroy +
    `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
 2. Cava audit 59 (v396-v399) gelince paketle+validate+commit; sıradaki audit 60.
-3. Streamft audit 42 gelince entegre et (patch+hidden+test+RESULT+commit);
+3. Streamft audit 43 gelince entegre et (patch+hidden+test+RESULT+commit);
    yeni Streamft audit turu başlat.
 4. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
 5. Disk temizliği: scratch_corpus_v6 upload doğrulaması + rapor
@@ -100,7 +101,7 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND{1,2,3}*.md`, Round1/2 results.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 41 hidden 35 passed; tüm streamft **1530 passed** in 184.77s.
+- Streamft: audit 42 hidden 35 passed; tüm streamft **1565 passed** in 265.67s.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
 - v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
