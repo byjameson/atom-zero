@@ -1226,3 +1226,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`calibrate_threshold_report_bool_threshold_coercion`) passed (1/1): **179/363**.
 (`evaluation_verify_archive_gate_id_non_hex`) failed (0/1): **179/364**.
 (`instruction_check_number_only_negative_integer_rejected`) passed (1/1): **180/365**.
+(`knowledge_graph_build_graph_turkish_dotted_i_identity`) failed (0/1): **180/366**.
+(`escalation_summarize_growth_lowercase_z_timestamp`) passed (1/1): **181/367**.
+(`briefing_task_due_label_null_status_overdue`) passed (1/1): **182/368**.
+(`doc_memory_stats_distinct_source_count`) passed (1/1): **183/369**.

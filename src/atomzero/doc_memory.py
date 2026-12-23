@@ -2025,8 +2025,10 @@ class DocMemory:
         with self._lock:
             count = self.con.execute(
                 "SELECT COUNT(*) FROM docs").fetchone()[0]
+            sources = self.con.execute(
+                "SELECT COUNT(DISTINCT source) FROM docs").fetchone()[0]
         return {"path": str(self.path), "chunks": count,
-                "sources": len(self.sources())}
+                "sources": sources}
 
     def integrity(self) -> dict:
         """Check the index for orphan rows and FTS corruption."""

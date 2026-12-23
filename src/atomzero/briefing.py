@@ -90,7 +90,7 @@ def _task_due_label(task: dict, today: str) -> str:
     due = str(task.get("due", "") or "").strip()
     if not due:
         return ""
-    is_open = task.get("status", "open") == "open"
+    is_open = str(task.get("status", "open") or "open") == "open"
     marker = " [overdue]" if due < today and is_open else ""
     return f" (due {due}{marker})"
 

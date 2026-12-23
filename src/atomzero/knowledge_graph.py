@@ -100,19 +100,21 @@ def build_graph(docs, limit_chunks: int = 500, min_edge: int = 1,
     nodes: dict[str, dict] = {}
     edges: dict[tuple[str, str], dict] = {}
 
+    from atomzero.morphology import turkish_lower
+
     for item in chunks:
         entities = sorted(extract_entities(item.get("chunk", "")))[:12]
         if not entities:
             continue
         for name in entities:
-            key = name.lower()
+            key = turkish_lower(name)
             node = nodes.setdefault(
                 key, {"name": name, "mentions": 0, "sources": set()})
             node["mentions"] += 1
             node["sources"].add(item.get("source", ""))
-        ordered = sorted(entities, key=lambda value: value.lower())
+        ordered = sorted(entities, key=turkish_lower)
         for left, right in combinations(ordered, 2):
-            key = (left.lower(), right.lower())
+            key = (turkish_lower(left), turkish_lower(right))
             edge = edges.setdefault(
                 key, {"source": left, "target": right, "weight": 0,
                       "sources": set()})
@@ -120,20 +122,20 @@ def build_graph(docs, limit_chunks: int = 500, min_edge: int = 1,
             edge["sources"].add(item.get("source", ""))
 
     top_nodes = sorted(
-        nodes.values(), key=lambda node: (-node["mentions"],
-                                          node["name"].lower()))[:max_entities]
-    allowed = {node["name"].lower() for node in top_nodes}
+        nodes.values(), key=lambda node: (
+            -node["mentions"], turkish_lower(node["name"])))[:max_entities]
+    allowed = {turkish_lower(node["name"]) for node in top_nodes}
     top_edges = [
         edge for edge in edges.values()
         if edge["weight"] >= min_edge
-        and edge["source"].lower() in allowed
-        and edge["target"].lower() in allowed]
+        and turkish_lower(edge["source"]) in allowed
+        and turkish_lower(edge["target"]) in allowed]
     top_edges.sort(key=lambda edge: (-edge["weight"],
-                                     edge["source"].lower(),
-                                     edge["target"].lower()))
+                                     turkish_lower(edge["source"]),
+                                     turkish_lower(edge["target"])))
     return {
         "nodes": [{
-            "id": node["name"].lower(),
+            "id": turkish_lower(node["name"]),
             "name": node["name"],
             "mentions": node["mentions"],
             "sources": len(node["sources"]),

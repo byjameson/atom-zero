@@ -495,11 +495,8 @@ def summarize_growth(ledger) -> dict:
         if event["growth_event"] == VERIFIED_TEACHER:
             verified_teacher += 1
         try:
-            moment = datetime.fromisoformat(
-                str(event["at"]).replace("Z", "+00:00"))
-            if moment.tzinfo is None:
-                moment = moment.replace(tzinfo=timezone.utc)
             stamp = _format_timestamp(event["at"])
+            moment = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
             key = (0, moment.timestamp(), "")
         except ValueError:
             stamp = str(event["at"])
