@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `1beaf13d` (v380-v383 paketleme). Gate
-  tally: **175/353** (v372-v375 kapatıldı); v376-v379 paket `1e4d9f32` (pod20
-  koşuyor), v380-v383 paket `1beaf13d` (validate ok x4, base `6efe6f2a`).
+- Atom repo (`agent/dev`) son commit: `a4264712` (v376-v379 closure). Gate
+  tally: **176/357** (v376 FAIL, v377 PASS, v378 FAIL, v379 FAIL); v380-v383
+  paket `1beaf13d` (validate ok x4, base `6efe6f2a`), pod21 bekleniyor.
 - Parent repo (streamft) son commit: `a29b033` (audit 38: 55 hidden passed;
   tüm streamft **1430 passed** in 193s). RESULT_STREAMFT_AUDIT38 atom doc.
   Streamft audit 39 arka planda.
@@ -36,19 +36,20 @@
   Round3: train-only 10k arith + 10k date (balanced, genişletilmiş), steps
   8000, aynı model/threshold/frozen eval; 12 koşu RTX 3050'de background
   (`jepa_applied_round3_artifacts`), tahmini ~3.5 saat.
-- Lium: pod19 `zesty-eagle-2a` destroy edildi (22m ~$0.09; `lium ps` boş;
-  bakiye **$98.4770**). Pod20 retry döngüsü arka planda; açılınca v376-v379.
-  Koşular: v360-363 0/0/0/1, v364-367 0/1/1/0, v368-371 0/1/1/0,
-  v372-375 1/1/1/0.
+- Lium: pod20 `zesty-lion-eb` destroy edildi (24m ~$0.10; `lium ps` boş;
+  bakiye **$98.3832**). Pod21 retry döngüsü arka planda; açılınca v380-v383.
+  Pod17-20 koşuları: 0/0/0/1, 0/1/1/0, 0/1/1/0, 1/1/1/0, 0/1/0/0.
 - Disk: C: boş alan ~5.7GB. Streamft audit 37 ve Cava audit 52 (v368-v371)
   subagent'ları arka planda. BOINC kullanılmıyor.
 
 ## Son yapılanlar (son 10 madde)
-- v372-v375 kapatıldı (`126c4481`): v372 PASS, v373 PASS, v374 PASS, v375 FAIL;
-  fix'ler + 4 hidden dosya; targeted 69/43/56/40 passed; ledger 175/353.
-- Pod19 destroy (22m ~$0.09, bakiye $98.4770, `lium ps` boş); pod20 retry
-  döngüsü başladı; Cava audit 55 (v380-v383) başlatıldı.
-- Cava audit 54 v376-v379 paketlendi+validate ok x4 (`1e4d9f32`, base `27543f01`).
+- v376-v379 kapatıldı (`a4264712`): v376 FAIL, v377 PASS, v378 FAIL, v379 FAIL;
+  fix'ler + 4 hidden dosya; targeted 45/26/17/15 passed; ledger 176/357.
+- Pod20 destroy (24m ~$0.10, bakiye $98.3832, `lium ps` boş); pod21 retry
+  döngüsü başladı; Cava audit 56 (v384-v387) başlatıldı.
+- Cava audit 55 v380-v383 paketlendi+validate ok x4 (`1beaf13d`, base `6efe6f2a`).
+- Tam pytest (v375 sonrası): 5499 passed in 903s.
+- Streamft audit 38 entegre (`a29b033`): 55 hidden, tüm streamft 1430 passed.
 - Cava audit 55 v380-v383 paketlendi+validate ok x4 (`1beaf13d`, base `6efe6f2a`).
 - JEPA Round2 NO-GO (G1 false; dense .4231/.1195); main doc `c06681a6`.
 - JEPA Round3 hazırlık tamam (`5ef73a49`): teşhis + genişletilmiş aug + steps
@@ -67,10 +68,10 @@
 - JEPA Round2 seed 0 tamam, seed 1 devam ediyor.
 
 ## Sıradaki adımlar
-1. Pod20 açılınca setup+tünel+watcher kur, v376-v379 koştur; bitince destroy +
+1. Pod21 açılınca setup+tünel+watcher kur, v380-v383 koştur; bitince destroy +
    `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
-2. Streamft audit 38 gelince entegre et; Cava audit 55 (v380-v383) gelince
-   paketle+validate; yeni turlar (Streamft 39, Cava 56) başlat.
+2. Streamft audit 39 gelince entegre et; Cava audit 56 (v384-v387) gelince
+   paketle+validate; yeni turlar (Streamft 40, Cava 57) başlat.
 3. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
 4. Full pytest'i son closure'lardan sonra yeniden koştur; STATE/CONTINUE_HERE
    güncelle.
@@ -102,8 +103,9 @@
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
 - v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
-- v372-v375 koşu 1/1/1/0; targeted 69/43/56/40 passed; ledger 175/353.
-- v360-v379 paketleri validate ok x4.
+- v372-v375 koşu 1/1/1/0; targeted 69/43/56/40 passed.
+- v376-v379 koşu 0/1/0/0; targeted 45/26/17/15 passed; ledger 176/357.
+- v360-v383 paketleri validate ok x4.
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
 - Applied Round2: aggregate NO-GO (G1 false: dense .4231/.1195; G0/G2/G3/G4 true).
 - Full suite: **5499 passed in 903.12s** (v375 closure sonrası, 0 failed).
