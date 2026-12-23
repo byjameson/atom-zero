@@ -186,7 +186,7 @@ class JobReceipt:
                 if not _safe_relative_name(name):
                     errors.append(
                         f"output path must be a safe relative path: {name!r}")
-                if not isinstance(value, str) or not HEX64_RE.match(value.lower()):
+                if not isinstance(value, str) or not HEX64_RE.fullmatch(value.lower()):
                     errors.append(f"output hash invalid: {name}")
         for label in ("started_at", "finished_at", "signature"):
             if not isinstance(getattr(self, label), str):

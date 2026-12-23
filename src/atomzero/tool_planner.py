@@ -294,12 +294,12 @@ def execute_plan(session, steps, confirm: bool = False) -> dict:
     for task in tasks:
         try:
             known_ids.add(int(task.get("id")))
-        except (AttributeError, TypeError, ValueError):
+        except (AttributeError, OverflowError, TypeError, ValueError):
             continue
     try:
         next_id = (int(human_data.get("next_task", 0))
                    if isinstance(human_data, dict) else None)
-    except (TypeError, ValueError):
+    except (OverflowError, TypeError, ValueError):
         next_id = None
     for step in plan:
         if step["tool"] == "task_add" and next_id is not None:

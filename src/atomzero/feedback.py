@@ -76,7 +76,10 @@ class FeedbackStore:
         for item in self.items:
             value = str(item.get("id", ""))
             if value.startswith("f") and value[1:].isdigit():
-                nums.append(int(value[1:]))
+                try:
+                    nums.append(int(value[1:]))
+                except ValueError:
+                    continue
         return f"f{max(nums, default=0) + 1:04d}"
 
     def add(self, user: str, assistant: str, rating: int = 0,

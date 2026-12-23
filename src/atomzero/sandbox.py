@@ -160,7 +160,7 @@ def run_command(command, *, cwd, timeout: int = 900, env=None) -> dict:
         raise ValueError("command must be a non-empty list or string")
     try:
         timeout = max(1, min(int(timeout), 3600))
-    except (TypeError, ValueError) as exc:
+    except (OverflowError, TypeError, ValueError) as exc:
         raise ValueError("timeout must be an integer") from exc
     workdir = Path(cwd).expanduser().resolve()
     if not workdir.is_dir():

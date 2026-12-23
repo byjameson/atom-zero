@@ -1206,3 +1206,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`reliability_support_ratio_huge_int_overflow`) passed (1/1): **169/343**.
 (`teacher_verification_reason_code_unhashable`) passed (1/1): **170/344**.
 (`teacher_notes_source_url_malformed_authority`) failed (0/1): **170/345**.
+(`jobs_receipt_output_hash_trailing_newline`) failed (0/1): **170/346**.
+(`sandbox_run_command_infinite_timeout_overflow`) passed (1/1): **171/347**.
+(`tool_planner_execute_plan_infinite_task_values_overflow`) passed (1/1): **172/348**.
+(`feedback_next_id_malformed_stored_id_value_error`) failed (0/1): **172/349**.
