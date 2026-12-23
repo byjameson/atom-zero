@@ -12,9 +12,10 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `56765dac` (v380-v383 closure). Gate
-  tally: **177/361** (v380 PASS, v381 FAIL, v382 FAIL, v383 FAIL); v384-v387
-  paket `94ed0d65` (validate ok x4, base `5ac01406`), pod22 bekleniyor.
+- Atom repo (`agent/dev`) son commit: `08160be6` (v388-v391 paket, validate ok
+  x4, base `726700d2`). Gate tally: **180/365** (v384 PASS, v385 PASS,
+  v386 FAIL, v387 PASS); v388-v391 pod23'te koşuyor; Cava audit 58 (v392-v395)
+  arka planda.
 - Parent repo (streamft) son commit: `6bc70fc` (audit 40: 36 hidden passed;
   tüm streamft **1495 passed** in 137s). RESULT_STREAMFT_AUDIT40 atom doc.
   Streamft audit 41 arka planda.
@@ -31,37 +32,46 @@
   genişletilmiş), steps 8000, aynı model/threshold/frozen eval. 12 koşu RTX
   3050'de background (`jepa_applied_round3_artifacts`); şu an seed 0
   rolejepa_final ~5500/8000. Tahmini bitiş ~19:00-20:00.
-- Lium: pod21 `eager-shark-bf` destroy edildi (23m ~$0.09; `lium ps` boş;
-  bakiye **$98.2910**). Pod22 retry döngüsü arka planda; açılınca v384-v387.
-  Pod17-21 koşuları: 0/0/0/1, 0/1/1/0, 0/1/1/0, 1/1/1/0, 0/1/0/0, 1/0/0/0.
-- Cava audit 57 (v388-v391) arka planda. Disk: C: ~4.6GB boş. BOINC yok.
+- Lium: pod22 `golden-raven-ba` destroy edildi (24m ~$0.10; `lium ps` boş;
+  bakiye **$98.1924**). v384-v387 koşusu 1/1/0/1. Pod23 `noble-raven-9a`
+  (`atomzero-gates23`, 16:45'te açıldı, 2h TTL) setup+tünel+watcher ile
+  v388-v391 koşuyor; bitince otomatik `lium rm`. Pod17-22 koşuları:
+  0/0/0/1, 0/1/1/0, 0/1/1/0, 1/1/1/0, 0/1/0/0, 1/0/0/0, 1/1/0/1.
+- Cava audit 57 (v388-v391) arka planda. Disk temizliği 2026-12-23: C: boş
+  alan ~4.6GB -> >100GB (Qwen2.5 modelleri + büyük HF cache repoları silindi;
+  scratch_corpus_v6 Storage Box'a arka planda yükleniyor). BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
-- v380-v383 kapatıldı (`56765dac`): v380 PASS, v381 FAIL, v382 FAIL, v383 FAIL;
-  4 fix + 4 hidden dosya; targeted 18/28/23/37 passed; ledger 177/361.
-- Pod21 destroy (23m ~$0.09, bakiye $98.2910, `lium ps` boş); pod22 retry
-  döngüsü başladı.
-- Cava audit 56 v384-v387 paketlendi+validate ok x4 (`94ed0d65`, base `5ac01406`).
-- Cava audit 57 (v388-v391) başlatıldı.
+- Cava audit 57 tamamlandı; v388-v391 paketlendi + validate ok x4 (`08160be6`,
+  base `726700d2`); pod23 açıldı (v388-v391); Cava audit 58 başlatıldı.
+- v384-v387 kapatıldı (`726700d2`): v384 PASS, v385 PASS, v386 FAIL, v387 PASS;
+  4 fix + 4 hidden dosya; targeted 56/111/71/29 passed; ledger 180/365.
+- Pod22 destroy (24m ~$0.10, bakiye $98.1924, `lium ps` boş); v384-v387 koşusu
+  tamamlandı (3/4).
+- Disk temizliği: Qwen2.5-* (~73GB) + büyük HF cache repoları (~23GB) silindi;
+  pip cache, eski JEPA worktree'leri, tamamlanmış audit temp'leri temizlendi;
+  scratch_corpus_v6 Storage Box'a arka planda yükleniyor (doğrulama sonrası
+  lokal silinecek).
 - Streamft audit 40 entegre (`6bc70fc`, 36 hidden, tüm streamft 1495 passed);
   Streamft audit 41 başlatıldı.
+- Cava audit 57 (v388-v391) başlatıldı.
 - Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed).
 - Streamft audit 38 entegre (`a29b033`, 55 hidden, tüm streamft 1430 passed).
-- v376-v379 kapatıldı (`a4264712`): 0/1/0/0; targeted 45/26/17/15 passed;
-  ledger 176/357.
-- Pod20 destroy; pod21 açıldı, setup+tünel+watcher kuruldu (v380-v383).
-- Cava audit 55 v380-v383 paketlendi+validate ok x4 (`1beaf13d`).
+- v380-v383 kapatıldı (`56765dac`): 1/0/0/0; targeted 18/28/23/37 passed;
+  ledger 177/361.
+- Cava audit 56 v384-v387 paketlendi+validate ok x4 (`94ed0d65`, base `5ac01406`).
 - Tam pytest (v375 sonrası): 5499 passed in 903s.
-- JEPA Round2 aggregate NO-GO (G1 false; dense .4231/.1195); main doc.
-- JEPA Round3 hazırlık+prereg (`5ef73a49`); 12 koşu RTX 3050'de başlatıldı.
 
 ## Sıradaki adımlar
-1. Pod22 açılınca setup+tünel+watcher kur, v384-v387 koştur; bitince destroy +
-   `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
-2. Streamft audit 40 gelince entegre et; Cava audit 57 (v388-v391) gelince
-   paketle+validate; yeni turlar (Streamft 41, Cava 58) başlat.
-3. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
-4. Full pytest'i son closure'lardan sonra yeniden koştur; STATE/CONTINUE_HERE
+1. Pod23 koşusu (v388-v391) bitince destroy/bakiye doğrula; sonuçları kapat
+   (fix+hidden+RESULT+ledger+commit).
+2. Cava audit 58 (v392-v395) gelince paketle+validate+commit; sıradaki audit 59.
+3. Streamft audit 41 gelince entegre et (patch+hidden+test+RESULT+commit);
+   yeni Streamft audit turu başlat.
+4. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
+5. Disk temizliği: scratch_corpus_v6 upload doğrulaması + rapor
+   (`docs/STORAGE_2026-12-23.md`); eski checkpoint/tmp adaylarını gözden geçir.
+6. Full pytest'i son closure'lardan sonra yeniden koştur; STATE/CONTINUE_HERE
    güncelle.
 
 ## Önemli kararlar ve gerekçeleri
