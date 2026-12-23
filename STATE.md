@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 12:52.
+> Son güncelleme: 2026-12-23 13:25.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,12 +12,13 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `849b1c1f` (v352-v355 paketleme+validate,
-  base `0a28e8c4`, verdict ok x4). Gate tally: **161/329** (v349 PASS 1/1,
-  v350 FAIL 0/1, v351 PASS 1/1 kapandı `ceca2abe`).
-- Parent repo (streamft) son commit: `c9092d8` (audit 34 entegre; tüm streamft
-  testleri **1285 passed**, 14 warnings). RESULT_STREAMFT_AUDIT34 atom docs
-  commit `0a28e8c4`.
+- Atom repo (`agent/dev`) son commit: `c74f67d6` (v352-v355 closure). Gate
+  tally: **165/333** (v352-v355 hepsi PASS 1/1 kapandı; v356-v359 paketlendi+
+  validate `5a83b258`, base `b9dc6cb2`, verdict ok x4).
+- Parent repo (streamft) son commit: `c9092d8` (audit 34; 1285 passed).
+  **Audit 35** fix'leri uygulandı, 31 yeni hidden test geçti; tüm streamft
+  testleri arka planda koşuyor (`streamft35_full.log`), commit bekliyor.
+- Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval CPU simülasyonu bitti: noninterference
   ok, latency budget FAILED, `integrity_ok: false`, `product_checks.all_ok:
@@ -25,11 +26,9 @@
   branch'te `e218204b`; main docs `5eb670f3`, düzeltme commit'i.
 - JEPA train/dev teşhisi (branch `bc018a12`): train_fit exact arith 1.000/
   date .52-.70; dev exact arith .03-.08/date .01-.02 -> belirgin ezber.
-- Lium: pod14 v349-v351 sonrası destroy edildi (`lium ps` boş, 22m ~$0.09);
-  bakiye **$99.0394**. **Pod15 `cosmic-matrix-54`/`atomzero-gates15` RUNNING**
-  (RTX4090 105.30.48.146 ssh 20031, forward PID 23872 18001->8000, setup
-  çalışıyor/model indiriliyor 12:50'de başladı); health watcher v352-v355
-  koşusunu otomatik başlatacak. Bitişte derhal `lium rm cosmic-matrix-54 -y`.
+- Lium: pod14 destroy ($0.09); pod15 `cosmic-matrix-54` v352-v355 koşusu
+  tamamlandıktan sonra destroy edildi (35m ~$0.15; `lium ps` boş; bakiye
+  **$98.8968**). Pod16 (`atomzero-gates16`) retry döngüsü arka planda.
 - JEPA Applied Round2 (`research/jepa-applied-round2`, worktree
   `jepa_applied_round2_wt`, commit `d8cbef07`) prereg+generator+manifest+aggregate
   hazır: train-only 6000 arith + 4000 date augmentation (dev/eval prompt
