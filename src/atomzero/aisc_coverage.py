@@ -128,7 +128,7 @@ def coverage_report(
         try:
             definition = load_spec(path)
             entries.append(spec_coverage(definition, project_root))
-        except (OSError, ValueError, TypeError, KeyError) as exc:
+        except (OSError, ValueError, TypeError, KeyError, OverflowError) as exc:
             # Expected bad-spec failures are reported per spec; unexpected
             # programming errors are allowed to propagate.
             entries.append({

@@ -509,7 +509,7 @@ class WeeklyReportArchive:
         def number(entry: dict, key: str) -> int:
             try:
                 return int(entry.get(key, 0) or 0)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 return 0
 
         metrics = []

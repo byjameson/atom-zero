@@ -67,7 +67,7 @@ def teacher_questions(teacher, topic: str, count: int = 3) -> list[str]:
         return []
     try:
         count = max(1, min(int(count), 5))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         count = 3
     prompt = (
         f"Propose {count} specific factual questions about the topic below. "

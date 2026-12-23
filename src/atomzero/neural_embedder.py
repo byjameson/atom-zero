@@ -26,8 +26,14 @@ class NeuralReranker:
                  max_length: int = 256):
         self.model_path = Path(model_path)
         self.device = torch.device(device)
-        self.batch_size = max(1, int(batch_size))
-        self.max_length = max(32, min(int(max_length), 512))
+        if isinstance(batch_size, bool) or isinstance(max_length, bool):
+            raise ValueError("batch_size and max_length must be integers")
+        try:
+            self.batch_size = max(1, int(batch_size))
+            self.max_length = max(32, min(int(max_length), 512))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(
+                "batch_size and max_length must be integers") from exc
         self._encoder = encoder
         self._tokenizer = None
         self._model = None
