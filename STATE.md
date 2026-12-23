@@ -15,9 +15,9 @@
 - Atom repo (`agent/dev`) son commit: `126c4481` (v372-v375 closure). Gate
   tally: **175/353** (v372 PASS, v373 PASS, v374 PASS, v375 FAIL); v376-v379
   paket `1e4d9f32` (validate ok x4, base `27543f01`), pod20 bekleniyor.
-- Parent repo (streamft) son commit: `e66acf9` (audit 37: 32 hidden passed;
-  tüm streamft **1375 passed** in 172s). RESULT_STREAMFT_AUDIT37 atom doc
-  `4fa88f08`. Streamft audit 38 arka planda.
+- Parent repo (streamft) son commit: `a29b033` (audit 38: 55 hidden passed;
+  tüm streamft **1430 passed** in 193s). RESULT_STREAMFT_AUDIT38 atom doc.
+  Streamft audit 39 arka planda.
 - Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval: noninterference ok, latency FAILED.
@@ -51,9 +51,10 @@
 - JEPA Round2 NO-GO (G1 false; dense .4231/.1195); main doc `c06681a6`.
 - JEPA Round3 hazırlık tamam (`5ef73a49`): teşhis + genişletilmiş aug + steps
   8000 + prereg; 12 koşu RTX 3050'de başlatıldı.
-- Streamft audit 37 entegre (`e66acf9`): cli masked eval restore,
-  spiking_server falsy messages validation, autotune tied-head GPU flag;
-  32 hidden passed, tüm streamft 1375 passed; RESULT + Streamft 38 başlatıldı.
+- Streamft audit 38 entegre (`a29b033`): nf4 head materialization,
+  samples_from_tokens seed, token contraction normalization; 55 hidden passed,
+  tüm streamft 1430 passed; RESULT + Streamft 39 başlatıldı.
+- Streamft audit 37 entegre (`e66acf9`): 32 hidden, tüm streamft 1375 passed.
 - v360-v363 kapatıldı (`c33946fc`): 0/0/0/1; targeted 57/31/87/25 passed.
 - Cava audit 50 v360-v363 paket+validate ok x4 (`4dd7a16a`).
 - Cava audit 51 v364-v367 paket+validate ok x4 (`b6991613`, base `a38a1326`).
@@ -94,8 +95,7 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND1.md`, Round1 results (`e218204b`).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 36 hidden 27 passed; tüm streamft temiz rerun **1343 passed**
-  in 151.32s (ilk koşuda 1 transient verify_server fail, tek başına 13/13).
+- Streamft: audit 38 hidden 55 passed; tüm streamft **1430 passed** in 192.85s.
 - v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
