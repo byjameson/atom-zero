@@ -100,3 +100,23 @@ narrower task) before any product integration attempt.
 - `research/results/jepa_applied_round1_summary.json` (committed on branch).
 - Pre-registration: `docs/JEPA_APPLIED_ROUND1_PREREG.md`.
 - No capability/ASI claim; result is a NO-GO recorded in full.
+
+## Train/dev overfitting diagnosis (non-gating, completed)
+
+Script `research/jepa_applied_round1_train_dev_diag.py` (commit `bc018a12`)
+evaluated the saved Round1 checkpoints on the deterministic train-derived dev
+split (360/family) and a balanced train_fit sample (120/family); the frozen
+eval split was not loaded. Result JSON:
+`research/results/jepa_applied_round1_train_dev_diag.json`.
+
+| Model | train_fit exact arith/date | dev exact arith/date | dev extraction arith/date |
+| --- | --- | --- | --- |
+| rolejepa_final (mean 3 seeds) | **1.0000 / 0.7000** | 0.0824 / 0.0213 | 0.9518 / 0.9685 |
+| rolece_final (mean 3 seeds) | **1.0000 / 0.5194** | 0.0278 / 0.0120 | 0.9195 / 0.9778 |
+
+Per-seed train_fit date for rolejepa_final 0.5417/0.8167/0.7417; rolece_final
+0.3833/0.6583/0.5167. The models memorize seen train rows (arith 100% exact)
+but do not generalize to unseen dev rows (arith ~3-8%, date ~1-2%), confirming
+the small fixed train set (1680 rows/family, 2500 steps) overfitting hypothesis
+for Round17. Dev is train-derived and non-gating; frozen eval numbers remain
+the only gate.
