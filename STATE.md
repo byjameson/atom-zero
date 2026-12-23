@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 19:52.
+> Son güncelleme: 2026-12-23 20:03.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -12,25 +12,30 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `3036fa57` (v400-v403 kapatıldı: hepsi
-  FAIL; 4 fix + 4 hidden dosya; hidden 53; targeted 205/80/76/93; gate tally
-  **184/381**). Önceki: `a2a1d130` (Streamft audit44 doc), `38531dbd` (STATE),
-  `8aa7a0d8` (v400-v403 paket, base `dbc1a90f`), `77d7eb0a` (JEPA Round3 doc).
-- Full suite v396-v399 closure sonrası: **5748 passed in 816.81s**
-  (`tmp/full_tests_after_v399.log`, 0 failed). v400-v403 closure sonrası full
-  pytest background (`tmp/full_tests_after_v403.log`, PID 55184).
+- Atom repo (`agent/dev`) son commit: `65905179` (v404-v407 audit-61 paketi,
+  validate ok x4, base `f0edd412`). Önceki: `f0edd412` (STATE), `3036fa57`
+  (v400-v403 kapatıldı: hepsi FAIL; 4 fix + 4 hidden; hidden 53; targeted
+  205/80/76/93; gate tally **184/381**). Önceki: `a2a1d130` (Streamft audit44
+  doc), `38531dbd` (STATE), `8aa7a0d8` (v400-v403 paket), `77d7eb0a` (JEPA doc).
+- Full suite v400-v403 closure sonrası: **5801 passed in 752.69s**
+  (`tmp/full_tests_after_v403.log`, exit 0, 0 failed).
+- Cava audit 61 (v404-v407) paketlendi (`65905179`, base `f0edd412`):
+  - v404 `briefing_tag_audit_event_line_non_list_task_ids` (region 574:574)
+  - v405 `priority_tags_json_value_error_fallback` (region 48:48)
+  - v406 `scoreboard_validate_nonstring_entry_keys` (region 227:229)
+  - v407 `research_queue_next_id_oversized_stored_id` (region 129:134)
+  - hidden 51 test (12/13/13/13): base 28 failed/23 passed -> fixed 51 passed;
+    targeted 542 passed (90/150/227/205); probe 4/4; fresh_apply == fixed
+    (92 src); selector bölgeleri body-only; `gate_loop --validate` ok x4.
+  - Henüz pod koşusu yapılmadı.
 - Parent repo (streamft) son commit: `d483636` (audit 44: 37 hidden passed;
   tüm streamft **1645 passed** in 206.83s; RESULT_STREAMFT_AUDIT44 atom doc).
   Audit 43 öncesi `264a675`; audit 43 tüm streamft 1608 passed.
-- Cava audit 60 (v400-v403) koşuldu ve kapatıldı (`3036fa57`):
-  - v400 `research_queue_page_row_nonfinite_chunks` FAIL 82.8s
-  - v401 `weekly_reports_next_id_oversized_stored_id` FAIL 81.8s
-  - v402 `knowledge_gaps_next_id_oversized_stored_id` FAIL 66.4s
-  - v403 `experts_registry_get_oversized_int_json` FAIL 60.2s
-  - Hepsi selector region `def`/decorator satırını içerdiği için strict region
-    semantiği reddetti (`lines region outside function` / `region block must
-    contain statements, not a full function/class`); diff 0. Ders: audit 61'de
-    selector yalnız gövde satırları (def/decorator hariç).
+- Cava audit 60 (v400-v403) koşuldu ve kapatıldı (`3036fa57`): v400/v401/v402/v403
+  FAIL (82.8s/81.8s/66.4s/60.2s). Hepsi selector region `def`/decorator satırını
+  içerdiği için strict region semantiği reddetti (`lines region outside
+  function` / `region block must contain statements, not a full
+  function/class`); diff 0. Ders: audit 61'de selector body-only (def hariç).
 - Lium: pod26 `brave-hawk-7a` destroy edildi (23m ~$0.10, $0.25/h; `lium ps`
   boş; bakiye **$97.84032384296104**). v400-v403 koşusu 0/4 PASS, wall 394.8s
   (`tmp/unattended_v400_403.json`, stopped_reason too-many-failures).
@@ -45,37 +50,39 @@
   doğrulama sonrası lokal silinecek. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Full suite v400-v403 closure sonrası: **5801 passed in 752.69s**
+  (`tmp/full_tests_after_v403.log`, exit 0, 0 failed).
+- Cava audit 61 (v404-v407) üretildi/paketlendi: hidden 51, base 28 fail -> 51
+  pass, targeted 542, probe 4/4, fresh apply eşleşti; validate ok x4
+  (`65905179`, base `f0edd412`); selector body-only.
 - v400-v403 kapatıldı (`3036fa57`): 4 FAIL (0/0/0/0); 4 fix + 4 hidden dosya;
   hidden 53; targeted 205/80/76/93; ledger **184/381**; pod26 destroy $0.10.
 - Streamft audit 44 entegre (`d483636`): serve nonfinite max_tokens, verify
   triggers file decode/ValueError, adapter sidecar decoding; hidden 37; probe
   3/3; targeted 188; tüm streamft **1645 passed** in 206.83s; RESULT doc
   `a2a1d130`.
-- Full suite v396-v399 sonrası: **5748 passed in 816.81s**
-  (`tmp/full_tests_after_v399.log`).
 - JEPA Round3 12/12 bitti + aggregate NO-GO (G1 dense date .3408); branch doc +
   summary `36121ec9`, main doc `77d7eb0a`.
 - Cava audit 60 (v400-v403) üretildi: hidden 53, base 29 fail -> fixed 53 pass,
   targeted 401, probe 4/4, fresh apply eşleşti; paket+validate ok x4 (`8aa7a0d8`,
-  base `dbc1a90f`); pod26 açıldı/koştu/kapatıldı.
+  base `dbc1a90f`).
 - Streamft audit 43 entegre (`264a675`): checkpoint nonfinite alanlar,
   lm_resume bytes overflow, autotune config validation; hidden 43; probe 12/12;
   targeted 430; tüm streamft **1608 passed** in 144.65s; RESULT doc `dbc1a90f`.
 - v396-v399 kapatıldı (`621dfcb1`): v398 PASS, v396/v397/v399 FAIL; hidden 46;
-  targeted 63/106/90/65; ledger 184/377; pod25 destroy $0.07.
-- Full suite v395 sonrası: **5702 passed in 889.52s**.
+  targeted 63/106/90/65; ledger 184/377; full suite 5748 passed 816.81s.
 - Streamft audit 42 entegre (`d81947e`, 35 hidden, tüm streamft 1565 passed).
 - Disk temizliği: Qwen2.5-* (~73GB) + HF cache (~23GB) + pip cache + eski JEPA
   temp'leri + eski audit temp'leri silindi; scratch_corpus_v6 upload sürüyor.
 
 ## Sıradaki adımlar
-1. v400-v403 closure sonrası full pytest sonucunu `tmp/full_tests_after_v403.log`
-   bitince STATE'e işle (beklenen ~100 test artışı).
-2. Cava audit 61 (v404-v407): 4 yeni untargeted deterministic defect üret;
-   selector body-only (def/decorator hariç); hidden+patch yaz, mirror doğrula,
-   paketle + validate x4 + commit; yeni pod aç, koştur, kapat.
-3. Streamft audit 45: 3 yeni deterministic defect üret, hidden+patch, mirror
+1. Pod aç (Lium RTX 4090), setup + SSH forward, `unattended_loop.py` ile
+   v404-v407 koştur; bitince pod destroy + `lium ps` boş + bakiye; 4 gate'i
+   kapat (fix+hidden+RESULT+ledger+commit); sonra full pytest sonucunu STATE'e işle.
+2. Streamft audit 45: 3 yeni deterministic defect üret, hidden+patch, mirror
    doğrula, parent'a explicit-path entegre et, atom RESULT doc + commit.
+3. Cava audit 62 (v408-v411): 4 yeni untargeted deterministic defect üret;
+   selector body-only kuralına uy; paketle+validate+commit.
 4. JEPA Round4: G1 dense date için train-only/dev hata analizi (frozen eval'a
    dokunmadan), yeni prereg, aynı eval SHA ile koş.
 5. Disk temizliği: scratch_corpus_v6 upload doğrulaması (ARCHIVE_OK) + rapor
@@ -109,10 +116,12 @@
   `research/results/jepa_applied_round3_summary.json` (`36121ec9`).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Full pytest v396-v399 sonrası: **5748 passed in 816.81s** (0 failed);
-  v400-v403 sonrası background (`tmp/full_tests_after_v403.log`).
+- Full pytest v400-v403 sonrası: **5801 passed in 752.69s** (0 failed).
+- Full pytest v396-v399 sonrası: **5748 passed in 816.81s** (0 failed).
 - Streamft audit 44: hidden 37 passed; tüm streamft **1645 passed** in 206.83s.
 - Streamft audit 43: hidden 43 passed; tüm streamft **1608 passed** in 144.65s.
+- v404-v407 audit: hidden base 28 fail/23 pass -> fixed 51 passed; targeted
+  542 passed; probes 4/4; validate ok x4 (`65905179`).
 - v400-v403 koşu 0/0/0/0; hidden 53; targeted 205/80/76/93; ledger 184/381.
 - v396-v399 koşu 1/4 PASS (v398); hidden 46; targeted 63/106/90/65;
   ledger 184/377; pod25 wall 430.7s.
