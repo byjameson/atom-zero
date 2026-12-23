@@ -78,7 +78,9 @@
   yeni hidden testler, `docs/UNATTENDED_LOOP_2026-12-15.md`.
 - Parent: `streamft/{checkpoint,evals,spiking_knowledge}.py`,
   `tests/test_streamft_audit33_*.py` (commit `50bff57`).
-- JEPA branch: `research/results/jepa_applied_round1_summary.json` (`f6eddd8c`).
+- JEPA branch: `research/results/jepa_applied_round1_summary.json` (`f6eddd8c`),
+  `docs/JEPA_APPLIED_ROUND1.md`, `research/results/jepa_applied_round1_product_eval.json`
+  (`4c0055b2`).
 
 ## Test/doğrulama komutları ve son sonuçlar
 - Streamft: parent `tests/test_streamft*.py` -> **1255 passed** (audit 33 sonrası).
