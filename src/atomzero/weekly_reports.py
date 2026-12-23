@@ -331,7 +331,7 @@ class WeeklyReportArchive:
                 stored_size = entry.get("size_bytes")
                 try:
                     stored_size = int(stored_size)
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, OverflowError):
                     stored_size = -1
                 stored_sha = str(entry.get("sha256", "") or "")
                 actual_size = None

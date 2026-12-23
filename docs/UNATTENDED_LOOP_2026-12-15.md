@@ -1270,3 +1270,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`lora_state_dict_root_lora_linear`) failed (0/1): **193/407**.
 (`self_code_audit_tree_max_per_kind_type`) failed (0/1): **193/408**.
 (`briefing_plan_goal_nonfinite_max_steps`) failed (0/1): **193/409**.
+(`briefing_load_session_deep_json_recursion`) failed (0/1): **193/410**.
+(`instruction_repair_int_value_overflow`) passed (1/1): **194/410**.
+(`memory_extractor_init_max_items_validation`) failed (0/1): **194/411**.
+(`weekly_reports_verify_nonfinite_size_overflow`) passed (1/1): **195/412**.

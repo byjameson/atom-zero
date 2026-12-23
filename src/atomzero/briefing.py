@@ -1496,7 +1496,7 @@ def load_session(path: str | Path | None) -> dict:
         return {}
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, RecursionError) as exc:
         raise ValueError(f"cannot read session: {exc}") from exc
     return data if isinstance(data, dict) else {}
 

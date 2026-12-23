@@ -110,7 +110,10 @@ class MemoryExtractor:
     def __init__(self, generator: Callable[[str], str] | None = None, *,
                  max_items: int = 8):
         self.generator = generator
-        self.max_items = int(max_items)
+        if isinstance(max_items, bool) or not isinstance(max_items, int) \
+                or max_items < 1:
+            raise ValueError("max_items must be a positive integer")
+        self.max_items = max_items
 
     def prompt(self, text: str) -> str:
         return PROMPT.format(max_items=self.max_items, text=text)
