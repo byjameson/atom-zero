@@ -23,6 +23,15 @@ because past sessions forgot them.
 - `browse.status` + `browse.tabs({action:"list"})` are the first calls before
   any web work; open a new tab with `browse.navigate` when needed.
 
+## Subagents
+
+- Omit the `model` parameter on `subagent` calls so child sessions inherit the
+  current OpenCode session's model/provider (currently
+  `opencode-go/deepseek-v4.1-flash`, i.e. the same OpenCode model as the parent).
+- Do **not** force `opendesign/deepseek-v4.1-flash-1214`; that override is
+  retired (OpenDesign returns `insufficient_balance`, and the OpenDesign provider
+  entry in global config is otherwise unused).
+
 ## Free compute
 
 - Prefer free GPUs in this order: local RTX 3050, Colab, Kaggle.

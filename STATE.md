@@ -105,7 +105,9 @@
   18001->pod:8000; her batch sonrası pod derhal rm, `lium ps` boş doğrula.
 - `data/` gitignored -> gate paketleri `git add -f`; ilgisiz untracked dosyalar
   (kaggle/*, research/results/*, docs/drafts/*, dist_*) stage edilmez.
-- Subagent modeli: `opendesign/deepseek-v4.1-flash-1214`.
+- Subagent modeli: parent OpenCode oturum modelini miras alir; `subagent`
+  çağrılarında `model` parametresi verilmez (şu an `opencode-go/deepseek-v4.1-flash`).
+  Eski `opendesign/deepseek-v4.1-flash-1214` override'i kaldırıldı.
 
 ## Değişen dosyalar (son commit'ler)
 - Atom: `STATE.md`, `docs/JEPA_APPLIED_ROUND3.md`,
@@ -140,13 +142,14 @@
   nedeniyle hiç edit denemesi uygulanamadı; audit 61'de body-only selector şart.
 - JEPA G1 (dense anchor >= .50 iki ailede) 3 turdur geçilemedi (date .3408);
   Round4 prereg gerekli; rolejepa date rolece_final'in altında (-.0139).
-- Subagent provider `opendesign/deepseek-v4.1-flash-1214` bakiye hatası
-  (`insufficient_balance`) -> audit'ler doğrudan (lead agent) deterministik.
+- Subagent'lar artık parent OpenCode modelini miras alıyor (model parametresi
+  verilmiyor); eski OpenDesign `insufficient_balance` engeli kalktı, audit'ler
+  gerektiğinde subagent ile paralelleştirilebilir.
 - Disk C: ~118.6GB boş; scratch_corpus_v6 upload aktif (remote `tokens.bin`
   7.4/12.0GB at 20:06; log 0 byte buffered); ARCHIVE_OK sonrası lokal silinecek
   (`tmp/archive_scratch_v6_2026-12-23.log`).
-- Lium pod27 açık ($0.25/h, TTL 2h, setup sürüyor); iş bitince derhal destroy
-  edilmeli; bakiye $97.8403.
+- Lium pod27 açık ($0.25/h, TTL 2h); v404-v407 koşusu watcher ile sürüyor;
+  iş bitince derhal destroy edilmeli; bakiye $97.8403.
 - JEPA Round3 branch worktree'sinde manifest görünürde M kalıyor (SHA doğru
   `aa30e93...`); commit edilmedi, dosyaya dokunma.
 - Tüm streamft hidden testleri yeni test dosyalarıyla büyüyor; tam suite ~3-4 dk.
