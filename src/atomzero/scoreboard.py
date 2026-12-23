@@ -118,7 +118,7 @@ def parse_benchmark_summary(text) -> dict:
         raise ValueError("benchmark output must be text")
     try:
         data = json.loads(text)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):
         data = None
     if (isinstance(data, dict) and "passed" in data and "total" in data):
         return _pair(data["passed"], data["total"], "benchmark")

@@ -168,6 +168,8 @@ def render_skill(skill: dict, query: str, hits: list[dict],
               "previous": str(previous or "")}
     prompt = re.sub(r"\{(query|context|previous)\}",
                     lambda match: values[match.group(1)], prompt)
+    if isinstance(max_chars, int) and max_chars < 0:
+        return ""
     return prompt[:max_chars]
 
 

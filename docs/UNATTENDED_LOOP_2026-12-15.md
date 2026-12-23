@@ -1274,3 +1274,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`instruction_repair_int_value_overflow`) passed (1/1): **194/410**.
 (`memory_extractor_init_max_items_validation`) failed (0/1): **194/411**.
 (`weekly_reports_verify_nonfinite_size_overflow`) passed (1/1): **195/412**.
+(`briefing_undo_delete_task_tag_nonfinite_id_overflow`) failed (0/1): **195/413**.
+(`scoreboard_parse_benchmark_summary_deep_json_recursion`) passed (1/1): **196/413**.
+(`improvement_gate_fields_method_type_validation`) failed (0/1): **196/414**.
+(`skills_render_skill_negative_max_chars`) passed (1/1): **197/414**.

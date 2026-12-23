@@ -812,9 +812,10 @@ def _gate_fields(gate) -> dict:
         raise ValueError("gate.summary passed + failed must equal total")
     if passed != total:
         ok = False
-    method = str(gate.get("method") or "").strip()
-    if not method:
+    method = gate.get("method")
+    if not isinstance(method, str) or not method.strip():
         raise ValueError("gate.method is required")
+    method = method.strip()
     return {
         "gate_ok": ok,
         "gate_total": total,

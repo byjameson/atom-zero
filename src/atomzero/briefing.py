@@ -513,7 +513,7 @@ def undo_delete_task_tag(session_data: dict | None) -> dict:
             continue
         try:
             by_id[int(task.get("id"))] = task
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             continue
     restored = []
     already = []
@@ -524,7 +524,7 @@ def undo_delete_task_tag(session_data: dict | None) -> dict:
             continue
         try:
             task_id = int(entry.get("id"))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             continue
         task = by_id.get(task_id)
         if task is None:
