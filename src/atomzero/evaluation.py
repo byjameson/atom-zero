@@ -255,8 +255,10 @@ def verify_archive(entries) -> dict:
                 f"{where}: content key(s) not allowed: " + ", ".join(forbidden))
         if entry.get("version") != 1:
             errors.append(f"{where}: version must be 1")
-        if (not isinstance(entry.get("gate_id"), str)
-                or len(entry["gate_id"]) != 16):
+        gate_id = entry.get("gate_id")
+        if (not isinstance(gate_id, str)
+                or len(gate_id) != 16
+                or any(char not in "0123456789abcdef" for char in gate_id)):
             errors.append(f"{where}: invalid gate_id")
         if not isinstance(entry.get("checks"), list):
             errors.append(f"{where}: checks must be a list")

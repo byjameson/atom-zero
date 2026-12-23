@@ -1222,3 +1222,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`curiosity_propose_from_gaps_nonfinite_integer_args_overflow`) failed (0/1): **177/359**.
 (`hf_backend_normalize_messages_pair_none_content_literal`) failed (0/1): **177/360**.
 (`self_code_ast_code_findings_bare_except_missed`) failed (0/1): **177/361**.
+(`format_router_arith_multiple_expressions_first_match`) passed (1/1): **178/362**.
+(`calibrate_threshold_report_bool_threshold_coercion`) passed (1/1): **179/363**.
+(`evaluation_verify_archive_gate_id_non_hex`) failed (0/1): **179/364**.
+(`instruction_check_number_only_negative_integer_rejected`) passed (1/1): **180/365**.

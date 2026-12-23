@@ -59,17 +59,17 @@ def _arith(user_text: str) -> str | None:
     text = user_text
     for pattern, symbol in _WORD_OPS:
         text = pattern.sub(f" {symbol} ", text)
-    match = None
+    matches = []
     for candidate in _EXPR.finditer(text):
         left_value = int(candidate.group(1))
         right_value = int(candidate.group(3))
         if (candidate.group(2) == "-" and 1000 <= left_value <= 2999
                 and 1000 <= right_value <= 2999):
             continue  # a year range, not a subtraction
-        match = candidate
-        break
-    if match is None:
+        matches.append(candidate)
+    if len(matches) != 1:
         return None
+    match = matches[0]
     if (match.start() > 0
             and (text[match.start() - 1].isdigit()
                  or text[match.start() - 1] == ".")):

@@ -187,6 +187,8 @@ def threshold_report(scores, labels, mapping=None,
         raise ValueError("scores and labels must have equal length")
     if not scores:
         raise ValueError("at least one sample is required")
+    if isinstance(threshold, bool):
+        raise ValueError(f"invalid threshold: {threshold!r}")
     try:
         threshold = float(threshold)
     except (TypeError, ValueError):

@@ -165,7 +165,7 @@ def check_reply(row: dict, reply: str,
         return False, ("bad_json" if JSON_RE.search(text) else "no_json")
     if kind == "number_only":
         value = int(check["value"])
-        if not re.fullmatch(r"\d+", text):
+        if not re.fullmatch(r"-?\d+", text):
             return False, "not_number_only"
         return int(text) == value, f"got={text[:12]}"
     if kind == "starts_with":
