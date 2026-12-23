@@ -203,7 +203,7 @@ def _comparison_features(text: str) -> dict:
         "measures": sorted(measures),
         "dates": sorted(_dates(text)),
         "codes": sorted(_identifier_terms(text)),
-        "entities": sorted({entity.lower()
+        "entities": sorted({entity.lower().replace("\u0307", "")
                             for entity in extract_entities(text)}),
         "negated": bool(NEGATION_RE.search(text)),
     }

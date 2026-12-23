@@ -40,7 +40,8 @@ def _text(value, name: str, maximum: int, required: bool = True) -> str:
         raise ToolPlanError(f"{name} is required")
     if len(value) > maximum:
         raise ToolPlanError(f"{name} is too long (max {maximum} chars)")
-    if any(ord(ch) < 32 and ch not in "\n\t" for ch in value):
+    if any((ord(ch) < 32 and ch not in "\n\t") or ord(ch) == 127
+           for ch in value):
         raise ToolPlanError(f"{name} contains control characters")
     return value
 

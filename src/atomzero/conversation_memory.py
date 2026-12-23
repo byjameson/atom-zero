@@ -391,6 +391,9 @@ class ConversationMemory:
             return
         try:
             tags = self.classifier(text) or []
+            if isinstance(tags, (str, bytes)) or hasattr(tags, "items"):
+                return
+            tags = list(tags)
         except Exception:
             return
         for record_id in created:

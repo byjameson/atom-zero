@@ -1068,7 +1068,8 @@ class DocMemory:
         root = Path(path)
         if not root.is_dir():
             raise ValueError(f"not a directory: {root}")
-        prefix = _clean_collection_prefix(prefix or root.name)
+        prefix = _clean_collection_prefix(
+            prefix or root.name or root.resolve().name or "documents")
         pattern = "**/*" if recursive else "*"
         files = sorted(
             item for item in root.glob(pattern)

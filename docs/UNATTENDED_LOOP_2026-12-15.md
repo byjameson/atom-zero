@@ -1250,3 +1250,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`copy_tool_main_text_file_unicode_error`) failed (0/1): **187/387**.
 (`freshness_main_oversized_int_json`) failed (0/1): **187/388**.
 (`knowledge_gaps_load_oversized_int_json`) passed (1/1): **188/389**.
+(`doc_memory_sync_directory_dot_empty_prefix`) passed (1/1): **189/390**.
+(`conversation_memory_apply_classifier_malformed_return`) failed (0/1): **189/391**.
+(`claims_comparison_features_turkish_entity_fold`) failed (0/1): **189/392**.
+(`tool_planner_text_del_control_char`) passed (1/1): **190/393**.
