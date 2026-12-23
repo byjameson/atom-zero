@@ -293,7 +293,7 @@ def main(argv=None) -> int:
         else:
             raw = sys.stdin.read().lstrip("\ufeff")
             payload = json.loads(raw) if raw.strip() else []
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
 

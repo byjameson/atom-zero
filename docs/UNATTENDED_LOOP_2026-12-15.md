@@ -1246,3 +1246,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`priority_tags_json_value_error_fallback`) failed (0/1): **185/383**.
 (`scoreboard_validate_nonstring_entry_keys`) failed (0/1): **185/384**.
 (`research_queue_next_id_oversized_stored_id`) passed (1/1): **186/385**.
+(`doc_memory_extractive_summary_nonfinite_max_sentences`) passed (1/1): **187/386**.
+(`copy_tool_main_text_file_unicode_error`) failed (0/1): **187/387**.
+(`freshness_main_oversized_int_json`) failed (0/1): **187/388**.
+(`knowledge_gaps_load_oversized_int_json`) passed (1/1): **188/389**.

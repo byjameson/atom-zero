@@ -488,7 +488,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             from pathlib import Path
             text = Path(args.text_file).read_text(encoding="utf-8-sig")
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             print(f"error: could not read input file: {exc}", file=sys.stderr)
             return 2
     else:

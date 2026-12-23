@@ -467,7 +467,7 @@ def extractive_summary(chunks: list[str], max_sentences: int = 5,
     """
     try:
         max_sentences = int(max_sentences)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         max_sentences = 5
     max_sentences = max(1, min(max_sentences, 20))
     text = "\n".join(str(chunk) for chunk in chunks if str(chunk).strip())

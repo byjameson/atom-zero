@@ -51,7 +51,7 @@ class KnowledgeGapStore:
             return []
         try:
             data = json.loads(self.path.read_text(encoding="utf-8-sig"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError) as exc:
             raise KnowledgeGapError(
                 f"cannot read knowledge gaps: {exc}") from exc
         if not isinstance(data, list):
