@@ -635,8 +635,11 @@ def select_answer(prompt: str, candidates, unknown_patterns=None,
         return None, None, None, [False] * len(answers)
     kind, check = parsed
     row = {"type": kind, "check": check}
-    markers = tuple(unknown_markers or UNKNOWN_MARKERS)
-    patterns = tuple(unknown_patterns) if unknown_patterns else None
+    from atomzero.instruction_check import UNKNOWN_PATTERNS
+    markers = tuple(UNKNOWN_MARKERS if unknown_markers is None
+                    else unknown_markers)
+    patterns = (tuple(unknown_patterns)
+                if unknown_patterns is not None else UNKNOWN_PATTERNS)
     passed = []
     chosen = None
     for index, answer in enumerate(answers):

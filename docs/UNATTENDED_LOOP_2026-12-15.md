@@ -1266,3 +1266,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`answerability_numbers_multi_separator`) failed (0/1): **193/403**.
 (`instruction_verifier_one_sentence_numeric`) failed (0/1): **193/404**.
 (`jepa_sigreg_directions_shape_validation`) failed (0/1): **193/405**.
+(`instruction_verifier_select_answer_default_unknown_patterns`) failed (0/1): **193/406**.
+(`lora_state_dict_root_lora_linear`) failed (0/1): **193/407**.
+(`self_code_audit_tree_max_per_kind_type`) failed (0/1): **193/408**.
+(`briefing_plan_goal_nonfinite_max_steps`) failed (0/1): **193/409**.

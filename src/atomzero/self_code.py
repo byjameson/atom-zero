@@ -184,7 +184,8 @@ def audit_tree(root=".", max_per_kind=20) -> list[dict]:
     base = Path(root).expanduser().resolve()
     if not base.is_dir():
         raise ValueError(f"root is not a directory: {base}")
-    if max_per_kind < 1:
+    if (isinstance(max_per_kind, bool)
+            or not isinstance(max_per_kind, int) or max_per_kind < 1):
         raise ValueError("max_per_kind must be positive")
     findings: list[dict] = []
     seen = {kind: 0 for kind in (

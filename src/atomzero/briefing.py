@@ -1438,7 +1438,7 @@ def plan_goal(goal: str, docs, gaps=None, session_data: dict | None = None,
         raise ValueError("goal is too long (max 500 chars)")
     try:
         max_steps = max(1, min(int(max_steps), 6))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         max_steps = 3
     hits = docs.search(goal, k=6, diverse=True) if docs is not None else []
     context = []

@@ -425,7 +425,8 @@ def lora_parameters(model: nn.Module):
 
 def lora_state_dict(model: nn.Module) -> dict:
     return {k: v.detach().cpu() for k, v in model.state_dict().items()
-            if k.endswith(".A") or k.endswith(".B")
+            if k in ("A", "B")
+            or k.endswith(".A") or k.endswith(".B")
             or k.endswith("lora_A") or k.endswith("lora_B")
             or k.endswith("lora_bias_A") or k.endswith("lora_bias_B")}
 
