@@ -216,7 +216,8 @@ _SENTENCE_COUNT_RE = re.compile(
 
 
 def _parse_one_sentence(low: str) -> dict | None:
-    if _ONE_SENTENCE_RE.search(low):
+    if _ONE_SENTENCE_RE.search(low) or re.search(
+            r"\b1(?:-|\s+)sentence\b", low):
         return {"max_words": 35, "single_line": True}
     return None
 

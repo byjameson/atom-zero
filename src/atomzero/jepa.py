@@ -246,12 +246,13 @@ def sigreg(z: torch.Tensor, directions: torch.Tensor | None = None,
     """
     if z.dim() != 2:
         raise ValueError("z must be (N, dim)")
-    if z.shape[0] < 2:
-        return z.new_zeros(())
     if directions is None:
         directions = random_directions(z.shape[1]).to(z)
-    elif directions.shape[1] != z.shape[1]:
+    elif (not torch.is_tensor(directions) or directions.dim() != 2
+          or directions.shape[1] != z.shape[1]):
         raise ValueError("directions must be (M, dim)")
+    if z.shape[0] < 2:
+        return z.new_zeros(())
     x = z @ directions.T
     t = torch.linspace(0.0, float(t_max), int(knots),
                       device=z.device, dtype=z.dtype)

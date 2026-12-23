@@ -83,7 +83,7 @@ def _names(text: str) -> set[str]:
 
 
 def _numbers(text: str) -> set[str]:
-    return set(NUMBER_RE.findall(str(text or "")))
+    return set(re.findall(r"\b\d+(?:[.,]\d+)*\b", str(text or "")))
 
 
 def _dates(text: str) -> set[str]:

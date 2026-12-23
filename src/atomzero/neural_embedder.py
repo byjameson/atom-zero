@@ -107,7 +107,7 @@ class NeuralReranker:
         ranked = sorted(enumerate(hits),
                         key=lambda item: (-scores[item[0]], item[0]))
         output = []
-        for index, hit in ranked[:k]:
+        for index, hit in ranked[:max(0, k) if k is not None else None]:
             item = dict(hit)
             item["neural_score"] = float(scores[index])
             output.append(item)

@@ -1262,3 +1262,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`lora_parameters_non_lora_trainable`) failed (0/1): **192/399**.
 (`defect_scan_group_reads_multiarg`) failed (0/1): **192/400**.
 (`audit_summarize_results_error_ok`) passed (1/1): **193/401**.
+(`neural_reranker_rerank_negative_k`) failed (0/1): **193/402**.
+(`answerability_numbers_multi_separator`) failed (0/1): **193/403**.
+(`instruction_verifier_one_sentence_numeric`) failed (0/1): **193/404**.
+(`jepa_sigreg_directions_shape_validation`) failed (0/1): **193/405**.
