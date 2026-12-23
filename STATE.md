@@ -16,12 +16,10 @@
   v398 PASS, v396/v397/v399 FAIL; hidden 46; targeted 63/106/90/65; gate tally
   **184/377**). Önceki: `567f1f23` (STATE), `7295380a` (v396-v399 paket, base
   `69fd98de`). Cava audit 59 tamamlandı; sıradaki audit 60 (v400-v403).
-- Parent repo (streamft) son commit: `d81947e` (audit 42: 35 hidden passed;
-  tüm streamft **1565 passed** in 266s). RESULT_STREAMFT_AUDIT42 atom doc.
-  Streamft audit 43 doğrudan (subagent `insufficient_balance`) hazırlanıyor:
-  3 hidden test dosyası yazıldı (17/12/14 test: checkpoint nonfinite, lm_resume
-  bytes overflow, autotune config validation); reference patch + mirror
-  doğrulaması sıradaki.
+- Parent repo (streamft) son commit: `264a675` (audit 43: 43 hidden passed; tüm
+  streamft **1608 passed** in 144.65s; RESULT_STREAMFT_AUDIT43 atom doc).
+  Audit 42 öncesi `d81947e`. Audit 43 doğrudan (subagent
+  `insufficient_balance`) tamamlandı.
 - Full suite (v395 closure sonrası): **5702 passed in 889.52s**
   (`tmp/full_tests_after_v395.log`, 0 failed); v396-v399 sonrası henüz koşulmadı.
 - JEPA Round1: **NO-GO** (G1/G2/G3 false; dense .124/.017, ezber).
@@ -51,8 +49,10 @@
   dosya; hidden 46 passed; targeted 63/106/90/65 passed; ledger **184/377**.
 - Pod25 destroy (13m ~$0.07, bakiye $97.9343, `lium ps` boş); koşu 1/4 PASS
   (`tmp/unattended_v396_399.json`, wall 430.7s).
-- Streamft audit 43 hidden testleri yazıldı (17/12/14) temp
-  `streamft_audit43/hidden_{1,2,3}.py`; patch + mirror doğrulaması sıradaki.
+- Streamft audit 43 entegre (`264a675`): 3 fix (checkpoint nonfinite alanlar,
+  lm_resume bytes overflow, autotune config validation); hidden 43 passed;
+  base→fixed 25 fail→43 pass; probe 12/12; targeted 430; tüm streamft
+  **1608 passed** in 144.65s; RESULT_STREAMFT_AUDIT43 atom doc + commit.
 - JEPA Round3 9/12 tamamlandı (rolece_dense s2, rolece_final s2, tokenlm s2
   çalışıyor); aggregate bitince.
 - Cava audit 59 tamamlandı; v396-v399 paketlendi + validate ok x4 (`7295380a`,
@@ -66,13 +66,16 @@
 - Disk temizliği: Qwen2.5-* (~73GB) + büyük HF cache repoları (~23GB) silindi;
   scratch_corpus_v6 Storage Box'a arka planda yükleniyor (doğrulama sonrası
   lokal silinecek).
+- Streamft audit 43 entegre (`264a675`): 3 fix (checkpoint nonfinite,
+  lm_resume bytes overflow, autotune config validation), hidden 43 passed;
+  base→fixed 25 fail→43 pass; probe 12/12; targeted 430; tüm streamft
+  **1608 passed** in 144.65s; atom RESULT doc yazıldı.
 - Streamft audit 42 entegre (`d81947e`, 35 hidden, tüm streamft 1565 passed).
 
 ## Sıradaki adımlar
-1. Streamft audit 43: 3 reference patch yaz, fixed mirror kur, base→fixed
-   hidden doğrula + probe DEFECT_PRESENT→FIXED + targeted existing testler;
-   parent'a explicit-path uygula, hidden'ları `tests/test_streamft_audit43_*.py`
-   yap, tüm streamft suite + atom RESULT doc + commit.
+1. Streamft audit 44: yeni 3 deterministic defect üret (subagent bakiye
+   engeli sürüyor), hidden+patch yaz, mirror doğrula, parent'a entegre et;
+   atom RESULT doc + commit.
 2. Cava audit 60 (v400-v403) üret+paketle+validate+commit (subagent bakiye
    engeli sürerse doğrudan deterministik audit).
 3. JEPA Round3 12/12 bitince aggregate (`jepa_applied_round3_wt`); sonucu
@@ -98,11 +101,12 @@
   `docs/RESULT_STREAMFT_AUDIT41/42_2026-12-23.md`,
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V360..V399.md`,
   `docs/UNATTENDED_LOOP_2026-12-15.md`, `src/atomzero/*`, yeni hidden testler.
-- Parent: `streamft/*.py`, `tests/test_streamft_audit36..42_*.py`
-  (`1fee271`, `d81947e`).
+- Parent: `streamft/*.py`, `tests/test_streamft_audit36..43_*.py`
+  (`1fee271`, `d81947e`, `264a675`).
 - JEPA branch: `docs/JEPA_APPLIED_ROUND{1,2,3}*.md`, Round1/2 results.
 
 ## Test/doğrulama komutları ve son sonuçlar
+- Streamft audit 43 hidden 43 passed; tüm streamft **1608 passed** in 144.65s.
 - Streamft: audit 42 hidden 35 passed; tüm streamft **1565 passed** in 265.67s.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
