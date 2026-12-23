@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-23 20:03.
+> Son güncelleme: 2026-12-23 20:07.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + Streamft + JEPA)
@@ -36,8 +36,12 @@
   içerdiği için strict region semantiği reddetti (`lines region outside
   function` / `region block must contain statements, not a full
   function/class`); diff 0. Ders: audit 61'de selector body-only (def hariç).
-- Lium: pod26 `brave-hawk-7a` destroy edildi (23m ~$0.10, $0.25/h; `lium ps`
-  boş; bakiye **$97.84032384296104**). v400-v403 koşusu 0/4 PASS, wall 394.8s
+- Lium: pod26 `brave-hawk-7a` destroy edildi (23m ~$0.10, $0.25/h; bakiye
+  **$97.84032384296104**). Pod27 `golden-orbit-b0` (id
+  `213bced0-5c60-40c1-abc3-e17528576b6c`, $0.25/h, SSH `105.30.48.146:20031`)
+  açıldı (20:05); `server.py`/`setup.sh` yüklendi, setup arka planda (pip/HF
+  indirme). v404-v407 koşusu setup bitince başlayacak; sonrasında destroy.
+  v400-v403 koşusu 0/4 PASS, wall 394.8s
   (`tmp/unattended_v400_403.json`, stopped_reason too-many-failures).
 - JEPA Round1/2/3: **hepsi NO-GO**; Round3 (`research/jepa-applied-round3`
   head `36121ec9`, main doc `77d7eb0a`): 12/12 koşu bitti, G0/G2/G3/G4 true,
@@ -45,9 +49,10 @@
   (arith/date): dense .6602/.3408, rolejepa .6870/.4333, rolece .4472/.4472,
   tokenlm .0324/.0389. G2 yalnız combined gap .1130 ile geçti (date farkı
   -.0139); frozen eval SHA `1d54792e...` korundu; `src/atomzero` dokunulmadı.
-- Disk temizliği 2026-12-23: C: boş ~118.6GB; scratch_corpus_v6 Storage Box'a
-  yükleme sürüyor (log hâlâ 0 byte, `tokens.bin` tamamlanınca satır basılıyor);
-  doğrulama sonrası lokal silinecek. BOINC yok.
+- Disk temizliği 2026-12-23: C: boş ~118.6GB; scratch_corpus_v6 Storage Box
+  upload aktif: remote `tokens.bin` 7,400,325,120 / 12,000,007,500 byte
+  (20:06), `manifest.json` 1743 byte; log tamponlu 0 byte; `ARCHIVE_OK`
+  doğrulaması sonrası lokal kopya silinecek. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
 - Full suite v400-v403 closure sonrası: **5801 passed in 752.69s**
@@ -137,9 +142,11 @@
   Round4 prereg gerekli; rolejepa date rolece_final'in altında (-.0139).
 - Subagent provider `opendesign/deepseek-v4.1-flash-1214` bakiye hatası
   (`insufficient_balance`) -> audit'ler doğrudan (lead agent) deterministik.
-- Disk C: ~118.6GB boş; scratch_corpus_v6 upload log hâlâ 0 byte (`tokens.bin`
-  tamamlanınca satır basılıyor); ARCHIVE_OK sonrası lokal silinecek
+- Disk C: ~118.6GB boş; scratch_corpus_v6 upload aktif (remote `tokens.bin`
+  7.4/12.0GB at 20:06; log 0 byte buffered); ARCHIVE_OK sonrası lokal silinecek
   (`tmp/archive_scratch_v6_2026-12-23.log`).
+- Lium pod27 açık ($0.25/h, TTL 2h, setup sürüyor); iş bitince derhal destroy
+  edilmeli; bakiye $97.8403.
 - JEPA Round3 branch worktree'sinde manifest görünürde M kalıyor (SHA doğru
   `aa30e93...`); commit edilmedi, dosyaya dokunma.
 - Tüm streamft hidden testleri yeni test dosyalarıyla büyüyor; tam suite ~3-4 dk.
