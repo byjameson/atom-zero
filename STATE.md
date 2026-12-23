@@ -18,7 +18,8 @@
 - Parent repo (streamft) son commit: `a29b033` (audit 38: 55 hidden passed;
   tüm streamft **1430 passed** in 193s). RESULT_STREAMFT_AUDIT38 atom doc.
   Streamft audit 39 arka planda.
-- Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
+- Full suite (v375 closure sonrası): **5499 passed in 903s**
+  (`tmp/full_tests_after_v375.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval: noninterference ok, latency FAILED.
   `docs/JEPA_APPLIED_ROUND1.md`; branch `e218204b`.
@@ -104,7 +105,7 @@
 - v360-v379 paketleri validate ok x4.
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
 - Applied Round2: aggregate NO-GO (G1 false: dense .4231/.1195; G0/G2/G3/G4 true).
-- Full suite: son doğrulanmış 5270 passed in 1042s (v351 sonrası).
+- Full suite: **5499 passed in 903.12s** (v375 closure sonrası, 0 failed).
 
 ## Bilinen hatalar/riskler
 - Applied Round1 NO-GO; Round2 train-only augmentation ile ezberi kırmayı test ediyor.
