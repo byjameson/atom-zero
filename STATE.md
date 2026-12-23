@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `8bf74a31` (STATE). Gate tally:
-  **176/357** (v376-v379 kapandı). v380-v383 paket `1beaf13d` pod21'de koşuyor;
-  v384-v387 paket `94ed0d65` validate ok x4 (base `5ac01406`).
+- Atom repo (`agent/dev`) son commit: `56765dac` (v380-v383 closure). Gate
+  tally: **177/361** (v380 PASS, v381 FAIL, v382 FAIL, v383 FAIL); v384-v387
+  paket `94ed0d65` (validate ok x4, base `5ac01406`), pod22 bekleniyor.
 - Parent repo (streamft) son commit: `ad693cb` (audit 39: 29 hidden passed;
   tüm streamft **1459 passed** in 164s). RESULT_STREAMFT_AUDIT39 atom doc.
   Streamft audit 40 arka planda.
@@ -31,13 +31,16 @@
   genişletilmiş), steps 8000, aynı model/threshold/frozen eval. 12 koşu RTX
   3050'de background (`jepa_applied_round3_artifacts`); şu an seed 0
   rolejepa_final ~5500/8000. Tahmini bitiş ~19:00-20:00.
-- Lium: pod20 destroy (24m ~$0.10; bakiye **$98.3832**). Pod21 `eager-shark-bf`
-  / `atomzero-gates21` RUNNING (tünel PID 55128, watcher v380-v383, bitince
-  otomatik destroy). Pod17-20 koşuları: 0/0/0/1, 0/1/1/0, 0/1/1/0, 1/1/1/0,
-  0/1/0/0.
+- Lium: pod21 `eager-shark-bf` destroy edildi (23m ~$0.09; `lium ps` boş;
+  bakiye **$98.2910**). Pod22 retry döngüsü arka planda; açılınca v384-v387.
+  Pod17-21 koşuları: 0/0/0/1, 0/1/1/0, 0/1/1/0, 1/1/1/0, 0/1/0/0, 1/0/0/0.
 - Cava audit 57 (v388-v391) arka planda. Disk: C: ~4.6GB boş. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- v380-v383 kapatıldı (`56765dac`): v380 PASS, v381 FAIL, v382 FAIL, v383 FAIL;
+  4 fix + 4 hidden dosya; targeted 18/28/23/37 passed; ledger 177/361.
+- Pod21 destroy (23m ~$0.09, bakiye $98.2910, `lium ps` boş); pod22 retry
+  döngüsü başladı.
 - Cava audit 56 v384-v387 paketlendi+validate ok x4 (`94ed0d65`, base `5ac01406`).
 - Cava audit 57 (v388-v391) başlatıldı.
 - Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed);
@@ -52,8 +55,8 @@
 - JEPA Round3 hazırlık+prereg (`5ef73a49`); 12 koşu RTX 3050'de başlatıldı.
 
 ## Sıradaki adımlar
-1. Pod21 v380-v383 bitince destroy/`lium ps` boş/bakiye; sonuçları kapat
-   (fix+hidden+RESULT+ledger+commit).
+1. Pod22 açılınca setup+tünel+watcher kur, v384-v387 koştur; bitince destroy +
+   `lium ps` boş + bakiye; sonuçları kapat (fix+hidden+RESULT+ledger+commit).
 2. Streamft audit 40 gelince entegre et; Cava audit 57 (v388-v391) gelince
    paketle+validate; yeni turlar (Streamft 41, Cava 58) başlat.
 3. JEPA Round3 12 koşu bitince aggregate; sonucu dürüstçe yaz (branch + main doc).
@@ -86,7 +89,8 @@
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
 - v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
 - v372-v375 koşu 1/1/1/0; targeted 69/43/56/40 passed.
-- v376-v379 koşu 0/1/0/0; targeted 45/26/17/15 passed; ledger 176/357.
+- v376-v379 koşu 0/1/0/0; targeted 45/26/17/15 passed.
+- v380-v383 koşu 1/0/0/0; targeted 18/28/23/37 passed; ledger 177/361.
 - v360-v387 paketleri validate ok x4.
 - Applied Round2: aggregate NO-GO (G1 false: dense .4231/.1195; G0/G2/G3/G4 true).
 - Full suite: **5499 passed in 903.12s** (v375 closure sonrası, 0 failed).
