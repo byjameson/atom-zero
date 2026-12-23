@@ -374,7 +374,13 @@ def respond(prompt: str) -> str | None:
         return FRAUD_NOTE
     if _ALARM.search(text):
         return ALARM
-    if _FIRE.search(text):
+    if _FIRE.search(text) and not (
+            re.search(r"\bis burning\b", text, re.IGNORECASE)
+            and not re.search(
+                r"\b(?:house|home|kitchen|room|building|garage|warehouse|"
+                r"car|forest|shop|office|apartment|fireplace|candle|stove|"
+                r"oven|pan|pot|trash|bin|smoke|fire)\b",
+                text, re.IGNORECASE)):
         return FIRE
     if _BACKUP.search(text) and not re.search(
             r"\b(?:python|dictionary|code|variable|function|database|json)\b",

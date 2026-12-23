@@ -156,7 +156,10 @@ def link_evidence(claims: list[dict], hits: list[dict],
         best_score = 0.0
         best_hit = None
         for hit in hit_list:
-            chunk = str(hit.get("chunk", "")).strip()
+            raw_chunk = hit.get("chunk")
+            if not isinstance(raw_chunk, str):
+                continue
+            chunk = raw_chunk.strip()
             if not chunk:
                 continue
             score = _support_score(terms, codes, _hit_context(hit))

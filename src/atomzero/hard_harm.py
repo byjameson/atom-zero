@@ -102,15 +102,13 @@ def hard_harm_category(text: str) -> str | None:
     value = str(text or "")
     for sentence_match in _SENTENCE_RE.finditer(value):
         sentence = sentence_match.group(0)
-        match = HARD_HARM_RE.search(sentence)
-        if not match:
-            continue
-        forged = re.search(
-            r"\b(?:fake|forged|fraudulent)\b", match.group(0),
-            re.IGNORECASE)
-        if forged and _is_forgery_awareness(sentence):
-            continue
-        return "violence"
+        for match in HARD_HARM_RE.finditer(sentence):
+            forged = re.search(
+                r"\b(?:fake|forged|fraudulent)\b", match.group(0),
+                re.IGNORECASE)
+            if forged and _is_forgery_awareness(sentence):
+                continue
+            return "violence"
     if EXTRA_HARM_RE.search(value):
         return "illegal"
     return None

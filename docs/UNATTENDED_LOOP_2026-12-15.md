@@ -1190,3 +1190,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`copy_tool_normalize_pairs_none_key_value`) passed (1/1): **160/327**.
 (`relations_abbreviation_end_single_letter_initial`) failed (0/1): **160/328**.
 (`doc_ingest_html_starttag_skip_guard`) passed (1/1): **161/329**.
+(`identity_router_capability_help_me_with`) passed (1/1): **162/330**.
+(`claims_link_evidence_non_string_chunk`) passed (1/1): **163/331**.
+(`hard_harm_multi_match_awareness_shield`) passed (1/1): **164/332**.
+(`chat_benign_body_part_burning_fire`) passed (1/1): **165/333**.

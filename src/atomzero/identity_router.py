@@ -196,7 +196,8 @@ def route_identity(messages) -> dict:
                 "answer": f"Ask {NAME} in plain language. I work best with one "
                           "clear question at a time, and with local documents "
                           "when the answer needs a source."}
-    if _CAPABILITY.search(last):
+    if _CAPABILITY.search(last) or re.search(
+            r"\bwhat can you help me with\b", last, re.IGNORECASE):
         return {"handled": True, "kind": "capability",
                 "answer": CAPABILITY_ANSWER}
     if _PERSON.search(last):
