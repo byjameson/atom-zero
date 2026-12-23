@@ -12,10 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `a82195ee` (v408-v411 audit-62 paketi,
-  validate ok x4, base `f5163c74`). Önceki: `29042cf1` (JEPA Round3 train/dev
-  diagnosis doc), `f5163c74` (STATE), `6ca82679` (STATE), `73a002f2` (Streamft
-  audit45 doc), `57cd4f04` (v404-v407 closure).
+- Atom repo (`agent/dev`) son commit: `0f676202` (JEPA Round4 design doc;
+  not frozen). Önceki: `81a7de3d` (STATE), `a82195ee` (v408-v411 audit-62
+  paketi, validate ok x4, base `f5163c74`), `29042cf1` (JEPA Round3 diagnosis).
 - Full suite v404-v407 closure sonrası: **5852 passed in 861.50s**
   (`tmp/full_tests_after_v407.log`, exit 0, 0 failed).
 - Parent repo (streamft) son commit: `17b665b` (audit 45: 34 hidden passed; tüm
@@ -57,7 +56,10 @@
   temp `jepa_round4_diag.py/json`, frozen eval yüklenmedi): dense dev arith
   .625-.672 / date .297-.400; aug_fit arith .733-.800 / date .425-.558;
   date hatalarının %57-68'i same_month_wrong_day -> underfitting, capacity/
-  optimization ana kaldıraç; Round4 prereg gerekli.
+  optimization ana kaldıraç.
+- JEPA Round4 design (`docs/JEPA_ROUND4_DESIGN_2026-12-23.md`, `0f676202`, henüz
+  frozen değil): önerilen C1b `dim=128, steps=16000`, aynı veri/eval/gates;
+  tahmini 9.1-10.2h 12 koşu; G1 hâlâ riskli, G2 kırılgan.
 - Disk temizliği 2026-12-23: C: boş ~118.5GB; scratch_corpus_v6 Storage Box
   upload aktif (son ölçüm 20:06: remote `tokens.bin` 7.4/12.0GB; log buffered);
   `ARCHIVE_OK` sonrası lokal silinecek. BOINC yok.
@@ -116,6 +118,7 @@
 
 ## Değişen dosyalar (son commit'ler)
 - Atom: `STATE.md`, `AGENTS.md`, `docs/JEPA_APPLIED_ROUND3*.md`,
+  `docs/JEPA_ROUND4_DESIGN_2026-12-23.md`,
   `docs/RESULT_CAVA_AGENT_SELFMAINT_V400..V407.md`,
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V404..V411.md`,
   `docs/RESULT_STREAMFT_AUDIT44/45_2026-12-23.md`,
