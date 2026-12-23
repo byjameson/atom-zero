@@ -16,8 +16,8 @@
   tally: **167/337**; v356-v359 kapandı (`a042a2ca`); v360-v363 paket
   `4dd7a16a`, v364-v367 paket `b6991613` (validate ok x4, base `a38a1326`).
 - Parent repo (streamft) son commit: `e4a5ab0` (audit 36: 27 hidden passed;
-  tüm streamft ilk koşu 1342 passed + 1 transient verify_server fail,
-  rerun arka planda `streamft36_full_rerun.log`). RESULT_STREAMFT_AUDIT36 doc.
+  tüm streamft ilk koşu 1342 passed + 1 transient verify_server fail; temiz
+  rerun **1343 passed** in 151s). RESULT_STREAMFT_AUDIT36 doc.
 - Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval: noninterference ok, latency FAILED.
@@ -79,8 +79,8 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND1.md`, Round1 results (`e218204b`).
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 36 hidden 27 passed; tüm streamft 1342 passed + 1 transient
-  fail (verify_server 13/13 rerun); rerun arka planda.
+- Streamft: audit 36 hidden 27 passed; tüm streamft temiz rerun **1343 passed**
+  in 151.32s (ilk koşuda 1 transient verify_server fail, tek başına 13/13).
 - v356-v359 validate ok x4; koşu 0/1/0/1; targeted 81/70/59/76 passed.
 - v360-v363 ve v364-v367 validate ok x4 (base `a7b987b9` / `a38a1326`).
 - Applied Round1: aggregate NO-GO; product_eval noninterference ok, latency fail.
