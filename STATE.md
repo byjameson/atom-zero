@@ -15,9 +15,9 @@
 - Atom repo (`agent/dev`) son commit: `c33946fc` (v360-v363 closure). Gate
   tally: **168/341** (v360 FAIL, v361 FAIL, v362 FAIL, v363 PASS); v364-v367
   paket `b6991613` (validate ok x4, base `a38a1326`), pod17'de koşuyor.
-- Parent repo (streamft) son commit: `e4a5ab0` (audit 36: 27 hidden passed;
-  tüm streamft ilk koşu 1342 passed + 1 transient verify_server fail; temiz
-  rerun **1343 passed** in 151s). RESULT_STREAMFT_AUDIT36 doc.
+- Parent repo (streamft) son commit: `e66acf9` (audit 37: 32 hidden passed;
+  tüm streamft **1375 passed** in 172s). RESULT_STREAMFT_AUDIT37 atom doc
+  `4fa88f08`. Streamft audit 38 arka planda.
 - Full suite v351 sonrası: **5270 passed in 1042s** (`tmp/full_tests_after_v351.log`).
 - Applied JEPA Round1: 12/12 koşu tamamlandı, aggregate **NO-GO** (G0 true,
   G1/G2/G3 false, G4 true). Product eval: noninterference ok, latency FAILED.
@@ -39,9 +39,11 @@
 ## Son yapılanlar (son 10 madde)
 - v360-v363 kapatıldı (`c33946fc`): v360 FAIL, v361 FAIL, v362 FAIL, v363 PASS;
   fix'ler + 4 hidden dosya; targeted 57/31/87/25 passed; ledger 168/341.
-- Streamft audit 37 entegrasyonu: patch'ler uygulandı, 32 hidden passed; tam
-  streamft suite arka planda (`streamft37_full.log`), commit bekliyor.
-- Pod17 v360-v363 koşusu tamam (0/0/0/1), v364-v367 başladı.
+- Streamft audit 37 entegre (`e66acf9`): cli masked eval restore,
+  spiking_server falsy messages validation, autotune tied-head GPU flag;
+  32 hidden passed, tüm streamft 1375 passed; RESULT + Streamft 38 başlatıldı.
+- Pod17 v360-v363 tamam (0/0/0/1); v364-v367 koşuyor (v364 FAIL, v365 PASS,
+  v366 PASS, v367 sırada).
 - Cava audit 50 v360-v363 paket+validate ok x4 (`4dd7a16a`).
 - Cava audit 51 v364-v367 paket+validate ok x4 (`b6991613`, base `a38a1326`).
 - Streamft audit 36 entegre (`e4a5ab0`): spiking query_color_copy guard,
