@@ -171,7 +171,7 @@ def _ast_code_findings(rel: str, source: str, is_test: bool = False):
                 names = {handler.id}
             else:
                 names = set()
-            if names & _BROAD_EXCEPTIONS:
+            if handler is None or names & _BROAD_EXCEPTIONS:
                 findings.append(_finding(
                     "broad_exception", "medium", rel, node.lineno,
                     "broad exception may hide a failure; narrow or re-raise",

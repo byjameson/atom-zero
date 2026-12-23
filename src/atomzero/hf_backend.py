@@ -60,7 +60,8 @@ def normalize_messages(messages) -> list[dict]:
             if content:
                 out.append({"role": role, "content": content})
         elif isinstance(item, (tuple, list)) and len(item) == 2:
-            content = str(item[1]).strip()
+            raw = item[1]
+            content = ("" if raw is None else str(raw)).strip()
             if content:
                 out.append({"role": str(item[0]), "content": content})
     return out

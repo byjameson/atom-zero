@@ -1218,3 +1218,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`hungry_teacher_questions_nonfinite_count_overflow`) passed (1/1): **176/355**.
 (`aisc_coverage_report_nonfinite_calibration_overflow`) failed (0/1): **176/356**.
 (`neural_reranker_init_nonfinite_bound_overflow`) failed (0/1): **176/357**.
+(`timeline_extract_timeline_nonfinite_limit_overflow`) passed (1/1): **177/358**.
+(`curiosity_propose_from_gaps_nonfinite_integer_args_overflow`) failed (0/1): **177/359**.
+(`hf_backend_normalize_messages_pair_none_content_literal`) failed (0/1): **177/360**.
+(`self_code_ast_code_findings_bare_except_missed`) failed (0/1): **177/361**.

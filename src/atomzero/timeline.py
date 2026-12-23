@@ -52,7 +52,7 @@ def extract_timeline(docs, source: str = "", source_prefix: str = "",
             raise ValueError(f"{label} contains control characters")
     try:
         limit = max(1, min(int(limit), 500))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         limit = 100
 
     events = []

@@ -28,7 +28,7 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
         limit = max(0, min(limit, 10))
         min_count = max(1, int(min_count))
         pages = int(pages)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise CuriosityError("limit/min_count/pages must be integers") from exc
     if not 1 <= pages <= 5:
         raise CuriosityError("pages must be between 1 and 5")
