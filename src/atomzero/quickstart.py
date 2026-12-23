@@ -82,7 +82,9 @@ def ensure_hf_model(spec: str, download: bool = True) -> Path:
                 f"{path} is not a Hugging Face model directory "
                 "(config.json missing)")
         return path
-    if spec.count("/") != 1:
+    parts = spec.split("/")
+    if (len(parts) != 2 or any(not part for part in parts)
+            or any(ch.isspace() for part in parts for ch in part)):
         raise ValueError(
             "--hf-model must be a local directory or owner/name")
     if not download:

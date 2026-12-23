@@ -220,7 +220,11 @@ def fit_linear_map(source: torch.Tensor, target: torch.Tensor,
         raise ValueError("source and target must have the same rows")
     if source.shape[0] == 0:
         raise ValueError("at least one pair is required")
-    if ridge < 0:
+    if (isinstance(ridge, bool)
+            or not isinstance(ridge, (int, float))
+            or ridge != ridge
+            or ridge in (float("inf"), float("-inf"))
+            or ridge < 0):
         raise ValueError("ridge must be >= 0")
     x = source.to(torch.float64)
     y = target.to(torch.float64)

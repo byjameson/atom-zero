@@ -689,6 +689,11 @@ def run_loop(
         result["scoreboard"] = runs
         result["trend"] = trend
     if ledger_path:
+        from atomzero.improvement import verify_ledger
+        ledger_report = verify_ledger(ledger)
+        if not ledger_report["ok"]:
+            raise ValueError(
+                "invalid ledger: " + "; ".join(ledger_report["errors"]))
         path = Path(ledger_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(

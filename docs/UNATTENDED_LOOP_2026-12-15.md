@@ -1198,3 +1198,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`citation_gate_filter_huge_int_score_overflow`) passed (1/1): **166/335**.
 (`accepted_tools_provenance_type_validation`) failed (0/1): **166/336**.
 (`skills_max_chunks_strict_integer`) passed (1/1): **167/337**.
+(`self_improve_invalid_ledger_rewrite`) failed (0/1): **167/338**.
+(`quickstart_malformed_hf_spec`) failed (0/1): **167/339**.
+(`jepa_fit_linear_map_ridge_validation`) failed (0/1): **167/340**.
+(`growth_report_load_json_invalid_utf8`) passed (1/1): **168/341**.

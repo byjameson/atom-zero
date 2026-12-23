@@ -50,7 +50,7 @@ def _load_json(path: str) -> dict:
         raw = sys.stdin.read().lstrip("\ufeff")
     else:
         raw = Path(path).expanduser().read_text(
-            encoding="utf-8-sig", errors="replace")
+            encoding="utf-8-sig")
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as exc:
