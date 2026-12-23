@@ -15,9 +15,9 @@
 - Atom repo (`agent/dev`) son commit: `56765dac` (v380-v383 closure). Gate
   tally: **177/361** (v380 PASS, v381 FAIL, v382 FAIL, v383 FAIL); v384-v387
   paket `94ed0d65` (validate ok x4, base `5ac01406`), pod22 bekleniyor.
-- Parent repo (streamft) son commit: `ad693cb` (audit 39: 29 hidden passed;
-  tüm streamft **1459 passed** in 164s). RESULT_STREAMFT_AUDIT39 atom doc.
-  Streamft audit 40 arka planda.
+- Parent repo (streamft) son commit: `6bc70fc` (audit 40: 36 hidden passed;
+  tüm streamft **1495 passed** in 137s). RESULT_STREAMFT_AUDIT40 atom doc.
+  Streamft audit 41 arka planda.
 - Full suite (v375 closure sonrası): **5499 passed in 903s**
   (`tmp/full_tests_after_v375.log`).
 - JEPA Round1: **NO-GO** (G1/G2/G3 false; dense .124/.017, ezber).
@@ -43,8 +43,9 @@
   döngüsü başladı.
 - Cava audit 56 v384-v387 paketlendi+validate ok x4 (`94ed0d65`, base `5ac01406`).
 - Cava audit 57 (v388-v391) başlatıldı.
-- Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed);
-  Streamft audit 40 başlatıldı.
+- Streamft audit 40 entegre (`6bc70fc`, 36 hidden, tüm streamft 1495 passed);
+  Streamft audit 41 başlatıldı.
+- Streamft audit 39 entegre (`ad693cb`, 29 hidden, tüm streamft 1459 passed).
 - Streamft audit 38 entegre (`a29b033`, 55 hidden, tüm streamft 1430 passed).
 - v376-v379 kapatıldı (`a4264712`): 0/1/0/0; targeted 45/26/17/15 passed;
   ledger 176/357.
@@ -84,7 +85,7 @@
 - JEPA branch: `docs/JEPA_APPLIED_ROUND{1,2,3}*.md`, Round1/2 results.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Streamft: audit 39 hidden 29 passed; tüm streamft **1459 passed** in 164.27s.
+- Streamft: audit 40 hidden 36 passed; tüm streamft **1495 passed** in 136.93s.
 - v360-v363 koşu 0/0/0/1; targeted 57/31/87/25 passed.
 - v364-v367 koşu 0/1/1/0; targeted 39/64/67/29 passed.
 - v368-v371 koşu 0/1/1/0; targeted 77/31/60/44 passed.
