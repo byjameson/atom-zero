@@ -12,9 +12,9 @@
   Yerel-only repo: push/PR/paylaşım yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: `a4264712` (v376-v379 closure). Gate
-  tally: **176/357** (v376 FAIL, v377 PASS, v378 FAIL, v379 FAIL); v380-v383
-  paket `1beaf13d` (validate ok x4, base `6efe6f2a`), pod21 bekleniyor.
+- Atom repo (`agent/dev`) son commit: `94ed0d65` (v384-v387 paketleme). Gate
+  tally: **176/357** (v376-v379 kapandı); v380-v383 paket `1beaf13d` (pod21
+  koşuyor), v384-v387 paket `94ed0d65` (validate ok x4, base `5ac01406`).
 - Parent repo (streamft) son commit: `ad693cb` (audit 39: 29 hidden passed;
   tüm streamft **1459 passed** in 164s). RESULT_STREAMFT_AUDIT39 atom doc.
   Streamft audit 40 başlatılıyor.
