@@ -334,7 +334,7 @@ def _normalize_profile(data) -> dict:
         for key, value in prevalence.items():
             try:
                 number = float(value)
-            except (TypeError, ValueError) as exc:
+            except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(
                     f"answerability prevalence {key!r} must be a number"
                 ) from exc

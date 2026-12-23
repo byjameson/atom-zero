@@ -79,11 +79,10 @@ def _validate_skill(data, path: Path) -> dict:
     prompt = str(data.get("prompt") or "").strip()
     if not prompt:
         raise SkillError(f"{path.name}: prompt is required")
-    try:
-        max_chunks = max(1, min(int(data.get("max_chunks", 4)), 12))
-    except (TypeError, ValueError) as exc:
-        raise SkillError(
-            f"{path.name}: max_chunks must be an integer") from exc
+    raw_max_chunks = data.get("max_chunks", 4)
+    if isinstance(raw_max_chunks, bool) or not isinstance(raw_max_chunks, int):
+        raise SkillError(f"{path.name}: max_chunks must be an integer")
+    max_chunks = max(1, min(raw_max_chunks, 12))
     return {
         "name": name,
         "description": str(data.get("description") or "")[:300],

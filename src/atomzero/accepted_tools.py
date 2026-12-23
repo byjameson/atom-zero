@@ -99,9 +99,16 @@ def _compile(item: dict) -> dict:
     raw_version = item.get("version", 1)
     if isinstance(raw_version, bool) or not isinstance(raw_version, int):
         raise AcceptedToolError(f"{name}: version must be an integer")
+    raw_provenance = item.get("provenance")
+    if raw_provenance is None:
+        provenance = {}
+    elif not isinstance(raw_provenance, dict):
+        raise AcceptedToolError(f"{name}: provenance must be an object")
+    else:
+        provenance = dict(raw_provenance)
     return {"name": name, "function": function, "fn": fn,
             "version": raw_version,
-            "provenance": dict(item.get("provenance") or {})}
+            "provenance": provenance}
 
 
 def load_tools(path: str | Path | None = None) -> dict[str, dict]:

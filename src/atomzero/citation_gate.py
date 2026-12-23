@@ -190,7 +190,7 @@ class CitationGate:
             value = hit.get("rerank_score")
             try:
                 score = float(value)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 score = None
             if score is not None and not math.isfinite(score):
                 score = None

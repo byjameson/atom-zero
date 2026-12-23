@@ -1194,3 +1194,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`claims_link_evidence_non_string_chunk`) passed (1/1): **163/331**.
 (`hard_harm_multi_match_awareness_shield`) passed (1/1): **164/332**.
 (`chat_benign_body_part_burning_fire`) passed (1/1): **165/333**.
+(`answerability_prevalence_huge_int_overflow`) failed (0/1): **165/334**.
+(`citation_gate_filter_huge_int_score_overflow`) passed (1/1): **166/335**.
+(`accepted_tools_provenance_type_validation`) failed (0/1): **166/336**.
+(`skills_max_chunks_strict_integer`) passed (1/1): **167/337**.
