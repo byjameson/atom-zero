@@ -419,7 +419,8 @@ def count_lora_params(model: nn.Module) -> int:
 
 
 def lora_parameters(model: nn.Module):
-    return [p for p in model.parameters() if p.requires_grad]
+    names = _lora_parameter_names(model)
+    return [p for name, p in model.named_parameters() if name in names]
 
 
 def lora_state_dict(model: nn.Module) -> dict:

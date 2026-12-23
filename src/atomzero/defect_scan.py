@@ -87,12 +87,12 @@ def _group_reads(body: list[ast.stmt]) -> int:
             func = node.func
             if not isinstance(func, ast.Attribute) or func.attr != "group":
                 continue
-            args = node.args
-            if len(args) != 1 or not isinstance(args[0], ast.Constant):
-                continue
-            index = args[0].value
-            if isinstance(index, int) and index > highest:
-                highest = index
+            for arg in node.args:
+                if not isinstance(arg, ast.Constant):
+                    continue
+                index = arg.value
+                if isinstance(index, int) and index > highest:
+                    highest = index
     return highest
 
 

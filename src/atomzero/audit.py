@@ -74,7 +74,8 @@ def summarize_results(results: list[dict]) -> dict:
     """Toplu denetim sonuçlarını tek bir sayıya indirger."""
     total = len(results)
     errors = sum(1 for result in results if "error" in result)
-    passed = sum(1 for result in results if result.get("ok") is True)
+    passed = sum(1 for result in results
+                 if "error" not in result and result.get("ok") is True)
     failed = total - passed
     return {
         "total": total,

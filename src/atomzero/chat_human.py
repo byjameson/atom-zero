@@ -455,6 +455,8 @@ class ChatHuman:
         return False
 
     def retrieve(self, query: str, k: int = 5) -> list[str]:
+        if k <= 0:
+            return []
         query_tokens = _tokens(query)
         scored = []
         for fact in self.data["facts"]:

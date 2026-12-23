@@ -1258,3 +1258,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`answerability_years_drops_pre1900`) failed (0/1): **191/395**.
 (`jepa_sadl_supply_nan_demand_zero`) failed (0/1): **191/396**.
 (`instruction_repair_sentence_count_decimal_url`) failed (0/1): **191/397**.
+(`chat_human_retrieve_nonpositive_k`) passed (1/1): **192/398**.
+(`lora_parameters_non_lora_trainable`) failed (0/1): **192/399**.
+(`defect_scan_group_reads_multiarg`) failed (0/1): **192/400**.
+(`audit_summarize_results_error_ok`) passed (1/1): **193/401**.
