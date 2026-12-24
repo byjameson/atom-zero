@@ -122,7 +122,7 @@ def extract_relations(docs, entity: str = "", relation: str = "",
             + ", ".join(sorted(RELATION_NAMES)))
     try:
         limit = max(1, min(int(limit), 5000))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         limit = 100
 
     entity_key = _fold(entity)

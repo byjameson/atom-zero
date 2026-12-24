@@ -152,7 +152,10 @@ def format_audit(result: dict) -> str:
 
 def load_session_plan_runs(path: str | Path, limit: int = 20) -> list[dict]:
     """Read the bounded plan-run audit trail from a session memory file."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except RecursionError as exc:
+        raise ValueError("session memory is not valid JSON") from exc
     if not isinstance(data, dict):
         raise ValueError("session memory must be a JSON object")
     runs = data.get("plan_runs", [])

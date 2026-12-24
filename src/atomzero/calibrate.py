@@ -226,7 +226,7 @@ def recommend_threshold(scores, labels, mapping=None,
             raise ValueError(f"invalid {name}: {value!r}")
         try:
             number = float(value)
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             raise ValueError(f"invalid {name}: {value!r}") from exc
         if not math.isfinite(number) or not 0.0 <= number <= 1.0:
             raise ValueError(f"{name} must be finite and in 0..1")

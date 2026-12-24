@@ -35,7 +35,7 @@ def propose_from_gaps(gaps, queue, limit: int = 3, lang: str = "en",
     def gap_count(gap) -> int:
         try:
             return int(gap.get("count", 1))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return 1
 
     pending = [gap for gap in gaps.list()

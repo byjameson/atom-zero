@@ -1338,3 +1338,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`briefing_render_weekly_markdown_task_counts_mapping`) passed (1/1): **229/472**.
 (`improvement_payload_from_args_deep_json_stdin`) passed (1/1): **230/473**.
 (`chat_human_normalize_tags_malformed_container`) failed (0/1): **230/474**.
+(`curiosity_propose_from_gaps_nonfinite_count_overflow`) failed (0/1): **230/475**.
+(`calibrate_recommend_threshold_nonfinite_bound_overflow`) passed (1/1): **231/476**.
+(`plan_audit_load_session_plan_runs_deep_json_recursion`) passed (1/1): **232/477**.
+(`relations_extract_relations_nonfinite_limit_overflow`) failed (0/1): **232/478**.
