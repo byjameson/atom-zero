@@ -3,12 +3,12 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 14:57.
+> Son güncelleme: 2026-12-24 15:08.
 
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli
   geliştirmek; dalları birbirini besleyen döngüye sokmak. **Audit82 kapandı:
-  1/4 PASS, tally 224/466**; full pytest koşuyor (beklenen 6771). **Audit83
+  1/4 PASS, tally 224/466**; full pytest **6771 passed in 808.30s**. **Audit83
   aday keşfi subagent'ta.** JEPA **Round7+Round8 PASS**, Round9 NO-GO;
   **Round10 NO-GO** (doc `2496707b`), **Round11 design subagent'ta**.
   Compute Supporters (Hessian/Lium) README+GitHub+19 HF kartı+Pages canlı.
@@ -45,8 +45,8 @@
     store.py`, `test_web_research_html_handle_data_skip_title_leak.py`,
     `test_conversation_memory_tokens_turkish_dotted_i_nonstr.py`); RESULT
     V488..V491 + ledger 4 satır eklendi.
-- **Full pytest closure sonrası koşuyor** (`tmp/full_tests_after_v491.log`,
-  beklenen 6723 + 48 = 6771; ~15 dk). Bitince STATE güncelle.
+- **Full pytest closure sonrası: 6771 passed in 808.30s (0:13:28)**, exit 0
+  (`tmp/full_tests_after_v491.log`; audit81 6723 + 48 yeni test).
 - **Audit83 aday keşfi subagent'ta** (`ses_d5818a7d8ffe0MkqcQK4L24Vr0`, HEAD
   `470c8ac2`, read-only; 8-10 aday + 0 collision + reprodüksiyon).
 - **JEPA Round10 NO-GO** (`research/jepa-applied-round10` head `2496707b`
@@ -90,7 +90,7 @@
   pod destroy ~$0.28; balance `$92.77430172324993`; `lium ps` empty.
 - Audit82 closure `470c8ac2`: 4 fix + 4 hidden test + 4 RESULT + ledger
   (224/466); main targeted 576 passed in 33.78s; REPORT.md güncellendi.
-- Full pytest closure sonrası başlatıldı (`tmp/full_tests_after_v491.log`).
+- Full pytest closure sonrası **6771 passed in 808.30s** (exit 0, 0:13:28).
 - JEPA Round10 NO-GO (G0/G1/G3/G4 true, G2 false arith +.0278/date +.1666);
   doc+summary `2496707b`; pod destroy 14:50 (~$0.53); artifact 39 dosya
   159,549,590 bayt; Storage Box arşivi başlatıldı.
@@ -104,21 +104,17 @@
 - Audit81 closure `99702a26` (2/4 PASS; ledger 223/462; targeted 417/29.00s).
 
 ## Sıradaki adımlar
-1. Full pytest (`tmp/full_tests_after_v491.log`, ~6771) bitince doğrula ve
-   STATE.md'yi commit et.
-2. JEPA Round10 Storage Box arşiv doğrulaması (`archive_jepa10_2026-12-24.log`,
-   `ok:true`) + main `docs/STORAGE_2026-12-24.md` Round10 girdisi; Round11
-   design subagent sonucu → `research/jepa-applied-round11` worktree/prereg/
-   fresh E7 + seeds 21-23 + contracts (Round8 2-layer baseline + single change)
-   → Lium pod koşusu; E6 tüketildi, tuning yok.
-3. Audit83 subagent sonucu gelince 10 adayı incele, 4 seç; `v492-v495`
+1. Audit83 subagent sonucu gelince 10 adayı incele, 4 seç; `v492-v495`
    paket/validate/commit → gates49 podu (preflight kontrollü, iyi node).
-4. Product wiring için ayrı gate kapsamı/planı (default-off; PASS olmadan
+2. JEPA Round11 design subagent sonucu → `research/jepa-applied-round11`
+   worktree/prereg/fresh E7 + seeds 21-23 + contracts (Round8 2-layer
+   baseline + single change) → Lium pod koşusu; E6 tüketildi, tuning yok.
+3. Product wiring için ayrı gate kapsamı/planı (default-off; PASS olmadan
    ürün iddiası yok).
-5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6-10
+4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6-10
    arşivli), `tmp/` (10.27GB), checkpoints (51.2GB) non-keep-list; unique
    kanıtları Storage Box'a arşivle.
-6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
+5. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -173,7 +169,7 @@
   78, conversation_memory+cava_agent+priority 138; combined **576 passed in
   33.78s**; gate gates48 1/4 PASS wall 397.4s; ledger 224/466.
 - Full pytest audit81 closure sonrası **6723 passed in 899.87s** (exit 0);
-  Audit82 closure sonrası koşuyor (`tmp/full_tests_after_v491.log`, ~6771).
+  Audit82 closure sonrası **6771 passed in 808.30s (0:13:28)** (exit 0).
 - Round10 aggregate: G0/G1/G3/G4 true, G2 false arith +.0278/date +.1666/
   combined +.0972; rolejepa .7491/.8259 vs rolece .7213/.6593; dense
   .7176/.5926; tokenlm .0555/.7398; summary `1cb50ff3...`; contracts 11 pass.
@@ -193,7 +189,6 @@
   Disk: C: ~124GB boş; tmp 10.27GB, checkpoints 51.2GB arşiv/temizlik adayı.
 
 ## Açık sorular
-- Audit82 closure full pytest kaç testle yeşil çıkacak (6771 bekleniyor)?
 - Audit83 keşif subagent'ından hangi 4 aday seçilecek?
 - Round11 için tek frozen değişiklik ne olmalı (arith seed-robustluk)?
 - Product wiring için yeni gate kapsamı ne olmalı ve ne zaman açılmalı?
