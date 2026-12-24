@@ -81,4 +81,8 @@ def curiosity_items(queue, limit: int = 20) -> list[dict]:
         return []
     items = [item for item in queue.list()
              if item.get("kind") == "curiosity"]
-    return items[:max(0, int(limit))]
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise CuriosityError("limit must be an integer") from exc
+    return items[:max(0, limit)]

@@ -164,7 +164,10 @@ def collect_evidence(root, profile_path=None, *, generated_on=None) -> dict:
         if not path.is_absolute():
             path = base / path
 
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8-sig"))
+    except RecursionError as exc:
+        raise ValueError(f"{path}: evidence JSON is nested too deeply") from exc
     values = _validated_evidence(raw, str(path))
     stamp = (_iso_date(generated_on, "generated_on")
              if generated_on is not None

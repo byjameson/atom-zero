@@ -45,7 +45,7 @@ WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
 
 def _normalized(text: str) -> str:
-    return " ".join(str(text or "").lower().split())
+    return " ".join(str(text or "").lower().replace("\u0307", "").split())
 
 
 def _claim_id(text: str, index: int) -> str:

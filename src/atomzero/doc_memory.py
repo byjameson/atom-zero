@@ -1228,7 +1228,7 @@ class DocMemory:
                     record = json.loads(line)
                     if not isinstance(record, dict):
                         raise ValueError("record must be an object")
-                    source = str(record.get("source", "")).strip()
+                    source = str(record.get("source") or "").strip()
                     if not source:
                         raise ValueError("source is required")
                     blocks = record.get("blocks")

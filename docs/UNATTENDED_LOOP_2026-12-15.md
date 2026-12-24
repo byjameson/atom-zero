@@ -1306,3 +1306,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`doc_memory_chunks_nonfinite_limit_overflow`) failed (0/1): **212/440**.
 (`improvement_read_json_deep_json_recursion`) failed (0/1): **212/441**.
 (`numeric_router_money_huge_amount_digit_limit`) failed (0/1): **212/442**.
+(`doc_memory_import_jsonl_falsy_source_coercion`) passed (1/1): **213/443**.
+(`aisc_spec_collect_evidence_bom_deep_json_recursion`) passed (1/1): **214/444**.
+(`curiosity_items_nonfinite_limit_overflow`) passed (1/1): **215/445**.
+(`claims_normalized_turkish_dotted_i_fold`) failed (0/1): **215/446**.
