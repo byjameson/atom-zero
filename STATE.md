@@ -59,7 +59,8 @@
   rolece .7213/.6593, dense .7176/.5926, tokenlm .0555/.7398; G4 rank
   28.2985 energy .9147; G3 combined true (date vs tokenlm +.0861). Pod
   `atomzero-jepa10` destroy 14:50 (~$0.53); `lium ps` empty; artifact 39
-  dosya/159,549,590 bayt; Storage Box arşivi koşuyor/doğrulanacak; E6 tüketildi.
+  dosya/159,549,590 bayt; Storage Box arşivi doğrulandı (`ok:true` 14:58:05);
+  E6 tüketildi.
 - **JEPA Round11 design subagent'ta** (`ses_d58182564ffeDSVjRWk78zCb2S`,
   read-only): Round8 vs Round10 arith gap tanısı + Round11 single frozen
   change önerisi (fresh E7 + seeds 21-23).
@@ -188,9 +189,8 @@
   (`node_selection_failed`, pod yok); gates48 lunar-wolf-1d + preflight.
 - Product gate **NO-GO**; feature default-off; main'e merge yok. Round8 PASS;
   Round9 NO-GO; Round10 NO-GO; Round11 prep; E3-E6 tüketildi; tuning yok.
-- Round7/8/9 arşivleri doğrulandı; Round10 arşivi doğrulanacak; Round6-10
-  lokal kopyalar cleanup adayı. Disk: C: ~124GB boş; tmp 10.27GB, checkpoints
-  51.2GB arşiv/temizlik adayı.
+- Round7/8/9/10 arşivleri doğrulandı; Round6-10 lokal kopyalar cleanup adayı.
+  Disk: C: ~124GB boş; tmp 10.27GB, checkpoints 51.2GB arşiv/temizlik adayı.
 
 ## Açık sorular
 - Audit82 closure full pytest kaç testle yeşil çıkacak (6771 bekleniyor)?
