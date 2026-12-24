@@ -164,11 +164,12 @@ class WeeklyReportArchive:
     def _matches(entry: dict, needle: str) -> bool:
         if not needle:
             return True
+        from atomzero.morphology import turkish_lower
         fields = ("id", "title", "name", "path", "generated", "exported_at",
                   "tag")
-        haystack = " ".join(
-            str(entry.get(field, "") or "") for field in fields).lower()
-        return needle in haystack
+        haystack = turkish_lower(" ".join(
+            str(entry.get(field, "") or "") for field in fields))
+        return turkish_lower(needle) in haystack
 
     def list(self, limit: int = 10, query: str = "",
              order: str = "newest", tag: str = "all") -> list[dict]:

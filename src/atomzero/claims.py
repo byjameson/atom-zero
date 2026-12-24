@@ -108,9 +108,9 @@ def _claim_identifier(claim, index: int) -> str:
 
 
 def _hit_context(hit: dict) -> str:
-    title = str(hit.get("title", ""))
-    section = str(hit.get("section", ""))
-    chunk = str(hit.get("chunk", ""))
+    title = str(hit.get("title") or "")
+    section = str(hit.get("section") or "")
+    chunk = str(hit.get("chunk") or "")
     return " ".join(part for part in (title, section, chunk) if part).strip()
 
 

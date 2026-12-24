@@ -822,7 +822,7 @@ def due_soon_tasks(session_data: dict | None, days: int = 7,
                    today: str | None = None) -> list[dict]:
     try:
         days = max(1, min(int(days), 90))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         days = 7
     today = today or date.today().isoformat()
     end = (date.fromisoformat(today) + timedelta(days=days)).isoformat()

@@ -358,6 +358,10 @@ def load_jsonl(path) -> list[dict]:
             entry = json.loads(line, object_pairs_hook=_reject_duplicate_pairs)
         except (json.JSONDecodeError, ValueError) as exc:
             raise ValueError(f"{target}:{line_no}: invalid JSON: {exc}") from exc
+        except RecursionError as exc:
+            raise ValueError(
+                f"{target}:{line_no}: invalid JSON: nesting too deep"
+            ) from exc
         if not isinstance(entry, dict):
             raise ValueError(f"{target}:{line_no}: entry must be a JSON object")
         ledger.append(entry)

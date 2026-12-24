@@ -1282,3 +1282,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`defect_scan_scan_paths_bom_encoding`) failed (0/1): **198/416**.
 (`escalation_read_json_deep_json_recursion`) failed (0/1): **198/417**.
 (`cava_agent_memory_answer_non_string_text`) passed (1/1): **199/418**.
+(`briefing_due_soon_tasks_nonfinite_days_overflow`) passed (1/1): **200/419**.
+(`claims_hit_context_none_metadata_coercion`) passed (1/1): **201/420**.
+(`reliability_load_jsonl_deep_json_recursion`) passed (1/1): **202/421**.
+(`weekly_reports_matches_turkish_dotted_i`) failed (0/1): **202/422**.
