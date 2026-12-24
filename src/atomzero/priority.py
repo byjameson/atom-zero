@@ -63,7 +63,7 @@ def _age_days(record: dict, now: datetime) -> float:
             then = then.replace(tzinfo=timezone.utc)
         else:
             then = then.astimezone(timezone.utc)
-    except ValueError:
+    except (ValueError, OverflowError):
         return 0.0
     return max(0.0, (now - then).total_seconds() / 86400.0)
 

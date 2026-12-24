@@ -95,7 +95,7 @@ def route_target(text: str) -> str:
             return "base"
     if any(term in low for term in FACTUAL):
         return "identity"
-    if any(term in low for term in IDENTITY):
+    if _short_identity(user) or any(term in low for term in IDENTITY):
         return "identity"
     return "echo"
 

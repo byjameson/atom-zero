@@ -475,7 +475,7 @@ def compare_sources(docs, source: str, against: str = "",
         raise ValueError("source is required")
     try:
         max_claims = max(20, min(int(max_claims), 1000))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         max_claims = 200
     left_claims = extract_claims(docs, source)
     if against:

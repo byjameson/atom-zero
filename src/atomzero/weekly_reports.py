@@ -175,7 +175,7 @@ class WeeklyReportArchive:
              order: str = "newest", tag: str = "all") -> list[dict]:
         try:
             limit = max(1, min(int(limit), 100))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             limit = 10
         needle = str(query or "").strip().lower()
         tag = str(tag or "all").strip().lower().lstrip("#") or "all"

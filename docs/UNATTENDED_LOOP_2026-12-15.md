@@ -1346,3 +1346,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`recall_router_facts_determiner_switch_override`) passed (1/1): **234/480**.
 (`tool_registry_validate_entry_provenance_type`) failed (0/1): **234/481**.
 (`teacher_provider_init_nonfinite_timeout_overflow`) passed (1/1): **235/482**.
+(`routed_route_target_short_identity_prompts`) passed (1/1): **236/483**.
+(`contradictions_compare_sources_nonfinite_max_claims`) failed (0/1): **236/484**.
+(`weekly_reports_list_nonfinite_limit_overflow`) failed (0/1): **236/485**.
+(`priority_age_days_extreme_timezone_overflow`) passed (1/1): **237/486**.
