@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 13:57.
+> Son güncelleme: 2026-12-24 14:06.
 
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli
@@ -52,9 +52,10 @@
   20261229; manifest `44098955...`/canonical `4c790d6e...`; E5 ref
   `3b61b875...`; seeds 18-20; contracts 11 passed/80.40s. Pod
   `atomzero-jepa10` node `lunar-comet-da` ($0.30/h) 13:05:45 start, driver
-  PID 949; 13:55'te seed19 `rolejepa_final` 17750/32000 (bitiş ~15:00-15:30;
-  node yavaş). Watcher `jepa10_watch.py/log`; bitince indir+destroy+aggregate
-  -> `research/results/jepa_applied_round10_summary.json`.
+  PID 949; 14:05'te seed19 `rolece_final` 14250/32000 (seed19 bitiş ~14:15,
+  seed20 ~14:45-15:00). Watcher `jepa10_watch.py` 14:05'te detached yeniden
+  başlatıldı (PID 64432; önceki 1h shell timeout'uyla öldü, pod sağlam);
+  bitince indir+destroy+aggregate -> `jepa_applied_round10_summary.json`.
 - **Cava audit 80 (v480-v483) kapandı: 2/4 PASS** (wall 481.9s; hidden 44;
   mirror targeted 703; main targeted 747 in 71.23s; ledger 221/458; full
   pytest 6682 in 922.10s). v480/v481 FAIL, v482/v483 PASS; bozuk-host gates46
@@ -175,8 +176,10 @@
   Pages `LIVE_OK` 12:33:52.
 
 ## Bilinen hatalar/riskler
-- Aktif pod: `atomzero-jepa10` (node lunar-comet-da, $0.30/h; 13:55'te
-  seed19 rolejepa_final 17750/32000; yavaş, bitiş tahmini ~15:00-15:30).
+- Aktif pod: `atomzero-jepa10` (node lunar-comet-da, $0.30/h; 14:05'te
+  seed19 rolece_final 14250/32000; seed20 sonrası bitiş ~14:45-15:00).
+  Uzun watcher'ları `Start-Process` detached başlat; 1h shell timeout'u
+  watcher'ı öldürüyor (remote driver devam eder).
   Gates47 destroy edildi (`lium ps` 1 aktif pod gösteriyor). Bakiye son
   doğrulanan **$93.41709583799994** (jepa10 harcaması hariç).
 - Host 217.164.125.5 bozuk model çıktısı verdi; gates47 eager-hawk-2d
