@@ -8,17 +8,17 @@
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt disipliniyle
   sürekli geliştirmek; dalları birbirini besleyen döngüye sokmak. Audit79 kapandı:
-  **2/4 PASS**, tally **219/454**; full pytest **6638 passed**. JEPA
-  **Round7+Round8 PASS** (E3+E4 strict G2); **Round9 koşuyor** (E5, seeds 15-17,
-  aux weight 2.0; 4/12). Audit80 aday keşfi (subagent) sürüyor. Product wiring/Round6
-  NO-GO; ürün iddiası yok; local-only repo, push yok.
+  **2/4 PASS**, tally **219/454**; full pytest **6638 passed**. Audit80 (v480-v483)
+  gates46 koşuyor. JEPA **Round7+Round8 PASS** (E3+E4 strict G2);
+  **Round9 NO-GO** (E5, G2 false arith +.0435 / date +.2185; E5 tüketildi).
+  Product wiring/Round6 NO-GO; ürün iddiası yok; local-only repo, push yok.
 
 ## Mevcut durum
-- Main (`agent/dev`) son commit: **`3d6ffafc`** (audit80 paketi v480-v483,
-  validate ok x4, base `2391250d`). Öncesi: `2391250d` (STATE full pytest
-  6638), `eda48d02` (STATE audit79 closure), `2f49e41a` (audit79 closure
-  2/4 PASS, 219/454), `a92e5ffe` (audit79 paketi), `e8836ed3` (audit78
-  closure), `7518cfed` (audit77 closure).
+- Main (`agent/dev`) son commit: **`effb5e5d`** (STATE audit80 paketi/gates46).
+  Öncesi: `3d6ffafc` (audit80 paketi v480-v483, validate ok x4, base
+  `2391250d`), `2391250d` (STATE full pytest 6638), `2f49e41a` (audit79
+  closure 2/4 PASS, 219/454), `a92e5ffe` (audit79 paketi), `e8836ed3`
+  (audit78 closure), `7518cfed` (audit77 closure).
 - **Cava audit 79 (v476-v479) kapandı: 2/4 PASS** (wall 384.5s, completed;
   pod gates45 destroy 21m ~$0.09; balance **$94.1290337306166**; hidden 45;
   base fail 5/6/8/5 -> fixed pass; mirror targeted 44/126/20/151 = 341).
@@ -40,25 +40,22 @@
   tokenlm .0546/.6852; extraction .9981/1.0; G4 rank 31.9462/energy .9200/
   cosine .0818; summary `405c6ece...`; pod destroy 10:00:18 (50m ~$0.21);
   Storage Box arşivi 39 dosya/158,676,957 bayt `ok:true` 10:06:02). E4 tüketildi.
-- **JEPA Round9 frozen + koşuyor** (`research/jepa-applied-round9` commit
-  **`d08a5330`**, parent `b1d9a7d0`; worktree `...\jepa_applied_round9_wt`).
-  Tek frozen değişiklik vs Round8: aux non-final same-step JEPA loss weight
-  **1.0 -> 2.0** (`jepa_aux_nonfinal_weight=2.0`):
-  `jepa_r9 = (sum_valid m_t + 2.0 * sum_valid_nonfinal m_t) / N_valid_steps`
-  (non-final ağırlık 3x, final 1x, unweighted payda; date 1-step Round8 ile
-  bitwise aynı; padded hariç; shift yok).
-  - E5 split `skills_v24_applied_round9_eval_v1`, seed `20261228`, 720 satır;
-    E5 manifest SHA `77e60057...`, canonical `a4a8729a...`; E4 prompt-hash
-    ref `0107f554...`; overlap tümü 0 (source/aug/legacy/E1-E4); contracts
-    **11 passed in 60.89s**; seeds 15,16,17; strict G2 aynen.
-  - İlk pod denemesi CRLF `start_round9.sh` (`sleep 2\r`) yüzünden driver
-    başlamadan durdu; watcher podu 10:39:37 destroy etti (~$0.00; balance
-    $94.16078227936659). Bundle LF'e çevrildi; yeni pod `atomzero-jepa9`
-    (`lunar-shark-0e`, id `2a4a2a05-...`, 118.42.22.196:20310) 10:40:21'de
-    açıldı; `CHECK_OK` 10:41:05, driver PID 1000 10:41:12; 11:19'da 9/12
-    (seed 17 `rolejepa_final` step 25750/32000).
-    Watcher `jepa9_watch.py`/`jepa9_watch.log`; bitince (~11:30) indirir, pod
-    destroy, aggregate -> `...\jepa_applied_round9_wt\research\results\jepa_applied_round9_summary.json`.
+- **JEPA Round9 NO-GO** (`research/jepa-applied-round9` head **`cd7606d9`**
+  doc+summary, prereg `d08a5330`, parent `b1d9a7d0`; worktree
+  `...\jepa_applied_round9_wt`). Tek değişiklik: aux non-final same-step JEPA
+  loss weight 1.0 -> 2.0; E5 `skills_v24_applied_round9_eval_v1` seed 20261228,
+  manifest `77e60057...`/canonical `a4a8729a...`, seeds 15-17.
+  - G0/G1/G3/G4 true; **G2 false**: strict G2 gaps arith **+.0435** (<.10;
+    s15 +.0639/s16 +.0694/s17 -.0028), date **+.2185**; combined .1310
+    (combined-only true, each_family false); ceiling yok; outcome NO-GO.
+  - rolejepa_final .7944/.8231, rolece_final .7509/.6046, dense .6769/.6472,
+    tokenlm .0537/.7130; extraction .9972/.9972; G4 rank 31.4785/energy
+    .9082/cosine .0939; summary SHA `989af5e2...`; 12/12, driver
+    10:41:12-11:26:28; pod destroy 11:32:39 (52m ~$0.22), ps'de sadece gates46;
+    balance **$93.87667830494162**. E5 tüketildi; tuning yok.
+  - İlk pod CRLF `start_round9.sh` yüzünden 10:39:37 destroy (~$0.00); final
+    pod CHECK_OK 10:41:05. Storage Box arşivi başlatıldı (39 dosya, 158,678,467
+    bayt; `archive_jepa9_2026-12-24.log`); bitince doğrula + STORAGE doc.
 - **Audit80 (v480-v483) paketi hazır, gates46 koşuyor:** audit dir
   `...\v480_audit`; base `2391250d`; hidden 12/10/11/11 = **44** (base fail
   6/5/6/5 -> fixed pass); targeted 161/153/238/151 = **703 passed** base=fixed;
@@ -73,6 +70,9 @@
   BOINC yok. Disk: C: ~127GB boş; tmp 10.25GB, checkpoints 51.2GB aday.
 
 ## Son yapılanlar (son 10 madde)
+- JEPA Round9 **NO-GO**: G0/G1/G3/G4 true, G2 false (arith +.0435, date
+  +.2185); doc+summary commit `cd7606d9`; pod destroy 11:32:39 (~$0.22);
+  Storage Box arşivi başlatıldı (39 dosya, 158,678,467 bayt).
 - Audit80 paketi `3d6ffafc` (v480-v483, validate ok x4, base 2391250d) +
   gates46 podu/koşusu başlatıldı.
 - Audit80 audit dir `v480_audit`: hidden 44 (12/10/11/11), mirror base->fixed
@@ -82,8 +82,6 @@
   ledger 4 satır (tally 219/454); targeted 386 passed in 39.88s.
 - Audit79 gates45: 2/4 PASS (v476/v479 PASS, v477/v478 FAIL); wall 384.5s;
   pod destroy ~$0.09; balance $94.1290337306166; STATE `eda48d02`.
-- JEPA Round9 podu yeniden başlatıldı (CRLF fix sonrası): CHECK_OK 10:41:05,
-  driver 10:41:12; 11:19'da 9/12 (seed 17 rolejepa_final koşuyor).
 - Round9 frozen commit `d08a5330` (aux weight 2.0, fresh E5, seeds 15-17);
   contracts 11 passed/60.89s; E5 manifest `77e60057...`/canonical `a4a8729a...`.
 - STATE `6ab079fd`: Round9 frozen + pods; STATE/STORAGE `4bd65eac`: Round8
@@ -96,10 +94,9 @@
    incele; reference fix'leri main'e uygula, hidden testleri ayrı dosyalara
    kopyala, targeted + RESULT V480..V483 + ledger 4 satır + closure commit,
    ardından full pytest; `v480_audit/test_summary.json` -> REPORT.md.
-2. JEPA Round9 12 koşuyu izle (`jepa9_watch.log`): bitince (~11:30) otomatik
-   indirme+destroy+aggregate; sonucu `docs/JEPA_APPLIED_ROUND9.md` + summary
-   commit `research/jepa-applied-round9` dalına kaydet; E5 tüketilir, tuning
-   yok; Storage Box arşivi; sonuca göre sonraki JEPA dalı (E6 + seeds 18-20).
+2. JEPA Round9 sonucu **NO-GO** (E5 tüketildi; yeni dal E6 + seeds 18-20
+   ister): arşiv doğrula + STORAGE doc; sonraki dal için mimari/hedef
+   değişikliği planla (aux weight 1.0 doğrulanmış taban; ağırlık artırma yok).
 3. Product wiring için ayrı gate kapsamı/planı (feature default-off; PASS
    olmadan ürün iddiası yok).
 4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6/7/8/9
@@ -162,9 +159,10 @@
   v478 FAIL 75.7s, v479 PASS 63.8s; ledger 219/454.
 - Full atom pytest audit79 closure sonrası: **6638 passed in 800.08s
   (0:13:20)** (`tmp/full_tests_after_v479.log`, exit 0); audit78 sonrası 6593.
-- Round9 contracts: **11 passed in 60.89s**; E5 manifest regen byte-identical
-  `77e60057...` / canonical `a4a8729a...`; deterministic 0/720, route 0;
-  overlaps all 0; E4 ref `0107f554...`.
+- Round9 contracts: **11 passed in 60.89s**; E5 manifest `77e60057...`/
+  canonical `a4a8729a...`; aggregate G0/G1/G3/G4 true, **G2 false -> NO-GO**;
+  strict G2 gaps arith .0435/date .2185/combined .1310; summary SHA
+  `989af5e2...`.
 - Round8 aggregate: G0-G4 true -> **PASS**; strict G2 gaps .1398/.2527/
   combined .1963; summary SHA `405c6ece...`; contracts 11 passed in 58.83s.
 - Round7 aggregate: G0-G4 true -> PASS; strict G2 gaps .1278/.1278/.1278;
@@ -172,23 +170,22 @@
 - Round6 aggregate: G0/G1/G3/G4 true, G2 false -> NO-GO.
 
 ## Bilinen hatalar/riskler
-- Aktif podlar: `atomzero-gates46` (Audit80 gate koşusu, script destroy
-  edecek) ve `atomzero-jepa9` (`lunar-shark-0e`, 118.42.22.196:20310, $0.25/h;
-  11:20'de 9/12; watcher destroy edecek). Bakiye gates45 sonrası
-  **$94.1290337306166** (jepa9/gates46 harcamaları hariç).
+- Aktif pod: yalnız `atomzero-gates46` (Audit80 gate koşusu, script destroy
+  edecek); jepa9 podu 11:32:39 destroy edildi. Balance **$93.87667830494162**
+  (Round9 sonrası; gates46 harcaması henüz hariç).
 - İlk jepa9 podu (CRLF start script) 1m'de destroy (~$0.00); başarısız pod
   `da50f908` (Round8) da destroy edilmişti.
 - Product gate **NO-GO**; feature default-off; main'e merge yok.
-- Round6 **NO-GO**; Round7 **PASS** (E3); Round8 **PASS** (E4; arith s12
-  +.0334 tek başına .10 altı, mean +.1398); E3+E4 tüketildi. Round9 E5 +
-  seeds 15-17 koşuyor; sonuç belirsiz, tuning yok.
-- Round8 arşivi doğrulandı; Round6/7/8 lokal artifact kopyaları cleanup adayı.
+- Round8 **PASS** (E4; arith gap +.1398); Round9 **NO-GO** (E5; G2 false
+  arith +.0435/date +.2185; aux weight 2.0 doğrulanmadı). E3+E4+E5 tüketildi;
+  tuning yok; Round6 NO-GO.
+- Round8 arşivi doğrulandı; Round9 arşivi background'da; Round6/7/8/9 lokal
+  artifact kopyaları cleanup adayı.
 - Disk: C: ~127GB boş; tmp 10.25GB ve checkpoints 51.2GB temizlik/arşiv adayı.
 
 ## Açık sorular
 - Audit80 v480-v483'ten kaçı PASS olacak; hangi model hataları görülecek?
-- Round9 (aux weight 2.0, E5, seeds 15-17) strict G2'yi geçer mi; arith seed
-  varyansı azalır mı?
-- E5 sonrası JEPA dalı: ağırlık ablasyonu mu, mimari/hedef değişikliği mi?
+- E5 sonrası JEPA dalı: fix weight 1.0 tabanı + taze E6/seeds 18-20; hangi
+  mimari/hedef değişikliği arith gap'i seed-robust ≥ .10 yapar?
 - Product wiring için yeni gate kapsamı ne olmalı ve ne zaman açılmalı?
 - Eski `tmp/` adapter ve checkpoint dosyaları Storage Box'a mı taşınacak?
