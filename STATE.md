@@ -36,9 +36,9 @@
     satırını silip tanımsız `target` kullandı (NameError), repair
     `edit produced no change` (calls3, edits2, diff17); hidden 10; targeted
     66; reference fix uygulandı.
-  - Full atom pytest audit75 closure sonrası ÇALIŞIYOR
-    (`tmp/full_tests_after_v463.log`, PID 14852, beklenen ~6471; önceki
-    audit74 sonrası **6433 passed in 804.53s**).
+  - **Full atom pytest audit75 closure sonrası: 6471 passed in 810.16s
+    (0:13:30)** (`tmp/full_tests_after_v463.log`, exit 0); önceki audit74
+    sonrası 6433 passed, audit73 sonrası 6392.
 - **Cava audit 76 (v464-v467) koşuda/hazır:** audit dir `...\v464_audit`,
   base `ea18cf00`, hidden 10/10/10/10 = **40**, base fail 6/4/5/6 -> fixed
   tümü pass; targeted 85/195/183/39, combined unique **502 passed**
@@ -80,6 +80,7 @@
   (`e9364c69`); C: 131GB boş; BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Full atom pytest audit75 sonrası **6471 passed in 810.16s** (exit 0).
 - Audit75 closure `ea18cf00`: 3/4 PASS (v460/v461/v462), ledger 209/434 ->
   **212/438**, 3 fix + 4 RESULT + 4 hidden test dosyası.
 - Audit75 gate: v460 PASS 78.1s, v461 PASS 68.7s, v462 PASS 81.7s, v463 FAIL
@@ -90,6 +91,7 @@
 - Full atom pytest audit74 sonrası **6433 passed in 804.53s** (exit 0).
 - Audit76 paketi `9f167301` (validate ok x4, base ea18cf00) + mirror testleri
   (40 hidden, targeted 502, `v464_audit/REPORT.md`) + gates42 podu başlatıldı.
+- Full atom pytest audit74 sonrası **6433 passed in 804.53s** (exit 0).
 - Audit76 aday dosyaları (`v464_audit`) + base archive hazır; hidden testler
   base üzerinde doğrulandı.
 - Audit74 closure `e72bdd26`: 3/4 PASS (v456/v458/v459), ledger 209/434.
@@ -98,21 +100,20 @@
   sonrası yazılacak) + gates42.
 
 ## Sıradaki adımlar
-1. Full pytest audit75 closure sonrası sonucu (`tmp/full_tests_after_v463.log`,
-   ~08:22) STATE'e işle + commit.
-2. Audit76 gates42 koşusunu izle (`tmp\unattended_v464_467.log`): bitince
+1. Audit75 full pytest sonucu STATE'e işlendi (6471 passed); sıradaki: Audit76
+   gates42 koşusunu izle (`tmp\unattended_v464_467.log`): bitince
    pod destroy/balance doğrula, sonuçları yaz, reference fix'leri uygula,
    hidden testleri ayrı dosyalara kopyala, targeted + RESULT + ledger
    (212/438 -> 4 satır) + closure commit, ardından full pytest.
-3. Round7 12 koşuyu izle (`jepa7_watch.log`): bitince (~08:25-08:30) otomatik
+2. Round7 12 koşuyu izle (`jepa7_watch.log`): bitince (~08:25) otomatik
    indirme+destroy+aggregate; sonucu `docs/JEPA_APPLIED_ROUND7.md` + summary
    commit ile kaydet (E3 tüketilir, tuning yok).
-4. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed)
+3. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed)
    veya same-step iyileştirme kararı; sonuç ne olursa olsun dürüst kayıt.
-5. Audit77 aday keşfi (yeni subagent taraması; selector/slug çakışma kontrolü).
-6. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
+4. Audit77 aday keşfi (yeni subagent taraması; selector/slug çakışma kontrolü).
+5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
    ve checkpoints non-keep-list (~37GB) adayları; unique olanları Storage Box'a.
-7. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
+6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -164,8 +165,8 @@
 - Audit75 validate x4 ok (base `7b89a93e`); hidden base->fixed:
   5F/5P->10P, 4F/5P->9P, 4F/5P->9P, 5F/5P->10P; targeted 81/142/138/56,
   combined **417 passed** base=fixed.
-- Full atom pytest audit75 closure sonrası çalışıyor
-  (`tmp/full_tests_after_v463.log`, beklenen ~6471); önceki audit74 sonrası
+- Full atom pytest audit75 closure sonrası: **6471 passed in 810.16s
+  (0:13:30)**, exit 0 (`tmp/full_tests_after_v463.log`); audit74 sonrası
   **6433 passed in 804.53s (0:13:24)**; audit73 sonrası 6392; audit72 6348.
 - Audit76 validate x4 ok (base `ea18cf00`); hidden base->fixed:
   6F/4P->10P, 4F/6P->10P, 5F/5P->10P, 6F/4P->10P; targeted 85/195/183/39,
@@ -180,7 +181,6 @@
   watcher/script tarafından destroy edilecek. Bakiye gates41 sonrası
   **$94.73420064624992**.
 - gates41 podu destroy edildi (11m ~$0.06); `lium ps` yalnız jepa7'yi gösteriyor.
-- Full pytest audit75 sonucu henüz yok; audit74 sonrası 6433 idi.
 - Round7 pod ilk iki denemesi başarısızdı (tokenizers 1.0.0; eksik router).
 - Product gate **NO-GO**; feature default-off; product branch CRLF-pinned
   helper SHA'ları LF checkout'ta kırılır; main'e merge yok.
@@ -191,7 +191,6 @@
 
 ## Açık sorular
 - Audit76 v464-v467'den kaçı PASS olacak?
-- Full pytest audit75 closure sonrası kaç passed verecek (beklenen ~6471)?
 - Round7 same-step teacher E3'te strict G2'yi geçebilir mi?
 - Round7 sonrası JEPA dalı: same-step iyileştirme mi, yeni hedef/mimari mi?
 - Audit77 için yeni aday taraması nasıl genişletilmeli?
