@@ -31,8 +31,8 @@
   - Hidden 10/11/12/11=44; closure targeted 143/48/76/98=**365 passed**;
     ledger **202/422**.
 - Audit70 closure sonrası full atom pytest: **6261 passed in 756.67s (0:12:36)**
-  (`tmp/full_tests_after_v443.log`); audit71 closure sonrası full pytest
-  **çalışıyor** (`tmp/full_tests_after_v447.log`, PID 53836; beklenen ~6305).
+  (`tmp/full_tests_after_v443.log`); audit71 closure sonrası **6305 passed in
+  742.94s (0:12:22)** (`tmp/full_tests_after_v447.log`).
 - **JEPA product wiring (worktree `...\jepa_product_wiring_wt`, branch
   `product/jepa-skill-fallback`):**
   - Head **`01a261f8`** (`agent/dev` audit70 closure merge); öncesi `d87acef3`
@@ -105,7 +105,7 @@
 - Audit71 (v444-v447) kapatıldı (`a201da5c`): 3/4 PASS (v444/v445/v446),
   hidden 44, targeted 365, ledger **202/422**; gates37 destroy 12m ~$0.06.
 - Audit71 paketi `3d28f898` (validate ok x4); gates37 koşusu wall 394.2s;
-  audit71 closure sonrası main full pytest başlatıldı.
+  audit71 closure sonrası full pytest **6305 passed in 742.94s**.
 - Round6 koşusu sürüyor: 4/12 koşu bitti, 5. koşu `rolece_dense s7`; pod
   `atomzero-jepa6` (auto-termination iptal), watcher aktif.
 - Round6 prereg/E2 freeze commit `f9a5880a` (10 passed); pod `CHECK_OK`.
@@ -181,6 +181,7 @@
 ## Test/doğrulama komutları ve son sonuçlar
 - Audit71 closure targeted: 143/48/76/98 = **365 passed**; hidden 44;
   ledger 202/422; session wall 394.2s.
+- Audit71 closure sonrası full atom pytest: **6305 passed in 742.94s**.
 - Audit71 paket: hidden 10/11/12/11 (base 5/6/7/7 fail -> fixed all pass);
   targeted 113/37/64/77 = 291 both mirrors; probes 4/4; validate x4.
 - Full atom pytest audit70 closure sonrası: **6261 passed in 756.67s**;
@@ -210,6 +211,5 @@
 
 ## Açık sorular
 - Round6 12 koşu sonucu ve strict G2 (her iki aile gap >= .10) ne verecek?
-- Audit71 closure full pytest sonucu (beklenen ~6305 passed).
 - Product artifacts/evidence Storage Box'a arşivlenecek mi?
 - Disk cleanup: checkpoints (~51GB) ve tmp (~10.3GB) arşiv/sil kararı?
