@@ -41,7 +41,8 @@
     audit74 sonrası **6433 passed in 804.53s**).
 - **Cava audit 76 (v464-v467) koşuda/hazır:** audit dir `...\v464_audit`,
   base `ea18cf00`, hidden 10/10/10/10 = **40**, base fail 6/4/5/6 -> fixed
-  tümü pass; validate ok x4; paket `9f167301`; gates42 podu başlatıldı
+  tümü pass; targeted 85/195/183/39, combined unique **502 passed**
+  base=fixed; validate ok x4; paket `9f167301`; gates42 podu başlatıldı
   (setup/health ~5-9 dk; log `tmp\unattended_v464_467.log/.json`).
   - v464 `adapter_candidates._exact_match_rate` huge-int OverflowError
     (`...adapter_candidates.py:_exact_match_rate:lines:364:368`).
@@ -87,8 +88,8 @@
 - Audit75 paketi `d734089a` (validate ok x4) + mirror testleri (38 hidden,
   targeted 417) + `v460_audit/REPORT.md`.
 - Full atom pytest audit74 sonrası **6433 passed in 804.53s** (exit 0).
-- Audit76 paketi `9f167301` (validate ok x4, base ea18cf00) + mirrors +
-  gates42 podu başlatıldı; hidden 40 (base 6/4/5/6 fail).
+- Audit76 paketi `9f167301` (validate ok x4, base ea18cf00) + mirror testleri
+  (40 hidden, targeted 502, `v464_audit/REPORT.md`) + gates42 podu başlatıldı.
 - Audit76 aday dosyaları (`v464_audit`) + base archive hazır; hidden testler
   base üzerinde doğrulandı.
 - Audit74 closure `e72bdd26`: 3/4 PASS (v456/v458/v459), ledger 209/434.
@@ -99,12 +100,10 @@
 ## Sıradaki adımlar
 1. Full pytest audit75 closure sonrası sonucu (`tmp/full_tests_after_v463.log`,
    ~08:22) STATE'e işle + commit.
-2. Audit76 mirror `run_tests.py` sonucunu (`v464_audit/test_summary.json`) al,
-   `v464_audit/REPORT.md` yaz; gates42 koşusunu izle
-   (`tmp\unattended_v464_467.log`): bitince pod destroy/balance doğrula,
-   sonuçları yaz, reference fix'leri uygula, hidden testleri ayrı dosyalara
-   kopyala, targeted + RESULT + ledger (212/438 -> 4 satır) + closure commit,
-   ardından full pytest.
+2. Audit76 gates42 koşusunu izle (`tmp\unattended_v464_467.log`): bitince
+   pod destroy/balance doğrula, sonuçları yaz, reference fix'leri uygula,
+   hidden testleri ayrı dosyalara kopyala, targeted + RESULT + ledger
+   (212/438 -> 4 satır) + closure commit, ardından full pytest.
 3. Round7 12 koşuyu izle (`jepa7_watch.log`): bitince (~08:25-08:30) otomatik
    indirme+destroy+aggregate; sonucu `docs/JEPA_APPLIED_ROUND7.md` + summary
    commit ile kaydet (E3 tüketilir, tuning yok).
@@ -169,7 +168,8 @@
   (`tmp/full_tests_after_v463.log`, beklenen ~6471); önceki audit74 sonrası
   **6433 passed in 804.53s (0:13:24)**; audit73 sonrası 6392; audit72 6348.
 - Audit76 validate x4 ok (base `ea18cf00`); hidden base->fixed:
-  6F/4P->10P, 4F/6P->10P, 5F/5P->10P, 6F/4P->10P; mirror run_tests sürüyor.
+  6F/4P->10P, 4F/6P->10P, 5F/5P->10P, 6F/4P->10P; targeted 85/195/183/39,
+  combined **502 passed** base=fixed.
 - Round7 contracts: **10 passed in 58.18s**; E3 manifest `eb084975...`,
   canonical `96830c67...`; E2 prompt hashes `c841de75...`.
 - Round6 aggregate: integrity_ok true, G0/G1/G3/G4 true, G2 false -> NO-GO.
