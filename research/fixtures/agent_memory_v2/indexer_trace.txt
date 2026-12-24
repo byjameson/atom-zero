@@ -1,0 +1,400 @@
+# cava-agent-memory-v2 synthetic fixture | id=indexer_trace | lines=400 | synthetic-no-real-data
+2026-01-01T00:02:14Z DEBUG [cache-3] event=ev2 seq=2 latency_ms=84 note=metrics flush ok
+2026-01-01T00:03:21Z WARN [watcher-10] event=ev3 seq=3 latency_ms=121 note=heartbeat tick ok
+2026-01-01T00:04:28Z INFO [router-6] event=ev4 seq=4 latency_ms=158 note=worker wake
+2026-01-01T00:05:35Z DEBUG [scheduler-2] event=ev5 seq=5 latency_ms=195 note=router probe ok
+2026-01-01T00:06:42Z INFO [metrics-9] event=ev6 seq=6 latency_ms=232 note=disk sync ok
+2026-01-01T00:07:49Z ERROR [cache-5] event=ev7 seq=7 latency_ms=269 note=timer fired
+2026-01-01T00:08:56Z INFO [watcher-1] event=ev8 seq=8 latency_ms=306 note=cache warm
+2026-01-01T00:09:03Z INFO [router-8] event=ev9 seq=9 latency_ms=343 note=queue drain ok
+2026-01-01T00:10:10Z DEBUG [scheduler-4] event=ev10 seq=10 latency_ms=380 note=metrics flush ok
+2026-01-01T00:11:17Z WARN [metrics-0] event=ev11 seq=11 latency_ms=417 note=heartbeat tick ok
+2026-01-01T00:12:24Z INFO [cache-7] event=ev12 seq=12 latency_ms=454 note=worker wake
+2026-01-01T00:13:31Z DEBUG [watcher-3] event=ev13 seq=13 latency_ms=491 note=router probe ok
+2026-01-01T00:14:38Z INFO [router-10] event=ev14 seq=14 latency_ms=528 note=disk sync ok
+2026-01-01T00:15:45Z ERROR [scheduler-6] event=ev15 seq=15 latency_ms=565 note=timer fired
+2026-01-01T00:16:52Z INFO [metrics-2] event=ev16 seq=16 latency_ms=602 note=cache warm
+2026-01-01T00:17:59Z INFO [cache-9] event=ev17 seq=17 latency_ms=639 note=queue drain ok
+2026-01-01T00:18:06Z DEBUG [watcher-5] event=ev18 seq=18 latency_ms=676 note=metrics flush ok
+2026-01-01T00:19:13Z WARN [router-1] event=ev19 seq=19 latency_ms=713 note=heartbeat tick ok
+2026-01-01T00:20:20Z INFO [scheduler-8] event=ev20 seq=20 latency_ms=750 note=worker wake
+2026-01-01T00:21:27Z DEBUG [metrics-4] event=ev21 seq=21 latency_ms=787 note=router probe ok
+2026-01-01T00:22:34Z INFO [cache-0] event=ev22 seq=22 latency_ms=824 note=disk sync ok
+2026-01-01T00:23:41Z ERROR [watcher-7] event=ev0 seq=23 latency_ms=861 note=timer fired
+2026-01-01T00:24:48Z INFO [router-3] event=ev1 seq=24 latency_ms=898 note=cache warm
+2026-01-01T00:25:55Z INFO [scheduler-10] event=ev2 seq=25 latency_ms=35 note=queue drain ok
+2026-01-01T00:26:02Z DEBUG [metrics-6] event=ev3 seq=26 latency_ms=72 note=metrics flush ok
+2026-01-01T00:27:09Z WARN [cache-2] event=ev4 seq=27 latency_ms=109 note=heartbeat tick ok
+2026-01-01T00:28:16Z INFO [watcher-9] event=ev5 seq=28 latency_ms=146 note=worker wake
+2026-01-01T00:29:23Z DEBUG [router-5] event=ev6 seq=29 latency_ms=183 note=router probe ok
+2026-01-01T00:30:30Z INFO [scheduler-1] event=ev7 seq=30 latency_ms=220 note=disk sync ok
+2026-01-01T00:31:37Z ERROR [metrics-8] event=ev8 seq=31 latency_ms=257 note=timer fired
+2026-01-01T00:32:44Z INFO [cache-4] event=ev9 seq=32 latency_ms=294 note=cache warm
+2026-01-01T00:33:51Z INFO [watcher-0] event=ev10 seq=33 latency_ms=331 note=queue drain ok
+2026-01-01T00:34:58Z DEBUG [router-7] event=ev11 seq=34 latency_ms=368 note=metrics flush ok
+2026-01-01T00:35:05Z WARN [scheduler-3] event=ev12 seq=35 latency_ms=405 note=heartbeat tick ok
+2026-01-01T00:36:12Z INFO [metrics-10] event=ev13 seq=36 latency_ms=442 note=worker wake
+2026-01-01T00:37:19Z DEBUG [cache-6] event=ev14 seq=37 latency_ms=479 note=router probe ok
+2026-01-01T00:38:26Z INFO [watcher-2] event=ev15 seq=38 latency_ms=516 note=disk sync ok
+2026-01-01T00:39:33Z ERROR [router-9] event=ev16 seq=39 latency_ms=553 note=timer fired
+2026-01-01T00:40:40Z INFO [scheduler-5] event=ev17 seq=40 latency_ms=590 note=cache warm
+2026-01-01T00:41:47Z INFO [metrics-1] event=ev18 seq=41 latency_ms=627 note=queue drain ok
+2026-01-01T00:42:54Z DEBUG [cache-8] event=ev19 seq=42 latency_ms=664 note=metrics flush ok
+2026-01-01T00:43:01Z WARN [watcher-4] event=ev20 seq=43 latency_ms=701 note=heartbeat tick ok
+2026-01-01T00:44:08Z INFO [router-0] event=ev21 seq=44 latency_ms=738 note=worker wake
+2026-01-01T00:45:15Z DEBUG [scheduler-7] event=ev22 seq=45 latency_ms=775 note=router probe ok
+2026-01-01T00:46:22Z INFO [metrics-3] event=ev0 seq=46 latency_ms=812 note=disk sync ok
+2026-01-01T00:47:29Z ERROR [cache-10] event=ev1 seq=47 latency_ms=849 note=timer fired
+2026-01-01T00:48:36Z INFO [watcher-6] event=ev2 seq=48 latency_ms=886 note=cache warm
+2026-01-01T00:49:43Z INFO [router-2] event=ev3 seq=49 latency_ms=23 note=queue drain ok
+2026-01-01T00:50:50Z DEBUG [scheduler-9] event=ev4 seq=50 latency_ms=60 note=metrics flush ok
+2026-01-01T00:51:57Z WARN [metrics-5] event=ev5 seq=51 latency_ms=97 note=heartbeat tick ok
+2026-01-01T00:52:04Z INFO [cache-1] event=ev6 seq=52 latency_ms=134 note=worker wake
+2026-01-01T00:53:11Z DEBUG [watcher-8] event=ev7 seq=53 latency_ms=171 note=router probe ok
+2026-01-01T00:54:18Z INFO [router-4] event=ev8 seq=54 latency_ms=208 note=disk sync ok
+2026-01-01T00:55:25Z ERROR [scheduler-0] event=ev9 seq=55 latency_ms=245 note=timer fired
+2026-01-01T00:56:32Z INFO [metrics-7] event=ev10 seq=56 latency_ms=282 note=cache warm
+2026-01-01T00:57:39Z INFO [cache-3] event=ev11 seq=57 latency_ms=319 note=queue drain ok
+2026-01-01T00:58:46Z DEBUG [watcher-10] event=ev12 seq=58 latency_ms=356 note=metrics flush ok
+2026-01-01T00:59:53Z WARN [router-6] event=ev13 seq=59 latency_ms=393 note=heartbeat tick ok
+2026-01-01T01:00:00Z INFO [scheduler-2] event=ev14 seq=60 latency_ms=430 note=worker wake
+WARN [indexer] compaction checkpoint checksum mismatch code=INDEX-9137 shard=hot-3
+2026-01-01T01:02:14Z INFO [cache-5] event=ev16 seq=62 latency_ms=504 note=disk sync ok
+2026-01-01T01:03:21Z ERROR [watcher-1] event=ev17 seq=63 latency_ms=541 note=timer fired
+2026-01-01T01:04:28Z INFO [router-8] event=ev18 seq=64 latency_ms=578 note=cache warm
+2026-01-01T01:05:35Z INFO [scheduler-4] event=ev19 seq=65 latency_ms=615 note=queue drain ok
+2026-01-01T01:06:42Z DEBUG [metrics-0] event=ev20 seq=66 latency_ms=652 note=metrics flush ok
+2026-01-01T01:07:49Z WARN [cache-7] event=ev21 seq=67 latency_ms=689 note=heartbeat tick ok
+2026-01-01T01:08:56Z INFO [watcher-3] event=ev22 seq=68 latency_ms=726 note=worker wake
+2026-01-01T01:09:03Z DEBUG [router-10] event=ev0 seq=69 latency_ms=763 note=router probe ok
+2026-01-01T01:10:10Z INFO [scheduler-6] event=ev1 seq=70 latency_ms=800 note=disk sync ok
+2026-01-01T01:11:17Z ERROR [metrics-2] event=ev2 seq=71 latency_ms=837 note=timer fired
+2026-01-01T01:12:24Z INFO [cache-9] event=ev3 seq=72 latency_ms=874 note=cache warm
+2026-01-01T01:13:31Z INFO [watcher-5] event=ev4 seq=73 latency_ms=11 note=queue drain ok
+2026-01-01T01:14:38Z DEBUG [router-1] event=ev5 seq=74 latency_ms=48 note=metrics flush ok
+2026-01-01T01:15:45Z WARN [scheduler-8] event=ev6 seq=75 latency_ms=85 note=heartbeat tick ok
+2026-01-01T01:16:52Z INFO [metrics-4] event=ev7 seq=76 latency_ms=122 note=worker wake
+2026-01-01T01:17:59Z DEBUG [cache-0] event=ev8 seq=77 latency_ms=159 note=router probe ok
+2026-01-01T01:18:06Z INFO [watcher-7] event=ev9 seq=78 latency_ms=196 note=disk sync ok
+2026-01-01T01:19:13Z ERROR [router-3] event=ev10 seq=79 latency_ms=233 note=timer fired
+2026-01-01T01:20:20Z INFO [scheduler-10] event=ev11 seq=80 latency_ms=270 note=cache warm
+2026-01-01T01:21:27Z INFO [metrics-6] event=ev12 seq=81 latency_ms=307 note=queue drain ok
+2026-01-01T01:22:34Z DEBUG [cache-2] event=ev13 seq=82 latency_ms=344 note=metrics flush ok
+2026-01-01T01:23:41Z WARN [watcher-9] event=ev14 seq=83 latency_ms=381 note=heartbeat tick ok
+2026-01-01T01:24:48Z INFO [router-5] event=ev15 seq=84 latency_ms=418 note=worker wake
+2026-01-01T01:25:55Z DEBUG [scheduler-1] event=ev16 seq=85 latency_ms=455 note=router probe ok
+2026-01-01T01:26:02Z INFO [metrics-8] event=ev17 seq=86 latency_ms=492 note=disk sync ok
+2026-01-01T01:27:09Z ERROR [cache-4] event=ev18 seq=87 latency_ms=529 note=timer fired
+2026-01-01T01:28:16Z INFO [watcher-0] event=ev19 seq=88 latency_ms=566 note=cache warm
+2026-01-01T01:29:23Z INFO [router-7] event=ev20 seq=89 latency_ms=603 note=queue drain ok
+2026-01-01T01:30:30Z DEBUG [scheduler-3] event=ev21 seq=90 latency_ms=640 note=metrics flush ok
+2026-01-01T01:31:37Z WARN [metrics-10] event=ev22 seq=91 latency_ms=677 note=heartbeat tick ok
+2026-01-01T01:32:44Z INFO [cache-6] event=ev0 seq=92 latency_ms=714 note=worker wake
+2026-01-01T01:33:51Z DEBUG [watcher-2] event=ev1 seq=93 latency_ms=751 note=router probe ok
+2026-01-01T01:34:58Z INFO [router-9] event=ev2 seq=94 latency_ms=788 note=disk sync ok
+2026-01-01T01:35:05Z ERROR [scheduler-5] event=ev3 seq=95 latency_ms=825 note=timer fired
+2026-01-01T01:36:12Z INFO [metrics-1] event=ev4 seq=96 latency_ms=862 note=cache warm
+2026-01-01T01:37:19Z INFO [cache-8] event=ev5 seq=97 latency_ms=899 note=queue drain ok
+2026-01-01T01:38:26Z DEBUG [watcher-4] event=ev6 seq=98 latency_ms=36 note=metrics flush ok
+2026-01-01T01:39:33Z WARN [router-0] event=ev7 seq=99 latency_ms=73 note=heartbeat tick ok
+2026-01-01T01:40:40Z INFO [scheduler-7] event=ev8 seq=100 latency_ms=110 note=worker wake
+2026-01-01T01:41:47Z DEBUG [metrics-3] event=ev9 seq=101 latency_ms=147 note=router probe ok
+2026-01-01T01:42:54Z INFO [cache-10] event=ev10 seq=102 latency_ms=184 note=disk sync ok
+2026-01-01T01:43:01Z ERROR [watcher-6] event=ev11 seq=103 latency_ms=221 note=timer fired
+2026-01-01T01:44:08Z INFO [router-2] event=ev12 seq=104 latency_ms=258 note=cache warm
+2026-01-01T01:45:15Z INFO [scheduler-9] event=ev13 seq=105 latency_ms=295 note=queue drain ok
+2026-01-01T01:46:22Z DEBUG [metrics-5] event=ev14 seq=106 latency_ms=332 note=metrics flush ok
+2026-01-01T01:47:29Z WARN [cache-1] event=ev15 seq=107 latency_ms=369 note=heartbeat tick ok
+2026-01-01T01:48:36Z INFO [watcher-8] event=ev16 seq=108 latency_ms=406 note=worker wake
+2026-01-01T01:49:43Z DEBUG [router-4] event=ev17 seq=109 latency_ms=443 note=router probe ok
+2026-01-01T01:50:50Z INFO [scheduler-0] event=ev18 seq=110 latency_ms=480 note=disk sync ok
+2026-01-01T01:51:57Z ERROR [metrics-7] event=ev19 seq=111 latency_ms=517 note=timer fired
+2026-01-01T01:52:04Z INFO [cache-3] event=ev20 seq=112 latency_ms=554 note=cache warm
+2026-01-01T01:53:11Z INFO [watcher-10] event=ev21 seq=113 latency_ms=591 note=queue drain ok
+2026-01-01T01:54:18Z DEBUG [router-6] event=ev22 seq=114 latency_ms=628 note=metrics flush ok
+2026-01-01T01:55:25Z WARN [scheduler-2] event=ev0 seq=115 latency_ms=665 note=heartbeat tick ok
+2026-01-01T01:56:32Z INFO [metrics-9] event=ev1 seq=116 latency_ms=702 note=worker wake
+2026-01-01T01:57:39Z DEBUG [cache-5] event=ev2 seq=117 latency_ms=739 note=router probe ok
+2026-01-01T01:58:46Z INFO [watcher-1] event=ev3 seq=118 latency_ms=776 note=disk sync ok
+2026-01-01T01:59:53Z ERROR [router-8] event=ev4 seq=119 latency_ms=813 note=timer fired
+2026-01-01T02:00:00Z INFO [scheduler-4] event=ev5 seq=120 latency_ms=850 note=cache warm
+2026-01-01T02:01:07Z INFO [metrics-0] event=ev6 seq=121 latency_ms=887 note=queue drain ok
+2026-01-01T02:02:14Z DEBUG [cache-7] event=ev7 seq=122 latency_ms=24 note=metrics flush ok
+2026-01-01T02:03:21Z WARN [watcher-3] event=ev8 seq=123 latency_ms=61 note=heartbeat tick ok
+2026-01-01T02:04:28Z INFO [router-10] event=ev9 seq=124 latency_ms=98 note=worker wake
+2026-01-01T02:05:35Z DEBUG [scheduler-6] event=ev10 seq=125 latency_ms=135 note=router probe ok
+2026-01-01T02:06:42Z INFO [metrics-2] event=ev11 seq=126 latency_ms=172 note=disk sync ok
+2026-01-01T02:07:49Z ERROR [cache-9] event=ev12 seq=127 latency_ms=209 note=timer fired
+2026-01-01T02:08:56Z INFO [watcher-5] event=ev13 seq=128 latency_ms=246 note=cache warm
+2026-01-01T02:09:03Z INFO [router-1] event=ev14 seq=129 latency_ms=283 note=queue drain ok
+2026-01-01T02:10:10Z DEBUG [scheduler-8] event=ev15 seq=130 latency_ms=320 note=metrics flush ok
+2026-01-01T02:11:17Z WARN [metrics-4] event=ev16 seq=131 latency_ms=357 note=heartbeat tick ok
+2026-01-01T02:12:24Z INFO [cache-0] event=ev17 seq=132 latency_ms=394 note=worker wake
+2026-01-01T02:13:31Z DEBUG [watcher-7] event=ev18 seq=133 latency_ms=431 note=router probe ok
+2026-01-01T02:14:38Z INFO [router-3] event=ev19 seq=134 latency_ms=468 note=disk sync ok
+2026-01-01T02:15:45Z ERROR [scheduler-10] event=ev20 seq=135 latency_ms=505 note=timer fired
+2026-01-01T02:16:52Z INFO [metrics-6] event=ev21 seq=136 latency_ms=542 note=cache warm
+2026-01-01T02:17:59Z INFO [cache-2] event=ev22 seq=137 latency_ms=579 note=queue drain ok
+2026-01-01T02:18:06Z DEBUG [watcher-9] event=ev0 seq=138 latency_ms=616 note=metrics flush ok
+2026-01-01T02:19:13Z WARN [router-5] event=ev1 seq=139 latency_ms=653 note=heartbeat tick ok
+2026-01-01T02:20:20Z INFO [scheduler-1] event=ev2 seq=140 latency_ms=690 note=worker wake
+2026-01-01T02:21:27Z DEBUG [metrics-8] event=ev3 seq=141 latency_ms=727 note=router probe ok
+2026-01-01T02:22:34Z INFO [cache-4] event=ev4 seq=142 latency_ms=764 note=disk sync ok
+2026-01-01T02:23:41Z ERROR [watcher-0] event=ev5 seq=143 latency_ms=801 note=timer fired
+2026-01-01T02:24:48Z INFO [router-7] event=ev6 seq=144 latency_ms=838 note=cache warm
+2026-01-01T02:25:55Z INFO [scheduler-3] event=ev7 seq=145 latency_ms=875 note=queue drain ok
+2026-01-01T02:26:02Z DEBUG [metrics-10] event=ev8 seq=146 latency_ms=12 note=metrics flush ok
+2026-01-01T02:27:09Z WARN [cache-6] event=ev9 seq=147 latency_ms=49 note=heartbeat tick ok
+2026-01-01T02:28:16Z INFO [watcher-2] event=ev10 seq=148 latency_ms=86 note=worker wake
+2026-01-01T02:29:23Z DEBUG [router-9] event=ev11 seq=149 latency_ms=123 note=router probe ok
+2026-01-01T02:30:30Z INFO [scheduler-5] event=ev12 seq=150 latency_ms=160 note=disk sync ok
+2026-01-01T02:31:37Z ERROR [metrics-1] event=ev13 seq=151 latency_ms=197 note=timer fired
+2026-01-01T02:32:44Z INFO [cache-8] event=ev14 seq=152 latency_ms=234 note=cache warm
+2026-01-01T02:33:51Z INFO [watcher-4] event=ev15 seq=153 latency_ms=271 note=queue drain ok
+2026-01-01T02:34:58Z DEBUG [router-0] event=ev16 seq=154 latency_ms=308 note=metrics flush ok
+2026-01-01T02:35:05Z WARN [scheduler-7] event=ev17 seq=155 latency_ms=345 note=heartbeat tick ok
+2026-01-01T02:36:12Z INFO [metrics-3] event=ev18 seq=156 latency_ms=382 note=worker wake
+2026-01-01T02:37:19Z DEBUG [cache-10] event=ev19 seq=157 latency_ms=419 note=router probe ok
+2026-01-01T02:38:26Z INFO [watcher-6] event=ev20 seq=158 latency_ms=456 note=disk sync ok
+2026-01-01T02:39:33Z ERROR [router-2] event=ev21 seq=159 latency_ms=493 note=timer fired
+2026-01-01T02:40:40Z INFO [scheduler-9] event=ev22 seq=160 latency_ms=530 note=cache warm
+2026-01-01T02:41:47Z INFO [metrics-5] event=ev0 seq=161 latency_ms=567 note=queue drain ok
+2026-01-01T02:42:54Z DEBUG [cache-1] event=ev1 seq=162 latency_ms=604 note=metrics flush ok
+2026-01-01T02:43:01Z WARN [watcher-8] event=ev2 seq=163 latency_ms=641 note=heartbeat tick ok
+2026-01-01T02:44:08Z INFO [router-4] event=ev3 seq=164 latency_ms=678 note=worker wake
+2026-01-01T02:45:15Z DEBUG [scheduler-0] event=ev4 seq=165 latency_ms=715 note=router probe ok
+2026-01-01T02:46:22Z INFO [metrics-7] event=ev5 seq=166 latency_ms=752 note=disk sync ok
+2026-01-01T02:47:29Z ERROR [cache-3] event=ev6 seq=167 latency_ms=789 note=timer fired
+2026-01-01T02:48:36Z INFO [watcher-10] event=ev7 seq=168 latency_ms=826 note=cache warm
+2026-01-01T02:49:43Z INFO [router-6] event=ev8 seq=169 latency_ms=863 note=queue drain ok
+2026-01-01T02:50:50Z DEBUG [scheduler-2] event=ev9 seq=170 latency_ms=900 note=metrics flush ok
+2026-01-01T02:51:57Z WARN [metrics-9] event=ev10 seq=171 latency_ms=37 note=heartbeat tick ok
+2026-01-01T02:52:04Z INFO [cache-5] event=ev11 seq=172 latency_ms=74 note=worker wake
+2026-01-01T02:53:11Z DEBUG [watcher-1] event=ev12 seq=173 latency_ms=111 note=router probe ok
+2026-01-01T02:54:18Z INFO [router-8] event=ev13 seq=174 latency_ms=148 note=disk sync ok
+2026-01-01T02:55:25Z ERROR [scheduler-4] event=ev14 seq=175 latency_ms=185 note=timer fired
+2026-01-01T02:56:32Z INFO [metrics-0] event=ev15 seq=176 latency_ms=222 note=cache warm
+2026-01-01T02:57:39Z INFO [cache-7] event=ev16 seq=177 latency_ms=259 note=queue drain ok
+2026-01-01T02:58:46Z DEBUG [watcher-3] event=ev17 seq=178 latency_ms=296 note=metrics flush ok
+2026-01-01T02:59:53Z WARN [router-10] event=ev18 seq=179 latency_ms=333 note=heartbeat tick ok
+2026-01-01T03:00:00Z INFO [scheduler-6] event=ev19 seq=180 latency_ms=370 note=worker wake
+2026-01-01T03:01:07Z DEBUG [metrics-2] event=ev20 seq=181 latency_ms=407 note=router probe ok
+2026-01-01T03:02:14Z INFO [cache-9] event=ev21 seq=182 latency_ms=444 note=disk sync ok
+2026-01-01T03:03:21Z ERROR [watcher-5] event=ev22 seq=183 latency_ms=481 note=timer fired
+2026-01-01T03:04:28Z INFO [router-1] event=ev0 seq=184 latency_ms=518 note=cache warm
+2026-01-01T03:05:35Z INFO [scheduler-8] event=ev1 seq=185 latency_ms=555 note=queue drain ok
+2026-01-01T03:06:42Z DEBUG [metrics-4] event=ev2 seq=186 latency_ms=592 note=metrics flush ok
+2026-01-01T03:07:49Z WARN [cache-0] event=ev3 seq=187 latency_ms=629 note=heartbeat tick ok
+2026-01-01T03:08:56Z INFO [watcher-7] event=ev4 seq=188 latency_ms=666 note=worker wake
+2026-01-01T03:09:03Z DEBUG [router-3] event=ev5 seq=189 latency_ms=703 note=router probe ok
+2026-01-01T03:10:10Z INFO [scheduler-10] event=ev6 seq=190 latency_ms=740 note=disk sync ok
+2026-01-01T03:11:17Z ERROR [metrics-6] event=ev7 seq=191 latency_ms=777 note=timer fired
+2026-01-01T03:12:24Z INFO [cache-2] event=ev8 seq=192 latency_ms=814 note=cache warm
+2026-01-01T03:13:31Z INFO [watcher-9] event=ev9 seq=193 latency_ms=851 note=queue drain ok
+2026-01-01T03:14:38Z DEBUG [router-5] event=ev10 seq=194 latency_ms=888 note=metrics flush ok
+2026-01-01T03:15:45Z WARN [scheduler-1] event=ev11 seq=195 latency_ms=25 note=heartbeat tick ok
+2026-01-01T03:16:52Z INFO [metrics-8] event=ev12 seq=196 latency_ms=62 note=worker wake
+2026-01-01T03:17:59Z DEBUG [cache-4] event=ev13 seq=197 latency_ms=99 note=router probe ok
+2026-01-01T03:18:06Z INFO [watcher-0] event=ev14 seq=198 latency_ms=136 note=disk sync ok
+2026-01-01T03:19:13Z ERROR [router-7] event=ev15 seq=199 latency_ms=173 note=timer fired
+2026-01-01T03:20:20Z INFO [scheduler-3] event=ev16 seq=200 latency_ms=210 note=cache warm
+2026-01-01T03:21:27Z INFO [metrics-10] event=ev17 seq=201 latency_ms=247 note=queue drain ok
+2026-01-01T03:22:34Z DEBUG [cache-6] event=ev18 seq=202 latency_ms=284 note=metrics flush ok
+2026-01-01T03:23:41Z WARN [watcher-2] event=ev19 seq=203 latency_ms=321 note=heartbeat tick ok
+2026-01-01T03:24:48Z INFO [router-9] event=ev20 seq=204 latency_ms=358 note=worker wake
+2026-01-01T03:25:55Z DEBUG [scheduler-5] event=ev21 seq=205 latency_ms=395 note=router probe ok
+2026-01-01T03:26:02Z INFO [metrics-1] event=ev22 seq=206 latency_ms=432 note=disk sync ok
+2026-01-01T03:27:09Z ERROR [cache-8] event=ev0 seq=207 latency_ms=469 note=timer fired
+2026-01-01T03:28:16Z INFO [watcher-4] event=ev1 seq=208 latency_ms=506 note=cache warm
+2026-01-01T03:29:23Z INFO [router-0] event=ev2 seq=209 latency_ms=543 note=queue drain ok
+2026-01-01T03:30:30Z DEBUG [scheduler-7] event=ev3 seq=210 latency_ms=580 note=metrics flush ok
+2026-01-01T03:31:37Z WARN [metrics-3] event=ev4 seq=211 latency_ms=617 note=heartbeat tick ok
+2026-01-01T03:32:44Z INFO [cache-10] event=ev5 seq=212 latency_ms=654 note=worker wake
+2026-01-01T03:33:51Z DEBUG [watcher-6] event=ev6 seq=213 latency_ms=691 note=router probe ok
+2026-01-01T03:34:58Z INFO [router-2] event=ev7 seq=214 latency_ms=728 note=disk sync ok
+2026-01-01T03:35:05Z ERROR [scheduler-9] event=ev8 seq=215 latency_ms=765 note=timer fired
+2026-01-01T03:36:12Z INFO [metrics-5] event=ev9 seq=216 latency_ms=802 note=cache warm
+2026-01-01T03:37:19Z INFO [cache-1] event=ev10 seq=217 latency_ms=839 note=queue drain ok
+2026-01-01T03:38:26Z DEBUG [watcher-8] event=ev11 seq=218 latency_ms=876 note=metrics flush ok
+2026-01-01T03:39:33Z WARN [router-4] event=ev12 seq=219 latency_ms=13 note=heartbeat tick ok
+2026-01-01T03:40:40Z INFO [scheduler-0] event=ev13 seq=220 latency_ms=50 note=worker wake
+2026-01-01T03:41:47Z DEBUG [metrics-7] event=ev14 seq=221 latency_ms=87 note=router probe ok
+2026-01-01T03:42:54Z INFO [cache-3] event=ev15 seq=222 latency_ms=124 note=disk sync ok
+2026-01-01T03:43:01Z ERROR [watcher-10] event=ev16 seq=223 latency_ms=161 note=timer fired
+2026-01-01T03:44:08Z INFO [router-6] event=ev17 seq=224 latency_ms=198 note=cache warm
+2026-01-01T03:45:15Z INFO [scheduler-2] event=ev18 seq=225 latency_ms=235 note=queue drain ok
+2026-01-01T03:46:22Z DEBUG [metrics-9] event=ev19 seq=226 latency_ms=272 note=metrics flush ok
+2026-01-01T03:47:29Z WARN [cache-5] event=ev20 seq=227 latency_ms=309 note=heartbeat tick ok
+2026-01-01T03:48:36Z INFO [watcher-1] event=ev21 seq=228 latency_ms=346 note=worker wake
+2026-01-01T03:49:43Z DEBUG [router-8] event=ev22 seq=229 latency_ms=383 note=router probe ok
+2026-01-01T03:50:50Z INFO [scheduler-4] event=ev0 seq=230 latency_ms=420 note=disk sync ok
+2026-01-01T03:51:57Z ERROR [metrics-0] event=ev1 seq=231 latency_ms=457 note=timer fired
+2026-01-01T03:52:04Z INFO [cache-7] event=ev2 seq=232 latency_ms=494 note=cache warm
+2026-01-01T03:53:11Z INFO [watcher-3] event=ev3 seq=233 latency_ms=531 note=queue drain ok
+2026-01-01T03:54:18Z DEBUG [router-10] event=ev4 seq=234 latency_ms=568 note=metrics flush ok
+2026-01-01T03:55:25Z WARN [scheduler-6] event=ev5 seq=235 latency_ms=605 note=heartbeat tick ok
+2026-01-01T03:56:32Z INFO [metrics-2] event=ev6 seq=236 latency_ms=642 note=worker wake
+2026-01-01T03:57:39Z DEBUG [cache-9] event=ev7 seq=237 latency_ms=679 note=router probe ok
+2026-01-01T03:58:46Z INFO [watcher-5] event=ev8 seq=238 latency_ms=716 note=disk sync ok
+2026-01-01T03:59:53Z ERROR [router-1] event=ev9 seq=239 latency_ms=753 note=timer fired
+2026-01-01T04:00:00Z INFO [scheduler-8] event=ev10 seq=240 latency_ms=790 note=cache warm
+2026-01-01T04:01:07Z INFO [metrics-4] event=ev11 seq=241 latency_ms=827 note=queue drain ok
+2026-01-01T04:02:14Z DEBUG [cache-0] event=ev12 seq=242 latency_ms=864 note=metrics flush ok
+2026-01-01T04:03:21Z WARN [watcher-7] event=ev13 seq=243 latency_ms=901 note=heartbeat tick ok
+2026-01-01T04:04:28Z INFO [router-3] event=ev14 seq=244 latency_ms=38 note=worker wake
+2026-01-01T04:05:35Z DEBUG [scheduler-10] event=ev15 seq=245 latency_ms=75 note=router probe ok
+2026-01-01T04:06:42Z INFO [metrics-6] event=ev16 seq=246 latency_ms=112 note=disk sync ok
+2026-01-01T04:07:49Z ERROR [cache-2] event=ev17 seq=247 latency_ms=149 note=timer fired
+2026-01-01T04:08:56Z INFO [watcher-9] event=ev18 seq=248 latency_ms=186 note=cache warm
+2026-01-01T04:09:03Z INFO [router-5] event=ev19 seq=249 latency_ms=223 note=queue drain ok
+2026-01-01T04:10:10Z DEBUG [scheduler-1] event=ev20 seq=250 latency_ms=260 note=metrics flush ok
+2026-01-01T04:11:17Z WARN [metrics-8] event=ev21 seq=251 latency_ms=297 note=heartbeat tick ok
+2026-01-01T04:12:24Z INFO [cache-4] event=ev22 seq=252 latency_ms=334 note=worker wake
+2026-01-01T04:13:31Z DEBUG [watcher-0] event=ev0 seq=253 latency_ms=371 note=router probe ok
+2026-01-01T04:14:38Z INFO [router-7] event=ev1 seq=254 latency_ms=408 note=disk sync ok
+2026-01-01T04:15:45Z ERROR [scheduler-3] event=ev2 seq=255 latency_ms=445 note=timer fired
+2026-01-01T04:16:52Z INFO [metrics-10] event=ev3 seq=256 latency_ms=482 note=cache warm
+2026-01-01T04:17:59Z INFO [cache-6] event=ev4 seq=257 latency_ms=519 note=queue drain ok
+2026-01-01T04:18:06Z DEBUG [watcher-2] event=ev5 seq=258 latency_ms=556 note=metrics flush ok
+2026-01-01T04:19:13Z WARN [router-9] event=ev6 seq=259 latency_ms=593 note=heartbeat tick ok
+2026-01-01T04:20:20Z INFO [scheduler-5] event=ev7 seq=260 latency_ms=630 note=worker wake
+2026-01-01T04:21:27Z DEBUG [metrics-1] event=ev8 seq=261 latency_ms=667 note=router probe ok
+2026-01-01T04:22:34Z INFO [cache-8] event=ev9 seq=262 latency_ms=704 note=disk sync ok
+2026-01-01T04:23:41Z ERROR [watcher-4] event=ev10 seq=263 latency_ms=741 note=timer fired
+2026-01-01T04:24:48Z INFO [router-0] event=ev11 seq=264 latency_ms=778 note=cache warm
+2026-01-01T04:25:55Z INFO [scheduler-7] event=ev12 seq=265 latency_ms=815 note=queue drain ok
+2026-01-01T04:26:02Z DEBUG [metrics-3] event=ev13 seq=266 latency_ms=852 note=metrics flush ok
+2026-01-01T04:27:09Z WARN [cache-10] event=ev14 seq=267 latency_ms=889 note=heartbeat tick ok
+2026-01-01T04:28:16Z INFO [watcher-6] event=ev15 seq=268 latency_ms=26 note=worker wake
+2026-01-01T04:29:23Z DEBUG [router-2] event=ev16 seq=269 latency_ms=63 note=router probe ok
+2026-01-01T04:30:30Z INFO [scheduler-9] event=ev17 seq=270 latency_ms=100 note=disk sync ok
+2026-01-01T04:31:37Z ERROR [metrics-5] event=ev18 seq=271 latency_ms=137 note=timer fired
+2026-01-01T04:32:44Z INFO [cache-1] event=ev19 seq=272 latency_ms=174 note=cache warm
+2026-01-01T04:33:51Z INFO [watcher-8] event=ev20 seq=273 latency_ms=211 note=queue drain ok
+2026-01-01T04:34:58Z DEBUG [router-4] event=ev21 seq=274 latency_ms=248 note=metrics flush ok
+2026-01-01T04:35:05Z WARN [scheduler-0] event=ev22 seq=275 latency_ms=285 note=heartbeat tick ok
+2026-01-01T04:36:12Z INFO [metrics-7] event=ev0 seq=276 latency_ms=322 note=worker wake
+2026-01-01T04:37:19Z DEBUG [cache-3] event=ev1 seq=277 latency_ms=359 note=router probe ok
+2026-01-01T04:38:26Z INFO [watcher-10] event=ev2 seq=278 latency_ms=396 note=disk sync ok
+2026-01-01T04:39:33Z ERROR [router-6] event=ev3 seq=279 latency_ms=433 note=timer fired
+2026-01-01T04:40:40Z INFO [scheduler-2] event=ev4 seq=280 latency_ms=470 note=cache warm
+2026-01-01T04:41:47Z INFO [metrics-9] event=ev5 seq=281 latency_ms=507 note=queue drain ok
+2026-01-01T04:42:54Z DEBUG [cache-5] event=ev6 seq=282 latency_ms=544 note=metrics flush ok
+2026-01-01T04:43:01Z WARN [watcher-1] event=ev7 seq=283 latency_ms=581 note=heartbeat tick ok
+2026-01-01T04:44:08Z INFO [router-8] event=ev8 seq=284 latency_ms=618 note=worker wake
+2026-01-01T04:45:15Z DEBUG [scheduler-4] event=ev9 seq=285 latency_ms=655 note=router probe ok
+2026-01-01T04:46:22Z INFO [metrics-0] event=ev10 seq=286 latency_ms=692 note=disk sync ok
+2026-01-01T04:47:29Z ERROR [cache-7] event=ev11 seq=287 latency_ms=729 note=timer fired
+2026-01-01T04:48:36Z INFO [watcher-3] event=ev12 seq=288 latency_ms=766 note=cache warm
+2026-01-01T04:49:43Z INFO [router-10] event=ev13 seq=289 latency_ms=803 note=queue drain ok
+2026-01-01T04:50:50Z DEBUG [scheduler-6] event=ev14 seq=290 latency_ms=840 note=metrics flush ok
+2026-01-01T04:51:57Z WARN [metrics-2] event=ev15 seq=291 latency_ms=877 note=heartbeat tick ok
+2026-01-01T04:52:04Z INFO [cache-9] event=ev16 seq=292 latency_ms=14 note=worker wake
+2026-01-01T04:53:11Z DEBUG [watcher-5] event=ev17 seq=293 latency_ms=51 note=router probe ok
+2026-01-01T04:54:18Z INFO [router-1] event=ev18 seq=294 latency_ms=88 note=disk sync ok
+2026-01-01T04:55:25Z ERROR [scheduler-8] event=ev19 seq=295 latency_ms=125 note=timer fired
+2026-01-01T04:56:32Z INFO [metrics-4] event=ev20 seq=296 latency_ms=162 note=cache warm
+2026-01-01T04:57:39Z INFO [cache-0] event=ev21 seq=297 latency_ms=199 note=queue drain ok
+2026-01-01T04:58:46Z DEBUG [watcher-7] event=ev22 seq=298 latency_ms=236 note=metrics flush ok
+2026-01-01T04:59:53Z WARN [router-3] event=ev0 seq=299 latency_ms=273 note=heartbeat tick ok
+2026-01-01T05:00:00Z INFO [scheduler-10] event=ev1 seq=300 latency_ms=310 note=worker wake
+2026-01-01T05:01:07Z DEBUG [metrics-6] event=ev2 seq=301 latency_ms=347 note=router probe ok
+2026-01-01T05:02:14Z INFO [cache-2] event=ev3 seq=302 latency_ms=384 note=disk sync ok
+2026-01-01T05:03:21Z ERROR [watcher-9] event=ev4 seq=303 latency_ms=421 note=timer fired
+2026-01-01T05:04:28Z INFO [router-5] event=ev5 seq=304 latency_ms=458 note=cache warm
+2026-01-01T05:05:35Z INFO [scheduler-1] event=ev6 seq=305 latency_ms=495 note=queue drain ok
+2026-01-01T05:06:42Z DEBUG [metrics-8] event=ev7 seq=306 latency_ms=532 note=metrics flush ok
+2026-01-01T05:07:49Z WARN [cache-4] event=ev8 seq=307 latency_ms=569 note=heartbeat tick ok
+2026-01-01T05:08:56Z INFO [watcher-0] event=ev9 seq=308 latency_ms=606 note=worker wake
+2026-01-01T05:09:03Z DEBUG [router-7] event=ev10 seq=309 latency_ms=643 note=router probe ok
+2026-01-01T05:10:10Z INFO [scheduler-3] event=ev11 seq=310 latency_ms=680 note=disk sync ok
+2026-01-01T05:11:17Z ERROR [metrics-10] event=ev12 seq=311 latency_ms=717 note=timer fired
+2026-01-01T05:12:24Z INFO [cache-6] event=ev13 seq=312 latency_ms=754 note=cache warm
+2026-01-01T05:13:31Z INFO [watcher-2] event=ev14 seq=313 latency_ms=791 note=queue drain ok
+2026-01-01T05:14:38Z DEBUG [router-9] event=ev15 seq=314 latency_ms=828 note=metrics flush ok
+2026-01-01T05:15:45Z WARN [scheduler-5] event=ev16 seq=315 latency_ms=865 note=heartbeat tick ok
+2026-01-01T05:16:52Z INFO [metrics-1] event=ev17 seq=316 latency_ms=902 note=worker wake
+2026-01-01T05:17:59Z DEBUG [cache-8] event=ev18 seq=317 latency_ms=39 note=router probe ok
+2026-01-01T05:18:06Z INFO [watcher-4] event=ev19 seq=318 latency_ms=76 note=disk sync ok
+2026-01-01T05:19:13Z ERROR [router-0] event=ev20 seq=319 latency_ms=113 note=timer fired
+2026-01-01T05:20:20Z INFO [scheduler-7] event=ev21 seq=320 latency_ms=150 note=cache warm
+2026-01-01T05:21:27Z INFO [metrics-3] event=ev22 seq=321 latency_ms=187 note=queue drain ok
+2026-01-01T05:22:34Z DEBUG [cache-10] event=ev0 seq=322 latency_ms=224 note=metrics flush ok
+2026-01-01T05:23:41Z WARN [watcher-6] event=ev1 seq=323 latency_ms=261 note=heartbeat tick ok
+2026-01-01T05:24:48Z INFO [router-2] event=ev2 seq=324 latency_ms=298 note=worker wake
+2026-01-01T05:25:55Z DEBUG [scheduler-9] event=ev3 seq=325 latency_ms=335 note=router probe ok
+2026-01-01T05:26:02Z INFO [metrics-5] event=ev4 seq=326 latency_ms=372 note=disk sync ok
+2026-01-01T05:27:09Z ERROR [cache-1] event=ev5 seq=327 latency_ms=409 note=timer fired
+2026-01-01T05:28:16Z INFO [watcher-8] event=ev6 seq=328 latency_ms=446 note=cache warm
+2026-01-01T05:29:23Z INFO [router-4] event=ev7 seq=329 latency_ms=483 note=queue drain ok
+2026-01-01T05:30:30Z DEBUG [scheduler-0] event=ev8 seq=330 latency_ms=520 note=metrics flush ok
+2026-01-01T05:31:37Z WARN [metrics-7] event=ev9 seq=331 latency_ms=557 note=heartbeat tick ok
+2026-01-01T05:32:44Z INFO [cache-3] event=ev10 seq=332 latency_ms=594 note=worker wake
+2026-01-01T05:33:51Z DEBUG [watcher-10] event=ev11 seq=333 latency_ms=631 note=router probe ok
+2026-01-01T05:34:58Z INFO [router-6] event=ev12 seq=334 latency_ms=668 note=disk sync ok
+2026-01-01T05:35:05Z ERROR [scheduler-2] event=ev13 seq=335 latency_ms=705 note=timer fired
+2026-01-01T05:36:12Z INFO [metrics-9] event=ev14 seq=336 latency_ms=742 note=cache warm
+2026-01-01T05:37:19Z INFO [cache-5] event=ev15 seq=337 latency_ms=779 note=queue drain ok
+2026-01-01T05:38:26Z DEBUG [watcher-1] event=ev16 seq=338 latency_ms=816 note=metrics flush ok
+2026-01-01T05:39:33Z WARN [router-8] event=ev17 seq=339 latency_ms=853 note=heartbeat tick ok
+2026-01-01T05:40:40Z INFO [scheduler-4] event=ev18 seq=340 latency_ms=890 note=worker wake
+2026-01-01T05:41:47Z DEBUG [metrics-0] event=ev19 seq=341 latency_ms=27 note=router probe ok
+2026-01-01T05:42:54Z INFO [cache-7] event=ev20 seq=342 latency_ms=64 note=disk sync ok
+2026-01-01T05:43:01Z ERROR [watcher-3] event=ev21 seq=343 latency_ms=101 note=timer fired
+2026-01-01T05:44:08Z INFO [router-10] event=ev22 seq=344 latency_ms=138 note=cache warm
+2026-01-01T05:45:15Z INFO [scheduler-6] event=ev0 seq=345 latency_ms=175 note=queue drain ok
+2026-01-01T05:46:22Z DEBUG [metrics-2] event=ev1 seq=346 latency_ms=212 note=metrics flush ok
+2026-01-01T05:47:29Z WARN [cache-9] event=ev2 seq=347 latency_ms=249 note=heartbeat tick ok
+2026-01-01T05:48:36Z INFO [watcher-5] event=ev3 seq=348 latency_ms=286 note=worker wake
+2026-01-01T05:49:43Z DEBUG [router-1] event=ev4 seq=349 latency_ms=323 note=router probe ok
+2026-01-01T05:50:50Z INFO [scheduler-8] event=ev5 seq=350 latency_ms=360 note=disk sync ok
+2026-01-01T05:51:57Z ERROR [metrics-4] event=ev6 seq=351 latency_ms=397 note=timer fired
+2026-01-01T05:52:04Z INFO [cache-0] event=ev7 seq=352 latency_ms=434 note=cache warm
+2026-01-01T05:53:11Z INFO [watcher-7] event=ev8 seq=353 latency_ms=471 note=queue drain ok
+2026-01-01T05:54:18Z DEBUG [router-3] event=ev9 seq=354 latency_ms=508 note=metrics flush ok
+2026-01-01T05:55:25Z WARN [scheduler-10] event=ev10 seq=355 latency_ms=545 note=heartbeat tick ok
+2026-01-01T05:56:32Z INFO [metrics-6] event=ev11 seq=356 latency_ms=582 note=worker wake
+2026-01-01T05:57:39Z DEBUG [cache-2] event=ev12 seq=357 latency_ms=619 note=router probe ok
+2026-01-01T05:58:46Z INFO [watcher-9] event=ev13 seq=358 latency_ms=656 note=disk sync ok
+2026-01-01T05:59:53Z ERROR [router-5] event=ev14 seq=359 latency_ms=693 note=timer fired
+2026-01-01T06:00:00Z INFO [scheduler-1] event=ev15 seq=360 latency_ms=730 note=cache warm
+2026-01-01T06:01:07Z INFO [metrics-8] event=ev16 seq=361 latency_ms=767 note=queue drain ok
+2026-01-01T06:02:14Z DEBUG [cache-4] event=ev17 seq=362 latency_ms=804 note=metrics flush ok
+2026-01-01T06:03:21Z WARN [watcher-0] event=ev18 seq=363 latency_ms=841 note=heartbeat tick ok
+2026-01-01T06:04:28Z INFO [router-7] event=ev19 seq=364 latency_ms=878 note=worker wake
+2026-01-01T06:05:35Z DEBUG [scheduler-3] event=ev20 seq=365 latency_ms=15 note=router probe ok
+2026-01-01T06:06:42Z INFO [metrics-10] event=ev21 seq=366 latency_ms=52 note=disk sync ok
+2026-01-01T06:07:49Z ERROR [cache-6] event=ev22 seq=367 latency_ms=89 note=timer fired
+2026-01-01T06:08:56Z INFO [watcher-2] event=ev0 seq=368 latency_ms=126 note=cache warm
+2026-01-01T06:09:03Z INFO [router-9] event=ev1 seq=369 latency_ms=163 note=queue drain ok
+2026-01-01T06:10:10Z DEBUG [scheduler-5] event=ev2 seq=370 latency_ms=200 note=metrics flush ok
+2026-01-01T06:11:17Z WARN [metrics-1] event=ev3 seq=371 latency_ms=237 note=heartbeat tick ok
+2026-01-01T06:12:24Z INFO [cache-8] event=ev4 seq=372 latency_ms=274 note=worker wake
+2026-01-01T06:13:31Z DEBUG [watcher-4] event=ev5 seq=373 latency_ms=311 note=router probe ok
+2026-01-01T06:14:38Z INFO [router-0] event=ev6 seq=374 latency_ms=348 note=disk sync ok
+2026-01-01T06:15:45Z ERROR [scheduler-7] event=ev7 seq=375 latency_ms=385 note=timer fired
+2026-01-01T06:16:52Z INFO [metrics-3] event=ev8 seq=376 latency_ms=422 note=cache warm
+2026-01-01T06:17:59Z INFO [cache-10] event=ev9 seq=377 latency_ms=459 note=queue drain ok
+2026-01-01T06:18:06Z DEBUG [watcher-6] event=ev10 seq=378 latency_ms=496 note=metrics flush ok
+2026-01-01T06:19:13Z WARN [router-2] event=ev11 seq=379 latency_ms=533 note=heartbeat tick ok
+2026-01-01T06:20:20Z INFO [scheduler-9] event=ev12 seq=380 latency_ms=570 note=worker wake
+2026-01-01T06:21:27Z DEBUG [metrics-5] event=ev13 seq=381 latency_ms=607 note=router probe ok
+2026-01-01T06:22:34Z INFO [cache-1] event=ev14 seq=382 latency_ms=644 note=disk sync ok
+2026-01-01T06:23:41Z ERROR [watcher-8] event=ev15 seq=383 latency_ms=681 note=timer fired
+2026-01-01T06:24:48Z INFO [router-4] event=ev16 seq=384 latency_ms=718 note=cache warm
+2026-01-01T06:25:55Z INFO [scheduler-0] event=ev17 seq=385 latency_ms=755 note=queue drain ok
+2026-01-01T06:26:02Z DEBUG [metrics-7] event=ev18 seq=386 latency_ms=792 note=metrics flush ok
+2026-01-01T06:27:09Z WARN [cache-3] event=ev19 seq=387 latency_ms=829 note=heartbeat tick ok
+2026-01-01T06:28:16Z INFO [watcher-10] event=ev20 seq=388 latency_ms=866 note=worker wake
+2026-01-01T06:29:23Z DEBUG [router-6] event=ev21 seq=389 latency_ms=903 note=router probe ok
+2026-01-01T06:30:30Z INFO [scheduler-2] event=ev22 seq=390 latency_ms=40 note=disk sync ok
+2026-01-01T06:31:37Z ERROR [metrics-9] event=ev0 seq=391 latency_ms=77 note=timer fired
+2026-01-01T06:32:44Z INFO [cache-5] event=ev1 seq=392 latency_ms=114 note=cache warm
+2026-01-01T06:33:51Z INFO [watcher-1] event=ev2 seq=393 latency_ms=151 note=queue drain ok
+2026-01-01T06:34:58Z DEBUG [router-8] event=ev3 seq=394 latency_ms=188 note=metrics flush ok
+2026-01-01T06:35:05Z WARN [scheduler-4] event=ev4 seq=395 latency_ms=225 note=heartbeat tick ok
+2026-01-01T06:36:12Z INFO [metrics-0] event=ev5 seq=396 latency_ms=262 note=worker wake
+2026-01-01T06:37:19Z DEBUG [cache-7] event=ev6 seq=397 latency_ms=299 note=router probe ok
+2026-01-01T06:38:26Z INFO [watcher-3] event=ev7 seq=398 latency_ms=336 note=disk sync ok
+2026-01-01T06:39:33Z ERROR [router-10] event=ev8 seq=399 latency_ms=373 note=timer fired
+2026-01-01T06:40:40Z INFO [scheduler-6] event=ev9 seq=400 latency_ms=410 note=cache warm
