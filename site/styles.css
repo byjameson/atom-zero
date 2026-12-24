@@ -310,6 +310,7 @@ section[id] { scroll-margin-top: 86px; }
 }
 .sponsor h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.03em; }
 .sponsor p { margin: 0; color: var(--muted); max-width: 60ch; }
+.supporter-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Footer */
 .site-footer { position: relative; z-index: 1; margin-top: clamp(64px, 8vw, 100px); border-top: 1px solid var(--line); padding: 36px 0 28px; }
