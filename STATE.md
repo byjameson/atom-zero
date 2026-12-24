@@ -3,117 +3,104 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 15:08.
+> Son güncelleme: 2026-12-24 15:40.
 
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli
   geliştirmek; dalları birbirini besleyen döngüye sokmak. **Audit82 kapandı:
-  1/4 PASS, tally 224/466**; full pytest **6771 passed in 808.30s**. **Audit83
-  aday keşfi subagent'ta.** JEPA **Round7+Round8 PASS**, Round9 NO-GO;
-  **Round10 NO-GO** (doc `2496707b`), **Round11 design subagent'ta**.
-  Compute Supporters (Hessian/Lium) README+GitHub+19 HF kartı+Pages canlı.
-  Product wiring/Round6 NO-GO; ürün iddiası yok; aktif pod yok.
+  1/4 PASS, tally 224/466**; full pytest **6771 passed in 808.30s**.
+  **Audit83 (v492-v495) paketi hazır (validate ok x4), gates49 koşuyor.**
+  JEPA **Round7+Round8 PASS**, Round9/Round10 NO-GO; **Round11 koşuyor**
+  (residual 2-layer predictor, E7, seeds 21-23). Compute Supporters
+  (Hessian/Lium) README+GitHub+19 HF kartı+Pages canlı. Product wiring/Round6
+  NO-GO; ürün iddiası yok.
 
 ## Mevcut durum
-- Main (`agent/dev`) HEAD: **`470c8ac2`** (audit82 closure v488-v491, 1/4 PASS,
-  tally 224/466). Öncesi: `f7e98def` (STATE paket), `0f1e6951` (audit82
-  paketi, validate ok x4, base `a80bbf1f`), `a80bbf1f` (STATE watcher),
-  `cea2fbea` (STATE full pytest 6723), `99702a26` (audit81 closure).
+- Main (`agent/dev`) HEAD: **`cdc791ab`** (audit83 paketi v492-v495, validate
+  ok x4, base `1fdb5deb`). Öncesi: `1fdb5deb` (STATE full pytest 6771),
+  `5798757e` (STORAGE R10+STATE), `470c8ac2` (audit82 closure), `77d793d5`,
+  `0f1e6951` (audit82 paketi), `f7e98def`.
+- **Full pytest audit82 closure sonrası: 6771 passed in 808.30s (0:13:28)**,
+  exit 0 (`tmp/full_tests_after_v491.log`; audit81 6723 + 48 yeni test).
 - **Cava audit 82 (v488-v491) kapandı: 1/4 PASS** (wall 397.4s; pod gates48
-  `cosmic-wolf-08`/lunar-wolf-1d destroy 28m ~$0.28; balance
-  `$92.77430172324993`; hidden 12×4=48, base 5P/7F, 7P/5F, 5P/7F, 5P/7F ->
-  fixed 12P hepsi; main targeted 175/185/78/138 = **576 passed in 33.78s**;
-  ledger 224/466):
-  - v488 FAIL 92.2s `doc_memory.format_citation` lines 579:581: model bool
-    guard'ı atladı (`True` -> `(p. True)`), `.isdigit()` non-ASCII `"²"`
-    ValueError / `"٢"` -> `(p. 2)`; repair invalid syntax; 3 calls, 2 edits,
-    diff 16.
-  - v489 FAIL 74.3s `briefing._pending_gaps` lines 1010:1014: model
-    list/tuple+dict guard ekledi ama `except Exception` -> `(AttributeError,
-    TypeError, ValueError)` daralttı; `gaps.list()` RuntimeError sızıyor;
-    repair no change; 3 calls, 2 edits, diff 18.
-  - v490 PASS 59.7s `web_research._Text.handle_data` lines 43:48: model
-    `if not self._skip:` içine aldı; 2 calls, 1 edit, diff 24, hidden 12/12
-    0.69s.
-  - v491 FAIL 70.8s `conversation_memory._tokens` lines 162:162: ilk edit
-    full function (shape reject), repair `unicodedata.normalize('NFKC',
-    str(text))` lower/falsy yapmıyor; 2. repair no change; 4 calls, 2 edits,
-    diff 16.
-  - Fix'ler product'ta (`doc_memory.py`, `briefing.py`, `web_research.py`,
-    `conversation_memory.py`) + 4 yeni test dosyası (`tests/test_doc_memory_
-    format_citation_invalid_page.py`, `test_briefing_pending_gaps_malformed_
-    store.py`, `test_web_research_html_handle_data_skip_title_leak.py`,
-    `test_conversation_memory_tokens_turkish_dotted_i_nonstr.py`); RESULT
-    V488..V491 + ledger 4 satır eklendi.
-- **Full pytest closure sonrası: 6771 passed in 808.30s (0:13:28)**, exit 0
-  (`tmp/full_tests_after_v491.log`; audit81 6723 + 48 yeni test).
-- **Audit83 aday keşfi subagent'ta** (`ses_d5818a7d8ffe0MkqcQK4L24Vr0`, HEAD
-  `470c8ac2`, read-only; 8-10 aday + 0 collision + reprodüksiyon).
-- **JEPA Round10 NO-GO** (`research/jepa-applied-round10` head `2496707b`
-  doc+summary, prereg `e223d4e4`, parent `b1d9a7d0`; summary SHA
-  `1cb50ff3af2c65d8456fa7c0563c42e0cbb8ace8db609d1d0003bc13f5443283`).
-  Tek değişiklik 3-layer predictor (131,712 param), aux weight 1.0, E6
-  (`44098955...`/`4c790d6e...`), seeds 18-20. G0/G1/G3/G4 true; **G2 false**:
-  arith gap **+.0278** (per seed +.0778/-.0112/+.0167), date gap **+.1666**
-  (0.0/+.3222/+.1778), combined +.0972; ceiling yok. rolejepa .7491/.8259,
-  rolece .7213/.6593, dense .7176/.5926, tokenlm .0555/.7398; G4 rank
-  28.2985 energy .9147; G3 combined true (date vs tokenlm +.0861). Pod
-  `atomzero-jepa10` destroy 14:50 (~$0.53); `lium ps` empty; artifact 39
-  dosya/159,549,590 bayt; Storage Box arşivi doğrulandı (`ok:true` 14:58:05);
-  E6 tüketildi.
-- **JEPA Round11 design subagent'ta** (`ses_d58182564ffeDSVjRWk78zCb2S`,
-  read-only): Round8 vs Round10 arith gap tanısı + Round11 single frozen
-  change önerisi (fresh E7 + seeds 21-23).
-- **Cava audit 81 (v484-v487) kapandı: 2/4 PASS** (wall 425.6s; hidden 41;
-  main targeted 145/115/118/39 = **417 passed in 29.00s**; ledger 223/462;
-  full pytest **6723 passed in 899.87s**). Packaged `e1daa2e7`, closure
-  `99702a26`; v484/v485 PASS, v486/v487 FAIL.
-- **Audit80 2/4 PASS** (221/458; wall 481.9s; hidden 44; targeted 747 in
-  71.23s; full 6682); **Audit79 2/4** (219/454; 6638); **Audit78 2/4**
+  destroy 28m ~$0.28; main targeted 175/185/78/138 = **576 passed/33.78s**;
+  ledger 224/466; closure `470c8ac2`): v488 FAIL (`doc_memory.format_citation`
+  bool/digit guard + repair syntax), v489 FAIL (`briefing._pending_gaps` dar
+  except), v490 PASS (`web_research._Text.handle_data` skip guard), v491 FAIL
+  (`conversation_memory._tokens` NFKC). Fix'ler+4 test+4 RESULT+ledger;
+  ayrıntı `docs/RESULT_...V488..V491.md`, `v488_audit/REPORT.md`.
+- **Cava audit 83 (v492-v495) paketi hazır + gates49 koşuyor:** audit dir
+  `...\v492_audit`; base `1fdb5deb`; hidden 12×4=**48** (base fail 5/6/6/7 ->
+  fixed 12P); mirror targeted 23/182/68/54 = **327 passed** base=fixed;
+  validate ok x4; paket `cdc791ab`; gates49 (`zesty-raven-1c`, preflight;
+  eager-hawk-2d listede yok). v492 `temporal.assess_validity` 79:86, v493
+  `improvement.record_decision` 762:765, v494 `self_improve._load_signals`
+  721:724, v495 `doc_ingest._HTMLBlocks.finish` 154:158; 4 yeni modül.
+- **JEPA Round10 NO-GO** (`research/jepa-applied-round10` head `2496707b`,
+  prereg `e223d4e4`; summary `1cb50ff3...`): G0/G1/G3/G4 true; G2 false
+  arith **+.0278**/date **+.1666**; rolejepa .7491/.8259, rolece .7213/.6593;
+  39 artifact/159,549,590 bayt Storage Box `ok:true` 14:58:05; E6 tüketildi.
+- **JEPA Round11 frozen + koşuyor** (`research/jepa-applied-round11` head
+  `c7d090c5` pre-run fix; freeze `c2aa9237`; parent `2496707b`; worktree
+  `...\jepa_applied_round11_wt`). Round8 2-layer predictor + **residual**
+  `pred = h + jepa_predictor(h)` (65,920 param; aux 1.0; same-step teacher);
+  E7 `skills_v24_applied_round11_eval_v1` seed 20261230, manifest
+  `b9a4578e...`/canonical `5af45c2d...`; E6 ref `1defc75e...`; E7 ref
+  `a4171ee8...`; seeds 21-23; contracts **13 passed/81.28s**; params
+  rolece_dense/rolece_final 1,725,952; rolejepa_final 1,791,872; tokenlm
+  1,330,304. İlk launch 15:32 `rolece_dense` seed21'de 7.5s'de residual
+  guard bug'ı ile fail etti (E7 skorlanmadı, ~$0.01, pod destroy); pre-run
+  fix `c7d090c5` guard'ı `use_latent and mode=="teacher"` yaptı + regression
+  testi. Relaunch 15:38:10 pod `atomzero-jepa11` node `noble-matrix-49`
+  ($0.28/h, 209.121.195.116:43599), CHECK_OK, driver PID 1004; seed21
+  `rolece_dense` çalışıyor (15:42'de step 12250/32000); detached watcher
+  PID 72312 (`jepa11_watch.log`); bitince aggregate -> `jepa_applied_round11_summary.json`.
+- **Cava audit 81 2/4 PASS** (ledger 223/462; closure `99702a26`); **Audit80
+  2/4** (221/458; full 6682); **Audit79 2/4** (219/454; 6638); **Audit78 2/4**
   (217/450; 6593); **Audit77 3/4** (404).
 - **JEPA Round7+Round8 PASS**: R7 `c0757500` E3 strict G2 +.1278/.1278; R8
-  `b1d9a7d0` E4 strict G2 arith +.1398/date +.2527, rolejepa .8028/.8870,
-  rolece .6630/.6343, dense .7222/.6472, summary `405c6ece...`; arşiv ok.
-  E3+E4 tüketildi.
-- **JEPA Round9 NO-GO** (`cd7606d9`, prereg `d08a5330`; aux weight 2.0; E5,
-  seeds 15-17): G2 false arith +.0435/date +.2185, combined .1310; summary
-  `989af5e2...`; arşiv ok; E5 tüketildi.
+  `b1d9a7d0` E4 strict G2 arith +.1398/date +.2527 (summary `405c6ece...`);
+  E3+E4 tüketildi. **Round9 NO-GO** (`cd7606d9`; weight 2.0, E5, seeds
+  15-17; gaps +.0435/+.2185; summary `989af5e2...`); E5 tüketildi.
 - **Compute Supporters (Hessian + Lium):** README `51b9e85b`, GitHub
-  `853937d2`, 19 HF kartı, gh-pages `9b8cf22c` canlı (`LIVE_OK` 12:33:52);
-  linkler https://www.hessian.ai/ ve https://lium.io/.
+  `853937d2`, 19 HF kartı, gh-pages `9b8cf22c` canlı; linkler
+  https://www.hessian.ai/ ve https://lium.io/.
 - **Round6 NO-GO**; product wiring NO-GO (`product/jepa-skill-fallback` @
   `01a261f8`/`8245a896`, default-off, merge yok); Streamft durdu; BOINC yok.
-  Disk: C: ~124GB boş; tmp 10.27GB, checkpoints 51.2GB arşiv/temizlik adayı.
+  Disk: eski audit mirror'ları silindi (3.75GB) -> C: ~127GB boş; tmp 10.27GB,
+  checkpoints 51.2GB arşiv/temizlik adayı.
 
 ## Son yapılanlar (son 10 madde)
-- Audit82 gates48 1/4 PASS (v490 PASS; v488/v489/v491 FAIL; wall 397.4s);
-  pod destroy ~$0.28; balance `$92.77430172324993`; `lium ps` empty.
-- Audit82 closure `470c8ac2`: 4 fix + 4 hidden test + 4 RESULT + ledger
-  (224/466); main targeted 576 passed in 33.78s; REPORT.md güncellendi.
-- Full pytest closure sonrası **6771 passed in 808.30s** (exit 0, 0:13:28).
-- JEPA Round10 NO-GO (G0/G1/G3/G4 true, G2 false arith +.0278/date +.1666);
-  doc+summary `2496707b`; pod destroy 14:50 (~$0.53); artifact 39 dosya
-  159,549,590 bayt; Storage Box arşivi başlatıldı.
-- Audit83 aday keşfi ve JEPA Round11 design subagent'ları başlatıldı.
-- STATE audit82 paketi/gates48 commit `f7e98def` (195 satır).
-- Audit82 paketi `0f1e6951` (v488-v491, validate ok x4, base a80bbf1f);
-  gates48 eager-hawk-2d listede değildi, lunar-wolf-1d + preflight.
-- Audit82 `v488_audit`: hidden 12×4 (base fail 7/5/7/7 -> fixed 12P);
-  targeted 528 base=fixed; validate ok x4.
-- Full pytest audit81 sonrası **6723 passed in 899.87s** (exit 0).
-- Audit81 closure `99702a26` (2/4 PASS; ledger 223/462; targeted 417/29.00s).
+- Adaptive-memory-engine incelendi: `npm test` **73/73**, typecheck ok; 14
+  test dosyası, OpenCode/Codex/DSH adapter + benchmark docs; inceleme
+  `docs/ADAPTIVE_MEMORY_ENGINE_REVIEW.md` (Cava entegrasyon önerisi).
+- Audit83 `v492_audit`: hidden 48 (base fail 5/6/6/7 -> fixed 12P); targeted
+  23/182/68/54 = 327 base=fixed; validate ok x4; paket `cdc791ab`; gates49
+  `zesty-raven-1c` ($0.30/h) preflight kontrollü başlatıldı (15:42 setup).
+- JEPA Round11: pre-run fix `c7d090c5` (contracts 13P/81.28s); relaunch
+  `atomzero-jepa11` noble-matrix-49 15:38:10; seed21 rolece_dense step
+  12250/32000 (15:42).
+- Audit82 closure `470c8ac2`: 1/4 PASS; targeted 576/33.78s; ledger 224/466;
+  full pytest **6771 passed in 808.30s**; gates48 pod destroy ~$0.28.
+- JEPA Round10 NO-GO; doc+summary `2496707b`; Storage Box arşivi `ok:true`
+  14:58:05 (39 dosya/159,549,590 bayt); `docs/STORAGE_2026-12-24.md` güncel.
+- JEPA Round11 tasarım/prep (residual 2-layer predictor, E7, seeds 21-23).
+- Eski 25 `v*_audit` mirror/tar temizliği: 3.75GB boşaltıldı.
+- STATE `77d793d5`, `1fdb5deb`, `5798757e` güncellemeleri.
 
 ## Sıradaki adımlar
-1. Audit83 subagent sonucu gelince 10 adayı incele, 4 seç; `v492-v495`
-   paket/validate/commit → gates49 podu (preflight kontrollü, iyi node).
-2. JEPA Round11 design subagent sonucu → `research/jepa-applied-round11`
-   worktree/prereg/fresh E7 + seeds 21-23 + contracts (Round8 2-layer
-   baseline + single change) → Lium pod koşusu; E6 tüketildi, tuning yok.
-3. Product wiring için ayrı gate kapsamı/planı (default-off; PASS olmadan
-   ürün iddiası yok).
-4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6-10
-   arşivli), `tmp/` (10.27GB), checkpoints (51.2GB) non-keep-list; unique
-   kanıtları Storage Box'a arşivle.
+1. gates49 sonucunu izle (`tmp\unattended_v492_495.log/.json`): bitince pod
+   destroy + lium ps/balance; v492-v495 incele; fix'leri uygula, hidden
+   testleri kopyala, targeted + RESULT V492..V495 + ledger + closure, full pytest.
+2. JEPA Round11 izle (`jepa11_watch.log`; pod noble-matrix-49, ~1.5-2h):
+   summary incele; `docs/JEPA_APPLIED_ROUND11.md` + summary commit; Storage
+   Box arşivi; E7 tüket, tuning yok; sonuca göre Round12 planı (E8, seeds 24-26).
+3. Audit83 closure sonrası Audit84 aday keşfi (read-only subagent) ve yeni
+   cycle; Cava Agent memory entegrasyonu için ayrı pre-registered gate taslağı
+   (`docs/ADAPTIVE_MEMORY_ENGINE_REVIEW.md` önerisi).
+4. Product wiring için ayrı gate kapsamı/planı (default-off; PASS olmadan
+   ürün iddiası yok); disk temizliği (JEPA R6-10 lokal kopyalar, tmp 10.27GB,
+   checkpoints 51.2GB) Storage Box arşiv doğrulamalı.
 5. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
@@ -124,72 +111,87 @@
 - Gate selector bölgesi sadece fonksiyon gövdesi (def/decorator/class satırı
   yok); body-only selector + net contract. Adaylar önceki tüm selector'lara
   karşı tarandı (legacy `find:` dahil); `data/` gitignored -> `git add -f`.
-- Audit82: 1/4 PASS (v490 HTML skip leak PASS; v488 invalid page, v489
-  malformed gap store, v491 Turkish dotted I model FAIL); 4 farklı modül,
-  0 çakışma; closure'da tüm reference fix'ler uygulandı. `proactive._as_local`
-  adayı reddedildi (mevcut frozen offset testini bozuyordu), yerine
-  `conversation_memory._tokens` seçildi.
-- JEPA Round9 (aux weight 2.0) E5 NO-GO; Round10 (3-layer predictor) E6
-  NO-GO (arith gap +.0278). Weight 1.0 + 2-layer predictor Round8 tabanı
-  korunur; Round11 fresh E7 + seeds 21-23'te tek frozen değişiklikle arith
-  seed-robustlığı hedeflenecek; E3-E6 tüketildi; strict G2 aynen (each-family
-  ≥ .10 arith AND date; combined-only yetmez).
+- Audit82: 1/4 PASS (v490 PASS; v488/v489/v491 model FAIL); 4 farklı modül,
+  0 çakışma; closure'da tüm reference fix'ler uygulandı. Audit83: 4 yeni modül
+  (temporal/improvement/self_improve/doc_ingest), 0 çakışma; `proactive._as_local`
+  reddedildi.
+- JEPA Round9/10 NO-GO; Round8 (2-layer predictor, aux weight 1.0) taban
+  korunur. Havuzlanmış R7-R10 arith gap ort. +.0847 (12 seed'den 4'ü >= .10)
+  -> kırılgan. Round11 tek değişiklik: residual 2-layer predictor
+  `pred = h + jepa_predictor(h)`; fresh E7 + seeds 21-23; strict G2 aynen
+  (each-family >= .10 arith AND date; combined-only yetmez; ceiling .90).
+  Pre-run fix sonrası tek attempt; E6/E7 tüketim kuralı; tuning yok.
 - Compute Supporters terimi resmî sponsor değil (Hessian, Lium); kullanıcı
   açık isteğiyle README/GitHub/HF/gh-pages güncellendi; yerel-only kod kuralı
   sürüyor (sadece onaylı tanıtım metinleri yayınlandı).
 - Product gate: E1 SHA'ları donduruldu; G4 iki dürüst nedenle false ->
   **NO-GO**; feature default-off; product branch merge yok.
 - Lium: gate podları için preflight (`preflight.json`) kullan; 217.164.125.5
-  bozuk hostundan kaçın; eager-hawk-2d listede yok (`node_selection_failed`);
-  JEPA pod `tokenizers==0.23.3` + `research/skill_v24_router.py`; bash LF;
-  her batch sonrası pod rm, `lium ps` + balance doğrula. Uzun watcher'ları
+  bozuk hostundan kaçın; node seçimi sık değişiyor (eager-hawk-2d,
+  lunar-comet-da listede yok -> `node_selection_failed`, pod yok); JEPA pod
+  `tokenizers==0.23.3` + `research/skill_v24_router.py`; bash LF; her batch
+  sonrası pod rm, `lium ps` + balance doğrula. Uzun watcher'ları
   `Start-Process` detached başlat (1h shell timeout'u watcher'ı öldürüyor).
 - Storage Box = harici disk: unique kanıtları arşivle, gereksiz scratch'ı sil;
   sırlar dosyada, STATE'e yazılmaz. Streamft proaktif geliştirme durdu.
 
 ## Değişen dosyalar (son commit'ler)
+- Adaptive memory engine review: `docs/ADAPTIVE_MEMORY_ENGINE_REVIEW.md`
+  (yeni; `ai gelistir/agent kategori/adaptive-memory-engine` incelemesi).
+- Audit83 paketi (`cdc791ab`): `data/cava_selfmaint_v492..v495/*`,
+  `docs/PREREG_CAVA_AGENT_SELFMAINT_V492..V495.md`.
 - Audit82 closure (`470c8ac2`):
   `src/atomzero/{doc_memory,briefing,web_research,conversation_memory}.py`,
-  4 yeni `tests/test_*.py`, `docs/RESULT_CAVA_AGENT_SELFMAINT_V488..V491.md`,
-  `docs/UNATTENDED_LOOP_2026-12-15.md`.
-- Audit82 paketi (`0f1e6951`): `data/cava_selfmaint_v488..v491/*`,
-  `docs/PREREG_CAVA_AGENT_SELFMAINT_V488..V491.md`.
+  4 yeni `tests/test_*.py`, `docs/RESULT_...V488..V491.md`, ledger.
+- Audit82 paketi (`0f1e6951`): `data/cava_selfmaint_v488..v491/*`, prereg.
+- Round11 branch (`research/jepa-applied-round11` @ `c7d090c5` freeze
+  `c2aa9237`): `docs/JEPA_APPLIED_ROUND11_PREREG.md`,
+  `research/jepa_applied_round11_{eval.py,eval_manifest.json,e6_prompt_hashes.json,e7_prompt_hashes.json,skill_fallback.py,aggregate.py}`,
+  `tests/test_jepa_applied_round11_contracts.py`.
 - Round10 branch (`research/jepa-applied-round10` @ `2496707b`):
-  `docs/JEPA_APPLIED_ROUND10.md`, `research/results/jepa_applied_round10_summary.json`;
-  prereg `e223d4e4` + E4/E5 refs + contracts.
-- Audit81 closure (`99702a26`) + paket (`e1daa2e7`); STATE `f7e98def`,
-  `a80bbf1f`, `cea2fbea`, `757d82c3`, `717d3780`.
-- Compute Supporters: `README.md` (`51b9e85b`), `site/index.html`,
-  `site/styles.css` (`47b38343`; gh-pages `9b8cf22c`).
+  `docs/JEPA_APPLIED_ROUND10.md`, `research/results/jepa_applied_round10_summary.json`.
+- STATE `1fdb5deb`, `5798757e`, `77d793d5`, `f7e98def`; STORAGE
+  `docs/STORAGE_2026-12-24.md` (`5798757e`).
+
 ## Test/doğrulama komutları ve son sonuçlar
-- Audit82 validate 4/4 ok (`base_passed:false`, `reference_passed:true`, base
-  `a80bbf1f`); mirror hidden 5P/7F->12P, 7P/5F->12P, 5P/7F->12P, 5P/7F->12P;
-  targeted 163/173/66/126 = **528 passed** base=fixed.
-- Audit82 closure main targeted: doc_memory 175, briefing 185, web_research
-  78, conversation_memory+cava_agent+priority 138; combined **576 passed in
-  33.78s**; gate gates48 1/4 PASS wall 397.4s; ledger 224/466.
-- Full pytest audit81 closure sonrası **6723 passed in 899.87s** (exit 0);
-  Audit82 closure sonrası **6771 passed in 808.30s (0:13:28)** (exit 0).
+- Audit83 validate 4/4 ok (`base_passed:false`, `reference_passed:true`, base
+  `1fdb5deb`); mirror hidden 7P/5F->12P, 6P/6F->12P, 6P/6F->12P, 5P/7F->12P;
+  targeted 23/182/68/54 = **327 passed** base=fixed.
+- Audit82 closure targeted doc_memory 175/briefing 185/web_research 78/
+  conv+cava_agent+priority 138 = **576 passed in 33.78s**; gate gates48 1/4
+  PASS wall 397.4s; ledger 224/466.
+- Full pytest audit82 closure sonrası: **6771 passed in 808.30s (0:13:28)**
+  (`tmp/full_tests_after_v491.log`, exit 0); audit81 sonrası 6723/899.87s.
+- Round11 contracts **13 passed in 81.28s** (pre-run fix sonrası); E7
+  `b9a4578e...`/`5af45c2d...`; E6 ref `1defc75e...`; E7 ref `a4171ee8...`;
+  residual predictor 4 torch modülü/65,920 param; rolejepa 1,791,872;
+  overlaps 0; deterministic audit 0/720.
 - Round10 aggregate: G0/G1/G3/G4 true, G2 false arith +.0278/date +.1666/
-  combined +.0972; rolejepa .7491/.8259 vs rolece .7213/.6593; dense
-  .7176/.5926; tokenlm .0555/.7398; summary `1cb50ff3...`; contracts 11 pass.
+  combined +.0972; summary `1cb50ff3...`; contracts 11 passed.
 - Round9/8/7 aggregate: R9 NO-GO (.0435/.2185, `989af5e2...`); R8 PASS
   (.1398/.2527, `405c6ece...`); R7 PASS (.1278/.1278, `f6227de7...`).
-- Round10 contracts **11 passed in 80.40s**; E6 `44098955...`/`4c790d6e...`;
-  overlaps 0; predictor 131,712 params; rolejepa params 1,857,664.
 - Compute Supporters doğrulama: HF 19/19 kart, GitHub README, Pages LIVE_OK.
+
 ## Bilinen hatalar/riskler
-- Aktif pod yok (`lium ps` empty); son balance **$92.77430172324993**.
-  gates48 lunar-wolf-1d $0.60/h ile 28 dk ~$0.28; jepa10 destroy ~$0.53.
-- Host 217.164.125.5 bozuk model çıktısı verdi; eager-hawk-2d listede yok
-  (`node_selection_failed`, pod yok); gates48 lunar-wolf-1d + preflight.
+- Aktif podlar: `atomzero-jepa11` (noble-matrix-49, $0.28/h; seed21
+  rolece_dense; watcher PID 72312) ve `atomzero-gates49` (zesty-raven-1c,
+  $0.30/h, setup/koşu, preflight kontrollü). Son doğrulanan balance
+  **$92.76712143218327** (yeni koşular hariç).
+- Host 217.164.125.5 bozuk model çıktısı verdi; node seçimi oynak
+  (`node_selection_failed`); gates48/49 ve jepa11 preflight/check_env ile
+  doğrulandı.
+- JEPA Round11 pre-run bug'ı (residual guard non-latent path) `c7d090c5` ile
+  düzeltildi; ilk 15:32 denemesi 7.5s'de fail, E7 skorlanmadı (~$0.01);
+  sonuç dokümanında dürüstçe raporlanmalı.
 - Product gate **NO-GO**; feature default-off; main'e merge yok. Round8 PASS;
-  Round9 NO-GO; Round10 NO-GO; Round11 prep; E3-E6 tüketildi; tuning yok.
+  Round9/10 NO-GO; Round11 koşuyor; E3-E7 durumu (E7 tüketilecek); tuning yok.
 - Round7/8/9/10 arşivleri doğrulandı; Round6-10 lokal kopyalar cleanup adayı.
-  Disk: C: ~124GB boş; tmp 10.27GB, checkpoints 51.2GB arşiv/temizlik adayı.
+- Disk: C: ~127GB boş; tmp 10.27GB, checkpoints 51.2GB arşiv/temizlik adayı.
 
 ## Açık sorular
-- Audit83 keşif subagent'ından hangi 4 aday seçilecek?
-- Round11 için tek frozen değişiklik ne olmalı (arith seed-robustluk)?
+- Audit83 (v492-v495) gates49 koşusundan kaç PASS çıkacak?
+- Round11 residual 2-layer predictor E7 + seeds 21-23'te strict G2'yi geçer mi;
+  arith gap seed-robust ≥ .10 olur mu?
+- Sonraki JEPA dalı (Round12, E8 + seeds 24-26) hangi değişiklikle ilerlemeli?
 - Product wiring için yeni gate kapsamı ne olmalı ve ne zaman açılmalı?
-- Eski tmp/ ve checkpoints/ dosyaları Storage Box'a nasıl arşivlenip silinmeli?
+- Disk cleanup (checkpoints 51.2GB, tmp 10.27GB) nasıl arşivlenip silinmeli?
