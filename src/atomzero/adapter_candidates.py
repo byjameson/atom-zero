@@ -363,7 +363,10 @@ def _exact_match_rate(metrics: dict):
         value = value.get("rate")
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError:
+        return None
     if not math.isfinite(number) or not 0.0 <= number <= 1.0:
         return None
     return number

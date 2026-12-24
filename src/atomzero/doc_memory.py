@@ -1768,7 +1768,7 @@ class DocMemory:
         """Return indexed chunks with provenance for graph/analysis jobs."""
         try:
             limit = max(1, min(int(limit), 5000))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             limit = 500
         with self._lock:
             rows = self.con.execute(

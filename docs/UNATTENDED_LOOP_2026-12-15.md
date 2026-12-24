@@ -1302,3 +1302,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`briefing_task_tags_none_metadata_coercion`) passed (1/1): **211/436**.
 (`agent_runtime_list_weekly_reports_nonfinite_limit_overflow`) passed (1/1): **212/437**.
 (`drift_load_profile_deep_json_recursion`) failed (0/1): **212/438**.
+(`adapter_candidates_exact_match_rate_huge_int_overflow`) failed (0/1): **212/439**.
+(`doc_memory_chunks_nonfinite_limit_overflow`) failed (0/1): **212/440**.
+(`improvement_read_json_deep_json_recursion`) failed (0/1): **212/441**.
+(`numeric_router_money_huge_amount_digit_limit`) failed (0/1): **212/442**.

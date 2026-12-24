@@ -974,7 +974,11 @@ def _read_json(path: str):
         raw = Path(path).read_text(encoding="utf-8-sig")
     if not raw.strip():
         raise ValueError(f"empty JSON input: {path}")
-    return json.loads(raw)
+    try:
+        return json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError(
+            f"JSON input is nested too deeply: {path}") from exc
 
 
 def _payload_from_args(args) -> dict:

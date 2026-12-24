@@ -88,7 +88,10 @@ def _amount(text: str) -> float:
 
 
 def _money(value: float) -> str:
-    if value == int(value):
+    if hasattr(value, "to_integral_value"):
+        if value == value.to_integral_value():
+            return f"${format(value, '.0f')}"
+    elif value == int(value):
         return f"${int(value)}"
     return "${:.2f}".format(value)
 
