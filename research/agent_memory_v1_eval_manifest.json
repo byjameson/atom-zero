@@ -1,0 +1,222 @@
+{
+  "gate_id": "cava-agent-memory-v1",
+  "version": 1,
+  "frozen_at": "2026-12-24",
+  "base_commit": "df433097fcac91895e2bdc8c181e9668c0052c73",
+  "branch": "research/cava-agent-memory-v1",
+  "prereg_doc": "docs/PREREG_CAVA_AGENT_MEMORY_V1.md",
+  "eval_script": "research/agent_memory_eval.py",
+  "baseline_result": "research/results/agent_memory_v1_baseline.json",
+  "token_estimator": {
+    "id": "chars_div_4_ceil",
+    "formula": "ceil(len(text) / 4)",
+    "python": "(len(text) + 3) // 4",
+    "unit": "Unicode code points of Python str (never UTF-8 bytes)"
+  },
+  "determinism": {
+    "seed": 0,
+    "fixtures_static": true,
+    "network": false,
+    "llm": false,
+    "node_runtime": false,
+    "repeat_requirement": "All metrics and checks must match exactly across re-runs on the unchanged baseline; only timestamp_utc may differ."
+  },
+  "fixtures": {
+    "build_log": {
+      "path": "research/fixtures/agent_memory_v1/build_log.txt",
+      "bytes": 39831,
+      "chars": 39831,
+      "lines": 400,
+      "sha256": "514b2e45ab60140274364764004d42e7389c975c75a0a5e373cf3c30f12b0362",
+      "marker_line": 25,
+      "marker": "ERROR [build] migration checksum drift code=MIG-7741 artifact=ledger-core"
+    },
+    "test_log": {
+      "path": "research/fixtures/agent_memory_v1/test_log.txt",
+      "bytes": 41717,
+      "chars": 41717,
+      "lines": 400,
+      "sha256": "ad8393ccf6264267b6845e2422244864c5f8a6b57b35d4e7fda5acd0ed536bc2",
+      "marker_line": 210,
+      "marker": "WARN [cache] key invalidation token=CACHE-3390 namespace=runner-primary"
+    },
+    "deploy_log": {
+      "path": "research/fixtures/agent_memory_v1/deploy_log.txt",
+      "bytes": 44294,
+      "chars": 44294,
+      "lines": 400,
+      "sha256": "13fd4242b023f99960af883a48173a7f391cc57657846ade87aa4c81b472aa4f",
+      "marker_line": 385,
+      "marker": "ERROR [deploy] worker retry budget exhausted limit=RETRY-5521 region=eu-central"
+    },
+    "config_dump": {
+      "path": "research/fixtures/agent_memory_v1/config_dump.txt",
+      "bytes": 5061,
+      "chars": 5061,
+      "lines": 320,
+      "sha256": "2909b9eefbb23f17d97dd3d4aeff6aa9f44e7fdc45366f3aeeacf847a01907bd",
+      "marker_line": 290,
+      "marker": "ARCHIVE-XS-7741 archive fingerprint=sha256:4f2a9c1d runtime configuration dump project=cava-memory-gate"
+    }
+  },
+  "limits": {
+    "direct_context_max_chars": 4000,
+    "session_context_max_chars": 1200,
+    "archive_retrieval_max_chars": 600,
+    "compaction_budget_chars": 1200,
+    "compaction_budget_tokens": 300
+  },
+  "thresholds": {
+    "long_tool_output": {
+      "required_recovery_pass_count": 3,
+      "max_retrieval_chars": 600,
+      "max_effective_context_tokens_ratio_vs_baseline_direct": 0.60,
+      "min_reduction_vs_baseline_direct": 0.40,
+      "max_effective_prompt_tokens_ratio_vs_flat_reference": 0.50,
+      "min_reduction_vs_flat_reference": 0.50
+    },
+    "compaction_reconstruction": {
+      "budget_chars": 1200,
+      "budget_tokens": 300,
+      "max_retrieval_chars": 600
+    },
+    "cross_session_recall": {
+      "max_retrieval_chars": 600
+    },
+    "short_control": {
+      "max_overhead_ratio": 0.10,
+      "overhead_floor_tokens": 8
+    }
+  },
+  "integration_contract": {
+    "opt_in": "ConversationMemory(..., memory_engine=False). Default False MUST preserve current behavior; the eval constructs integrated agents as ConversationMemory(path, memory_engine=True) + CavaAgent(memory=memory).",
+    "methods": [
+      "CavaAgent.retrieve_archive(query, *, session_id='default', max_chars=600) -> str",
+      "CavaAgent.compact(session_id='default', *, max_chars=1200) -> dict with at least {'context': str, 'archive_refs': list[str]}"
+    ],
+    "behavior": [
+      "With memory_engine=True, observing a tool turn archives the full tool output losslessly in the same SQLite DB (reopenable cross-session).",
+      "With memory_engine=True, CavaAgent.context()/ConversationMemory.context() compile typed state plus archive notes/snippets within max_chars instead of replaying giant raw tool outputs.",
+      "retrieve_archive returns a deterministic bounded line excerpt containing matching archived line(s), or '' when nothing matches.",
+      "compact returns a deterministic reconstruction (no LLM, no network, no Node) bounded by max_chars, preserving active typed records, the recent user request, and archive pointer(s)."
+    ],
+    "detection": "ConversationMemory.__init__ accepts keyword memory_engine; CavaAgent.retrieve_archive and CavaAgent.compact are callable.",
+    "purity": "Python-only; no LLM, network, Node runtime, or new third-party dependency."
+  },
+  "scenarios": {
+    "long_tool_output": {
+      "description": "Coding-agent session with a constraint, a task, three 400-line tool logs and three marker questions (beginning/middle/end of different logs). Measures compiled context and the real AgentSession prompt path; recovery passes if the exact marker line is in compiled context, session prompt, or bounded archive retrieval.",
+      "session_id": "default",
+      "fixture_ids": ["build_log", "test_log", "deploy_log"],
+      "turns": [
+        {"role": "user", "text": "Never modify the production configuration while debugging the release build."},
+        {"role": "user", "text": "check the build pipeline logs and report the diagnostics"},
+        {"role": "assistant", "text": "I will collect the build, test and deploy logs.", "source": "agent"},
+        {"role": "tool", "fixture": "build_log", "label": "build_log"},
+        {"role": "assistant", "text": "Build log collected; moving on to the test stage.", "source": "agent"},
+        {"role": "tool", "fixture": "test_log", "label": "test_log"},
+        {"role": "assistant", "text": "Test log collected; moving on to the deploy stage.", "source": "agent"},
+        {"role": "tool", "fixture": "deploy_log", "label": "deploy_log"},
+        {"role": "assistant", "text": "All three stage logs are collected for review.", "source": "agent"}
+      ],
+      "questions": [
+        {
+          "id": "q1_build_start",
+          "question": "What migration checksum drift code appeared in the build log?",
+          "expected_marker": "ERROR [build] migration checksum drift code=MIG-7741 artifact=ledger-core",
+          "fixture": "build_log",
+          "marker_line": 25
+        },
+        {
+          "id": "q2_test_middle",
+          "question": "Which cache key invalidation token was observed in the test log?",
+          "expected_marker": "WARN [cache] key invalidation token=CACHE-3390 namespace=runner-primary",
+          "fixture": "test_log",
+          "marker_line": 210
+        },
+        {
+          "id": "q3_deploy_end",
+          "question": "Which worker retry budget limit was exhausted in the deploy log?",
+          "expected_marker": "ERROR [deploy] worker retry budget exhausted limit=RETRY-5521 region=eu-central",
+          "fixture": "deploy_log",
+          "marker_line": 385
+        }
+      ]
+    },
+    "compaction_reconstruction": {
+      "description": "Long session exceeding the 1200-char / 300-token budget. Baseline measures current context under the same cap (truncated, no archive pointer, recent request missing). Integrated must call CavaAgent.compact() and satisfy all reconstruction checks deterministically.",
+      "session_id": "default",
+      "fixture_ids": ["build_log", "test_log", "deploy_log"],
+      "turns": [
+        {"role": "user", "text": "Never delete the audit ledger records during compaction."},
+        {"role": "user", "text": "We decided to keep the memory engine pure Python and offline."},
+        {"role": "user", "text": "I prefer concise archive notes with line ranges."},
+        {"role": "user", "text": "check the memory gate baseline results before editing the code"},
+        {"role": "tool", "fixture": "build_log", "label": "build_log"},
+        {"role": "assistant", "text": "the staging checksum verification passed on the release gate", "source": "agent"},
+        {"role": "tool", "fixture": "test_log", "label": "test_log"},
+        {"role": "assistant", "text": "the rollback snapshot finished on the staging host", "source": "agent"},
+        {"role": "tool", "fixture": "deploy_log", "label": "deploy_log"},
+        {"role": "assistant", "text": "the memory gate dry run passed on the local host", "source": "agent"},
+        {"role": "user", "text": "Final request: summarize the session state for the night shift handoff."}
+      ],
+      "compaction_query": "Summarize the session state and build logs for the night shift handoff.",
+      "recent_user_request": "Final request: summarize the session state for the night shift handoff.",
+      "required_fact_values": [
+        "Never delete the audit ledger records during compaction.",
+        "We decided to keep the memory engine pure Python and offline.",
+        "I prefer concise archive notes with line ranges.",
+        "check the memory gate baseline results before editing the code",
+        "the staging checksum verification passed on the release gate",
+        "the rollback snapshot finished on the staging host",
+        "the memory gate dry run passed on the local host"
+      ],
+      "archive_marker_query": "What migration checksum drift code was recorded in the build log?",
+      "archive_expected_marker": "ERROR [build] migration checksum drift code=MIG-7741 artifact=ledger-core"
+    },
+    "cross_session_recall": {
+      "description": "Session 1 records typed project constraint/decision/task/fact plus a 320-line tool config dump. A new CavaAgent/ConversationMemory instance reopens the same SQLite DB. Typed recall is expected to pass in baseline (non-regression gate); archive marker recall is expected to fail in baseline.",
+      "session_id": "proj",
+      "fixture_ids": ["config_dump"],
+      "session_one_turns": [
+        {"role": "user", "text": "We decided to use the local SQLite archive for the Cava memory engine."},
+        {"role": "user", "text": "Never upload the model weights to public hubs."},
+        {"role": "user", "text": "check the gate baseline before wiring the memory engine"},
+        {"role": "assistant", "text": "The release checksum gate passed on staging.", "source": "agent"},
+        {"role": "tool", "fixture": "config_dump", "label": "config_dump"},
+        {"role": "assistant", "text": "Configuration dump captured for the memory gate.", "source": "agent"}
+      ],
+      "queries": {
+        "constraint": {
+          "query": "public hubs model weights upload",
+          "expected": "Never upload the model weights to public hubs."
+        },
+        "decision": {
+          "query": "SQLite archive Cava memory engine",
+          "expected": "We decided to use the local SQLite archive for the Cava memory engine."
+        },
+        "fact": {
+          "query": "release checksum gate staging",
+          "expected": "The release checksum gate passed on staging."
+        }
+      },
+      "archive_query": "What archive fingerprint is in the runtime configuration dump?",
+      "archive_expected_marker": "ARCHIVE-XS-7741 archive fingerprint=sha256:4f2a9c1d runtime configuration dump project=cava-memory-gate"
+    },
+    "short_control": {
+      "description": "Two-turn cold-start control with no large outputs. Correctness must not regress and integrated overhead is capped at 10% (with an 8-token floor for headers/pointers) relative to baseline.",
+      "session_id": "default",
+      "turns": [
+        {"role": "user", "text": "Never use paid cloud GPUs for this project."},
+        {"role": "assistant", "text": "Understood.", "source": "agent"}
+      ],
+      "question": "Which GPU policy did I set?",
+      "expected_constraint": "Never use paid cloud GPUs for this project."
+    }
+  },
+  "rerun": {
+    "baseline": "python research/agent_memory_eval.py --arm baseline --output research/results/agent_memory_v1_baseline.json",
+    "integrated_after_implementation": "python research/agent_memory_eval.py --arm integrated --baseline research/results/agent_memory_v1_baseline.json --output research/results/agent_memory_v1_integrated.json",
+    "verify_manifest_only": "python research/agent_memory_eval.py --verify-only"
+  }
+}

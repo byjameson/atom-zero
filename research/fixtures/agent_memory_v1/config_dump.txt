@@ -1,0 +1,320 @@
+# Cava memory gate runtime configuration dump (synthetic, deterministic)
+# synthetic fixture, no real secrets; safe to commit
+[project]
+name = "cava-memory-gate"
+branch = "research/cava-agent-memory-v1"
+base_commit = "df433097"
+
+[section_01]
+enabled = true
+retry_limit = 3
+timeout_ms = 1250
+path = "var/lib/cava/section_01/state.sqlite"
+
+[section_02]
+enabled = true
+retry_limit = 4
+timeout_ms = 1500
+path = "var/lib/cava/section_02/state.sqlite"
+
+[section_03]
+enabled = true
+retry_limit = 5
+timeout_ms = 1750
+path = "var/lib/cava/section_03/state.sqlite"
+
+[section_04]
+enabled = true
+retry_limit = 6
+timeout_ms = 2000
+path = "var/lib/cava/section_04/state.sqlite"
+
+[section_05]
+enabled = true
+retry_limit = 2
+timeout_ms = 2250
+path = "var/lib/cava/section_05/state.sqlite"
+
+[section_06]
+enabled = true
+retry_limit = 3
+timeout_ms = 2500
+path = "var/lib/cava/section_06/state.sqlite"
+
+[section_07]
+enabled = true
+retry_limit = 4
+timeout_ms = 2750
+path = "var/lib/cava/section_07/state.sqlite"
+
+[section_08]
+enabled = true
+retry_limit = 5
+timeout_ms = 3000
+path = "var/lib/cava/section_08/state.sqlite"
+
+[section_09]
+enabled = true
+retry_limit = 6
+timeout_ms = 3250
+path = "var/lib/cava/section_09/state.sqlite"
+
+[section_10]
+
+param_01 = 385
+param_02 = 433
+param_03 = 481
+param_04 = 529
+param_05 = 577
+param_06 = 625
+param_07 = 673
+param_08 = 721
+param_09 = 769
+param_10 = 817
+param_11 = 865
+param_12 = 913
+param_13 = 961
+param_14 = 12
+param_15 = 60
+param_16 = 108
+param_17 = 156
+param_18 = 204
+
+[params_02]
+param_01 = 128
+param_02 = 176
+param_03 = 224
+param_04 = 272
+param_05 = 320
+param_06 = 368
+param_07 = 416
+param_08 = 464
+param_09 = 512
+param_10 = 560
+param_11 = 608
+param_12 = 656
+param_13 = 704
+param_14 = 752
+param_15 = 800
+param_16 = 848
+param_17 = 896
+param_18 = 944
+
+[params_03]
+param_01 = 868
+param_02 = 916
+param_03 = 964
+param_04 = 15
+param_05 = 63
+param_06 = 111
+param_07 = 159
+param_08 = 207
+param_09 = 255
+param_10 = 303
+param_11 = 351
+param_12 = 399
+param_13 = 447
+param_14 = 495
+param_15 = 543
+param_16 = 591
+param_17 = 639
+param_18 = 687
+
+[params_04]
+param_01 = 611
+param_02 = 659
+param_03 = 707
+param_04 = 755
+param_05 = 803
+param_06 = 851
+param_07 = 899
+param_08 = 947
+param_09 = 995
+param_10 = 46
+param_11 = 94
+param_12 = 142
+param_13 = 190
+param_14 = 238
+param_15 = 286
+param_16 = 334
+param_17 = 382
+param_18 = 430
+
+[params_05]
+param_01 = 354
+param_02 = 402
+param_03 = 450
+param_04 = 498
+param_05 = 546
+param_06 = 594
+param_07 = 642
+param_08 = 690
+param_09 = 738
+param_10 = 786
+param_11 = 834
+param_12 = 882
+param_13 = 930
+param_14 = 978
+param_15 = 29
+param_16 = 77
+param_17 = 125
+param_18 = 173
+
+[params_06]
+param_01 = 97
+param_02 = 145
+param_03 = 193
+param_04 = 241
+param_05 = 289
+param_06 = 337
+param_07 = 385
+param_08 = 433
+param_09 = 481
+param_10 = 529
+param_11 = 577
+param_12 = 625
+param_13 = 673
+param_14 = 721
+param_15 = 769
+param_16 = 817
+param_17 = 865
+param_18 = 913
+
+[params_07]
+param_01 = 837
+param_02 = 885
+param_03 = 933
+param_04 = 981
+param_05 = 32
+param_06 = 80
+param_07 = 128
+param_08 = 176
+param_09 = 224
+param_10 = 272
+param_11 = 320
+param_12 = 368
+param_13 = 416
+param_14 = 464
+param_15 = 512
+param_16 = 560
+param_17 = 608
+param_18 = 656
+
+[params_08]
+param_01 = 580
+param_02 = 628
+param_03 = 676
+param_04 = 724
+param_05 = 772
+param_06 = 820
+param_07 = 868
+param_08 = 916
+param_09 = 964
+param_10 = 15
+param_11 = 63
+param_12 = 111
+param_13 = 159
+param_14 = 207
+param_15 = 255
+param_16 = 303
+param_17 = 351
+param_18 = 399
+
+[params_09]
+param_01 = 323
+param_02 = 371
+param_03 = 419
+param_04 = 467
+param_05 = 515
+param_06 = 563
+param_07 = 611
+param_08 = 659
+param_09 = 707
+param_10 = 755
+param_11 = 803
+param_12 = 851
+param_13 = 899
+param_14 = 947
+param_15 = 995
+param_16 = 46
+param_17 = 94
+param_18 = 142
+
+[params_10]
+param_01 = 66
+param_02 = 114
+param_03 = 162
+param_04 = 210
+param_05 = 258
+param_06 = 306
+param_07 = 354
+param_08 = 402
+param_09 = 450
+param_10 = 498
+param_11 = 546
+param_12 = 594
+param_13 = 642
+param_14 = 690
+param_15 = 738
+param_16 = 786
+param_17 = 834
+param_18 = 882
+
+[params_11]
+param_01 = 806
+param_02 = 854
+param_03 = 902
+param_04 = 950
+param_05 = 1
+param_06 = 49
+param_07 = 97
+param_08 = 145
+param_09 = 193
+param_10 = 241
+param_11 = 289
+param_12 = 337
+param_13 = 385
+param_14 = 433
+param_15 = 481
+param_16 = 529
+param_17 = 577
+param_18 = 625
+
+[params_12]
+param_01 = 549
+param_02 = 597
+param_03 = 645
+param_04 = 693
+param_05 = 741
+param_06 = 789
+ARCHIVE-XS-7741 archive fingerprint=sha256:4f2a9c1d runtime configuration dump project=cava-memory-gate
+[archive]
+database = "data/cava_memory_v1.sqlite"
+journal_mode = "wal"
+tail_option_294 = 15
+tail_option_295 = 16
+tail_option_296 = 17
+
+tail_option_298 = 19
+tail_option_299 = 20
+tail_option_300 = 21
+tail_option_301 = 22
+tail_option_302 = 23
+tail_option_303 = 24
+
+tail_option_305 = 26
+tail_option_306 = 27
+tail_option_307 = 28
+tail_option_308 = 29
+tail_option_309 = 30
+tail_option_310 = 0
+
+tail_option_312 = 2
+tail_option_313 = 3
+tail_option_314 = 4
+tail_option_315 = 5
+tail_option_316 = 6
+tail_option_317 = 7
+
+tail_option_319 = 9
+tail_option_320 = 10
