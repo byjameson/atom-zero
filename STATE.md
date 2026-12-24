@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 03:32.
+> Son güncelleme: 2026-12-24 03:50.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
@@ -31,8 +31,8 @@
     `isinstance(text, str)` guard (calls2, edit1, diff13); targeted 43.
   - Hidden 13/11/14/13=51; closure targeted 117/47/120/43=**327 passed**.
 - Full atom pytest v432-v435 closure sonrası: **6164 passed in 777.98s**;
-  audit70 closure sonrası full suite **çalışıyor** (`tmp/full_tests_after_v443.log`,
-  PID 18628; beklenen ~6261 passed).
+  audit69+70 closure sonrası **6261 passed in 756.67s (0:12:36)**
+  (`tmp/full_tests_after_v443.log`).
 - **JEPA product wiring (worktree `...\jepa_product_wiring_wt`, branch
   `product/jepa-skill-fallback`):**
   - Head **`01a261f8`** (`agent/dev` audit70 closure merge); öncesi `d87acef3`
@@ -78,19 +78,31 @@
     freeze. Product commit **`8245a896`** (`docs/JEPA_PRODUCT_WIRING.md` +
     `research/results/jepa_product_gate_summary.json`; summary SHA
     `a76e1073...`). Feature **default-off** kalıyor, ürün iddiası yok.
-- **JEPA Applied Round6 (yeni araştırma dalı):** worktree
-  `...\jepa_applied_round6_wt`, branch `research/jepa-applied-round6`
-  (`d000d4f6` üzerine); single variable **`teacher_next`** next-step latent
-  hedefi, fresh seeds 6,7,8, fresh E2 eval (seed `20261225`, split
-  `skills_v24_applied_round6_eval_v1`), strict G2 each-family >= .10; subagent
-  implementasyonu çalışıyor. E1 prompt hash referansı
-  `research/jepa_applied_round6_e1_prompt_hashes.json` SHA `33adf9df...`
-  (arith/date 360+360, zero duplicate). Round6 data kopyalandı
-  (`skills_v24` + tokenizer). Henüz prereg/manifest commit/training yok.
+- **JEPA Applied Round6 (`teacher_next`) — prereg donduruldu ve koşu başladı:**
+  worktree `...\jepa_applied_round6_wt`, branch `research/jepa-applied-round6`
+  commit **`f9a5880a`** (base `d000d4f6`): eval+trainer+aggregate+contracts+
+  prereg+E1 prompt hashes (E2 manifest SHA
+  `2ef754d7d466031facc2f16a262d5852d29c945b4968cb834b93a19bcff08f2c`, canonical
+  `abef082944395e2d38934b6471f902e222a3cf435b96064b98e4834bea34ce62`, split
+  `skills_v24_applied_round6_eval_v1`, seed `20261225`, zero overlap with
+  source/Round5 aug/legacy eval/product E1; strict G2 her iki ailede >= .10).
+  Contract testleri: subagent 10 passed 70.13s; bizim rerun 10 passed 63.40s.
+  Lium pod `atomzero-jepa6` / `gentle-matrix-73` id
+  `3de7dab8-cd6c-4e9a-ab4d-cefc59b16b09`, RTX 4090 $0.32/h, SSH
+  `217.164.125.5:41514`, TTL 2h (~05:45 local); upload `check_env.py`
+  `CHECK_OK` (eksik `skill_v24_router.py` ilk denemede yüklendi; 4s'lik
+  başarısız driver denemesi hiçbir run tamamlamadan temizlendi). Driver
+  03:47:48'de başladı (`rolece_dense s6`), 12 koşu (4 model × seeds 6,7,8);
+  watcher `jepa6_watch.py` / log `jepa6_watch.log`; bitince artifact'ları
+  `...\jepa_applied_round6_artifacts`'a indirir, pod'u destroy eder, aggregate
+  çalıştırır (`research/results/jepa_applied_round6_summary.json`).
 - JEPA Round1-4 NO-GO; Round5 PASS. Streamft proaktif geliştirme duraklatıldı
   (`e9364c69`). Storage Box arşivi tamam (`ARCHIVE_OK`); C: ~131GB boş. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Round6 prereg/E2 freeze commit `f9a5880a` (10 passed); pod `atomzero-jepa6`
+  açıldı `CHECK_OK`, driver 03:47:48'de başladı; watcher aktif.
+- Audit70 closure sonrası full atom pytest: **6261 passed in 756.67s**.
 - Product gate final: **NO-GO** (G0-G3 true, G4 false); full suite 6360 passed/
   1 failed; doc + summary product branch `8245a896`; tüm podlar kapalı.
 - Product final full suite (audit70 merge sonrası): 6360 passed, 1 failed,
@@ -103,28 +115,22 @@
 - v436-v439 kapatıldı (`e1647dbc`): 2/4 PASS (v437/v439), hidden 46, targeted
   660, ledger 197/414, gates35 destroy; audit69 paketi `94fca59b`.
 - Product evidence `91d36d7f` (6 passed); aday/actual probe+det hash'leri eşit.
-- Full atom pytest v432-v435 closure sonrası **6164 passed in 777.98s**.
 - v432-v435 kapatıldı (`da3fc1c8`): 2/4 PASS (v433/v435), hidden 46, targeted
   483, ledger 195/412, gates34 destroy.
-- Export/score scriptleri `693d3cb3` (12 passed); E1/gate freeze `504c9eb8`.
 
 ## Sıradaki adımlar
-1. Audit70 closure sonrası full atom pytest (`tmp/full_tests_after_v443.log`)
-   bitince sonucu STATE'e işle ve commit et (beklenen ~6261 passed).
-2. **JEPA Applied Round6 (`teacher_next`)** implementasyonu tamamlanınca
-   (worktree `...\jepa_applied_round6_wt`): review + contract testleri; E2
-   manifest/SHA'larını ve helper LF-SHA'larını doğrula; `docs/JEPA_APPLIED_
-   ROUND6_PREREG.md`'yi dondurup branch'e commit et (training öncesi).
-3. Round6 12 koşuyu (4 model × seeds 6,7,8) Lium RTX 4090'da çalıştır
-   (`atomzero-jepa6`, code/data yükle, artifacts indir, pod derhal destroy);
-   lokal aggregate ile G0-G4 (strict G2 each-family >= .10) hesapla; sonucu
-   `docs/JEPA_APPLIED_ROUND6.md` + summary'ye dürüstçe yaz; branch'e commit et.
-4. Product artifacts/evidence'ı Storage Box'a arşivle veya lokalde tut kararı;
+1. Round6 koşusunu izle (~60-90 dk): `jepa6_watch.log` / status; gerekirse
+   py-spy/log kontrolü; bitince artifact indirme+aggregate otomatik; sonuç
+   `research/results/jepa_applied_round6_summary.json`'ı doğrula; pod destroy
+   ve `lium ps` boş + balance kontrol et.
+2. Round6 sonucunu `docs/JEPA_APPLIED_ROUND6.md` + branch commit ile dürüstçe
+   kaydet (PASS/PARTIAL/NO-GO; G0-G4, strict G2); ana branch'e doc/STATE işle.
+3. Product artifacts/evidence'ı Storage Box'a arşivle veya lokalde tut kararı;
    disk temizliği (checkpoints ~51GB, tmp ~10.3GB, temp audit dirleri).
-5. Audit71 (v444-v447): yeni untargeted adaylardan 4 seç, aynı akış.
-6. Round6 sonucuna göre JEPA sonraki dal (depth extrapolation veya hedef fix);
+4. Audit71 (v444-v447): yeni untargeted adaylardan 4 seç, aynı akış.
+5. Round6 sonucuna göre JEPA sonraki dal (depth extrapolation veya hedef fix);
    product gate NO-GO sonrası default açma yok.
-7. STATE/CONTINUE_HERE güncel tut.
+6. STATE/CONTINUE_HERE güncel tut.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -189,15 +195,15 @@
 - Product branch frozen helper SHA pinleri CRLF'e bağımlı; LF checkout'ta
   `verify_helper_shas` kırılır (portability borcu); product full suite'te 1
   failure bu yüzden. Product branch main'e merge edilmedi.
+- Aktif Lium podu: `atomzero-jepa6` / `gentle-matrix-73` (Round6 12 koşu,
+  $0.32/h, TTL ~05:45 local). Watcher bitince artifact indirip pod'u destroy
+  eder; manuel `lium ps` doğrulaması yine yapılmalı. Bakiye son ~$96.02.
 - Round6 risk: next-step teacher latent MSE ortalamaya blurlaşabilir; arith
   gap'in her iki ailede >= .10 çıkması garanti değil; fresh E2 sonucu ne olursa
   olsun dürüstçe kaydedilecek, tek deneme.
-- Aktif Lium podu yok; tüm podlar destroy edildi; bakiye $96.0266 (Round6
-  koşusu ~$0.3-0.5 planlanıyor).
 - Disk: checkpoints ~51GB, tmp ~10.3GB, temp audit dirleri; C: ~131GB boş.
 
 ## Açık sorular
-- Audit70 closure full pytest sonucu (beklenen ~6261 passed).
-- Round6 `teacher_next` implementasyon/prereg ve 12-run Lium sonucu ne olacak?
+- Round6 12 koşu sonucu ve strict G2 (her iki aile gap >= .10) ne verecek?
 - Product artifacts/evidence Storage Box'a arşivlenecek mi?
 - Disk cleanup: checkpoints (~51GB) ve tmp (~10.3GB) arşiv/sil kararı?
