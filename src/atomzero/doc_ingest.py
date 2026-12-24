@@ -141,10 +141,10 @@ class _HTMLBlocks(HTMLParser):
             self._flush()
 
     def handle_data(self, data):
+        if self._skip:
+            return
         if self._in_title:
             self.title += data
-        elif self._skip:
-            return
         elif self._heading_tag:
             self._heading_parts.append(data)
         else:

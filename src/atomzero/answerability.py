@@ -109,11 +109,25 @@ def _years(values) -> set[str]:
 
 
 def _score_entropy(scores: list[float]) -> float:
-    values = [max(0.0, float(score)) for score in scores]
-    total = sum(values)
-    if total <= 0 or len(values) < 2:
+    values = []
+    for score in scores:
+        try:
+            value = max(0.0, float(score))
+        except (TypeError, ValueError, OverflowError):
+            value = 0.0
+        if not math.isfinite(value):
+            value = 0.0
+        values.append(value)
+    if len(values) < 2:
         return 0.0
-    probabilities = [value / total for value in values]
+    peak = max(values)
+    if peak <= 0:
+        return 0.0
+    scaled = [value / peak for value in values]
+    total = sum(scaled)
+    if total <= 0:
+        return 0.0
+    probabilities = [value / total for value in scaled]
     entropy = -sum(p * math.log(p + 1e-12) for p in probabilities)
     return max(0.0, min(1.0, entropy / math.log(len(values))))
 

@@ -67,10 +67,17 @@ class ModerationHead:
             from atomzero.neural_embedder import NeuralReranker
             self._encoder = NeuralReranker(self.model_path)
             self._encoder.embed(["warmup"])
-        vector = self._encoder.embed([str(text)])[0]
-        if hasattr(vector, "tolist"):
-            vector = vector.tolist()
-        return [float(value) for value in vector]
+        try:
+            vector = self._encoder.embed([str(text)])[0]
+            if hasattr(vector, "tolist"):
+                vector = vector.tolist()
+            values = [float(value) for value in vector]
+        except (TypeError, ValueError, OverflowError, IndexError) as exc:
+            raise ModerationModelError(
+                f"invalid embedding vector: {exc}") from exc
+        if not values or any(not math.isfinite(value) for value in values):
+            raise ModerationModelError("embedding values must be finite")
+        return values
 
     def score(self, text: str, threshold: float | None = None) -> dict | None:
         head = self.load_head()

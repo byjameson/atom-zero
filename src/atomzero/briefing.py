@@ -1516,7 +1516,8 @@ def render_plan(plan: dict) -> str:
 
 
 def _weekly_report_line(item: dict) -> str:
-    counts = item.get("task_counts", {})
+    raw_counts = item.get("task_counts")
+    counts = raw_counts if isinstance(raw_counts, dict) else {}
     marker = "" if item.get("exists", True) else " [missing]"
     tag = str(item.get("tag", "all") or "all")
     tag_part = f" | tag={tag}" if tag != "all" else ""
