@@ -192,7 +192,11 @@ def _metric_number(value):
 def _curriculum_command(template, values: dict) -> list[str]:
     """Expand {placeholders} in one shell-style curriculum command."""
     if isinstance(template, str):
-        parts = shlex.split(template, posix=False)
+        try:
+            parts = shlex.split(template, posix=False)
+        except ValueError as exc:
+            raise RunnerError(
+                f"invalid adapter curriculum command template: {exc}") from exc
     else:
         parts = [str(item) for item in template]
     if not parts:

@@ -54,7 +54,10 @@ JSON_KEYS = ("name", "title", "item", "book", "price", "cost", "currency",
 def _number(token: str) -> int | None:
     token = (token or "").strip().lower()
     if token.isdigit():
-        return int(token)
+        try:
+            return int(token)
+        except (ValueError, OverflowError):
+            return None
     return NUMBER_WORDS.get(token)
 
 

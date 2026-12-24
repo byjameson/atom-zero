@@ -346,7 +346,11 @@ def _metric_pair(comparison: dict) -> tuple[dict, dict, str, int | None]:
 def _number(value, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a number")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(
+            f"{name} must be finite and non-negative") from exc
     if not math.isfinite(number) or number < 0:
         raise ValueError(f"{name} must be finite and non-negative")
     return number

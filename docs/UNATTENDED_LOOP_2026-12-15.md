@@ -1290,3 +1290,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`claims_claim_text_none_metadata_coercion`) passed (1/1): **203/424**.
 (`scoreboard_pytest_counts_oversized_digit_token`) passed (1/1): **204/425**.
 (`self_code_diff_load_deep_json_recursion`) failed (0/1): **204/426**.
+(`instruction_verifier_number_oversized_digit_token`) passed (1/1): **205/427**.
+(`adapter_candidates_number_huge_metric_overflow`) failed (0/1): **205/428**.
+(`self_improve_curriculum_command_unmatched_quote`) failed (0/1): **205/429**.
+(`answerability_load_profile_deep_json_recursion`) passed (1/1): **206/430**.

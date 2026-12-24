@@ -287,8 +287,12 @@ def _interpolate(x_values: list[float], y_values: list[float],
 
 
 def load_profile(path: str | Path) -> dict:
-    return _normalize_profile(
-        json.loads(Path(path).read_text(encoding="utf-8")))
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    except RecursionError as exc:
+        raise ValueError(
+            "answerability profile is nested too deeply") from exc
+    return _normalize_profile(raw)
 
 
 def _normalize_profile(data) -> dict:
