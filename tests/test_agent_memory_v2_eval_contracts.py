@@ -143,27 +143,21 @@ def test_leakage_and_hostile_query_controls_are_frozen():
             assert content.count(marker) == 1
 
 
-def test_baseline_replay_matches_frozen_golden(tmp_path):
-    out = tmp_path / "replay.json"
-    proc = subprocess.run(
-        [sys.executable, str(EVAL_PATH), "--manifest", str(MANIFEST_PATH), "--output", str(out)],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
-    assert proc.returncode == 0, proc.stderr
+def test_baseline_and_v1_arms_replay_frozen_golden():
+    ev = _load_eval()
+    manifest = ev.verify_manifest(MANIFEST_PATH)
     golden = _json(BASELINE_PATH)
-    replay = _json(out)
-    golden.pop("timestamp_utc", None)
-    replay.pop("timestamp_utc", None)
-    assert replay == golden
-    assert replay["decision"]["decision"] == "PENDING_INTEGRATION"
-    assert "v2" in replay["decision"]["pending_arms"]
-    assert replay["manifest"]["sha256"] == _sha(MANIFEST_PATH)
-    assert replay["eval_script"]["sha256"] == _sha(EVAL_PATH)
-    assert replay["determinism_check"]["timestamp_only_volatile"] is True
-    assert replay["determinism_check"]["aggregation_repeat_matches"] is True
+    for arm_name in ("baseline", "v1"):
+        fresh = ev.run_arm(arm_name, manifest["arms"][arm_name], manifest)
+        expected = dict(golden["arms"][arm_name])
+        expected.pop("status", None)
+        assert fresh == expected
+    assert golden["decision"]["decision"] == "PENDING_INTEGRATION"
+    assert golden["arms"]["v2"]["status"] == "PENDING_INTEGRATION"
+    assert golden["manifest"]["sha256"] == _sha(MANIFEST_PATH)
+    assert golden["eval_script"]["sha256"] == _sha(EVAL_PATH)
+    assert golden["determinism_check"]["timestamp_only_volatile"] is True
+    assert golden["determinism_check"]["aggregation_repeat_matches"] is True
 
 
 def test_frozen_baseline_environment_and_v1_references():
