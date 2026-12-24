@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 03:18.
+> Son güncelleme: 2026-12-24 03:32.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
@@ -31,7 +31,8 @@
     `isinstance(text, str)` guard (calls2, edit1, diff13); targeted 43.
   - Hidden 13/11/14/13=51; closure targeted 117/47/120/43=**327 passed**.
 - Full atom pytest v432-v435 closure sonrası: **6164 passed in 777.98s**;
-  audit69/70 closure sonrası full suite henüz koşulmadı.
+  audit70 closure sonrası full suite **çalışıyor** (`tmp/full_tests_after_v443.log`,
+  PID 18628; beklenen ~6261 passed).
 - **JEPA product wiring (worktree `...\jepa_product_wiring_wt`, branch
   `product/jepa-skill-fallback`):**
   - Head **`01a261f8`** (`agent/dev` audit70 closure merge); öncesi `d87acef3`
@@ -64,33 +65,41 @@
     (29/29 router, holdout19-26 100/100); pinned baselines chat/format/guard
     true; invalid output 5 kategori returned_none + model path preserved; no
     network/socket/subprocess 0 violation; default-off loads nothing.
-  - **G4 false** (provisional gate): full_suite önceki koşu 6309 passed,
-    **1 failed** (test_skill_v24_gate: worktree CRLF `skill_acquisition_v24.py`
-    hash vs LF audit fixture; line-ending portability, kod regresyonu değil);
-    latency ölçümü median **0.3362ms**, p95 **0.5041ms** (caps içinde) ama
-    `calibrated_before_e1_freeze=false` (protokol sapması; E1 freeze öncesi
-    calibration yapılmadı). Default-off probes 883/883 identical.
-  - **Gate sonucu (provisional): status/outcome NO-GO; G0,G1,G2,G3 true;
-    G4 false**; problems: full_suite returncode/failed + latency not calibrated
-    before E1 freeze. Final product full suite (audit70 merge sonrası) PID
-    23936, log `...\jepa_product_full_suite_final.log`, beklenen ~6360 passed
-    + aynı 1 line-ending failure; bitince full_suite.json güncellenip
-    assemble/gate yeniden koşulacak.
-  - `docs/JEPA_PRODUCT_WIRING.md` ve product commit henüz yazılmadı; feature
-    **default-off** kalıyor, ürün iddiası yok.
+  - **G4 false** (final gate): product full suite final koşu (head
+    `01a261f8`, audit70 merge dahil) **6360 passed, 1 failed, 1 warning in
+    839.13s**; tek failure `test_skill_v24_gate` (worktree CRLF
+    `skill_acquisition_v24.py` hash vs LF audit fixture; line-ending
+    portability, kod regresyonu değil). Latency ölçümü median **0.3362ms**,
+    p95 **0.5041ms** (caps içinde) ama `calibrated_before_e1_freeze=false`
+    (protokol sapması; E1 freeze öncesi calibration yapılmadı). Default-off
+    probes 883/883 identical.
+  - **Final gate sonucu: status/outcome NO-GO; G0,G1,G2,G3 true; G4 false**;
+    problems: full_suite returncode/failed + latency not calibrated before E1
+    freeze. Product commit **`8245a896`** (`docs/JEPA_PRODUCT_WIRING.md` +
+    `research/results/jepa_product_gate_summary.json`; summary SHA
+    `a76e1073...`). Feature **default-off** kalıyor, ürün iddiası yok.
+- **JEPA Applied Round6 (yeni araştırma dalı):** worktree
+  `...\jepa_applied_round6_wt`, branch `research/jepa-applied-round6`
+  (`d000d4f6` üzerine); single variable **`teacher_next`** next-step latent
+  hedefi, fresh seeds 6,7,8, fresh E2 eval (seed `20261225`, split
+  `skills_v24_applied_round6_eval_v1`), strict G2 each-family >= .10; subagent
+  implementasyonu çalışıyor. E1 prompt hash referansı
+  `research/jepa_applied_round6_e1_prompt_hashes.json` SHA `33adf9df...`
+  (arith/date 360+360, zero duplicate). Round6 data kopyalandı
+  (`skills_v24` + tokenizer). Henüz prereg/manifest commit/training yok.
 - JEPA Round1-4 NO-GO; Round5 PASS. Streamft proaktif geliştirme duraklatıldı
   (`e9364c69`). Storage Box arşivi tamam (`ARCHIVE_OK`); C: ~131GB boş. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
-- v440-v443 kapatıldı (`4de097a8`): 2/4 PASS (v440/v443), hidden 51, targeted
-  327, ledger 199/418, gates36 destroy; 4 fix + 4 RESULT.
-- Audit70 paketi `5b9cd092` (validate x4, base `617d09df`); gates36 koşusu
-  wall 411.9s; `lium ps` boş; bakiye $96.0266.
-- Fresh training 9/9 tamamlandı; artifact'lar indirildi (30 dosya 135MB);
-  jepaprod pod destroy; export+parity 720/720; E1 scoring 9 run; G0-G3 true,
-  G4 false → provisional NO-GO; final product full suite çalışıyor.
-- Product worktree `agent/dev` merge `01a261f8` (audit70 closure dahil);
-  product full suite önceki koşu 6309 passed/1 failed (line-ending testi).
+- Product gate final: **NO-GO** (G0-G3 true, G4 false); full suite 6360 passed/
+  1 failed; doc + summary product branch `8245a896`; tüm podlar kapalı.
+- Product final full suite (audit70 merge sonrası): 6360 passed, 1 failed,
+  line-ending testi; assemble/gate yeniden koşuldu.
+- Audit70 (v440-v443) kapatıldı (`4de097a8`): 2/4 PASS (v440/v443), hidden 51,
+  targeted 327, ledger 199/418, gates36 destroy.
+- Audit70 paketi `5b9cd092` (validate x4); gates36 koşusu wall 411.9s.
+- Fresh training 9/9 tamamlandı; artifact indirildi (30 dosya 135MB);
+  jepaprod pod destroy; export/parity 720/720; E1 scoring 9 run; G0-G3 true.
 - v436-v439 kapatıldı (`e1647dbc`): 2/4 PASS (v437/v439), hidden 46, targeted
   660, ledger 197/414, gates35 destroy; audit69 paketi `94fca59b`.
 - Product evidence `91d36d7f` (6 passed); aday/actual probe+det hash'leri eşit.
@@ -98,26 +107,23 @@
 - v432-v435 kapatıldı (`da3fc1c8`): 2/4 PASS (v433/v435), hidden 46, targeted
   483, ledger 195/412, gates34 destroy.
 - Export/score scriptleri `693d3cb3` (12 passed); E1/gate freeze `504c9eb8`.
-- JEPA Round5 PASS branch `d000d4f6` + main doc `d6ca7cc2`.
 
 ## Sıradaki adımlar
-1. Final product full suite bitince (`...\jepa_product_full_suite_final.log`):
-   `full_suite.json`'u gerçek passed/failed/returncode ile güncelle; `assemble`
-   ve `jepa_product_gate.py` CLI'yi yeniden koş; `jepa_product_gate_summary.json`
-   final olsun.
-2. `docs/JEPA_PRODUCT_WIRING.md` yaz (NO-GO, G0-G3 true, G4 false nedenleri,
-   E1 tablosu, export/parity SHA'ları, latency sapması, full suite line-ending
-   sorunu, default-off, claims none); product branch'e commit et (explicit
-   paths: docs + research/results summary; data/robocopy değişikliklerini
-   stage etme); gerekirse main'e merge et.
-3. Audit70 closure sonrası full atom pytest koş (`tmp/full_tests_after_v443.log`),
-   sonucu STATE'e işle.
+1. Audit70 closure sonrası full atom pytest (`tmp/full_tests_after_v443.log`)
+   bitince sonucu STATE'e işle ve commit et (beklenen ~6261 passed).
+2. **JEPA Applied Round6 (`teacher_next`)** implementasyonu tamamlanınca
+   (worktree `...\jepa_applied_round6_wt`): review + contract testleri; E2
+   manifest/SHA'larını ve helper LF-SHA'larını doğrula; `docs/JEPA_APPLIED_
+   ROUND6_PREREG.md`'yi dondurup branch'e commit et (training öncesi).
+3. Round6 12 koşuyu (4 model × seeds 6,7,8) Lium RTX 4090'da çalıştır
+   (`atomzero-jepa6`, code/data yükle, artifacts indir, pod derhal destroy);
+   lokal aggregate ile G0-G4 (strict G2 each-family >= .10) hesapla; sonucu
+   `docs/JEPA_APPLIED_ROUND6.md` + summary'ye dürüstçe yaz; branch'e commit et.
 4. Product artifacts/evidence'ı Storage Box'a arşivle veya lokalde tut kararı;
-   disk temizliği (checkpoints ~51GB, tmp ~10.3GB).
+   disk temizliği (checkpoints ~51GB, tmp ~10.3GB, temp audit dirleri).
 5. Audit71 (v444-v447): yeni untargeted adaylardan 4 seç, aynı akış.
-6. JEPA sonraki dal (subagent önerisi): Round6 `teacher_next` next-step latent
-   hedefi (fresh E2 frozen eval, tek değişken) veya depth extrapolation; ayrı
-   prereg ile başlat.
+6. Round6 sonucuna göre JEPA sonraki dal (depth extrapolation veya hedef fix);
+   product gate NO-GO sonrası default açma yok.
 7. STATE/CONTINUE_HERE güncel tut.
 
 ## Önemli kararlar ve gerekçeleri
@@ -177,18 +183,21 @@
 - Audit68 closure targeted 483 passed; hidden 46; ledger 195/412.
 
 ## Bilinen hatalar/riskler
-- Product full suite: 1 line-ending failure (`test_skill_v24_gate`) — CRLF
-  worktree helper hash vs LF audit fixture; product branch frozen helper SHA
-  pinleri CRLF'e bağımlı; LF checkout'ta `verify_helper_shas` kırılır. Frozen
-  dosyalar değiştirilmedi; gate bu yüzden G4 false.
-- Product G4 latency calibration E1 freeze öncesi yapılmadı (protokol sapması);
-  geriye dönük düzeltilemez; NO-GO nedeni.
-- Product branch smoke tests Windows'ta HTTP/port flaky olabilir; final full
-  suite sonucu log'dan doğrulanacak.
-- Aktif Lium podu yok; tüm podlar destroy edildi; bakiye $96.0266.
+- Product gate **NO-GO**; feature default-off; ürün iddiası yok. G4'ü düşüren iki
+  neden dürüstçe kayıtlı: full suite line-ending failure + latency calibration
+  E1 freeze öncesi yapılmadı. Frozen dosyalar değiştirilmedi.
+- Product branch frozen helper SHA pinleri CRLF'e bağımlı; LF checkout'ta
+  `verify_helper_shas` kırılır (portability borcu); product full suite'te 1
+  failure bu yüzden. Product branch main'e merge edilmedi.
+- Round6 risk: next-step teacher latent MSE ortalamaya blurlaşabilir; arith
+  gap'in her iki ailede >= .10 çıkması garanti değil; fresh E2 sonucu ne olursa
+  olsun dürüstçe kaydedilecek, tek deneme.
+- Aktif Lium podu yok; tüm podlar destroy edildi; bakiye $96.0266 (Round6
+  koşusu ~$0.3-0.5 planlanıyor).
 - Disk: checkpoints ~51GB, tmp ~10.3GB, temp audit dirleri; C: ~131GB boş.
 
 ## Açık sorular
-- Final product full suite tam olarak kaç passed/failed verecek?
+- Audit70 closure full pytest sonucu (beklenen ~6261 passed).
+- Round6 `teacher_next` implementasyon/prereg ve 12-run Lium sonucu ne olacak?
 - Product artifacts/evidence Storage Box'a arşivlenecek mi?
-- Audit71 (v444-v447) adayları ve JEPA Round6 önceliği ne olacak?
+- Disk cleanup: checkpoints (~51GB) ve tmp (~10.3GB) arşiv/sil kararı?
