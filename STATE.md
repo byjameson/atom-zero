@@ -8,16 +8,16 @@
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli geliştirmek;
   dalları birbirini besleyen döngüye sokmak. Audit80 kapandı: **2/4 PASS**, tally
-  **221/458**; full pytest koşuyor (beklenen 6682). JEPA **Round7+Round8 PASS**,
+  **221/458**; full pytest **6682 passed**. JEPA **Round7+Round8 PASS**,
   **Round9 NO-GO** (E5 tüketildi). Audit81 keşfi sürüyor; Compute Supporters
   (README, GitHub, 19 HF kartı, Pages) tamam/canlı. Product/Round6 NO-GO; iddia yok.
 
 ## Mevcut durum
-- Main (`agent/dev`) son commit: **`8e49beca`** (audit80 closure v480-v483:
-  2/4 PASS, tally 221/458, 4 fix + 4 hidden test + 4 RESULT + ledger).
-  Öncesi: `47b38343` (site), `51b9e85b`/`4d1f2830` (README), `3d6ffafc`
-  (audit80 paketi, validate ok x4, base `2391250d`), `2391250d` (full pytest
-  6638), `2f49e41a` (audit79 closure), `e8836ed3` (audit78), `7518cfed` (audit77).
+- Main (`agent/dev`) HEAD: `e6a20a25` (STATE); audit80 closure:
+  **`8e49beca`** (v480-v483: 2/4 PASS, tally 221/458, 4 fix + 4 hidden test +
+  4 RESULT + ledger). Öncesi: `47b38343` (site), `51b9e85b`/`4d1f2830`
+  (README), `3d6ffafc` (audit80 paketi, validate ok x4, base `2391250d`),
+  `2391250d` (full pytest 6638), `2f49e41a` (audit79 closure), `e8836ed3` (audit78).
 - **Cava audit 80 (v480-v483) kapandı: 2/4 PASS** (wall 481.9s, completed;
   geçerli pod gates46 `atomzero-gates46`/`brave-matrix-a3`, node eager-hawk-2d,
   105.30.48.146:20010, $0.27/h; destroy 22m ~$0.10; balance
@@ -34,8 +34,8 @@
   - Reference fix'ler uygulandı (`briefing.py`, `doc_memory.py`,
     `instruction_verifier.py`, `numeric_router.py`) + 4 hidden test dosyası.
   - Main targeted (fix sonrası): 173/163/249/162 = **747 passed in 71.23s**.
-  - **Full atom pytest audit80 closure sonrası koşuyor**
-    (`tmp/full_tests_after_v483.log`, beklenen 6638+44=6682).
+  - **Full atom pytest audit80 closure sonrası: 6682 passed (922.10s)** yazıldı
+    `tmp/full_tests_after_v483.log` (exit 0).
   - **İki geçersiz gates46 denemesi (host 217.164.125.5):** bozuk sunucu çıktısı
     (`!!!!!!!!`, diff_lines=0 parse hataları) -> podlar 11:45/12:08 destroy
     (~$0.17), sonuçlar silindi, ledger'a sayılmadı. Node eager-hawk-2d preflight
@@ -75,8 +75,7 @@
   `853937d2`, 19 HF kartı, GitHub Pages gh-pages `9b8cf22c` canlı doğrulandı.
 - Audit80 closure commit `8e49beca`: 4 fix + 4 hidden test + 4 RESULT, ledger
   221/458; main targeted 747 passed in 71.23s.
-- Full atom pytest audit80 closure sonrası background başlatıldı
-  (`tmp/full_tests_after_v483.log`, beklenen 6682).
+- Full atom pytest audit80 closure sonrası **6682 passed in 922.10s** (exit 0).
 - Audit80 geçerli gates46 2/4 PASS (v480/v481 FAIL, v482/v483 PASS); wall
   481.9s; pod destroy ~$0.10; balance $93.65661672874995; aktif pod yok.
 - Audit80 ilk 2 gates46 denemesi bozuk host (217.164.125.5) yüzünden geçersiz
@@ -161,8 +160,8 @@
   5F/5P->10P, 6F/5P->11P, 5F/6P->11P; targeted base=fixed 703 in 67.12s.
 - Audit80 gate: 2/4 PASS, wall 481.9s, completed; v480 FAIL 104.5s, v481 FAIL
   90.2s, v482 PASS 54.3s, v483 PASS 89.5s; ledger 221/458.
-- Full atom pytest audit80 closure sonrası: **koşuyor**
-  (`tmp/full_tests_after_v483.log`); audit79 sonrası 6638 passed in 800.08s.
+- Full atom pytest audit80 closure sonrası: **6682 passed in 922.10s
+  (0:15:22)** (`tmp/full_tests_after_v483.log`, exit 0); audit79 sonrası 6638.
 - Compute Supporters doğrulama: HF 19/19 kart (300m-base-ref README yok),
   GitHub README tail doğrulandı, GitHub Pages `LIVE_OK` 12:33:52.
 - Round9 aggregate: G0/G1/G3/G4 true, G2 false -> **NO-GO**; strict G2 gaps
@@ -180,7 +179,6 @@
 - Host 217.164.125.5 iki kez bozuk model çıktısı üretti (`!!!!!!!!`); gates46
   geçerli koşusu node eager-hawk-2d / 105.30.48.146 üzerinde yapıldı. Gelecek
   gate podları için preflight kontrolü (`preflight.json`) kullanılmalı.
-- Full pytest audit80 closure sonrası henüz tamamlanmadı; beklenen ~6682.
 - Product gate **NO-GO**; feature default-off; main'e merge yok.
 - Round8 **PASS** (E4; arith gap +.1398); Round9 **NO-GO** (E5; G2 false
   arith +.0435/date +.2185; weight 2.0 doğrulanmadı); E3+E4+E5 tüketildi;
@@ -190,7 +188,6 @@
 - Disk: C: ~127GB boş; tmp 10.25GB ve checkpoints 51.2GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Full pytest audit80 closure sonrası kaç test? (beklenen 6682)
 - Audit81 için hangi 4 aday seçilecek; v484-v487 pass oranı ne olur?
 - E6 + seeds 18-20 ile Round10 JEPA dalı hangi mimari/hedef değişikliğiyle
   arith gap'i seed-robust ≥ .10 yapar?
