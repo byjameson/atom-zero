@@ -8,19 +8,18 @@
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli
   geliştirmek; dalları birbirini besleyen döngüye sokmak. **Audit83 kapandı:
-  3/4 PASS, tally 227/470**; full pytest **6819 passed in 834.02s**; **Cava
-  Agent Memory V1 PASS, main'e merge `754d2de9`**; memory merge full pytest
-  koşuyor (beklenen 6835). JEPA **Round7+Round8 PASS**, Round9/10 NO-GO;
-  **Round11 koşuyor** (residual 2-layer predictor, E7, seeds 21-23). Compute
-  Supporters (Hessian/Lium) README+GitHub+19 HF kartı+Pages canlı.
-  Adaptive-memory-engine incelemesi `docs/ADAPTIVE_MEMORY_ENGINE_REVIEW.md`.
+  3/4 PASS, tally 227/470**; full pytest **6835 passed in 777.56s**; **Cava
+  Agent Memory V1 PASS, main'e merge `754d2de9`**. JEPA **Round7+Round8
+  PASS**, Round9/10 NO-GO; **Round11 koşuyor** (residual 2-layer predictor,
+  E7, seeds 21-23). Compute Supporters (Hessian/Lium) README+GitHub+19 HF
+  kartı+Pages canlı. Adaptive-memory-engine incelemesi `docs/ADAPTIVE_MEMORY_ENGINE_REVIEW.md`.
   Product wiring/Round6 NO-GO; ürün iddiası yok.
 
 ## Mevcut durum
-- Main (`agent/dev`) HEAD: **`754d2de9`** (merge Cava Agent Memory V1, gate
-  PASS). Öncesi: `65d80f60` (audit83 closure, 3/4 PASS, tally 227/470),
-  `809bcef0` (STATE), `df433097` (memory review+STATE), `cdc791ab` (audit83
-  paketi), `1fdb5deb` (full pytest 6771), `470c8ac2` (audit82 closure).
+- Main (`agent/dev`) HEAD: **`6f34b59b`** (STATE; merge `754d2de9` Cava
+  Agent Memory V1 gate PASS). Öncesi: `65d80f60` (audit83 closure, 3/4 PASS,
+  tally 227/470), `809bcef0` (STATE), `df433097` (memory review+STATE),
+  `cdc791ab` (audit83 paketi), `1fdb5deb` (full pytest 6771), `470c8ac2`.
 - **Cava audit 83 (v492-v495) kapandı: 3/4 PASS** (wall 428.8s; pod gates49
   destroy 22m ~$0.11; hidden 12×4=48; main targeted 35/194/80/66 = **375
   passed in 99.23s**; ledger 227/470; closure `65d80f60`): v492
@@ -39,9 +38,9 @@
   Frozen eval/manifest/fixtures/baseline/prereg unchanged; yalnız eski
   "contract unavailable" testi güncellendi (RESULT doc'ta kayıtlı). Main'de
   121 Cava/memory test passed/24.24s; eval recheck PASS.
-- **Full pytest:** audit83 closure sonrası **6819 passed in 834.02s
-  (0:13:54)** exit 0; memory merge sonrası koşuyor
-  (`tmp/full_tests_after_memory_v1.log`, beklenen 6835).
+- **Full pytest:** memory merge (`754d2de9`) sonrası **6835 passed in
+  777.56s (0:12:57)** exit 0 (`tmp/full_tests_after_memory_v1.log`);
+  audit83 closure sonrası 6819 passed in 834.02s; audit82 6771/808.30s.
 - **JEPA Round10 NO-GO** (`research/jepa-applied-round10` head `2496707b`,
   prereg `e223d4e4`; summary `1cb50ff3...`): G0/G1/G3/G4 true; G2 false
   arith **+.0278**/date **+.1666**; rolejepa .7491/.8259, rolece .7213/.6593;
@@ -80,7 +79,7 @@
 ## Son yapılanlar (son 10 madde)
 - Cava Agent Memory V1 **PASS** (branch `1d062d4a`; impl `3c723b80`): opt-in
   archive/context-compiler/compact; 121 test; frozen eval PASS; main'e merge
-  `754d2de9`; memory merge full pytest başlatıldı.
+  `754d2de9`; memory merge full pytest **6835 passed in 777.56s** (exit 0).
 - Audit83 full pytest **6819 passed in 834.02s (0:13:54)** exit 0.
 - Audit83 gates49 **3/4 PASS** (v492/v493/v494 PASS, v495 FAIL; wall 428.8s);
   pod destroy ~$0.11; balance `$92.54910193965549`; closure `65d80f60`
@@ -99,14 +98,12 @@
   eski 25 audit mirror temizliği 3.75GB.
 
 ## Sıradaki adımlar
-1. Memory merge full pytest (`tmp/full_tests_after_memory_v1.log`, ~6835)
-   bitince doğrula ve STATE.md'yi commit et.
-2. Audit84 subagent sonucu gelince 4 aday seç; `v496-v499` paket/validate/
+1. Audit84 subagent sonucu gelince 4 aday seç; `v496-v499` paket/validate/
    commit -> gates50 podu (preflight kontrollü, iyi node).
-3. Cava Agent Memory V2 tasarımı + JEPA Round11 izle (`jepa11_watch.log`;
-   bitiş ~17:20): summary + `docs/JEPA_APPLIED_ROUND11.md` commit; Storage
-   Box arşivi; E7 tüket, tuning yok; Round12 planı (E8 + seeds 24-26).
-4. Product wiring gate kapsamı (default-off; PASS yoksa iddia yok) + disk
+2. Cava Agent Memory V2 tasarımı + JEPA Round11 izle (`jepa11_watch.log`;
+   bitiş ~17:25-17:30): summary + `docs/JEPA_APPLIED_ROUND11.md` commit;
+   Storage Box arşivi; E7 tüket, tuning yok; Round12 planı (E8 + seeds 24-26).
+3. Product wiring gate kapsamı (default-off; PASS yoksa iddia yok) + disk
    temizliği (JEPA R6-10, tmp 10.27GB, checkpoints 51.2GB) Storage Box arşivli;
    STATE/CONTINUE_HERE güncel; ürün iddiası/ASI yok.
 
@@ -161,9 +158,9 @@
 - Audit83 closure main targeted: temporal 35, improvement 194, self_improve
   80, doc_ingest 66 = **375 passed in 99.23s**; gates49 3/4 PASS wall 428.8s;
   ledger 227/470.
-- Full pytest audit83 closure sonrası **6819 passed in 834.02s (0:13:54)**
-  exit 0; memory merge sonrası koşuyor (`tmp/full_tests_after_memory_v1.log`,
-  ~6835 bekleniyor); audit82 sonrası 6771 passed in 808.30s.
+- Full pytest: memory merge sonrası **6835 passed in 777.56s (0:12:57)**
+  exit 0 (`tmp/full_tests_after_memory_v1.log`); audit83 closure sonrası
+  6819 passed in 834.02s; audit82 sonrası 6771 passed in 808.30s.
 - Adaptive-memory-engine: `npm test` 73/73 pass (~24s), `npm run typecheck`
   exit 0; OpenCode E2E 32/32+18/18+17/17+13/13+27/27 (repo docs).
 - Cava Agent Memory V1: frozen gate **PASS** (A recovery 3/3, context 607 vs
@@ -195,6 +192,6 @@
   10.27GB, checkpoints 51.2GB) temizlik adayı.
 
 ## Açık sorular
-- Memory merge sonrası full pytest (~6835) yeşil mi?
+- Cava Agent Memory V2 (message archive notes/FTS) kapsamı ne olsun?
 - Round11 strict G2'yi geçer mi; Round12 (E8, seeds 24-26) ve Audit84 ne olsun?
 - Product wiring gate kapsamı ve disk cleanup (checkpoints/tmp) nasıl?
