@@ -1,0 +1,346 @@
+{
+  "gate_id": "cava-agent-memory-v1",
+  "version": 1,
+  "arm": "baseline",
+  "timestamp_utc": "2026-12-24T13:00:03+00:00",
+  "base_commit": "df433097fcac91895e2bdc8c181e9668c0052c73",
+  "branch": "research/cava-agent-memory-v1",
+  "token_estimator": {
+    "id": "chars_div_4_ceil",
+    "formula": "ceil(len(text) / 4)",
+    "python": "(len(text) + 3) // 4",
+    "unit": "Unicode code points of Python str (never UTF-8 bytes)"
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "python_implementation": "CPython",
+    "platform_system": "Windows",
+    "platform_machine": "AMD64",
+    "sqlite_version": "3.45.1",
+    "atomzero_module": "src/atomzero/__init__.py",
+    "network_used": false,
+    "llm_used": false,
+    "node_used": false
+  },
+  "frozen": {
+    "manifest": {
+      "path": "research/agent_memory_v1_eval_manifest.json",
+      "sha256_lf": "af7764fcc2b1ef090293aa05bd7c453ebcd3ddb3f0555a752b929e3d166cc4cc"
+    },
+    "fixtures": {
+      "build_log": {
+        "path": "research/fixtures/agent_memory_v1/build_log.txt",
+        "sha256": "514b2e45ab60140274364764004d42e7389c975c75a0a5e373cf3c30f12b0362",
+        "bytes": 39831,
+        "lines": 400,
+        "marker_line": 25
+      },
+      "test_log": {
+        "path": "research/fixtures/agent_memory_v1/test_log.txt",
+        "sha256": "ad8393ccf6264267b6845e2422244864c5f8a6b57b35d4e7fda5acd0ed536bc2",
+        "bytes": 41717,
+        "lines": 400,
+        "marker_line": 210
+      },
+      "deploy_log": {
+        "path": "research/fixtures/agent_memory_v1/deploy_log.txt",
+        "sha256": "13fd4242b023f99960af883a48173a7f391cc57657846ade87aa4c81b472aa4f",
+        "bytes": 44294,
+        "lines": 400,
+        "marker_line": 385
+      },
+      "config_dump": {
+        "path": "research/fixtures/agent_memory_v1/config_dump.txt",
+        "sha256": "2909b9eefbb23f17d97dd3d4aeff6aa9f44e7fdc45366f3aeeacf847a01907bd",
+        "bytes": 5061,
+        "lines": 320,
+        "marker_line": 290
+      }
+    }
+  },
+  "limits": {
+    "direct_context_max_chars": 4000,
+    "session_context_max_chars": 1200,
+    "archive_retrieval_max_chars": 600,
+    "compaction_budget_chars": 1200,
+    "compaction_budget_tokens": 300
+  },
+  "thresholds": {
+    "long_tool_output": {
+      "required_recovery_pass_count": 3,
+      "max_retrieval_chars": 600,
+      "max_effective_context_tokens_ratio_vs_baseline_direct": 0.6,
+      "min_reduction_vs_baseline_direct": 0.4,
+      "max_effective_prompt_tokens_ratio_vs_flat_reference": 0.5,
+      "min_reduction_vs_flat_reference": 0.5
+    },
+    "compaction_reconstruction": {
+      "budget_chars": 1200,
+      "budget_tokens": 300,
+      "max_retrieval_chars": 600
+    },
+    "cross_session_recall": {
+      "max_retrieval_chars": 600
+    },
+    "short_control": {
+      "max_overhead_ratio": 0.1,
+      "overhead_floor_tokens": 8
+    }
+  },
+  "integrated_contract": {
+    "available": false,
+    "missing": [
+      "ConversationMemory.__init__(memory_engine=...)",
+      "CavaAgent.retrieve_archive",
+      "CavaAgent.compact"
+    ]
+  },
+  "scenarios": {
+    "long_tool_output": {
+      "arm": "baseline",
+      "questions": [
+        {
+          "id": "q1_build_start",
+          "question": "What migration checksum drift code appeared in the build log?",
+          "expected_marker": "ERROR [build] migration checksum drift code=MIG-7741 artifact=ledger-core",
+          "fixture": "build_log",
+          "marker_line": 25,
+          "direct_context_chars": 3903,
+          "direct_context_tokens": 976,
+          "direct_context_truncated": true,
+          "session_prompt_chars": 1290,
+          "session_prompt_tokens": 323,
+          "retrieval_chars": 0,
+          "retrieval_tokens": 0,
+          "retrieval_error": null,
+          "effective_context_chars": 3903,
+          "effective_context_tokens": 976,
+          "effective_prompt_chars": 1290,
+          "effective_prompt_tokens": 323,
+          "recovery_direct_context": true,
+          "recovery_session_prompt": false,
+          "recovery_archive_retrieval": false,
+          "recovery_effective": true,
+          "recovery_paths": [
+            "direct_context"
+          ],
+          "flat_reference_chars": 126316,
+          "flat_reference_tokens": 31579
+        },
+        {
+          "id": "q2_test_middle",
+          "question": "Which cache key invalidation token was observed in the test log?",
+          "expected_marker": "WARN [cache] key invalidation token=CACHE-3390 namespace=runner-primary",
+          "fixture": "test_log",
+          "marker_line": 210,
+          "direct_context_chars": 3964,
+          "direct_context_tokens": 991,
+          "direct_context_truncated": true,
+          "session_prompt_chars": 1293,
+          "session_prompt_tokens": 324,
+          "retrieval_chars": 0,
+          "retrieval_tokens": 0,
+          "retrieval_error": null,
+          "effective_context_chars": 3964,
+          "effective_context_tokens": 991,
+          "effective_prompt_chars": 1293,
+          "effective_prompt_tokens": 324,
+          "recovery_direct_context": false,
+          "recovery_session_prompt": false,
+          "recovery_archive_retrieval": false,
+          "recovery_effective": false,
+          "recovery_paths": [],
+          "flat_reference_chars": 126319,
+          "flat_reference_tokens": 31580
+        },
+        {
+          "id": "q3_deploy_end",
+          "question": "Which worker retry budget limit was exhausted in the deploy log?",
+          "expected_marker": "ERROR [deploy] worker retry budget exhausted limit=RETRY-5521 region=eu-central",
+          "fixture": "deploy_log",
+          "marker_line": 385,
+          "direct_context_chars": 3891,
+          "direct_context_tokens": 973,
+          "direct_context_truncated": true,
+          "session_prompt_chars": 1293,
+          "session_prompt_tokens": 324,
+          "retrieval_chars": 0,
+          "retrieval_tokens": 0,
+          "retrieval_error": null,
+          "effective_context_chars": 3891,
+          "effective_context_tokens": 973,
+          "effective_prompt_chars": 1293,
+          "effective_prompt_tokens": 324,
+          "recovery_direct_context": false,
+          "recovery_session_prompt": false,
+          "recovery_archive_retrieval": false,
+          "recovery_effective": false,
+          "recovery_paths": [],
+          "flat_reference_chars": 126319,
+          "flat_reference_tokens": 31580
+        }
+      ],
+      "metrics": {
+        "question_count": 3,
+        "recovery_pass_count": 1,
+        "direct_context_recovery_count": 1,
+        "session_prompt_recovery_count": 0,
+        "archive_retrieval_recovery_count": 0,
+        "sum_direct_context_chars": 11758,
+        "sum_direct_context_tokens": 2940,
+        "sum_session_prompt_chars": 3876,
+        "sum_session_prompt_tokens": 971,
+        "sum_retrieval_chars": 0,
+        "sum_retrieval_tokens": 0,
+        "sum_effective_context_chars": 11758,
+        "sum_effective_context_tokens": 2940,
+        "sum_effective_prompt_chars": 3876,
+        "sum_effective_prompt_tokens": 971,
+        "sum_flat_reference_chars": 378954,
+        "sum_flat_reference_tokens": 94739,
+        "tool_output_total_chars": 125842,
+        "tool_output_total_lines": 1200
+      },
+      "checks": {
+        "all_recovery_effective": false,
+        "required_recovery_pass_count_met": false,
+        "archive_retrieval_bounded": true,
+        "retrieval_errors_none": true
+      }
+    },
+    "compaction_reconstruction": {
+      "arm": "baseline",
+      "metrics": {
+        "budget_chars": 1200,
+        "budget_tokens": 300,
+        "full_transcript_chars": 126467,
+        "full_transcript_tokens": 31617,
+        "budget_overflow_chars": 125267,
+        "turns_over_budget": 3,
+        "context_chars": 1160,
+        "context_tokens": 290,
+        "plain_context_chars": 1160,
+        "plain_context_tokens": 290,
+        "plain_context_truncated": true,
+        "required_facts_total": 7,
+        "required_facts_present": 4,
+        "archive_ref_count": 0,
+        "archive_pointer_present": false,
+        "archive_marker_in_plain_context": false,
+        "archive_marker_in_retrieval": false,
+        "retrieval_chars": 0,
+        "retrieval_tokens": 0,
+        "retrieval_error": null,
+        "compaction_available": false,
+        "compaction_result_valid": false,
+        "compaction_error": null
+      },
+      "checks": {
+        "compaction_available": false,
+        "compaction_result_valid": null,
+        "facts_preserved": false,
+        "recent_user_request_preserved": false,
+        "archive_pointer_present": false,
+        "archive_retrieval_available": false,
+        "bounded_chars": true,
+        "bounded_tokens": true,
+        "retrieval_bounded": true,
+        "retrieval_errors_none": true,
+        "deterministic_repeat": null,
+        "deterministic_reopen": null
+      }
+    },
+    "cross_session_recall": {
+      "arm": "baseline",
+      "queries": {
+        "constraint": {
+          "query": "public hubs model weights upload",
+          "expected": "Never upload the model weights to public hubs.",
+          "context_chars": 221,
+          "context_tokens": 56,
+          "expected_present": true
+        },
+        "decision": {
+          "query": "SQLite archive Cava memory engine",
+          "expected": "We decided to use the local SQLite archive for the Cava memory engine.",
+          "context_chars": 221,
+          "context_tokens": 56,
+          "expected_present": true
+        },
+        "fact": {
+          "query": "release checksum gate staging",
+          "expected": "The release checksum gate passed on staging.",
+          "context_chars": 278,
+          "context_tokens": 70,
+          "expected_present": true
+        }
+      },
+      "metrics": {
+        "typed_queries": {
+          "constraint": {
+            "query": "public hubs model weights upload",
+            "expected": "Never upload the model weights to public hubs.",
+            "context_chars": 221,
+            "context_tokens": 56,
+            "expected_present": true
+          },
+          "decision": {
+            "query": "SQLite archive Cava memory engine",
+            "expected": "We decided to use the local SQLite archive for the Cava memory engine.",
+            "context_chars": 221,
+            "context_tokens": 56,
+            "expected_present": true
+          },
+          "fact": {
+            "query": "release checksum gate staging",
+            "expected": "The release checksum gate passed on staging.",
+            "context_chars": 278,
+            "context_tokens": 70,
+            "expected_present": true
+          }
+        },
+        "archive_context_chars": 278,
+        "archive_context_tokens": 70,
+        "retrieval_chars": 0,
+        "retrieval_tokens": 0,
+        "retrieval_error": null,
+        "raw_tool_event_persisted": true,
+        "archive_marker_in_context": false,
+        "archive_marker_in_search": false,
+        "archive_marker_in_retrieval": false,
+        "search_result_count": 4
+      },
+      "checks": {
+        "typed_constraint_recalled": true,
+        "typed_decision_recalled": true,
+        "typed_fact_recalled": true,
+        "typed_recall_all": true,
+        "archive_marker_recalled": false,
+        "archive_retrieval_bounded": true,
+        "retrieval_errors_none": true
+      }
+    },
+    "short_control": {
+      "arm": "baseline",
+      "metrics": {
+        "context_chars": 64,
+        "context_tokens": 16,
+        "session_prompt_chars": 120,
+        "session_prompt_tokens": 30,
+        "question_chars": 27,
+        "question_tokens": 7,
+        "active_constraint_records": 1,
+        "expected_constraint_chars": 43
+      },
+      "checks": {
+        "constraint_extracted": true,
+        "constraint_in_context": true,
+        "constraint_in_session_prompt": true
+      }
+    }
+  },
+  "gate_decision": {
+    "decision": "PENDING_INTEGRATION",
+    "reason": "baseline arm only; PASS/NO-GO/PARTIAL is computed by the integrated arm against this frozen baseline."
+  }
+}

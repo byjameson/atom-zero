@@ -92,6 +92,25 @@ CREATE INDEX IF NOT EXISTS events_session ON events(session_id);
 CREATE INDEX IF NOT EXISTS clusters_session ON clusters(session_id);
 """
 
+ARCHIVE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS archive_entries (
+    session_id TEXT NOT NULL,
+    ordinal INTEGER NOT NULL,
+    ref TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    label TEXT NOT NULL DEFAULT '',
+    line_count INTEGER NOT NULL,
+    chars INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    event_id TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (session_id, ordinal)
+);
+CREATE INDEX IF NOT EXISTS archive_session ON archive_entries(session_id);
+CREATE INDEX IF NOT EXISTS archive_hash ON archive_entries(content_hash);
+CREATE INDEX IF NOT EXISTS archive_event ON archive_entries(event_id);
+"""
+
 TERMINAL = {
     "task": {"done", "cancelled"},
     "constraint": {"superseded", "revoked"},
@@ -173,16 +192,21 @@ def _key(text: str, limit: int = 8) -> str:
 
 class ConversationMemory:
     def __init__(self, path: str | Path = ":memory:", classifier=None,
-                 neural_embedder=None):
+                 neural_embedder=None, memory_engine: bool = False):
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.classifier = classifier
         self.neural_embedder = neural_embedder
+        self.memory_engine = bool(memory_engine)
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        if self.memory_engine:
+            self.db.executescript(ARCHIVE_SCHEMA)
         self.db.commit()
+        if self.memory_engine:
+            self._backfill_archive()
 
     def set_neural_embedder(self, embedder) -> None:
         """Install an embedder exposing ``embed(list[str]) -> tensor``."""
@@ -195,9 +219,186 @@ class ConversationMemory:
     def close(self) -> None:
         self.db.close()
 
+    # ---------------------------------------------------------------- archive
+    @staticmethod
+    def _archive_ref(text: str) -> str:
+        digest = hashlib.sha256(str(text).encode("utf-8")).hexdigest()
+        return "arch-" + digest[:12]
+
+    def _next_archive_ordinal(self, session_id: str) -> int:
+        row = self.db.execute(
+            "SELECT COALESCE(MAX(ordinal), 0) FROM archive_entries"
+            " WHERE session_id=?", (session_id,)).fetchone()
+        return int(row[0]) + 1
+
+    def _insert_archive_entry(self, session_id: str, ordinal: int, role: str,
+                              text: str, source: str, event_id: str,
+                              label: str = "") -> str:
+        text = str(text)
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        ref = "arch-" + digest[:12]
+        kind = str(role or "")
+        stored_label = str(label or source or kind)
+        line_count = len(text.splitlines())
+        self.db.execute(
+            "INSERT INTO archive_entries(session_id, ordinal, ref,"
+            " content_hash, kind, label, line_count, chars, text, event_id)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (session_id, int(ordinal), ref, digest, kind, stored_label,
+             line_count, len(text), text, str(event_id or "")))
+        return ref
+
+    def _backfill_archive(self) -> None:
+        """Archive pre-existing events once when the engine is enabled."""
+        archived = {
+            row[0] for row in self.db.execute(
+                "SELECT event_id FROM archive_entries WHERE event_id != ''"
+            ).fetchall()
+        }
+        next_ordinal: dict[str, int] = {}
+        for row in self.db.execute(
+                "SELECT session_id, MAX(ordinal) AS max_ordinal"
+                " FROM archive_entries GROUP BY session_id").fetchall():
+            next_ordinal[row["session_id"]] = int(row["max_ordinal"] or 0) + 1
+        inserted = False
+        for event in self.db.execute(
+                "SELECT * FROM events ORDER BY rowid ASC").fetchall():
+            event_id = str(event["id"])
+            if event_id in archived:
+                continue
+            session_id = str(event["session_id"])
+            ordinal = next_ordinal.get(session_id, 1)
+            next_ordinal[session_id] = ordinal + 1
+            self._insert_archive_entry(
+                session_id, ordinal, event["role"], event["text"],
+                event["source"], event_id)
+            archived.add(event_id)
+            inserted = True
+        if inserted:
+            self.db.commit()
+
+    def archive_entries(self, session_id: str | None = None) -> list[dict]:
+        """Deterministic view of archived messages/tool outputs."""
+        if not self.memory_engine:
+            return []
+        if session_id is None:
+            rows = self.db.execute(
+                "SELECT * FROM archive_entries"
+                " ORDER BY session_id ASC, ordinal ASC").fetchall()
+        else:
+            rows = self.db.execute(
+                "SELECT * FROM archive_entries WHERE session_id=?"
+                " ORDER BY ordinal ASC", (session_id,)).fetchall()
+        return [dict(row) for row in rows]
+
+    def _archive_rows(self, session_id: str, *, tool_only: bool = False
+                      ) -> list[dict]:
+        if not self.memory_engine:
+            return []
+        sql = "SELECT * FROM archive_entries WHERE session_id=?"
+        if tool_only:
+            sql += " AND kind='tool'"
+        sql += " ORDER BY ordinal ASC"
+        return [dict(row) for row in self.db.execute(
+            sql, (session_id,)).fetchall()]
+
+    @staticmethod
+    def _archive_note(entry: dict) -> str:
+        label = str(entry.get("label") or entry.get("kind") or "archive")
+        return (f"- [archive:{entry['ref']}] {label} "
+                f"{entry['line_count']} lines {entry['chars']} chars")
+
+    def _best_archive_line(self, session_id: str, query: str, *,
+                           tool_only: bool = False):
+        if not self.memory_engine:
+            return None
+        query_tokens = list(dict.fromkeys(_tokens(str(query or ""))))
+        if not query_tokens:
+            return None
+        rows = self._archive_rows(session_id, tool_only=tool_only)
+        if not rows:
+            return None
+        rows_lines = [
+            (row, str(row["text"]).splitlines()) for row in rows
+        ]
+        all_lines: list[tuple[int, int, str, set[str]]] = []
+        doc_freq = {token: 0 for token in query_tokens}
+        for entry_index, (_, lines) in enumerate(rows_lines):
+            for line_index, line in enumerate(lines):
+                all_lines.append(
+                    (entry_index, line_index, line, set(_tokens(line))))
+        for _, _, _, line_tokens in all_lines:
+            for token in query_tokens:
+                if token in line_tokens:
+                    doc_freq[token] += 1
+        total = max(len(all_lines), 1)
+        best_key = None
+        best = None
+        for entry_index, line_index, line, line_tokens in all_lines:
+            matched = [token for token in query_tokens
+                       if token in line_tokens]
+            if not matched:
+                continue
+            weight = sum(
+                1.0 + (total + 1.0) / (doc_freq[token] + 1.0)
+                for token in matched)
+            key = (weight, len(matched), -entry_index, -line_index)
+            if best_key is None or key > best_key:
+                best_key = key
+                row, lines = rows_lines[entry_index]
+                best = (row, lines, line_index)
+        return best
+
+    @staticmethod
+    def _format_archive_excerpt(row: dict, lines: list[str], center: int,
+                                max_chars: int) -> str:
+        max_chars = int(max_chars)
+        if max_chars <= 0 or not lines:
+            return ""
+        center = max(0, min(int(center), len(lines) - 1))
+        ref = row["ref"]
+        for radius in (1, 0):
+            first = max(0, center - radius)
+            last = min(len(lines) - 1, center + radius)
+            header = f"[archive:{ref} lines {first + 1}-{last + 1}]"
+            body = "\n".join(lines[first:last + 1])
+            text = header + "\n" + body
+            if len(text) <= max_chars:
+                return text
+        header = f"[archive:{ref} lines {center + 1}-{center + 1}]"
+        line = lines[center]
+        if len(header) + 1 <= max_chars:
+            body_budget = max_chars - len(header) - 1
+            if body_budget > 0:
+                return header + "\n" + line[:body_budget]
+            return header[:max_chars]
+        return line[:max_chars]
+
+    def _archive_excerpt(self, session_id: str, query: str,
+                         max_chars: int = 600, *,
+                         tool_only: bool = False) -> str:
+        if not self.memory_engine:
+            return ""
+        best = self._best_archive_line(
+            session_id, query, tool_only=tool_only)
+        if best is None:
+            return ""
+        row, lines, line_index = best
+        return self._format_archive_excerpt(
+            row, lines, line_index, max_chars)
+
+    def retrieve_archive(self, query: str, session_id: str = "default",
+                         max_chars: int = 600) -> str:
+        """Deterministically retrieve a bounded archive line excerpt."""
+        if not self.memory_engine:
+            return ""
+        return self._archive_excerpt(
+            session_id, query, max_chars=max_chars, tool_only=False)
+
     # ------------------------------------------------------------------ events
     def add_event(self, session_id: str, source: str, role: str,
-                  text: str, meta: dict | None = None) -> str:
+                  text: str, meta: dict | None = None,
+                  label: str = "") -> str:
         event_id = "e_" + uuid.uuid4().hex[:16]
         text = str(text)
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -206,6 +407,10 @@ class ConversationMemory:
             " VALUES (?,?,?,?,?,?,?,?)",
             (event_id, session_id, _now(), source, role, text, digest,
              json.dumps(meta or {}, ensure_ascii=False)))
+        if self.memory_engine:
+            self._insert_archive_entry(
+                session_id, self._next_archive_ordinal(session_id),
+                role, text, source, event_id, label=label)
         self.db.commit()
         return event_id
 
@@ -314,8 +519,12 @@ class ConversationMemory:
 
     # -------------------------------------------------------------- turn logic
     def add_turn(self, session_id: str, role: str, text: str,
-                 source: str = "user") -> dict:
-        event_id = self.add_event(session_id, source, role, text)
+                 source: str = "user", *, label: str = "") -> dict:
+        if label:
+            event_id = self.add_event(
+                session_id, source, role, text, label=label)
+        else:
+            event_id = self.add_event(session_id, source, role, text)
         text = str(text)
         created: list[str] = []
         transitions: list[dict] = []
@@ -377,10 +586,16 @@ class ConversationMemory:
                         state="active", source_event=event_id,
                         evidence=[event_id], tags=["preference"]))
         elif STATUS_RE.search(text):
+            tags = ["status", source]
+            if self.memory_engine and role == "tool":
+                tags.extend([
+                    "tool_archive",
+                    "archive:" + self._archive_ref(text),
+                ])
             created.append(self.add_record(
                 session_id, "fact", _key(text), text,
                 state="active", confidence=0.5, source_event=event_id,
-                evidence=[event_id], tags=["status", source]))
+                evidence=[event_id], tags=tags))
 
         self._apply_classifier(text, created)
         return {"event": event_id, "records": created,
@@ -708,9 +923,191 @@ class ConversationMemory:
         }
 
     # ----------------------------------------------------------------- context
+    @staticmethod
+    def _bounded_text(text: str, max_chars: int) -> str:
+        max_chars = int(max_chars)
+        if max_chars <= 0:
+            return ""
+        marker = "\n[truncated]"
+        if len(text) <= max_chars:
+            return text
+        if max_chars <= len(marker):
+            return marker[:max_chars]
+        prefix = text[:max_chars - len(marker)]
+        return prefix.rsplit("\n", 1)[0] + marker
+
+    def _active_rows(self, session_id: str, type: str,
+                     states: tuple[str, ...] | None = None) -> list[dict]:
+        sql = ("SELECT * FROM records WHERE session_id=? AND type=?"
+               " AND valid_to IS NULL")
+        params: list = [session_id, type]
+        if states:
+            sql += " AND state IN (%s)" % ",".join("?" * len(states))
+            params.extend(states)
+        sql += " ORDER BY rowid ASC"
+        return [dict(row) for row in self.db.execute(
+            sql, params).fetchall()]
+
+    def _is_tool_archive_record(self, row) -> bool:
+        try:
+            raw_tags = row["tags"] if "tags" in row.keys() else "[]"
+            tags = json.loads(raw_tags) if raw_tags else []
+        except (TypeError, ValueError):
+            tags = []
+        for tag in tags:
+            value = str(tag)
+            if value == "tool_archive" or value.startswith("archive:"):
+                return True
+        event_id = ""
+        try:
+            event_id = row["source_event"] or ""
+        except (KeyError, IndexError):
+            event_id = ""
+        if event_id:
+            event = self.db.execute(
+                "SELECT role, source FROM events WHERE id=?",
+                (event_id,)).fetchone()
+            if event is not None and (
+                    event["role"] == "tool" or event["source"] == "tool"):
+                return True
+        if self.memory_engine:
+            digest = hashlib.sha256(
+                str(row["value"]).encode("utf-8")).hexdigest()
+            hit = self.db.execute(
+                "SELECT 1 FROM archive_entries WHERE session_id=?"
+                " AND content_hash=? AND kind='tool' LIMIT 1",
+                (row["session_id"], digest)).fetchone()
+            if hit is not None:
+                return True
+        return False
+
+    def _engine_context(self, session_id: str, query: str, max_chars: int,
+                        include_ids: bool, search_mode: str) -> str:
+        constraints = self._active_rows(
+            session_id, "constraint", ("active",))
+        tasks = self._active_rows(
+            session_id, "task", ("open", "in_progress", "blocked"))
+        decisions = self._active_rows(
+            session_id, "decision", ("active",))[:5]
+        prefs = self._active_rows(
+            session_id, "preference", ("active",))[:3]
+        facts = [
+            row for row in self._active_rows(session_id, "fact", ("active",))
+            if not self._is_tool_archive_record(row)
+        ]
+        summaries = (self.search_clusters(session_id, query, 3) if query
+                     else self.clusters(session_id)[:3])
+        included = {row["id"] for row in
+                    [*constraints, *tasks, *decisions, *prefs, *facts]}
+        relevant = [
+            row for row in self.search(
+                session_id, query, 8, mode=search_mode)
+            if row["valid_to"] is None
+            and row["id"] not in included
+            and not self._is_tool_archive_record(row)
+        ]
+        archive_rows = self._archive_rows(session_id, tool_only=True)
+
+        lines: list[str] = []
+
+        def block(title: str, rows: list[dict]) -> None:
+            if not rows:
+                return
+            lines.append(title)
+            for row in rows:
+                if include_ids:
+                    lines.append(f"- [{row['id']}] {row['value']}")
+                else:
+                    lines.append(f"- {row['value']}")
+            lines.append("")
+
+        block("ACTIVE CONSTRAINTS", constraints)
+        block("OPEN TASKS", tasks)
+        block("DECISIONS", decisions)
+        block("PREFERENCES", prefs)
+        block("FACTS", facts)
+        if summaries:
+            lines.append("TOPIC SUMMARIES")
+            for cluster in summaries:
+                lines.append(f"- {cluster['name']}: {cluster['summary']}")
+            lines.append("")
+        block("RELEVANT", relevant)
+        if archive_rows:
+            lines.append("ARCHIVE")
+            for entry in archive_rows:
+                lines.append(self._archive_note(entry))
+            lines.append("")
+        if query and archive_rows:
+            snippet_budget = min(240, max(0, int(max_chars)))
+            snippet = self._archive_excerpt(
+                session_id, query, max_chars=snippet_budget, tool_only=True)
+            if snippet:
+                lines.append("RELEVANT ARCHIVE")
+                lines.append(snippet)
+                lines.append("")
+        text = "\n".join(lines).strip()
+        return self._bounded_text(text, max_chars)
+
+    def compact(self, session_id: str = "default",
+                max_chars: int = 1200) -> dict:
+        """Deterministically reconstruct bounded session state + pointers."""
+        max_chars = int(max_chars)
+        constraints = self._active_rows(
+            session_id, "constraint", ("active",))
+        tasks = self._active_rows(
+            session_id, "task", ("open", "in_progress", "blocked"))
+        decisions = self._active_rows(
+            session_id, "decision", ("active",))
+        prefs = self._active_rows(
+            session_id, "preference", ("active",))
+        facts = [
+            row for row in self._active_rows(session_id, "fact", ("active",))
+            if not self._is_tool_archive_record(row)
+        ]
+        archive_rows = self._archive_rows(session_id, tool_only=True)
+        archive_refs: list[str] = []
+        lines: list[str] = []
+
+        def block(title: str, rows: list[dict]) -> None:
+            if not rows:
+                return
+            lines.append(title)
+            for row in rows:
+                lines.append(f"- {row['value']}")
+            lines.append("")
+
+        block("ACTIVE CONSTRAINTS", constraints)
+        block("OPEN TASKS", tasks)
+        block("DECISIONS", decisions)
+        block("PREFERENCES", prefs)
+        block("FACTS", facts)
+        latest_user = self.db.execute(
+            "SELECT text FROM events WHERE session_id=? AND role='user'"
+            " ORDER BY rowid DESC LIMIT 1", (session_id,)).fetchone()
+        if latest_user is not None:
+            lines.append("RECENT USER REQUEST")
+            lines.append(f"- {latest_user['text']}")
+            lines.append("")
+        if archive_rows:
+            lines.append("ARCHIVE")
+            for entry in archive_rows:
+                lines.append(self._archive_note(entry))
+                ref = str(entry["ref"])
+                if ref not in archive_refs:
+                    archive_refs.append(ref)
+            lines.append("")
+        text = "\n".join(lines).strip()
+        return {
+            "context": self._bounded_text(text, max_chars),
+            "archive_refs": archive_refs,
+        }
+
     def context(self, session_id: str, query: str = "",
                 max_chars: int = 4000, include_ids: bool = True,
                 search_mode: str = "lexical") -> str:
+        if self.memory_engine:
+            return self._engine_context(
+                session_id, query, max_chars, include_ids, search_mode)
         active_constraints = self.records(session_id, "constraint", "active")
         open_tasks = [r for r in self.records(session_id, "task")
                       if r["state"] in ("open", "in_progress", "blocked")]
