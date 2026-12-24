@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 08:35.
+> Son güncelleme: 2026-12-24 08:47.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
@@ -45,9 +45,9 @@
     modül dışında kullandı (NameError) + int/float integral yolu kaldırıldı,
     repair shape check failed (diff 18); hidden 10; targeted 49.
   - Tüm reference fix'ler uygulandı (4 fix + 4 RESULT + 4 hidden test dosyası).
-  - Full atom pytest audit76 closure sonrası ÇALIŞIYOR
-    (`tmp/full_tests_after_v467.log`, PID 55116, beklenen 6471+40=6511; önceki
-    audit75 sonrası **6471 passed in 810.16s**, audit74 sonrası 6433).
+  - **Full atom pytest audit76 closure sonrası: 6511 passed in 800.97s
+    (0:13:20)** (`tmp/full_tests_after_v467.log`, exit 0); önceki audit75
+    sonrası **6471 passed in 810.16s**, audit74 sonrası 6433.
 - **JEPA Round7 (same-step teacher, Candidate A) kapandı: PASS** (branch
   `research/jepa-applied-round7`, head **`c0757500`** doc+summary; öncesi
   `14878c31` prereg/E3 freeze; parent `131d0f45`); E3 manifest `eb084975...`,
@@ -77,6 +77,7 @@
   C: 131GB boş (eski audit mirror'ları 1.98GB silindi); BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
+- Full atom pytest audit76 sonrası **6511 passed in 800.97s** (exit 0).
 - **JEPA Round7 PASS** (`c0757500`): G0-G4 true, strict G2 +.1278/+.1278;
   12/12 koşu; pod destroy (~$0.40); Storage Box arşivi tamam (39 dosya).
 - Audit76 closure `811c5b68`: 0/4 PASS (4 FAIL), tally **212/442**, 4 fix +
@@ -89,24 +90,22 @@
 - Full atom pytest audit75 sonrası **6471 passed in 810.16s** (exit 0).
 - Audit75 closure `ea18cf00`: 3/4 PASS (v460/v461/v462), ledger 209/434 ->
   **212/438**; gate wall 392.5s; gates41 destroy (11m ~$0.06).
-- Audit75 targeted (main): 91/151/147/66, combined **455 passed**.
 - Audit75 paketi `d734089a` (validate ok x4) + mirror testleri (38 hidden,
   targeted 417) + `v460_audit/REPORT.md`.
 - Audit74 closure `e72bdd26`: 3/4 PASS (v456/v458/v459), ledger 209/434.
 - Storage Box arşivi: Round6 + product fresh (06:02) ve Round7 (08:31) tamam.
 
 ## Sıradaki adımlar
-1. Full pytest audit76 closure sonrası sonucu bekle
-   (`tmp/full_tests_after_v467.log`, ~08:47); STATE'e işle + commit.
-2. JEPA Round7 PASS sonrası sonraki dal kararı: yeni prereg + taze E4 eval +
-   taze seedler (ör. depth extrapolation veya mimari/hedef iyileştirmesi);
-   E3 tüketildi, üzerinde tuning yok. Önce kısa bir analiz/plan (subagent
-   olabilir) yapıp tek değişiklikli branch tasarla.
-3. Audit77 aday keşfi (yeni subagent taraması; tüm önceki selector/slug
-   çakışmaları kontrol edilerek), yeni audit dir + paket + validate + Lium
-   gate + closure + full pytest.
+1. JEPA Round8 (Candidate A: aux non-final same-step JEPA loss, E4, seeds
+   12-14) subagent çıktısını doğrula (commit/E4 SHA/contract test); sonra
+   Lium RTX 4090 podu ile 12 koşuyu başlat + watcher; pod destroy + aggregate.
+2. Audit77 aday keşfi subagent sonucunu değerlendir: 4 aday seç, yeni audit
+   dir (v468_audit) + hidden/probe/reference patch + mirror + paket
+   v468-v471 + validate + Lium gate + closure + full pytest.
+3. Round7 PASS sonrası JEPA sonuçlarını izle; Round8 E4 sonucu ne olursa olsun
+   dürüstçe kaydet (tuning yok); gerekirse sonraki dal (E5) planla.
 4. Product wiring için ayrı gate kapsamı/planı (feature default-off kalır;
-   PASS olmadan ürün iddiası yok); Round7 PASS'ten ürün entegrasyonu çıkmaz.
+   PASS olmadan ürün iddiası yok).
 5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
    ve checkpoints non-keep-list (~37GB) adayları; unique olanları Storage Box'a.
 6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
@@ -161,10 +160,9 @@
 - Audit76 validate x4 ok (base `ea18cf00`); hidden base->fixed:
   6F/4P->10P, 4F/6P->10P, 5F/5P->10P, 6F/4P->10P; targeted 85/195/183/39,
   combined **502 passed** base=fixed.
-- Full atom pytest audit75 closure sonrası: **6471 passed in 810.16s
-  (0:13:30)**, exit 0 (`tmp/full_tests_after_v463.log`); audit74 sonrası 6433;
-  audit73 sonrası 6392. Audit76 closure sonrası çalışıyor
-  (`tmp/full_tests_after_v467.log`, beklenen ~6511).
+- Full atom pytest audit76 closure sonrası: **6511 passed in 800.97s
+  (0:13:20)**, exit 0 (`tmp/full_tests_after_v467.log`); audit75 sonrası
+  **6471 passed in 810.16s (0:13:30)**; audit74 sonrası 6433; audit73 6392.
 - Audit75 targeted (main, fix sonrası): 91/151/147/66, combined **455 passed
   in 55.72s**; gate v460/v461/v462 PASS, v463 FAIL; hidden 38; ledger 212/438.
 - Round7 aggregate: integrity_ok true; G0-G4 **true -> PASS**; strict G2
@@ -176,7 +174,6 @@
 ## Bilinen hatalar/riskler
 - **Aktif pod yok** (`lium ps`: No active pods); bakiye gates42 sonrası
   **$94.5674705342277** (Round7 destroy ~$0.40, gates42 ~$0.08 dahil).
-- Full pytest audit76 closure sonrası sonuç henüz yok; audit75 sonrası 6471.
 - Audit76 0/4 FAIL: model hataları (guard kaldırma, math.isfinite yanlış
   tip, shape check, Decimal importu) — task'lar consumed; referans fix'ler
   üründe, hidden testler ayrı dosyalarda.
@@ -189,9 +186,7 @@
 - Disk: C: 131GB boş; tmp ~10.5GB ve checkpoints ~37GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Full pytest audit76 closure sonrası kaç passed verecek (beklenen ~6511)?
-- Round7 PASS sonrası JEPA sonraki dal: depth extrapolation mı, mimari/hedef
-  iyileştirmesi mi (taze E4 + taze seed ile)?
+- Round8 (aux non-final same-step JEPA loss, E4, seeds 12-14) sonucu ne olacak?
+- Audit77 adaylarından hangi 4'ü seçilecek (yeni tarama sonucu)?
 - Product wiring için yeni gate kapsamı ne olmalı ve ne zaman açılmalı?
-- Audit77 için yeni aday taramasında hangi alanlara odaklanılmalı?
 - Eski `tmp/` adapter ve checkpoint dosyaları Storage Box'a mı taşınacak?
