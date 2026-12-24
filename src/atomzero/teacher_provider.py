@@ -54,7 +54,7 @@ class TeacherProvider:
         self.api_key = str(api_key or "")
         try:
             self.timeout = max(1, min(int(timeout), 300))
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             raise TeacherProviderError(
                 "teacher timeout must be an integer") from exc
         self.label = str(label or "openai-compatible")[:100]

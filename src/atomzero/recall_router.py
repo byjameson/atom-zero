@@ -156,7 +156,10 @@ def _facts(turns: list[str]) -> dict[str, str]:
         for pattern in _LANG_SWITCH:
             match = pattern.search(turn)
             if match:
-                language_switched = _clean(match.group(1))
+                candidate = _clean(match.group(1))
+                if candidate.lower() in _NOT_A_LANGUAGE:
+                    continue
+                language_switched = candidate
                 break
         if not language:
             for pattern in _LANG_FIRST:

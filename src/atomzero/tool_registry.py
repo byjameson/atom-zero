@@ -53,6 +53,9 @@ def _validate_entry(data: dict, path: Path) -> dict:
     raw_version = data.get("version", 1)
     if isinstance(raw_version, bool) or not isinstance(raw_version, int):
         raise ToolRegistryError(f"{path.name}: version must be an integer")
+    raw_provenance = data.get("provenance")
+    if raw_provenance is not None and not isinstance(raw_provenance, dict):
+        raise ToolRegistryError(f"{path.name}: provenance must be an object")
     return {
         "name": name,
         "version": raw_version,

@@ -1342,3 +1342,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`calibrate_recommend_threshold_nonfinite_bound_overflow`) passed (1/1): **231/476**.
 (`plan_audit_load_session_plan_runs_deep_json_recursion`) passed (1/1): **232/477**.
 (`relations_extract_relations_nonfinite_limit_overflow`) failed (0/1): **232/478**.
+(`skill_tools_date_offset_boundary_overflow`) passed (1/1): **233/479**.
+(`recall_router_facts_determiner_switch_override`) passed (1/1): **234/480**.
+(`tool_registry_validate_entry_provenance_type`) failed (0/1): **234/481**.
+(`teacher_provider_init_nonfinite_timeout_overflow`) passed (1/1): **235/482**.
