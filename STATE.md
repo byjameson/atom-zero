@@ -3,12 +3,12 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 13:46.
+> Son güncelleme: 2026-12-24 13:57.
 
 ## Hedef
 - Atom Zero'yu (gate'ler + agent tooling + JEPA) kanıt disipliniyle sürekli
   geliştirmek; dalları birbirini besleyen döngüye sokmak. **Audit81 kapandı:
-  2/4 PASS, tally 223/462**; full pytest koşuyor (beklenen ~6723). **Audit82
+  2/4 PASS, tally 223/462**; full pytest **6723 passed in 899.87s**. **Audit82
   aday keşfi subagent'ta.** JEPA **Round7+Round8 PASS**, Round9 NO-GO;
   **Round10 koşuyor** (3-layer predictor, E6, seeds 18-20). Compute Supporters
   (Hessian/Lium) README+GitHub+19 HF kartı+Pages canlı. Product wiring/Round6
@@ -33,15 +33,14 @@
     `version_diff.diff_blocks` input types (2x `empty region block`; 3 calls,
     2 edits, diff 0).
   - Fix'ler product'ta (`safety.py`, `adapter_candidates.py`, `chat_human.py`,
-    `version_diff.py`) + 4 yeni hidden test dosyası (`test_safety_tokens_`
-  `uppercase_ascii_i_semantic_bypass.py`, `test_adapter_candidates_key_copy_`
-  `rate_huge_int_overflow.py`, `test_chat_human_task_label_malformed_tags.py`,
-  `test_version_diff_diff_blocks_input_types.py`); RESULT V484..V487 + ledger
-  (`UNATTENDED_LOOP_2026-12-15.md`) 4 satır eklendi.
-- **Full pytest closure sonrası koşuyor** (`tmp/full_tests_after_v487.log`,
-  python PID 69592, shell `sh_2a7a4259c0016JOsXUsXMeZX93`; 13:41 başladı,
-  13:45'te %8; önceki 6682 + 41 ≈ 6723 bekleniyor). Bitince STATE güncelle.
-- **Audit82 keşfi subagent'ta** (`ses_d585b89e3ffek4x4NRSZAO1Wiq`, HEAD
+    `version_diff.py`) + 4 yeni hidden test dosyası (tests/test_safety_tokens_
+    uppercase_ascii_i_semantic_bypass.py, ..._adapter_candidates_key_copy_rate_
+    huge_int_overflow.py, ..._chat_human_task_label_malformed_tags.py,
+    ..._version_diff_diff_blocks_input_types.py); RESULT V484..V487 + ledger
+    (`UNATTENDED_LOOP_2026-12-15.md`) 4 satır eklendi.
+- **Full pytest closure sonrası: 6723 passed in 899.87s (0:14:59)**, exit 0
+  (`tmp/full_tests_after_v487.log`; audit80 6682 + 41 yeni test).
+- **Audit82 keşfi subagent sürüyor** (`ses_d585b89e3ffek4x4NRSZAO1Wiq`, HEAD
   `99702a26`); yedek adaylar doc_memory.format_citation, briefing._pending_gaps,
   doc_memory.add_blocks_result, conversation_memory._tokens,
   self_improve._load_signals, briefing.search_tasks + yeni tarama.
@@ -53,8 +52,8 @@
   20261229; manifest `44098955...`/canonical `4c790d6e...`; E5 ref
   `3b61b875...`; seeds 18-20; contracts 11 passed/80.40s. Pod
   `atomzero-jepa10` node `lunar-comet-da` ($0.30/h) 13:05:45 start, driver
-  PID 949; 13:45'te seed19 `rolece_dense` 20000/32000 (node yavaş; bitiş
-  ~14:45-15:15). Watcher `jepa10_watch.py/log`; bitince indir+destroy+aggregate
+  PID 949; 13:55'te seed19 `rolejepa_final` 17750/32000 (bitiş ~15:00-15:30;
+  node yavaş). Watcher `jepa10_watch.py/log`; bitince indir+destroy+aggregate
   -> `research/results/jepa_applied_round10_summary.json`.
 - **Cava audit 80 (v480-v483) kapandı: 2/4 PASS** (wall 481.9s; hidden 44;
   mirror targeted 703; main targeted 747 in 71.23s; ledger 221/458; full
@@ -84,8 +83,8 @@
   `$93.41709583799994`.
 - Audit81 closure `99702a26`: 4 fix + 4 hidden test + 4 RESULT + ledger
   (223/462); main targeted 417 passed in 29.00s; REPORT.md güncellendi.
-- Full pytest closure sonrası başlatıldı (`tmp/full_tests_after_v487.log`);
-  Audit82 aday keşfi subagent başlatıldı (HEAD `99702a26`).
+- Full pytest closure sonrası **6723 passed in 899.87s** (exit 0); Audit82
+  aday keşfi subagent sürüyor (HEAD `99702a26`).
 - STATE audit81/gates47/Round10 commit `757d82c3` (199 satır).
 - JEPA Round10 frozen `e223d4e4` + pod `atomzero-jepa10` başlatıldı
   (`lunar-comet-da`); 13:42'de seed19 rolece_dense 10000/32000.
@@ -97,22 +96,20 @@
   Storage Box arşivi doğrulandı; Round8 PASS closure+arşiv tamamlandı.
 
 ## Sıradaki adımlar
-1. Full pytest (`tmp/full_tests_after_v487.log`, ~6723 beklenen) bitince
-   doğrula ve STATE.md'yi commit et.
-2. Audit82 subagent sonucu gelince 10 adayı incele, 4 seç; `v488_audit`
+1. Audit82 subagent sonucu gelince 10 adayı incele, 4 seç; `v488_audit`
    oluştur (base `99702a26`; hidden/probe/reference patch, mirror testler,
    `make_package.py` v488-v491, validate x4), paket commit, gates48 podu
    preflight kontrollü iyi node'da başlat (217.164.125.5'ten kaçın).
-3. JEPA Round10 izle (`jepa10_watch.log`; ~14:45-15:15): bitince summary
+2. JEPA Round10 izle (`jepa10_watch.log`; ~15:00-15:30): bitince summary
    incele; `docs/JEPA_APPLIED_ROUND10.md` + summary commit; Storage Box arşivi;
    E6 tüket, tuning yok; Round11 planı (E7 + seeds 21-23).
-4. Full pytest yeşilse STATE/ledger tutarlılığını kontrol et; sıradaki audit
-   cycle'a devam. Product wiring için ayrı gate kapsamı/planı (default-off;
-   PASS olmadan ürün iddiası yok).
-5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6-10
+3. Sıradaki audit cycle'a devam; STATE/ledger tutarlılığını kontrol et.
+   Product wiring için ayrı gate kapsamı/planı (default-off; PASS olmadan
+   ürün iddiası yok).
+4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6-10
    arşivli), `tmp/` (10.25GB), checkpoints (51.2GB) non-keep-list; unique
    kanıtları Storage Box'a arşivle.
-6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
+5. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -162,9 +159,9 @@
   4F/5P->9P, targeted 376 base=fixed.
 - Audit81 gate (gates47): **2/4 PASS**, wall 425.6s, completed, pod destroy
   ~$0.09; RESULT V484..V487 + ledger 223/462.
-- Full pytest audit81 closure sonrası: **koşuyor**
-  (`tmp/full_tests_after_v487.log`); audit80 closure sonrası 6682 passed in
-  922.10s; audit79 sonrası 6638; audit78 sonrası 6593.
+- Full pytest audit81 closure sonrası: **6723 passed in 899.87s (0:14:59)**
+  (`tmp/full_tests_after_v487.log`, exit 0); audit80 sonrası 6682 in 922.10s;
+  audit79 6638; audit78 6593.
 - Audit80 targeted (main): 173/163/249/162 = **747 passed in 71.23s**; gate
   2/4 PASS, wall 481.9s.
 - Round10 contracts **11 passed in 80.40s**; E6 manifest `44098955...`/
@@ -178,8 +175,8 @@
   Pages `LIVE_OK` 12:33:52.
 
 ## Bilinen hatalar/riskler
-- Aktif pod: `atomzero-jepa10` (node lunar-comet-da, $0.30/h; 13:42'de
-  seed19 rolece_dense 10000/32000; yavaş, bitiş tahmini ~14:45-15:15).
+- Aktif pod: `atomzero-jepa10` (node lunar-comet-da, $0.30/h; 13:55'te
+  seed19 rolejepa_final 17750/32000; yavaş, bitiş tahmini ~15:00-15:30).
   Gates47 destroy edildi (`lium ps` 1 aktif pod gösteriyor). Bakiye son
   doğrulanan **$93.41709583799994** (jepa10 harcaması hariç).
 - Host 217.164.125.5 bozuk model çıktısı verdi; gates47 eager-hawk-2d
@@ -192,7 +189,7 @@
 - Disk: C: ~127GB boş; tmp 10.25GB, checkpoints 51.2GB arşiv/temizlik adayı.
 
 ## Açık sorular
-- Audit81 full pytest kaç test ile yeşil çıkacak (~6723 bekleniyor)?
+- Audit82 (v488-v491) koşusundan kaç PASS çıkacak?
 - Audit82 aday keşfinden hangi 4 aday seçilecek; model kaçını PASS edecek?
 - Round10 (3-layer JEPA predictor) E6 + seeds 18-20'de strict G2'yi geçer mi;
   arith gap seed-robust ≥ .10 olur mu?
