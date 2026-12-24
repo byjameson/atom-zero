@@ -515,7 +515,10 @@ def _parse_number_only(low: str) -> dict | None:
         return None
     if not _NUMBER_ONLY_STYLE_RE.search(low):
         return None
-    value = _arithmetic(low)
+    try:
+        value = _arithmetic(low)
+    except (ValueError, OverflowError):
+        return None
     if value is None:
         return None
     return {"value": value}

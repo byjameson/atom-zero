@@ -1318,3 +1318,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`answerability_score_entropy_large_finite_overflow`) failed (0/1): **218/452**.
 (`ml_safety_moderation_embed_nonfinite_validation`) failed (0/1): **218/453**.
 (`briefing_weekly_report_line_task_counts_mapping`) passed (1/1): **219/454**.
+(`briefing_render_plan_context_types`) failed (0/1): **219/455**.
+(`doc_memory_embed_text_invalid_dim`) failed (0/1): **219/456**.
+(`instruction_verifier_parse_number_huge_digits`) passed (1/1): **220/457**.
+(`numeric_router_turns_non_iterable`) passed (1/1): **221/458**.

@@ -134,7 +134,9 @@ def _turns(messages) -> list[str]:
         return [messages]
     if isinstance(messages, dict):
         messages = [messages]
-    if not messages:
+    try:
+        messages = list(messages)
+    except TypeError:
         return []
     turns = []
     for item in messages:

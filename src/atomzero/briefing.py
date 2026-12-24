@@ -1507,9 +1507,12 @@ def render_briefing(brief: dict) -> str:
 
 def render_plan(plan: dict) -> str:
     lines = [str(plan.get("text", ""))]
-    if plan.get("context"):
+    context = plan.get("context")
+    items = ([item for item in context if isinstance(item, dict)]
+             if isinstance(context, (list, tuple)) else [])
+    if items:
         lines.append("\nEvidence:")
-        for item in plan["context"]:
+        for item in items:
             lines.append(f"- {item.get('snippet', '')} "
                          f"(source: {item.get('citation', '')})")
     return "\n".join(lines)

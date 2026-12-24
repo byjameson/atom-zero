@@ -92,6 +92,8 @@ def _char_ngrams(text: str) -> list[str]:
 
 def embed_text(text: str, dim: int = EMBED_DIM) -> list[float]:
     """Deterministic hashed character n-gram embedding (no neural model)."""
+    if isinstance(dim, bool) or not isinstance(dim, int) or dim < 1:
+        raise ValueError("dim must be a positive integer")
     vector = [0.0] * dim
     for gram in _char_ngrams(text):
         vector[zlib.crc32(gram.encode("utf-8")) % dim] += 1.0
