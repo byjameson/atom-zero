@@ -591,7 +591,10 @@ def evaluate_candidate(candidate, comparison, *, min_loss_delta=None,
 def _load_json(path: str) -> dict:
     raw = sys.stdin.read() if path == "-" else Path(path).read_text(
         encoding="utf-8-sig")
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError(f"{path}: JSON is nested too deeply") from exc
     if not isinstance(data, dict):
         raise ValueError(f"{path} must contain a JSON object")
     return data

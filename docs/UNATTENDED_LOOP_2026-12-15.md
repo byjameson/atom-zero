@@ -1310,3 +1310,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`aisc_spec_collect_evidence_bom_deep_json_recursion`) passed (1/1): **214/444**.
 (`curiosity_items_nonfinite_limit_overflow`) passed (1/1): **215/445**.
 (`claims_normalized_turkish_dotted_i_fold`) failed (0/1): **215/446**.
+(`agent_bridge_load_plan_deep_json_recursion`) failed (0/1): **215/447**.
+(`agent_runner_load_packet_deep_json_recursion`) passed (1/1): **216/448**.
+(`adapter_candidates_load_json_deep_json_recursion`) passed (1/1): **217/449**.
+(`chat_human_tokens_turkish_dotted_i_fold`) failed (0/1): **217/450**.

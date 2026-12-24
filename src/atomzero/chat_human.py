@@ -43,7 +43,9 @@ def extract_facts(text: str) -> list[tuple[str, str]]:
 
 
 def _tokens(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 1}
+    from atomzero.morphology import turkish_lower
+    return {w for w in re.findall(r"[a-z0-9]+", turkish_lower(text or ""))
+            if len(w) > 1}
 
 
 _QUESTION_STARTS = (

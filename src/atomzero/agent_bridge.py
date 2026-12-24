@@ -173,7 +173,10 @@ def render_markdown(packet: dict) -> str:
 def _load_plan(path: str) -> dict:
     raw = sys.stdin.read() if path == "-" else Path(path).read_text(
         encoding="utf-8-sig")
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError("plan JSON is nested too deeply") from exc
     if not isinstance(data, dict):
         raise ValueError("plan must be a JSON object")
     return data
