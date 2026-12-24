@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 03:50.
+> Son güncelleme: 2026-12-24 04:36.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
@@ -12,27 +12,27 @@
   pre-registered gate ile. Yerel-only repo: push/PR yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: **`4de097a8`** (v440-v443 closure,
-  **2/4 PASS**: v440/v443 PASS, v441/v442 FAIL, tally **199/418**, 4 fix + 4
-  RESULT + 51 hidden test). Öncesi: `5b9cd092` (audit70 paketi, validate ok x4,
-  base `617d09df`), `e1647dbc` (v436-v439 closure, 2/4, tally 197/414),
-  `94fca59b` (audit69 paketi).
-- **Cava audit 70 (v440-v443) kapandı: 2/4 PASS**, session wall 411.9s
-  (`completed`), gates36 destroy (10m ~$0.05); audit dir `...\v440_audit`.
-  - v440 PASS 79.5s: `AnswerabilityGate.probability` non-finite feature;
-    model `math.isfinite` inline fix (calls2, edit1, diff13); targeted 117.
-  - v441 FAIL 93.7s: `defect_scan.scan_paths` UTF-8 BOM; empty region block
-    x2, diff 0; targeted 47.
-  - v442 FAIL 74.7s: `escalation._read_json` deep JSON; model
-    `(JSONDecodeError, RecursionError)` ekledi ama `exc.msg` kullandı →
-    RecursionError'da AttributeError; repair `edit produced no change`;
-    targeted 120.
-  - v443 PASS 55.5s: `CavaAgent.memory_answer` non-string text; model erken
-    `isinstance(text, str)` guard (calls2, edit1, diff13); targeted 43.
-  - Hidden 13/11/14/13=51; closure targeted 117/47/120/43=**327 passed**.
-- Full atom pytest v432-v435 closure sonrası: **6164 passed in 777.98s**;
-  audit69+70 closure sonrası **6261 passed in 756.67s (0:12:36)**
-  (`tmp/full_tests_after_v443.log`).
+- Atom repo (`agent/dev`) son commit: **`a201da5c`** (v444-v447 closure,
+  **3/4 PASS**: v444/v445/v446 PASS, v447 FAIL, tally **202/422**, 4 fix + 4
+  RESULT + 44 hidden test). Öncesi: `3d28f898` (audit71 paketi, validate ok x4,
+  base `adfd662a`), `adfd662a` (STATE Round6 start), `4de097a8` (v440-v443
+  closure, 2/4, tally 199/418).
+- **Cava audit 71 (v444-v447) kapandı: 3/4 PASS**, session wall 394.2s
+  (`completed`), gates37 destroy (12m ~$0.06); audit dir `...\v444_audit`.
+  - v444 PASS 80.2s: `briefing.due_soon_tasks` non-finite days overflow; exact
+    OverflowError addition (calls2, edit1, diff13); targeted 143 passed.
+  - v445 PASS 68.0s: `claims._hit_context` None/0/False metadata coercion;
+    explicit empty-string normalization (calls2, edit1, diff25); targeted 48.
+  - v446 PASS 64.3s: `reliability.load_jsonl` deep JSON recursion; added
+    RecursionError to except tuple (calls2, edit1, diff13); targeted 76.
+  - v447 FAIL 89.0s: `weekly_reports._matches` Turkish dotted I; model mojibake
+    `.replace` denedi, region full-function reddi + repair no change; targeted
+    98; fix uygulandı.
+  - Hidden 10/11/12/11=44; closure targeted 143/48/76/98=**365 passed**;
+    ledger **202/422**.
+- Audit70 closure sonrası full atom pytest: **6261 passed in 756.67s (0:12:36)**
+  (`tmp/full_tests_after_v443.log`); audit71 closure sonrası full pytest
+  **çalışıyor** (`tmp/full_tests_after_v447.log`, PID 53836; beklenen ~6305).
 - **JEPA product wiring (worktree `...\jepa_product_wiring_wt`, branch
   `product/jepa-skill-fallback`):**
   - Head **`01a261f8`** (`agent/dev` audit70 closure merge); öncesi `d87acef3`
@@ -89,48 +89,52 @@
   Contract testleri: subagent 10 passed 70.13s; bizim rerun 10 passed 63.40s.
   Lium pod `atomzero-jepa6` / `gentle-matrix-73` id
   `3de7dab8-cd6c-4e9a-ab4d-cefc59b16b09`, RTX 4090 $0.32/h, SSH
-  `217.164.125.5:41514`, TTL 2h (~05:45 local); upload `check_env.py`
-  `CHECK_OK` (eksik `skill_v24_router.py` ilk denemede yüklendi; 4s'lik
-  başarısız driver denemesi hiçbir run tamamlamadan temizlendi). Driver
-  03:47:48'de başladı (`rolece_dense s6`), 12 koşu (4 model × seeds 6,7,8);
-  watcher `jepa6_watch.py` / log `jepa6_watch.log`; bitince artifact'ları
-  `...\jepa_applied_round6_artifacts`'a indirir, pod'u destroy eder, aggregate
-  çalıştırır (`research/results/jepa_applied_round6_summary.json`).
+  `217.164.125.5:41514`, TTL 2h (~05:45 local; **otomatik termination iptal
+  edildi**, manuel pod destroy watcher ile yapılacak); upload `check_env.py`
+  `CHECK_OK` (eksik `skill_v24_router.py` eklendi; 4s'lik başarısız driver
+  denemesi hiçbir run tamamlamadan temizlendi). Driver 03:47:48'de başladı;
+  04:34'te **4/12 koşu bitti**, 5. koşu `rolece_dense s7` 24500/32000 (~528s);
+  tahmini bitiş ~05:40-05:45. Watcher `jepa6_watch.py` / log `jepa6_watch.log`;
+  bitince artifact'ları `...\jepa_applied_round6_artifacts`'a indirir, pod'u
+  destroy eder, aggregate çalıştırır
+  (`research/results/jepa_applied_round6_summary.json`).
 - JEPA Round1-4 NO-GO; Round5 PASS. Streamft proaktif geliştirme duraklatıldı
   (`e9364c69`). Storage Box arşivi tamam (`ARCHIVE_OK`); C: ~131GB boş. BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
-- Round6 prereg/E2 freeze commit `f9a5880a` (10 passed); pod `atomzero-jepa6`
-  açıldı `CHECK_OK`, driver 03:47:48'de başladı; watcher aktif.
+- Audit71 (v444-v447) kapatıldı (`a201da5c`): 3/4 PASS (v444/v445/v446),
+  hidden 44, targeted 365, ledger **202/422**; gates37 destroy 12m ~$0.06.
+- Audit71 paketi `3d28f898` (validate ok x4); gates37 koşusu wall 394.2s;
+  audit71 closure sonrası main full pytest başlatıldı.
+- Round6 koşusu sürüyor: 4/12 koşu bitti, 5. koşu `rolece_dense s7`; pod
+  `atomzero-jepa6` (auto-termination iptal), watcher aktif.
+- Round6 prereg/E2 freeze commit `f9a5880a` (10 passed); pod `CHECK_OK`.
 - Audit70 closure sonrası full atom pytest: **6261 passed in 756.67s**.
 - Product gate final: **NO-GO** (G0-G3 true, G4 false); full suite 6360 passed/
-  1 failed; doc + summary product branch `8245a896`; tüm podlar kapalı.
+  1 failed; doc + summary product branch `8245a896`; tüm podlar kapalıydı.
 - Product final full suite (audit70 merge sonrası): 6360 passed, 1 failed,
   line-ending testi; assemble/gate yeniden koşuldu.
 - Audit70 (v440-v443) kapatıldı (`4de097a8`): 2/4 PASS (v440/v443), hidden 51,
   targeted 327, ledger 199/418, gates36 destroy.
-- Audit70 paketi `5b9cd092` (validate x4); gates36 koşusu wall 411.9s.
 - Fresh training 9/9 tamamlandı; artifact indirildi (30 dosya 135MB);
   jepaprod pod destroy; export/parity 720/720; E1 scoring 9 run; G0-G3 true.
-- v436-v439 kapatıldı (`e1647dbc`): 2/4 PASS (v437/v439), hidden 46, targeted
-  660, ledger 197/414, gates35 destroy; audit69 paketi `94fca59b`.
 - Product evidence `91d36d7f` (6 passed); aday/actual probe+det hash'leri eşit.
-- v432-v435 kapatıldı (`da3fc1c8`): 2/4 PASS (v433/v435), hidden 46, targeted
-  483, ledger 195/412, gates34 destroy.
 
 ## Sıradaki adımlar
-1. Round6 koşusunu izle (~60-90 dk): `jepa6_watch.log` / status; gerekirse
-   py-spy/log kontrolü; bitince artifact indirme+aggregate otomatik; sonuç
-   `research/results/jepa_applied_round6_summary.json`'ı doğrula; pod destroy
-   ve `lium ps` boş + balance kontrol et.
+1. Round6 koşusunu izle (~05:40-05:45 bitiş): `jepa6_watch.log` / status;
+   gerekirse log/py-spy kontrolü; bitince artifact indirme+aggregate otomatik;
+   sonuç `research/results/jepa_applied_round6_summary.json`'ı doğrula; `lium ps`
+   boş + balance kontrol et.
 2. Round6 sonucunu `docs/JEPA_APPLIED_ROUND6.md` + branch commit ile dürüstçe
    kaydet (PASS/PARTIAL/NO-GO; G0-G4, strict G2); ana branch'e doc/STATE işle.
-3. Product artifacts/evidence'ı Storage Box'a arşivle veya lokalde tut kararı;
+3. Audit71 closure sonrası full atom pytest (`tmp/full_tests_after_v447.log`)
+   bitince sonucu STATE'e işle.
+4. Product artifacts/evidence'ı Storage Box'a arşivle veya lokalde tut kararı;
    disk temizliği (checkpoints ~51GB, tmp ~10.3GB, temp audit dirleri).
-4. Audit71 (v444-v447): yeni untargeted adaylardan 4 seç, aynı akış.
-5. Round6 sonucuna göre JEPA sonraki dal (depth extrapolation veya hedef fix);
+5. Audit72 (v448-v451): yeni untargeted adaylardan 4 seç, aynı akış.
+6. Round6 sonucuna göre JEPA sonraki dal (depth extrapolation veya hedef fix);
    product gate NO-GO sonrası default açma yok.
-6. STATE/CONTINUE_HERE güncel tut.
+7. STATE/CONTINUE_HERE güncel tut.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -175,18 +179,18 @@
   `da3fc1c8`, paket `c6cb9dc4`.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Audit70 closure targeted: 117/47/120/43 = **327 passed**; hidden 51;
-  ledger 199/418; session wall 411.9s.
-- Audit70 paket: hidden 13/11/14/13 (base 8/8/7/6 fail -> fixed all pass);
-  targeted 104/36/106/30 = 276 both mirrors; probes 4/4; validate x4.
-- Product export: 6 artifact; manifest SHA `9c16149...`; parity 720/720.
-- Product E1: 9 run; G1/G2 true (metrics yukarıda); scoring 33s CPU.
-- Product evidence assemble: G3 true; G4 default_off 883/883; latency
-  0.3362/0.5041 ms caps içinde ama calibrated_before_e1_freeze=false.
-- Provisional gate: **NO-GO**, G0-G3 true, G4 false.
-- Full atom pytest v432-v435 closure sonrası: **6164 passed in 777.98s**.
-- Audit69 closure targeted 133/101/308/118 = 660 passed; hidden 46; ledger 197/414.
-- Audit68 closure targeted 483 passed; hidden 46; ledger 195/412.
+- Audit71 closure targeted: 143/48/76/98 = **365 passed**; hidden 44;
+  ledger 202/422; session wall 394.2s.
+- Audit71 paket: hidden 10/11/12/11 (base 5/6/7/7 fail -> fixed all pass);
+  targeted 113/37/64/77 = 291 both mirrors; probes 4/4; validate x4.
+- Full atom pytest audit70 closure sonrası: **6261 passed in 756.67s**;
+  audit71 closure sonrası çalışıyor (`tmp/full_tests_after_v447.log`).
+- Round6 contracts: 10 passed (70.13s subagent; 63.40s bizim rerun); E2
+  manifest `2ef754d7...`, canonical `abef0829...`.
+- Product quick tests 100 passed; evidence 6 passed; baseline/actual probe+det
+  eşit; export parity 720/720; E1 scoring 33s.
+- Provisional/final product gate: **NO-GO** G0-G3 true, G4 false; full suite
+  6360 passed/1 failed (line-ending testi).
 
 ## Bilinen hatalar/riskler
 - Product gate **NO-GO**; feature default-off; ürün iddiası yok. G4'ü düşüren iki
@@ -196,8 +200,9 @@
   `verify_helper_shas` kırılır (portability borcu); product full suite'te 1
   failure bu yüzden. Product branch main'e merge edilmedi.
 - Aktif Lium podu: `atomzero-jepa6` / `gentle-matrix-73` (Round6 12 koşu,
-  $0.32/h, TTL ~05:45 local). Watcher bitince artifact indirip pod'u destroy
-  eder; manuel `lium ps` doğrulaması yine yapılmalı. Bakiye son ~$96.02.
+  $0.32/h, auto-termination iptal edildi; watcher indirince destroy edecek,
+  manuel `lium ps` doğrulaması yapılmalı). Bakiye **$95.73145** (gates37
+  sonrası). gates37 destroy edildi.
 - Round6 risk: next-step teacher latent MSE ortalamaya blurlaşabilir; arith
   gap'in her iki ailede >= .10 çıkması garanti değil; fresh E2 sonucu ne olursa
   olsun dürüstçe kaydedilecek, tek deneme.
@@ -205,5 +210,6 @@
 
 ## Açık sorular
 - Round6 12 koşu sonucu ve strict G2 (her iki aile gap >= .10) ne verecek?
+- Audit71 closure full pytest sonucu (beklenen ~6305 passed).
 - Product artifacts/evidence Storage Box'a arşivlenecek mi?
 - Disk cleanup: checkpoints (~51GB) ve tmp (~10.3GB) arşiv/sil kararı?
