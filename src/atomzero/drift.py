@@ -35,7 +35,10 @@ DEFAULTS = {
 
 def load_profile(path) -> dict:
     target = Path(path)
-    data = json.loads(target.read_text(encoding="utf-8-sig"))
+    try:
+        data = json.loads(target.read_text(encoding="utf-8-sig"))
+    except RecursionError as exc:
+        raise ValueError("drift profile is nested too deeply") from exc
     if not isinstance(data, dict):
         raise ValueError("profile must be a JSON object")
     return data

@@ -111,8 +111,8 @@ def _task_tags(task: dict) -> list[str]:
         values = values.split(",")
     if not isinstance(values, (list, tuple)):
         return []
-    return [str(value).strip().lower().lstrip("#")
-            for value in values if str(value).strip()]
+    return [str(value or "").strip().lower().lstrip("#")
+            for value in values if str(value or "").strip()]
 
 
 def _tag_counts(tasks) -> list[dict]:

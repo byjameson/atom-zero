@@ -718,7 +718,7 @@ class AgentSession:
                              tag: str = "all") -> dict:
         try:
             limit = int(limit)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return {"reply": "Report limit must be a positive integer.",
                     "tool_calls": [], "sources": [], "evidence": []}
         if limit < 1:

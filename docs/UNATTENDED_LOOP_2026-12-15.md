@@ -1298,3 +1298,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`experts_list_deep_json_manifest_recursion`) failed (0/1): **207/432**.
 (`tool_planner_propose_plan_deep_provider_json_recursion`) passed (1/1): **208/433**.
 (`doc_memory_char_ngrams_none_text_coercion`) passed (1/1): **209/434**.
+(`teacher_verification_payload_nonstring_keys`) passed (1/1): **210/435**.
+(`briefing_task_tags_none_metadata_coercion`) passed (1/1): **211/436**.
+(`agent_runtime_list_weekly_reports_nonfinite_limit_overflow`) passed (1/1): **212/437**.
+(`drift_load_profile_deep_json_recursion`) failed (0/1): **212/438**.

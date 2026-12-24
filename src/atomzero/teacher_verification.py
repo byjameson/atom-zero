@@ -309,10 +309,12 @@ def _read_json(path: str):
 def _payload(data) -> tuple[str, list]:
     if not isinstance(data, Mapping):
         raise ValueError("answer input must be a JSON object")
-    unknown = sorted(set(data) - INPUT_KEYS)
+    unknown = sorted(
+        (key for key in set(data) - INPUT_KEYS), key=str)
     if unknown:
         raise ValueError(
-            "answer input has unknown key(s): " + ", ".join(unknown))
+            "answer input has unknown key(s): "
+            + ", ".join(map(str, unknown)))
     if "answer" not in data:
         raise ValueError("answer is required")
     if "hits" not in data:
