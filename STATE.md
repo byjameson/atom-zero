@@ -14,36 +14,20 @@
   NO-GO; ürün iddiası yok; local-only repo, push yok.
 
 ## Mevcut durum
-- Main (`agent/dev`) son commit: **`2f49e41a`** (audit79 closure: v476-v479
-  2/4 PASS, tally 219/454, 4 fix + 4 hidden test + 4 RESULT + ledger).
-  Öncesi: `6ab079fd` (STATE Round9 frozen/pods), `4bd65eac` (STATE/STORAGE
-  Round8 arşiv), `a92e5ffe` (audit79 paketi v476-v479, validate ok x4, base
-  `d6c853f5`), `d6c853f5`, `e8836ed3` (audit78 closure 2/4 PASS, 217/450),
-  `19448952` (audit78 paketi), `7518cfed` (audit77 closure 3/4 PASS, 215/446).
+- Main (`agent/dev`) son commit: **`3d6ffafc`** (audit80 paketi v480-v483,
+  validate ok x4, base `2391250d`). Öncesi: `2391250d` (STATE full pytest
+  6638), `eda48d02` (STATE audit79 closure), `2f49e41a` (audit79 closure
+  2/4 PASS, 219/454), `a92e5ffe` (audit79 paketi), `e8836ed3` (audit78
+  closure), `7518cfed` (audit77 closure).
 - **Cava audit 79 (v476-v479) kapandı: 2/4 PASS** (wall 384.5s, completed;
-  pod gates45 `atomzero-gates45`/`eager-eagle-e4` destroy 21m ~$0.09;
-  balance **$94.1290337306166**; audit dir `...\v476_audit`; hidden 45
-  (10/12/13/10); base fail 5/6/8/5 -> fixed tümü pass; mirror targeted
-  44/126/20/151 = 341 base=fixed).
-  - v476 **PASS** 68.6s (91.0s): `doc_ingest._HTMLBlocks.handle_data` skip
-    check first; 2 calls/1 edit/diff18/errors none.
-  - v477 **FAIL** 70.6s (95.9s): model filtered non-numeric scores + local
-    normalized_entropy but left raw `sum()` overflow; repair `edit produced
-    no change`; 3 calls/2 edits/diff21.
-  - v478 **FAIL** 75.7s (100.7s): model added empty-batch + finite/numeric
-    all() guard but empty inner vector `[[]]` passes (`all(())` True); repair
-    `edit produced no change`; 4 calls/2 edits/diff20.
-  - v479 **PASS** 63.8s (86.4s): model added `isinstance(counts, dict)` guard;
-    2 calls/1 edit/diff13/errors none.
-  - Reference fix'ler product'a uygulandı: `doc_ingest.py`, `answerability.py`,
-    `ml_safety.py`, `briefing.py`; hidden testler
-    `tests/test_doc_ingest_html_handle_data_skip_title_leak.py`,
-    `tests/test_answerability_score_entropy_large_finite_overflow.py`,
-    `tests/test_ml_safety_moderation_embed_nonfinite_validation.py`,
-    `tests/test_briefing_weekly_report_line_task_counts_mapping.py`.
-  - Main targeted (fix sonrası): 54/138/33/161 = **386 passed in 39.88s**.
-  - **Full atom pytest audit79 closure sonrası: 6638 passed in 800.08s
-    (0:13:20)** (`tmp/full_tests_after_v479.log`, exit 0).
+  pod gates45 destroy 21m ~$0.09; balance **$94.1290337306166**; hidden 45;
+  base fail 5/6/8/5 -> fixed pass; mirror targeted 44/126/20/151 = 341).
+  v476 PASS 68.6s (skip first), v477 FAIL 70.6s (overflow left; repair no
+  change), v478 FAIL 75.7s (empty inner vector `all(())`; repair no change),
+  v479 PASS 63.8s (isinstance dict guard). Reference fix'ler product'a
+  uygulandı (`doc_ingest`, `answerability`, `ml_safety`, `briefing` + 4 hidden
+  test dosyası). Main targeted 54/138/33/161 = **386 passed in 39.88s**.
+  Full pytest: **6638 passed in 800.08s** (`tmp/full_tests_after_v479.log`).
 - **Cava audit 78 (v472-v475) 2/4 PASS** (hidden 42; targeted 338; ledger
   217/450; full pytest sonrası **6593 passed in 787.99s**) ve **audit 77
   (v468-v471) 3/4 PASS** (hidden 40; targeted 404 in 35.00s).
@@ -71,27 +55,35 @@
     başlamadan durdu; watcher podu 10:39:37 destroy etti (~$0.00; balance
     $94.16078227936659). Bundle LF'e çevrildi; yeni pod `atomzero-jepa9`
     (`lunar-shark-0e`, id `2a4a2a05-...`, 118.42.22.196:20310) 10:40:21'de
-    açıldı; `CHECK_OK` 10:41:05, driver PID 1000 10:41:12; 10:59'da 4/12
-    (seed 15 tamam; seed 16 `rolece_dense` step 23250/32000).
+    açıldı; `CHECK_OK` 10:41:05, driver PID 1000 10:41:12; 11:19'da 9/12
+    (seed 17 `rolejepa_final` step 25750/32000).
     Watcher `jepa9_watch.py`/`jepa9_watch.log`; bitince (~11:30) indirir, pod
     destroy, aggregate -> `...\jepa_applied_round9_wt\research\results\jepa_applied_round9_summary.json`.
-- **Audit80 aday keşfi:** read-only subagent (`HEAD 2f49e41a`) çalışıyor;
-  Audit79'dan kalan 4 aday (conversation_memory._tokens, chat_human._task_label,
-  self_improve._load_signals, doc_memory.format_citation) + yeni tarama.
+- **Audit80 (v480-v483) paketi hazır, gates46 koşuyor:** audit dir
+  `...\v480_audit`; base `2391250d`; hidden 12/10/11/11 = **44** (base fail
+  6/5/6/5 -> fixed pass); targeted 161/153/238/151 = **703 passed** base=fixed;
+  validate ok x4; paket `3d6ffafc`; gates46 script background'da
+  (`tmp\unattended_v480_483.log/.json`).
+  - v480 `briefing.render_plan` malformed context (1510:1514)
+  - v481 `doc_memory.embed_text` invalid dim (95:95)
+  - v482 `instruction_verifier._parse_number_only` huge digits (518:518)
+  - v483 `numeric_router._turns` non-iterable (137:138)
 - **Round6 NO-GO**; product wiring NO-GO (`product/jepa-skill-fallback` @
   `01a261f8`/`8245a896`, default-off, merge yok); Streamft proaktif durdu;
   BOINC yok. Disk: C: ~127GB boş; tmp 10.25GB, checkpoints 51.2GB aday.
 
 ## Son yapılanlar (son 10 madde)
+- Audit80 paketi `3d6ffafc` (v480-v483, validate ok x4, base 2391250d) +
+  gates46 podu/koşusu başlatıldı.
+- Audit80 audit dir `v480_audit`: hidden 44 (12/10/11/11), mirror base->fixed
+  tümü pass, targeted 161/153/238/151 = 703 base=fixed, probe'lar kayıtlı.
+- Full atom pytest audit79 closure sonrası **6638 passed in 800.08s** (exit 0).
 - Audit79 closure commit `2f49e41a`: 4 src fix, 4 hidden test, 4 RESULT,
   ledger 4 satır (tally 219/454); targeted 386 passed in 39.88s.
-- Full atom pytest audit79 closure sonrası **6638 passed in 800.08s**
-  (exit 0); audit78 sonrası 6593 passed in 787.99s.
 - Audit79 gates45: 2/4 PASS (v476/v479 PASS, v477/v478 FAIL); wall 384.5s;
-  pod destroy ~$0.09; balance $94.1290337306166.
-- Audit80 aday keşfi read-only subagent başlatıldı (`HEAD 2f49e41a`).
+  pod destroy ~$0.09; balance $94.1290337306166; STATE `eda48d02`.
 - JEPA Round9 podu yeniden başlatıldı (CRLF fix sonrası): CHECK_OK 10:41:05,
-  driver 10:41:12; 10:59'da 4/12 (seed 15 tamam, seed 16 koşuyor).
+  driver 10:41:12; 11:19'da 9/12 (seed 17 rolejepa_final koşuyor).
 - Round9 frozen commit `d08a5330` (aux weight 2.0, fresh E5, seeds 15-17);
   contracts 11 passed/60.89s; E5 manifest `77e60057...`/canonical `a4a8729a...`.
 - STATE `6ab079fd`: Round9 frozen + pods; STATE/STORAGE `4bd65eac`: Round8
@@ -99,10 +91,11 @@
   paketi `a92e5ffe` (validate ok x4, mirror hidden 45, targeted 341).
 
 ## Sıradaki adımlar
-1. Audit80 subagent çıktısını incele: 4 aday seç, `v480_audit` build
-   (base `2f49e41a`), hidden/probe/reference patch + mirror,
-   `make_package.py` v480-v483, validate x4, paket commit, gates46 Lium podu,
-   sonuç + closure + full pytest.
+1. Audit80 gates46 koşusunu izle (`tmp\unattended_v480_483.log/.json`):
+   bitince pod destroy + `lium ps`/balance doğrula, v480-v483 sonuçlarını
+   incele; reference fix'leri main'e uygula, hidden testleri ayrı dosyalara
+   kopyala, targeted + RESULT V480..V483 + ledger 4 satır + closure commit,
+   ardından full pytest; `v480_audit/test_summary.json` -> REPORT.md.
 2. JEPA Round9 12 koşuyu izle (`jepa9_watch.log`): bitince (~11:30) otomatik
    indirme+destroy+aggregate; sonucu `docs/JEPA_APPLIED_ROUND9.md` + summary
    commit `research/jepa-applied-round9` dalına kaydet; E5 tüketilir, tuning
@@ -157,6 +150,10 @@
 - STATE (`6ab079fd`, `4bd65eac`, `d6c853f5`), STORAGE doc, Round7/6/product.
 
 ## Test/doğrulama komutları ve son sonuçlar
+- Audit80 targeted (mirror base=fixed): 161/153/238/151 = **703 passed in
+  67.12s**; validate 4/4 ok (base `2391250d`, `base_passed:false`,
+  `reference_passed:true`); hidden 6F/6P->12P, 5F/5P->10P, 6F/5P->11P,
+  5F/6P->11P.
 - Audit79 targeted (main, fix sonrası): 54/138/33/161 = **386 passed in
   39.88s**; validate 4/4 ok (`base_passed: false`, `reference_passed: true`,
   base `d6c853f5`); mirror hidden 5F/5P->10P, 6F/6P->12P, 8F/5P->13P,
@@ -175,9 +172,10 @@
 - Round6 aggregate: G0/G1/G3/G4 true, G2 false -> NO-GO.
 
 ## Bilinen hatalar/riskler
-- Aktif pod: yalnız `atomzero-jepa9` (`lunar-shark-0e`, 118.42.22.196:20310,
-  $0.25/h; 10:59'da 4/12; watcher destroy edecek). gates45 destroy edildi.
-  Bakiye gates45 sonrası **$94.1290337306166** (jepa9 koşu harcaması hariç).
+- Aktif podlar: `atomzero-gates46` (Audit80 gate koşusu, script destroy
+  edecek) ve `atomzero-jepa9` (`lunar-shark-0e`, 118.42.22.196:20310, $0.25/h;
+  11:20'de 9/12; watcher destroy edecek). Bakiye gates45 sonrası
+  **$94.1290337306166** (jepa9/gates46 harcamaları hariç).
 - İlk jepa9 podu (CRLF start script) 1m'de destroy (~$0.00); başarısız pod
   `da50f908` (Round8) da destroy edilmişti.
 - Product gate **NO-GO**; feature default-off; main'e merge yok.
@@ -188,7 +186,7 @@
 - Disk: C: ~127GB boş; tmp 10.25GB ve checkpoints 51.2GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Audit80 için hangi 4 aday seçilecek; v480-v483 pass oranı ne olur?
+- Audit80 v480-v483'ten kaçı PASS olacak; hangi model hataları görülecek?
 - Round9 (aux weight 2.0, E5, seeds 15-17) strict G2'yi geçer mi; arith seed
   varyansı azalır mı?
 - E5 sonrası JEPA dalı: ağırlık ablasyonu mu, mimari/hedef değişikliği mi?
