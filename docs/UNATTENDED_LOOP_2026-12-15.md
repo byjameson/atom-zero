@@ -1286,3 +1286,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`claims_hit_context_none_metadata_coercion`) passed (1/1): **201/420**.
 (`reliability_load_jsonl_deep_json_recursion`) passed (1/1): **202/421**.
 (`weekly_reports_matches_turkish_dotted_i`) failed (0/1): **202/422**.
+(`instruction_repair_json_repairs_deep_json_recursion`) failed (0/1): **202/423**.
+(`claims_claim_text_none_metadata_coercion`) passed (1/1): **203/424**.
+(`scoreboard_pytest_counts_oversized_digit_token`) passed (1/1): **204/425**.
+(`self_code_diff_load_deep_json_recursion`) failed (0/1): **204/426**.

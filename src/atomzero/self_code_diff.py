@@ -152,7 +152,7 @@ def _load(path: str) -> dict:
         raw = sys.stdin.read() if path == "-" else Path(path).read_text(
             encoding="utf-8-sig")
         data = json.loads(raw)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, RecursionError) as exc:
         raise ValueError(f"could not read {path}: {exc}") from exc
     if not isinstance(data, dict):
         raise ValueError(f"{path} must contain a JSON object")

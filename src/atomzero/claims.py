@@ -97,7 +97,7 @@ def extract_claims(text: str) -> list[dict]:
 
 def _claim_text(claim) -> str:
     if isinstance(claim, dict):
-        return str(claim.get("text", ""))
+        return str(claim.get("text") or "")
     return str(claim or "")
 
 

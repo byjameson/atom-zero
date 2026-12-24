@@ -246,13 +246,15 @@ def _json_repairs(answers: list[str], keys: list[str]) -> list[str]:
         for match in re.finditer(r"\{", text):
             try:
                 obj, _end = decoder.raw_decode(text[match.start():])
+                if not isinstance(obj, dict):
+                    continue
+                present = {str(key).lower() for key in obj}
+                if all(key in present for key in wanted):
+                    repaired.append(json.dumps(obj, ensure_ascii=False))
+            except RecursionError:
+                break
             except (ValueError, TypeError):
                 continue
-            if not isinstance(obj, dict):
-                continue
-            present = {str(key).lower() for key in obj}
-            if all(key in present for key in wanted):
-                repaired.append(json.dumps(obj, ensure_ascii=False))
     return repaired
 
 

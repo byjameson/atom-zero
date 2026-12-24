@@ -91,8 +91,11 @@ def _pytest_counts(line: str) -> dict | None:
             status = "error"
         elif status.startswith("warning"):
             status = "warning"
-        counts[status] = counts.get(status, 0) + int(
-            str(number).replace(",", ""))
+        try:
+            value = int(str(number).replace(",", ""))
+        except ValueError:
+            return None
+        counts[status] = counts.get(status, 0) + value
     if not {"passed", "failed", "error"} & set(counts):
         return None
     return {
