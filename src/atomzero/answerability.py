@@ -398,7 +398,8 @@ class AnswerabilityGate:
             return 0.0
         features = extract_features(query, hits)
         raw = self.profile["intercept"] + sum(
-            coefficient * features[name]
+            coefficient * (
+                features[name] if math.isfinite(features[name]) else 0.0)
             for coefficient, name in zip(
                 self.profile["coefficients"], FEATURE_NAMES))
         probability = _sigmoid(raw)

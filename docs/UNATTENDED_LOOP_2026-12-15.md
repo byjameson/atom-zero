@@ -1278,3 +1278,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`scoreboard_parse_benchmark_summary_deep_json_recursion`) passed (1/1): **196/413**.
 (`improvement_gate_fields_method_type_validation`) failed (0/1): **196/414**.
 (`skills_render_skill_negative_max_chars`) passed (1/1): **197/414**.
+(`answerability_probability_nonfinite_feature`) passed (1/1): **198/415**.
+(`defect_scan_scan_paths_bom_encoding`) failed (0/1): **198/416**.
+(`escalation_read_json_deep_json_recursion`) failed (0/1): **198/417**.
+(`cava_agent_memory_answer_non_string_text`) passed (1/1): **199/418**.

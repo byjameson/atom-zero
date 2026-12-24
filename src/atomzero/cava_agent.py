@@ -182,7 +182,7 @@ class CavaAgent:
     def memory_answer(self, text: str, *,
                       session_id: str = "default") -> dict | None:
         """Answer a state question without calling the model."""
-        if not _looks_like_memory_query(text):
+        if not isinstance(text, str) or not _looks_like_memory_query(text):
             return None
         kind = None
         for name, pattern in _MEMORY_QUERIES:

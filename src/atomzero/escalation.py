@@ -537,6 +537,8 @@ def _read_json(path: str, stdin_state: dict):
         return json.loads(raw)
     except json.JSONDecodeError as exc:
         raise ValueError(f"invalid JSON in {label}: {exc.msg}") from exc
+    except RecursionError as exc:
+        raise ValueError(f"invalid JSON in {label}: nesting too deep") from exc
 
 
 def _render_decision(decision: dict) -> str:

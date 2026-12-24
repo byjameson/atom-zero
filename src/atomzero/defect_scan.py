@@ -162,7 +162,7 @@ def scan_paths(root: str | Path) -> dict:
     skipped = []
     for path in files:
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
             findings.extend(scan_source(text, str(path)))
         except SyntaxError as exc:
             skipped.append({"path": str(path), "error": str(exc)})
