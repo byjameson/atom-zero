@@ -25,19 +25,11 @@
   `...\v456_audit`; hidden 11/9/11/10 = **41**; base fail 5/4/5/6 -> fixed
   tümü pass; targeted 168/62/100/114, combined unique **373 passed in
   31.35s**).
-  - v456 PASS 85.9s: `DocMemory.source_evidence` nonfinite limit/page;
-    model iki except tuple'a OverflowError ekledi ama page clause/params
-    satırlarını yanlışlıkla duplike etti (diff_lines 31, hidden 11 geçti);
-    calls2, edit1; targeted 168; temiz reference fix uygulandı.
-  - v457 FAIL 120.4s: `LocalRegistry.list` deep JSON manifest; model iki
-    denemede de `empty region block` (diff 0); calls3, edits2; hidden 9
-    (base 4F/5P); targeted 62; reference fix uygulandı.
-  - v458 PASS 90.6s: `propose_plan` deep provider JSON; model try/except
-    RecursionError -> ToolPlanError (calls2, edit1, diff16); hidden 11 (base
-    5F/6P); targeted 100; reference fix uygulandı.
-  - v459 PASS 61.7s: `_char_ngrams` None/falsy text; model
-    `(str(text) if text else "").lower()` (calls2, edit1, diff13); hidden 10
-    (base 6F/4P); targeted 114; reference fix uygulandı.
+  - v456 PASS 85.9s (`source_evidence` OverflowError eklendi, page satırları
+    duplike; hidden 11), v457 FAIL 120.4s (`LocalRegistry.list` empty region
+    block x2; hidden 9), v458 PASS 90.6s (`propose_plan` deep JSON ->
+    ToolPlanError; hidden 11), v459 PASS 61.7s (`_char_ngrams` None/falsy;
+    hidden 10); temiz reference fix'ler uygulandı.
   - **Full atom pytest audit74 closure sonrası: 6433 passed in 804.53s
     (0:13:24)** (`tmp/full_tests_after_v459.log`, exit 0); önceki audit73
     sonrası 6392 passed in 752.89s, audit72 sonrası 6348.
@@ -46,18 +38,11 @@
   pass; targeted 81/142/138/56, combined unique **417 passed** base=fixed;
   validate ok x4; paket `d734089a`; gates41 podu başlatıldı (setup/health
   ~9 dk; log `tmp\unattended_v460_463.log/.json`).
-  - v460 `teacher_verification._payload` non-string unknown keys
-    (`src/atomzero/teacher_verification.py:_payload:lines:312:315`):
-    TypeError -> documented ValueError, stringified keys.
-  - v461 `briefing._task_tags` None/False/0 tags
-    (`...briefing.py:_task_tags:lines:114:115`): falsy tags skipped in tags,
-    label and tag counts.
-  - v462 `AgentSession._list_weekly_reports` nonfinite limit
-    (`...agent_runtime.py:AgentSession._list_weekly_reports:lines:719:723`):
-    inf/-inf OverflowError -> friendly error block.
-  - v463 `drift.load_profile` deep JSON
-    (`...drift.py:load_profile:lines:37:41`): RecursionError -> ValueError,
-    CLI exit 2.
+  - v460 `teacher_verification._payload` non-string keys (TypeError ->
+    ValueError); v461 `briefing._task_tags` None/False/0 tags (falsy skipped);
+    v462 `AgentSession._list_weekly_reports` nonfinite limit (OverflowError ->
+    friendly block); v463 `drift.load_profile` deep JSON (RecursionError ->
+    ValueError, CLI exit 2). Selector'lar paket/prereg'de.
 - **Audit76 adayları (kullanılmayan 4 aday):** adapter_candidates.
   _exact_match_rate huge-int OverflowError; DocMemory.chunks nonfinite limit
   OverflowError; improvement._read_json deep JSON RecursionError;
