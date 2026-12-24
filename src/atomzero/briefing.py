@@ -1718,7 +1718,7 @@ def write_markdown_atomic(path: str | Path, markdown: str) -> Path:
 def render_weekly_markdown(review: dict) -> str:
     """Render a weekly review as a portable Markdown report."""
     days = review.get("period_days", 7)
-    counts = review.get("task_counts", {})
+    counts = review.get("task_counts") if isinstance(review.get("task_counts"), dict) else {}
     title = f"# Weekly review - {review.get('generated', '')}"
     if review.get("sort", "default") != "default":
         title += f" | sort={review['sort']}"

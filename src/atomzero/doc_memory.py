@@ -931,7 +931,7 @@ class DocMemory:
                 page = block.get("page")
                 try:
                     page = int(page) if page not in (None, "") else None
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, OverflowError):
                     page = None
                 section = str(block.get("section", "") or "").strip()
                 cursor = 0

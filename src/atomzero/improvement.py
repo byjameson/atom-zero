@@ -1016,7 +1016,10 @@ def _payload_from_args(args) -> dict:
     raw = sys.stdin.read()
     if not raw.strip():
         raise ValueError("no input payload; pass a JSON file or stdin")
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError("JSON input is nested too deeply: stdin") from exc
     if not isinstance(data, dict):
         raise ValueError("stdin payload must be a JSON object")
     if not data:

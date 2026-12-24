@@ -97,6 +97,14 @@ def _normalize_tags(values) -> list[str]:
         return []
     if isinstance(values, str):
         values = values.split(",")
+    elif isinstance(values, (dict, bytes, bytearray)):
+        raise ValueError(
+            "tags must use letters, numbers, - or _ (max 24 chars)")
+    try:
+        values = list(values)
+    except TypeError as exc:
+        raise ValueError(
+            "tags must use letters, numbers, - or _ (max 24 chars)") from exc
     tags = []
     for raw in values:
         tag = str(raw or "").strip().lower().lstrip("#")
