@@ -841,6 +841,27 @@ def test_aux_nonfinal_weighting_residual_and_padded_exclusion():
     assert not hasattr(r11, "compute_loss_teacher_next")
 
 
+def test_non_latent_control_loss_does_not_require_residual_marker():
+    # rolece_dense/rolece_final run with use_latent=False and carry no
+    # residual marker on the module; they must not hit the latent-teacher
+    # residual guard.
+    h_seq = torch.tensor([
+        [[1.0, 0.0]],
+        [[4.0, 0.0]],
+    ], requires_grad=True)
+    batch = _stub_batch([1, 1], [
+        [[1.0, 2.0]],
+        [[5.0, 6.0]],
+    ], steps=1)
+    control_stub = _StubExecutor(h_seq, residual=None)
+    assert not hasattr(control_stub, "jepa_predictor_residual")
+    total, parts = r11.round11_compute_loss(
+        control_stub, batch, torch.device("cpu"), use_latent=False,
+        dense_ce=False, sigreg_weight=0.1, jepa_weight=2.0)
+    assert set(parts) == {"ce"}
+    assert abs(float(total.detach()) - parts["ce"]) < 1e-7
+
+
 def test_trainer_config_choices_params_and_augmentation(setup):
     assert r11.ROUND11_ROUND == 11
     assert r11.ROUND11_STEPS == 32000

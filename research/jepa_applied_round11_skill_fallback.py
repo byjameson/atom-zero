@@ -438,7 +438,9 @@ def round11_compute_loss(model, batch: dict, device: torch.device,
     if mode == "teacher_next":
         raise RuntimeError(
             "Round11 forbids the shifted next-step teacher target")
-    if getattr(model, "jepa_predictor_residual", None) is not True:
+    if (use_latent and getattr(model, "use_latent", True)
+            and mode == "teacher"
+            and getattr(model, "jepa_predictor_residual", None) is not True):
         raise RuntimeError(
             "Round11 requires residual JEPA predictor "
             "(jepa_predictor_residual=True)")

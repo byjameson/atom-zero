@@ -135,11 +135,11 @@ New Round11 files:
   (canonical eval SHA
   `5af45c2d16f84c1e2dcd55b430a379f70dc858f97755fde1c55e7a7691cc5d1f`)
 - `research/jepa_applied_round11_skill_fallback.py`
-  `56317fee3400723ea64b37d4624d562b9abe6a5781b6dc7f5842246c1f87c81b`
+  `b0968b354036bb621c54025593981fd92f31abf8976500e46ae15977bac7a96b`
 - `research/jepa_applied_round11_aggregate.py`
   `ecd84329c1ab9f8ceee4fd197447ac9d4f27ac560dbcdd06f80dd678820d9e19`
 - `tests/test_jepa_applied_round11_contracts.py`
-  `92529863db2c584e226bb9d498e374ad3dd332176c4d87bcddc787040a3e0116`
+  `fe95376f80e09a7d9f2e55cc0cdb71c73ff3d34947f6e22bb2cd7567721fa00d`
 
 Unchanged frozen modules/references already present at base `2496707b`:
 the Round8/Round10 helper set pinned in `jepa_applied_round11_eval.py`
@@ -228,16 +228,29 @@ python research/jepa_applied_round11_aggregate.py --artifacts <art> --out resear
 ## Preparation verification (before any final run)
 
 - `python -m py_compile` on eval/skill_fallback/aggregate/contracts: ok.
-- `python -m pytest -q tests/test_jepa_applied_round11_contracts.py`:
-  **12 passed in 73.40s** (E6/E7 prompt-hash references, E7 manifest
-  SHAs/counts/quotas/token audit; deterministic regeneration byte-identical
-  and zero overlap incl. source/aug/legacy/product E1-E6; manifest tamper
-  rejection incl. E6 provenance/audit; LF-normalized helper/reference SHA
-  checks incl. copied E6 reference and Round10 E6 manifest; loss semantics:
-  residual formula exact on stubs with date 1-step, arith 2-step step0 weight
-  2x / step1 weight 1x with unweighted valid-step denominator, padded
-  excluded, no shift, `teacher_next` rejected, missing/wrong-dim latents
-  rejected, `residual=False`/missing rejected; trainer
+- First live launch (2026-12-24 15:32, pod `atomzero-jepa11` on
+  noble-matrix-49) failed after 7.5 s at the first `rolece_dense` seed21 step
+  with `RuntimeError: Round11 requires residual JEPA predictor`: the residual
+  marker check in `round11_compute_loss` was applied before the `use_latent`
+  path, so non-latent controls (`rolece_dense`/`rolece_final`) were rejected.
+  No training step completed, no run JSON/model/eval result was produced and
+  E7 was never scored; pod destroyed (~$0.01, `lium ps` empty). Pre-run
+  bugfix: require the residual marker only on the latent teacher path
+  (`use_latent and mode == "teacher"`), matching the intended single frozen
+  change; added regression test
+  `test_non_latent_control_loss_does_not_require_residual_marker`. Frozen
+  E7 data/manifest/config/change/gates unchanged.
+- `python -m pytest -q tests/test_jepa_applied_round11_contracts.py` (after
+  pre-run bugfix): **13 passed in 81.28s** (E6/E7 prompt-hash references, E7
+  manifest SHAs/counts/quotas/token audit; deterministic regeneration
+  byte-identical and zero overlap incl. source/aug/legacy/product E1-E6;
+  manifest tamper rejection incl. E6 provenance/audit; LF-normalized
+  helper/reference SHA checks incl. copied E6 reference and Round10 E6
+  manifest; loss semantics: residual formula exact on stubs with date 1-step,
+  arith 2-step step0 weight 2x / step1 weight 1x with unweighted valid-step
+  denominator, padded excluded, no shift, `teacher_next` rejected,
+  missing/wrong-dim latents rejected, `residual=False`/missing rejected on
+  latent teacher path, non-latent controls unaffected; trainer
   config/choices/params/hooks/augmentation copy incl.
   `jepa_predictor_residual=True`; rolejepa_final predictor is a 3-child
   Sequential (4 torch modules including container) Linear 128->256->128,
@@ -258,8 +271,9 @@ python research/jepa_applied_round11_aggregate.py --artifacts <art> --out resear
 - Parameter counts via Round11 wrapper: `rolece_dense` 1,725,952;
   `rolejepa_final` 1,791,872; `rolece_final` 1,725,952; `tokenlm` 1,330,304;
   predictor 65,920.
-- No Round11 training run and no Round11/E7 frozen-eval scoring was performed
-  in preparation.
+- No Round11 training run completed and no Round11/E7 frozen-eval scoring was
+  performed in preparation or during the aborted 15:32 launch (7.5 s failure
+  before any completed training step/eval; pod destroyed).
 
 ## Honest fragility note
 
