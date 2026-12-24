@@ -8,9 +8,9 @@
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt disipliniyle
   sürekli geliştirmek; dalları birbirini besleyen döngüye sokmak. Audit79 kapandı:
-  **2/4 PASS**, tally **219/454**; full pytest **koşuyor** (beklenen 6638). JEPA
+  **2/4 PASS**, tally **219/454**; full pytest **6638 passed**. JEPA
   **Round7+Round8 PASS** (E3+E4 strict G2); **Round9 koşuyor** (E5, seeds 15-17,
-  aux weight 2.0). Audit80 aday keşfi (subagent) sürüyor. Product wiring/Round6
+  aux weight 2.0; 4/12). Audit80 aday keşfi (subagent) sürüyor. Product wiring/Round6
   NO-GO; ürün iddiası yok; local-only repo, push yok.
 
 ## Mevcut durum
@@ -42,8 +42,8 @@
     `tests/test_ml_safety_moderation_embed_nonfinite_validation.py`,
     `tests/test_briefing_weekly_report_line_task_counts_mapping.py`.
   - Main targeted (fix sonrası): 54/138/33/161 = **386 passed in 39.88s**.
-  - **Full atom pytest audit79 closure sonrası koşuyor**
-    (`tmp/full_tests_after_v479.log`, beklenen 6593+45=6638).
+  - **Full atom pytest audit79 closure sonrası: 6638 passed in 800.08s
+    (0:13:20)** (`tmp/full_tests_after_v479.log`, exit 0).
 - **Cava audit 78 (v472-v475) 2/4 PASS** (hidden 42; targeted 338; ledger
   217/450; full pytest sonrası **6593 passed in 787.99s**) ve **audit 77
   (v468-v471) 3/4 PASS** (hidden 40; targeted 404 in 35.00s).
@@ -71,9 +71,9 @@
     başlamadan durdu; watcher podu 10:39:37 destroy etti (~$0.00; balance
     $94.16078227936659). Bundle LF'e çevrildi; yeni pod `atomzero-jepa9`
     (`lunar-shark-0e`, id `2a4a2a05-...`, 118.42.22.196:20310) 10:40:21'de
-    açıldı; `CHECK_OK` 10:41:05, driver PID 1000 10:41:12; 10:46'da run=1
-    (`rolece_dense` seed 15 bitti, `rolejepa_final` seed 15 step 6500/32000).
-    Watcher `jepa9_watch.py`/`jepa9_watch.log`; bitince (~11:33) indirir, pod
+    açıldı; `CHECK_OK` 10:41:05, driver PID 1000 10:41:12; 10:59'da 4/12
+    (seed 15 tamam; seed 16 `rolece_dense` step 23250/32000).
+    Watcher `jepa9_watch.py`/`jepa9_watch.log`; bitince (~11:30) indirir, pod
     destroy, aggregate -> `...\jepa_applied_round9_wt\research\results\jepa_applied_round9_summary.json`.
 - **Audit80 aday keşfi:** read-only subagent (`HEAD 2f49e41a`) çalışıyor;
   Audit79'dan kalan 4 aday (conversation_memory._tokens, chat_human._task_label,
@@ -85,13 +85,13 @@
 ## Son yapılanlar (son 10 madde)
 - Audit79 closure commit `2f49e41a`: 4 src fix, 4 hidden test, 4 RESULT,
   ledger 4 satır (tally 219/454); targeted 386 passed in 39.88s.
-- Full atom pytest audit79 closure sonrası background başlatıldı
-  (`tmp/full_tests_after_v479.log`, beklenen 6638).
+- Full atom pytest audit79 closure sonrası **6638 passed in 800.08s**
+  (exit 0); audit78 sonrası 6593 passed in 787.99s.
 - Audit79 gates45: 2/4 PASS (v476/v479 PASS, v477/v478 FAIL); wall 384.5s;
   pod destroy ~$0.09; balance $94.1290337306166.
 - Audit80 aday keşfi read-only subagent başlatıldı (`HEAD 2f49e41a`).
 - JEPA Round9 podu yeniden başlatıldı (CRLF fix sonrası): CHECK_OK 10:41:05,
-  driver 10:41:12; 10:46'da 1/12 bitti, seed 15 rolejepa_final koşuyor.
+  driver 10:41:12; 10:59'da 4/12 (seed 15 tamam, seed 16 koşuyor).
 - Round9 frozen commit `d08a5330` (aux weight 2.0, fresh E5, seeds 15-17);
   contracts 11 passed/60.89s; E5 manifest `77e60057...`/canonical `a4a8729a...`.
 - STATE `6ab079fd`: Round9 frozen + pods; STATE/STORAGE `4bd65eac`: Round8
@@ -99,21 +99,19 @@
   paketi `a92e5ffe` (validate ok x4, mirror hidden 45, targeted 341).
 
 ## Sıradaki adımlar
-1. Full pytest sonucunu (beklenen ~6638) `tmp/full_tests_after_v479.log`'dan
-   doğrula, STATE'e işle; hata varsa fix.
-2. Audit80 subagent çıktısını incele: 4 aday seç, `v480_audit` build
+1. Audit80 subagent çıktısını incele: 4 aday seç, `v480_audit` build
    (base `2f49e41a`), hidden/probe/reference patch + mirror,
    `make_package.py` v480-v483, validate x4, paket commit, gates46 Lium podu,
    sonuç + closure + full pytest.
-3. JEPA Round9 12 koşuyu izle (`jepa9_watch.log`): bitince (~11:33) otomatik
+2. JEPA Round9 12 koşuyu izle (`jepa9_watch.log`): bitince (~11:30) otomatik
    indirme+destroy+aggregate; sonucu `docs/JEPA_APPLIED_ROUND9.md` + summary
    commit `research/jepa-applied-round9` dalına kaydet; E5 tüketilir, tuning
    yok; Storage Box arşivi; sonuca göre sonraki JEPA dalı (E6 + seeds 18-20).
-4. Product wiring için ayrı gate kapsamı/planı (feature default-off; PASS
+3. Product wiring için ayrı gate kapsamı/planı (feature default-off; PASS
    olmadan ürün iddiası yok).
-5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6/7/8/9
+4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6/7/8/9
    arşivli), `tmp/` (10.25GB) ve checkpoints (51.2GB) non-keep-list.
-6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
+5. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -165,8 +163,8 @@
   5F/5P->10P; targeted base=fixed 44/126/20/151 = 341.
 - Audit79 gate: 2/4 PASS, wall 384.5s; v476 PASS 68.6s, v477 FAIL 70.6s,
   v478 FAIL 75.7s, v479 PASS 63.8s; ledger 219/454.
-- Full atom pytest audit79 closure sonrası: **koşuyor**
-  (`tmp/full_tests_after_v479.log`); audit78 sonrası 6593 passed in 787.99s.
+- Full atom pytest audit79 closure sonrası: **6638 passed in 800.08s
+  (0:13:20)** (`tmp/full_tests_after_v479.log`, exit 0); audit78 sonrası 6593.
 - Round9 contracts: **11 passed in 60.89s**; E5 manifest regen byte-identical
   `77e60057...` / canonical `a4a8729a...`; deterministic 0/720, route 0;
   overlaps all 0; E4 ref `0107f554...`.
@@ -178,11 +176,10 @@
 
 ## Bilinen hatalar/riskler
 - Aktif pod: yalnız `atomzero-jepa9` (`lunar-shark-0e`, 118.42.22.196:20310,
-  $0.25/h; 10:46'da 1/12; watcher destroy edecek). gates45 destroy edildi.
-  Bakiye gates45 sonrası **$94.1290337306166** (jepa9 koşu harcaması dahil).
+  $0.25/h; 10:59'da 4/12; watcher destroy edecek). gates45 destroy edildi.
+  Bakiye gates45 sonrası **$94.1290337306166** (jepa9 koşu harcaması hariç).
 - İlk jepa9 podu (CRLF start script) 1m'de destroy (~$0.00); başarısız pod
   `da50f908` (Round8) da destroy edilmişti.
-- Full pytest audit79 closure sonrası henüz tamamlanmadı; beklenen ~6638.
 - Product gate **NO-GO**; feature default-off; main'e merge yok.
 - Round6 **NO-GO**; Round7 **PASS** (E3); Round8 **PASS** (E4; arith s12
   +.0334 tek başına .10 altı, mean +.1398); E3+E4 tüketildi. Round9 E5 +
@@ -191,7 +188,6 @@
 - Disk: C: ~127GB boş; tmp 10.25GB ve checkpoints 51.2GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Full pytest audit79 closure sonrası kaç test? (beklenen 6638)
 - Audit80 için hangi 4 aday seçilecek; v480-v483 pass oranı ne olur?
 - Round9 (aux weight 2.0, E5, seeds 15-17) strict G2'yi geçer mi; arith seed
   varyansı azalır mı?
