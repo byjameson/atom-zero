@@ -3,7 +3,7 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 06:57.
+> Son güncelleme: 2026-12-24 07:11.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
@@ -13,12 +13,12 @@
   ve Round6 NO-GO; ürün iddiası yok. Yerel-only repo: push/PR yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: **`37e62333`** (audit73 closure
-  v452-v455: **2/4 PASS** v452/v455 PASS, v453/v454 FAIL, tally **206/430**,
-  4 fix + 4 RESULT + 44 hidden). Öncesi: `110995a3` (STATE), `7433f1f4`
-  (audit73 paketi validate ok x4, base `e35e92f3`), `e35e92f3` (audit72 full
-  pytest + Storage Box STATE), `3fc32605` (audit72 closure, 2/4 PASS, tally
-  204/426).
+- Atom repo (`agent/dev`) son commit: **`1805be7d`** (STATE audit73 closure +
+  Round7); son kod commit **`37e62333`** (audit73 closure v452-v455:
+  **2/4 PASS** v452/v455 PASS, v453/v454 FAIL, tally **206/430**, 4 fix +
+  4 RESULT + 44 hidden). Öncesi: `110995a3` (STATE), `7433f1f4` (audit73
+  paketi validate ok x4, base `e35e92f3`), `e35e92f3` (audit72 full pytest +
+  Storage Box STATE), `3fc32605` (audit72 closure, 2/4 PASS, tally 204/426).
 - **Audit72 kapandı:** session wall 536.2s, pod gates38 destroy (19m ~$0.07).
   Hidden 12/11/10/10=43; targeted 226/59/111/194, combined unique 460 passed.
   **Full atom pytest audit72 sonrası: 6348 passed in 795.85s (0:13:15)**,
@@ -40,8 +40,8 @@
     (calls2, edit1, diff18); hidden 9 (base 6F/3P); targeted 126; fix
     uygulandı.
   - Hidden toplam 44; targeted 160/85/82/126, combined unique **453 passed
-    in 105.80s**; full pytest audit73 closure sonrası çalışıyor
-    (`tmp/full_tests_after_v455.log`, beklenen ~6392).
+    in 105.80s**; **Full atom pytest audit73 closure sonrası: 6392 passed in
+    752.89s (0:12:32)** (`tmp/full_tests_after_v455.log`, exit 0).
 - **JEPA Round7 (same-step teacher, Candidate A) koşuda:** worktree
   `...\jepa_applied_round7_wt`, branch `research/jepa-applied-round7` commit
   **`14878c31`** (parent `131d0f45`); tek frozen değişiklik `jepa_target
@@ -53,8 +53,9 @@
   - Pod `atomzero-jepa7` (RTX 4090, TTL 3h): ilk iki deneme başarısız
     (tokenizers 1.0.0 API; eksik `skill_v24_router.py`) -> pod destroy
     (~$0.00); üçüncü deneme `tokenizers==0.23.3` + router ile `CHECK_OK`
-    06:39:02, driver 06:39:04 başladı; 06:56'da **1/12 koşu bitti**
-    (`rolece_dense s9`), `rolejepa_final s9` ~17750/32000, alive=True.
+    06:39:02, driver 06:39:04 başladı; 07:09'da **2/12 koşu bitti**
+    (`rolece_dense s9`, `rolejepa_final s9`), `rolece_final s9`
+    ~26750/32000, alive=True.
     Watcher `jepa7_watch.py` / `jepa7_watch.log` her 60s; bitince artifact'ları
     `...\jepa_applied_round7_artifacts`'a indirir, pod destroy eder, aggregate
     çalıştırır (`...\jepa_applied_round7_wt\research\results\jepa_applied_round7_summary.json`).
@@ -80,35 +81,32 @@
 - Audit73 gate sonucu: v452 PASS 74.6s, v453 FAIL (empty region block), v454
   FAIL (broken edit / no change), v455 PASS 57.7s; wall 427.9s; hidden 44,
   targeted 453 passed.
-- Round7 koşuyor: 1/12 koşu bitti (`rolece_dense s9`), `rolejepa_final s9`
-  ~17750/32000, alive=True.
+- Round7 koşuyor: 2/12 koşu bitti (`rolece_dense s9`, `rolejepa_final s9`),
+  `rolece_final s9` ~26750/32000, alive=True.
 - Round7 frozen `14878c31` (E3 `eb084975...` / canonical `96830c67...`);
   contract 10 passed in 58.18s; üçüncü pod `CHECK_OK` (tokenizers 0.23.3 +
   router) 06:39'da başladı.
 - Storage Box arşivi tamam (Round6 + product fresh artifact; doğrulamalı).
-- Full atom pytest audit72 sonrası **6348 passed in 795.85s** (exit 0);
-  audit73 closure sonrası çalışıyor.
+- Full atom pytest audit73 closure sonrası **6392 passed in 752.89s** (exit 0).
 - Audit72 closure `3fc32605`: 2/4 PASS, tally 204/426.
 - Round6 tamamlandı: NO-GO (G2 false); 12/12 koşu, pod destroy, doc `131d0f45`.
 - Audit72 gate `atomzero-gates38`: 2/4 PASS, wall 536.2s, pod destroy.
 - Eski audit mirror'ları temizlendi (1.98GB); C: 131GB boş.
 
 ## Sıradaki adımlar
-1. Full pytest audit73 closure sonrası sonucu bekle (`tmp/full_tests_after_v455.log`,
-   ~07:10); STATE'i güncelle + commit et.
-2. Round7 12 koşuyu izle (`jepa7_watch.log`; dakikada 1 status): hata olursa
+1. Round7 12 koşuyu izle (`jepa7_watch.log`; dakikada 1 status): hata olursa
    log/py-spy kontrol; bitince (~2h, ~08:35) indirme+destroy+aggregate
    otomatik; sonucu `docs/JEPA_APPLIED_ROUND7.md` + summary commit ile kaydet
    (E3 tüketilir, tuning yok).
-3. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed)
-   veya same-step iyileştirme kararı; E3 sonucu ne olursa olsun dürüst kayıt.
-4. Audit74 aday keşfi (kalan adaylar: doc_memory.source_evidence nonfinite
-   limit/page, experts.LocalRegistry.list deep JSON, tool_planner.propose_plan
-   deep JSON, doc_memory._char_ngrams None text, diğer int() çağrıları);
-   yeni audit dir + paket + validate + Lium gate.
-5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
+2. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed)
+   veya same-step iyileştirme kararı; sonuç ne olursa olsun dürüst kayıt.
+3. Audit74: kalan 4 adayla (doc_memory.source_evidence nonfinite limit/page,
+   experts.LocalRegistry.list deep JSON, tool_planner.propose_plan deep JSON,
+   doc_memory._char_ngrams None text) yeni audit dir + hidden/probe/reference
+   patch + mirror testleri + paket v456-v459 + validate + Lium gate koşusu.
+4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
    ve checkpoints non-keep-list (~37GB) adayları; unique olanları Storage Box'a.
-6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
+5. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
 
 ## Önemli kararlar ve gerekçeleri
 - Kanıt disiplini: pre-registered gate + frozen SHA yoksa ürün/yetenek iddiası
@@ -164,9 +162,9 @@
   hidden 12/12/11/9=44; ledger 206/430.
 - Audit73 validate x4 ok (base `e35e92f3`); base->fixed hidden:
   7F/5P->12P, 7F/5P->12P, 5F/6P->11P, 6F/3P->9P; targeted 409 base=fixed.
-- Full atom pytest audit73 closure sonrası çalışıyor
-  (`tmp/full_tests_after_v455.log`, beklenen ~6392); önceki: **6348 passed in
-  795.85s**.
+- Full atom pytest audit73 closure sonrası: **6392 passed in 752.89s
+  (0:12:32)**, exit 0 (`tmp/full_tests_after_v455.log`); önceki audit72 sonrası
+  6348 passed in 795.85s.
 - Round7 contracts: **10 passed in 58.18s**; E3 manifest `eb084975...`,
   canonical `96830c67...`; E2 prompt hashes `c841de75...`.
 - Audit72 closure targeted: 226/59/111/194, combined **460 passed in 77.68s**.
@@ -187,8 +185,7 @@
 - Disk: C: 131GB boş; tmp ~10.5GB ve checkpoints ~37GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Full pytest audit73 closure sonrası kaç passed verecek (beklenen ~6392)?
 - Round7 same-step teacher E3'te strict G2'yi geçebilir mi?
 - Round7 sonrası JEPA dalı: same-step iyileştirme mi, yeni hedef/mimari mi?
-- Audit74 için kalan adaylardan hangi 4'ü seçilecek?
+- Audit74 kalan 4 adayla mı, yoksa yeni bir aday taramasıyla mı yapılmalı?
 - Eski `tmp/` adapter ve checkpoint dosyaları Storage Box'a mı taşınacak?
