@@ -189,7 +189,7 @@ class LocalRegistry:
                 if not isinstance(payload, dict):
                     raise ValueError("manifest must be a JSON object")
             except (OSError, UnicodeDecodeError, json.JSONDecodeError,
-                    ValueError):
+                    ValueError, RecursionError):
                 row["error"] = "malformed manifest"
                 rows.append(row)
                 continue

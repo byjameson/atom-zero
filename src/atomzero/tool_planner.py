@@ -179,7 +179,11 @@ def propose_plan(provider, request: str) -> list[dict]:
         raw = provider(prompt)
     except Exception as exc:
         raise ToolPlanError(f"provider failed: {exc}") from exc
-    value = _extract_json(raw)
+    try:
+        value = _extract_json(raw)
+    except RecursionError as exc:
+        raise ToolPlanError(
+            "provider returned JSON nested too deeply") from exc
     if isinstance(value, dict):
         if set(value) != {"steps"}:
             raise ToolPlanError("provider plan must contain only 'steps'")

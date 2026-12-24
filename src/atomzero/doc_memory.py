@@ -80,7 +80,7 @@ class _AnnFallback(RuntimeError):
 
 
 def _char_ngrams(text: str) -> list[str]:
-    words = re.findall(r"[^\W_]+", str(text).lower(), re.UNICODE)
+    words = re.findall(r"[^\W_]+", str(text or "").lower(), re.UNICODE)
     grams = []
     for word in words:
         padded = f" {word} "
@@ -1827,7 +1827,7 @@ class DocMemory:
             raise ValueError("source contains control characters")
         try:
             limit = int(limit)
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             raise ValueError("limit must be an integer") from exc
         limit = max(1, min(limit, 50))
         clauses = ["d.source = ?"]
@@ -1835,7 +1835,7 @@ class DocMemory:
         if page is not None:
             try:
                 page = int(page)
-            except (TypeError, ValueError) as exc:
+            except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError("page must be an integer") from exc
             if page < 1:
                 raise ValueError("page must be >= 1")
