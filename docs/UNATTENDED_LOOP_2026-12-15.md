@@ -1326,3 +1326,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`adapter_candidates_key_copy_rate_huge_int_overflow`) passed (1/1): **223/460**.
 (`chat_human_task_label_malformed_tags`) failed (0/1): **223/461**.
 (`version_diff_diff_blocks_input_types`) failed (0/1): **223/462**.
+(`doc_memory_format_citation_invalid_page`) failed (0/1): **223/463**.
+(`briefing_pending_gaps_malformed_store`) failed (0/1): **223/464**.
+(`web_research_html_handle_data_skip_title_leak`) passed (1/1): **224/465**.
+(`conversation_memory_tokens_turkish_dotted_i_nonstr`) failed (0/1): **224/466**.

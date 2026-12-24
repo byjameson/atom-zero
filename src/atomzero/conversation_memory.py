@@ -159,7 +159,8 @@ def _now() -> str:
 
 
 def _tokens(text: str) -> list[str]:
-    return WORD_RE.findall((text or "").lower())
+    from atomzero.morphology import turkish_lower
+    return WORD_RE.findall(turkish_lower(str(text or "")))
 
 
 def _stems(text: str) -> set[str]:

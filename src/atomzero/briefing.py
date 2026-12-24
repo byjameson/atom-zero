@@ -1011,7 +1011,10 @@ def _pending_gaps(gaps) -> list[dict]:
         items = gaps.list()
     except Exception:
         return []
-    return [gap for gap in items if gap.get("status") == "pending"]
+    if not isinstance(items, (list, tuple)):
+        return []
+    return [gap for gap in items
+            if isinstance(gap, dict) and gap.get("status") == "pending"]
 
 
 def _graph_snapshot(docs) -> dict:

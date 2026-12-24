@@ -40,9 +40,11 @@ class _Text(HTMLParser):
             self._in_title = False
 
     def handle_data(self, data):
+        if self._skip:
+            return
         if self._in_title:
             self.title += data
-        elif not self._skip:
+        else:
             text = re.sub(r"\s+", " ", data).strip()
             if text:
                 self.parts.append(text)

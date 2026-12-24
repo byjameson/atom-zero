@@ -577,7 +577,10 @@ def format_citation(hit: dict) -> str:
     """Format a hit as ``source (p. N) [section]`` for chat/UI display."""
     location = str(hit.get("source_url") or hit.get("source") or "")
     page = hit.get("page")
-    if page not in (None, ""):
+    if (isinstance(page, str) and page.strip().isascii()
+            and page.strip().isdigit()):
+        page = int(page.strip())
+    if isinstance(page, int) and not isinstance(page, bool) and page > 0:
         location += f" (p. {page})"
     section = str(hit.get("section") or "").strip()
     if section:
