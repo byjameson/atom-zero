@@ -72,11 +72,15 @@ class CavaAgent:
         self.extractor = extractor
 
     def observe(self, role: str, text: str, *,
-                session_id: str = "default", source: str | None = None) -> dict:
+                session_id: str = "default", source: str | None = None,
+                label: str = "") -> dict:
         """Record a user/agent/tool turn and apply state transitions."""
         source = source or (
             "user" if role == "user" else "tool" if role == "tool"
             else "agent")
+        if label:
+            return self.memory.add_turn(
+                session_id, role, text, source=source, label=label)
         return self.memory.add_turn(session_id, role, text, source=source)
 
     def respond(self, text: str, *, session_id: str = "default") -> dict:
@@ -146,6 +150,19 @@ class CavaAgent:
         return self.memory.context(
             session_id, query=query, max_chars=max_chars, include_ids=False,
             search_mode=search_mode)
+
+    def retrieve_archive(self, query: str, *,
+                         session_id: str = "default",
+                         max_chars: int = 600) -> str:
+        """Deterministically retrieve a bounded archived excerpt."""
+        return self.memory.retrieve_archive(
+            query, session_id=session_id, max_chars=max_chars)
+
+    def compact(self, session_id: str = "default", *,
+                max_chars: int = 1200) -> dict:
+        """Deterministically reconstruct bounded state + archive pointers."""
+        return self.memory.compact(
+            session_id, max_chars=max_chars)
 
     def wire_session_context(self, *, session_id: str = "default",
                              search_mode: str = "lexical"):

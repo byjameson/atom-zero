@@ -130,23 +130,13 @@ def test_baseline_gaps_are_real(golden_baseline: dict) -> None:
     assert short["metrics"]["session_prompt_tokens"] == 30
 
 
-def test_integrated_arm_is_unavailable_and_nogo_on_baseline(
+def test_integrated_arm_contract_is_available_after_integration(
         manifest: dict) -> None:
+    """Post-integration update: the opt-in contract exists."""
     mods = ev._import_worktree_atomzero()
     contract = ev.contract_status(mods)
-    assert contract["available"] is False
-    assert contract["missing"] == [
-        "ConversationMemory.__init__(memory_engine=...)",
-        "CavaAgent.retrieve_archive",
-        "CavaAgent.compact",
-    ]
-    result = ev.run_arm(
-        "integrated", manifest, MANIFEST_PATH, BASELINE_PATH)
-    assert result["scenarios"] == {}
-    decision = result["gate_decision"]
-    assert decision["decision"] == "NO-GO"
-    assert any("integration contract missing" in failure
-               for failure in decision["correctness_failures"])
+    assert contract["available"] is True
+    assert contract["missing"] == []
 
 
 def _synthetic_integrated(golden: dict) -> dict:
