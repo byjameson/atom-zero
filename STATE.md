@@ -3,46 +3,45 @@
 > Oturum başında ve compaction sonrasında ilk iş bu dosyayı okumak; her anlamlı
 > adımdan sonra güncellemek. Sır (API key/token/şifre) yazma. Ayrıntılı
 > raporlar/loglar `docs/` altındadır; bu dosya kısa tutulur.
-> Son güncelleme: 2026-12-24 06:40.
+> Son güncelleme: 2026-12-24 06:57.
 
 ## Hedef
 - Atom Zero'yu (self-maintenance gate'leri + agent tooling + JEPA) kanıt
   disipliniyle sürekli geliştirmek; dalları birbirini besleyen döngüye sokmak.
-  JEPA Round7 (same-step teacher, E3, seeds 9-11) koşuyor; Audit73 gate'leri
-  (v452-v455) koşuyor. Product wiring ve Round6 NO-GO; ürün iddiası yok.
-  Yerel-only repo: push/PR yok.
+  JEPA Round7 (same-step teacher, E3, seeds 9-11) koşuyor (1/12 koşu bitti).
+  Audit73 (v452-v455) kapandı: **2/4 PASS**, tally **206/430**. Product wiring
+  ve Round6 NO-GO; ürün iddiası yok. Yerel-only repo: push/PR yok.
 
 ## Mevcut durum
-- Atom repo (`agent/dev`) son commit: **`7433f1f4`** (audit73 paketi v452-v455,
-  validate ok x4, base `e35e92f3`). Öncesi: `e35e92f3` (audit72 full pytest +
-  Storage Box STATE), `3fc32605` (audit72 closure v448-v451, **2/4 PASS**:
-  v449/v450 PASS, v448/v451 FAIL, tally **204/426**, 4 fix + 4 RESULT + 43
-  hidden), `2d8e0197` (audit72 paketi).
+- Atom repo (`agent/dev`) son commit: **`37e62333`** (audit73 closure
+  v452-v455: **2/4 PASS** v452/v455 PASS, v453/v454 FAIL, tally **206/430**,
+  4 fix + 4 RESULT + 44 hidden). Öncesi: `110995a3` (STATE), `7433f1f4`
+  (audit73 paketi validate ok x4, base `e35e92f3`), `e35e92f3` (audit72 full
+  pytest + Storage Box STATE), `3fc32605` (audit72 closure, 2/4 PASS, tally
+  204/426).
 - **Audit72 kapandı:** session wall 536.2s, pod gates38 destroy (19m ~$0.07).
   Hidden 12/11/10/10=43; targeted 226/59/111/194, combined unique 460 passed.
   **Full atom pytest audit72 sonrası: 6348 passed in 795.85s (0:13:15)**,
   exit 0 (`tmp/full_tests_after_v451.log`; önceki 6305, 6261).
-- **Cava audit 73 (v452-v455) koşuda** (gates39 pod `golden-matrix-51`,
-  RTX 4090, TTL 2h, ~$0.30/h; setup 06:34'te başladı, server health bekleniyor;
-  log `tmp\unattended_v452_455.log/.json`). Audit dir `...\v452_audit`, base
-  `e35e92f3`, hidden 12/12/11/9 = **44**, base fail 7/5/5/6 -> fixed tümü
-  pass; targeted 148/73/71/117 (combined 409) base=fixed; validate ok x4.
-  - v452 `instruction_verifier._number` oversized digit token
-    (`src/atomzero/instruction_verifier.py:_number:lines:55:58`): huge
-    digit/`²` int ValueError -> None (parse_check/select_answer unparsed).
-  - v453 `adapter_candidates._number` huge int metric OverflowError
-    (`...adapter_candidates.py:_number:lines:347:352`): `10**400` ->
-    ValueError, evaluate_candidate invalid block.
-  - v454 `self_improve._curriculum_command` unmatched quote
-    (`...self_improve.py:_curriculum_command:lines:194:197`): shlex
-    ValueError -> RunnerError / command_invalid block.
-  - v455 `answerability.load_profile` deep JSON RecursionError
-    (`...answerability.py:load_profile:lines:290:291`): deep JSON ->
-    ValueError / invalid_profile gate.
-  - Kalan Audit73 adayları (Audit74 için): doc_memory.source_evidence
-    nonfinite limit/page, experts.LocalRegistry.list deep JSON,
-    tool_planner.propose_plan deep JSON, doc_memory._char_ngrams None text,
-    instruction_verifier diğer int() çağrıları.
+- **Cava audit 73 (v452-v455) kapandı: 2/4 PASS** (session wall 427.9s,
+  `completed`; gates39 pod destroy 17m ~$0.08; audit dir `...\v452_audit`).
+  - v452 PASS 74.6s: `instruction_verifier._number` huge digit/`²`; model
+    try/except (ValueError, TypeError) -> None (calls2, edit1, diff16);
+    hidden 12 (base 7F/5P); targeted 160; fix uygulandı.
+  - v453 FAIL 121.4s: `adapter_candidates._number` huge int OverflowError;
+    model iki denemede de `empty region block` (diff 0); hidden 12 (base
+    7F/5P); targeted 85; reference fix uygulandı.
+  - v454 FAIL 80.9s: `self_improve._curriculum_command` unmatched quote;
+    model ilk edit'i `isinstance` dalını bozdu, repair `edit produced no
+    change` (calls3, edit2, diff25); hidden 11 (base 5F/6P); targeted 82;
+    reference fix uygulandı.
+  - v455 PASS 57.7s: `answerability.load_profile` deep JSON RecursionError;
+    model try/except (JSONDecodeError, RecursionError) -> ValueError
+    (calls2, edit1, diff18); hidden 9 (base 6F/3P); targeted 126; fix
+    uygulandı.
+  - Hidden toplam 44; targeted 160/85/82/126, combined unique **453 passed
+    in 105.80s**; full pytest audit73 closure sonrası çalışıyor
+    (`tmp/full_tests_after_v455.log`, beklenen ~6392).
 - **JEPA Round7 (same-step teacher, Candidate A) koşuda:** worktree
   `...\jepa_applied_round7_wt`, branch `research/jepa-applied-round7` commit
   **`14878c31`** (parent `131d0f45`); tek frozen değişiklik `jepa_target
@@ -54,7 +53,8 @@
   - Pod `atomzero-jepa7` (RTX 4090, TTL 3h): ilk iki deneme başarısız
     (tokenizers 1.0.0 API; eksik `skill_v24_router.py`) -> pod destroy
     (~$0.00); üçüncü deneme `tokenizers==0.23.3` + router ile `CHECK_OK`
-    06:39:02, driver 06:39:04 başladı (alive=True, rolece_dense s9).
+    06:39:02, driver 06:39:04 başladı; 06:56'da **1/12 koşu bitti**
+    (`rolece_dense s9`), `rolejepa_final s9` ~17750/32000, alive=True.
     Watcher `jepa7_watch.py` / `jepa7_watch.log` her 60s; bitince artifact'ları
     `...\jepa_applied_round7_artifacts`'a indirir, pod destroy eder, aggregate
     çalıştırır (`...\jepa_applied_round7_wt\research\results\jepa_applied_round7_summary.json`).
@@ -75,29 +75,37 @@
   (16 eski audit mirror'ı silinerek 1.98GB kazanıldı); BOINC yok.
 
 ## Son yapılanlar (son 10 madde)
-- Round7 üçüncü pod denemesi `CHECK_OK` + driver başladı (`rolece_dense s9`).
-- Audit73 paketi `7433f1f4` (validate ok x4) ve gates39 podu başlatıldı.
-- Audit73 hidden/mirror tamam: 44 hidden, targeted 409, `v452_audit/REPORT.md`.
+- Audit73 closure `37e62333`: 2/4 PASS (v452/v455), 4 fix + 4 RESULT + 4 hidden
+  test dosyası, ledger 204/426 -> **206/430**.
+- Audit73 gate sonucu: v452 PASS 74.6s, v453 FAIL (empty region block), v454
+  FAIL (broken edit / no change), v455 PASS 57.7s; wall 427.9s; hidden 44,
+  targeted 453 passed.
+- Round7 koşuyor: 1/12 koşu bitti (`rolece_dense s9`), `rolejepa_final s9`
+  ~17750/32000, alive=True.
 - Round7 frozen `14878c31` (E3 `eb084975...` / canonical `96830c67...`);
-  contract 10 passed in 58.18s.
+  contract 10 passed in 58.18s; üçüncü pod `CHECK_OK` (tokenizers 0.23.3 +
+  router) 06:39'da başladı.
 - Storage Box arşivi tamam (Round6 + product fresh artifact; doğrulamalı).
-- Full atom pytest audit72 sonrası **6348 passed in 795.85s** (exit 0).
+- Full atom pytest audit72 sonrası **6348 passed in 795.85s** (exit 0);
+  audit73 closure sonrası çalışıyor.
 - Audit72 closure `3fc32605`: 2/4 PASS, tally 204/426.
 - Round6 tamamlandı: NO-GO (G2 false); 12/12 koşu, pod destroy, doc `131d0f45`.
 - Audit72 gate `atomzero-gates38`: 2/4 PASS, wall 536.2s, pod destroy.
 - Eski audit mirror'ları temizlendi (1.98GB); C: 131GB boş.
 
 ## Sıradaki adımlar
-1. Gates39 koşusunu izle (`tmp\unattended_v452_455.log`): bitince pod destroy
-   doğrula (`lium ps`), v452-v455 sonuçlarını yaz; reference fix'leri main'e
-   uygula, hidden testleri ayrı dosyalara kopyala, targeted + RESULT + ledger
-   (204/426 -> 4 satır) + closure commit, ardından full pytest.
-2. Round7 koşusunu izle (`jepa7_watch.log`; dakikada 1 status): hata olursa
-   log/py-spy kontrol; bitince indirme+destroy+aggregate otomatik; sonucu
-   `docs/JEPA_APPLIED_ROUND7.md` + summary commit ile kaydet (E3 tüketilir).
-3. Audit73 closure sonrası STATE/full pytest güncelle; sonra Audit74 (kalan
-   adaylardan 4'ü, yeni audit dir + paket + validate + Lium gate).
-4. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed).
+1. Full pytest audit73 closure sonrası sonucu bekle (`tmp/full_tests_after_v455.log`,
+   ~07:10); STATE'i güncelle + commit et.
+2. Round7 12 koşuyu izle (`jepa7_watch.log`; dakikada 1 status): hata olursa
+   log/py-spy kontrol; bitince (~2h, ~08:35) indirme+destroy+aggregate
+   otomatik; sonucu `docs/JEPA_APPLIED_ROUND7.md` + summary commit ile kaydet
+   (E3 tüketilir, tuning yok).
+3. Round7 sonucuna göre JEPA sonraki dal (yeni prereg + taze E4 + taze seed)
+   veya same-step iyileştirme kararı; E3 sonucu ne olursa olsun dürüst kayıt.
+4. Audit74 aday keşfi (kalan adaylar: doc_memory.source_evidence nonfinite
+   limit/page, experts.LocalRegistry.list deep JSON, tool_planner.propose_plan
+   deep JSON, doc_memory._char_ngrams None text, diğer int() çağrıları);
+   yeni audit dir + paket + validate + Lium gate.
 5. Disk temizliği: eski JEPA temp worktree/artifact kopyaları, `tmp/` (~10.5GB)
    ve checkpoints non-keep-list (~37GB) adayları; unique olanları Storage Box'a.
 6. STATE/CONTINUE_HERE güncel tut; ürün iddiası/ASI yok.
@@ -125,9 +133,17 @@
   sil; sırlar dosyada, STATE'e yazılmaz. Streamft proaktif geliştirme durdu.
 
 ## Değişen dosyalar (son commit'ler)
+- Audit73 closure (`37e62333`): `docs/RESULT_CAVA_AGENT_SELFMAINT_V452..V455.md`,
+  `docs/UNATTENDED_LOOP_2026-12-15.md`,
+  `src/atomzero/{instruction_verifier,adapter_candidates,self_improve,answerability}.py`,
+  `tests/test_instruction_verifier_number_oversized_digit_token.py`,
+  `tests/test_adapter_candidates_number_huge_metric_overflow.py`,
+  `tests/test_self_improve_curriculum_command_unmatched_quote.py`,
+  `tests/test_answerability_load_profile_deep_json_recursion.py`.
 - Audit73 paketi (`7433f1f4`): `data/cava_selfmaint_v452..v455/*`,
   `docs/PREREG_CAVA_AGENT_SELFMAINT_V452..V455.md`.
-- STATE + arşiv (`e35e92f3`): `STATE.md`, `docs/STORAGE_2026-12-24.md`.
+- STATE + arşiv (`e35e92f3`, `110995a3`): `STATE.md`,
+  `docs/STORAGE_2026-12-24.md`.
 - Audit72 closure (`3fc32605`): `docs/RESULT_..._V448..V451.md`,
   `docs/UNATTENDED_LOOP_2026-12-15.md`,
   `src/atomzero/{instruction_repair,claims,scoreboard,self_code_diff}.py`,
@@ -142,13 +158,17 @@
   `docs/JEPA_PRODUCT_WIRING.md` + `research/results/jepa_product_gate_summary.json`.
 
 ## Test/doğrulama komutları ve son sonuçlar
-- Audit73 validate x4 ok (base `e35e92f3`, base_passed false, reference_passed
-  true); hidden base->fixed: 5P/7F->12P, 5P/7F->12P, 6P/5F->11P, 3P/6F->9P;
-  targeted 148/73/71/117, combined **409 passed** base=fixed.
+- Audit73 targeted (main, fix sonrası): group1 160 / group2 85 / group3 82 /
+  group4 126; combined unique **453 passed in 105.80s**.
+- Audit73 gate canlı: v452 PASS, v453 FAIL, v454 FAIL, v455 PASS; wall 427.9s;
+  hidden 12/12/11/9=44; ledger 206/430.
+- Audit73 validate x4 ok (base `e35e92f3`); base->fixed hidden:
+  7F/5P->12P, 7F/5P->12P, 5F/6P->11P, 6F/3P->9P; targeted 409 base=fixed.
+- Full atom pytest audit73 closure sonrası çalışıyor
+  (`tmp/full_tests_after_v455.log`, beklenen ~6392); önceki: **6348 passed in
+  795.85s**.
 - Round7 contracts: **10 passed in 58.18s**; E3 manifest `eb084975...`,
-  canonical `96830c67...`; E2 prompt hashes `c841de75...`; regen byte-identical;
-  overlap source/aug/legacy/E1/E2 = 0.
-- Full atom pytest audit72 sonrası: **6348 passed in 795.85s (0:13:15)**.
+  canonical `96830c67...`; E2 prompt hashes `c841de75...`.
 - Audit72 closure targeted: 226/59/111/194, combined **460 passed in 77.68s**.
 - Audit72 gate canlı: v448 FAIL, v449 PASS, v450 PASS, v451 FAIL; wall 536.2s;
   hidden 12/11/10/10=43.
@@ -167,8 +187,8 @@
 - Disk: C: 131GB boş; tmp ~10.5GB ve checkpoints ~37GB temizlik/arşiv adayı.
 
 ## Açık sorular
-- Audit73 v452-v455'ten kaçı PASS olacak (compact region'lar; v452/v453/v455
-  overflow/recursion, v454 exception wrapping)?
+- Full pytest audit73 closure sonrası kaç passed verecek (beklenen ~6392)?
 - Round7 same-step teacher E3'te strict G2'yi geçebilir mi?
 - Round7 sonrası JEPA dalı: same-step iyileştirme mi, yeni hedef/mimari mi?
+- Audit74 için kalan adaylardan hangi 4'ü seçilecek?
 - Eski `tmp/` adapter ve checkpoint dosyaları Storage Box'a mı taşınacak?
