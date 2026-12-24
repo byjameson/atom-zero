@@ -54,8 +54,9 @@
     10:41:12-11:26:28; pod destroy 11:32:39 (52m ~$0.22), ps'de sadece gates46;
     balance **$93.87667830494162**. E5 tüketildi; tuning yok.
   - İlk pod CRLF `start_round9.sh` yüzünden 10:39:37 destroy (~$0.00); final
-    pod CHECK_OK 10:41:05. Storage Box arşivi başlatıldı (39 dosya, 158,678,467
-    bayt; `archive_jepa9_2026-12-24.log`); bitince doğrula + STORAGE doc.
+    pod CHECK_OK 10:41:05. Storage Box arşivi doğrulandı: 39 dosya, 158,678,467
+    bayt, `ok:true`, `ARCHIVE_EXIT=0` 11:37:55; `docs/STORAGE_2026-12-24.md`
+    Round9 bölümü eklendi; lokal kopya duruyor.
 - **Audit80 (v480-v483) paketi hazır, gates46 koşuyor:** audit dir
   `...\v480_audit`; base `2391250d`; hidden 12/10/11/11 = **44** (base fail
   6/5/6/5 -> fixed pass); targeted 161/153/238/151 = **703 passed** base=fixed;
@@ -72,7 +73,7 @@
 ## Son yapılanlar (son 10 madde)
 - JEPA Round9 **NO-GO**: G0/G1/G3/G4 true, G2 false (arith +.0435, date
   +.2185); doc+summary commit `cd7606d9`; pod destroy 11:32:39 (~$0.22);
-  Storage Box arşivi başlatıldı (39 dosya, 158,678,467 bayt).
+  Storage Box arşivi doğrulandı (39 dosya, 158,678,467 bayt, `ok:true` 11:37:55).
 - Audit80 paketi `3d6ffafc` (v480-v483, validate ok x4, base 2391250d) +
   gates46 podu/koşusu başlatıldı.
 - Audit80 audit dir `v480_audit`: hidden 44 (12/10/11/11), mirror base->fixed
@@ -94,9 +95,9 @@
    incele; reference fix'leri main'e uygula, hidden testleri ayrı dosyalara
    kopyala, targeted + RESULT V480..V483 + ledger 4 satır + closure commit,
    ardından full pytest; `v480_audit/test_summary.json` -> REPORT.md.
-2. JEPA Round9 sonucu **NO-GO** (E5 tüketildi; yeni dal E6 + seeds 18-20
-   ister): arşiv doğrula + STORAGE doc; sonraki dal için mimari/hedef
-   değişikliği planla (aux weight 1.0 doğrulanmış taban; ağırlık artırma yok).
+2. JEPA Round9 sonucu **NO-GO** (E5 tüketildi; arşiv doğrulandı; yeni dal
+   E6 + seeds 18-20 ister): fix weight 1.0 tabanı + mimari/hedef değişikliği
+   planla (ağırlık artırma yok).
 3. Product wiring için ayrı gate kapsamı/planı (feature default-off; PASS
    olmadan ürün iddiası yok).
 4. Disk temizliği: eski JEPA temp worktree/artifact kopyaları (Round6/7/8/9
@@ -179,8 +180,8 @@
 - Round8 **PASS** (E4; arith gap +.1398); Round9 **NO-GO** (E5; G2 false
   arith +.0435/date +.2185; aux weight 2.0 doğrulanmadı). E3+E4+E5 tüketildi;
   tuning yok; Round6 NO-GO.
-- Round8 arşivi doğrulandı; Round9 arşivi background'da; Round6/7/8/9 lokal
-  artifact kopyaları cleanup adayı.
+- Round8 + Round9 arşivleri doğrulandı; Round6/7/8/9 lokal artifact kopyaları
+  cleanup adayı.
 - Disk: C: ~127GB boş; tmp 10.25GB ve checkpoints 51.2GB temizlik/arşiv adayı.
 
 ## Açık sorular
