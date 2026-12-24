@@ -1322,3 +1322,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`doc_memory_embed_text_invalid_dim`) failed (0/1): **219/456**.
 (`instruction_verifier_parse_number_huge_digits`) passed (1/1): **220/457**.
 (`numeric_router_turns_non_iterable`) passed (1/1): **221/458**.
+(`safety_tokens_uppercase_ascii_i_semantic_bypass`) passed (1/1): **222/459**.
+(`adapter_candidates_key_copy_rate_huge_int_overflow`) passed (1/1): **223/460**.
+(`chat_human_task_label_malformed_tags`) failed (0/1): **223/461**.
+(`version_diff_diff_blocks_input_types`) failed (0/1): **223/462**.

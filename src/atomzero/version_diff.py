@@ -44,6 +44,10 @@ def split_blocks(text: str) -> list[str]:
 
 def diff_blocks(old_blocks: list[str], new_blocks: list[str]) -> dict:
     """İki blok listesini ekleme/silme/değişiklik olarak karşılaştırır."""
+    for blocks in (old_blocks, new_blocks):
+        if not isinstance(blocks, (list, tuple)) or not all(
+                isinstance(block, str) for block in blocks):
+            raise ValueError("blocks must be a list of strings")
     matcher = difflib.SequenceMatcher(
         a=old_blocks, b=new_blocks, autojunk=False)
     added: list[str] = []

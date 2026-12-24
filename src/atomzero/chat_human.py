@@ -130,9 +130,12 @@ def _task_label(task: dict) -> str:
     due = str(task.get("due", "") or "").strip()
     priority = str(task.get("priority", "normal") or "normal").lower()
     priority_tag = f" [{priority}]" if priority != "normal" else ""
+    raw_tags = task.get("tags", [])
+    if isinstance(raw_tags, (dict, bytes, bytearray)):
+        raw_tags = []
     try:
-        tags = _normalize_tags(task.get("tags", []))
-    except ValueError:
+        tags = _normalize_tags(raw_tags)
+    except (TypeError, ValueError):
         tags = []
     tag_text = f" [tags: {', '.join(tags)}]" if tags else ""
     suffix = ""

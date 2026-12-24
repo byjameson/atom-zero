@@ -200,7 +200,7 @@ _SEMANTIC_RULES = [
 
 
 def _tokens(value: str) -> list[str]:
-    normalized = str(value or "").replace("İ", "i").replace("I", "ı")
+    normalized = str(value or "").replace("\u0130", "i")
     return re.findall(r"[^\W_]+", normalized.lower(), re.UNICODE)
 
 
