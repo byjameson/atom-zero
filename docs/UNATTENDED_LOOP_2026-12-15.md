@@ -1330,3 +1330,7 @@ RESULT docs: `docs/RESULT_CAVA_AGENT_SELFMAINT_V132..V150.md`.
 (`briefing_pending_gaps_malformed_store`) failed (0/1): **223/464**.
 (`web_research_html_handle_data_skip_title_leak`) passed (1/1): **224/465**.
 (`conversation_memory_tokens_turkish_dotted_i_nonstr`) failed (0/1): **224/466**.
+(`temporal_assess_validity_inverted_window`) passed (1/1): **225/467**.
+(`improvement_record_decision_invalid_existing_ledger`) passed (1/1): **226/468**.
+(`self_improve_load_signals_deep_json_recursion`) passed (1/1): **227/469**.
+(`doc_ingest_html_blocks_finish_unclosed_heading`) failed (0/1): **227/470**.

@@ -761,6 +761,9 @@ def record_decision(ledger, action, decision, note="", now=None) -> dict:
     """
     if not isinstance(ledger, list):
         raise ValueError("ledger must be a list")
+    report = verify_ledger(ledger)
+    if not report["ok"]:
+        raise ValueError("invalid ledger: " + "; ".join(report["errors"]))
     if not isinstance(action, dict):
         raise ValueError("action must be a mapping")
     action_id = action.get("action_id")

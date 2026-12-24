@@ -718,7 +718,10 @@ def run_loop(
 def _load_signals(path: str) -> dict:
     raw = sys.stdin.read() if path == "-" else Path(path).read_text(
         encoding="utf-8-sig")
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except RecursionError as exc:
+        raise RunnerError("signals JSON is nested too deeply") from exc
     if not isinstance(data, dict):
         raise RunnerError("signals must be a JSON object")
     return data

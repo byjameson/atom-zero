@@ -76,6 +76,9 @@ def assess_validity(hit: dict, as_of=None) -> dict:
                   if from_value is not None else None)
     valid_until = (parse_date(until_value, "valid_until")
                    if until_value is not None else None)
+    if (valid_from is not None and valid_until is not None
+            and valid_until < valid_from):
+        raise ValueError("valid_until cannot be before valid_from")
     if valid_from is None and valid_until is None:
         status = "undated"
     elif valid_from is not None and moment < valid_from:

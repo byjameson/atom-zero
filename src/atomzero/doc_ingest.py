@@ -151,6 +151,12 @@ class _HTMLBlocks(HTMLParser):
             self._buffer.append(data)
 
     def finish(self) -> tuple[str, list[dict]]:
+        if self._heading_tag:
+            heading = " ".join("".join(self._heading_parts).split())
+            if heading:
+                self._section = heading
+            self._heading_tag = ""
+            self._heading_parts = []
         self._flush()
         if not self.blocks and self._section:
             self.blocks.append({
