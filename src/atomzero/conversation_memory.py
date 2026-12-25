@@ -111,6 +111,20 @@ CREATE INDEX IF NOT EXISTS archive_hash ON archive_entries(content_hash);
 CREATE INDEX IF NOT EXISTS archive_event ON archive_entries(event_id);
 """
 
+# Opt-in V2 archive line index. Created only when memory_engine AND archive_v2
+# are both enabled; default-off and V1 databases never see these objects.
+ARCHIVE_V2_SCHEMA = """
+CREATE VIRTUAL TABLE IF NOT EXISTS archive_lines_fts USING fts5(
+    session_id UNINDEXED,
+    ordinal UNINDEXED,
+    line_no UNINDEXED,
+    ref UNINDEXED,
+    kind UNINDEXED,
+    line,
+    tokenize='unicode61'
+);
+"""
+
 TERMINAL = {
     "task": {"done", "cancelled"},
     "constraint": {"superseded", "revoked"},
@@ -192,21 +206,27 @@ def _key(text: str, limit: int = 8) -> str:
 
 class ConversationMemory:
     def __init__(self, path: str | Path = ":memory:", classifier=None,
-                 neural_embedder=None, memory_engine: bool = False):
+                 neural_embedder=None, memory_engine: bool = False,
+                 archive_v2: bool = False):
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.classifier = classifier
         self.neural_embedder = neural_embedder
         self.memory_engine = bool(memory_engine)
+        self.archive_v2 = bool(self.memory_engine and archive_v2)
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         if self.memory_engine:
             self.db.executescript(ARCHIVE_SCHEMA)
+        if self.archive_v2:
+            self.db.executescript(ARCHIVE_V2_SCHEMA)
         self.db.commit()
         if self.memory_engine:
             self._backfill_archive()
+        if self.archive_v2:
+            self._backfill_archive_lines()
 
     def set_neural_embedder(self, embedder) -> None:
         """Install an embedder exposing ``embed(list[str]) -> tensor``."""
@@ -246,7 +266,48 @@ class ConversationMemory:
             " VALUES (?,?,?,?,?,?,?,?,?,?)",
             (session_id, int(ordinal), ref, digest, kind, stored_label,
              line_count, len(text), text, str(event_id or "")))
+        if self.archive_v2:
+            self._index_archive_lines(
+                session_id, int(ordinal), ref, kind, text)
         return ref
+
+    def _index_archive_lines(self, session_id: str, ordinal: int, ref: str,
+                             kind: str, text: str) -> None:
+        if not self.archive_v2:
+            return
+        for line_no, line in enumerate(str(text).splitlines(), 1):
+            self.db.execute(
+                "INSERT INTO archive_lines_fts(session_id, ordinal, line_no,"
+                " ref, kind, line) VALUES (?,?,?,?,?,?)",
+                (session_id, int(ordinal), int(line_no), str(ref),
+                 str(kind), str(line)))
+
+    def _backfill_archive_lines(self) -> None:
+        """Build the V2 line index for pre-existing archive entries once."""
+        if not self.archive_v2:
+            return
+        indexed: set[tuple[str, int]] = set()
+        for row in self.db.execute(
+                "SELECT DISTINCT session_id, ordinal FROM archive_lines_fts"):
+            indexed.add((str(row[0]), int(row[1])))
+        inserted = False
+        rows = self.db.execute(
+            "SELECT session_id, ordinal, ref, kind, text"
+            " FROM archive_entries ORDER BY session_id ASC, ordinal ASC"
+        ).fetchall()
+        for row in rows:
+            key = (str(row["session_id"]), int(row["ordinal"]))
+            if key in indexed:
+                continue
+            lines = str(row["text"]).splitlines()
+            if not lines:
+                continue
+            self._index_archive_lines(
+                key[0], key[1], row["ref"], row["kind"], row["text"])
+            indexed.add(key)
+            inserted = True
+        if inserted:
+            self.db.commit()
 
     def _backfill_archive(self) -> None:
         """Archive pre-existing events once when the engine is enabled."""
@@ -308,10 +369,139 @@ class ConversationMemory:
         return (f"- [archive:{entry['ref']}] {label} "
                 f"{entry['line_count']} lines {entry['chars']} chars")
 
+    @staticmethod
+    def _fts_query(query: str) -> str:
+        """Sanitize query tokens into a safe, parameterized FTS5 OR query."""
+        tokens: list[str] = []
+        for token in _tokens(str(query or "")):
+            if token and token not in tokens:
+                tokens.append(token)
+        return " OR ".join('"' + token.replace('"', '""') + '"'
+                           for token in tokens)
+
+    def _best_archive_line_fts(self, session_id: str, query: str, *,
+                               kinds: tuple[str, ...] | None = None):
+        if not self.archive_v2:
+            return None
+        match = self._fts_query(query)
+        if not match:
+            return None
+        sql = (
+            "SELECT archive_lines_fts.ordinal AS ordinal,"
+            " archive_lines_fts.line_no AS line_no,"
+            " archive_lines_fts.ref AS ref,"
+            " archive_lines_fts.kind AS kind,"
+            " archive_entries.text AS text"
+            " FROM archive_lines_fts"
+            " JOIN archive_entries"
+            " ON archive_entries.session_id = archive_lines_fts.session_id"
+            " AND archive_entries.ordinal = archive_lines_fts.ordinal"
+            " WHERE archive_lines_fts MATCH ?"
+            " AND archive_lines_fts.session_id = ?")
+        params: list = [match, session_id]
+        if kinds:
+            sql += (" AND archive_lines_fts.kind IN (%s)"
+                    % ",".join("?" * len(kinds)))
+            params.extend(kinds)
+        sql += (
+            " ORDER BY bm25(archive_lines_fts) ASC,"
+            " archive_lines_fts.ordinal ASC,"
+            " archive_lines_fts.line_no ASC LIMIT 1")
+        try:
+            row = self.db.execute(sql, params).fetchone()
+        except sqlite3.Error:
+            return None
+        if row is None:
+            return None
+        entry = {
+            "session_id": session_id,
+            "ordinal": int(row["ordinal"]),
+            "ref": str(row["ref"]),
+            "kind": str(row["kind"]),
+            "text": str(row["text"]),
+        }
+        lines = str(row["text"]).splitlines()
+        if not lines:
+            return None
+        line_index = max(0, min(len(lines) - 1, int(row["line_no"]) - 1))
+        return entry, lines, line_index
+
+    def _message_note_candidates(self, session_id: str, query: str,
+                                 limit: int = 2) -> list[dict]:
+        """Deterministic message archive notes for a query (archive_v2 only)."""
+        if not self.archive_v2:
+            return []
+        tokens = list(dict.fromkeys(_tokens(str(query or ""))))
+        if len(tokens) < 2:
+            return []
+        match = self._fts_query(query)
+        if not match:
+            return []
+        token_set = set(tokens)
+        sql = (
+            "SELECT archive_lines_fts.ordinal AS ordinal,"
+            " archive_lines_fts.ref AS ref,"
+            " archive_lines_fts.kind AS kind,"
+            " archive_lines_fts.line AS line,"
+            " archive_entries.text AS text"
+            " FROM archive_lines_fts"
+            " JOIN archive_entries"
+            " ON archive_entries.session_id = archive_lines_fts.session_id"
+            " AND archive_entries.ordinal = archive_lines_fts.ordinal"
+            " WHERE archive_lines_fts MATCH ?"
+            " AND archive_lines_fts.session_id = ?"
+            " AND archive_lines_fts.kind IN"
+            " ('user','assistant','system','message')"
+            " ORDER BY bm25(archive_lines_fts) ASC,"
+            " archive_lines_fts.ordinal ASC,"
+            " archive_lines_fts.line_no ASC")
+        try:
+            rows = self.db.execute(sql, [match, session_id]).fetchall()
+        except sqlite3.Error:
+            return []
+        seen: set[int] = set()
+        out: list[dict] = []
+        for row in rows:
+            ordinal = int(row["ordinal"])
+            if ordinal in seen:
+                continue
+            line = str(row["line"])
+            matched = len(token_set & set(_tokens(line)))
+            if matched < 2:
+                continue
+            if not line.strip():
+                continue
+            seen.add(ordinal)
+            out.append({
+                "ordinal": ordinal,
+                "ref": str(row["ref"]),
+                "kind": str(row["kind"]),
+                "line": line,
+                "text": str(row["text"]),
+            })
+            if len(out) >= limit:
+                break
+        out.sort(key=lambda item: (item["ordinal"], item["ref"]))
+        return out
+
+    @staticmethod
+    def _message_archive_note(entry: dict) -> str:
+        kind = str(entry.get("kind") or "message")
+        line = str(entry.get("line") or "")
+        if not line:
+            text_lines = str(entry.get("text") or "").splitlines()
+            line = text_lines[0] if text_lines else ""
+        snippet = line.strip()[:240]
+        return f"- [archive:{entry['ref']}] {kind}: {snippet}"
+
     def _best_archive_line(self, session_id: str, query: str, *,
                            tool_only: bool = False):
         if not self.memory_engine:
             return None
+        if self.archive_v2:
+            kinds = ("tool",) if tool_only else None
+            return self._best_archive_line_fts(
+                session_id, query, kinds=kinds)
         query_tokens = list(dict.fromkeys(_tokens(str(query or ""))))
         if not query_tokens:
             return None
@@ -1007,6 +1197,9 @@ class ConversationMemory:
             and not self._is_tool_archive_record(row)
         ]
         archive_rows = self._archive_rows(session_id, tool_only=True)
+        message_entries = (
+            self._message_note_candidates(session_id, query)
+            if self.archive_v2 and query else [])
 
         lines: list[str] = []
 
@@ -1032,7 +1225,28 @@ class ConversationMemory:
                 lines.append(f"- {cluster['name']}: {cluster['summary']}")
             lines.append("")
         block("RELEVANT", relevant)
-        if archive_rows:
+        if self.archive_v2:
+            note_items: list[tuple[int, str, str]] = []
+            for entry in archive_rows:
+                note_items.append((int(entry["ordinal"]), str(entry["ref"]),
+                                   self._archive_note(entry)))
+            for entry in message_entries:
+                note_items.append((int(entry["ordinal"]), str(entry["ref"]),
+                                   self._message_archive_note(entry)))
+            note_items.sort(key=lambda item: (item[0], item[1]))
+            archive_note_lines: list[str] = []
+            used_chars = 0
+            for _, _, note_line in note_items:
+                extra = len(note_line) + (1 if archive_note_lines else 0)
+                if used_chars + extra > 590:
+                    continue
+                archive_note_lines.append(note_line)
+                used_chars += extra
+            if archive_note_lines:
+                lines.append("ARCHIVE")
+                lines.extend(archive_note_lines)
+                lines.append("")
+        elif archive_rows:
             lines.append("ARCHIVE")
             for entry in archive_rows:
                 lines.append(self._archive_note(entry))
@@ -1064,7 +1278,10 @@ class ConversationMemory:
             row for row in self._active_rows(session_id, "fact", ("active",))
             if not self._is_tool_archive_record(row)
         ]
-        archive_rows = self._archive_rows(session_id, tool_only=True)
+        if self.archive_v2:
+            archive_rows = self._archive_rows(session_id, tool_only=False)
+        else:
+            archive_rows = self._archive_rows(session_id, tool_only=True)
         archive_refs: list[str] = []
         lines: list[str] = []
 
@@ -1091,7 +1308,11 @@ class ConversationMemory:
         if archive_rows:
             lines.append("ARCHIVE")
             for entry in archive_rows:
-                lines.append(self._archive_note(entry))
+                if self.archive_v2 and str(entry.get("kind") or "") in (
+                        "user", "assistant", "system", "message"):
+                    lines.append(self._message_archive_note(entry))
+                else:
+                    lines.append(self._archive_note(entry))
                 ref = str(entry["ref"])
                 if ref not in archive_refs:
                     archive_refs.append(ref)
