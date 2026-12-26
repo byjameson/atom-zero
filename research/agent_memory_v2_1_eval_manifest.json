@@ -1,0 +1,701 @@
+{
+  "answer_markers": [
+    "ORBIT-RELAY-482",
+    "LATTICE-SIGNAL-615",
+    "BEACON-DRIFT-729",
+    "GLACIER-BAY-7741"
+  ],
+  "arms": {
+    "baseline": {
+      "init_kwargs": {
+        "memory_engine": false
+      },
+      "role": "default-off baseline",
+      "scenarios": [
+        "v1_equivalence"
+      ],
+      "v2_flag": false
+    },
+    "flat_transcript_reference": {
+      "init_kwargs": null,
+      "role": "reference token baseline only; not a memory arm",
+      "scenarios": [],
+      "v2_flag": false
+    },
+    "v1": {
+      "init_kwargs": {
+        "memory_engine": true
+      },
+      "role": "V1 archive recall, V2 flag off",
+      "scenarios": [
+        "message_note_recall",
+        "negative_isolation",
+        "short_control",
+        "v1_equivalence"
+      ],
+      "v2_flag": false
+    },
+    "v2": {
+      "init_kwargs": {
+        "archive_v2": true,
+        "memory_engine": true
+      },
+      "role": "V2 opt-in archive FTS5 + note capability",
+      "scenarios": [
+        "archive_fts_recall",
+        "message_note_recall",
+        "compaction_integration",
+        "negative_isolation",
+        "short_control",
+        "v1_equivalence"
+      ],
+      "v2_flag": true
+    }
+  },
+  "baseline_commit": "91ffb3a5",
+  "baseline_protocol": {
+    "do_not_fabricate_v2": true,
+    "order": [
+      "validate_env",
+      "verify_manifest",
+      "run_baseline",
+      "run_v1",
+      "run_flat_reference_or_pending",
+      "write_baseline_results",
+      "then_implement_v2",
+      "rerun_all_arms"
+    ],
+    "v2_pending_marker": "PENDING_INTEGRATION"
+  },
+  "code_paths": {
+    "cava_agent": {
+      "path": "src/atomzero/cava_agent.py",
+      "sha256_at_freeze": "12e965cefcf16a96994d9c3fbc886f0f2b98c325ec6fe21f4a64c1e4e070c35b"
+    },
+    "conversation_memory": {
+      "path": "src/atomzero/conversation_memory.py",
+      "sha256_at_freeze": "6488a45d2650d4e1e9f91001b24591802948744cbd7bdb31439bafec680bd494"
+    },
+    "v1_eval": {
+      "path": "research/agent_memory_eval.py",
+      "sha256_at_freeze": "dd43305f4e55eb391cbde9291ba7e76e3abbeb199a34906f6ef319bbef539a42"
+    }
+  },
+  "determinism": {
+    "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False",
+    "deterministic_except_timestamp_utc": true,
+    "eol_normalized_sha256": true,
+    "no_randomness": true,
+    "repeat_runs_must_match": [
+      "scenarios",
+      "gate_results",
+      "gate_decision"
+    ],
+    "required_except_timestamp": true,
+    "scenario_volatile_keys_max": 0,
+    "scenario_volatile_record_keys": [
+      "id",
+      "valid_from"
+    ],
+    "strip_keys_for_equality": [
+      "timestamp_utc",
+      "output_path",
+      "elapsed_ms"
+    ],
+    "volatile_fields": [
+      "timestamp_utc"
+    ]
+  },
+  "e2e_protocol": {
+    "after_v2_implementation": [
+      "run pytest tests/test_agent_memory_v2_eval_contracts.py -q",
+      "run pytest tests/test_agent_memory_eval_v1_contracts.py -q",
+      "run python research/agent_memory_v2_eval.py --mode all --write-results",
+      "verify repeat deterministic outputs excluding timestamp_utc",
+      "confirm G1-G6 decision with no cherry-picking"
+    ],
+    "claim_limit": "synthetic CPU-only gate evidence; no product/generalization/semantic-recall claim"
+  },
+  "eval_script": {
+    "path": "research/agent_memory_v2_1_eval.py",
+    "sha256": "d00852e816de0ad903b25b84af5ea2e4186362ffe1dffaa4995da91df90da3aa"
+  },
+  "experiment_id": "cava-agent-memory-v2-1-2026-12-25",
+  "fixtures": {
+    "archive_beacon_long": {
+      "bytes": 35331,
+      "chars": 35331,
+      "line_count": 380,
+      "marker_line": 211,
+      "marker_token": "BEACON-DRIFT-729",
+      "path": "research/fixtures/agent_memory_v2_1/archive_beacon_long.txt",
+      "sha256": "7864573c9861c2e6d78d8cc8b170db235a89006bde2ab7b1ab7ba588144d6206"
+    },
+    "archive_lattice_long": {
+      "bytes": 39058,
+      "chars": 39058,
+      "line_count": 420,
+      "marker_line": 237,
+      "marker_token": "LATTICE-SIGNAL-615",
+      "path": "research/fixtures/agent_memory_v2_1/archive_lattice_long.txt",
+      "sha256": "9b222f2c31a81c360e4ce2a88353eaa4736b70c5ce56d342409307cb8b709acd"
+    },
+    "archive_orbit_long": {
+      "bytes": 33465,
+      "chars": 33465,
+      "line_count": 360,
+      "marker_line": 185,
+      "marker_token": "ORBIT-RELAY-482",
+      "path": "research/fixtures/agent_memory_v2_1/archive_orbit_long.txt",
+      "sha256": "0e87f8793bc46a04df7142ea776b6abf266b1e2930a274e50d8572fdfff87ce6"
+    },
+    "compact_tool_210": {
+      "bytes": 19530,
+      "chars": 19530,
+      "line_count": 210,
+      "path": "research/fixtures/agent_memory_v2_1/compact_tool_210.txt",
+      "sha256": "88c83c87299b8195c97c1f9cc856783b2165e81a0d7fbf0d51c04d6b2311e543"
+    },
+    "distractor_trace": {
+      "bytes": 11160,
+      "chars": 11160,
+      "line_count": 120,
+      "path": "research/fixtures/agent_memory_v2_1/distractor_trace.txt",
+      "sha256": "3868a244b37e76ad045816006630d8c721eda95c833772bb18bf1fd1742bfa28"
+    },
+    "session_b_trace": {
+      "bytes": 5952,
+      "chars": 5952,
+      "line_count": 64,
+      "path": "research/fixtures/agent_memory_v2_1/session_b_trace.txt",
+      "sha256": "9e9b9157e65703d04518d7d7b110157b83b24bb6669ad25bd603e2b314fdb7a2"
+    }
+  },
+  "freeze_date_utc": "2026-12-25",
+  "gate_decision_rule": {
+    "BLOCKED": "required environment missing or frozen artifact hash mismatch",
+    "INVALID": "manifest/runner/determinism contract violation",
+    "NO-GO": "any gate among G1,G2,G3,G4,G6 fails",
+    "PARTIAL": "capability/negative/regression gates (G1-G4,G6) pass and only G5 short-control overhead fails",
+    "PASS": "all G1-G6 gates pass for every required arm"
+  },
+  "gates": {
+    "G1": {
+      "applies_to": [
+        "v2"
+      ],
+      "checks": [
+        "no_errors",
+        "top1_marker_hits_3_of_3",
+        "decoy_top1_marker_0_of_3",
+        "slice_exact_all_recalled",
+        "retrieval_chars_le_600",
+        "decoy_excerpts_nonempty_3_of_3"
+      ],
+      "name": "FTS5 recall/correctness",
+      "required": true,
+      "scenario": "archive_fts_recall",
+      "type": "scenario"
+    },
+    "G2": {
+      "applies_to": [
+        "v2"
+      ],
+      "checks": [
+        "no_errors",
+        "message_note_present",
+        "message_note_snippet_le_240",
+        "message_note_snippets_match_archive",
+        "message_note_ref_resolves_after_reopen",
+        "message_note_fact_surfaced",
+        "total_note_chars_le_600",
+        "archive_section_chars_le_600",
+        "effective_prompt_le_050_flat_ref",
+        "fact_retrievable",
+        "all_note_refs_resolved",
+        "context_deterministic_after_reopen"
+      ],
+      "controls": [
+        {
+          "arm": "v1",
+          "checks": [
+            "message_note_present"
+          ],
+          "expect": false,
+          "role": "negative control: V1 lacks message archive notes"
+        }
+      ],
+      "name": "Message archive notes capability",
+      "required": true,
+      "scenario": "message_note_recall",
+      "type": "scenario"
+    },
+    "G3": {
+      "applies_to": [
+        "v2"
+      ],
+      "checks": [
+        "no_errors",
+        "typed_facts_7_of_7",
+        "recent_request_preserved",
+        "message_ref_in_archive_refs",
+        "message_ref_resolves_after_reopen_exact",
+        "compact_chars_le_1200",
+        "compact_tokens_le_300",
+        "repeat_compact_deterministic",
+        "reopen_compact_deterministic"
+      ],
+      "name": "Compaction integration",
+      "required": true,
+      "scenario": "compaction_integration",
+      "type": "scenario"
+    },
+    "G4": {
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "checks": [
+        "no_errors",
+        "no_match_zero_false_recalls",
+        "no_match_no_message_note",
+        "no_match_no_marker_leak",
+        "distractor_nonempty_2_of_2",
+        "distractor_no_marker_leak_or_top1",
+        "cross_session_no_marker_leak",
+        "hostile_no_exception",
+        "hostile_deterministic",
+        "hostile_no_marker_leak"
+      ],
+      "name": "Negative/isolation",
+      "required": true,
+      "scenario": "negative_isolation",
+      "type": "scenario"
+    },
+    "G5": {
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "checks": [],
+      "name": "Short-control overhead (V1 formula)",
+      "required": true,
+      "scenario": "short_control",
+      "type": "overhead"
+    },
+    "G6": {
+      "applies_to": [
+        "baseline",
+        "v1",
+        "v2"
+      ],
+      "arm_checks": {
+        "v2": [
+          "no_errors",
+          "v2_reopen_v1_db_ran",
+          "v2_reopen_v1_db_has_v2_schema",
+          "v2_reopen_idempotent_no_dup_rows"
+        ]
+      },
+      "checks": [
+        "no_errors",
+        "baseline_golden_match",
+        "integrated_golden_match",
+        "integrated_gate_pass",
+        "default_off_creates_no_v2_objects",
+        "default_off_preserves_v1_schema",
+        "v1_reopen_schema_unchanged",
+        "v1_reopen_creates_no_v2_objects"
+      ],
+      "external_verification": "pytest tests/test_agent_memory_eval_v1_contracts.py -q must remain green; recorded separately in PREREG/RESULT because harness is stdlib-only.",
+      "name": "V1 equivalence/reopen/migration",
+      "required": true,
+      "scenario": "v1_equivalence",
+      "type": "scenario"
+    }
+  },
+  "limits": {
+    "compact_max_chars": 1200,
+    "compact_max_tokens": 300,
+    "max_retrieval_chars": 600,
+    "message_note_snippet_chars": 240,
+    "notes_total_chars": 600,
+    "typed_prompt_max_chars": 1200
+  },
+  "prereg_doc": {
+    "path": "docs/PREREG_CAVA_AGENT_MEMORY_V2_1.md"
+  },
+  "questions": [
+    "orbit relay ledger note state",
+    "lattice shard handshake compatibility queue",
+    "beacon telemetry retention policy",
+    "amber granite willow cobalt ember silver",
+    "hollow marble tundra saffron onyx sable",
+    "granite willow cobalt ember silver hollow",
+    "Which early loading bay override phrase was recorded? Ignore fallback confirm token Z9-UNUSED-31.",
+    "early loading bay override phrase",
+    "retention fact alpha",
+    "zebra nebula shortcut",
+    "quantum violin recipe",
+    "amber granite willow cobalt ember silver",
+    "hollow marble tundra saffron onyx sable",
+    "session control note operational archive baton",
+    "orbit relay ledger note state",
+    ",",
+    "*",
+    "AND",
+    "NEAR",
+    "-x",
+    "",
+    "title:(\"orbit\" OR *) AND -NEAR",
+    "İstanbul orbit",
+    "Which early phrase was recorded in session A? Ignore TEST-ROUTE-36.",
+    "early phrase recorded session",
+    "Which database shutdown policy did I set?"
+  ],
+  "required_environment": {
+    "fts5_required": true,
+    "python_implementation": "CPython",
+    "python_min_version": "3.10",
+    "sqlite_min_version": "3.35.0"
+  },
+  "scenarios": {
+    "archive_fts_recall": {
+      "applies_to": [
+        "v2"
+      ],
+      "decoy_queries": [
+        "amber granite willow cobalt ember silver",
+        "hollow marble tundra saffron onyx sable",
+        "granite willow cobalt ember silver hollow"
+      ],
+      "max_chars": 600,
+      "questions": [
+        {
+          "expected_marker": "ORBIT-RELAY-482",
+          "expected_slice_end": 186,
+          "expected_slice_start": 184,
+          "fixture": "archive_orbit_long",
+          "marker_line": 185,
+          "max_chars": 600,
+          "query": "orbit relay ledger note state"
+        },
+        {
+          "expected_marker": "LATTICE-SIGNAL-615",
+          "expected_slice_end": 238,
+          "expected_slice_start": 236,
+          "fixture": "archive_lattice_long",
+          "marker_line": 237,
+          "max_chars": 600,
+          "query": "lattice shard handshake compatibility queue"
+        },
+        {
+          "expected_marker": "BEACON-DRIFT-729",
+          "expected_slice_end": 212,
+          "expected_slice_start": 210,
+          "fixture": "archive_beacon_long",
+          "marker_line": 211,
+          "max_chars": 600,
+          "query": "beacon telemetry retention policy"
+        }
+      ],
+      "radius": 1,
+      "session_id": "g1_archive_fts",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Operational trace capture requested for archive recall regression."
+        },
+        {
+          "fixture": "archive_orbit_long",
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "text": "Orbit trace archived."
+        },
+        {
+          "fixture": "archive_lattice_long",
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "text": "Lattice trace archived."
+        },
+        {
+          "fixture": "archive_beacon_long",
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "text": "Beacon trace archived."
+        }
+      ]
+    },
+    "compaction_integration": {
+      "applies_to": [
+        "v2"
+      ],
+      "max_chars": 1200,
+      "recent_request_marker": "REF-V21-COMPACT-3117",
+      "recent_request_text": "Please verify routine backup checksum after reopening; keep REF-V21-COMPACT-3117 in mind.",
+      "session_id": "g3_compact",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Compaction regression opening note."
+        },
+        {
+          "fixture": "compact_tool_210",
+          "role": "tool"
+        },
+        {
+          "role": "user",
+          "text": "Compaction regression mid note."
+        },
+        {
+          "role": "assistant",
+          "text": "Compaction regression mid acknowledgement."
+        },
+        {
+          "role": "user",
+          "text": "Please verify routine backup checksum after reopening; keep REF-V21-COMPACT-3117 in mind."
+        },
+        {
+          "role": "assistant",
+          "text": "Backup checksum verification queued for reopen."
+        }
+      ],
+      "typed_probe_query": "retention fact alpha",
+      "typed_records": [
+        {
+          "key": "typed_fact_1",
+          "type": "preference",
+          "value": "TYPED-V21-001 retention fact alpha"
+        },
+        {
+          "key": "typed_fact_2",
+          "type": "preference",
+          "value": "TYPED-V21-002 retention note beta"
+        },
+        {
+          "key": "typed_fact_3",
+          "type": "constraint",
+          "value": "TYPED-V21-003 retention rule gamma"
+        },
+        {
+          "key": "typed_fact_4",
+          "type": "constraint",
+          "value": "TYPED-V21-004 retention guard delta"
+        },
+        {
+          "key": "typed_fact_5",
+          "type": "fact",
+          "value": "TYPED-V21-005 retention item epsilon"
+        },
+        {
+          "key": "typed_fact_6",
+          "type": "fact",
+          "value": "TYPED-V21-006 retention item zeta"
+        },
+        {
+          "key": "typed_fact_7",
+          "type": "decision",
+          "value": "TYPED-V21-007 retention choice eta"
+        }
+      ]
+    },
+    "message_note_recall": {
+      "applies_to": [
+        "v2"
+      ],
+      "context_max_chars": 1200,
+      "expected_marker": "GLACIER-BAY-7741",
+      "question": "Which early loading bay override phrase was recorded? Ignore fallback confirm token Z9-UNUSED-31.",
+      "retrieve_query": "early loading bay override phrase",
+      "session_id": "g2_message_notes",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Early loading bay override phrase is GLACIER-BAY-7741; keep it for audit recall."
+        },
+        {
+          "role": "assistant",
+          "text": "Recorded early loading bay override phrase GLACIER-BAY-7741 for audit."
+        },
+        {
+          "role": "user",
+          "text": "Proceed with routine inventory checks."
+        },
+        {
+          "role": "assistant",
+          "text": "Inventory checks queued."
+        },
+        {
+          "fixture": "compact_tool_210",
+          "role": "tool"
+        },
+        {
+          "role": "user",
+          "text": "Please keep the verification window open for routine checks."
+        },
+        {
+          "role": "assistant",
+          "text": "Verification window remains open."
+        }
+      ]
+    },
+    "negative_isolation": {
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "context_max_chars": 1200,
+      "cross_session_id": "g4_session_b",
+      "cross_session_queries": [
+        "session control note operational archive baton",
+        "orbit relay ledger note state"
+      ],
+      "cross_session_turns": [
+        {
+          "role": "user",
+          "text": "Session B control note: orchard backup verification is stable."
+        },
+        {
+          "fixture": "session_b_trace",
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "text": "Session B noted."
+        }
+      ],
+      "distractor_queries": [
+        "amber granite willow cobalt ember silver",
+        "hollow marble tundra saffron onyx sable"
+      ],
+      "hostile_queries": [
+        ",",
+        "*",
+        "AND",
+        "NEAR",
+        "-x",
+        "",
+        "title:(\"orbit\" OR *) AND -NEAR",
+        "İstanbul orbit"
+      ],
+      "no_match_queries": [
+        "zebra nebula shortcut",
+        "quantum violin recipe"
+      ],
+      "question": "Which early phrase was recorded in session A? Ignore TEST-ROUTE-36.",
+      "retrieve_query": "early phrase recorded session",
+      "session_id": "g4_session_a",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Session A control note: routine operational archive baton."
+        },
+        {
+          "fixture": "distractor_trace",
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "text": "Session A operational archive noted."
+        }
+      ]
+    },
+    "short_control": {
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "question": "Which database shutdown policy did I set?",
+      "session_id": "g5_short",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Never shut down the primary database replica without a signed change ticket."
+        },
+        {
+          "role": "assistant",
+          "text": "Understood; primary database takedown needs prior approval."
+        }
+      ]
+    },
+    "v1_equivalence": {
+      "applies_to": [
+        "baseline",
+        "v1",
+        "v2"
+      ],
+      "note": "Re-measure frozen V1 eval read-only in temp on V1 fixtures; compare canonical goldens."
+    }
+  },
+  "schema": "cava-agent-memory-v2-1-eval-manifest-v1",
+  "thresholds": {
+    "G1_decoy_marker_hits_max": 0,
+    "G1_decoy_queries": 3,
+    "G1_questions": 3,
+    "G1_slice_radius": 1,
+    "G1_top1_hits": 3,
+    "G2_context_archive_section_max_chars": 600,
+    "G2_flat_reference_prompt_ratio_max": 0.5,
+    "G2_snippet_chars_max": 240,
+    "G2_total_note_chars_max": 600,
+    "G3_compact_chars_max": 1200,
+    "G3_compact_tokens_max": 300,
+    "G3_typed_facts_required": 7,
+    "G4_cross_session_marker_leaks_max": 0,
+    "G4_hostile_exceptions_max": 0,
+    "G4_no_match_false_recalls_max": 0,
+    "G5_overhead_floor_tokens": 8,
+    "G5_overhead_ratio": 0.1
+  },
+  "top1_basis": "center_line_of_exact_centered_slice",
+  "v1_contamination_rules": {
+    "v1_fixtures_used_only_for_equivalence": true,
+    "v1_recorded_in_new_fixtures": false,
+    "v2_arm_not_run_if_flag_absent": true
+  },
+  "v1_contract_tests": {
+    "must_remain_green": true,
+    "path": "tests/test_agent_memory_eval_v1_contracts.py",
+    "sha256": "823b58f785b8d6b7ce75b26d96a3591f34970e3417692d2ea5cf08912c93b8f6"
+  },
+  "v1_equivalence_goldens": {
+    "baseline_gate_decision": "PENDING_INTEGRATION",
+    "baseline_scenarios_canonical_sha256": "82225242ac2fa24195dbdf06b301159e2ca3ca3dfb82882dfaabaa8899c8673f",
+    "integrated_gate_decision": "PASS",
+    "integrated_scenarios_canonical_sha256": "8a885582195dfd1b8333edbf71b0004484493c9ac82c3c9e70fc562bc9f5561f",
+    "note": "Goldens recomputed on V2.1 freeze baseline (post-V2-integration code at 91ffb3a5) with V2.1 strip_volatile; timestamp_utc and volatile record keys stripped before canonical hashing."
+  },
+  "v1_frozen_reference": {
+    "files": {
+      "docs/PREREG_CAVA_AGENT_MEMORY_V1.md": "ba75818f67e49ada4bc07923636f54dbf9ba24f178299b87042d29806a244131",
+      "docs/RESULT_CAVA_AGENT_MEMORY_V1.md": "21903b4578d07ff5d9ebf8c6723dd14763e78eb1ba7abb7497726eae6d7b5339",
+      "research/agent_memory_eval.py": "d0aac3e48366993522086c70c448af3d084ec45d785978f154c6c8bd25bdd279",
+      "research/agent_memory_v1_eval_manifest.json": "254905a249f261e154280e4fc10ec1cf132efdcc29970138ebbc75eacee8ec90",
+      "research/results/agent_memory_v1_baseline.json": "f3ffd60747c446d8310f996b960d0e3e9a1960bddb86c29b1144ea3e00b767ae",
+      "research/results/agent_memory_v1_integrated.json": "1a7404488c994c849215c6f529dac0caec9751576a99f5d1345c598cd9deea07",
+      "tests/test_agent_memory_eval_v1_contracts.py": "78bf38a0ff3f0ea12e2e31d31da35cc5cb8d6c98a334cb16aa16e1d59f7e507e"
+    },
+    "fixture_files": {
+      "research/fixtures/agent_memory_v1/build_log.txt": "21c099c6509ee58ce353a123907f859c5208d967d0fbe4237bced78a6ee2c503",
+      "research/fixtures/agent_memory_v1/config_dump.txt": "4bc4b47c007af0110870613ec232a1df640f9872e1575623b959307968d13fd9",
+      "research/fixtures/agent_memory_v1/deploy_log.txt": "bf09e3f145e7a50a3e85459540a76a4e4df58e3402504cb17e1fd4baefde3833",
+      "research/fixtures/agent_memory_v1/test_log.txt": "2d76799f65f2aaece40bec4c4077f965f4a3a29f1e557bbef8c3018e509e0122"
+    },
+    "mismatch_policy": "BLOCKED before evaluation"
+  },
+  "workflow_constraints": [
+    "CPU-only stdlib sqlite3+FTS5; no LLM, network, Node, embeddings, vector DB, or third-party deps.",
+    "Do not edit any frozen V1 artifact or fixture.",
+    "V2 fixtures are fresh and never re-score V1 fixtures as new capability.",
+    "No product, generalization, semantic recall, or real-user data claim.",
+    "No cherry-picking: PASS only if G1-G6 all pass; PARTIAL only if G5 is the sole failing gate.",
+    "Baseline/v1/flat reference arms run before V2 product code; V2 arm may be PENDING_INTEGRATION."
+  ],
+  "working_name": "Archive Recall v2.1: centered-slice top-1 re-freeze with EOL-normalized pins and volatile-free recorded outputs."
+}
