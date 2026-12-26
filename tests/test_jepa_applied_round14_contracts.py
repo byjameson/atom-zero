@@ -307,6 +307,13 @@ def test_aux0_loss_equals_base_formula_and_aux1_restores_aux_term():
     assert pd0 == pd1
 
 
+def test_aggregate_verify_manifest_accepts_frozen_e10_manifest():
+    manifest, problems = r14agg.verify_manifest(E10_MANIFEST)
+    assert problems == []
+    assert manifest is not None
+    assert manifest["round"] == 14
+
+
 def test_seeds_30_34_models_and_run_guard_defaults():
     assert tuple(r14agg.SEEDS) == (30, 31, 32, 33, 34)
     assert tuple(r14agg.MODELS) == ("rolejepa_final", "rolece_final", "rolece_dense", "tokenlm")

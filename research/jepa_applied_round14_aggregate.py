@@ -100,8 +100,8 @@ def verify_manifest(path=None):
         problems.append(
             f"E10 manifest file sha {manifest_sha} != "
             f"{EXPECTED_MANIFEST_SHA}")
-    if data.get("round") != 13:
-        problems.append(f"E10 manifest round {data.get('round')} != 13")
+    if data.get("round") != ROUND:
+        problems.append(f"E10 manifest round {data.get('round')} != {ROUND}")
     if data.get("name") != "jepa_applied_round14_eval":
         problems.append(f"E10 manifest name {data.get('name')!r} mismatch")
     if data.get("split_version") != EXPECTED_SPLIT_VERSION:
