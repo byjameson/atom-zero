@@ -75,7 +75,7 @@ Status: FROZEN before any Round13 model training or E9 scoring. Local-only resea
   eval module; no `verify_e8_manifest` string). Frozen E9
   data/manifest/config/change/gates unchanged.
 - `python -m pytest -q tests/test_jepa_applied_round13_contracts.py` (after
-  pre-run bugfix): **14 passed in 26.07s**.
+  pre-run bugfix): **14 passed in 23.51s**.
 - E9 manifest re-verified via `write_e9_manifest`: byte-identical; file SHA
   `1859c7913243b430605e716832a85f687c0b9309a9969759c1cbc5c8e13d56a6`,
   canonical eval SHA
