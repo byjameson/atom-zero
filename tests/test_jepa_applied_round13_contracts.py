@@ -325,3 +325,35 @@ def test_missing_run_seed_hash_fails_closed_and_e9_consumed(setup):
     assert "20261232" in prereg and "27, 28, 29" in prereg
     assert "teacher_direct" in prereg and "498d084e" in prereg
     assert "12 runs" in prereg and "1 pod-hour" in prereg and "tokenizers==0.23.3" in prereg
+
+
+def test_round13_sources_only_reference_existing_eval_attributes():
+    """Regression for the aborted first live launch (stale Round12 attr name).
+
+    The first launch died in the first manifest verification with
+    ``AttributeError: module 'jepa_applied_round13_eval' has no attribute
+    'verify_e8_manifest'`` because two call sites kept the Round12 verifier
+    name. Every ``r13eval.<attr>`` reference in the Round13 sources must
+    exist on the eval module.
+    """
+    import ast
+
+    sources = (
+        ROOT / "research" / "jepa_applied_round13_skill_fallback.py",
+        ROOT / "research" / "jepa_applied_round13_aggregate.py",
+    )
+    missing = []
+    for path in sources:
+        src = path.read_text(encoding="utf-8")
+        assert "verify_e8_manifest" not in src
+        tree = ast.parse(src)
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Attribute)
+                    and isinstance(node.value, ast.Name)
+                    and node.value.id == "r13eval"
+                    and not hasattr(r13eval, node.attr)):
+                missing.append(f"{path.name}:{node.lineno}: r13eval.{node.attr}")
+    assert not missing, f"stale r13eval attribute references: {missing}"
+    assert callable(getattr(r13eval, "verify_e9_manifest", None))
+    assert "verify_e9_manifest" in sources[0].read_text(encoding="utf-8")
+    assert "verify_e9_manifest" in sources[1].read_text(encoding="utf-8")

@@ -35,10 +35,10 @@ Status: FROZEN before any Round13 model training or E9 scoring. Local-only resea
 - E8: `research/jepa_applied_round12_e8_prompt_hashes.json` SHA-256 `6189dba639108a1bae795c511acd8806dcbcefba996239086a831d00a63c4799`
 
 ## Round13 frozen source and test SHA-256 pins
-- `research/jepa_applied_round13_skill_fallback.py`: `202b51eee2143ba629948dde169cd6fd142808e037e0196ddcfc320b0ff985ae`
+- `research/jepa_applied_round13_skill_fallback.py`: `2f4c33006de2a30ff122ff983bfddcd11b47fbd0c3f01a221d871374d4f019a9`
 - `research/jepa_applied_round13_eval.py`: `8e1302790b098f06c46bb35087ef6f2db11b85c12dd3ff6be5ad5a53103cf94f`
-- `research/jepa_applied_round13_aggregate.py`: `cf49695755e2bf27b78caa13ec987a829360212d487ef0decbfa7c80e653b148`
-- `tests/test_jepa_applied_round13_contracts.py`: `31d9d438669214b84df6a25a30ed368bddb3ce49e86917fd94a9092d2b3868cf`
+- `research/jepa_applied_round13_aggregate.py`: `0c7eb1db1e9bb1664c0a0eb0d1085890fcb454e980bef2a70bb1f6a7fc86f7ab`
+- `tests/test_jepa_applied_round13_contracts.py`: `f2dce7459c57ca0017b95b0ccde683b72ec888d2940a1eb1ae029afbb89e5291`
 
 ## Runs, seeds, budget, and gates
 - Seeds: 27, 28, 29 (fresh; no Round12 seed reuse). Models: `rolejepa_final`, `rolece_final`, `rolece_dense`, `tokenlm` (4 models x 3 seeds = 12 runs only).
@@ -53,3 +53,38 @@ Status: FROZEN before any Round13 model training or E9 scoring. Local-only resea
 ## Freeze order and closure rule
 - This prereg, generator, E9 manifest, prompt-hash files, implementation, and contract tests are committed in a freeze commit before any model training or E9 scoring.
 - After scoring, E9 is marked consumed; result must be recorded without retuning. Fail-closed on any missing run/seed/hash.
+
+
+## Preparation verification (before any final run)
+
+- `python -m py_compile` on eval/skill_fallback/aggregate/contracts: ok.
+- First live launch (2026-12-26 01:29:11 UTC, pod `atomzero-jepa13` on
+  swift-raven-8e) failed after 2.5 s during the first `rolece_dense` seed27
+  manifest verification with `AttributeError: module
+  'jepa_applied_round13_eval' has no attribute 'verify_e8_manifest'`: two call
+  sites still used the Round12 verifier name
+  (`jepa_applied_round13_skill_fallback.py` line 678 and
+  `jepa_applied_round13_aggregate.py` line 489); the contract tests did not
+  exercise those call paths. No training step completed, no run JSON/model/eval
+  result was produced and E9 was never scored or consumed. The pod was kept
+  alive for relaunch (not destroyed; $1.90 spent, 7.6 h uptime as of 09:06 UTC).
+- Pre-run bugfix: both call sites renamed `verify_e8_manifest` ->
+  `verify_e9_manifest`; added regression test
+  `test_round13_sources_only_reference_existing_eval_attributes` (AST scan:
+  every `r13eval.<attr>` reference in the Round13 sources must exist on the
+  eval module; no `verify_e8_manifest` string). Frozen E9
+  data/manifest/config/change/gates unchanged.
+- `python -m pytest -q tests/test_jepa_applied_round13_contracts.py` (after
+  pre-run bugfix): **14 passed in 26.07s**.
+- E9 manifest re-verified via `write_e9_manifest`: byte-identical; file SHA
+  `1859c7913243b430605e716832a85f687c0b9309a9969759c1cbc5c8e13d56a6`,
+  canonical eval SHA
+  `f8f0bdc2052a3d0df0a42cea709f734385eaf5369b0d9d981f6ec88bd577b706`;
+  deterministic checks 0/720 handled, 0/720 route mismatches; all overlaps 0
+  (source/aug/legacy/E1-E8) and internal prompt/id unique.
+- Parameter counts via Round13 wrapper: `rolece_dense` 1,725,952;
+  `rolejepa_final` 1,725,952; `rolece_final` 1,725,952; `tokenlm` 1,330,304;
+  predictor params 0 (no `jepa_predictor` module).
+- No Round13 training run completed and no Round13/E9 frozen-eval scoring was
+  performed in preparation or during the aborted 01:29 UTC launch (2.5 s
+  failure before any completed training step/eval).

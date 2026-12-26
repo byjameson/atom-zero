@@ -486,7 +486,7 @@ def main(argv=None) -> int:
     eval_by_family = None
     if not problems:
         try:
-            provenance = r13eval.verify_e8_manifest(
+            provenance = r13eval.verify_e9_manifest(
                 manifest, Path(args.data_dir),
                 expected_manifest_sha=EXPECTED_MANIFEST_SHA,
                 expected_canonical_sha=EXPECTED_EVAL_SHA)

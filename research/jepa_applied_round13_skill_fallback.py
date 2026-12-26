@@ -675,7 +675,7 @@ def main(argv=None) -> int:
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SystemExit(f"unreadable E9 eval manifest: {exc}")
     try:
-        provenance = r13eval.verify_e8_manifest(
+        provenance = r13eval.verify_e9_manifest(
             manifest, data_dir, tokenizer=tokenizer,
             expected_manifest_sha=EXPECTED_E9_MANIFEST_SHA,
             expected_canonical_sha=EXPECTED_E9_CANONICAL_SHA)
