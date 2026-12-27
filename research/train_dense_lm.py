@@ -27,6 +27,7 @@ import torch
 import torch.distributed as dist
 import torch.utils.checkpoint
 
+from atomzero.muon import build_optimizer
 from atomzero.transformer import TransformerLM
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,30 @@ def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     progress = (step - warmup) / max(1, total - warmup)
     progress = min(1.0, max(0.0, progress))
     return base * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
+
+
+def optimizer_metadata(args) -> dict:
+    """Checkpoint metadata describing the optimizer configuration."""
+    config = None
+    if args.optimizer == "muon":
+        config = {
+            "muon_lr": args.muon_lr,
+            "muon_momentum": args.muon_momentum,
+            "muon_ns_steps": args.muon_ns_steps,
+            "muon_nesterov": not args.muon_no_nesterov,
+            "muon_wd": args.muon_wd,
+            "muon_scale": args.muon_scale,
+        }
+    return {"optimizer_name": args.optimizer, "optimizer_config": config}
+
+
+def check_resume_optimizer(checkpoint: dict, requested: str) -> None:
+    """Refuse to resume a run with a different optimizer than it was saved."""
+    saved = checkpoint.get("optimizer_name", "adamw")
+    if saved != requested:
+        raise SystemExit(
+            f"checkpoint optimizer {saved!r} does not match --optimizer "
+            f"{requested!r}")
 
 
 def forward_checkpointed(model, x):
@@ -154,7 +179,7 @@ def val_loss(model, data, starts, seq: int, device, limit: int = 16,
     return total / max(1, count)
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", default="data/scratch_corpus_v1/tokens.bin")
     parser.add_argument("--out", default="checkpoints/atom-zero-150m-pilot")
@@ -168,6 +193,28 @@ def main() -> int:
     parser.add_argument("--steps", type=int, default=200,
                         help="total optimizer steps for the run")
     parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--optimizer", choices=("adamw", "muon"),
+                        default="adamw",
+                        help="optimizer: adamw (default, unchanged) or muon "
+                             "(Muon on 2D hidden matrices, AdamW on the rest)")
+    parser.add_argument("--muon-lr", type=float, default=0.02,
+                        help="Muon learning rate for 2D hidden matrices "
+                             "(default 0.02, before shape scaling)")
+    parser.add_argument("--muon-momentum", type=float, default=0.95,
+                        help="Muon momentum coefficient (default 0.95)")
+    parser.add_argument("--muon-ns-steps", type=int, default=5,
+                        help="Newton-Schulz iterations per Muon update "
+                             "(default 5)")
+    parser.add_argument("--muon-wd", type=float, default=None,
+                        help="decoupled weight decay for Muon parameters "
+                             "(default: 0.1, same as AdamW)")
+    parser.add_argument("--muon-scale", choices=("standard", "rms"),
+                        default="standard",
+                        help="Muon update scaling: standard "
+                             "max(1,rows/cols)**0.5 or rms matched "
+                             "0.2*sqrt(max(rows,cols))")
+    parser.add_argument("--muon-no-nesterov", action="store_true",
+                        help="disable Nesterov momentum in Muon")
     parser.add_argument("--warmup", type=int, default=20)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--log-every", type=int, default=10)
@@ -200,9 +247,23 @@ def main() -> int:
     parser.add_argument("--total-steps", type=int, default=0,
                         help="override the total schedule length (0 = steps or "
                              "the resumed checkpoint value)")
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
     args = parser.parse_args()
     if args.init and args.resume:
         raise SystemExit("--init and --resume are mutually exclusive")
+    if args.optimizer == "muon":
+        if not 0.0 <= args.muon_momentum < 1.0:
+            raise SystemExit("--muon-momentum must be in [0, 1)")
+        if args.muon_ns_steps < 1:
+            raise SystemExit("--muon-ns-steps must be >= 1")
+        if args.muon_lr <= 0:
+            raise SystemExit("--muon-lr must be > 0")
+        if args.muon_wd is not None and args.muon_wd < 0:
+            raise SystemExit("--muon-wd must be >= 0")
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
@@ -232,9 +293,12 @@ def main() -> int:
                           max_seq=args.seq,
                           causal_sdpa=args.causal_sdpa).to(device)
     params = sum(p.numel() for p in model.parameters())
-    optimizer = torch.optim.AdamW(
-        model.parameters(), lr=args.lr, betas=(0.9, 0.95),
-        weight_decay=0.1)
+    optimizer = build_optimizer(
+        model, args.optimizer, lr=args.lr, betas=(0.9, 0.95),
+        weight_decay=0.1, muon_lr=args.muon_lr,
+        muon_momentum=args.muon_momentum, muon_ns_steps=args.muon_ns_steps,
+        muon_nesterov=not args.muon_no_nesterov,
+        muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
     scaler = torch.amp.GradScaler("cuda", enabled=True)
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -260,6 +324,7 @@ def main() -> int:
     if args.resume and (out / "model.pt").exists():
         checkpoint = torch.load(out / "model.pt", map_location=device,
                                 weights_only=False)
+        check_resume_optimizer(checkpoint, args.optimizer)
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -295,12 +360,17 @@ def main() -> int:
     if rank == 0:
         log = (out / "train_log.jsonl").open(
             "a" if start_step else "w", encoding="utf-8", newline="\n")
-        print(json.dumps({"params": params, "dim": args.dim,
-                          "layers": args.layers, "seq": args.seq,
-                          "corpus_tokens": int(len(data)),
-                          "chunks": len(sampler.train),
-                          "val_chunks": len(sampler.val),
-                          "total_steps": total_steps}), flush=True)
+        meta = optimizer_metadata(args)
+        run_config = {"params": params, "dim": args.dim,
+                      "layers": args.layers, "seq": args.seq,
+                      "corpus_tokens": int(len(data)),
+                      "chunks": len(sampler.train),
+                      "val_chunks": len(sampler.val),
+                      "total_steps": total_steps,
+                      "optimizer": meta["optimizer_name"]}
+        if meta["optimizer_config"]:
+            run_config.update(meta["optimizer_config"])
+        print(json.dumps(run_config), flush=True)
 
     def sample():
         xs, ys = [], []
@@ -330,6 +400,7 @@ def main() -> int:
             sampler_states = [sampler.state()]
             rng_states = [torch.get_rng_state()]
         if rank == 0:
+            meta = optimizer_metadata(args)
             atomic_save(out / "model.pt", {
                 "config": {"vocab": 8192, "dim": args.dim,
                            "layers": args.layers, "heads": args.heads,
@@ -337,6 +408,8 @@ def main() -> int:
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
+                "optimizer_name": meta["optimizer_name"],
+                "optimizer_config": meta["optimizer_config"],
                 "optimizer": optimizer.state_dict(),
                 "scaler": scaler.state_dict(),
                 "sampler": sampler.state(),
@@ -361,8 +434,13 @@ def main() -> int:
     step = start_step
     for step in range(start_step, total_steps):
         lr = lr_at(step, total_steps, args.lr, args.warmup)
-        for group in optimizer.param_groups:
-            group["lr"] = lr
+        if args.optimizer == "muon":
+            muon_lr = lr_at(step, total_steps, args.muon_lr, args.warmup)
+            for group in optimizer.param_groups:
+                group["lr"] = muon_lr if group.get("use_muon") else lr
+        else:
+            for group in optimizer.param_groups:
+                group["lr"] = lr
         optimizer.zero_grad(set_to_none=True)
         total_loss = 0.0
         for _ in range(args.grad_accum):
