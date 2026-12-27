@@ -7,6 +7,11 @@ and merged into mainline). **No GPU/Lium run was launched**; all evidence is
 local CPU pytest plus `py_compile`. This is an opt-in experimental architecture
 path, not a capability/ASI/RSI/Terminal-Bench or release claim.
 
+The proposed single-seed screen below is now frozen as a fail-closed,
+pre-registered package: see `docs/MODERN_DELTANET_SCREEN_PREREG.md` and
+`research/modern_deltanet_screen_config.json` (seed `20270101`; arms `dense`
+ff=3072, `modern` ff=2048, `deltanet` ff=2771, `modern_deltanet` ff=1870).
+
 Source confirmations:
 
 - Modern block: `docs/MODERN_BLOCK_UPGRADES.md` (3-seed paired PASS, mean
