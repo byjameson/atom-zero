@@ -7,6 +7,7 @@ The combined arm must leave both source arms intact:
 """
 from __future__ import annotations
 
+import copy
 import importlib.util
 from pathlib import Path
 
@@ -398,10 +399,13 @@ def test_combined_forward_backward_step_and_checkpoint_roundtrip(
         loaded["config"], model_b.config_dict()) == []
     baseline_cfg = TransformerLM(
         64, 32, 2, 4, 48, max_seq=16).config_dict()
+    expected_mismatch = {
+        "rope", "rmsnorm", "swiglu", "qk_norm",
+        "value_residual", "gated_attn"}
+    if causal_sdpa:
+        expected_mismatch.add("causal_sdpa")
     assert set(trainer.architecture_mismatch(
-        loaded["config"], baseline_cfg)) == {
-            "rope", "rmsnorm", "swiglu", "qk_norm",
-            "value_residual", "gated_attn"}
+        loaded["config"], baseline_cfg)) == expected_mismatch
 
     model_b = transformer_from_config(loaded["config"])
     assert model_b.config_dict() == model_a.config_dict()
@@ -438,7 +442,7 @@ def test_legacy_and_single_arm_checkpoint_compatibility() -> None:
     assert modern.config_dict() == modern_cfg
     assert set(trainer.architecture_mismatch(
         legacy_cfg, modern.config_dict())) == {
-            "rope", "rmsnorm", "swiglu", "qk_norm",
+            "ff", "rope", "rmsnorm", "swiglu", "qk_norm",
             "value_residual", "gated_attn"}
 
     # Old checkpoints without optimizer metadata default to AdamW.
@@ -492,3 +496,183 @@ def test_combined_cpu_smoke_train_few_steps() -> None:
         if name in ("blocks.0.attn.in_proj_weight", "blocks.0.mlp.up_proj.weight",
                     "tok.weight", "blocks.1.value_gate", "ln.weight"):
             assert not torch.equal(before[name], param.detach()), name
+
+
+def test_architecture_mismatch_covers_full_model_config() -> None:
+    trainer = _load_trainer()
+    cfg = _tiny(modern=True).config_dict()
+    assert trainer.architecture_mismatch(cfg, dict(cfg)) == []
+    for key, value in (
+            ("vocab", 128), ("dim", 64), ("layers", 3), ("heads", 8),
+            ("ff", 64), ("max_seq", 32), ("causal_sdpa", True),
+            ("rope", False), ("rmsnorm", False), ("swiglu", False),
+            ("qk_norm", False), ("value_residual", False),
+            ("gated_attn", False), ("logit_softcap", 5.0)):
+        current = dict(cfg)
+        current[key] = value
+        assert key in trainer.architecture_mismatch(cfg, current), key
+        assert key in trainer.architecture_mismatch(current, cfg), key
+
+    legacy = {"vocab": 64, "dim": 32, "layers": 2, "heads": 4,
+              "ff": 48, "max_seq": 16}
+    modern = _tiny(modern=True).config_dict()
+    assert set(trainer.architecture_mismatch(legacy, modern)) == {
+        "rope", "rmsnorm", "swiglu", "qk_norm", "value_residual",
+        "gated_attn"}
+    assert "max_seq" in trainer.architecture_mismatch(
+        dict(legacy, max_seq=8), legacy)
+    assert trainer.architecture_mismatch(
+        dict(legacy, causal_sdpa=True), legacy) == ["causal_sdpa"]
+    assert trainer.architecture_mismatch(
+        dict(legacy, layers=3), legacy) == ["layers"]
+    assert trainer.architecture_mismatch(
+        dict(legacy, ff=64), legacy) == ["ff"]
+
+    with pytest.raises(SystemExit) as exc:
+        trainer.check_resume_architecture(
+            dict(legacy, max_seq=8), legacy)
+    message = str(exc.value)
+    assert "max_seq" in message and "saved=8" in message and "current=16" in message
+    trainer.check_resume_architecture(legacy, legacy)
+
+
+def test_resume_optimizer_config_validation_and_truthful_save() -> None:
+    trainer = _load_trainer()
+    parser = trainer.build_parser()
+    args = parser.parse_args([
+        "--modern-block", "--optimizer", "muon",
+        "--lr", "3e-4", "--muon-lr", "0.02", "--warmup", "2",
+        "--muon-momentum", "0.9", "--muon-ns-steps", "2"])
+    model = _tiny(modern=True, seed=31)
+    opt = build_optimizer(
+        model, "muon", lr=args.lr, betas=(0.9, 0.95), eps=1e-8,
+        weight_decay=0.1, muon_lr=args.muon_lr,
+        muon_momentum=args.muon_momentum,
+        muon_ns_steps=args.muon_ns_steps,
+        muon_nesterov=not args.muon_no_nesterov,
+        muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
+    config = trainer.checkpoint_optimizer_config(args, opt)
+    assert config == {
+        "muon_lr": 0.02, "muon_momentum": 0.9, "muon_ns_steps": 2,
+        "muon_nesterov": True, "muon_wd": 0.1, "muon_scale": "standard",
+        "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1}
+
+    checkpoint = {
+        "config": model.config_dict(),
+        "optimizer_name": "muon",
+        "optimizer_config": config,
+        "optimizer": opt.state_dict(),
+        "base_lr": args.lr,
+        "warmup": args.warmup,
+    }
+    trainer.check_resume_optimizer(checkpoint, "muon", args=args)
+    for extra in (
+            ["--muon-momentum", "0.91"],
+            ["--muon-ns-steps", "3"],
+            ["--muon-scale", "rms"],
+            ["--muon-lr", "0.03"],
+            ["--muon-wd", "0.05"],
+            ["--muon-no-nesterov"],
+            ["--lr", "6e-4"],
+            ["--warmup", "3"]):
+        other = parser.parse_args([
+            "--modern-block", "--optimizer", "muon",
+            "--lr", "3e-4", "--muon-lr", "0.02", "--warmup", "2",
+            "--muon-momentum", "0.9", "--muon-ns-steps", "2", *extra])
+        with pytest.raises(SystemExit) as exc:
+            trainer.check_resume_optimizer(checkpoint, "muon", args=other)
+        assert "resume optimizer/schedule mismatch" in str(exc.value)
+
+    # Saved param groups (what load_state_dict restores) are validated too,
+    # even if metadata and CLI agree.
+    lied = copy.deepcopy(checkpoint)
+    muon_group = next(g for g in lied["optimizer"]["param_groups"]
+                      if g.get("use_muon"))
+    muon_group["muon_momentum"] = 0.95
+    with pytest.raises(SystemExit) as exc:
+        trainer.check_resume_optimizer(lied, "muon", args=args)
+    assert "optimizer.param_groups.muon_momentum" in str(exc.value)
+
+    # Saved metadata is built from live groups, not echoed CLI values.
+    live = build_optimizer(
+        model, "muon", lr=args.lr, betas=(0.9, 0.95), eps=1e-8,
+        weight_decay=0.1, muon_lr=args.muon_lr,
+        muon_momentum=args.muon_momentum,
+        muon_ns_steps=args.muon_ns_steps,
+        muon_nesterov=not args.muon_no_nesterov,
+        muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
+    for group in live.param_groups:
+        if group.get("use_muon"):
+            group["muon_momentum"] = 0.8
+            group["weight_decay"] = 0.07
+    live_config = trainer.checkpoint_optimizer_config(args, live)
+    assert live_config["muon_momentum"] == 0.8
+    assert live_config["muon_wd"] == 0.07
+
+    # AdamW default path: betas/eps/weight_decay are validated and saved.
+    adamw_args = parser.parse_args(["--lr", "3e-4", "--warmup", "2"])
+    adamw_model = _tiny(modern=False, seed=31)
+    adamw_opt = build_optimizer(
+        adamw_model, "adamw", lr=3e-4, betas=(0.9, 0.95), eps=1e-8,
+        weight_decay=0.1)
+    adamw_cfg = trainer.checkpoint_optimizer_config(adamw_args, adamw_opt)
+    assert adamw_cfg == {
+        "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1}
+    adamw_ckpt = {
+        "config": adamw_model.config_dict(),
+        "optimizer_name": "adamw",
+        "optimizer_config": adamw_cfg,
+        "optimizer": adamw_opt.state_dict(),
+        "base_lr": 3e-4,
+        "warmup": 2,
+    }
+    trainer.check_resume_optimizer(adamw_ckpt, "adamw", args=adamw_args)
+    with pytest.raises(SystemExit):
+        trainer.check_resume_optimizer(
+            adamw_ckpt, "adamw",
+            args=parser.parse_args(["--lr", "6e-4", "--warmup", "2"]))
+    bad_wd = copy.deepcopy(adamw_ckpt)
+    bad_wd["optimizer_config"]["weight_decay"] = 0.05
+    with pytest.raises(SystemExit):
+        trainer.check_resume_optimizer(bad_wd, "adamw", args=adamw_args)
+    for group in adamw_opt.param_groups:
+        group["weight_decay"] = 0.2
+    assert trainer.checkpoint_optimizer_config(
+        adamw_args, adamw_opt)["weight_decay"] == 0.2
+
+    # Backward compatibility with legacy checkpoints lacking metadata.
+    legacy_ckpt = {"config": adamw_model.config_dict(), "state": {},
+                   "step": 1}
+    trainer.check_resume_optimizer(legacy_ckpt, "adamw", args=adamw_args)
+    with pytest.raises(SystemExit):
+        trainer.check_resume_optimizer(legacy_ckpt, "muon", args=adamw_args)
+    legacy_lr = {"config": adamw_model.config_dict(), "step": 1,
+                 "base_lr": 3e-4, "warmup": 2}
+    with pytest.raises(SystemExit):
+        trainer.check_resume_optimizer(
+            legacy_lr, "adamw",
+            args=parser.parse_args(["--lr", "3e-4", "--warmup", "5"]))
+    old_muon = {
+        "optimizer_name": "muon",
+        "optimizer_config": {
+            "muon_lr": 0.02, "muon_momentum": 0.9, "muon_ns_steps": 2,
+            "muon_nesterov": True, "muon_wd": None,
+            "muon_scale": "standard"},
+        "base_lr": 3e-4, "warmup": 2,
+    }
+    trainer.check_resume_optimizer(old_muon, "muon", args=args)
+    with pytest.raises(SystemExit):
+        trainer.check_resume_optimizer(
+            old_muon, "muon",
+            args=parser.parse_args([
+                "--modern-block", "--optimizer", "muon",
+                "--lr", "3e-4", "--muon-lr", "0.02", "--warmup", "2",
+                "--muon-momentum", "0.9", "--muon-ns-steps", "2",
+                "--muon-wd", "0.05"]))
+    # Old metadata schema works alongside real saved param groups.
+    old_schema_ckpt = copy.deepcopy(checkpoint)
+    old_schema_ckpt["optimizer_config"] = {
+        key: old_muon["optimizer_config"][key]
+        for key in ("muon_lr", "muon_momentum", "muon_ns_steps",
+                    "muon_nesterov", "muon_wd", "muon_scale")}
+    trainer.check_resume_optimizer(old_schema_ckpt, "muon", args=args)

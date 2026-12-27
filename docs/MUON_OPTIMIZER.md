@@ -38,6 +38,12 @@ For `TransformerLM` this means:
 | `blocks.*.mlp.2.weight` | `blocks.*.ln1.*`, `ln2.*`, final `ln.*` |
 | | `blocks.*.mlp.0.bias`, `blocks.*.mlp.2.bias` |
 
+With the opt-in modern block (`--modern-block`), the same rule routes the
+SwiGLU `gate_proj`/`up_proj`/`down_proj` matrices and the 2D
+`attn_gate.weight` projection to Muon (intentional; see
+`docs/MODERN_MUON_COMBO.md`), while `tok.weight`, RMSNorm/QK-norm scales, all
+biases, and the scalar `value_gate` stay on AdamW.
+
 The trainer builds two param groups via `build_optimizer`: a Muon group
 (`use_muon=True`, `lr=--muon-lr`) and an AdamW group (`use_muon=False`,
 `lr=--lr`, betas `(0.9, 0.95)`, weight decay `0.1`). Both groups follow the
@@ -118,10 +124,13 @@ supported by the Muon path.
 | `--muon-scale standard\|rms` | `standard` | shape scaling convention (see above) |
 | `--muon-no-nesterov` | off | disable Nesterov momentum |
 
-Example opt-in 63M run (same architecture/batch/tokens as the AdamW arm):
+Example opt-in 63M run (same architecture/batch/tokens as the AdamW arm).
+Run from the repo root with `PYTHONPATH=src` (bash) or
+`$env:PYTHONPATH="$PWD\src"` (PowerShell), or `python -m pip install -e .`,
+because a stale site-packages `atomzero` may not contain `atomzero.muon`:
 
 ```bash
-python research/train_dense_lm.py \
+PYTHONPATH=src python research/train_dense_lm.py \
   --corpus data/scratch_corpus_v6/tokens.bin \
   --out checkpoints/atom-zero-63m-muon \
   --dim 768 --layers 8 --heads 12 --ff 3072 --seq 512 \
@@ -132,17 +141,34 @@ python research/train_dense_lm.py \
 
 ### Checkpoints and resume
 
-Saved `model.pt` now also carries `optimizer_name` (`"adamw"` or `"muon"`)
-and `optimizer_config` (the Muon flags, or `null` for AdamW). The optimizer
-state is the usual `state_dict` (Muon params have one `momentum_buffer`;
-AdamW params have `exp_avg`/`exp_avg_sq`), so a Muon checkpoint round-trips
-through `torch.save`/`load` and `--resume` restores buffers and param-group
-hyperparameters. Old checkpoints without `optimizer_name` are treated as
-AdamW. `--resume` aborts if the checkpoint's optimizer does not match
-`--optimizer`. Because the schedule base lr is read from the CLI as before,
-pass the same `--optimizer`, `--muon-lr`, `--warmup`, `--steps`/`--total-steps`
-on resume. `--init` (fresh optimizer from a weight checkpoint) is allowed
-across optimizers for warm-start comparisons.
+Saved `model.pt` also carries `optimizer_name` (`"adamw"` or `"muon"`) and
+`optimizer_config` with the actual live optimizer param-group hyperparameters
+(Muon flags plus AdamW betas/eps/weight decay; for Muon, `muon_wd` is the
+effective value, `0.1` when `--muon-wd` is unset). The optimizer state is the
+usual `state_dict` (Muon params have one `momentum_buffer`; AdamW params have
+`exp_avg`/`exp_avg_sq`), so a Muon checkpoint round-trips through
+`torch.save`/`load` and `--resume` restores buffers and param-group
+hyperparameters.
+
+`--resume` validates before loading any state and aborts on mismatch of:
+- the full model config (size, `max_seq`/`--seq`, `--causal-sdpa`, modern
+  flags, logit softcap);
+- `optimizer_name` vs `--optimizer`;
+- saved `base_lr`, `warmup`, and `optimizer_config` (`muon_lr`, momentum,
+  NS steps, Nesterov, `muon_wd`, scale, betas, eps, weight decay) vs the
+  current CLI;
+- the saved optimizer param-group hyperparameters (what `load_state_dict`
+  would restore) vs the current CLI.
+
+Pass the same model, `--optimizer`, `--lr`, `--warmup`, and `--muon-*` flags
+on resume. Old checkpoints without `optimizer_name` are treated as legacy
+AdamW, old configs without modern keys default to the legacy architecture, and
+old Muon metadata with `muon_wd=null` normalizes to `0.1` (missing metadata
+fields are skipped for backward compatibility). `--init` (fresh optimizer from
+a weight checkpoint) is allowed across optimizers for warm-start comparisons;
+it checks the path exists and logs an `init_architecture_mismatch` warning if
+configs differ. `--resume` on an empty output directory logs
+`no_checkpoint` and starts fresh as before.
 
 ## Expected convergence benefit
 

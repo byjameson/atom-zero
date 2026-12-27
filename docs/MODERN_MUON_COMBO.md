@@ -23,11 +23,16 @@ Enable the combined arm with both existing opt-in flags:
 
 (`--arch modern` is the existing alias for `--modern-block`.)
 
+Run commands from the repo root with `PYTHONPATH=src` (bash) or
+`$env:PYTHONPATH="$PWD\src"` (PowerShell), or install the package editable
+(`python -m pip install -e .`). A globally installed site-packages `atomzero`
+can be stale and lack `atomzero.muon` / the modern transformer flags.
+
 Parameter-matched 63M combined example (proposed; hyperparameters are not yet
 tuned for the combination):
 
 ```bash
-python research/train_dense_lm.py \
+PYTHONPATH=src python research/train_dense_lm.py \
   --corpus data/scratch_corpus_v6/tokens.bin \
   --out checkpoints/atom-zero-63m-modern-muon \
   --dim 768 --layers 8 --heads 12 --ff 2048 --seq 512 \
@@ -52,14 +57,29 @@ Muon flags keep the values from the Muon arm (`--muon-lr 0.02`,
 | `--optimizer muon` | legacy dense | MuonAdamW | 63,389,184 at `--ff 3072` | unchanged muon-only routing and behavior |
 | `--modern-block --optimizer muon` | modern preset | MuonAdamW | 63,027,047 at `--ff 2048` | combined arm |
 
-Resume checks now run both existing guards: the saved architecture config must
-match the current modern flags (`architecture_mismatch`), and the saved
-`optimizer_name` must match `--optimizer` (`check_resume_optimizer`). The run
-startup JSON includes both `"architecture"` and `"optimizer"` (plus the Muon
-config when enabled). Checkpoints store `config = model.config_dict()`,
-`optimizer_name`, and `optimizer_config`; old checkpoints without
-`optimizer_name` still default to AdamW, and old configs without modern keys
-still default to the legacy architecture.
+Resume checks run before any weights/optimizer state are loaded and abort with
+an explicit mismatch list:
+- architecture: the full saved model config is compared with the current
+  one (`architecture_mismatch`): `vocab`, `dim`, `layers`, `heads`, `ff`,
+  `max_seq`, `causal_sdpa`, all six modern flags, and `logit_softcap`
+  (`modern_block` is a derived preset alias and is not compared separately).
+  Legacy configs missing modern/causal keys default to legacy-off/`False`;
+  missing base size keys in old configs are treated as compatible.
+- optimizer: the saved `optimizer_name` must match `--optimizer`, and
+  `base_lr`, `warmup`, `optimizer_config` (`muon_lr`, momentum, NS steps,
+  Nesterov, `muon_wd`, scale, betas, eps, weight decay), and the saved
+  optimizer param-group hyperparameters must match the current CLI
+  (`check_resume_optimizer`). Pass the same `--optimizer`, `--lr`,
+  `--warmup`, and `--muon-*` flags on resume.
+- old checkpoints lacking `optimizer_name`/`optimizer_config` are treated as
+  legacy AdamW; old Muon metadata with `muon_wd=null` normalizes to the default
+  `0.1`, and fields absent from old metadata are skipped.
+
+The run startup JSON includes `"architecture"` and `"optimizer"` (plus the Muon
+flags when enabled). Checkpoints store `config = model.config_dict()`,
+`optimizer_name`, and `optimizer_config` with the actual live param-group
+hyperparameters (so a save cannot claim CLI values that the loaded optimizer
+state does not use).
 
 ## Muon parameter groups with the modern block
 
@@ -78,8 +98,11 @@ Notes:
 - QK-norm and value-residual parameters are 1D (or scalar), so they safely
   stay on AdamW.
 - `attn_gate.weight` is a 2D hidden `Linear(dim, heads)` projection, so the
-  existing rule routes it to Muon; `attn_gate.bias` stays on AdamW. If a later
-  ablation wants the gate on AdamW, add it to the non-Muon tokens explicitly.
+  existing rule routes it to Muon; `attn_gate.bias` stays on AdamW. This is
+  intentional and pre-registered for the combined arm (tested in
+  `tests/test_modern_muon_combo.py`): no extra non-Muon token was added for
+  the modern block. If a later ablation wants the gate on AdamW, add it to the
+  non-Muon tokens explicitly in a separate arm.
 - All other parameters keep AdamW exactly as in the Muon branch; both groups
   keep separate warmup+cosine schedules on the base lr (`--lr`) and Muon lr
   (`--muon-lr`).
@@ -89,14 +112,15 @@ Notes:
 Commands from the worktree:
 
 ```bash
-python -m pytest -q tests/test_modern_muon_combo.py \
+PYTHONPATH=src python -m pytest -q tests/test_modern_muon_combo.py \
   tests/test_modern_block.py tests/test_muon_optimizer.py \
   tests/test_transformer_causal.py tests/test_transformer_generate_penalty.py
-# 73 passed in 32.54s
+# 75 passed in 32.16s
 
-python -m py_compile research/train_dense_lm.py research/eval_dense.py \
-  research/eval_pretrain.py research/sample_dense.py src/atomzero/muon.py \
-  src/atomzero/transformer.py tests/test_modern_muon_combo.py
+PYTHONPATH=.:src python -m py_compile research/train_dense_lm.py \
+  research/eval_dense.py research/eval_pretrain.py \
+  research/sample_dense.py src/atomzero/muon.py src/atomzero/transformer.py \
+  tests/test_modern_muon_combo.py
 # passed
 ```
 
@@ -115,6 +139,13 @@ python -m py_compile research/train_dense_lm.py research/eval_dense.py \
 - combined direct vs gradient-checkpointed forward, backward, optimizer step,
   and save/load checkpoint roundtrip for both `causal_sdpa=False` and `True`,
   including resume architecture/optimizer checks;
+- full-config resume validation (`architecture_mismatch` /
+  `check_resume_architecture`) for every size/seq/`causal_sdpa`/modern/softcap
+  field, including clear error message and legacy-config defaults;
+- resume optimizer validation of `optimizer_config`, `base_lr`, `warmup`,
+  `muon_lr`/Muon/AdamW hyperparameters, and saved param groups, plus truthful
+  save metadata read from live param groups and legacy checkpoint
+  backward-compatibility;
 - legacy/single-arm checkpoint compatibility;
 - a 4-step CPU-only smoke train on synthetic tokens with a tiny modern model
   (`vocab=64, dim=32, layers=2, heads=4, ff=48, seq=16`, batch 2,
@@ -134,11 +165,16 @@ new device flag.
 - Combined hyperparameters (especially Muon lr/scale against the modern block)
   are untuned. `ff=2048` is used only to keep SwiGLU parameter-matched at
   63,027,047; `ff=3072` gives 81,901,415 params.
-- Resume requires the same modern flags and optimizer name; like the Muon arm,
-  Muon hyperparameters are read from the CLI on resume, so pass the same
-  `--muon-*`, `--lr`, `--warmup`, and step values.
-- `--init` still warm-starts weights with a fresh optimizer and does not run
-  the resume architecture mismatch check (existing behavior).
+- Resume validates the full model config (including size/`--seq`/`--causal-sdpa`)
+  and the saved optimizer/schedule hyperparameters against the CLI and aborts
+  on mismatch instead of silently keeping saved groups under new metadata; pass
+  the same model, optimizer, `--lr`, `--warmup`, and `--muon-*` flags.
+- `--init` still warm-starts weights with a fresh optimizer; it checks the
+  init checkpoint exists, logs an `init_architecture_mismatch` warning when
+  configs differ, and relies on strict `load_state_dict` for shape/key
+  mismatches. `--resume` with an empty output directory logs
+  `{"resume": "no_checkpoint", ..., "detail": "starting fresh"}` and starts
+  fresh (existing behavior; useful for idempotent launch scripts).
 - Muon adds Newton-Schulz work on 48 matrices instead of 32 in the dense arm
   because SwiGLU adds the third MLP projection and gated attention adds
   `attn_gate.weight`; measure `tok_s` before claiming an equal-token win at

@@ -32,6 +32,11 @@ from atomzero.transformer import TransformerLM
 
 ROOT = Path(__file__).resolve().parents[1]
 
+ADAMW_BETAS = (0.9, 0.95)
+ADAMW_EPS = 1e-8
+ADAMW_WEIGHT_DECAY = 0.1
+DEFAULT_MUON_WD = 0.1
+
 
 def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     if step < warmup:
@@ -56,13 +61,170 @@ def optimizer_metadata(args) -> dict:
     return {"optimizer_name": args.optimizer, "optimizer_config": config}
 
 
-def check_resume_optimizer(checkpoint: dict, requested: str) -> None:
-    """Refuse to resume a run with a different optimizer than it was saved."""
+def effective_optimizer_config(args) -> dict:
+    """Effective optimizer hyperparameters implied by the current CLI."""
+    base = {
+        "betas": [float(b) for b in ADAMW_BETAS],
+        "eps": float(ADAMW_EPS),
+        "weight_decay": float(ADAMW_WEIGHT_DECAY),
+    }
+    if args.optimizer != "muon":
+        return base
+    muon_wd = DEFAULT_MUON_WD if args.muon_wd is None else args.muon_wd
+    return {
+        "muon_lr": float(args.muon_lr),
+        "muon_momentum": float(args.muon_momentum),
+        "muon_ns_steps": int(args.muon_ns_steps),
+        "muon_nesterov": not bool(args.muon_no_nesterov),
+        "muon_wd": float(muon_wd),
+        "muon_scale": args.muon_scale,
+        **base,
+    }
+
+
+def checkpoint_optimizer_config(args, optimizer) -> dict:
+    """Checkpoint metadata built from the live optimizer param groups.
+
+    The schedule ``lr`` changes every step, so base learning rates are stored
+    separately (``base_lr`` and ``optimizer_config['muon_lr']``); every other
+    hyperparameter is read from the groups that ``load_state_dict`` restores,
+    so the saved metadata cannot claim CLI values the state does not have.
+    """
+    config = effective_optimizer_config(args)
+    if args.optimizer == "adamw":
+        group = optimizer.param_groups[0]
+        config.update({
+            "betas": [float(b) for b in group["betas"]],
+            "eps": float(group["eps"]),
+            "weight_decay": float(group["weight_decay"]),
+        })
+        return config
+    for group in optimizer.param_groups:
+        if group.get("use_muon"):
+            config.update({
+                "muon_momentum": float(group["muon_momentum"]),
+                "muon_ns_steps": int(group["muon_ns_steps"]),
+                "muon_nesterov": bool(group["muon_nesterov"]),
+                "muon_wd": float(group["weight_decay"]),
+                "muon_scale": group["muon_scale"],
+            })
+        else:
+            config.update({
+                "betas": [float(b) for b in group["betas"]],
+                "eps": float(group["eps"]),
+                "weight_decay": float(group["weight_decay"]),
+            })
+    return config
+
+
+def _optimizer_value_matches(key: str, old, new) -> bool:
+    if key == "betas":
+        try:
+            return (tuple(float(x) for x in old)
+                    == tuple(float(x) for x in new))
+        except (TypeError, ValueError):
+            return False
+    if key == "muon_ns_steps":
+        try:
+            return int(old) == int(new)
+        except (TypeError, ValueError):
+            return False
+    if key == "muon_nesterov":
+        return bool(old) == bool(new)
+    if key == "muon_scale":
+        return str(old) == str(new)
+    try:
+        return math.isclose(float(old), float(new), rel_tol=1e-12,
+                            abs_tol=0.0)
+    except (TypeError, ValueError):
+        return False
+
+
+def _param_group_mismatches(groups: list, expected: dict,
+                            optimizer_name: str) -> list[str]:
+    bad: list[str] = []
+    if optimizer_name == "adamw":
+        if not groups:
+            return ["optimizer.param_groups"]
+        group = groups[0]
+        for key in ("betas", "eps", "weight_decay"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+        return bad
+    muon_groups = [g for g in groups if g.get("use_muon")]
+    adamw_groups = [g for g in groups if not g.get("use_muon")]
+    for group in muon_groups:
+        for key in ("muon_momentum", "muon_ns_steps", "muon_nesterov",
+                    "muon_scale"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+        if ("weight_decay" in group
+                and not _optimizer_value_matches(
+                    "weight_decay", group["weight_decay"],
+                    expected["muon_wd"])):
+            bad.append("optimizer.param_groups.muon_wd")
+    for group in adamw_groups:
+        for key in ("betas", "eps", "weight_decay"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+    return bad
+
+
+def optimizer_config_mismatch(checkpoint: dict, args) -> list[str]:
+    """Return saved optimizer/schedule fields that differ from the current CLI."""
+    bad: list[str] = []
+    if checkpoint.get("base_lr") is not None:
+        if not _optimizer_value_matches(
+                "base_lr", checkpoint["base_lr"], args.lr):
+            bad.append("base_lr")
+    if checkpoint.get("warmup") is not None:
+        try:
+            same_warmup = int(checkpoint["warmup"]) == int(args.warmup)
+        except (TypeError, ValueError):
+            same_warmup = False
+        if not same_warmup:
+            bad.append("warmup")
+    expected = effective_optimizer_config(args)
+    saved_cfg = checkpoint.get("optimizer_config")
+    if saved_cfg is not None:
+        if not isinstance(saved_cfg, dict):
+            bad.append("optimizer_config")
+        else:
+            for key, want in expected.items():
+                if key not in saved_cfg:
+                    continue
+                old = saved_cfg[key]
+                if key == "muon_wd" and old is None:
+                    old = DEFAULT_MUON_WD
+                if not _optimizer_value_matches(key, old, want):
+                    bad.append(f"optimizer_config.{key}")
+    saved_opt = checkpoint.get("optimizer")
+    if isinstance(saved_opt, dict):
+        groups = saved_opt.get("param_groups")
+        if isinstance(groups, list):
+            bad.extend(_param_group_mismatches(
+                groups, expected, args.optimizer))
+    return list(dict.fromkeys(bad))
+
+
+def check_resume_optimizer(checkpoint: dict, requested: str, args=None) -> None:
+    """Refuse to resume with a different optimizer or optimizer schedule."""
     saved = checkpoint.get("optimizer_name", "adamw")
     if saved != requested:
         raise SystemExit(
             f"checkpoint optimizer {saved!r} does not match --optimizer "
             f"{requested!r}")
+    if args is None:
+        return
+    mismatch = optimizer_config_mismatch(checkpoint, args)
+    if mismatch:
+        raise SystemExit(
+            "resume optimizer/schedule mismatch for: " + ", ".join(mismatch)
+            + "; pass the same --optimizer/--lr/--warmup/--muon-* flags as "
+              "the checkpoint")
 
 
 def forward_checkpointed(model, x):
@@ -95,21 +257,59 @@ def forward_checkpointed(model, x):
 
 
 def architecture_mismatch(saved: dict, current: dict) -> list[str]:
-    """Return modern-architecture fields that differ between configs."""
-    defaults = {"rope": False, "rmsnorm": False, "swiglu": False,
-                "qk_norm": False, "value_residual": False,
+    """Return architecture fields that differ between saved/current configs.
+
+    Model dimensions (vocab/dim/layers/heads/ff) and max_seq are compared
+    whenever present in the saved config; legacy configs that omit a field are
+    treated as compatible. The modern feature flags and logit_softcap default
+    to their legacy-off values when absent. ``causal_sdpa`` also defaults to
+    False for pre-modern checkpoints that did not record it. ``modern_block``
+    is a derived preset alias and is not compared on its own because the six
+    feature flags fully determine the architecture.
+    """
+    bad: list[str] = []
+    for key in ("vocab", "dim", "layers", "heads", "ff", "max_seq"):
+        if key not in saved or saved[key] is None:
+            continue
+        if key not in current or current[key] is None:
+            continue
+        try:
+            same = int(saved[key]) == int(current[key])
+        except (TypeError, ValueError):
+            same = saved[key] == current[key]
+        if not same:
+            bad.append(key)
+    defaults = {"causal_sdpa": False, "rope": False, "rmsnorm": False,
+                "swiglu": False, "qk_norm": False, "value_residual": False,
                 "gated_attn": False, "logit_softcap": 0.0}
-    bad = []
     for key, default in defaults.items():
         old = saved.get(key, default)
         new = current.get(key, default)
         if key == "logit_softcap":
-            same = float(old) == float(new)
+            try:
+                same = float(old) == float(new)
+            except (TypeError, ValueError):
+                same = False
         else:
             same = bool(old) == bool(new)
         if not same:
             bad.append(key)
     return bad
+
+
+def check_resume_architecture(saved: dict, current: dict) -> None:
+    """Abort clearly before loading weights if saved/current configs differ."""
+    mismatch = architecture_mismatch(saved, current)
+    if not mismatch:
+        return
+    details = ", ".join(
+        f"{key}: saved={saved.get(key)!r} current={current.get(key)!r}"
+        for key in mismatch)
+    raise SystemExit(
+        f"resume architecture mismatch ({details}); pass the same "
+        "model size/architecture flags as the checkpoint "
+        "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa and "
+        "modern-block flags)")
 
 
 class ChunkSampler:
@@ -361,9 +561,10 @@ def main() -> int:
                           logit_softcap=args.logit_softcap).to(device)
     params = sum(p.numel() for p in model.parameters())
     optimizer = build_optimizer(
-        model, args.optimizer, lr=args.lr, betas=(0.9, 0.95),
-        weight_decay=0.1, muon_lr=args.muon_lr,
-        muon_momentum=args.muon_momentum, muon_ns_steps=args.muon_ns_steps,
+        model, args.optimizer, lr=args.lr, betas=ADAMW_BETAS,
+        eps=ADAMW_EPS, weight_decay=ADAMW_WEIGHT_DECAY,
+        muon_lr=args.muon_lr, muon_momentum=args.muon_momentum,
+        muon_ns_steps=args.muon_ns_steps,
         muon_nesterov=not args.muon_no_nesterov,
         muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
     scaler = torch.amp.GradScaler("cuda", enabled=True)
@@ -376,9 +577,22 @@ def main() -> int:
         init_path = Path(args.init)
         if not init_path.is_absolute():
             init_path = ROOT / init_path
+        if not init_path.exists():
+            raise SystemExit(f"--init checkpoint not found: {init_path}")
         checkpoint = torch.load(init_path, map_location=device,
                                 weights_only=False)
-        model.load_state_dict(checkpoint["state"])
+        init_mismatch = architecture_mismatch(
+            checkpoint.get("config", {}), model.config_dict())
+        if init_mismatch:
+            print(json.dumps({
+                "init_architecture_mismatch": init_mismatch,
+                "note": "weight warm-start only; load_state_dict checks "
+                        "shapes/keys"}), flush=True)
+        try:
+            model.load_state_dict(checkpoint["state"])
+        except RuntimeError as exc:
+            raise SystemExit(
+                f"--init state_dict mismatch for {init_path}: {exc}") from exc
         print(json.dumps({"initialized": str(init_path),
                           "source_step": checkpoint.get("step"),
                           "source_tokens": checkpoint.get("seen")}), flush=True)
@@ -391,13 +605,9 @@ def main() -> int:
     if args.resume and (out / "model.pt").exists():
         checkpoint = torch.load(out / "model.pt", map_location=device,
                                 weights_only=False)
-        mismatch = architecture_mismatch(
+        check_resume_architecture(
             checkpoint.get("config", {}), model.config_dict())
-        if mismatch:
-            raise SystemExit(
-                "resume architecture mismatch for: " + ", ".join(mismatch)
-                + "; pass the same modern-block flags as the checkpoint")
-        check_resume_optimizer(checkpoint, args.optimizer)
+        check_resume_optimizer(checkpoint, args.optimizer, args=args)
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -425,6 +635,10 @@ def main() -> int:
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
                           "seen": seen}), flush=True)
+    elif args.resume and rank == 0:
+        print(json.dumps({"resume": "no_checkpoint",
+                          "path": str(out / "model.pt"),
+                          "detail": "starting fresh"}), flush=True)
     if args.total_steps:
         total_steps = int(args.total_steps)
     if total_steps <= start_step:
@@ -475,13 +689,15 @@ def main() -> int:
             rng_states = [torch.get_rng_state()]
         if rank == 0:
             meta = optimizer_metadata(args)
+            saved_optimizer_config = checkpoint_optimizer_config(
+                args, optimizer)
             atomic_save(out / "model.pt", {
                 "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
                 "optimizer_name": meta["optimizer_name"],
-                "optimizer_config": meta["optimizer_config"],
+                "optimizer_config": saved_optimizer_config,
                 "optimizer": optimizer.state_dict(),
                 "scaler": scaler.state_dict(),
                 "sampler": sampler.state(),
