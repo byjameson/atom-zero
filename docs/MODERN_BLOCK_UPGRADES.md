@@ -1,9 +1,19 @@
 # Modern transformer block upgrades
 
-Status: implemented on `research/modern-block-upgrades`, opt-in only.
-Default `TransformerLM` / `train_dense_lm.py` behavior, state-dict keys and
-logits are unchanged when no modern flag is passed. No GPU or Lium runs have
-been launched for this branch.
+Status: merged into `agent/dev` (merge `ab431283`), opt-in only. Default
+`TransformerLM` / `train_dense_lm.py` behavior, state-dict keys and logits are
+unchanged when no modern flag is passed.
+
+Independent 3-seed paired confirmation (2026-12-27, branch
+`research/modern-block-confirmation`, fresh seeds 20241230-20241232, same
+63M/400M-token recipe): **PASS**. All 6 runs valid, all 3 per-seed deltas
+negative, mean delta **-0.258493 nats (-7.691%)**, per-seed
+[-0.262305, -0.245793, -0.267380], dz -22.90. Params 63,027,047 (modern) vs
+63,389,184 (dense baseline, ff=2048 matched comparison); throughput cost
+~1.993x slower (109.1k vs 217.5k tok/s). Full result doc:
+`docs/ARCHITECTURE_MODERN_CONFIRMATION.md` on that research branch; the
+confirmation remains architecture-only (not a capability/ASI claim) and the
+throughput tradeoff must be considered before any default/product promotion.
 
 ## What was added
 
