@@ -27,8 +27,7 @@ def main() -> int:
     ckpt = torch.load(ROOT / args.checkpoint, map_location="cpu",
                       weights_only=False)
     cfg = ckpt["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"], max_seq=cfg["max_seq"])
+    model = TransformerLM.from_config(cfg)
     model.load_state_dict(ckpt["state"])
     model.eval()
     ids = tok.encode(args.prompt, add_special_tokens=False).ids

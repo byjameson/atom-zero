@@ -107,31 +107,23 @@ def load_model(base: str | Path, adapter: str | Path = "",
             from research.routed_model import RoutedModel
         except ImportError:  # pragma: no cover - direct script import
             from routed_model import RoutedModel
-        base_model = TransformerLM(config["vocab"], config["dim"],
-                                   config["layers"], config["heads"],
-                                   config["ff"])
+        base_model = TransformerLM.from_config(config)
         base_model.load_state_dict(checkpoint["base_state"])
         if (config.get("router") or {}).get("base_dtype") == "bf16":
             base_model.to(torch.bfloat16)
-        echo_model = TransformerLM(config["vocab"], config["dim"],
-                                   config["layers"], config["heads"],
-                                   config["ff"])
+        echo_model = TransformerLM.from_config(config)
         echo_model.load_state_dict(checkpoint["state"])
         if (config.get("router") or {}).get("echo_dtype") == "bf16":
             echo_model.to(torch.bfloat16)
         content_model = None
         if checkpoint.get("content_state") is not None:
-            content_model = TransformerLM(
-                config["vocab"], config["dim"], config["layers"],
-                config["heads"], config["ff"])
+            content_model = TransformerLM.from_config(config)
             content_model.load_state_dict(checkpoint["content_state"])
             if (config.get("router") or {}).get("content_dtype") == "bf16":
                 content_model.to(torch.bfloat16)
         identity_model = None
         if checkpoint.get("identity_state") is not None:
-            identity_model = TransformerLM(
-                config["vocab"], config["dim"], config["layers"],
-                config["heads"], config["ff"])
+            identity_model = TransformerLM.from_config(config)
             identity_model.load_state_dict(checkpoint["identity_state"])
             if (config.get("router") or {}).get("identity_dtype") == "bf16":
                 identity_model.to(torch.bfloat16)
@@ -143,8 +135,7 @@ def load_model(base: str | Path, adapter: str | Path = "",
         routed.to(target)
         routed.eval()
         return routed, tok
-    model = TransformerLM(config["vocab"], config["dim"], config["layers"],
-                          config["heads"], config["ff"])
+    model = TransformerLM.from_config(config)
     model.load_state_dict(checkpoint["state"])
     if adapter:
         adapter_dir = resolve_path(adapter)

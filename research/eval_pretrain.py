@@ -22,9 +22,7 @@ def load_model(path: Path):
     checkpoint = torch.load(path / "model.pt", map_location="cpu",
                             weights_only=False)
     config = checkpoint["config"]
-    model = TransformerLM(config["vocab"], config["dim"], config["layers"],
-                          config["heads"], config["ff"],
-                          max_seq=config.get("max_seq", 512))
+    model = TransformerLM.from_config(config)
     model.load_state_dict(checkpoint["state"])
     return model, config, checkpoint
 

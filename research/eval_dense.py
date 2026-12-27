@@ -26,8 +26,7 @@ def main() -> int:
     ckpt = torch.load(ROOT / args.checkpoint, map_location="cpu",
                       weights_only=False)
     cfg = ckpt["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"], max_seq=cfg["max_seq"])
+    model = TransformerLM.from_config(cfg)
     model.load_state_dict(ckpt["state"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device).eval()

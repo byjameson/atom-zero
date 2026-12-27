@@ -40,6 +40,43 @@ def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     return base * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
 
 
+def _ttt_kwargs(args) -> dict:
+    """Resolve TTT CLI flags into TransformerLM keyword arguments."""
+    spec = args.ttt_layers.strip()
+    every = int(args.ttt_every)
+    enabled = (args.memory_module == "ttt"
+               or (bool(spec) and spec.lower() not in {"none", "off"})
+               or every > 0)
+    if not enabled:
+        return {}
+    if not spec and every == 0:
+        spec = "all"
+    return {
+        "ttt_layers": spec or None,
+        "ttt_every": every,
+        "ttt_mode": args.ttt_mode,
+        "ttt_chunk": args.ttt_chunk,
+        "ttt_heads": args.ttt_heads or args.heads,
+        "ttt_eps": args.ttt_eps,
+        "ttt_learnable_init": not args.ttt_no_learnable_init,
+    }
+
+
+def _ttt_config_from_checkpoint(config: dict, heads: int) -> dict:
+    ttt = config.get("ttt") or {}
+    if not ttt.get("enabled", False):
+        return {"enabled": False}
+    return {
+        "enabled": True,
+        "layers": sorted(int(x) for x in ttt.get("layers", [])),
+        "mode": ttt.get("mode", "residual"),
+        "chunk": int(ttt.get("chunk", 32)),
+        "heads": int(ttt.get("heads", heads)),
+        "eps": float(ttt.get("eps", 1e-6)),
+        "learnable_init": bool(ttt.get("learnable_init", True)),
+    }
+
+
 def forward_checkpointed(model, x):
     b, t = x.shape
     pos = torch.arange(t, device=x.device)
@@ -185,6 +222,27 @@ def main() -> int:
                         help="use MultiheadAttention is_causal=True instead of "
                              "materializing a float causal mask; same state "
                              "dict, faster attention kernel when available")
+    parser.add_argument("--memory-module", choices=["none", "ttt"],
+                        default="none",
+                        help="opt-in memory branch; 'ttt' enables causal "
+                             "test-time-training fast weights")
+    parser.add_argument("--ttt-layers", default="",
+                        help="TTT layer spec: 'all', 'none', or comma ranges "
+                             "like '0,2,4-5' (0-indexed)")
+    parser.add_argument("--ttt-every", type=int, default=0,
+                        help="enable TTT on 0-indexed layers i where i %% N == 0")
+    parser.add_argument("--ttt-mode", choices=["residual", "replace_ffn"],
+                        default="residual",
+                        help="add a gated residual memory branch or replace "
+                             "the FFN in selected layers")
+    parser.add_argument("--ttt-chunk", type=int, default=32,
+                        help="chunk size for the exact parallel TTT scan")
+    parser.add_argument("--ttt-heads", type=int, default=0,
+                        help="TTT memory heads (0 = model heads)")
+    parser.add_argument("--ttt-eps", type=float, default=1e-6,
+                        help="key/query L2-normalisation epsilon")
+    parser.add_argument("--ttt-no-learnable-init", action="store_true",
+                        help="fix the initial fast weight to zero")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -227,39 +285,74 @@ def main() -> int:
     torch.manual_seed(args.seed)
     sampler = ChunkSampler(len(data), args.seq, args.seed + rank * 1009)
     use_checkpoint = not args.no_checkpoint
-
-    model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
-                          max_seq=args.seq,
-                          causal_sdpa=args.causal_sdpa).to(device)
-    params = sum(p.numel() for p in model.parameters())
-    optimizer = torch.optim.AdamW(
-        model.parameters(), lr=args.lr, betas=(0.9, 0.95),
-        weight_decay=0.1)
-    scaler = torch.amp.GradScaler("cuda", enabled=True)
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    start_step = 0
-    total_steps = args.steps
-    seen = 0
-    if args.init:
-        init_path = Path(args.init)
-        if not init_path.is_absolute():
-            init_path = ROOT / init_path
-        checkpoint = torch.load(init_path, map_location=device,
-                                weights_only=False)
-        model.load_state_dict(checkpoint["state"])
-        print(json.dumps({"initialized": str(init_path),
-                          "source_step": checkpoint.get("step"),
-                          "source_tokens": checkpoint.get("seen")}), flush=True)
     if (args.hf_ckpt_repo and args.resume
             and not (out / "model.pt").exists()):
         if rank == 0:
             hf_download_checkpoint(out, args.hf_ckpt_repo)
         if ddp:
             dist.barrier()
+
+    init_checkpoint = None
+    resume_checkpoint = None
+    if args.init:
+        init_path = Path(args.init)
+        if not init_path.is_absolute():
+            init_path = ROOT / init_path
+        init_checkpoint = torch.load(init_path, map_location=device,
+                                     weights_only=False)
     if args.resume and (out / "model.pt").exists():
-        checkpoint = torch.load(out / "model.pt", map_location=device,
-                                weights_only=False)
+        resume_checkpoint = torch.load(out / "model.pt",
+                                       map_location=device,
+                                       weights_only=False)
+    ttt_kwargs = _ttt_kwargs(args)
+    source_cfg = None
+    if resume_checkpoint is not None:
+        source_cfg = resume_checkpoint.get("config")
+    elif init_checkpoint is not None:
+        source_cfg = init_checkpoint.get("config")
+    cli_ttt = (args.memory_module == "ttt"
+               or bool(args.ttt_layers.strip())
+               or args.ttt_every > 0)
+    if source_cfg is not None and not cli_ttt:
+        src = _ttt_config_from_checkpoint(source_cfg, args.heads)
+        if src.get("enabled"):
+            ttt_kwargs = {
+                "ttt_layers": list(src["layers"]),
+                "ttt_every": 0,
+                "ttt_mode": src["mode"],
+                "ttt_chunk": src["chunk"],
+                "ttt_heads": src["heads"],
+                "ttt_eps": src["eps"],
+                "ttt_learnable_init": src["learnable_init"],
+            }
+    model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
+                          max_seq=args.seq,
+                          causal_sdpa=args.causal_sdpa,
+                          **ttt_kwargs).to(device)
+    if source_cfg is not None:
+        expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)
+        if expected_ttt != model.ttt_config:
+            raise SystemExit(
+                "checkpoint TTT config does not match requested model: "
+                f"checkpoint={expected_ttt} requested={model.ttt_config}")
+    params = sum(p.numel() for p in model.parameters())
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=args.lr, betas=(0.9, 0.95),
+        weight_decay=0.1)
+    scaler = torch.amp.GradScaler("cuda", enabled=True)
+    start_step = 0
+    total_steps = args.steps
+    seen = 0
+    if args.init:
+        checkpoint = init_checkpoint
+        model.load_state_dict(checkpoint["state"])
+        print(json.dumps({"initialized": str(init_path),
+                          "source_step": checkpoint.get("step"),
+                          "source_tokens": checkpoint.get("seen")}), flush=True)
+    if resume_checkpoint is not None:
+        checkpoint = resume_checkpoint
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -333,7 +426,9 @@ def main() -> int:
             atomic_save(out / "model.pt", {
                 "config": {"vocab": 8192, "dim": args.dim,
                            "layers": args.layers, "heads": args.heads,
-                           "ff": args.ff, "max_seq": args.seq},
+                           "ff": args.ff, "max_seq": args.seq,
+                           "causal_sdpa": bool(args.causal_sdpa),
+                           "ttt": model.ttt_config},
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
