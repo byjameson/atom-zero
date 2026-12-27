@@ -1,5 +1,11 @@
 # Modern block + Muon optimizer combination arm
 
+Status update (2026-12-27): the frozen paired 3-seed confirmation **PASSED**
+(all 6 runs valid; mean delta -0.1544141583 nats / -4.9771% vs modern AdamW,
+dz -23.06, all 3 seeds negative, ~+2.35% wall overhead); see
+`docs/MODERN_MUON_CONFIRMATION_RESULTS.md`. Confirmation only, no release or
+capability claim.
+
 Status: implemented locally on branch `research/modern-muon-combo` (worktree
 `C:\Users\biris\AppData\Local\Temp\opencode\modern_muon_wt`), based on
 `f2f6c3a2`. It merges the two Architecture Screen 1 winners:
