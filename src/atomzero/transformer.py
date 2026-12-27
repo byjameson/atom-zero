@@ -161,6 +161,20 @@ def resolve_layer_schedule(layers: int, linear_attn_ratio: float = 0.0,
 
 
 class TransformerLM(nn.Module):
+    """Dense decoder-only Transformer LM with opt-in research branches.
+
+    All extensions default to off, preserving the original dense module tree,
+    state-dict keys and logits:
+
+    - ``ttt_*`` / ``memory_module``: causal TTT fast-weight memory layer.
+    - ``linear_attn_*`` / ``hybrid_layers``: Gated DeltaNet hybrid attention.
+    - ``speedrun_tricks`` / ``smear_gate`` / ``unet_skips`` / ``bigram_hash``:
+      modded-nanogpt style speedrun architectural tricks.
+    """
+
+    _BIGRAM_P1 = 1000003
+    _BIGRAM_P2 = 1000033
+
     def __init__(self, vocab: int, dim: int = 512, layers: int = 5,
                  heads: int = 8, ff: int = 2048, max_seq: int = 512,
                  causal_sdpa: bool = False,
@@ -174,7 +188,10 @@ class TransformerLM(nn.Module):
                  hybrid_layers: str | None = None,
                  linear_attn_impl: str = "chunk",
                  linear_attn_chunk_size: int = 64,
-                 linear_attn_conv_kernel: int = 4):
+                 linear_attn_conv_kernel: int = 4,
+                 speedrun_tricks: bool = False,
+                 smear_gate: bool = False, unet_skips: bool = False,
+                 bigram_hash: bool = False, bigram_buckets: int = 2048):
         super().__init__()
         if ttt_mode not in {"residual", "replace_ffn"}:
             raise ValueError(
@@ -184,6 +201,10 @@ class TransformerLM(nn.Module):
         if linear_attn_impl not in ("chunk", "recurrent"):
             raise ValueError(
                 "linear_attn_impl must be 'chunk' or 'recurrent'")
+        if speedrun_tricks:
+            smear_gate = unet_skips = bigram_hash = True
+        if int(bigram_buckets) <= 0:
+            raise ValueError("bigram_buckets must be > 0")
         from atomzero.ttt_memory import resolve_ttt_layers
 
         selected = resolve_ttt_layers(ttt_layers, layers, ttt_every)
@@ -234,8 +255,24 @@ class TransformerLM(nn.Module):
         self.linear_attn_chunk_size = int(linear_attn_chunk_size)
         self.linear_attn_conv_kernel = int(linear_attn_conv_kernel)
         self.layer_types = layer_types
+        self.speedrun_tricks = bool(speedrun_tricks)
+        self.use_smear_gate = bool(smear_gate)
+        self.use_unet_skips = bool(unet_skips)
+        self.use_bigram_hash = bool(bigram_hash)
+        self.bigram_buckets = int(bigram_buckets)
         self.tok = nn.Embedding(vocab, dim)
         self.pos = nn.Embedding(max_seq, dim)
+        # Zero-init gate: x + 0 * x_prev is exactly the baseline embedding.
+        self.smear_gate = (nn.Parameter(torch.zeros(dim))
+                           if self.use_smear_gate else None)
+        # Symmetric U-Net skips: encoder layer i -> decoder layer L-1-i.
+        pairs = layers // 2
+        self.skip_weights = (
+            nn.Parameter(torch.zeros(pairs, dim))
+            if self.use_unet_skips and pairs > 0 else None)
+        self.bigram_embed = (
+            nn.Embedding(int(bigram_buckets), dim)
+            if self.use_bigram_hash else None)
         blocks = []
         replace_ffn = ttt_mode == "replace_ffn" and bool(selected)
         for idx, layer_type in enumerate(layer_types):
@@ -266,11 +303,11 @@ class TransformerLM(nn.Module):
 
     @classmethod
     def from_config(cls, config: dict) -> "TransformerLM":
-        """Build a dense, hybrid or TTT model from a checkpoint config dict.
+        """Build a model from a checkpoint config dict.
 
-        Legacy dense configs (no ``ttt``/hybrid keys) produce the exact dense
-        architecture; opt-in keys reconstruct TTT memory and/or Gated DeltaNet
-        hybrid layers.
+        Legacy dense configs (without opt-in keys) produce the exact dense
+        architecture; opt-in keys reconstruct TTT memory, Gated DeltaNet
+        hybrid layers and/or speedrun tricks.
         """
         kwargs: dict = {}
         ttt = config.get("ttt") or {}
@@ -300,9 +337,14 @@ class TransformerLM(nn.Module):
             linear_attn_impl=str(config.get("linear_attn_impl", "chunk")),
             linear_attn_chunk_size=int(config.get("linear_attn_chunk_size", 64)),
             linear_attn_conv_kernel=int(config.get("linear_attn_conv_kernel", 4)),
+            speedrun_tricks=bool(config.get("speedrun_tricks", False)),
+            smear_gate=bool(config.get("smear_gate", False)),
+            unet_skips=bool(config.get("unet_skips", False)),
+            bigram_hash=bool(config.get("bigram_hash", False)),
+            bigram_buckets=int(config.get("bigram_buckets", 2048)),
             **kwargs)
 
-    def architecture_config(self) -> dict:
+    def config_dict(self) -> dict:
         """Config dict sufficient to rebuild this model and its state dict."""
         return {
             "vocab": self.vocab,
@@ -319,7 +361,15 @@ class TransformerLM(nn.Module):
             "linear_attn_conv_kernel": self.linear_attn_conv_kernel,
             "layer_types": list(self.layer_types),
             "ttt": self.ttt_config,
+            "speedrun_tricks": self.speedrun_tricks,
+            "smear_gate": self.use_smear_gate,
+            "unet_skips": self.use_unet_skips,
+            "bigram_hash": self.use_bigram_hash,
+            "bigram_buckets": self.bigram_buckets,
         }
+
+    def architecture_config(self) -> dict:
+        return self.config_dict()
 
     @staticmethod
     def _init(module):
@@ -331,18 +381,62 @@ class TransformerLM(nn.Module):
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
+    @property
+    def uses_speedrun_tricks(self) -> bool:
+        return (self.use_smear_gate or self.use_unet_skips
+                or self.use_bigram_hash)
+
+    def bigram_ids(self, x: torch.Tensor) -> torch.Tensor:
+        """Causal hashed bigram bucket ids for ``(batch, seq)`` token ids.
+
+        Position ``t`` hashes ``(x[t-1], x[t])``; position 0 uses the
+        out-of-vocabulary sentinel ``vocab`` as its previous token.
+        """
+        prev = torch.cat(
+            (torch.full_like(x[:, :1], self.vocab), x[:, :-1]), dim=1)
+        mixed = ((prev * self._BIGRAM_P1) ^ (x * self._BIGRAM_P2))
+        return mixed % self.bigram_buckets
+
+    def embed(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.tok(x)
+        if self.use_bigram_hash:
+            h = h + self.bigram_embed(self.bigram_ids(x))
+        if self.use_smear_gate:
+            prev = torch.cat(
+                (h.new_zeros((h.shape[0], 1, h.shape[2])), h[:, :-1]),
+                dim=1)
+            h = h + self.smear_gate * prev
+        # Positional embedding is added after the token-level tricks so they
+        # only mix token embeddings.
+        pos = torch.arange(x.shape[1], device=x.device)
+        h = h + self.pos(pos)[None, :, :]
+        return h
+
     def forward(self, x):
         b, t = x.shape
-        pos = torch.arange(t, device=x.device)
-        h = self.tok(x) + self.pos(pos)[None, :, :]
+        h = self.embed(x)
         mask = None
         if not self.causal_sdpa:
             mask = torch.triu(
                 torch.full((t, t), float("-inf"), device=x.device,
                            dtype=h.dtype), diagonal=1)
-        for block in self.blocks:
+        pairs = len(self.blocks) // 2
+        encoder_cache = {}
+        for idx, block in enumerate(self.blocks):
+            if (self.use_unet_skips and self.skip_weights is not None
+                    and idx >= len(self.blocks) - pairs):
+                pair = len(self.blocks) - 1 - idx
+                h = h + self.skip_weights[pair] * encoder_cache[pair]
             h = block(h, mask)
+            if (self.use_unet_skips and self.skip_weights is not None
+                    and idx < pairs):
+                encoder_cache[idx] = h
         return self.head(self.ln(h))
+
+
+def transformer_from_config(config: dict) -> TransformerLM:
+    """Build a TransformerLM from a checkpoint config (legacy configs OK)."""
+    return TransformerLM.from_config(config)
 
 
 @torch.no_grad()

@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from atomzero.transformer import TransformerLM
+from atomzero.transformer import transformer_from_config
 from research.adapter_runtime import evaluate_bpb, load_tokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +22,7 @@ def load_model(path: Path):
     checkpoint = torch.load(path / "model.pt", map_location="cpu",
                             weights_only=False)
     config = checkpoint["config"]
-    model = TransformerLM.from_config(config)
+    model = transformer_from_config(config)
     model.load_state_dict(checkpoint["state"])
     return model, config, checkpoint
 

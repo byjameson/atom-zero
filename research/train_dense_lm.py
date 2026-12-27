@@ -122,14 +122,47 @@ def _hybrid_signature(model) -> dict:
 
 def forward_checkpointed(model, x):
     b, t = x.shape
-    pos = torch.arange(t, device=x.device)
-    h = model.tok(x) + model.pos(pos)[None, :, :]
+    if not getattr(model, "uses_speedrun_tricks", False):
+        # Exact legacy dense path when no speedrun trick flag is enabled.
+        pos = torch.arange(t, device=x.device)
+        h = model.tok(x) + model.pos(pos)[None, :, :]
+        mask = torch.triu(
+            torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
+        for block in model.blocks:
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, use_reentrant=False)
+        return model.head(model.ln(h))
+    h = model.embed(x)
     mask = torch.triu(
         torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
-    for block in model.blocks:
+    pairs = len(model.blocks) // 2
+    encoder_cache = {}
+    for idx, block in enumerate(model.blocks):
+        if (model.use_unet_skips and model.skip_weights is not None
+                and idx >= len(model.blocks) - pairs):
+            pair = len(model.blocks) - 1 - idx
+            h = h + model.skip_weights[pair] * encoder_cache[pair]
         h = torch.utils.checkpoint.checkpoint(
             block, h, mask, use_reentrant=False)
+        if (model.use_unet_skips and model.skip_weights is not None
+                and idx < pairs):
+            encoder_cache[idx] = h
     return model.head(model.ln(h))
+
+
+def architecture_mismatch(saved: dict, current: dict) -> list[str]:
+    """Return speedrun-trick config fields that differ between configs."""
+    bad = []
+    for key in ("smear_gate", "unet_skips", "bigram_hash"):
+        if bool(saved.get(key, False)) != bool(current.get(key, False)):
+            bad.append(key)
+    saved_bigram = bool(saved.get("bigram_hash", False))
+    current_bigram = bool(current.get("bigram_hash", False))
+    if (saved_bigram and current_bigram
+            and int(saved.get("bigram_buckets", 2048))
+            != int(current.get("bigram_buckets", 2048))):
+        bad.append("bigram_buckets")
+    return bad
 
 
 class ChunkSampler:
@@ -304,6 +337,21 @@ def main() -> int:
     parser.add_argument("--linear-attn-conv-kernel", type=int, default=4,
                         help="causal short-convolution kernel size in each "
                              "Gated DeltaNet layer (1 disables the conv)")
+    parser.add_argument("--speedrun-tricks", action="store_true",
+                        help="enable the modded-nanogpt style preset: "
+                             "smear gate + U-Net skips + bigram hash")
+    parser.add_argument("--smear-gate", action="store_true",
+                        help="mix the previous token embedding with a learned "
+                             "per-channel gate (zero-init)")
+    parser.add_argument("--unet-skips", action="store_true",
+                        help="add zero-init symmetric encoder->decoder skip "
+                             "connections between transformer blocks")
+    parser.add_argument("--bigram-hash", action="store_true",
+                        help="add a causal hashed bigram embedding to the "
+                             "token embedding")
+    parser.add_argument("--bigram-buckets", type=int, default=2048,
+                        help="number of hashed bigram embedding buckets "
+                             "(default 2048; only used with --bigram-hash)")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -392,6 +440,11 @@ def main() -> int:
                           max_seq=args.seq,
                           causal_sdpa=args.causal_sdpa,
                           **_hybrid_kwargs(args),
+                          speedrun_tricks=args.speedrun_tricks,
+                          smear_gate=args.smear_gate,
+                          unet_skips=args.unet_skips,
+                          bigram_hash=args.bigram_hash,
+                          bigram_buckets=args.bigram_buckets,
                           **ttt_kwargs).to(device)
     if source_cfg is not None:
         expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)
@@ -405,6 +458,13 @@ def main() -> int:
             raise SystemExit(
                 "checkpoint hybrid config does not match requested model: "
                 f"checkpoint={expected_hybrid} requested={_hybrid_signature(model)}")
+        mismatch = architecture_mismatch(
+            source_cfg, model.config_dict())
+        if mismatch:
+            raise SystemExit(
+                "checkpoint speedrun architecture mismatch for: "
+                + ", ".join(mismatch)
+                + "; pass the same speedrun-trick flags as the checkpoint")
     params = sum(p.numel() for p in model.parameters())
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, betas=(0.9, 0.95),
@@ -460,6 +520,7 @@ def main() -> int:
                           "layers": args.layers, "seq": args.seq,
                           "layer_types": model.layer_types,
                           "linear_attn_impl": args.linear_attn_impl,
+                          "architecture": model.config_dict(),
                           "corpus_tokens": int(len(data)),
                           "chunks": len(sampler.train),
                           "val_chunks": len(sampler.val),
@@ -494,7 +555,7 @@ def main() -> int:
             rng_states = [torch.get_rng_state()]
         if rank == 0:
             atomic_save(out / "model.pt", {
-                "config": model.architecture_config(),
+                "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
