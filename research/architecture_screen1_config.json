@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "name": "architecture_screen1_63m_20261227",
+  "created_utc": "2026-12-27T00:00:00Z",
+  "purpose": "Pre-registered multi-arm 63M screening harness: compare three completed opt-in candidate branches (Muon optimizer, modern block upgrades, MTP-2 heads) against the frozen dense63m baseline on the same seed, token budget, shared corpus shard, tokenizer and held-out evaluation windows. This is a single-seed screen, not a release claim.",
+  "seed": 20261226,
+  "base_commit": "f2f6c3a29b2ae155824a44626270a28226080230",
+  "baseline": {
+    "name": "dense63m",
+    "family": "dense",
+    "params": 63389184,
+    "model": {
+      "dim": 768,
+      "layers": 8,
+      "heads": 12,
+      "ff": 3072
+    },
+    "eval_loss": 3.3584678508341312,
+    "eval_metric": "loss",
+    "eval_windows": 64,
+    "eval_seq": 512,
+    "source": "Frozen dense control of the looped-vs-dense 63M ablation (worktree looped_transformer_wt, branch research/looped-transformer-ablation, runner commit 723e5af4); not rerun in this screen.",
+    "protocol": "Established 63M dense recipe: seed 20261226, batch 32 x grad_accum 8 x seq 512 = 131072 tokens/step, 3052 steps = 400031744 tokens, AdamW lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, trained on one contiguous 1 GB shard of byjameson/atom-zero-corpus-v6 tokens.bin, final eval with research/eval_pretrain.py on 64 held-out windows (seq 512) using data/chat_en_bpe8k.json.",
+    "reconstruction_caveat": "The dense baseline final validation point was reconstructed from the final-checkpoint eval.json (reconstructed_from_checkpoint_eval=true in the looped ablation runner after a resume path) rather than a raw periodic train_log.jsonl val row. The evaluation itself used the fixed 64-window eval_pretrain.py protocol on the shared shard. Treat it as the frozen historical reference; hardware/software nondeterminism between separate pods is a residual caveat, partially mitigated by running all arms sequentially on one pod in this screen."
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix fetched once per pod by HTTP Range and shared by all arms. SHA-256 of the shard is computed and recorded in status/artifacts. Train sampler consumes the first 781312 non-overlapping 513-token chunks (< 974658 available); validation is the last 64 chunks, identical to looped_ablation_config.json."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 6e-4,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Frozen dense baseline recipe extended to 400031744 tokens; no per-arm tuning. val_every=100 periodic in-training validation uses each candidate trainer's built-in limit (16 windows in the candidate branches); final eval uses the fixed 64-window research/eval_pretrain.py spec below. Candidate branch trainers do not expose --val-chunks, so the runner does not pass it."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "checkpoint_arg": "<arm_artifacts>/ckpt/model.pt via --checkpoint <arm_artifacts>/ckpt",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out NLL over the same last-64 windows of the shared shard; only the main next-token loss is scored for all arms (MTP auxiliary heads are ignored by eval_pretrain.py)."
+  },
+  "arms": {
+    "muon": {
+      "family": "optimizer",
+      "description": "Dense 63M architecture with Muon optimizer on 2D hidden matrices and AdamW on embeddings/head/norms/biases, using documented defaults for all Muon flags.",
+      "source": {
+        "branch": "research/muon-optimizer",
+        "worktree_name": "muon_optimizer_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/muon_optimizer_wt",
+        "commit": "5ae28263a808308b7d408f93a0aed2d47b27206c",
+        "doc": "docs/MUON_OPTIMIZER.md"
+      },
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072
+      },
+      "expected_params": 63389184,
+      "param_delta_vs_baseline_pct": 0.0,
+      "param_matched": true,
+      "cli_args": [
+        "--optimizer", "muon",
+        "--muon-lr", "0.02",
+        "--muon-momentum", "0.95",
+        "--muon-ns-steps", "5",
+        "--muon-wd", "0.1",
+        "--muon-scale", "standard"
+      ],
+      "documented_defaults": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "nesterov": true,
+        "adamw_lr": 6e-4
+      },
+      "caveats": [
+        "Optimizer change, not an architecture change; equal-token loss is the primary signal and train wall time / tok_s must be reported because orthogonalization adds compute.",
+        "Uses documented defaults only; no Muon learning-rate sweep in this screen."
+      ]
+    },
+    "modern": {
+      "family": "architecture",
+      "description": "Dense 63M width/depth/heads with the modern block preset (RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention) and ff=2048 for parameter matching.",
+      "source": {
+        "branch": "research/modern-block-upgrades",
+        "worktree_name": "modern_block_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_block_wt",
+        "commit": "f6c68778dc62d5f5c85cb633975633116ea7c7f1",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.57,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048
+      },
+      "caveats": [
+        "Primary architecture arm; ff=2048 with SwiGLU gives 63,027,047 params vs dense baseline 63,389,184 (-0.57%), the documented parameter-matched configuration.",
+        "The modern preset omits logit softcap by design; no per-component ablation in this screen."
+      ]
+    },
+    "mtp2": {
+      "family": "auxiliary_objective",
+      "description": "Dense 63M architecture with k=2 independent Multi-Token Prediction auxiliary heads (weight 0.3) over the final hidden state; evaluation scores the main LM loss only.",
+      "source": {
+        "branch": "research/mtp-heads",
+        "worktree_name": "mtp_heads_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/mtp_heads_wt",
+        "commit": "54d2c89c6aaab7bafe936268495fa7da4e1fb22f",
+        "doc": "docs/MTP_HEADS.md"
+      },
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072,
+        "mtp_k": 2
+      },
+      "expected_params": 75972096,
+      "param_delta_vs_baseline_pct": 19.85,
+      "param_matched": false,
+      "cli_args": [
+        "--mtp-k", "2",
+        "--mtp-weight", "0.3"
+      ],
+      "documented_defaults": {
+        "mtp_k": 2,
+        "mtp_weight": 0.3,
+        "params_main": 63389184,
+        "params_mtp": 12582912
+      },
+      "caveats": [
+        "Parameter caveat: +12,582,912 MTP head parameters = +19.85% over the dense baseline (75,972,096 vs 63,389,184). A win cannot be attributed purely to the auxiliary objective without a capacity-matched follow-up.",
+        "Evaluation scores only the main next-token loss; auxiliary heads are training-only signals. mtp_weight=0.3 is a documented heuristic, not tuned here."
+      ]
+    }
+  },
+  "deferred_arms": {
+    "speedrun_tricks": {
+      "status": "deferred",
+      "note": "Excluded from architecture_screen1 by instruction; speedrun_tricks_wt may appear later. Add an entry with the same arm schema (source/model/expected_params/cli_args/caveats) to cfg.arms to include it in a future screen; runner and aggregate are config-driven and require no code change."
+    }
+  },
+  "decision": {
+    "threshold_nats": 0.01,
+    "rule": "Per-arm WIN (aggregate status PASS) iff final eval loss <= baseline.eval_loss - 0.01 nats. FAIL if valid data but above threshold. NO-DATA if run.json or eval.json is missing, corrupt, or fails schema checks.",
+    "per_arm_report": [
+      "final_eval_loss",
+      "delta_vs_baseline_nats",
+      "train_wall_seconds",
+      "tokens_per_second",
+      "params",
+      "relative wall time and throughput vs baseline where available"
+    ],
+    "fairness": "All arms in this screen and the frozen baseline use the same seed 20261226, same 400031744 tokens, same 1 GB shard and last-64 validation windows, same tokenizer, same eval script/windows/seq, and the same frozen recipe. All arms run sequentially on one pod; no per-arm hyperparameter tuning.",
+    "promotion": "A WIN only promotes that arm to a longer/multi-seed confirmation run (frozen flags, frozen eval) before any default or product claim. No capability, release, ASI/RSI or Terminal-Bench claim from this single-seed screen.",
+    "caveats": [
+      "Single seed screen; a win starts a follow-up confirmation, not a release.",
+      "Baseline is a frozen historical dense63m reference whose final val point was reconstructed from final-checkpoint eval.json; baseline is not rerun on this pod.",
+      "modern is parameter-matched (ff=2048, 63,027,047 params, -0.57% vs baseline).",
+      "mtp2 has +19.85% parameters (75,972,096) due to two untied MTP heads; interpret any win with that capacity caveat.",
+      "muon changes the optimizer only and may trade throughput for token efficiency; always report wall time and tok_s.",
+      "Train wall-clock and tok_s depend on shared GPU conditions; final eval loss on the fixed held-out windows is the gate metric."
+    ]
+  },
+  "resume": {
+    "skip_arm_if": "artifacts/<arm>/run.json and artifacts/<arm>/eval.json both exist, parse as JSON, pass schema checks (matching name/arm, expected tokens and steps, finite eval loss, windows=64, seq=512).",
+    "partial_training": "If artifacts/<arm>/ckpt/model.pt exists at final step/tokens, reuse it and only run eval. If it exists at an intermediate step, continue with --resume. A failed training/eval attempt is retried up to runner.max_arm_attempts / runner.eval_attempts with --resume when a checkpoint exists.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer."
+  },
+  "runner": {
+    "workspace": "/workspace/arch1",
+    "max_arm_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8
+  }
+}
