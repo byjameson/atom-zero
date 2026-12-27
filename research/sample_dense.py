@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
-from atomzero.transformer import TransformerLM
+from atomzero.transformer import transformer_from_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,8 +27,7 @@ def main() -> int:
     ckpt = torch.load(ROOT / args.checkpoint, map_location="cpu",
                       weights_only=False)
     cfg = ckpt["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"], max_seq=cfg["max_seq"])
+    model = transformer_from_config(cfg)
     model.load_state_dict(ckpt["state"])
     model.eval()
     ids = tok.encode(args.prompt, add_special_tokens=False).ids
@@ -36,13 +35,7 @@ def main() -> int:
     with torch.no_grad():
         for _ in range(args.tokens):
             x = torch.tensor([out[-cfg["max_seq"]:]])
-            pos = torch.arange(x.shape[1])
-            h = model.tok(x) + model.pos(pos)[None, :, :]
-            mask = torch.triu(torch.full((x.shape[1], x.shape[1]),
-                                         float("-inf")), 1)
-            for block in model.blocks:
-                h = block(h, mask)
-            logits = model.head(model.ln(h))[0, -1]
+            logits = model(x)[0, -1]
             if args.temperature <= 0:
                 nxt = int(torch.argmax(logits))
             else:
