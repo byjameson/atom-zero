@@ -221,7 +221,8 @@ def main(argv=None) -> int:
 
     log("RUN_DONE downloading artifacts")
     tar_cmd = (
-        f"tar -czf {args.remote_tar} -C {remote_root} "
+        f"tar -czf {args.remote_tar} "
+        f"--exclude='artifacts/*/ckpt/model*.pt' -C {remote_root} "
         "artifacts status.json runner.out driver.pid "
         "research/architecture_screen2_config.json pins.json"
     )
