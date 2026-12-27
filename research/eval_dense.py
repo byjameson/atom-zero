@@ -10,10 +10,17 @@ import numpy as np
 import torch
 import torch.utils.checkpoint
 
-from atomzero.transformer import TransformerLM
+from atomzero.transformer import transformer_from_config
 from research.train_dense_lm import ChunkSampler, forward_checkpointed
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def build_model(ckpt: dict):
+    cfg = ckpt["config"]
+    model = transformer_from_config(cfg)
+    model.load_state_dict(ckpt["state"])
+    return model, cfg
 
 
 def main() -> int:
@@ -25,10 +32,7 @@ def main() -> int:
     data = np.memmap(ROOT / args.corpus, dtype=np.uint16, mode="r")
     ckpt = torch.load(ROOT / args.checkpoint, map_location="cpu",
                       weights_only=False)
-    cfg = ckpt["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"], max_seq=cfg["max_seq"])
-    model.load_state_dict(ckpt["state"])
+    model, cfg = build_model(ckpt)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device).eval()
     sampler = ChunkSampler(len(data), cfg["max_seq"], 2026)
