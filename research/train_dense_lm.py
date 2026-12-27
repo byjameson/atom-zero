@@ -27,9 +27,15 @@ import torch
 import torch.distributed as dist
 import torch.utils.checkpoint
 
+from atomzero.muon import build_optimizer
 from atomzero.transformer import GatedDeltaNetBlock, TransformerLM, resolve_layer_schedule
 
 ROOT = Path(__file__).resolve().parents[1]
+
+ADAMW_BETAS = (0.9, 0.95)
+ADAMW_EPS = 1e-8
+ADAMW_WEIGHT_DECAY = 0.1
+DEFAULT_MUON_WD = 0.1
 
 
 def lr_at(step: int, total: int, base: float, warmup: int) -> float:
@@ -120,6 +126,187 @@ def _hybrid_signature(model) -> dict:
     }
 
 
+def optimizer_metadata(args) -> dict:
+    """Checkpoint metadata describing the optimizer configuration."""
+    config = None
+    if args.optimizer == "muon":
+        config = {
+            "muon_lr": args.muon_lr,
+            "muon_momentum": args.muon_momentum,
+            "muon_ns_steps": args.muon_ns_steps,
+            "muon_nesterov": not args.muon_no_nesterov,
+            "muon_wd": args.muon_wd,
+            "muon_scale": args.muon_scale,
+        }
+    return {"optimizer_name": args.optimizer, "optimizer_config": config}
+
+
+def effective_optimizer_config(args) -> dict:
+    """Effective optimizer hyperparameters implied by the current CLI."""
+    base = {
+        "betas": [float(b) for b in ADAMW_BETAS],
+        "eps": float(ADAMW_EPS),
+        "weight_decay": float(ADAMW_WEIGHT_DECAY),
+    }
+    if args.optimizer != "muon":
+        return base
+    muon_wd = DEFAULT_MUON_WD if args.muon_wd is None else args.muon_wd
+    return {
+        "muon_lr": float(args.muon_lr),
+        "muon_momentum": float(args.muon_momentum),
+        "muon_ns_steps": int(args.muon_ns_steps),
+        "muon_nesterov": not bool(args.muon_no_nesterov),
+        "muon_wd": float(muon_wd),
+        "muon_scale": args.muon_scale,
+        **base,
+    }
+
+
+def checkpoint_optimizer_config(args, optimizer) -> dict:
+    """Checkpoint metadata built from the live optimizer param groups.
+
+    The schedule ``lr`` changes every step, so base learning rates are stored
+    separately (``base_lr`` and ``optimizer_config['muon_lr']``); every other
+    hyperparameter is read from the groups that ``load_state_dict`` restores,
+    so the saved metadata cannot claim CLI values the state does not have.
+    """
+    config = effective_optimizer_config(args)
+    if args.optimizer == "adamw":
+        group = optimizer.param_groups[0]
+        config.update({
+            "betas": [float(b) for b in group["betas"]],
+            "eps": float(group["eps"]),
+            "weight_decay": float(group["weight_decay"]),
+        })
+        return config
+    for group in optimizer.param_groups:
+        if group.get("use_muon"):
+            config.update({
+                "muon_momentum": float(group["muon_momentum"]),
+                "muon_ns_steps": int(group["muon_ns_steps"]),
+                "muon_nesterov": bool(group["muon_nesterov"]),
+                "muon_wd": float(group["weight_decay"]),
+                "muon_scale": group["muon_scale"],
+            })
+        else:
+            config.update({
+                "betas": [float(b) for b in group["betas"]],
+                "eps": float(group["eps"]),
+                "weight_decay": float(group["weight_decay"]),
+            })
+    return config
+
+
+def _optimizer_value_matches(key: str, old, new) -> bool:
+    if key == "betas":
+        try:
+            return (tuple(float(x) for x in old)
+                    == tuple(float(x) for x in new))
+        except (TypeError, ValueError):
+            return False
+    if key == "muon_ns_steps":
+        try:
+            return int(old) == int(new)
+        except (TypeError, ValueError):
+            return False
+    if key == "muon_nesterov":
+        return bool(old) == bool(new)
+    if key == "muon_scale":
+        return str(old) == str(new)
+    try:
+        return math.isclose(float(old), float(new), rel_tol=1e-12,
+                            abs_tol=0.0)
+    except (TypeError, ValueError):
+        return False
+
+
+def _param_group_mismatches(groups: list, expected: dict,
+                            optimizer_name: str) -> list[str]:
+    bad: list[str] = []
+    if optimizer_name == "adamw":
+        if not groups:
+            return ["optimizer.param_groups"]
+        group = groups[0]
+        for key in ("betas", "eps", "weight_decay"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+        return bad
+    muon_groups = [g for g in groups if g.get("use_muon")]
+    adamw_groups = [g for g in groups if not g.get("use_muon")]
+    for group in muon_groups:
+        for key in ("muon_momentum", "muon_ns_steps", "muon_nesterov",
+                    "muon_scale"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+        if ("weight_decay" in group
+                and not _optimizer_value_matches(
+                    "weight_decay", group["weight_decay"],
+                    expected["muon_wd"])):
+            bad.append("optimizer.param_groups.muon_wd")
+    for group in adamw_groups:
+        for key in ("betas", "eps", "weight_decay"):
+            if key in group and not _optimizer_value_matches(
+                    key, group[key], expected[key]):
+                bad.append(f"optimizer.param_groups.{key}")
+    return bad
+
+
+def optimizer_config_mismatch(checkpoint: dict, args) -> list[str]:
+    """Return saved optimizer/schedule fields that differ from the current CLI."""
+    bad: list[str] = []
+    if checkpoint.get("base_lr") is not None:
+        if not _optimizer_value_matches(
+                "base_lr", checkpoint["base_lr"], args.lr):
+            bad.append("base_lr")
+    if checkpoint.get("warmup") is not None:
+        try:
+            same_warmup = int(checkpoint["warmup"]) == int(args.warmup)
+        except (TypeError, ValueError):
+            same_warmup = False
+        if not same_warmup:
+            bad.append("warmup")
+    expected = effective_optimizer_config(args)
+    saved_cfg = checkpoint.get("optimizer_config")
+    if saved_cfg is not None:
+        if not isinstance(saved_cfg, dict):
+            bad.append("optimizer_config")
+        else:
+            for key, want in expected.items():
+                if key not in saved_cfg:
+                    continue
+                old = saved_cfg[key]
+                if key == "muon_wd" and old is None:
+                    old = DEFAULT_MUON_WD
+                if not _optimizer_value_matches(key, old, want):
+                    bad.append(f"optimizer_config.{key}")
+    saved_opt = checkpoint.get("optimizer")
+    if isinstance(saved_opt, dict):
+        groups = saved_opt.get("param_groups")
+        if isinstance(groups, list):
+            bad.extend(_param_group_mismatches(
+                groups, expected, args.optimizer))
+    return list(dict.fromkeys(bad))
+
+
+def check_resume_optimizer(checkpoint: dict, requested: str, args=None) -> None:
+    """Refuse to resume with a different optimizer or optimizer schedule."""
+    saved = checkpoint.get("optimizer_name", "adamw")
+    if saved != requested:
+        raise SystemExit(
+            f"checkpoint optimizer {saved!r} does not match --optimizer "
+            f"{requested!r}")
+    if args is None:
+        return
+    mismatch = optimizer_config_mismatch(checkpoint, args)
+    if mismatch:
+        raise SystemExit(
+            "resume optimizer/schedule mismatch for: " + ", ".join(mismatch)
+            + "; pass the same --optimizer/--lr/--warmup/--muon-* flags as "
+              "the checkpoint")
+
+
 def forward_checkpointed(model, x):
     b, t = x.shape
     if not getattr(model, "uses_modern_block", False) and not getattr(
@@ -161,16 +348,39 @@ def forward_checkpointed(model, x):
 
 
 def architecture_mismatch(saved: dict, current: dict) -> list[str]:
-    """Return architecture config fields that differ between configs."""
-    defaults = {"rope": False, "rmsnorm": False, "swiglu": False,
-                "qk_norm": False, "value_residual": False,
+    """Return architecture fields that differ between saved/current configs.
+
+    Model dimensions (vocab/dim/layers/heads/ff) and max_seq are compared
+    whenever present in the saved config; legacy configs that omit a field are
+    treated as compatible. The modern feature flags and logit_softcap default
+    to their legacy-off values when absent. ``causal_sdpa`` also defaults to
+    False for pre-modern checkpoints that did not record it. ``modern_block``
+    is a derived preset alias and is not compared on its own because the six
+    feature flags fully determine the architecture.
+    """
+    bad: list[str] = []
+    for key in ("vocab", "dim", "layers", "heads", "ff", "max_seq"):
+        if key not in saved or saved[key] is None:
+            continue
+        if key not in current or current[key] is None:
+            continue
+        try:
+            same = int(saved[key]) == int(current[key])
+        except (TypeError, ValueError):
+            same = saved[key] == current[key]
+        if not same:
+            bad.append(key)
+    defaults = {"causal_sdpa": False, "rope": False, "rmsnorm": False,
+                "swiglu": False, "qk_norm": False, "value_residual": False,
                 "gated_attn": False, "logit_softcap": 0.0}
-    bad = []
     for key, default in defaults.items():
         old = saved.get(key, default)
         new = current.get(key, default)
         if key == "logit_softcap":
-            same = float(old) == float(new)
+            try:
+                same = float(old) == float(new)
+            except (TypeError, ValueError):
+                same = False
         else:
             same = bool(old) == bool(new)
         if not same:
@@ -185,6 +395,21 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
             != int(current.get("bigram_buckets", 2048))):
         bad.append("bigram_buckets")
     return bad
+
+
+def check_resume_architecture(saved: dict, current: dict) -> None:
+    """Abort clearly before loading weights if saved/current configs differ."""
+    mismatch = architecture_mismatch(saved, current)
+    if not mismatch:
+        return
+    details = ", ".join(
+        f"{key}: saved={saved.get(key)!r} current={current.get(key)!r}"
+        for key in mismatch)
+    raise SystemExit(
+        f"resume architecture mismatch ({details}); pass the same "
+        "model size/architecture flags as the checkpoint "
+        "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa and "
+        "modern-block flags)")
 
 
 class ChunkSampler:
@@ -289,7 +514,7 @@ def val_loss(model, data, starts, seq: int, device, limit: int = 16,
     return total / max(1, count)
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", default="data/scratch_corpus_v1/tokens.bin")
     parser.add_argument("--out", default="checkpoints/atom-zero-150m-pilot")
@@ -303,6 +528,28 @@ def main() -> int:
     parser.add_argument("--steps", type=int, default=200,
                         help="total optimizer steps for the run")
     parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--optimizer", choices=("adamw", "muon"),
+                        default="adamw",
+                        help="optimizer: adamw (default, unchanged) or muon "
+                             "(Muon on 2D hidden matrices, AdamW on the rest)")
+    parser.add_argument("--muon-lr", type=float, default=0.02,
+                        help="Muon learning rate for 2D hidden matrices "
+                             "(default 0.02, before shape scaling)")
+    parser.add_argument("--muon-momentum", type=float, default=0.95,
+                        help="Muon momentum coefficient (default 0.95)")
+    parser.add_argument("--muon-ns-steps", type=int, default=5,
+                        help="Newton-Schulz iterations per Muon update "
+                             "(default 5)")
+    parser.add_argument("--muon-wd", type=float, default=None,
+                        help="decoupled weight decay for Muon parameters "
+                             "(default: 0.1, same as AdamW)")
+    parser.add_argument("--muon-scale", choices=("standard", "rms"),
+                        default="standard",
+                        help="Muon update scaling: standard "
+                             "max(1,rows/cols)**0.5 or rms matched "
+                             "0.2*sqrt(max(rows,cols))")
+    parser.add_argument("--muon-no-nesterov", action="store_true",
+                        help="disable Nesterov momentum in Muon")
     parser.add_argument("--warmup", type=int, default=20)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--log-every", type=int, default=10)
@@ -414,9 +661,23 @@ def main() -> int:
     parser.add_argument("--total-steps", type=int, default=0,
                         help="override the total schedule length (0 = steps or "
                              "the resumed checkpoint value)")
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
     args = parser.parse_args()
     if args.init and args.resume:
         raise SystemExit("--init and --resume are mutually exclusive")
+    if args.optimizer == "muon":
+        if not 0.0 <= args.muon_momentum < 1.0:
+            raise SystemExit("--muon-momentum must be in [0, 1)")
+        if args.muon_ns_steps < 1:
+            raise SystemExit("--muon-ns-steps must be >= 1")
+        if args.muon_lr <= 0:
+            raise SystemExit("--muon-lr must be > 0")
+        if args.muon_wd is not None and args.muon_wd < 0:
+            raise SystemExit("--muon-wd must be >= 0")
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
@@ -520,21 +781,32 @@ def main() -> int:
                 + ", ".join(mismatch)
                 + "; pass the same architecture flags as the checkpoint")
     params = sum(p.numel() for p in model.parameters())
-    optimizer = torch.optim.AdamW(
-        model.parameters(), lr=args.lr, betas=(0.9, 0.95),
-        weight_decay=0.1)
+    optimizer = build_optimizer(
+        model, args.optimizer, lr=args.lr, betas=ADAMW_BETAS,
+        eps=ADAMW_EPS, weight_decay=ADAMW_WEIGHT_DECAY,
+        muon_lr=args.muon_lr, muon_momentum=args.muon_momentum,
+        muon_ns_steps=args.muon_ns_steps,
+        muon_nesterov=not args.muon_no_nesterov,
+        muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
     scaler = torch.amp.GradScaler("cuda", enabled=True)
     start_step = 0
     total_steps = args.steps
     seen = 0
     if args.init:
         checkpoint = init_checkpoint
-        model.load_state_dict(checkpoint["state"])
+        try:
+            model.load_state_dict(checkpoint["state"])
+        except RuntimeError as exc:
+            raise SystemExit(
+                f"--init state_dict mismatch for {init_path}: {exc}") from exc
         print(json.dumps({"initialized": str(init_path),
                           "source_step": checkpoint.get("step"),
                           "source_tokens": checkpoint.get("seen")}), flush=True)
     if resume_checkpoint is not None:
         checkpoint = resume_checkpoint
+        check_resume_architecture(
+            checkpoint.get("config", {}), model.config_dict())
+        check_resume_optimizer(checkpoint, args.optimizer, args=args)
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -562,6 +834,10 @@ def main() -> int:
         print(json.dumps({"resumed": str(out / "model.pt"),
                           "step": start_step, "total_steps": total_steps,
                           "seen": seen}), flush=True)
+    elif args.resume and rank == 0:
+        print(json.dumps({"resume": "no_checkpoint",
+                          "path": str(out / "model.pt"),
+                          "detail": "starting fresh"}), flush=True)
     if args.total_steps:
         total_steps = int(args.total_steps)
     if total_steps <= start_step:
@@ -570,15 +846,20 @@ def main() -> int:
     if rank == 0:
         log = (out / "train_log.jsonl").open(
             "a" if start_step else "w", encoding="utf-8", newline="\n")
-        print(json.dumps({"params": params, "dim": args.dim,
-                          "layers": args.layers, "seq": args.seq,
-                          "layer_types": model.layer_types,
-                          "linear_attn_impl": args.linear_attn_impl,
-                          "architecture": model.config_dict(),
-                          "corpus_tokens": int(len(data)),
-                          "chunks": len(sampler.train),
-                          "val_chunks": len(sampler.val),
-                          "total_steps": total_steps}), flush=True)
+        meta = optimizer_metadata(args)
+        run_config = {"params": params, "dim": args.dim,
+                      "layers": args.layers, "seq": args.seq,
+                      "layer_types": model.layer_types,
+                      "linear_attn_impl": args.linear_attn_impl,
+                      "architecture": model.config_dict(),
+                      "corpus_tokens": int(len(data)),
+                      "chunks": len(sampler.train),
+                      "val_chunks": len(sampler.val),
+                      "total_steps": total_steps,
+                      "optimizer": meta["optimizer_name"]}
+        if meta["optimizer_config"]:
+            run_config.update(meta["optimizer_config"])
+        print(json.dumps(run_config), flush=True)
 
     def sample():
         xs, ys = [], []
@@ -608,11 +889,16 @@ def main() -> int:
             sampler_states = [sampler.state()]
             rng_states = [torch.get_rng_state()]
         if rank == 0:
+            meta = optimizer_metadata(args)
+            saved_optimizer_config = checkpoint_optimizer_config(
+                args, optimizer)
             atomic_save(out / "model.pt", {
                 "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
+                "optimizer_name": meta["optimizer_name"],
+                "optimizer_config": saved_optimizer_config,
                 "optimizer": optimizer.state_dict(),
                 "scaler": scaler.state_dict(),
                 "sampler": sampler.state(),
@@ -637,8 +923,13 @@ def main() -> int:
     step = start_step
     for step in range(start_step, total_steps):
         lr = lr_at(step, total_steps, args.lr, args.warmup)
-        for group in optimizer.param_groups:
-            group["lr"] = lr
+        if args.optimizer == "muon":
+            muon_lr = lr_at(step, total_steps, args.muon_lr, args.warmup)
+            for group in optimizer.param_groups:
+                group["lr"] = muon_lr if group.get("use_muon") else lr
+        else:
+            for group in optimizer.param_groups:
+                group["lr"] = lr
         optimizer.zero_grad(set_to_none=True)
         total_loss = 0.0
         for _ in range(args.grad_accum):

@@ -57,10 +57,12 @@ arms.
 checkpoint whose config lacks the new keys (missing keys default to off/0.0).
 `research/eval_dense.py`, `research/eval_pretrain.py` and
 `research/sample_dense.py` use it, and `train_dense_lm.py` uses
-`model.config_dict()` when saving. `--resume` checks the saved modern flags
-against the current CLI and exits with an explicit mismatch list instead of
-silently resuming with a different architecture (important because logit
-softcap changes no parameter keys).
+`model.config_dict()` when saving. `--resume` checks the full saved config
+(`vocab`/`dim`/`layers`/`heads`/`ff`/`max_seq`, `causal_sdpa`, all modern flags,
+and `logit_softcap`) against the current CLI and aborts with an explicit
+mismatch list before loading weights instead of silently resuming with a
+different architecture (important because logit softcap and `causal_sdpa`
+change no parameter keys, and `--seq`/`max_seq` matters with RoPE).
 
 ## Design notes
 
@@ -180,13 +182,16 @@ until the gate/metrics below are frozen in the run log.
      otherwise keep the branch as an opt-in experimental path and document
      the negative result.
 
-Commands (CPU/tiny smoke check only; training requires CUDA as before):
+Commands (CPU/tiny smoke check only; training requires CUDA as before). Run
+from the repo root with the repo on `PYTHONPATH` (`PYTHONPATH=.:src` in bash,
+`$env:PYTHONPATH="$PWD;$PWD\src"` in PowerShell, or `python -m pip install
+-e .`); a stale installed site-packages `atomzero` lacks the modern block:
 
 ```bash
-python -m pytest tests/test_modern_block.py -q
-python research/eval_dense.py --checkpoint <ckpt>/model.pt \
+PYTHONPATH=.:src python -m pytest tests/test_modern_block.py -q
+PYTHONPATH=.:src python research/eval_dense.py --checkpoint <ckpt>/model.pt \
   --corpus data/scratch_corpus_v2/tokens.bin
-python research/eval_pretrain.py --checkpoint <ckpt> \
+PYTHONPATH=.:src python research/eval_pretrain.py --checkpoint <ckpt> \
   --corpus data/scratch_corpus_v3/tokens.bin
 ```
 
