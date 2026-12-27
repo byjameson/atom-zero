@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "round": "modern_muon_confirmation_v1",
+  "phase": "modern_muon",
+  "created_utc": "2026-12-27T00:00:00Z",
+  "purpose": "Pre-registered confirmation of the combined confirmed modern block preset (RoPE + RMSNorm + SwiGLU + QK-norm + value residual + gated attention, ff=2048, 63,027,047 params = -0.57% vs dense 63,389,184) + Muon optimizer (--optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard) on the 3 confirmed modern-block seeds 20261227-20261229 at the frozen 63M/400M-token recipe, compared against the frozen confirmed modern block AdamW paired baseline (modern_s<seed>, and dense baseline baseline_s<seed> for reporting). Primary config runs only the 3 candidate seeds and reuses the pinned confirmed modern-block AdamW and dense baseline artifacts (fail-closed SHA-256 pins); paired fallback config reruns the 3 paired modern AdamW baseline + 3 candidate seeds on one pod. Confirmation only: not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "harness_note": "Frozen before launch: no GPU training, no pod launch and no result claimed at freeze time. Local CPU tests/param counts and bundle assembly are the only preparation evidence.",
+  "base_commit": "4bcefb6eda2dd199e84ed44fa12e27aec237c307",
+  "seeds": [
+    20261227,
+    20261228,
+    20261229
+  ],
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 1.0,
+    "criterion": "Fail-closed: every arm's expected_params and actual eval.json params must equal the frozen expected count exactly (dense reference 63,389,184; confirmed modern AdamW and modern+Muon 63,027,047 = -362,137 params / -0.57% via ff=2048 SwiGLU) and be within capacity_match.tolerance_pct (1.0%) of baseline_params. Muon does not change parameter count: candidate vs paired modern AdamW baseline delta is exactly 0 params."
+  },
+  "dense_reference": {
+    "family": "dense",
+    "source": {
+      "branch": "research/looped-transformer-ablation",
+      "worktree_name": "looped_transformer_wt",
+      "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/looped_transformer_wt",
+      "commit": "723e5af4cdcab28731adfeeba4f5e431ee8291bd",
+      "doc": "docs/LOOPED_TRANSFORMER_ABLATION.md"
+    },
+    "extra_files": [],
+    "model": {
+      "dim": 768,
+      "layers": 8,
+      "heads": 12,
+      "ff": 3072
+    },
+    "expected_params": 63389184,
+    "param_delta_vs_baseline_pct": 0.0,
+    "param_matched": true,
+    "cli_args": [],
+    "expected_config_subset": {
+      "vocab": 8192,
+      "dim": 768,
+      "layers": 8,
+      "heads": 12,
+      "ff": 3072,
+      "max_seq": 512
+    },
+    "required_for_gate": false,
+    "note": "Dense63m ff=3072 baseline runs (run_id baseline_s<seed>) from the frozen confirmed modern-block package are validated fail-closed (including pinned SHA-256s) when present and reported only as delta vs dense; dense reference is NOT a gate input (required_for_gate=false). Missing dense artifacts produce a warning; present-but-corrupt/invalid/mismatched dense artifacts fail closed as NO-DATA."
+  },
+  "optimizer": {
+    "name": "muon",
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_nesterov": true,
+    "muon_wd": 0.1,
+    "muon_scale": "standard",
+    "adamw_lr": 0.0006,
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_weight_decay": 0.1,
+    "optimizer_routing": "Muon on all 2D hidden matrices (including modern SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight), AdamW on embeddings, RMSNorm/QK-norm scales, 1D norms/gates/biases and the tied head",
+    "note": "Exact Muon flags: --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard (Nesterov enabled by default). Same param-group schedule as the Muon branch: Muon lr follows the cosine+warmup shape from base 0.02, AdamW group lr follows base 6e-4 with betas (0.9, 0.95) and weight_decay 0.1."
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all runs; runner fails closed if the computed shard SHA-256 differs from the pinned value. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks, identical to the confirmed modern-block package."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Shared frozen recipe identical to the confirmed modern-block package: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, cosine lr 6e-4 (AdamW) / 0.02 (Muon base), warmup 16, causal_sdpa, no gradient checkpointing, log_every 20, val_every 100, save_every 500; no per-arm tuning. Periodic in-training validation uses the trainer's built-in 16-window limit; gate metric is the fixed 64-window research/eval_pretrain.py loss."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out next-token NLL over the same last 64 windows of the shared shard (seq 512, tokenizer chat_en_bpe8k.json, device cuda); params/step/seen/config are validated fail-closed against each arm's expected values and expected_config_subset."
+  },
+  "modern_baseline_pin": {
+    "name": "modern_block_confirmation_63m_20261227",
+    "config_name": "modern_confirmation_config.json",
+    "config_sha256": "9e58671e80ebae2d6a7fe55fc4704a0c615242a63995d3f9ecae6fc0948225d2",
+    "canonical_config_sha256": "a8abee1e0b75ad160b53e6b68b1afee0040df33e30748763e741bf15e4e695b4",
+    "source_branch": "research/modern-block-confirmation",
+    "prereg_commit": "fccc70cc011c9ef1a18b234cc8523adb7b6c1392",
+    "results_commit": "1d093774c8dabf1a9bb2d7a36148aa359f804ae5",
+    "default_baseline_artifacts_dir": "C:/Users/biris/AppData/Local/Temp/opencode/modconf_artifacts/artifacts",
+    "baseline_run_ids": {
+      "baseline": "baseline_s<seed>",
+      "modern": "modern_s<seed>"
+    },
+    "artifact_sha256": {
+      "modern_s20261227": {
+        "run_json_sha256": "5b80d1268818fbb7bc613475445358fdb0a0b95dbf6a301bb775cf294c1f31a7",
+        "eval_json_sha256": "19e73cd905eed45306c1a9f4bb8fddd424c2ad0a0356370fbcd66f5bc55af570"
+      },
+      "modern_s20261228": {
+        "run_json_sha256": "c6b4a841a60a04bda8c305d30ce5f011a2ed35a28340adf6f0141c490767631e",
+        "eval_json_sha256": "121972c141bbf6251689b45d0e843491dc614ee8ec1a911caf2fb666c77a178e"
+      },
+      "modern_s20261229": {
+        "run_json_sha256": "0b62fe393afe1e7c1b5509bcad3ad4b9e52c34c939fb7e2ce7594c8294dc25f1",
+        "eval_json_sha256": "d454559877c6f85382a9ec2ee028bb6c6c3459f56a6f7eab4a9564c7b649376d"
+      },
+      "baseline_s20261227": {
+        "run_json_sha256": "c66533946ccd6ed8c6c4e34989620679274249b2558733c318d4a954dda487a9",
+        "eval_json_sha256": "d09e1386737cec85ed41c155120072e1c9229d9c6d617b70bcc01f114b432327"
+      },
+      "baseline_s20261228": {
+        "run_json_sha256": "f6e0e3405774342636f49ee826aab5519840b8e8ef2ef27ea4a8b4a0b32f34c0",
+        "eval_json_sha256": "427f5b480cf05e8709b40c053d7c1afd54060cf0650f7f8f708fb7f67c2d3a29"
+      },
+      "baseline_s20261229": {
+        "run_json_sha256": "1223a1890c6804cf51e6a14487f672fc20f9e6e5600bfc4ad378780979b88484",
+        "eval_json_sha256": "ed09262a99d5a2baf58542842acd936a1db629e08107c6301e9977ebe9ab2f14"
+      }
+    },
+    "note": "Frozen research/modern-block-confirmation pin: config file modern_confirmation_config.json in modern_confirmation_wt (branch research/modern-block-confirmation, prereg commit fccc70cc011c9ef1a18b234cc8523adb7b6c1392, results commit 1d093774c8dabf1a9bb2d7a36148aa359f804ae5) has raw SHA-256 9e58671e80ebae2d6a7fe55fc4704a0c615242a63995d3f9ecae6fc0948225d2 and canonical JSON SHA-256 a8abee1e0b75ad160b53e6b68b1afee0040df33e30748763e741bf15e4e695b4. Reused modern_s<seed> and baseline_s<seed> artifacts must match the pinned file SHA-256s in artifact_sha256 and the fail-closed modern artifact schema/CLI/config/corpus/params checks. Missing or mismatched AdamW baseline artifacts in reuse mode are NO-DATA; documented fallback is the paired config research/modernmuon_confirmation_paired_config.json run on one pod."
+  },
+  "modern_reference": {
+    "name": "modern_block_confirmation_63m_20261227",
+    "results_doc": "docs/ARCHITECTURE_MODERN_CONFIRMATION.md",
+    "config_sha256": "9e58671e80ebae2d6a7fe55fc4704a0c615242a63995d3f9ecae6fc0948225d2",
+    "canonical_config_sha256": "a8abee1e0b75ad160b53e6b68b1afee0040df33e30748763e741bf15e4e695b4",
+    "prereg_commit": "fccc70cc011c9ef1a18b234cc8523adb7b6c1392",
+    "results_commit": "1d093774c8dabf1a9bb2d7a36148aa359f804ae5",
+    "seeds": [
+      20261227,
+      20261228,
+      20261229
+    ],
+    "baseline_params": 63389184,
+    "modern_params": 63027047,
+    "mean_baseline_eval_loss": 3.3609843365848064,
+    "mean_modern_eval_loss": 3.1024917028844357,
+    "mean_delta_nats": -0.2584926337003708,
+    "per_seed": {
+      "20261227": {
+        "baseline_eval_loss": 3.3694148994982243,
+        "modern_eval_loss": 3.107110343873501,
+        "delta_nats": -0.26230455562472343
+      },
+      "20261228": {
+        "baseline_eval_loss": 3.348595641553402,
+        "modern_eval_loss": 3.1028023548424244,
+        "delta_nats": -0.24579328671097755
+      },
+      "20261229": {
+        "baseline_eval_loss": 3.364942468702793,
+        "modern_eval_loss": 3.0975624099373817,
+        "delta_nats": -0.2673800587654114
+      }
+    },
+    "note": "Prior confirmed modern-block AdamW confirmation (PASS on seeds 20261227-20261229: 6/6 runs VALID, all 3 deltas negative, mean delta -0.2584926337003708 nats, Cohen's dz -22.90; config SHA-256 9e58671e...). Its frozen modern_s<seed> artifacts are this confirmation's paired baseline (gate input via reused artifacts); the per-seed values above are provenance from the frozen results doc, not an independent rerun."
+  },
+  "arms": {
+    "modern": {
+      "family": "architecture",
+      "description": "Frozen confirmed modern block AdamW paired baseline: dense 63M width/depth/heads with the modern block preset (RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention), ff=2048 (63,027,047 params, -0.57% vs dense 63,389,184), trained with the frozen confirmed modern-block recipe (lr 6e-4, betas 0.9/0.95, wd 0.1). In the primary config these 3 runs are reused from the frozen confirmed modern package; in the paired fallback config they are rerun fresh on the candidate pod.",
+      "source": {
+        "branch": "research/modern-block-upgrades",
+        "worktree_name": "modern_block_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_block_wt",
+        "commit": "f6c68778dc62d5f5c85cb633975633116ea7c7f1",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.57,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0
+      },
+      "caveats": [
+        "Exact same architecture/flags/recipe as the frozen confirmed modern-block package (pre-registration commit fccc70cc, config SHA-256 pinned); no per-arm tuning.",
+        "Reused artifacts must pass the fail-closed modern artifact schema/CLI/config/corpus/params checks plus pinned run.json/eval.json SHA-256s; missing or mismatched artifacts are NO-DATA and trigger the documented paired fallback config."
+      ],
+      "optimizer_name": "adamw"
+    },
+    "modern_muon": {
+      "family": "architecture_optimizer",
+      "description": "Candidate: exact same confirmed modern block architecture and frozen recipe as the paired AdamW baseline (modern preset: RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention; ff=2048, 63,027,047 params) with Muon optimizer flags --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard (Nesterov on, AdamW fallback lr 6e-4).",
+      "source": {
+        "branch": "research/modern-muon-confirmation",
+        "worktree_name": "modern_muon_conf_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_muon_conf_wt",
+        "commit": "4bcefb6eda2dd199e84ed44fa12e27aec237c307",
+        "doc": "docs/MODERN_MUON_COMBO.md"
+      },
+      "extra_files": [
+        "src/atomzero/muon.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.57,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0
+      },
+      "caveats": [
+        "Only the optimizer changes vs the paired AdamW baseline: Muon flags as above; architecture, init, data order, tokens, schedule shape, eval windows and ff=2048 (63,027,047 params) are identical.",
+        "Muon keeps 56,696,832 params (48 tensors: all 2D hidden matrices, including SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight) on Muon and 6,330,215 params (65 tensors: token embedding/tied head, RMSNorm/QK-norm scales, 1D gates/biases) on AdamW; parameter count remains exactly 63,027,047.",
+        "Muon's Newton-Schulz orthogonalization adds a small single-digit percent compute overhead; final eval loss is the equal-token gate metric while wall time and tok/s are reported for context.",
+        "Legacy default --optimizer adamw remains bit-for-bit unchanged; this candidate is opt-in and not a default promotion."
+      ],
+      "optimizer": {
+        "name": "muon",
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "adamw_lr": 0.0006,
+        "adamw_betas": [
+          0.9,
+          0.95
+        ],
+        "adamw_weight_decay": 0.1,
+        "optimizer_routing": "Muon on all 2D hidden matrices (including modern SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight), AdamW on embeddings, RMSNorm/QK-norm scales, 1D norms/gates/biases and the tied head"
+      },
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      }
+    }
+  },
+  "decision": {
+    "all_runs_required": 6,
+    "candidate_arm": "modern_muon",
+    "baseline_arm": "modern",
+    "dense_reference_arm": "baseline",
+    "require_all_per_seed_deltas_negative": true,
+    "mean_delta_threshold_nats": -0.01,
+    "dense_reference_required_for_gate": false,
+    "pass_rule": "PASS iff all 6 paired runs (3 modern_s<seed> AdamW baseline + 3 modern_muon_s<seed> candidate) are VALID AND all 3 per-seed deltas (modern_muon_eval_loss - modern_eval_loss) are strictly < 0 AND the arithmetic mean of the 3 per-seed deltas is <= -0.01 nats (1e-12 nats float-representation tolerance only). Dense reference artifacts, when complete and valid, are reported as delta vs dense (candidate - dense and AdamW baseline - dense) but are not gate inputs.",
+    "fail_rule": "FAIL (valid data, gate not met) if all 6 paired runs are VALID and at least one of: any per-seed delta (muon - adamw) >= 0, or mean(delta) > -0.01 nats.",
+    "no_data_rule": "NO-DATA if any of the 6 paired comparison runs is missing, corrupt or fails fail-closed config/schema/CLI/corpus/params/eval-config/frozen-modern-SHA-pin checks (in reuse mode the 3 frozen AdamW modern_s<seed> baseline artifacts must exist, match their pinned SHA-256s and validate), or if present dense reference artifacts are corrupt/invalid/mismatched. NO-DATA can never PASS. Seeds are never dropped and no outcome-driven retries or per-arm tuning are allowed.",
+    "report_metrics": [
+      "per-run and per-seed eval loss (nats), ppl, bpb, params and capacity match for paired modern AdamW baseline and modern_muon candidate",
+      "per-seed delta (muon - adamw), per-seed delta vs dense (muon - dense, adamw - dense), bpb deltas, wall seconds and tok/s ratios",
+      "aggregate delta mean, sample sd (ddof=1), min, max, paired Cohen's dz = mean(delta)/sd(delta), mean losses/bpb/ppl/wall/tok_s, all 3 gate conditions individually",
+      "training wall seconds and tok/s for candidate and paired baseline (and dense reference when available), with ratio candidate/baseline",
+      "reused baseline artifact provenance hashes (run.json/eval.json SHA-256, expected pinned SHA-256), modern config pin SHA-256 and all file/CLI/param integrity checks"
+    ],
+    "fairness": "Same seeds 20261227-20261229, same confirmed modern block architecture (ff=2048, 63,027,047 params, 63,389,184 dense reference), same pinned 1 GB shard SHA-256, same tokenizer, same 400,031,744 tokens, same 64-window held-out eval and same frozen recipe for both candidate and paired AdamW baseline. The only difference is the optimizer: --optimizer muon with frozen Muon flags vs legacy AdamW. No per-arm tuning; only technical retries with --resume on identical flags. In reuse mode candidate runs run on a fresh pod but against the identical frozen shard/config; wall/tok_s are reported for context and may vary with shared GPU conditions.",
+    "caveats": [
+      "Confirmation only; no release, capability, ASI/RSI or Terminal-Bench claim.",
+      "Seeds 20261227-20261229 are the exact confirmed modern-block slate (distinct from Screen 1 seed 20261226); reusing the same seeds/config/frozen artifacts is required for paired muon-vs-adamw deltas.",
+      "The dense63m capacity baseline has 63,389,184 params; the confirmed modern block arm (ff=2048) and modern+Muon candidate both have exactly 63,027,047 params (-362,137 / -0.57% vs dense). No component-level attribution between the modern block and Muon is claimed beyond the frozen combined arm vs frozen modern AdamW baseline.",
+      "Reused modern-block artifacts are validated fail-closed against pinned run.json/eval.json SHA-256s and exact source/CLI/corpus/params/eval config; if missing or mismatched the primary verdict is NO-DATA and the documented paired fallback config is the only permitted rerun plan.",
+      "Modern block is ~2x slower than the dense baseline and Muon Newton-Schulz adds small single-digit percent compute overhead; wall time and tok/s are reported for context and may vary with shared GPU conditions. Final eval loss on the fixed held-out windows is the gate metric.",
+      "A NO-DATA verdict fails closed and cannot be reported as PASS; failed/invalid runs and exact counts/hashes are kept. Negative results are kept and reported."
+    ],
+    "fallback_rule": "Paired fallback mode runs all 6 pre-registered comparison runs (3 modern AdamW baseline + 3 modern+Muon candidate) paired by seed on one pod from the same frozen shard; dense reference (baseline_s<seed>) is reused from the frozen modern artifacts directory when available and reported only, otherwise delta vs dense is null with a warning. No outcome-driven retries, flag changes, seed dropping or per-arm tuning.",
+    "no_claim": "Confirmation only: a PASS confirms the confirmed modern block + Muon optimizer stack (63,027,047 params, frozen 63M/400M-token recipe, seeds 20261227-20261229) beats the frozen paired modern block AdamW baseline on all 3 pre-registered seeds with mean delta <= -0.01 nats. It is not a release, capability, ASI/RSI or Terminal-Bench claim; only after this confirmation may the combined stack be proposed for default promotion or follow-up design lines, and publishing remains local-only."
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<arm>_s<seed>/run.json and eval.json both exist, parse as JSON, and pass the fail-closed validate_run_artifacts schema/CLI/corpus/params/config/optimizer-metadata checks.",
+    "partial_training": "If artifacts/<arm>_s<seed>/ckpt/model.pt exists at final step 3052 / seen 400031744, reuse it and only run eval. If it exists at an intermediate step, continue with --resume (checkpoint optimizer metadata must match --optimizer muon). Training is retried up to runner.max_run_attempts and eval up to runner.eval_attempts on transient failure using identical frozen flags.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. In reuse mode the frozen modern AdamW/dense baseline artifacts are read-only inputs and are never modified."
+  },
+  "runner": {
+    "workspace": "/workspace/modernmuonconf_paired",
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "note": "Pod-side runner verifies every bundled file pin/blobs/config SHA-256, checks arm trainer --help accepts all configured arm flags before GPU work, downloads/verifies the shared shard once, and runs only config run_order sequentially: 3 candidate runs in primary reuse mode; 6 paired runs in paired fallback mode."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 6,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 7.0,
+    "estimated_cost_usd": 2.1,
+    "ttl_hours": 12.0,
+    "spend_cap_usd": 3.6,
+    "note": "Planning estimates only, not results: 6 sequential paired runs (3 modern AdamW baseline ~3,665 s + 3 modern + Muon candidate ~3,800 s) on one RTX 4090 pod. Assumes ~3,665 s AdamW and ~3,800 s candidate training per run plus shard download/eval overhead: ~7.0 h and ~$2.10 at $0.30/h. Propose TTL 12.0 h and spend cap $3.60; watcher destroys the pod immediately after artifact download."
+  },
+  "name": "modern_muon_confirmation_63m_20261227_paired_fallback",
+  "config_role": "paired_fallback",
+  "counterpart_config": "research/modernmuon_confirmation_config.json",
+  "baseline_mode": "paired",
+  "run_order": [
+    {
+      "arm": "modern",
+      "seed": 20261227
+    },
+    {
+      "arm": "modern_muon",
+      "seed": 20261227
+    },
+    {
+      "arm": "modern",
+      "seed": 20261228
+    },
+    {
+      "arm": "modern_muon",
+      "seed": 20261228
+    },
+    {
+      "arm": "modern",
+      "seed": 20261229
+    },
+    {
+      "arm": "modern_muon",
+      "seed": 20261229
+    }
+  ]
+}
