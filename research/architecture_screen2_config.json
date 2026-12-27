@@ -1,0 +1,403 @@
+{
+  "schema_version": 2,
+  "name": "architecture_screen2_63m_20261227",
+  "created_utc": "2026-12-27T00:00:00Z",
+  "purpose": "Pre-registered second multi-arm 63M architecture screen: compare four additional opt-in candidate branches (Gated DeltaNet 3:1 hybrid, MTP-free TTT fast-weight memory in FFN-replacement and residual modes, and modded-nanogpt speedrun tricks) against the same frozen dense63m baseline and PASS threshold reused from screen 1. Single-seed screen, not a release claim.",
+  "seed": 20261226,
+  "base_commit": "bf02653e18f960f758ca725a015a4c6ce459cd78",
+  "port_commit": "4757f9c3a5eccbea2aa048e4c6dc81c6e8c4b4f9",
+  "screen1_reference": {
+    "config": "research/architecture_screen1_config.json",
+    "branch": "research/architecture-screen-1",
+    "commit": "bf02653e18f960f758ca725a015a4c6ce459cd78",
+    "name": "architecture_screen1_63m_20261227",
+    "arms": ["muon", "modern", "mtp2"],
+    "note": "Screen-1 arms and harness are preserved unchanged. Screen-2 ports the TTT, Gated DeltaNet and speedrun opt-in implementations onto this branch, without changing screen-1 files; screen-1 arms are not rerun by this config."
+  },
+  "baseline": {
+    "name": "dense63m",
+    "family": "dense",
+    "params": 63389184,
+    "model": {
+      "dim": 768,
+      "layers": 8,
+      "heads": 12,
+      "ff": 3072
+    },
+    "eval_loss": 3.3584678508341312,
+    "eval_metric": "loss",
+    "eval_windows": 64,
+    "eval_seq": 512,
+    "source": "Frozen dense control of the looped-vs-dense 63M ablation (worktree looped_transformer_wt, branch research/looped-transformer-ablation, runner commit 723e5af4); reused unchanged from architecture_screen1_config.json, not rerun in this screen.",
+    "protocol": "Established 63M dense recipe: seed 20261226, batch 32 x grad_accum 8 x seq 512 = 131072 tokens/step, 3052 steps = 400031744 tokens, AdamW lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, trained on one contiguous 1 GB shard of byjameson/atom-zero-corpus-v6 tokens.bin, final eval with research/eval_pretrain.py on 64 held-out windows (seq 512) using data/chat_en_bpe8k.json.",
+    "reconstruction_caveat": "Same frozen dense baseline as screen 1: its final validation point was reconstructed from the final-checkpoint eval.json (reconstructed_from_checkpoint_eval=true in the looped ablation runner after a resume path) rather than a raw periodic train_log.jsonl val row. Treat it as the frozen historical reference; hardware/software nondeterminism between separate pods is a residual caveat, partially mitigated by running all arms sequentially on one pod in this screen."
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix fetched once per pod by HTTP Range and shared by all arms. SHA-256 of the shard is computed and recorded in status/artifacts. Train sampler consumes the first 781312 non-overlapping 513-token chunks (< 974658 available); validation is the last 64 chunks, identical to screen 1 and looped_ablation_config.json."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 6e-4,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Frozen dense baseline recipe from screen 1 extended to 400031744 tokens; no per-arm tuning. val_every=100 periodic in-training validation uses each candidate trainer's built-in 16-window limit; final eval uses the fixed 64-window research/eval_pretrain.py spec below. The runner rejects any arm cli_args that try to override frozen recipe flags."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "checkpoint_arg": "<arm_artifacts>/ckpt/model.pt via --checkpoint <arm_artifacts>/ckpt",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out NLL over the same last-64 windows of the shared shard; only the main next-token loss is scored for all arms. eval_pretrain.py also records the reconstructed checkpoint config in eval.json, and the runner/aggregate validate it against the arm's expected_config_subset (fail-closed)."
+  },
+  "arms": {
+    "speedrun": {
+      "family": "architecture",
+      "description": "Dense 63M architecture with the modded-nanogpt style speedrun preset: SmearGate on token embeddings, symmetric zero-init U-Net skips between encoder/decoder blocks, and a causal hashed bigram embedding table with 2048 buckets.",
+      "source": {
+        "branch": "research/speedrun-tricks",
+        "worktree_name": "speedrun_tricks_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/speedrun_tricks_wt",
+        "commit": "c0810fc84fe582268bb4557cf026a4f0a434b5d8",
+        "doc": "docs/SPEEDRUN_TRICKS.md"
+      },
+      "extra_files": [],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072
+      },
+      "expected_params": 64965888,
+      "param_delta_vs_baseline_pct": 2.49,
+      "param_matched": false,
+      "cli_args": [
+        "--speedrun-tricks",
+        "--bigram-buckets", "2048"
+      ],
+      "documented_defaults": {
+        "speedrun_tricks": true,
+        "smear_gate": true,
+        "unet_skips": true,
+        "bigram_hash": true,
+        "bigram_buckets": 2048,
+        "params_main": 63389184,
+        "params_smear_gate": 768,
+        "params_unet_skips": 3072,
+        "params_bigram_hash": 1572864
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "speedrun_tricks": true,
+        "smear_gate": true,
+        "unet_skips": true,
+        "bigram_hash": true,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Parameter caveat: +1,576,704 parameters = +2.49% over dense baseline (64,965,888 vs 63,389,184), dominated by the 2048 x 768 bigram table; a capacity-matched dense ff=3200 control (64,962,048 params) is a deferred follow-up arm.",
+        "All speedrun flags are documented defaults only; no component ablation in this screen. Evaluation scores only main LM loss."
+      ]
+    },
+    "deltanet75": {
+      "family": "architecture",
+      "description": "Dense 63M width/depth/heads with a 3:1 Gated DeltaNet linear-attention/full-attention hybrid schedule L,L,L,F,L,L,L,F (ratio 0.75), chunkwise kernel (chunk 64, causal short-conv kernel 4).",
+      "source": {
+        "branch": "research/gated-deltanet-hybrid",
+        "worktree_name": "gated_deltanet_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/gated_deltanet_wt",
+        "commit": "069c0ed0db4148f36f3338cd03ffc7eb91388b71",
+        "doc": "docs/GATED_DELTANET_HYBRID.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072
+      },
+      "expected_params": 67089936,
+      "param_delta_vs_baseline_pct": 5.84,
+      "param_matched": false,
+      "cli_args": [
+        "--linear-attn-ratio", "0.75",
+        "--linear-attn-impl", "chunk",
+        "--linear-attn-chunk-size", "64"
+      ],
+      "documented_defaults": {
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "layer_types": ["linear", "linear", "linear", "full", "linear", "linear", "linear", "full"],
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "params_main": 63389184,
+        "params_added": 3700752
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": ["linear", "linear", "linear", "full", "linear", "linear", "linear", "full"]
+      },
+      "caveats": [
+        "Parameter caveat: +3,700,752 parameters = +5.84% (67,089,936 vs 63,389,184) because each Gated DeltaNet block adds in_proj/z_proj/a_proj/b_proj, short conv and gates over a dense attention block.",
+        "The pure-PyTorch chunkwise kernel is expected to be slower than SDPA at seq 512 (no fused Triton kernel; recurrent reference path is much slower and not used); interpret equal-token loss with reported wall time / tok_s.",
+        "Hybrid still uses learned absolute position embeddings capped at max_seq=512 and retains two full-attention layers."
+      ]
+    },
+    "ttt_rep_all": {
+      "family": "architecture",
+      "description": "Dense 63M width/depth/heads where every FFN (+ln2) is replaced by a causal TTT fast-weight neural memory layer (replace_ffn mode, all 8 layers, chunk 32, learnable init S0).",
+      "source": {
+        "branch": "research/ttt-fast-weight-memory",
+        "worktree_name": "ttt_memory_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/ttt_memory_wt",
+        "commit": "fb5b501f203f34494324d308eb8904c168bda7cc",
+        "doc": "docs/TTT_FAST_WEIGHT_MEMORY.md"
+      },
+      "extra_files": [
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072
+      },
+      "expected_params": 49688160,
+      "param_delta_vs_baseline_pct": -21.62,
+      "param_matched": false,
+      "cli_args": [
+        "--memory-module", "ttt",
+        "--ttt-layers", "all",
+        "--ttt-mode", "replace_ffn",
+        "--ttt-chunk", "32"
+      ],
+      "documented_defaults": {
+        "memory_module": "ttt",
+        "ttt_layers": "all",
+        "ttt_mode": "replace_ffn",
+        "ttt_chunk": 32,
+        "ttt_heads": 12,
+        "ttt_eps": 1e-6,
+        "ttt_learnable_init": true,
+        "params_main": 63389184,
+        "params_delta": -13701024
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "ttt": {
+          "enabled": true,
+          "layers": [0, 1, 2, 3, 4, 5, 6, 7],
+          "mode": "replace_ffn",
+          "chunk": 32,
+          "heads": 12,
+          "eps": 1e-06,
+          "learnable_init": true
+        }
+      },
+      "caveats": [
+        "Parameter caveat: -13,701,024 parameters = -21.62% (49,688,160 vs 63,389,184) because each replaced FFN+ln2 (4,723,968 params) is swapped for a TTT layer (3,011,340 params); a win would not be capacity-matched against dense ff=3072.",
+        "TTT chunked delta-rule scan is pure PyTorch (triangular solve, chunk 32) and is expected to be notably slower per step than an MLP; equal-token loss is primary, wall time / tok_s reported.",
+        "Only the primary proposed replace_ffn variant is run in this config; no per-layer schedule sweep or hyperparameter tuning."
+      ]
+    },
+    "ttt_res_e2": {
+      "family": "architecture",
+      "description": "Dense 63M architecture retaining all FFNs and adding a gated residual causal TTT fast-weight memory branch on 0-indexed layers 0,2,4,6 (every 2, 4 TTT layers; chunk 32, learnable init S0).",
+      "source": {
+        "branch": "research/ttt-fast-weight-memory",
+        "worktree_name": "ttt_memory_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/ttt_memory_wt",
+        "commit": "fb5b501f203f34494324d308eb8904c168bda7cc",
+        "doc": "docs/TTT_FAST_WEIGHT_MEMORY.md"
+      },
+      "extra_files": [
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072
+      },
+      "expected_params": 75434544,
+      "param_delta_vs_baseline_pct": 19.0,
+      "param_matched": false,
+      "cli_args": [
+        "--memory-module", "ttt",
+        "--ttt-every", "2",
+        "--ttt-mode", "residual",
+        "--ttt-chunk", "32"
+      ],
+      "documented_defaults": {
+        "memory_module": "ttt",
+        "ttt_every": 2,
+        "ttt_layers": [0, 2, 4, 6],
+        "ttt_mode": "residual",
+        "ttt_chunk": 32,
+        "ttt_heads": 12,
+        "ttt_eps": 1e-6,
+        "ttt_learnable_init": true,
+        "params_main": 63389184,
+        "params_added": 12045360
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3072,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "ttt": {
+          "enabled": true,
+          "layers": [0, 2, 4, 6],
+          "mode": "residual",
+          "chunk": 32,
+          "heads": 12,
+          "eps": 1e-06,
+          "learnable_init": true
+        }
+      },
+      "caveats": [
+        "Parameter caveat: +12,045,360 parameters = +19.00% (75,434,544 vs 63,389,184) from 4 added TTT layers while all FFNs are retained; a win cannot be attributed purely to the TTT memory without a capacity-matched follow-up.",
+        "TTT residual mode adds chunked delta-rule scan compute on 4 layers on top of attention+FFN, so it is expected to be the slowest arm in this screen; wall time / tok_s reported.",
+        "Only the documented ttt_every=2 residual variant is run; no per-layer schedule sweep or hyperparameter tuning."
+      ]
+    }
+  },
+  "deferred_arms": {
+    "speedrun_ff3200_control": {
+      "status": "deferred",
+      "why": "Parameter-matched dense control for speedrun (ff=3200, 64,962,048 params). Can be enabled as a new arm in a follow-up config entry with no code change; not needed for the single-seed screen gate but required before attributing a speedrun win to the tricks rather than the +2.49% bigram capacity.",
+      "family": "architecture",
+      "source": {
+        "branch": "research/speedrun-tricks",
+        "worktree_name": "speedrun_tricks_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/speedrun_tricks_wt",
+        "commit": "c0810fc84fe582268bb4557cf026a4f0a434b5d8",
+        "doc": "docs/SPEEDRUN_TRICKS.md"
+      },
+      "extra_files": [],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 3200},
+      "expected_params": 64962048,
+      "cli_args": [],
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3200,
+        "max_seq": 512,
+        "causal_sdpa": true
+      },
+      "note": "Use any pinned dense trainer branch (extra_files empty); ff=3200 is set through the per-arm model block, not cli_args."
+    },
+    "deltanet50": {
+      "status": "deferred",
+      "why": "Lower-cost/different-ratio hybrid sweep (L,F,L,F,L,F,L,F, 65,856,352 params, +3.89%) can be added by config entry if ratio 0.75 is promising; no code change needed.",
+      "cli_args_template": ["--linear-attn-ratio", "0.50", "--linear-attn-impl", "chunk", "--linear-attn-chunk-size", "64"],
+      "expected_params": 65856352
+    },
+    "deltanet_all_linear": {
+      "status": "deferred",
+      "why": "All-linear Gated DeltaNet (68,323,520 params, +7.78%) tests maximum linear replacement; deferred to keep screen-2 pod time bounded.",
+      "cli_args_template": ["--linear-attn-ratio", "1.0", "--linear-attn-impl", "chunk", "--linear-attn-chunk-size", "64"],
+      "expected_params": 68323520
+    },
+    "ttt_other_variants": {
+      "status": "deferred",
+      "why": "TTT residual/replace ablations beyond the two documented proposed arms (e.g. other ttt_every, chunk sizes, no-learnable-init) are follow-up work; each can be added as a new config arm."
+    },
+    "looped_transformer": {
+      "status": "already_tested_separate_pod",
+      "why": "Looped-vs-dense ablation already ran with its own runner/harness (branch research/looped-transformer-ablation) and was a NO-GO; it needs its own pod/harness, not this screen-2 config."
+    }
+  },
+  "decision": {
+    "threshold_nats": 0.01,
+    "rule": "Per-arm WIN (aggregate status PASS) iff final eval loss <= baseline.eval_loss - 0.01 nats (same threshold and baseline as screen 1). FAIL if valid data but above threshold. NO-DATA if run.json or eval.json is missing, corrupt, or fails schema/param/config checks.",
+    "per_arm_report": [
+      "final_eval_loss",
+      "delta_vs_baseline_nats",
+      "train_wall_seconds",
+      "tokens_per_second",
+      "params",
+      "params_expected",
+      "cli_args",
+      "architecture_config",
+      "relative wall time and throughput vs baseline where available"
+    ],
+    "fairness": "All arms in this screen and the frozen baseline use the same seed 20261226, same 400031744 tokens, same 1 GB shard and last-64 validation windows, same tokenizer, same eval script/windows/seq, and the same frozen recipe. All arms run sequentially on one pod; no per-arm hyperparameter tuning. Arm CLI flags are frozen in config and checked against --help and the reconstructed checkpoint config.",
+    "promotion": "A WIN only promotes that arm to a longer/multi-seed confirmation run (frozen flags, frozen eval) before any default or product claim. No capability, release, ASI/RSI or Terminal-Bench claim from this single-seed screen.",
+    "caveats": [
+      "Single seed screen; a win starts a follow-up confirmation, not a release.",
+      "Baseline and PASS threshold are reused unchanged from architecture_screen1_config.json; baseline is a frozen historical dense63m reference whose final val point was reconstructed from final-checkpoint eval.json and is not rerun on this pod.",
+      "ttt_rep_all is -21.62% parameters (49,688,160); interpret a win with that smaller-capacity caveat and expect slower chunked-scan steps.",
+      "ttt_res_e2 is +19.00% parameters (75,434,544); interpret a win with that capacity caveat and report wall time / tok_s.",
+      "deltanet75 is +5.84% parameters (67,089,936) and uses a pure-PyTorch chunkwise kernel that may be slower than SDPA at seq 512; report wall time / tok_s.",
+      "speedrun is +2.49% parameters (64,965,888) dominated by the 2048-bucket bigram embedding; a capacity-matched dense ff=3200 control is a deferred follow-up.",
+      "Train wall-clock and tok_s depend on shared GPU conditions; final eval loss on the fixed held-out windows is the gate metric.",
+      "Screen-1 arms (muon, modern, mtp2) are preserved in the branch/harness but are not rerun in this config."
+    ]
+  },
+  "resume": {
+    "skip_arm_if": "artifacts/<arm>/run.json and artifacts/<arm>/eval.json both exist, parse as JSON, pass schema checks (matching name/arm, expected tokens and steps, exact params, finite eval loss, windows=64, seq=512, cli_args match config, checkpoint architecture_config matches expected_config_subset).",
+    "partial_training": "If artifacts/<arm>/ckpt/model.pt exists at final step/tokens, reuse it and only run eval. If it exists at an intermediate step, continue with --resume. A failed training/eval attempt is retried up to runner.max_arm_attempts / runner.eval_attempts with --resume when a checkpoint exists.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. A resumed trainer from a different architecture fails closed on config mismatch in its own code."
+  },
+  "runner": {
+    "workspace": "/workspace/arch2",
+    "max_arm_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true
+  }
+}
