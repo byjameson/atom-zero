@@ -185,20 +185,33 @@ class Block(nn.Module):
 
 
 class GatedDeltaNetBlock(nn.Module):
-    """Residual block whose sequence mixer is a Gated DeltaNet layer."""
+    """Residual block whose sequence mixer is a Gated DeltaNet layer.
+
+    ``rmsnorm`` and ``swiglu`` reuse the modern-block helper modules so the
+    linear-attention layers get the same norm/FFN upgrades as full-attention
+    layers. Attention-only modern features (RoPE, QK-norm, value residual,
+    gated attention) do not apply here: Gated DeltaNet already L2-normalizes
+    q/k, has its own gated RMSNorm output, and exposes no full-attention value.
+    """
 
     def __init__(self, dim: int, heads: int, ff: int,
                  causal_sdpa: bool = False, linear_attn_impl: str = "chunk",
                  linear_attn_chunk_size: int = 64,
-                 linear_attn_conv_kernel: int = 4):
+                 linear_attn_conv_kernel: int = 4, *,
+                 rmsnorm: bool = False, swiglu: bool = False):
         super().__init__()
-        self.ln1 = nn.LayerNorm(dim)
+        norm = ((lambda: RMSNorm(dim)) if rmsnorm
+                else (lambda: nn.LayerNorm(dim)))
+        self.ln1 = norm()
         self.attn = GatedDeltaNet(
             dim, heads, chunk_size=linear_attn_chunk_size,
             impl=linear_attn_impl, conv_kernel=linear_attn_conv_kernel)
-        self.ln2 = nn.LayerNorm(dim)
-        self.mlp = nn.Sequential(
-            nn.Linear(dim, ff), nn.GELU(), nn.Linear(ff, dim))
+        self.ln2 = norm()
+        if swiglu:
+            self.mlp = SwiGLU(dim, ff)
+        else:
+            self.mlp = nn.Sequential(
+                nn.Linear(dim, ff), nn.GELU(), nn.Linear(ff, dim))
         self.causal_sdpa = causal_sdpa
         self.heads = heads
         self.head_dim = dim // heads
@@ -287,6 +300,8 @@ class TransformerLM(nn.Module):
       ``value_residual`` / ``gated_attn`` / ``logit_softcap``: modern block.
     - ``ttt_*`` / ``memory_module``: causal TTT fast-weight memory layer.
     - ``linear_attn_*`` / ``hybrid_layers``: Gated DeltaNet hybrid attention.
+    - ``modern_deltanet``: combined preset applying the modern block features
+      where valid to the Gated DeltaNet hybrid (default 3:1 L,L,L,F schedule).
     - ``speedrun_tricks`` / ``smear_gate`` / ``unet_skips`` / ``bigram_hash``:
       modded-nanogpt style speedrun architectural tricks.
     """
@@ -315,10 +330,18 @@ class TransformerLM(nn.Module):
                  swiglu: bool = False, qk_norm: bool = False,
                  value_residual: bool = False, gated_attn: bool = False,
                  logit_softcap: float = 0.0,
-                 modern_block: bool = False):
+                 modern_block: bool = False,
+                 modern_deltanet: bool = False):
         super().__init__()
         if logit_softcap < 0:
             raise ValueError("logit_softcap must be >= 0")
+        if modern_deltanet:
+            modern_block = True
+            if (not (isinstance(hybrid_layers, str)
+                     and hybrid_layers.strip())
+                    and float(linear_attn_ratio) == 0.0):
+                # Combined preset default: confirmed 3:1 linear:full schedule.
+                linear_attn_ratio = 0.75
         if modern_block:
             rope = rmsnorm = swiglu = True
             qk_norm = value_residual = gated_attn = True
@@ -379,6 +402,7 @@ class TransformerLM(nn.Module):
         self.max_seq = max_seq
         self.causal_sdpa = causal_sdpa
         self.modern_block = bool(modern_block)
+        self.modern_deltanet = bool(modern_deltanet)
         self.rope = bool(rope)
         self.rmsnorm = bool(rmsnorm)
         self.swiglu = bool(swiglu)
@@ -420,7 +444,8 @@ class TransformerLM(nn.Module):
                     dim, heads, ff, causal_sdpa=causal_sdpa,
                     linear_attn_impl=linear_attn_impl,
                     linear_attn_chunk_size=self.linear_attn_chunk_size,
-                    linear_attn_conv_kernel=self.linear_attn_conv_kernel))
+                    linear_attn_conv_kernel=self.linear_attn_conv_kernel,
+                    rmsnorm=self.rmsnorm, swiglu=self.swiglu))
                 continue
             layer_cfg = None
             if idx in selected:
@@ -494,6 +519,7 @@ class TransformerLM(nn.Module):
             gated_attn=bool(config.get("gated_attn", False)),
             logit_softcap=float(config.get("logit_softcap", 0.0)),
             modern_block=bool(config.get("modern_block", False)),
+            modern_deltanet=bool(config.get("modern_deltanet", False)),
             **kwargs)
 
     def config_dict(self) -> dict:
@@ -507,6 +533,7 @@ class TransformerLM(nn.Module):
             "max_seq": self.max_seq,
             "causal_sdpa": self.causal_sdpa,
             "modern_block": self.modern_block,
+            "modern_deltanet": self.modern_deltanet,
             "rope": self.rope,
             "rmsnorm": self.rmsnorm,
             "swiglu": self.swiglu,
@@ -544,6 +571,10 @@ class TransformerLM(nn.Module):
     @property
     def uses_modern_block(self) -> bool:
         return any(getattr(self, name) for name in MODERN_BLOCK_FEATURES)
+
+    @property
+    def uses_hybrid(self) -> bool:
+        return any(t == "linear" for t in self.layer_types)
 
     @property
     def uses_speedrun_tricks(self) -> bool:
