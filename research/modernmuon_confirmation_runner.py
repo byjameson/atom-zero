@@ -23,9 +23,11 @@ resume and fail-closed pin/config/CLI/param validation.
 from __future__ import annotations
 
 import argparse
+import copy
 import gc
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -37,6 +39,8 @@ import numpy as np
 
 try:  # imported as ``research.modernmuon_confirmation_runner`` or run as script
     from research.modernmuon_confirmation_schema import (
+        CANDIDATE_ARM,
+        EXPECTED_MUON_OPTIMIZER_CONFIG,
         config_subset_mismatches,
         expected_tokens,
         load_config_file,
@@ -47,6 +51,8 @@ try:  # imported as ``research.modernmuon_confirmation_runner`` or run as script
     )
 except ImportError:  # pragma: no cover - direct script execution on the pod
     from modernmuon_confirmation_schema import (  # type: ignore
+        CANDIDATE_ARM,
+        EXPECTED_MUON_OPTIMIZER_CONFIG,
         config_subset_mismatches,
         expected_tokens,
         load_config_file,
@@ -353,21 +359,182 @@ def run_logged(cmd: list[str], env: dict, cwd: Path, console_log: Path,
     return rc, rows
 
 
-def _checkpoint_meta(path: Path, logfile: Path) -> tuple[int, int, int] | None:
+def _checkpoint_metadata(path: Path, logfile: Path) -> dict | None:
+    """Read step/seen/params plus runtime optimizer/schedule/architecture."""
     try:
         import torch
         ck = torch.load(path, map_location="cpu", weights_only=False)
+        if not isinstance(ck, dict):
+            raise ValueError("checkpoint is not a dict")
         step = int(ck.get("step", -1))
         seen = int(ck.get("seen", -1))
         state = ck.get("state")
         params = (sum(int(v.numel()) for v in state.values())
                   if isinstance(state, dict) else -1)
+        config = ck.get("config")
+        meta = {
+            "step": step,
+            "seen": seen,
+            "params": params,
+            "config": copy.deepcopy(config) if isinstance(config, dict)
+            else None,
+            "optimizer_name": ck.get("optimizer_name"),
+            "optimizer_config": copy.deepcopy(ck.get("optimizer_config")),
+            "warmup": ck.get("warmup"),
+            "base_lr": ck.get("base_lr"),
+        }
         del ck, state
         gc.collect()
-        return step, seen, params
+        return meta
     except Exception as exc:  # noqa: BLE001
         log(f"checkpoint metadata read failed for {path}: {exc!r}", logfile)
         return None
+
+
+def _close_number(got, want: float) -> bool:
+    if isinstance(got, bool) or not isinstance(got, (int, float)):
+        return False
+    if not math.isfinite(float(got)):
+        return False
+    return math.isclose(float(got), float(want), rel_tol=1e-12, abs_tol=0.0)
+
+
+def validate_checkpoint_metadata(cfg: dict, arm_name: str,
+                                 meta: dict | None) -> list[str]:
+    """Fail-closed validation of checkpoint runtime metadata for one arm.
+
+    Candidate ``modern_muon`` checkpoints must carry explicit
+    ``optimizer_name="muon"`` and matching Muon ``optimizer_config``.
+    Paired baseline ``modern`` checkpoints come from the pinned legacy AdamW
+    trainer that did not write ``optimizer_name``/``optimizer_config``; an
+    absent/None optimizer_name is therefore accepted for the baseline arm only
+    and normalized to ``adamw``/None, while any non-AdamW claim fails.
+    Architecture config and base_lr/warmup schedule are validated for both.
+    """
+    if not isinstance(meta, dict):
+        return [f"{arm_name}: checkpoint metadata unavailable"]
+    arm = (cfg.get("arms") or {}).get(arm_name)
+    if not isinstance(arm, dict):
+        return [f"{arm_name}: unknown arm for checkpoint metadata"]
+    problems: list[str] = []
+    expected_config = arm.get("expected_config_subset")
+    config = meta.get("config")
+    if not isinstance(config, dict):
+        problems.append(f"{arm_name}: checkpoint config missing or not object")
+    else:
+        problems.extend(
+            f"{arm_name}: checkpoint.config {p}"
+            for p in config_subset_mismatches(
+                config, expected_config, "expected"))
+    recipe = cfg["recipe"]
+    expected_lr = float(recipe["lr"])
+    base_lr = meta.get("base_lr")
+    if not _close_number(base_lr, expected_lr):
+        problems.append(
+            f"{arm_name}: checkpoint base_lr={base_lr!r} expected "
+            f"{expected_lr!r}")
+    warmup = meta.get("warmup")
+    if not isinstance(warmup, int) or isinstance(warmup, bool) \
+            or warmup != int(recipe["warmup"]):
+        problems.append(
+            f"{arm_name}: checkpoint warmup={warmup!r} expected "
+            f"{recipe['warmup']!r}")
+    opt_name = meta.get("optimizer_name")
+    opt_cfg = meta.get("optimizer_config")
+    if arm_name == CANDIDATE_ARM:
+        expected_opt = (arm.get("optimizer_config")
+                        if isinstance(arm.get("optimizer_config"), dict)
+                        else EXPECTED_MUON_OPTIMIZER_CONFIG)
+        if opt_name != "muon":
+            problems.append(
+                f"{arm_name}: checkpoint optimizer_name={opt_name!r} "
+                f"expected 'muon'")
+        if not isinstance(opt_cfg, dict):
+            problems.append(
+                f"{arm_name}: checkpoint optimizer_config missing or not "
+                f"object")
+        else:
+            for key, want in expected_opt.items():
+                if key not in opt_cfg:
+                    problems.append(
+                        f"{arm_name}: checkpoint optimizer_config.{key} "
+                        f"missing")
+                    continue
+                got = opt_cfg[key]
+                if isinstance(want, bool):
+                    if not isinstance(got, bool) or got is not want:
+                        problems.append(
+                            f"{arm_name}: checkpoint "
+                            f"optimizer_config.{key}={got!r} expected "
+                            f"{want!r}")
+                elif isinstance(want, float):
+                    if not _close_number(got, want):
+                        problems.append(
+                            f"{arm_name}: checkpoint "
+                            f"optimizer_config.{key}={got!r} expected "
+                            f"{want!r}")
+                elif got != want:
+                    problems.append(
+                        f"{arm_name}: checkpoint optimizer_config.{key}="
+                        f"{got!r} expected {want!r}")
+            # Trainer-written AdamW fallback fields, when present, must also
+            # match the frozen recipe.
+            opt_cfg_global = cfg.get("optimizer") or {}
+            if "betas" in opt_cfg:
+                want_betas = [float(x) for x in opt_cfg_global.get(
+                    "adamw_betas", [0.9, 0.95])]
+                got_betas = opt_cfg.get("betas")
+                if not isinstance(got_betas, (list, tuple)) \
+                        or len(got_betas) != len(want_betas) \
+                        or not all(_close_number(a, b) for a, b
+                                   in zip(got_betas, want_betas)):
+                    problems.append(
+                        f"{arm_name}: checkpoint optimizer_config.betas="
+                        f"{got_betas!r} expected {want_betas!r}")
+            if "weight_decay" in opt_cfg:
+                want_wd = opt_cfg_global.get("adamw_weight_decay", 0.1)
+                if not _close_number(opt_cfg.get("weight_decay"), want_wd):
+                    problems.append(
+                        f"{arm_name}: checkpoint "
+                        f"optimizer_config.weight_decay="
+                        f"{opt_cfg.get('weight_decay')!r} expected "
+                        f"{want_wd!r}")
+            if "eps" in opt_cfg and not _close_number(
+                    opt_cfg.get("eps"), 1e-8):
+                problems.append(
+                    f"{arm_name}: checkpoint optimizer_config.eps="
+                    f"{opt_cfg.get('eps')!r} expected 1e-08")
+    else:
+        expected_name = arm.get("optimizer_name") or "adamw"
+        if opt_name not in (None, expected_name):
+            problems.append(
+                f"{arm_name}: checkpoint optimizer_name={opt_name!r} "
+                f"expected None/{expected_name!r}")
+        if opt_cfg is not None:
+            problems.append(
+                f"{arm_name}: checkpoint optimizer_config={opt_cfg!r} "
+                f"expected None")
+    return problems
+
+
+def verified_checkpoint_metadata(arm_name: str, meta: dict) -> dict:
+    """Return normalized runtime metadata after validation for run.json."""
+    if arm_name == CANDIDATE_ARM:
+        got_cfg = meta.get("optimizer_config") or {}
+        opt_config = {
+            key: got_cfg[key] for key in EXPECTED_MUON_OPTIMIZER_CONFIG
+            if key in got_cfg
+        }
+        return {
+            "optimizer_name": meta.get("optimizer_name"),
+            "optimizer_config": opt_config,
+            "architecture_config": copy.deepcopy(meta.get("config")),
+        }
+    return {
+        "optimizer_name": "adamw",
+        "optimizer_config": None,
+        "architecture_config": copy.deepcopy(meta.get("config")),
+    }
 
 
 def _atomic_write_json(path: Path, obj: dict) -> None:
@@ -443,11 +610,11 @@ def _last_saved_row(log_path: Path) -> dict | None:
     return last
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", required=True)
     ap.add_argument("--workspace", default="")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     cfg_arg = Path(args.config)
     if cfg_arg.is_absolute():
@@ -613,7 +780,10 @@ def main() -> int:
                          params_expected=arm.get("expected_params"),
                          architecture_config=(rec.get("eval_entry") or {}).get(
                              "config"),
-                         config_matches_expected=True)
+                         config_matches_expected=bool(
+                             (rec.get("run") or {}).get(
+                                 "config_matches_expected") is True
+                             and rec.get("valid")))
             continue
 
         env = dict(os.environ)
@@ -634,14 +804,32 @@ def main() -> int:
                 spent = 0.0
         resume_meta_path = run_art / "resume_meta.json"
         model_pt = ckpt_dir / "model.pt"
-        model_meta = (_checkpoint_meta(model_pt, runner_log)
+        model_meta = (_checkpoint_metadata(model_pt, runner_log)
                       if model_pt.is_file() else None)
         reused_train = False
         train_wall = 0.0
         final_row = None
-        if model_meta and model_meta[0] == steps \
-                and model_meta[1] == tokens:
+        verified_meta = None
+        if model_meta and model_meta.get("step") == steps \
+                and model_meta.get("seen") == tokens:
+            meta_problems = validate_checkpoint_metadata(
+                cfg, arm_name, model_meta)
+            if meta_problems:
+                err = ("reused final checkpoint metadata mismatch: "
+                       + "; ".join(meta_problems))
+                log(f"run {run_id} {err}", runner_log)
+                failed[run_id] = {
+                    "stage": "checkpoint_metadata", "error": err,
+                    "problems": meta_problems,
+                }
+                write_status(status_path, state="training",
+                             name=cfg.get("name"), run_id=run_id,
+                             arm=arm_name, seed=seed, run_index=run_index,
+                             total_runs=total_runs, failed=failed,
+                             completed_runs=completed_runs, error=err)
+                continue
             reused_train = True
+            verified_meta = verified_checkpoint_metadata(arm_name, model_meta)
             resume_meta = {}
             if resume_meta_path.is_file():
                 try:
@@ -651,13 +839,16 @@ def main() -> int:
                     resume_meta = {}
             train_wall = round(float(
                 resume_meta.get("train_wall_seconds") or spent or 0.0), 1)
-            final_row = {"step": model_meta[0], "tokens": model_meta[1],
+            final_row = {"step": model_meta.get("step"),
+                         "tokens": model_meta.get("seen"),
                          "elapsed_s": train_wall}
             if isinstance(resume_meta.get("final_row"), dict):
                 final_row.update(resume_meta["final_row"])
             log(f"run {run_id} REUSE trained checkpoint "
-                f"step={model_meta[0]} tokens={model_meta[1]} "
-                f"wall={train_wall}s", runner_log)
+                f"step={model_meta.get('step')} "
+                f"tokens={model_meta.get('seen')} "
+                f"wall={train_wall}s opt="
+                f"{verified_meta['optimizer_name']}", runner_log)
 
         if not reused_train:
             log(f"run {run_id} start cmd={' '.join(train_cmd)}", runner_log)
@@ -675,12 +866,19 @@ def main() -> int:
             train_ok = False
             last_rc = None
             last_rows: list[dict] = []
+            last_meta_problems: list[str] = []
+            resume_meta_problems: list[str] = []
             for attempt in range(1, max_train_attempts + 1):
                 cmd = list(train_cmd)
                 need_resume = False
                 if model_pt.is_file():
-                    meta = _checkpoint_meta(model_pt, runner_log)
-                    if meta and 0 <= meta[0] < steps:
+                    meta = _checkpoint_metadata(model_pt, runner_log)
+                    if meta and 0 <= meta.get("step", -1) < steps:
+                        resume_problems = validate_checkpoint_metadata(
+                            cfg, arm_name, meta)
+                        if resume_problems:
+                            resume_meta_problems = resume_problems
+                            break
                         need_resume = True
                     elif meta is None:
                         need_resume = False
@@ -729,46 +927,75 @@ def main() -> int:
                     {"seconds": round(spent, 1), "updated_utc": now_utc()},
                     indent=2) + "\n", encoding="utf-8")
                 if last_rc == 0 and model_pt.is_file():
-                    meta = _checkpoint_meta(model_pt, runner_log)
-                    if meta and meta[0] == steps and meta[1] == tokens:
-                        train_ok = True
-                        train_wall = round(spent, 1)
-                        final_row = {"step": meta[0], "tokens": meta[1],
-                                     "elapsed_s": train_wall}
-                        saved_rows = [r for r in last_rows
-                                      if isinstance(r, dict)
-                                      and ("saved" in r or "step" in r)]
-                        if saved_rows:
-                            final_row.update({
-                                k: v for k, v in saved_rows[-1].items()
-                                if k in ("val_loss", "elapsed_s", "tok_s")
-                            })
-                        if "val_loss" not in final_row:
-                            last_log = _last_saved_row(log_path)
-                            if isinstance(last_log, dict) \
-                                    and "val_loss" in last_log:
-                                final_row["val_loss"] = last_log["val_loss"]
-                        log(f"run {run_id} train OK wall={train_wall}s "
+                    meta = _checkpoint_metadata(model_pt, runner_log)
+                    if meta and meta.get("step") == steps \
+                            and meta.get("seen") == tokens:
+                        meta_problems = validate_checkpoint_metadata(
+                            cfg, arm_name, meta)
+                        if meta_problems:
+                            last_meta_problems = meta_problems
+                            log(f"run {run_id} attempt {attempt} final "
+                                f"checkpoint metadata mismatch: "
+                                f"{'; '.join(meta_problems)}", runner_log)
+                        else:
+                            train_ok = True
+                            verified_meta = verified_checkpoint_metadata(
+                                arm_name, meta)
+                            train_wall = round(spent, 1)
+                            final_row = {"step": meta.get("step"),
+                                         "tokens": meta.get("seen"),
+                                         "elapsed_s": train_wall}
+                            saved_rows = [r for r in last_rows
+                                          if isinstance(r, dict)
+                                          and ("saved" in r or "step" in r)]
+                            if saved_rows:
+                                final_row.update({
+                                    k: v for k, v in saved_rows[-1].items()
+                                    if k in ("val_loss", "elapsed_s", "tok_s")
+                                })
+                            if "val_loss" not in final_row:
+                                last_log = _last_saved_row(log_path)
+                                if isinstance(last_log, dict) \
+                                        and "val_loss" in last_log:
+                                    final_row["val_loss"] = \
+                                        last_log["val_loss"]
+                            log(f"run {run_id} train OK wall={train_wall}s "
+                                f"tokens={tokens} opt="
+                                f"{verified_meta['optimizer_name']}",
+                                runner_log)
+                            break
+                    else:
+                        log(f"run {run_id} attempt {attempt} final checkpoint "
+                            f"mismatch meta={meta} want step={steps} "
                             f"tokens={tokens}", runner_log)
-                        break
-                    log(f"run {run_id} attempt {attempt} final checkpoint "
-                        f"mismatch meta={meta} want step={steps} "
-                        f"tokens={tokens}", runner_log)
                 else:
                     log(f"run {run_id} attempt {attempt} FAILED "
                         f"rc={last_rc} wall={attempt_wall:.1f}s", runner_log)
                 if attempt < max_train_attempts:
                     time.sleep(min(10 * attempt, 30))
             if not train_ok:
-                err = (f"train failed after {max_train_attempts} attempt(s), "
-                       f"rc={last_rc}")
-                log(f"run {run_id} {err}", runner_log)
-                failed[run_id] = {
-                    "stage": "train", "error": err,
-                    "returncode": last_rc,
-                    "attempts": max_train_attempts,
-                    "log_tail": last_rows[-3:],
-                }
+                if resume_meta_problems:
+                    err = ("resume checkpoint metadata mismatch: "
+                           + "; ".join(resume_meta_problems))
+                    log(f"run {run_id} {err}", runner_log)
+                    failed[run_id] = {
+                        "stage": "resume_metadata", "error": err,
+                        "problems": resume_meta_problems,
+                    }
+                else:
+                    err = (f"train failed after {max_train_attempts} "
+                           f"attempt(s), rc={last_rc}")
+                    if last_meta_problems:
+                        err += ("; final checkpoint metadata mismatch: "
+                                + "; ".join(last_meta_problems))
+                    log(f"run {run_id} {err}", runner_log)
+                    failed[run_id] = {
+                        "stage": "train", "error": err,
+                        "returncode": last_rc,
+                        "attempts": max_train_attempts,
+                        "problems": last_meta_problems,
+                        "log_tail": last_rows[-3:],
+                    }
                 write_status(status_path, state="training",
                              name=cfg.get("name"), run_id=run_id,
                              arm=arm_name, seed=seed, run_index=run_index,
@@ -864,16 +1091,39 @@ def main() -> int:
                          error=err)
             continue
 
-        if arm_name == "modern_muon":
-            opt_name = "muon"
-            opt_config = {
-                "muon_lr": 0.02, "muon_momentum": 0.95,
-                "muon_ns_steps": 5, "muon_nesterov": True,
-                "muon_wd": 0.1, "muon_scale": "standard",
-            }
-        else:
-            opt_name = "adamw"
-            opt_config = None
+        if not isinstance(verified_meta, dict):
+            err = "checkpoint runtime metadata was not verified"
+            log(f"run {run_id} {err}", runner_log)
+            failed[run_id] = {"stage": "checkpoint_metadata", "error": err}
+            write_status(status_path, state="training", name=cfg.get("name"),
+                         run_id=run_id, arm=arm_name, seed=seed,
+                         run_index=run_index, total_runs=total_runs,
+                         failed=failed, completed_runs=completed_runs,
+                         error=err)
+            continue
+        arch_config = verified_meta["architecture_config"]
+        eval_config_obj = eval_entry.get("config")
+        config_matches_expected = bool(
+            isinstance(arch_config, dict)
+            and not config_subset_mismatches(
+                arch_config, arm["expected_config_subset"], "expected")
+            and isinstance(eval_config_obj, dict)
+            and not config_subset_mismatches(
+                eval_config_obj, arm["expected_config_subset"], "expected")
+            and eval_config_obj.get("ff") == arm["model"]["ff"]
+        )
+        if not config_matches_expected:
+            err = "config_matches_expected comparison failed"
+            log(f"run {run_id} {err}", runner_log)
+            failed[run_id] = {"stage": "config", "error": err}
+            write_status(status_path, state="training", name=cfg.get("name"),
+                         run_id=run_id, arm=arm_name, seed=seed,
+                         run_index=run_index, total_runs=total_runs,
+                         failed=failed, completed_runs=completed_runs,
+                         error=err)
+            continue
+        opt_name = verified_meta["optimizer_name"]
+        opt_config = verified_meta["optimizer_config"]
         run_payload = {
             "schema_version": 1,
             "harness": "modernmuon_confirmation",
@@ -892,8 +1142,8 @@ def main() -> int:
             "model": arm.get("model"),
             "cli_args": list(arm.get("cli_args", [])),
             "expected_config_subset": arm.get("expected_config_subset"),
-            "architecture_config": eval_entry.get("config"),
-            "config_matches_expected": True,
+            "architecture_config": arch_config,
+            "config_matches_expected": config_matches_expected,
             "optimizer_name": opt_name,
             "optimizer_config": opt_config,
             "cmd": train_cmd,
@@ -937,8 +1187,8 @@ def main() -> int:
                      error=None, cli_args=arm.get("cli_args"),
                      params=int(eval_entry["params"]),
                      params_expected=arm.get("expected_params"),
-                     architecture_config=eval_entry.get("config"),
-                     config_matches_expected=True)
+                     architecture_config=arch_config,
+                     config_matches_expected=config_matches_expected)
 
     all_ok = (not failed) and len(completed_runs) == total_runs
     pod_summary = {

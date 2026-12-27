@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import math
 import shutil
+import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -1514,3 +1517,623 @@ def test_prereg_doc_records_current_hashes():
                                separators=(",", ":")).encode("utf-8")
         digest = hashlib.sha256(canonical).hexdigest()
         assert digest in text, f"PREREG missing canonical JSON sha256 for {mode}"
+
+
+# ---------------------------------------------------------------------------
+# Audit regression tests: watcher paired isolation, fail-closed aggregate,
+# and runtime checkpoint optimizer/architecture metadata validation
+# ---------------------------------------------------------------------------
+
+def test_watcher_paired_config_derives_isolated_defaults(monkeypatch):
+    primary = watch.parse_args([])
+    assert Path(primary.config).name == "modernmuon_confirmation_config.json"
+    assert primary.remote_root == "/workspace/modernmuonconf"
+    assert primary.remote_tar == "/workspace/modernmuonconf_results.tar.gz"
+    assert primary.timeout_hours == 8.0
+    assert primary.prefix == "modernmuonconf"
+    assert Path(primary.pod_info).name == "lium_modernmuonconf.json"
+    primary_paths = watch.watcher_paths(Path("out"), primary.prefix)
+    assert primary_paths["summary"].name == "modernmuonconf_summary.json"
+    assert primary_paths["done"].name == "modernmuonconf_watch_done.json"
+    assert primary_paths["failed"].name == "modernmuonconf_watch_failed.json"
+    assert primary_paths["tar"].name == "modernmuonconf_results.tar.gz"
+    assert primary_paths["artifacts_dir"].name == "modernmuonconf_artifacts"
+    assert primary_paths["manifest"].name == (
+        "modernmuonconf_artifacts_manifest.json")
+    assert primary_paths["log"].name == "modernmuonconf_watch.log"
+
+    # Documented paired CLI uses the repo-relative config path.
+    monkeypatch.chdir(REPO)
+    paired = watch.parse_args([
+        "--config", "research/modernmuon_confirmation_paired_config.json"])
+    assert paired.remote_root == "/workspace/modernmuonconf_paired"
+    assert paired.remote_tar == (
+        "/workspace/modernmuonconf_paired_results.tar.gz")
+    assert paired.timeout_hours == 12.0  # from paired budget.ttl_hours
+    assert paired.remote_tar == (
+        f"{paired.remote_root}_results.tar.gz")
+    assert paired.prefix == "modernmuonconf_paired"
+    assert paired.phase == "modern_muon"
+    assert Path(paired.pod_info).name == "lium_modernmuonconf_paired.json"
+    paired_paths = watch.watcher_paths(Path("out"), paired.prefix)
+    assert set(primary_paths.values()).isdisjoint(set(paired_paths.values()))
+    assert paired_paths["summary"].name == (
+        "modernmuonconf_paired_summary.json")
+    assert paired_paths["done"].name == (
+        "modernmuonconf_paired_watch_done.json")
+    assert paired_paths["failed"].name == (
+        "modernmuonconf_paired_watch_failed.json")
+    assert paired_paths["tar"].name == (
+        "modernmuonconf_paired_results.tar.gz")
+    assert paired_paths["artifacts_dir"].name == (
+        "modernmuonconf_paired_artifacts")
+    assert paired_paths["manifest"].name == (
+        "modernmuonconf_paired_artifacts_manifest.json")
+    assert paired_paths["log"].name == (
+        "modernmuonconf_paired_watch.log")
+    cfg = load_cfg("paired")
+    assert cfg["runner"]["workspace"] == "/workspace/modernmuonconf_paired"
+    assert cfg["budget"]["ttl_hours"] == 12.0
+
+
+def test_aggregate_main_clears_stale_and_atomically_writes(
+        tmp_path: Path, monkeypatch, capsys):
+    out = tmp_path / "summary.json"
+    tmp = tmp_path / "summary.json.tmp"
+    stale = json.dumps({"overall": {"verdict": "STALE"}, "aggregate": {}})
+    out.write_text(stale, encoding="utf-8")
+    tmp.write_text("stale tmp", encoding="utf-8")
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("aggregate failed before writing")
+
+    monkeypatch.setattr(agg, "aggregate", boom)
+    old = sys.argv
+    try:
+        sys.argv = [
+            "modernmuon_confirmation_aggregate.py",
+            "--artifacts", str(tmp_path / "artifacts"),
+            "--config", str(CONFIG_PATHS["reuse_modern_frozen"]),
+            "--out", str(out),
+        ]
+        with pytest.raises(RuntimeError):
+            agg.main()
+    finally:
+        sys.argv = old
+    assert not out.exists()
+    assert not tmp.exists()
+
+    # Successful run writes via tmp + atomic os.replace.
+    out.write_text(stale, encoding="utf-8")
+    fake_summary = {
+        "phase": "modern_muon",
+        "baseline_mode": "reuse_modern_frozen",
+        "candidate_arm": "modern_muon",
+        "integrity_ok": True,
+        "problems": [],
+        "warnings": [],
+        "overall": {"verdict": "PASS", "gate_pass": True},
+        "aggregate": {"mean_delta_nats": -0.02, "gate_pass": True},
+        "seeds": {},
+    }
+
+    def fake_aggregate(*args, **kwargs):
+        return copy.deepcopy(fake_summary), []
+
+    replaced = {}
+
+    def spy_replace(src, dst):
+        replaced["src"] = Path(src)
+        replaced["dst"] = Path(dst)
+        assert Path(src).is_file()
+        return orig_replace(src, dst)
+
+    orig_replace = agg.os.replace
+    monkeypatch.setattr(agg, "aggregate", fake_aggregate)
+    monkeypatch.setattr(agg.os, "replace", spy_replace)
+    try:
+        sys.argv = [
+            "modernmuon_confirmation_aggregate.py",
+            "--artifacts", str(tmp_path / "artifacts"),
+            "--config", str(CONFIG_PATHS["reuse_modern_frozen"]),
+            "--out", str(out),
+        ]
+        rc = agg.main()
+    finally:
+        sys.argv = old
+    assert rc == 0
+    assert replaced["src"] == tmp
+    assert replaced["dst"] == out
+    assert not tmp.exists()
+    summary = json.loads(out.read_text(encoding="utf-8"))
+    assert summary["overall"]["verdict"] == "PASS"
+    assert summary["aggregate"]["mean_delta_nats"] == pytest.approx(-0.02)
+
+
+def _make_artifact_tar(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(path, "w:gz") as tf:
+        data = b"{}"
+        info = tarfile.TarInfo("artifacts/runner.log")
+        info.size = len(data)
+        tf.addfile(info, io.BytesIO(data))
+
+
+def _run_watcher(tmp_path: Path, monkeypatch, config_path: Path, behavior: str,
+                 *, out_dir: Path | None = None,
+                 preexisting: dict[str, str] | None = None):
+    root = tmp_path
+    root.mkdir(parents=True, exist_ok=True)
+    pod_info = root / "pod.json"
+    pod_info.write_text(json.dumps({
+        "pod": {
+            "id": "pod-audit-1", "ip": "127.0.0.1",
+            "ports": {"22": 2222}, "name": "pod-audit",
+        }
+    }), encoding="utf-8")
+    source_tar = root / "source.tar.gz"
+    _make_artifact_tar(source_tar)
+    out_dir = out_dir or (root / "out")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, content in (preexisting or {}).items():
+        (out_dir / name).write_text(content, encoding="utf-8")
+    calls: list[list[str]] = []
+
+    def fake_run(cmd, timeout=120):
+        calls.append([str(x) for x in cmd])
+        joined = " ".join(str(x) for x in cmd)
+        if "status.json" in joined and "cat " in joined:
+            return subprocess.CompletedProcess(
+                cmd, 0, json.dumps({"state": "done", "run_id": "r1"}), "")
+        if "tar -czf" in joined:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd and cmd[0] == "scp":
+            shutil.copyfile(source_tar, cmd[-1])
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if "--artifacts" in cmd and "--out" in cmd:
+            out = Path(cmd[cmd.index("--out") + 1])
+            stale = json.dumps({
+                "phase": "modern_muon", "candidate_arm": "modern_muon",
+                "overall": {"verdict": "STALE"}, "aggregate": {},
+            })
+            if behavior == "success":
+                out.write_text(json.dumps({
+                    "phase": "modern_muon",
+                    "candidate_arm": "modern_muon",
+                    "overall": {"verdict": "PASS", "gate_pass": True},
+                    "aggregate": {"mean_delta_nats": -0.02,
+                                  "gate_pass": True},
+                }), encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, "ok", "")
+            if behavior == "timeout":
+                out.write_text(stale, encoding="utf-8")
+                raise subprocess.TimeoutExpired(cmd, 1200)
+            if behavior == "exception":
+                raise RuntimeError("simulated aggregate crash")
+            if behavior == "nonzero":
+                out.write_text(stale, encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 1, "out", "err")
+            if behavior == "missing_summary":
+                return subprocess.CompletedProcess(cmd, 0, "ok", "")
+            if behavior == "invalid_summary":
+                out.write_text("{not json", encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, "ok", "")
+            raise AssertionError(behavior)
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setattr(watch, "run", fake_run)
+    rc = watch.main([
+        "--pod-info", str(pod_info),
+        "--out-dir", str(out_dir),
+        "--config", str(config_path),
+        "--poll-seconds", "0.01",
+        "--timeout-hours", "1",
+    ])
+    return rc, out_dir, calls
+
+
+@pytest.mark.parametrize("behavior,reason", [
+    ("timeout", "aggregate_timeout"),
+    ("exception", "aggregate_exception"),
+    ("nonzero", "aggregate_failed"),
+    ("missing_summary", "aggregate_summary_missing"),
+    ("invalid_summary", "aggregate_summary_invalid"),
+])
+def test_watcher_fails_closed_on_aggregate_failure(
+        tmp_path: Path, monkeypatch, behavior: str, reason: str):
+    stale = json.dumps({"overall": {"verdict": "STALE"}, "aggregate": {}})
+    rc, out_dir, _ = _run_watcher(
+        tmp_path / behavior, monkeypatch,
+        CONFIG_PATHS["reuse_modern_frozen"], behavior,
+        preexisting={
+            "modernmuonconf_summary.json": stale,
+            "modernmuonconf_watch_done.json": stale,
+            "modernmuonconf_watch_failed.json": stale,
+        })
+    assert rc != 0
+    assert not (out_dir / "modernmuonconf_watch_done.json").exists()
+    failed = json.loads(
+        (out_dir / "modernmuonconf_watch_failed.json").read_text(
+            encoding="utf-8"))
+    assert failed["reason"] == reason
+    assert failed["pod"] == "pod-audit"
+    assert failed["phase"] == "modern_muon"
+
+
+def test_watcher_success_and_paired_outputs_do_not_collide(
+        tmp_path: Path, monkeypatch):
+    rc, out_dir, calls = _run_watcher(
+        tmp_path / "primary", monkeypatch,
+        CONFIG_PATHS["reuse_modern_frozen"], "success")
+    assert rc == 0
+    done = json.loads(
+        (out_dir / "modernmuonconf_watch_done.json").read_text(
+            encoding="utf-8"))
+    assert done["summary_overall"]["verdict"] == "PASS"
+    assert done["summary_exists"] is True
+    assert done["aggregate_rc"] == 0
+    assert not (out_dir / "modernmuonconf_watch_failed.json").exists()
+    assert (out_dir / "modernmuonconf_summary.json").is_file()
+    assert (out_dir / "modernmuonconf_artifacts_manifest.json").is_file()
+    assert (out_dir / "modernmuonconf_artifacts").is_dir()
+    assert (out_dir / "modernmuonconf_results.tar.gz").is_file()
+    assert any("/workspace/modernmuonconf/status.json" in " ".join(c)
+               for c in calls)
+    assert any(
+        "/workspace/modernmuonconf_results.tar.gz" in " ".join(c)
+        for c in calls)
+
+    # Paired watch in the same out-dir must not touch primary outputs.
+    shared = tmp_path / "shared_out"
+    shared.mkdir()
+    primary_art = shared / "modernmuonconf_artifacts" / "artifacts"
+    primary_art.mkdir(parents=True)
+    keep = primary_art / "keep.txt"
+    keep.write_text("primary", encoding="utf-8")
+    primary_files = {
+        "modernmuonconf_summary.json": "{\"primary\": true}",
+        "modernmuonconf_watch_done.json": "{\"primary_done\": true}",
+        "modernmuonconf_watch_failed.json": "{\"primary_failed\": true}",
+    }
+    for name, content in primary_files.items():
+        (shared / name).write_text(content, encoding="utf-8")
+    rc2, _, calls2 = _run_watcher(
+        tmp_path / "paired", monkeypatch, CONFIG_PATHS["paired"], "success",
+        out_dir=shared)
+    assert rc2 == 0
+    done2 = json.loads(
+        (shared / "modernmuonconf_paired_watch_done.json").read_text(
+            encoding="utf-8"))
+    assert done2["summary_overall"]["verdict"] == "PASS"
+    assert not (shared / "modernmuonconf_paired_watch_failed.json").exists()
+    assert (shared / "modernmuonconf_paired_summary.json").is_file()
+    assert (shared / "modernmuonconf_paired_artifacts_manifest.json").is_file()
+    assert (shared / "modernmuonconf_paired_artifacts").is_dir()
+    assert (shared / "modernmuonconf_paired_results.tar.gz").is_file()
+    assert keep.is_file() and keep.read_text(encoding="utf-8") == "primary"
+    for name, content in primary_files.items():
+        assert (shared / name).read_text(encoding="utf-8") == content
+    assert any("/workspace/modernmuonconf_paired/status.json" in " ".join(c)
+               for c in calls2)
+    assert any(
+        "/workspace/modernmuonconf_paired_results.tar.gz" in " ".join(c)
+        for c in calls2)
+
+
+_UNSET = object()
+
+
+def _checkpoint_payload(
+    cfg: dict, arm: str, *, step: int = 3052, seen: int = 400031744,
+    include_optimizer: bool = True, optimizer_name=_UNSET,
+    optimizer_config=_UNSET, config: dict | None = None,
+    warmup: int = 16, base_lr: float = 0.0006,
+    include_schedule: bool = True,
+) -> dict:
+    arm_cfg = schema.arm_spec_for(cfg, arm)
+    payload = {
+        "state": {},
+        "step": step,
+        "seen": seen,
+        "config": copy.deepcopy(
+            config if config is not None
+            else arm_cfg["expected_config_subset"]),
+    }
+    if include_schedule:
+        payload["warmup"] = warmup
+        payload["base_lr"] = base_lr
+    if include_optimizer:
+        if arm == schema.CANDIDATE_ARM:
+            if optimizer_name is _UNSET:
+                optimizer_name = "muon"
+            if optimizer_config is _UNSET:
+                optimizer_config = {
+                    **schema.EXPECTED_MUON_OPTIMIZER_CONFIG,
+                    "betas": [0.9, 0.95], "eps": 1e-8,
+                    "weight_decay": 0.1,
+                }
+        else:
+            if optimizer_name is _UNSET:
+                optimizer_name = "adamw"
+            if optimizer_config is _UNSET:
+                optimizer_config = None
+        payload["optimizer_name"] = optimizer_name
+        payload["optimizer_config"] = optimizer_config
+    return payload
+
+
+def _torch_save(path: Path, payload: dict) -> None:
+    import torch
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(payload, path)
+
+
+def test_checkpoint_metadata_validation_rejects_bad_metadata():
+    cfg = load_cfg("paired")
+    good = _checkpoint_payload(cfg, "modern_muon")
+    assert runner.validate_checkpoint_metadata(
+        cfg, "modern_muon", good) == []
+    verified = runner.verified_checkpoint_metadata("modern_muon", good)
+    assert verified["optimizer_name"] == "muon"
+    assert verified["optimizer_config"] == (
+        schema.EXPECTED_MUON_OPTIMIZER_CONFIG)
+    assert verified["architecture_config"] == (
+        cfg["arms"]["modern_muon"]["expected_config_subset"])
+
+    # Legacy paired baseline checkpoint: no optimizer_name/config written by
+    # the pinned modern_block_wt trainer; accepted as AdamW.
+    legacy_base = _checkpoint_payload(
+        cfg, "modern", include_optimizer=False)
+    assert runner.validate_checkpoint_metadata(
+        cfg, "modern", legacy_base) == []
+    verified_base = runner.verified_checkpoint_metadata(
+        "modern", legacy_base)
+    assert verified_base["optimizer_name"] == "adamw"
+    assert verified_base["optimizer_config"] is None
+
+    # AdamW masquerading as candidate at final step.
+    adamw = _checkpoint_payload(
+        cfg, "modern_muon", optimizer_name="adamw",
+        optimizer_config=None)
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern_muon", adamw)
+    assert any("optimizer_name" in p for p in problems)
+    assert any("optimizer_config" in p for p in problems)
+
+    # Muon config mismatch.
+    bad_cfg = copy.deepcopy(schema.EXPECTED_MUON_OPTIMIZER_CONFIG)
+    bad_cfg["muon_lr"] = 0.03
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern_muon",
+        _checkpoint_payload(cfg, "modern_muon",
+                            optimizer_config=bad_cfg))
+    assert any("optimizer_config.muon_lr" in p for p in problems)
+
+    # Missing metadata fields (empty/legacy checkpoint for candidate).
+    missing = _checkpoint_payload(
+        cfg, "modern_muon", include_optimizer=False,
+        include_schedule=False)
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern_muon", missing)
+    assert any("optimizer_name" in p for p in problems)
+    assert any("optimizer_config" in p for p in problems)
+    assert any("base_lr" in p for p in problems)
+    assert any("warmup" in p for p in problems)
+    no_config = _checkpoint_payload(cfg, "modern_muon")
+    del no_config["config"]
+    assert any("checkpoint config" in p for p in
+               runner.validate_checkpoint_metadata(
+                   cfg, "modern_muon", no_config))
+
+    # Wrong architecture (dense ff=3072) and wrong schedule.
+    bad_arch = _checkpoint_payload(cfg, "modern_muon")
+    bad_arch["config"]["ff"] = 3072
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern_muon", bad_arch)
+    assert any("ff" in p and "3072" in p for p in problems)
+    bad_sched = _checkpoint_payload(
+        cfg, "modern_muon", warmup=8, base_lr=0.001)
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern_muon", bad_sched)
+    assert any("warmup" in p for p in problems)
+    assert any("base_lr" in p for p in problems)
+
+    # Baseline claiming Muon fails closed too.
+    base_muon = _checkpoint_payload(
+        cfg, "modern", optimizer_name="muon",
+        optimizer_config=copy.deepcopy(
+            schema.EXPECTED_MUON_OPTIMIZER_CONFIG))
+    problems = runner.validate_checkpoint_metadata(
+        cfg, "modern", base_muon)
+    assert any("optimizer_name" in p for p in problems)
+    assert any("optimizer_config" in p for p in problems)
+
+
+def _run_runner_metadata_scenario(tmp_path: Path, monkeypatch,
+                                  scenario: str, mode: str = "reuse_modern_frozen"):
+    cfg_path = CONFIG_PATHS[mode]
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    wt = tmp_path / "ws"
+    (wt / "data").mkdir(parents=True)
+    (wt / "data" / "chat_en_bpe8k.json").write_text(
+        "{}", encoding="utf-8")
+    for arm_name, arm_cfg in cfg["arms"].items():
+        for rel in runner.arm_needed_files(arm_cfg):
+            p = wt / "arms" / arm_name / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("", encoding="utf-8")
+    monkeypatch.setattr(runner, "verify_bundle_pins", lambda *a, **k: [])
+    monkeypatch.setattr(runner, "check_cli_flags_supported", lambda *a, **k: [])
+    monkeypatch.setattr(runner, "download_shard", lambda *a, **k: None)
+    corpus_meta = {
+        "bytes": int(cfg["corpus"]["shard_bytes"]),
+        "tokens": int(cfg["corpus"]["shard_tokens"]),
+        "sha256": cfg["corpus"]["shard_sha256"],
+    }
+    monkeypatch.setattr(
+        runner, "verify_corpus", lambda *a, **k: dict(corpus_meta))
+    commands: list[list[str]] = []
+
+    def fake_run_logged(cmd, env, cwd, console_log, on_row=None,
+                        append=True):
+        commands.append([str(x) for x in cmd])
+        if any(str(x).endswith("train_dense_lm.py") for x in cmd):
+            if scenario == "fresh_happy":
+                out = Path(cmd[cmd.index("--out") + 1])
+                rid = out.parent.name
+                arm = ("modern_muon" if rid.startswith("modern_muon_")
+                       else "modern")
+                _torch_save(out / "model.pt",
+                            _checkpoint_payload(cfg, arm))
+                return 0, []
+            return 0, []
+        if any(str(x).endswith("eval_pretrain.py") for x in cmd):
+            out = Path(cmd[cmd.index("--out") + 1])
+            rid = out.parent.name
+            arm = ("modern_muon" if rid.startswith("modern_muon_")
+                   else "modern")
+            arm_cfg = schema.arm_spec_for(cfg, arm)
+            entry = {
+                "checkpoint": cmd[cmd.index("--checkpoint") + 1],
+                "params": arm_cfg["expected_params"],
+                "config": copy.deepcopy(arm_cfg["expected_config_subset"]),
+                "loss": 3.05, "ppl": 21.1, "bpb": 1.1,
+                "tokens": 32768, "bytes": 126114, "windows": 64,
+                "seq": 512, "step": 3052, "seen": 400031744,
+            }
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps([entry]), encoding="utf-8")
+            return 0, []
+        return 1, []
+
+    monkeypatch.setattr(runner, "run_logged", fake_run_logged)
+    for item in cfg["run_order"]:
+        arm = item["arm"]
+        seed = int(item["seed"])
+        rid = schema.run_id_for(arm, seed)
+        ckpt_dir = wt / "artifacts" / rid / "ckpt"
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        if scenario == "fresh_happy":
+            continue
+        if scenario == "resume_adamw_masquerade":
+            payload = _checkpoint_payload(
+                cfg, arm, step=1500, seen=100000000,
+                optimizer_name="adamw", optimizer_config=None)
+        elif scenario == "reuse_paired_legacy_baseline" and \
+                arm == schema.BASELINE_ARM:
+            payload = _checkpoint_payload(
+                cfg, arm, include_optimizer=False)
+        elif scenario == "reuse_adamw_masquerade" and \
+                arm == schema.CANDIDATE_ARM:
+            payload = _checkpoint_payload(
+                cfg, arm, optimizer_name="adamw", optimizer_config=None)
+        elif scenario == "reuse_muon_config_mismatch" and \
+                arm == schema.CANDIDATE_ARM:
+            opt = {
+                **schema.EXPECTED_MUON_OPTIMIZER_CONFIG,
+                "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1,
+            }
+            opt["muon_lr"] = 0.03
+            payload = _checkpoint_payload(
+                cfg, arm, optimizer_name="muon", optimizer_config=opt)
+        elif scenario == "reuse_missing_metadata" and \
+                arm == schema.CANDIDATE_ARM:
+            payload = _checkpoint_payload(
+                cfg, arm, include_optimizer=False,
+                include_schedule=False)
+        elif scenario == "reuse_wrong_architecture" and \
+                arm == schema.CANDIDATE_ARM:
+            bad_arch = copy.deepcopy(
+                cfg["arms"][arm]["expected_config_subset"])
+            bad_arch["ff"] = 3072
+            payload = _checkpoint_payload(cfg, arm, config=bad_arch)
+        else:
+            payload = _checkpoint_payload(cfg, arm)
+        _torch_save(ckpt_dir / "model.pt", payload)
+    rc = runner.main([
+        "--config", str(cfg_path), "--workspace", str(wt)])
+    return rc, wt, cfg, commands
+
+
+@pytest.mark.parametrize("scenario", ["reuse_happy", "fresh_happy"])
+def test_runner_metadata_happy_paths_write_verified_run_json(
+        tmp_path: Path, monkeypatch, scenario: str):
+    rc, wt, cfg, _ = _run_runner_metadata_scenario(
+        tmp_path, monkeypatch, scenario)
+    assert rc == 0
+    cfg_sha = hashlib.sha256(
+        CONFIG_PATHS["reuse_modern_frozen"].read_bytes()).hexdigest()
+    for seed in SEEDS:
+        rid = schema.run_id_for("modern_muon", seed)
+        run_path = wt / "artifacts" / rid / "run.json"
+        assert run_path.is_file()
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        assert run["optimizer_name"] == "muon"
+        assert run["optimizer_config"] == (
+            schema.EXPECTED_MUON_OPTIMIZER_CONFIG)
+        assert run["architecture_config"] == (
+            cfg["arms"]["modern_muon"]["expected_config_subset"])
+        assert run["config_matches_expected"] is True
+        rec = schema.validate_run_artifacts(
+            cfg, "modern_muon", seed, wt / "artifacts" / rid,
+            source="modernmuon", config_sha256=cfg_sha)
+        assert rec["problems"] == []
+        assert rec["valid"] is True
+    status = json.loads((wt / "status.json").read_text(encoding="utf-8"))
+    assert status["state"] == "done"
+
+
+@pytest.mark.parametrize("scenario,stage", [
+    ("reuse_adamw_masquerade", "checkpoint_metadata"),
+    ("reuse_muon_config_mismatch", "checkpoint_metadata"),
+    ("reuse_missing_metadata", "checkpoint_metadata"),
+    ("reuse_wrong_architecture", "checkpoint_metadata"),
+    ("resume_adamw_masquerade", "resume_metadata"),
+])
+def test_runner_metadata_mismatch_fails_closed_no_run_json(
+        tmp_path: Path, monkeypatch, scenario: str, stage: str):
+    rc, wt, _, commands = _run_runner_metadata_scenario(
+        tmp_path, monkeypatch, scenario)
+    assert rc != 0
+    status = json.loads((wt / "status.json").read_text(encoding="utf-8"))
+    assert status["state"] == "failed"
+    for seed in SEEDS:
+        rid = schema.run_id_for("modern_muon", seed)
+        assert not (wt / "artifacts" / rid / "run.json").exists()
+        failed_rec = status["failed"][rid]
+        assert failed_rec["stage"] == stage
+    if stage == "resume_metadata":
+        # Failed before launching the trainer or eval.
+        assert not any(
+            any(str(x).endswith(("train_dense_lm.py", "eval_pretrain.py"))
+                for x in cmd)
+            for cmd in commands)
+
+
+def test_runner_paired_mode_accepts_legacy_baseline_checkpoint_metadata(
+        tmp_path: Path, monkeypatch):
+    rc, wt, cfg, _ = _run_runner_metadata_scenario(
+        tmp_path, monkeypatch, "reuse_paired_legacy_baseline", mode="paired")
+    assert rc == 0
+    cfg_sha = hashlib.sha256(
+        CONFIG_PATHS["paired"].read_bytes()).hexdigest()
+    for item in cfg["run_order"]:
+        arm = item["arm"]
+        seed = int(item["seed"])
+        rid = schema.run_id_for(arm, seed)
+        run_path = wt / "artifacts" / rid / "run.json"
+        assert run_path.is_file(), rid
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        if arm == schema.BASELINE_ARM:
+            assert run["optimizer_name"] == "adamw"
+            assert run["optimizer_config"] is None
+        else:
+            assert run["optimizer_name"] == "muon"
+            assert run["optimizer_config"] == (
+                schema.EXPECTED_MUON_OPTIMIZER_CONFIG)
+        assert run["config_matches_expected"] is True
+        rec = schema.validate_run_artifacts(
+            cfg, arm, seed, wt / "artifacts" / rid,
+            source="modernmuon", config_sha256=cfg_sha)
+        assert rec["problems"] == [], rid
+        assert rec["valid"] is True

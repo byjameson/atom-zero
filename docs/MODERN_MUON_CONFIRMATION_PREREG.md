@@ -150,10 +150,14 @@ optimizer step, checkpoint/resume architecture+optimizer validation, and a tiny
 CPU smoke train. Local CPU suite result at freeze time:
 `tests/test_modern_muon_combo.py` + `tests/test_modern_block.py` +
 `tests/test_muon_optimizer.py` + `tests/test_transformer_causal.py` +
-`tests/test_transformer_generate_penalty.py` = **75 passed in 51.14s**;
-confirmation harness tests `tests/test_modernmuon_confirmation.py` = **28
-passed** (all local CPU; includes synthetic PASS/FAIL/NO-DATA gate tests,
-fail-closed frozen SHA-256 pin checks, and bundle pin verification).
+`tests/test_transformer_generate_penalty.py` = **75 passed in 31.36s**;
+confirmation harness tests `tests/test_modernmuon_confirmation.py` = **45
+passed in 43.20s** (all local CPU; includes synthetic PASS/FAIL/NO-DATA gate
+tests, fail-closed frozen SHA-256 pin checks, bundle pin verification, plus
+audit regression tests for paired watcher output isolation/12 h timeout,
+aggregate atomic fail-closed writes, watcher stale-summary/timeout fail-closed
+handling, and runtime checkpoint optimizer/architecture metadata validation on
+fresh, final-checkpoint-reuse and resume paths).
 
 ## Frozen recipe, data, evaluation and pinned shard
 
@@ -269,6 +273,22 @@ exact `optimizer_config` (`muon_lr 0.02`, `muon_momentum 0.95`,
 standard`); paired baseline `adamw`/null; reused modern baselines must not
 claim Muon metadata and must match their pinned file SHA-256s.
 
+Runner checkpoint metadata is runtime-verified, not hardcoded: before eval on
+both fresh training completion and final-checkpoint reuse (step 3052, seen
+400,031,744), and before `--resume` from an intermediate checkpoint, the runner
+reads the checkpoint's `optimizer_name`, `optimizer_config`, `base_lr`,
+`warmup` and `config` and validates them fail-closed against the selected
+arm/config and frozen recipe (candidate must carry explicit Muon metadata
+matching the pinned Muon config; architecture config must match the arm's
+`expected_config_subset`; base lr 6e-4 and warmup 16). The pinned legacy
+`modern_block_wt` paired-baseline trainer did not write `optimizer_name`/
+`optimizer_config`; absent optimizer metadata is accepted as legacy AdamW/null
+for the paired `modern` baseline arm only, while any non-AdamW claim fails.
+`config_matches_expected` and the `optimizer_name`/`optimizer_config`/
+`architecture_config` written into `run.json` come from the validated runtime
+checkpoint metadata. A mismatch or missing required metadata fails closed with
+a nonzero runner exit and no `run.json` for that run.
+
 For each pre-registered seed `s`, `delta_s = modern_muon_eval_loss_s -
 modern_eval_loss_s` (muon - adamw).
 
@@ -314,11 +334,41 @@ during training.
   TTL **12.0 h**, spend cap **$3.60**.
 - Watcher polls status over ssh; on `state=done` builds remote tar with
   `--exclude='artifacts/*/ckpt/model*.pt'`, downloads via scp, extracts and
-  hashes a manifest, destroys the pod immediately with `lium rm`, runs the
-  local aggregate/gate (passing `--baseline-artifacts`/config default),
-  writes `modernmuonconf_watch_done.json` + summary/log. On runner
-  failure/timeout it writes a failed JSON and leaves the pod for inspection
-  unless `--destroy-on-failed` is passed.
+  hashes a manifest, destroys the pod immediately with `lium rm`, removes any
+  stale summary/done/failed files, runs the local aggregate/gate (passing
+  `--baseline-artifacts`/config default), and only after aggregate exits 0 with
+  a valid summary writes done JSON + summary/log. Aggregate itself removes a
+  stale `--out` up front and writes via temp file + atomic replace. On runner
+  failure/timeout, or aggregate timeout/exception/nonzero or missing/invalid
+  summary, the watcher writes a failed JSON (`reason` set), returns nonzero,
+  writes no done JSON and leaves the pod for inspection unless
+  `--destroy-on-failed` is passed.
+- Watcher defaults are derived from the selected `--config` (CLI/env overrides
+  still work). Primary config (`--config` omitted or
+  `research/modernmuon_confirmation_config.json`): remote workspace
+  `/workspace/modernmuonconf`, timeout 8.0 h (`budget.ttl_hours`), remote tar
+  `/workspace/modernmuonconf_results.tar.gz`, local prefix `modernmuonconf`
+  (`modernmuonconf_watch_done.json`, `modernmuonconf_watch_failed.json`,
+  `modernmuonconf_summary.json`, `modernmuonconf_results.tar.gz`,
+  `modernmuonconf_artifacts/`, `modernmuonconf_artifacts_manifest.json`,
+  `modernmuonconf_watch.log`, `modernmuonconf_aggregate.log`), default pod info
+  `$TEMP/opencode/lium_modernmuonconf.json`.
+- Paired fallback config: **required flag** `--config
+  research/modernmuon_confirmation_paired_config.json` selects remote workspace
+  `/workspace/modernmuonconf_paired`, timeout 12.0 h (`budget.ttl_hours`),
+  remote tar `/workspace/modernmuonconf_paired_results.tar.gz`, local prefix
+  `modernmuonconf_paired` (`modernmuonconf_paired_watch_done.json`,
+  `modernmuonconf_paired_watch_failed.json`, `modernmuonconf_paired_summary.json`,
+  `modernmuonconf_paired_results.tar.gz`,
+  `modernmuonconf_paired_artifacts/`,
+  `modernmuonconf_paired_artifacts_manifest.json`,
+  `modernmuonconf_paired_watch.log`, `modernmuonconf_paired_aggregate.log`),
+  and default pod info `$TEMP/opencode/lium_modernmuonconf_paired.json`.
+  Primary and paired outputs never collide; a paired watch does not delete
+  primary artifacts. The paired config contains the required
+  `runner.workspace` and `budget.ttl_hours` fields used for derivation. Optional
+  `--baseline-artifacts` points at the frozen modern artifacts directory for
+  dense-reference delta reporting only (not a gate input).
 
 Commands (local machine; run after final commit so pins match; `$TEMP` =
 `C:/Users/biris/AppData/Local/Temp`):
@@ -369,10 +419,20 @@ python research/build_modernmuon_confirmation_bundle.py \
   --out "$TEMP/opencode/modernmuonconf_paired_bundle" \
   --tar "$TEMP/opencode/modernmuonconf_paired.tar"
 # create one pod (TTL 12.0 h, spend cap $3.60), extract into
-# /workspace/modernmuonconf_paired, bash start_modernmuonconf.sh, watch with
-# --config research/modernmuon_confirmation_paired_config.json; optionally pass
-# --baseline-artifacts pointing at frozen modern dense artifacts for delta vs
-# dense reporting.
+# /workspace/modernmuonconf_paired, then:
+bash /workspace/modernmuonconf_paired/start_modernmuonconf.sh
+python /workspace/modernmuonconf_paired/status_modernmuonconf.py \
+  --workspace /workspace/modernmuonconf_paired
+# record `lium ps --json` pod info to
+# $TEMP/opencode/lium_modernmuonconf_paired.json and start the paired watcher
+# (`--config` is required for paired selection; it derives the paired remote
+# workspace, 12.0 h timeout, remote tar and modernmuonconf_paired_* local
+# outputs; optionally pass --baseline-artifacts for dense delta reporting):
+python research/modernmuon_confirmation_watch.py \
+  --pod-info "$TEMP/opencode/lium_modernmuonconf_paired.json" \
+  --out-dir "$TEMP/opencode" \
+  --config research/modernmuon_confirmation_paired_config.json \
+  [--baseline-artifacts "$TEMP/opencode/modconf_artifacts/artifacts"]
 ```
 
 Resume/skip: a run is skipped only if its `run.json` and `eval.json` pass the
@@ -390,13 +450,13 @@ remaining pre-registered runs after a failure and records failures in
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `research/modernmuon_confirmation_schema.py` | 66147 | `073176a17cb011ea27f16075afcfbc212deaf2b4903a7e142eb418de6c72ba10` |
-| `research/modernmuon_confirmation_runner.py` | 41601 | `2cedd693e8c871f3c3e43253c2122231f46db621af10000e33847307514760cc` |
-| `research/modernmuon_confirmation_aggregate.py` | 36297 | `f8695028b82c45c484acc4386a8636dab599b7ab64acb6140a870c15b89473f1` |
-| `research/modernmuon_confirmation_watch.py` | 15236 | `79a9cbde06fbcf501898131e3d370c67f303a037f3b14baaf566c7a33bc5ebec` |
+| `research/modernmuon_confirmation_runner.py` | 53841 | `f1fbc3c8a229097009cc64024f36634a8d6644a6d129ac9e583bfb19be2e0b59` |
+| `research/modernmuon_confirmation_aggregate.py` | 36728 | `a21eaaeb8b1aee27eb87b04a1ebbad3e83c2f6e2674bbeb2ff644d613a7ef0d2` |
+| `research/modernmuon_confirmation_watch.py` | 20566 | `7ebe311fe223f76b01c09f91f953ee85ad1198ab20c9fecb4b34f027c250e064` |
 | `research/build_modernmuon_confirmation_bundle.py` | 24064 | `6cf45e61966b6cbeaa09cf11a99624bd5466ec15853788d98b832b8965d79ecd` |
 | `research/modernmuon_confirmation_config.json` | 25435 | `feb4cf2bf64e4050cefb75a9ae935846f072f68167409049799dc0f440b524fc` |
 | `research/modernmuon_confirmation_paired_config.json` | 25330 | `5b6fb42532e59a57d4fcd443cf92289d22efa938ed25e264d10cf4d4d723255c` |
-| `tests/test_modernmuon_confirmation.py` | 67000 | `9acf46c869694e10361eaff1365fa9b79e85872eeb57f432e0af83a6893d6119` |
+| `tests/test_modernmuon_confirmation.py` | 93570 | `93f5ddf1b033329810b2b5b1d429eff5878eaa2deaaf6b2e780d44f854d726cb` |
 
 Canonical JSON hashes (`json.dumps(obj, sort_keys=True, separators=(",", ":"))`
 UTF-8 bytes, independent of CRLF/LF checkout):

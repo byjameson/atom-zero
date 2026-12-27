@@ -40,6 +40,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
@@ -771,13 +772,25 @@ def main() -> int:
                          "(defaults to config modern pin path in reuse mode)")
     args = ap.parse_args()
 
-    summary, problems = aggregate(
-        args.artifacts, config_path=args.config,
-        baseline_artifacts_dir=args.baseline_artifacts)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n",
-                   encoding="utf-8")
+    tmp = out.with_name(out.name + ".tmp")
+    # Remove any stale summary/tmp up front so timeout/error cannot leave an
+    # old verdict at --out; write to a temp file then atomically replace.
+    for stale in (out, tmp):
+        if stale.exists():
+            stale.unlink()
+    try:
+        summary, problems = aggregate(
+            args.artifacts, config_path=args.config,
+            baseline_artifacts_dir=args.baseline_artifacts)
+        tmp.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n",
+                       encoding="utf-8")
+        os.replace(tmp, out)
+    except Exception:
+        if tmp.exists():
+            tmp.unlink()
+        raise
     print(json.dumps({
         "out": str(out),
         "phase": summary.get("phase"),
