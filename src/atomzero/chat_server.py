@@ -6743,29 +6743,23 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
             if adapter:
                 raise ValueError(
                     "a routed base+echo checkpoint does not accept a separate adapter")
-            base_model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                                       cfg["heads"], cfg["ff"])
+            base_model = TransformerLM.from_config(cfg)
             base_model.load_state_dict(base_state)
             if (cfg.get("router") or {}).get("base_dtype") == "bf16":
                 base_model.to(torch.bfloat16)
-            echo_model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                                       cfg["heads"], cfg["ff"])
+            echo_model = TransformerLM.from_config(cfg)
             echo_model.load_state_dict(ck["state"])
             if (cfg.get("router") or {}).get("echo_dtype") == "bf16":
                 echo_model.to(torch.bfloat16)
             content_model = None
             if ck.get("content_state") is not None:
-                content_model = TransformerLM(
-                    cfg["vocab"], cfg["dim"], cfg["layers"],
-                    cfg["heads"], cfg["ff"])
+                content_model = TransformerLM.from_config(cfg)
                 content_model.load_state_dict(ck["content_state"])
                 if (cfg.get("router") or {}).get("content_dtype") == "bf16":
                     content_model.to(torch.bfloat16)
             identity_model = None
             if ck.get("identity_state") is not None:
-                identity_model = TransformerLM(
-                    cfg["vocab"], cfg["dim"], cfg["layers"],
-                    cfg["heads"], cfg["ff"])
+                identity_model = TransformerLM.from_config(cfg)
                 identity_model.load_state_dict(ck["identity_state"])
                 if (cfg.get("router") or {}).get("identity_dtype") == "bf16":
                     identity_model.to(torch.bfloat16)
@@ -6773,8 +6767,7 @@ def serve(model_path: str, tokenizer_path: str, host: str = "127.0.0.1",
                                 content=content_model,
                                 identity=identity_model)
         else:
-            model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                                  cfg["heads"], cfg["ff"])
+            model = TransformerLM.from_config(cfg)
             model.load_state_dict(ck["state"])
             if adapter:
                 from atomzero.lora import apply_adapter

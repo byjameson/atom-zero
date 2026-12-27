@@ -30,10 +30,7 @@ class DenseProposer:
         payload = torch.load(checkpoint, map_location="cpu",
                              weights_only=False)
         cfg = payload["config"]
-        self.model = TransformerLM(
-            int(cfg["vocab"]), int(cfg["dim"]), int(cfg["layers"]),
-            int(cfg["heads"]), int(cfg["ff"]),
-            max_seq=int(cfg.get("max_seq", 512)))
+        self.model = TransformerLM.from_config(cfg)
         self.model.load_state_dict(payload["state"])
         self.model.to(device).eval()
 

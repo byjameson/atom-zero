@@ -62,9 +62,7 @@ def val_loss(checkpoint: dict, corpus: Path, chunks: int, device: str) -> dict:
     if len(starts) < chunks + 1:
         raise SystemExit("corpus has too few chunks")
     starts = starts[-chunks:]
-    model = TransformerLM(
-        int(config["vocab"]), int(config["dim"]), int(config["layers"]),
-        int(config["heads"]), int(config["ff"]), max_seq=seq)
+    model = TransformerLM.from_config(config)
     model.load_state_dict(checkpoint["state"])
     model.to(device).eval()
     total = 0.0
