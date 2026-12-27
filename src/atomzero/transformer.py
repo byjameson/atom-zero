@@ -1,8 +1,12 @@
 """Small transformer LM and generation helpers for the chat product."""
 from __future__ import annotations
 
+import math
+
 import torch
 import torch.nn as nn
+
+from atomzero.gated_deltanet import GatedDeltaNet
 
 
 class Block(nn.Module):
@@ -63,6 +67,99 @@ class Block(nn.Module):
         return x
 
 
+class GatedDeltaNetBlock(nn.Module):
+    """Residual block whose sequence mixer is a Gated DeltaNet layer."""
+
+    def __init__(self, dim: int, heads: int, ff: int,
+                 causal_sdpa: bool = False, linear_attn_impl: str = "chunk",
+                 linear_attn_chunk_size: int = 64,
+                 linear_attn_conv_kernel: int = 4):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(dim)
+        self.attn = GatedDeltaNet(
+            dim, heads, chunk_size=linear_attn_chunk_size,
+            impl=linear_attn_impl, conv_kernel=linear_attn_conv_kernel)
+        self.ln2 = nn.LayerNorm(dim)
+        self.mlp = nn.Sequential(
+            nn.Linear(dim, ff), nn.GELU(), nn.Linear(ff, dim))
+        self.causal_sdpa = causal_sdpa
+        self.heads = heads
+        self.head_dim = dim // heads
+
+    def forward(self, x, mask=None):
+        x = x + self.attn(self.ln1(x))
+        x = x + self.mlp(self.ln2(x))
+        return x
+
+
+def parse_hybrid_layers(spec: str, layers: int) -> list[str]:
+    """Parse an explicit hybrid layer spec into ``"linear"``/``"full"``.
+
+    Accepted forms: ``"L,L,L,F"``, ``"LLLF"``, ``"L F L F"`` or long aliases
+    such as ``"linear,full,linear"``. ``L`` means Gated DeltaNet linear
+    attention and ``F`` means full causal attention. The spec must describe
+    exactly ``layers`` layers.
+    """
+    if not isinstance(spec, str) or not spec.strip():
+        raise ValueError("hybrid_layers spec must be a non-empty string")
+    text = spec.strip().lower()
+    for sep in (",", "|", ";", "/"):
+        text = text.replace(sep, " ")
+    tokens = text.split()
+    aliases = {
+        "l": "linear", "linear": "linear", "gdn": "linear",
+        "delta": "linear", "gated_deltanet": "linear",
+        "gated-deltanet": "linear", "f": "full", "full": "full",
+        "attn": "full", "attention": "full",
+    }
+    joined = "".join(tokens)
+    if joined and all(ch in "lf" for ch in joined):
+        if len(joined) != layers:
+            raise ValueError(
+                f"hybrid_layers has {len(joined)} layers, expected {layers}")
+        return ["linear" if ch == "l" else "full" for ch in joined]
+    out = []
+    for token in tokens:
+        if token not in aliases:
+            raise ValueError(f"unknown hybrid layer token: {token!r}")
+        out.append(aliases[token])
+    if len(out) != layers:
+        raise ValueError(
+            f"hybrid_layers has {len(out)} layers, expected {layers}")
+    return out
+
+
+def resolve_layer_schedule(layers: int, linear_attn_ratio: float = 0.0,
+                           hybrid_layers: str | None = None) -> list[str]:
+    """Return per-layer types for the dense or hybrid architecture.
+
+    ``linear_attn_ratio`` is the fraction of layers replaced by Gated DeltaNet
+    (0.0 = all full attention, the default dense path). Full-attention layers
+    are placed evenly with the last layer always full when the ratio is < 1,
+    e.g. 8 layers at ratio 0.75 -> L,L,L,F,L,L,L,F.
+    """
+    if not isinstance(layers, int) or layers < 1:
+        raise ValueError("layers must be a positive integer")
+    if hybrid_layers is not None and str(hybrid_layers).strip():
+        return parse_hybrid_layers(str(hybrid_layers), layers)
+    ratio = float(linear_attn_ratio)
+    if not (0.0 <= ratio <= 1.0):
+        raise ValueError("linear_attn_ratio must be in [0, 1]")
+    n_linear = int(math.floor(ratio * layers + 0.5))
+    n_linear = max(0, min(layers, n_linear))
+    if n_linear == 0:
+        return ["full"] * layers
+    if n_linear == layers:
+        return ["linear"] * layers
+    n_full = layers - n_linear
+    full_positions = {
+        int(math.floor((k + 1) * layers / n_full)) - 1
+        for k in range(n_full)
+    }
+    return ["full" if i in full_positions else "linear"
+            for i in range(layers)]
+
+
 class TransformerLM(nn.Module):
     def __init__(self, vocab: int, dim: int = 512, layers: int = 5,
                  heads: int = 8, ff: int = 2048, max_seq: int = 512,
@@ -72,13 +169,21 @@ class TransformerLM(nn.Module):
                  ttt_chunk: int = 32, ttt_heads: int | None = None,
                  ttt_eps: float = 1e-6,
                  ttt_learnable_init: bool = True,
-                 memory_module: str | None = None):
+                 memory_module: str | None = None,
+                 linear_attn_ratio: float = 0.0,
+                 hybrid_layers: str | None = None,
+                 linear_attn_impl: str = "chunk",
+                 linear_attn_chunk_size: int = 64,
+                 linear_attn_conv_kernel: int = 4):
         super().__init__()
         if ttt_mode not in {"residual", "replace_ffn"}:
             raise ValueError(
                 "ttt_mode must be 'residual' or 'replace_ffn'")
         if memory_module not in (None, "none", "ttt"):
             raise ValueError("memory_module must be None, 'none' or 'ttt'")
+        if linear_attn_impl not in ("chunk", "recurrent"):
+            raise ValueError(
+                "linear_attn_impl must be 'chunk' or 'recurrent'")
         from atomzero.ttt_memory import resolve_ttt_layers
 
         selected = resolve_ttt_layers(ttt_layers, layers, ttt_every)
@@ -105,6 +210,17 @@ class TransformerLM(nn.Module):
         else:
             self.ttt_config = {"enabled": False}
 
+        layer_types = resolve_layer_schedule(
+            layers, linear_attn_ratio=linear_attn_ratio,
+            hybrid_layers=hybrid_layers)
+        if selected:
+            linear_selected = [idx for idx in selected
+                               if layer_types[idx] == "linear"]
+            if linear_selected:
+                raise ValueError(
+                    "TTT memory is only supported on full-attention layers; "
+                    f"selected linear GatedDeltaNet layers: {linear_selected}")
+
         self.vocab = vocab
         self.dim = dim
         self.layers = layers
@@ -112,11 +228,24 @@ class TransformerLM(nn.Module):
         self.ff = ff
         self.max_seq = max_seq
         self.causal_sdpa = causal_sdpa
+        self.linear_attn_ratio = float(linear_attn_ratio)
+        self.hybrid_layers = hybrid_layers
+        self.linear_attn_impl = linear_attn_impl
+        self.linear_attn_chunk_size = int(linear_attn_chunk_size)
+        self.linear_attn_conv_kernel = int(linear_attn_conv_kernel)
+        self.layer_types = layer_types
         self.tok = nn.Embedding(vocab, dim)
         self.pos = nn.Embedding(max_seq, dim)
         blocks = []
         replace_ffn = ttt_mode == "replace_ffn" and bool(selected)
-        for idx in range(layers):
+        for idx, layer_type in enumerate(layer_types):
+            if layer_type == "linear":
+                blocks.append(GatedDeltaNetBlock(
+                    dim, heads, ff, causal_sdpa=causal_sdpa,
+                    linear_attn_impl=linear_attn_impl,
+                    linear_attn_chunk_size=self.linear_attn_chunk_size,
+                    linear_attn_conv_kernel=self.linear_attn_conv_kernel))
+                continue
             layer_cfg = None
             if idx in selected:
                 layer_cfg = dict(self.ttt_config)
@@ -131,8 +260,66 @@ class TransformerLM(nn.Module):
         self.head.weight = self.tok.weight
         self.apply(self._init)
         for block in self.blocks:
-            if block.ttt is not None:
-                block.ttt.reset_bias_()
+            ttt = getattr(block, "ttt", None)
+            if ttt is not None:
+                ttt.reset_bias_()
+
+    @classmethod
+    def from_config(cls, config: dict) -> "TransformerLM":
+        """Build a dense, hybrid or TTT model from a checkpoint config dict.
+
+        Legacy dense configs (no ``ttt``/hybrid keys) produce the exact dense
+        architecture; opt-in keys reconstruct TTT memory and/or Gated DeltaNet
+        hybrid layers.
+        """
+        kwargs: dict = {}
+        ttt = config.get("ttt") or {}
+        if ttt and ttt.get("enabled", True):
+            kwargs.update(
+                ttt_layers=list(ttt.get("layers", [])),
+                ttt_mode=ttt.get("mode", "residual"),
+                ttt_chunk=int(ttt.get("chunk", 32)),
+                ttt_heads=ttt.get("heads"),
+                ttt_eps=float(ttt.get("eps", 1e-6)),
+                ttt_learnable_init=bool(ttt.get("learnable_init", True)),
+            )
+        hybrid_layers = config.get("hybrid_layers")
+        if hybrid_layers in (None, ""):
+            if ("linear_attn_ratio" not in config
+                    and config.get("layer_types")):
+                layer_types = list(config["layer_types"])
+                hybrid_layers = "".join(
+                    "L" if t == "linear" else "F" for t in layer_types)
+        return cls(
+            int(config["vocab"]), int(config["dim"]), int(config["layers"]),
+            int(config["heads"]), int(config["ff"]),
+            max_seq=int(config.get("max_seq", 512)),
+            causal_sdpa=bool(config.get("causal_sdpa", False)),
+            linear_attn_ratio=float(config.get("linear_attn_ratio", 0.0)),
+            hybrid_layers=hybrid_layers,
+            linear_attn_impl=str(config.get("linear_attn_impl", "chunk")),
+            linear_attn_chunk_size=int(config.get("linear_attn_chunk_size", 64)),
+            linear_attn_conv_kernel=int(config.get("linear_attn_conv_kernel", 4)),
+            **kwargs)
+
+    def architecture_config(self) -> dict:
+        """Config dict sufficient to rebuild this model and its state dict."""
+        return {
+            "vocab": self.vocab,
+            "dim": self.dim,
+            "layers": self.layers,
+            "heads": self.heads,
+            "ff": self.ff,
+            "max_seq": self.max_seq,
+            "causal_sdpa": self.causal_sdpa,
+            "linear_attn_ratio": self.linear_attn_ratio,
+            "hybrid_layers": self.hybrid_layers,
+            "linear_attn_impl": self.linear_attn_impl,
+            "linear_attn_chunk_size": self.linear_attn_chunk_size,
+            "linear_attn_conv_kernel": self.linear_attn_conv_kernel,
+            "layer_types": list(self.layer_types),
+            "ttt": self.ttt_config,
+        }
 
     @staticmethod
     def _init(module):
@@ -143,31 +330,6 @@ class TransformerLM(nn.Module):
                     nn.init.zeros_(module.bias)
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
-
-    @classmethod
-    def from_config(cls, config: dict) -> "TransformerLM":
-        """Build a model from a checkpoint ``config`` dict.
-
-        Dense checkpoints (without a ``ttt`` entry) produce the exact dense
-        architecture; TTT checkpoints reconstruct the opt-in memory layers.
-        """
-        ttt = config.get("ttt") or {}
-        kwargs = {}
-        if ttt and ttt.get("enabled", True):
-            kwargs.update(
-                ttt_layers=list(ttt.get("layers", [])),
-                ttt_mode=ttt.get("mode", "residual"),
-                ttt_chunk=int(ttt.get("chunk", 32)),
-                ttt_heads=ttt.get("heads"),
-                ttt_eps=float(ttt.get("eps", 1e-6)),
-                ttt_learnable_init=bool(ttt.get("learnable_init", True)),
-            )
-        return cls(
-            int(config["vocab"]), int(config["dim"]), int(config["layers"]),
-            int(config["heads"]), int(config["ff"]),
-            max_seq=int(config.get("max_seq", 512)),
-            causal_sdpa=bool(config.get("causal_sdpa", False)),
-            **kwargs)
 
     def forward(self, x):
         b, t = x.shape

@@ -90,8 +90,7 @@ def load_model(path: str, adapter: str = ""):
     ck = torch.load(ROOT / path / "model.pt", map_location="cpu",
                     weights_only=False)
     cfg = ck["config"]
-    model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                          cfg["heads"], cfg["ff"]).to(DEVICE)
+    model = TransformerLM.from_config(cfg).to(DEVICE)
     model.load_state_dict(ck["state"])
     if adapter:
         from streamft.lora import apply_adapter

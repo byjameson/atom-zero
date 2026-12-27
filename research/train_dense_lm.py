@@ -27,7 +27,7 @@ import torch
 import torch.distributed as dist
 import torch.utils.checkpoint
 
-from atomzero.transformer import TransformerLM
+from atomzero.transformer import TransformerLM, resolve_layer_schedule
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +74,49 @@ def _ttt_config_from_checkpoint(config: dict, heads: int) -> dict:
         "heads": int(ttt.get("heads", heads)),
         "eps": float(ttt.get("eps", 1e-6)),
         "learnable_init": bool(ttt.get("learnable_init", True)),
+    }
+
+
+def _hybrid_kwargs(args) -> dict:
+    """Resolve Gated DeltaNet CLI flags into TransformerLM keyword arguments."""
+    return {
+        "linear_attn_ratio": args.linear_attn_ratio,
+        "hybrid_layers": args.hybrid_layers or None,
+        "linear_attn_impl": args.linear_attn_impl,
+        "linear_attn_chunk_size": args.linear_attn_chunk_size,
+        "linear_attn_conv_kernel": args.linear_attn_conv_kernel,
+    }
+
+
+def _hybrid_signature_from_checkpoint(config: dict, layers: int) -> dict:
+    hybrid_layers = config.get("hybrid_layers")
+    if hybrid_layers in (None, ""):
+        if ("linear_attn_ratio" not in config
+                and config.get("layer_types")):
+            layer_types = list(config["layer_types"])
+        else:
+            layer_types = resolve_layer_schedule(
+                layers, linear_attn_ratio=float(
+                    config.get("linear_attn_ratio", 0.0)))
+    else:
+        layer_types = resolve_layer_schedule(
+            layers, hybrid_layers=str(hybrid_layers))
+    return {
+        "layer_types": layer_types,
+        "linear_attn_impl": str(config.get("linear_attn_impl", "chunk")),
+        "linear_attn_chunk_size": int(
+            config.get("linear_attn_chunk_size", 64)),
+        "linear_attn_conv_kernel": int(
+            config.get("linear_attn_conv_kernel", 4)),
+    }
+
+
+def _hybrid_signature(model) -> dict:
+    return {
+        "layer_types": list(model.layer_types),
+        "linear_attn_impl": model.linear_attn_impl,
+        "linear_attn_chunk_size": int(model.linear_attn_chunk_size),
+        "linear_attn_conv_kernel": int(model.linear_attn_conv_kernel),
     }
 
 
@@ -243,6 +286,24 @@ def main() -> int:
                         help="key/query L2-normalisation epsilon")
     parser.add_argument("--ttt-no-learnable-init", action="store_true",
                         help="fix the initial fast weight to zero")
+    parser.add_argument("--linear-attn-ratio", "--hybrid-ratio",
+                        dest="linear_attn_ratio", type=float, default=0.0,
+                        help="fraction of layers replaced by Gated DeltaNet "
+                             "linear attention (0 = dense, 0.75 = 3:1 hybrid "
+                             "with every 4th layer full attention)")
+    parser.add_argument("--hybrid-layers", default="",
+                        help="explicit per-layer schedule, e.g. 'L,L,L,F' or "
+                             "'LLLF' (L=Gated DeltaNet, F=full attention); "
+                             "overrides --linear-attn-ratio")
+    parser.add_argument("--linear-attn-impl", default="chunk",
+                        choices=["chunk", "recurrent"],
+                        help="Gated DeltaNet sequence kernel (chunkwise "
+                             "parallel for training, recurrent for debugging)")
+    parser.add_argument("--linear-attn-chunk-size", type=int, default=64,
+                        help="chunk size for the chunkwise Gated DeltaNet path")
+    parser.add_argument("--linear-attn-conv-kernel", type=int, default=4,
+                        help="causal short-convolution kernel size in each "
+                             "Gated DeltaNet layer (1 disables the conv)")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -330,6 +391,7 @@ def main() -> int:
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
                           max_seq=args.seq,
                           causal_sdpa=args.causal_sdpa,
+                          **_hybrid_kwargs(args),
                           **ttt_kwargs).to(device)
     if source_cfg is not None:
         expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)
@@ -337,6 +399,12 @@ def main() -> int:
             raise SystemExit(
                 "checkpoint TTT config does not match requested model: "
                 f"checkpoint={expected_ttt} requested={model.ttt_config}")
+        expected_hybrid = _hybrid_signature_from_checkpoint(
+            source_cfg, args.layers)
+        if expected_hybrid != _hybrid_signature(model):
+            raise SystemExit(
+                "checkpoint hybrid config does not match requested model: "
+                f"checkpoint={expected_hybrid} requested={_hybrid_signature(model)}")
     params = sum(p.numel() for p in model.parameters())
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, betas=(0.9, 0.95),
@@ -390,6 +458,8 @@ def main() -> int:
             "a" if start_step else "w", encoding="utf-8", newline="\n")
         print(json.dumps({"params": params, "dim": args.dim,
                           "layers": args.layers, "seq": args.seq,
+                          "layer_types": model.layer_types,
+                          "linear_attn_impl": args.linear_attn_impl,
                           "corpus_tokens": int(len(data)),
                           "chunks": len(sampler.train),
                           "val_chunks": len(sampler.val),
@@ -424,11 +494,7 @@ def main() -> int:
             rng_states = [torch.get_rng_state()]
         if rank == 0:
             atomic_save(out / "model.pt", {
-                "config": {"vocab": 8192, "dim": args.dim,
-                           "layers": args.layers, "heads": args.heads,
-                           "ff": args.ff, "max_seq": args.seq,
-                           "causal_sdpa": bool(args.causal_sdpa),
-                           "ttt": model.ttt_config},
+                "config": model.architecture_config(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
