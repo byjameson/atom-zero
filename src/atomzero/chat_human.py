@@ -838,8 +838,7 @@ def load_model(path: str, device, arch: str = "spiking",
         ck = torch.load(Path(path) / "model.pt", map_location="cpu",
                         weights_only=False)
         cfg = ck["config"]
-        model = TransformerLM(cfg["vocab"], cfg["dim"], cfg["layers"],
-                              cfg["heads"], cfg["ff"]).to(device)
+        model = TransformerLM.from_config(cfg).to(device)
         model.load_state_dict(ck["state"])
         if adapter:
             from atomzero.lora import apply_adapter
