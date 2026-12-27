@@ -128,9 +128,13 @@ step-major padded positions 160,668). Raw tensor payload at 8 bytes/entry:
 
 `torch.save` zip/pickle metadata overhead is small (target dict keys and 3
 small tensors per row); approximate file size is ~21 MB for `K=16` (~41 MB for
-`K=32`) per teacher seed. Teacher saving requires one extra dense-teacher
-train-set pass (chunk size 64, no-grad): a forward through rollout + dense
-result decode, comparable to one extra dense-CE evaluation over the train rows.
+`K=32`) per teacher seed. **Round16 audit correction (measured):** the raw
+padded tensor payload is 20.57 MB/seed, but actual `torch.save` target files
+are ~**41.45 MB per seed** (~**207 MB over 5 seeds**) due to storage framing;
+Round16 budgets use the measured 41.45 MB/seed figure. Teacher saving requires
+one extra dense-teacher train-set pass (chunk size 64, no-grad): a forward
+through rollout + dense result decode, comparable to one extra dense-CE
+evaluation over the train rows.
 
 ---
 
