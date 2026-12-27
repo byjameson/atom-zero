@@ -42,14 +42,49 @@ def lr_at(step: int, total: int, base: float, warmup: int) -> float:
 
 def forward_checkpointed(model, x):
     b, t = x.shape
-    pos = torch.arange(t, device=x.device)
-    h = model.tok(x) + model.pos(pos)[None, :, :]
-    mask = torch.triu(
-        torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
-    for block in model.blocks:
-        h = torch.utils.checkpoint.checkpoint(
-            block, h, mask, use_reentrant=False)
-    return model.head(model.ln(h))
+    if not model.uses_modern_block:
+        # Exact legacy dense path when no modern-block flags are enabled.
+        pos = torch.arange(t, device=x.device)
+        h = model.tok(x) + model.pos(pos)[None, :, :]
+        mask = torch.triu(
+            torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
+        for block in model.blocks:
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, use_reentrant=False)
+        return model.apply_logit_softcap(model.head(model.ln(h)))
+    h = model.embed(x)
+    cos_sin = (model.rope_tables(t, x.device, h.dtype)
+               if model.rope else None)
+    mask = model.attention_mask(t, x.device, h.dtype)
+    if model.value_residual:
+        h, v_first = torch.utils.checkpoint.checkpoint(
+            model.blocks[0], h, mask, cos_sin, None, use_reentrant=False)
+        for block in model.blocks[1:]:
+            h, v_first = torch.utils.checkpoint.checkpoint(
+                block, h, mask, cos_sin, v_first, use_reentrant=False)
+    else:
+        for block in model.blocks:
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, cos_sin, use_reentrant=False)
+    return model.apply_logit_softcap(model.head(model.ln(h)))
+
+
+def architecture_mismatch(saved: dict, current: dict) -> list[str]:
+    """Return modern-architecture fields that differ between configs."""
+    defaults = {"rope": False, "rmsnorm": False, "swiglu": False,
+                "qk_norm": False, "value_residual": False,
+                "gated_attn": False, "logit_softcap": 0.0}
+    bad = []
+    for key, default in defaults.items():
+        old = saved.get(key, default)
+        new = current.get(key, default)
+        if key == "logit_softcap":
+            same = float(old) == float(new)
+        else:
+            same = bool(old) == bool(new)
+        if not same:
+            bad.append(key)
+    return bad
 
 
 class ChunkSampler:
@@ -185,6 +220,31 @@ def main() -> int:
                         help="use MultiheadAttention is_causal=True instead of "
                              "materializing a float causal mask; same state "
                              "dict, faster attention kernel when available")
+    parser.add_argument("--arch", choices=("transformer", "modern"),
+                        default="transformer",
+                        help="architecture preset; 'modern' is equivalent to "
+                             "--modern-block")
+    parser.add_argument("--modern-block", action="store_true",
+                        help="enable the modern block preset: RoPE, RMSNorm, "
+                             "SwiGLU, QK-norm, value residual, gated attn")
+    parser.add_argument("--rope", action="store_true",
+                        help="use RoPE instead of learned positional "
+                             "embeddings")
+    parser.add_argument("--rmsnorm", action="store_true",
+                        help="use RMSNorm instead of LayerNorm")
+    parser.add_argument("--swiglu", action="store_true",
+                        help="use a bias-free SwiGLU MLP")
+    parser.add_argument("--qk-norm", action="store_true",
+                        help="apply RMSNorm to per-head queries and keys")
+    parser.add_argument("--value-residual", action="store_true",
+                        help="ResFormer-style mixed first-layer value "
+                             "residual with per-layer gate initialized at 0")
+    parser.add_argument("--gated-attn", action="store_true",
+                        help="multiply attention output by a sigmoid per-head "
+                             "gate computed from the layer input")
+    parser.add_argument("--logit-softcap", type=float, default=0.0,
+                        help="Gemma-style logit softcap (0 disables); applies "
+                             "logits = cap * tanh(logits / cap)")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -228,9 +288,16 @@ def main() -> int:
     sampler = ChunkSampler(len(data), args.seq, args.seed + rank * 1009)
     use_checkpoint = not args.no_checkpoint
 
+    modern = bool(args.modern_block or args.arch == "modern")
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
                           max_seq=args.seq,
-                          causal_sdpa=args.causal_sdpa).to(device)
+                          causal_sdpa=args.causal_sdpa,
+                          modern_block=modern,
+                          rope=args.rope, rmsnorm=args.rmsnorm,
+                          swiglu=args.swiglu, qk_norm=args.qk_norm,
+                          value_residual=args.value_residual,
+                          gated_attn=args.gated_attn,
+                          logit_softcap=args.logit_softcap).to(device)
     params = sum(p.numel() for p in model.parameters())
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, betas=(0.9, 0.95),
@@ -260,6 +327,12 @@ def main() -> int:
     if args.resume and (out / "model.pt").exists():
         checkpoint = torch.load(out / "model.pt", map_location=device,
                                 weights_only=False)
+        mismatch = architecture_mismatch(
+            checkpoint.get("config", {}), model.config_dict())
+        if mismatch:
+            raise SystemExit(
+                "resume architecture mismatch for: " + ", ".join(mismatch)
+                + "; pass the same modern-block flags as the checkpoint")
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -297,6 +370,7 @@ def main() -> int:
             "a" if start_step else "w", encoding="utf-8", newline="\n")
         print(json.dumps({"params": params, "dim": args.dim,
                           "layers": args.layers, "seq": args.seq,
+                          "architecture": model.config_dict(),
                           "corpus_tokens": int(len(data)),
                           "chunks": len(sampler.train),
                           "val_chunks": len(sampler.val),
@@ -331,9 +405,7 @@ def main() -> int:
             rng_states = [torch.get_rng_state()]
         if rank == 0:
             atomic_save(out / "model.pt", {
-                "config": {"vocab": 8192, "dim": args.dim,
-                           "layers": args.layers, "heads": args.heads,
-                           "ff": args.ff, "max_seq": args.seq},
+                "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
                 "warmup": args.warmup, "base_lr": args.lr,
