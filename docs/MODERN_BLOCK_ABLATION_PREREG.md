@@ -250,16 +250,29 @@ CLI commands, exact params and full `expected_config_subset`.
   SHA-256, config SHA-256, arm file git blob/source-commit pins), checks every
   arm trainer's `--help` accepts all configured flags, downloads/verifies the
   1 GB shard SHA-256 and vocab range, validates final checkpoint metadata
-  (step/seen/params/config/base_lr/warmup/optimizer) before reuse/acceptance,
-  validates each `eval.json` through the schema before atomic promotion, and
-  writes fail-closed `run.json` + `status.json`. Invalid/mismatched artifacts
-  are skipped only if they already pass full validation; otherwise they are
-  regenerated or reported failed.
+  (step/seen/deduplicated params/config/base_lr/warmup/optimizer) before
+  reuse/acceptance, validates each `eval.json` through the schema before
+  atomic promotion, and writes fail-closed `run.json` + `status.json`.
+  Checkpoint param counting deduplicates shared tensor storages so the tied
+  `tok.weight`/`head.weight` pair is counted once, matching
+  `sum(p.numel() for p in model.parameters())`; wrong param counts still fail
+  closed. Invalid/mismatched artifacts are skipped only if they already pass
+  full validation; otherwise they are regenerated or reported failed.
 - `modernablation_aggregate`: validates config and every arm's
   `run.json`/`eval.json` through the schema (exact tokens/steps/seed/harness/
   round/name, exact train and eval command flag sets, corpus provenance,
-  params and checkpoint config subset), recomputes gate and contrasts, and
-  exits nonzero on any integrity problem.
+  params and checkpoint config subset, required finite `run.eval_loss`
+  matching eval.json and required `run.baseline_eval_loss` matching the frozen
+  baseline), recomputes gate and contrasts, and exits nonzero on any integrity
+  problem.
+- `modernablation_watch`: clears stale local summary/done/failed files at the
+  start of every watch and again before aggregation; every failure path
+  (runner failure, watch timeout, tar/scp failure or timeout, extraction
+  failure, aggregate failure/timeout) clears stale summary/done and writes
+  fail-closed failed JSON; success writes done only after aggregate exits 0
+  with a valid summary. The remote tar includes the config, runner and schema;
+  extraction uses path-traversal/link checks plus the tarfile `data` filter
+  where available.
 - `build_modernablation_bundle.py`: validates config, copies pinned files,
   checks worktree branch/ancestor/blob pins, writes `pins.json` and the
   checksum-verifying `check_env.py` / `status_modernablation.py` /
@@ -285,20 +298,25 @@ PYTHONPATH=.:src python research/build_modernablation_bundle.py \
 
 Validation result recorded after the frozen files were written:
 
-- `python -m pytest tests/test_modernablation.py -q` -> **17 passed in
-  71.93s** (includes CPU parameter instantiation for all 7 active + 6 deferred
-  arms, tiny forward/backward/causality/config roundtrip per active arm,
-  config mutation rejection, fail-closed artifact mutations, synthetic
-  PASS/FAIL/NO-DATA gate + retention boundary tests, bundle pin verification,
+- `python -m pytest tests/test_modernablation.py -q` -> **27 passed in
+  159.93s** (includes CPU parameter instantiation for all 7 active + 6 deferred
+  arms, real CPU TransformerLM state_dict save/load through
+  `_checkpoint_metadata` for `modern_full` and `loo_swiglu` proving tied
+  `tok.weight`/`head.weight` params are deduplicated to the exact expected
+  counts while wrong counts fail closed, tiny forward/backward/causality/config
+  roundtrip per active arm, config mutation rejection, fail-closed artifact
+  mutations, synthetic PASS/FAIL/NO-DATA gate + retention boundary tests,
+  watcher stale-output/timeout/extract-failure paths, bundle pin verification,
   and current-hash checks).
 - `python -m pytest tests/test_modernablation.py tests/test_modern_block.py
   tests/test_transformer_causal.py tests/test_transformer_generate_penalty.py
-  -q` -> **68 passed in 94.88s**.
+  -q` -> **78 passed in 167.78s**.
 - `python -m py_compile` on all five harness modules -> clean (exit 0).
 - `python research/build_modernablation_bundle.py --out
   "$TEMP/opencode/modernablation_bundle" --tar
-  "$TEMP/opencode/modernablation.tar"` -> exit 0, 56 pinned files, non-empty
-  tar; `verify_bundle_pins` validated every bundled file and arm blob pin.
+  "$TEMP/opencode/modernablation.tar"` (rebuilt from the clean final commit)
+  -> exit 0, 56 pinned files, non-empty tar; `verify_bundle_pins` validated
+  every bundled file and arm blob pin.
 
 No GPU result exists yet.
 
@@ -349,9 +367,11 @@ the aggregate's fail-closed validation; a valid final checkpoint (step 3052,
 seen 400,031,744) is reused for eval only; partial checkpoints resume with
 `--resume` (trainer checks full architecture config); failed arms are recorded
 in `status.json` and remaining arms continue. Watcher downloads artifacts
-(without `model*.pt`), destroys the pod immediately with `lium rm`, clears
-stale summary/done/failed files, aggregates, and writes done JSON only if the
-aggregate exits 0 with `integrity_ok=true`; otherwise fail-closed failed JSON.
+(without `model*.pt`, including config/runner/schema/pins), destroys the pod
+immediately with `lium rm`, clears stale summary/done/failed files at start
+and before aggregation, aggregates, and writes done JSON only if the aggregate
+exits 0 with `integrity_ok=true`; otherwise clears stale done/summary and
+writes fail-closed failed JSON (including tar/scp/extract/aggregate timeouts).
 
 ## Source pins and hashes (frozen)
 
@@ -359,13 +379,13 @@ aggregate exits 0 with `integrity_ok=true`; otherwise fail-closed failed JSON.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `research/modernablation_schema.py` | 52721 | `f9f79fa350725d2683461396c301808f21ed0b41e8917eda585f59ad591a401b` |
-| `research/modernablation_runner.py` | 41651 | `f1612dbca5061033821f4f964470a1236771adec1dec54f09764d5ca28bb0e0b` |
+| `research/modernablation_schema.py` | 52957 | `f80b7ce0c74a2dc9c51c8923505ec6b87a23f27418c3c72d2be9863f968abda0` |
+| `research/modernablation_runner.py` | 42757 | `58c8d489041474f56f6a15e1df9a9f7582edde9ee9540fa7007179b472e5e992` |
 | `research/modernablation_aggregate.py` | 14948 | `cd9f84a9b652a6686dbe801a14fc76c888d9e55034478fe2b01fe784a099abef` |
-| `research/modernablation_watch.py` | 14709 | `322f799c3e2b483971a941bd4ea9903f755bb89a2c80f9bfe558370ab4182138` |
+| `research/modernablation_watch.py` | 17453 | `26e438219aa0bca413d6a4c5459d4f1519159dec411d921eff9733d4d19415d2` |
 | `research/build_modernablation_bundle.py` | 22591 | `b08bfba6a1df7a6016f5787443fcbe3758e471383288c29b30a1bd508671b786` |
 | `research/modernablation_config.json` | 33093 | `8cd5f956ad8ea4064d5aad9da5b51879d22faca1123d3fc25fae52240513dbfc` |
-| `tests/test_modernablation.py` | 40403 | `9b79a7b4cb28b6432d3615220a82722e96b06c584ed5a3764d04bc2cbf3d69c2` |
+| `tests/test_modernablation.py` | 51127 | `1dc930c2f31a52757e05d9e74f0c3f80e33e4e1d2a380c7f8c5e458dfa2e4f55` |
 
 Canonical JSON hash (`json.dumps(obj, sort_keys=True, separators=(",", ":"))`
 UTF-8 bytes, independent of CRLF/LF checkout) for

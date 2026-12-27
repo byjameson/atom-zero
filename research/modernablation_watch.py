@@ -45,6 +45,46 @@ def run(cmd: list[str], timeout: int = 120) -> subprocess.CompletedProcess:
     )
 
 
+def build_remote_tar_command(remote_root: str, remote_tar: str,
+                             config_name: str = DEFAULT_CONFIG_NAME) -> str:
+    root = remote_root.rstrip("/")
+    return (
+        f"tar -czf {remote_tar} "
+        f"--exclude='artifacts/*/ckpt/model*.pt' -C {root} "
+        "artifacts status.json runner.out driver.pid "
+        f"research/{config_name} "
+        "research/modernablation_runner.py "
+        "research/modernablation_schema.py pins.json"
+    )
+
+
+def safe_extract_tar(tar_path: Path, dest: Path) -> list[Path]:
+    """Safely extract a tar.gz into ``dest`` and return extracted files.
+
+    Rejects absolute/parent-traversal member paths and links, then uses the
+    tarfile ``filter="data"`` extraction filter when available (Python 3.12 /
+    patched 3.11+/3.10+) with a manual path check fallback.
+    """
+    dest.mkdir(parents=True, exist_ok=True)
+    base = dest.resolve()
+    with tarfile.open(tar_path, "r:gz") as tf:
+        members = tf.getmembers()
+        for member in members:
+            member_path = Path(member.name)
+            if member_path.is_absolute() or ".." in member_path.parts:
+                raise ValueError(f"unsafe tar member path: {member.name!r}")
+            target = (base / member.name).resolve()
+            if target != base and base not in target.parents:
+                raise ValueError(f"unsafe tar member path: {member.name!r}")
+            if member.issym() or member.islnk():
+                raise ValueError(f"unsafe tar link member: {member.name!r}")
+        try:
+            tf.extractall(dest, filter="data")
+        except TypeError:  # pragma: no cover - older Python fallback
+            tf.extractall(dest)
+    return sorted(p for p in dest.rglob("*") if p.is_file())
+
+
 def load_info(path: Path) -> tuple[str, int, str, str]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if isinstance(data, dict) and isinstance(data.get("pod"), dict):
@@ -172,6 +212,17 @@ def main(argv=None) -> int:
     summary_path = paths["summary"]
     agg_log = paths["aggregate_log"]
     manifest_path = paths["manifest"]
+    config_name = Path(args.config).name
+
+    def clear_stale() -> None:
+        for stale in (summary_path, done_path, fail_path):
+            try:
+                stale.unlink()
+            except FileNotFoundError:
+                pass
+
+    # Clear stale summary/done/failed at the very start of every watch run.
+    clear_stale()
 
     def log(msg: str) -> None:
         line = f"{now_utc()} {msg}"
@@ -183,6 +234,15 @@ def main(argv=None) -> int:
     kh = str(Path(args.known_hosts_dir).expanduser() / pod_id)
     key = str(Path(args.ssh_key).expanduser())
     remote_root = args.remote_root.rstrip("/")
+
+    def write_fail(reason: str, **extra) -> None:
+        # A failure result must never coexist with a stale done/summary.
+        clear_stale()
+        msg = {"ts": now_utc(), "reason": reason, **extra,
+               "pod": name, "ip": ip}
+        fail_path.write_text(json.dumps(msg, indent=2, sort_keys=True) + "\n",
+                             encoding="utf-8")
+
     log(f"WATCH_START pod={name} id={pod_id} ip={ip} port={port} "
         f"out_dir={out_dir} remote_root={remote_root}")
 
@@ -216,10 +276,7 @@ def main(argv=None) -> int:
             final_state = "done"
             break
         if state == "failed":
-            msg = {"ts": now_utc(), "reason": "runner_failed",
-                   "status": st, "pod": name, "ip": ip}
-            fail_path.write_text(json.dumps(msg, indent=2, sort_keys=True)
-                                 + "\n", encoding="utf-8")
+            write_fail("runner_failed", status=st)
             log("RUNNER_FAILED - leaving pod for inspection")
             if args.destroy_on_failed:
                 try:
@@ -232,10 +289,7 @@ def main(argv=None) -> int:
         time.sleep(args.poll_seconds)
 
     if final_state != "done":
-        msg = {"ts": now_utc(), "reason": "watch_timeout",
-               "pod": name, "ip": ip, "status": last_status}
-        fail_path.write_text(json.dumps(msg, indent=2, sort_keys=True) + "\n",
-                             encoding="utf-8")
+        write_fail("watch_timeout", status=last_status)
         log("WATCH_TIMEOUT - leaving pod for inspection")
         if args.destroy_on_failed:
             try:
@@ -247,37 +301,51 @@ def main(argv=None) -> int:
         return 1
 
     log("RUN_DONE downloading artifacts")
-    tar_cmd = (
-        f"tar -czf {args.remote_tar} "
-        f"--exclude='artifacts/*/ckpt/model*.pt' -C {remote_root} "
-        "artifacts status.json runner.out driver.pid "
-        f"research/{DEFAULT_CONFIG_NAME} pins.json"
-    )
-    r = run(ssh_cmd(key, ip, port, kh, tar_cmd), timeout=600)
+    tar_cmd = build_remote_tar_command(
+        remote_root, args.remote_tar, config_name)
+    try:
+        r = run(ssh_cmd(key, ip, port, kh, tar_cmd), timeout=600)
+    except subprocess.TimeoutExpired as exc:
+        log(f"remote tar timeout {exc!r}")
+        write_fail("remote_tar_timeout", error=repr(exc))
+        return 1
+    except Exception as exc:  # noqa: BLE001
+        log(f"remote tar error {exc!r}")
+        write_fail("remote_tar_failed", error=repr(exc))
+        return 1
     if r.returncode != 0:
         log(f"remote tar failed rc={r.returncode} {r.stderr.strip()[:300]}")
-        msg = {"ts": now_utc(), "reason": "remote_tar_failed",
-               "detail": r.stderr.strip()[:500], "pod": name, "ip": ip}
-        fail_path.write_text(json.dumps(msg, indent=2) + "\n", encoding="utf-8")
+        write_fail("remote_tar_failed", detail=r.stderr.strip()[:500],
+                   returncode=r.returncode)
         return 1
     if art_tar.exists():
         art_tar.unlink()
-    r = run(scp_cmd(key, ip, port, kh, args.remote_tar, str(art_tar)),
-            timeout=1800)
+    try:
+        r = run(scp_cmd(key, ip, port, kh, args.remote_tar, str(art_tar)),
+                timeout=1800)
+    except subprocess.TimeoutExpired as exc:
+        log(f"scp timeout {exc!r}")
+        write_fail("scp_timeout", error=repr(exc))
+        return 1
+    except Exception as exc:  # noqa: BLE001
+        log(f"scp error {exc!r}")
+        write_fail("scp_failed", error=repr(exc))
+        return 1
     if r.returncode != 0:
         log(f"scp failed rc={r.returncode} {r.stderr.strip()[:300]}")
-        msg = {"ts": now_utc(), "reason": "scp_failed",
-               "detail": r.stderr.strip()[:500], "pod": name, "ip": ip}
-        fail_path.write_text(json.dumps(msg, indent=2) + "\n", encoding="utf-8")
+        write_fail("scp_failed", detail=r.stderr.strip()[:500],
+                   returncode=r.returncode)
         return 1
     log(f"download ok bytes={art_tar.stat().st_size}")
 
     if art_dir.exists():
         shutil.rmtree(art_dir)
-    art_dir.mkdir(parents=True)
-    with tarfile.open(art_tar, "r:gz") as tf:
-        tf.extractall(art_dir)
-    files = sorted(p for p in art_dir.rglob("*") if p.is_file())
+    try:
+        files = safe_extract_tar(art_tar, art_dir)
+    except Exception as exc:  # noqa: BLE001
+        log(f"artifact extract failed: {exc!r}")
+        write_fail("extract_failed", error=repr(exc))
+        return 1
     recs = [{
         "path": p.relative_to(art_dir).as_posix(),
         "bytes": p.stat().st_size,
@@ -300,9 +368,9 @@ def main(argv=None) -> int:
     log("LIUM_PS_AFTER_RM " +
         " | ".join(x.strip() for x in ps.splitlines() if x.strip())[:500])
 
-    for stale in (summary_path, done_path):
-        if stale.exists():
-            stale.unlink()
+    # Fail closed: clear stale summary/done/failed before aggregating and only
+    # write done after aggregate exits 0 with a valid summary.
+    clear_stale()
 
     artifacts_subdir = (art_dir / "artifacts"
                         if (art_dir / "artifacts").is_dir() else art_dir)
@@ -314,18 +382,26 @@ def main(argv=None) -> int:
     ]
     if args.baseline_loss is not None:
         agg += ["--baseline-loss", str(args.baseline_loss)]
+    agg_rc = None
+    agg_failure_reason = None
+    agg_failure_detail = None
     try:
         ra = run(agg, timeout=1200)
         agg_log.write_text((ra.stdout or "") + "\n" + (ra.stderr or ""),
                            encoding="utf-8")
         log(f"aggregate rc={ra.returncode}")
         agg_rc = ra.returncode
+    except subprocess.TimeoutExpired as exc:
+        log(f"aggregate timeout {exc!r}")
+        agg_failure_reason = "aggregate_timeout"
+        agg_failure_detail = repr(exc)
     except Exception as exc:  # noqa: BLE001
         log(f"aggregate error {exc!r}")
-        agg_rc = None
+        agg_failure_reason = "aggregate_failed"
+        agg_failure_detail = repr(exc)
     summary_overall = None
     summary_valid = False
-    if summary_path.is_file():
+    if agg_failure_reason is None and summary_path.is_file():
         try:
             parsed = json.loads(summary_path.read_text(encoding="utf-8"))
             summary_overall = parsed.get("overall")
@@ -336,14 +412,14 @@ def main(argv=None) -> int:
         except Exception:  # noqa: BLE001
             summary_overall = None
     if agg_rc != 0 or not summary_valid:
-        msg = {"ts": now_utc(), "reason": "aggregate_failed",
-               "aggregate_rc": agg_rc,
-               "summary_exists": summary_path.exists(),
-               "summary_valid": summary_valid,
-               "summary_overall": summary_overall,
-               "pod": name, "ip": ip}
-        fail_path.write_text(json.dumps(msg, indent=2, sort_keys=True) + "\n",
-                             encoding="utf-8")
+        write_fail(
+            agg_failure_reason or "aggregate_failed",
+            aggregate_rc=agg_rc,
+            summary_exists=summary_path.exists(),
+            summary_valid=summary_valid,
+            summary_overall=summary_overall,
+            **({"detail": agg_failure_detail} if agg_failure_detail else {}),
+        )
         log("AGGREGATE_FAILED - fail-closed failed JSON written")
         return 1
     done = {

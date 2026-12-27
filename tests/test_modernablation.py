@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import os
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -685,6 +687,11 @@ def test_missing_corrupt_and_schema_mismatch_fail_closed(tmp_path: Path):
         ("run_seed", "run", lambda o: o.update(seed=20261227)),
         ("run_params", "run", lambda o: o.update(params=63389184)),
         ("run_eval_loss_mismatch", "run", lambda o: o.update(eval_loss=3.0)),
+        ("run_eval_loss_missing", "run", lambda o: o.pop("eval_loss")),
+        ("run_baseline_eval_loss_missing", "run",
+         lambda o: o.pop("baseline_eval_loss")),
+        ("run_baseline_eval_loss_wrong", "run",
+         lambda o: o.update(baseline_eval_loss=3.30)),
         ("run_corpus_sha", "run",
          lambda o: o["corpus"].update(sha256="0" * 64)),
         ("run_corpus_bytes", "run",
@@ -795,6 +802,244 @@ def test_watcher_defaults_and_paths():
     assert paths["done"].name == "modernablation_watch_done.json"
     assert paths["failed"].name == "modernablation_watch_failed.json"
     assert paths["tar"].name == "modernablation_results.tar.gz"
+    tar_cmd = watch.build_remote_tar_command(
+        "/workspace/modernablation", "/workspace/x.tar.gz",
+        "modernablation_config.json")
+    for needle in (
+            "research/modernablation_config.json",
+            "research/modernablation_runner.py",
+            "research/modernablation_schema.py",
+            "pins.json",
+            "--exclude='artifacts/*/ckpt/model*.pt'"):
+        assert needle in tar_cmd
+
+
+def test_checkpoint_metadata_deduplicates_tied_weights_full_and_loo(
+        tmp_path: Path):
+    cfg = load_cfg()
+    log = tmp_path / "runner.log"
+    for arm_name in ("modern_full", "loo_swiglu"):
+        arm = cfg["arms"][arm_name]
+        subset = arm["expected_config_subset"]
+        model = TransformerLM(
+            subset["vocab"], dim=subset["dim"], layers=subset["layers"],
+            heads=subset["heads"], ff=subset["ff"],
+            max_seq=subset["max_seq"], causal_sdpa=subset["causal_sdpa"],
+            **arm_kwargs(subset))
+        expected = arm["expected_params"]
+        state = model.state_dict()
+        raw_sum = sum(int(v.numel()) for v in state.values())
+        # Tied tok.weight/head.weight are both serialized in state_dict.
+        assert raw_sum == expected + subset["vocab"] * subset["dim"]
+        ck = {
+            "config": model.config_dict(),
+            "state": state,
+            "step": cfg["recipe"]["steps"],
+            "seen": cfg["recipe"]["tokens"],
+            "warmup": cfg["recipe"]["warmup"],
+            "base_lr": cfg["recipe"]["lr"],
+            "optimizer_name": "adamw",
+        }
+        ckpt_path = tmp_path / f"{arm_name}_model.pt"
+        torch.save(ck, ckpt_path)
+        del model
+        meta = runner._checkpoint_metadata(ckpt_path, log)
+        assert meta is not None
+        assert meta["params"] == expected == arm["expected_params"]
+        assert runner.validate_checkpoint_metadata(cfg, arm_name, meta) == []
+        # Wrong checkpoint param count stays fail-closed.
+        ck["state"].pop("blocks.0.attn.in_proj_weight")
+        tampered = tmp_path / f"{arm_name}_tampered.pt"
+        torch.save(ck, tampered)
+        meta_bad = runner._checkpoint_metadata(tampered, log)
+        assert meta_bad is not None
+        assert meta_bad["params"] != expected
+        problems = runner.validate_checkpoint_metadata(cfg, arm_name,
+                                                       meta_bad)
+        assert any("checkpoint params" in p for p in problems)
+        del ck, state
+        ckpt_path.unlink()
+        tampered.unlink()
+
+
+def _make_tar(path: Path, entries: dict[str, str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(path, "w:gz") as tf:
+        for name, content in entries.items():
+            data = content.encode("utf-8")
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+
+
+def _prep_watch_dir(tmp_path: Path, *, stale: bool = True):
+    pod_info = tmp_path / "lium_modernablation.json"
+    pod_info.write_text(json.dumps({
+        "id": "pod-audit-1", "ip": "10.0.0.1", "name": "audit-pod",
+        "ports": {"22": "2222"}}), encoding="utf-8")
+    out_dir = tmp_path / "watch_out"
+    out_dir.mkdir()
+    paths = watch.watcher_paths(out_dir)
+    if stale:
+        paths["summary"].write_text('{"stale": "summary"}', encoding="utf-8")
+        paths["done"].write_text('{"stale": "done"}', encoding="utf-8")
+        paths["failed"].write_text('{"stale": "failed"}', encoding="utf-8")
+    return pod_info, out_dir, paths
+
+
+def _install_fake_watch(monkeypatch, *, state: str = "done",
+                        tar_timeout: bool = False,
+                        scp_timeout: bool = False,
+                        aggregate_mode: str = "ok",
+                        tar_escape: bool = False,
+                        captured: list | None = None) -> None:
+    def fake_run(cmd, timeout=120):
+        if captured is not None:
+            captured.append((list(cmd), timeout))
+        if cmd and cmd[0] == "ssh":
+            remote = cmd[-1]
+            if "status.json" in remote and "cat" in remote:
+                st = {"state": state, "step": 1, "tokens": 131072,
+                      "completed_arms": [], "failed": {}}
+                return subprocess.CompletedProcess(cmd, 0, json.dumps(st), "")
+            if "tar -czf" in remote:
+                if tar_timeout:
+                    raise subprocess.TimeoutExpired(cmd, timeout)
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd and cmd[0] == "scp":
+            if scp_timeout:
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            local = Path(cmd[-1])
+            entries = ({"../escape.txt": "bad", "artifacts/x.txt": "ok"}
+                       if tar_escape else
+                       {"artifacts/modern_full/run.json": "{}"})
+            _make_tar(local, entries)
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd and cmd[0] == "lium":
+            if "ps" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd and any(str(x).endswith("modernablation_aggregate.py")
+                       for x in cmd):
+            if aggregate_mode == "timeout":
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            if aggregate_mode in ("fail_rc", "invalid_summary"):
+                return subprocess.CompletedProcess(cmd, 1, "", "agg fail")
+            out = Path(cmd[cmd.index("--out") + 1])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            obj = {
+                "harness": "modern_block_ablation",
+                "integrity_ok": True,
+                "overall": {"verdict": "ARMS_WIN"},
+            }
+            out.write_text(json.dumps(obj) + "\n", encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setattr(watch, "run", fake_run)
+    monkeypatch.setattr(watch, "pod_status", lambda _bin: "pod-audit-1 running")
+
+
+def _run_fake_watch(monkeypatch, pod_info: Path, out_dir: Path,
+                    timeout_hours: float = 0.0001) -> int:
+    return watch.main([
+        "--pod-info", str(pod_info),
+        "--out-dir", str(out_dir),
+        "--timeout-hours", str(timeout_hours),
+        "--poll-seconds", "0.001",
+        "--config", str(CONFIG),
+    ])
+
+
+def test_watcher_success_clears_stale_outputs_and_pins_tar(
+        monkeypatch, tmp_path: Path):
+    captured: list = []
+    _install_fake_watch(monkeypatch, state="done", captured=captured)
+    pod_info, out_dir, paths = _prep_watch_dir(tmp_path, stale=True)
+    rc = _run_fake_watch(monkeypatch, pod_info, out_dir)
+    assert rc == 0
+    assert paths["done"].is_file()
+    assert paths["summary"].is_file()
+    assert not paths["failed"].exists(), "stale failed JSON survived success"
+    done = json.loads(paths["done"].read_text(encoding="utf-8"))
+    assert done["summary_overall"]["verdict"] == "ARMS_WIN"
+    assert done["aggregate_rc"] == 0
+    tar_cmds = [" ".join(cmd) for cmd, _ in captured
+                if any("tar -czf" in str(x) for x in cmd)]
+    assert tar_cmds
+    for needle in ("research/modernablation_config.json",
+                   "research/modernablation_runner.py",
+                   "research/modernablation_schema.py", "pins.json"):
+        assert needle in tar_cmds[0]
+
+
+@pytest.mark.parametrize("state,timeout_hours,expected_reason", [
+    ("failed", 0.0001, "runner_failed"),
+    ("training", 0.00005, "watch_timeout"),
+])
+def test_watcher_failure_paths_clear_stale_done_and_summary(
+        monkeypatch, tmp_path: Path, state: str, timeout_hours: float,
+        expected_reason: str):
+    _install_fake_watch(monkeypatch, state=state)
+    pod_info, out_dir, paths = _prep_watch_dir(tmp_path, stale=True)
+    rc = _run_fake_watch(monkeypatch, pod_info, out_dir,
+                         timeout_hours=timeout_hours)
+    assert rc == 1
+    assert paths["failed"].is_file()
+    assert not paths["done"].exists()
+    assert not paths["summary"].exists()
+    msg = json.loads(paths["failed"].read_text(encoding="utf-8"))
+    assert msg["reason"] == expected_reason
+    assert msg != {"stale": "failed"}
+
+
+@pytest.mark.parametrize("kwargs,expected_reason", [
+    ({"tar_timeout": True}, "remote_tar_timeout"),
+    ({"scp_timeout": True}, "scp_timeout"),
+])
+def test_watcher_download_timeouts_write_fail_and_clear_stale(
+        monkeypatch, tmp_path: Path, kwargs: dict, expected_reason: str):
+    _install_fake_watch(monkeypatch, state="done", **kwargs)
+    pod_info, out_dir, paths = _prep_watch_dir(tmp_path, stale=True)
+    rc = _run_fake_watch(monkeypatch, pod_info, out_dir)
+    assert rc == 1
+    assert paths["failed"].is_file()
+    assert not paths["done"].exists()
+    assert not paths["summary"].exists()
+    msg = json.loads(paths["failed"].read_text(encoding="utf-8"))
+    assert msg["reason"] == expected_reason
+
+
+@pytest.mark.parametrize("kwargs,expected_reason", [
+    ({"aggregate_mode": "fail_rc"}, "aggregate_failed"),
+    ({"aggregate_mode": "timeout"}, "aggregate_timeout"),
+    ({"tar_escape": True}, "extract_failed"),
+])
+def test_watcher_aggregate_and_extract_failures_fail_closed(
+        monkeypatch, tmp_path: Path, kwargs: dict, expected_reason: str):
+    _install_fake_watch(monkeypatch, state="done", **kwargs)
+    pod_info, out_dir, paths = _prep_watch_dir(tmp_path, stale=True)
+    rc = _run_fake_watch(monkeypatch, pod_info, out_dir)
+    assert rc == 1
+    assert paths["failed"].is_file()
+    assert not paths["done"].exists()
+    assert not paths["summary"].exists()
+    msg = json.loads(paths["failed"].read_text(encoding="utf-8"))
+    assert msg["reason"] == expected_reason
+
+
+def test_watcher_safe_extract_rejects_traversal(tmp_path: Path):
+    tar_path = tmp_path / "evil.tar.gz"
+    _make_tar(tar_path, {"../escape.txt": "bad", "artifacts/ok.txt": "ok"})
+    dest = tmp_path / "extract"
+    with pytest.raises(ValueError):
+        watch.safe_extract_tar(tar_path, dest)
+    assert not (tmp_path / "escape.txt").exists()
+    good = tmp_path / "good.tar.gz"
+    _make_tar(good, {"artifacts/ok.txt": "ok"})
+    files = watch.safe_extract_tar(good, tmp_path / "extract_good")
+    assert [p.name for p in files] == ["ok.txt"]
 
 
 def test_bundle_builder_produces_frozen_pins(tmp_path: Path):

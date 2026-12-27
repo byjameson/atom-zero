@@ -363,6 +363,40 @@ def run_logged(cmd: list[str], env: dict, cwd: Path, console_log: Path,
     return rc, rows
 
 
+def _count_state_params(state) -> int:
+    """Count unique state_dict parameters, deduplicating tied weights.
+
+    ``TransformerLM`` ties ``self.head.weight = self.tok.weight`` so the saved
+    state_dict contains both ``tok.weight`` and ``head.weight`` aliasing the
+    same storage while ``model.parameters()`` counts that tensor once. Count
+    each parameter storage/shape/offset identity once so the result matches
+    ``sum(p.numel() for p in model.parameters())``.
+    """
+    if not isinstance(state, dict):
+        return -1
+    seen: set[tuple] = set()
+    total = 0
+    for value in state.values():
+        if not hasattr(value, "numel"):
+            return -1
+        try:
+            storage = value.untyped_storage()
+            identity = (
+                int(storage.data_ptr()),
+                int(value.storage_offset()),
+                tuple(value.shape),
+                tuple(value.stride()),
+            )
+        except Exception:  # noqa: BLE001
+            identity = None
+        if identity is not None:
+            if identity in seen:
+                continue
+            seen.add(identity)
+        total += int(value.numel())
+    return total
+
+
 def _checkpoint_metadata(path: Path, logfile: Path) -> dict | None:
     try:
         import torch
@@ -372,8 +406,7 @@ def _checkpoint_metadata(path: Path, logfile: Path) -> dict | None:
         step = int(ck.get("step", -1))
         seen = int(ck.get("seen", -1))
         state = ck.get("state")
-        params = (sum(int(v.numel()) for v in state.values())
-                  if isinstance(state, dict) else -1)
+        params = _count_state_params(state)
         config = ck.get("config")
         meta = {
             "step": step,

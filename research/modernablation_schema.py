@@ -1238,18 +1238,24 @@ def validate_run_artifacts(cfg: dict, arm_name: str,
         entry_loss = find_metric(entry)[0]
         if eval_loss is not None and entry_loss is not None:
             record["eval_loss"] = float(entry_loss)
-    if eval_loss is not None and run.get("eval_loss") is not None:
-        if not finite_number(run.get("eval_loss")) or abs(
-                float(run["eval_loss"]) - float(eval_loss)) > 1e-9:
-            problems.append(
-                f"{arm_name}: run.json eval_loss={run.get('eval_loss')!r} "
-                f"!= eval.json loss {eval_loss!r}")
-    if run.get("baseline_eval_loss") is not None:
-        if not finite_number(run.get("baseline_eval_loss")) or abs(
-                float(run["baseline_eval_loss"]) - BASELINE_LOSS) > 1e-9:
-            problems.append(
-                f"{arm_name}: run.json baseline_eval_loss="
-                f"{run.get('baseline_eval_loss')!r} != {BASELINE_LOSS!r}")
+    if "eval_loss" not in run or not finite_number(run.get("eval_loss")):
+        problems.append(
+            f"{arm_name}: run.json eval_loss missing or non-finite "
+            f"({run.get('eval_loss')!r})")
+    elif eval_loss is not None and abs(
+            float(run["eval_loss"]) - float(eval_loss)) > 1e-9:
+        problems.append(
+            f"{arm_name}: run.json eval_loss={run.get('eval_loss')!r} "
+            f"!= eval.json loss {eval_loss!r}")
+    if "baseline_eval_loss" not in run or not finite_number(
+            run.get("baseline_eval_loss")):
+        problems.append(
+            f"{arm_name}: run.json baseline_eval_loss missing or non-finite "
+            f"({run.get('baseline_eval_loss')!r})")
+    elif abs(float(run["baseline_eval_loss"]) - BASELINE_LOSS) > 1e-9:
+        problems.append(
+            f"{arm_name}: run.json baseline_eval_loss="
+            f"{run.get('baseline_eval_loss')!r} != {BASELINE_LOSS!r}")
     if record["train_wall_seconds"] is not None and record[
             "train_wall_seconds"] > 0:
         record["tok_s"] = tokens / record["train_wall_seconds"]
