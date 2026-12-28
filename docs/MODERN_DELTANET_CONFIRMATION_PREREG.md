@@ -337,7 +337,7 @@ runner verify them; config LF/canonical hashes are platform independent).
 | `research/modern_deltanet_confirmation_runner.py` | 60,664 | `cc14e9e60bd5343ed8e34ef113ca4eadaa32e30782931489e21285bf6a860048` |
 | `research/modern_deltanet_confirmation_aggregate.py` | 29,493 | `6a00e1d110ac4ab3e6f2c48eca689024f751cfa544cbce4b7d8096e5e20e962a` |
 | `research/modern_deltanet_confirmation_watch.py` | 40,012 | `1941440c34b69ff242616a24d0bf479c237c6a9888e4e75685d275b7389ad98c` |
-| `research/build_modern_deltanet_confirmation_bundle.py` | 32,900 | `1679be4819cbea09c0ed30a48d6715bc7ed6e787229440f7fb5253c557e76287` |
+| `research/build_modern_deltanet_confirmation_bundle.py` | 33,357 | `7f294dff03340f996f6a16460ecf65dabda0c35f118ee08869773e7a5b51af05` |
 | `research/modern_deltanet_confirmation_config.json` | 19,363 | `12ba10b383ae0baa6a65e5243619e7b3b3e031bb5d06a43809a1aa727bc6d1e0` |
 | `tests/test_modern_deltanet_confirmation.py` | 113,804 | `e018076f5ba9cc9554c4bc7bf2f159a29db926126643ebe85c21a3b9d5f8b31d` |
 
@@ -379,16 +379,16 @@ Deterministic isolated bundle built from `research/modern_deltanet_confirmation_
 by `research/build_modern_deltanet_confirmation_bundle.py`:
 
 - Tar: `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_bundle.tar`
-  - size **256,212 bytes**, SHA-256
-    `1828aad3e4f0785a81a47c0d775ccbb653124d903216b2c6116b6d59bd6544d0`
+  - size **256,192 bytes**, SHA-256
+    `95057891d909278250dc0917c5a70264a835852c254d88b6f6919632079d1797`
   - deterministic: sorted tar entries, normalized tar metadata (mtime 0,
     uid/gid 0, fixed modes), gzip mtime 0, no build timestamp inside
     `pins.json`/config; rebuilds are byte-identical while bundled bytes are
     unchanged.
 - Bundle dir: `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_bundle`
 - Build metadata JSON (with full per-file manifest): `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_build_meta.json`
-- `pins.json` inside bundle: 23,944 bytes, SHA-256
-  `6d52a3311854cd2bd14931ee579741dcdda8addde9009ec5b7e8b9a95a8249bc`;
+- `pins.json` inside bundle: 23,662 bytes, SHA-256
+  `07b23de899ffc49d133ae66e70e07d3533ac58f22e4ea709d4d1aa6fc9feb078`;
   **30 pinned files** (plus `pins.json` itself = 31 files in bundle):
   - 20 arm source files (10 per arm) with `source_commit`,
     `source_blob_sha1`, `source_sha256_lf` pins;
@@ -458,8 +458,8 @@ PYTHONPATH=.:src python research/build_modern_deltanet_confirmation_bundle.py \
   --out "$TEMP/opencode/modern_deltanet_confirmation_bundle" \
   --tar "$TEMP/opencode/modern_deltanet_confirmation_bundle.tar" \
   --meta-out "$TEMP/opencode/modern_deltanet_confirmation_build_meta.json"
-# Expected: 256,212 bytes, SHA-256
-# 1828aad3e4f0785a81a47c0d775ccbb653124d903216b2c6116b6d59bd6544d0
+# Expected: 256,192 bytes, SHA-256
+# 95057891d909278250dc0917c5a70264a835852c254d88b6f6919632079d1797
 
 # 2) Create ONE 1x RTX 4090 Lium pod (Pytorch/CUDA template, TTL 11 h, spend
 #    cap $3.00), upload/extract the tar into /workspace/moderndeltanet_conf,

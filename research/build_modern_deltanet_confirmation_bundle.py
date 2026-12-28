@@ -701,6 +701,15 @@ def build_bundle(config_path: Path, out_dir: Path, tar_path: Path,
     manifest_sha = source_manifest_sha256(cfg["source_manifest"])
     if manifest_sha != EXPECTED_SOURCE_MANIFEST_SHA256:
         raise RuntimeError("source manifest sha256 mismatch")
+    # Keep pins.json deterministic and independent of worktree HEAD/dirty
+    # state (worktree_head/head_equals_pinned_commit/worktree_dirty stay in
+    # build metadata only, outside the tar).
+    volatile_keys = ("worktree_head", "head_equals_pinned_commit",
+                     "worktree_dirty")
+    pins_arm_info = {
+        arm_name: {k: v for k, v in info.items() if k not in volatile_keys}
+        for arm_name, info in arms_info.items()
+    }
     pins_doc = {
         "schema_version": 1,
         "harness": EXPECTED_HARNESS,
@@ -714,7 +723,7 @@ def build_bundle(config_path: Path, out_dir: Path, tar_path: Path,
         "config_canonical_sha256": config_sha_canon,
         "source_manifest_sha256": manifest_sha,
         "arms": list(cfg["arms"].keys()),
-        "arm_metadata": arms_info,
+        "arm_metadata": pins_arm_info,
         "capacity_match": cfg.get("capacity_match"),
         "files": sorted(pins, key=lambda x: x["path"]),
     }
