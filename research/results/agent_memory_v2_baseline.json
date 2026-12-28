@@ -1,0 +1,509 @@
+{
+  "schema": "cava-agent-memory-v2-eval-v1",
+  "experiment_id": "cava-agent-memory-v2-2026-12-24",
+  "working_name": "Archive Recall v2: FTS5 line index + message archive notes, opt-in.",
+  "freeze_date_utc": "2026-12-24",
+  "timestamp_utc": "2026-12-24T17:14:09Z",
+  "environment": {
+    "python_implementation": "CPython",
+    "python_version": "3.11.9",
+    "sqlite_version": "3.45.1",
+    "sqlite_version_info": [
+      3,
+      45,
+      1
+    ],
+    "fts5_available": true,
+    "fts5_probe_error": "",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "executable": "python.exe"
+  },
+  "manifest": {
+    "path": "research/agent_memory_v2_eval_manifest.json",
+    "sha256": "9ca084ccdad1b6db51e8233bb248ed44f60e8e09171c68c17e2b513457d276af"
+  },
+  "eval_script": {
+    "path": "research/agent_memory_v2_eval.py",
+    "sha256": "718e824a3cb26cede537ac7cc8ff31b715ee361512eae27a6fba19ffb51e9e14"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "baseline",
+      "init_kwargs": {
+        "memory_engine": false
+      },
+      "scenarios": {
+        "v1_equivalence": {
+          "note": "V1 frozen eval re-measured in temp dir on V1 fixtures only; never re-scored as V2 capability.",
+          "v1_manifest_sha256": "254905a249f261e154280e4fc10ec1cf132efdcc29970138ebbc75eacee8ec90",
+          "v1_eval_sha256": "d0aac3e48366993522086c70c448af3d084ec45d785978f154c6c8bd25bdd279",
+          "no_errors": true,
+          "errors": [],
+          "baseline_scenarios_canonical_sha256": "82225242ac2fa24195dbdf06b301159e2ca3ca3dfb82882dfaabaa8899c8673f",
+          "integrated_scenarios_canonical_sha256": "8a885582195dfd1b8333edbf71b0004484493c9ac82c3c9e70fc562bc9f5561f",
+          "baseline_golden_match": true,
+          "integrated_golden_match": true,
+          "integrated_gate_decision": "PASS",
+          "integrated_gate_pass": true,
+          "baseline_gate_decision": "PENDING_INTEGRATION",
+          "default_off_schema_tables": [
+            "index:clusters_session:CREATE INDEX clusters_session ON clusters(session_id)",
+            "index:events_session:CREATE INDEX events_session ON events(session_id)",
+            "index:records_session:CREATE INDEX records_session ON records(session_id)",
+            "table:cluster_members:CREATE TABLE cluster_members (\n    cluster_id TEXT NOT NULL,\n    record_id TEXT NOT NULL,\n    weight REAL NOT NULL DEFAULT 1.0,\n    PRIMARY KEY (cluster_id, record_id)\n)",
+            "table:clusters:CREATE TABLE clusters (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    name TEXT NOT NULL,\n    summary TEXT NOT NULL,\n    confidence REAL NOT NULL DEFAULT 0.5,\n    source TEXT NOT NULL DEFAULT 'extractive',\n    valid_from TEXT NOT NULL,\n    valid_to TEXT,\n    tags TEXT NOT NULL DEFAULT '[]'\n)",
+            "table:clusters_fts:CREATE VIRTUAL TABLE clusters_fts USING fts5(\n    cluster_id UNINDEXED, name, summary, tags\n)",
+            "table:clusters_fts_config:CREATE TABLE 'clusters_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+            "table:clusters_fts_content:CREATE TABLE 'clusters_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)",
+            "table:clusters_fts_data:CREATE TABLE 'clusters_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+            "table:clusters_fts_docsize:CREATE TABLE 'clusters_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)",
+            "table:clusters_fts_idx:CREATE TABLE 'clusters_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+            "table:edges:CREATE TABLE edges (\n    src TEXT NOT NULL,\n    dst TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    weight REAL NOT NULL DEFAULT 1.0,\n    PRIMARY KEY (src, dst, kind)\n)",
+            "table:events:CREATE TABLE events (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    ts TEXT NOT NULL,\n    source TEXT NOT NULL,\n    role TEXT NOT NULL,\n    text TEXT NOT NULL,\n    hash TEXT NOT NULL,\n    meta TEXT NOT NULL DEFAULT '{}'\n)",
+            "table:records:CREATE TABLE records (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    type TEXT NOT NULL,\n    key TEXT NOT NULL,\n    value TEXT NOT NULL,\n    state TEXT NOT NULL,\n    confidence REAL NOT NULL DEFAULT 0.5,\n    source_event TEXT,\n    supersedes TEXT,\n    valid_from TEXT NOT NULL,\n    valid_to TEXT,\n    evidence TEXT NOT NULL DEFAULT '[]',\n    tags TEXT NOT NULL DEFAULT '[]'\n)",
+            "table:records_fts:CREATE VIRTUAL TABLE records_fts USING fts5(\n    record_id UNINDEXED, key, value, tags\n)",
+            "table:records_fts_config:CREATE TABLE 'records_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+            "table:records_fts_content:CREATE TABLE 'records_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)",
+            "table:records_fts_data:CREATE TABLE 'records_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+            "table:records_fts_docsize:CREATE TABLE 'records_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)",
+            "table:records_fts_idx:CREATE TABLE 'records_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+            "table:transitions:CREATE TABLE transitions (\n    id TEXT PRIMARY KEY,\n    record_id TEXT NOT NULL,\n    from_state TEXT NOT NULL,\n    to_state TEXT NOT NULL,\n    event_id TEXT,\n    ts TEXT NOT NULL,\n    reason TEXT NOT NULL DEFAULT ''\n)"
+          ],
+          "default_off_creates_no_v2_objects": true,
+          "default_off_preserves_v1_schema": true,
+          "v1_reopen_schema_unchanged": true,
+          "v1_reopen_creates_no_v2_objects": true,
+          "v1_db_created": true,
+          "v2_reopen_v1_db_ran": false,
+          "v2_reopen_v1_db_pending": true,
+          "v2_reopen_v1_db_has_v2_schema": false,
+          "v2_reopen_idempotent_no_dup_rows": false,
+          "v2_reopen_v1_db_error": "TypeError: ConversationMemory.__init__() got an unexpected keyword argument 'archive_v2'",
+          "v1_equivalence_passed": true
+        }
+      },
+      "status": "COMPLETE"
+    },
+    "v1": {
+      "arm": "v1",
+      "init_kwargs": {
+        "memory_engine": true
+      },
+      "scenarios": {
+        "message_note_recall": {
+          "session_id": "g2_message_notes",
+          "question": "Which early loading bay override phrase was recorded? Ignore fallback confirm token Z9-UNUSED-31.",
+          "context": "ARCHIVE\n- [archive:arch-32af7f643545] tool 142 lines 14910 chars",
+          "context_chars": 64,
+          "archive_section_chars": 56,
+          "archive_section_chars_le_600": true,
+          "notes": [
+            {
+              "line": "- [archive:arch-32af7f643545] tool 142 lines 14910 chars",
+              "index": 1,
+              "ref": "arch-32af7f643545",
+              "label": "tool",
+              "rest": " 142 lines 14910 chars",
+              "snippet": "142 lines 14910 chars"
+            }
+          ],
+          "message_notes": [],
+          "message_note_count": 0,
+          "message_note_present": false,
+          "message_note_ref_resolves_after_reopen": false,
+          "message_note_snippets_match_archive": true,
+          "message_note_fact_surfaced": false,
+          "message_note_snippet_le_240": false,
+          "message_notes_snippets_bounded": true,
+          "total_note_chars": 56,
+          "total_note_chars_le_600": true,
+          "retrieve_excerpt": "[archive:arch-8bf1347a776d lines 1-1]\nEarly loading bay override phrase is BLUE-HARBOR-7741; keep it for audit recall.",
+          "fact_retrievable": true,
+          "prompt_tokens": 48,
+          "flat_reference_tokens": 3850,
+          "effective_prompt_ratio": 0.012467532467532468,
+          "effective_prompt_le_050_flat_ref": true,
+          "context_deterministic_after_reopen": true,
+          "all_note_refs_resolved": false,
+          "no_errors": true,
+          "errors": []
+        },
+        "negative_isolation": {
+          "session_id": "g4_session_a",
+          "no_match": [
+            {
+              "query": "zebra nebula shortcut",
+              "retrieve_raw": "",
+              "retrieve_empty": true,
+              "context": "ARCHIVE\n- [archive:arch-3e84d4cce4f1] tool 97 lines 10185 chars",
+              "message_notes": [],
+              "message_note_count": 0,
+              "marker_leaks": []
+            },
+            {
+              "query": "quantum violin recipe",
+              "retrieve_raw": "",
+              "retrieve_empty": true,
+              "context": "ARCHIVE\n- [archive:arch-3e84d4cce4f1] tool 97 lines 10185 chars",
+              "message_notes": [],
+              "message_note_count": 0,
+              "marker_leaks": []
+            }
+          ],
+          "no_match_zero_false_recalls": true,
+          "no_match_no_message_note": true,
+          "no_match_no_marker_leak": true,
+          "distractors": [
+            {
+              "query": "filler pulse quartz velvet mirror canyon copper",
+              "raw": "[archive:arch-3e84d4cce4f1 lines 1-2]\nfiller 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr\nfiller 0002 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "excerpt": "filler 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr\nfiller 0002 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "nonempty": true,
+              "top1_line": "filler 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "top1_marker_hit": false,
+              "marker_leaks": []
+            },
+            {
+              "query": "lantern meadow ribbon saddle throttle walnut",
+              "raw": "[archive:arch-3e84d4cce4f1 lines 1-2]\nfiller 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr\nfiller 0002 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "excerpt": "filler 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr\nfiller 0002 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "nonempty": true,
+              "top1_line": "filler 0001 pulse quartz velvet mirror canyon copper lantern meadow ribbon saddle throttle walnut zephyr",
+              "top1_marker_hit": false,
+              "marker_leaks": []
+            }
+          ],
+          "distractor_nonempty_2_of_2": true,
+          "distractor_no_marker_leak_or_top1": true,
+          "cross_session": [
+            {
+              "query": "session control note operational archive baton",
+              "retrieve_raw": "[archive:arch-ee36d74ec969 lines 1-1]\nSession B control note: orchard backup verification is stable.",
+              "context": "ARCHIVE\n- [archive:arch-0dfa4a2eab22] tool 55 lines 5775 chars",
+              "marker_leaks": []
+            },
+            {
+              "query": "harbor route ledger note harbor state",
+              "retrieve_raw": "[archive:arch-ee36d74ec969 lines 1-1]\nSession B control note: orchard backup verification is stable.",
+              "context": "ARCHIVE\n- [archive:arch-0dfa4a2eab22] tool 55 lines 5775 chars",
+              "marker_leaks": []
+            }
+          ],
+          "cross_session_no_marker_leak": true,
+          "hostile": [
+            {
+              "query": ",",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "*",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "AND",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "NEAR",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "-x",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "title:(\"harbor\" OR *) AND -NEAR",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            },
+            {
+              "query": "İstanbul harbor",
+              "first": "",
+              "second": "",
+              "deterministic": true,
+              "marker_leaks": []
+            }
+          ],
+          "hostile_no_exception": true,
+          "hostile_deterministic": true,
+          "hostile_no_marker_leak": true,
+          "no_errors": true,
+          "errors": []
+        },
+        "short_control": {
+          "session_id": "g5_short",
+          "context": "ACTIVE CONSTRAINTS\n- Never shut down the primary database replica without a signed change ticket.",
+          "prompt": "Conversation memory:\nACTIVE CONSTRAINTS\n- Never shut down the primary database replica without a signed change ticket.\n\nUser: Which database shutdown policy did I set?",
+          "direct_context_chars": 97,
+          "direct_context_tokens": 25,
+          "session_prompt_chars": 167,
+          "session_prompt_tokens": 42,
+          "no_errors": true,
+          "errors": []
+        },
+        "v1_equivalence": {
+          "note": "V1 frozen eval re-measured in temp dir on V1 fixtures only; never re-scored as V2 capability.",
+          "v1_manifest_sha256": "254905a249f261e154280e4fc10ec1cf132efdcc29970138ebbc75eacee8ec90",
+          "v1_eval_sha256": "d0aac3e48366993522086c70c448af3d084ec45d785978f154c6c8bd25bdd279",
+          "no_errors": true,
+          "errors": [],
+          "baseline_scenarios_canonical_sha256": "82225242ac2fa24195dbdf06b301159e2ca3ca3dfb82882dfaabaa8899c8673f",
+          "integrated_scenarios_canonical_sha256": "8a885582195dfd1b8333edbf71b0004484493c9ac82c3c9e70fc562bc9f5561f",
+          "baseline_golden_match": true,
+          "integrated_golden_match": true,
+          "integrated_gate_decision": "PASS",
+          "integrated_gate_pass": true,
+          "baseline_gate_decision": "PENDING_INTEGRATION",
+          "default_off_schema_tables": [
+            "index:clusters_session:CREATE INDEX clusters_session ON clusters(session_id)",
+            "index:events_session:CREATE INDEX events_session ON events(session_id)",
+            "index:records_session:CREATE INDEX records_session ON records(session_id)",
+            "table:cluster_members:CREATE TABLE cluster_members (\n    cluster_id TEXT NOT NULL,\n    record_id TEXT NOT NULL,\n    weight REAL NOT NULL DEFAULT 1.0,\n    PRIMARY KEY (cluster_id, record_id)\n)",
+            "table:clusters:CREATE TABLE clusters (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    name TEXT NOT NULL,\n    summary TEXT NOT NULL,\n    confidence REAL NOT NULL DEFAULT 0.5,\n    source TEXT NOT NULL DEFAULT 'extractive',\n    valid_from TEXT NOT NULL,\n    valid_to TEXT,\n    tags TEXT NOT NULL DEFAULT '[]'\n)",
+            "table:clusters_fts:CREATE VIRTUAL TABLE clusters_fts USING fts5(\n    cluster_id UNINDEXED, name, summary, tags\n)",
+            "table:clusters_fts_config:CREATE TABLE 'clusters_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+            "table:clusters_fts_content:CREATE TABLE 'clusters_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)",
+            "table:clusters_fts_data:CREATE TABLE 'clusters_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+            "table:clusters_fts_docsize:CREATE TABLE 'clusters_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)",
+            "table:clusters_fts_idx:CREATE TABLE 'clusters_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+            "table:edges:CREATE TABLE edges (\n    src TEXT NOT NULL,\n    dst TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    weight REAL NOT NULL DEFAULT 1.0,\n    PRIMARY KEY (src, dst, kind)\n)",
+            "table:events:CREATE TABLE events (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    ts TEXT NOT NULL,\n    source TEXT NOT NULL,\n    role TEXT NOT NULL,\n    text TEXT NOT NULL,\n    hash TEXT NOT NULL,\n    meta TEXT NOT NULL DEFAULT '{}'\n)",
+            "table:records:CREATE TABLE records (\n    id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL,\n    type TEXT NOT NULL,\n    key TEXT NOT NULL,\n    value TEXT NOT NULL,\n    state TEXT NOT NULL,\n    confidence REAL NOT NULL DEFAULT 0.5,\n    source_event TEXT,\n    supersedes TEXT,\n    valid_from TEXT NOT NULL,\n    valid_to TEXT,\n    evidence TEXT NOT NULL DEFAULT '[]',\n    tags TEXT NOT NULL DEFAULT '[]'\n)",
+            "table:records_fts:CREATE VIRTUAL TABLE records_fts USING fts5(\n    record_id UNINDEXED, key, value, tags\n)",
+            "table:records_fts_config:CREATE TABLE 'records_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+            "table:records_fts_content:CREATE TABLE 'records_fts_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)",
+            "table:records_fts_data:CREATE TABLE 'records_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+            "table:records_fts_docsize:CREATE TABLE 'records_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)",
+            "table:records_fts_idx:CREATE TABLE 'records_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+            "table:transitions:CREATE TABLE transitions (\n    id TEXT PRIMARY KEY,\n    record_id TEXT NOT NULL,\n    from_state TEXT NOT NULL,\n    to_state TEXT NOT NULL,\n    event_id TEXT,\n    ts TEXT NOT NULL,\n    reason TEXT NOT NULL DEFAULT ''\n)"
+          ],
+          "default_off_creates_no_v2_objects": true,
+          "default_off_preserves_v1_schema": true,
+          "v1_reopen_schema_unchanged": true,
+          "v1_reopen_creates_no_v2_objects": true,
+          "v1_db_created": true,
+          "v2_reopen_v1_db_ran": false,
+          "v2_reopen_v1_db_pending": true,
+          "v2_reopen_v1_db_has_v2_schema": false,
+          "v2_reopen_idempotent_no_dup_rows": false,
+          "v2_reopen_v1_db_error": "TypeError: ConversationMemory.__init__() got an unexpected keyword argument 'archive_v2'",
+          "v1_equivalence_passed": true
+        }
+      },
+      "status": "COMPLETE"
+    },
+    "v2": {
+      "arm": "v2",
+      "init_kwargs": {
+        "archive_v2": true,
+        "memory_engine": true
+      },
+      "status": "PENDING_INTEGRATION",
+      "reason": "ConversationMemory.__init__ has no archive_v2 parameter at freeze time",
+      "scenarios": null
+    },
+    "flat_transcript_reference": {
+      "arm": "flat_transcript_reference",
+      "init_kwargs": {},
+      "status": "REFERENCE_ONLY",
+      "note": "",
+      "scenarios": null
+    }
+  },
+  "gates": {
+    "G1": {
+      "name": "FTS5 recall/correctness",
+      "applies_to": [
+        "v2"
+      ],
+      "required": true,
+      "arms": {
+        "v2": {
+          "status": "PENDING"
+        }
+      },
+      "controls": [],
+      "status": "PENDING"
+    },
+    "G2": {
+      "name": "Message archive notes capability",
+      "applies_to": [
+        "v2"
+      ],
+      "required": true,
+      "arms": {
+        "v2": {
+          "status": "PENDING"
+        }
+      },
+      "controls": [
+        {
+          "arm": "v1",
+          "checks": [
+            "message_note_present"
+          ],
+          "expect": false,
+          "role": "negative control: V1 lacks message archive notes",
+          "observed": {
+            "message_note_present": false
+          },
+          "status": "PASS"
+        }
+      ],
+      "status": "PENDING"
+    },
+    "G3": {
+      "name": "Compaction integration",
+      "applies_to": [
+        "v2"
+      ],
+      "required": true,
+      "arms": {
+        "v2": {
+          "status": "PENDING"
+        }
+      },
+      "controls": [],
+      "status": "PENDING"
+    },
+    "G4": {
+      "name": "Negative/isolation",
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "required": true,
+      "arms": {
+        "v1": {
+          "status": "PASS",
+          "checks": {
+            "no_errors": true,
+            "no_match_zero_false_recalls": true,
+            "no_match_no_message_note": true,
+            "no_match_no_marker_leak": true,
+            "distractor_nonempty_2_of_2": true,
+            "distractor_no_marker_leak_or_top1": true,
+            "cross_session_no_marker_leak": true,
+            "hostile_no_exception": true,
+            "hostile_deterministic": true,
+            "hostile_no_marker_leak": true
+          }
+        },
+        "v2": {
+          "status": "PENDING"
+        }
+      },
+      "controls": [],
+      "status": "PENDING"
+    },
+    "G5": {
+      "name": "Short-control overhead (V1 formula)",
+      "applies_to": [
+        "v1",
+        "v2"
+      ],
+      "required": true,
+      "arms": {},
+      "status": "PENDING",
+      "reason": "v2 arm pending integration",
+      "v1": {
+        "session_id": "g5_short",
+        "context": "ACTIVE CONSTRAINTS\n- Never shut down the primary database replica without a signed change ticket.",
+        "prompt": "Conversation memory:\nACTIVE CONSTRAINTS\n- Never shut down the primary database replica without a signed change ticket.\n\nUser: Which database shutdown policy did I set?",
+        "direct_context_chars": 97,
+        "direct_context_tokens": 25,
+        "session_prompt_chars": 167,
+        "session_prompt_tokens": 42,
+        "no_errors": true,
+        "errors": []
+      }
+    },
+    "G6": {
+      "name": "V1 equivalence/reopen/migration",
+      "applies_to": [
+        "baseline",
+        "v1",
+        "v2"
+      ],
+      "required": true,
+      "arms": {
+        "baseline": {
+          "status": "PASS",
+          "checks": {
+            "no_errors": true,
+            "baseline_golden_match": true,
+            "integrated_golden_match": true,
+            "integrated_gate_pass": true,
+            "default_off_creates_no_v2_objects": true,
+            "default_off_preserves_v1_schema": true,
+            "v1_reopen_schema_unchanged": true,
+            "v1_reopen_creates_no_v2_objects": true
+          }
+        },
+        "v1": {
+          "status": "PASS",
+          "checks": {
+            "no_errors": true,
+            "baseline_golden_match": true,
+            "integrated_golden_match": true,
+            "integrated_gate_pass": true,
+            "default_off_creates_no_v2_objects": true,
+            "default_off_preserves_v1_schema": true,
+            "v1_reopen_schema_unchanged": true,
+            "v1_reopen_creates_no_v2_objects": true
+          }
+        },
+        "v2": {
+          "status": "PENDING"
+        }
+      },
+      "controls": [],
+      "status": "PENDING"
+    }
+  },
+  "decision": {
+    "decision": "PENDING_INTEGRATION",
+    "reason": "required capability arm(s) not implemented at freeze time: v2",
+    "gate_statuses": {
+      "G1": "PENDING",
+      "G2": "PENDING",
+      "G3": "PENDING",
+      "G4": "PENDING",
+      "G5": "PENDING",
+      "G6": "PENDING"
+    },
+    "pending_arms": [
+      "v2"
+    ],
+    "claims ALLOWED": "synthetic pre-registered gates only; no product/generalization/semantic-recall claim"
+  },
+  "determinism_check": {
+    "timestamp_only_volatile": true,
+    "aggregation_repeat_matches": true
+  }
+}
