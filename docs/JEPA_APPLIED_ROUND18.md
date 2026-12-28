@@ -75,4 +75,10 @@
 
 ## Archive receipt (Storage Box)
 
-- Pending completion of Storage Box upload; final remote paths, file counts/bytes, and `ok=true` receipt will be recorded in `docs/STORAGE_2026-12-28.md` after upload verification.
+- Remote root: `/atomzero-archive/2026-12-28/jepa18_round18` (SFTP, per-file remote byte-size verification, `ok=true`, 0 errors, 441 files / 617,692,852 bytes, elapsed 280.1 s at 2026-12-28T13:15:31Z; local report `...\opencode\jepa18_upload_report.json`, log `...\opencode\jepa18_upload.log`).
+  - `jepa18_artifacts_a` -> 90 files / 288,871,922 B (30 runs, 30 model checkpoints, 30 train logs for seeds 60-64)
+  - `jepa18_artifacts_b` -> 90 files / 288,873,400 B (30 runs, 30 model checkpoints, 30 train logs for seeds 65-69)
+  - `jepa18_artifacts_repaired` -> 120 files / 18,595,232 B (60 final run JSONs with repaired `trunk_sha256` + 60 train logs)
+  - `jepa18_artifacts_raw` -> 120 files / 18,595,232 B (60 raw pre-repair run JSONs + 60 train logs)
+  - `jepa18_result_meta` -> 21 files / 2,757,066 B (docs, prereg, summary, repair manifest/script, harness manifest/EVAL hashes, driver/watch/aggregate/launch logs, lium pod JSONs, bundle metadata)
+- Full details and final receipts are recorded in `docs/STORAGE_2026-12-28.md`.
