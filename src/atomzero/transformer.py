@@ -13,6 +13,13 @@ MODERN_BLOCK_FEATURES = (
     "rope", "rmsnorm", "swiglu", "qk_norm", "value_residual", "gated_attn")
 
 
+def _autocast_enabled(device_type: str) -> bool:
+    try:
+        return torch.is_autocast_enabled(device_type)
+    except TypeError:  # older torch without per-device autocast query
+        return torch.is_autocast_enabled()
+
+
 class RMSNorm(nn.Module):
     """Root-mean-square layer norm (no mean subtraction, no bias)."""
 
@@ -22,9 +29,31 @@ class RMSNorm(nn.Module):
         self.weight = nn.Parameter(torch.ones(dim))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Use the fused RMSNorm kernel when available; the manual elementwise
+        # chain costs ~10 kernels forward+backward and dominated modern-block
+        # step time. Always return the input dtype: an fp32 weight multiply
+        # after casting back used to promote fp16/bfloat16 activations to
+        # fp32 under autocast, breaking the fused attention path.
+        if hasattr(F, "rms_norm"):
+            if x.dtype == torch.float32:
+                return F.rms_norm(
+                    x, (x.shape[-1],), self.weight.float(), self.eps)
+            weight = self.weight.to(x.dtype)
+            # Keep low-precision q/k activations in their own dtype instead of
+            # letting autocast cast them to fp32 and back around the fused
+            # kernel. The fused kernel accumulates the reduction in float32.
+            if _autocast_enabled(x.device.type):
+                with torch.amp.autocast(x.device.type, enabled=False):
+                    y = F.rms_norm(x, (x.shape[-1],), weight, self.eps)
+            else:
+                y = F.rms_norm(x, (x.shape[-1],), weight, self.eps)
+            if y.dtype != x.dtype:
+                y = y.to(x.dtype)
+            return y
         xf = x.float()
-        y = xf * torch.rsqrt(xf.pow(2).mean(dim=-1, keepdim=True) + self.eps)
-        return y.to(x.dtype) * self.weight
+        y = (xf * torch.rsqrt(
+            xf.square().mean(dim=-1, keepdim=True) + self.eps)) * self.weight.float()
+        return y.to(x.dtype)
 
 
 class SwiGLU(nn.Module):
@@ -55,12 +84,76 @@ def _rope_tables(seq_len: int, head_dim: int, device, dtype,
     return cos, sin
 
 
+def _reduce_to_shape(grad: torch.Tensor, shape: torch.Size) -> torch.Tensor:
+    if len(shape) > grad.dim():
+        return grad
+    lead = grad.dim() - len(shape)
+    dims = list(range(lead))
+    for i, size in enumerate(shape):
+        if size == 1 and grad.shape[lead + i] != 1:
+            dims.append(lead + i)
+    if dims:
+        grad = grad.sum(dim=dims, keepdim=True)
+        if grad.shape != shape:
+            grad = grad.reshape(shape)
+    return grad
+
+
+class _RoPEFunction(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, cos, sin):
+        half = x.shape[-1] // 2
+        x1, x2 = x[..., :half], x[..., half:]
+        y1 = torch.addcmul(x1 * cos, x2, sin, value=-1.0)
+        y2 = torch.addcmul(x2 * cos, x1, sin)
+        if ctx.needs_input_grad[1] or ctx.needs_input_grad[2]:
+            ctx.save_for_backward(x, cos, sin)
+        else:
+            ctx.save_for_backward(cos, sin)
+        return torch.cat((y1, y2), dim=-1)
+
+    @staticmethod
+    def backward(ctx, grad):
+        need_cos = ctx.needs_input_grad[1]
+        need_sin = ctx.needs_input_grad[2]
+        if need_cos or need_sin:
+            x, cos, sin = ctx.saved_tensors
+        else:
+            cos, sin = ctx.saved_tensors
+        half = grad.shape[-1] // 2
+        g1, g2 = grad[..., :half], grad[..., half:]
+        # dx1 = g1*cos + g2*sin ; dx2 = g2*cos - g1*sin
+        dx1 = torch.addcmul(g1 * cos, g2, sin)
+        dx2 = torch.addcmul(g2 * cos, g1, sin, value=-1.0)
+        grad_x = torch.cat((dx1, dx2), dim=-1)
+        grad_cos = grad_sin = None
+        if need_cos or need_sin:
+            x1, x2 = x[..., :half], x[..., half:]
+            if need_cos:
+                # d/dcos = g1*x1 + g2*x2
+                grad_cos = _reduce_to_shape(
+                    torch.addcmul(g1 * x1, g2, x2), cos.shape)
+            if need_sin:
+                # d/dsin = g2*x1 - g1*x2
+                grad_sin = _reduce_to_shape(
+                    torch.addcmul(g2 * x1, g1, x2, value=-1.0), sin.shape)
+        return grad_x, grad_cos, grad_sin
+
+
 def _apply_rope(x: torch.Tensor, cos: torch.Tensor,
                 sin: torch.Tensor) -> torch.Tensor:
     """Rotate split-half pairs of x shaped (batch, heads, seq, head_dim)."""
+    if cos.dtype != x.dtype:
+        cos = cos.to(x.dtype)
+    if sin.dtype != x.dtype:
+        sin = sin.to(x.dtype)
+    if torch.is_grad_enabled() and x.requires_grad:
+        return _RoPEFunction.apply(x, cos, sin)
     half = x.shape[-1] // 2
     x1, x2 = x[..., :half], x[..., half:]
-    return torch.cat((x1 * cos - x2 * sin, x2 * cos + x1 * sin), dim=-1)
+    y1 = torch.addcmul(x1 * cos, x2, sin, value=-1.0)
+    y2 = torch.addcmul(x2 * cos, x1, sin)
+    return torch.cat((y1, y2), dim=-1)
 
 
 class Block(nn.Module):
@@ -144,6 +237,10 @@ class Block(nn.Module):
         v = v.view(b, t, self.heads, self.head_dim).transpose(1, 2)
         if self.use_rope:
             cos, sin = cos_sin
+            if cos.dtype != q.dtype:
+                cos = cos.to(q.dtype)
+            if sin.dtype != q.dtype:
+                sin = sin.to(q.dtype)
             q = _apply_rope(q, cos, sin)
             k = _apply_rope(k, cos, sin)
         if self.qk_norm:
@@ -153,7 +250,7 @@ class Block(nn.Module):
         if self.capture_value:
             value_out = v
         if self.use_value_residual:
-            gate = self.value_gate
+            gate = self.value_gate.to(v.dtype)
             v = (1.0 - gate) * v + gate * v_first
         if self.causal_sdpa:
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
