@@ -309,9 +309,11 @@ def check_resume_optimizer(checkpoint: dict, requested: str, args=None) -> None:
 
 def forward_checkpointed(model, x):
     b, t = x.shape
-    if not getattr(model, "uses_modern_block", False) and not getattr(
-            model, "uses_speedrun_tricks", False):
-        # Exact legacy dense path when no modern-block or speedrun-trick flags are enabled.
+    if (not getattr(model, "uses_modern_block", False)
+            and not getattr(model, "uses_speedrun_tricks", False)
+            and not getattr(model, "uses_hybrid", False)):
+        # Exact legacy dense path when no modern-block, hybrid or speedrun-trick
+        # flags are enabled.
         pos = torch.arange(t, device=x.device)
         h = model.tok(x) + model.pos(pos)[None, :, :]
         mask = torch.triu(
@@ -355,8 +357,9 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
     treated as compatible. The modern feature flags and logit_softcap default
     to their legacy-off values when absent. ``causal_sdpa`` also defaults to
     False for pre-modern checkpoints that did not record it. ``modern_block``
-    is a derived preset alias and is not compared on its own because the six
-    feature flags fully determine the architecture.
+    and ``modern_deltanet`` are derived preset aliases and are not compared on
+    their own because the six feature flags and the hybrid layer schedule fully
+    determine the architecture.
     """
     bad: list[str] = []
     for key in ("vocab", "dim", "layers", "heads", "ff", "max_seq"):
@@ -394,6 +397,27 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
             and int(saved.get("bigram_buckets", 2048))
             != int(current.get("bigram_buckets", 2048))):
         bad.append("bigram_buckets")
+    # Hybrid schedule/kernel fields are compared when recorded in the saved
+    # config; legacy dense configs that omit them stay compatible.
+    saved_layers = saved.get("layer_types")
+    if saved_layers is not None:
+        current_layers = current.get("layer_types")
+        if (current_layers is None
+                or list(saved_layers) != list(current_layers)):
+            bad.append("layer_types")
+    for key, cast in (("linear_attn_impl", str),
+                      ("linear_attn_chunk_size", int),
+                      ("linear_attn_conv_kernel", int)):
+        if key not in saved or saved[key] is None:
+            continue
+        if key not in current or current[key] is None:
+            continue
+        try:
+            same = cast(saved[key]) == cast(current[key])
+        except (TypeError, ValueError):
+            same = saved[key] == current[key]
+        if not same:
+            bad.append(key)
     return bad
 
 
@@ -408,8 +432,8 @@ def check_resume_architecture(saved: dict, current: dict) -> None:
     raise SystemExit(
         f"resume architecture mismatch ({details}); pass the same "
         "model size/architecture flags as the checkpoint "
-        "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa and "
-        "modern-block flags)")
+        "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa, "
+        "modern-block flags and hybrid --linear-attn-*/--hybrid-layers)")
 
 
 class ChunkSampler:
@@ -567,13 +591,20 @@ def build_parser() -> argparse.ArgumentParser:
                         help="use MultiheadAttention is_causal=True instead of "
                              "materializing a float causal mask; same state "
                              "dict, faster attention kernel when available")
-    parser.add_argument("--arch", choices=("transformer", "modern"),
+    parser.add_argument("--arch",
+                        choices=("transformer", "modern", "modern-deltanet"),
                         default="transformer",
                         help="architecture preset; 'modern' is equivalent to "
-                             "--modern-block")
+                             "--modern-block and 'modern-deltanet' to "
+                             "--modern-deltanet")
     parser.add_argument("--modern-block", action="store_true",
                         help="enable the modern block preset: RoPE, RMSNorm, "
                              "SwiGLU, QK-norm, value residual, gated attn")
+    parser.add_argument("--modern-deltanet", action="store_true",
+                        help="combined preset: apply modern block features "
+                             "where valid to the Gated DeltaNet hybrid "
+                             "(default 3:1 L,L,L,F schedule unless "
+                             "--linear-attn-ratio/--hybrid-layers is given)")
     parser.add_argument("--rope", action="store_true",
                         help="use RoPE instead of learned positional "
                              "embeddings")
@@ -745,10 +776,13 @@ def main() -> int:
                 "ttt_learnable_init": src["learnable_init"],
             }
     modern = bool(args.modern_block or args.arch == "modern")
+    modern_deltanet = bool(args.modern_deltanet
+                           or args.arch == "modern-deltanet")
     model = TransformerLM(8192, args.dim, args.layers, args.heads, args.ff,
                           max_seq=args.seq,
                           causal_sdpa=args.causal_sdpa,
                           modern_block=modern,
+                          modern_deltanet=modern_deltanet,
                           rope=args.rope, rmsnorm=args.rmsnorm,
                           swiglu=args.swiglu, qk_norm=args.qk_norm,
                           value_residual=args.value_residual,
