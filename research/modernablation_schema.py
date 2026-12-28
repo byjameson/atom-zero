@@ -46,6 +46,23 @@ LEAVE_ONE_OUT_ARMS = (
 EXPECTED_ARMS = (HAVE_ARM,) + LEAVE_ONE_OUT_ARMS
 FEATURES = ("rope", "rmsnorm", "swiglu", "qk_norm", "value_residual",
             "gated_attn")
+# Complete local import closure copied and pinned for every arm:
+# train_dense_lm -> atomzero.muon, atomzero.transformer ->
+# atomzero.gated_deltanet (top-level) and atomzero.ttt_memory (constructor);
+# eval_pretrain -> research.adapter_runtime -> atomzero.lora.
+ARM_EXTRA_FILES = (
+    "src/atomzero/gated_deltanet.py",
+    "src/atomzero/muon.py",
+    "src/atomzero/ttt_memory.py",
+)
+SRC_IMPORT_CLOSURE = (
+    "src/atomzero/__init__.py",
+    "src/atomzero/gated_deltanet.py",
+    "src/atomzero/lora.py",
+    "src/atomzero/muon.py",
+    "src/atomzero/transformer.py",
+    "src/atomzero/ttt_memory.py",
+)
 
 EXPECTED_SOURCE = {
     "branch": "research/modern-block-ablation",
@@ -183,7 +200,7 @@ def _make_arm(arm_name: str, *, role: str, dropped: str | None, ff: int,
         "dropped_component": dropped,
         "description": description,
         "source": dict(EXPECTED_SOURCE),
-        "extra_files": [],
+        "extra_files": list(ARM_EXTRA_FILES),
         "model": {"dim": 768, "layers": 8, "heads": 12, "ff": ff},
         "expected_params": expected_params,
         "param_delta_vs_baseline_pct": delta_pct,

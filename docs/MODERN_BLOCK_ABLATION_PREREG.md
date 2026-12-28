@@ -58,6 +58,35 @@ pinned commit is an ancestor of the worktree HEAD, the branch matches, the
 needed files are clean (ignoring this harness's config/docs/research/test
 additions), and every copied file's git blob matches `f5d8a8cd` exactly.
 
+### Frozen arm import closure (all 7 arms)
+
+Every arm's frozen bundle and pins include the complete pinned local import
+closure for the trainer/model/eval stack from commit `f5d8a8cd` (verified by
+recursive AST closure + isolated extracted-tar imports):
+
+- `src/atomzero/__init__.py`
+- `src/atomzero/transformer.py`
+- `src/atomzero/gated_deltanet.py` (top-level `transformer` import)
+- `src/atomzero/muon.py` (`train_dense_lm` imports `build_optimizer`)
+- `src/atomzero/ttt_memory.py` (`TransformerLM` resolves TTT layers on every
+  construction; `Block` imports `TTTLinearMemory` when TTT is enabled)
+- `src/atomzero/lora.py` (`eval_pretrain` -> `research.adapter_runtime` ->
+  `atomzero.lora`)
+
+The recursive AST closure from `research/train_dense_lm.py` resolves exactly
+`atomzero.gated_deltanet`, `atomzero.muon`, `atomzero.transformer`,
+`atomzero.ttt_memory` plus package `__init__.py`; `lora.py` is additionally
+required by the eval/adapter import path. Config `extra_files` for all seven
+arms is therefore
+`["src/atomzero/gated_deltanet.py", "src/atomzero/muon.py",
+"src/atomzero/ttt_memory.py"]`; runner and bundle builder common source lists
+include all six `src/atomzero/*.py` files. Every arm bundle therefore contains
+10 closure files (`src/atomzero/*.py` six + four `research/*.py`), and
+`pins.json` records git blob/source-commit pins for all of them. Optional lazy
+`research.routed_model` is only imported by `adapter_runtime` if a checkpoint
+directory contains `router.json`, which these artifacts do not; it is not part
+of this closure.
+
 ## Seed and frozen baseline
 
 Single-seed screen convention from Architecture Screen 1/2: **seed 20261226**,
@@ -298,25 +327,59 @@ PYTHONPATH=.:src python research/build_modernablation_bundle.py \
 
 Validation result recorded after the frozen files were written:
 
-- `python -m pytest tests/test_modernablation.py -q` -> **27 passed in
-  159.93s** (includes CPU parameter instantiation for all 7 active + 6 deferred
-  arms, real CPU TransformerLM state_dict save/load through
-  `_checkpoint_metadata` for `modern_full` and `loo_swiglu` proving tied
-  `tok.weight`/`head.weight` params are deduplicated to the exact expected
-  counts while wrong counts fail closed, tiny forward/backward/causality/config
-  roundtrip per active arm, config mutation rejection, fail-closed artifact
-  mutations, synthetic PASS/FAIL/NO-DATA gate + retention boundary tests,
-  watcher stale-output/timeout/extract-failure paths, bundle pin verification,
-  and current-hash checks).
+- `python -m pytest tests/test_modernablation.py -q` -> **29 passed in
+  247.71s** (includes CPU parameter instantiation for all 7 active + 6 deferred
+  arms, recursive AST import-closure check, **extracted-tar isolated per-arm
+  integration test** that sets cwd to each arm directory and `PYTHONPATH` only
+  to `<armdir>;<armdir>/src`, runs `research/train_dense_lm.py --help` and a
+  tiny + full-size model construction check with exact PREREG params and
+  module paths inside the extracted arm, real CPU TransformerLM state_dict
+  save/load through `_checkpoint_metadata` for `modern_full` and `loo_swiglu`
+  proving tied `tok.weight`/`head.weight` params are deduplicated to the exact
+  expected counts while wrong counts fail closed, tiny forward/backward/
+  causality/config roundtrip per active arm, config mutation rejection,
+  fail-closed artifact mutations, synthetic PASS/FAIL/NO-DATA gate + retention
+  boundary tests, watcher stale-output/timeout/extract-failure paths, bundle
+  pin verification, and current-hash checks).
 - `python -m pytest tests/test_modernablation.py tests/test_modern_block.py
   tests/test_transformer_causal.py tests/test_transformer_generate_penalty.py
-  -q` -> **78 passed in 167.78s**.
+  -q` -> **80 passed in 296.07s**.
 - `python -m py_compile` on all five harness modules -> clean (exit 0).
 - `python research/build_modernablation_bundle.py --out
   "$TEMP/opencode/modernablation_bundle" --tar
   "$TEMP/opencode/modernablation.tar"` (rebuilt from the clean final commit)
-  -> exit 0, 56 pinned files, non-empty tar; `verify_bundle_pins` validated
-  every bundled file and arm blob pin.
+  -> exit 0, **77 pinned files** (per arm: 6 `src/atomzero/*.py` closure files
+  + 4 `research/*.py` = 10, x7 = 70; plus config/runner/schema/tokenizer =
+  4; plus generated check_env/status/start = 3), non-empty tar;
+  `verify_bundle_pins` validated every bundled file and arm blob pin, and the
+  tar listing contains `muon.py` and `ttt_memory.py` (and `gated_deltanet.py`)
+  for every arm.
+
+### Final bundle build receipt (this frozen package)
+
+- Bundle dir: `$TEMP/opencode/modernablation_bundle`; tar:
+  `$TEMP/opencode/modernablation.tar`
+- **Tar size:** 454,918 bytes; **SHA-256:**
+  `3a2c2f0fec3c9153e702b7b771847945ef15392e4f48a85796f1eccdbb24c651`
+- **Pins count:** 77; `pins.json` config SHA-256 =
+  `bb41f4b4fd2434442fc5784844768ea6c1eb3b16993e1d6e8c64856c77eef8f3`
+  (matches bundled/raw config file SHA-256); canonical config SHA-256 =
+  `db874995202c5603f1abc485ab093562df1f9af4d2d3c3c4700e2a9755dd1c25`.
+- `verify_bundle_pins` problems = `[]`; all arm metadata
+  `worktree_dirty=false`, pinned source commit `f5d8a8cd` verified as ancestor
+  with every copied file blob matching the pinned commit.
+- Tar listing verified to contain
+  `arms/<arm>/src/atomzero/{__init__,transformer,lora,gated_deltanet,muon,ttt_memory}.py`
+  and the four pinned `research/` files for all 7 arms.
+- Isolated extracted-tar check (fresh temp extraction; per arm cwd =
+  extracted `arms/<arm>`, `PYTHONPATH=<armdir>;<armdir>/src` only,
+  `PYTHONNOUSERSITE=1`): all 7 arms `train_dense_lm.py --help` rc=0 with no
+  `ModuleNotFoundError`, tiny forward logits shape `(2,16,64)` finite, all
+  imported `atomzero.*`/`research.*` module files resolved inside that arm's
+  extracted directory, and exact CPU full-model params matched PREREG:
+  `modern_full` 63,027,047; `loo_rope` 63,420,263; `loo_rmsnorm` 63,040,103;
+  `loo_swiglu` 63,389,759; `loo_qk_norm` 63,026,023;
+  `loo_value_residual` 63,027,040; `loo_gated_attn` 62,953,223.
 
 No GPU result exists yet.
 
@@ -379,18 +442,18 @@ writes fail-closed failed JSON (including tar/scp/extract/aggregate timeouts).
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `research/modernablation_schema.py` | 52957 | `f80b7ce0c74a2dc9c51c8923505ec6b87a23f27418c3c72d2be9863f968abda0` |
-| `research/modernablation_runner.py` | 42757 | `58c8d489041474f56f6a15e1df9a9f7582edde9ee9540fa7007179b472e5e992` |
+| `research/modernablation_schema.py` | 53581 | `d97fc8b1453359873cbb0102eaff988c5c58fe6248860d41af9da8b1632433cd` |
+| `research/modernablation_runner.py` | 43012 | `0fca2d095c01f8dff32e35a2a4665d9a9853a38d461b0f50819fc7ad2c0e69cb` |
 | `research/modernablation_aggregate.py` | 14948 | `cd9f84a9b652a6686dbe801a14fc76c888d9e55034478fe2b01fe784a099abef` |
 | `research/modernablation_watch.py` | 17453 | `26e438219aa0bca413d6a4c5459d4f1519159dec411d921eff9733d4d19415d2` |
-| `research/build_modernablation_bundle.py` | 22591 | `b08bfba6a1df7a6016f5787443fcbe3758e471383288c29b30a1bd508671b786` |
-| `research/modernablation_config.json` | 33093 | `8cd5f956ad8ea4064d5aad9da5b51879d22faca1123d3fc25fae52240513dbfc` |
-| `tests/test_modernablation.py` | 51127 | `1dc930c2f31a52757e05d9e74f0c3f80e33e4e1d2a380c7f8c5e458dfa2e4f55` |
+| `research/build_modernablation_bundle.py` | 22895 | `adf02dad9591e1960dd81518c2a02950ff87b5857a19132202eba76c2b34792d` |
+| `research/modernablation_config.json` | 33919 | `bb41f4b4fd2434442fc5784844768ea6c1eb3b16993e1d6e8c64856c77eef8f3` |
+| `tests/test_modernablation.py` | 58861 | `3d2d9c02d98797011d72f30b50519010474ab54d77d18310e8104d86e1c7abfe` |
 
 Canonical JSON hash (`json.dumps(obj, sort_keys=True, separators=(",", ":"))`
 UTF-8 bytes, independent of CRLF/LF checkout) for
-`research/modernablation_config.json`: 26,221 bytes, SHA-256
-`aef099a2ee9322703a028098b505f47f716216bc48d8b107a0d8ef01cf638b6f`.
+`research/modernablation_config.json`: 26,809 bytes, SHA-256
+`db874995202c5603f1abc485ab093562df1f9af4d2d3c3c4700e2a9755dd1c25`.
 
 `pins.json` generated per bundle records each copied file's actual bytes and
 SHA-256 plus arm git blob SHA-1/commit pins; the runner and pod `check_env.py`
@@ -404,6 +467,9 @@ committed git blob bytes); bundle pins cover actual bundled bytes.
 | `src/atomzero/__init__.py` | `2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba` | `592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45` |
 | `src/atomzero/transformer.py` | `749cb67504ea88d92639c59532b6a4f63508a602` | `51b4cae394542b8b6768f2aeb958034eee1ee17fde6275a80fc438a5e7128b59` |
 | `src/atomzero/lora.py` | `45fe47633eccea16db811af6c9b773815fb02a9f` | `3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3` |
+| `src/atomzero/gated_deltanet.py` | `eed6180fc58d38fc6accf867f5e6ea2e53f8a232` | `d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c` |
+| `src/atomzero/muon.py` | `19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf` | `7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4` |
+| `src/atomzero/ttt_memory.py` | `46a795824a6af36cd2a5f8c16c93a3680bdeec46` | `8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771` |
 | `research/__init__.py` | `5000358f9858ff2937a91ff6d7ab2655245b8ed0` | `56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab` |
 | `research/train_dense_lm.py` | `64a4f0f0f8a24ace8b7444af7cef319b290e9ea7` | `e9dd7d2db4e5a01816b6d778a2b426458ab833bdb448c5794028729c86e20863` |
 | `research/eval_pretrain.py` | `5f62f2c4bd126f62db57bec0965ca0cd39345c6f` | `a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3` |

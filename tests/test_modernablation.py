@@ -214,6 +214,10 @@ def test_config_pre_registration():
             "dim": 768, "layers": 8, "heads": 12, "ff": EXPECTED_FF[name]}
         assert arm["param_matched"] is True
         assert arm["family"] == "architecture_ablation"
+        assert arm["extra_files"] == list(schema.ARM_EXTRA_FILES)
+        assert "src/atomzero/muon.py" in arm["extra_files"]
+        assert "src/atomzero/ttt_memory.py" in arm["extra_files"]
+        assert "src/atomzero/gated_deltanet.py" in arm["extra_files"]
         assert arm["source"]["branch"] == "research/modern-block-ablation"
         assert arm["source"]["commit"] == cfg["base_commit"]
         assert arm["expected_config_subset"]["logit_softcap"] == 0.0
@@ -452,6 +456,76 @@ def test_source_commit_and_files_exist_in_git():
                 ["git", "-C", str(REPO), "cat-file", "-e",
                  f"{commit}:{rel}"], capture_output=True, text=True)
             assert chk.returncode == 0, f"{arm_name} missing {rel} at {commit}"
+
+
+def _local_import_closure(entry_rel: str) -> set[str]:
+    import ast
+    queue = [entry_rel]
+    seen: set[str] = set()
+    while queue:
+        rel = queue.pop()
+        if rel in seen:
+            continue
+        path = REPO / rel
+        if not path.is_file():
+            continue
+        seen.add(rel)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            mods: list[str] = []
+            if isinstance(node, ast.Import):
+                mods = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    mods = [node.module]
+            for mod in mods:
+                if mod.startswith("atomzero"):
+                    base = "src/" + mod.replace(".", "/")
+                    pkg_init = "src/atomzero/__init__.py"
+                elif mod.startswith("research"):
+                    base = mod.replace(".", "/")
+                    pkg_init = "research/__init__.py"
+                else:
+                    continue
+                candidates = [pkg_init]
+                if (REPO / (base + ".py")).is_file():
+                    candidates.append(base + ".py")
+                if (REPO / base / "__init__.py").is_file():
+                    candidates.append(base + "/__init__.py")
+                for cand in candidates:
+                    if cand not in seen:
+                        queue.append(cand)
+    return seen
+
+
+def test_import_closure_declared_in_config_and_arm_needed_files():
+    cfg = load_cfg()
+    train_closure = _local_import_closure("research/train_dense_lm.py")
+    assert train_closure == {
+        "research/train_dense_lm.py",
+        "src/atomzero/__init__.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/ttt_memory.py",
+    }
+    eval_closure = _local_import_closure("research/eval_pretrain.py")
+    eval_required = {
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/ttt_memory.py",
+    }
+    assert eval_required <= eval_closure
+    for arm in cfg["arms"].values():
+        needed = set(runner.arm_needed_files(arm))
+        assert set(schema.SRC_IMPORT_CLOSURE) <= needed
+        assert (train_closure - {"research/train_dense_lm.py"}) <= needed
+        assert (eval_required - {"research/eval_pretrain.py"}) <= needed
+        assert set(arm["extra_files"]) <= needed
 
 
 def test_trainer_cli_help_accepts_all_arm_and_deferred_flags():
@@ -1074,7 +1148,12 @@ def test_bundle_builder_produces_frozen_pins(tmp_path: Path):
         for rel in ("research/train_dense_lm.py",
                     "research/eval_pretrain.py",
                     "research/adapter_runtime.py",
-                    "src/atomzero/transformer.py"):
+                    "src/atomzero/__init__.py",
+                    "src/atomzero/transformer.py",
+                    "src/atomzero/lora.py",
+                    "src/atomzero/gated_deltanet.py",
+                    "src/atomzero/muon.py",
+                    "src/atomzero/ttt_memory.py"):
             assert (bundle_dir / "arms" / arm / rel).is_file()
     for pin in pins["files"]:
         path = bundle_dir / pin["path"]
@@ -1101,6 +1180,110 @@ def test_bundle_builder_produces_frozen_pins(tmp_path: Path):
     assert "modernablation_config.json" in start
     assert "modernablation_runner.py" in start
     assert "check_env.py" in start
+
+
+def test_extracted_tar_isolated_import_closure_and_params(tmp_path: Path):
+    cfg = load_cfg()
+    for arm in cfg["arms"].values():
+        src = Path(arm["source"]["worktree"])
+        if not src.is_dir():
+            pytest.skip(f"source worktree missing: {src}")
+    result = bundle_builder.build_bundle(
+        CONFIG, tmp_path / "bundle", tmp_path / "bundle.tar", None, REPO, None)
+    tar_path = Path(result["tar_path"])
+    with tarfile.open(tar_path, "r:gz") as tf:
+        names = set(tf.getnames())
+    extract_dir = tmp_path / "extracted"
+    watch.safe_extract_tar(tar_path, extract_dir)
+    closure = (
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+    )
+    check_script = r'''
+import json, sys
+from pathlib import Path
+import torch
+arm_dir = Path(sys.argv[1]).resolve()
+subset = json.loads(sys.argv[2])
+expected = int(sys.argv[3])
+import atomzero
+import research
+import atomzero.transformer
+import atomzero.muon
+import atomzero.ttt_memory
+import atomzero.gated_deltanet
+import atomzero.lora
+import research.train_dense_lm
+import research.eval_pretrain
+for mod in (atomzero, atomzero.transformer, atomzero.muon,
+            atomzero.ttt_memory, atomzero.gated_deltanet, atomzero.lora):
+    f = str(Path(mod.__file__).resolve()).lower()
+    assert f.startswith(str((arm_dir / "src").resolve()).lower()), (mod.__name__, f)
+rf = str(Path(research.__file__).resolve()).lower()
+assert rf.startswith(str(arm_dir).lower()), rf
+from atomzero.transformer import TransformerLM
+features = ("rope", "rmsnorm", "swiglu", "qk_norm", "value_residual",
+            "gated_attn")
+kw = ({"modern_block": True} if subset.get("modern_block") else
+      {k: bool(subset.get(k, False)) for k in features})
+tiny = TransformerLM(64, dim=32, layers=2, heads=4, ff=48, max_seq=16,
+                     causal_sdpa=True, **kw)
+x = torch.randint(0, 64, (2, 16))
+with torch.no_grad():
+    y = tiny(x)
+assert tuple(y.shape) == (2, 16, 64) and torch.isfinite(y).all()
+full = TransformerLM(subset["vocab"], dim=subset["dim"],
+                     layers=subset["layers"], heads=subset["heads"],
+                     ff=subset["ff"], max_seq=subset["max_seq"],
+                     causal_sdpa=subset["causal_sdpa"], **kw)
+n = sum(p.numel() for p in full.parameters())
+assert n == expected, (n, expected)
+cfg = full.config_dict()
+for key, want in subset.items():
+    assert cfg.get(key) == want, (key, cfg.get(key), want)
+print(json.dumps({"params": n,
+                  "atomzero": str(Path(atomzero.__file__).resolve()),
+                  "research": str(Path(research.__file__).resolve())}))
+'''
+    for arm_name, arm in cfg["arms"].items():
+        arm_dir = extract_dir / "arms" / arm_name
+        for rel in closure:
+            assert (arm_dir / rel).is_file(), (arm_name, rel)
+            assert f"arms/{arm_name}/{rel}" in names, (arm_name, rel)
+        env = dict(os.environ)
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(arm_dir), str(arm_dir / "src")])
+        env["PYTHONIOENCODING"] = "utf-8"
+        env["PYTHONNOUSERSITE"] = "1"
+        help_res = subprocess.run(
+            [sys.executable, "research/train_dense_lm.py", "--help"],
+            cwd=str(arm_dir), env=env, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=120)
+        assert help_res.returncode == 0, (arm_name, help_res.stderr)
+        assert "ModuleNotFoundError" not in (help_res.stderr or "")
+        help_text = (help_res.stdout or "") + (help_res.stderr or "")
+        for flag in arm["cli_args"]:
+            if flag.startswith("--"):
+                assert flag in help_text, (arm_name, flag)
+        check_res = subprocess.run(
+            [sys.executable, "-c", check_script, str(arm_dir),
+             json.dumps(arm["expected_config_subset"]),
+             str(arm["expected_params"])],
+            cwd=str(arm_dir), env=env, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=180)
+        assert check_res.returncode == 0, (arm_name, check_res.stderr)
+        out = json.loads(check_res.stdout.strip().splitlines()[-1])
+        assert out["params"] == arm["expected_params"]
+        assert Path(out["atomzero"]).is_relative_to(arm_dir / "src")
+        assert Path(out["research"]).is_relative_to(arm_dir)
 
 
 def test_prereg_doc_records_current_hashes():

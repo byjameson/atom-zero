@@ -8,8 +8,10 @@ from the read-only pinned worktree. Writes frozen file pins, pod-side
 and a tar archive whose extraction into ``/workspace/modernablation`` matches
 the runner layout:
 
-  arms/<arm>/src/atomzero/...
+  arms/<arm>/src/atomzero/{__init__,transformer,lora,gated_deltanet,muon,ttt_memory}.py
   arms/<arm>/research/{__init__.py,train_dense_lm.py,eval_pretrain.py,adapter_runtime.py}
+  (full pinned local import closure for every arm; config extra_files lists
+  the non-common architecture modules gated_deltanet/muon/ttt_memory)
   data/chat_en_bpe8k.json
   research/modernablation_config.json
   research/modernablation_runner.py
@@ -50,6 +52,9 @@ COMMON_SRC_FILES = [
     "src/atomzero/__init__.py",
     "src/atomzero/transformer.py",
     "src/atomzero/lora.py",
+    "src/atomzero/gated_deltanet.py",
+    "src/atomzero/muon.py",
+    "src/atomzero/ttt_memory.py",
 ]
 COMMON_RESEARCH_FILES = [
     "research/__init__.py",

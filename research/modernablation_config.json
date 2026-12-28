@@ -84,7 +84,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -145,7 +149,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -210,7 +218,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -275,7 +287,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -340,7 +356,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -405,7 +425,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,
@@ -470,7 +494,11 @@
         "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
         "doc": "docs/MODERN_BLOCK_UPGRADES.md"
       },
-      "extra_files": [],
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
       "model": {
         "dim": 768,
         "layers": 8,

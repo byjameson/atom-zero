@@ -4,8 +4,10 @@ ablation screen.
 Expects a workspace such as ``/workspace/modernablation`` built by
 ``research/build_modernablation_bundle.py`` containing:
   data/chat_en_bpe8k.json
-  arms/<arm>/src/atomzero/...       (pinned mainline code for every arm)
+  arms/<arm>/src/atomzero/{__init__,transformer,lora,gated_deltanet,muon,ttt_memory}.py
   arms/<arm>/research/train_dense_lm.py, eval_pretrain.py, adapter_runtime.py
+  (full pinned import closure for every arm; config extra_files lists the
+  non-common architecture modules gated_deltanet/muon/ttt_memory)
   research/modernablation_config.json
   research/modernablation_runner.py
   research/modernablation_schema.py
@@ -72,6 +74,9 @@ COMMON_SRC_FILES = [
     "src/atomzero/__init__.py",
     "src/atomzero/transformer.py",
     "src/atomzero/lora.py",
+    "src/atomzero/gated_deltanet.py",
+    "src/atomzero/muon.py",
+    "src/atomzero/ttt_memory.py",
 ]
 COMMON_RESEARCH_FILES = [
     "research/__init__.py",
