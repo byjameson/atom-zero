@@ -210,15 +210,17 @@ screen:
   <run_artifacts>/ckpt --corpus <shard> --tokenizer data/chat_en_bpe8k.json
   --seq 512 --windows 64 --device cuda --out <run_artifacts>/eval.json.tmp`
   on the last 64 held-out windows of the shared shard. `eval.json` step 3052,
-  seen 400,031,744, params, config subset, finite positive loss, ppl/bpb
-  validity and `run.json` eval_loss equality are validated fail-closed; the
-  trained final checkpoint metadata (`step=3052`, `seen=400031744`, expected
-  params, config subset match) is recorded in `run.json.checkpoint` and
-  validated by the aggregate. Every `run.json` requires positive
-  `train_wall_seconds`, positive finite `tok_s` consistent with
-  `tokens/train_wall_seconds` within `max(1.0, 1e-4*tok_s)`, positive
-  `peak_memory_mib`, and non-negative GPU/RSS component samples; missing or
-  invalid values are NO-DATA.
+  seen 400,031,744, params, config subset, literal metric key `"loss"` only
+  (finite positive; `val_loss`/`nll` aliases rejected), required finite
+  positive `ppl` and finite non-negative `bpb`, and `run.json` eval_loss
+  equality are validated fail-closed; the trained final checkpoint metadata
+  (`step=3052`, `seen=400031744`, expected params, config subset match) is
+  recorded in `run.json.checkpoint` and validated by the aggregate. Every
+  `run.json` requires positive `train_wall_seconds`, positive finite `tok_s`
+  consistent with `tokens/train_wall_seconds` within `max(1.0, 1e-4*tok_s)`,
+  positive `peak_memory_mib`, and **non-null** valid non-negative numeric GPU
+  and RSS component samples (`peak_gpu_memory_mib`, `peak_rss_mb`); missing,
+  null or invalid values are NO-DATA.
 - **Checkpointing / resume:** trainer saves `ckpt/model.pt` at the final step
   3,052 (needed for gate eval); eval is never skipped for a valid fresh run.
   A run is skipped only when `run.json` + `eval.json` pass all fail-closed
@@ -287,40 +289,79 @@ screen:
   Technical retries reuse identical flags; intermediate checkpoints use
   `--resume`; eval writes `eval.json.tmp`, validates fail-closed, then
   atomically promotes. A failed run is recorded in `failed`, remaining runs
-  continue, and overall pod `state=failed` if any failed; `state=done` only
-  when all 6 completed with no failures. `--preflight-only` runs config/pins/
-  compile/CLI-help/tokenizer preflight on CPU without corpus download/training
-  and is used by the isolated bundle test.
+  continue, and overall pod `state=failed` if any failed. Before writing
+  `state=done`, the runner re-validates all 6 final `run.json`/`eval.json`
+  artifacts fail-closed with `validate_run_artifacts`; any invalid artifact
+  records `state=failed` (including `stage=final_validation` problems) and
+  exits 2, so schema-invalid peak/ppl/bpb or missing/alias metrics can never
+  yield `state=done`. `--preflight-only` runs config/pins/compile/CLI-help/
+  tokenizer preflight on CPU without corpus download/training and is
+  side-effect-free (no `artifacts/` dir, no `artifacts/runner.log`, no
+  `status.json`, no bytecode caches); it is used by the isolated bundle test.
 - **Watcher (`modern_deltanet_confirmation_watch.py`):** self-contained, ASCII-
   safe console output (`errors='replace'` for Windows cp1254), prefix
   `moderndeltanet_conf`; removes stale done/failed/summary/manifest/aggregate-
-  log files at start and clears stale done/summary before any failure. Polls
-  remote `status.json` + driver liveness (`kill -0 driver.pid`) over ssh. Only
-  accepts completion on explicit `state=done` whose identity/hashes match the
-  frozen config, `failed` is empty, and `completed_runs` equals the six
-  expected run ids in order; then verifies over ssh that all six `run.json`,
-  `eval.json`, `ckpt/model.pt`, `train_console.log`, `eval_console.log`,
+  log files at start and clears stale done/summary before any failure. Pod
+  info must be a SINGLE-pod JSON (one pod object, `{"pod": <pod>}` wrapper, or
+  one-element list), with valid non-empty id/huid/name/ip and ssh port 22;
+  multi-pod lists or corrupt/partial JSON fail closed with failed JSON and
+  exit 2 (no traceback, no arbitrary pod selection). Polls remote `status.json`
+  + driver liveness (`kill -0 driver.pid`) over ssh. Only accepts completion on
+  explicit `state=done` whose identity/hashes match the frozen config,
+  `failed` is empty, and `completed_runs` equals the six expected run ids in
+  order; then verifies over ssh that all six `run.json`, `eval.json`,
+  `ckpt/model.pt`, `train_console.log`, `eval_console.log`,
   `artifacts/pod_summary.json`, `artifacts/corpus_meta.json`, `status.json`,
   `pins.json` and harness files exist before download. Builds a remote tar
   excluding `artifacts/*/ckpt/model*.pt` (final checkpoints stay on the pod
   until download + validation complete; exclusion recorded in manifest),
-  downloads via scp, extracts and writes manifest with per-file bytes/SHA-256,
+  downloads via scp, extracts with a fail-closed safe extractor (rejects
+  absolute paths, `..` traversal, links/devices/special files; extracts only
+  safe regular files/dirs) and writes manifest with per-file bytes/SHA-256,
   tar size/SHA-256 and exclusion policy. Independently validates frozen config
   and all six run/eval pairs + logs locally; then destroys the pod with
-  `lium rm <name> -y` retries (accepting the known CLI quirk where success
-  prints `Removed ...` with rc=1) and verifies absence via `lium ps` (fails
-  closed with no done if removal is unverified). Runs the local aggregate,
+  `lium rm --name-only <huid> -y` retries using the stable exact huid identity
+  (never a row index or ambiguous name) and verifies absence via machine-
+  readable `lium ps --json`: `removed_verified=true` ONLY when rc=0, stdout is
+  a valid JSON list of records with string id/huid/name fields, and NO record
+  exactly equals the watched pod's id, huid or name (never table/substring
+  matching; nonzero rc, timeout, empty output or malformed JSON leave removal
+  unverified and fail closed with no done JSON). Runs the local aggregate,
   writes aggregate log, and writes done JSON (exit 0) ONLY if aggregate rc=0,
   a fresh summary exists and passes identity/frozen-hash/integrity/gate-
   consistency validation (verdict PASS/FAIL consistent with `gate_pass` and
   exact condition booleans). Timeout, remote tar/scp failures/timeouts,
-  driver stopped incomplete (best-effort diagnostics collected first),
-  runner failure, aggregate timeout/error/nonzero, missing/stale/invalid
-  summary all destroy the pod, clear done/summary, write failed JSON and
-  exit 1; missing pod info returns 2 with failed JSON.
+  driver stopped incomplete (best-effort diagnostics collected first,
+  excluding checkpoint weights like the main tar so late-failure cleanup stays
+  small), runner failure, aggregate timeout/error/nonzero, missing/stale/
+  invalid summary all destroy the pod, clear done/summary, write failed JSON
+  and exit 1; missing/invalid pod info returns 2 with failed JSON.
 - **Aggregate (`modern_deltanet_confirmation_aggregate.py`):** validates
   frozen config + hashes + all 6 artifacts fail-closed; writes summary
   atomically; exit 0 on valid PASS or valid FAIL, 1 on NO-DATA/errors.
+
+### Pre-launch audit hardening (no scientific design change)
+
+This frozen package was hardened before any launch (seeds, arms, order, flags,
+recipe, corpus, eval, gate, expected params, capacity, config bytes/canonical
+hashes and source-manifest pins are unchanged):
+
+1. Watcher pod absence is fail-closed via machine-readable `lium ps --json`
+   with exact id/huid/name equality (no table text/substring checks); removal
+   targets the exact stable `huid` with `lium rm --name-only <huid> -y`.
+2. Watcher pod-info loading accepts only a single pod (object, `{"pod": ...}`
+   wrapper, or one-element list), rejects multi-pod lists/corrupt/partial JSON
+   with exit 2 and failed JSON, and requires id/huid/name/ip/port 22.
+3. Schema validation requires non-null finite numeric `peak_gpu_memory_mib`
+   and `peak_rss_mb`, literal eval metric key `"loss"` only (no aliases), and
+   present finite `ppl` and `bpb`.
+4. Both artifact and diagnostics tar extraction reject absolute paths, `..`
+   traversal, symlinks/hardlinks/devices and extract only regular files/dirs;
+   diagnostics tar excludes `artifacts/*/ckpt/model*.pt` like the main tar.
+5. Runner re-validates all six final run/eval artifacts before `state=done`
+   and records `state=failed` with problems if any is invalid.
+6. Runner `--preflight-only` is side-effect-free (no artifacts dir/log/status/
+   bytecode writes).
 
 ## Frozen source and harness file pins
 
@@ -333,13 +374,13 @@ runner verify them; config LF/canonical hashes are platform independent).
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `research/modern_deltanet_confirmation_schema.py` | 65,301 | `1c9129cb81e6ac632e31a11118270a177714270fec687e4033d69546c9fae876` |
-| `research/modern_deltanet_confirmation_runner.py` | 60,664 | `cc14e9e60bd5343ed8e34ef113ca4eadaa32e30782931489e21285bf6a860048` |
+| `research/modern_deltanet_confirmation_schema.py` | 65,411 | `60f791d4e7b4e0c953843384691a1fb7fe67a53901a9aeeefd4eb6aee830a380` |
+| `research/modern_deltanet_confirmation_runner.py` | 62,728 | `ac7bd57b783df90870db2f5c91375d634983c980e79e45edc3447842da982e79` |
 | `research/modern_deltanet_confirmation_aggregate.py` | 29,493 | `6a00e1d110ac4ab3e6f2c48eca689024f751cfa544cbce4b7d8096e5e20e962a` |
-| `research/modern_deltanet_confirmation_watch.py` | 40,012 | `1941440c34b69ff242616a24d0bf479c237c6a9888e4e75685d275b7389ad98c` |
+| `research/modern_deltanet_confirmation_watch.py` | 48,216 | `9ead090b16d3e0af7228308a27d23572be0ec6406176f03f45b20dda114c89bc` |
 | `research/build_modern_deltanet_confirmation_bundle.py` | 33,357 | `7f294dff03340f996f6a16460ecf65dabda0c35f118ee08869773e7a5b51af05` |
 | `research/modern_deltanet_confirmation_config.json` | 19,363 | `12ba10b383ae0baa6a65e5243619e7b3b3e031bb5d06a43809a1aa727bc6d1e0` |
-| `tests/test_modern_deltanet_confirmation.py` | 113,804 | `e018076f5ba9cc9554c4bc7bf2f159a29db926126643ebe85c21a3b9d5f8b31d` |
+| `tests/test_modern_deltanet_confirmation.py` | 136,803 | `d605c2f77db040baf071347c933d1c2846048809066a9e3eb88108d54f4b4e09` |
 
 Config canonical JSON SHA-256 (`json.dumps(cfg, sort_keys=True,
 separators=(",", ":"))` UTF-8):
@@ -379,8 +420,8 @@ Deterministic isolated bundle built from `research/modern_deltanet_confirmation_
 by `research/build_modern_deltanet_confirmation_bundle.py`:
 
 - Tar: `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_bundle.tar`
-  - size **256,192 bytes**, SHA-256
-    `95057891d909278250dc0917c5a70264a835852c254d88b6f6919632079d1797`
+  - size **258,855 bytes**, SHA-256
+    `2e883e98fbf0efb4e55bc782380a2b08fccb62f035fe7d985175d27a375a94f8`
   - deterministic: sorted tar entries, normalized tar metadata (mtime 0,
     uid/gid 0, fixed modes), gzip mtime 0, no build timestamp inside
     `pins.json`/config; rebuilds are byte-identical while bundled bytes are
@@ -388,7 +429,7 @@ by `research/build_modern_deltanet_confirmation_bundle.py`:
 - Bundle dir: `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_bundle`
 - Build metadata JSON (with full per-file manifest): `C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_build_meta.json`
 - `pins.json` inside bundle: 23,662 bytes, SHA-256
-  `07b23de899ffc49d133ae66e70e07d3533ac58f22e4ea709d4d1aa6fc9feb078`;
+  `598864c74976e2176a9ffd322d47b777465863abdbf3ff6f2f41ccb43bb09923`;
   **30 pinned files** (plus `pins.json` itself = 31 files in bundle):
   - 20 arm source files (10 per arm) with `source_commit`,
     `source_blob_sha1`, `source_sha256_lf` pins;
@@ -458,18 +499,28 @@ PYTHONPATH=.:src python research/build_modern_deltanet_confirmation_bundle.py \
   --out "$TEMP/opencode/modern_deltanet_confirmation_bundle" \
   --tar "$TEMP/opencode/modern_deltanet_confirmation_bundle.tar" \
   --meta-out "$TEMP/opencode/modern_deltanet_confirmation_build_meta.json"
-# Expected: 256,192 bytes, SHA-256
-# 95057891d909278250dc0917c5a70264a835852c254d88b6f6919632079d1797
+# Expected: 258,855 bytes, SHA-256
+# 2e883e98fbf0efb4e55bc782380a2b08fccb62f035fe7d985175d27a375a94f8
 
-# 2) Create ONE 1x RTX 4090 Lium pod (Pytorch/CUDA template, TTL 11 h, spend
-#    cap $3.00), upload/extract the tar into /workspace/moderndeltanet_conf,
-#    then on the pod:
+# 2) Create ONE 1x RTX 4090 Lium pod named atomzero-moderndeltanetconf
+#    (Pytorch/CUDA template, TTL 11 h, spend cap $3.00), upload/extract the
+#    tar into /workspace/moderndeltanet_conf, then on the pod:
 bash /workspace/moderndeltanet_conf/start_moderndeltanetconf.sh
 python /workspace/moderndeltanet_conf/status_moderndeltanetconf.py \
   --workspace /workspace/moderndeltanet_conf
 
-# 3) Record `lium ps --json` pod info to
-#    $TEMP/opencode/lium_moderndeltanet_conf.json and start the local watcher:
+# 3) Save a SINGLE-pod info JSON for the watched pod (never a raw multi-pod
+#    `lium ps --json` capture): query the exact pod by name/huid, or extract
+#    the exact named pod into a {"pod": <pod>} wrapper. Accepted shapes: one
+#    pod object, {"pod": <pod>}, or a one-element JSON list; multi-pod lists
+#    and corrupt/partial info fail with exit 2 and failed JSON.
+lium ps atomzero-moderndeltanetconf --json \
+  > "$TEMP/opencode/lium_moderndeltanet_conf.json"
+#    Equivalent wrapper extraction from a raw `lium ps --json` listing:
+python -c "import json,subprocess; pods=json.loads(subprocess.check_output(['lium','ps','--json'])); m=[p for p in pods if p.get('name')=='atomzero-moderndeltanetconf']; assert len(m)==1, 'need exactly one named pod'; json.dump({'pod':m[0]}, open(r'$TEMP/opencode/lium_moderndeltanet_conf.json','w'))"
+#    The watcher removes the watched pod by its exact stable huid via
+#    `lium rm --name-only <huid> -y` and verifies absence with
+#    `lium ps --json` exact id/huid/name equality (no table/substring checks).
 PYTHONPATH=.:src python research/modern_deltanet_confirmation_watch.py \
   --pod-info "$TEMP/opencode/lium_moderndeltanet_conf.json" \
   --out-dir "$TEMP/opencode"
@@ -482,9 +533,10 @@ PYTHONPATH=.:src python research/modern_deltanet_confirmation_aggregate.py \
 ```
 
 The watcher destroys the pod immediately after verified artifact download
-(including `lium ps` absence check) and writes `moderndeltanet_conf_watch_done.json`
-only after aggregate rc=0 with a valid PASS/FAIL summary; partial/failed/
-timeout runs produce failed JSON and no done JSON.
+(including exact-identity `lium ps --json` absence check) and writes
+`moderndeltanet_conf_watch_done.json` only after aggregate rc=0 with a valid
+PASS/FAIL summary; partial/failed/timeout runs produce failed JSON and no done
+JSON.
 
 **Archive plan (not executed):** after a completed run and audit, archive the
 frozen config, prereg doc, bundle tar/build metadata, watch log, done/failed

@@ -24,7 +24,10 @@ when run.json + eval.json validate AND the final checkpoint step/seen/params/
 config match, --resume on intermediate checkpoints on identical frozen flags,
 fail-closed pin/config/CLI/param checks, and records training wall time, tok/s
 and peak memory (external nvidia-smi GPU sampling + /proc child RSS sampling)
-in every run.json.
+in every run.json. Every run/eval artifact is re-validated fail-closed before
+``state=done`` is written; any final validation problem records
+``state=failed`` with the problems and exits 2. ``--preflight-only`` is
+side-effect-free (no artifacts dir/log/status/bytecode writes).
 """
 from __future__ import annotations
 
@@ -42,6 +45,9 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
+
+if __name__ == "__main__":  # keep preflight-only side-effect-free (no .pyc)
+    sys.dont_write_bytecode = True
 
 try:  # imported as ``research.modern_deltanet_confirmation_runner`` or script
     from research.modern_deltanet_confirmation_schema import (
@@ -107,9 +113,11 @@ def now_utc() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
-def log(msg: str, logfile: Path) -> None:
+def log(msg: str, logfile: Path | None) -> None:
     line = f"[{now_utc()}] {msg}"
     print(line, flush=True)
+    if logfile is None:
+        return
     logfile.parent.mkdir(parents=True, exist_ok=True)
     with logfile.open("a", encoding="utf-8") as fh:
         fh.write(line + "\n")
@@ -247,7 +255,7 @@ def verify_corpus(path: Path, cfg: dict, logfile: Path) -> dict:
 
 
 def verify_bundle_pins(wt: Path, cfg: dict, cfg_path: Path,
-                       logfile: Path) -> list[str]:
+                       logfile: Path | None) -> list[str]:
     """Fail-closed check of pins.json against every bundled file."""
     problems: list[str] = []
     pins_path = wt / "pins.json"
@@ -451,8 +459,8 @@ def check_cli_flags_supported(arm_dir: Path, env: dict, arm_name: str,
     return problems
 
 
-def preflight_arms(wt: Path, cfg: dict, logfile: Path) -> tuple[list[str],
-                                                                dict]:
+def preflight_arms(wt: Path, cfg: dict, logfile: Path | None
+                   ) -> tuple[list[str], dict]:
     """Fail-closed arm preflight: files, compile, CLI --help acceptance."""
     problems: list[str] = []
     report: dict = {}
@@ -470,6 +478,7 @@ def preflight_arms(wt: Path, cfg: dict, logfile: Path) -> tuple[list[str],
         env["PYTHONPATH"] = os.pathsep.join([
             str(arm_dir), str(arm_dir / "src"), env.get("PYTHONPATH", "")])
         env["PYTHONIOENCODING"] = "utf-8"
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         cli_problems: list[str] = []
         if cfg.get("runner", {}).get("preflight_check_cli_help", True):
             cli_problems = check_cli_flags_supported(
@@ -688,6 +697,24 @@ def checkpoint_matches_expected(cfg: dict, arm_name: str, info: dict | None,
     return True
 
 
+def validate_final_artifacts(cfg: dict, runs: list[tuple[str, int]],
+                             artifacts: Path
+                             ) -> tuple[list[str], dict[str, list[str]]]:
+    """Re-validate all final run/eval artifacts fail-closed before state=done."""
+    problems: list[str] = []
+    per_run: dict[str, list[str]] = {}
+    for arm_name, seed in runs:
+        run_id = run_id_for(arm_name, seed)
+        rec = validate_run_artifacts(cfg, arm_name, seed,
+                                     artifacts / run_id)
+        if not rec.get("valid"):
+            run_problems = list(rec.get("problems") or
+                                [f"{run_id}: invalid artifacts"])
+            per_run[run_id] = run_problems
+            problems.extend(run_problems)
+    return problems, per_run
+
+
 def _atomic_write_json(path: Path, obj: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, ensure_ascii=True, indent=2,
@@ -793,10 +820,8 @@ def main(argv=None) -> int:
     wt = (Path(args.workspace) if args.workspace
           else Path(cfg.get("runner", {}).get("workspace", ""))).resolve()
     artifacts = wt / "artifacts"
-    artifacts.mkdir(parents=True, exist_ok=True)
     status_path = wt / "status.json"
     runner_log = artifacts / "runner.log"
-    _STATUS_FIXED.clear()
 
     if args.preflight_only:
         problems: list[str] = []
@@ -805,12 +830,12 @@ def main(argv=None) -> int:
             p for p in frozen_config_problems(cfg, raw_bytes)
             if p not in cfg_problems)
         problems.extend(cfg_problems)
-        pin_problems = verify_bundle_pins(wt, cfg, cfg_path, runner_log) \
+        pin_problems = verify_bundle_pins(wt, cfg, cfg_path, None) \
             if not cfg_problems else []
         problems.extend(pin_problems)
         arm_problems, arm_report = ([], {})
         if not cfg_problems:
-            arm_problems, arm_report = preflight_arms(wt, cfg, runner_log)
+            arm_problems, arm_report = preflight_arms(wt, cfg, None)
             problems.extend(arm_problems)
         ev_cfg = cfg.get("eval") if isinstance(cfg.get("eval"), dict) else {}
         tokenizer_rel = ev_cfg.get("tokenizer")
@@ -837,6 +862,9 @@ def main(argv=None) -> int:
         }
         print(json.dumps(report, indent=2, sort_keys=True))
         return 0 if not problems else 1
+
+    artifacts.mkdir(parents=True, exist_ok=True)
+    _STATUS_FIXED.clear()
 
     def fail(stage: str, msg: str) -> int:
         log(f"{stage} failed: {msg}", runner_log)
@@ -1374,7 +1402,22 @@ def main(argv=None) -> int:
                      architecture_config=eval_entry.get("config"),
                      config_matches_expected=True)
 
-    all_ok = (not failed) and len(completed_runs) == total_runs
+    expected_run_ids = [run_id_for(arm_name, seed)
+                        for arm_name, seed in runs]
+    final_validation_problems, invalid_final = validate_final_artifacts(
+        cfg, runs, artifacts)
+    if completed_runs != expected_run_ids and not final_validation_problems:
+        final_validation_problems.append(
+            "completed_runs does not equal the expected 6 run ids in order")
+    for rid, run_problems in invalid_final.items():
+        if rid not in failed:
+            failed[rid] = {
+                "stage": "final_validation",
+                "error": "; ".join(run_problems)[:1000],
+                "problems": run_problems,
+            }
+    all_ok = (not failed and len(completed_runs) == total_runs
+              and not final_validation_problems)
     pod_summary = {
         "harness": EXPECTED_HARNESS,
         "name": cfg.get("name"),
@@ -1388,6 +1431,7 @@ def main(argv=None) -> int:
         "corpus_meta": corpus_meta,
         "completed_runs": completed_runs,
         "failed": failed,
+        "final_validation_problems": final_validation_problems,
         "runs_meta": runs_meta,
         "runs": {
             run_id_for(arm_name, seed): {
@@ -1410,6 +1454,7 @@ def main(argv=None) -> int:
         total_runs=total_runs, step=steps, tokens=tokens,
         completed_runs=completed_runs, failed=failed,
         error=None if all_ok else "one or more runs failed",
+        final_validation_problems=final_validation_problems,
         summary=str(artifacts / "pod_summary.json"),
     )
     log("ALL RUNS COMPLETE" if all_ok

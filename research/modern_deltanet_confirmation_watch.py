@@ -8,18 +8,25 @@ runs (``modern`` and ``modern_deltanet`` for seeds 20270102-20270104) complete
 and no failures, verifies every expected remote run.json/eval.json/checkpoint/
 train+eval log exists, downloads the artifacts tar via scp (excluding large
 checkpoint weights ``artifacts/*/ckpt/model*.pt`` to keep the download small;
-checkpoints stay on the pod until download + validation complete), extracts and
-hashes a manifest, validates all 6 run/eval pairs fail-closed locally, removes
-the pod with ``lium rm`` retries and verifies absence via ``lium ps`` (lium may
-return rc=1 after a successful removal while printing ``Removed ...``), runs
-the local aggregate/gate, and writes done/failed JSON plus a log.
+checkpoints stay on the pod until download + validation complete), extracts
+safely (rejecting traversal/absolute paths, links and devices) and hashes a
+manifest, validates all 6 run/eval pairs fail-closed locally, removes the pod
+with ``lium rm --name-only <huid> -y`` retries (stable exact huids target) and
+verifies absence via machine-readable ``lium ps --json`` by exact equality on
+watched id/huid/name fields (never table text/substrings; nonzero rc, timeout,
+empty or malformed JSON is NOT removed; lium may return rc=1 after a successful
+removal while printing ``Removed ...``), runs the local aggregate/gate, and
+writes done/failed JSON plus a log.
 
 Fail-closed behavior:
 - stale done/failed/summary/manifest/aggregate-log files are unlinked at start
   and stale done/summary are cleared before any failure result;
-- missing pod info -> failed JSON, exit 2;
-- status ``state=failed`` -> best-effort diagnostics collection, pod removal,
-  failed JSON, exit 1;
+- missing pod info -> failed JSON, exit 2; corrupt/partial/multi-pod pod info
+  JSON -> failed JSON, exit 2 without traceback;
+- pod absence verification requires rc=0 valid JSON list with no exact
+  id/huid/name match; errors/empty/malformed JSON never mark removed_verified;
+- status ``state=failed`` -> best-effort diagnostics collection (excluding
+  checkpoints), pod removal, failed JSON, exit 1;
 - driver dead while incomplete -> best-effort diagnostics collection, pod
   removal, failed JSON, exit 1;
 - timeout -> pod removal, failed JSON, exit 1;
@@ -39,6 +46,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -132,26 +140,69 @@ def run(cmd: list[str], timeout: int = 120) -> subprocess.CompletedProcess:
     )
 
 
-def load_info(path: Path) -> tuple[str, int, str, str]:
+def load_info(path: Path) -> tuple[str, int, str, str, str]:
+    """Load a SINGLE-pod info JSON fail-closed.
+
+    Accepted shapes: a single pod object, ``{"pod": <pod>}``, or a
+    one-element list ``[<pod>]``. Multi-pod lists are rejected outright (no
+    arbitrary selection). Returns ``(ip, port, pod_id, name, huid)`` and
+    requires exact non-empty id/huid/name/ip and ssh port 22.
+    """
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if isinstance(data, dict) and isinstance(data.get("pod"), dict):
+    if isinstance(data, dict) and "pod" in data:
         pod = data["pod"]
+        if not isinstance(pod, dict):
+            raise ValueError(
+                f"pod info wrapper 'pod' must be a JSON object in {path}")
     elif isinstance(data, list):
+        if len(data) != 1:
+            raise ValueError(
+                f"pod info JSON list must contain exactly 1 pod, got "
+                f"{len(data)} in {path}; save a single-pod info JSON (e.g. "
+                f"`lium ps <pod-name> --json` or a {{'pod': <pod>}} wrapper), "
+                f"never a raw multi-pod capture")
         pod = data[0]
+        if not isinstance(pod, dict):
+            raise ValueError(
+                f"pod info list entry must be a JSON object in {path}")
     elif isinstance(data, dict):
         pod = data
     else:
         raise ValueError(f"unrecognized pod info JSON in {path}")
-    pod_id = str(pod["id"])
-    ip = str(pod["ip"])
-    ports = pod.get("ports") or {}
-    port = ports.get("22") or ports.get(22)
-    if isinstance(port, dict):
-        port = port.get("host") or port.get("port")
+
+    def required_str(key: str) -> str:
+        value = pod.get(key)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(
+                f"pod info missing/invalid string field {key!r} in {path}")
+        return value
+
+    pod_id = required_str("id")
+    huid = required_str("huid")
+    name = required_str("name")
+    ip = required_str("ip")
+    ports = pod.get("ports")
+    if not isinstance(ports, dict):
+        raise ValueError(f"pod info missing/invalid 'ports' object in {path}")
+    port = ports.get("22")
     if port is None:
+        port = ports.get(22)
+    if isinstance(port, dict):
+        inner = port
+        port = inner.get("host")
+        if port is None:
+            port = inner.get("port")
+    if port is None or isinstance(port, bool):
         raise ValueError(f"no ssh port 22 in pod info {path}")
-    name = str(pod.get("name") or "atomzero-moderndeltanetconf")
-    return ip, int(port), pod_id, name
+    try:
+        port_int = int(port)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"invalid ssh port 22 {port!r} in pod info {path}") from exc
+    if not 1 <= port_int <= 65535:
+        raise ValueError(
+            f"ssh port 22 out of range ({port_int}) in pod info {path}")
+    return ip, port_int, pod_id, name, huid
 
 
 def ssh_cmd(key: str, ip: str, port: int, kh: str, remote: str) -> list[str]:
@@ -175,19 +226,81 @@ def scp_cmd(key: str, ip: str, port: int, kh: str,
     ]
 
 
-def pod_status(lium_bin: str) -> str:
+def parse_pods_json(raw: str) -> list[dict]:
+    """Parse machine-readable ``lium ps --json`` stdout fail-closed.
+
+    Requires a non-empty JSON list of pod record objects, each carrying string
+    identity fields id/huid/name. Table text, folded names, empty output, and
+    arbitrary JSON shapes are rejected.
+    """
+    text = raw if isinstance(raw, str) else ""
+    if not text.strip():
+        raise ValueError("empty lium ps --json stdout")
+    data = json.loads(text)
+    if not isinstance(data, list):
+        raise ValueError(
+            f"expected JSON list from lium ps --json, got "
+            f"{type(data).__name__}")
+    records: list[dict] = []
+    for idx, rec in enumerate(data):
+        if not isinstance(rec, dict):
+            raise ValueError(f"pod record[{idx}] is not a JSON object")
+        for key in ("id", "huid", "name"):
+            if key not in rec or not isinstance(rec[key], str):
+                raise ValueError(
+                    f"pod record[{idx}] missing string identity field {key!r}")
+        records.append(rec)
+    return records
+
+
+def pod_status(lium_bin: str, timeout: int = 30
+               ) -> tuple[list[dict] | None, str]:
+    """Query ``lium ps --json`` fail-closed.
+
+    Returns ``(pods, diagnostic)``; ``pods`` is None on any nonzero returncode,
+    exception, timeout, empty stdout or malformed/invalid JSON. Never falls
+    back to table text or substring matching.
+    """
     try:
-        r = run([lium_bin, "ps"], timeout=30)
-        return r.stdout + r.stderr
+        r = run([lium_bin, "ps", "--json"], timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, f"lium ps --json timeout after {timeout}s"
     except Exception as exc:  # noqa: BLE001
-        return f"lium ps error: {exc!r}"
+        return None, f"lium ps --json error: {exc!r}"
+    stdout = r.stdout or ""
+    stderr = r.stderr or ""
+    diag = (f"rc={r.returncode} stdout={stdout.strip()[:2000]!r} "
+            f"stderr={stderr.strip()[:500]!r}")
+    if r.returncode != 0:
+        return None, f"lium ps --json nonzero rc={r.returncode}: {diag}"
+    try:
+        pods = parse_pods_json(stdout)
+    except Exception as exc:  # noqa: BLE001
+        return None, f"lium ps --json invalid: {exc!r}; {diag}"
+    return pods, diag
 
 
-def pod_absent_from_ps(ps_text: str, name: str, pod_id: str) -> bool:
-    text = ps_text or ""
-    if text.startswith("lium ps error"):
+def pod_absent_from_ps(pods, name: str, pod_id: str, huid: str) -> bool:
+    """True ONLY for a parsed JSON pod list with no exact identity match.
+
+    Identity comparison is exact equality on id/huid/name (never substring).
+    Any non-list, malformed record, or missing watched identity is NOT absent.
+    """
+    if not isinstance(pods, list):
         return False
-    return (name not in text) and (pod_id not in text)
+    if not all(isinstance(x, str) and x.strip()
+               for x in (name, pod_id, huid)):
+        return False
+    for rec in pods:
+        if not isinstance(rec, dict):
+            return False
+        for key in ("id", "huid", "name"):
+            if key not in rec or not isinstance(rec[key], str):
+                return False
+        if (rec.get("id") == pod_id or rec.get("huid") == huid
+                or rec.get("name") == name):
+            return False
+    return True
 
 
 def build_remote_tar_command(remote_root: str, remote_tar: str) -> str:
@@ -208,7 +321,8 @@ def build_remote_tar_command(remote_root: str, remote_tar: str) -> str:
 def build_diagnostics_tar_command(remote_root: str,
                                   diag_tar: str) -> str:
     return (
-        f"tar -czf {diag_tar} --ignore-failed-read -C {remote_root} "
+        f"tar -czf {diag_tar} --ignore-failed-read "
+        f"--exclude='artifacts/*/ckpt/model*.pt' -C {remote_root} "
         f"artifacts status.json runner.out driver.pid "
         f"research/{CONFIG_FILENAME} "
         f"research/{RUNNER_FILENAME} "
@@ -217,6 +331,59 @@ def build_diagnostics_tar_command(remote_root: str,
         f"research/{WATCH_FILENAME} "
         f"research/{SHARED_SCHEMA_FILENAME} pins.json"
     )
+
+
+def safe_extract_tar(tar_path: Path, dest_dir: Path) -> list[Path]:
+    """Extract only safe regular files/dirs; reject traversal, links, devices.
+
+    Rejects absolute paths, drive/ADS names, any ``..`` path component, and
+    symlink/hardlink/device/fifo/other special members. Returns extracted
+    regular file paths.
+    """
+    dest_root = Path(dest_dir).resolve()
+    dest_root.mkdir(parents=True, exist_ok=True)
+    extracted: list[Path] = []
+    with tarfile.open(tar_path, "r:gz") as tf:
+        for member in tf.getmembers():
+            name = member.name
+            if not isinstance(name, str) or not name or "\x00" in name:
+                raise ValueError(f"unsafe tar member name {name!r}")
+            if name.startswith(("/", "\\")) or re.match(r"^[A-Za-z]:", name):
+                raise ValueError(
+                    f"absolute tar member path rejected: {name!r}")
+            parts = [p for p in re.split(r"[\\/]+", name)
+                     if p not in ("", ".")]
+            if not parts or any(p == ".." for p in parts):
+                raise ValueError(
+                    f"path traversal tar member rejected: {name!r}")
+            if any(":" in p for p in parts):
+                raise ValueError(
+                    f"drive/stream tar member rejected: {name!r}")
+            if member.issym() or member.islnk() or member.isdev():
+                raise ValueError(
+                    f"link/device tar member rejected: {name!r} "
+                    f"type={member.type!r}")
+            if not (member.isreg() or member.isdir()):
+                raise ValueError(
+                    f"unsupported tar member type rejected: {name!r} "
+                    f"type={member.type!r}")
+            target = dest_root.joinpath(*parts)
+            try:
+                target.resolve().relative_to(dest_root)
+            except Exception as exc:  # noqa: BLE001
+                raise ValueError(
+                    f"tar member escapes destination: {name!r}") from exc
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            src_fh = tf.extractfile(member)
+            if src_fh is None:
+                raise ValueError(f"cannot read tar member {name!r}")
+            with src_fh, target.open("wb") as out_fh:
+                shutil.copyfileobj(src_fh, out_fh)
+            extracted.append(target)
+    return extracted
 
 
 def build_remote_required_files_command(remote_root: str) -> str:
@@ -450,7 +617,8 @@ def parse_args(argv=None) -> argparse.Namespace:
         "--pod-info",
         default=env.get("MODERNDELTANET_CONF_POD_INFO",
                         str(tmp / DEFAULT_POD_INFO_NAME)),
-        help="JSON file from `lium ps --json`/pod info "
+        help="single-pod JSON file: one pod object, {pod: <pod>} wrapper, or "
+             "one-element list from `lium ps <pod> --json` "
              f"(default: <tmp>/{DEFAULT_POD_INFO_NAME})")
     ap.add_argument(
         "--out-dir",
@@ -532,7 +700,18 @@ def main(argv=None) -> int:
         log(f"pod info not found: {pod_info}")
         return 2
 
-    ip, port, pod_id, name = load_info(pod_info)
+    try:
+        ip, port, pod_id, name, huid = load_info(pod_info)
+    except Exception as exc:  # noqa: BLE001
+        for stale in (done_path, fail_path, summary_path):
+            _unlink_if_exists(stale, log)
+        _atomic_write_json(fail_path, {
+            "ts": now_utc(), "harness": EXPECTED_HARNESS,
+            "reason": "pod_info_invalid", "detail": repr(exc),
+            "pod": None, "ip": None,
+        })
+        log(f"pod info invalid: {pod_info}: {exc!r}")
+        return 2
     kh = str(Path(args.known_hosts_dir).expanduser() / pod_id)
     key = str(Path(args.ssh_key).expanduser())
     remote_root = args.remote_root.rstrip("/")
@@ -556,32 +735,37 @@ def main(argv=None) -> int:
             return True
         for attempt in range(1, 4):
             try:
-                rr = run([args.lium_bin, "rm", name, "-y"], timeout=60)
+                rr = run([args.lium_bin, "rm", "--name-only", huid, "-y"],
+                         timeout=60)
                 out = (rr.stdout + rr.stderr).strip()
                 pod_state["rm_attempts"].append(
                     {"reason": reason, "attempt": attempt,
+                     "target": huid,
                      "returncode": rr.returncode, "output": out[:300]})
-                log(f"lium rm ({reason}) attempt={attempt} rc={rr.returncode} "
-                    f"out={out[:200]}")
+                log(f"lium rm ({reason}) attempt={attempt} target={huid} "
+                    f"rc={rr.returncode} out={out[:200]}")
                 if rr.returncode == 0 or "removed" in out.lower():
                     break
             except subprocess.TimeoutExpired:
                 pod_state["rm_attempts"].append(
                     {"reason": reason, "attempt": attempt,
-                     "returncode": None, "output": "timeout"})
-                log(f"lium rm ({reason}) attempt={attempt} timeout")
+                     "target": huid, "returncode": None, "output": "timeout"})
+                log(f"lium rm ({reason}) attempt={attempt} target={huid} "
+                    f"timeout")
             except Exception as exc:  # noqa: BLE001
                 pod_state["rm_attempts"].append(
                     {"reason": reason, "attempt": attempt,
-                     "returncode": None, "output": repr(exc)})
-                log(f"lium rm ({reason}) attempt={attempt} error {exc!r}")
+                     "target": huid, "returncode": None,
+                     "output": repr(exc)})
+                log(f"lium rm ({reason}) attempt={attempt} target={huid} "
+                    f"error {exc!r}")
             time.sleep(0.5 * attempt)
         for attempt in range(1, 4):
-            ps = pod_status(args.lium_bin)
-            log_pod_ps(ps)
-            if pod_absent_from_ps(ps, name, pod_id):
+            pods, ps_diag = pod_status(args.lium_bin)
+            log_pod_ps(ps_diag)
+            if pod_absent_from_ps(pods, name, pod_id, huid):
                 pod_state["removed_verified"] = True
-                log(f"pod absence verified via lium ps ({reason})")
+                log(f"pod absence verified via lium ps --json ({reason})")
                 return True
             time.sleep(0.5 * attempt)
         log(f"pod removal NOT verified ({reason})")
@@ -609,8 +793,7 @@ def main(argv=None) -> int:
             if diag_dir.exists():
                 shutil.rmtree(diag_dir)
             diag_dir.mkdir(parents=True)
-            with tarfile.open(diag_tar, "r:gz") as tf:
-                tf.extractall(diag_dir)
+            safe_extract_tar(diag_tar, diag_dir)
             files = sorted(p for p in diag_dir.rglob("*") if p.is_file())
             log(f"diagnostics collected ({reason}) files={len(files)} "
                 f"bytes={sum(p.stat().st_size for p in files)}")
@@ -624,7 +807,7 @@ def main(argv=None) -> int:
         msg = {
             "ts": now_utc(), "harness": EXPECTED_HARNESS,
             "reason": reason, "detail": detail,
-            "pod": name, "ip": ip,
+            "pod": name, "pod_id": pod_id, "pod_huid": huid, "ip": ip,
             "pod_removed_attempted": pod_state["removed_attempted"],
             "pod_removed_verified": pod_state["removed_verified"],
             "pod_ps": pod_state["ps"],
@@ -636,7 +819,7 @@ def main(argv=None) -> int:
         return 1
 
     log(f"WATCH_START harness={EXPECTED_HARNESS} name={EXPECTED_NAME} "
-        f"pod={name} id={pod_id} ip={ip} port={port} "
+        f"pod={name} id={pod_id} huid={huid} ip={ip} port={port} "
         f"out_dir={out_dir} remote_root={remote_root} "
         f"expected_runs={list(EXPECTED_RUN_IDS)}")
 
@@ -789,8 +972,7 @@ def main(argv=None) -> int:
         if art_dir.exists():
             shutil.rmtree(art_dir)
         art_dir.mkdir(parents=True)
-        with tarfile.open(art_tar, "r:gz") as tf:
-            tf.extractall(art_dir)
+        safe_extract_tar(art_tar, art_dir)
         files = sorted(p for p in art_dir.rglob("*") if p.is_file())
         recs = [{
             "path": p.relative_to(art_dir).as_posix(),
@@ -905,6 +1087,8 @@ def main(argv=None) -> int:
         "comparator_arm": summary_obj.get("comparator_arm"),
         "candidate_arm": summary_obj.get("candidate_arm"),
         "pod": name,
+        "pod_id": pod_id,
+        "pod_huid": huid,
         "ip": ip,
         "artifact_files": len(recs),
         "artifact_bytes": sum(x["bytes"] for x in recs),

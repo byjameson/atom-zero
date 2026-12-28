@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from pathlib import Path
 
 try:  # imported as ``research.modern_deltanet_confirmation_schema`` or script
@@ -1075,6 +1074,48 @@ def _validate_eval_config(entry_config, arm_name: str, cfg: dict,
                 problems.append(f"{prefix}.{flag} must be false/absent")
 
 
+def _validate_eval_metrics(entry: dict, run_id: str,
+                           problems: list[str]
+                           ) -> tuple[float | None, str | None,
+                                      float | None, float | None]:
+    """Validate literal eval metrics: key ``loss`` only, finite positive ppl,
+    finite non-negative bpb (aliases such as val_loss/nll are rejected)."""
+    loss = None
+    eval_key = None
+    if "loss" not in entry:
+        problems.append(f"{run_id}: eval.json missing literal 'loss' metric")
+    else:
+        loss_val = entry.get("loss")
+        if not finite_number(loss_val):
+            problems.append(
+                f"{run_id}: invalid eval literal 'loss' {loss_val!r}")
+        elif float(loss_val) <= 0:
+            problems.append(
+                f"{run_id}: eval loss must be > 0, got {loss_val!r}")
+        else:
+            loss = float(loss_val)
+            eval_key = "loss"
+    ppl = None
+    if "ppl" not in entry:
+        problems.append(f"{run_id}: eval.json missing ppl")
+    else:
+        ppl_val = entry.get("ppl")
+        if not finite_number(ppl_val) or float(ppl_val) <= 0:
+            problems.append(f"{run_id}: invalid eval ppl {ppl_val!r}")
+        else:
+            ppl = float(ppl_val)
+    bpb = None
+    if "bpb" not in entry:
+        problems.append(f"{run_id}: eval.json missing bpb")
+    else:
+        bpb_val = entry.get("bpb")
+        if not finite_number(bpb_val) or float(bpb_val) < 0:
+            problems.append(f"{run_id}: invalid eval bpb {bpb_val!r}")
+        else:
+            bpb = float(bpb_val)
+    return loss, eval_key, ppl, bpb
+
+
 def validate_eval_report(cfg: dict, arm_name: str, seed: int,
                          eval_obj) -> tuple[dict | None, float | None,
                                             list[str]]:
@@ -1106,16 +1147,8 @@ def validate_eval_report(cfg: dict, arm_name: str, seed: int,
     if not isinstance(entry, dict):
         problems.append(f"{run_id}: eval entry must be a JSON object")
         return None, None, problems
-    loss, _ = find_metric(entry)
-    if loss is None:
-        problems.append(f"{run_id}: eval.json has no scalar loss")
-        loss = None
-    elif not math.isfinite(loss):
-        problems.append(f"{run_id}: non-finite eval loss {loss!r}")
-        loss = None
-    elif loss <= 0:
-        problems.append(f"{run_id}: eval loss must be > 0, got {loss!r}")
-        loss = None
+    loss, _eval_key, _ppl, _bpb = _validate_eval_metrics(
+        entry, run_id, problems)
     for key in ("windows", "seq", "params", "step", "seen"):
         if key not in entry:
             problems.append(f"{run_id}: eval.json missing {key}")
@@ -1136,10 +1169,6 @@ def validate_eval_report(cfg: dict, arm_name: str, seed: int,
         problems.append(
             f"{run_id}: eval params={entry.get('params')!r} "
             f"expected {expected_params}")
-    for key, check in (("ppl", lambda v: finite_number(v) and float(v) > 0),
-                       ("bpb", lambda v: finite_number(v) and float(v) >= 0)):
-        if key in entry and not check(entry.get(key)):
-            problems.append(f"{run_id}: invalid eval {key} {entry.get(key)!r}")
     _validate_eval_config(entry.get("config"), arm_name, cfg, problems)
     return entry, loss, problems
 
@@ -1220,15 +1249,8 @@ def validate_run_artifacts(cfg: dict, arm_name: str, seed: int,
     run_params = None
 
     if isinstance(eval_entry, dict):
-        loss, eval_key = find_metric(eval_entry)
-        if loss is None:
-            problems.append(f"{run_id}: eval.json has no scalar loss")
-        elif not math.isfinite(loss):
-            problems.append(f"{run_id}: non-finite eval loss {loss!r}")
-            loss = None
-        elif loss <= 0:
-            problems.append(f"{run_id}: eval loss must be > 0, got {loss!r}")
-            loss = None
+        loss, eval_key, ppl, bpb = _validate_eval_metrics(
+            eval_entry, run_id, problems)
         for key in ("windows", "seq", "params", "step", "seen"):
             if key not in eval_entry:
                 problems.append(f"{run_id}: eval.json missing {key}")
@@ -1254,18 +1276,6 @@ def validate_run_artifacts(cfg: dict, arm_name: str, seed: int,
                 f"expected {expected_params}")
         else:
             params = int(eval_entry["params"])
-        if "ppl" in eval_entry:
-            ppl_val = eval_entry.get("ppl")
-            if not finite_number(ppl_val) or float(ppl_val) <= 0:
-                problems.append(f"{run_id}: invalid eval ppl {ppl_val!r}")
-            else:
-                ppl = float(ppl_val)
-        if "bpb" in eval_entry:
-            bpb_val = eval_entry.get("bpb")
-            if not finite_number(bpb_val) or float(bpb_val) < 0:
-                problems.append(f"{run_id}: invalid eval bpb {bpb_val!r}")
-            else:
-                bpb = float(bpb_val)
         _validate_eval_config(eval_entry.get("config"), arm_name, cfg,
                               problems)
 
@@ -1333,19 +1343,17 @@ def validate_run_artifacts(cfg: dict, arm_name: str, seed: int,
         else:
             peak_mem = float(pm)
         pg = run.get("peak_gpu_memory_mib")
-        if pg is not None:
-            if not finite_number(pg) or float(pg) < 0:
-                problems.append(
-                    f"{run_id}: invalid peak_gpu_memory_mib {pg!r}")
-            else:
-                peak_gpu = float(pg)
+        if not finite_number(pg) or float(pg) < 0:
+            problems.append(
+                f"{run_id}: missing or invalid peak_gpu_memory_mib {pg!r}")
+        else:
+            peak_gpu = float(pg)
         pr = run.get("peak_rss_mb")
-        if pr is not None:
-            if not finite_number(pr) or float(pr) < 0:
-                problems.append(
-                    f"{run_id}: invalid peak_rss_mb {pr!r}")
-            else:
-                peak_rss = float(pr)
+        if not finite_number(pr) or float(pr) < 0:
+            problems.append(
+                f"{run_id}: missing or invalid peak_rss_mb {pr!r}")
+        else:
+            peak_rss = float(pr)
         _validate_train_cmd(run.get("cmd"), cfg, arm_name, seed, problems)
         _validate_eval_cmd(run.get("eval_cmd"), cfg, arm_name, seed, problems)
         if run.get("model") != arm.get("model"):

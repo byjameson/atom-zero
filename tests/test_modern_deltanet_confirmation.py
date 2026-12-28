@@ -759,6 +759,38 @@ def test_validate_eval_report_fail_closed() -> None:
         cfg, CANDIDATE, 20270102, [dict(entry, config=md_bad)])
     assert p9
 
+    # Strict eval metrics: literal "loss" only; finite ppl/bpb required.
+    alias_val = {k: v for k, v in entry.items() if k != "loss"}
+    alias_val["val_loss"] = 3.10
+    _e, loss_alias, p_val = schema.validate_eval_report(
+        cfg, CANDIDATE, 20270102, [alias_val])
+    assert loss_alias is None
+    assert any("literal 'loss'" in x for x in p_val)
+    alias_nll = {k: v for k, v in entry.items() if k != "loss"}
+    alias_nll["nll"] = 3.10
+    _e, loss_nll, p_nll = schema.validate_eval_report(
+        cfg, CANDIDATE, 20270102, [alias_nll])
+    assert loss_nll is None
+    assert any("literal 'loss'" in x for x in p_nll)
+    no_loss = {k: v for k, v in entry.items() if k != "loss"}
+    _e, loss_missing, p_missing_loss = schema.validate_eval_report(
+        cfg, CANDIDATE, 20270102, [no_loss])
+    assert loss_missing is None
+    assert any("literal 'loss'" in x for x in p_missing_loss)
+    for key in ("ppl", "bpb"):
+        missing_entry = {k: v for k, v in entry.items() if k != key}
+        _e, _l, p_missing = schema.validate_eval_report(
+            cfg, CANDIDATE, 20270102, [missing_entry])
+        assert any(f"missing {key}" in x for x in p_missing), (key, p_missing)
+        null_entry = dict(entry, **{key: None})
+        _e, _l, p_null = schema.validate_eval_report(
+            cfg, CANDIDATE, 20270102, [null_entry])
+        assert any(f"invalid eval {key}" in x for x in p_null), (key, p_null)
+        nan_entry = dict(entry, **{key: float("nan")})
+        _e, _l, p_nan = schema.validate_eval_report(
+            cfg, CANDIDATE, 20270102, [nan_entry])
+        assert any(f"invalid eval {key}" in x for x in p_nan), (key, p_nan)
+
 
 # ---------------------------------------------------------------------------
 # Artifact schema fail-closed cases
@@ -770,10 +802,15 @@ INVALID_CASES = [
     "bad_arm", "bad_seed", "bad_run_index", "bad_tokens", "bad_steps",
     "bad_wall_zero", "bad_wall_neg", "bad_tok_s", "bad_tok_s_mismatch",
     "bad_peak_memory", "bad_peak_gpu_neg", "bad_peak_rss_neg",
+    "bad_peak_gpu_null", "bad_peak_rss_null",
+    "bad_missing_peak_gpu_key", "bad_missing_peak_rss_key",
     "bad_missing_peak_memory_key", "bad_params_run", "bad_params_eval",
     "bad_params_expected_field", "bad_param_delta", "bad_baseline_params",
     "bad_windows", "bad_seq", "bad_seen", "bad_step", "bad_eval_loss_nan",
-    "bad_eval_loss_nonpositive", "bad_eval_list_len", "bad_ppl", "bad_bpb",
+    "bad_eval_loss_nonpositive", "bad_eval_list_len",
+    "bad_eval_metric_alias_val_loss", "bad_eval_metric_alias_nll",
+    "bad_eval_metric_missing_loss", "bad_ppl", "bad_bpb",
+    "bad_ppl_null", "bad_bpb_null", "bad_missing_ppl", "bad_missing_bpb",
     "bad_config_ff", "bad_config_hybrid_layers",
     "bad_config_comparator_flag", "bad_config_candidate_ttt",
     "bad_config_speedrun", "bad_corpus_sha", "bad_corpus_bytes",
@@ -854,6 +891,22 @@ def test_invalid_or_missing_data_fail_closed(case: str,
         wr(run_overrides={"peak_gpu_memory_mib": -1.0})
     elif case == "bad_peak_rss_neg":
         wr(run_overrides={"peak_rss_mb": -1.0})
+    elif case == "bad_peak_gpu_null":
+        wr(run_overrides={"peak_gpu_memory_mib": None})
+    elif case == "bad_peak_rss_null":
+        wr(run_overrides={"peak_rss_mb": None})
+    elif case == "bad_missing_peak_gpu_key":
+        wr()
+        p = artifacts / rid / "run.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj.pop("peak_gpu_memory_mib")
+        p.write_text(json.dumps(obj), encoding="utf-8")
+    elif case == "bad_missing_peak_rss_key":
+        wr()
+        p = artifacts / rid / "run.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj.pop("peak_rss_mb")
+        p.write_text(json.dumps(obj), encoding="utf-8")
     elif case == "bad_missing_peak_memory_key":
         p = artifacts / rid / "run.json"
         obj = json.loads(p.read_text(encoding="utf-8"))
@@ -884,10 +937,46 @@ def test_invalid_or_missing_data_fail_closed(case: str,
         wr(eval_overrides={"loss": 0.0}, run_overrides={"eval_loss": 0.0})
     elif case == "bad_eval_list_len":
         wr(extra_eval_entries=[{"loss": 1.0}])
+    elif case == "bad_eval_metric_alias_val_loss":
+        wr()
+        p = artifacts / rid / "eval.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        entry = obj[0]
+        entry["val_loss"] = entry.pop("loss")
+        p.write_text(json.dumps(obj), encoding="utf-8")
+    elif case == "bad_eval_metric_alias_nll":
+        wr()
+        p = artifacts / rid / "eval.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        entry = obj[0]
+        entry["nll"] = entry.pop("loss")
+        p.write_text(json.dumps(obj), encoding="utf-8")
+    elif case == "bad_eval_metric_missing_loss":
+        wr()
+        p = artifacts / rid / "eval.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj[0].pop("loss")
+        p.write_text(json.dumps(obj), encoding="utf-8")
     elif case == "bad_ppl":
         wr(eval_overrides={"ppl": -1.0})
     elif case == "bad_bpb":
         wr(eval_overrides={"bpb": -0.1})
+    elif case == "bad_ppl_null":
+        wr(eval_overrides={"ppl": None})
+    elif case == "bad_bpb_null":
+        wr(eval_overrides={"bpb": None})
+    elif case == "bad_missing_ppl":
+        wr()
+        p = artifacts / rid / "eval.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj[0].pop("ppl")
+        p.write_text(json.dumps(obj), encoding="utf-8")
+    elif case == "bad_missing_bpb":
+        wr()
+        p = artifacts / rid / "eval.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj[0].pop("bpb")
+        p.write_text(json.dumps(obj), encoding="utf-8")
     elif case == "bad_config_ff":
         ec = eval_config_for(cfg, arm)
         ec["ff"] = 1871
@@ -1668,6 +1757,107 @@ def test_runner_skip_valid_requires_matching_checkpoint(tmp_path: Path,
     assert schema.run_id_for(COMPARATOR, SEEDS[1]) in status2["failed"]
 
 
+@pytest.mark.parametrize("case", ["peak_gpu_null", "ppl_missing", "bpb_null"])
+def test_runner_final_validation_blocks_done_on_invalid_schema(
+        tmp_path: Path, monkeypatch, case: str) -> None:
+    import torch
+
+    cfg, cfg_path, wt = _setup_fake_workspace(tmp_path)
+    invalid_rid = schema.run_id_for(COMPARATOR, SEEDS[0])
+
+    def fake_run_logged(cmd, env, cwd, console_log, on_row=None,
+                        append=True, sample_interval=2.0):
+        if any(str(x).endswith("train_dense_lm.py") for x in cmd):
+            out = Path(cmd[cmd.index("--out") + 1])
+            out.mkdir(parents=True, exist_ok=True)
+            torch.save({"step": 3052, "seen": 400031744}, out / "model.pt")
+            rid = out.parent.name
+            arm = rid.rsplit("_s", 1)[0]
+            peak = {
+                "peak_memory_mib": DEFAULT_PEAK[arm],
+                "peak_gpu_memory_mib": DEFAULT_PEAK[arm] - 500.0,
+                "peak_rss_mb": 3000.0,
+            }
+            if case == "peak_gpu_null" and rid == invalid_rid:
+                peak["peak_gpu_memory_mib"] = None
+            return 0, [{"step": 3052, "tokens": 400031744,
+                        "elapsed_s": DEFAULT_WALLS[arm]}], peak
+        if any(str(x).endswith("eval_pretrain.py") for x in cmd):
+            out = Path(cmd[cmd.index("--out") + 1])
+            rid = out.parent.name
+            arm, seed_s = rid.rsplit("_s", 1)
+            seed = int(seed_s)
+            arm_cfg = cfg["arms"][arm]
+            entry = {
+                "checkpoint": cmd[cmd.index("--checkpoint") + 1],
+                "params": arm_cfg["expected_params"],
+                "config": copy.deepcopy(arm_cfg["expected_config_subset"]),
+                "loss": DEFAULT_LOSSES[(arm, seed)],
+                "ppl": math.exp(min(DEFAULT_LOSSES[(arm, seed)], 20.0)),
+                "bpb": 1.10 if arm == CANDIDATE else 1.20,
+                "tokens": 32768, "bytes": 126114, "windows": 64,
+                "seq": 512, "step": 3052, "seen": 400031744,
+            }
+            if rid == invalid_rid and case == "ppl_missing":
+                entry.pop("ppl")
+            if rid == invalid_rid and case == "bpb_null":
+                entry["bpb"] = None
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps([entry]), encoding="utf-8")
+            peak = {
+                "peak_memory_mib": DEFAULT_PEAK[arm],
+                "peak_gpu_memory_mib": DEFAULT_PEAK[arm] - 500.0,
+                "peak_rss_mb": 3000.0,
+            }
+            return 0, [], peak
+        return 1, [], {}
+
+    def fake_checkpoint_info(path, logfile):
+        if not path.is_file():
+            return None
+        rid = path.parent.parent.name
+        arm = rid.rsplit("_s", 1)[0]
+        return {
+            "step": 3052, "seen": 400031744,
+            "params": cfg["arms"][arm]["expected_params"],
+            "config": copy.deepcopy(
+                cfg["arms"][arm]["expected_config_subset"]),
+            "config_matches_expected": True,
+        }
+
+    monkeypatch.setattr(runner, "verify_bundle_pins", lambda *a, **k: [])
+    monkeypatch.setattr(runner, "preflight_arms", lambda *a, **k: ([], {}))
+    monkeypatch.setattr(runner, "download_shard", lambda *a, **k: None)
+    monkeypatch.setattr(runner, "verify_corpus", lambda path, cfg_, log: {
+        "bytes": 1000000000, "tokens": 500000000,
+        "min_id": 0, "max_id": 8191, "out_of_vocab": 0,
+        "sha256": cfg["corpus"]["shard_sha256"],
+        "verified_utc": "2026-12-28T00:00:00Z",
+    })
+    monkeypatch.setattr(runner, "run_logged", fake_run_logged)
+    monkeypatch.setattr(runner, "_checkpoint_info", fake_checkpoint_info)
+    monkeypatch.setattr(runner.time, "sleep", lambda *_: None)
+
+    rc = runner.main(["--config", str(cfg_path), "--workspace", str(wt)])
+    assert rc == 2
+    status = json.loads((wt / "status.json").read_text(encoding="utf-8"))
+    assert status["state"] == "failed"
+    assert invalid_rid in status["failed"]
+    assert status["final_validation_problems"]
+    problems_text = " ".join(status["final_validation_problems"])
+    if case == "peak_gpu_null":
+        assert status["failed"][invalid_rid]["stage"] == "final_validation"
+        assert "peak_gpu_memory_mib" in problems_text
+    else:
+        assert status["failed"][invalid_rid]["stage"] == "eval"
+        assert not (wt / "artifacts" / invalid_rid / "eval.json").exists()
+        assert not (wt / "artifacts" / invalid_rid / "run.json").exists()
+    pod_summary = json.loads(
+        (wt / "artifacts" / "pod_summary.json").read_text(encoding="utf-8"))
+    assert pod_summary["final_validation_problems"]
+    assert invalid_rid in pod_summary["failed"]
+
+
 # ---------------------------------------------------------------------------
 # Watcher tests
 # ---------------------------------------------------------------------------
@@ -1723,6 +1913,14 @@ def test_watcher_defaults_args_and_tar_command(tmp_path: Path,
     assert "research/modern_deltanet_confirmation_watch.py" in cmd
     assert "research/arch2_confirmation_schema.py" in cmd
     assert "pins.json" in cmd
+    diag_cmd = watch.build_diagnostics_tar_command(
+        args.remote_root, "/workspace/diag.tar.gz")
+    assert "--exclude='artifacts/*/ckpt/model*.pt'" in diag_cmd
+    assert diag_cmd.index("--exclude='artifacts/*/ckpt/model*.pt'") < \
+        diag_cmd.index("-C")
+    assert "--ignore-failed-read" in diag_cmd
+    assert "artifacts status.json runner.out driver.pid" in diag_cmd
+    assert "pins.json" in diag_cmd
     req = watch.build_remote_required_files_command(args.remote_root)
     for rid in watch.EXPECTED_RUN_IDS:
         for fname in ("run.json", "eval.json", "ckpt/model.pt",
@@ -1811,7 +2009,8 @@ def _fake_watcher_run_factory(tmp_path: Path, scenario: str):
         VALID_ARTIFACT_TAR = _valid_artifact_tar_bytes()
     calls: list[list[str]] = []
     state = {"pod_remove_calls": 0, "aggregate_calls": 0,
-             "diag_calls": 0, "required_checks": 0, "rm_rc": 1}
+             "diag_calls": 0, "required_checks": 0, "rm_rc": 1,
+             "rm_commands": []}
 
     def completed(cmd, rc=0, out="", err=""):
         return subprocess.CompletedProcess(cmd, rc, out, err)
@@ -1916,17 +2115,54 @@ def _fake_watcher_run_factory(tmp_path: Path, scenario: str):
             return completed(cmd, 0, "")
         if cmd[0] == "lium":
             if len(cmd) >= 2 and cmd[1] == "ps":
-                if scenario == "removal_unverified":
+                if "--json" not in cmd:
+                    return completed(cmd, 1, "", "ps must use --json")
+                if scenario == "ps_rc_nonzero":
+                    return completed(cmd, 1, "[]", "api unavailable")
+                if scenario == "ps_empty":
+                    return completed(cmd, 0, "", "")
+                if scenario == "ps_malformed":
+                    return completed(cmd, 0, "Error: bad credentials\n", "")
+                if scenario == "ps_folded_text":
                     return completed(
                         cmd, 0,
-                        "atomzero-watch-test  running 1.2.3.4\n")
-                return completed(cmd, 0, "No active pods\n")
+                        "Pods (1 active)\natomzero-watch-\ntest  running "
+                        "1.2.3.4\n", "")
+                if scenario == "ps_dict_not_list":
+                    return completed(cmd, 0, json.dumps({"pods": []}), "")
+                if scenario == "ps_timeout":
+                    raise subprocess.TimeoutExpired(cmd, timeout)
+                if scenario == "ps_bad_record":
+                    return completed(
+                        cmd, 0, json.dumps([{"id": "other"}]), "")
+                if scenario == "removal_unverified":
+                    return completed(cmd, 0, json.dumps([{
+                        "id": "pod1", "huid": "huid-watch-test",
+                        "name": "atomzero-watch-test"}]), "")
+                if scenario == "ps_still_id":
+                    return completed(cmd, 0, json.dumps([{
+                        "id": "pod1", "huid": "other-huid",
+                        "name": "other-name"}]), "")
+                if scenario == "ps_still_huid":
+                    return completed(cmd, 0, json.dumps([{
+                        "id": "other-id", "huid": "huid-watch-test",
+                        "name": "other-name"}]), "")
+                if scenario == "ps_still_name":
+                    return completed(cmd, 0, json.dumps([{
+                        "id": "other-id", "huid": "other-huid",
+                        "name": "atomzero-watch-test"}]), "")
+                if scenario == "ps_other_pods_only":
+                    return completed(cmd, 0, json.dumps([{
+                        "id": "other-id", "huid": "other-huid",
+                        "name": "atomzero-watch-test-other"}]), "")
+                return completed(cmd, 0, "[]", "")
             if len(cmd) >= 2 and cmd[1] == "rm":
                 state["pod_remove_calls"] += 1
+                state["rm_commands"].append(list(cmd))
                 if scenario == "removal_unverified":
                     return completed(cmd, 1, "", "failed to remove")
                 return completed(
-                    cmd, 1, "Removed 1 pod(s): atomzero-watch-test", "")
+                    cmd, 1, "Removed 1 pod(s): huid-watch-test", "")
             return completed(cmd, 0, "")
         if any(str(x).endswith(
                 "modern_deltanet_confirmation_aggregate.py") for x in cmd):
@@ -1982,7 +2218,8 @@ def _run_watcher_scenario(tmp_path: Path, monkeypatch, scenario: str,
     tmp_path.mkdir(parents=True, exist_ok=True)
     pod_info = tmp_path / "pod.json"
     pod_info.write_text(json.dumps({
-        "pod": {"id": "pod1", "ip": "1.2.3.4", "ports": {"22": 2222},
+        "pod": {"id": "pod1", "huid": "huid-watch-test",
+                "ip": "1.2.3.4", "ports": {"22": 2222},
                 "name": "atomzero-watch-test"}}), encoding="utf-8")
     out_dir = tmp_path / "out"
     out_dir.mkdir()
@@ -1999,6 +2236,7 @@ def _run_watcher_scenario(tmp_path: Path, monkeypatch, scenario: str,
             "{}", encoding="utf-8")
     fake_run, calls, state = _fake_watcher_run_factory(tmp_path, scenario)
     monkeypatch.setattr(watch, "run", fake_run)
+    monkeypatch.setattr(watch.time, "sleep", lambda *_: None)
     argv = [
         "--pod-info", str(pod_info),
         "--out-dir", str(out_dir),
@@ -2021,11 +2259,20 @@ def test_watcher_success_clears_stale_verifies_and_destroys(
         tmp_path, monkeypatch, "success")
     assert rc == 0
     assert state["pod_remove_calls"] >= 1
+    assert state["rm_commands"]
+    for rm_cmd in state["rm_commands"]:
+        assert rm_cmd[:2] == ["lium", "rm"]
+        assert "--name-only" in rm_cmd
+        assert "-y" in rm_cmd
+        assert "huid-watch-test" in rm_cmd
+        assert "atomzero-watch-test" not in rm_cmd
     assert state["required_checks"] >= 1
     assert state["aggregate_calls"] == 1
     done = json.loads(
         (out_dir / "moderndeltanet_conf_watch_done.json")
         .read_text(encoding="utf-8"))
+    assert done["pod_id"] == "pod1"
+    assert done["pod_huid"] == "huid-watch-test"
     assert done["harness"] == "modern_deltanet_confirmation"
     assert done["seeds"] == SEEDS
     assert done["summary_overall"]["verdict"] == "PASS"
@@ -2250,6 +2497,260 @@ def test_watcher_removal_unverified_fails_closed(tmp_path: Path,
     assert failed["pod_removed_verified"] is False
 
 
+def test_watcher_load_info_single_pod_shapes_and_validation(
+        tmp_path: Path) -> None:
+    pod = {
+        "id": "pod1", "huid": "huid-1",
+        "name": "atomzero-moderndeltanetconf",
+        "ip": "1.2.3.4", "ports": {"22": 2222},
+    }
+    expected = ("1.2.3.4", 2222, "pod1",
+                "atomzero-moderndeltanetconf", "huid-1")
+    for idx, obj in enumerate([
+            pod, {"pod": pod}, [pod], {"pod": dict(pod, ports={"22": {}})},
+            [dict(pod, ports={"22": {"host": 2200}})] ]):
+        p = tmp_path / f"info_{idx}.json"
+        p.write_text(json.dumps(obj), encoding="utf-8")
+        if idx == 3:
+            with pytest.raises(ValueError):
+                watch.load_info(p)
+        else:
+            got = watch.load_info(p)
+            if idx == 4:
+                assert got[:4] == ("1.2.3.4", 2200, "pod1",
+                                   "atomzero-moderndeltanetconf")
+                assert got[4] == "huid-1"
+            else:
+                assert got == expected
+
+    bad_shapes = [
+        [pod, dict(pod, id="pod2", huid="huid-2")],
+        [],
+        {},
+        {"pod": "not-an-object"},
+        {"pod": {k: v for k, v in pod.items() if k != "huid"}},
+        {k: v for k, v in pod.items() if k != "id"},
+        {k: v for k, v in pod.items() if k != "name"},
+        {k: v for k, v in pod.items() if k != "ip"},
+        {k: v for k, v in pod.items() if k != "ports"},
+        dict(pod, ports={"80": 2222}),
+        dict(pod, ports={"22": True}),
+        dict(pod, ports={"22": 0}),
+    ]
+    for idx, obj in enumerate(bad_shapes):
+        p = tmp_path / f"bad_{idx}.json"
+        p.write_text(json.dumps(obj), encoding="utf-8")
+        with pytest.raises(ValueError):
+            watch.load_info(p)
+    multi = tmp_path / "multi.json"
+    multi.write_text(json.dumps([pod, dict(pod, id="pod2")]),
+                     encoding="utf-8")
+    with pytest.raises(ValueError, match="exactly 1"):
+        watch.load_info(multi)
+
+
+def test_watcher_pod_status_json_fail_closed_and_exact_identity(
+        monkeypatch) -> None:
+    assert watch.parse_pods_json("[]") == []
+    rec = {"id": "pod1", "huid": "huid-1", "name": "atomzero-watch-test"}
+    assert watch.parse_pods_json(json.dumps([rec])) == [rec]
+    for bad in ["", "  ", "No active pods\n",
+                "atomzero-moderndeltanetconf\nrest  running\n",
+                json.dumps({"pods": []}), json.dumps([{"id": "pod1"}]),
+                json.dumps(["not-an-object"])]:
+        with pytest.raises(Exception):
+            watch.parse_pods_json(bad)
+
+    assert watch.pod_absent_from_ps(
+        [], "atomzero-watch-test", "pod1", "huid-watch-test") is True
+    # Exact identity matching only; a longer similar name is a different pod.
+    assert watch.pod_absent_from_ps(
+        [{"id": "other-id", "huid": "other-huid",
+          "name": "atomzero-watch-test-other"}],
+        "atomzero-watch-test", "pod1", "huid-watch-test") is True
+    for field, value in (("id", "pod1"), ("huid", "huid-watch-test"),
+                         ("name", "atomzero-watch-test")):
+        other = {"id": "other-id", "huid": "other-huid",
+                 "name": "other-name"}
+        other[field] = value
+        assert watch.pod_absent_from_ps(
+            [other], "atomzero-watch-test", "pod1",
+            "huid-watch-test") is False
+    assert watch.pod_absent_from_ps(
+        None, "atomzero-watch-test", "pod1", "huid-watch-test") is False
+    assert watch.pod_absent_from_ps(
+        [{"id": "pod1"}], "atomzero-watch-test", "pod1",
+        "huid-watch-test") is False
+    assert watch.pod_absent_from_ps(
+        [rec], "", "pod1", "huid-watch-test") is False
+
+    def completed(cmd, rc=0, out="", err=""):
+        return subprocess.CompletedProcess(cmd, rc, out, err)
+
+    cases = [
+        completed(["lium", "ps", "--json"], 1, "[]", "error"),
+        completed(["lium", "ps", "--json"], 0, "", ""),
+        completed(["lium", "ps", "--json"], 0, "Error: ...\n", ""),
+        completed(["lium", "ps", "--json"], 0,
+                  "atomzero-moderndeltanetconf\nrest\n", ""),
+        completed(["lium", "ps", "--json"], 0, json.dumps({"pods": []}), ""),
+        completed(["lium", "ps", "--json"], 0, json.dumps([{"id": "x"}]), ""),
+    ]
+    for result in cases:
+        monkeypatch.setattr(
+            watch, "run", lambda *a, _r=result, **k: _r)
+        pods, diag = watch.pod_status("lium")
+        assert pods is None
+        assert diag
+    monkeypatch.setattr(
+        watch, "run",
+        lambda *a, **k: completed(["lium", "ps", "--json"], 0, "[]", ""))
+    pods, _diag = watch.pod_status("lium")
+    assert pods == []
+    monkeypatch.setattr(
+        watch, "run",
+        lambda *a, **k: (_ for _ in ()).throw(
+            subprocess.TimeoutExpired(cmd=["lium", "ps", "--json"],
+                                      timeout=30)))
+    pods, diag = watch.pod_status("lium")
+    assert pods is None and "timeout" in diag
+
+
+def test_watcher_corrupt_or_multi_pod_info_returns_2(tmp_path: Path) -> None:
+    pod = {"id": "pod1", "huid": "huid-watch-test", "ip": "1.2.3.4",
+           "ports": {"22": 2222}, "name": "atomzero-watch-test"}
+    contents = [
+        "{broken",
+        json.dumps([pod, dict(pod, id="pod2", huid="huid-2")]),
+        "[]",
+        json.dumps({k: v for k, v in pod.items() if k != "huid"}),
+    ]
+    for idx, content in enumerate(contents):
+        case_dir = tmp_path / f"case_{idx}"
+        out_dir = case_dir / "out"
+        out_dir.mkdir(parents=True)
+        pod_info = case_dir / "pod.json"
+        pod_info.write_text(content, encoding="utf-8")
+        (out_dir / "moderndeltanet_conf_watch_done.json").write_text(
+            "{}", encoding="utf-8")
+        rc = watch.main([
+            "--pod-info", str(pod_info),
+            "--out-dir", str(out_dir),
+            "--config", str(CONFIG_PATH),
+        ])
+        assert rc == 2
+        assert not (out_dir / "moderndeltanet_conf_watch_done.json").exists()
+        failed = json.loads(
+            (out_dir / "moderndeltanet_conf_watch_failed.json")
+            .read_text(encoding="utf-8"))
+        assert failed["reason"] == "pod_info_invalid"
+        assert failed["detail"]
+
+
+@pytest.mark.parametrize("scenario", [
+    "removal_unverified", "ps_rc_nonzero", "ps_empty", "ps_malformed",
+    "ps_folded_text", "ps_dict_not_list", "ps_timeout", "ps_bad_record",
+    "ps_still_id", "ps_still_huid", "ps_still_name",
+])
+def test_watcher_removal_verification_fails_closed_matrix(
+        tmp_path: Path, monkeypatch, scenario: str) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, scenario, stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert state["rm_commands"]
+    for rm_cmd in state["rm_commands"]:
+        assert "--name-only" in rm_cmd and "-y" in rm_cmd
+        assert "huid-watch-test" in rm_cmd
+    assert state["aggregate_calls"] == 0
+    assert not (out_dir / "moderndeltanet_conf_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_conf_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_conf_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "pod_removal_unverified"
+    assert failed["pod_removed_attempted"] is True
+    assert failed["pod_removed_verified"] is False
+    ps_cmds = [c for c in calls if c[:2] == ["lium", "ps"]]
+    assert ps_cmds and all("--json" in c for c in ps_cmds)
+
+
+def test_watcher_removal_verified_with_other_pods_exact_identity(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "ps_other_pods_only", stale=True)
+    assert rc == 0
+    assert state["pod_remove_calls"] >= 1
+    assert state["aggregate_calls"] == 1
+    done = json.loads(
+        (out_dir / "moderndeltanet_conf_watch_done.json")
+        .read_text(encoding="utf-8"))
+    assert done["pod_removed_verified"] is True
+    assert done["pod_huid"] == "huid-watch-test"
+    assert not (out_dir / "moderndeltanet_conf_watch_failed.json").exists()
+
+
+def test_watcher_safe_extract_tar_rejects_unsafe_members(
+        tmp_path: Path) -> None:
+    def make_tar(name: str, members: list[tuple[tarfile.TarInfo, bytes | None]]
+                 ) -> Path:
+        path = tmp_path / f"{name}.tar.gz"
+        with tarfile.open(path, "w:gz") as tf:
+            for info, data in members:
+                if info.isreg():
+                    info.size = len(data or b"")
+                    tf.addfile(info, io.BytesIO(data or b""))
+                else:
+                    tf.addfile(info)
+        return path
+
+    def reg(name: str, data: bytes = b"ok\n") -> tarfile.TarInfo:
+        info = tarfile.TarInfo(name)
+        info.size = len(data)
+        return info
+
+    dir_info = tarfile.TarInfo("dir")
+    dir_info.type = tarfile.DIRTYPE
+    good_tar = make_tar("good", [
+        (dir_info, None),
+        (reg("dir/file.txt"), b"hello\n"),
+    ])
+    dest = tmp_path / "good_dest"
+    files = watch.safe_extract_tar(good_tar, dest)
+    assert [p.relative_to(dest).as_posix() for p in files] == [
+        "dir/file.txt"]
+    assert (dest / "dir" / "file.txt").read_bytes() == b"hello\n"
+
+    sym = tarfile.TarInfo("link")
+    sym.type = tarfile.SYMTYPE
+    sym.linkname = "../escape.txt"
+    hard = tarfile.TarInfo("hard")
+    hard.type = tarfile.LNKTYPE
+    hard.linkname = "ok.txt"
+    dev = tarfile.TarInfo("dev")
+    dev.type = tarfile.CHRTYPE
+    dev.devmajor = 1
+    dev.devminor = 3
+    unsafe_tars = [
+        ("traversal", [(reg("../escape.txt"), b"bad")]),
+        ("backslash_traversal", [(reg("..\\escape.txt"), b"bad")]),
+        ("absolute", [(reg("/abs.txt"), b"bad")]),
+        ("drive", [(reg("C:/abs.txt"), b"bad")]),
+        ("symlink", [(reg("ok.txt"), b"ok"), (sym, None)]),
+        ("hardlink", [(reg("ok.txt"), b"ok"), (hard, None)]),
+        ("device", [(dev, None)]),
+    ]
+    for name, members in unsafe_tars:
+        bad_tar = make_tar(name, members)
+        bad_dest = tmp_path / f"dest_{name}"
+        with pytest.raises(ValueError):
+            watch.safe_extract_tar(bad_tar, bad_dest)
+        assert not (tmp_path / "escape.txt").exists()
+        assert not (tmp_path / "abs.txt").exists()
+        assert not any(p.is_symlink() for p in bad_dest.rglob("*")) \
+            if bad_dest.exists() else True
+
+
 def test_watcher_missing_pod_info_returns_2(tmp_path: Path) -> None:
     out_dir = tmp_path / "out"
     out_dir.mkdir()
@@ -2437,6 +2938,10 @@ def test_bundle_isolated_preflight_and_import_closure(tmp_path: Path) -> None:
     extracted.mkdir()
     with tarfile.open(result["tar_path"], "r:gz") as tf:
         tf.extractall(extracted)
+    pristine_files = sorted(
+        p.relative_to(extracted).as_posix()
+        for p in extracted.rglob("*") if p.is_file())
+    assert len(pristine_files) == 31
     base_env = dict(os.environ)
     for key in ("PYTHONPATH", "PYTHONHOME"):
         base_env.pop(key, None)
@@ -2479,9 +2984,19 @@ def test_bundle_isolated_preflight_and_import_closure(tmp_path: Path) -> None:
         assert preflight["arms"][arm]["files_ok"] is True
         assert preflight["arms"][arm]["compile_ok"] is True
         assert preflight["arms"][arm]["cli_help_ok"] is True
+    # --preflight-only is side-effect-free: no artifacts dir/log/status and
+    # no bytecode caches; the extracted bundle remains pristine (31 files).
+    assert not (extracted / "artifacts").exists()
+    assert not (extracted / "artifacts" / "runner.log").exists()
+    assert not (extracted / "status.json").exists()
+    after_preflight_files = sorted(
+        p.relative_to(extracted).as_posix()
+        for p in extracted.rglob("*") if p.is_file())
+    assert after_preflight_files == pristine_files
 
     # Import closure / real CPU model construction per arm with only that
     # arm bundle directory on PYTHONPATH (no repo fallback).
+    base_env["PYTHONDONTWRITEBYTECODE"] = "1"
     snippets = {
         "modern": "modern_block=True,",
         "modern_deltanet": (
@@ -2524,6 +3039,10 @@ def test_bundle_isolated_preflight_and_import_closure(tmp_path: Path) -> None:
             cwd=str(extracted), env=base_env, capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=120)
         assert res.returncode == 0, (script, res.stderr[-1000:])
+    final_files = sorted(
+        p.relative_to(extracted).as_posix()
+        for p in extracted.rglob("*") if p.is_file())
+    assert final_files == pristine_files
 
 
 # ---------------------------------------------------------------------------
