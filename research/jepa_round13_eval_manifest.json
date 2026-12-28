@@ -1,0 +1,275 @@
+{
+  "round": 13,
+  "name": "jepa_round13_real_token_skill_trace",
+  "prereg": "docs/JEPA_ROUND13_PREREG.md",
+  "data_dir": "data",
+  "split_version": "skills_v24_arith_generated_stratified_v1",
+  "split_seed": 13,
+  "split_fractions": {
+    "train": 0.7,
+    "dev": 0.15,
+    "eval": 0.15
+  },
+  "holdout_usage": "none: no skills_v24 data/mix/holdout file is opened; rows are generated deterministically by the pinned research/skill_acquisition_v24.py arith_train generator with seed 1313 and split {'train': 0.7, 'dev': 0.15, 'eval': 0.15}",
+  "generator": {
+    "path": "research/skill_acquisition_v24.py",
+    "sha256": "388b64bf0a2b7c07e05a087466c39509eb5d0c85954c6e7f3d50de6d82d8f462",
+    "function": "arith_train",
+    "seed": 1313,
+    "rows": 12000,
+    "templates": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8"
+    ],
+    "max_multiplication_factor": 9
+  },
+  "input_shas": {
+    "generator_script": "388b64bf0a2b7c07e05a087466c39509eb5d0c85954c6e7f3d50de6d82d8f462",
+    "generated_source": "ff2ea9c594261dcb5fd3770a7b090672ed5f408bf73ae3ad5f8163709eb636e7",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+  },
+  "tokenizer": {
+    "path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "base_vocab": 8192,
+    "vocab": 8193,
+    "mask_token": "<mask>",
+    "mask_token_id": 8192,
+    "pad_token_id": 0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "separator": "newline token ids from tokenizer.encode('\\n').ids"
+  },
+  "counts": {
+    "arith_source": 12000,
+    "arith_train": 8400,
+    "arith_dev": 1800,
+    "arith_eval": 1800
+  },
+  "templates": {
+    "arith_train": {
+      "a1": 1644,
+      "a2": 2023,
+      "a3": 687,
+      "a4": 769,
+      "a5": 969,
+      "a6": 759,
+      "a7": 787,
+      "a8": 762
+    },
+    "arith_dev": {
+      "a1": 352,
+      "a2": 433,
+      "a3": 147,
+      "a4": 165,
+      "a5": 208,
+      "a6": 163,
+      "a7": 169,
+      "a8": 163
+    },
+    "arith_eval": {
+      "a1": 352,
+      "a2": 433,
+      "a3": 147,
+      "a4": 165,
+      "a5": 208,
+      "a6": 163,
+      "a7": 169,
+      "a8": 163
+    }
+  },
+  "strata": {
+    "arith_train": {
+      "a1|steps=2": 1644,
+      "a2|steps=2": 2023,
+      "a3|steps=2": 687,
+      "a4|steps=2": 769,
+      "a5|steps=2": 969,
+      "a6|steps=2": 759,
+      "a7|steps=2": 787,
+      "a8|steps=2": 762
+    },
+    "arith_dev": {
+      "a1|steps=2": 352,
+      "a2|steps=2": 433,
+      "a3|steps=2": 147,
+      "a4|steps=2": 165,
+      "a5|steps=2": 208,
+      "a6|steps=2": 163,
+      "a7|steps=2": 169,
+      "a8|steps=2": 163
+    },
+    "arith_eval": {
+      "a1|steps=2": 352,
+      "a2|steps=2": 433,
+      "a3|steps=2": 147,
+      "a4|steps=2": 165,
+      "a5|steps=2": 208,
+      "a6|steps=2": 163,
+      "a7|steps=2": 169,
+      "a8|steps=2": 163
+    }
+  },
+  "split_audit": {
+    "split_version": "skills_v24_arith_generated_stratified_v1",
+    "split_seed": 13,
+    "fractions": {
+      "train": 0.7,
+      "dev": 0.15,
+      "eval": 0.15
+    },
+    "family_counts": {
+      "arith": {
+        "train": 8400,
+        "dev": 1800,
+        "eval": 1800
+      }
+    },
+    "source_counts": {
+      "arith_train": 12000
+    },
+    "normalized_prompt_overlap": 0,
+    "normalized_prompt_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "id_overlap": 0,
+    "id_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "unique_prompts": {
+      "arith_train": 8400,
+      "arith_dev": 1800,
+      "arith_eval": 1800
+    },
+    "unique_prompt_total": 12000,
+    "jaccard": 0.0,
+    "pairwise_jaccard": {
+      "all_train_dev": 0.0,
+      "all_train_eval": 0.0,
+      "all_dev_eval": 0.0
+    },
+    "templates": {
+      "arith_train": {
+        "a1": 1644,
+        "a2": 2023,
+        "a3": 687,
+        "a4": 769,
+        "a5": 969,
+        "a6": 759,
+        "a7": 787,
+        "a8": 762
+      },
+      "arith_dev": {
+        "a1": 352,
+        "a2": 433,
+        "a3": 147,
+        "a4": 165,
+        "a5": 208,
+        "a6": 163,
+        "a7": 169,
+        "a8": 163
+      },
+      "arith_eval": {
+        "a1": 352,
+        "a2": 433,
+        "a3": 147,
+        "a4": 165,
+        "a5": 208,
+        "a6": 163,
+        "a7": 169,
+        "a8": 163
+      }
+    },
+    "strata": {
+      "arith_train": {
+        "a1|steps=2": 1644,
+        "a2|steps=2": 2023,
+        "a3|steps=2": 687,
+        "a4|steps=2": 769,
+        "a5|steps=2": 969,
+        "a6|steps=2": 759,
+        "a7|steps=2": 787,
+        "a8|steps=2": 762
+      },
+      "arith_dev": {
+        "a1|steps=2": 352,
+        "a2|steps=2": 433,
+        "a3|steps=2": 147,
+        "a4|steps=2": 165,
+        "a5|steps=2": 208,
+        "a6|steps=2": 163,
+        "a7|steps=2": 169,
+        "a8|steps=2": 163
+      },
+      "arith_eval": {
+        "a1|steps=2": 352,
+        "a2|steps=2": 433,
+        "a3|steps=2": 147,
+        "a4|steps=2": 165,
+        "a5|steps=2": 208,
+        "a6|steps=2": 163,
+        "a7|steps=2": 169,
+        "a8|steps=2": 163
+      }
+    },
+    "strata_coverage_matched": {
+      "arith_train": true,
+      "arith_dev": true,
+      "arith_eval": true
+    },
+    "strata_max_deviation": {
+      "arith": 0.7
+    },
+    "step_counts": {
+      "arith": {
+        "train": {
+          "2": 8400
+        },
+        "dev": {
+          "2": 1800
+        },
+        "eval": {
+          "2": 1800
+        }
+      }
+    },
+    "year_stats": {
+      "arith": {}
+    },
+    "final_token_len_stats": {
+      "arith": {
+        "train": {
+          "1": 5274,
+          "2": 3126
+        },
+        "dev": {
+          "1": 1118,
+          "2": 682
+        },
+        "eval": {
+          "1": 1165,
+          "2": 635
+        }
+      }
+    }
+  },
+  "masking_spec": "prompt unchanged; parses row['answer'] before '. Answer:'; arith splits on ';' into per-operation steps; result span after last '=' replaced by <mask>; in steps after the first every standalone occurrence of the previous result in lhs replaced by <mask>; gold step strings (real results/operands) used only as dense/target labels; final target tokens = tokenize(final) + [EOS].",
+  "step_schema": "arith-only (Round13): answers = 'lhs; lhs. Answer: final' (2 steps in generated arith_train source); no date rows are generated or evaluated.",
+  "eval_sha256": "9423248593749d475944403c648d3a18eb6bf535a13b31691b72c46727d2de12"
+}

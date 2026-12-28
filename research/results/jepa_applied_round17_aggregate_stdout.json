@@ -1,0 +1,48 @@
+{
+  "round": 17,
+  "prereg": "docs/JEPA_APPLIED_ROUND17_PREREG.md",
+  "eval_sha256": "5d43e466fa47914d813d597992d9223f13cb8abc9bd33ded62d8b4ec0cf82f56",
+  "manifest": "research/jepa_applied_round17_eval_manifest.json",
+  "manifest_sha256": "51154dabf1dbb0223760ba5b1adf2a68483d6d29bac74c08f8c15220129823d3",
+  "aug_manifest": "research/jepa_applied_round5_aug_manifest.json",
+  "aug_manifest_sha256": "f107c02a55ac21318a175df012ead375c1953976fb429d11fd2418d6e6fd2cf2",
+  "aug_canonical_sha256": "992f48fc87cefe2bf946b98add90ef80458ae0d2e36b629ee40067b382ca775c",
+  "arms": [
+    "ce_final",
+    "ce_dense",
+    "sigreg_only",
+    "margin_aux",
+    "ema_single",
+    "ema_multi",
+    "ema_multi_shuffled"
+  ],
+  "seeds": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "primary_arm": "ema_multi",
+  "models": {},
+  "problems": [
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s50.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s51.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s52.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s53.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s54.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s55.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s56.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s57.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s58.json",
+    "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s59.json"
+  ],
+  "integrity_ok": false,
+  "manifest_ok": true,
+  "baselines": {}
+}

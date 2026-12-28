@@ -1,0 +1,71 @@
+{
+  "round": 12,
+  "name": "jepa_round12_real_token_skill_trace",
+  "prereg": "docs/JEPA_ROUND12_PREREG.md",
+  "data_dir": "data",
+  "input_shas": {
+    "skills_v24_manifest": "670692cd30550ba775d25ab5ea2f1dc361642b59aad94140740b37836b8783cf",
+    "arith_train": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+    "date_train": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "arith_holdout": "9e628f3be428969d70ed6c18dfb58504c5c3e4fe4f9dbb7c0331bc2c9bd28d38",
+    "date_holdout": "950598196bd8b46376075811d6ffe8869aadb9b1b1be86e3434e946b73a9cc42"
+  },
+  "tokenizer": {
+    "path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "base_vocab": 8192,
+    "vocab": 8193,
+    "mask_token": "<mask>",
+    "mask_token_id": 8192,
+    "pad_token_id": 0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "separator": "newline token ids from tokenizer.encode('\\n').ids"
+  },
+  "counts": {
+    "arith_train": 2400,
+    "date_train": 2400,
+    "arith_holdout": 100,
+    "date_holdout": 100
+  },
+  "templates": {
+    "arith_train": {
+      "a1": 309,
+      "a2": 322,
+      "a3": 307,
+      "a4": 288,
+      "a5": 295,
+      "a6": 290,
+      "a7": 297,
+      "a8": 292
+    },
+    "date_train": {
+      "d1": 1003,
+      "d2": 1014,
+      "d3": 192,
+      "d4": 191
+    },
+    "arith_holdout": {
+      "h1": 43,
+      "h2": 25,
+      "h3": 25,
+      "h4": 7
+    },
+    "date_holdout": {
+      "h1": 24,
+      "h2": 29,
+      "h3": 26,
+      "h4": 21
+    }
+  },
+  "split_audit": {
+    "normalized_prompt_overlap": 0,
+    "train_unique_prompts": 4800,
+    "holdout_unique_prompts": 200,
+    "jaccard": 0.0
+  },
+  "masking_spec": "prompt unchanged; parses row['answer'] before '. Answer:'; arith splits on ';' into per-operation steps, date is one step block; result span after last '=' replaced by <mask>; in arith steps after the first every standalone occurrence of the previous result in lhs replaced by <mask>; gold step strings (real results/operands) used only as dense/target labels; final target tokens = tokenize(final) + [EOS].",
+  "step_schema": "arith answers = 'lhs; lhs. Answer: final' (2 train steps, 1-2 holdout steps); date answers = 'Start <date>; <op> <n> <unit> = result. Answer: result' (1 step).",
+  "eval_sha256": "b087df4e9dae25c711b4411c089d3282164689a96db7f03684cbbbf6ecbde586"
+}

@@ -1,0 +1,548 @@
+{
+  "round": 1,
+  "name": "jepa_applied_round1_skill_fallback",
+  "prereg": "docs/JEPA_APPLIED_ROUND1_PREREG.md",
+  "data_dir": "data",
+  "split_version": "skills_v24_train_stratified_applied_v1",
+  "split_seed": 17,
+  "split_fractions": {
+    "train": 0.7,
+    "dev": 0.15,
+    "eval": 0.15
+  },
+  "holdout_usage": "none for primary gate: only data/skills_v24/arith_train.jsonl, data/skills_v24/date_train.jsonl, data/skills_v24/manifest.json and data/chat_en_bpe8k.json are opened; arith_holdout, date_holdout, arith_mix, date_mix, control_mix, mix_manifest and data/skills_v26/* are never opened during manifest/training/primary eval. Secondary holdout50 report is disabled by default and non-gating.",
+  "sources": {
+    "arith_train": {
+      "path": "data/skills_v24/arith_train.jsonl",
+      "rows": 2400,
+      "sha256": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509"
+    },
+    "date_train": {
+      "path": "data/skills_v24/date_train.jsonl",
+      "rows": 2400,
+      "sha256": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8"
+    },
+    "skills_manifest": {
+      "path": "data/skills_v24/manifest.json",
+      "sha256": "670692cd30550ba775d25ab5ea2f1dc361642b59aad94140740b37836b8783cf"
+    },
+    "tokenizer": {
+      "path": "data/chat_en_bpe8k.json",
+      "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+    }
+  },
+  "input_shas": {
+    "arith_train": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+    "date_train": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+    "skills_manifest": "670692cd30550ba775d25ab5ea2f1dc361642b59aad94140740b37836b8783cf",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+  },
+  "tokenizer": {
+    "path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "base_vocab": 8192,
+    "vocab": 8193,
+    "mask_token": "<mask>",
+    "mask_token_id": 8192,
+    "pad_token_id": 0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "separator": "newline token ids from tokenizer.encode('\\n').ids"
+  },
+  "counts": {
+    "arith_source": 2400,
+    "date_source": 2400,
+    "arith_train": 1680,
+    "arith_dev": 360,
+    "arith_eval": 360,
+    "date_train": 1680,
+    "date_dev": 360,
+    "date_eval": 360
+  },
+  "templates": {
+    "arith_train": {
+      "a1": 217,
+      "a2": 226,
+      "a3": 215,
+      "a4": 202,
+      "a5": 207,
+      "a6": 202,
+      "a7": 207,
+      "a8": 204
+    },
+    "arith_dev": {
+      "a1": 46,
+      "a2": 48,
+      "a3": 46,
+      "a4": 43,
+      "a5": 44,
+      "a6": 44,
+      "a7": 45,
+      "a8": 44
+    },
+    "arith_eval": {
+      "a1": 46,
+      "a2": 48,
+      "a3": 46,
+      "a4": 43,
+      "a5": 44,
+      "a6": 44,
+      "a7": 45,
+      "a8": 44
+    },
+    "date_train": {
+      "d1": 703,
+      "d2": 710,
+      "d3": 134,
+      "d4": 133
+    },
+    "date_dev": {
+      "d1": 150,
+      "d2": 152,
+      "d3": 29,
+      "d4": 29
+    },
+    "date_eval": {
+      "d1": 150,
+      "d2": 152,
+      "d3": 29,
+      "d4": 29
+    }
+  },
+  "strata": {
+    "arith_train": {
+      "a1": 217,
+      "a2": 226,
+      "a3": 215,
+      "a4": 202,
+      "a5": 207,
+      "a6": 202,
+      "a7": 207,
+      "a8": 204
+    },
+    "arith_dev": {
+      "a1": 46,
+      "a2": 48,
+      "a3": 46,
+      "a4": 43,
+      "a5": 44,
+      "a6": 44,
+      "a7": 45,
+      "a8": 44
+    },
+    "arith_eval": {
+      "a1": 46,
+      "a2": 48,
+      "a3": 46,
+      "a4": 43,
+      "a5": 44,
+      "a6": 44,
+      "a7": 45,
+      "a8": 44
+    },
+    "date_train": {
+      "d1": 703,
+      "d2": 710,
+      "d3": 134,
+      "d4": 133
+    },
+    "date_dev": {
+      "d1": 150,
+      "d2": 152,
+      "d3": 29,
+      "d4": 29
+    },
+    "date_eval": {
+      "d1": 150,
+      "d2": 152,
+      "d3": 29,
+      "d4": 29
+    }
+  },
+  "expected_template_counts": {
+    "arith_a1": {
+      "train": 217,
+      "dev": 46,
+      "eval": 46
+    },
+    "arith_a2": {
+      "train": 226,
+      "dev": 48,
+      "eval": 48
+    },
+    "arith_a3": {
+      "train": 215,
+      "dev": 46,
+      "eval": 46
+    },
+    "arith_a4": {
+      "train": 202,
+      "dev": 43,
+      "eval": 43
+    },
+    "arith_a5": {
+      "train": 207,
+      "dev": 44,
+      "eval": 44
+    },
+    "arith_a6": {
+      "train": 202,
+      "dev": 44,
+      "eval": 44
+    },
+    "arith_a7": {
+      "train": 207,
+      "dev": 45,
+      "eval": 45
+    },
+    "arith_a8": {
+      "train": 204,
+      "dev": 44,
+      "eval": 44
+    },
+    "date_d1": {
+      "train": 703,
+      "dev": 150,
+      "eval": 150
+    },
+    "date_d2": {
+      "train": 710,
+      "dev": 152,
+      "eval": 152
+    },
+    "date_d3": {
+      "train": 134,
+      "dev": 29,
+      "eval": 29
+    },
+    "date_d4": {
+      "train": 133,
+      "dev": 29,
+      "eval": 29
+    }
+  },
+  "split_audit": {
+    "split_version": "skills_v24_train_stratified_applied_v1",
+    "split_seed": 17,
+    "fractions": {
+      "train": 0.7,
+      "dev": 0.15,
+      "eval": 0.15
+    },
+    "family_counts": {
+      "arith": {
+        "train": 1680,
+        "dev": 360,
+        "eval": 360
+      },
+      "date": {
+        "train": 1680,
+        "dev": 360,
+        "eval": 360
+      }
+    },
+    "source_counts": {
+      "arith_train": 2400,
+      "date_train": 2400
+    },
+    "normalized_prompt_overlap": 0,
+    "normalized_prompt_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "date_train_dev": 0,
+      "date_train_eval": 0,
+      "date_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "id_overlap": 0,
+    "id_overlap_pairs": {
+      "arith_train_dev": 0,
+      "arith_train_eval": 0,
+      "arith_dev_eval": 0,
+      "date_train_dev": 0,
+      "date_train_eval": 0,
+      "date_dev_eval": 0,
+      "all_train_dev": 0,
+      "all_train_eval": 0,
+      "all_dev_eval": 0
+    },
+    "unique_prompts": {
+      "arith_train": 1680,
+      "arith_dev": 360,
+      "arith_eval": 360,
+      "date_train": 1680,
+      "date_dev": 360,
+      "date_eval": 360
+    },
+    "unique_prompt_total": 4800,
+    "jaccard": 0.0,
+    "pairwise_jaccard": {
+      "all_train_dev": 0.0,
+      "all_train_eval": 0.0,
+      "all_dev_eval": 0.0
+    },
+    "templates": {
+      "arith_train": {
+        "a1": 217,
+        "a2": 226,
+        "a3": 215,
+        "a4": 202,
+        "a5": 207,
+        "a6": 202,
+        "a7": 207,
+        "a8": 204
+      },
+      "arith_dev": {
+        "a1": 46,
+        "a2": 48,
+        "a3": 46,
+        "a4": 43,
+        "a5": 44,
+        "a6": 44,
+        "a7": 45,
+        "a8": 44
+      },
+      "arith_eval": {
+        "a1": 46,
+        "a2": 48,
+        "a3": 46,
+        "a4": 43,
+        "a5": 44,
+        "a6": 44,
+        "a7": 45,
+        "a8": 44
+      },
+      "date_train": {
+        "d1": 703,
+        "d2": 710,
+        "d3": 134,
+        "d4": 133
+      },
+      "date_dev": {
+        "d1": 150,
+        "d2": 152,
+        "d3": 29,
+        "d4": 29
+      },
+      "date_eval": {
+        "d1": 150,
+        "d2": 152,
+        "d3": 29,
+        "d4": 29
+      }
+    },
+    "strata": {
+      "arith_train": {
+        "a1": 217,
+        "a2": 226,
+        "a3": 215,
+        "a4": 202,
+        "a5": 207,
+        "a6": 202,
+        "a7": 207,
+        "a8": 204
+      },
+      "arith_dev": {
+        "a1": 46,
+        "a2": 48,
+        "a3": 46,
+        "a4": 43,
+        "a5": 44,
+        "a6": 44,
+        "a7": 45,
+        "a8": 44
+      },
+      "arith_eval": {
+        "a1": 46,
+        "a2": 48,
+        "a3": 46,
+        "a4": 43,
+        "a5": 44,
+        "a6": 44,
+        "a7": 45,
+        "a8": 44
+      },
+      "date_train": {
+        "d1": 703,
+        "d2": 710,
+        "d3": 134,
+        "d4": 133
+      },
+      "date_dev": {
+        "d1": 150,
+        "d2": 152,
+        "d3": 29,
+        "d4": 29
+      },
+      "date_eval": {
+        "d1": 150,
+        "d2": 152,
+        "d3": 29,
+        "d4": 29
+      }
+    },
+    "expected_template_counts_matched": {
+      "arith_a1": true,
+      "arith_a2": true,
+      "arith_a3": true,
+      "arith_a4": true,
+      "arith_a5": true,
+      "arith_a6": true,
+      "arith_a7": true,
+      "arith_a8": true,
+      "date_d1": true,
+      "date_d2": true,
+      "date_d3": true,
+      "date_d4": true
+    },
+    "strata_coverage_matched": {
+      "arith_train": true,
+      "arith_dev": true,
+      "arith_eval": true,
+      "date_train": true,
+      "date_dev": true,
+      "date_eval": true
+    },
+    "strata_max_deviation": {
+      "arith": 1.0,
+      "date": 0.9
+    },
+    "step_counts": {
+      "arith": {
+        "train": {
+          "2": 1680
+        },
+        "dev": {
+          "2": 360
+        },
+        "eval": {
+          "2": 360
+        }
+      },
+      "date": {
+        "train": {
+          "1": 1680
+        },
+        "dev": {
+          "1": 360
+        },
+        "eval": {
+          "1": 360
+        }
+      }
+    }
+  },
+  "token_length_audit": {
+    "arith": {
+      "train": {
+        "rows": 1680,
+        "max_prompt_tokens": 41,
+        "max_masked_step_tokens": 7,
+        "max_gold_step_tokens": 9,
+        "max_final_tokens_with_eos": 4,
+        "max_result_tokens_with_eos": 4,
+        "max_tokenlm_stream_tokens": 62,
+        "step_counts": {
+          "2": 1680
+        },
+        "final_token_len_stats_without_eos": {
+          "1": 286,
+          "2": 1366,
+          "3": 28
+        }
+      },
+      "dev": {
+        "rows": 360,
+        "max_prompt_tokens": 41,
+        "max_masked_step_tokens": 7,
+        "max_gold_step_tokens": 9,
+        "max_final_tokens_with_eos": 4,
+        "max_result_tokens_with_eos": 4,
+        "max_tokenlm_stream_tokens": 62,
+        "step_counts": {
+          "2": 360
+        },
+        "final_token_len_stats_without_eos": {
+          "1": 63,
+          "2": 290,
+          "3": 7
+        }
+      },
+      "eval": {
+        "rows": 360,
+        "max_prompt_tokens": 41,
+        "max_masked_step_tokens": 7,
+        "max_gold_step_tokens": 8,
+        "max_final_tokens_with_eos": 3,
+        "max_result_tokens_with_eos": 4,
+        "max_tokenlm_stream_tokens": 61,
+        "step_counts": {
+          "2": 360
+        },
+        "final_token_len_stats_without_eos": {
+          "1": 68,
+          "2": 292
+        }
+      }
+    },
+    "date": {
+      "train": {
+        "rows": 1680,
+        "max_prompt_tokens": 33,
+        "max_masked_step_tokens": 18,
+        "max_gold_step_tokens": 24,
+        "max_final_tokens_with_eos": 9,
+        "max_result_tokens_with_eos": 9,
+        "max_tokenlm_stream_tokens": 62,
+        "step_counts": {
+          "1": 1680
+        },
+        "final_token_len_stats_without_eos": {
+          "6": 538,
+          "7": 898,
+          "8": 244
+        }
+      },
+      "dev": {
+        "rows": 360,
+        "max_prompt_tokens": 33,
+        "max_masked_step_tokens": 18,
+        "max_gold_step_tokens": 24,
+        "max_final_tokens_with_eos": 9,
+        "max_result_tokens_with_eos": 9,
+        "max_tokenlm_stream_tokens": 62,
+        "step_counts": {
+          "1": 360
+        },
+        "final_token_len_stats_without_eos": {
+          "6": 107,
+          "7": 202,
+          "8": 51
+        }
+      },
+      "eval": {
+        "rows": 360,
+        "max_prompt_tokens": 33,
+        "max_masked_step_tokens": 18,
+        "max_gold_step_tokens": 24,
+        "max_final_tokens_with_eos": 9,
+        "max_result_tokens_with_eos": 9,
+        "max_tokenlm_stream_tokens": 62,
+        "step_counts": {
+          "1": 360
+        },
+        "final_token_len_stats_without_eos": {
+          "6": 110,
+          "7": 199,
+          "8": 51
+        }
+      }
+    }
+  },
+  "masking_spec": "prompt unchanged; parses row['answer'] before '. Answer:'; arith splits on ';' into per-operation steps; date keeps one step block 'Start <date>; <op> = <result>'; result span after last '=' replaced by <mask>; in arith steps after the first every standalone occurrence of the previous result in lhs replaced by <mask>; gold step strings (real results/operands) used only as dense/target labels; final target tokens = tokenize(final) + [EOS].",
+  "step_schema": "skills_v24 rows: arith answers = 'lhs; lhs. Answer: final' (2 steps, templates a1-a8); date answers = 'Start <date>; <op> = <result>. Answer: <iso date>' (1 step, templates d1-d4). Rows carry keys id/skill/prompt/answer/final/template/split (no check key; check is derived from skill and final). Both families are trained mixed (half/half batches) and evaluated per family.",
+  "eval_sha256": "1d54792e24df5cfad3b76d8d9faf52b39de85275878b5ed67c08a626162e1624"
+}

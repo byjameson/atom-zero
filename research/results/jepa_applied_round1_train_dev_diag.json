@@ -1,0 +1,656 @@
+{
+  "counts": {
+    "dev": {
+      "arith": 360,
+      "date": 360
+    },
+    "train_fit": {
+      "arith": 120,
+      "date": 120
+    }
+  },
+  "diagnostic": true,
+  "frozen_eval": false,
+  "models": {
+    "rolece_final": {
+      "dev_exact": {
+        "arith": {
+          "mean": 0.0278,
+          "seeds": [
+            0.0417,
+            0.0222,
+            0.0194
+          ]
+        },
+        "date": {
+          "mean": 0.012,
+          "seeds": [
+            0.0139,
+            0.0111,
+            0.0111
+          ]
+        }
+      },
+      "dev_extraction": {
+        "arith": {
+          "mean": 0.9195,
+          "seeds": [
+            0.9056,
+            0.9111,
+            0.9417
+          ]
+        },
+        "date": {
+          "mean": 0.9778,
+          "seeds": [
+            0.9778,
+            0.9694,
+            0.9861
+          ]
+        }
+      },
+      "seeds": {
+        "0": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolece_final_s0.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.0435,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.0208,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0217,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.0,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.0227,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.0909,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.0889,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0455,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0417,
+              "extraction_rate": 0.9056,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.0067,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0263,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0139,
+              "extraction_rate": 0.9778,
+              "total": 360
+            }
+          },
+          "seconds": 6.2,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.3833,
+              "extraction_rate": 1.0,
+              "total": 120
+            }
+          }
+        },
+        "1": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolece_final_s1.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.0435,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.0417,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.0,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.0227,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.0,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.0667,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0222,
+              "extraction_rate": 0.9111,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.0067,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0197,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0111,
+              "extraction_rate": 0.9694,
+              "total": 360
+            }
+          },
+          "seconds": 5.7,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.6583,
+              "extraction_rate": 1.0,
+              "total": 120
+            }
+          }
+        },
+        "2": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolece_final_s2.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.0652,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.0208,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.0,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.0227,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.0,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.0,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0455,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0194,
+              "extraction_rate": 0.9417,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.0133,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0066,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.0345,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0111,
+              "extraction_rate": 0.9861,
+              "total": 360
+            }
+          },
+          "seconds": 6.9,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.5167,
+              "extraction_rate": 1.0,
+              "total": 120
+            }
+          }
+        }
+      },
+      "train_exact": {
+        "arith": {
+          "mean": 1.0,
+          "seeds": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "date": {
+          "mean": 0.5194,
+          "seeds": [
+            0.3833,
+            0.6583,
+            0.5167
+          ]
+        }
+      },
+      "train_extraction": {
+        "arith": {
+          "mean": 1.0,
+          "seeds": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "date": {
+          "mean": 1.0,
+          "seeds": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "rolejepa_final": {
+      "dev_exact": {
+        "arith": {
+          "mean": 0.0824,
+          "seeds": [
+            0.0694,
+            0.0861,
+            0.0917
+          ]
+        },
+        "date": {
+          "mean": 0.0213,
+          "seeds": [
+            0.0278,
+            0.0194,
+            0.0167
+          ]
+        }
+      },
+      "dev_extraction": {
+        "arith": {
+          "mean": 0.9518,
+          "seeds": [
+            0.9472,
+            0.95,
+            0.9583
+          ]
+        },
+        "date": {
+          "mean": 0.9685,
+          "seeds": [
+            0.9806,
+            0.9528,
+            0.9722
+          ]
+        }
+      },
+      "seeds": {
+        "0": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolejepa_final_s0.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.1304,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.0625,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.0233,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.0909,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.1364,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.0444,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0682,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0694,
+              "extraction_rate": 0.9472,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.02,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0263,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.1034,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0278,
+              "extraction_rate": 0.9806,
+              "total": 360
+            }
+          },
+          "seconds": 5.8,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.5417,
+              "extraction_rate": 0.9917,
+              "total": 120
+            }
+          }
+        },
+        "1": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolejepa_final_s1.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.1304,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.0625,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0217,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.093,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.1136,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.0682,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.1333,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0682,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0861,
+              "extraction_rate": 0.95,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.0133,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0263,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.0345,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0194,
+              "extraction_rate": 0.9528,
+              "total": 360
+            }
+          },
+          "seconds": 6.2,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.8167,
+              "extraction_rate": 0.9917,
+              "total": 120
+            }
+          }
+        },
+        "2": {
+          "checkpoint": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round1_artifacts\\model_rolejepa_final_s2.pt",
+          "dev": {
+            "arith": {
+              "by_template": {
+                "a1": {
+                  "exact_rate": 0.0435,
+                  "total": 46
+                },
+                "a2": {
+                  "exact_rate": 0.1458,
+                  "total": 48
+                },
+                "a3": {
+                  "exact_rate": 0.0652,
+                  "total": 46
+                },
+                "a4": {
+                  "exact_rate": 0.093,
+                  "total": 43
+                },
+                "a5": {
+                  "exact_rate": 0.0455,
+                  "total": 44
+                },
+                "a6": {
+                  "exact_rate": 0.1364,
+                  "total": 44
+                },
+                "a7": {
+                  "exact_rate": 0.1111,
+                  "total": 45
+                },
+                "a8": {
+                  "exact_rate": 0.0909,
+                  "total": 44
+                }
+              },
+              "exact_rate": 0.0917,
+              "extraction_rate": 0.9583,
+              "total": 360
+            },
+            "date": {
+              "by_template": {
+                "d1": {
+                  "exact_rate": 0.0133,
+                  "total": 150
+                },
+                "d2": {
+                  "exact_rate": 0.0197,
+                  "total": 152
+                },
+                "d3": {
+                  "exact_rate": 0.0,
+                  "total": 29
+                },
+                "d4": {
+                  "exact_rate": 0.0345,
+                  "total": 29
+                }
+              },
+              "exact_rate": 0.0167,
+              "extraction_rate": 0.9722,
+              "total": 360
+            }
+          },
+          "seconds": 7.7,
+          "train_fit": {
+            "arith": {
+              "exact_rate": 1.0,
+              "extraction_rate": 1.0,
+              "total": 120
+            },
+            "date": {
+              "exact_rate": 0.7417,
+              "extraction_rate": 1.0,
+              "total": 120
+            }
+          }
+        }
+      },
+      "train_exact": {
+        "arith": {
+          "mean": 1.0,
+          "seeds": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "date": {
+          "mean": 0.7,
+          "seeds": [
+            0.5417,
+            0.8167,
+            0.7417
+          ]
+        }
+      },
+      "train_extraction": {
+        "arith": {
+          "mean": 1.0,
+          "seeds": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "date": {
+          "mean": 0.9945,
+          "seeds": [
+            0.9917,
+            0.9917,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "source_shas": {
+    "arith_train": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+    "date_train": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+    "skills_manifest": "670692cd30550ba775d25ab5ea2f1dc361642b59aad94140740b37836b8783cf",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+  },
+  "split_seed": 17,
+  "split_version": "skills_v24_train_stratified_applied_v1"
+}

@@ -1,0 +1,362 @@
+{
+  "round": 18,
+  "purpose": "non-gated train-only preflight (never reads E14 manifest)",
+  "e14_manifest_read": false,
+  "split": "skills_v24 train arithmetic rows only",
+  "n_train_rows": 1680,
+  "train_row_id_sha256": "2ef4fbb59b5350d1fc6a212c906c748e3073de48f858b39a6fe3300b41501f4a",
+  "source_shas": {
+    "arith_train": "96da686ebcb130345ed22a1bdca0722da2903b789b0c88cc5f0b04c0c5359509",
+    "date_train": "2a6792e68a405eb414726804334abe25d66c02d6717c6361088afc3c1bd052c8",
+    "skills_manifest": "670692cd30550ba775d25ab5ea2f1dc361642b59aad94140740b37836b8783cf",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339"
+  },
+  "probe_protocol": {
+    "n_folds": 5,
+    "ridge_lambda": 1.0,
+    "standardized": true,
+    "rounded_integer_exact": true,
+    "informative_threshold": 0.5,
+    "near_chance_floor": 0.2,
+    "near_chance_margin": 0.05
+  },
+  "device": "cpu",
+  "checkpoints": [
+    {
+      "path": "..\\jepa14_artifacts\\model_rolece_dense_aug_s30.pt",
+      "file_sha256": "fc9ba2b8a8ad1ee0444db2ce7c897a396a6148f712a3cedcd0d175b8963d2cd2",
+      "checkpoint_round": 1,
+      "checkpoint_model": "rolece_dense",
+      "checkpoint_seed": 30,
+      "trunk_sha256": "859dcd9325f9f2a792cad32324612b70f7cd9d337c532380daed2c39a1a2c242",
+      "trunk_params": 1725952,
+      "n_train_rows": 1680,
+      "hidden_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.029167,
+        "ridge_mae": 13.596874,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "hidden_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.014286,
+        "ridge_mae": 27.372521,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.025,
+        "ridge_mae": 15.21628,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.01131,
+        "ridge_mae": 28.808579,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "teacher_forced_step0_row_exact": {
+        "masked": 1.0,
+        "gold": 0.860714
+      },
+      "teacher_forced_step0_token_accuracy": {
+        "masked": 1.0,
+        "gold": 0.922932
+      }
+    },
+    {
+      "path": "..\\jepa14_artifacts\\model_rolece_dense_aug_s31.pt",
+      "file_sha256": "93db101293eb7890dec8c71204c1a5478d1b5eda5a1cb7b5255e0a9636c2c32c",
+      "checkpoint_round": 1,
+      "checkpoint_model": "rolece_dense",
+      "checkpoint_seed": 31,
+      "trunk_sha256": "89d527070ad37f179bf3cb331bfd38238568d765830ce6c1c909a221bb5cdb04",
+      "trunk_params": 1725952,
+      "n_train_rows": 1680,
+      "hidden_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.027976,
+        "ridge_mae": 14.099833,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "hidden_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.013095,
+        "ridge_mae": 32.490578,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.027976,
+        "ridge_mae": 16.152599,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.0125,
+        "ridge_mae": 33.629139,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "teacher_forced_step0_row_exact": {
+        "masked": 1.0,
+        "gold": 0.783929
+      },
+      "teacher_forced_step0_token_accuracy": {
+        "masked": 1.0,
+        "gold": 0.866863
+      }
+    },
+    {
+      "path": "..\\jepa14_artifacts\\model_rolece_dense_aug_s32.pt",
+      "file_sha256": "8d730e0c6b98d51c90a0191831402ce62e21953025ab6c23b7fec9784d908ec8",
+      "checkpoint_round": 1,
+      "checkpoint_model": "rolece_dense",
+      "checkpoint_seed": 32,
+      "trunk_sha256": "4ce3d6b05d7b31471d5adba0e564bc17ee53b88066e91287c38fb29cd321512c",
+      "trunk_params": 1725952,
+      "n_train_rows": 1680,
+      "hidden_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.02381,
+        "ridge_mae": 14.388726,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "hidden_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.015476,
+        "ridge_mae": 21.256416,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.019643,
+        "ridge_mae": 16.973619,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.019643,
+        "ridge_mae": 23.742557,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "teacher_forced_step0_row_exact": {
+        "masked": 1.0,
+        "gold": 0.942857
+      },
+      "teacher_forced_step0_token_accuracy": {
+        "masked": 1.0,
+        "gold": 0.968081
+      }
+    },
+    {
+      "path": "..\\jepa14_artifacts\\model_rolece_dense_aug_s33.pt",
+      "file_sha256": "0f5bc93efec92bc09e36916923d9e8ada13caa80928fb6c21f22b4f656c2c3b7",
+      "checkpoint_round": 1,
+      "checkpoint_model": "rolece_dense",
+      "checkpoint_seed": 33,
+      "trunk_sha256": "4c388f2f4f5a906d7739b70da69d371dddfebdfded1652b074b22309bb477070",
+      "trunk_params": 1725952,
+      "n_train_rows": 1680,
+      "hidden_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.028571,
+        "ridge_mae": 13.239937,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "hidden_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.017857,
+        "ridge_mae": 29.738091,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.020238,
+        "ridge_mae": 16.557398,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.015476,
+        "ridge_mae": 31.202255,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "teacher_forced_step0_row_exact": {
+        "masked": 1.0,
+        "gold": 0.8125
+      },
+      "teacher_forced_step0_token_accuracy": {
+        "masked": 1.0,
+        "gold": 0.908862
+      }
+    },
+    {
+      "path": "..\\jepa14_artifacts\\model_rolece_dense_aug_s34.pt",
+      "file_sha256": "6b046a98b8ede5413cde03d270c85d7ae5af5a0a0615ae471a0431dd675f3189",
+      "checkpoint_round": 1,
+      "checkpoint_model": "rolece_dense",
+      "checkpoint_seed": 34,
+      "trunk_sha256": "e3e6b661863da30d4adff79b26559d757dce34fe66026c846b1bdfad412219f1",
+      "trunk_params": 1725952,
+      "n_train_rows": 1680,
+      "hidden_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.028571,
+        "ridge_mae": 14.035661,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "hidden_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.007738,
+        "ridge_mae": 33.542824,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_masked": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.022619,
+        "ridge_mae": 15.50915,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "query_gold": {
+        "n": 1680,
+        "n_folds": 5,
+        "ridge_lambda": 1.0,
+        "standardized": true,
+        "ridge_accuracy": 0.014881,
+        "ridge_mae": 32.502988,
+        "majority_baseline_accuracy": 0.020833,
+        "target": "gold_arith_step0_intermediate_result",
+        "folds": "sha256(id) % n_folds"
+      },
+      "teacher_forced_step0_row_exact": {
+        "masked": 1.0,
+        "gold": 0.76131
+      },
+      "teacher_forced_step0_token_accuracy": {
+        "masked": 1.0,
+        "gold": 0.861823
+      }
+    }
+  ],
+  "accuracy_means": {
+    "hidden_masked": 0.027619,
+    "hidden_gold": 0.01369,
+    "query_masked": 0.023095,
+    "query_gold": 0.014762
+  },
+  "labels_mean": {
+    "hidden_masked": "target view uninformative",
+    "hidden_gold": "target view uninformative",
+    "query_masked": "target view uninformative",
+    "query_gold": "target view uninformative"
+  },
+  "teacher_forced_step0_row_exact_mean": {
+    "masked": 1.0,
+    "gold": 0.832262
+  },
+  "teacher_forced_step0_token_accuracy_mean": {
+    "masked": 1.0,
+    "gold": 0.905712
+  },
+  "majority_baseline_accuracy_mean": 0.020833,
+  "hidden_gold_ge_050": false,
+  "query_gold_ge_050": false,
+  "decision": "fallback_decoder_query_outcome_applied_and_both_below_050_issue_reported",
+  "issue_reported": "Both hidden-state gold-view and fallback decoder-query gold-view z_0 scalar ridge probes are far below the frozen .50 T1e threshold on train rows; T1e threshold is NOT silently changed. Probe is a scalar linear exact-match probe; on the same train rows the dense teacher's own teacher-forced step-0 result-token exact rate is high (recorded above), showing the outcome is present in z_0 while the scalar ridge probe is insensitive. Frozen T1e threshold remains .50 (not silently changed); flag for independent audit before launch.",
+  "elapsed_seconds": 41.5
+}

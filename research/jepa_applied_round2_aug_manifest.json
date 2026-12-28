@@ -1,0 +1,62 @@
+{
+  "arith_count": 6000,
+  "arith_seed": 4242,
+  "canonical_sha256": "6ad45550570babe71b8b316148a5e80baaef53dd1cb718e47bd660bd7dede788",
+  "date_count": 4000,
+  "date_seed": 4243,
+  "dev_eval_prompt_overlap": {
+    "arith": 0,
+    "date": 0
+  },
+  "extra_dates": [
+    "2025-01-15",
+    "2025-02-26",
+    "2025-03-11",
+    "2025-04-22",
+    "2025-05-07",
+    "2025-06-18",
+    "2025-07-30",
+    "2025-08-12",
+    "2025-09-23",
+    "2025-10-05",
+    "2025-11-16",
+    "2025-12-28",
+    "2027-01-09",
+    "2027-02-20",
+    "2027-03-04",
+    "2027-04-15"
+  ],
+  "rows_sha256": {
+    "arith": "6190901cc08d9ac1649fe6c2257f8f66d51232ef3be156e2059d9c0956a539f2",
+    "date": "9937d0db6fcae7aca6405abc2357761b2f18fb8113d7c738a228c78c709464ab"
+  },
+  "sha256": "6ad45550570babe71b8b316148a5e80baaef53dd1cb718e47bd660bd7dede788",
+  "source": "skill_acquisition_v24.arith_train/date_prompt; prompt-only exclusion of all 4800 frozen source rows",
+  "source_prompt_overlap": {
+    "arith": 0,
+    "date": 0
+  },
+  "template_counts": {
+    "arith": {
+      "a1": 727,
+      "a2": 790,
+      "a3": 768,
+      "a4": 780,
+      "a5": 763,
+      "a6": 732,
+      "a7": 687,
+      "a8": 753
+    },
+    "date": {
+      "d1": 1773,
+      "d2": 1714,
+      "d3": 256,
+      "d4": 257
+    }
+  },
+  "unique_prompt_counts": {
+    "arith": 6000,
+    "date": 4000
+  },
+  "version": "skills_v24_train_aug_round2_v1"
+}

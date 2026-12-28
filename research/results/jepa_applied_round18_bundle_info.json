@@ -1,0 +1,129 @@
+{
+  "base_commit": "7a9deb76",
+  "bundle_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa18_bundle",
+  "created_local": "2026-12-28",
+  "extracted_smoke": {
+    "all_arm_smoke_ok": true,
+    "extracted_file_count_after_smoke_artifacts": 204,
+    "extracted_tar_file_count": 182,
+    "has_muon_py": true,
+    "has_ttt_memory_py": true,
+    "help_and_env_ok": true,
+    "import_closure": {
+      "rc": 0,
+      "stderr": "",
+      "stdout": "IMPORT_CLOSURE_OK\n"
+    },
+    "results": [
+      {
+        "elapsed": 10.1,
+        "label": "check_env",
+        "rc": 0
+      },
+      {
+        "elapsed": 0.3,
+        "label": "driver_help",
+        "rc": 0
+      },
+      {
+        "elapsed": 7.0,
+        "label": "trainer_help",
+        "rc": 0
+      },
+      {
+        "elapsed": 7.3,
+        "label": "aggregate_help",
+        "rc": 0
+      },
+      {
+        "elapsed": 10.0,
+        "label": "aggregate_self_test",
+        "rc": 0
+      },
+      {
+        "elapsed": 7.5,
+        "label": "preflight_help",
+        "rc": 0
+      },
+      {
+        "elapsed": 26.5,
+        "label": "arm_ce_dense_zero_step",
+        "rc": 0
+      },
+      {
+        "elapsed": 29.9,
+        "label": "arm_ce_final_1step",
+        "rc": 0
+      },
+      {
+        "elapsed": 27.2,
+        "label": "arm_sigreg_only_1step",
+        "rc": 0
+      },
+      {
+        "elapsed": 28.0,
+        "label": "arm_margin_aux_1step",
+        "rc": 0
+      },
+      {
+        "elapsed": 27.2,
+        "label": "arm_sol_teacher_1step",
+        "rc": 0
+      },
+      {
+        "elapsed": 28.9,
+        "label": "arm_masked_teacher_1step",
+        "rc": 0
+      }
+    ]
+  },
+  "file_count": 182,
+  "note": "Frozen R18 bundle built from worktree + R17 helper set + full src (incl muon.py/ttt_memory.py defensive copies) + train data pins; extracted-bundle import closure and 1-step CPU diagnostic smoke passed for all 6 arms; no pod/GPU training launched.",
+  "pins": {
+    "eval_skill_trace.py": "e9a12aa33c81628c8707d0175b7d2ea3497814955e9189584c3372b9bc95efd1",
+    "jepa_applied_round10_e5_prompt_hashes.json": "3b61b8758e790d4254585a114b07f2a317bcdb350d23b98396fb996be3d5573c",
+    "jepa_applied_round10_eval_manifest.json": "44098955e0783e80294f0b267d9e4802a4a94415885a0858b6ea70dd122d2389",
+    "jepa_applied_round11_e6_prompt_hashes.json": "1defc75e4cb24d3c79b4ca595a0683d620af7f0742d4a783b39ac4489cc1e071",
+    "jepa_applied_round11_e7_prompt_hashes.json": "a4171ee8e8826951a4ad8a7be6f8c75adf7cb5468b98d6df6122d591d1594b01",
+    "jepa_applied_round11_eval_manifest.json": "b9a4578e2028db51abfe0d68cdbc793fec636d98c3fab2abf18d12ec4f30a4cd",
+    "jepa_applied_round12_e8_prompt_hashes.json": "6189dba639108a1bae795c511acd8806dcbcefba996239086a831d00a63c4799",
+    "jepa_applied_round12_eval_manifest.json": "41181551be8c4fb6eaeb6e600481c2dc15319c2c28ddf0a7142becdcbe91fc3c",
+    "jepa_applied_round13_e9_prompt_hashes.json": "c365ebc31a8aff3cf6b6a92b6b5d059a696d36c87beb78ebae8c2a28ce3043d3",
+    "jepa_applied_round13_eval_manifest.json": "1859c7913243b430605e716832a85f687c0b9309a9969759c1cbc5c8e13d56a6",
+    "jepa_applied_round14_e10_prompt_hashes.json": "8451fb126853bc6499e28e3b8d4108dbfd5190c43b4172dfd12a362376448d7d",
+    "jepa_applied_round14_eval_manifest.json": "2769ebb6aa0973e7bccba70cd6a490f179f69c48cb8925988e1f85a5c51295d5",
+    "jepa_applied_round15_e11_prompt_hashes.json": "6e55af2ffc337835d4efc33bce277688d9376410b5e6e7b0743b678e8eebedfa",
+    "jepa_applied_round15_eval_manifest.json": "6433b5e445c8335ed996d9769fee8294f6d9c38914cde6e82b8c34c261840e1e",
+    "jepa_applied_round16_e12_prompt_hashes.json": "f93e10109d3efa81074f75101e8d1e997e14259cd5661dfaced94ea2ce0774eb",
+    "jepa_applied_round16_eval_manifest.json": "77ef268edbc0843f5a621030b4eea5e71b22608a8fb4fe44d1267d8cf74b2acb",
+    "jepa_applied_round17_e13_prompt_hashes.json": "40cd675fc8494da6136f293402a125edf6dc2871f7da443587d7cd6024c8fc74",
+    "jepa_applied_round17_eval_manifest.json": "51154dabf1dbb0223760ba5b1adf2a68483d6d29bac74c08f8c15220129823d3",
+    "jepa_applied_round18_aggregate.py": "437d1ca556402b1ea1ede2330e7e0964234311fc75a319e8c4803377c6ee1745",
+    "jepa_applied_round18_driver.py": "39e77067dcfeacb88830ca6e58e5bde1a6652c2125a48b4e8fe62e0432a1fe4f",
+    "jepa_applied_round18_e14_prompt_hashes.json": "200eb449c1a4819579331a96e6ffa3d3263b08f91cf94d2c64bed3f810ef9a66",
+    "jepa_applied_round18_eval.py": "4227b15df949efa441472aea2f05a9f430e099a2a5389a6e5d169112cd082a65",
+    "jepa_applied_round18_eval_manifest.json": "2260434078d2930cf0fa6365b65f0d9058cdfe3c256a176976c5e92fc4d3089d",
+    "jepa_applied_round18_preflight.py": "198432d33fcf129b5d0abe1c2ca501b2975d8e7fa457c1a275653e8842e48cbb",
+    "jepa_applied_round18_skill_fallback.py": "331b3e87946845a751a6f06bb62044cbbbcfc5e61b3c1bde5ad9a15ce2ebb538",
+    "jepa_applied_round1_skill_fallback.py": "7ae6abc4819f0a8240b0f71d78dba8a71400f19654845c7ce93bde467f79bed6",
+    "jepa_applied_round5_aug_manifest.json": "f107c02a55ac21318a175df012ead375c1953976fb429d11fd2418d6e6fd2cf2",
+    "jepa_applied_round5_skill_fallback.py": "74f70fe75e714278bed5b3d24e03db4cfa5fe058d2e537dedb545f96cc0ab0b0",
+    "jepa_applied_round6_e1_prompt_hashes.json": "33adf9df893f5176c2a8a23602e8327e47c2835eeaf39997ee41886c2e5589f2",
+    "jepa_applied_round6_eval_manifest.json": "2ef754d7d466031facc2f16a262d5852d29c945b4968cb834b93a19bcff08f2c",
+    "jepa_applied_round7_e2_prompt_hashes.json": "c841de75e8784c0edda091e62fa97cd398e8fd1bc8cbd8b4d28bd89c61112ac7",
+    "jepa_applied_round7_eval_manifest.json": "eb084975e992e258c367d055be36a7d06c19a2bb74841591a3466b880d52fa23",
+    "jepa_applied_round8_e3_prompt_hashes.json": "ded231d274480e9394b777f677911e9702e95b1eee527a4f5418b92989998148",
+    "jepa_applied_round8_eval_manifest.json": "1932c8ea7fd5935607ba566c3cae2ce93ee6976e08fd28bd5840a53909253738",
+    "jepa_applied_round9_e4_prompt_hashes.json": "0107f5541f6524e9f017863f5ffce3718bbe0fd95135a32e0e726580cecc2825",
+    "jepa_applied_round9_eval_manifest.json": "77e6005736f39494116b2ac5b38f63e00ea761015dd7086b9b9e4c52c7e2c054",
+    "skill_acquisition_v24.py": "8bf274b2c197bc8f5594e2ddea27ab7f6f35b1abd4082dbbf55ff3fcabc48ba6"
+  },
+  "round": 18,
+  "scheme": "jepa_applied_round18_fsv_teacher",
+  "tar_gz_path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa18_bundle.tar.gz",
+  "tar_gz_sha256": "23893a8aacce2dd418b81f74ff01422c4aa727dd92a4035e228809c560edc40c",
+  "tar_gz_size_bytes": 1886084,
+  "tar_path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa18_bundle.tar",
+  "tar_sha256": "b171d80881f08ec08a590eb9dde65eea6fe85b33545d2f39d4a6a156f3ecffbf",
+  "tar_size_bytes": 11264000
+}

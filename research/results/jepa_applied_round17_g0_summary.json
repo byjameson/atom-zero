@@ -1,0 +1,763 @@
+{
+  "arms": {
+    "ce_dense": {
+      "arith_exact_max": 0.7139,
+      "arith_exact_mean": 0.66584,
+      "arith_exact_min": 0.6028,
+      "date_exact_max": 0.7917,
+      "date_exact_mean": 0.69167,
+      "date_exact_min": 0.6167,
+      "extraction_arith_mean": 0.99749,
+      "extraction_arith_min": 0.9917,
+      "extraction_date_mean": 0.99388,
+      "extraction_date_min": 0.9861,
+      "h_V": {
+        "effective_rank_mean": 29.567601,
+        "effective_rank_min": 25.984896,
+        "energy_fraction_mean": 0.884791
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "params": 1725952,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.6556,
+          "date_exact": 0.6472,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.7139,
+          "date_exact": 0.625,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.6778,
+          "date_exact": 0.7056,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.6028,
+          "date_exact": 0.6417,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.6944,
+          "date_exact": 0.7306,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.6833,
+          "date_exact": 0.6694,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.6417,
+          "date_exact": 0.7444,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.6389,
+          "date_exact": 0.6167,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.6389,
+          "date_exact": 0.7444,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.7111,
+          "date_exact": 0.7917,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.026944,
+        "target_probe_labels": [
+          "not_applicable"
+        ],
+        "target_z0_accuracy_mean": null
+      },
+      "seconds_mean": 823.23
+    },
+    "ce_final": {
+      "arith_exact_max": 0.7556,
+      "arith_exact_mean": 0.68584,
+      "arith_exact_min": 0.625,
+      "date_exact_max": 0.8667,
+      "date_exact_mean": 0.69945,
+      "date_exact_min": 0.5833,
+      "extraction_arith_mean": 0.99944,
+      "extraction_arith_min": 0.9944,
+      "extraction_date_mean": 0.99499,
+      "extraction_date_min": 0.9889,
+      "h_V": {
+        "effective_rank_mean": 13.628125,
+        "effective_rank_min": 11.403044,
+        "energy_fraction_mean": 0.872808
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "params": 1725952,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.6639,
+          "date_exact": 0.5833,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.7111,
+          "date_exact": 0.6417,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.6583,
+          "date_exact": 0.6389,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.7556,
+          "date_exact": 0.7722,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.675,
+          "date_exact": 0.7833,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.6806,
+          "date_exact": 0.7556,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.6944,
+          "date_exact": 0.6583,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.6917,
+          "date_exact": 0.6139,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.625,
+          "date_exact": 0.6806,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.7028,
+          "date_exact": 0.8667,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.103056,
+        "target_probe_labels": [
+          "not_applicable"
+        ],
+        "target_z0_accuracy_mean": null
+      },
+      "seconds_mean": 789.13
+    },
+    "ema_multi": {
+      "arith_exact_max": 0.3333,
+      "arith_exact_mean": 0.26195,
+      "arith_exact_min": 0.1917,
+      "date_exact_max": 0.8111,
+      "date_exact_mean": 0.68055,
+      "date_exact_min": 0.55,
+      "extraction_arith_mean": 0.99276,
+      "extraction_arith_min": 0.9861,
+      "extraction_date_mean": 0.99499,
+      "extraction_date_min": 0.9861,
+      "h_V": {
+        "effective_rank_mean": 38.315479,
+        "effective_rank_min": 33.020905,
+        "energy_fraction_mean": 0.923813
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "p_V": {
+        "effective_rank_max": 41.686245,
+        "effective_rank_mean": 36.542038,
+        "effective_rank_min": 29.052128,
+        "energy_fraction_max": 0.917762,
+        "energy_fraction_mean": 0.899832,
+        "energy_fraction_min": 0.876901,
+        "per_seed_effective_rank": {
+          "50": 40.79353,
+          "51": 29.052128,
+          "52": 29.564245,
+          "53": 34.971985,
+          "54": 40.608536,
+          "55": 38.321545,
+          "56": 29.710251,
+          "57": 41.686245,
+          "58": 40.894485,
+          "59": 39.817429
+        },
+        "per_seed_energy_fraction": {
+          "50": 0.876901,
+          "51": 0.917762,
+          "52": 0.913553,
+          "53": 0.904542,
+          "54": 0.897333,
+          "55": 0.908199,
+          "56": 0.899545,
+          "57": 0.881479,
+          "58": 0.907829,
+          "59": 0.891175
+        }
+      },
+      "params": 1791872,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.275,
+          "date_exact": 0.7639,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.2917,
+          "date_exact": 0.55,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.25,
+          "date_exact": 0.6472,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.3056,
+          "date_exact": 0.6694,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.2444,
+          "date_exact": 0.6889,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.1917,
+          "date_exact": 0.6361,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.3333,
+          "date_exact": 0.5806,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.2306,
+          "date_exact": 0.8111,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.2361,
+          "date_exact": 0.6833,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.2611,
+          "date_exact": 0.775,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.014167,
+        "target_probe_labels": [
+          "target view uninformative"
+        ],
+        "target_z0_accuracy_mean": 0.0125
+      },
+      "seconds_mean": 1037.5,
+      "z_V": {
+        "effective_rank_max": 46.809338,
+        "effective_rank_mean": 41.696758,
+        "effective_rank_min": 34.260178,
+        "energy_fraction_mean": 0.907951
+      }
+    },
+    "ema_multi_shuffled": {
+      "arith_exact_max": 0.75,
+      "arith_exact_mean": 0.67222,
+      "arith_exact_min": 0.6083,
+      "date_exact_max": 0.8444,
+      "date_exact_mean": 0.76474,
+      "date_exact_min": 0.5528,
+      "extraction_arith_mean": 0.99888,
+      "extraction_arith_min": 0.9944,
+      "extraction_date_mean": 0.99693,
+      "extraction_date_min": 0.9917,
+      "h_V": {
+        "effective_rank_mean": 14.310124,
+        "effective_rank_min": 12.541402,
+        "energy_fraction_mean": 0.895949
+      },
+      "latent_health_fail_seeds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "latent_health_ok_count": 0,
+      "n_runs": 10,
+      "p_V": {
+        "effective_rank_max": 1.967648,
+        "effective_rank_mean": 1.633884,
+        "effective_rank_min": 1.210645,
+        "energy_fraction_max": 0.535469,
+        "energy_fraction_mean": 0.44111,
+        "energy_fraction_min": 0.36397,
+        "per_seed_effective_rank": {
+          "50": 1.864459,
+          "51": 1.967648,
+          "52": 1.335034,
+          "53": 1.827441,
+          "54": 1.452632,
+          "55": 1.783828,
+          "56": 1.210645,
+          "57": 1.882712,
+          "58": 1.628171,
+          "59": 1.386271
+        },
+        "per_seed_energy_fraction": {
+          "50": 0.447281,
+          "51": 0.469088,
+          "52": 0.43599,
+          "53": 0.431759,
+          "54": 0.36397,
+          "55": 0.439556,
+          "56": 0.535469,
+          "57": 0.416623,
+          "58": 0.455651,
+          "59": 0.415713
+        }
+      },
+      "params": 1791872,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.675,
+          "date_exact": 0.7778,
+          "latent_health_ok": false
+        },
+        "51": {
+          "arith_exact": 0.75,
+          "date_exact": 0.5528,
+          "latent_health_ok": false
+        },
+        "52": {
+          "arith_exact": 0.6556,
+          "date_exact": 0.7917,
+          "latent_health_ok": false
+        },
+        "53": {
+          "arith_exact": 0.7167,
+          "date_exact": 0.8056,
+          "latent_health_ok": false
+        },
+        "54": {
+          "arith_exact": 0.6972,
+          "date_exact": 0.8056,
+          "latent_health_ok": false
+        },
+        "55": {
+          "arith_exact": 0.6083,
+          "date_exact": 0.8417,
+          "latent_health_ok": false
+        },
+        "56": {
+          "arith_exact": 0.6389,
+          "date_exact": 0.6611,
+          "latent_health_ok": false
+        },
+        "57": {
+          "arith_exact": 0.725,
+          "date_exact": 0.7556,
+          "latent_health_ok": false
+        },
+        "58": {
+          "arith_exact": 0.6361,
+          "date_exact": 0.8111,
+          "latent_health_ok": false
+        },
+        "59": {
+          "arith_exact": 0.6194,
+          "date_exact": 0.8444,
+          "latent_health_ok": false
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.104444,
+        "target_probe_labels": [
+          "target view uninformative"
+        ],
+        "target_z0_accuracy_mean": 0.034722
+      },
+      "seconds_mean": 1048.53,
+      "z_V": {
+        "effective_rank_max": 16.612745,
+        "effective_rank_mean": 14.208811,
+        "effective_rank_min": 12.458353,
+        "energy_fraction_mean": 0.882595
+      }
+    },
+    "ema_single": {
+      "arith_exact_max": 0.6056,
+      "arith_exact_mean": 0.53138,
+      "arith_exact_min": 0.4889,
+      "date_exact_max": 0.8528,
+      "date_exact_mean": 0.75084,
+      "date_exact_min": 0.6056,
+      "extraction_arith_mean": 0.99832,
+      "extraction_arith_min": 0.9944,
+      "extraction_date_mean": 0.99667,
+      "extraction_date_min": 0.9917,
+      "h_V": {
+        "effective_rank_mean": 17.425398,
+        "effective_rank_min": 15.765081,
+        "energy_fraction_mean": 0.947896
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "p_V": {
+        "effective_rank_max": 19.439754,
+        "effective_rank_mean": 17.396836,
+        "effective_rank_min": 15.732336,
+        "energy_fraction_max": 0.958363,
+        "energy_fraction_mean": 0.948349,
+        "energy_fraction_min": 0.931441,
+        "per_seed_effective_rank": {
+          "50": 18.663668,
+          "51": 17.683155,
+          "52": 18.572392,
+          "53": 16.128181,
+          "54": 16.058931,
+          "55": 15.900534,
+          "56": 15.732336,
+          "57": 18.188292,
+          "58": 19.439754,
+          "59": 17.601122
+        },
+        "per_seed_energy_fraction": {
+          "50": 0.946964,
+          "51": 0.958363,
+          "52": 0.956309,
+          "53": 0.931441,
+          "54": 0.956215,
+          "55": 0.938419,
+          "56": 0.958143,
+          "57": 0.942742,
+          "58": 0.943079,
+          "59": 0.951818
+        }
+      },
+      "params": 1791872,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.5333,
+          "date_exact": 0.7667,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.5944,
+          "date_exact": 0.6056,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.4889,
+          "date_exact": 0.7639,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.6056,
+          "date_exact": 0.7889,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.5083,
+          "date_exact": 0.825,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.5194,
+          "date_exact": 0.7139,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.5139,
+          "date_exact": 0.6472,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.5361,
+          "date_exact": 0.7944,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.5028,
+          "date_exact": 0.75,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.5111,
+          "date_exact": 0.8528,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.065833,
+        "target_probe_labels": [
+          "target view uninformative"
+        ],
+        "target_z0_accuracy_mean": 0.066944
+      },
+      "seconds_mean": 1029.56,
+      "z_V": {
+        "effective_rank_max": 19.452871,
+        "effective_rank_mean": 17.41402,
+        "effective_rank_min": 15.740621,
+        "energy_fraction_mean": 0.947993
+      }
+    },
+    "margin_aux": {
+      "arith_exact_max": 0.7722,
+      "arith_exact_mean": 0.70222,
+      "arith_exact_min": 0.6389,
+      "date_exact_max": 0.875,
+      "date_exact_mean": 0.66806,
+      "date_exact_min": 0.5944,
+      "extraction_arith_mean": 0.9986,
+      "extraction_arith_min": 0.9972,
+      "extraction_date_mean": 0.99555,
+      "extraction_date_min": 0.9889,
+      "h_V": {
+        "effective_rank_mean": 13.559383,
+        "effective_rank_min": 11.61412,
+        "energy_fraction_mean": 0.867293
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "params": 1725952,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.6694,
+          "date_exact": 0.6139,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.7361,
+          "date_exact": 0.6667,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.7278,
+          "date_exact": 0.7167,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.6889,
+          "date_exact": 0.875,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.6556,
+          "date_exact": 0.6861,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.6861,
+          "date_exact": 0.6528,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.6389,
+          "date_exact": 0.6417,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.725,
+          "date_exact": 0.5944,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.7222,
+          "date_exact": 0.6361,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.7722,
+          "date_exact": 0.5972,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.114444,
+        "target_probe_labels": [
+          "not_applicable"
+        ],
+        "target_z0_accuracy_mean": null
+      },
+      "seconds_mean": 847.6
+    },
+    "sigreg_only": {
+      "arith_exact_max": 0.7417,
+      "arith_exact_mean": 0.68723,
+      "arith_exact_min": 0.6444,
+      "date_exact_max": 0.8528,
+      "date_exact_mean": 0.67278,
+      "date_exact_min": 0.5472,
+      "extraction_arith_mean": 0.99944,
+      "extraction_arith_min": 0.9972,
+      "extraction_date_mean": 0.99527,
+      "extraction_date_min": 0.9861,
+      "h_V": {
+        "effective_rank_mean": 14.112865,
+        "effective_rank_min": 12.386359,
+        "energy_fraction_mean": 0.946205
+      },
+      "latent_health_fail_seeds": [],
+      "latent_health_ok_count": 10,
+      "n_runs": 10,
+      "params": 1725952,
+      "per_seed": {
+        "50": {
+          "arith_exact": 0.6444,
+          "date_exact": 0.6556,
+          "latent_health_ok": true
+        },
+        "51": {
+          "arith_exact": 0.7083,
+          "date_exact": 0.6889,
+          "latent_health_ok": true
+        },
+        "52": {
+          "arith_exact": 0.6667,
+          "date_exact": 0.7083,
+          "latent_health_ok": true
+        },
+        "53": {
+          "arith_exact": 0.6528,
+          "date_exact": 0.6722,
+          "latent_health_ok": true
+        },
+        "54": {
+          "arith_exact": 0.65,
+          "date_exact": 0.7278,
+          "latent_health_ok": true
+        },
+        "55": {
+          "arith_exact": 0.6889,
+          "date_exact": 0.6361,
+          "latent_health_ok": true
+        },
+        "56": {
+          "arith_exact": 0.7167,
+          "date_exact": 0.5667,
+          "latent_health_ok": true
+        },
+        "57": {
+          "arith_exact": 0.725,
+          "date_exact": 0.8528,
+          "latent_health_ok": true
+        },
+        "58": {
+          "arith_exact": 0.6778,
+          "date_exact": 0.6722,
+          "latent_health_ok": true
+        },
+        "59": {
+          "arith_exact": 0.7417,
+          "date_exact": 0.5472,
+          "latent_health_ok": true
+        }
+      },
+      "probes": {
+        "online_h0_accuracy_mean": 0.108611,
+        "target_probe_labels": [
+          "not_applicable"
+        ],
+        "target_z0_accuracy_mean": null
+      },
+      "seconds_mean": 845.46
+    }
+  },
+  "base_commit": "ce152be53c43e964b259c825f3541d7683ce5e92",
+  "branch": "research/jepa-applied-round17",
+  "descriptive_note": "Descriptive metrics are reported for transparency only; gate outcomes were not evaluated after the G0 failure and no post-hoc gate claims are made.",
+  "freeze_commit": "42ae91b0b0bc93e6390a170f5831554a8a70c1df",
+  "g0_failure": {
+    "failed_arm": "ema_multi_shuffled",
+    "failed_problem_count": 10,
+    "failed_seeds": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "problems": [
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s50.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s51.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s52.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s53.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s54.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s55.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s56.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s57.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s58.json",
+      "latent_health not ok in C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa17_small\\artifacts\\run_ema_multi_shuffled_s59.json"
+    ],
+    "reason": "latent_health not ok in all 10 ema_multi_shuffled runs: p_V effective_rank_ok false (mean ~1.6339 < 3.0); all other 60 runs health OK"
+  },
+  "gates": {
+    "G0": false,
+    "Tier1": null,
+    "Tier2": null,
+    "note": "G0 failed on 10/70 latent_health checks, so the frozen aggregate emitted the fail-closed stdout and no --out summary."
+  },
+  "integrity_ok": false,
+  "manifest_ok": true,
+  "outcome": "NO-GO",
+  "outcome_basis": "G0 integrity failure (fail-closed); Tier 1 and Tier 2 not evaluated by the frozen aggregate",
+  "prereg": "docs/JEPA_APPLIED_ROUND17_PREREG.md",
+  "provenance": {
+    "aug_canonical_sha256": "992f48fc87cefe2bf946b98add90ef80458ae0d2e36b629ee40067b382ca775c",
+    "aug_manifest": "research/jepa_applied_round5_aug_manifest.json",
+    "aug_manifest_sha256": "f107c02a55ac21318a175df012ead375c1953976fb429d11fd2418d6e6fd2cf2",
+    "eval_sha256": "5d43e466fa47914d813d597992d9223f13cb8abc9bd33ded62d8b4ec0cf82f56",
+    "manifest": "research/jepa_applied_round17_eval_manifest.json",
+    "manifest_sha256": "51154dabf1dbb0223760ba5b1adf2a68483d6d29bac74c08f8c15220129823d3",
+    "primary_arm": "ema_multi",
+    "seeds": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ]
+  },
+  "round": 17,
+  "scheme": "E13"
+}
