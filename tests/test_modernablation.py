@@ -143,7 +143,6 @@ def _make_artifacts(artifacts: Path, losses: dict[str, float] | None = None,
             "final_train_val_loss": 3.3,
             "params": arm["expected_params"],
             "params_expected": arm["expected_params"],
-            "expected_params": arm["expected_params"],
             "eval_loss": loss,
             "baseline_eval_loss": BASELINE,
             "corpus": {

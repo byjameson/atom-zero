@@ -504,3 +504,30 @@ committed git blob bytes); bundle pins cover actual bundled bytes.
    GPU results do not exist yet. Negative results and failed runs are kept
    and reported with exact counts, hashes and blockers. Publishing remains
    local-only.
+
+## Post-run validator correction (2026-12-28, after all 7 arms completed)
+
+After all seven arms completed on `atomzero-modernablation` (pod destroyed,
+full artifacts downloaded), the frozen aggregate exited rc=1 with one
+problem per arm: `run.json expected_params=None expected <n>`. Root cause:
+`modernablation_runner.py` records the expected parameter count in
+`run.json` under `params_expected` (and the actual count under `params`),
+while `modernablation_schema.validate_run_artifacts` read the nonexistent
+`expected_params` key; the test fixture had supplied both keys, masking the
+mismatch. No arm config, recipe, eval data, threshold, gate or verdict logic
+was changed.
+
+Correction: `validate_run_artifacts` now reads `params_expected` (fail-closed:
+must equal the frozen config expected count exactly; `params` equality is
+checked separately as before), and the test fixture no longer supplies the
+nonexistent `expected_params` key. Re-running the corrected aggregate on the
+unchanged downloaded artifacts (config SHA-256
+`bb41f4b4fd2434442fc5784844768ea6c1eb3b16993e1d6e8c64856c77eef8f3`) exits 0
+with `integrity_ok=true`, `problems=[]`, all 7 arms PASS, verdict `ARMS_WIN`.
+Run/eval artifacts are unmodified; both original and corrected hashes are
+recorded here for audit.
+
+| File (post-run corrected) | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `research/modernablation_schema.py` | 53581 | `3514f2782cfb94248e955c065a3b6d72fd9f550c5787df5d1264dc74ef311463` |
+| `tests/test_modernablation.py` | 58806 | `bc884e5f0f3fb1a095689cf3083cd8edf11fe30ae1e980261227c0be3328068c` |

@@ -1191,10 +1191,10 @@ def validate_run_artifacts(cfg: dict, arm_name: str,
         problems.append(f"{arm_name}: run.json source mismatch")
     if run.get("model") != arm.get("model"):
         problems.append(f"{arm_name}: run.json model mismatch")
-    if run.get("expected_params") != expected_params:
+    if run.get("params_expected") != expected_params:
         problems.append(
-            f"{arm_name}: run.json expected_params={run.get('expected_params')!r} "
-            f"expected {expected_params}")
+            f"{arm_name}: run.json params_expected="
+            f"{run.get('params_expected')!r} expected {expected_params}")
     if run.get("params") != expected_params or not is_strict_int(
             run.get("params")):
         problems.append(
