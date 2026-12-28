@@ -335,7 +335,7 @@ metric(comparator, seed_i)` over n=10 seeds; two-sided 95% t CI
 
 ## Frozen code SHAs (LF-normalized SHA-256; CRLF -> LF)
 - `research/jepa_applied_round18_eval.py`: `4227b15df949efa441472aea2f05a9f430e099a2a5389a6e5d169112cd082a65`
-- `research/jepa_applied_round18_skill_fallback.py`: `331b3e87946845a751a6f06bb62044cbbbcfc5e61b3c1bde5ad9a15ce2ebb538`
+- `research/jepa_applied_round18_skill_fallback.py`: `5441e9edb28bd285bcbf4beed7b538cb8a0640a75b57badc98a5e3e26338770f` (post-run provenance fix; pre-run SHA was `331b3e87946845a751a6f06bb62044cbbbcfc5e61b3c1bde5ad9a15ce2ebb538`)
 - `research/jepa_applied_round18_aggregate.py`: `437d1ca556402b1ea1ede2330e7e0964234311fc75a319e8c4803377c6ee1745`
 - `research/jepa_applied_round18_driver.py`: `39e77067dcfeacb88830ca6e58e5bde1a6652c2125a48b4e8fe62e0432a1fe4f`
 - `research/jepa_applied_round18_bundle.py`: `0fee3b877c5e3bffebcf3ee83b27763836adfef567b9dfe38db8c7f568299632`
@@ -343,7 +343,7 @@ metric(comparator, seed_i)` over n=10 seeds; two-sided 95% t CI
 - `research/jepa_applied_round18_eval_manifest.json`: `2260434078d2930cf0fa6365b65f0d9058cdfe3c256a176976c5e92fc4d3089d`
 - `research/jepa_applied_round18_e14_prompt_hashes.json`: `200eb449c1a4819579331a96e6ffa3d3263b08f91cf94d2c64bed3f810ef9a66`
 - `research/results/jepa_applied_round18_preflight.json`: `99f1558ff84c543c9e28e940c02ca2bba98cd940e7b5d85894dad3b2ca704642`
-- `tests/test_jepa_applied_round18_contracts.py`: `1e5b460671be346ff35f958dd2d0e9af0bb8d8add0a3cda04fe8f6bcfc00a728`
+- `tests/test_jepa_applied_round18_contracts.py`: `2813d592e4e69915b1166fed44e1e740cf79c27b6cb296c250a5ba8f4008008e` (post-run provenance regression test; pre-run SHA was `1e5b460671be346ff35f958dd2d0e9af0bb8d8add0a3cda04fe8f6bcfc00a728`)
 
 ## Preparation verification (before any final run)
 - E14 generated deterministically via `research/jepa_applied_round18_eval.py`;
@@ -369,3 +369,38 @@ metric(comparator, seed_i)` over n=10 seeds; two-sided 95% t CI
   **15 passed** (CPU, 2026-12-28; initial 63.83s, final re-run 73.71s); no
   Round18 training run completed and no E14 scoring was performed during
   preparation (results pending).
+
+## Post-run provenance repair (after all 60 runs; no recipe/gate change)
+
+- **Defect found during aggregate integrity checks:** every run JSON's
+  `trunk_sha256` field (and the saved checkpoint metadata field
+  `online_trunk_sha256`) was copied from `model.online_trunk_sha256`, which
+  `build_round18_model` set from the initial random weights at build time and
+  the trainer never refreshed after training. Aggregate G0 compared that
+  field to the live checkpoint state_dict and failed closed on all 60 runs.
+- **What was not affected:** saved model `state_dict`s, metrics, per-prompt
+  eval rows, recipes, seeds, gates, frozen E14 data, target-teacher hashes
+  (target arms recorded the actual dense-CE checkpoint trunk hash correctly),
+  and all control-arm behavior. Every run's `saved_model_sha256` matched its
+  downloaded checkpoint file.
+- **Repair:** `research/results/jepa_applied_round18_trunk_provenance_repair.json`
+  records, for all 60 runs, the raw run-JSON SHA-256, the SHA-256 of the
+  canonical full checkpoint state_dict, the recomputed online-trunk SHA-256
+  from that unmodified state_dict, and the old/new `trunk_sha256`. The repair
+  rewrote **only** the `trunk_sha256` field in the combined run JSONs; raw
+  copies are preserved in `...\opencode\jepa18_artifacts_raw`. All 60
+  checkpoints had stale metadata (60/60), confirming the defect was a metadata
+  refresh omission, not checkpoint corruption. Target teacher identity was
+  re-verified per seed across shards from checkpoint state (30/30 target runs
+  match their `ce_dense` teacher trunk).
+- **Generator fix + regression test:** training now refreshes
+  `model.online_trunk_sha256 = module_trunk_sha256(model)` after the training
+  loop before `round18_info` and checkpoint save; the frozen-code SHA pins
+  above are updated to the post-fix files (pre-run SHAs retained in the pins).
+  The new regression assertion in
+  `test_round18_training_frozen_target_and_checkpoint_roundtrip` proves the
+  recorded online hash equals post-training weights, differs from the init
+  hash, and survives trained-checkpoint round-trip validation.
+- **Outcome unchanged:** corrected aggregate exited `0` with
+  `integrity_ok=true` on unchanged artifacts and reports **NO-GO** (see
+  `docs/JEPA_APPLIED_ROUND18.md`). No frozen-eval tuning or retraining.

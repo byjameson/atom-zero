@@ -503,6 +503,7 @@ def test_round18_training_frozen_target_and_checkpoint_roundtrip(
         dense_teacher_checkpoint=str(dense_ckpt["path"]), seed=60)
     init_target = {k: v.detach().clone()
                    for k, v in init_model.target_trunk.state_dict().items()}
+    init_online_sha = r18.module_trunk_sha256(init_model)
     grad_enabled_seen = []
     orig_forward = r18.FrozenTeacherTrunk.forward
 
@@ -534,6 +535,15 @@ def test_round18_training_frozen_target_and_checkpoint_roundtrip(
     assert info["target_updates"] == 0 and info["target_expected_updates"] == 0
     assert info["dense_teacher_checkpoint_sha256"] == dense_ckpt["file_sha256"]
     assert info["target_trunk_sha256"] == dense_ckpt["trunk_sha256"]
+    # Provenance must hash the post-training online trunk, not the init state.
+    assert info["online_trunk_sha256"] == r18.module_trunk_sha256(model)
+    assert info["online_trunk_sha256"] != init_online_sha
+    trained_ckpt = tmp_path / "model_sol_trained.pt"
+    r18.save_round18_checkpoint(model, "sol_teacher", 60, cfg,
+                                str(trained_ckpt))
+    _loaded_trained, trained_meta = r18.load_round18_checkpoint(
+        trained_ckpt, device)
+    assert trained_meta["online_trunk_sha256"] == info["online_trunk_sha256"]
     assert all(p.grad is None for p in model.target_trunk.parameters())
     assert log and log[-1]["step"] == 1
     assert set(parts) == {"ce", "align", "sigreg_h", "sigreg_p", "sigreg"}

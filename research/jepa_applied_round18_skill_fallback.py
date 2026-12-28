@@ -788,6 +788,10 @@ def train_round18_model(arm: str, seed: int, config: dict,
                 not torch.equal(after[k], target_snapshot[k])
                 for k in after):
             raise RuntimeError("frozen teacher target trunk weights changed")
+    # Refresh the online trunk hash after training. build_round18_model set
+    # this at initialization only; stale values made run.json/checkpoint
+    # provenance disagree with the saved weights (Round18 post-run audit).
+    model.online_trunk_sha256 = module_trunk_sha256(model)
     optimizer_numel = sum(
         p.numel() for group in optimizer.param_groups for p in group["params"])
     target_grad_none = all(p.grad is None for p in target_params)
