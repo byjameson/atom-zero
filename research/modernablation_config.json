@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "round": "modern_block_ablation_v1",
+  "phase": "modern_block_ablation",
+  "name": "modern_block_ablation_63m_20261226",
+  "created_utc": "2026-12-28T00:00:00Z",
+  "purpose": "Pre-registered single-seed 63M screening package for modern block component ablation: explain which components of the confirmed modern block (mean delta -0.2584926337003708 nats vs dense63m at 63,027,047 params on seeds 20261227-20261229) drive the gain and whether a cheaper five-component subset retains most of it. Seven active arms run at the frozen Screen-1/2 recipe and seed 20261226 against the same frozen dense63m baseline: the modern_full control (--modern-block, ff=2048) plus six leave-one-out arms, each dropping exactly one component via individual flags and capacity-matched to dense63m within 1.0% (SwiGLU removal uses ff=3099; the other five keep ff=2048). No per-arm tuning; screening only, not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "harness_note": "Frozen before launch: no GPU training, no pod launch and no result claimed at freeze time. Local CPU tests, CPU parameter counting, synthetic PASS/FAIL/NO-DATA gate tests and bundle assembly are the only preparation evidence.",
+  "base_commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+  "seed": 20261226,
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 1.0,
+    "criterion": "Fail-closed: every arm's expected_params and actual eval.json params must equal the frozen expected count exactly and be within capacity_match.tolerance_pct (1.0%) of baseline_params=63,389,184 dense63m. modern_full and five leave-one-out arms use ff=2048 and land between 62,953,223 (-0.6878%) and 63,420,263 (+0.0490%); loo_swiglu uses the pre-registered capacity-matched dense-MLP width ff=3099 (63,389,759, +0.0009%). No per-arm tuning: ff is frozen per arm in config and verified on CPU."
+  },
+  "baseline": {
+    "name": "dense63m",
+    "family": "dense",
+    "params": 63389184,
+    "model": {
+      "dim": 768,
+      "layers": 8,
+      "heads": 12,
+      "ff": 3072
+    },
+    "eval_loss": 3.3584678508341312,
+    "eval_metric": "loss",
+    "eval_windows": 64,
+    "eval_seq": 512,
+    "source": "Frozen dense63m control of the looped-vs-dense 63M ablation (worktree looped_transformer_wt, branch research/looped-transformer-ablation, runner commit 723e5af4), reused unchanged from architecture_screen1_config.json and architecture_screen2_config.json; not rerun on this pod.",
+    "protocol": "Established 63M dense recipe: seed 20261226, batch 32 x grad_accum 8 x seq 512 = 131072 tokens/step, 3052 steps = 400031744 tokens, AdamW lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, trained on one contiguous 1 GB shard of byjameson/atom-zero-corpus-v6 tokens.bin, final eval with research/eval_pretrain.py on 64 held-out windows (seq 512) using data/chat_en_bpe8k.json.",
+    "reconstruction_caveat": "Same frozen dense baseline as Screen 1/2: its final validation point was reconstructed from the final-checkpoint eval.json (reconstructed_from_checkpoint_eval=true in the looped ablation runner) rather than a raw periodic train_log.jsonl val row. Treat it as the frozen historical reference; hardware/software nondeterminism between separate pods is a residual caveat, partially mitigated by running all seven arms sequentially on one pod in this screen.",
+    "note": "Shared frozen dense baseline across all seven arms; seed 20261226 matches the Screen-1/2 single-seed screen convention and the baseline recipe."
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all arms; runner fails closed if the computed shard SHA-256 differs from the pinned value. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks, identical to Screen 1/2."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Shared frozen recipe identical to Screen 1/2 and the confirmed modern-block package: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, AdamW cosine lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, log_every 20, val_every 100, save_every 500; no per-arm tuning. Periodic in-training validation uses the trainer's built-in 16-window limit; gate metric is the fixed 64-window research/eval_pretrain.py loss."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out next-token NLL over the same last 64 windows of the shared shard (seq 512, tokenizer data/chat_en_bpe8k.json, device cuda); params/step/seen/config are validated fail-closed against each arm's expected values and expected_config_subset. bpb/ppl are reported but not gate inputs."
+  },
+  "arms": {
+    "modern_full": {
+      "family": "architecture_ablation",
+      "role": "control",
+      "dropped_component": null,
+      "description": "Modern-full control: dense 63M width/depth/heads with the confirmed modern block preset (--modern-block: RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention), ff=2048, 63,027,047 params (-0.5713% vs dense 63,389,184). Same architecture as the confirmed modern-block package.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.5713,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Control arm for component attribution; exact confirmed modern-block architecture/flags (64-bit config) at frozen 400,031,744-token recipe. Not a new confirmation: single seed screening only.",
+        "Modern block is ~2x slower than the dense baseline; wall time and tok/s are reported for context and final eval loss is the gate metric."
+      ]
+    },
+    "loo_rope": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "rope",
+      "description": "Leave-one-out modern block without rope: the other five modern components enabled via individual flags (no --modern-block preset) at ff=2048, 63,420,263 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63420263,
+      "param_delta_vs_baseline_pct": 0.049,
+      "param_matched": true,
+      "cli_args": [
+        "--rmsnorm",
+        "--swiglu",
+        "--qk-norm",
+        "--value-residual",
+        "--gated-attn"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": false,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": false,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Removing RoPE restores the learned 512x768 positional table (+393,216 params; 63,420,263, +0.0490% vs baseline, within the 1.0% capacity tolerance).",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    },
+    "loo_rmsnorm": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "rmsnorm",
+      "description": "Leave-one-out modern block without rmsnorm: the other five modern components enabled via individual flags (no --modern-block preset) at ff=2048, 63,040,103 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63040103,
+      "param_delta_vs_baseline_pct": -0.5507,
+      "param_matched": true,
+      "cli_args": [
+        "--rope",
+        "--swiglu",
+        "--qk-norm",
+        "--value-residual",
+        "--gated-attn"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Removing RMSNorm restores LayerNorm weight+bias on all 17 norms (+13,056 params; 63,040,103, -0.5507% vs baseline).",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    },
+    "loo_swiglu": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "swiglu",
+      "description": "Leave-one-out modern block without swiglu: the other five modern components enabled via individual flags (no --modern-block preset) at ff=3099, 63,389,759 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3099
+      },
+      "expected_params": 63389759,
+      "param_delta_vs_baseline_pct": 0.0009,
+      "param_matched": true,
+      "cli_args": [
+        "--rope",
+        "--rmsnorm",
+        "--qk-norm",
+        "--value-residual",
+        "--gated-attn"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": false,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 3099,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 3099,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": false,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Removing SwiGLU reverts to the dense GELU MLP; ff=3099 is the pre-registered capacity-matched integer width (63,389,759 params, +575 / +0.0009% vs dense baseline). This isolates a width-matched SwiGLU-vs-GELU-MLP comparison, not the same ff.",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    },
+    "loo_qk_norm": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "qk_norm",
+      "description": "Leave-one-out modern block without qk_norm: the other five modern components enabled via individual flags (no --modern-block preset) at ff=2048, 63,026,023 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63026023,
+      "param_delta_vs_baseline_pct": -0.5729,
+      "param_matched": true,
+      "cli_args": [
+        "--rope",
+        "--rmsnorm",
+        "--swiglu",
+        "--value-residual",
+        "--gated-attn"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": false,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": false,
+        "value_residual": true,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Removing QK-norm drops per-head q_norm/k_norm (2*64 params per layer = 1,024 total; 63,026,023 params, -0.5729% vs baseline).",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    },
+    "loo_value_residual": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "value_residual",
+      "description": "Leave-one-out modern block without value_residual: the other five modern components enabled via individual flags (no --modern-block preset) at ff=2048, 63,027,040 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027040,
+      "param_delta_vs_baseline_pct": -0.5713,
+      "param_matched": true,
+      "cli_args": [
+        "--rope",
+        "--rmsnorm",
+        "--swiglu",
+        "--qk-norm",
+        "--gated-attn"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true
+      },
+      "caveats": [
+        "Removing value residual drops seven scalar value_gate params; 63,027,040 params (-0.5713% vs baseline).",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    },
+    "loo_gated_attn": {
+      "family": "architecture_ablation",
+      "role": "leave_one_out",
+      "dropped_component": "gated_attn",
+      "description": "Leave-one-out modern block without gated_attn: the other five modern components enabled via individual flags (no --modern-block preset) at ff=2048, 62,953,223 params, capacity-matched to dense63m within the frozen 1.0% tolerance.",
+      "source": {
+        "branch": "research/modern-block-ablation",
+        "worktree_name": "modern_ablation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_ablation_wt",
+        "commit": "f5d8a8cd9d013ae3a6ebe3d1116a4d71ed3c1a98",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 62953223,
+      "param_delta_vs_baseline_pct": -0.6878,
+      "param_matched": true,
+      "cli_args": [
+        "--rope",
+        "--rmsnorm",
+        "--swiglu",
+        "--qk-norm",
+        "--value-residual"
+      ],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": false,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "lr": 0.0006,
+        "warmup": 16
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "logit_softcap": 0.0,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": false
+      },
+      "caveats": [
+        "Removing gated attention drops the Linear(dim, heads) attn_gate per layer (73,824 params; 62,953,223, -0.6878% vs baseline).",
+        "Single-seed screening contrast vs modern_full; never drop this component from a product candidate without multi-seed paired confirmation if the contrast exceeds the +/-0.01 nats screening margin."
+      ]
+    }
+  },
+  "run_order": [
+    "modern_full",
+    "loo_rope",
+    "loo_rmsnorm",
+    "loo_swiglu",
+    "loo_qk_norm",
+    "loo_value_residual",
+    "loo_gated_attn"
+  ],
+  "deferred_arms": {
+    "status": "deferred",
+    "why": "Add-one (dense baseline plus one modern component) arms are pre-computed for a follow-up decomposition screen only; running them here would double pod time. They are config-ready: use expected_params and cli_args below with the same frozen recipe, source commit and seed. All six are within 0.62% of dense63m params (add_swiglu uses ff=2048).",
+    "logit_softcap_note": "Logit softcap is deliberately not part of the modern_block preset and has no confirmed default cap value; a modern_full plus --logit-softcap arm is deferred until a cap C is pre-registered explicitly. It adds zero parameters.",
+    "arms": {
+      "add_rope": {
+        "cli_args": [
+          "--rope"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072
+        },
+        "expected_params": 62995968,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": true,
+          "rmsnorm": false,
+          "swiglu": false,
+          "qk_norm": false,
+          "value_residual": false,
+          "gated_attn": false,
+          "logit_softcap": 0.0
+        }
+      },
+      "add_rmsnorm": {
+        "cli_args": [
+          "--rmsnorm"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072
+        },
+        "expected_params": 63376128,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": false,
+          "rmsnorm": true,
+          "swiglu": false,
+          "qk_norm": false,
+          "value_residual": false,
+          "gated_attn": false,
+          "logit_softcap": 0.0
+        }
+      },
+      "add_swiglu": {
+        "cli_args": [
+          "--swiglu"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 2048
+        },
+        "expected_params": 63358464,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 2048,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": false,
+          "rmsnorm": false,
+          "swiglu": true,
+          "qk_norm": false,
+          "value_residual": false,
+          "gated_attn": false,
+          "logit_softcap": 0.0
+        }
+      },
+      "add_qk_norm": {
+        "cli_args": [
+          "--qk-norm"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072
+        },
+        "expected_params": 63390208,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": false,
+          "rmsnorm": false,
+          "swiglu": false,
+          "qk_norm": true,
+          "value_residual": false,
+          "gated_attn": false,
+          "logit_softcap": 0.0
+        }
+      },
+      "add_value_residual": {
+        "cli_args": [
+          "--value-residual"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072
+        },
+        "expected_params": 63389191,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": false,
+          "rmsnorm": false,
+          "swiglu": false,
+          "qk_norm": false,
+          "value_residual": true,
+          "gated_attn": false,
+          "logit_softcap": 0.0
+        }
+      },
+      "add_gated_attn": {
+        "cli_args": [
+          "--gated-attn"
+        ],
+        "model": {
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072
+        },
+        "expected_params": 63463008,
+        "expected_config_subset": {
+          "vocab": 8192,
+          "dim": 768,
+          "layers": 8,
+          "heads": 12,
+          "ff": 3072,
+          "max_seq": 512,
+          "causal_sdpa": true,
+          "modern_block": false,
+          "rope": false,
+          "rmsnorm": false,
+          "swiglu": false,
+          "qk_norm": false,
+          "value_residual": false,
+          "gated_attn": true,
+          "logit_softcap": 0.0
+        }
+      }
+    }
+  },
+  "decision": {
+    "threshold_nats": 0.01,
+    "retention_margin_nats": 0.01,
+    "modern_control_arm": "modern_full",
+    "require_all_arms": true,
+    "threshold_float_tolerance_nats": 1e-12,
+    "rule": "Per-arm WIN (aggregate status PASS) iff valid frozen-protocol artifacts AND final eval loss <= baseline.eval_loss - 0.01 nats (<= 3.3484678508341312; a 1e-12 nats float-representation tolerance only lets an exact boundary pass). FAIL if valid data but above threshold. NO-DATA if run.json or eval.json is missing, corrupt, or fails schema/CLI/param/config/corpus checks; any NO-DATA makes overall verdict INCOMPLETE, never a win.",
+    "screening_rule": "Pre-registered descriptive component screening (single seed, no significance test): for each leave-one-out arm C, drop_cost_C = eval_loss(loo_C) - eval_loss(modern_full). Report drop_cost_C, beats-dense-gate, and whether the arm retains the modern gain candidate = valid AND PASS vs dense AND drop_cost_C <= +0.01 nats (retention_margin_nats, same 1e-12 float tolerance). If modern_full is invalid/NO-DATA, all retention contrasts are NO-DATA. These labels are screening hypotheses only; promotion requires a fresh multi-seed paired confirmation.",
+    "no_claim": "Screening only: this package ranks single-seed component leave-one-out contrasts for the confirmed modern block at the frozen 63M/400M-token recipe and seed 20261226. It is not a release, capability, ASI/RSI or Terminal-Bench claim, and no component removal or default promotion is authorized without a separate multi-seed confirmation.",
+    "fairness": "All seven active arms use the same seed 20261226, same 400,031,744 tokens, same pinned 1 GB shard and last-64 validation windows, same tokenizer, same eval script/windows/seq, same frozen recipe and the same pinned source commit f5d8a8cd; all run sequentially on one pod. No per-arm hyperparameter tuning: only the pre-registered component flags and capacity-matched ff differ, both frozen in config and checked against trainer --help and the reconstructed checkpoint config.",
+    "promotion": "A WIN or retention label only nominates an arm for a fresh multi-seed paired confirmation (frozen flags, frozen eval) before any default/product change or capability claim. Single-seed screening is not evidence of a capability gain.",
+    "report_metrics": [
+      "final_eval_loss",
+      "delta_vs_baseline_nats",
+      "params",
+      "params_expected",
+      "params_match",
+      "capacity_matched",
+      "param_delta_vs_baseline_pct",
+      "cli_args",
+      "architecture_config",
+      "train_wall_seconds",
+      "tokens_per_second",
+      "eval ppl/bpb",
+      "drop_cost_vs_modern_full_nats",
+      "beats_dense_gate",
+      "retains_modern_gain_within_margin"
+    ],
+    "multiple_comparison_note": "Six leave-one-out contrasts are screened at one seed with no multiplicity adjustment. The +/-0.01 nats margin matches the dense gate but is small relative to modern-block per-seed paired sd 0.0113 nats in the 3-seed confirmation (dz -22.9 across 3 seeds). Treat any single-seed contrast near +/-0.01-0.02 nats as unresolved; do not claim a component is unnecessary or harmful without multi-seed paired confirmation. No outcome-driven reruns, seed dropping or flag changes are allowed.",
+    "caveats": [
+      "Single seed (20261226) screen; baseline is the frozen historical dense63m reference reused unchanged from Screen 1/2 and not rerun on this pod.",
+      "Six leave-one-out arms are compared at one seed with no multiple-comparison adjustment; +/-0.01 nats is a screening margin, not a significance test.",
+      "All arms are within the 1.0% parameter capacity tolerance of dense63m; loo_swiglu changes ff to 3099 to match capacity and therefore isolates width-matched SwiGLU vs dense GELU MLP, not same-ff.",
+      "Leave-one-out contrasts measure marginal contribution in the presence of the other five components; interactions mean a component can be removable alone yet useful in combination, so add-one and multi-removal arms remain deferred follow-up.",
+      "Single-seed results can be affected by optimizer/data-order noise; modern block is ~2x slower than dense and wall/tok_s vary with shared GPU conditions; final eval loss on fixed held-out windows is the gate metric.",
+      "Logit softcap is not in the confirmed modern preset and has no pre-registered cap C here; it is deferred rather than tuned into this screen."
+    ]
+  },
+  "resume": {
+    "skip_arm_if": "artifacts/<arm>/run.json and eval.json both exist, parse as JSON, and pass the fail-closed validate_run_artifacts schema/CLI/corpus/params/config checks used by the aggregate.",
+    "partial_training": "If artifacts/<arm>/ckpt/model.pt exists at final step 3052 / seen 400031744 with matching config/params, reuse it and only run eval. If it exists at an intermediate step, continue with --resume (trainer checks architecture config on resume). Training is retried up to runner.max_arm_attempts and eval up to runner.eval_attempts on transient failure using identical frozen flags.",
+    "failed_policy": "A failed arm is recorded in status.json failed map and the runner continues remaining pre-registered arms; overall pod state is failed if any arm failed. No outcome-driven reruns or flag changes.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are written only by each arm's own trainer. Invalid or missing artifacts are NO-DATA, never PASS."
+  },
+  "runner": {
+    "max_arm_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "workspace": "/workspace/modernablation",
+    "note": "Pod-side runner verifies every bundled file pin/blobs/config SHA-256, checks each arm trainer --help accepts all configured arm flags before GPU work, downloads/verifies the pinned shared shard once, and runs the seven config arms sequentially on one pod."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_arms": 7,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 7.5,
+    "estimated_cost_usd": 2.25,
+    "ttl_hours": 12.0,
+    "spend_cap_usd": 3.6,
+    "note": "Planning estimates only, not results: 7 sequential arms (modern full + 6 leave-one-out) on one RTX 4090 pod at the confirmed modern-block recipe speed (~3,665 s per ~63M modern-class arm, plus a few minutes for shard download and 64-window evals) => ~7.5 h and ~$2.25 at $0.30/h. Propose TTL 12.0 h and spend cap $3.60; watcher destroys the pod immediately after artifact download."
+  }
+}
