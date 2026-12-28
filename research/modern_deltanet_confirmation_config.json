@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "harness": "modern_deltanet_confirmation",
+  "round": "modern_deltanet_confirmation_v1",
+  "name": "modern_deltanet_confirmation_63m_20261228",
+  "created_utc": "2026-12-28T00:00:00Z",
+  "purpose": "Pre-registered 3-seed paired confirmation of the combined modern block + Gated DeltaNet stack at 63M: two arms only (comparator modern ff=2048, 63,027,047 params; candidate modern_deltanet ff=1870, 63,390,761 params), paired per seed comparator first then candidate, 6 sequential runs on one RTX 4090 pod with fresh seeds 20270102-20270104, the frozen single-seed-screen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and same last-64 held-out eval. Gate: all 6 runs VALID, all 3 per-seed deltas (modern_deltanet - modern) strictly < 0, and mean(delta) <= -0.01 nats. Confirmation only: not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "base_commit": "37339bec96cce382a8e98e21e942ab934c03568a",
+  "seeds": [20270102, 20270103, 20270104],
+  "run_order": [
+    {"arm": "modern", "seed": 20270102},
+    {"arm": "modern_deltanet", "seed": 20270102},
+    {"arm": "modern", "seed": 20270103},
+    {"arm": "modern_deltanet", "seed": 20270103},
+    {"arm": "modern", "seed": 20270104},
+    {"arm": "modern_deltanet", "seed": 20270104}
+  ],
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 1.0,
+    "comparator_arm": "modern",
+    "candidate_arm": "modern_deltanet",
+    "paired_delta_params_candidate_minus_comparator": 363714,
+    "paired_delta_pct_vs_comparator": 0.577076,
+    "criterion": "Every arm's expected_params must equal its exact CPU-computed parameter count and every run's actual eval.json params must equal expected_params exactly; every arm must lie within the frozen 1.0% capacity tolerance of the dense reference baseline_params=63,389,184. Frozen expected counts: comparator modern ff=2048 -> 63,027,047 (-362,137 vs dense, -0.571291%); candidate modern_deltanet ff=1870 -> 63,390,761 (+1,577 vs dense, +0.002488%, nearest integer to the exact equal-parameter solution). Paired capacity delta candidate - comparator = +363,714 params (+0.577076% of comparator); reported, not a tuning gate. No per-arm tuning; fail-closed mismatch is never PASS."
+  },
+  "source_manifest": {
+    "commit": "37339bec96cce382a8e98e21e942ab934c03568a",
+    "arm_files": {
+      "modern": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_deltanet": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    },
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      }
+    }
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix fetched once per pod by HTTP Range and shared by all 6 runs; shard_sha256 is pinned from the verified Screen 1/Screen 2/arch2/modern-deltanet screen shard. Runner fails closed if computed shard SHA-256, byte size, token count or vocab range differs. Train sampler consumes the first 781312 non-overlapping 513-token chunks (< 974658 available); validation is the last 64 chunks, identical to Screen 2, arch2 confirmations and the modern-deltanet screen."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 6e-4,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Identical frozen 63M recipe to Architecture Screen 2, the arch2 capacity-matched confirmations and the modern-deltanet single-seed screen: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, AdamW cosine lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, no per-arm tuning. val_every=100 in-training validation uses each trainer's built-in 16-window limit; the gate metric is the fixed 64-window research/eval_pretrain.py loss below. The runner owns these flags and rejects arm cli_args overriding them."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "checkpoint_arg": "<run_artifacts>/ckpt via --checkpoint <run_artifacts>/ckpt",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out NLL over the same last-64 windows of the shared shard, main next-token loss only; params/step/seen/config are validated fail-closed against each arm's expected_params and expected_config_subset, and the checkpoint metadata step/seen/params/config match is recorded in run.json and validated by the aggregate. Every run.json must record positive train_wall_seconds, consistent tok_s and positive peak_memory_mib (plus GPU/RSS components); missing/invalid fields are NO-DATA."
+  },
+  "arms": {
+    "modern": {
+      "family": "architecture",
+      "description": "Comparator / paired baseline: confirmed modern block preset on the dense 63M shape: RoPE, RMSNorm, SwiGLU MLP, QK-norm, value residual and gated attention, 8L dim 768 12H ff=2048; trained with --modern-block and all other recipe flags identical.",
+      "source": {
+        "branch": "research/modern-deltanet-confirmation",
+        "worktree_name": "modern_deltanet_confirmation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_wt",
+        "commit": "37339bec96cce382a8e98e21e942ab934c03568a",
+        "doc": "docs/MODERN_BLOCK_UPGRADES.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 2048},
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "param_matched": true,
+      "cli_args": ["--modern-block"],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 6e-4,
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params": -362137
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0
+      },
+      "caveats": [
+        "Comparator is the confirmed modern-block preset at ff=2048, exactly 63,027,047 params vs dense reference 63,389,184 (-362,137, -0.571291%), within the frozen 1.0% capacity tolerance; it is 363,714 params (0.577076%) smaller than the modern_deltanet candidate. No per-arm tuning.",
+        "extra_files includes the full pinned mainline import closure (gated_deltanet.py, muon.py, ttt_memory.py) so both arms ship identical source files from base commit 37339bec96cce382a8e98e21e942ab934c03568a; only the frozen architecture CLI flag differs.",
+        "Modern block was slower than dense in earlier runs; tok/s and peak memory are reported for context, not gated."
+      ]
+    },
+    "modern_deltanet": {
+      "family": "architecture",
+      "description": "Candidate: combined modern block + Gated DeltaNet hybrid stack: modern_deltanet preset applies RoPE, RMSNorm and SwiGLU across both layer types and QK-norm, value residual and gated attention only on the two full-attention layers of the L,L,L,F,L,L,L,F schedule; 8L dim 768 12H ff=1870; trained with --modern-deltanet and all other recipe flags identical.",
+      "source": {
+        "branch": "research/modern-deltanet-confirmation",
+        "worktree_name": "modern_deltanet_confirmation_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_deltanet_confirmation_wt",
+        "commit": "37339bec96cce382a8e98e21e942ab934c03568a",
+        "doc": "docs/MODERN_DELTANET_STACK.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 1870},
+      "expected_params": 63390761,
+      "param_delta_vs_baseline_pct": 0.002488,
+      "param_matched": true,
+      "cli_args": ["--modern-deltanet"],
+      "documented_defaults": {
+        "modern_block": true,
+        "modern_deltanet": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "layer_types": ["linear", "linear", "linear", "full", "linear", "linear", "linear", "full"],
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "ff": 1870,
+        "params_main": 63389184,
+        "params_added": 3282473,
+        "capacity_delta_params": 1577,
+        "param_slope_per_ff": 18432
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 1870,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": ["linear", "linear", "linear", "full", "linear", "linear", "linear", "full"],
+        "ttt": {"enabled": false},
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Capacity match: ff=1870 gives 63,390,761 params vs dense reference 63,389,184 (+1,577 params, +0.002488%), the nearest integer ff to the exact equal-parameter solution at 18,432 params per ff step; paired capacity delta candidate - comparator = +363,714 params (+0.577076% of comparator), reported and not a tuning gate.",
+        "No per-arm tuning and no Muon coupling: the optimizer remains default AdamW; only the frozen architecture flag --modern-deltanet is set (TTT/speedrun/smear/unet/bigram disabled).",
+        "Pure-PyTorch chunked Gated DeltaNet plus modern block is expected to be slower; wall time, tok/s and peak memory are reported for context, not gated.",
+        "Confirmation only: a PASS confirms the stack on 3 fresh pre-registered seeds at the frozen 400M-token recipe; it is not a release, capability, ASI/RSI or Terminal-Bench claim."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 6,
+    "seeds_required": 3,
+    "comparator_arm": "modern",
+    "primary_candidate_arm": "modern_deltanet",
+    "require_all_per_seed_deltas_negative": true,
+    "mean_delta_threshold_nats": -0.01,
+    "pass_rule": "PASS iff all 6 runs are VALID AND all 3 per-seed paired deltas delta_s = eval_loss(modern_deltanet, s) - eval_loss(modern, s) are strictly < 0 AND mean(delta_s) <= -0.01 nats.",
+    "fail_rule": "FAIL (valid data, gate not met) if all 6 runs are VALID and the gate is not met: any per-seed delta is >= 0 or mean(delta_s) > -0.01 nats.",
+    "no_data_rule": "NO-DATA (never PASS) if any of the 6 runs is missing, corrupt or fails any fail-closed schema/identity/order/CLI/corpus/config-hash/manifest-hash/params/checkpoint/tok_s/peak-memory/eval check, or a technical retry is exhausted. Seeds are never dropped; no outcome-driven reruns or tuning are allowed; only identical-flag technical retries with --resume are allowed.",
+    "no_claim": "Pre-registered 3-seed paired confirmation only: a PASS confirms the combined modern_deltanet stack over the paired modern comparator at the frozen 400M-token recipe. It is not a release, capability, ASI/RSI or Terminal-Bench claim; publishing remains local-only.",
+    "report_metrics": [
+      "per-seed paired deltas delta_s = modern_deltanet - modern eval loss (nats), mean, sample sd (ddof=1), min and max, Cohen's dz if sd > 0",
+      "per-seed and mean eval loss, ppl, bpb, params, expected params and capacity deltas vs dense reference 63,389,184 and paired comparator",
+      "exact gate condition booleans: all 6 runs valid, all 3 per-seed deltas strictly < 0, mean delta <= -0.01 nats",
+      "per-arm and per-seed training wall seconds, tok/s, peak memory (GPU/RSS/combined) and ratios vs comparator",
+      "all 6 run VALID/NO-DATA statuses and exact fail-closed problems"
+    ],
+    "fairness": "Both arms run paired per seed on the same RTX 4090 pod, comparator modern first then candidate modern_deltanet, same fresh seeds 20270102-20270104, same verified 1 GB corpus-v6 shard (pinned SHA-256), same tokenizer, same 400,031,744 tokens, same last-64 evaluation windows, same eval script/windows/seq and same frozen recipe. Identical source files from base commit 37339bec96cce382a8e98e21e942ab934c03568a; only the frozen architecture CLI flag differs. No per-arm tuning; only technical retries with --resume on identical flags.",
+    "caveats": [
+      "Confirmation only: a PASS confirms the stack on 3 pre-registered fresh seeds, not a release or capability/ASI/RSI/Terminal-Bench claim.",
+      "Capacity caveat: comparator modern is 63,027,047 (-0.571291% vs dense reference 63,389,184) and candidate modern_deltanet is 63,390,761 (+0.002488%); actual params must match expected exactly and both lie within the frozen 1.0% tolerance; paired delta +363,714 params (+0.577076% of comparator) is reported, not gated.",
+      "Pure-PyTorch Gated DeltaNet plus modern block is expected to be slower; wall time, tok/s and peak memory are context only, not gates.",
+      "A NO-DATA verdict fails closed and cannot be reported as PASS; seeds are never dropped; failed/invalid runs and exact counts are kept; no outcome-driven retries or flag changes."
+    ]
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<arm>_s<seed>/run.json and eval.json both exist, parse as JSON, pass the fail-closed validate_run_artifacts checks, AND artifacts/<arm>_s<seed>/ckpt/model.pt exists with checkpoint step 3052, seen 400031744, expected params and matching architecture config.",
+    "partial_training": "If ckpt/model.pt exists at final step 3052 / seen 400031744 with matching config, reuse it and only run eval. If it exists at an intermediate step, continue with --resume on identical frozen flags. Training is retried up to runner.max_run_attempts and eval up to runner.eval_attempts on transient failure using the same frozen flags.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues with remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes; seeds are never dropped.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. A resumed trainer from a different architecture fails closed on config mismatch in its own code."
+  },
+  "runner": {
+    "workspace": "/workspace/moderndeltanet_conf",
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 6,
+    "price_per_hour_usd": 0.30,
+    "estimated_wall_hours": 7.63,
+    "estimated_cost_usd": 2.29,
+    "ttl_hours": 11.0,
+    "spend_cap_usd": 3.0,
+    "note": "Planning estimates only, not results: 6 sequential runs on one RTX 4090 pod (~2.54 h/seed x 3 = ~7.6 h training for paired modern + modern_deltanet plus eval/download overhead), planning ~$2.30 at $0.30/h or ~$1.90 at $0.25/h. Proposed TTL 11 h and spend cap $3.00; one pod; watcher destroys the pod immediately after verified artifact download."
+  }
+}
