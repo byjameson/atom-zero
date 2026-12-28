@@ -111,7 +111,7 @@ the shared runner recipe below, and the pinned 1 GB corpus-v6 shard.
 | `dense` | `research/looped-transformer-ablation` / `looped_transformer_wt` / `723e5af4cdcab28731adfeeba4f5e431ee8291bd` | 8L, dim 768, 12H, ff 3072 dense | **63,389,184** | 0 (0%) | *(none)* | *(none)* |
 | `modern` | `research/modern-block-upgrades` / `modern_block_wt` / `f6c68778dc62d5f5c85cb633975633116ea7c7f1` | 8L, dim 768, 12H, ff 2048 modern preset | **63,027,047** | -362,137 (-0.571291%) | `--modern-block` | *(none)* |
 | `deltanet` | `research/gated-deltanet-hybrid` / `gated_deltanet_wt` / `069c0ed0db4148f36f3338cd03ffc7eb91388b71` | 8L, dim 768, 12H, ff 2771, hybrid L,L,L,F,L,L,L,F | **63,388,840** | -344 (-0.000543%) | `--linear-attn-ratio 0.75 --linear-attn-impl chunk --linear-attn-chunk-size 64` | `src/atomzero/gated_deltanet.py` |
-| `modern_deltanet` | `research/modern-deltanet-stack` / `modern_deltanet_wt` / `bd1fd001b71ac0be56b8614447ad6c9c1ae4e473` | 8L, dim 768, 12H, ff 1870, combined modern+DeltaNet stack | **63,390,761** | +1,577 (+0.002488%) | `--modern-deltanet` | `src/atomzero/gated_deltanet.py` |
+| `modern_deltanet` | `research/modern-deltanet-stack` / `modern_deltanet_wt` / `bd1fd001b71ac0be56b8614447ad6c9c1ae4e473` | 8L, dim 768, 12H, ff 1870, combined modern+DeltaNet stack | **63,390,761** | +1,577 (+0.002488%) | `--modern-deltanet` | `src/atomzero/gated_deltanet.py`, `src/atomzero/muon.py`, `src/atomzero/ttt_memory.py` |
 
 Frozen expected config subsets (config JSON embeds the full dictionaries):
 
@@ -187,16 +187,26 @@ pins always cover actual bundled bytes.
 
 | File | SHA-256 (LF-normalized) |
 | --- | --- |
-| `research/modern_deltanet_screen_schema.py` | `c21a42eced1a1a06d1c42067c0dbda413d8b5917425936e50b1131ab4cc2c95e` |
-| `research/modern_deltanet_screen_runner.py` | `2770518b07134ba4cc68dca2af8cc31fe57360a68d1bbab6a4c7fc5999acef38` |
+| `research/modern_deltanet_screen_schema.py` | `46c1632ce95069d2577c9fe9217085fedea6c6771f962b5360cf650712baa56e` |
+| `research/modern_deltanet_screen_runner.py` | `59ca8c90616cec9da3aa12fa7beaa845c2a80d889df4ab4918e63460efe01757` |
 | `research/modern_deltanet_screen_aggregate.py` | `b6baa5ae700298ae48a2bd502a4ae0f54e998aa532cecac377028309009d72f0` |
-| `research/modern_deltanet_screen_watch.py` | `16f63c405fcc49d8f2be1e722a64b4f9b4ea579a757460c326cbceadc87690c7` |
+| `research/modern_deltanet_screen_watch.py` | `aa058b0cc7678a522d61fb4d34f9728d95ef1591b66b94b0ab751d8d44b6b4a1` |
 | `research/build_modern_deltanet_screen_bundle.py` | `d2ca5b487659406e13808ca27eabe33068626347740eae5af6b78bfe93b7af04` |
-| `research/modern_deltanet_screen_config.json` | `bd8d06b14a1f2cc10aad55a57b205b78df6aab5500ce37f373708630633dfc17` |
-| `tests/test_modern_deltanet_screen.py` | `0b1fa700bd37ce48046f371d77c6d4dbdea5e76ab2142ffbb72ece7079f25bf4` |
+| `research/modern_deltanet_screen_config.json` | `30a71e3fd1642aaf07e0a4b20e2e48bc7f40fd9ed88eb0a0826b9670e78317ed` |
+| `tests/test_modern_deltanet_screen.py` | `609fbc856ae5a62092f4849643683e0c5020353453bca4e2b021d1574b4f7a0d` |
 
 Config canonical JSON SHA-256:
-`cc3a0870cf36909295e41442eb787ab2d7d4b7417ca08011f1f97a9785886765`.
+`f52a9749feb7247566c3b8b6b76bbb9c3e175720cc4002a815752d535094f0ee`.
+
+Frozen bundle receipt from the builder at this revision (gzip mtimes are not
+deterministic; `pins.json` file hashes are deterministic): tar size
+**271,486 bytes**, 40 pinned files, tar SHA-256
+`4cddb638276e5c7a9f19249940ae003a3d55bcd61721841ca0dd258b4a359842`.
+The modern_deltanet arm's AST/import closure is covered by
+`src/atomzero/transformer.py` (common), `__init__.py` (common), and extra files
+`gated_deltanet.py`, `muon.py`, `ttt_memory.py`; the isolated-bundle test
+extracts the built tar and runs each arm's `train_dense_lm.py --help` plus real
+CPU model construction with only that arm directory/src on `PYTHONPATH`.
 
 ### Pinned arm source files (git blob SHA-1 / SHA-256)
 
@@ -254,6 +264,8 @@ docs/scripts/tests only, blobs verified against `bd1fd001`):
 | `research/eval_pretrain.py` | `5f62f2c4bd126f62db57bec0965ca0cd39345c6f` | `a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3` |
 | `research/adapter_runtime.py` | `211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a` | `0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91` |
 | `src/atomzero/gated_deltanet.py` | `eed6180fc58d38fc6accf867f5e6ea2e53f8a232` | `d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c` |
+| `src/atomzero/muon.py` | `19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf` | `7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4` |
+| `src/atomzero/ttt_memory.py` | `46a795824a6af36cd2a5f8c16c93a3680bdeec46` | `8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771` |
 
 ## Runner, watcher, aggregate and resume behavior (fail-closed)
 
@@ -288,13 +300,19 @@ docs/scripts/tests only, blobs verified against `bd1fd001`):
   whenever config or any run is missing/corrupt/invalid; `FAIL` only when all
   4 runs are valid and the gate conditions are not both met. Exit code is 0
   when integrity is ok (including a valid FAIL), 1 on any problem/NO-DATA.
-- **Watcher (`modern_deltanet_screen_watch.py`):** polls pod `status.json`,
-  on `state=done` builds remote tar excluding
+- **Watcher (`modern_deltanet_screen_watch.py`):** clears stale
+  done/failed/summary/manifest/aggregate-log files at start; polls pod
+  `status.json`; on `state=done` builds remote tar excluding
   `artifacts/*/ckpt/model*.pt`, downloads via scp, extracts+hases a manifest,
-  destroys the pod with `lium rm`, runs the local aggregate, and writes
-  `moderndeltanet_screen_watch_done.json`/summary/log. On failure/timeout it
-  writes failed JSON and leaves the pod for inspection unless
-  `--destroy-on-failed` is passed.
+  and attempts pod removal with `lium rm`. Remote tar/scp timeouts are caught;
+  every failure/timeout path attempts pod removal, removes stale done/summary
+  files, writes `moderndeltanet_screen_watch_failed.json`, and exits 1.
+  `done` JSON is written and exit code 0 returned only when the local
+  aggregate exits 0 and its fresh summary passes identity/integrity validation
+  (harness, name, seed, config SHA-256, `integrity_ok=true`, empty problems and
+  `PASS`/`FAIL` verdict consistent with `gate_pass`); aggregate timeout,
+  exception, rc=1 or a missing/stale/invalid summary is fail-closed failed
+  JSON + exit 1. `--destroy-on-failed` remains accepted for compatibility.
 - **Bundle builder (`build_modern_deltanet_screen_bundle.py`):** validates the
   frozen config, copies the 4 pinned arm trees with git blob verification (and
   rejects dirty needed files), copies the config/runner/schema/shared helper/

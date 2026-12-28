@@ -5,8 +5,10 @@ from __future__ import annotations
 import copy
 import gc
 import hashlib
+import io
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -312,7 +314,11 @@ def test_config_pre_registration() -> None:
         "dense": (3072, []),
         "modern": (2048, []),
         "deltanet": (2771, ["src/atomzero/gated_deltanet.py"]),
-        "modern_deltanet": (1870, ["src/atomzero/gated_deltanet.py"]),
+        "modern_deltanet": (1870, [
+            "src/atomzero/gated_deltanet.py",
+            "src/atomzero/muon.py",
+            "src/atomzero/ttt_memory.py",
+        ]),
     }
     expected_cli = {
         "dense": [],
@@ -457,6 +463,14 @@ def _config_mutations():
             "extra_files", [])),
         m("modern_deltanet extra files", lambda c: c["arms"][
             "modern_deltanet"].__setitem__("extra_files", [])),
+        m("modern_deltanet extra files missing muon", lambda c: c["arms"][
+            "modern_deltanet"].__setitem__(
+                "extra_files", ["src/atomzero/gated_deltanet.py",
+                                "src/atomzero/ttt_memory.py"])),
+        m("modern_deltanet extra files missing ttt", lambda c: c["arms"][
+            "modern_deltanet"].__setitem__(
+                "extra_files", ["src/atomzero/gated_deltanet.py",
+                                "src/atomzero/muon.py"])),
         m("modern source commit", lambda c: c["arms"]["modern"][
             "source"].__setitem__("commit", "0" * 40)),
         m("deltanet source branch", lambda c: c["arms"]["deltanet"][
@@ -1339,6 +1353,23 @@ def test_runner_run_logged_records_peak_memory_keys(tmp_path: Path) -> None:
                          "peak_memory_mib"}
 
 
+def test_checkpoint_meta_deduplicates_tied_parameters(tmp_path: Path) -> None:
+    import torch
+    from atomzero.transformer import TransformerLM
+
+    torch.manual_seed(0)
+    model = TransformerLM(64, 32, 2, 4, 48, max_seq=16)
+    path = tmp_path / "model.pt"
+    torch.save({"step": 3052, "seen": 400031744,
+                "state": model.state_dict()}, path)
+    log = tmp_path / "ckpt.log"
+    meta = runner._checkpoint_meta(path, log)
+    unique_params = sum(p.numel() for p in model.parameters())
+    raw_state_sum = sum(v.numel() for v in model.state_dict().values())
+    assert raw_state_sum > unique_params  # tied tok/head double-counted raw
+    assert meta == (3052, 400031744, unique_params)
+
+
 def test_runner_smoke_cpu_monkeypatched(tmp_path: Path, monkeypatch) -> None:
     import torch
 
@@ -1530,6 +1561,294 @@ def test_watcher_defaults_args_and_tar_command(tmp_path: Path,
     assert "pins.json" in cmd
 
 
+def _fake_watcher_run_factory(tmp_path: Path, scenario: str):
+    """Build a fake subprocess runner for watcher unit tests."""
+    calls: list[list[str]] = []
+    state = {"pod_remove_calls": 0, "aggregate_calls": 0}
+
+    def completed(cmd, rc=0, out="", err=""):
+        return subprocess.CompletedProcess(cmd, rc, out, err)
+
+    def fake_run(cmd, timeout=120):
+        cmd = [str(x) for x in cmd]
+        calls.append(cmd)
+        if cmd[0] == "ssh":
+            remote = cmd[-1]
+            if "cat " in remote and "status.json" in remote:
+                if scenario in ("runner_failed",):
+                    status = {"state": "failed", "error": "boom",
+                              "completed_runs": []}
+                elif scenario in ("watch_timeout",):
+                    status = {"state": "training", "step": 1}
+                else:
+                    status = {"state": "done", "step": 3052,
+                              "tokens": 400031744}
+                return completed(cmd, 0, json.dumps(status))
+            if "tar -czf" in remote:
+                if scenario == "tar_timeout":
+                    raise subprocess.TimeoutExpired(cmd, timeout)
+                return completed(cmd, 0, "")
+            return completed(cmd, 1, "", "unexpected ssh")
+        if cmd[0] == "scp":
+            if scenario == "scp_timeout":
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            local = Path(cmd[-1])
+            with tarfile.open(local, "w:gz") as tf:
+                info = tarfile.TarInfo("status.json")
+                data = b"{}"
+                info.size = len(data)
+                tf.addfile(info, io.BytesIO(data))
+            return completed(cmd, 0, "")
+        if cmd[0] == "lium":
+            if len(cmd) >= 2 and cmd[1] == "ps":
+                return completed(cmd, 0, "no pods")
+            if len(cmd) >= 2 and cmd[1] == "rm":
+                state["pod_remove_calls"] += 1
+                return completed(cmd, 0, "removed")
+            return completed(cmd, 0, "")
+        if any(str(x).endswith("modern_deltanet_screen_aggregate.py")
+               for x in cmd):
+            state["aggregate_calls"] += 1
+            out_path = Path(cmd[cmd.index("--out") + 1])
+            cfg_path = Path(cmd[cmd.index("--config") + 1])
+            cfg_sha = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
+            summary = {
+                "schema_version": 1,
+                "harness": "modern_deltanet_screen",
+                "name": "modern_deltanet_screen_63m_20261228",
+                "seed": SEED,
+                "primary_candidate_arm": "modern_deltanet",
+                "baseline_arm": "dense",
+                "config_sha256": cfg_sha,
+                "config_validation": {"ok": True, "problems": []},
+                "integrity_ok": True,
+                "problems": [],
+                "overall": {"verdict": "PASS", "gate_pass": True},
+                "aggregate": {"primary_delta_nats": -0.02,
+                              "gate_pass": True},
+            }
+            if scenario == "aggregate_timeout":
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            if scenario == "aggregate_error":
+                raise RuntimeError("aggregate boom")
+            if scenario == "aggregate_rc1":
+                summary["integrity_ok"] = False
+                summary["problems"] = ["missing run"]
+                summary["config_validation"] = {
+                    "ok": True, "problems": []}
+                summary["overall"] = {"verdict": "NO-DATA",
+                                      "gate_pass": False}
+                out_path.write_text(json.dumps(summary), encoding="utf-8")
+                return completed(cmd, 1, json.dumps(summary), "no-data")
+            if scenario == "summary_bad_identity":
+                summary["name"] = "other_name"
+                summary["config_sha256"] = "0" * 64
+                summary["overall"] = {"verdict": "NO-DATA",
+                                      "gate_pass": False}
+                out_path.write_text(json.dumps(summary), encoding="utf-8")
+                return completed(cmd, 0, "{}")
+            if scenario == "summary_integrity_false":
+                summary["integrity_ok"] = False
+                out_path.write_text(json.dumps(summary), encoding="utf-8")
+                return completed(cmd, 0, "{}")
+            if scenario == "stale_no_write":
+                return completed(cmd, 0, "{}")
+            if scenario == "summary_fail_verdict":
+                summary["overall"] = {"verdict": "FAIL",
+                                      "gate_pass": False}
+            out_path.write_text(json.dumps(summary), encoding="utf-8")
+            return completed(cmd, 0, json.dumps({"overall": summary["overall"]}))
+        return completed(cmd, 1, "", "unexpected command")
+
+    return fake_run, calls, state
+
+
+def _run_watcher_scenario(tmp_path: Path, monkeypatch, scenario: str,
+                          stale: bool = True, extra_args=None):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    pod_info = tmp_path / "pod.json"
+    pod_info.write_text(json.dumps({
+        "pod": {"id": "pod1", "ip": "1.2.3.4", "ports": {"22": 2222},
+                "name": "atomzero-watch-test"}}), encoding="utf-8")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    if stale:
+        (out_dir / "moderndeltanet_screen_watch_done.json").write_text(
+            json.dumps({"stale": "done"}), encoding="utf-8")
+        (out_dir / "moderndeltanet_screen_watch_failed.json").write_text(
+            json.dumps({"stale": "failed"}), encoding="utf-8")
+        (out_dir / "moderndeltanet_screen_summary.json").write_text(
+            json.dumps({"stale": "summary"}), encoding="utf-8")
+    fake_run, calls, state = _fake_watcher_run_factory(tmp_path, scenario)
+    monkeypatch.setattr(watch, "run", fake_run)
+    argv = [
+        "--pod-info", str(pod_info),
+        "--out-dir", str(out_dir),
+        "--config", str(CONFIG_PATH),
+        "--aggregate-script", str(NAME_AGG_SCRIPT),
+        "--poll-seconds", "0.01",
+        "--timeout-hours", "1",
+    ]
+    if extra_args:
+        argv += extra_args
+    rc = watch.main(argv)
+    return rc, out_dir, calls, state
+
+
+NAME_AGG_SCRIPT = "modern_deltanet_screen_aggregate.py"
+
+
+def test_watcher_success_clears_stale_and_accepts_valid_summary(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "success")
+    assert rc == 0
+    assert state["pod_remove_calls"] >= 1
+    done = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_done.json")
+        .read_text(encoding="utf-8"))
+    assert done["harness"] == "modern_deltanet_screen"
+    assert done["summary_overall"]["verdict"] == "PASS"
+    assert done["aggregate_rc"] == 0
+    assert not (out_dir / "moderndeltanet_screen_watch_failed.json").exists()
+    summary = json.loads(
+        (out_dir / "moderndeltanet_screen_summary.json")
+        .read_text(encoding="utf-8"))
+    assert summary["overall"]["verdict"] == "PASS"
+    assert summary.get("stale") is None
+
+    # A valid aggregate FAIL (gate not met, integrity ok) is still a successful
+    # watcher completion with rc=0 and done JSON carrying the FAIL verdict.
+    rc2, out_dir2, _c2, state2 = _run_watcher_scenario(
+        tmp_path / "fail_verdict", monkeypatch, "summary_fail_verdict",
+        stale=True)
+    assert rc2 == 0
+    assert state2["pod_remove_calls"] >= 1
+    done2 = json.loads(
+        (out_dir2 / "moderndeltanet_screen_watch_done.json")
+        .read_text(encoding="utf-8"))
+    assert done2["summary_overall"]["verdict"] == "FAIL"
+
+
+def test_watcher_runner_failed_clears_stale_and_removes_pod(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "runner_failed", stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "runner_failed"
+    assert "stale" not in failed
+
+
+def test_watcher_watch_timeout_removes_pod(tmp_path: Path,
+                                           monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "watch_timeout", stale=True,
+        extra_args=["--timeout-hours", "0.00001"])
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "watch_timeout"
+
+
+def test_watcher_aggregate_timeout_writes_failed_no_done(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "aggregate_timeout", stale=True)
+    assert rc == 1
+    assert state["aggregate_calls"] == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "aggregate_timeout"
+    assert failed["aggregate_rc"] is None
+
+
+@pytest.mark.parametrize("scenario,reason", [
+    ("tar_timeout", "remote_tar_timeout"),
+    ("scp_timeout", "scp_timeout"),
+])
+def test_watcher_tar_scp_timeout_writes_failed_and_removes_pod(
+        tmp_path: Path, monkeypatch, scenario: str, reason: str) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, scenario, stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == reason
+
+
+def test_watcher_aggregate_rc1_and_exceptions_fail_closed(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "aggregate_rc1", stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "aggregate_failed"
+    assert failed["aggregate_rc"] == 1
+
+    rc2, out_dir2, _c2, state2 = _run_watcher_scenario(
+        tmp_path / "agg_error", monkeypatch, "aggregate_error", stale=True)
+    assert rc2 == 1
+    assert state2["pod_remove_calls"] >= 1
+    assert not (out_dir2 / "moderndeltanet_screen_watch_done.json").exists()
+    failed2 = json.loads(
+        (out_dir2 / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed2["reason"] == "aggregate_error"
+
+
+def test_watcher_stale_summary_is_not_accepted_as_success(
+        tmp_path: Path, monkeypatch) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, "stale_no_write", stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "summary_missing"
+
+
+@pytest.mark.parametrize("scenario", [
+    "summary_bad_identity", "summary_integrity_false"])
+def test_watcher_rejects_invalid_summary_identity_integrity(
+        tmp_path: Path, monkeypatch, scenario: str) -> None:
+    rc, out_dir, calls, state = _run_watcher_scenario(
+        tmp_path, monkeypatch, scenario, stale=True)
+    assert rc == 1
+    assert state["pod_remove_calls"] >= 1
+    assert not (out_dir / "moderndeltanet_screen_watch_done.json").exists()
+    assert not (out_dir / "moderndeltanet_screen_summary.json").exists()
+    failed = json.loads(
+        (out_dir / "moderndeltanet_screen_watch_failed.json")
+        .read_text(encoding="utf-8"))
+    assert failed["reason"] == "summary_invalid"
+    assert failed["problems"]
+
+
 def test_bundle_builder_produces_frozen_pins(tmp_path: Path) -> None:
     cfg = load_cfg()
     for arm in cfg["arms"].values():
@@ -1571,6 +1890,11 @@ def test_bundle_builder_produces_frozen_pins(tmp_path: Path) -> None:
             assert (bundle_dir / "arms" / arm / rel).is_file()
         for rel in cfg["arms"][arm]["extra_files"]:
             assert (bundle_dir / "arms" / arm / rel).is_file()
+        if arm == "modern_deltanet":
+            for rel in ("src/atomzero/gated_deltanet.py",
+                        "src/atomzero/muon.py",
+                        "src/atomzero/ttt_memory.py"):
+                assert (bundle_dir / "arms" / arm / rel).is_file(), rel
     for pin in pins["files"]:
         path = bundle_dir / pin["path"]
         assert path.is_file(), pin["path"]
@@ -1592,6 +1916,60 @@ def test_bundle_builder_produces_frozen_pins(tmp_path: Path) -> None:
     assert "research/modern_deltanet_screen_runner.py" in names
     assert "research/arch2_confirmation_schema.py" in names
     assert "start_moderndeltanet.sh" in names
+
+
+def test_bundle_isolated_each_arm_imports_and_constructs_cpu(
+        tmp_path: Path) -> None:
+    """Run each arm's trainer --help and real model construction from its
+    isolated arm directory with PYTHONPATH limited to that arm bundle (no repo
+    root fallback), so missing transitive imports fail CPU-side."""
+    cfg = load_cfg()
+    for arm in cfg["arms"].values():
+        src = Path(arm["source"]["worktree"])
+        if not src.is_dir():
+            pytest.skip(f"source worktree missing: {src}")
+    result = bundle.build_bundle(
+        CONFIG_PATH, tmp_path / "bundle", tmp_path / "bundle.tar",
+        None, REPO, None)
+    extracted = tmp_path / "extracted"
+    extracted.mkdir()
+    with tarfile.open(result["tar_path"], "r:gz") as tf:
+        tf.extractall(extracted)
+    bundle_dir = extracted
+    snippets = {
+        "dense": "",
+        "modern": "modern_block=True,",
+        "deltanet": (
+            "linear_attn_ratio=0.75, linear_attn_impl='chunk',"
+            "linear_attn_chunk_size=8,"),
+        "modern_deltanet": (
+            "modern_deltanet=True, linear_attn_chunk_size=8,"),
+    }
+    for arm in ARMS:
+        arm_dir = bundle_dir / "arms" / arm
+        env = dict(os.environ)
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(arm_dir), str(arm_dir / "src")])
+        env["PYTHONIOENCODING"] = "utf-8"
+        res = subprocess.run(
+            [sys.executable, "research/train_dense_lm.py", "--help"],
+            cwd=str(arm_dir), env=env, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=180)
+        assert res.returncode == 0, (arm, res.stderr[-1000:])
+        code = (
+            "import research.train_dense_lm, research.eval_pretrain;"
+            "from atomzero.transformer import TransformerLM;"
+            f"m=TransformerLM(64,32,4,4,48,max_seq=16,{snippets[arm]}"
+            "causal_sdpa=True);"
+            "print(sum(p.numel() for p in m.parameters()))"
+        )
+        res2 = subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=str(arm_dir), env=env, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=180)
+        assert res2.returncode == 0, (arm, res2.stderr[-1000:])
+        assert res2.stdout.strip().isdigit(), (arm, res2.stdout, res2.stderr)
+        assert int(res2.stdout.strip()) > 0
 
 
 def test_prereg_doc_records_current_hashes() -> None:

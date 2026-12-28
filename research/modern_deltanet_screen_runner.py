@@ -464,6 +464,28 @@ def run_logged(cmd: list[str], env: dict, cwd: Path, console_log: Path,
     return rc, rows, peak
 
 
+def _count_unique_state_params(state) -> int:
+    """Count parameter elements in a state dict without double-counting tied
+    parameters (e.g. tied ``head.weight``/``tok.weight`` sharing storage)."""
+    if not isinstance(state, dict):
+        return -1
+    seen: set = set()
+    total = 0
+    for value in state.values():
+        if not hasattr(value, "numel"):
+            continue
+        try:
+            key = (value.untyped_storage().data_ptr(),
+                   int(value.storage_offset()), tuple(value.shape))
+        except Exception:  # noqa: BLE001
+            key = id(value)
+        if key in seen:
+            continue
+        seen.add(key)
+        total += int(value.numel())
+    return total
+
+
 def _checkpoint_meta(path: Path, logfile: Path) -> tuple[int, int, int] | None:
     try:
         import torch
@@ -471,8 +493,7 @@ def _checkpoint_meta(path: Path, logfile: Path) -> tuple[int, int, int] | None:
         step = int(ck.get("step", -1))
         seen = int(ck.get("seen", -1))
         state = ck.get("state")
-        params = (sum(int(v.numel()) for v in state.values())
-                  if isinstance(state, dict) else -1)
+        params = _count_unique_state_params(state)
         del ck, state
         gc.collect()
         return step, seen, params

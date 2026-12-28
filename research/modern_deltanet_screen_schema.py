@@ -259,7 +259,11 @@ ARM_SPECS = {
     "modern_deltanet": {
         "family": "architecture",
         "source": dict(MODERN_DELTANET_SOURCE),
-        "extra_files": ["src/atomzero/gated_deltanet.py"],
+        "extra_files": [
+            "src/atomzero/gated_deltanet.py",
+            "src/atomzero/muon.py",
+            "src/atomzero/ttt_memory.py",
+        ],
         "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 1870},
         "expected_params": 63390761,
         "param_delta_vs_baseline_pct": 0.002488,
