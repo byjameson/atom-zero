@@ -1,0 +1,116 @@
+{
+  "schema": "atomzero.jepa_newdirection.slices.preview.v1",
+  "status": "DESIGN_PREVIEW_NOT_FROZEN",
+  "created_utc": "2026-12-29",
+  "note": "Preview only, computed during the Round19 design proposal via HTTP Range fetch and tokenizer decode on 2026-12-29. Not a frozen manifest; regenerate, re-verify and pin SHA-256s at prereg freeze. Source ranges assume the sequential source order of research/make_corpus_v5.py and token counts from the public corpus manifest (sources summed exactly to 6,000,003,750 tokens).",
+  "corpus": {
+    "url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "full_bytes": 12000007500,
+    "full_tokens": 6000003750,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "vocab": 8192,
+    "dtype": "uint16-le",
+    "end_token_id": 2,
+    "train_shard_1gb": {
+      "bytes": 1000000000,
+      "tokens": 500000000,
+      "sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+      "note": "Only the first 1 GB is ever used for 63M training (prefix 500M tokens = FineWeb-Edu block). E0 is the standard 64-window held-out slice from the tail of this shard via research/eval_pretrain.py."
+    },
+    "source_blocks_token_ranges": {
+      "fineweb_edu": [0, 3807655081],
+      "wikitext": [3807655081, 3945402910],
+      "code": [3945402910, 5145404244],
+      "math": [5145404244, 5234863513],
+      "smoltalk": [5234863513, 5734864123],
+      "ultrachat": [5734864123, 5996891449],
+      "dolly": [5996891449, 6000003750]
+    }
+  },
+  "protocol": {
+    "windows": 64,
+    "seq": 512,
+    "tokens_per_slice": 32832,
+    "bytes_per_slice": 65664,
+    "window_formula": "slice token ids = 64 consecutive non-overlapping windows of 513 tokens; for each window x=ids[:-1] (512), y=ids[1:] (512), matching research/eval_pretrain.py"
+  },
+  "slices": {
+    "dev_fineweb": {
+      "role": "stage0_local_pilot_only",
+      "domain": "fineweb_edu",
+      "token_start": 1000000000,
+      "token_end_exclusive": 1000032832,
+      "byte_start": 2000000000,
+      "byte_end_inclusive": 2000065663,
+      "bytes": 65664,
+      "sha256": "5a39fcd5042f94a67c6eae7ec7041793454ae9d1c7353be63dbb8a85cf75ca18",
+      "decoded_prefix": " to posterity.\\nVictorian productions of Shakespeare often sought pictorial effects in \\\"authentic\\\" historical costumes and sets. The staging of the reported sea fights and barge sce"
+    },
+    "fresh_fineweb_far": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "fineweb_edu",
+      "token_start": 2000000000,
+      "token_end_exclusive": 2000032832,
+      "byte_start": 4000000000,
+      "byte_end_inclusive": 4000065663,
+      "bytes": 65664,
+      "sha256": "5a656ff5a99dd6eb03ba84ad8c5e195d0fcb1d2f37de505325e251901c9b69e5",
+      "decoded_prefix": " with drought, is making it hard for one billion people to drink clean water. Modern technologies allow us to purify and desalinate water, but they are expensive and energy-intense: the production of four barrels of desa"
+    },
+    "fresh_wikitext": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "wikitext",
+      "token_start": 3857655081,
+      "token_end_exclusive": 3857687913,
+      "byte_start": 7715310162,
+      "byte_end_inclusive": 7715375825,
+      "bytes": 65664,
+      "sha256": "56267ae42574d63f89d2e6e2d72c48f511c3d3b17ff85924e1928ee4d4099941",
+      "decoded_prefix": " by presenting a hierarchical view of WinFS Items . It automatically generated virtual folders based on access permissions , date and other metadata , and presented them in a hierarchical tree view , akin to what traditi"
+    },
+    "fresh_code": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "code",
+      "token_start": 4445402910,
+      "token_end_exclusive": 4445435742,
+      "byte_start": 8890805820,
+      "byte_end_inclusive": 8890871483,
+      "bytes": 65664,
+      "sha256": "8803a2fe52c6f3e392660bc61d442c0de0efd614a677ca60090a3c0719aedfdd",
+      "decoded_prefix": ", WITHOUT\\n#    WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\\n#    License for the specific language governing permissions and limitations\\n#    under the License.\\n\\nfrom tempest.api.compute impor"
+    },
+    "fresh_math": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "math",
+      "token_start": 5185404244,
+      "token_end_exclusive": 5185437076,
+      "byte_start": 10370808488,
+      "byte_end_inclusive": 10370874151,
+      "bytes": 65664,
+      "sha256": "43d59a3d2fe0bc40830f6579cacb4a0832a04a142bc68c262b67d63f074af18d",
+      "decoded_prefix": "Substituting each value of $a$ into the polynomial, we can solve for $X$.\\nFor $a = -71$:\\n$x^3 + 3x^2 - 71x + X = 0$\\nSince we don't have any information about the integer roots, we cannot determine the value of $X$ for th"
+    },
+    "fresh_smoltalk": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "smoltalk",
+      "token_start": 5484863513,
+      "token_end_exclusive": 5484896345,
+      "byte_start": 10969727026,
+      "byte_end_inclusive": 10969792689,
+      "bytes": 65664,
+      "sha256": "49690613a6b98fcbfb7c73210026081d7b25ed2f4f98bffbc0dbbee75c60e398",
+      "decoded_prefix": "lay work, or unique hardware.\\n\\nThroughout the process, I'm always checking in with my intuition, making sure the design feels authentic and true to the client's spirit. When I finally present the finished piece, I want t"
+    },
+    "fresh_ultrachat": {
+      "role": "stage1_fresh_domain_suite",
+      "domain": "ultrachat",
+      "token_start": 5854864123,
+      "token_end_exclusive": 5854896955,
+      "byte_start": 11709728246,
+      "byte_end_inclusive": 11709793909,
+      "bytes": 65664,
+      "sha256": "b397e50dfcbef1ceab5b7947a68c16d2196cbc1de82d820f1f3702ddf5502e1a",
+      "decoded_prefix": " during periods of high production and release it during periods of low production.\\n\\nFinally, there is the challenge of maintaining and monitoring solar equipment in a remote and harsh environment. Israel has developed s"
+    }
+  }
+}
