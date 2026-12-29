@@ -77,11 +77,17 @@ def is_muon_parameter(name: str, param: torch.Tensor) -> bool:
     """Route 2D hidden projection matrices to Muon, everything else to AdamW.
 
     Embeddings (token, position) and the tied/un-tied output head are excluded
-    by name; 1D parameters (norms, biases) are excluded by rank.
+    by name; 1D parameters (norms, biases) are excluded by rank. Depth-mix
+    parameters (e.g. the 2D per-channel pair matrix or the small dynamic gate
+    Linear weights/biases) are explicitly excluded by ``depth_mix`` in the
+    parameter name and stay on AdamW.
     """
     if param.ndim != 2:
         return False
-    parts = name.lower().split(".")
+    lowered = name.lower()
+    if "depth_mix" in lowered:
+        return False
+    parts = lowered.split(".")
     # Only inspect the module path, never the final parameter name.
     for part in parts[:-1]:
         if part in _NON_MUON_TOKENS or "embed" in part:

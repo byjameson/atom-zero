@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "harness": "depth_mix",
+  "round": "depth_mix_screen_v1",
+  "phase": "screen",
+  "phase_key": "screen",
+  "candidate": null,
+  "name": "depth_mix_screen_63m_20261229",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Pre-registered Phase A single-seed 63M architecture screen of opt-in learned cross-layer residual depth mixing (DenseFormer/Hyper-Connections-lite) on the confirmed Modern block + Muon 8L/768/12H/ff2048 baseline (63,027,047 params) on one RTX 4090 pod: three arms (modern_muon_8l768_control 63,027,047; depthmix_static_vec 63,048,551 = +21,504 params; depthmix_dynamic_scalar 63,048,579 = +21,532 params) run sequentially on fresh seed 20270204 at the frozen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and last-64 held-out eval. All arms share identical Modern block + Muon flags, optimizer, recipe and eval; only opt-in --depth-mix differs (none / static_vec / dynamic_scalar) with exact frozen source commit 297f6cd4. A candidate passes iff eval_loss <= control_eval_loss - 0.01 nats (1e-12 float tolerance only); both passing -> lower screen eval loss, with pre-registered tie-break |loss difference| <= 0.005 nats selecting static_vec (smaller/cleaner constant mixing); neither passing -> NO-GO. Screen only; not a confirmation, release, capability, ASI/RSI or Terminal-Bench claim.",
+  "base_commit": "564251143d355987b07fc840992431879d4d6c59",
+  "seed_scan": {
+    "scan_date": "2026-12-29",
+    "requested_seeds": [
+      20270204,
+      20270205,
+      20270206,
+      20270207
+    ],
+    "requested_screen_seed": 20270204,
+    "requested_confirmation_seeds": [
+      20270205,
+      20270206,
+      20270207
+    ],
+    "collisions_found": [],
+    "prior_unexpected_hits": [],
+    "expected_planning_hits": [
+      "C:/Users/biris/AppData/Local/Temp/opencode/next_arch_report_recovered.txt: read-only architecture planning report that proposes Branch 1 seeds 20270204-20270207; not a trainer config, run, result or prior seed reservation"
+    ],
+    "roots_scanned": 65,
+    "files_listed": 571974,
+    "tracked_hits": 0,
+    "untracked_hits": 0,
+    "filesystem_hits": 0,
+    "top_level_tmp_files_scanned": 5949,
+    "top_level_tmp_hits": 1,
+    "git_history_hits": 0,
+    "refs_scanned": 155,
+    "selected_screen_seed": 20270204,
+    "selected_confirmation_seeds": [
+      20270205,
+      20270206,
+      20270207
+    ],
+    "reserved_seeds_avoided": [
+      "20261226-20261232",
+      "20270101-20270104",
+      "20270105-20270107",
+      "20270108-20270110",
+      "20270111",
+      "20270115-20270118",
+      "20270119-20270122",
+      "20270123-20270126",
+      "20270127-20270130",
+      "20270131-20270203"
+    ],
+    "fallback_rule": "If any requested seed had collided with a real trainer config, result, seed assignment or reserved block, choose the next contiguous unused block of 4 seeds >= 20270208 and document the scan before freezing. No collision was found, so no fallback was used.",
+    "method": "2026-12-29T10:06:55Z fail-closed scan immediately before freezing: exact regex 2027020[4-7] over tracked files (git grep) and filesystem files (ripgrep, excluding .git) in the main repo plus every git worktree (65 unique roots including this worktree: 0 tracked hits, 0 filesystem hits across 571,974 listed files); top-level %TEMP%/opencode files (5,949 files: 1 hit, the read-only planning report next_arch_report_recovered.txt that proposes these Branch 1 seeds; 0 prior trainer config/result/config-seed collisions); git history across all refs (git log --all -G and -S per seed, 155 refs: 0 hits). Seed block 20270204-20270207 is fresh and contiguous; no prior/unexpected hits."
+  },
+  "seeds": [
+    20270204
+  ],
+  "run_order": [
+    {
+      "arm": "modern_muon_8l768_control",
+      "seed": 20270204
+    },
+    {
+      "arm": "depthmix_static_vec",
+      "seed": 20270204
+    },
+    {
+      "arm": "depthmix_dynamic_scalar",
+      "seed": 20270204
+    }
+  ],
+  "capacity_match": {
+    "baseline_params": 63027047,
+    "dense_baseline_params": 63389184,
+    "tolerance_pct": 0.1,
+    "control_arm": "modern_muon_8l768_control",
+    "candidate_arms": [
+      "depthmix_static_vec",
+      "depthmix_dynamic_scalar"
+    ],
+    "expected_params": {
+      "modern_muon_8l768_control": 63027047,
+      "depthmix_static_vec": 63048551,
+      "depthmix_dynamic_scalar": 63048579
+    },
+    "delta_params_vs_control": {
+      "modern_muon_8l768_control": 0,
+      "depthmix_static_vec": 21504,
+      "depthmix_dynamic_scalar": 21532
+    },
+    "delta_pct_vs_control": {
+      "modern_muon_8l768_control": 0.0,
+      "depthmix_static_vec": 0.034119,
+      "depthmix_dynamic_scalar": 0.034163
+    },
+    "depth_mix_param_math": {
+      "static_vec": "28 ordered prior-layer pairs x 768 channels = 21,504 zero-initialized per-channel params (pair matrix shape (28, 768))",
+      "dynamic_scalar": "sum_{idx=1..7} (768*idx + idx) = 768*28 + 28 = 21,532 zero-initialized params (7 small Linear(768, idx) weights+biases)"
+    },
+    "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-computed parameter count at source commit 297f6cd4 (control Modern+Muon 8L/768/12H/ff2048 = 63,027,047; static_vec = 63,048,551 (+21,504, +0.034119%); dynamic_scalar = 63,048,579 (+21,532, +0.034163%); dense baseline = 63,389,184), and every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly. Every arm must lie within the frozen 0.10% capacity tolerance of control baseline_params=63,027,047; both candidates are ~0.034% above control. No per-arm tuning."
+  },
+  "optimizer": {
+    "name": "muon",
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_nesterov": true,
+    "muon_wd": 0.1,
+    "muon_scale": "standard",
+    "adamw_lr": 0.0006,
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_weight_decay": 0.1,
+    "optimizer_routing": "Muon on all 2D hidden matrices (attention in/out projections, Modern SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight); AdamW on embeddings, RMSNorm/QK-norm scales, 1D norms/gates/biases, tied head, and all depth_mix parameters (names containing depth_mix: static 2D pair matrix and dynamic Linear weights/biases)",
+    "note": "Exact confirmed Muon flags on all three arms: --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard (Nesterov enabled by default). AdamW fallback group uses --lr 6e-4, betas (0.9, 0.95), weight_decay 0.1; both groups follow the same warmup+cosine schedule shape from their base lrs. depth_mix parameters are explicitly excluded from Muon and routed to AdamW; baseline Muon groups/counts/routing are unchanged when depth_mix=none."
+  },
+  "source_manifest": {
+    "commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "790f5a6fab6fed90e36815ed01f5ef3991d151cb",
+        "sha256_lf": "42f71c286ef6dd44410bdfce2dc0309b02e124f48a49912f477c9a0a4ed3d471"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "1b5cb9422518cb7c663a9908b92beda516617f49",
+        "sha256_lf": "3a6914aa2bbfd4be73748837c6879656a771d4c314d7339ea5132a95f9b5cd1f"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "efeea76941ea60a6b6fc01f608c16391d1570e04",
+        "sha256_lf": "2e2f6767fd9796454622d35361884c84e0f625397e8e5812f09c39fe1b0df725"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      }
+    },
+    "arm_files": {
+      "modern_muon_8l768_control": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "depthmix_static_vec": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "depthmix_dynamic_scalar": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    }
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all runs; runner fails closed if computed shard SHA-256, byte size, token count or vocab range differs. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks, identical to the confirmed Modern+Muon protocol."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Identical frozen 63M recipe to the confirmed Modern block + Muon package: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens; AdamW fallback cosine lr 6e-4 (betas 0.9/0.95, wd 0.1), Muon base lr 0.02 with identical cosine+warmup shape, warmup 16, causal SDPA, no gradient checkpointing, log_every 20, val_every 100, save_every 500; no per-arm tuning. val_every uses the trainer's built-in 16-window validation; gate metric is the fixed 64-window research/eval_pretrain.py loss."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out next-token NLL over the same last 64 windows of the shared shard (seq 512, tokenizer data/chat_en_bpe8k.json, device cuda), literal loss key only. params/step/seen/config are validated fail-closed against each arm's expected_params and exact expected_config_subset (Modern block features, depth_mix value, no TTT/GDN/speedrun flags); checkpoint step/seen/params/config and optimizer metadata are recorded in run.json and validated by the aggregate. Every run.json must record positive train_wall_seconds, consistent tok_s and positive peak_memory_mib (plus non-null GPU/RSS components); missing/invalid fields are NO-DATA."
+  },
+  "arms": {
+    "modern_muon_8l768_control": {
+      "family": "architecture_optimizer_control",
+      "description": "Control: current confirmed 63M backbone (Modern block preset + Muon optimizer) at 8L/dim768/12H/ff2048 (head_dim 64), 63,027,047 params, exact confirmed Modern+Muon flags (--modern-block --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard) and default --depth-mix none. All arms use the identical frozen recipe, Modern block flags, Muon optimizer flags and eval; only opt-in --depth-mix differs.",
+      "source": {
+        "branch": "research/depth-mix-residual",
+        "worktree_name": "depth_mix_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_mix_wt",
+        "commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+        "doc": "docs/DEPTH_MIX_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "depth_mix": "none",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params_vs_control": 0,
+        "depth_mix_params": 0
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "depth_mix": "none",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Current best confirmed 63M architecture (Modern block + Muon, ff=2048, 63,027,047 params); paired control for both depth-mix contrasts.",
+        "Exact confirmed Modern+Muon flags and default --depth-mix none; state dict/logits/param count bit-identical to the pre-feature control at base commit 56425114.",
+        "Wall time, tok/s and peak memory are descriptive context only and are not gate inputs."
+      ]
+    },
+    "depthmix_static_vec": {
+      "family": "depth_mix_residual",
+      "description": "Depth-mix candidate 1 (static_vec): zero-initialized learned per-channel vector per ordered prior-layer pair (28 pairs x 768 = 21,504 params) added at target block entry idx=1..7 as x_idx + sum_{j<idx} w_{idx,j} * x_j, giving 63,048,551 params (+21,504 / +0.034119% vs control 63,027,047). Same exact Modern block + Muon flags and frozen recipe as control; explicit --depth-mix static_vec.",
+      "source": {
+        "branch": "research/depth-mix-residual",
+        "worktree_name": "depth_mix_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_mix_wt",
+        "commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+        "doc": "docs/DEPTH_MIX_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63048551,
+      "param_delta_vs_baseline_pct": 0.034119,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--depth-mix",
+        "static_vec",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "depth_mix": "static_vec",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63048551,
+        "capacity_delta_params_vs_control": 21504,
+        "depth_mix_params": 21504
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "depth_mix": "static_vec",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Opt-in static per-channel cross-layer residual mixing: 28 ordered prior-layer pairs x 768 channels = 21,504 zero-init params; exact baseline logits at step 0 and 63,048,551 total params.",
+        "Depth-mix parameter name contains depth_mix, so it is explicitly excluded from Muon routing and optimized by AdamW; baseline Muon groups/counts/routing are unchanged for control.",
+        "Only adds --depth-mix static_vec to the confirmed Modern+Muon flags; wall time, tok/s and peak memory are descriptive only."
+      ]
+    },
+    "depthmix_dynamic_scalar": {
+      "family": "depth_mix_residual",
+      "description": "Depth-mix candidate 2 (dynamic_scalar): zero-initialized per-token scalar gate for each prior state computed from the current hidden at target block entry via 7 small Linear(768, idx) gates (idx=1..7; 768*28 + 28 = 21,532 params), giving 63,048,579 params (+21,532 / +0.034163% vs control 63,027,047). Same exact Modern block + Muon flags and frozen recipe as control; explicit --depth-mix dynamic_scalar.",
+      "source": {
+        "branch": "research/depth-mix-residual",
+        "worktree_name": "depth_mix_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_mix_wt",
+        "commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+        "doc": "docs/DEPTH_MIX_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63048579,
+      "param_delta_vs_baseline_pct": 0.034163,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--depth-mix",
+        "dynamic_scalar",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "depth_mix": "dynamic_scalar",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63048579,
+        "capacity_delta_params_vs_control": 21532,
+        "depth_mix_params": 21532
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "depth_mix": "dynamic_scalar",
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Opt-in dynamic per-token scalar gates: sum_{idx=1..7} (768*idx + idx) = 21,532 zero-init params; weight/bias zero-init makes every gate start at 0 and logits exactly baseline at step 0; total 63,048,579 params.",
+        "All dynamic Linear weights/biases have names containing depth_mix, so they are explicitly excluded from Muon routing and optimized by AdamW; baseline Muon groups/counts/routing are unchanged for control.",
+        "Only adds --depth-mix dynamic_scalar to the confirmed Modern+Muon flags; wall time, tok/s and peak memory are descriptive only."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 3,
+    "control_arm": "modern_muon_8l768_control",
+    "candidates": {
+      "static_vec": {
+        "arm": "depthmix_static_vec",
+        "screen_threshold_nats": -0.01,
+        "pass_rule": "PASS iff delta = eval_loss(depthmix_static_vec) - eval_loss(modern_muon_8l768_control) <= -0.01 nats (1e-12 nats float-representation tolerance only lets an exact -0.01 boundary pass)."
+      },
+      "dynamic_scalar": {
+        "arm": "depthmix_dynamic_scalar",
+        "screen_threshold_nats": -0.01,
+        "pass_rule": "PASS iff delta = eval_loss(depthmix_dynamic_scalar) - eval_loss(modern_muon_8l768_control) <= -0.01 nats (1e-12 nats float-representation tolerance only lets an exact -0.01 boundary pass)."
+      }
+    },
+    "screen_threshold_nats": -0.01,
+    "threshold_float_tolerance_nats": 1e-12,
+    "tie_break": {
+      "both_pass_rule": "If both candidates pass, select the candidate with the lower screen eval loss; if |eval_loss(depthmix_static_vec) - eval_loss(depthmix_dynamic_scalar)| <= 0.005 nats (1e-12 tolerance), select static_vec (smaller/cleaner constant mixing).",
+      "practical_tie_threshold_nats": 0.005,
+      "practical_tie_choice": "static_vec",
+      "tie_float_tolerance_nats": 1e-12,
+      "note": "Practical tie-break applies only when both candidates pass the -0.01 nats screen bar; exact 0.005 boundary counts as a tie (<=) and selects static_vec."
+    },
+    "no_go_if_neither_passes": true,
+    "candidate_selection": "both pass -> lower screen eval loss; if |eval loss difference| <= 0.005 nats (1e-12 tolerance) choose static_vec; one passes -> that candidate; neither -> NO-GO",
+    "pass_rule": "Screen verdict CANDIDATE_SELECTED iff all 3 runs are VALID and at least one candidate has eval_loss <= control_eval_loss - 0.01 nats (threshold difference checked with 1e-12 nats float tolerance). If both pass, select the lower eval loss; if |loss difference| <= 0.005 nats (1e-12 tolerance), select static_vec.",
+    "fail_rule": "NO-GO (valid data, no candidate selected) iff all 3 runs are VALID and neither candidate passes the -0.01 nats screen threshold; selected_candidate is null and gate_pass is false.",
+    "no_data_rule": "NO-DATA iff the config fails validation or any expected run is missing, extra, duplicate, corrupt, tampered or fails fail-closed schema/config/CLI/params/corpus/eval/checkpoint/optimizer validation; NO-DATA never selects a candidate.",
+    "no_go_rule": "If neither depthmix_static_vec nor depthmix_dynamic_scalar passes the screen threshold, overall verdict is NO-GO with selected_candidate null and gate_pass false, and no Phase B confirmation pod is launched; retain the confirmed Modern+Muon 8L/768 control.",
+    "report_metrics": [
+      "per-arm final eval loss (nats), ppl, bpb, params, capacity match, wall seconds, tok/s and peak memory",
+      "candidate deltas vs modern_muon_8l768_control in nats and bpb, pass booleans, absolute loss difference, tie-break applied flag, selection_reason and tie_break fields",
+      "all three runs integrity status and exact problems; per-arm config hashes and source pins",
+      "candidate selection and whether both/one/neither passed the screen threshold"
+    ],
+    "fairness": "All three arms run sequentially on one RTX 4090 pod with the same fresh seed 20270204, same frozen recipe, pinned 1 GB corpus-v6 shard, tokenizer, 400,031,744 tokens, 64-window held-out eval, Modern block flags, Muon flags and source commit 297f6cd4. Only the opt-in --depth-mix setting differs; no per-arm tuning.",
+    "caveats": [
+      "Single-seed screen only (seed 20270204): not a confirmation, release, capability, ASI/RSI or Terminal-Bench claim.",
+      "Gates may learn near-zero weights (no effect) or dynamic gates may overfit; storing all residual states slightly changes activation retention/memory and skip adds may cost a few percent throughput; wall/tok/s/peak memory are descriptive only.",
+      "Capacity is tightly matched within 0.10% of control 63,027,047 (+21,504 / +0.034119% static, +21,532 / +0.034163% dynamic); exact expected params and 0.10% tolerance are fail-closed.",
+      "Seeds 20270204-20270207 are fresh: fail-closed scan across 65 main/worktree roots (0 tracked/untracked hits), 155 refs git history (0 hits), and top-level %TEMP%/opencode files (only the read-only planning report that proposes these seeds; 0 prior run/config collisions).",
+      "Modern block + Muon is ~2x slower than dense and Muon adds small single-digit-percent overhead; final held-out eval loss on fixed windows is the gate metric.",
+      "Local CPU-only preparation at freeze time; no GPU training, pod launch or pod mutation occurred."
+    ],
+    "no_claim": "Single-seed screen only: a CANDIDATE_SELECTED verdict promotes only the selected candidate to the pre-frozen Phase B 3-seed paired confirmation and is not a confirmation, significance test, multiplicity-adjusted claim, release, capability, ASI/RSI or Terminal-Bench claim."
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<phase_key>/<arm>_s<seed>/run.json and eval.json both exist, parse as strict JSON, and pass fail-closed validate_run_artifacts schema/CLI/corpus/params/config/checkpoint/optimizer checks.",
+    "partial_training": "If the final checkpoint exists at step 3052 / seen 400031744 with matching config/params/optimizer metadata, reuse it and only run eval (or skip if artifacts valid). If an intermediate checkpoint exists, continue with --resume using identical frozen flags; training retried up to runner.max_run_attempts and eval up to runner.eval_attempts.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes.",
+    "note": "Artifacts are phase-scoped under artifacts/<phase_key>/ so screen and confirmation runs never collide; no per-arm tuning on resume."
+  },
+  "runner": {
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "workspace": "/workspace/depthmix",
+    "note": "Pod runner verifies all bundle pins/config hashes, arm trainer/eval CLI --help acceptance, downloads/verifies the shared shard once, and runs config run_order sequentially under artifacts/<phase_key>/."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 3,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 2.7,
+    "estimated_cost_usd": 0.81,
+    "ttl_hours": 10.0,
+    "spend_cap_usd": 3.5,
+    "note": "Planning estimate only, not results: 3 sequential runs on one RTX 4090-class pod, ~0.75-0.95 h/run including shared shard download, eval and overhead (central estimate 2.7 h, ~$0.81 at $0.30/h). Frozen TTL 10 h and spend cap $3.50; one pod; watcher destroys the pod immediately after verified artifact download and validation. Launcher defaults are lower: pass explicit -Ttl 10h -Budget 3.50 at launch."
+  }
+}
