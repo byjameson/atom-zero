@@ -300,15 +300,18 @@ def init_block_head_(head: BlockJepaHead, seed: int) -> BlockJepaHead:
             if name.startswith("ema_projector."):
                 continue
             if name.startswith(("projector.", "predictor.")):
+                last = name.split(".")[-1]
                 if ".norm." in name:
-                    if name.endswith(".weight"):
+                    if last == "weight":
                         param.fill_(1.0)
-                    elif name.endswith(".bias"):
+                    elif "bias" in last:
                         param.zero_()
                     else:  # pragma: no cover - defensive
                         raise ValueError(f"unexpected norm parameter {name}")
                     continue
-                if name.endswith(".bias"):
+                if "bias" in last:
+                    # Covers Linear ``.bias`` and GRU
+                    # ``bias_ih_l0`` / ``bias_hh_l0`` (no RNG draws).
                     param.zero_()
                 else:
                     values = torch.empty(param.shape, dtype=torch.float32,

@@ -162,10 +162,16 @@ def test_exact_parameter_counts_head_layout_and_init():
     for name, p in head.projector.state_dict().items():
         assert torch.equal(p, head.ema_projector.state_dict()[name])
     for name, p in head.named_parameters():
-        if name.endswith(".bias"):
-            assert torch.equal(p, torch.zeros_like(p))
+        if "bias" in name.split(".")[-1]:
+            assert torch.equal(p, torch.zeros_like(p)), f"nonzero bias {name}"
         if name.endswith("norm.weight"):
             assert torch.equal(p, torch.ones_like(p))
+    # Explicitly cover GRU bias parameters (names do not end with '.bias').
+    for bias_name in ("predictor.gru.bias_ih_l0",
+                      "predictor.gru.bias_hh_l0"):
+        assert bias_name in head.state_dict()
+        assert torch.equal(head.state_dict()[bias_name],
+                           torch.zeros_like(head.state_dict()[bias_name]))
     # Deterministic per seed; different seed differs.
     h2 = build_block_head(384, 64, 64, seed=123456)
     h3 = build_block_head(384, 64, 64, seed=123457)
@@ -181,6 +187,63 @@ def test_exact_parameter_counts_head_layout_and_init():
     emb_ids = {id(p) for p in p15.tok.parameters()}
     assert not any(id(p) in emb_ids for p in head.parameters())
     del p15, head, h2, h3
+
+
+def _spec_block_head_state(dim: int, proj_dim: int, pred_hidden: int,
+                           seed: int) -> dict:
+    """Reference spec-compliant init stream: weights normal(0,0.02) in
+    named-parameter order, biases zero, LayerNorm affine 1/0, EMA copy."""
+    gen = torch.Generator(device="cpu").manual_seed(int(seed))
+    state = {}
+    state["projector.linear.weight"] = torch.empty(
+        proj_dim, dim).normal_(0.0, 0.02, generator=gen)
+    state["projector.linear.bias"] = torch.zeros(proj_dim)
+    state["projector.norm.weight"] = torch.ones(proj_dim)
+    state["projector.norm.bias"] = torch.zeros(proj_dim)
+    state["predictor.gru.weight_ih_l0"] = torch.empty(
+        3 * pred_hidden, proj_dim).normal_(0.0, 0.02, generator=gen)
+    state["predictor.gru.weight_hh_l0"] = torch.empty(
+        3 * pred_hidden, pred_hidden).normal_(0.0, 0.02, generator=gen)
+    state["predictor.gru.bias_ih_l0"] = torch.zeros(3 * pred_hidden)
+    state["predictor.gru.bias_hh_l0"] = torch.zeros(3 * pred_hidden)
+    state["predictor.out.weight"] = torch.empty(
+        proj_dim, pred_hidden).normal_(0.0, 0.02, generator=gen)
+    state["predictor.out.bias"] = torch.zeros(proj_dim)
+    for key in [k for k in list(state) if k.startswith("projector.")]:
+        state["ema_projector." + key[len("projector."):]] = \
+            state[key].clone()
+    return state
+
+
+def test_init_bias_zero_and_rng_stream_matches_spec():
+    seed = 21261304
+    head = build_block_head(32, 64, 64, seed=seed)
+    expected = _spec_block_head_state(32, 64, 64, seed)
+    actual = head.state_dict()
+    assert set(actual) == set(expected)
+    for key in expected:
+        assert torch.equal(actual[key], expected[key]), (
+            f"init state differs from spec stream at {key}")
+    # GRU biases explicitly zero and out.weight is spec-stream aligned,
+    # not shifted by generator draws for biases.
+    assert torch.equal(
+        actual["predictor.gru.bias_ih_l0"],
+        torch.zeros_like(actual["predictor.gru.bias_ih_l0"]))
+    assert torch.equal(
+        actual["predictor.gru.bias_hh_l0"],
+        torch.zeros_like(actual["predictor.gru.bias_hh_l0"]))
+    assert torch.equal(actual["predictor.out.weight"],
+                       expected["predictor.out.weight"])
+    # GRU biases zero for the P15 dimensions too, and changing seed changes
+    # the output weight.
+    head_p15 = build_block_head(384, 64, 64, seed=123456)
+    for key in ("predictor.gru.bias_ih_l0",
+                "predictor.gru.bias_hh_l0"):
+        assert torch.equal(head_p15.state_dict()[key],
+                           torch.zeros_like(head_p15.state_dict()[key]))
+    other = build_block_head(32, 64, 64, seed=seed + 1)
+    assert not torch.equal(other.state_dict()["predictor.out.weight"],
+                           actual["predictor.out.weight"])
 
 
 # ---------------------------------------------------------------------------

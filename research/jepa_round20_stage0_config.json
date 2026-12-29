@@ -459,7 +459,7 @@
     "src/atomzero/__init__.py": "77b17dc72bff59d955d982ce2e30f456f0e8df9d335ff9ae04525ba61b73b877",
     "src/atomzero/gated_deltanet.py": "3719c6d01266c2f5f5d0ed7816f1d33f98942ba969b17f95fa8e322fc90abefb",
     "src/atomzero/jepa.py": "1fa95e9f64d4a69199499ab18d03f0ee83fba039b7e309b646382a9a44c76cbf",
-    "src/atomzero/jepa_block.py": "ef327e330389d42855c8ad07a56adb43824ac8f2789472abd05a24c66de16ba1",
+    "src/atomzero/jepa_block.py": "776cde2873379f366e9f075e363447a1c2ecce058e4aa72ef0a37250b054fb8e",
     "src/atomzero/jepa_lm.py": "171b45380fdfc67c8ce66d81df6d44f10369a39d55ce1bef2f5f1b3f713ac285",
     "src/atomzero/muon.py": "870413e88f01d0b56812dadc4260c61da45b4a8834ec3b048505454c57fad5ca",
     "src/atomzero/transformer.py": "b4b53eb993d5880dd5a01d9d9ea7c7fc85967e376efba34c3acc95c258b59345",

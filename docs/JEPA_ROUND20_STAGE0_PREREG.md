@@ -17,9 +17,9 @@ ASI/RSI or Terminal-Bench claim.
 - **Independent design report followed:** `Design next JEPA branch`
   (session `ses_d3dc75dc0ffe3EvgzAtfnbZyGr`), Rank 1 BlockLatent-JEPA (BLJ)
 - **Frozen Stage 0 config:** `research/jepa_round20_stage0_config.json`
-  SHA-256 `30464a5490af0c81a55085935495d3b8b1fbce17519bf492d3ec4b1a7789cb5f`
+  SHA-256 `af94c9bc5c7e6bffebb565e40836dad18da99a9ac82a948e692ab0148b1ffb34`
   (raw = LF; canonical JSON SHA-256
-  `74b053f46b93520c4cbaa42c940dc602e3a6e6e8d4f37168422051a4ef0d5681`)
+  `9ad5e01f3ab2826eb679e208d1b60aceefd730ea3450a666b951325a522f5411`)
 - **Frozen R20 slice manifest:** `research/jepa_round20_slices_manifest.json`
   SHA-256 `8b9f605040081df7e20c59eaa3c614667c36275e08c852864e1569273a2459ce`
 - **Frozen R19 slice manifest reference:**
@@ -290,10 +290,11 @@ after all 9 runs.
 
 ## 11. Build verification (not gate evidence, no results)
 
-- **CPU contract tests:** `tests/test_jepa_block.py` — **12 passed in
-  44.58s** (`python -m pytest -q tests/test_jepa_block.py`); frozen Round19
-  regression tests `tests/test_jepa_lm.py tests/test_jepa_newdirection_contracts.py`
-  — **36 passed in 60.13s**. Covers exact param counts
+- **CPU contract tests:** combined targeted run
+  `python -m pytest -q tests/test_jepa_block.py tests/test_jepa_lm.py tests/test_jepa_newdirection_contracts.py`
+  — **49 passed in 96.09s** (13 new R20 tests + 36 frozen R19 regression
+  tests), including explicit zero-GRU-bias (`bias_ih_l0`/`bias_hh_l0`) and
+  spec-compliant RNG-stream init checks. Covers exact param counts
   (13,791,401/53,888/24,768/13,845,289/78,656),
   block/EOS masks, stop-gradient target + no aux gradient into tied
   embedding, EMA update/decay/frozen + optimizer exclusion, perm batch-row
@@ -338,9 +339,9 @@ after all 9 runs.
 | `docs/JEPA_ROUND20_BLOCKLATENT_DESIGN_PROPOSAL.md` | `2ba8ccd1d2adc6018160f85475b77cc526e690e679b2d523dadb48fc3a2379d0` |
 | `research/jepa_round20_slices_manifest.json` | `8b9f605040081df7e20c59eaa3c614667c36275e08c852864e1569273a2459ce` |
 | `research/jepa_newdirection_slices_manifest.json` | `54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963` |
-| `research/jepa_round20_stage0_config.json` | `30464a5490af0c81a55085935495d3b8b1fbce17519bf492d3ec4b1a7789cb5f` |
-| `research/jepa_round20_stage0_schema.py` | `48f69287f65f04dc09845caa985eb082c2f22219eb340f476e532774d0d288ce` |
-| `src/atomzero/jepa_block.py` | `ef327e330389d42855c8ad07a56adb43824ac8f2789472abd05a24c66de16ba1` |
+| `research/jepa_round20_stage0_config.json` | `af94c9bc5c7e6bffebb565e40836dad18da99a9ac82a948e692ab0148b1ffb34` |
+| `research/jepa_round20_stage0_schema.py` | `b5813cd2e274f5c265b9a2423c302416f512efeda5c07e272f371c40498e006f` |
+| `src/atomzero/jepa_block.py` | `776cde2873379f366e9f075e363447a1c2ecce058e4aa72ef0a37250b054fb8e` |
 | `research/train_lm_block_jepa.py` | `aaac3241b95e6f13d871223f0b8e4daefaf116bdf1557ffa9fa4bb44ed5dbad4` |
 | `research/eval_lm_block_jepa.py` | `74030d776d8d43dde4b02976487001468bd6ed1496d4511ebc482e1e8a111365` |
 | `research/build_jepa_blocklatent_slices.py` | `e682140911acba21c42a9896b52fe4ac0d556398b221237a7ca254f7536155b3` |
@@ -357,7 +358,7 @@ after all 9 runs.
 | `research/train_dense_lm.py` | `803959dec3c2ac808c3540241779fa57ea06488d1f9a7688014a9b1e3b393ff2` |
 | `research/eval_pretrain.py` | `ca1b33a25c1196a57a6c7fb20e0423e99db2ce83f93abcac003587ea248056d7` |
 | `research/adapter_runtime.py` | `a7cbf29643b146d09aed9cdb1c321be38185286b96037711f2189ac66862368c` |
-| `tests/test_jepa_block.py` | `546e1e977060cc9662d34601006ccb840ce3233751a02cbac614b60579345bc2` |
+| `tests/test_jepa_block.py` | `25265cf1c13a353dbca91777d88b4ecd0536d51d6436c8fc5bd4a576c8e3af47` |
 
 Tokenizer file pin (not tracked in this worktree; verified from main data
 directory at freeze): `data/chat_en_bpe8k.json` =
@@ -365,7 +366,7 @@ directory at freeze): `data/chat_en_bpe8k.json` =
 (551,291 bytes).
 
 Note: `research/jepa_round20_stage0_config.json` is pinned raw/LF/canonical in
-the schema (`30464a...` / `30464a...` / `74b053...`); source pins in the config
+the schema (`af94c9...` / `af94c9...` / `9ad5e0...`); source pins in the config
 cover all runtime files above (schema, docs, tests and config itself are
 pinned by this prereg table, avoiding circular self-pins). The prereg file
 itself is authoritative in the committed branch and its content pins are not
