@@ -551,12 +551,60 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
    automatically and writes the receipt. No capability/ASI claim until
    separate frozen gates.
 
-## 8. S0 verification checklist (to be completed below after runs)
+## 8. S0 verification evidence (CPU-only; no pods/GPU/corpus download)
 
-- Tests: `python -m pytest -q -p no:cacheprovider tests/test_scale_protocol.py`
-  (CPU-only; no cacheprovider; clean pycache/untracked before commit).
-- Bundle build/verify/rebuild determinism after commit, extracted
-  `check_env.py --skip-cuda --skip-torch --phase ...`, runner
-  `--preflight-only --require-pins` outside worktree for all phases, corpus
-  HEAD/Range evidence, seed scan receipt. Exact command outputs/hashes are
-  recorded in the final S0 report/build meta and the build temp dir.
+- **Frozen branch/HEAD**: `research/scale-protocol-126m`, worktree
+  `%TEMP%/opencode/scale_protocol_wt`, commit
+  `f37e129c648d5688723ae7c1ae7269b08a2c5aff` (contains this prereg; docs are not
+  in the bundle so the bundle tar hash is unchanged by doc-only edits).
+- **Tests (CPU-only, `-p no:cacheprovider`)**: `11 passed` for
+  `tests/test_scale_protocol.py` (exact params 126,603,827 / 63,027,047 and
+  formula/config/from_config; step/token/chunk/cosine/resume arithmetic;
+  eval manifest/slice pins; sampler exclusions real 519 chunks + synthetic
+  boundaries/parity/wrap/restart determinism; CPU tiny eval frozen-slice +
+  dev-tail64 paths + fail-closed manifest/offset/size/hash/tokenizer/checkpoint;
+  gate boundaries -0.05/-0.08 ±1e-12 + S1 lr dev rule + NO-DATA semantics;
+  pre-frozen configs/CLI flags/result validation; aggregate PASS/NO-GO/NO-DATA
+  for S1/S2/S3/S4; deterministic bundle/check_env/preflight/launcher wrappers;
+  seed receipt fail-closed; watcher health/identity/safe-tar checks). No
+  pycache/pytest cache left; worktree clean at final committed HEAD.
+- **Bundle**: `%TEMP%/opencode/scale_protocol_bundle.tar`, **543,808 bytes**,
+  SHA-256 **`1562eeaeafffecc4e1f6b7269dfa61d4d97b2ef8d747077d9876b8e84028ca22`**;
+  67 tar members (66 pinned files + `pins.json`); `pins.json` SHA-256
+  `09e698c368dc01884da01ea1323d0153c4dff342694711aaa933a00b1b438a56`;
+  builder `--verify-tar --sha-record` ok; post-commit deterministic rebuild to
+  separate out-dir/tar produced byte-identical tar with the same SHA-256;
+  no 12GB corpus in bundle (`data/corpus_v6_tokens.bin` absent); pinned
+  closure = 10 configs + umbrella + eval manifest + copied slices manifest +
+  seed receipt + 8 slice bins + 8 harness modules + 10 source files +
+  tokenizer + `check_env.py` + start/status wrappers. Build meta/SHA manifest:
+  `%TEMP%/opencode/next_wave_scan_tmp/scale_protocol_build_tmp/scale_protocol_build_meta.json`
+  and `.../scale_protocol_bundle_sha256.txt`.
+- **Extracted check_env outside worktree**:
+  `python check_env.py --bundle <extracted> --pins <extracted>/pins.json
+  --skip-cuda --skip-torch --phase s1` -> exit 0, `ok=true`, pins 66/66
+  (`pins_sha256=09e698c3...`), corpus remote check required at pod launch,
+  local corpus not downloaded; tampered pinned file / tampered seed receipt /
+  unpinned extra file all -> exit 2 fail-closed.
+- **Runner preflight outside worktree** (CPU-only, `--preflight-only
+  --require-pins`, extracted bundle, no GPU/no corpus): all phases pass (see
+  build temp `preflight_all_summary.json` and `preflights/preflight_<phase>.json`)
+  with pins verified, eval/slice/tokenizer/seed-scan receipt checks ok, exact
+  model audit params 126,603,827 / 63,027,047 + config/from_config ok, trainer
+  CLI flag acceptance + eval `--help` flags ok, tiny CPU forward/backward/Muon
+  step ok, corpus `local_present=false`, `remote_check_required=true`.
+- **Corpus HTTP evidence (no 12GB download)**: HEAD 200 `content-length:
+  12000007500`, `accept-ranges: bytes`, ETag
+  `f3e89eee66b1a21ed5b81270ba5eeb2a73fb6216ef71fc8463a5eb62c59425de`;
+  Range 206 fetches of all 7 fresh slices matched every manifest SHA-256 and
+  65,664 B size; E0 range `999933444-999999107` matched pinned SHA
+  `a2559864...`.
+- **Seed scan**: receipt pinned in schema/bundle (`7d50931a...`), 74 roots +
+  git history, zero exact requested-seed hits/collisions; broader block hits
+  were only planning range end 20270331 mentions in config_sweep_2_wt; JEPA
+  seeds 20261251-53 and other allocations disjoint; preflight seed scan fails
+  closed on tampered receipt/config.
+- **S0 must not launch pods**: `pod_launched=false`, no Lium/GPU commands were
+  executed; no active pods were created/touched; existing worktrees/main repo/
+  JEPA pilot untouched. S1-S4 remain prepare-only pending architecture lock,
+  budget authorization and Lium availability.
