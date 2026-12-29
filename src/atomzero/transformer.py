@@ -19,20 +19,34 @@ QK_CONV_MODES = ("none", "qkv", "qk")
 QK_CONV_KERNEL = 4
 QK_CONV_PLACEMENT = "after_qkv_projection_before_rope_qk_norm"
 
+# Opt-in multi-scale causal depthwise convolution residual (default off).
+MS_CONV_KERNEL = 4
+MS_CONV_DILATIONS = {
+    "none": (),
+    "3scale": (1, 2, 4),
+    "local": (1,),
+}
+
 
 class _ConfigDict(dict):
-    """Config dict that exposes an omitted default depth_mix as ``none``.
+    """Config dict exposing omitted default feature keys on direct indexing.
 
-    ``config_dict`` omits ``depth_mix`` when the model was built from a legacy
-    config without that key or without an explicit depth-mix request, so
-    default-off configs stay byte-compatible with pre-depth-mix snapshots
-    (matching the qk_conv default-off contract). Direct indexing for
-    ``"depth_mix"`` still yields ``"none"`` for such models.
+    ``config_dict`` omits default-off ``depth_mix`` and ``ms_conv`` keys when
+    the model was built from a legacy config without them or without an
+    explicit request, so default-off configs stay byte-compatible with
+    pre-feature snapshots (matching the qk_conv default-off contract). Direct
+    indexing for those keys still yields their default-off values.
     """
 
     def __missing__(self, key):
         if key == "depth_mix":
             return "none"
+        if key == "ms_conv":
+            return "none"
+        if key == "ms_conv_dilations":
+            return []
+        if key == "ms_conv_kernel":
+            return MS_CONV_KERNEL
         raise KeyError(key)
 
 
@@ -159,6 +173,57 @@ class CausalQKConv(nn.Module):
         return q, k, v
 
 
+class MultiScaleCausalConv(nn.Module):
+    """Causal multi-scale depthwise conv residual on hidden states (B,T,D).
+
+    For each dilation ``d`` (kernel 4) the sequence is left-padded by
+    ``d * (kernel_size - 1)`` zeros and passed through a depthwise Conv1d
+    (``groups=dim``, no bias) over ``(B, C, L)``; the last ``T`` outputs are
+    taken so position ``t`` only sees tokens at ``t, t-d, t-2d, t-3d``.
+    Weights are zero-initialized, so the residual starts at exact zero.
+    """
+
+    def __init__(self, dim: int, dilations, kernel_size: int = MS_CONV_KERNEL):
+        super().__init__()
+        dilations = tuple(int(d) for d in dilations)
+        if not dilations or any(d <= 0 for d in dilations):
+            raise ValueError(
+                "dilations must be a non-empty sequence of positive ints")
+        if int(kernel_size) < 1:
+            raise ValueError("kernel_size must be >= 1")
+        self.dim = int(dim)
+        self.kernel_size = int(kernel_size)
+        self.dilations = dilations
+        self.convs = nn.ModuleList([
+            _ZeroInitDepthwiseConv1d(
+                self.dim, self.dim, kernel_size=self.kernel_size,
+                dilation=d, groups=self.dim, bias=False)
+            for d in self.dilations])
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.dim() != 3:
+            raise ValueError(
+                f"MultiScaleCausalConv expects (B,T,D), got {tuple(x.shape)}")
+        b, t, d = x.shape
+        if d != self.dim:
+            raise ValueError(
+                f"MultiScaleCausalConv expected dim {self.dim}, got {d}")
+        if t == 0:
+            return x
+        # Conv1d expects (B, C, L); hidden state is (B, T, D) with C == D.
+        xc = x.transpose(1, 2)
+        out = None
+        for conv, dilation in zip(self.convs, self.dilations):
+            pad = dilation * (self.kernel_size - 1)
+            padded = F.pad(xc, (pad, 0))
+            y = conv(padded)
+            if y.shape[-1] > t:
+                y = y[..., -t:]
+            out = y if out is None else out + y
+        assert out is not None
+        return out.transpose(1, 2)
+
+
 class SwiGLU(nn.Module):
     """Bias-free SwiGLU MLP: down(silu(gate(x)) * up(x))."""
 
@@ -267,7 +332,8 @@ class Block(nn.Module):
                  qk_norm: bool = False, gated_attn: bool = False,
                  capture_value: bool = False,
                  use_value_residual: bool = False,
-                 qk_conv: str = "none"):
+                 qk_conv: str = "none",
+                 ms_conv: str = "none"):
         super().__init__()
         if not isinstance(qk_conv, str) or qk_conv not in QK_CONV_MODES:
             raise ValueError(
@@ -276,6 +342,14 @@ class Block(nn.Module):
         self.qk_conv_mode = qk_conv
         self.qk_conv = (
             CausalQKConv(dim, qk_conv) if qk_conv != "none" else None)
+        if ms_conv not in MS_CONV_DILATIONS:
+            raise ValueError(
+                f"ms_conv must be one of {sorted(MS_CONV_DILATIONS)}, "
+                f"got {ms_conv!r}")
+        dilations = MS_CONV_DILATIONS[ms_conv]
+        self.ms_conv_mode = ms_conv
+        self.ms_conv = (
+            MultiScaleCausalConv(dim, dilations) if dilations else None)
         norm = ((lambda: RMSNorm(dim)) if rmsnorm
                 else (lambda: nn.LayerNorm(dim)))
         self.ln1 = norm()
@@ -385,6 +459,8 @@ class Block(nn.Module):
         return self.attn.out_proj(a), value_out
 
     def forward(self, x, mask=None, cos_sin=None, v_first=None):
+        if self.ms_conv is not None:
+            x = x + self.ms_conv(x)
         h = self.ln1(x)
         value_out = v_first
         if self._modern_attention:
@@ -534,6 +610,9 @@ class TransformerLM(nn.Module):
       use; 3D depthwise weights stay on AdamW. Requires the full modern block
       preset, causal SDPA and dense full-attention layers with no TTT,
       speedrun or hybrid flags.
+    - ``ms_conv``: opt-in multi-scale causal depthwise conv residual before
+      each full-attention block (``none`` default/off, ``3scale`` dilations
+      1/2/4, ``local`` dilation 1 only; kernel 4, zero-initialized).
     """
 
     DEPTH_MIX_CHOICES = ("none", "static_vec", "dynamic_scalar")
@@ -565,7 +644,8 @@ class TransformerLM(nn.Module):
                  modern_block: bool = False,
                  modern_deltanet: bool = False,
                  depth_mix: str | None = None,
-                 qk_conv: str = "none"):
+                 qk_conv: str = "none",
+                 ms_conv: str = "none"):
         super().__init__()
         if logit_softcap < 0:
             raise ValueError("logit_softcap must be >= 0")
@@ -579,6 +659,10 @@ class TransformerLM(nn.Module):
             raise ValueError(
                 f"qk_conv must be one of {list(QK_CONV_MODES)}, "
                 f"got {qk_conv!r}")
+        if ms_conv not in MS_CONV_DILATIONS:
+            raise ValueError(
+                f"ms_conv must be one of {sorted(MS_CONV_DILATIONS)}, "
+                f"got {ms_conv!r}")
         if modern_deltanet:
             modern_block = True
             if (not (isinstance(hybrid_layers, str)
@@ -630,6 +714,10 @@ class TransformerLM(nn.Module):
         layer_types = resolve_layer_schedule(
             layers, linear_attn_ratio=linear_attn_ratio,
             hybrid_layers=hybrid_layers)
+        if ms_conv != "none" and any(t != "full" for t in layer_types):
+            raise ValueError(
+                "ms_conv is only supported on full-attention blocks; "
+                f"layer_types={layer_types}")
         if selected:
             linear_selected = [idx for idx in selected
                                if layer_types[idx] == "linear"]
@@ -679,6 +767,10 @@ class TransformerLM(nn.Module):
         self.qk_conv = str(qk_conv)
         self.qk_conv_kernel = QK_CONV_KERNEL
         self.qk_conv_placement = QK_CONV_PLACEMENT
+        self.ms_conv = str(ms_conv)
+        self.ms_conv_dilations = list(MS_CONV_DILATIONS[self.ms_conv])
+        self.ms_conv_kernel = MS_CONV_KERNEL
+        self._serialize_ms_conv = False
         self.rope = bool(rope)
         self.rmsnorm = bool(rmsnorm)
         self.swiglu = bool(swiglu)
@@ -735,7 +827,8 @@ class TransformerLM(nn.Module):
                 qk_norm=self.qk_norm, gated_attn=self.gated_attn,
                 capture_value=self.value_residual and full_seen == 0,
                 use_value_residual=self.value_residual and full_seen > 0,
-                qk_conv=self.qk_conv))
+                qk_conv=self.qk_conv,
+                ms_conv=self.ms_conv))
             full_seen += 1
         self.blocks = nn.ModuleList(blocks)
         self.ln = RMSNorm(dim) if self.rmsnorm else nn.LayerNorm(dim)
@@ -774,9 +867,10 @@ class TransformerLM(nn.Module):
 
         Legacy dense configs (without opt-in keys) produce the exact dense
         architecture; opt-in keys reconstruct TTT memory, Gated DeltaNet
-        hybrid layers, speedrun tricks, modern-block features and the
+        hybrid layers, speedrun tricks, modern-block features, the
         attention-internal qk conv (``qk_conv`` with kernel/placement
-        validation; absent keys mean default-off ``none``).
+        validation; absent keys mean default-off ``none``) and multi-scale
+        causal conv (``ms_conv`` with ``ms_conv_dilations`` / kernel checks).
         """
         kwargs: dict = {}
         ttt = config.get("ttt") or {}
@@ -821,6 +915,23 @@ class TransformerLM(nn.Module):
                 raise ValueError(
                     f"checkpoint qk_conv_placement {placement!r} expected "
                     f"{QK_CONV_PLACEMENT!r}")
+        ms_conv = config.get("ms_conv", "none")
+        if ms_conv not in MS_CONV_DILATIONS:
+            raise ValueError(
+                f"invalid checkpoint ms_conv {ms_conv!r}")
+        if "ms_conv_dilations" in config:
+            dilations = config.get("ms_conv_dilations")
+            want = list(MS_CONV_DILATIONS[ms_conv])
+            if (not isinstance(dilations, (list, tuple))
+                    or [int(x) for x in dilations] != want):
+                raise ValueError(
+                    f"checkpoint ms_conv_dilations {dilations!r} does not "
+                    f"match ms_conv {ms_conv!r} expected {want!r}")
+        if "ms_conv_kernel" in config:
+            if int(config.get("ms_conv_kernel")) != MS_CONV_KERNEL:
+                raise ValueError(
+                    f"checkpoint ms_conv_kernel {config.get('ms_conv_kernel')!r} "
+                    f"expected {MS_CONV_KERNEL}")
         model = cls(
             int(config["vocab"]), int(config["dim"]), int(config["layers"]),
             int(config["heads"]), int(config["ff"]),
@@ -847,17 +958,22 @@ class TransformerLM(nn.Module):
             modern_deltanet=bool(config.get("modern_deltanet", False)),
             depth_mix=str(config.get("depth_mix", "none")),
             qk_conv=qk_conv,
+            ms_conv=ms_conv,
             **kwargs)
         model._serialize_depth_mix = "depth_mix" in config
+        model._serialize_ms_conv = "ms_conv" in config
         return model
 
     def config_dict(self) -> dict:
         """Config dict sufficient to rebuild this model and its state dict.
 
-        Default-off ``qk_conv`` adds no keys, so the control config and
-        checkpoint remain bit-identical to the pre-feature baseline. Enabled
-        modes serialize ``qk_conv``, ``qk_conv_kernel`` and
-        ``qk_conv_placement``.
+        Default-off ``qk_conv`` and ``ms_conv`` add no keys, so the control
+        config and checkpoint remain bit-identical to the pre-feature baseline.
+        Enabled modes serialize ``qk_conv``, ``qk_conv_kernel``,
+        ``qk_conv_placement`` and ``ms_conv``, ``ms_conv_dilations``,
+        ``ms_conv_kernel`` respectively. A default-off ``ms_conv`` key is kept
+        when it was present in the source config (roundtrip compatibility with
+        frozen package config subsets).
         """
         cfg = {
             "vocab": self.vocab,
@@ -895,6 +1011,10 @@ class TransformerLM(nn.Module):
             cfg["qk_conv"] = self.qk_conv
             cfg["qk_conv_kernel"] = self.qk_conv_kernel
             cfg["qk_conv_placement"] = self.qk_conv_placement
+        if self.ms_conv != "none" or self._serialize_ms_conv:
+            cfg["ms_conv"] = self.ms_conv
+            cfg["ms_conv_dilations"] = list(self.ms_conv_dilations)
+            cfg["ms_conv_kernel"] = self.ms_conv_kernel
         return _ConfigDict(cfg)
 
     def architecture_config(self) -> dict:

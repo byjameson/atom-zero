@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "harness": "multiscale_conv",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "source_commit": "ce8c6aa4e76cede685c78f94cf3a32e2059fac04",
+  "requested_seeds": {
+    "screen": 20270216,
+    "confirmation": [
+      20270217,
+      20270218,
+      20270219
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270216,
+    "confirmation": [
+      20270217,
+      20270218,
+      20270219
+    ]
+  },
+  "seed_scan": {
+    "scan_date": "2026-12-29",
+    "requested_screen_seed": 20270216,
+    "requested_confirmation_seeds": [
+      20270217,
+      20270218,
+      20270219
+    ],
+    "collisions_found": [],
+    "collision_detail": "No collision found: the 2026-12-29 fail-closed scan for exact regex 2027021[6-9] found zero hits in the main repo (tracked git grep + untracked text files), all linked git worktree roots (65 roots total), and git history (git log --all -G). The only top-level %TEMP%/opencode text hit is the read-only next-arch design report next_arch_report_recovered.txt, which allocated seeds 20270216-20270219 to this branch; it is provenance for the requested seeds, not a prior config, result, test fixture or run reservation.",
+    "fallback_rule": "If any requested seed had collided with a prior config, result, test fixture or history reference, select the next contiguous unused block above this block and document the shift before freezing. No collision was found, so no fallback was used.",
+    "selected_screen_seed": 20270216,
+    "selected_confirmation_seeds": [
+      20270217,
+      20270218,
+      20270219
+    ],
+    "reserved_seeds_avoided": "previously frozen seed blocks were avoided; this package uses only the fresh block 20270216-20270219 and does not reference other branches' seed numbers",
+    "method": "2026-12-29 scan for exact regex 2027021[6-9] over the main repo and all 64 linked git worktrees (65 roots total; tracked git grep plus untracked text files), top-level %TEMP%/opencode text/json/md/py/sh/ps1/log/tsv files, and git history (git log --all -G): 0 main/worktree hits, 0 git-history hits; top-level hits only in next_arch_report_recovered.txt (assignment-report provenance).",
+    "roots_scanned": 65,
+    "main_and_worktree_hits": 0,
+    "history_hits": 0
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/multiscale_conv_screen_config.json",
+      "config_sha256_lf": "ea39007e35010affe4f8d001a0738c60f58b6529f24c5708d0fe240eb8b15384",
+      "config_canonical_sha256": "2903ac3a8597b3ce7411f92fee4f31147b4803150f1bc2925c34741f29c0b06a",
+      "round": "multiscale_conv_screen_v1",
+      "name": "multiscale_conv_screen_63m_20261229",
+      "seeds": [
+        20270216
+      ],
+      "arms": [
+        "modern_muon_control",
+        "msconv_3scale",
+        "msconv_local"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "msconv_3scale": 63027047,
+        "msconv_local": 63033191
+      },
+      "expected_runs": 3,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_3scale": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_3scale",
+      "candidate": "3scale",
+      "config": "research/multiscale_conv_confirm_3scale_config.json",
+      "config_sha256_lf": "2cf1e0b685c1937629b9c4dec865525f1ae9136ef6ae6ec392ffb895988bcf4b",
+      "config_canonical_sha256": "b4cceecf09b077533073fa07f54bddc0404a47a5d085eeb07360d62e6176f93d",
+      "round": "multiscale_conv_confirmation_v1",
+      "name": "multiscale_conv_confirm_3scale_63m_20261229",
+      "seeds": [
+        20270217,
+        20270218,
+        20270219
+      ],
+      "arms": [
+        "modern_muon_control",
+        "msconv_3scale"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "msconv_3scale": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_local": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_local",
+      "candidate": "local",
+      "config": "research/multiscale_conv_confirm_local_config.json",
+      "config_sha256_lf": "d80e1ad2715acea56269d6b43a1db9ac1bea63f6bcf6ad8e6b866b0e81d5b5f2",
+      "config_canonical_sha256": "05971003c4d7bac9ccf6c727a62203758cf299b1bba7cb553bc895d15bf2ca49",
+      "round": "multiscale_conv_confirmation_v1",
+      "name": "multiscale_conv_confirm_local_63m_20261229",
+      "seeds": [
+        20270217,
+        20270218,
+        20270219
+      ],
+      "arms": [
+        "modern_muon_control",
+        "msconv_local"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "msconv_local": 63033191
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_muon_control": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "ms_conv": "none",
+      "ms_conv_dilations": [],
+      "ff": 2048,
+      "source_manifest_sha256": "25ab3bb0e2b8533e951eee6c2eced87c9da9f40605b9ab48a2f83d5866f18d26"
+    },
+    "msconv_3scale": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2044
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "cli_args": [
+        "--modern-block",
+        "--ms-conv",
+        "3scale",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "ms_conv": "3scale",
+      "ms_conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "ff": 2044,
+      "source_manifest_sha256": "25ab3bb0e2b8533e951eee6c2eced87c9da9f40605b9ab48a2f83d5866f18d26"
+    },
+    "msconv_local": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2047
+      },
+      "expected_params": 63033191,
+      "param_delta_vs_baseline_pct": 0.009748,
+      "cli_args": [
+        "--modern-block",
+        "--ms-conv",
+        "local",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "ms_conv": "local",
+      "ms_conv_dilations": [
+        1
+      ],
+      "ff": 2047,
+      "source_manifest_sha256": "25ab3bb0e2b8533e951eee6c2eced87c9da9f40605b9ab48a2f83d5866f18d26"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "single seed 20270216; all 3 runs VALID; candidate passes iff eval_loss(candidate) <= eval_loss(control) - 0.01 nats (1e-12 tolerance); lower passing wins, tie within 0.005 nats chooses 3scale; neither -> NO-GO",
+    "confirmation_gate": "paired seeds 20270217-20270219, 6 runs; PASS iff all 6 VALID, all 3 per-seed deltas < 0 and mean delta <= -0.01 nats (1e-12 tolerance); valid but unmet -> FAIL; invalid -> NO-DATA",
+    "tie_break": "both screen candidates pass within 0.005 nats -> choose msconv_3scale",
+    "candidate_launch_rule": "only the screen winner's pre-frozen confirmation config may be launched; screen NO-GO launches neither",
+    "no_claim": "Pre-registered screen + paired confirmation package only; not a release, capability, ASI/RSI or Terminal-Bench claim; long-context claims are not supported by seq 512."
+  }
+}

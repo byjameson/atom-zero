@@ -3,8 +3,9 @@
 Muon ("MomentUm Orthogonalized by Newton-Schulz", Jordan et al.) updates
 2D hidden weight matrices with a momentum + Nesterov gradient whose singular
 values are pushed towards 1 by a small number of Newton-Schulz iterations.
-Embeddings, the output head, LayerNorm scales and all biases/1D parameters
-stay on AdamW.  The optimizer is a single ``torch.optim.Optimizer`` subclass
+Embeddings, the output head, LayerNorm scales, all biases/1D parameters and
+3D depthwise convolution weights (qk/multi-scale causal conv) stay on AdamW.
+The optimizer is a single ``torch.optim.Optimizer`` subclass
 so checkpoint ``state_dict`` save/load and ``GradScaler`` work unchanged.
 
 References:
@@ -80,7 +81,9 @@ def is_muon_parameter(name: str, param: torch.Tensor) -> bool:
     by name; 1D parameters (norms, biases) are excluded by rank. Depth-mix
     parameters (e.g. the 2D per-channel pair matrix or the small dynamic gate
     Linear weights/biases) are explicitly excluded by ``depth_mix`` in the
-    parameter name and stay on AdamW.
+    parameter name and stay on AdamW. 3D depthwise convolution weights
+    (``qk_conv`` and ``ms_conv``; shape ``(dim, 1, kernel)``) are excluded by
+    rank and stay on AdamW.
     """
     if param.ndim != 2:
         return False

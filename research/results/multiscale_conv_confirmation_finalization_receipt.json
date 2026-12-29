@@ -1,0 +1,148 @@
+{
+  "archive": {
+    "archive_ok_utc": "2026-12-29T19:36:47Z",
+    "passes": [
+      {
+        "archive_ok_utc": "2026-12-29T19:36:47Z",
+        "end": "2026-12-29T19:36:47Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:34:43Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:38:18Z",
+        "end": "2026-12-29T19:38:18Z",
+        "label": "PASS2_FINAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:37:01Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:41:37Z",
+        "end": "2026-12-29T19:41:37Z",
+        "label": "PASS3_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:40:08Z"
+      }
+    ],
+    "probe_initial": {
+      "exists": false,
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "modernretention_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallel_gdn_residual_screen",
+        "parallelblock_screen",
+        "peri_norm_screen",
+        "qk_conv_screen"
+      ],
+      "remote_root": "/atomzero-archive/2026-12-29/multiscale_conv_confirmation",
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T19:34:35Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/multiscale_conv_confirmation",
+    "remote_verification": {
+      "expected_bytes": 2113476,
+      "expected_dirs": 17,
+      "expected_files": 103,
+      "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\archive_multiscale_conv_2026-12-29_verify.log",
+      "note": "post-upload recursive SHA-256 verification (two final passes) confirmed exact files/bytes/dirs and zero mismatches",
+      "script": "verify_remote_confirmation_archive.py"
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\ms_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from multiscale_causal_conv_wt with --remote-root and no --delete-local"
+  },
+  "artifacts": {
+    "bytes": 533675,
+    "files": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\multiscale_conv_confirmation_local_artifacts"
+  },
+  "counts_json_path": "result_meta/multiscale_conv_confirmation_counts_bytes.json",
+  "docs": {
+    "prereg": {
+      "bytes": 24837,
+      "path": "docs/MULTISCALE_CAUSAL_CONV_SCREEN_PREREG.md",
+      "sha256": "fe53b6c9856e9b084c3ad3d47ac399a52762a5f9e0a86f293cf198f90d3a6eb6"
+    },
+    "receipt_md": {
+      "bytes": 3463,
+      "path": "receipt_multiscale_conv_confirmation.md",
+      "sha256": "afc643e0305fd932221c3d728cdfd9d22e6ea8e9eca0ba4e34aa8ec30052d776"
+    },
+    "results": {
+      "bytes": 30944,
+      "path": "docs/MULTISCALE_CAUSAL_CONV_CONFIRMATION_RESULTS.md",
+      "sha256": "faf953f1bd4343e4e5484869aeab14632b23572c8b40576da2c5fd41125c5bc9"
+    },
+    "screen_results": {
+      "bytes": 21788,
+      "path": "docs/MULTISCALE_CAUSAL_CONV_SCREEN_RESULTS.md",
+      "sha256": "1e39c26a75d59fc092df59053c438300a8bc15ff6423d7c1b0f973fb198f5307"
+    }
+  },
+  "harness": "multiscale_conv",
+  "manifest": {
+    "artifact_bytes": 533675,
+    "bytes": 12018,
+    "count": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\multiscale_conv_confirmation_local_artifacts_manifest.json",
+    "sha256": "8ffbfcc60422067735d8ed0ef2edd94337737b220f4aca8e293e7d0259583c57",
+    "tar_bytes": 96186,
+    "tar_sha256": "f8766bfe845ee7101b0464e16f9a6edae2531a40365979ffbffb463e519fc771"
+  },
+  "name": "multiscale_conv_confirm_local_63m_20261229",
+  "phase": "confirmation",
+  "receipt_json_path": "research/results/multiscale_conv_confirmation_finalization_receipt.json",
+  "result_meta": {
+    "bytes": 1579801,
+    "files": 52
+  },
+  "round": "multiscale_conv_confirmation_v1",
+  "schema": "multiscale_conv_confirmation_finalization_receipt_v1",
+  "status": "FINALIZED",
+  "summary": {
+    "bytes": 105425,
+    "generated_utc": "2026-12-29T18:29:41Z",
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\multiscale_conv_confirmation_local_summary.json",
+    "sha256": "ac3782bc3e287414226afe367b146588ac84527b4d3d2a252eadaf1f110ebb5d"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q tests/test_multiscale_causal_conv.py tests/test_multiscale_causal_conv_screen.py",
+    "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\multiscale_causal_conv_wt",
+    "log": {
+      "bytes": 111,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\pytest_ms.log",
+      "sha256": "b4233abc59bf46149205592387e4004be71ab48a2694fefe383b84fdeb701691"
+    },
+    "tail": [
+      ".............................................................            [100%]",
+      "61 passed in 184.60s (0:03:04)"
+    ]
+  },
+  "total": {
+    "bytes": 2113476,
+    "dirs": 17,
+    "files": 103
+  },
+  "unresolved": [],
+  "verdict": "FAIL",
+  "verification": {
+    "aggregate_rerun_parity_except_generated_utc_and_path": true,
+    "cpu_params_verified": true,
+    "discrepancies": [],
+    "independent_checks_failed": 0,
+    "independent_checks_passed": 105,
+    "independent_checks_total": 105,
+    "strict_json_duplicate_nonfinite_rejected": true
+  }
+}
