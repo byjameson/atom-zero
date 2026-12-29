@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "harness": "qk_conv",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "source_commit": "274372c14fdbc3d1e6c0499b6dbda6e97a5f75ce",
+  "requested_seeds": {
+    "screen": 20270309,
+    "confirmation": [
+      20270310,
+      20270311,
+      20270312
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270309,
+    "confirmation": [
+      20270310,
+      20270311,
+      20270312
+    ]
+  },
+  "seed_scan": {
+    "scan_date": "2026-12-29",
+    "requested_screen_seed": 20270309,
+    "requested_confirmation_seeds": [
+      20270310,
+      20270311,
+      20270312
+    ],
+    "collisions_found": [],
+    "collision_detail": "No collision found: the 2026-12-29 read-only fail-closed scan for exact regex 202703(09|1[0-2]) found zero hits in the main repo (tracked git grep + untracked text files), all 71 linked git worktrees plus 4 unregistered worktree dirs, the temp tree (77 distinct roots scanned incl. main), and git history (git log --all --oneline -G, 0 commits). The temporary planning report %TEMP%/opencode/next_wave_scan_tmp/next_wave_report.txt mentions seeds 20270309-20270312 as allocation for this branch; it is provenance for the requested seeds (excluded planning tmp), not a prior config, result, test fixture or run reservation. Engine validation: the same ripgrep binary matched known seed 20270204 in depth_mix_wt/research/depth_mix_screen_config.json.",
+    "fallback_rule": "If any requested seed had collided with a prior config, result, test fixture or history reference, select the next contiguous unused 4-seed block >= 20270320 and document the shift before freezing. No collision was found, so no fallback was used.",
+    "selected_screen_seed": 20270309,
+    "selected_confirmation_seeds": [
+      20270310,
+      20270311,
+      20270312
+    ],
+    "reserved_seeds_avoided": "previously frozen seed blocks were avoided; this package uses only the fresh block 20270309-20270312 and does not reference other branches' seed numbers",
+    "method": "2026-12-29 read-only ripgrep scan for exact regex 202703(09|1[0-2]) over: main repo; all 71 linked git worktrees (including this worktree at base before configs); 4 unregistered temp *_wt dirs; recursive %TEMP%/opencode (excluding next_wave_scan_tmp, qk_conv_build_tmp and duplicate qk_conv_wt); git grep HEAD; git log --all --oneline -G: 0 main/worktree/temp hits, 0 git-history hits; planning report hit only in excluded next_wave_report.txt. Elapsed 417.5s; receipt saved at research/qk_conv_seed_scan.json (repo) and %TEMP%/opencode/qk_conv_build_tmp/seed_scan_20270309_20270312.json.",
+    "roots_scanned": 77,
+    "main_and_worktree_hits": 0,
+    "history_hits": 0
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/qk_conv_screen_config.json",
+      "config_sha256_lf": "b2207319f3a3aff89d0353d3fd29b7c479e47ebd80064cf82a0b53516973cb4d",
+      "config_canonical_sha256": "4cfbfac21933ff4205fc46e20c242db787540f4e191ed657d237a07dac104a47",
+      "round": "qk_conv_screen_v1",
+      "name": "qk_conv_screen_63m_20261229",
+      "seeds": [
+        20270309
+      ],
+      "arms": [
+        "modern_muon_control",
+        "qk_conv_qkv",
+        "qk_conv_qk"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "qk_conv_qkv": 63027047,
+        "qk_conv_qk": 63020903
+      },
+      "expected_runs": 3,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_qkv": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_qkv",
+      "candidate": "qkv",
+      "config": "research/qk_conv_confirm_qkv_config.json",
+      "config_sha256_lf": "accb272d1cc6bd4c156eaf996fa0683280c4695e48ae9a28ed896655de0b2070",
+      "config_canonical_sha256": "4b605455e5fe0fcebfe35e924ffcc0a03c62c91db03be1a7f6a65b81bb1cb7d5",
+      "round": "qk_conv_confirmation_v1",
+      "name": "qk_conv_confirm_qkv_63m_20261229",
+      "seeds": [
+        20270310,
+        20270311,
+        20270312
+      ],
+      "arms": [
+        "modern_muon_control",
+        "qk_conv_qkv"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "qk_conv_qkv": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_qk": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_qk",
+      "candidate": "qk",
+      "config": "research/qk_conv_confirm_qk_config.json",
+      "config_sha256_lf": "24f0ef9318f54ce8d7a63eefabb8c316a9990860f0993f6297cd78bd1a0d0cf4",
+      "config_canonical_sha256": "676ac90f75e157df0c1973e2b2a2a17826241e88fe9a6cf9bb402f74e0734b54",
+      "round": "qk_conv_confirmation_v1",
+      "name": "qk_conv_confirm_qk_63m_20261229",
+      "seeds": [
+        20270310,
+        20270311,
+        20270312
+      ],
+      "arms": [
+        "modern_muon_control",
+        "qk_conv_qk"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "qk_conv_qk": 63020903
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_muon_control": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "cli_args": [
+        "--modern-block",
+        "--qk-conv",
+        "none",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "qk_conv": "none",
+      "qk_conv_kernel": 4,
+      "qk_conv_placement": "after_qkv_projection_before_rope_qk_norm",
+      "ff": 2048,
+      "source_manifest_sha256": "16f0bc3875a604d286bfbff54eea1abdb10ba81d6ec707a8a88f3b5014a00cf8"
+    },
+    "qk_conv_qkv": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2044
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "cli_args": [
+        "--modern-block",
+        "--qk-conv",
+        "qkv",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "qk_conv": "qkv",
+      "qk_conv_kernel": 4,
+      "qk_conv_placement": "after_qkv_projection_before_rope_qk_norm",
+      "ff": 2044,
+      "source_manifest_sha256": "16f0bc3875a604d286bfbff54eea1abdb10ba81d6ec707a8a88f3b5014a00cf8"
+    },
+    "qk_conv_qk": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2045
+      },
+      "expected_params": 63020903,
+      "param_delta_vs_baseline_pct": -0.009748,
+      "cli_args": [
+        "--modern-block",
+        "--qk-conv",
+        "qk",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "qk_conv": "qk",
+      "qk_conv_kernel": 4,
+      "qk_conv_placement": "after_qkv_projection_before_rope_qk_norm",
+      "ff": 2045,
+      "source_manifest_sha256": "16f0bc3875a604d286bfbff54eea1abdb10ba81d6ec707a8a88f3b5014a00cf8"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "single seed 20270309; all 3 runs VALID; candidate passes iff eval_loss(candidate) <= eval_loss(control) - 0.01 nats (1e-12 tolerance only at boundary); both pass -> lower eval loss; |diff| <= 0.005 nats -> tie-break selects qk_conv_qkv; neither -> NO-GO",
+    "confirmation_gate": "paired seeds 20270310-20270312, 6 runs; PASS iff all 6 VALID, all 3 per-seed deltas < 0 and mean delta <= -0.01 nats (1e-12 tolerance only at boundary); valid but unmet -> FAIL; invalid -> NO-DATA",
+    "tie_break": "both screen candidates pass within 0.005 nats -> choose qk_conv_qkv (exact 63,027,047 param match to control / cleaner attribution; qk_conv_qk is -6,144 params, -0.009748%, no v conv)",
+    "candidate_launch_rule": "only the screen winner's pre-frozen confirmation config may be launched; screen NO-GO launches neither; launch intentionally deferred until the in-flight msconv screen result is read",
+    "no_claim": "Pre-registered screen + paired confirmation package only; not a release, capability, ASI/RSI or Terminal-Bench claim; long-context claims are not supported by seq 512."
+  }
+}

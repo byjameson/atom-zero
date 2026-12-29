@@ -1,0 +1,405 @@
+{
+  "elapsed_sec": 417.5,
+  "engine_validation_known_seed_20270204": true,
+  "excluded": [
+    "next_wave_scan_tmp",
+    "qk_conv_build_tmp",
+    "temp tree duplicate qk_conv_wt (already scanned as worktree)"
+  ],
+  "git_history_G_commits": [],
+  "hits": [],
+  "hits_by_root": {},
+  "hits_count": 0,
+  "main_branch": "agent/dev",
+  "main_head": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "pattern": "202703(09|1[0-2])",
+  "roots": [
+    {
+      "label": "main",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean"
+    },
+    {
+      "label": "wt:arch2_confirmation_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\arch2_confirmation_wt"
+    },
+    {
+      "label": "wt:arch2_merge_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\arch2_merge_wt"
+    },
+    {
+      "label": "wt:arch_screen2_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\arch_screen2_wt"
+    },
+    {
+      "label": "wt:arch_screen_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\arch_screen_wt"
+    },
+    {
+      "label": "wt:cava_agent_bg_notes_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cava_agent_bg_notes_wt"
+    },
+    {
+      "label": "wt:cava_agent_memory_v2_1_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cava_agent_memory_v2_1_wt"
+    },
+    {
+      "label": "wt:cava_agent_memory_v2_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cava_agent_memory_v2_wt"
+    },
+    {
+      "label": "wt:cava_agent_memory_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cava_agent_memory_wt"
+    },
+    {
+      "label": "wt:clean_modern_muon_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\clean_modern_muon_wt"
+    },
+    {
+      "label": "wt:config_sweep_2_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt"
+    },
+    {
+      "label": "wt:deltamuon_merge_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\deltamuon_merge_wt"
+    },
+    {
+      "label": "wt:deltanet_muon_conf_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\deltanet_muon_conf_wt"
+    },
+    {
+      "label": "wt:deltanet_muon_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\deltanet_muon_wt"
+    },
+    {
+      "label": "wt:depth_mix_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\depth_mix_wt"
+    },
+    {
+      "label": "wt:depth_width_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\depth_width_wt"
+    },
+    {
+      "label": "wt:gated_attn_v2_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\gated_attn_v2_wt"
+    },
+    {
+      "label": "wt:gated_deltanet_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\gated_deltanet_wt"
+    },
+    {
+      "label": "wt:gdn_structural_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\gdn_structural_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round10_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round10_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round11_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round11_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round12_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round12_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round13_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round13_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round14_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round14_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round15_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round15_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round16_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round16_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round17_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round17_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round18_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round18_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round3_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round3_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round4_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round4_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round5_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round5_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round6_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round6_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round7_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round7_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round8_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round8_wt"
+    },
+    {
+      "label": "wt:jepa_applied_round9_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_applied_round9_wt"
+    },
+    {
+      "label": "wt:jepa_candidate2_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_candidate2_wt"
+    },
+    {
+      "label": "wt:jepa_newdirection_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_newdirection_wt"
+    },
+    {
+      "label": "wt:jepa_product_wiring_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_product_wiring_wt"
+    },
+    {
+      "label": "wt:jepa_redesign_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_redesign_wt"
+    },
+    {
+      "label": "wt:jepa_round19_b1_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_round19_b1_wt"
+    },
+    {
+      "label": "wt:jepa_round19_fix_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_round19_fix_wt"
+    },
+    {
+      "label": "wt:jepa_round19_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\jepa_round19_wt"
+    },
+    {
+      "label": "wt:looped_transformer_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\looped_transformer_wt"
+    },
+    {
+      "label": "wt:mainline_merge3_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\mainline_merge3_wt"
+    },
+    {
+      "label": "wt:mm_main_merge_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\mm_main_merge_wt"
+    },
+    {
+      "label": "wt:modern_ablation_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_ablation_wt"
+    },
+    {
+      "label": "wt:modern_block_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_block_wt"
+    },
+    {
+      "label": "wt:modern_confirmation_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_confirmation_wt"
+    },
+    {
+      "label": "wt:modern_deltanet_confirmation_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_deltanet_confirmation_wt"
+    },
+    {
+      "label": "wt:modern_deltanet_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_deltanet_wt"
+    },
+    {
+      "label": "wt:modern_muon_conf_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_muon_conf_wt"
+    },
+    {
+      "label": "wt:modern_muon_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_muon_wt"
+    },
+    {
+      "label": "wt:modern_retention_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_retention_wt"
+    },
+    {
+      "label": "wt:modern_throughput_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_throughput_wt"
+    },
+    {
+      "label": "wt:mtp_heads_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\mtp_heads_wt"
+    },
+    {
+      "label": "wt:multiscale_causal_conv_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\multiscale_causal_conv_wt"
+    },
+    {
+      "label": "wt:muon_cautious_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\muon_cautious_wt"
+    },
+    {
+      "label": "wt:muon_geometry_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\muon_geometry_wt"
+    },
+    {
+      "label": "wt:muon_optimizer_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\muon_optimizer_wt"
+    },
+    {
+      "label": "wt:parallel_block_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_block_wt"
+    },
+    {
+      "label": "wt:parallel_gdn_residual_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt"
+    },
+    {
+      "label": "wt:peri_norm_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\peri_norm_wt"
+    },
+    {
+      "label": "wt:qk_conv_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt"
+    },
+    {
+      "label": "wt:scale_protocol_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_wt"
+    },
+    {
+      "label": "wt:speedrun_tricks_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\speedrun_tricks_wt"
+    },
+    {
+      "label": "wt:tied_future_head_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\tied_future_head_wt"
+    },
+    {
+      "label": "wt:ttt_memory_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ttt_memory_wt"
+    },
+    {
+      "label": "wt:base",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\v508_audit\\base"
+    },
+    {
+      "label": "wt:cava_dev_search_v11",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_dev_search_v11"
+    },
+    {
+      "label": "wt:cava_ref",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\cava_ref"
+    },
+    {
+      "label": "wt:gh-pages-450",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\gh-pages-450"
+    },
+    {
+      "label": "wt:jepa_worktree",
+      "path": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\jepa_worktree"
+    },
+    {
+      "label": "tempwt:streamft_evidence_loop_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\streamft_evidence_loop_wt"
+    },
+    {
+      "label": "tempwt:streamft_evidence_real_eval_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\streamft_evidence_real_eval_wt"
+    },
+    {
+      "label": "tempwt:streamft_evidence_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\streamft_evidence_wt"
+    },
+    {
+      "label": "tempwt:streamft_ingest_fuzz_wt",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\streamft_ingest_fuzz_wt"
+    },
+    {
+      "label": "temp_tree",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode"
+    }
+  ],
+  "roots_count": 77,
+  "stats": {
+    "git_grep_HEAD": {
+      "lines": 0,
+      "rc": 1,
+      "sec": 1.37
+    },
+    "git_history_G": {
+      "commit_lines": 0,
+      "err": "",
+      "rc": 0,
+      "sec": 11.75
+    },
+    "main": {
+      "err": "",
+      "lines": 0,
+      "rc": 1,
+      "sec": 12.21
+    },
+    "temp_tree": {
+      "err": "",
+      "lines": 0,
+      "rc": 1,
+      "sec": 244.01
+    },
+    "unregistered_wt": [
+      "streamft_evidence_loop_wt",
+      "streamft_evidence_real_eval_wt",
+      "streamft_evidence_wt",
+      "streamft_ingest_fuzz_wt"
+    ],
+    "worktrees": {
+      "count": 71,
+      "slowest": [
+        [
+          3.25,
+          "jepa_product_wiring_wt"
+        ],
+        [
+          3.08,
+          "muon_cautious_wt"
+        ],
+        [
+          3.05,
+          "jepa_round19_wt"
+        ],
+        [
+          2.9,
+          "mtp_heads_wt"
+        ],
+        [
+          2.81,
+          "parallel_block_wt"
+        ],
+        [
+          2.79,
+          "modern_confirmation_wt"
+        ],
+        [
+          2.75,
+          "modern_throughput_wt"
+        ],
+        [
+          2.68,
+          "jepa_applied_round15_wt"
+        ],
+        [
+          2.66,
+          "jepa_applied_round12_wt"
+        ],
+        [
+          2.63,
+          "modern_block_wt"
+        ]
+      ],
+      "total_sec": 145.5
+    }
+  },
+  "zero_hit": true
+}
