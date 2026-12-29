@@ -1,0 +1,148 @@
+{
+  "archive": {
+    "archive_ok_utc": "2026-12-29T19:36:41Z",
+    "passes": [
+      {
+        "archive_ok_utc": "2026-12-29T19:36:41Z",
+        "end": "2026-12-29T19:36:41Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:34:43Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:38:04Z",
+        "end": "2026-12-29T19:38:04Z",
+        "label": "PASS2_FINAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:37:01Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:41:24Z",
+        "end": "2026-12-29T19:41:24Z",
+        "label": "PASS3_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T19:40:08Z"
+      }
+    ],
+    "probe_initial": {
+      "exists": false,
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "modernretention_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallel_gdn_residual_screen",
+        "parallelblock_screen",
+        "peri_norm_screen",
+        "qk_conv_screen"
+      ],
+      "remote_root": "/atomzero-archive/2026-12-29/clean_modern_muon_confirmation",
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T19:34:35Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/clean_modern_muon_confirmation",
+    "remote_verification": {
+      "expected_bytes": 1964773,
+      "expected_dirs": 17,
+      "expected_files": 88,
+      "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\archive_clean_modern_muon_2026-12-29_verify.log",
+      "note": "post-upload recursive SHA-256 verification (two final passes) confirmed exact files/bytes/dirs and zero mismatches",
+      "script": "verify_remote_confirmation_archive.py"
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\clean_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from clean_modern_muon_wt with --remote-root and no --delete-local"
+  },
+  "artifacts": {
+    "bytes": 555576,
+    "files": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\clean_modern_muon_confirmation_modern_clean_lr002_artifacts"
+  },
+  "counts_json_path": "result_meta/clean_modern_muon_confirmation_counts_bytes.json",
+  "docs": {
+    "prereg": {
+      "bytes": 33980,
+      "path": "docs/CLEAN_MODERN_MUON_SCREEN_PREREG.md",
+      "sha256": "298419254f0c1bf832e46f6e350b8b97044ef14a24176c74113841067ec4420b"
+    },
+    "receipt_md": {
+      "bytes": 3334,
+      "path": "receipt_clean_modern_muon_confirmation.md",
+      "sha256": "3da49486abed20696eddc64411adae442e16450971b5fa0e0e4c219ad7a827be"
+    },
+    "results": {
+      "bytes": 31300,
+      "path": "docs/CLEAN_MODERN_MUON_CONFIRMATION_RESULTS.md",
+      "sha256": "d6a0b689cad5e6c8da2473331206bcaa64cc0fd19601802317ea5ee9c79b433a"
+    },
+    "screen_results": {
+      "bytes": 15914,
+      "path": "docs/CLEAN_MODERN_MUON_SCREEN_RESULTS.md",
+      "sha256": "2c16014bea5eabf6889e535fe0d31a2442ecf39a5ba16bffa756511c28f0b5de"
+    }
+  },
+  "harness": "clean_modern_muon",
+  "manifest": {
+    "artifact_bytes": 555576,
+    "bytes": 12784,
+    "count": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\clean_modern_muon_confirmation_modern_clean_lr002_artifacts_manifest.json",
+    "sha256": "9bb2f7344be546749044196460fd6ff6e5d319a31c2198c09afdec5744763783",
+    "tar_bytes": 82847,
+    "tar_sha256": "d8c9cf170acba3f5d04ffb5728413edc9530fe1c6b2b9de710530f9a0fdd1043"
+  },
+  "name": "clean_modern_muon_confirm_modern_clean_lr002_63m_20261229",
+  "phase": "confirmation",
+  "receipt_json_path": "research/results/clean_modern_muon_confirmation_finalization_receipt.json",
+  "result_meta": {
+    "bytes": 1409197,
+    "files": 37
+  },
+  "round": "clean_modern_muon_confirmation_v1",
+  "schema": "clean_modern_muon_confirmation_finalization_receipt_v1",
+  "status": "FINALIZED",
+  "summary": {
+    "bytes": 110276,
+    "generated_utc": "2026-12-29T19:12:30Z",
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\clean_modern_muon_confirmation_modern_clean_lr002_summary.json",
+    "sha256": "b8e60122cd9a3f2fbdee47d7b9d118165493b46277f8485b405cc132b59460d5"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q tests/test_clean_modern_muon.py",
+    "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\clean_modern_muon_wt",
+    "log": {
+      "bytes": 110,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\cmm_msconv_finalize_tmp\\pytest_clean.log",
+      "sha256": "bb31e5db742f47b0759ae1e31606aa3f45db7c8d4382d6d9c04314249523f3ab"
+    },
+    "tail": [
+      "....................................................                     [100%]",
+      "52 passed in 72.17s (0:01:12)"
+    ]
+  },
+  "total": {
+    "bytes": 1964773,
+    "dirs": 17,
+    "files": 88
+  },
+  "unresolved": [],
+  "verdict": "PASS",
+  "verification": {
+    "aggregate_rerun_parity_except_generated_utc_and_path": true,
+    "cpu_params_verified": true,
+    "discrepancies": [],
+    "independent_checks_failed": 0,
+    "independent_checks_passed": 109,
+    "independent_checks_total": 109,
+    "strict_json_duplicate_nonfinite_rejected": true
+  }
+}
