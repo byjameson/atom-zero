@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "harness": "ema",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "c0cb77b25613469218684a82861445c48198a8c4",
+  "requested_seeds": {
+    "screen": 20270324,
+    "confirmation": [
+      20270325,
+      20270326,
+      20270327
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270324,
+    "confirmation": [
+      20270325,
+      20270326,
+      20270327
+    ]
+  },
+  "seed_scan": {
+    "requested_screen_seed": 20270324,
+    "requested_confirmation_seeds": [
+      20270325,
+      20270326,
+      20270327
+    ],
+    "collisions_found": [],
+    "collision_detail": "2026-12-29 fail-closed scan found zero operational references (no trainer config, run_order, result, selected seed, test fixture assignment or run reservation assigns 20270324, 20270325, 20270326 or 20270327 to another branch/run) across main repo tracked and untracked files, git history across all refs, all registered worktrees and the temp tree. Expected non-operational mentions only: (a) the scale_protocol_126m package worktree and its temp build/audit copies list 20270320-20270331 in seed_scan.spare_fallback_seeds / spare_seeds metadata; scale protocol run seeds are only 20270317-20270320 and no 20270324-27 seed is assigned to any run; (b) the read-only design report arch_synthesis_after_qk.md proposes 20270324-27 for this EMA branch; (c) the planning range mention 20270320-31 in next_wave_scan_tmp/next_wave_report.txt. No config/run_order/result/test fixture assigns 20270324-20270327 operationally; files outside this worktree were not modified. Zero operational collisions; no seed shift is required.",
+    "fallback_rule": "Fail-closed: if any prior config, result, doc, test fixture, worktree or git-history reference assigned or reserved 20270324-20270327 to another run, stop and report a blocker or document a shift to the next contiguous unused block before freezing. The scan found zero operational hits (only the non-operational mentions described in collision_detail), so the frozen seeds 20270324 (screen) and 20270325-20270327 (paired confirmation) are retained with no shift.",
+    "selected_screen_seed": 20270324,
+    "selected_confirmation_seeds": [
+      20270325,
+      20270326,
+      20270327
+    ],
+    "reserved_seeds_avoided": [
+      "all previously reserved or used seed blocks on other branches were avoided during the fail-closed scan and are deliberately not enumerated here; this package uses only 20270324-20270327"
+    ],
+    "method": "2026-12-29 fail-closed exact-reference scan for 20270324-20270327: main repo tracked/untracked text files (git grep -F and ripgrep recursive scan excluding .git/caches/large binaries) -> 0 hits; git history across all refs (git log --all --oneline -S<seed> and -G<seed>) -> only commit f37e129c whose payload contains the seeds solely in scale_protocol spare_fallback_seeds metadata; all registered worktrees and *_wt directories under %TEMP%/opencode -> 0 hits outside scale_protocol_wt spare metadata; temp tree recursive scan (%TEMP%/opencode) -> 1192 files, all scale_protocol config/seed-scan/build/audit copies containing the seeds only as spare_fallback_seeds/spare_seeds or seed-scan helper regex, plus the read-only design report arch_synthesis_after_qk.md; 0 operational collisions. Full evidence receipt saved at %TEMP%/opencode/ema_seed_scan.json."
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/ema_screen_config.json",
+      "config_sha256_lf": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2",
+      "config_canonical_sha256": "95cb3ee8526b850a0b41dcc9b2ffe707f2640198e5ce69da2c88ab12afacb7d4",
+      "round": "ema_screen_v1",
+      "name": "ema_screen_63m_20261229",
+      "seeds": [
+        20270324
+      ],
+      "arms": [
+        "modern_muon_control",
+        "ema_0p995",
+        "ema_0p999"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "ema_0p995": 63027047,
+        "ema_0p999": 63027047
+      },
+      "expected_runs": 3,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_ema_0p995": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_ema_0p995",
+      "candidate": "ema_0p995",
+      "config": "research/ema_confirm_ema_0p995_config.json",
+      "config_sha256_lf": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8",
+      "config_canonical_sha256": "c7a939313370caac91e3cc1cb91d956f19c6af2d86ac1be909294f3c9fd14353",
+      "round": "ema_confirmation_v1",
+      "name": "ema_confirm_ema_0p995_63m_20261229",
+      "seeds": [
+        20270325,
+        20270326,
+        20270327
+      ],
+      "arms": [
+        "modern_muon_control",
+        "ema_0p995"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "ema_0p995": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_ema_0p999": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_ema_0p999",
+      "candidate": "ema_0p999",
+      "config": "research/ema_confirm_ema_0p999_config.json",
+      "config_sha256_lf": "0befe7f76be13b8119d753f84a3fbae422eacb75500323cccc1d55613d0473d9",
+      "config_canonical_sha256": "639221a13aab9fba1ddb0a2b7dafb2857ece03b4f6dc44c10f0496afa043e909",
+      "round": "ema_confirmation_v1",
+      "name": "ema_confirm_ema_0p999_63m_20261229",
+      "seeds": [
+        20270325,
+        20270326,
+        20270327
+      ],
+      "arms": [
+        "modern_muon_control",
+        "ema_0p999"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "ema_0p999": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_muon_control": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "modern_block": true,
+      "rmsnorm": true,
+      "value_residual": true,
+      "heads": 12,
+      "logit_softcap": 0.0,
+      "ema_decay": null,
+      "source_manifest_sha256": "c2d89f11bf70d2fc53221562f30d8d660fb1d652fc4ad9d624cb752c353c93fd"
+    },
+    "ema_0p995": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard",
+        "--ema-decay",
+        "0.995"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "modern_block": true,
+      "rmsnorm": true,
+      "value_residual": true,
+      "heads": 12,
+      "logit_softcap": 0.0,
+      "ema_decay": 0.995,
+      "source_manifest_sha256": "c2d89f11bf70d2fc53221562f30d8d660fb1d652fc4ad9d624cb752c353c93fd"
+    },
+    "ema_0p999": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard",
+        "--ema-decay",
+        "0.999"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "modern_block": true,
+      "rmsnorm": true,
+      "value_residual": true,
+      "heads": 12,
+      "logit_softcap": 0.0,
+      "ema_decay": 0.999,
+      "source_manifest_sha256": "c2d89f11bf70d2fc53221562f30d8d660fb1d652fc4ad9d624cb752c353c93fd"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "Phase A screen seed 20270324, 3 runs: each candidate passes iff all 3 runs are VALID and eval_loss(candidate) - eval_loss(modern_muon_control) <= -0.01 + 1e-12 nats. Select the lowest passing eval loss; practical ties with |eval loss difference| <= 0.005 + 1e-12 nats resolve by frozen priority ema_0p995 > ema_0p999 (0.995 is cheaper / less lag than 0.999). None passing -> NO-GO (gate_pass=false, selected_candidate=null).",
+    "confirmation_gate": "Phase B paired confirmation seeds 20270325-20270327, 6 runs per pre-frozen candidate config (control then candidate per seed): PASS iff all 6 runs are VALID AND all 3 per-seed deltas candidate minus control are strictly negative (< 0) AND mean(delta) <= -0.01 + 1e-12 nats. Valid but unmet -> FAIL; integrity/validation failure -> NO-DATA.",
+    "selection_rule": "Passing candidates ranked by lowest eval loss; any within 0.005 nats of the lowest passing loss form the practical tie group; the earliest in priority ema_0p995 > ema_0p999 is selected. Only the selected candidate's pre-frozen confirmation config may be launched; NO-GO launches none.",
+    "tie_break": "Frozen priority ema_0p995 > ema_0p999 (both zero-new-parameter EMA arms; 0.995 is cheaper / less lag than 0.999); practical tie threshold 0.005 nats with 1e-12 float tolerance, anchored at the minimum passing eval loss. Deterministic and pre-registered.",
+    "candidate_launch_rule": "Launch a confirmation pod only if the screen summary has integrity_ok=true, verdict=CANDIDATE_SELECTED, gate_pass=true and selected_candidate in {ema_0p995, ema_0p999}; launch only that candidate's confirmation config. Screen NO-GO or NO-DATA launches no confirmation pod. Confirmation PASS requires integrity_ok=true, verdict=PASS and gate_pass=true; FAIL and NO-GO complete the watcher with rc=0 and a done JSON but never promote.",
+    "no_claim": "Pre-registered screen + confirmation package only; no result is claimed at freeze time and no GPU training occurred. Not a release, capability, ASI/RSI or Terminal-Bench claim; long-context behavior is not tested at seq 512."
+  }
+}
