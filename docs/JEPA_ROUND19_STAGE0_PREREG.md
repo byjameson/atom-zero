@@ -15,7 +15,7 @@ Terminal-Bench claim.
   (`research/jepa-new-direction` @ `f7faaf29`,
   SHA-256 `125728672a88da7482e1e2969c73258677d28512529f976086c53eea14771759`)
 - **Frozen Stage 0 config:** `research/jepa_round19_stage0_config.json`
-  SHA-256 `4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543`
+  SHA-256 `a418e3562fcd92595b3f6cf29fcee9f76f25cefa7345f5e93347a765b608c1a1`
 - **Frozen slice manifest:** `research/jepa_newdirection_slices_manifest.json`
   SHA-256 `54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963`
 - **Target hardware:** local NVIDIA GeForce RTX 3050 6GB Laptop GPU (local
@@ -89,9 +89,17 @@ The frozen manifest was regenerated from the public pinned corpus manifest
 and live HTTP Range fetches on 2026-12-29; all seven slice SHA-256 values match
 the design preview exactly, all uint16 ids are in `[0, 8192)`, and integer
 range checks prove zero overlap with training tokens `[0, 500,000,000)`, E0,
-each other, and source blocks (sum 6,000,003,750 tokens). Slice protocol:
-64 non-overlapping windows of 513 tokens = 32,832 tokens / 65,664 bytes;
-x=ids[:-1], y=ids[1:], token-mean CE/bpb.
+each other, and source blocks (sum 6,000,003,750 tokens). The frozen manifest
+file SHA-256 is
+`54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963`.
+Because the manifest embeds a `created_utc` timestamp, a regenerated copy is
+semantically equivalent but not byte-identical (different file SHA-256); only
+the frozen manifest bytes above are authoritative and pinned, and Stage 0
+does not regenerate or rewrite them. The slice builder resolves the ignored
+tokenizer from the main repo via git common dir (or explicit `--tokenizer
+PATH`), and `--verify-only [--verify-live]` accepts `--tokenizer`. Slice
+protocol: 64 non-overlapping windows of 513 tokens = 32,832 tokens / 65,664
+bytes; x=ids[:-1], y=ids[1:], token-mean CE/bpb.
 
 | Slice | Role | Domain | Token start | Token end (excl) | Byte range (inclusive) | SHA-256 |
 |---|---|---|---:|---:|---|---|
@@ -127,15 +135,26 @@ x=ids[:-1], y=ids[1:], token-mean CE/bpb.
 - Method (`research/jepa_round19_stage0_runner.py --preflight-only`, fail
   closed): tracked + untracked text scan of the main repo and all git
   worktrees, top-level temp text files, and `git log --all -G` history scan;
-  design/prereg/config/tests of this Round19 branch are allowlisted because
-  they declare the seeds by design.
-- Result at post-commit preflight: `ok = true`, **0 forbidden hits**, 173
-  allowlisted hits, **58 worktrees** scanned (main repo included), temp
-  top-level scanned, git history checked (only commits `4cba3346` and
-  `f7faaf29` and their allowlisted Round19 paths matched); config/source
-  pins/manifest/tokenizer/CLI help/param audit all passed. Preflight receipt
-  is in the session scratch logs; the runner re-runs the scan fail-closed
-  before training and refuses to launch on any forbidden hit.
+  the runner-owned artifacts tree (`<workspace>/<artifacts_root>`) is
+  explicitly excluded from the file scan and ignored by git
+  (`.gitignore` `artifacts/`), while seed-bearing files outside it (including
+  tracked/untracked files and other worktrees) still fail closed. An existing
+  valid `seed_scan.json` artifact is strict-loaded, validated, and reused
+  byte-for-byte across restarts (invalid/tampered existing artifacts or a
+  fresh forbidden hit fail closed; `run.json` seed-scan hash linkage is
+  re-verified on SKIP). Design/prereg/config/tests of this Round19 branch are
+  allowlisted because they declare the seeds by design.
+- Result at pre-launch fix preflight (pre-commit, worktree
+  `jepa_round19_fix_wt`): `ok = true`, **0 forbidden hits**, 500 allowlisted
+  hits, **65 worktrees** scanned (main repo included and this worktree
+  included), temp top-level scanned, git history checked (only allowlisted
+  Round19 paths matched); config/source pins/manifest/tokenizer/CLI
+  help/param audit all passed. Preflight receipt is under
+  `%TEMP%/opencode/jepa_round19_fix_tmp`; the runner re-runs the scan
+  fail-closed before training and refuses to launch on any forbidden hit.
+  A non-preflight scratch `main()` run under the same temp dir wrote
+  `status.json`/`seed_scan.json` and passed preflight to the corpus stage
+  (stopped before download/training; no GPU training launched).
 
 ## 6. Metrics and mechanism probes (T4)
 
@@ -261,10 +280,11 @@ ones.
   head AdamW base lr 6e-4 same warmup/cosine shape, separate grad clip 1.0;
   (5) trainer adds `--device {auto,cuda,cpu}` (default auto identical CUDA
   requirement) for CPU contract tests; (6) baseline `ChunkSampler.load`
-  re-permutes on resume, so the runner enforces deterministic data-order
-  replay and final-only checkpoints (`save_every=1526`): no mid-run checkpoint
-  exists; partial/ambiguous artifacts fail closed rather than silently
-  restarting/tuning; (7) eval supports all slices by default but Stage 0
+  re-permutes on resume, so mid-run resume is unsupported: the runner
+  enforces deterministic data-order replay and final-only checkpoints
+  (`save_every=1526`), and `classify_existing_run` fails closed on any
+  partial checkpoint (as well as ambiguous/tampered artifacts) rather than
+  silently restarting/tuning; (7) eval supports all slices by default but Stage 0
   runner passes `--slices dev_fineweb` only (fresh six untouched); (8) runner
   preflight pins runtime files in config plus schema/runner/aggregate in this
   prereg table (schema itself holds config SHA pins; circular self-pin avoided).
@@ -276,7 +296,7 @@ ones.
 | `docs/JEPA_ROUND19_LM_JEPA_DESIGN_PROPOSAL.md` | `125728672a88da7482e1e2969c73258677d28512529f976086c53eea14771759` |
 | `research/jepa_newdirection_slices_preview.json` | `92112667606f46f52c0b5bcb91cf0da3e27ec1b9964ac7e954008aca079e7867` |
 | `research/jepa_newdirection_slices_manifest.json` | `54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963` |
-| `research/jepa_round19_stage0_config.json` | `4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543` |
+| `research/jepa_round19_stage0_config.json` | `a418e3562fcd92595b3f6cf29fcee9f76f25cefa7345f5e93347a765b608c1a1` |
 | `src/atomzero/jepa_lm.py` | `171b45380fdfc67c8ce66d81df6d44f10369a39d55ce1bef2f5f1b3f713ac285` |
 | `src/atomzero/jepa.py` | `1fa95e9f64d4a69199499ab18d03f0ee83fba039b7e309b646382a9a44c76cbf` |
 | `src/atomzero/transformer.py` | `b4b53eb993d5880dd5a01d9d9ea7c7fc85967e376efba34c3acc95c258b59345` |
@@ -287,12 +307,12 @@ ones.
 | `research/eval_pretrain.py` | `ca1b33a25c1196a57a6c7fb20e0423e99db2ce83f93abcac003587ea248056d7` |
 | `research/eval_lm_jepa.py` | `53f0347c1339193d6c0579f87be8d6ecb3737941cbc60b005708747e681ea077` |
 | `research/adapter_runtime.py` | `a7cbf29643b146d09aed9cdb1c321be38185286b96037711f2189ac66862368c` |
-| `research/build_jepa_lm_slices.py` | `5ef62c391f9ebf13b0da82ff365bca280ee403378140276f290b33286d146b1c` |
-| `research/jepa_round19_stage0_schema.py` | `b3cf18d12134e30e9b2306fc4ebb0d2a74d40079eaa1f46cb5413800f113ac6f` |
-| `research/jepa_round19_stage0_runner.py` | `e4755f1ae12ec3a12eeaab5ab0f0793e1f84eade5f0df269ef8020f82ff3c523` |
+| `research/build_jepa_lm_slices.py` | `7037c8cc2152431cf926a9f5c9dc3935d676f2f90c5849b5721eef9fb0ff75fb` |
+| `research/jepa_round19_stage0_schema.py` | `e81f6c283a592deffb52a862bd603f9ddc3a1690c8c3bbcf3601ff25bdddc27d` |
+| `research/jepa_round19_stage0_runner.py` | `96cf2ea99e83a703e5ef561cf6413b9d4f74afa3f40b190b5cb9b082948ce720` |
 | `research/jepa_round19_stage0_aggregate.py` | `747419cf6789390e7517491339536502aa99231930cad0107ed3a47dcab5d997` |
 | `tests/test_jepa_lm.py` | `02bf46563b74c6cbec66fa97bd2762f962ac1f82ce95f739ba18aee2086da3a3` |
-| `tests/test_jepa_newdirection_contracts.py` | `5d008aabfa17d250ed2fb490053a4e442e74f7c4b2792815575abcabc4039ef7` |
+| `tests/test_jepa_newdirection_contracts.py` | `33e48a90212f2d2ba732f0aeb5c0e9cf22e2eb052baa5637a57169a50f49cb8d` |
 
 Tokenizer file pin (not tracked in this worktree; verified from main data
 directory at freeze): `data/chat_en_bpe8k.json` = `158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339`.

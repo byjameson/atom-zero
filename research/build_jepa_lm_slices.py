@@ -37,6 +37,7 @@ import io
 import json
 import os
 import struct
+import subprocess
 import sys
 import time
 import urllib.error
@@ -510,12 +511,38 @@ def _decode_prefix(tokenizer_path: Path | None, ids: list[int],
         return None
 
 
+def _git_main_repo_root(root: Path) -> Path | None:
+    """Resolve the main repo root from a linked worktree via git common dir."""
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=30)
+    except Exception:  # noqa: BLE001 - tokenizer lookup is best-effort
+        return None
+    if res.returncode != 0:
+        return None
+    raw = (res.stdout or "").strip()
+    if not raw:
+        return None
+    common = Path(raw)
+    if not common.is_absolute():
+        common = (Path(root) / common).resolve()
+    if common.name == ".git":
+        return common.parent
+    return None
+
+
 def find_tokenizer(explicit: str | Path | None = None) -> Path | None:
     candidates = []
     if explicit:
         candidates.append(Path(explicit))
     candidates.append(ROOT / TOKENIZER_DEFAULT_PATH)
-    # This machine keeps the tokenizer in the main repo's ignored data dir.
+    # Linked worktrees keep data/ only in the main repo's ignored data dir;
+    # resolve it from git's common dir (fallback to sibling layout).
+    main_root = _git_main_repo_root(ROOT)
+    if main_root is not None:
+        candidates.append(main_root / TOKENIZER_DEFAULT_PATH)
     candidates.append(
         ROOT.parent / "atom-zero-clean" / TOKENIZER_DEFAULT_PATH)
     for candidate in candidates:
@@ -1006,6 +1033,7 @@ def _atomic_write_json(path: Path, obj: dict) -> None:
 def verify_existing_manifest(path: Path | None = None, *,
                              expected_sha256: str | None = None,
                              verify_live: bool = False,
+                             tokenizer_path: str | Path | None = None,
                              opener=None, attempts: int = 3,
                              timeout: float = 60.0) -> dict:
     path = Path(path or DEFAULT_MANIFEST_PATH)
@@ -1031,7 +1059,7 @@ def verify_existing_manifest(path: Path | None = None, *,
     if verify_live:
         try:
             manifest2, live_report = build_manifest(
-                tokenizer_path=find_tokenizer(None),
+                tokenizer_path=find_tokenizer(tokenizer_path),
                 opener=opener, attempts=attempts, timeout=timeout)
             slices1 = manifest["slices"]
             slices2 = manifest2["slices"]
@@ -1071,7 +1099,8 @@ def main(argv=None) -> int:
     if args.verify_only:
         report = verify_existing_manifest(
             Path(args.out), expected_sha256=args.expected_sha256 or None,
-            verify_live=args.verify_live)
+            verify_live=args.verify_live,
+            tokenizer_path=Path(args.tokenizer) if args.tokenizer else None)
     else:
         try:
             manifest, report = build_manifest(

@@ -837,6 +837,74 @@ def _git(cwd: Path, *args: str) -> str:
     return res.stdout
 
 
+def _seed_scan_fixture() -> dict:
+    roots = ["fixture"]
+    return {
+        "schema": schema.SEED_SCAN_SCHEMA,
+        "harness": schema.EXPECTED_HARNESS,
+        "created_utc": "2026-12-29T00:00:00Z",
+        "ok": True,
+        "required_seeds": list(schema.EXPECTED_SEEDS),
+        "reserved_stage1_seeds": list(schema.RESERVED_STAGE1_SEEDS),
+        "scanned_tokens": [
+            str(s) for s in
+            list(schema.EXPECTED_SEEDS) + list(schema.RESERVED_STAGE1_SEEDS)],
+        "allowlist_paths": list(
+            schema.SEED_FRESHNESS_SPEC["allowlist_paths"]),
+        "scanned_roots": roots,
+        "scanned_roots_sha256": schema.canonical_json_sha256(roots),
+        "coverage": {
+            "main_repo_scanned": True, "all_worktrees_scanned": True,
+            "git_history_checked": True, "temp_top_level_scanned": True,
+            "worktrees_scanned": 2},
+        "allowlisted_hit_count": 0,
+        "allowlisted_hits": [],
+        "forbidden_hits": [],
+        "errors": [],
+    }
+
+
+def _make_scratch_workspace(tmp_path: Path) -> Path:
+    """Self-contained git repo with pinned runtime files for runner.main()."""
+    scratch = tmp_path / "scratch_repo"
+    scratch.mkdir(parents=True)
+    cfg = load_cfg()
+    copy_rels = set(cfg["source_pins"]) | {
+        "research/jepa_round19_stage0_config.json",
+        # Transitive imports of train_dense_lm/eval_lm_jepa for --help audit.
+        "research/routed_model.py",
+        "src/atomzero/hard_harm.py",
+        "src/atomzero/lora.py",
+        "src/atomzero/safety.py",
+    }
+    for rel in sorted(copy_rels):
+        src = REPO / rel
+        if not src.is_file():
+            continue
+        dst = scratch / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    tok_candidates = []
+    main_root = runner.repo_main_root(REPO)
+    if main_root is not None:
+        tok_candidates.append(main_root / "data" / "chat_en_bpe8k.json")
+    tok_candidates.append(REPO / "data" / "chat_en_bpe8k.json")
+    tok_src = next((p for p in tok_candidates if p.is_file()), None)
+    assert tok_src is not None, "tokenizer data/chat_en_bpe8k.json missing"
+    (scratch / "data").mkdir()
+    shutil.copy2(tok_src, scratch / "data" / "chat_en_bpe8k.json")
+    # Ignore only the tokenizer data dir in scratch; artifacts/ is deliberately
+    # NOT ignored here so the test proves explicit runner-owned exclusion.
+    (scratch / ".gitignore").write_text(
+        "data/\n__pycache__/\n*.pyc\n", encoding="utf-8", newline="\n")
+    _git(scratch, "init")
+    _git(scratch, "config", "user.email", "test@example.com")
+    _git(scratch, "config", "user.name", "test")
+    _git(scratch, "add", ".")
+    _git(scratch, "commit", "-m", "scratch stage0 workspace")
+    return scratch
+
+
 def test_seed_scan_detects_forbidden_and_allowlists_design_doc(tmp_path: Path):
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -930,6 +998,363 @@ def test_runner_preflight_fails_closed_on_seed_scan_and_commands():
     assert eval_cmd[eval_cmd.index("--slices") + 1] == "dev_fineweb"
 
 
+def test_seed_scan_excludes_runner_artifacts_tree_only(tmp_path: Path):
+    cfg = load_cfg()
+    seeds = [str(s) for s in schema.EXPECTED_SEEDS]
+    allow = set(schema.SEED_FRESHNESS_SPEC["allowlist_paths"])
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init")
+    _git(repo, "config", "user.email", "test@example.com")
+    _git(repo, "config", "user.name", "test")
+    (repo / "README.md").write_text("x\n", encoding="utf-8")
+    _git(repo, "add", "README.md")
+    _git(repo, "commit", "-m", "init")
+    artifacts_rel = Path(cfg["runner"]["artifacts_root"])
+    artifacts = repo / artifacts_rel
+    artifacts.mkdir(parents=True)
+    (artifacts / "status.json").write_text(
+        json.dumps({"seeds": list(schema.EXPECTED_SEEDS),
+                    "run_order": schema.expected_run_order()}) + "\n",
+        encoding="utf-8")
+    # Relative exclude path resolves against the worktree root.
+    a, f, h = runner.scan_worktree_files(
+        repo, seeds, allow, "worktree", exclude_roots=[artifacts_rel])
+    assert (a, f, h) == ([], [], 0)
+    # Without exclusion the artifact is forbidden (proves test teeth).
+    a0, f0, h0 = runner.scan_worktree_files(repo, seeds, allow, "worktree")
+    assert h0 >= 3 and not a0
+    assert any("status.json" in x["path"] for x in f0)
+    # Tracked files under the artifacts tree are skipped too.
+    _git(repo, "add", "-f", str(artifacts_rel / "status.json"))
+    _git(repo, "commit", "-m", "tracked artifact")
+    a1, f1, h1 = runner.scan_worktree_files(
+        repo, seeds, allow, "worktree", exclude_roots=[artifacts.resolve()])
+    assert (a1, f1, h1) == ([], [], 0)
+    # Outside the artifacts tree fail-closed remains.
+    leak = repo / "research" / "leak_notes.txt"
+    leak.parent.mkdir(parents=True)
+    leak.write_text("unexpected 20261253\n", encoding="utf-8")
+    a2, f2, _ = runner.scan_worktree_files(
+        repo, seeds, allow, "worktree", exclude_roots=[artifacts.resolve()])
+    assert any(x["path"] == "research/leak_notes.txt"
+               and x["seed"] == 20261253 and x["source"] == "untracked_text"
+               for x in f2)
+    assert not any("artifacts/" in x["path"] for x in f2)
+    # Absolute exclude root only exempts that workspace's artifacts tree;
+    # another repo/worktree's same relative tree stays fail-closed.
+    other = tmp_path / "other"
+    (other / artifacts_rel).mkdir(parents=True)
+    (other / artifacts_rel / "leak.json").write_text(
+        "seed 20261252\n", encoding="utf-8")
+    (other / "README.md").write_text("x\n", encoding="utf-8")
+    _git(other, "init")
+    _git(other, "config", "user.email", "test@example.com")
+    _git(other, "config", "user.name", "test")
+    _git(other, "add", "README.md")
+    _git(other, "commit", "-m", "init")
+    a3, f3, _ = runner.scan_worktree_files(
+        other, seeds, allow, "worktree", exclude_roots=[artifacts.resolve()])
+    assert any(x["seed"] == 20261252 and x["path"].endswith("leak.json")
+               for x in f3)
+
+
+def test_runner_main_preflight_ignores_artifacts_status_self_hit(
+        tmp_path: Path, monkeypatch):
+    cfg = load_cfg()
+    scratch = _make_scratch_workspace(tmp_path)
+    cfg_path = scratch / schema.EXPECTED_CONFIG_PATH
+    artifacts = scratch / cfg["runner"]["artifacts_root"]
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+
+    def _stop_corpus(*_args, **_kwargs):
+        raise runner.RunnerError("STOP_AFTER_PREFLIGHT")
+
+    monkeypatch.setattr(runner, "download_shard", _stop_corpus)
+    rc = runner.main(["--workspace", str(scratch), "--config", str(cfg_path)])
+    status = schema.load_json_strict(artifacts / "status.json")
+    assert rc == 1
+    assert status["stage"] == "corpus", status
+    assert "STOP_AFTER_PREFLIGHT" in status["error"]
+    status_text = (artifacts / "status.json").read_text(encoding="utf-8")
+    for seed in schema.EXPECTED_SEEDS:
+        assert str(seed) in status_text
+    seed_scan_path = artifacts / "seed_scan.json"
+    assert seed_scan_path.is_file()
+    scan = schema.load_json_strict(seed_scan_path)
+    assert schema.validate_seed_scan(scan) == []
+    assert scan["ok"] is True and scan["forbidden_hits"] == []
+    assert not any("status.json" in str(h.get("path"))
+                   for h in scan["allowlisted_hits"] + scan["forbidden_hits"])
+
+
+def test_seed_scan_fail_closed_outside_artifacts_tree(tmp_path: Path):
+    cfg = load_cfg()
+    scratch = _make_scratch_workspace(tmp_path)
+    artifacts = scratch / cfg["runner"]["artifacts_root"]
+    artifacts.mkdir(parents=True)
+    (artifacts / "status.json").write_text(
+        json.dumps({"seeds": list(schema.EXPECTED_SEEDS),
+                    "run_order": schema.expected_run_order()}) + "\n",
+        encoding="utf-8")
+    scan = runner.scan_seed_freshness(scratch, cfg)
+    assert scan["ok"] is True and scan["forbidden_hits"] == []
+    leak = scratch / "research" / "leak_notes.txt"
+    leak.write_text("unexpected seed 20261251\n", encoding="utf-8")
+    scan_bad = runner.scan_seed_freshness(scratch, cfg)
+    assert scan_bad["ok"] is False
+    assert any(h["path"] == "research/leak_notes.txt"
+               and h["seed"] == 20261251 and not h["allowlisted"]
+               for h in scan_bad["forbidden_hits"])
+    assert not any("status.json" in str(h.get("path"))
+                   for h in scan_bad["forbidden_hits"])
+    raw = (scratch / schema.EXPECTED_CONFIG_PATH).read_bytes()
+    report = runner.preflight(
+        cfg, scratch / schema.EXPECTED_CONFIG_PATH, scratch, raw,
+        check_help=False, check_params=False)
+    assert report["ok"] is False
+    assert report["seed_scan_ok"] is False
+    assert any("seed freshness scan failed" in p for p in report["problems"])
+
+
+def test_runner_restart_reuses_seed_scan_and_aggregate_passes(
+        tmp_path: Path, monkeypatch):
+    cfg = load_cfg()
+    scratch = _make_scratch_workspace(tmp_path)
+    cfg_path = scratch / schema.EXPECTED_CONFIG_PATH
+    artifacts = scratch / cfg["runner"]["artifacts_root"]
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(runner, "audit_cli_help", lambda ws, c: [])
+    monkeypatch.setattr(runner, "cpu_param_audit",
+                        lambda c: {"ok": True, "problems": []})
+
+    def _stop_corpus(*_args, **_kwargs):
+        raise runner.RunnerError("STOP_AFTER_PREFLIGHT")
+
+    monkeypatch.setattr(runner, "download_shard", _stop_corpus)
+    rc1 = runner.main(["--workspace", str(scratch), "--config", str(cfg_path)])
+    assert rc1 == 1
+    assert schema.load_json_strict(
+        artifacts / "status.json")["stage"] == "corpus"
+    seed_path = artifacts / "seed_scan.json"
+    first_bytes = seed_path.read_bytes()
+    first_sha = hashlib.sha256(first_bytes).hexdigest()
+    assert schema.validate_seed_scan(schema.load_json_strict(seed_path)) == []
+    cfg_raw = cfg_path.read_bytes()
+    cfg_sha = hashlib.sha256(cfg_raw).hexdigest()
+    cfg_lf = schema.lf_normalized_sha256(cfg_raw)
+    cfg_canon = schema.canonical_json_sha256(cfg)
+    losses = _pass_losses()
+    for index, run_id in enumerate(schema.expected_run_order()):
+        arm = run_id.split("_s", 1)[0]
+        seed = int(run_id.rsplit("_s", 1)[1])
+        d0 = losses[(arm, seed)]
+        write_run_fixture(
+            artifacts, arm, seed, index, d0, d0 + 0.1, None,
+            seed_scan_sha=first_sha,
+            init_hash=_hex(f"init-{seed}"),
+            final_hash=_hex(f"final-{run_id}"),
+            order_hash=_hex(f"order-{seed}"),
+            sampler_hash=_hex(f"sampler-{seed}"),
+            cfg_sha=cfg_sha, cfg_lf_sha=cfg_lf, cfg_canon_sha=cfg_canon)
+    # Drift that would change a fresh scan: linked worktree + later clock.
+    drift_wt = tmp_path / "drift_wt"
+    _git(scratch, "worktree", "add", "--detach", str(drift_wt), "HEAD")
+    assert len(runner.list_git_worktrees(scratch)) >= 2
+    later = "2099-01-01T00:00:00Z"
+    monkeypatch.setattr(runner, "now_utc", lambda: later)
+    monkeypatch.setattr(runner, "download_shard", lambda *_a, **_kw: None)
+    monkeypatch.setattr(runner, "verify_corpus", lambda *_a, **_kw: {
+        "bytes": schema.EXPECTED_SHARD_BYTES,
+        "tokens": schema.EXPECTED_SHARD_TOKENS,
+        "sha256": schema.EXPECTED_SHARD_SHA256,
+        "verified_utc": later})
+    monkeypatch.setattr(runner, "ensure_stage0_slice", lambda *_a, **_kw: {
+        "path": str(artifacts / "slices" / "dev_fineweb.bin"),
+        "sha256": schema.EXPECTED_D0_SHA256,
+        "bytes": schema.EXPECTED_D0_BYTES, "fetched": False})
+    rc2 = runner.main(["--workspace", str(scratch), "--config", str(cfg_path)])
+    status2 = schema.load_json_strict(artifacts / "status.json")
+    assert rc2 == 0, status2
+    assert status2["state"] == "completed"
+    assert status2["completed_runs"] == schema.expected_run_order()
+    assert seed_path.read_bytes() == first_bytes
+    assert hashlib.sha256(seed_path.read_bytes()).hexdigest() == first_sha
+    assert schema.load_json_strict(seed_path)["created_utc"] != later
+    assert len(runner.list_git_worktrees(scratch)) >= 2
+    summary, problems = agg.aggregate(artifacts, CFG_PATH, MANIFEST_PATH)
+    assert summary["overall"]["verdict"] == "PASS", problems
+    assert summary["integrity_ok"] is True
+
+
+def test_runner_seed_scan_artifact_fail_closed_cases(tmp_path: Path,
+                                                     monkeypatch):
+    cfg = load_cfg()
+    monkeypatch.setattr(runner, "audit_cli_help", lambda ws, c: [])
+    monkeypatch.setattr(runner, "cpu_param_audit",
+                        lambda c: {"ok": True, "problems": []})
+    # Case A: valid existing seed_scan, but fresh scan has forbidden hit.
+    base_a = tmp_path / "case_a"
+    scratch_a = _make_scratch_workspace(base_a)
+    artifacts_a = scratch_a / cfg["runner"]["artifacts_root"]
+    artifacts_a.mkdir(parents=True)
+    seed_a = artifacts_a / "seed_scan.json"
+    fixture_a = _seed_scan_fixture()
+    fixture_a["scanned_roots"] = [str(scratch_a)]
+    fixture_a["scanned_roots_sha256"] = schema.canonical_json_sha256(
+        [str(scratch_a)])
+    seed_a.write_text(json.dumps(fixture_a, sort_keys=True, indent=2) + "\n",
+                      encoding="utf-8")
+    before_a = seed_a.read_bytes()
+    (scratch_a / "research" / "leak_notes.txt").write_text(
+        "stale seed 20261251\n", encoding="utf-8")
+    rc_a = runner.main([
+        "--workspace", str(scratch_a),
+        "--config", str(scratch_a / schema.EXPECTED_CONFIG_PATH)])
+    status_a = schema.load_json_strict(artifacts_a / "status.json")
+    assert rc_a == 1
+    assert status_a["stage"] == "preflight", status_a
+    assert "seed freshness scan failed" in status_a["error"]
+    assert seed_a.read_bytes() == before_a
+    # Case B: existing seed_scan passes strict JSON but fails validation.
+    base_b = tmp_path / "case_b"
+    scratch_b = _make_scratch_workspace(base_b)
+    artifacts_b = scratch_b / cfg["runner"]["artifacts_root"]
+    artifacts_b.mkdir(parents=True)
+    seed_b = artifacts_b / "seed_scan.json"
+    fixture_b = _seed_scan_fixture()
+    fixture_b["scanned_roots"] = [str(scratch_b)]
+    fixture_b["scanned_roots_sha256"] = schema.canonical_json_sha256(
+        [str(scratch_b)])
+    fixture_b["forbidden_hits"] = [{"seed": 20261251, "path": "tampered"}]
+    seed_b.write_text(json.dumps(fixture_b, sort_keys=True, indent=2) + "\n",
+                      encoding="utf-8")
+    before_b = seed_b.read_bytes()
+    rc_b = runner.main([
+        "--workspace", str(scratch_b),
+        "--config", str(scratch_b / schema.EXPECTED_CONFIG_PATH)])
+    status_b = schema.load_json_strict(artifacts_b / "status.json")
+    assert rc_b == 1
+    assert status_b["stage"] == "seed_scan", status_b
+    assert "existing seed_scan.json invalid" in status_b["error"]
+    assert seed_b.read_bytes() == before_b
+    # Case C: existing seed_scan is not strict JSON -> fail closed.
+    base_c = tmp_path / "case_c"
+    scratch_c = _make_scratch_workspace(base_c)
+    artifacts_c = scratch_c / cfg["runner"]["artifacts_root"]
+    artifacts_c.mkdir(parents=True)
+    seed_c = artifacts_c / "seed_scan.json"
+    seed_c.write_text("{broken json\n", encoding="utf-8")
+    before_c = seed_c.read_bytes()
+    rc_c = runner.main([
+        "--workspace", str(scratch_c),
+        "--config", str(scratch_c / schema.EXPECTED_CONFIG_PATH)])
+    status_c = schema.load_json_strict(artifacts_c / "status.json")
+    assert rc_c == 1
+    assert status_c["stage"] == "seed_scan", status_c
+    assert "existing seed_scan.json invalid" in status_c["error"]
+    assert seed_c.read_bytes() == before_c
+
+
+def test_runner_execute_skip_rejects_seed_scan_sha_mismatch(tmp_path: Path):
+    cfg = load_cfg()
+    cfg_raw = CFG_PATH.read_bytes()
+    artifacts = tmp_path / "artifacts"
+    write_run_fixture(
+        artifacts, "base", 20261251, 0, 3.0, 3.1, None,
+        seed_scan_sha=_hex("stale"),
+        init_hash=_hex("init-20261251"),
+        final_hash=_hex("final-base_s20261251"),
+        order_hash=_hex("order-20261251"),
+        sampler_hash=_hex("sampler-20261251"),
+        cfg_sha=hashlib.sha256(cfg_raw).hexdigest(),
+        cfg_lf_sha=schema.lf_normalized_sha256(cfg_raw),
+        cfg_canon_sha=schema.canonical_json_sha256(cfg))
+    current_sha = _hex("current")
+    with pytest.raises(runner.RunnerError, match="seed_scan_sha256 mismatch"):
+        runner.execute_run(
+            cfg, CFG_PATH, cfg_raw, REPO, artifacts, {}, {}, {}, {},
+            current_sha, "base", 20261251, 0, None)
+    rp = artifacts / "base_s20261251" / "run.json"
+    obj = schema.load_json_strict(rp)
+    obj["seed_scan_sha256"] = current_sha
+    rp.write_text(json.dumps(obj, sort_keys=True, indent=2) + "\n",
+                  encoding="utf-8")
+    info = runner.execute_run(
+        cfg, CFG_PATH, cfg_raw, REPO, artifacts, {}, {}, {}, {},
+        current_sha, "base", 20261251, 0, None)
+    assert info["action"] == "skip" and info["run_id"] == "base_s20261251"
+
+
+def test_runner_partial_checkpoint_fails_closed(tmp_path: Path):
+    cfg = load_cfg()
+    run_dir = tmp_path / "base_s20261251"
+    ckpt_dir = run_dir / "ckpt"
+    ckpt_dir.mkdir(parents=True)
+    ckpt = {
+        "config": copy.deepcopy(schema.P15_MODEL),
+        "state": {"w": torch.zeros(1)},
+        "step": 100, "total_steps": schema.EXPECTED_STEPS,
+        "seen": 100 * schema.EXPECTED_TOKENS_PER_STEP,
+        "warmup": schema.EXPECTED_WARMUP,
+        "base_lr": schema.EXPECTED_LR, "optimizer_name": "muon",
+        "optimizer": {}, "sampler": {}, "samplers": [{}],
+        "torch_rng": torch.zeros(1, dtype=torch.uint8),
+    }
+    torch.save(ckpt, ckpt_dir / "model.pt")
+    state = runner.classify_existing_run(run_dir, "base", 20261251, cfg)
+    assert state["action"] == "fail"
+    assert "partial checkpoint" in state["reason"]
+    assert "resume unsupported" in state["reason"]
+
+
+def test_slice_builder_worktree_tokenizer_and_verify_only_tokenizer(
+        tmp_path: Path, monkeypatch):
+    main = tmp_path / "main_repo"
+    main.mkdir()
+    (main / "data").mkdir()
+    tok = main / "data" / "chat_en_bpe8k.json"
+    tok.write_text('{"tok": true}\n', encoding="utf-8")
+    (main / "README.md").write_text("x\n", encoding="utf-8")
+    _git(main, "init")
+    _git(main, "config", "user.email", "test@example.com")
+    _git(main, "config", "user.name", "test")
+    _git(main, "add", "README.md")
+    _git(main, "commit", "-m", "init")
+    wt = tmp_path / "linked_wt"
+    _git(main, "worktree", "add", "--detach", str(wt), "HEAD")
+    monkeypatch.setattr(slices, "ROOT", wt)
+    assert slices.find_tokenizer() == tok.resolve()
+    explicit = tmp_path / "explicit_tok.json"
+    explicit.write_text("{}\n", encoding="utf-8")
+    assert slices.find_tokenizer(explicit) == explicit
+    captured = {}
+
+    def fake_build_manifest(**kwargs):
+        captured.update(kwargs)
+        return load_manifest(), {"ok": True, "fake": True}
+
+    monkeypatch.setattr(slices, "build_manifest", fake_build_manifest)
+    report = slices.verify_existing_manifest(
+        MANIFEST_PATH,
+        expected_sha256=schema.EXPECTED_SLICE_MANIFEST_SHA256,
+        verify_live=True, tokenizer_path=explicit)
+    assert report["ok"] is True
+    assert captured["tokenizer_path"] == explicit
+    captured.clear()
+    rc_live = slices.main([
+        "--verify-only", "--out", str(MANIFEST_PATH),
+        "--expected-sha256", schema.EXPECTED_SLICE_MANIFEST_SHA256,
+        "--verify-live", "--tokenizer", str(explicit)])
+    assert rc_live == 0
+    assert captured["tokenizer_path"] == explicit
+    captured.clear()
+    rc_plain = slices.main([
+        "--verify-only", "--out", str(MANIFEST_PATH),
+        "--expected-sha256", schema.EXPECTED_SLICE_MANIFEST_SHA256])
+    assert rc_plain == 0 and not captured
+
+
 def test_runner_classify_resume_skip_and_fail_closed(tmp_path: Path,
                                                      tiny_bundle):
     cfg = load_cfg()
@@ -963,15 +1388,19 @@ def test_runner_classify_resume_skip_and_fail_closed(tmp_path: Path,
     run_dir.mkdir()
     assert runner.classify_existing_run(
         run_dir, "base", 20261251, cfg)["action"] == "fresh"
-    # Partial checkpoint -> resume.
+    # Partial checkpoint -> fail closed (mid-run resume unsupported).
     write_partial(run_dir / "ckpt", arm="base", step=10)
     r = runner.classify_existing_run(run_dir, "base", 20261251, cfg)
-    assert r["action"] == "resume" and r["step"] == 10
-    # Latent partial checkpoint -> resume.
+    assert r["action"] == "fail" and r["step"] == 10
+    assert "partial checkpoint" in r["reason"]
+    assert "resume unsupported" in r["reason"]
+    # Latent partial checkpoint -> fail closed too.
     lat_dir = tmp_path / "latent_dyn_s20261251"
     write_partial(lat_dir / "ckpt", arm="latent_dyn", step=5)
-    assert runner.classify_existing_run(
-        lat_dir, "latent_dyn", 20261251, cfg)["action"] == "resume"
+    r_lat = runner.classify_existing_run(
+        lat_dir, "latent_dyn", 20261251, cfg)
+    assert r_lat["action"] == "fail"
+    assert "partial checkpoint" in r_lat["reason"]
     # Complete step/seen metadata -> reuse_checkpoint (eval only).
     reuse_dir = tmp_path / "base_s20261252"
     write_partial(reuse_dir / "ckpt", arm="base",
@@ -1396,27 +1825,7 @@ def write_artifacts_fixture(artifacts: Path, losses: dict,
     cfg_sha = cfg_sha or hashlib.sha256(cfg_raw).hexdigest()
     cfg_lf = schema.lf_normalized_sha256(cfg_raw)
     cfg_canon = schema.canonical_json_sha256(cfg_obj)
-    seed_scan = {
-        "schema": schema.SEED_SCAN_SCHEMA,
-        "harness": schema.EXPECTED_HARNESS,
-        "created_utc": "2026-12-29T00:00:00Z",
-        "ok": True,
-        "required_seeds": list(schema.EXPECTED_SEEDS),
-        "reserved_stage1_seeds": list(schema.RESERVED_STAGE1_SEEDS),
-        "scanned_tokens": [str(s) for s in schema.EXPECTED_SEEDS],
-        "allowlist_paths": list(
-            schema.SEED_FRESHNESS_SPEC["allowlist_paths"]),
-        "scanned_roots": ["fixture"],
-        "scanned_roots_sha256": _hex("roots"),
-        "coverage": {
-            "main_repo_scanned": True, "all_worktrees_scanned": True,
-            "git_history_checked": True, "worktrees_scanned": 2,
-        },
-        "allowlisted_hit_count": 0,
-        "allowlisted_hits": [],
-        "forbidden_hits": [],
-        "errors": [],
-    }
+    seed_scan = _seed_scan_fixture()
     seed_path = artifacts / "seed_scan.json"
     seed_scan_sha = _hex("placeholder")
     if with_seed_scan:

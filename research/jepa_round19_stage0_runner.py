@@ -11,7 +11,9 @@ Fail-closed preflight before any training:
 * source file SHA-256 pins for all runtime files;
 * seed freshness scan across main repo, all git worktrees (tracked and
   untracked text files), top-level temp text files and git history (all
-  refs), with the Round19 design/prereg/config/test allowlist;
+  refs), with the Round19 design/prereg/config/test allowlist; files under
+  the runner-owned ``<workspace>/<artifacts_root>`` tree are skipped, while
+  seed-bearing files anywhere else still fail closed;
 * slice manifest SHA pin + schema/ranges;
 * tokenizer SHA pin (workspace path or main repo data fallback);
 * local 1 GB corpus shard check/download URL report;
@@ -33,15 +35,21 @@ Artifact layout (under ``artifacts/jepa_round19_stage0``)::
     <run_id>/ckpt/model.pt
     <run_id>/ckpt/train_log.jsonl
 
-Run/skip/resume validation is fail-closed:
+Run/skip validation is fail-closed:
 * complete valid ``run.json`` + ``eval.json`` + checkpoint matching pins is
-  skipped;
-* a partial checkpoint with matching config/step/seen is resumed with
-  identical flags plus ``--resume``;
+  skipped after verifying its recorded ``seed_scan_sha256`` matches the
+  seed-scan artifact;
+* partial checkpoints fail closed (mid-run resume is unsupported because
+  ``ChunkSampler.load`` replays a re-permuted epoch order);
 * a complete matching checkpoint without run/eval artifacts is reused and
   evaluated;
 * anything else (tampered/invalid existing artifacts, unknown extra files,
   mismatched config/params/seed) fails closed without overwriting.
+
+Seed-scan provenance: an existing valid ``artifacts/.../seed_scan.json`` is
+reused byte-for-byte across restarts; an invalid/tampered existing artifact or
+a fresh forbidden hit fails closed.  A fresh scan is only written when the
+artifact is absent.
 
 Usage:
   python research/jepa_round19_stage0_runner.py --preflight-only
@@ -206,6 +214,23 @@ def repo_main_root(workspace: Path) -> Path | None:
     return None
 
 
+def _norm_path(path: Path) -> str:
+    try:
+        resolved = Path(path).resolve()
+    except OSError:
+        resolved = Path(path).absolute()
+    return os.path.normcase(str(resolved))
+
+
+def _is_within_path(path: Path, root: Path) -> bool:
+    p = _norm_path(path)
+    r = _norm_path(root)
+    try:
+        return os.path.commonpath([p, r]) == r
+    except ValueError:
+        return False
+
+
 def _is_text_candidate(path: Path, max_bytes: int = 5_000_000) -> bool:
     text_exts = {
         ".py", ".json", ".jsonl", ".md", ".txt", ".sh", ".ps1", ".yaml",
@@ -250,13 +275,28 @@ def _scan_text_file(path: Path, rel_label: str, seeds: list[str],
 
 
 def scan_worktree_files(root: Path, seeds: list[str],
-                        allowlist: set[str], source: str) -> tuple[list[dict],
-                                                                 list[dict], int]:
-    """Scan tracked + untracked text files in one git worktree."""
+                        allowlist: set[str], source: str, *,
+                        exclude_roots: tuple[Path, ...] | list[Path] | None = None
+                        ) -> tuple[list[dict], list[dict], int]:
+    """Scan tracked + untracked text files in one git worktree.
+
+    ``exclude_roots`` are resolved against ``root`` when relative; any file
+    whose resolved path is inside one of them is skipped for both tracked and
+    untracked scans (used only for the runner-owned artifacts tree).
+    """
     allowed: list[dict] = []
     forbidden: list[dict] = []
     total_hits = 0
     root = Path(root)
+    excludes: list[Path] = []
+    for raw in exclude_roots or []:
+        p = Path(raw)
+        if not p.is_absolute():
+            p = root / p
+        try:
+            excludes.append(p.resolve())
+        except OSError:
+            excludes.append(p.absolute())
     if not root.is_dir():
         forbidden.append({
             "seed": None, "path": str(root), "line": 0,
@@ -294,6 +334,8 @@ def scan_worktree_files(root: Path, seeds: list[str],
             except ValueError:
                 continue
             rel_posix = rel.replace("\\", "/")
+            if any(_is_within_path(root / rel_posix, ex) for ex in excludes):
+                continue
             is_allowed = rel_posix in allowlist or any(
                 rel_posix.endswith("/" + a) for a in allowlist)
             for seed in seeds:
@@ -331,6 +373,8 @@ def scan_worktree_files(root: Path, seeds: list[str],
             if not rel:
                 continue
             path = root / rel
+            if any(_is_within_path(path, ex) for ex in excludes):
+                continue
             if not path.is_file() or not _is_text_candidate(path):
                 continue
             a, f, h = _scan_text_file(
@@ -467,12 +511,21 @@ def scan_seed_freshness(workspace: Path, cfg: dict) -> dict:
     main_scanned = bool(
         (main_resolved is not None and main_resolved in worktree_paths)
         or (main_resolved is None and workspace in worktree_paths))
+    runner_cfg = cfg.get("runner") if isinstance(cfg, dict) else None
+    artifacts_rel = (runner_cfg or {}).get("artifacts_root") \
+        if isinstance(runner_cfg, dict) else None
+    exclude_roots: tuple[Path, ...] = ()
+    if isinstance(artifacts_rel, str) and artifacts_rel.strip():
+        try:
+            exclude_roots = ((workspace / artifacts_rel).resolve(),)
+        except OSError:
+            exclude_roots = ((workspace / artifacts_rel).absolute(),)
     workers = max(2, min(10, os.cpu_count() or 4))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = []
         for wt in worktree_paths:
             fut = pool.submit(scan_worktree_files, wt, seeds, allowlist,
-                              "worktree")
+                              "worktree", exclude_roots=exclude_roots)
             futures.append(("worktree", fut))
         futures.append(("temp", pool.submit(
             scan_temp_top_level, workspace, seeds, allowlist)))
@@ -542,6 +595,45 @@ def scan_seed_freshness(workspace: Path, cfg: dict) -> dict:
         "forbidden_hits": forbidden_hits,
         "errors": errors,
     }
+
+
+def resolve_seed_scan_artifact(artifacts_root: Path, fresh_scan: dict,
+                               logfile: Path | None = None
+                               ) -> tuple[dict, str]:
+    """Return (seed_scan object, sha256) reusing valid existing bytes.
+
+    If ``artifacts_root/seed_scan.json`` exists it is strict-loaded and
+    validated; valid bytes are reused unchanged even when a fresh scan differs
+    only by timestamp/worktree list drift.  Invalid/tampered existing bytes or
+    a non-ok fresh scan fail closed.  If absent, the fresh scan is written
+    atomically.
+    """
+    path = Path(artifacts_root) / "seed_scan.json"
+    fresh_problems = schema.validate_seed_scan(fresh_scan)
+    if fresh_problems or fresh_scan.get("ok") is not True:
+        raise RunnerError(
+            "fresh seed scan invalid: " + "; ".join(fresh_problems[:6]))
+    fresh_canon_sha = schema.canonical_json_sha256(fresh_scan)
+    if path.is_file():
+        try:
+            existing = schema.load_json_strict(path, "seed_scan")
+        except ValueError as exc:
+            raise RunnerError(
+                f"existing seed_scan.json invalid: {exc}") from exc
+        problems = schema.validate_seed_scan(existing)
+        if problems:
+            raise RunnerError(
+                "existing seed_scan.json invalid: "
+                + "; ".join(problems[:6]))
+        existing_sha = sha256_file(path)
+        log(f"seed_scan existing valid reused sha256={existing_sha} "
+            f"fresh_scan_canonical_sha256={fresh_canon_sha}", logfile)
+        return existing, existing_sha
+    atomic_write_json(path, fresh_scan)
+    written_sha = sha256_file(path)
+    log(f"seed_scan written sha256={written_sha} "
+        f"fresh_scan_canonical_sha256={fresh_canon_sha}", logfile)
+    return fresh_scan, written_sha
 
 
 # ---------------------------------------------------------------------------
@@ -1339,8 +1431,9 @@ def classify_existing_run(run_dir: Path, arm: str, seed: int, cfg: dict
         return {"action": "fail",
                 "reason": f"existing checkpoint invalid: {exc}"}
     if basic["step"] < schema.EXPECTED_STEPS:
-        return {"action": "resume",
-                "reason": f"partial checkpoint step={basic['step']}",
+        return {"action": "fail",
+                "reason": (f"partial checkpoint step={basic['step']} fails "
+                           "closed: mid-run resume unsupported"),
                 "step": basic["step"]}
     if basic["step"] == schema.EXPECTED_STEPS and \
             basic["seen"] == schema.EXPECTED_TOKENS:
@@ -1619,6 +1712,11 @@ def execute_run(cfg: dict, cfg_path: Path, cfg_raw: bytes, workspace: Path,
         if not valid:
             raise RunnerError(
                 f"run {run_id} skip validation failed: {problems[:4]}")
+        recorded_seed_scan_sha = rec["run"].get("seed_scan_sha256")
+        if recorded_seed_scan_sha != seed_scan_sha:
+            raise RunnerError(
+                f"run {run_id} seed_scan_sha256 mismatch: "
+                f"{recorded_seed_scan_sha} != {seed_scan_sha}")
         log(f"run {run_id} SKIP complete valid artifacts", logfile)
         return {"action": "skip", "run_id": run_id,
                 "eval_loss": rec["run"].get("eval_loss"),
@@ -1644,10 +1742,9 @@ def execute_run(cfg: dict, cfg_path: Path, cfg_raw: bytes, workspace: Path,
     slices_dir = Path(artifacts_root) / "slices"
     wall0 = time.time()
     peak_memory_mib = None
-    if action in ("fresh", "resume"):
-        resume = action == "resume"
+    if action == "fresh":
         cmd = build_train_cmd(
-            workspace, cfg, arm, seed, corpus_abs, ckpt_dir, resume=resume)
+            workspace, cfg, arm, seed, corpus_abs, ckpt_dir, resume=False)
         log(f"run {run_id} train start action={action} "
             f"cmd={' '.join(cmd)}", logfile)
         mem_sampler = GpuMemorySampler().start()
@@ -1928,12 +2025,14 @@ def main(argv=None) -> int:
     pf = preflight(cfg, cfg_path, workspace, raw_bytes)
     if not pf["ok"]:
         return fail("preflight", "; ".join(pf["problems"][:12]))
+    try:
+        seed_scan, seed_scan_sha = resolve_seed_scan_artifact(
+            artifacts_root, pf["seed_scan"], logfile)
+    except Exception as exc:  # noqa: BLE001
+        return fail("seed_scan", str(exc))
     # Require CUDA for the actual pilot.
     if not pf.get("cuda_available"):
         return fail("cuda", "CUDA is required for the Stage0 local pilot")
-    seed_scan = pf["seed_scan"]
-    atomic_write_json(artifacts_root / "seed_scan.json", seed_scan)
-    seed_scan_sha = sha256_file(artifacts_root / "seed_scan.json")
     write_status(status_path, state="corpus", stage="corpus",
                  completed_runs=[], failed={}, run_index=0,
                  total_runs=schema.EXPECTED_RUNS, error=None)

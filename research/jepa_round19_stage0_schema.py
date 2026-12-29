@@ -21,13 +21,13 @@ EXPECTED_STAGE = "stage0_local_pilot"
 EXPECTED_NAME = "jepa_round19_stage0_p15_local_20261229"
 EXPECTED_CONFIG_PATH = "research/jepa_round19_stage0_config.json"
 EXPECTED_CONFIG_SHA256 = (
-    "4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543"
+    "a418e3562fcd92595b3f6cf29fcee9f76f25cefa7345f5e93347a765b608c1a1"
 )
 EXPECTED_CONFIG_SHA256_LF = (
-    "4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543"
+    "a418e3562fcd92595b3f6cf29fcee9f76f25cefa7345f5e93347a765b608c1a1"
 )
 EXPECTED_CONFIG_CANONICAL_SHA256 = (
-    "43a683586dddb18008881b4ba1346e7d828730578c673eadf6dacc1160070973"
+    "9e0ede2c8213df6d45970966e7e6bbc891dc2caea97c6b9026baebb60d5fad8b"
 )
 EXPECTED_SLICE_MANIFEST_PATH = (
     "research/jepa_newdirection_slices_manifest.json"
@@ -963,18 +963,35 @@ def validate_seed_scan(scan: dict) -> list[str]:
         problems.append("seed scan schema mismatch")
     if scan.get("harness") != EXPECTED_HARNESS:
         problems.append("seed scan harness mismatch")
+    if not isinstance(scan.get("created_utc"), str) or \
+            not scan.get("created_utc"):
+        problems.append("seed scan created_utc missing")
     if scan.get("ok") is not True:
         problems.append("seed scan ok is not true")
     if scan.get("required_seeds") != list(EXPECTED_SEEDS):
         problems.append("seed scan required_seeds mismatch")
     if scan.get("reserved_stage1_seeds") != list(RESERVED_STAGE1_SEEDS):
         problems.append("seed scan reserved_stage1_seeds mismatch")
+    expected_tokens = [
+        str(s) for s in list(EXPECTED_SEEDS) + list(RESERVED_STAGE1_SEEDS)]
+    if scan.get("scanned_tokens") != expected_tokens:
+        problems.append("seed scan scanned_tokens mismatch")
+    if scan.get("errors") != []:
+        problems.append("seed scan errors not empty")
     forbidden_hits = scan.get("forbidden_hits")
     if not isinstance(forbidden_hits, list):
         problems.append("seed scan forbidden_hits missing")
     elif forbidden_hits:
         problems.append(
             f"seed scan has {len(forbidden_hits)} forbidden hits")
+    allow_hits = scan.get("allowlisted_hits")
+    if not isinstance(allow_hits, list):
+        problems.append("seed scan allowlisted_hits missing")
+    allow_count = scan.get("allowlisted_hit_count")
+    if not strict_int(allow_count) or allow_count < 0:
+        problems.append("seed scan allowlisted_hit_count invalid")
+    elif isinstance(allow_hits, list) and allow_count < len(allow_hits):
+        problems.append("seed scan allowlisted_hit_count below hits list")
     coverage = scan.get("coverage")
     if not isinstance(coverage, dict):
         problems.append("seed scan coverage missing")
@@ -985,15 +1002,22 @@ def validate_seed_scan(scan: dict) -> list[str]:
             problems.append("seed scan did not scan all worktrees")
         if coverage.get("git_history_checked") is not True:
             problems.append("seed scan did not check git history")
+        if coverage.get("temp_top_level_scanned") is not True:
+            problems.append("seed scan did not scan temp top level")
         wt = coverage.get("worktrees_scanned")
         if not strict_int(wt) or wt < 1:
             problems.append("seed scan worktrees_scanned invalid")
     allow = scan.get("allowlist_paths")
     if allow != SEED_FRESHNESS_SPEC["allowlist_paths"]:
         problems.append("seed scan allowlist mismatch")
-    if not is_hex64(scan.get("scanned_roots_sha256", None)) and \
-            not isinstance(scan.get("scanned_roots"), list):
-        problems.append("seed scan roots missing")
+    roots = scan.get("scanned_roots")
+    roots_hash = scan.get("scanned_roots_sha256")
+    if not isinstance(roots, list) or not roots or \
+            not all(isinstance(r, str) and r for r in roots):
+        problems.append("seed scan scanned_roots invalid")
+    elif not is_hex64(roots_hash) or \
+            roots_hash != canonical_json_sha256(roots):
+        problems.append("seed scan scanned_roots_sha256 mismatch")
     return problems
 
 
