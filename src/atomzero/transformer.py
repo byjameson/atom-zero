@@ -721,7 +721,8 @@ class TransformerLM(nn.Module):
             h = h + self.pos(pos)[None, :, :]
         return h
 
-    def forward(self, x):
+    def _forward_hidden(self, x):
+        """Shared trunk computation; returns the final normalized hidden."""
         b, t = x.shape
         h = self.embed(x)
         cos_sin = (self.rope_tables(t, x.device, h.dtype)
@@ -745,7 +746,21 @@ class TransformerLM(nn.Module):
             if (self.use_unet_skips and self.skip_weights is not None
                     and idx < pairs):
                 encoder_cache[idx] = h
-        return self.apply_logit_softcap(self.head(self.ln(h)))
+        return self.ln(h)
+
+    def forward(self, x):
+        return self.apply_logit_softcap(self.head(self._forward_hidden(x)))
+
+    def forward_with_hidden(self, x):
+        """Return ``(logits, h_final_pre_head)`` sharing ``forward`` math.
+
+        ``h_final_pre_head`` is the final normalized hidden state
+        ``model.ln(trunk(x))`` fed to the tied LM head; ``logits`` are
+        bit-identical to ``forward(x)``.  No parameters or state_dict keys
+        are added.
+        """
+        h_final = self._forward_hidden(x)
+        return self.apply_logit_softcap(self.head(h_final)), h_final
 
 
 def transformer_from_config(config: dict) -> TransformerLM:

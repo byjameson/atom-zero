@@ -27,6 +27,19 @@ import torch
 import torch.distributed as dist
 import torch.utils.checkpoint
 
+from atomzero.jepa_lm import (
+    END_ID,
+    JEPA_HEAD_SEED_OFFSET,
+    SIGREG_DIRECTIONS,
+    SIGREG_DIRECTION_SEED,
+    SIGREG_KNOTS,
+    SIGREG_T_MAX,
+    count_head_params,
+    hash_state_dict,
+    head_param_count,
+    lm_latent_loss,
+    build_latent_head,
+)
 from atomzero.muon import build_optimizer
 from atomzero.transformer import GatedDeltaNetBlock, TransformerLM, resolve_layer_schedule
 
@@ -37,6 +50,23 @@ ADAMW_EPS = 1e-8
 ADAMW_WEIGHT_DECAY = 0.1
 DEFAULT_MUON_WD = 0.1
 
+# LM-Latent-JEPA (Round19) additive, default-off trainer flags.
+JEPA_MODES = ("none", "nextlat", "nextlat_sigreg", "perm", "sigreg_only")
+JEPA_MODE_TO_VARIANT = {
+    "nextlat": "latent_dyn",
+    "nextlat_sigreg": "latent_dyn_sigreg",
+    "perm": "latent_perm",
+    "sigreg_only": "sigreg_only",
+}
+JEPA_LATENT_MODES = ("nextlat", "nextlat_sigreg", "perm")
+JEPA_ALLOWED_WEIGHTS = (0.25, 0.5, 1.0)
+JEPA_DEFAULT_WEIGHT = 1.0
+JEPA_DEFAULT_SIGREG_WEIGHT = 0.1
+JEPA_ALLOWED_SIGREG_WEIGHTS = (0.1,)
+JEPA_HEAD_LR = 6e-4
+JEPA_HEAD_GRAD_CLIP = 1.0
+JEPA_SCHEMA = "atomzero.jepa_lm.config.v1"
+
 
 def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     if step < warmup:
@@ -44,6 +74,194 @@ def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     progress = (step - warmup) / max(1, total - warmup)
     progress = min(1.0, max(0.0, progress))
     return base * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
+
+
+def _finite_float_arg(value, name: str) -> float:
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(float(value))):
+        raise ValueError(f"{name} must be a finite number")
+    return float(value)
+
+
+def resolve_jepa_config(args) -> dict:
+    """Validate additive JEPA CLI flags fail-closed and return frozen config.
+
+    Default-off contract: ``--jepa-mode none`` requires every other JEPA flag
+    to stay at its default value and produces no head/optimizer/RNG use.
+    Forbidden combinations raise ``ValueError`` (the CLI converts this into a
+    fail-closed ``SystemExit`` before loading data or creating a model).
+    """
+    mode = str(getattr(args, "jepa_mode", "none"))
+    if mode not in JEPA_MODES:
+        raise ValueError(f"unknown --jepa-mode {mode!r}")
+    weight = _finite_float_arg(getattr(args, "jepa_weight", 1.0),
+                               "--jepa-weight")
+    beta = _finite_float_arg(getattr(args, "jepa_sigreg_weight", 0.1),
+                             "--jepa-sigreg-weight")
+    hidden_arg = getattr(args, "jepa_hidden", 0)
+    if isinstance(hidden_arg, bool) or not isinstance(hidden_arg, int):
+        raise ValueError("--jepa-hidden must be an integer")
+    if hidden_arg < 0:
+        raise ValueError("--jepa-hidden must be >= 0")
+    dim = int(getattr(args, "dim"))
+    seed = int(getattr(args, "seed"))
+    warmup = int(getattr(args, "warmup", 0))
+    ddp = bool(getattr(args, "ddp", False))
+
+    if mode == "none":
+        if weight != JEPA_DEFAULT_WEIGHT:
+            raise ValueError(
+                "--jepa-mode none requires --jepa-weight 1.0")
+        if hidden_arg != 0:
+            raise ValueError(
+                "--jepa-mode none requires --jepa-hidden 0")
+        if beta != JEPA_DEFAULT_SIGREG_WEIGHT:
+            raise ValueError(
+                "--jepa-mode none requires --jepa-sigreg-weight 0.1")
+        return {
+            "schema": JEPA_SCHEMA,
+            "mode": "none",
+            "variant": "base",
+            "jepa_weight": weight,
+            "jepa_weight_applies": False,
+            "sigreg_weight": beta,
+            "sigreg_applies": False,
+            "head_enabled": False,
+            "head": None,
+            "head_init_seed": None,
+            "sigreg": None,
+            "eos_id": END_ID,
+        }
+
+    if ddp:
+        raise ValueError(
+            "--jepa-mode other than none is not supported with --ddp")
+    if mode == "sigreg_only":
+        if weight != JEPA_DEFAULT_WEIGHT:
+            raise ValueError(
+                "--jepa-mode sigreg_only requires --jepa-weight 1.0 "
+                "(latent weight does not apply)")
+        if hidden_arg != 0:
+            raise ValueError(
+                "--jepa-mode sigreg_only requires --jepa-hidden 0 (no head)")
+        if beta not in JEPA_ALLOWED_SIGREG_WEIGHTS:
+            raise ValueError(
+                "--jepa-sigreg-weight must be exactly 0.1 for sigreg_only")
+        head_enabled = False
+        resolved_hidden = 0
+    else:
+        if weight not in JEPA_ALLOWED_WEIGHTS:
+            raise ValueError(
+                "--jepa-weight must be one of 0.25, 0.5, 1.0")
+        if mode in ("nextlat", "perm"):
+            if beta != JEPA_DEFAULT_SIGREG_WEIGHT:
+                raise ValueError(
+                    "--jepa-sigreg-weight only applies to nextlat_sigreg "
+                    "and sigreg_only; keep the default 0.1 for "
+                    f"{mode}")
+        elif mode == "nextlat_sigreg":
+            if beta not in JEPA_ALLOWED_SIGREG_WEIGHTS:
+                raise ValueError(
+                    "--jepa-sigreg-weight must be exactly 0.1 for "
+                    "nextlat_sigreg")
+        head_enabled = True
+        if hidden_arg == 0:
+            if dim % 4 != 0:
+                raise ValueError(
+                    "--jepa-hidden 0 (d/4) requires dim divisible by 4")
+            resolved_hidden = dim // 4
+        else:
+            resolved_hidden = hidden_arg
+        if resolved_hidden < 1:
+            raise ValueError("resolved --jepa-hidden must be >= 1")
+
+    variant = JEPA_MODE_TO_VARIANT[mode]
+    latent_applies = mode in JEPA_LATENT_MODES
+    sigreg_applies = mode in ("nextlat_sigreg", "sigreg_only")
+    head_params = (head_param_count(dim, resolved_hidden)
+                   if head_enabled else 0)
+    head_init_seed = (seed + JEPA_HEAD_SEED_OFFSET
+                      if head_enabled else None)
+    if latent_applies:
+        if mode == "nextlat_sigreg":
+            objective = ("CE + lambda_latent * L_latent + beta * "
+                         "SIGReg(pred_valid)")
+        elif mode == "perm":
+            objective = ("CE + lambda_latent * L_latent (permuted batch-row "
+                         "target)")
+        else:
+            objective = "CE + lambda_latent * L_latent"
+    else:
+        objective = "CE + beta * SIGReg(h_valid)"
+    head_opt = None
+    if head_enabled:
+        head_opt = {
+            "name": "AdamW",
+            "lr": float(JEPA_HEAD_LR),
+            "betas": [float(b) for b in ADAMW_BETAS],
+            "eps": float(ADAMW_EPS),
+            "weight_decay": float(ADAMW_WEIGHT_DECAY),
+            "schedule": ("lr_at(step,total_steps,6e-4,warmup): same "
+                         "warmup+cosine shape as trunk"),
+            "warmup": warmup,
+            "param_count": int(head_params),
+            "group_count": 1,
+            "excluded_from_muon": True,
+            "grad_clip_norm": float(JEPA_HEAD_GRAD_CLIP),
+            "head_params_excluded_from_trunk_optimizer": True,
+        }
+    sigreg_cfg = None
+    if sigreg_applies:
+        sigreg_cfg = {
+            "function": "atomzero.jepa.sigreg",
+            "directions": int(SIGREG_DIRECTIONS),
+            "direction_seed": int(SIGREG_DIRECTION_SEED),
+            "knots": int(SIGREG_KNOTS),
+            "t_max": float(SIGREG_T_MAX),
+            "input": ("pred_valid" if mode == "nextlat_sigreg"
+                      else "h_valid"),
+        }
+    return {
+        "schema": JEPA_SCHEMA,
+        "mode": mode,
+        "variant": variant,
+        "jepa_weight": weight,
+        "jepa_weight_applies": bool(latent_applies),
+        "sigreg_weight": beta,
+        "sigreg_applies": bool(sigreg_applies),
+        "head_enabled": bool(head_enabled),
+        "head": ({"dim": dim, "hidden": resolved_hidden,
+                  "params": int(head_params)}
+                 if head_enabled else None),
+        "head_init_seed": head_init_seed,
+        "head_init": ("normal(0,0.02) Linear weights, zero bias, LayerNorm "
+                      "affine weight=1/bias=0; separate torch.Generator; "
+                      "global RNG preserved"),
+        "head_optimizer": head_opt,
+        "sigreg": sigreg_cfg,
+        "eos_id": int(END_ID),
+        "valid_mask": ("exclude t == T-1 and transitions where current or "
+                       "next token == END_ID(2)"),
+        "sigreg_only_valid_mask": (
+            "h_t at valid transition positions (t<T-1, current!=EOS, "
+            "next!=EOS) flattened (N_valid, d)"
+            if mode == "sigreg_only" else None),
+        "perm_target": ("h_{t+1} of batch row (b+1)%B; valid mask from row b"
+                        if mode == "perm" else None),
+        "stop_gradient": True,
+        "objective": objective,
+    }
+
+
+def jepa_config_mismatch(saved, current: dict) -> list[str]:
+    """Return differing JEPA config keys (exact fail-closed resume check)."""
+    if not isinstance(saved, dict):
+        return ["jepa_config"]
+    bad = []
+    for key in sorted(set(saved) | set(current)):
+        if key not in saved or key not in current or saved[key] != current[key]:
+            bad.append(f"jepa_config.{key}")
+    return bad
 
 
 def _ttt_kwargs(args) -> dict:
@@ -349,6 +567,54 @@ def forward_checkpointed(model, x):
     return model.apply_logit_softcap(model.head(model.ln(h)))
 
 
+def forward_checkpointed_with_hidden(model, x):
+    """Checkpointed forward returning ``(logits, h_final_pre_head)``.
+
+    Mirrors ``forward_checkpointed``/``TransformerLM.forward_with_hidden``
+    exactly when JEPA modes are active; baseline mode ``none`` never calls
+    this helper.
+    """
+    b, t = x.shape
+    if (not getattr(model, "uses_modern_block", False)
+            and not getattr(model, "uses_speedrun_tricks", False)
+            and not getattr(model, "uses_hybrid", False)):
+        pos = torch.arange(t, device=x.device)
+        h = model.tok(x) + model.pos(pos)[None, :, :]
+        mask = torch.triu(
+            torch.full((t, t), float("-inf"), device=x.device), diagonal=1)
+        for block in model.blocks:
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, use_reentrant=False)
+        h_final = model.ln(h)
+        return model.apply_logit_softcap(model.head(h_final)), h_final
+    h = model.embed(x)
+    cos_sin = (model.rope_tables(t, x.device, h.dtype)
+               if model.rope else None)
+    mask = model.attention_mask(t, x.device, h.dtype)
+    pairs = len(model.blocks) // 2
+    encoder_cache = {}
+    v_first = None
+    for idx, block in enumerate(model.blocks):
+        if (model.use_unet_skips and model.skip_weights is not None
+                and idx >= len(model.blocks) - pairs):
+            pair = len(model.blocks) - 1 - idx
+            h = h + model.skip_weights[pair] * encoder_cache[pair]
+        if isinstance(block, GatedDeltaNetBlock):
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, use_reentrant=False)
+        elif model.value_residual:
+            h, v_first = torch.utils.checkpoint.checkpoint(
+                block, h, mask, cos_sin, v_first, use_reentrant=False)
+        else:
+            h = torch.utils.checkpoint.checkpoint(
+                block, h, mask, cos_sin, use_reentrant=False)
+        if (model.use_unet_skips and model.skip_weights is not None
+                and idx < pairs):
+            encoder_cache[idx] = h
+    h_final = model.ln(h)
+    return model.apply_logit_softcap(model.head(h_final)), h_final
+
+
 def architecture_mismatch(saved: dict, current: dict) -> list[str]:
     """Return architecture fields that differ between saved/current configs.
 
@@ -527,7 +793,8 @@ def val_loss(model, data, starts, seq: int, device, limit: int = 16,
             ids = np.asarray(data[start:start + seq + 1], dtype=np.int64)
             x = torch.from_numpy(ids[:-1]).unsqueeze(0).to(device)
             y = torch.from_numpy(ids[1:]).unsqueeze(0).to(device)
-            with torch.amp.autocast("cuda", dtype=torch.float16):
+            with torch.amp.autocast(device.type, dtype=torch.float16,
+                                    enabled=(device.type == "cuda")):
                 logits = (forward_checkpointed(model, x) if use_checkpoint
                           else model(x))
                 loss = torch.nn.functional.cross_entropy(
@@ -692,6 +959,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--total-steps", type=int, default=0,
                         help="override the total schedule length (0 = steps or "
                              "the resumed checkpoint value)")
+    parser.add_argument("--device", choices=("auto", "cuda", "cpu"),
+                        default="auto",
+                        help="device selection: auto/cuda require CUDA as "
+                             "before; cpu is an additive contract-test path")
+    parser.add_argument("--jepa-mode", choices=JEPA_MODES, default="none",
+                        help="LM-Latent-JEPA training-only objective (default "
+                             "none = bit-identical baseline)")
+    parser.add_argument("--jepa-weight", type=float, default=1.0,
+                        help="lambda_latent multiplier for latent modes; "
+                             "guard allows exactly {0.25, 0.5, 1.0} "
+                             "(default 1.0)")
+    parser.add_argument("--jepa-hidden", type=int, default=0,
+                        help="LatentDynamicsHead hidden width; 0 uses d/4 "
+                             "(default 0)")
+    parser.add_argument("--jepa-sigreg-weight", type=float, default=0.1,
+                        help="SIGReg beta for nextlat_sigreg/sigreg_only "
+                             "(default and frozen allowed value 0.1)")
     return parser
 
 
@@ -709,16 +993,26 @@ def main() -> int:
             raise SystemExit("--muon-lr must be > 0")
         if args.muon_wd is not None and args.muon_wd < 0:
             raise SystemExit("--muon-wd must be >= 0")
+    try:
+        jepa_cfg = resolve_jepa_config(args)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    jepa_mode = jepa_cfg["mode"]
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
     if len(data) < args.seq + 1:
         raise SystemExit("corpus is shorter than one sequence")
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if device.type != "cuda":
-        raise SystemExit("this trainer expects CUDA")
+    if args.device == "cpu":
+        device = torch.device("cpu")
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if device.type != "cuda":
+            raise SystemExit("this trainer expects CUDA")
     ddp = bool(args.ddp)
     if ddp:
+        if device.type != "cuda":
+            raise SystemExit("--ddp requires CUDA")
         rank = int(os.environ.get("RANK", "0"))
         world = int(os.environ.get("WORLD_SIZE", "1"))
         local_rank = int(os.environ.get("LOCAL_RANK", "0"))
@@ -815,6 +1109,25 @@ def main() -> int:
                 + ", ".join(mismatch)
                 + "; pass the same architecture flags as the checkpoint")
     params = sum(p.numel() for p in model.parameters())
+    trunk_params = int(params)
+    head = None
+    head_optimizer = None
+    if jepa_cfg["head_enabled"]:
+        head = build_latent_head(
+            args.dim, int(jepa_cfg["head"]["hidden"]), model.tok,
+            int(jepa_cfg["head_init_seed"])).to(device)
+        head_optimizer = torch.optim.AdamW(
+            head.parameters(), lr=JEPA_HEAD_LR, betas=ADAMW_BETAS,
+            eps=ADAMW_EPS, weight_decay=ADAMW_WEIGHT_DECAY)
+    head_params = count_head_params(head) if head is not None else 0
+    total_trainable_params = int(trunk_params + head_params)
+    if jepa_mode != "none" and head is not None:
+        if head_params != int(jepa_cfg["head"]["params"]):
+            raise SystemExit(
+                f"JEPA head parameter count {head_params} != expected "
+                f"{jepa_cfg['head']['params']}")
+    initial_trunk_hash = (hash_state_dict(model.state_dict())
+                          if jepa_mode != "none" else None)
     optimizer = build_optimizer(
         model, args.optimizer, lr=args.lr, betas=ADAMW_BETAS,
         eps=ADAMW_EPS, weight_decay=ADAMW_WEIGHT_DECAY,
@@ -822,7 +1135,7 @@ def main() -> int:
         muon_ns_steps=args.muon_ns_steps,
         muon_nesterov=not args.muon_no_nesterov,
         muon_weight_decay=args.muon_wd, muon_scale=args.muon_scale)
-    scaler = torch.amp.GradScaler("cuda", enabled=True)
+    scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
     start_step = 0
     total_steps = args.steps
     seen = 0
@@ -833,6 +1146,8 @@ def main() -> int:
         except RuntimeError as exc:
             raise SystemExit(
                 f"--init state_dict mismatch for {init_path}: {exc}") from exc
+        if jepa_mode != "none":
+            initial_trunk_hash = hash_state_dict(model.state_dict())
         print(json.dumps({"initialized": str(init_path),
                           "source_step": checkpoint.get("step"),
                           "source_tokens": checkpoint.get("seen")}), flush=True)
@@ -841,6 +1156,54 @@ def main() -> int:
         check_resume_architecture(
             checkpoint.get("config", {}), model.config_dict())
         check_resume_optimizer(checkpoint, args.optimizer, args=args)
+        saved_jepa = checkpoint.get("jepa_config")
+        if jepa_mode == "none":
+            if (isinstance(saved_jepa, dict)
+                    and saved_jepa.get("mode") not in (None, "none")):
+                raise SystemExit(
+                    "cannot resume a JEPA checkpoint with --jepa-mode none: "
+                    f"checkpoint mode={saved_jepa.get('mode')!r}")
+        else:
+            if not isinstance(saved_jepa, dict):
+                raise SystemExit(
+                    "cannot resume with JEPA mode: checkpoint has no "
+                    "jepa_config (baseline checkpoint); pass "
+                    "--jepa-mode none or start fresh")
+            mismatch_jepa = jepa_config_mismatch(saved_jepa, jepa_cfg)
+            if mismatch_jepa:
+                raise SystemExit(
+                    "resume JEPA config mismatch for: "
+                    + ", ".join(mismatch_jepa)
+                    + "; pass the same --jepa-mode/--jepa-weight/"
+                      "--jepa-hidden/--jepa-sigreg-weight/--seed/--dim flags")
+            if head is not None:
+                saved_head = checkpoint.get("jepa_head")
+                if not isinstance(saved_head, dict):
+                    raise SystemExit(
+                        "resume JEPA checkpoint missing jepa_head state")
+                try:
+                    head.load_state_dict(saved_head, strict=True)
+                except RuntimeError as exc:
+                    raise SystemExit(
+                        f"resume jepa_head state mismatch: {exc}") from exc
+                saved_head_opt = checkpoint.get("jepa_head_optimizer")
+                if not isinstance(saved_head_opt, dict):
+                    raise SystemExit(
+                        "resume JEPA checkpoint missing jepa_head_optimizer")
+                try:
+                    head_optimizer.load_state_dict(saved_head_opt)
+                except (RuntimeError, ValueError, KeyError) as exc:
+                    raise SystemExit(
+                        f"resume jepa_head_optimizer mismatch: {exc}")
+            elif checkpoint.get("jepa_head") is not None:
+                raise SystemExit(
+                    "resume JEPA checkpoint has jepa_head but current mode "
+                    "has no head")
+            saved_initial = checkpoint.get("initial_trunk_hash")
+            if not isinstance(saved_initial, str) or len(saved_initial) != 64:
+                raise SystemExit(
+                    "resume JEPA checkpoint missing valid initial_trunk_hash")
+            initial_trunk_hash = saved_initial
         model.load_state_dict(checkpoint["state"])
         if checkpoint.get("optimizer"):
             optimizer.load_state_dict(checkpoint["optimizer"])
@@ -893,6 +1256,15 @@ def main() -> int:
                       "optimizer": meta["optimizer_name"]}
         if meta["optimizer_config"]:
             run_config.update(meta["optimizer_config"])
+        if jepa_mode != "none":
+            run_config.update({
+                "jepa_mode": jepa_mode,
+                "jepa_config": jepa_cfg,
+                "trunk_params": trunk_params,
+                "head_params": head_params,
+                "total_trainable_params": total_trainable_params,
+                "head_optimizer": jepa_cfg["head_optimizer"],
+            })
         print(json.dumps(run_config), flush=True)
 
     def sample():
@@ -926,7 +1298,7 @@ def main() -> int:
             meta = optimizer_metadata(args)
             saved_optimizer_config = checkpoint_optimizer_config(
                 args, optimizer)
-            atomic_save(out / "model.pt", {
+            payload = {
                 "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
@@ -939,7 +1311,60 @@ def main() -> int:
                 "samplers": sampler_states,
                 "torch_rng": torch.get_rng_state(),
                 "torch_rngs": rng_states,
-            })
+            }
+            if jepa_mode != "none":
+                final_trunk_hash = hash_state_dict(model.state_dict())
+                trunk_group_meta = {
+                    "optimizer": args.optimizer,
+                    "param_count": trunk_params,
+                    "group_count": len(optimizer.param_groups),
+                    "muon_group_count": sum(
+                        1 for g in optimizer.param_groups
+                        if g.get("use_muon")),
+                    "adamw_group_count": sum(
+                        1 for g in optimizer.param_groups
+                        if not g.get("use_muon")),
+                    "base_lr": float(args.lr),
+                    "muon_lr": (float(args.muon_lr)
+                                if args.optimizer == "muon" else None),
+                    "schedule": "lr_at(step,total_steps,base,warmup) cosine",
+                    "warmup": int(args.warmup),
+                }
+                head_group_meta = None
+                if head_optimizer is not None:
+                    head_group_meta = {
+                        "optimizer": "AdamW",
+                        "param_count": int(head_params),
+                        "group_count": len(head_optimizer.param_groups),
+                        "base_lr": float(JEPA_HEAD_LR),
+                        "betas": [float(b) for b in ADAMW_BETAS],
+                        "eps": float(ADAMW_EPS),
+                        "weight_decay": float(ADAMW_WEIGHT_DECAY),
+                        "schedule": ("lr_at(step,total_steps,6e-4,warmup) "
+                                     "same warmup+cosine shape as trunk"),
+                        "warmup": int(args.warmup),
+                        "excluded_from_muon": True,
+                        "grad_clip_norm": float(JEPA_HEAD_GRAD_CLIP),
+                    }
+                payload.update({
+                    "jepa_head": (head.state_dict()
+                                  if head is not None else None),
+                    "jepa_config": jepa_cfg,
+                    "jepa_head_optimizer": (
+                        head_optimizer.state_dict()
+                        if head_optimizer is not None else None),
+                    "trunk_params": trunk_params,
+                    "head_params": head_params,
+                    "total_trainable_params": total_trainable_params,
+                    "initial_trunk_hash": initial_trunk_hash,
+                    "final_trunk_hash": final_trunk_hash,
+                    "jepa_optimizer_groups": {
+                        "trunk": trunk_group_meta,
+                        "head": head_group_meta,
+                        "head_params_excluded_from_muon": True,
+                    },
+                })
+            atomic_save(out / "model.pt", payload)
             if args.hf_ckpt_repo:
                 try:
                     hf_upload_checkpoint(out, args.hf_ckpt_repo, step)
@@ -964,17 +1389,72 @@ def main() -> int:
         else:
             for group in optimizer.param_groups:
                 group["lr"] = lr
+        head_lr = None
+        if head_optimizer is not None:
+            head_lr = lr_at(step, total_steps, JEPA_HEAD_LR, args.warmup)
+            for group in head_optimizer.param_groups:
+                group["lr"] = head_lr
         optimizer.zero_grad(set_to_none=True)
+        if head_optimizer is not None:
+            head_optimizer.zero_grad(set_to_none=True)
         total_loss = 0.0
+        if jepa_mode != "none":
+            total_ce = 0.0
+            total_aux = 0.0
+            total_latent = 0.0
+            total_sigreg = 0.0
+            total_copy = 0.0
+            total_gain = 0.0
+            total_valid = 0
         for _ in range(args.grad_accum):
             x, y = sample()
-            with torch.amp.autocast("cuda", dtype=torch.float16):
-                logits = (forward_checkpointed(model, x) if use_checkpoint
-                          else model(x))
-                loss = torch.nn.functional.cross_entropy(
-                    logits.reshape(-1, logits.size(-1)), y.reshape(-1))
-            scaler.scale(loss / args.grad_accum).backward()
-            total_loss += float(loss.detach())
+            if jepa_mode == "none":
+                with torch.amp.autocast(
+                        device.type, dtype=torch.float16,
+                        enabled=(device.type == "cuda")):
+                    logits = (forward_checkpointed(model, x)
+                              if use_checkpoint else model(x))
+                    loss = torch.nn.functional.cross_entropy(
+                        logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+                scaler.scale(loss / args.grad_accum).backward()
+                total_loss += float(loss.detach())
+            else:
+                with torch.amp.autocast(
+                        device.type, dtype=torch.float16,
+                        enabled=(device.type == "cuda")):
+                    if use_checkpoint:
+                        logits, hidden = forward_checkpointed_with_hidden(
+                            model, x)
+                    else:
+                        logits, hidden = model.forward_with_hidden(x)
+                    ce = torch.nn.functional.cross_entropy(
+                        logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+                terms = lm_latent_loss(
+                    hidden.float(), x, y, variant=jepa_cfg["variant"],
+                    head=head, eos_id=END_ID)
+                latent_part = terms["latent_loss"]
+                sigreg_part = terms["sigreg_loss"]
+                if jepa_mode in ("nextlat", "perm"):
+                    aux = jepa_cfg["jepa_weight"] * latent_part
+                elif jepa_mode == "nextlat_sigreg":
+                    aux = (jepa_cfg["jepa_weight"] * latent_part
+                           + jepa_cfg["sigreg_weight"] * sigreg_part)
+                else:  # sigreg_only
+                    aux = jepa_cfg["sigreg_weight"] * sigreg_part
+                loss = ce + aux
+                scaler.scale(loss / args.grad_accum).backward()
+                total_loss += float(loss.detach())
+                total_ce += float(ce.detach())
+                total_aux += float(aux.detach())
+                if latent_part is not None:
+                    total_latent += float(latent_part.detach())
+                if sigreg_part is not None:
+                    total_sigreg += float(sigreg_part.detach())
+                if terms["copy_loss"] is not None:
+                    total_copy += float(terms["copy_loss"])
+                if terms["prediction_gain"] is not None:
+                    total_gain += float(terms["prediction_gain"])
+                total_valid += int(terms["valid_transitions"])
             seen += args.batch * args.seq
         if ddp:
             # Average scaled gradients before unscaling so every rank sees the
@@ -999,8 +1479,15 @@ def main() -> int:
                         dist.all_reduce(param.grad, op=dist.ReduceOp.SUM)
                         param.grad.div_(world)
         scaler.unscale_(optimizer)
+        if head_optimizer is not None:
+            scaler.unscale_(head_optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if head_optimizer is not None:
+            torch.nn.utils.clip_grad_norm_(
+                head.parameters(), JEPA_HEAD_GRAD_CLIP)
         scaler.step(optimizer)
+        if head_optimizer is not None:
+            scaler.step(head_optimizer)
         scaler.update()
         do_val = bool(args.val_every) and (step + 1) % args.val_every == 0
         value = None
@@ -1026,6 +1513,27 @@ def main() -> int:
             mean_loss = float(loss_tensor)
         else:
             mean_loss = total_loss / args.grad_accum
+        if jepa_mode != "none":
+            mean_ce = total_ce / args.grad_accum
+            mean_aux = total_aux / args.grad_accum
+            mean_latent = (total_latent / args.grad_accum
+                           if jepa_cfg["jepa_weight_applies"] else None)
+            mean_sigreg = (total_sigreg / args.grad_accum
+                           if jepa_cfg["sigreg_applies"] else None)
+            mean_copy = (total_copy / args.grad_accum
+                         if jepa_cfg["jepa_weight_applies"] else None)
+            mean_gain = (total_gain / args.grad_accum
+                         if jepa_cfg["jepa_weight_applies"] else None)
+            finite_parts = [mean_loss, mean_ce, mean_aux]
+            if mean_latent is not None:
+                finite_parts.append(mean_latent)
+            if mean_sigreg is not None:
+                finite_parts.append(mean_sigreg)
+            if not all(math.isfinite(float(x)) for x in finite_parts):
+                print(json.dumps({"abort": "non_finite_train_loss",
+                                  "step": step + 1,
+                                  "loss": mean_loss}), flush=True)
+                raise SystemExit(2)
         bad_loss = torch.tensor(
             [0 if math.isfinite(mean_loss) else 1], device=device)
         if ddp:
@@ -1049,6 +1557,24 @@ def main() -> int:
             last_log_tokens = seen * world
             if value is not None:
                 row["val_loss"] = value
+            if jepa_mode != "none":
+                row.update({
+                    "ce_loss": round(mean_ce, 4),
+                    "jepa_aux_loss": round(mean_aux, 6),
+                    "latent_loss": (round(mean_latent, 6)
+                                    if mean_latent is not None else None),
+                    "sigreg_loss": (round(mean_sigreg, 6)
+                                    if mean_sigreg is not None else None),
+                    "copy_loss": (round(mean_copy, 6)
+                                  if mean_copy is not None else None),
+                    "prediction_gain": (
+                        round(mean_gain, 6)
+                        if mean_gain is not None else None),
+                    "jepa_valid_transitions": int(total_valid),
+                    "head_lr": (round(head_lr, 8)
+                                if head_lr is not None else None),
+                    "jepa_mode": jepa_mode,
+                })
             print(json.dumps(row), flush=True)
             if log is not None:
                 log.write(json.dumps(row) + "\n")
