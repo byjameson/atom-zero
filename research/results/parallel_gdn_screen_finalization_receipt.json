@@ -1,0 +1,1087 @@
+{
+  "archive": {
+    "archive_ok_utc": "2026-12-29T18:50:28Z",
+    "artifacts": {
+      "bytes": 1589527056,
+      "files": 33
+    },
+    "counts_json": {
+      "archive_date_utc": "2026-12-29",
+      "archive_ok_utc": "2026-12-29T18:50:28Z",
+      "artifacts": {
+        "bytes": 1589527056,
+        "files": 33
+      },
+      "artifacts_manifest_sha256": "2ddfe865f87c6940a33eb204607b95c5c4d572a6a1b40a129803980326da8261",
+      "harness": "parallel_gdn_residual",
+      "name": "parallel_gdn_residual_screen_63m_20261229",
+      "receipt_json_path": "research/results/parallel_gdn_screen_finalization_receipt.json",
+      "remote_root": "/atomzero-archive/2026-12-29/parallel_gdn_residual_screen",
+      "result_meta": {
+        "bytes": 1062491,
+        "files": 36
+      },
+      "round": "parallel_gdn_residual_screen_v1",
+      "source_manifest_sha256": "f68d19bfac056233ebae11f43675de4a7545fb1ebbffa7310c91151415f852f8",
+      "summary_sha256": "4b2478ba8570691801cd586f7319f369c987f1e07faa166760984047ee13e61f",
+      "total": {
+        "bytes": 1590589547,
+        "files": 69
+      }
+    },
+    "dirs": 11,
+    "final_refresh_ok_utc": "2026-12-29T20:14:02Z",
+    "no_accidental_overwrite_note": "Read-only probe before pass 1 recorded remote root absent (parent entries only prior 2026-12-29 archives; target_name_in_parent=false). Pass 1 uploaded the 33 artifact files including all three final model.pt checkpoints; pass 2 and subsequent final refresh passes uploaded/updated result_meta. Because archive_to_storage.py uploads only when remote byte size differs, same-size changed files (results doc, embedded receipt, counts JSON, remote verify script) were removed from our own /atomzero-archive/2026-12-29/parallel_gdn_residual_screen/result_meta and re-uploaded in final refresh passes (PASS3-PASS6). Final remote tree equals the stage exactly with 0 missing/extra files or dirs and 0 size/SHA-256 mismatches on two final recursive SHA-256 verification passes. Other archive date/folders were not touched.",
+    "passes": [
+      {
+        "archive_ok_utc": "2026-12-29T18:50:28Z",
+        "end": "2026-12-29T18:50:28Z",
+        "label": "PASS1_ARTIFACTS",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          }
+        ],
+        "start": "2026-12-29T18:03:39Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T18:53:23Z",
+        "end": "2026-12-29T18:53:23Z",
+        "label": "PASS2_FINAL_ARCHIVE",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1060509,
+            "files": 36,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T18:52:19Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:06:25Z",
+        "end": "2026-12-29T19:06:25Z",
+        "label": "PASS3_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1060790,
+            "files": 36,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T19:05:42Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:08:11Z",
+        "end": "2026-12-29T19:08:11Z",
+        "label": "PASS4_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1060852,
+            "files": 36,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T19:07:27Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T19:11:10Z",
+        "end": "2026-12-29T19:11:10Z",
+        "label": "PASS5_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1062045,
+            "files": 36,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T19:10:26Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T20:14:02Z",
+        "end": "2026-12-29T20:14:02Z",
+        "label": "PASS6_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 1589527056,
+            "files": 33,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1062491,
+            "files": 36,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T20:12:53Z"
+      }
+    ],
+    "probe_initial": {
+      "exists": false,
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "modernretention_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallelblock_screen",
+        "peri_norm_screen",
+        "qk_conv_screen"
+      ],
+      "remote_root": "/atomzero-archive/2026-12-29/parallel_gdn_residual_screen",
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T18:03:20Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/parallel_gdn_residual_screen",
+    "remote_verification": {
+      "pass1": {
+        "errors": [],
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1590589547,
+        "local_dirs": 11,
+        "local_files": 69,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": true,
+        "remote_bytes": 1590589547,
+        "remote_dirs": 11,
+        "remote_files": 69,
+        "remote_root": "/atomzero-archive/2026-12-29/parallel_gdn_residual_screen",
+        "sha256_mismatches": [],
+        "size_mismatches": [],
+        "ts": "2026-12-29T20:36:25Z",
+        "workers": 8
+      },
+      "pass1_json": {
+        "bytes": 428,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_remote_verify_pass1.json",
+        "sha256": "06efdf020824476a5ec698c4d501b2afa157032f3210e65dadcf7d48cb4aa5ff"
+      },
+      "pass2": {
+        "errors": [],
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1590589547,
+        "local_dirs": 11,
+        "local_files": 69,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": true,
+        "remote_bytes": 1590589547,
+        "remote_dirs": 11,
+        "remote_files": 69,
+        "remote_root": "/atomzero-archive/2026-12-29/parallel_gdn_residual_screen",
+        "sha256_mismatches": [],
+        "size_mismatches": [],
+        "ts": "2026-12-29T20:56:19Z",
+        "workers": 8
+      },
+      "pass2_json": {
+        "bytes": 428,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_remote_verify_pass2.json",
+        "sha256": "194c5899b331d511039584f52b5a76068afbad29b23ecab17476848571fbacbb"
+      }
+    },
+    "remote_verify_log": {
+      "bytes": 532,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_parallel_gdn_2026-12-29_verify.log",
+      "sha256": "ccd11f27d88b8fe1c970d1f0175656e62acb00f08e289a6d5af4fef3ec4f1adf"
+    },
+    "result_meta": {
+      "bytes": 1062491,
+      "files": 36
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from parallel_gdn_results_wt with --remote-root and no --delete-local",
+    "total": {
+      "bytes": 1590589547,
+      "files": 69
+    }
+  },
+  "discrepancies": [],
+  "gate": {
+    "candidate_params": {
+      "modern_muon_control": 63027047,
+      "pgdn_r192_all8": 63023007,
+      "pgdn_r256_all8": 63017391
+    },
+    "candidates": {
+      "r192": {
+        "arm": "pgdn_r192_all8",
+        "control_eval_loss": 2.9422305040061474,
+        "delta_vs_control_bpb": -0.0016787642399787028,
+        "delta_vs_control_nats": -0.0044784583151340485,
+        "eval_loss": 2.9377520456910133,
+        "passed": false,
+        "run_id": "pgdn_r192_all8_s20270212",
+        "threshold_nats": -0.01
+      },
+      "r256": {
+        "arm": "pgdn_r256_all8",
+        "control_eval_loss": 2.9422305040061474,
+        "delta_vs_control_bpb": -0.001316627673075832,
+        "delta_vs_control_nats": -0.0035123825073242188,
+        "eval_loss": 2.938718121498823,
+        "passed": false,
+        "run_id": "pgdn_r256_all8_s20270212",
+        "threshold_nats": -0.01
+      }
+    },
+    "capacity_match": {
+      "baseline_params": 63027047,
+      "candidate_arms": [
+        "pgdn_r192_all8",
+        "pgdn_r256_all8"
+      ],
+      "control_arm": "modern_muon_control",
+      "criterion": "Fail-closed: every arm's expected_params and actual eval.json/run.json/checkpoint params must equal the frozen exact CPU-verified count (control 8L/768/12H/ff2048 = 63,027,047; pgdn_r192_all8 R=192 3 heads ff=1838 = 63,023,007 = -4,040 / -0.006410%; pgdn_r256_all8 R=256 4 heads ff=1732 = 63,017,391 = -9,656 / -0.015320%) and lie within the frozen 0.5% capacity tolerance of control baseline_params=63,027,047. Branch parameter math per layer: 2*768*R + 5*R^2 + 15*R + 2*R*heads + 2*heads + 64 + 1 scalar gate; ff change removes 24*768*delta_ff across 8 layers. Muon does not change parameter count.",
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "pgdn_r192_all8": 63023007,
+        "pgdn_r256_all8": 63017391
+      },
+      "tolerance_pct": 0.5
+    },
+    "control_arm": "modern_muon_control",
+    "control_eval_loss": 2.9422305040061474,
+    "control_params": 63027047,
+    "gate_pass": false,
+    "gate_rule": {
+      "all_runs_required": 3,
+      "candidate_selection": "both pass -> lower screen eval loss; if |eval loss difference| <= 0.005 nats (1e-12 tolerance) choose r192; one passes -> that candidate; neither -> NO-GO",
+      "no_data_rule": "NO-DATA iff the config fails validation or any expected run is missing, extra, duplicate, corrupt, tampered or fails fail-closed schema/config/CLI/params/corpus/eval validation; NO-DATA never selects a candidate.",
+      "no_go_rule": "If neither pgdn_r192_all8 nor pgdn_r256_all8 passes the screen threshold, overall verdict is NO-GO and no Phase B confirmation pod is launched; retain the confirmed Modern+Muon control.",
+      "pass_rule": "Screen verdict CANDIDATE_SELECTED iff all 3 runs are VALID and at least one candidate has eval_loss <= control_eval_loss - 0.01 nats (threshold difference checked with 1e-12 nats float tolerance). If both pass, select the lower eval loss; if |loss difference| <= 0.005 nats (1e-12 tolerance), select r192.",
+      "screen_threshold_nats": -0.01,
+      "threshold_float_tolerance_nats": 1e-12,
+      "tie_break_choice": "r192",
+      "tie_break_threshold_nats": 0.005
+    },
+    "integrity_ok": true,
+    "n_runs_total": 3,
+    "n_runs_valid": 3,
+    "no_go_interpretation": {
+      "confirmation_configs_not_launched": [
+        "research/parallel_gdn_residual_confirm_r192_config.json",
+        "research/parallel_gdn_residual_confirm_r256_config.json"
+      ],
+      "confirmation_launched": false,
+      "confirmation_seeds_not_run": [
+        20270213,
+        20270214,
+        20270215
+      ],
+      "no_reruns": true,
+      "no_seed_changes": true,
+      "no_threshold_changes": true,
+      "no_tuning": true,
+      "promote_candidate": false,
+      "retain_confirmed_control": "modern_muon_control (confirmed Modern+Muon 8L/768/12H/ff2048, 63,027,047 params)",
+      "select_candidate": false,
+      "verdict": "NO-GO"
+    },
+    "overall": {
+      "conditions": {
+        "all_3_runs_valid": true,
+        "candidate_selected": false,
+        "config_valid": true,
+        "r192_passed": false,
+        "r256_passed": false
+      },
+      "gate_pass": false,
+      "no_claim": "Single-seed screen only: a candidate selection promotes only the selected candidate to the pre-frozen Phase B 3-seed paired confirmation and is not a release, capability, ASI/RSI or Terminal-Bench claim; it is not a confirmation of any candidate.",
+      "no_data_runs": [],
+      "selected_arm": null,
+      "selected_candidate": null,
+      "selection_reason": "neither r192 nor r256 reached the -0.01 nats screen threshold versus control",
+      "tie_break_applied": false,
+      "verdict": "NO-GO"
+    },
+    "per_arm": [
+      {
+        "arm": "modern_muon_control",
+        "bpb": 1.1029043944004109,
+        "capacity_matched": true,
+        "delta_vs_control_bpb": 0.0,
+        "delta_vs_control_nats": 0.0,
+        "eval_loss": 2.9422305040061474,
+        "params": 63027047,
+        "params_expected": 63027047,
+        "passed": null,
+        "peak_memory_mib": 9108.0,
+        "ppl": 18.958085272807466,
+        "role": "control (confirmed Modern+Muon 63M, ff=2048, parallel_gdn off)",
+        "run_id": "modern_muon_control_s20270212",
+        "seed": 20270212,
+        "status": "VALID",
+        "tok_s": 165624.0400778371,
+        "train_wall_seconds": 2415.3
+      },
+      {
+        "arm": "pgdn_r192_all8",
+        "bpb": 1.1012256301604322,
+        "capacity_matched": true,
+        "delta_vs_control_bpb": -0.0016787642399787028,
+        "delta_vs_control_nats": -0.0044784583151340485,
+        "eval_loss": 2.9377520456910133,
+        "params": 63023007,
+        "params_expected": 63023007,
+        "passed": false,
+        "peak_memory_mib": 11524.0,
+        "ppl": 18.873372111946313,
+        "role": "candidate (--parallel-gdn --parallel-gdn-dim 192, ff=1838, -4,040 params)",
+        "run_id": "pgdn_r192_all8_s20270212",
+        "seed": 20270212,
+        "status": "VALID",
+        "tok_s": 104188.49954421149,
+        "train_wall_seconds": 3839.5
+      },
+      {
+        "arm": "pgdn_r256_all8",
+        "bpb": 1.101587766727335,
+        "capacity_matched": true,
+        "delta_vs_control_bpb": -0.001316627673075832,
+        "delta_vs_control_nats": -0.0035123825073242188,
+        "eval_loss": 2.938718121498823,
+        "params": 63017391,
+        "params_expected": 63017391,
+        "passed": false,
+        "peak_memory_mib": 12084.0,
+        "ppl": 18.89161403027468,
+        "role": "candidate (--parallel-gdn --parallel-gdn-dim 256, ff=1732, -9,656 params)",
+        "run_id": "pgdn_r256_all8_s20270212",
+        "seed": 20270212,
+        "status": "VALID",
+        "tok_s": 99268.38652042285,
+        "train_wall_seconds": 4029.8
+      }
+    ],
+    "problems": [],
+    "selected_arm": null,
+    "selected_candidate": null,
+    "selection_reason": "neither r192 nor r256 reached the -0.01 nats screen threshold versus control",
+    "sources_and_pins": {
+      "arm_source_files": [
+        "research/__init__.py",
+        "research/adapter_runtime.py",
+        "research/eval_pretrain.py",
+        "research/train_dense_lm.py",
+        "src/atomzero/__init__.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/lora.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+      "bundle_tar_sha256": "d0b3d08f69f488122b29b7e05ef16c29e424e9bda2e58fe2f84e9ef0dd33c8b5",
+      "config_sha256_lf": {
+        "confirmation_r192": "85793fa3631cfb3cbf33cab81d25e1a56f459733eb971c4436002a3de840108f",
+        "confirmation_r256": "65e5a9b72212aa9258219dbc7ddf771bdbbc3f4a54d7f231d52c69d1ab13bf9e",
+        "screen": "8e417ca7094c928735992d81eb183d05b0bb17db0e84db82f0b900a24fedbab8",
+        "umbrella": "22d8cd1980c33fa015c7bb739a453977d8fddb890520d22eea0c8b8049facb97"
+      },
+      "feature_source_commit": "96ebbd8f18d8577da7a19df3524825fa6c03d253",
+      "model_branch": "research/parallel-gdn-residual",
+      "model_package_head": "6bf60a7990c0352ed3b509977bec7033b617350a",
+      "pins_count": 43,
+      "pins_sha256": "93c8f7fa1894f85614f77ae491626a5412e8b6ae64b75a14f229229b4439fecf",
+      "prereg_sha256": "d57d1888ea9da357afa4e035004963a1067aba37a537bd31890435e3e36fd5c1",
+      "source_manifest_sha256": "f68d19bfac056233ebae11f43675de4a7545fb1ebbffa7310c91151415f852f8"
+    },
+    "threshold_float_tolerance_nats": 1e-12,
+    "threshold_nats": -0.01
+  },
+  "generated_utc": "2026-12-29T20:56:55Z",
+  "harness": "parallel_gdn_residual",
+  "independent_verification": {
+    "aggregate_rerun": {
+      "command": [
+        "C:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "research/parallel_gdn_residual_aggregate.py",
+        "--phase",
+        "screen",
+        "--artifacts",
+        "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_artifacts\\artifacts\\screen",
+        "--out",
+        "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_summary_verify.json"
+      ],
+      "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt",
+      "delivered_generated_utc": "2026-12-29T17:55:19Z",
+      "diff_keys": [
+        "generated_utc"
+      ],
+      "log": {
+        "bytes": 2830,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_aggregate_verify.log",
+        "sha256": "a913acf77ca068f6d34b2c9ed9bb9d47232d8f8c1de4878fced9c64f0d8b1e69"
+      },
+      "parity_ok": true,
+      "rc": 0,
+      "rerun_generated_utc": "2026-12-29T18:02:40Z",
+      "summary": {
+        "bytes": 60465,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_summary_verify.json",
+        "sha256": "22a0abf23dcd489f4ee2f64275aadfc66f3926e5e740335848960b50453bfeb9"
+      }
+    },
+    "aggregate_rerun_log": {
+      "bytes": 2830,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_aggregate_verify.log",
+      "sha256": "a913acf77ca068f6d34b2c9ed9bb9d47232d8f8c1de4878fced9c64f0d8b1e69"
+    },
+    "aggregate_rerun_summary": {
+      "bytes": 60465,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_summary_verify.json",
+      "sha256": "22a0abf23dcd489f4ee2f64275aadfc66f3926e5e740335848960b50453bfeb9"
+    },
+    "bundle_and_pins": {
+      "build_meta": {
+        "bytes": 36461,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_build_meta.json",
+        "sha256": "1d817d8bde07c750bfcdac23770660858c12130bf5815e21d53d5cb7fe6b8666"
+      },
+      "bundle_sha_txt": {
+        "bytes": 322,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_bundle_sha256.txt",
+        "sha256": "12aa2754ec1123a0256f3fc4a2ac249acabd516313d6ee2a19b892df10ee3cad"
+      },
+      "bundle_tar": {
+        "bytes": 344235,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_bundle.tar",
+        "sha256": "d0b3d08f69f488122b29b7e05ef16c29e424e9bda2e58fe2f84e9ef0dd33c8b5"
+      },
+      "bundle_tar_bytes": 344235,
+      "bundle_tar_sha256": "d0b3d08f69f488122b29b7e05ef16c29e424e9bda2e58fe2f84e9ef0dd33c8b5",
+      "pins": {
+        "bytes": 37108,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_artifacts\\pins.json",
+        "sha256": "93c8f7fa1894f85614f77ae491626a5412e8b6ae64b75a14f229229b4439fecf"
+      },
+      "pins_count": 43,
+      "pins_sha256": "93c8f7fa1894f85614f77ae491626a5412e8b6ae64b75a14f229229b4439fecf",
+      "prereg": {
+        "bytes": 29191,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\docs\\PARALLEL_GDN_RESIDUAL_SCREEN_PREREG.md",
+        "sha256": "d57d1888ea9da357afa4e035004963a1067aba37a537bd31890435e3e36fd5c1"
+      }
+    },
+    "checkpoint_metadata": {
+      "modern_muon_control": {
+        "base_lr": 0.0006,
+        "config_dim": 768,
+        "config_ff": 2048,
+        "config_heads": 12,
+        "config_layers": 8,
+        "config_parallel_gdn": false,
+        "config_parallel_gdn_dim": null,
+        "optimizer_config": {
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "muon_lr": 0.02,
+          "muon_momentum": 0.95,
+          "muon_nesterov": true,
+          "muon_ns_steps": 5,
+          "muon_scale": "standard",
+          "muon_wd": 0.1,
+          "weight_decay": 0.1
+        },
+        "optimizer_name": "muon",
+        "params": 63027047,
+        "problems": [],
+        "run_id": "modern_muon_control_s20270212",
+        "seen": 400031744,
+        "step": 3052,
+        "total_steps": 3052,
+        "warmup": 16
+      },
+      "pgdn_r192_all8": {
+        "base_lr": 0.0006,
+        "config_dim": 768,
+        "config_ff": 1838,
+        "config_heads": 12,
+        "config_layers": 8,
+        "config_parallel_gdn": true,
+        "config_parallel_gdn_dim": 192,
+        "optimizer_config": {
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "muon_lr": 0.02,
+          "muon_momentum": 0.95,
+          "muon_nesterov": true,
+          "muon_ns_steps": 5,
+          "muon_scale": "standard",
+          "muon_wd": 0.1,
+          "weight_decay": 0.1
+        },
+        "optimizer_name": "muon",
+        "params": 63023007,
+        "problems": [],
+        "run_id": "pgdn_r192_all8_s20270212",
+        "seen": 400031744,
+        "step": 3052,
+        "total_steps": 3052,
+        "warmup": 16
+      },
+      "pgdn_r256_all8": {
+        "base_lr": 0.0006,
+        "config_dim": 768,
+        "config_ff": 1732,
+        "config_heads": 12,
+        "config_layers": 8,
+        "config_parallel_gdn": true,
+        "config_parallel_gdn_dim": 256,
+        "optimizer_config": {
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "muon_lr": 0.02,
+          "muon_momentum": 0.95,
+          "muon_nesterov": true,
+          "muon_ns_steps": 5,
+          "muon_scale": "standard",
+          "muon_wd": 0.1,
+          "weight_decay": 0.1
+        },
+        "optimizer_name": "muon",
+        "params": 63017391,
+        "problems": [],
+        "run_id": "pgdn_r256_all8_s20270212",
+        "seen": 400031744,
+        "step": 3052,
+        "total_steps": 3052,
+        "warmup": 16
+      }
+    },
+    "checks_failed": 0,
+    "checks_passed": 136,
+    "checks_total": 136,
+    "config_hashes": {
+      "bytes": 30825,
+      "canonical_sha256": "e201ecdc98585c12f6144be796265f3274d6b8f28eb1433de5d8f95631e45a58",
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_screen_config.json",
+      "problems": [],
+      "sha256_lf": "8e417ca7094c928735992d81eb183d05b0bb17db0e84db82f0b900a24fedbab8",
+      "sha256_raw": "8e417ca7094c928735992d81eb183d05b0bb17db0e84db82f0b900a24fedbab8",
+      "source_manifest_sha256": "f68d19bfac056233ebae11f43675de4a7545fb1ebbffa7310c91151415f852f8"
+    },
+    "discrepancies": [],
+    "manifest": {
+      "bytes": 9945,
+      "count": 33,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_artifacts_manifest.json",
+      "payload_bytes": 1589527056,
+      "recovery_note": "Rebuilt from complete per-file local artifact tree after watcher interruption during artifact/model download; all files including final model.pt were independently SHA-256 verified against the remote checkpoint metadata.",
+      "sha256": "2ddfe865f87c6940a33eb204607b95c5c4d572a6a1b40a129803980326da8261",
+      "tar_bytes": 0,
+      "tar_path": "",
+      "tar_sha256": null
+    },
+    "ok": true,
+    "output": {
+      "bytes": 3514,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\verify_parallel_gdn.out",
+      "sha256": "af2dd807f0b85af98f0b0246ecf4d4601de4b9ce21e313828ddbbcf1c14b0e2a"
+    },
+    "raw_runs_recomputed": {
+      "abs_eval_loss_diff_candidates_nats": 0.0009660758078098297,
+      "bpb": {
+        "modern_muon_control": 1.1029043944004109,
+        "pgdn_r192_all8": 1.1012256301604322,
+        "pgdn_r256_all8": 1.101587766727335
+      },
+      "control_eval_loss": 2.9422305040061474,
+      "deltas_bpb": {
+        "r192": -0.0016787642399787028,
+        "r256": -0.001316627673075832
+      },
+      "deltas_nats": {
+        "r192": -0.0044784583151340485,
+        "r256": -0.0035123825073242188
+      },
+      "gate_pass": false,
+      "losses": {
+        "modern_muon_control": 2.9422305040061474,
+        "pgdn_r192_all8": 2.9377520456910133,
+        "pgdn_r256_all8": 2.938718121498823
+      },
+      "params": {
+        "modern_muon_control": 63027047,
+        "pgdn_r192_all8": 63023007,
+        "pgdn_r256_all8": 63017391
+      },
+      "passed": {
+        "r192": false,
+        "r256": false
+      },
+      "selected_arm": null,
+      "selected_candidate": null,
+      "selection_reason": "neither r192 nor r256 reached the -0.01 nats screen threshold versus control"
+    },
+    "report": {
+      "bytes": 26776,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_verification.json",
+      "sha256": "64311771391a978e87ea672ffbf806f6b380fac012280b43bfff659a0c80cd9c"
+    },
+    "script": {
+      "bytes": 28758,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\verify_parallel_gdn.py",
+      "sha256": "ab989b275d2a5781c0700fbad94dbef059e368be125ef12fb1a5eadb19d69499"
+    },
+    "source_manifest_sha256": "f68d19bfac056233ebae11f43675de4a7545fb1ebbffa7310c91151415f852f8",
+    "validator_problems": {
+      "local_artifacts": [],
+      "manifest": [],
+      "summary": [],
+      "training_evidence": []
+    },
+    "verdict": "NO-GO"
+  },
+  "key_hashes": {
+    "aggregate_log": {
+      "bytes": 2340,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_aggregate.log",
+      "sha256": "312b992aea00961ccbd8560f638e983820f71ea89e58d274ef13f527e9302a8d"
+    },
+    "aggregate_py": {
+      "bytes": 40066,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_aggregate.py",
+      "sha256": "e7723cf55e616f8de02a87269ab28ea007e1c69d288976e1cad344fde2fdf59b"
+    },
+    "archive_log": {
+      "bytes": 5087,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_parallel_gdn_2026-12-29.log",
+      "sha256": "56bc04783db2b1ebb4b7244a8a47fa8539cf675b9d2ae7dc8291d2d810f8fa61"
+    },
+    "archive_tool": {
+      "bytes": 4281,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_results_wt\\research\\archive_to_storage.py",
+      "sha256": "544973e4105456eb07fde0172b345cc1695d0845bbea365d459fb22aa436192a"
+    },
+    "archive_verify_log": {
+      "bytes": 532,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_parallel_gdn_2026-12-29_verify.log",
+      "sha256": "ccd11f27d88b8fe1c970d1f0175656e62acb00f08e289a6d5af4fef3ec4f1adf"
+    },
+    "artifacts_manifest": {
+      "bytes": 9945,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_artifacts_manifest.json",
+      "sha256": "2ddfe865f87c6940a33eb204607b95c5c4d572a6a1b40a129803980326da8261"
+    },
+    "build_bundle_py": {
+      "bytes": 38462,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\build_parallel_gdn_residual_bundle.py",
+      "sha256": "15c6b7256d49b8e78baba9435c4aecaf092aed09fdc0a884d5f825dd284624f5"
+    },
+    "build_manifest_script": {
+      "bytes": 5683,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\pgdn_build_manifest.py",
+      "sha256": "52c45e4d73dc5bbfc599bf13ec59073bb4f2cdc7aeb3f0044c41b6db9feb6fa3"
+    },
+    "build_meta": {
+      "bytes": 36461,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_build_meta.json",
+      "sha256": "1d817d8bde07c750bfcdac23770660858c12130bf5815e21d53d5cb7fe6b8666"
+    },
+    "bundle_sha_txt": {
+      "bytes": 322,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_bundle_sha256.txt",
+      "sha256": "12aa2754ec1123a0256f3fc4a2ac249acabd516313d6ee2a19b892df10ee3cad"
+    },
+    "bundle_tar": {
+      "bytes": 344235,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_bundle.tar",
+      "sha256": "d0b3d08f69f488122b29b7e05ef16c29e424e9bda2e58fe2f84e9ef0dd33c8b5"
+    },
+    "config_confirm_r192": {
+      "bytes": 24900,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_confirm_r192_config.json",
+      "sha256": "85793fa3631cfb3cbf33cab81d25e1a56f459733eb971c4436002a3de840108f"
+    },
+    "config_confirm_r256": {
+      "bytes": 24900,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_confirm_r256_config.json",
+      "sha256": "65e5a9b72212aa9258219dbc7ddf771bdbbc3f4a54d7f231d52c69d1ab13bf9e"
+    },
+    "config_screen": {
+      "bytes": 30825,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_screen_config.json",
+      "sha256": "8e417ca7094c928735992d81eb183d05b0bb17db0e84db82f0b900a24fedbab8"
+    },
+    "config_umbrella": {
+      "bytes": 9213,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_config.json",
+      "sha256": "22d8cd1980c33fa015c7bb739a453977d8fddb890520d22eea0c8b8049facb97"
+    },
+    "counts_json": {
+      "bytes": 856,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta\\parallel_gdn_screen_counts_bytes.json",
+      "sha256": "4ecfd698c3c61eac5e2fe5a6de2ebef1156020a685119331013b8eacb8fdc2bb"
+    },
+    "download_ps1": {
+      "bytes": 4395,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\download_parallelgdn_models.ps1",
+      "sha256": "fa93852e26b957442bd0ddb22ec2e6bcf40fc13d921368d49c545c14888a9171"
+    },
+    "launch_log": {
+      "bytes": 32576,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\run_parallel_gdn_residual_screen_launch.log",
+      "sha256": "80431c2a167501021f53953cec801c6bc34176278c3ef1cbdae155181d3efab0"
+    },
+    "lium_pod_info": {
+      "bytes": 2026,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\lium_parallel_gdn_residual_screen.json",
+      "sha256": "4b3faa63ede47c95841e9dbb2dea6de1cc5cf56c48aa9f6cde355c960024667f"
+    },
+    "lium_ps_final_snapshot": {
+      "bytes": 3813,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\lium_ps_parallel_gdn_final.json",
+      "sha256": "d801feafc890bbfb4b764d17f5dc7ae7b889f2be8657561713d7fdf6ec733a3f"
+    },
+    "lium_up_log": {
+      "bytes": 6624,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\lium_up_atomzero-parallelgdn.json",
+      "sha256": "c8ec6c01e4b0bafb7573433716fc1de6f3e8c3a7d685c62fdc840c3bf00ecaac"
+    },
+    "model_download_log": {
+      "bytes": 1754,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_model_download.log",
+      "sha256": "bb8df73bec57cb27107d4a93354ba6ce011ff3cb71db43a83170a9b086b736fa"
+    },
+    "pass1_json": {
+      "bytes": 428,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_remote_verify_pass1.json",
+      "sha256": "06efdf020824476a5ec698c4d501b2afa157032f3210e65dadcf7d48cb4aa5ff"
+    },
+    "pass2_json": {
+      "bytes": 428,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_remote_verify_pass2.json",
+      "sha256": "194c5899b331d511039584f52b5a76068afbad29b23ecab17476848571fbacbb"
+    },
+    "pins": {
+      "bytes": 37108,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_artifacts\\pins.json",
+      "sha256": "93c8f7fa1894f85614f77ae491626a5412e8b6ae64b75a14f229229b4439fecf"
+    },
+    "prereg": {
+      "bytes": 29191,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\docs\\PARALLEL_GDN_RESIDUAL_SCREEN_PREREG.md",
+      "sha256": "d57d1888ea9da357afa4e035004963a1067aba37a537bd31890435e3e36fd5c1"
+    },
+    "probe_script": {
+      "bytes": 1845,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\probe_remote_parallel_gdn.py",
+      "sha256": "991c1fe434b4fbb7c02ac92be41f514f00a77e4781261bcc3f5a3c8fb8eabb9e"
+    },
+    "pytest_log": {
+      "bytes": 228,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_pytest.log",
+      "sha256": "02b738d02f2240616b7e882d935a81e914a013a59adb115f2b4311bda7a38113"
+    },
+    "receipt_md": {
+      "bytes": 4182,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\receipt_parallel_gdn_screen.md",
+      "sha256": "7727179406c8ccd80776948271a4419ab29715bacb71c86cb5cd3b25b461d717"
+    },
+    "recover_stdout_log": {
+      "bytes": 3366,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_recover_stdout.log",
+      "sha256": "178b11b8dde99c057191cd734ba7a810c2efe5955380584b125926bff193ac61"
+    },
+    "remote_probe_initial": {
+      "bytes": 583,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\remote_probe_initial.json",
+      "sha256": "174a08a0bd2de27e0163f0b756f3f6d5f6fa635653f185eff29f62172dbc3d5c"
+    },
+    "rerun_log": {
+      "bytes": 2830,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_aggregate_verify.log",
+      "sha256": "a913acf77ca068f6d34b2c9ed9bb9d47232d8f8c1de4878fced9c64f0d8b1e69"
+    },
+    "rerun_summary": {
+      "bytes": 60465,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_residual_screen_summary_verify.json",
+      "sha256": "22a0abf23dcd489f4ee2f64275aadfc66f3926e5e740335848960b50453bfeb9"
+    },
+    "results_doc": {
+      "bytes": 35976,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_results_wt\\docs\\PARALLEL_GDN_SCREEN_RESULTS.md",
+      "sha256": "4bdaede68021318783cd1286990c23954cbe8d74566d78f7951c0fadf7f2a89e"
+    },
+    "run_archive_script": {
+      "bytes": 1844,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\run_archive_parallel_gdn.py",
+      "sha256": "8d487b191e19e7d58d01d3b78629c15655083c4c42f8df9e2f675250d5c476be"
+    },
+    "runner_py": {
+      "bytes": 67214,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_runner.py",
+      "sha256": "941010bb8d2866c7dc023ef6577e6e41994f095edb278ec97251dbf0edda23a2"
+    },
+    "schema_py": {
+      "bytes": 108132,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_schema.py",
+      "sha256": "9c1c2ad9a5d77379c440d84c1f8ba41407bd2bf257adecdd242322fa851db1e7"
+    },
+    "small_tar": {
+      "bytes": 51043,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_small.tar.gz",
+      "sha256": "11b833cdf1919d399c0b1584e3949e5df483d2980f7454ee37ae7e8e982af62c"
+    },
+    "source_manifest_json": {
+      "bytes": 3480,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\archive_stage_2026-12-29\\result_meta\\parallel_gdn_source_manifest.json",
+      "sha256": "0b4329b7d434598acf1b18dddb063c2db288c2661fc3b9037aacc3d754156955"
+    },
+    "summary": {
+      "bytes": 60465,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_summary.json",
+      "sha256": "4b2478ba8570691801cd586f7319f369c987f1e07faa166760984047ee13e61f"
+    },
+    "take_ps_script": {
+      "bytes": 1415,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\take_ps.py",
+      "sha256": "065f633f22573923bf2bc89d0e9c1babe8e9e973f893b988cc66a28a7c6d01d4"
+    },
+    "verify_output": {
+      "bytes": 3514,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\verify_parallel_gdn.out",
+      "sha256": "af2dd807f0b85af98f0b0246ecf4d4601de4b9ce21e313828ddbbcf1c14b0e2a"
+    },
+    "verify_remote_script": {
+      "bytes": 6975,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\verify_remote_parallel_gdn_archive.py",
+      "sha256": "dadf14862107fb79d91cf89bbba2000841228dcc79c9d80064cf83d4ac2551ac"
+    },
+    "verify_report": {
+      "bytes": 26776,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_verification.json",
+      "sha256": "64311771391a978e87ea672ffbf806f6b380fac012280b43bfff659a0c80cd9c"
+    },
+    "verify_script": {
+      "bytes": 28758,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\verify_parallel_gdn.py",
+      "sha256": "ab989b275d2a5781c0700fbad94dbef059e368be125ef12fb1a5eadb19d69499"
+    },
+    "watch_done": {
+      "bytes": 10529,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_watch_done.json",
+      "sha256": "460be355beafa627e250a0f6996f36212b6cfc7c421e3e1f7205eea3266c7080"
+    },
+    "watch_log": {
+      "bytes": 43525,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_watch.log",
+      "sha256": "b9ff2209c59ce261c41bd559cfdc0f8fd0b6bf23e45fb9467e21a229b7c9e11b"
+    },
+    "watch_py": {
+      "bytes": 100564,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt\\research\\parallel_gdn_residual_watch.py",
+      "sha256": "aa2ddbb067e0cfa8039235d711bc74f54befcc04dccde4acf61d82ba1a08bf41"
+    },
+    "watch_stderr_log": {
+      "bytes": 0,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_watch_stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "watch_stdout_log": {
+      "bytes": 41833,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_watch_stdout.log",
+      "sha256": "4c90551eb0aaafacc3e47f8f443a324b311b40cdd25dc68197742a7f6c8495fe"
+    }
+  },
+  "name": "parallel_gdn_residual_screen_63m_20261229",
+  "no_claim": "Single-seed pre-registered screen only: not a confirmation, promotion, release, capability, ASI/RSI or Terminal-Bench claim; no long-context claim at seq 512.",
+  "ok": true,
+  "phase": "screen",
+  "pod_removal": {
+    "confirmation_pod_names": [
+      "atomzero-parallelgdn-r192",
+      "atomzero-parallelgdn-r256"
+    ],
+    "confirmation_pods_present": false,
+    "fresh_lium_ps_count": 3,
+    "fresh_lium_ps_ids": [
+      "ac39eab8-d78c-4813-92ce-f13b84101748",
+      "3f05645b-43a3-4507-96c1-da2d72dc6980",
+      "d68d8e23-527a-4919-ab77-61e3283f57b4"
+    ],
+    "fresh_lium_ps_names": [
+      "atomzero-config2-confirm",
+      "atomzero-cmm-clean2",
+      "atomzero-msconv-confirm"
+    ],
+    "fresh_lium_ps_rc": 0,
+    "fresh_lium_ps_snapshot": {
+      "bytes": 3813,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\lium_ps_parallel_gdn_final.json",
+      "sha256": "d801feafc890bbfb4b764d17f5dc7ae7b889f2be8657561713d7fdf6ec733a3f"
+    },
+    "no_pods_modified": true,
+    "pod_huid": "brave-matrix-2c",
+    "pod_id": "f36d5177-c033-4851-b3c1-f2155a23e388",
+    "pod_name": "atomzero-parallelgdn",
+    "recovered_local": true,
+    "rm_cli_note": "known lium post-removal traceback after successful removal; recover_local removed the exact pod and verified absence",
+    "rm_cli_rc": 1,
+    "rm_output_contains": "Removed 1 pod(s): brave-matrix-2c",
+    "target_present": false,
+    "watch_done_aggregate_rc": 0,
+    "watch_done_pod_removed_attempted": true,
+    "watch_done_pod_removed_verified": true
+  },
+  "receipt_json_path": "research/results/parallel_gdn_screen_finalization_receipt.json",
+  "recovery": {
+    "final_full_results_tar_transferred": false,
+    "manifest_generated_utc": "2026-12-29T17:54:15Z",
+    "manifest_rebuild_tool": "pgdn_build_manifest.py",
+    "manifest_recovery_note": "Rebuilt from complete per-file local artifact tree after watcher interruption during artifact/model download; all files including final model.pt were independently SHA-256 verified against the remote checkpoint metadata.",
+    "manifest_tar_bytes": 0,
+    "manifest_tar_path": "",
+    "manifest_tar_sha256": null,
+    "model_download_log": {
+      "bytes": 1754,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_model_download.log",
+      "sha256": "bb8df73bec57cb27107d4a93354ba6ce011ff3cb71db43a83170a9b086b736fa"
+    },
+    "model_download_script": {
+      "bytes": 4395,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\download_parallelgdn_models.ps1",
+      "sha256": "fa93852e26b957442bd0ddb22ec2e6bcf40fc13d921368d49c545c14888a9171"
+    },
+    "note": "Original watcher was killed mid-download after RUN_DONE; the 30 non-checkpoint files came from the remote small tar and the three final model.pt files were downloaded individually with SHA-256 verification. Manifest was reconstructed from the complete local tree and validated with frozen watcher validators; --recover-local then validated manifest/artifacts/checkpoints, removed the pod, verified absence, reran aggregate (rc=0) and wrote summary/done.",
+    "recover_local_done_utc": "2026-12-29T17:55:19Z",
+    "recover_local_invocation": "python research/parallel_gdn_residual_watch.py --phase screen --recover-local --out-dir <TEMP>/opencode",
+    "recovery_manifest_rebuilt": true,
+    "small_artifact_tar": {
+      "bytes": 51043,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_small.tar.gz",
+      "sha256": "11b833cdf1919d399c0b1584e3949e5df483d2980f7454ee37ae7e8e982af62c"
+    },
+    "small_tar_check": {
+      "extracted_bytes": 323184,
+      "extracted_files": 30,
+      "local_files_not_in_tar": [
+        "artifacts/screen/modern_muon_control_s20270212/ckpt/model.pt",
+        "artifacts/screen/pgdn_r192_all8_s20270212/ckpt/model.pt",
+        "artifacts/screen/pgdn_r256_all8_s20270212/ckpt/model.pt"
+      ],
+      "matches_local_non_checkpoint": true,
+      "mismatches": [],
+      "ok": true,
+      "tar": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_screen_small.tar.gz",
+      "tar_bytes": 51043,
+      "tar_sha256": "11b833cdf1919d399c0b1584e3949e5df483d2980f7454ee37ae7e8e982af62c"
+    },
+    "watcher_interrupted_utc": "2026-12-29T16:54Z",
+    "watcher_last_line": "2026-12-29T16:54:05Z RUN_DONE downloading artifacts",
+    "watcher_recovered_local": true
+  },
+  "round": "parallel_gdn_residual_screen_v1",
+  "schema": "parallel_gdn_screen_finalization_receipt_v1",
+  "seed": 20270212,
+  "status": "FINALIZED",
+  "tests": {
+    "frozen_worktree_branch": "research/parallel-gdn-residual",
+    "frozen_worktree_head": "6bf60a7990c0352ed3b509977bec7033b617350a",
+    "frozen_worktree_status": "",
+    "independent_verification": {
+      "aggregate_rerun_diff_keys": [
+        "generated_utc"
+      ],
+      "aggregate_rerun_rc": 0,
+      "checks_failed": 0,
+      "checks_passed": 136,
+      "checks_total": 136
+    },
+    "main_head_at_receipt_generation": "aab1b7830b43c2abf4a6d47f8dd095c81e39ee46",
+    "worktree_pytest": {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_parallel_gdn_residual_feature.py tests/test_parallel_gdn_residual_package.py",
+      "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_residual_wt",
+      "failed": 0,
+      "log": {
+        "bytes": 228,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_finalize_tmp\\parallel_gdn_pytest.log",
+        "sha256": "02b738d02f2240616b7e882d935a81e914a013a59adb115f2b4311bda7a38113"
+      },
+      "passed": 66,
+      "result": "66 passed in 414.76s (0:06:54)"
+    }
+  },
+  "unresolved": [],
+  "verdict": "NO-GO",
+  "warnings": [
+    "Original watcher was killed mid-download at ~16:54Z (last stdout line 16:54:05Z RUN_DONE downloading artifacts); the packaged full results tar never transferred (manifest tar_path='', tar_bytes=0, tar_sha256=null, recovery_note present). The 30 non-checkpoint files were recovered from parallel_gdn_residual_screen_small.tar.gz (51,043 B) and all three final model.pt checkpoints were downloaded individually and SHA-256 verified via download_parallelgdn_models.ps1 before manifest reconstruction and --recover-local.",
+    "Known lium rm post-removal traceback rc=1 after printing Removed 1 pod(s): brave-matrix-2c; pod absence verified by watch_done pod_removed_verified=true and fresh read-only lium ps --json (3 other pods, no atomzero-parallelgdn). No pods were launched, stopped, modified or removed during finalization; other pods/watchers untouched.",
+    "Actual pod spend cap $3.60 (launch log cap=3.6, pod info spend_cap_usd=3.6) vs frozen $4.00 ceiling; lium up printed Budget $4.00 at $0.30/h, TTL 12h, usage ~3.9h (~$1.18). Lower safety cap, not a gate input.",
+    "watch_done.pod_ps is a truncated 2,103-char lium ps output with no target identity; watch.log (43,525 B) includes recovery events, watch_stdout.log (41,833 B) is ASCII-safe and ends at interrupted RUN_DONE, watch_stderr.log is 0 B; recover stdout is separate UTF-16LE (3,366 B).",
+    "Raw run.json final_train_val_loss is null; gate uses literal eval.json loss, verified equal to run.json eval_loss for all 3 arms.",
+    "archive_to_storage.py compares only remote byte size before upload, so same-size changed files can be skipped; finalization verified every remote file by SHA-256 and repaired/re-uploaded any same-size stale files inside our own archive root only. Other archive date/folders were not touched.",
+    "No full results tar was transferred; local artifact tree incl. three model.pt checkpoints retained (1,589,527,056 B) and archived to Storage Box."
+  ],
+  "worktree": {
+    "base_commit": "45eabec3de042db235f7de4c98590b45db3637d6",
+    "branch": "research/parallel-gdn-results",
+    "doc_bytes": 35976,
+    "doc_commit": "482b6bc2d260be2b0b0f64c5ef7602e017f1d4c2",
+    "doc_commit_files": [
+      "docs/PARALLEL_GDN_SCREEN_RESULTS.md"
+    ],
+    "doc_commit_parent": "45eabec3de042db235f7de4c98590b45db3637d6",
+    "doc_equals_archived_result_meta_copy": true,
+    "doc_head_blob_equals_worktree_file": true,
+    "doc_path": "docs/PARALLEL_GDN_SCREEN_RESULTS.md",
+    "doc_sha256": "4bdaede68021318783cd1286990c23954cbe8d74566d78f7951c0fadf7f2a89e",
+    "head_before_doc_commit": "45eabec3de042db235f7de4c98590b45db3637d6",
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\parallel_gdn_results_wt",
+    "post_doc_commit_porcelain": ""
+  }
+}
