@@ -1,0 +1,397 @@
+{
+  "aggregate": {
+    "bytes": 809,
+    "path": "aggregate_s1.json",
+    "schema": "atomzero.scale_protocol.aggregate.v1",
+    "sha256": "9c1ea7f6e9a7aa31e7b91ea77b3cc9b081d9888867a805507134a1567a676cfc",
+    "status": "SELECT_LR002"
+  },
+  "archive": {
+    "archive_ok_utc": "2026-12-29T22:46:28Z",
+    "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\archive_scale_protocol_s1_2026-12-29.log",
+    "passes": [
+      {
+        "end": "2026-12-29T22:46:28Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 101200,
+            "files": 21,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\archive_stage_2026-12-29\\artifacts"
+          },
+          {
+            "bytes": 1510798,
+            "files": 53,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\archive_stage_2026-12-29\\result_meta"
+          }
+        ],
+        "start": "2026-12-29T22:45:22Z"
+      }
+    ],
+    "probe_initial": {
+      "archive_root_exists": true,
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "clean_modern_muon_confirmation",
+        "config_sweep_2_confirmation_logit_softcap_15",
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "jepa20_artifacts",
+        "jepa20_result_meta",
+        "modernretention_confirmation",
+        "multiscale_conv_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallel_gdn_residual_screen",
+        "parallelblock_screen",
+        "peri_norm_screen",
+        "qk_conv_screen"
+      ],
+      "read_only": true,
+      "remote_root": "/atomzero-archive/2026-12-29/scale_protocol_s1",
+      "target_exists": false,
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T22:43:26Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/scale_protocol_s1",
+    "remote_verification": {
+      "expected_bytes": 1634922,
+      "expected_dirs": 6,
+      "expected_files": 77,
+      "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\archive_scale_protocol_s1_2026-12-29_verify.log",
+      "note": "post-upload recursive SHA-256 verification (two final passes after final refresh) confirmed exact files/bytes/dirs and zero mismatches; final pass details in docs/STORAGE_2026-12-29.md",
+      "script": "verify_remote_scale_protocol_s1_archive.py"
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\archive_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from scale_protocol_wt with --remote-root and no --delete-local"
+  },
+  "arms": {
+    "s1_lr001": {
+      "batch_path_used": "batch32xaccum8_nocheckpoint",
+      "bpb": 1.4246679697656177,
+      "checkpoint_bytes": 1159346640,
+      "checkpoint_sha256": "dbb325788b23c9fc0f4d71fd4a31e7aa950152ff12c65a79ce5caf7a4d424a05",
+      "created_utc": "2026-12-29T22:14:35Z",
+      "dev_tail64_nll": 3.146977735683322,
+      "elapsed_s": 1282.76,
+      "finite": true,
+      "last_logged_tok_s": 76995.5,
+      "last_logged_train_loss": 2.8583,
+      "min_logged_tok_s": 43035.8,
+      "muon_lr": 0.01,
+      "params": 126603827,
+      "peak_gpu_mib": 14351.0,
+      "ppl": 23.26564329514045,
+      "seed": 20270317,
+      "status": "VALID",
+      "steps": 763,
+      "tokens": 100007936
+    },
+    "s1_lr002": {
+      "batch_path_used": "batch32xaccum8_nocheckpoint",
+      "bpb": 1.40774364468664,
+      "checkpoint_bytes": 1159346640,
+      "checkpoint_sha256": "878e2a131ef7e137631e0b225f9e742359a045a0dc555f38d5473426efd22c52",
+      "created_utc": "2026-12-29T21:52:44Z",
+      "dev_tail64_nll": 3.109593253582716,
+      "elapsed_s": 1301.74,
+      "finite": true,
+      "last_logged_tok_s": 79796.6,
+      "last_logged_train_loss": 2.8228,
+      "min_logged_tok_s": 17614.6,
+      "muon_lr": 0.02,
+      "params": 126603827,
+      "peak_gpu_mib": 14351.0,
+      "ppl": 22.411926575711615,
+      "seed": 20270317,
+      "status": "VALID",
+      "steps": 763,
+      "tokens": 100007936
+    }
+  },
+  "artifacts": {
+    "bytes": 101200,
+    "diagnostics_tar": {
+      "bytes": 14013,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\s1_diagnostics_failed.tar.gz",
+      "sha256": "465b47d62463595b5ae16854a44783254fd44e471dabfa72fca1070cbf9144d3"
+    },
+    "files": 21,
+    "manifest": {
+      "artifact_bytes": 101200,
+      "bytes": 4240,
+      "count": 21,
+      "path": "result_meta/scale_protocol_s1_artifacts_manifest.json",
+      "sha256": "461e1fd9e0f164f6e4bf4368603bbd050dd603b41fe3295c04958d3b02f9c98a"
+    },
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\archive",
+    "results_tar": {
+      "bytes": 14151,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\s1_results.tar.gz",
+      "sha256": "9ad49d8257129c98afd89e4dc405933b29f0cbb1f461519ae4a398b8a7640f76"
+    }
+  },
+  "commits": {
+    "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+    "branch": "research/scale-protocol-126m",
+    "docs_results_commit": "a02fe0ea13f890d884339beb30b8d2b557d1d8df",
+    "launch_blocker_fix_commit": "3359ac09cf32c62cb2835a2034458b16a378ea9d",
+    "note": "receipt commit and merge commit recorded in docs/STORAGE_2026-12-29.md; a file cannot embed its own commit hash",
+    "package_freeze_commit": "f37e129c648d5688723ae7c1ae7269b08a2c5aff",
+    "watcher_fix_commit": "575a3bef5c160cacbdcf05bb57c98926311ee907",
+    "worktree": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_wt"
+  },
+  "counts_json_path": "result_meta/scale_protocol_s1_counts_bytes.json",
+  "decision": {
+    "bytes": 954,
+    "path": "artifacts/s1/s1_decision.json",
+    "schema": "atomzero.scale_protocol.s1_decision.v1",
+    "sha256": "3a13f507ed1605a31f72e5b22dd1cb2f6467e888d0efd2b013c7d972b8258318",
+    "status": "SELECT_LR002"
+  },
+  "docs": {
+    "prereg": {
+      "bytes": 53117,
+      "path": "docs/SCALE_PROTOCOL_PREREG.md",
+      "sha256": "e2cfd50e46ad83a0b808e8f7c7b87907dbda83ba6c4c2a13381a4d27b2fe10a4"
+    },
+    "receipt_md": {
+      "bytes": 2705,
+      "path": "receipt_scale_protocol_s1.md",
+      "sha256": "1f1caa5e3452e16a1d7a123b87088b2d37c8080c6e678e8062630456c3cc5746"
+    },
+    "results": {
+      "bytes": 22574,
+      "path": "docs/SCALE_PROTOCOL_S1_RESULTS.md",
+      "sha256": "2527ec54273d570a7b80f7529efcc018f350dbb5f7aa6e270f9912ccab6ea6a1"
+    }
+  },
+  "frozen_hashes": {
+    "bundle_pins": "77ff0255be5cfcb36a3d826f18281de41fc0bc9a4d19ee1b5e24d55d7b45fbc5",
+    "bundle_tar": "13b3766342db6407fcd16a6de42b0ee22d0af2718d5cc64756393a2f8a29da55",
+    "corpus": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "eval_manifest": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6",
+    "prereg": "e2cfd50e46ad83a0b808e8f7c7b87907dbda83ba6c4c2a13381a4d27b2fe10a4",
+    "s1_lr001_config_raw_lf": "2d29c9b6bd5cf17da537fddd550b4b87df9a34fa7b30596c5c504d82ff678c2f",
+    "s1_lr002_config_raw_lf": "a4607fa347701a91f477173ad23f6bae69dd9536efe6554e12fcb5f313321f42",
+    "seed_scan_receipt": "7d50931aef8c854f648fcc63e0a0c63040f6e52902ccaef6ecc91c8093efe4b6",
+    "source_manifest_canonical": "a29f01397ef7c73dfcc7ded798338e375a737f5144798ae481ef4da9a79a334d",
+    "tokenizer": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "umbrella_raw_lf": "d6be3fc2201b4eca0e600189cf9798e5ab77ed94296c1a30de9e7592606dc061"
+  },
+  "generated_utc": "2026-12-29T22:47:02Z",
+  "harness": "scale_protocol",
+  "metrics": {
+    "boundary_tolerance": 1e-12,
+    "delta_bpb": 0.016924325078977676,
+    "delta_exceeds_pass_boundary_by_nats": 0.04738448209960597,
+    "delta_lr001_minus_lr002_nats": 0.037384482100605965,
+    "delta_pct_of_lr002": 1.2022306151305628,
+    "dev_chunk_indices": [
+      11695849,
+      11695912
+    ],
+    "dev_token_range": [
+      5999970537,
+      6000003369
+    ],
+    "dev_tokens": 32768,
+    "dev_windows": 64,
+    "dev_windows_sha256": "9d7a3234846a3f0b6a9aec3d1aba3324d46f6dbabcf1bb74e22a55fea7307bd1",
+    "lr001_dev_tail64_bpb": 1.4246679697656177,
+    "lr001_dev_tail64_nll": 3.146977735683322,
+    "lr001_dev_tail64_ppl": 23.26564329514045,
+    "lr002_dev_tail64_bpb": 1.40774364468664,
+    "lr002_dev_tail64_nll": 3.109593253582716,
+    "lr002_dev_tail64_ppl": 22.411926575711615,
+    "metric": "dev_tail64_nll",
+    "pass_condition_for_lr001": -0.009999999999,
+    "threshold_nats": 0.01
+  },
+  "name": "scale_protocol_s1_20261229",
+  "no_claim": "S1 is a non-gate LR-dev selection probe on 126M only; no capability, release, ASI/RSI, Terminal-Bench or scaling claim; no frozen eval slices scored; no tuning on frozen eval.",
+  "phase": "s1",
+  "receipt_json_path": "research/results/scale_protocol_s1_finalization_receipt.json",
+  "result_meta": {
+    "bytes": 1533722,
+    "files": 56
+  },
+  "round": "scale_protocol_126m_v1",
+  "schema": "scale_protocol_s1_finalization_receipt_v1",
+  "selection": {
+    "boundary_tolerance": 1e-12,
+    "lr001_alternate_configs": [
+      "s2_126m_lr001",
+      "s3_126m_lr001",
+      "s4_126m_lr001"
+    ],
+    "lr001_alternate_selected": false,
+    "no_tuning_on_frozen_eval": true,
+    "pass_condition_for_lr001": -0.009999999999,
+    "reason": "dev delta=0.0373844821006 > -0.01 + 1e-12; default lr0.02",
+    "rule": "select_lr001_iff_both_valid_finite_and_dev_delta_le_minus_threshold",
+    "selected_muon_lr": 0.02,
+    "selected_s2_126m_phase_key": "s2_126m",
+    "selected_s3_126m_phase_key": "s3_126m",
+    "selected_s4_126m_phase_key": "s4_126m",
+    "status": "SELECT_LR002",
+    "threshold_nats": 0.01,
+    "uses_frozen_eval": false
+  },
+  "status": "FINALIZED",
+  "summary": {
+    "bytes": 9200,
+    "generated_utc": "2026-12-29T22:14:35Z",
+    "path": "artifacts/s1/summary.json",
+    "schema": "atomzero.scale_protocol.summary.v1",
+    "sha256": "69ad4cf88e800de7dbf13f29b0ee2df5b53178832147f688bf0659248660f722"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_scale_protocol.py -k \"frozen_parameter_counts_and_model_config or gate_boundaries_and_s1_decision_rules or watcher_helpers_fail_closed or pod_info_bom_shapes_and_pod_info_error_cleanup or result_validation_and_aggregate_gates\"",
+    "compile": {
+      "command": "python -m py_compile <8 scale_protocol harness modules + tests/test_scale_protocol.py>",
+      "log": {
+        "bytes": 47,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\scale_protocol_s1_compile.log",
+        "sha256": "515d5f68bfaed90ea63fa870efd9b59d5dd54724f093d7bf9a224eaa0e1853d0"
+      },
+      "rc": 0
+    },
+    "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_wt",
+    "log": {
+      "bytes": 114,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\scale_protocol_s1_pytest.log",
+      "sha256": "f973b9049b40b5c225902c36eb0042ff1897659cc06b364bf56e9090e24f800c"
+    },
+    "tail": [
+      ".....                                                                    [100%]",
+      "5 passed, 11 deselected in 10.98s"
+    ]
+  },
+  "total": {
+    "bytes": 1634922,
+    "dirs": 6,
+    "files": 77
+  },
+  "unresolved": [],
+  "verdict": "SELECT_LR002",
+  "verification": {
+    "aggregate_rerun_parity": true,
+    "aggregate_rerun_path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\scale_protocol_s1_aggregate_rerun.json",
+    "aggregate_rerun_sha256": "9c1ea7f6e9a7aa31e7b91ea77b3cc9b081d9888867a805507134a1567a676cfc",
+    "aggregate_s1_sha256": "9c1ea7f6e9a7aa31e7b91ea77b3cc9b081d9888867a805507134a1567a676cfc",
+    "archive_tar_bytes": 101200,
+    "archive_tar_files": 21,
+    "archive_tar_vs_local_archive_equal": true,
+    "config_sha256": {
+      "s1_lr001": "2d29c9b6bd5cf17da537fddd550b4b87df9a34fa7b30596c5c504d82ff678c2f",
+      "s1_lr002": "a4607fa347701a91f477173ad23f6bae69dd9536efe6554e12fcb5f313321f42"
+    },
+    "discrepancies": [],
+    "finalization_validator_script": {
+      "bytes": 9141,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\validate_s1_finalization.py",
+      "sha256": "7a9440704e13d5d98f37ee72a2ed97b6dafeab56c697a64706234475afea906a"
+    },
+    "independent_checks_failed": 0,
+    "independent_checks_passed": 154,
+    "independent_checks_total": 154,
+    "param_counts": {
+      "s1_lr001": 126603827,
+      "s1_lr002": 126603827
+    },
+    "remote_probe_initial": {
+      "bytes": 843,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\remote_probe_initial.json",
+      "sha256": "c498dd2245f476ded8899506591742e50ef5c4fea9afd3f9f310dbcdecc73127"
+    },
+    "remote_verify_script": {
+      "bytes": 4765,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\verify_remote_scale_protocol_s1_archive.py",
+      "sha256": "199c1514a69ea7a9ef8f67c416f7531e37067d2165c0cf0c2d64b278aebc98ba"
+    },
+    "seeds": [
+      20270317
+    ],
+    "strict_json_duplicate_nonfinite_rejected": true,
+    "verification_report": {
+      "bytes": 47784,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\scale_protocol_s1_verification.json",
+      "sha256": "7e075b7df5161ba999f7dff2b0c2541af908876f18d2d3e86286c4c99fd18709"
+    },
+    "verification_script": {
+      "bytes": 30284,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_s1_finalize_tmp\\verify_s1_evidence.py",
+      "sha256": "afab09c8a092fb94ab9bc6a4e14a2bc73cd72e42fd3f244b956c95f233c70681"
+    }
+  },
+  "warnings": [
+    "Watcher extraction/console incident and recovery: initial archive extraction failed on tar directory members ('unsafe tar member: artifacts/s1') and the failure path crashed under cp1254 console logging; fixed by 575a3bef. Relaunched --recover-local verified pod absence and aggregated local archive. The recovery receipt (s1_watch_done.json / s1_receipt.json) has partial fields (aggregate_result=null, aggregate_gate=null, downloaded_files=[], monitor.polls=0, monitor.corpus_verified=false, pod_removed_attempted=false, rm_attempts=[]) because recovery skips polling/download manifest rebuild; pod_removed_verified=true and lium_ps_absent=true, aggregate_problems=[], and aggregate_s1.json was independently re-run byte-identically (sha256 9c1ea7f6e9a7aa31e7b91ea77b3cc9b081d9888867a805507134a1567a676cfc).",
+    "Pod spend cap was $1.00 vs frozen $1.50 planning ceiling; lower safety cap, not a gate input; actual elapsed ~1.09 h at $0.25/h (~$0.27).",
+    "s1_lr002 had one isolated logged tok/s dip at step 501 (17,614.6 tok/s; not two consecutive logged intervals after step 10; interval includes step-500 save); s1_lr001 min logged tok/s 43,035.8; row-level health rule returned no abort for either arm.",
+    "Final model.pt weights (1,159,346,640 B per arm) were excluded from download/archive by frozen watcher policy; only checkpoint metadata SHA-256/bytes are retained; pod removed.",
+    "S1 is a single-seed 763-step non-gate LR-dev probe on 126M (dev_tail64_nll only); no frozen eval slices scored, no tuning on frozen eval, no scaling/capability/release/ASI/RSI/Terminal-Bench claim.",
+    "Finalization did not launch, stop, or modify any GPU pod or watcher; active runs were untouched."
+  ],
+  "watch_evidence": {
+    "archive_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\archive",
+    "launch_log": {
+      "bytes": 6966,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\run_scale_protocol_s1_launch.log",
+      "sha256": "f503d61789c6aba2e118e012260c6381705d4cd91bcc91dcaf55c37cd074ce65"
+    },
+    "lium_up_s1": {
+      "bytes": 2027,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\lium_up_s1.json",
+      "sha256": "468dd54724c7728a552ba02d0da04518a8fd12bbb37c9511ec3a2051ed0ecb42"
+    },
+    "preflight_s1": {
+      "bytes": 6820,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\archive\\artifacts\\preflight_s1.json",
+      "sha256": "693281ece9181a59634a97368f59fa139ee51839bd88af61c46a57d9e39eb3f3"
+    },
+    "runner_log": {
+      "bytes": 8046,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\archive\\runner.log",
+      "sha256": "ff3c3245f0142eada94c975bc6ac32cb7df02cf06ab4d4fc3e7445b1bb7da128"
+    },
+    "s1_receipt": {
+      "bytes": 2823,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\receipts\\s1_receipt.json",
+      "sha256": "df4e6d7ce9ceec4eac840498c53fce07284c7e5d46947e61a9c4c1bcd75e11e5"
+    },
+    "s1_watch_done": {
+      "bytes": 2823,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\s1_watch_done.json",
+      "sha256": "df4e6d7ce9ceec4eac840498c53fce07284c7e5d46947e61a9c4c1bcd75e11e5"
+    },
+    "s1_watch_log": {
+      "bytes": 2891,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\s1_watch.log",
+      "sha256": "e552897cdfdb89454280b24e8fcc810773e637d9ecbdbde142a9404fb0ba0f4a"
+    },
+    "status_s1": {
+      "bytes": 2187,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\archive\\status_s1.json",
+      "sha256": "bc933bb0c000e8fd2e20be7f718c49756f273d221ae60331c5a2168316bbd9d9"
+    },
+    "watch_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1",
+    "watch_stderr_log": {
+      "bytes": 1927,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\scale_protocol_s1_watch_stderr.log",
+      "sha256": "2a3f494fff9d1c01ed22a260573391229f92b45b074cc60d54c7c046d0e7b8cb"
+    },
+    "watch_stdout_log": {
+      "bytes": 2064,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_protocol_watch\\s1\\scale_protocol_s1_watch_stdout.log",
+      "sha256": "df5e9f3cc29d5f7b73b77685bb91c62b1f90cbbc7f2efdfbd90002693122b8f4"
+    }
+  }
+}
