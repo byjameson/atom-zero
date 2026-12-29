@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "harness": "clean_modern_muon",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "requested_seeds": {
+    "screen": 20270220,
+    "confirmation": [
+      20270221,
+      20270222,
+      20270223
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270220,
+    "confirmation": [
+      20270221,
+      20270222,
+      20270223
+    ]
+  },
+  "seed_scan": {
+    "requested_screen_seed": 20270220,
+    "requested_confirmation_seeds": [
+      20270221,
+      20270222,
+      20270223
+    ],
+    "collisions_found": [],
+    "collision_detail": "2026-12-29 fail-closed seed scan found zero operational references (no trainer config, result, selected seed, test fixture or run reservation assigns 20270220, 20270221, 20270222 or 20270223) across the main repo tracked and untracked files, git history across all refs, and all other registered worktrees. Only descriptive textual mentions exist outside this package: the concurrent multiscale_causal_conv_wt worktree (which allocates its own different earlier seed block) mentions '>= 20270220' in its fallback_rule string in 5 research files, and the read-only source design report next_arch_report_recovered.txt allocates 20270220-20270223 to this Branch 5. Neither assigns these seeds to any other run or reservation; no shift is required and these files outside this worktree were not modified.",
+    "fallback_rule": "Fail-closed: if any prior config, result, doc, test fixture, worktree or git-history reference assigned or reserved any of 20270220-20270223 to another run, stop and report a blocker or document a shift to the next contiguous unused block before freezing. The scan found zero operational hits, so the frozen seeds 20270220-20270223 are retained with no shift; only the descriptive fallback-string/provenance mentions documented in collision_detail were found.",
+    "selected_screen_seed": 20270220,
+    "selected_confirmation_seeds": [
+      20270221,
+      20270222,
+      20270223
+    ],
+    "reserved_seeds_avoided": [
+      "all previously reserved or used seed blocks on other branches were avoided during the fail-closed scan and are deliberately not enumerated here; this package uses only 20270220-20270223"
+    ],
+    "method": "2026-12-29 fail-closed scan for exact references 20270220-20270223: main repo tracked/untracked text files (git grep -F plus full ripgrep text scan excluding only unreadable secret files), all registered git worktrees (68 other roots including the concurrent depth_mix_wt, gated_attn_v2_wt, parallel_gdn_residual_wt and multiscale_causal_conv_wt worktrees), all *_wt directories and top-level files under %TEMP%/opencode, and git history across all refs (git log --all -S and -G). Results: main repo 0 hits; git history 0 hits; all other worktrees 0 hits except 5 descriptive fallback_rule strings '>= 20270220' in multiscale_causal_conv_wt; top-level temp files 0 hits except source design report next_arch_report_recovered.txt, multiscale attempt/report helpers, and this package's own temp build scripts. Full evidence saved at %TEMP%/opencode/_clean_modern_muon_seed_scan.json."
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/clean_modern_muon_screen_config.json",
+      "config_sha256_lf": "4de629ff8d1d351223f2e709f65aa0896441b6edd5479998ee39cc0ad60435dc",
+      "config_canonical_sha256": "ee5e2e54c9e10597a5005023b5a6c7983453939cb233bec216ad907ba0a0b1a2",
+      "round": "clean_modern_muon_screen_v1",
+      "name": "clean_modern_muon_screen_63m_20261229",
+      "seeds": [
+        20270220
+      ],
+      "arms": [
+        "modern_full_muon",
+        "modern_clean_lr002",
+        "modern_full_lr001",
+        "modern_clean_lr001"
+      ],
+      "expected_params": {
+        "modern_full_muon": 63027047,
+        "modern_clean_lr002": 63040096,
+        "modern_full_lr001": 63027047,
+        "modern_clean_lr001": 63040096
+      },
+      "expected_runs": 4,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_modern_clean_lr001": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_modern_clean_lr001",
+      "candidate": "modern_clean_lr001",
+      "config": "research/clean_modern_muon_confirm_modern_clean_lr001_config.json",
+      "config_sha256_lf": "8b91b8e51709f70ebd61ae1ed7ebda1fb05a42c64a3b1379569d74a559447713",
+      "config_canonical_sha256": "2392b3583a7be47bf257a42f7706f2aad3f8433b3fbee880d815db61307c83ab",
+      "round": "clean_modern_muon_confirmation_v1",
+      "name": "clean_modern_muon_confirm_modern_clean_lr001_63m_20261229",
+      "seeds": [
+        20270221,
+        20270222,
+        20270223
+      ],
+      "arms": [
+        "modern_full_muon",
+        "modern_clean_lr001"
+      ],
+      "expected_params": {
+        "modern_full_muon": 63027047,
+        "modern_clean_lr001": 63040096
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_modern_clean_lr002": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_modern_clean_lr002",
+      "candidate": "modern_clean_lr002",
+      "config": "research/clean_modern_muon_confirm_modern_clean_lr002_config.json",
+      "config_sha256_lf": "df6f090fdd204f9cc8b06794f4f14ccf2d440926e0ac5af96cd8989b6526712e",
+      "config_canonical_sha256": "4b213c21e0107aa21e8bd02327d13b6d3a4d17dccb86118c7cf28fbc70092c1f",
+      "round": "clean_modern_muon_confirmation_v1",
+      "name": "clean_modern_muon_confirm_modern_clean_lr002_63m_20261229",
+      "seeds": [
+        20270221,
+        20270222,
+        20270223
+      ],
+      "arms": [
+        "modern_full_muon",
+        "modern_clean_lr002"
+      ],
+      "expected_params": {
+        "modern_full_muon": 63027047,
+        "modern_clean_lr002": 63040096
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_modern_full_lr001": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_modern_full_lr001",
+      "candidate": "modern_full_lr001",
+      "config": "research/clean_modern_muon_confirm_modern_full_lr001_config.json",
+      "config_sha256_lf": "0a07d12338a1ced27deece664da33ae4697878c70ffa8712e470dd5a4148a439",
+      "config_canonical_sha256": "6cd34b256d0fd9c85620ee849204e4facd48bbf53d1c1e8879bccd72f3bdad96",
+      "round": "clean_modern_muon_confirmation_v1",
+      "name": "clean_modern_muon_confirm_modern_full_lr001_63m_20261229",
+      "seeds": [
+        20270221,
+        20270222,
+        20270223
+      ],
+      "arms": [
+        "modern_full_muon",
+        "modern_full_lr001"
+      ],
+      "expected_params": {
+        "modern_full_muon": 63027047,
+        "modern_full_lr001": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_full_muon": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "modern_block": true,
+      "rmsnorm": true,
+      "value_residual": true,
+      "source_manifest_sha256": "02da9908240b21940ee13ce27c53cee7e59643e0a73c086944b24e4da87c0e41"
+    },
+    "modern_clean_lr002": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63040096,
+      "param_delta_vs_baseline_pct": -0.550706,
+      "cli_args": [
+        "--rope",
+        "--swiglu",
+        "--qk-norm",
+        "--gated-attn",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "clean_explicit_flags",
+      "modern_block": false,
+      "rmsnorm": false,
+      "value_residual": false,
+      "source_manifest_sha256": "02da9908240b21940ee13ce27c53cee7e59643e0a73c086944b24e4da87c0e41"
+    },
+    "modern_full_lr001": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.01",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.01,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.01,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "modern_block": true,
+      "rmsnorm": true,
+      "value_residual": true,
+      "source_manifest_sha256": "02da9908240b21940ee13ce27c53cee7e59643e0a73c086944b24e4da87c0e41"
+    },
+    "modern_clean_lr001": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63040096,
+      "param_delta_vs_baseline_pct": -0.550706,
+      "cli_args": [
+        "--rope",
+        "--swiglu",
+        "--qk-norm",
+        "--gated-attn",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.01",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.01,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.01,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "clean_explicit_flags",
+      "modern_block": false,
+      "rmsnorm": false,
+      "value_residual": false,
+      "source_manifest_sha256": "02da9908240b21940ee13ce27c53cee7e59643e0a73c086944b24e4da87c0e41"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "Phase A screen seed 20270220, 4 runs: clean retention screen passes iff eval_loss(modern_clean_lr002) <= eval_loss(modern_full_muon) + 0.01 nats (delta <= +0.01 + 1e-12); Muon lr screen passes iff eval_loss(modern_full_lr001) <= eval_loss(modern_full_muon) - 0.01 nats (delta <= -0.01 + 1e-12). Both -> modern_clean_lr001; only clean -> modern_clean_lr002; only lr -> modern_full_lr001; neither -> NO-GO.",
+    "confirmation_gate": "Phase B paired confirmation seeds 20270221-20270223, 6 runs per pre-frozen config: modern_clean_lr002 uses noninferiority (all 6 VALID, mean delta <= +0.01 + 1e-12, every per-seed delta <= +0.01 + 1e-12); modern_full_lr001 uses superiority (all 6 VALID, every per-seed delta < 0 strictly, mean delta <= -0.01 + 1e-12); modern_clean_lr001 uses combined (all 6 VALID and both clean noninferiority and superiority families required). PASS only if gate_pass true; valid but unmet -> FAIL; integrity issues -> NO-DATA.",
+    "selection_rule": "both screens pass (clean retention and Muon lr) -> confirm modern_clean_lr001; only clean retention screen passes -> confirm modern_clean_lr002; only Muon lr screen passes -> confirm modern_full_lr001; neither passes -> NO-GO (gate_pass false, selected_candidate null). No loss comparison or tie-break between candidates is used; combined arm screen loss is descriptive only.",
+    "tie_break": "Not applicable: selection is a deterministic 2x2 mapping of the two independent screens (clean retention, Muon lr) to one of three pre-frozen candidates or NO-GO; no loss comparison or tie-break between candidates and combined screen loss is descriptive only.",
+    "candidate_launch_rule": "Launch only the confirmation config for the selected candidate: screen selected modern_clean_lr001 -> launch confirm_modern_clean_lr001; modern_clean_lr002 -> launch confirm_modern_clean_lr002; modern_full_lr001 -> launch confirm_modern_full_lr001; screen NO-GO -> launch no confirmation pod and retain confirmed Modern+Muon.",
+    "no_claim": "Pre-registered screen + confirmation package only; no result is claimed at freeze time and no GPU training occurred. Not a release, capability, ASI/RSI or Terminal-Bench claim; long-context behavior is not tested at seq 512."
+  }
+}
