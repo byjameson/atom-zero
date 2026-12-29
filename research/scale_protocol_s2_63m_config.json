@@ -1,0 +1,457 @@
+{
+  "abort_rules": {
+    "loss_divergence": "abort if any logged loss is non-finite or > 30.0, or if logged train loss exceeds max(2.0 * best_so_far, best_so_far + 5.0) for 3 consecutive logged rows after step 50",
+    "min_tok_s": 40000,
+    "no_tuning_on_frozen_eval": true,
+    "non_finite": "abort immediately on any non-finite train loss, val loss, eval loss or checkpoint value",
+    "spend_cap": "lium --budget cap enforced at launch; watcher also enforces elapsed*price cap",
+    "tok_s_rule": "S1: abort if any 2 consecutive logged training intervals after step 10 are below 40,000 tok/s. All phases: watcher aborts on sustained collapse if the rolling 5-interval mean after step 20 is below 40,000 tok/s.",
+    "unrecoverable_oom": "abort if fallback path OOMs or triggers memory threshold; primary OOM/memory triggers pre-registered fallback once",
+    "wall_ttl": "abort/destroy at phase TTL via watcher timeout; never leave idle pod"
+  },
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "batch_paths": {
+    "batch_times_accum": 256,
+    "fallback": {
+      "batch": 16,
+      "grad_accum": 16,
+      "gradient_checkpointing": false,
+      "micro_batches_per_step": 16,
+      "name": "batch16xaccum16_nocheckpoint",
+      "samples_per_step": 256,
+      "tokens_per_micro_batch": 8192
+    },
+    "fallback_trigger": {
+      "consecutive_memory_samples": 2,
+      "evaluate_window_steps": 20,
+      "gpu_total_mib": 24576,
+      "memory_estimate_mib": {
+        "fallback": [
+          5632,
+          6656
+        ],
+        "note": "planning estimate: 126M ~16-18 GiB at batch32xaccum8 no-checkpoint (63M measured 9.1 GiB; params/optimizer ~2x, activations ~1.75x); fits 24GB with margin; fallback batch16xaccum16 ~11-13 GiB, same 131,072 tokens/step",
+        "primary": [
+          8704,
+          9728
+        ]
+      },
+      "oom": "CUDA OOM during primary path before completion triggers fallback from scratch",
+      "peak_gpu_memory_mib_threshold": 21504,
+      "rule": "During the first 20 optimizer steps (or on any OOM before step 20), if sampled nvidia-smi GPU memory.used >= 21504 MiB on 2 consecutive samples or trainer exits CUDA OOM, kill primary attempt, remove its partial checkpoint/log, relaunch the same frozen run from scratch with the pre-registered fallback. If the fallback OOMs or triggers the memory threshold or sustained tok/s < 40000, fail the phase (unrecoverable OOM abort).",
+      "sample_interval_s": 2.0
+    },
+    "primary": {
+      "batch": 32,
+      "grad_accum": 8,
+      "gradient_checkpointing": false,
+      "micro_batches_per_step": 8,
+      "name": "batch32xaccum8_nocheckpoint",
+      "samples_per_step": 256,
+      "tokens_per_micro_batch": 16384
+    },
+    "same_tokens_per_step_fallback": true,
+    "seq": 512,
+    "tokens_per_step": 131072
+  },
+  "budget": {
+    "cap_usd": 3.5,
+    "est_cost_usd": 1.47,
+    "est_total_wall_hours": 5.0,
+    "est_train_hours": 4.38,
+    "gpu": "RTX 4090 24GB (Lium, 1 GPU)",
+    "min_free_disk_gb": 16.0,
+    "pod_group": "s2",
+    "pod_name": "atomzero-scale126m-s2-63m",
+    "price_planning_usd_per_hour": 0.3,
+    "steps": 19317,
+    "throughput_planning_tok_s": 160700,
+    "tokens": 2531917824,
+    "tokens_per_step": 131072,
+    "ttl_hours": 10.0
+  },
+  "checkpoint_preserve": {
+    "estimated_bytes": 1600000000,
+    "final_checkpoint_required_for_s4": false,
+    "save_slim_checkpoint": true,
+    "slim_filename": "model.pt",
+    "watcher_downloads_final_slim_checkpoint": false
+  },
+  "claims": "none: screen/protocol only; no capability/ASI/RSI/Terminal-Bench claim until separate frozen gates",
+  "config_kind": "phase",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "data": {
+    "corpus_url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "dtype": "uint16-le",
+    "end_token_id": 2,
+    "exclusion": {
+      "apply_sampler_exclusion": true,
+      "eval_manifest": "research/scale_protocol_eval_manifest.json",
+      "eval_manifest_sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6",
+      "excluded_slice_names": [
+        "dev_fineweb",
+        "fresh_code",
+        "fresh_fineweb_far",
+        "fresh_math",
+        "fresh_smoltalk",
+        "fresh_ultrachat",
+        "fresh_wikitext",
+        "e0_shard_last64"
+      ],
+      "expected_base_train_chunks": 11695849,
+      "expected_excluded_chunks": 519,
+      "expected_per_range_chunks": {
+        "dev_fineweb": 65,
+        "e0_shard_last64": 64,
+        "fresh_code": 65,
+        "fresh_fineweb_far": 65,
+        "fresh_math": 65,
+        "fresh_smoltalk": 65,
+        "fresh_ultrachat": 65,
+        "fresh_wikitext": 65
+      },
+      "expected_total_chunks": 11695913,
+      "expected_train_chunks_after_exclusion": 11695330,
+      "expected_val_chunks": 64,
+      "source_slices_manifest": "research/jepa_newdirection_slices_manifest.json",
+      "source_slices_manifest_sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963",
+      "trailing_remainder_tokens": 381,
+      "wrap_note": "ChunkSampler grid is 513-token chunks; 6B schedule needs 11,718,912 chunk draws (19,317 -> 4,945,152 draws; continuation + 6,773,760) vs 11,695,330 eligible train chunks per epoch, so the 6B schedule wraps into epoch 2 for 23,582 chunks (0.20% of an epoch) with reshuffle; the final 381 tokens (< one 513 chunk) are below chunk size and remain unsampled. Training wraps the tiny remainder/epoch boundary deterministically via the pinned ChunkSampler state/load."
+    },
+    "full_bytes": 12000007500,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "full_tokens": 6000003750,
+    "local_relpath": "data/corpus_v6_tokens.bin",
+    "remote_check_note": "Local S0 does not download the 12GB corpus; preflight validates this manifest/URL/size/SHA-256 and marks remote corpus verification (size + streaming SHA-256 + token-id range) for pod launch. Pod preflight is fail-closed: training cannot start until the download or existing file passes exact size/SHA-256/token-id-range checks.",
+    "tokenizer": {
+      "path": "data/chat_en_bpe8k.json",
+      "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+      "vocab": 8192
+    },
+    "verify_on_pod_before_training": {
+      "sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+      "size_exact_bytes": 12000007500,
+      "token_ids": "all uint16 tokens < 8192 (chunked min/max scan)"
+    },
+    "vocab": 8192
+  },
+  "eval": {
+    "co_primary_metric": "e0_nll",
+    "device": "cuda_on_pod_cpu_testable_path",
+    "diagnostic_slices": [
+      "dev_fineweb"
+    ],
+    "eval_manifest": "research/scale_protocol_eval_manifest.json",
+    "eval_manifest_sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6",
+    "fresh_macro_slices": [
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext"
+    ],
+    "mode": "frozen_scale_slices",
+    "no_tuning": true,
+    "primary_metric": "fresh_macro_nll",
+    "report_all_slices": true,
+    "required_scored_slices": [
+      "dev_fineweb",
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext",
+      "e0_shard_last64"
+    ],
+    "score_all_slices": true
+  },
+  "gate": {
+    "boundary_tolerance": 1e-12,
+    "comparison": "paired_126m_minus_63m_on_fresh_macro_nll",
+    "e0_co_primary_required": true,
+    "fail_semantics": "NO-GO: record and do not spend 6B continuation",
+    "kind": "s2_paired_screen",
+    "max_delta_nats": -0.05,
+    "metric": "fresh_macro_nll",
+    "nodata_semantics": "schema/pin/param/seed/corpus/eval mismatch or missing/invalid run -> NO-DATA, never PASS",
+    "pass_rule": "both runs VALID/finite and delta <= -0.05 + 1e-12",
+    "pass_semantics": "PROMOTE to optional S3/S4 (no capability/ASI claim)",
+    "precondition": "S2-63m must be VALID before launching S2-126m; if control invalid -> NO-DATA and do not launch 126M",
+    "report_all_slices": true,
+    "run_order": [
+      "s2_63m",
+      "s2_126m_or_lr001_selected"
+    ],
+    "s1_lr_selection": "S2 126M uses lr0.02 unless S1 decision rule selects lr0.01; if lr0.01 selected use pre-frozen paired config phase_key s2_126m_lr001. Gate semantics identical.",
+    "seed": 20270317
+  },
+  "harness": "scale_protocol",
+  "model": {
+    "candidate_type": "control_63m",
+    "causal_sdpa": true,
+    "delta_params_vs_63m": 0,
+    "dim": 768,
+    "expected_config_subset": {
+      "bigram_buckets": 2048,
+      "bigram_hash": false,
+      "causal_sdpa": true,
+      "dim": 768,
+      "ff": 2048,
+      "gated_attn": true,
+      "heads": 12,
+      "hybrid_layers": null,
+      "layer_types": [
+        "full",
+        "full",
+        "full",
+        "full",
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "layers": 8,
+      "linear_attn_chunk_size": 64,
+      "linear_attn_conv_kernel": 4,
+      "linear_attn_impl": "chunk",
+      "linear_attn_ratio": 0.0,
+      "logit_softcap": 0.0,
+      "max_seq": 512,
+      "modern_block": true,
+      "modern_deltanet": false,
+      "qk_norm": true,
+      "rmsnorm": true,
+      "rope": true,
+      "smear_gate": false,
+      "speedrun_tricks": false,
+      "swiglu": true,
+      "ttt": {
+        "enabled": false
+      },
+      "unet_skips": false,
+      "value_residual": true,
+      "vocab": 8192
+    },
+    "expected_params": 63027047,
+    "ff": 2048,
+    "ff_multiple_of": 64,
+    "gated_attn": true,
+    "head_dim": 64,
+    "heads": 12,
+    "hybrid": false,
+    "layers": 8,
+    "modern_block": true,
+    "params_formula": "P = V*D + L*(4D^2 + 4D + 2*(D/H) + D*H + H + 2D + 3*D*F) + (L-1) + D",
+    "params_formula_values": {
+      "D": 768,
+      "F": 2048,
+      "H": 12,
+      "L": 8,
+      "V": 8192
+    },
+    "params_ratio_vs_63m": 1.0,
+    "qk_norm": true,
+    "rmsnorm": true,
+    "rope_even_head_dim": true,
+    "seq": 512,
+    "speedrun_tricks": false,
+    "swiglu": true,
+    "ttt": false,
+    "value_residual": true,
+    "vocab": 8192
+  },
+  "name": "scale_protocol_s2_63m_20261229",
+  "pair_alternate_phase_key": "s2_126m_lr001",
+  "pair_phase_key": "s2_126m",
+  "phase": "s2",
+  "phase_key": "s2_63m",
+  "purpose": "Frozen CPU-prepared S0 scale-protocol configuration for s2_63m; Modern block + confirmed Muon recipe on corpus-v6, frozen eval slices excluded from training, no tuning on frozen eval, no capability/ASI/release claim.",
+  "recipe": {
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_eps": 1e-08,
+    "adamw_lr": 0.0006,
+    "adamw_wd": 0.1,
+    "causal_sdpa": true,
+    "cli_args": [
+      "--modern-block",
+      "--causal-sdpa",
+      "--optimizer",
+      "muon",
+      "--muon-lr",
+      "0.02",
+      "--muon-momentum",
+      "0.95",
+      "--muon-ns-steps",
+      "5",
+      "--muon-wd",
+      "0.1",
+      "--muon-scale",
+      "standard"
+    ],
+    "forbidden_flags": [
+      "--ttt-layers",
+      "--ttt-every",
+      "--memory-module",
+      "--ttt-mode",
+      "--speedrun-tricks",
+      "--smear-gate",
+      "--unet-skips",
+      "--bigram-hash",
+      "--linear-attn-ratio",
+      "--hybrid-ratio",
+      "--hybrid-layers",
+      "--modern-deltanet",
+      "--arch",
+      "--init",
+      "--ddp",
+      "--logit-softcap"
+    ],
+    "grad_clip": 1.0,
+    "gradient_checkpointing": false,
+    "hybrid": false,
+    "log_every": 10,
+    "modern_block": true,
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_nesterov": true,
+    "muon_ns_steps": 5,
+    "muon_scale": "standard",
+    "muon_wd": 0.1,
+    "optimizer": "muon",
+    "precision": "fp16_autocast_gradscaler",
+    "resume": false,
+    "save_every": 500,
+    "schedule": "cosine_warmup16_to_0.1x_base_lr",
+    "seed": 20270317,
+    "speedrun_tricks": false,
+    "steps": 19317,
+    "total_steps": 19317,
+    "trainer_script": "research/train_dense_lm.py",
+    "ttt": false,
+    "warmup_steps": 16,
+    "wrapper_script": "research/scale_protocol_train.py"
+  },
+  "round": "scale_protocol_126m_v1",
+  "runner": {
+    "artifacts_subdir": "artifacts",
+    "checkpoint_every_steps": 500,
+    "checkpoints_subdir": "checkpoints",
+    "cpu_preflight_only": true,
+    "preflight_check_cli_help": true,
+    "status_file": "status_s2_63m.json",
+    "workspace": "/workspace/scale126m"
+  },
+  "schema_version": 1,
+  "seed": 20270317,
+  "seed_scan": {
+    "allocated_seed_block": [
+      20270317,
+      20270331
+    ],
+    "collisions_found": [],
+    "confirmation_optional_seed": 20270318,
+    "continuation_optional_seed": 20270319,
+    "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+    "fresh_seeds": [
+      20270317,
+      20270318,
+      20270319,
+      20270320
+    ],
+    "jepa_pilot_seeds_checked": [
+      20261251,
+      20261252,
+      20261253
+    ],
+    "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+    "other_allocations_checked": [
+      "20261226-20261232",
+      "20270101-20270107",
+      "20270108-20270110",
+      "20270115-20270118",
+      "20270123-20270126",
+      "20270131-20270203",
+      "20270204-20270223",
+      "20270224-20270316"
+    ],
+    "receipt": "research/scale_protocol_seed_scan.json",
+    "requested_seeds": [
+      20270317,
+      20270318,
+      20270319,
+      20270320
+    ],
+    "scan_date": "2026-12-29",
+    "screen_seed": 20270317,
+    "spare_fallback_seeds": [
+      20270320,
+      20270321,
+      20270322,
+      20270323,
+      20270324,
+      20270325,
+      20270326,
+      20270327,
+      20270328,
+      20270329,
+      20270330,
+      20270331
+    ],
+    "zero_external_hits": true
+  },
+  "seeds": [
+    20270317
+  ],
+  "source_manifest": {
+    "commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+    "files": {
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      }
+    }
+  },
+  "variant": "63m"
+}

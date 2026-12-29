@@ -1,0 +1,1287 @@
+{
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "budget_plan": {
+    "caps_usd": {
+      "s1_group": 1.5,
+      "s2_126m": 5.5,
+      "s2_63m": 3.5,
+      "s3_126m": 3.25,
+      "s3_63m": 1.75,
+      "s4_126m": 6.5
+    },
+    "note": "S0 CPU cost $0; no pods launched in S0; optional S3+S4 only after gates.",
+    "one_pod_at_a_time": true,
+    "price_planning_usd_per_hour": 0.3,
+    "typical_s1_s2_s4_usd": [
+      10.0,
+      12.0
+    ],
+    "worst_case_caps_total_usd": 22.0
+  },
+  "bundle_tar": "%TEMP%/opencode/scale_protocol_bundle.tar",
+  "claims": "none: prepare-only S0; no capability/ASI/RSI/Terminal-Bench claim",
+  "config_hashes": {
+    "s1_lr001": "2d29c9b6bd5cf17da537fddd550b4b87df9a34fa7b30596c5c504d82ff678c2f",
+    "s1_lr002": "a4607fa347701a91f477173ad23f6bae69dd9536efe6554e12fcb5f313321f42",
+    "s2_126m": "708d49d387196512c43d5e40f1fff39a0834c3b24aa05c39011be5cbf6454856",
+    "s2_126m_lr001": "94ce6a2594bcfab149bf59ea7645a4d34e50f7a383b290230065be1f575a19ed",
+    "s2_63m": "4e61f1be362a122df5be1ec955174762e790fb55a11dcb77d386c7f7fb5d893b",
+    "s3_126m": "e717ee7597f95ae2d92da95d51fb4930d9924a6b7c005b57e5dd6d04bf7c563f",
+    "s3_126m_lr001": "33ae1f06bdd5785dd53426f9965ccf04b90e1dc8940fcbae8196a17601aaf084",
+    "s3_63m": "51775e4b6e74749930abec60fe549f27fa6965942be428dba23c6dd7b869400c",
+    "s4_126m": "bf7705d15cc237b302a283fba6abecfa476dae6a0b3e27c4160957c2e1917817",
+    "s4_126m_lr001": "0cb048df9e9ef6c085b50204fde585ff7c0caa610284ff7d8d8dc8b008be8ebc"
+  },
+  "config_kind": "umbrella",
+  "configs": {
+    "s1_lr001": {
+      "config": "research/scale_protocol_s1_lr001_config.json",
+      "config_canonical_sha256": "65a6c01e4a04df06bed67252e330ccb900d3678a07f98712ae4dc277e4bad0f8",
+      "config_sha256": "2d29c9b6bd5cf17da537fddd550b4b87df9a34fa7b30596c5c504d82ff678c2f",
+      "config_sha256_lf": "2d29c9b6bd5cf17da537fddd550b4b87df9a34fa7b30596c5c504d82ff678c2f",
+      "model_params": 126603827,
+      "name": "scale_protocol_s1_lr001_20261229",
+      "phase": "s1",
+      "phase_key": "s1_lr001",
+      "seed": 20270317,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s1_lr002": {
+      "config": "research/scale_protocol_s1_lr002_config.json",
+      "config_canonical_sha256": "31f5080d1d33ff1d6fef79d5281ac44cc42041c3299d6402eee91dd850b4e193",
+      "config_sha256": "a4607fa347701a91f477173ad23f6bae69dd9536efe6554e12fcb5f313321f42",
+      "config_sha256_lf": "a4607fa347701a91f477173ad23f6bae69dd9536efe6554e12fcb5f313321f42",
+      "model_params": 126603827,
+      "name": "scale_protocol_s1_lr002_20261229",
+      "phase": "s1",
+      "phase_key": "s1_lr002",
+      "seed": 20270317,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s2_126m": {
+      "config": "research/scale_protocol_s2_126m_config.json",
+      "config_canonical_sha256": "517c3beed22f5c32a020d5fd262844881ddf5cd841dcf3623b6099c62c3310f9",
+      "config_sha256": "708d49d387196512c43d5e40f1fff39a0834c3b24aa05c39011be5cbf6454856",
+      "config_sha256_lf": "708d49d387196512c43d5e40f1fff39a0834c3b24aa05c39011be5cbf6454856",
+      "model_params": 126603827,
+      "name": "scale_protocol_s2_126m_20261229",
+      "phase": "s2",
+      "phase_key": "s2_126m",
+      "seed": 20270317,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s2_126m_lr001": {
+      "config": "research/scale_protocol_s2_126m_lr001_config.json",
+      "config_canonical_sha256": "b3d713d77598b4d2368a927d0e5ec55a286612164db6a7cc0ca5a2f4a6b421b9",
+      "config_sha256": "94ce6a2594bcfab149bf59ea7645a4d34e50f7a383b290230065be1f575a19ed",
+      "config_sha256_lf": "94ce6a2594bcfab149bf59ea7645a4d34e50f7a383b290230065be1f575a19ed",
+      "model_params": 126603827,
+      "name": "scale_protocol_s2_126m_lr001_20261229",
+      "phase": "s2",
+      "phase_key": "s2_126m_lr001",
+      "seed": 20270317,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s2_63m": {
+      "config": "research/scale_protocol_s2_63m_config.json",
+      "config_canonical_sha256": "085283591195567b5d5557d64e773dee6a4c1be5dca1d83c165cdf3aafdd4df6",
+      "config_sha256": "4e61f1be362a122df5be1ec955174762e790fb55a11dcb77d386c7f7fb5d893b",
+      "config_sha256_lf": "4e61f1be362a122df5be1ec955174762e790fb55a11dcb77d386c7f7fb5d893b",
+      "model_params": 63027047,
+      "name": "scale_protocol_s2_63m_20261229",
+      "phase": "s2",
+      "phase_key": "s2_63m",
+      "seed": 20270317,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s3_126m": {
+      "config": "research/scale_protocol_s3_126m_config.json",
+      "config_canonical_sha256": "26f8d534986c7e916b048a5288076d2285b37e2f0ff1fc875d9f73a641aac06d",
+      "config_sha256": "e717ee7597f95ae2d92da95d51fb4930d9924a6b7c005b57e5dd6d04bf7c563f",
+      "config_sha256_lf": "e717ee7597f95ae2d92da95d51fb4930d9924a6b7c005b57e5dd6d04bf7c563f",
+      "model_params": 126603827,
+      "name": "scale_protocol_s3_126m_20261229",
+      "phase": "s3",
+      "phase_key": "s3_126m",
+      "seed": 20270318,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s3_126m_lr001": {
+      "config": "research/scale_protocol_s3_126m_lr001_config.json",
+      "config_canonical_sha256": "03367c50649cc745abcb2dbfdf6db34f161face93e39fb3b544fcd8a288717f5",
+      "config_sha256": "33ae1f06bdd5785dd53426f9965ccf04b90e1dc8940fcbae8196a17601aaf084",
+      "config_sha256_lf": "33ae1f06bdd5785dd53426f9965ccf04b90e1dc8940fcbae8196a17601aaf084",
+      "model_params": 126603827,
+      "name": "scale_protocol_s3_126m_lr001_20261229",
+      "phase": "s3",
+      "phase_key": "s3_126m_lr001",
+      "seed": 20270318,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s3_63m": {
+      "config": "research/scale_protocol_s3_63m_config.json",
+      "config_canonical_sha256": "70c22c6c0d4afe07113cbdd62f7b5dc52c78c095b9e64a35017d8626cc3f096c",
+      "config_sha256": "51775e4b6e74749930abec60fe549f27fa6965942be428dba23c6dd7b869400c",
+      "config_sha256_lf": "51775e4b6e74749930abec60fe549f27fa6965942be428dba23c6dd7b869400c",
+      "model_params": 63027047,
+      "name": "scale_protocol_s3_63m_20261229",
+      "phase": "s3",
+      "phase_key": "s3_63m",
+      "seed": 20270318,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s4_126m": {
+      "config": "research/scale_protocol_s4_126m_config.json",
+      "config_canonical_sha256": "8f9c5dcffe131c5c61503e5ac1fa752a3411537ffff88689700b99d2a17ef531",
+      "config_sha256": "bf7705d15cc237b302a283fba6abecfa476dae6a0b3e27c4160957c2e1917817",
+      "config_sha256_lf": "bf7705d15cc237b302a283fba6abecfa476dae6a0b3e27c4160957c2e1917817",
+      "model_params": 126603827,
+      "name": "scale_protocol_s4_126m_20261229",
+      "phase": "s4",
+      "phase_key": "s4_126m",
+      "seed": 20270319,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    },
+    "s4_126m_lr001": {
+      "config": "research/scale_protocol_s4_126m_lr001_config.json",
+      "config_canonical_sha256": "daa42981b110e7c25690eb7ce9e7e6e94c5fbb3257a6d2ddf0ee6e2e72876488",
+      "config_sha256": "0cb048df9e9ef6c085b50204fde585ff7c0caa610284ff7d8d8dc8b008be8ebc",
+      "config_sha256_lf": "0cb048df9e9ef6c085b50204fde585ff7c0caa610284ff7d8d8dc8b008be8ebc",
+      "model_params": 126603827,
+      "name": "scale_protocol_s4_126m_lr001_20261229",
+      "phase": "s4",
+      "phase_key": "s4_126m_lr001",
+      "seed": 20270319,
+      "seed_scan_summary": {
+        "allocated_seed_block": [
+          20270317,
+          20270331
+        ],
+        "collisions_found": [],
+        "confirmation_optional_seed": 20270318,
+        "continuation_optional_seed": 20270319,
+        "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+        "fresh_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "jepa_pilot_seeds_checked": [
+          20261251,
+          20261252,
+          20261253
+        ],
+        "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+        "other_allocations_checked": [
+          "20261226-20261232",
+          "20270101-20270107",
+          "20270108-20270110",
+          "20270115-20270118",
+          "20270123-20270126",
+          "20270131-20270203",
+          "20270204-20270223",
+          "20270224-20270316"
+        ],
+        "receipt": "research/scale_protocol_seed_scan.json",
+        "requested_seeds": [
+          20270317,
+          20270318,
+          20270319,
+          20270320
+        ],
+        "scan_date": "2026-12-29",
+        "screen_seed": 20270317,
+        "spare_fallback_seeds": [
+          20270320,
+          20270321,
+          20270322,
+          20270323,
+          20270324,
+          20270325,
+          20270326,
+          20270327,
+          20270328,
+          20270329,
+          20270330,
+          20270331
+        ],
+        "zero_external_hits": true
+      }
+    }
+  },
+  "created_utc": "2026-12-29T00:00:00Z",
+  "data": {
+    "corpus_url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "dtype": "uint16-le",
+    "end_token_id": 2,
+    "exclusion": {
+      "apply_sampler_exclusion": true,
+      "eval_manifest": "research/scale_protocol_eval_manifest.json",
+      "eval_manifest_sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6",
+      "excluded_slice_names": [
+        "dev_fineweb",
+        "fresh_code",
+        "fresh_fineweb_far",
+        "fresh_math",
+        "fresh_smoltalk",
+        "fresh_ultrachat",
+        "fresh_wikitext",
+        "e0_shard_last64"
+      ],
+      "expected_base_train_chunks": 11695849,
+      "expected_excluded_chunks": 519,
+      "expected_per_range_chunks": {
+        "dev_fineweb": 65,
+        "e0_shard_last64": 64,
+        "fresh_code": 65,
+        "fresh_fineweb_far": 65,
+        "fresh_math": 65,
+        "fresh_smoltalk": 65,
+        "fresh_ultrachat": 65,
+        "fresh_wikitext": 65
+      },
+      "expected_total_chunks": 11695913,
+      "expected_train_chunks_after_exclusion": 11695330,
+      "expected_val_chunks": 64,
+      "source_slices_manifest": "research/jepa_newdirection_slices_manifest.json",
+      "source_slices_manifest_sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963",
+      "trailing_remainder_tokens": 381,
+      "wrap_note": "ChunkSampler grid is 513-token chunks; 6B schedule needs 11,718,912 chunk draws (19,317 -> 4,945,152 draws; continuation + 6,773,760) vs 11,695,330 eligible train chunks per epoch, so the 6B schedule wraps into epoch 2 for 23,582 chunks (0.20% of an epoch) with reshuffle; the final 381 tokens (< one 513 chunk) are below chunk size and remain unsampled. Training wraps the tiny remainder/epoch boundary deterministically via the pinned ChunkSampler state/load."
+    },
+    "full_bytes": 12000007500,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "full_tokens": 6000003750,
+    "local_relpath": "data/corpus_v6_tokens.bin",
+    "remote_check_note": "Local S0 does not download the 12GB corpus; preflight validates this manifest/URL/size/SHA-256 and marks remote corpus verification (size + streaming SHA-256 + token-id range) for pod launch. Pod preflight is fail-closed: training cannot start until the download or existing file passes exact size/SHA-256/token-id-range checks.",
+    "tokenizer": {
+      "path": "data/chat_en_bpe8k.json",
+      "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+      "vocab": 8192
+    },
+    "verify_on_pod_before_training": {
+      "sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+      "size_exact_bytes": 12000007500,
+      "token_ids": "all uint16 tokens < 8192 (chunked min/max scan)"
+    },
+    "vocab": 8192
+  },
+  "eval_manifest": {
+    "all_scored_slices": [
+      "dev_fineweb",
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext",
+      "e0_shard_last64"
+    ],
+    "co_primary_metric": "e0_nll",
+    "e0_slice_sha256": "a255986459bcd273d390eff78bfec4a846423127ef751f1bcf66c1f0d590c11b",
+    "fresh_macro_slices": [
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext"
+    ],
+    "path": "research/scale_protocol_eval_manifest.json",
+    "primary_metric": "fresh_macro_nll",
+    "sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6",
+    "source_slices_manifest": "research/jepa_newdirection_slices_manifest.json",
+    "source_slices_manifest_sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963"
+  },
+  "harness": "scale_protocol",
+  "launch_helper": "%TEMP%/opencode/x_run_combo_pod.ps1",
+  "models": {
+    "comparison": {
+      "delta_params": 63576780,
+      "of_63m": "~2.009x (2.008722x); +63,576,780 params",
+      "ratio": 2.008722
+    },
+    "control_63m": {
+      "candidate_type": "control_63m",
+      "causal_sdpa": true,
+      "delta_params_vs_63m": 0,
+      "dim": 768,
+      "expected_config_subset": {
+        "bigram_buckets": 2048,
+        "bigram_hash": false,
+        "causal_sdpa": true,
+        "dim": 768,
+        "ff": 2048,
+        "gated_attn": true,
+        "heads": 12,
+        "hybrid_layers": null,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "layers": 8,
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "linear_attn_impl": "chunk",
+        "linear_attn_ratio": 0.0,
+        "logit_softcap": 0.0,
+        "max_seq": 512,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "qk_norm": true,
+        "rmsnorm": true,
+        "rope": true,
+        "smear_gate": false,
+        "speedrun_tricks": false,
+        "swiglu": true,
+        "ttt": {
+          "enabled": false
+        },
+        "unet_skips": false,
+        "value_residual": true,
+        "vocab": 8192
+      },
+      "expected_params": 63027047,
+      "ff": 2048,
+      "ff_multiple_of": 64,
+      "gated_attn": true,
+      "head_dim": 64,
+      "heads": 12,
+      "hybrid": false,
+      "layers": 8,
+      "modern_block": true,
+      "params_formula": "P = V*D + L*(4D^2 + 4D + 2*(D/H) + D*H + H + 2D + 3*D*F) + (L-1) + D",
+      "params_formula_values": {
+        "D": 768,
+        "F": 2048,
+        "H": 12,
+        "L": 8,
+        "V": 8192
+      },
+      "params_ratio_vs_63m": 1.0,
+      "qk_norm": true,
+      "rmsnorm": true,
+      "rope_even_head_dim": true,
+      "seq": 512,
+      "speedrun_tricks": false,
+      "swiglu": true,
+      "ttt": false,
+      "value_residual": true,
+      "vocab": 8192
+    },
+    "scale_126m": {
+      "candidate_type": "scale_126m",
+      "causal_sdpa": true,
+      "delta_params_vs_63m": 63576780,
+      "dim": 896,
+      "expected_config_subset": {
+        "bigram_buckets": 2048,
+        "bigram_hash": false,
+        "causal_sdpa": true,
+        "dim": 896,
+        "ff": 2496,
+        "gated_attn": true,
+        "heads": 14,
+        "hybrid_layers": null,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "layers": 12,
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "linear_attn_impl": "chunk",
+        "linear_attn_ratio": 0.0,
+        "logit_softcap": 0.0,
+        "max_seq": 512,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "qk_norm": true,
+        "rmsnorm": true,
+        "rope": true,
+        "smear_gate": false,
+        "speedrun_tricks": false,
+        "swiglu": true,
+        "ttt": {
+          "enabled": false
+        },
+        "unet_skips": false,
+        "value_residual": true,
+        "vocab": 8192
+      },
+      "expected_params": 126603827,
+      "ff": 2496,
+      "ff_multiple_of": 64,
+      "gated_attn": true,
+      "head_dim": 64,
+      "heads": 14,
+      "hybrid": false,
+      "layers": 12,
+      "modern_block": true,
+      "params_formula": "P = V*D + L*(4D^2 + 4D + 2*(D/H) + D*H + H + 2D + 3*D*F) + (L-1) + D",
+      "params_formula_values": {
+        "D": 896,
+        "F": 2496,
+        "H": 14,
+        "L": 12,
+        "V": 8192
+      },
+      "params_ratio_vs_63m": 2.008722,
+      "qk_norm": true,
+      "rmsnorm": true,
+      "rope_even_head_dim": true,
+      "seq": 512,
+      "speedrun_tricks": false,
+      "swiglu": true,
+      "ttt": false,
+      "value_residual": true,
+      "vocab": 8192
+    }
+  },
+  "name": "scale_protocol_126m_20261229",
+  "phases": {
+    "s1": {
+      "cap_usd": 1.5,
+      "configs": [
+        "research/scale_protocol_s1_lr002_config.json",
+        "research/scale_protocol_s1_lr001_config.json"
+      ],
+      "decision": "S1 dev tail-64 NLL rule selects lr0.01 iff delta <= -0.01 + 1e-12 else lr0.02; never tune on frozen eval",
+      "est_train_hours_per_arm": [
+        0.4,
+        0.6
+      ],
+      "est_wall_hours": [
+        1.0,
+        2.7
+      ],
+      "pod_name": "atomzero-scale126m-s1",
+      "start_script": "start_scale_protocol_s1.sh",
+      "status": "prepare-only",
+      "status_script": "status_scale_protocol_s1.py",
+      "steps": 763,
+      "tokens": 100007936,
+      "ttl_hours": 4.0
+    },
+    "s2": {
+      "caps": {
+        "s2_126m": {
+          "cap_usd": 5.5,
+          "ttl_hours": 16.0
+        },
+        "s2_126m_lr001": {
+          "cap_usd": 5.5,
+          "ttl_hours": 16.0
+        },
+        "s2_63m": {
+          "cap_usd": 3.5,
+          "ttl_hours": 10.0
+        }
+      },
+      "configs": [
+        "research/scale_protocol_s2_63m_config.json",
+        "research/scale_protocol_s2_126m_config.json",
+        "research/scale_protocol_s2_126m_lr001_config.json"
+      ],
+      "est_cost_usd_total": [
+        4.5,
+        5.0
+      ],
+      "est_wall_hours_total": 15.0,
+      "gate": {
+        "boundary_tolerance": 1e-12,
+        "comparison": "paired_126m_minus_63m_on_fresh_macro_nll",
+        "e0_co_primary_required": true,
+        "fail_semantics": "NO-GO: record and do not spend 6B continuation",
+        "kind": "s2_paired_screen",
+        "max_delta_nats": -0.05,
+        "metric": "fresh_macro_nll",
+        "nodata_semantics": "schema/pin/param/seed/corpus/eval mismatch or missing/invalid run -> NO-DATA, never PASS",
+        "pass_rule": "both runs VALID/finite and delta <= -0.05 + 1e-12",
+        "pass_semantics": "PROMOTE to optional S3/S4 (no capability/ASI claim)",
+        "precondition": "S2-63m must be VALID before launching S2-126m; if control invalid -> NO-DATA and do not launch 126M",
+        "report_all_slices": true,
+        "run_order": [
+          "s2_63m",
+          "s2_126m_or_lr001_selected"
+        ],
+        "s1_lr_selection": "S2 126M uses lr0.02 unless S1 decision rule selects lr0.01; if lr0.01 selected use pre-frozen paired config phase_key s2_126m_lr001. Gate semantics identical.",
+        "seed": 20270317
+      },
+      "pods": [
+        "atomzero-scale126m-s2-63m",
+        "atomzero-scale126m-s2-126m"
+      ],
+      "run_order": "63m control first, then 126m selected variant (sequential, one pod at a time)",
+      "seed": 20270317,
+      "start_scripts": {
+        "s2_126m": "start_scale_protocol_s2_126m.sh",
+        "s2_126m_lr001": "start_scale_protocol_s2_126m_lr001.sh",
+        "s2_63m": "start_scale_protocol_s2_63m.sh"
+      },
+      "status": "prepare-only",
+      "status_scripts": {
+        "s2_126m": "status_scale_protocol_s2_126m.py",
+        "s2_126m_lr001": "status_scale_protocol_s2_126m_lr001.py",
+        "s2_63m": "status_scale_protocol_s2_63m.py"
+      }
+    },
+    "s3": {
+      "caps": {
+        "s3_126m": {
+          "cap_usd": 3.25,
+          "ttl_hours": 14.0
+        },
+        "s3_126m_lr001": {
+          "cap_usd": 3.25,
+          "ttl_hours": 14.0
+        },
+        "s3_63m": {
+          "cap_usd": 1.75,
+          "ttl_hours": 8.0
+        },
+        "s3_total_cap_usd": 5.0
+      },
+      "configs": [
+        "research/scale_protocol_s3_63m_config.json",
+        "research/scale_protocol_s3_126m_config.json",
+        "research/scale_protocol_s3_126m_lr001_config.json"
+      ],
+      "est_cost_usd_total": 4.5,
+      "est_wall_hours_total": 15.0,
+      "gate": {
+        "boundary_tolerance": 1e-12,
+        "comparison": "paired_126m_minus_63m_on_fresh_macro_nll",
+        "e0_co_primary_required": true,
+        "fail_semantics": "S3 NO-GO; record; S4 requires S3 PASS if S3 executed",
+        "kind": "s3_paired_confirmation",
+        "max_delta_nats": -0.05,
+        "metric": "fresh_macro_nll",
+        "nodata_semantics": "schema/pin/param/seed/corpus/eval mismatch or missing/invalid run -> NO-DATA, never PASS",
+        "pass_rule": "both runs VALID/finite and delta <= -0.05 + 1e-12",
+        "pass_semantics": "S3 confirmation PASS (no capability/ASI claim)",
+        "precondition": "S2 PASS; optional depending budget; fresh prereg frozen configs",
+        "report_all_slices": true,
+        "run_order": [
+          "s3_63m",
+          "s3_126m_or_lr001_selected"
+        ],
+        "s1_lr_selection": "S3 126M uses the same frozen muon_lr selected by the S1 rule for S2 (lr0.02 default config s3_126m; pre-frozen lr0.01 config s3_126m_lr001 only if S1 selected lr0.01).",
+        "seed": 20270318
+      },
+      "pods": [
+        "atomzero-scale126m-s3-63m",
+        "atomzero-scale126m-s3-126m"
+      ],
+      "precondition": "S2 PASS only; optional depending budget",
+      "seed": 20270318,
+      "start_scripts": {
+        "s3_126m": "start_scale_protocol_s3_126m.sh",
+        "s3_126m_lr001": "start_scale_protocol_s3_126m_lr001.sh",
+        "s3_63m": "start_scale_protocol_s3_63m.sh"
+      },
+      "status": "prepare-only optional",
+      "status_scripts": {
+        "s3_126m": "status_scale_protocol_s3_126m.py",
+        "s3_126m_lr001": "status_scale_protocol_s3_126m_lr001.py",
+        "s3_63m": "status_scale_protocol_s3_63m.py"
+      }
+    },
+    "s4": {
+      "cap_usd": 6.5,
+      "configs": [
+        "research/scale_protocol_s4_126m_config.json",
+        "research/scale_protocol_s4_126m_lr001_config.json"
+      ],
+      "est_cost_usd": 4.1,
+      "est_train_hours": 12.85,
+      "est_wall_hours": 13.5,
+      "gate": {
+        "baseline": "paired S2/S3 126M final eval at step 19317 (fresh_macro_nll)",
+        "boundary_tolerance": 1e-12,
+        "comparison": "final_45777_minus_mid_19317_on_fresh_macro_nll",
+        "e0_co_primary_required": true,
+        "fail_semantics": "S4 NO-GO; record; no 6B capability claim",
+        "kind": "s4_continuation",
+        "max_delta_nats": -0.08,
+        "metric": "fresh_macro_nll",
+        "nodata_semantics": "resume/schema/pin/param/seed/corpus/eval mismatch or missing/invalid slices -> NO-DATA, never PASS",
+        "pass_rule": "final finite and all slices/diagnostics valid and resume validation ok and delta = final - mid <= -0.08 + 1e-12",
+        "pass_semantics": "S4 PASS; separate SFT/behavior gates required; NO capability/ASI/release claim",
+        "precondition": "S2 PASS; if S3 executed it must also PASS; optional depending budget",
+        "report_all_slices": true,
+        "seed": 20270319
+      },
+      "pod_name": "atomzero-scale126m-s4-126m",
+      "precondition": "S2 PASS; if S3 executed S3 PASS; optional depending budget",
+      "seed": 20270319,
+      "start_scripts": {
+        "s4_126m": "start_scale_protocol_s4_126m.sh",
+        "s4_126m_lr001": "start_scale_protocol_s4_126m_lr001.sh"
+      },
+      "status": "prepare-only optional",
+      "status_scripts": {
+        "s4_126m": "status_scale_protocol_s4_126m.py",
+        "s4_126m_lr001": "status_scale_protocol_s4_126m_lr001.py"
+      },
+      "steps_total": 45777,
+      "tokens_total": 6000082944,
+      "ttl_hours": 18.0
+    }
+  },
+  "purpose": "Frozen CPU-prepared S0 scale-protocol package for the Modern block + Muon 63M -> 126M ladder on full corpus-v6 (12,000,007,500 B / 6,000,003,750 tokens, SHA-256 76503c41...b7b0e). S1 126M smoke/LR-dev (763 steps), S2 paired scale screen seed 20270317 (63M vs 126M at 2.532B tokens), optional S3 paired confirmation seed 20270318, optional S4 126M continuation to 6B schedule seed 20270319. No GPU work or pod launch in S0.",
+  "round": "scale_protocol_126m_v1",
+  "schema_version": 1,
+  "seed_scan": {
+    "allocated_seed_block": [
+      20270317,
+      20270331
+    ],
+    "collisions_found": [],
+    "confirmation_optional_seed": 20270318,
+    "continuation_optional_seed": 20270319,
+    "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+    "fresh_seeds": [
+      20270317,
+      20270318,
+      20270319,
+      20270320
+    ],
+    "jepa_pilot_seeds_checked": [
+      20261251,
+      20261252,
+      20261253
+    ],
+    "method": "2026-12-29 fail-closed external scan for regex 202703(1[7-9]|2[0-9]|3[01]) across main repo, registered and unregistered worktrees, temp tree (excluding next_wave_scan_tmp, this worktree and build tmp) and git history; planning report hits in next_wave_scan_tmp are expected allocation planning only. Receipt: research/scale_protocol_seed_scan.json",
+    "other_allocations_checked": [
+      "20261226-20261232",
+      "20270101-20270107",
+      "20270108-20270110",
+      "20270115-20270118",
+      "20270123-20270126",
+      "20270131-20270203",
+      "20270204-20270223",
+      "20270224-20270316"
+    ],
+    "receipt": "research/scale_protocol_seed_scan.json",
+    "requested_seeds": [
+      20270317,
+      20270318,
+      20270319,
+      20270320
+    ],
+    "scan_date": "2026-12-29",
+    "screen_seed": 20270317,
+    "spare_fallback_seeds": [
+      20270320,
+      20270321,
+      20270322,
+      20270323,
+      20270324,
+      20270325,
+      20270326,
+      20270327,
+      20270328,
+      20270329,
+      20270330,
+      20270331
+    ],
+    "zero_external_hits": true
+  },
+  "seeds": [
+    20270317,
+    20270318,
+    20270319,
+    20270320
+  ],
+  "source_manifest": {
+    "commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+    "files": {
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      }
+    }
+  },
+  "source_manifest_sha256": "a29f01397ef7c73dfcc7ded798338e375a737f5144798ae481ef4da9a79a334d",
+  "token_math": {
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_lr": 0.0006,
+    "adamw_wd": 0.1,
+    "batch": 32,
+    "checkpoint_every_steps": 500,
+    "continuation_steps": 26460,
+    "continuation_tokens": 3468165120,
+    "fallback_batch": 16,
+    "fallback_grad_accum": 16,
+    "fallback_tokens_per_step": 131072,
+    "full_epoch_steps": 45777,
+    "full_epoch_token_positions": 6000082944,
+    "grad_accum": 8,
+    "iso_token_steps": 19317,
+    "iso_token_tokens": 2531917824,
+    "muon_lr_default": 0.02,
+    "muon_lr_probe": 0.01,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_scale": "standard",
+    "muon_wd": 0.1,
+    "s1_steps": 763,
+    "s1_tokens": 100007936,
+    "seq": 512,
+    "tokens_per_step": 131072,
+    "warmup_steps": 16
+  },
+  "workspace": "/workspace/scale126m"
+}
