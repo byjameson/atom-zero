@@ -555,14 +555,11 @@ class TransformerLM(nn.Module):
                     linear_attn_conv_kernel=self.linear_attn_conv_kernel,
                     rmsnorm=self.rmsnorm, swiglu=self.swiglu))
                 continue
-            layer_cfg = None
-            if idx in selected:
-                layer_cfg = dict(self.ttt_config)
-                layer_cfg.pop("layers", None)
+            layer_selected = idx in selected
             blocks.append(Block(
                 dim, heads, ff, causal_sdpa,
-                ttt_config=layer_cfg,
-                replace_ffn=replace_ffn and layer_cfg is not None,
+                ttt_config=None,
+                replace_ffn=replace_ffn and layer_selected,
                 rope=self.rope, rmsnorm=self.rmsnorm, swiglu=self.swiglu,
                 qk_norm=self.qk_norm, gated_attn=self.gated_attn,
                 capture_value=self.value_residual and full_seen == 0,
@@ -573,10 +570,6 @@ class TransformerLM(nn.Module):
         self.head = nn.Linear(dim, vocab, bias=False)
         self.head.weight = self.tok.weight
         self.apply(self._init)
-        for block in self.blocks:
-            ttt = getattr(block, "ttt", None)
-            if ttt is not None:
-                ttt.reset_bias_()
         # Cross-layer residual mixing parameters are created after the shared
         # initialization (and with the RNG state restored) so control and
         # zero-init depth-mix arms start from identical shared weights/RNG.
@@ -598,6 +591,30 @@ class TransformerLM(nn.Module):
                     nn.init.zeros_(layer.weight)
                     if layer.bias is not None:
                         nn.init.zeros_(layer.bias)
+        if selected:
+            # Attach residual TTT modules only after the control trunk has
+            # been constructed and initialized, with the RNG state restored
+            # around attachment. The trunk therefore consumes identical init
+            # draws and leaves the same post-construction RNG state as the
+            # default-off control for a given geometry/seed; TTT parameters
+            # keep the same init distributions (normal 0.02 linear weights,
+            # zero init_state, gate/beta biases reset to -2.0).
+            from atomzero.ttt_memory import TTTLinearMemory
+            ttt_rng_state = torch.get_rng_state()
+            try:
+                for idx in selected:
+                    cfg = dict(self.ttt_config)
+                    cfg.pop("layers", None)
+                    branch = TTTLinearMemory(
+                        dim, heads=int(cfg["heads"]),
+                        chunk_size=int(cfg["chunk"]),
+                        eps=float(cfg.get("eps", 1e-6)),
+                        learnable_init=bool(cfg.get("learnable_init", True)))
+                    branch.apply(self._init)
+                    branch.reset_bias_()
+                    self.blocks[idx].ttt = branch
+            finally:
+                torch.set_rng_state(ttt_rng_state)
 
     @classmethod
     def from_config(cls, config: dict) -> "TransformerLM":
