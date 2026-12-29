@@ -1,0 +1,470 @@
+{
+  "arms": {
+    "base": {
+      "block_size": 32,
+      "description": "CE-only P15 Modern+Muon paired control (default-off)",
+      "ema_decay": 0.996,
+      "expected_ema_projector_params": 0,
+      "expected_extra_params_incl_frozen": 0,
+      "expected_head_params": 0,
+      "expected_total_trainable_params": 13791401,
+      "expected_trunk_params": 13791401,
+      "extra_overhead_pct": 0.0,
+      "family": "lm",
+      "head_overhead_pct": 0.0,
+      "jepa_cli_args": [],
+      "jepa_weight": 1.0,
+      "pred_hidden": 64,
+      "proj_dim": 64,
+      "sigreg_weight": 0.1,
+      "trainer_jepa_mode": "none",
+      "variant": "base"
+    },
+    "block_dyn": {
+      "block_size": 32,
+      "description": "Primary BlockLatent-JEPA: 32-token block mean-pool, GRU next-block prediction, EMA target projector, SmoothL1+SIGReg",
+      "ema_decay": 0.996,
+      "expected_ema_projector_params": 24768,
+      "expected_extra_params_incl_frozen": 78656,
+      "expected_head_params": 53888,
+      "expected_total_trainable_params": 13845289,
+      "expected_trunk_params": 13791401,
+      "extra_overhead_pct": 0.57,
+      "family": "lm_block_jepa",
+      "head_overhead_pct": 0.391,
+      "jepa_cli_args": [
+        "--jepa-mode",
+        "block_next",
+        "--jepa-weight",
+        "1.0",
+        "--jepa-sigreg-weight",
+        "0.1",
+        "--block-size",
+        "32",
+        "--proj-dim",
+        "64",
+        "--pred-hidden",
+        "64",
+        "--ema-decay",
+        "0.996"
+      ],
+      "jepa_weight": 1.0,
+      "pred_hidden": 64,
+      "proj_dim": 64,
+      "sigreg_weight": 0.1,
+      "trainer_jepa_mode": "block_next",
+      "variant": "block_dyn"
+    },
+    "block_perm": {
+      "block_size": 32,
+      "description": "Permuted-block-target control: same head/params/mask/loss with target block paired with batch row (b+1)%B",
+      "ema_decay": 0.996,
+      "expected_ema_projector_params": 24768,
+      "expected_extra_params_incl_frozen": 78656,
+      "expected_head_params": 53888,
+      "expected_total_trainable_params": 13845289,
+      "expected_trunk_params": 13791401,
+      "extra_overhead_pct": 0.57,
+      "family": "lm_block_jepa_control",
+      "head_overhead_pct": 0.391,
+      "jepa_cli_args": [
+        "--jepa-mode",
+        "block_perm",
+        "--jepa-weight",
+        "1.0",
+        "--jepa-sigreg-weight",
+        "0.1",
+        "--block-size",
+        "32",
+        "--proj-dim",
+        "64",
+        "--pred-hidden",
+        "64",
+        "--ema-decay",
+        "0.996"
+      ],
+      "jepa_weight": 1.0,
+      "pred_hidden": 64,
+      "proj_dim": 64,
+      "sigreg_weight": 0.1,
+      "trainer_jepa_mode": "block_perm",
+      "variant": "block_perm"
+    }
+  },
+  "base_commit": "9d6b2fde6b755a630f082eeaea6748fef6977f05",
+  "budget": {
+    "cost_usd": 0.0,
+    "est_wall_hours": [
+      4.0,
+      5.5
+    ],
+    "gpu": "local RTX 3050 6GB Laptop GPU",
+    "model": "P15 Modern+Muon 13,791,401 trunk (+53,888 trainable block head; +24,768 frozen EMA projector = 78,656 extra)",
+    "runs": 9,
+    "tokens_per_run": 50003968,
+    "ttl": null
+  },
+  "consumed_evidence": {
+    "frozen_eval_e0": {
+      "description": "standard eval_pretrain.py --windows 64 on shard 1",
+      "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+      "status": "not a consumed JEPA split; standard held-out validation, used as paired co-metric with fresh seeds; not tuned post hoc"
+    },
+    "jepa_skill_harness_splits": {
+      "items": [
+        "E1-E14",
+        "legacy Round5 eval"
+      ],
+      "split_seeds": "20261225-20261237 and legacy split seed 17",
+      "status": "consumed; never rerun as new evidence"
+    },
+    "jepa_skill_model_seeds": {
+      "range": [
+        0,
+        69
+      ],
+      "status": "consumed across pre-applied R12-R16 and applied R1-R18"
+    },
+    "lm_architecture_seeds": {
+      "note": "20261226 modern screen; 20261227-29 modern+muon confirmation; architecture screen seeds in 20261221-20261237 range",
+      "ranges": [
+        [
+          20261221,
+          20261237
+        ]
+      ],
+      "status": "consumed for those comparisons; do not reuse"
+    },
+    "reserved_stage1_seeds": [
+      20261311,
+      20261312,
+      20261313
+    ],
+    "retired_mechanisms": [
+      "same-step dense-teacher hidden MSE",
+      "R15 OLR",
+      "R16 soft-outcome top-k",
+      "R17 EMA multi-target/shuffled",
+      "R18 FSV gold/masked teacher",
+      "R19 H1 per-token next-latent SmoothL1 (latent_dyn/latent_perm)",
+      "looped transformer",
+      "TTT residual as primary",
+      "dense retrieval JEPA reranker"
+    ],
+    "round19_stage0": {
+      "mean_delta_d0_nats": 0.069744,
+      "result": "NO-GO (integrity_ok=true; S0-G2 directional signal failed)",
+      "seeds": [
+        20261251,
+        20261252,
+        20261253
+      ],
+      "status": "consumed; R19 H1 per-token next-latent SmoothL1 and perm control are peeled; frozen R19 package/artifacts not modified"
+    }
+  },
+  "corpus": {
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "dev_slice": "dev_fineweb_r20",
+    "dev_slice_byte_end_inclusive": 3000065663,
+    "dev_slice_byte_start": 3000000000,
+    "dev_slice_bytes": 65664,
+    "dev_slice_domain": "fineweb_edu",
+    "dev_slice_role": "stage0_local_pilot_only",
+    "dev_slice_sha256": "b05dfc9985e1b45e54226db3c0b346ccddbf953c4872f700be940f561c66f2fc",
+    "dev_slice_token_end_exclusive": 1500032832,
+    "dev_slice_token_start": 1500000000,
+    "full_bytes": 12000007500,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "full_tokens": 6000003750,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "r19_slices_manifest": "research/jepa_newdirection_slices_manifest.json",
+    "r19_slices_manifest_sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963",
+    "reserved_r19_slices_not_used_in_stage0": true,
+    "shard_bytes": 1000000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "shard_tokens": 500000000,
+    "slices_manifest": "research/jepa_round20_slices_manifest.json",
+    "slices_manifest_sha256": "8b9f605040081df7e20c59eaa3c614667c36275e08c852864e1569273a2459ce",
+    "tokenizer_path": "data/chat_en_bpe8k.json",
+    "tokenizer_sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "training_token_range": [
+      0,
+      500000000
+    ],
+    "url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin"
+  },
+  "created_utc": "2026-12-29",
+  "decision": {
+    "all_runs_required": 9,
+    "no_claim": "Stage 0 local pilot is a screen only and is not a capability, release, ASI/RSI or Terminal-Bench claim; any result must be written separately after all 9 frozen runs.",
+    "run_order": [
+      "base_s20261301",
+      "block_dyn_s20261301",
+      "block_perm_s20261301",
+      "base_s20261302",
+      "block_dyn_s20261302",
+      "block_perm_s20261302",
+      "base_s20261303",
+      "block_dyn_s20261303",
+      "block_perm_s20261303"
+    ],
+    "thresholds": {
+      "base_max_final_fresh_nll": 6.0,
+      "max_mean_cosine": 0.95,
+      "mean_delta_fresh_nats": -0.005,
+      "min_block_effective_rank": 5.0,
+      "min_energy_fraction": 0.05,
+      "min_hidden_energy_fraction": 0.85,
+      "min_hidden_rank_ratio": 0.75,
+      "min_negative_seed_deltas": 2,
+      "min_paired_deltas_primary_vs_perm_negative": 2,
+      "min_prediction_gain": 0.1,
+      "threshold_float_tolerance_nats": 1e-12
+    },
+    "verdicts": [
+      "PASS",
+      "NO-GO",
+      "NO-DATA"
+    ]
+  },
+  "design_proposal": "docs/JEPA_ROUND20_BLOCKLATENT_DESIGN_PROPOSAL.md",
+  "design_proposal_sha256": "2ba8ccd1d2adc6018160f85475b77cc526e690e679b2d523dadb48fc3a2379d0",
+  "eval": {
+    "corpus": "data/corpus_v6_shard_1gb.bin",
+    "device": "cuda",
+    "e0_seq": 512,
+    "e0_windows": 64,
+    "fresh_slice_hidden_rank_windows": 64,
+    "hidden_probe_sources": [
+      "fixed_first_8_e0_windows",
+      "fresh_slice_dev_fineweb_r20"
+    ],
+    "probe_source": "fixed_first_8_e0_windows",
+    "probe_windows": 8,
+    "reserved_r19_slices_used_in_stage0": false,
+    "script": "research/eval_lm_block_jepa.py",
+    "stage0_slices": [
+      "dev_fineweb_r20"
+    ],
+    "tokenizer": "data/chat_en_bpe8k.json"
+  },
+  "gate_rule": {
+    "S0_G0_integrity": "9/9 runs complete 1526 steps / 50,003,968 tokens; finite losses; exact configs/params (base 13,791,401/0; block arms 13,791,401 trunk + 53,888 trainable head + 24,768 frozen EMA projector, total trainable 13,845,289, extra incl frozen 78,656); per-seed initial trunk hash equality across arms; data order equality; fresh-slice SHA; E0/probe window hashes; seed-scan ok/no forbidden seeds; no reserved-slice scoring; checkpoint hashes",
+    "S0_G1_mechanics_health": "primary block_dyn all 3 seeds: block pred/target latents on fixed first 8 E0 probe batch effective_rank >= 5.0, energy_fraction >= 0.05, mean_cosine <= 0.95; block prediction gain over copy baseline >= 0.10; trunk hidden-rank preservation on fixed first-8 E0 probe batch and fresh slice: primary final-hidden effective_rank >= 0.75 * base final-hidden effective_rank per seed and energy_fraction >= 0.85; CE finite; base final fresh-slice NLL < 6.0 nats",
+    "S0_G2_directional_signal": "paired mean over 3 seeds delta_fresh = NLL_block_dyn(dev_fineweb_r20) - NLL_base(dev_fineweb_r20) <= -0.005 nats; >= 2/3 per-seed deltas < 0; mean block_dyn fresh NLL < mean block_perm fresh NLL with >= 2/3 paired deltas (block_dyn - block_perm) < 0",
+    "all_runs_required": 9,
+    "arms": [
+      "base",
+      "block_dyn",
+      "block_perm"
+    ],
+    "boundary_semantics": "threshold comparisons apply +1e-12 tolerance in the pass direction for <= / >= bounds (delta <= -0.005 + 1e-12; block effective_rank >= 5.0 - 1e-12; energy_fraction >= 0.05 - 1e-12; mean_cosine <= 0.95 + 1e-12; prediction_gain >= 0.10 - 1e-12; hidden rank ratio >= 0.75 - 1e-12; hidden energy_fraction >= 0.85 - 1e-12); per-seed deltas < 0, mean dyn < mean perm and base fresh NLL < 6.0 remain strict",
+    "seeds": [
+      20261301,
+      20261302,
+      20261303
+    ],
+    "threshold_float_tolerance_nats": 1e-12,
+    "thresholds": {
+      "base_max_final_fresh_nll": 6.0,
+      "max_mean_cosine": 0.95,
+      "mean_delta_fresh_nats": -0.005,
+      "min_block_effective_rank": 5.0,
+      "min_energy_fraction": 0.05,
+      "min_hidden_energy_fraction": 0.85,
+      "min_hidden_rank_ratio": 0.75,
+      "min_negative_seed_deltas": 2,
+      "min_paired_deltas_primary_vs_perm_negative": 2,
+      "min_prediction_gain": 0.1,
+      "threshold_float_tolerance_nats": 1e-12
+    },
+    "verdict_rule": "NO-DATA on any config/artifact/G0 integrity failure; else PASS iff S0-G1 and S0-G2 all true; else NO-GO"
+  },
+  "harness": "jepa_round20_stage0",
+  "model": {
+    "bigram_buckets": 2048,
+    "bigram_hash": false,
+    "causal_sdpa": true,
+    "dim": 384,
+    "ff": 1024,
+    "gated_attn": true,
+    "heads": 6,
+    "hybrid_layers": null,
+    "layer_types": [
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full"
+    ],
+    "layers": 6,
+    "linear_attn_chunk_size": 64,
+    "linear_attn_conv_kernel": 4,
+    "linear_attn_impl": "chunk",
+    "linear_attn_ratio": 0.0,
+    "logit_softcap": 0.0,
+    "max_seq": 512,
+    "modern_block": true,
+    "modern_deltanet": false,
+    "qk_norm": true,
+    "rmsnorm": true,
+    "rope": true,
+    "smear_gate": false,
+    "speedrun_tricks": false,
+    "swiglu": true,
+    "ttt": {
+      "enabled": false
+    },
+    "unet_skips": false,
+    "value_residual": true,
+    "vocab": 8192
+  },
+  "name": "jepa_round20_stage0_p15_local_20261229",
+  "no_claim": "Stage 0 local pilot is a screen only (validates BlockLatent-JEPA mechanics, trunk hidden-rank preservation and directional fresh-slice NLL signal); it is not a capability, release, ASI/RSI or Terminal-Bench claim and no result is claimed at prereg freeze.",
+  "purpose": "Round20 Stage 0 local RTX 3050 pilot for BlockLatent-JEPA (BLJ): P15 13.8M Modern+Muon, 3 arms (base, block_dyn primary, block_perm control) x 3 fresh paired seeds 20261301-20261303, 1526 steps / 50,003,968 tokens/run, dev_fineweb_r20 fresh-slice eval + block/hidden probes. Screen only; no GPU/Lium pod is launched by this local package.",
+  "recipe": {
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_eps": 1e-08,
+    "adamw_weight_decay": 0.1,
+    "batch": 16,
+    "block_size": 32,
+    "blocks_per_window": 16,
+    "causal_sdpa": true,
+    "ema_decay": 0.996,
+    "grad_accum": 4,
+    "gradient_checkpointing": false,
+    "head_init": "normal(0,0.02) Linear/GRU weights, zero bias, LayerNorm affine weight=1/bias=0; EMA projector exact copy of online projector; separate torch.Generator; global RNG preserved",
+    "jepa_head_betas": [
+      0.9,
+      0.95
+    ],
+    "jepa_head_eps": 1e-08,
+    "jepa_head_lr": 0.0006,
+    "jepa_head_schedule": "same warmup+cosine shape as trunk",
+    "jepa_head_wd": 0.1,
+    "jepa_sigreg_direction_seed": 0,
+    "jepa_sigreg_directions": 256,
+    "jepa_sigreg_knots": 17,
+    "jepa_sigreg_t_max": 3.0,
+    "jepa_sigreg_weight": 0.1,
+    "jepa_weight": 1.0,
+    "log_every": 20,
+    "lr": 0.0006,
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_nesterov": true,
+    "muon_ns_steps": 5,
+    "muon_scale": "standard",
+    "muon_wd": 0.1,
+    "next_block_pairs": 15,
+    "optimizer": "muon",
+    "pred_hidden": 64,
+    "proj_dim": 64,
+    "save_every": 1526,
+    "seq": 512,
+    "smooth_l1_beta": 1.0,
+    "steps": 1526,
+    "tokens": 50003968,
+    "tokens_per_step": 32768,
+    "val_every": 0,
+    "valid_mask": "pair (k,k+1) valid iff neither 32-token block k nor block k+1 contains END_ID(2); both blocks of a pair must be EOS-free",
+    "warmup": 16
+  },
+  "round": "jepa_round20_stage0_v1",
+  "runner": {
+    "artifacts_root": "artifacts/jepa_round20_stage0",
+    "ascii_logs": true,
+    "download_attempts_per_chunk": 8,
+    "download_chunk_bytes": 67108864,
+    "eval_attempts": 1,
+    "require_cuda": true,
+    "seed_scan_roots": [
+      "main_repo_tracked_and_untracked",
+      "all_git_worktrees_tracked_and_untracked",
+      "scan_roots_and_temp_text_files",
+      "git_history_all_refs"
+    ],
+    "train_retries_after_failure": 0,
+    "workspace": "C:/Users/biris/AppData/Local/Temp/opencode/jepa_blocklatent_wt"
+  },
+  "schema_version": 1,
+  "seed_freshness": {
+    "allowlist_paths": [
+      "docs/JEPA_ROUND20_BLOCKLATENT_DESIGN_PROPOSAL.md",
+      "docs/JEPA_ROUND20_STAGE0_PREREG.md",
+      "research/jepa_round20_stage0_config.json",
+      "research/jepa_round20_stage0_schema.py",
+      "research/jepa_round20_stage0_runner.py",
+      "research/jepa_round20_stage0_aggregate.py",
+      "research/jepa_round20_slices_manifest.json",
+      "research/build_jepa_blocklatent_slices.py",
+      "research/eval_lm_block_jepa.py",
+      "research/train_lm_block_jepa.py",
+      "src/atomzero/jepa_block.py",
+      "tests/test_jepa_block.py"
+    ],
+    "forbidden_consumed_seed_ranges": [
+      [
+        0,
+        69
+      ],
+      [
+        20261221,
+        20261237
+      ],
+      [
+        20261251,
+        20261253
+      ]
+    ],
+    "note": "The Round20 design/prereg/config/schema/runner/aggregate/slice manifest/tests of this branch declare the seeds by design and are allowlisted; any occurrence outside the allowlist in main, any worktree/untracked text file or git history fails closed.",
+    "required_seeds": [
+      20261301,
+      20261302,
+      20261303
+    ],
+    "reserved_stage1_seeds": [
+      20261311,
+      20261312,
+      20261313
+    ],
+    "scan_roots": [
+      "main_repo_tracked_and_untracked",
+      "all_git_worktrees_tracked_and_untracked",
+      "scan_roots_and_temp_text_files",
+      "git_history_all_refs"
+    ]
+  },
+  "seeds": [
+    20261301,
+    20261302,
+    20261303
+  ],
+  "source_pins": {
+    "research/__init__.py": "1ea8144a0e74c65220ba333bb6f1302e4c4032f5f16bcb634df85df01ba1b249",
+    "research/adapter_runtime.py": "a7cbf29643b146d09aed9cdb1c321be38185286b96037711f2189ac66862368c",
+    "research/build_jepa_blocklatent_slices.py": "e682140911acba21c42a9896b52fe4ac0d556398b221237a7ca254f7536155b3",
+    "research/eval_lm_block_jepa.py": "74030d776d8d43dde4b02976487001468bd6ed1496d4511ebc482e1e8a111365",
+    "research/eval_pretrain.py": "ca1b33a25c1196a57a6c7fb20e0423e99db2ce83f93abcac003587ea248056d7",
+    "research/jepa_newdirection_slices_manifest.json": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963",
+    "research/jepa_round20_slices_manifest.json": "8b9f605040081df7e20c59eaa3c614667c36275e08c852864e1569273a2459ce",
+    "research/jepa_round20_stage0_aggregate.py": "ab81187522413a79563b17efbcb09d0f19cc9c018eded8b05b7718d116a94c27",
+    "research/jepa_round20_stage0_runner.py": "e8af197270293434aed11085378397b542cae39dc9a4eb4875b131dfbd3b87c6",
+    "research/train_dense_lm.py": "803959dec3c2ac808c3540241779fa57ea06488d1f9a7688014a9b1e3b393ff2",
+    "research/train_lm_block_jepa.py": "aaac3241b95e6f13d871223f0b8e4daefaf116bdf1557ffa9fa4bb44ed5dbad4",
+    "src/atomzero/__init__.py": "77b17dc72bff59d955d982ce2e30f456f0e8df9d335ff9ae04525ba61b73b877",
+    "src/atomzero/gated_deltanet.py": "3719c6d01266c2f5f5d0ed7816f1d33f98942ba969b17f95fa8e322fc90abefb",
+    "src/atomzero/jepa.py": "1fa95e9f64d4a69199499ab18d03f0ee83fba039b7e309b646382a9a44c76cbf",
+    "src/atomzero/jepa_block.py": "776cde2873379f366e9f075e363447a1c2ecce058e4aa72ef0a37250b054fb8e",
+    "src/atomzero/jepa_lm.py": "171b45380fdfc67c8ce66d81df6d44f10369a39d55ce1bef2f5f1b3f713ac285",
+    "src/atomzero/muon.py": "870413e88f01d0b56812dadc4260c61da45b4a8834ec3b048505454c57fad5ca",
+    "src/atomzero/transformer.py": "b4b53eb993d5880dd5a01d9d9ea7c7fc85967e376efba34c3acc95c258b59345",
+    "src/atomzero/ttt_memory.py": "dafa13a5c123826ec5cffb0ed91a5345e3b27c74443e0bbc045df713c9d1a73a"
+  },
+  "stage": "stage0_local_pilot",
+  "status": "PREREG_FROZEN_PENDING_AUDIT_LAUNCH"
+}
