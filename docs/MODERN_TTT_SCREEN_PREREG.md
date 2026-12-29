@@ -64,17 +64,23 @@ bundle builder and pod `check_env.py` all reject drift.
 ### Built bundle record (local only; no launch)
 
 - Bundle dir: `%TEMP%/opencode/modern_ttt_bundle`
-- Tar: `%TEMP%/opencode/modern_ttt_bundle.tar` - `PENDING_BUILD_BYTES` bytes,
-  SHA-256 `PENDING_BUILD_SHA`
+- Tar: `%TEMP%/opencode/modern_ttt_bundle.tar` - **418,043 bytes**,
+  SHA-256 `55f1aae9322a33d48689ec892569662123f4af3e54fc551e45ea51b93b130fb0`
 - SHA/size manifest: `%TEMP%/opencode/modern_ttt_bundle_sha256.txt`
 - Build meta: `%TEMP%/opencode/modern_ttt_build_meta.json`; `pins.json`:
-  `PENDING_PINS_COUNT` pinned files, SHA-256 `PENDING_PINS_SHA`.
-- Deterministic rebuild byte-identical (two independent rebuilds);
-  independently extracted outside the worktree: `check_env.py --skip-cuda`
-  all pins OK; runner `--preflight-only` passes for `screen`,
-  `confirmation --candidate ttt_2l`, and `confirmation --candidate ttt_4l`
-  (all arm source compile + trainer/eval `--help` + exact CPU model
-  construction params/config_dict + same-geometry trunk init RNG parity).
+  **56 pinned files** (+ `pins.json` itself = 57 tar members), SHA-256
+  `a80e8f20764ddd1db3b4b42fa3f0cd870dc53df8da68b637081ac6bae4232ad5`
+  (3 arms x 12 source files = 36, 3 phase configs + umbrella + 6 harness/
+  receipt modules = 10, tokenizer = 1, generated check_env/status/start +
+  per-phase wrappers = 9).
+- Deterministic rebuild byte-identical (two independent rebuilds produced the
+  same 418,043-byte tar SHA-256 and identical `pins.json`); extracted
+  outside the worktree: `check_env.py --skip-cuda` ok, **56/56 pins**; runner
+  `--preflight-only` ok for `screen`, `confirmation --candidate ttt_2l`, and
+  `confirmation --candidate ttt_4l` with exact arm compile + trainer/eval
+  `--help` + CPU model construction params 63,027,047 / 63,022,463 /
+  63,017,879, zero config_dict mismatches, and TTT same-geometry trunk init
+  RNG parity true.
 
 ## Motivation and provenance
 
@@ -471,16 +477,24 @@ verdict is NO-GO/FAIL — inspect summary/overall before any next launch.
 
 ## Verification evidence at freeze time (local CPU only; no GPU launch)
 
-- Tests (run after package freeze commit):
+- Tests (new suite + existing TTT contract tests, CPU-only):
   `python -m pytest tests/test_modern_ttt_feature.py
   tests/test_modern_ttt_package.py tests/test_ttt_memory.py -q`
-  => `PENDING_TESTS`.
-- Extracted bundle outside worktree: `check_env.py --skip-cuda` ok,
-  all pins; runner `--preflight-only` passes for `screen`,
-  `confirmation --candidate ttt_2l`, `confirmation --candidate ttt_4l`
-  (exact params 63,027,047 / 63,022,463 / 63,017,879, zero config mismatches,
-  same-geometry trunk init RNG parity ok, trainer/eval flags accepted).
-  `PENDING_PREFLIGHT`.
+  => **85 passed in 375.83s** (57 package tests + 17 new feature tests +
+  11 TTT contract tests). Relevant existing tests:
+  `python -m pytest tests/test_modern_block.py
+  tests/test_modern_muon_combo.py tests/test_muon_optimizer.py
+  tests/test_architecture_screen2.py -q` => **82 passed in 68.39s**.
+- Extracted bundle outside worktree: `check_env.py --skip-cuda` rc=0,
+  `ok=true`, pins 56/56, errors/warnings empty; runner `--preflight-only`
+  rc=0 for all three phases:
+  - screen: control params 63,027,047; ttt_2l params 63,022,463
+    (rng_parity_ok true, config_match true); ttt_4l params 63,017,879
+    (rng_parity_ok true, config_match true); pins_ok true.
+  - confirmation ttt_2l: control + ttt_2l params 63,027,047 / 63,022,463,
+    rng_parity_ok true, config_match true, pins_ok true.
+  - confirmation ttt_4l: control + ttt_4l params 63,027,047 / 63,017,879,
+    rng_parity_ok true, config_match true, pins_ok true.
 - Deterministic rebuild: two independent builds byte-identical; tar SHA/size
   recorded in `%TEMP%/opencode/modern_ttt_bundle_sha256.txt` and build report
   `%TEMP%/opencode/modern_ttt_build_report.md`.
