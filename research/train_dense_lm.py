@@ -311,9 +311,10 @@ def forward_checkpointed(model, x):
     b, t = x.shape
     if (not getattr(model, "uses_modern_block", False)
             and not getattr(model, "uses_speedrun_tricks", False)
-            and not getattr(model, "uses_hybrid", False)):
-        # Exact legacy dense path when no modern-block, hybrid or speedrun-trick
-        # flags are enabled.
+            and not getattr(model, "uses_hybrid", False)
+            and getattr(model, "depth_mix", "none") == "none"):
+        # Exact legacy dense path when no modern-block, hybrid, speedrun-trick
+        # or depth-mix flags are enabled.
         pos = torch.arange(t, device=x.device)
         h = model.tok(x) + model.pos(pos)[None, :, :]
         mask = torch.triu(
@@ -329,11 +330,15 @@ def forward_checkpointed(model, x):
     pairs = len(model.blocks) // 2
     encoder_cache = {}
     v_first = None
+    depth_states = model.init_depth_states(h)
     for idx, block in enumerate(model.blocks):
+        if depth_states is not None and idx >= 1:
+            model.push_depth_state(depth_states, h)
         if (model.use_unet_skips and model.skip_weights is not None
                 and idx >= len(model.blocks) - pairs):
             pair = len(model.blocks) - 1 - idx
             h = h + model.skip_weights[pair] * encoder_cache[pair]
+        h = model.apply_depth_mix(h, depth_states, idx)
         if isinstance(block, GatedDeltaNetBlock):
             h = torch.utils.checkpoint.checkpoint(
                 block, h, mask, use_reentrant=False)
@@ -391,6 +396,10 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
     for key in ("smear_gate", "unet_skips", "bigram_hash"):
         if bool(saved.get(key, False)) != bool(current.get(key, False)):
             bad.append(key)
+    saved_depth_mix = str(saved.get("depth_mix", "none") or "none")
+    current_depth_mix = str(current.get("depth_mix", "none") or "none")
+    if saved_depth_mix != current_depth_mix:
+        bad.append("depth_mix")
     saved_bigram = bool(saved.get("bigram_hash", False))
     current_bigram = bool(current.get("bigram_hash", False))
     if (saved_bigram and current_bigram
@@ -433,7 +442,8 @@ def check_resume_architecture(saved: dict, current: dict) -> None:
         f"resume architecture mismatch ({details}); pass the same "
         "model size/architecture flags as the checkpoint "
         "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa, "
-        "modern-block flags and hybrid --linear-attn-*/--hybrid-layers)")
+        "modern-block flags, hybrid --linear-attn-*/--hybrid-layers and "
+        "--depth-mix)")
 
 
 class ChunkSampler:
@@ -677,6 +687,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bigram-buckets", type=int, default=2048,
                         help="number of hashed bigram embedding buckets "
                              "(default 2048; only used with --bigram-hash)")
+    parser.add_argument("--depth-mix",
+                        choices=("none", "static_vec", "dynamic_scalar"),
+                        default="none",
+                        help="opt-in zero-initialized cross-layer residual "
+                             "mixing: none (default), static_vec per-channel "
+                             "pair weights, or dynamic_scalar per-token "
+                             "scalar gates")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -794,6 +811,7 @@ def main() -> int:
                           unet_skips=args.unet_skips,
                           bigram_hash=args.bigram_hash,
                           bigram_buckets=args.bigram_buckets,
+                          depth_mix=args.depth_mix,
                           **ttt_kwargs).to(device)
     if source_cfg is not None:
         expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)

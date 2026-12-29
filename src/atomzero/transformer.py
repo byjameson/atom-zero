@@ -401,7 +401,13 @@ class TransformerLM(nn.Module):
       where valid to the Gated DeltaNet hybrid (default 3:1 L,L,L,F schedule).
     - ``speedrun_tricks`` / ``smear_gate`` / ``unet_skips`` / ``bigram_hash``:
       modded-nanogpt style speedrun architectural tricks.
+    - ``depth_mix``: opt-in learned cross-layer residual mixing
+      (``none`` default, ``static_vec`` per-channel pair weights, or
+      ``dynamic_scalar`` per-token scalar gates). Zero-initialized so the model
+      is exactly the baseline at step 0.
     """
+
+    DEPTH_MIX_CHOICES = ("none", "static_vec", "dynamic_scalar")
 
     _BIGRAM_P1 = 1000003
     _BIGRAM_P2 = 1000033
@@ -428,10 +434,14 @@ class TransformerLM(nn.Module):
                  value_residual: bool = False, gated_attn: bool = False,
                  logit_softcap: float = 0.0,
                  modern_block: bool = False,
-                 modern_deltanet: bool = False):
+                 modern_deltanet: bool = False,
+                 depth_mix: str = "none"):
         super().__init__()
         if logit_softcap < 0:
             raise ValueError("logit_softcap must be >= 0")
+        if depth_mix not in self.DEPTH_MIX_CHOICES:
+            raise ValueError(
+                "depth_mix must be 'none', 'static_vec' or 'dynamic_scalar'")
         if modern_deltanet:
             modern_block = True
             if (not (isinstance(hybrid_layers, str)
@@ -500,6 +510,7 @@ class TransformerLM(nn.Module):
         self.causal_sdpa = causal_sdpa
         self.modern_block = bool(modern_block)
         self.modern_deltanet = bool(modern_deltanet)
+        self.depth_mix = str(depth_mix)
         self.rope = bool(rope)
         self.rmsnorm = bool(rmsnorm)
         self.swiglu = bool(swiglu)
@@ -566,6 +577,27 @@ class TransformerLM(nn.Module):
             ttt = getattr(block, "ttt", None)
             if ttt is not None:
                 ttt.reset_bias_()
+        # Cross-layer residual mixing parameters are created after the shared
+        # initialization (and with the RNG state restored) so control and
+        # zero-init depth-mix arms start from identical shared weights/RNG.
+        self.depth_mix_static = None
+        self.depth_mix_dynamic = None
+        if self.depth_mix != "none" and layers >= 2:
+            pairs = layers * (layers - 1) // 2
+            if self.depth_mix == "static_vec":
+                self.depth_mix_static = nn.Parameter(
+                    torch.zeros(pairs, dim))
+            else:
+                rng_state = torch.get_rng_state()
+                try:
+                    self.depth_mix_dynamic = nn.ModuleList([
+                        nn.Linear(dim, idx) for idx in range(1, layers)])
+                finally:
+                    torch.set_rng_state(rng_state)
+                for layer in self.depth_mix_dynamic:
+                    nn.init.zeros_(layer.weight)
+                    if layer.bias is not None:
+                        nn.init.zeros_(layer.bias)
 
     @classmethod
     def from_config(cls, config: dict) -> "TransformerLM":
@@ -617,6 +649,7 @@ class TransformerLM(nn.Module):
             logit_softcap=float(config.get("logit_softcap", 0.0)),
             modern_block=bool(config.get("modern_block", False)),
             modern_deltanet=bool(config.get("modern_deltanet", False)),
+            depth_mix=str(config.get("depth_mix", "none")),
             **kwargs)
 
     def config_dict(self) -> dict:
@@ -631,6 +664,7 @@ class TransformerLM(nn.Module):
             "causal_sdpa": self.causal_sdpa,
             "modern_block": self.modern_block,
             "modern_deltanet": self.modern_deltanet,
+            "depth_mix": self.depth_mix,
             "rope": self.rope,
             "rmsnorm": self.rmsnorm,
             "swiglu": self.swiglu,
@@ -721,6 +755,51 @@ class TransformerLM(nn.Module):
             h = h + self.pos(pos)[None, :, :]
         return h
 
+    def init_depth_states(self, h: torch.Tensor) -> list[torch.Tensor] | None:
+        """Start the residual-state cache with x_0 = embedding (or None)."""
+        if getattr(self, "depth_mix", "none") == "none":
+            return None
+        return [h]
+
+    def apply_depth_mix(self, h: torch.Tensor,
+                        states: list[torch.Tensor] | None,
+                        idx: int) -> torch.Tensor:
+        """Mix prior stored states x_0..x_{idx-1} into x_idx before block idx.
+
+        ``states`` holds [x_0, ..., x_idx] at target block entry; only the
+        prior states ``states[:idx]`` are read, and none are overwritten. Both
+        variants are zero-initialized, so at init the mix is exactly zero.
+        """
+        if states is None or idx <= 0 or idx >= len(states):
+            return h
+        prior = states[:idx]
+        if self.depth_mix == "static_vec":
+            if self.depth_mix_static is None:
+                return h
+            offset = idx * (idx - 1) // 2
+            weights = self.depth_mix_static[offset:offset + idx]
+            mixed = h
+            for j, state in enumerate(prior):
+                # weights[j] (dim,) broadcasts over (batch, seq, dim).
+                mixed = mixed + weights[j] * state
+            return mixed
+        if self.depth_mix == "dynamic_scalar":
+            if self.depth_mix_dynamic is None:
+                return h
+            # Per-token scalar gate for each prior state, computed from the
+            # current hidden at target block entry (zero-init -> gates 0).
+            gates = self.depth_mix_dynamic[idx - 1](h)
+            mixed = h
+            for j, state in enumerate(prior):
+                mixed = mixed + gates[..., j:j + 1] * state
+            return mixed
+        return h
+
+    def push_depth_state(self, states: list[torch.Tensor] | None,
+                         h: torch.Tensor) -> None:
+        if states is not None:
+            states.append(h)
+
     def forward(self, x):
         b, t = x.shape
         h = self.embed(x)
@@ -730,11 +809,17 @@ class TransformerLM(nn.Module):
         pairs = len(self.blocks) // 2
         encoder_cache = {}
         v_first = None
+        depth_states = self.init_depth_states(h)
         for idx, block in enumerate(self.blocks):
+            if depth_states is not None and idx >= 1:
+                # Store x_idx (hidden after previous block) without
+                # overwriting it when the block input is mixed below.
+                self.push_depth_state(depth_states, h)
             if (self.use_unet_skips and self.skip_weights is not None
                     and idx >= len(self.blocks) - pairs):
                 pair = len(self.blocks) - 1 - idx
                 h = h + self.skip_weights[pair] * encoder_cache[pair]
+            h = self.apply_depth_mix(h, depth_states, idx)
             if isinstance(block, GatedDeltaNetBlock):
                 h = block(h, mask)
             elif self.value_residual:
