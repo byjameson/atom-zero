@@ -468,11 +468,18 @@ def _safe_extract(tar_path: Path, dest: Path) -> list[Path]:
     with tarfile.open(tar_path, "r:gz") as tf:
         for member in tf.getmembers():
             name = member.name
+            if "\\" in name:
+                raise ValueError(f"unsafe tar member: {name!r}")
             parts = [p for p in name.split("/") if p not in ("", ".")]
-            if (not member.isreg() or not parts or name.startswith(("/", "\\"))
+            if (not parts or name.startswith("/")
                     or any(p == ".." or ":" in p for p in parts)):
                 raise ValueError(f"unsafe tar member: {name!r}")
             target = dest.joinpath(*parts)
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+                continue
+            if not member.isreg():
+                raise ValueError(f"unsafe tar member: {name!r}")
             target.parent.mkdir(parents=True, exist_ok=True)
             fh = tf.extractfile(member)
             if fh is None:
@@ -492,6 +499,13 @@ def _file_manifest(root: Path, paths: list[Path]) -> list[dict]:
     return out
 
 
+def _console_safe(line: str, encoding: str | None) -> str:
+    """Make a UTF-8 log line printable on a legacy console (e.g. cp1254)."""
+    enc = encoding or "utf-8"
+    return line.encode(enc, errors="backslashreplace").decode(
+        enc, errors="replace")
+
+
 def main(argv=None) -> int:
     args = parse_args(argv)
     out_dir = Path(args.out_dir)
@@ -508,7 +522,8 @@ def main(argv=None) -> int:
 
     def log(msg: str) -> None:
         line = f"[{now_utc()}] {msg}"
-        print(line, flush=True)
+        enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+        print(_console_safe(line, enc), flush=True)
         with log_path.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(line + "\n")
 

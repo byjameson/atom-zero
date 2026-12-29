@@ -1222,6 +1222,33 @@ def test_watcher_helpers_fail_closed(tmp_path):
         tf.addfile(ti, __import__("io").BytesIO(b"x"))
     with pytest.raises(ValueError):
         watch._safe_extract(bad_tar, tmp_path / "extract")
+    # safe tar extraction allows directory members (S1 tar regression)
+    good_tar = tmp_path / "good.tar.gz"
+    dir_ti = tarfile.TarInfo("artifacts")
+    dir_ti.type = tarfile.DIRTYPE
+    file_ti = tarfile.TarInfo("artifacts/ok.txt")
+    payload = b"hello"
+    file_ti.size = len(payload)
+    with tarfile.open(good_tar, "w:gz") as tf:
+        tf.addfile(dir_ti)
+        tf.addfile(file_ti, __import__("io").BytesIO(payload))
+    out_dir = tmp_path / "extract_good"
+    files = watch._safe_extract(good_tar, out_dir)
+    assert [p.name for p in files] == ["ok.txt"]
+    assert (out_dir / "artifacts" / "ok.txt").read_bytes() == payload
+    # backslash members stay rejected
+    bad_backslash = tmp_path / "bad_backslash.tar.gz"
+    with tarfile.open(bad_backslash, "w:gz") as tf:
+        ti = tarfile.TarInfo("..\\evil.txt")
+        ti.size = 1
+        tf.addfile(ti, __import__("io").BytesIO(b"x"))
+    with pytest.raises(ValueError):
+        watch._safe_extract(bad_backslash, tmp_path / "extract_bs")
+    # legacy console encoding cannot crash logging
+    safe = watch._console_safe("[t] ok \u2713 \u2265 \u03bb", "cp1254")
+    assert "ok" in safe
+    assert "\u2713" not in safe
+    assert watch._console_safe("[t] \u00e7\u011f\u0131\u00f6\u015f\u00fc", "cp1254") == "[t] \u00e7\u011f\u0131\u00f6\u015f\u00fc"
 
 
 # ---------------------------------------------------------------------------
