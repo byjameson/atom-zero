@@ -557,8 +557,9 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
   `%TEMP%/opencode/scale_protocol_wt`, commit
   `f37e129c648d5688723ae7c1ae7269b08a2c5aff` (contains this prereg; docs are not
   in the bundle so the bundle tar hash is unchanged by doc-only edits).
-- **Tests (CPU-only, `-p no:cacheprovider`)**: `11 passed` for
-  `tests/test_scale_protocol.py` (exact params 126,603,827 / 63,027,047 and
+- **Tests (CPU-only, `-p no:cacheprovider`)**: **11 passed in 203.67 s** for
+  `tests/test_scale_protocol.py` on the final committed code (exact params
+  126,603,827 / 63,027,047 and
   formula/config/from_config; step/token/chunk/cosine/resume arithmetic;
   eval manifest/slice pins; sampler exclusions real 519 chunks + synthetic
   boundaries/parity/wrap/restart determinism; CPU tiny eval frozen-slice +
@@ -587,12 +588,16 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
   local corpus not downloaded; tampered pinned file / tampered seed receipt /
   unpinned extra file all -> exit 2 fail-closed.
 - **Runner preflight outside worktree** (CPU-only, `--preflight-only
-  --require-pins`, extracted bundle, no GPU/no corpus): all phases pass (see
-  build temp `preflight_all_summary.json` and `preflights/preflight_<phase>.json`)
-  with pins verified, eval/slice/tokenizer/seed-scan receipt checks ok, exact
-  model audit params 126,603,827 / 63,027,047 + config/from_config ok, trainer
-  CLI flag acceptance + eval `--help` flags ok, tiny CPU forward/backward/Muon
-  step ok, corpus `local_present=false`, `remote_check_required=true`.
+  --require-pins`, extracted bundle, no GPU/no corpus): key phases `s1`
+  (both S1 lr002/lr001 configs), `s2_63m`, `s2_126m`, and `s4_126m` all exit 0
+  with `ok=true`, pins 66/66, eval/slice/tokenizer/seed-scan receipt checks ok,
+  exact model audit params 126,603,827 (126M) / 63,027,047 (63M) +
+  config/from_config ok, trainer CLI flag acceptance + eval `--help` flags ok
+  (including S4 `--resume`), tiny CPU forward/backward/Muon step ok, corpus
+  `local_present=false`, `remote_check_required=true`. See build temp
+  `preflight_key_summary.json` and `preflights/preflight_{s1,s2_63m,s2_126m,s4_126m}.json`.
+  All 10 frozen configs + umbrella are validated by schema/tests; tampered
+  config/seed receipt fails preflight closed.
 - **Corpus HTTP evidence (no 12GB download)**: HEAD 200 `content-length:
   12000007500`, `accept-ranges: bytes`, ETag
   `f3e89eee66b1a21ed5b81270ba5eeb2a73fb6216ef71fc8463a5eb62c59425de`;
