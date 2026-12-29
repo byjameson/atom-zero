@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "harness": "gdn_structural",
+  "round": "gdn_structural_confirmation_v1",
+  "phase": "confirmation",
+  "phase_key": "confirmation_deltanet50",
+  "candidate": "deltanet50",
+  "name": "gdn_structural_confirm_deltanet50_63m_20261229",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Pre-registered Phase B 3-seed paired confirmation config for candidate deltanet50 (deltanet50_muon, deltanet50 1:1 hybrid) vs paired comparator deltanet75_muon_control on shifted fresh paired seeds 20270124, 20270125, 20270126 (6 sequential runs, comparator first then candidate per seed) on one RTX 4090 pod at the frozen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and last-64 held-out eval. Both arms use Gated DeltaNet hybrid + exact confirmed Muon flags, no modern block, capacity-matched params (control 63,388,840; candidate 63,384,856). Frozen fail-closed gate: PASS iff all 6 runs VALID AND all 3 per-seed deltas (candidate - control) < 0 AND mean delta <= -0.01 nats (1e-12 tolerance). Only the screen winner's pre-frozen confirmation config may be launched. Confirmation only: not a release, capability, ASI/RSI or Terminal-Bench claim. Seeds shifted from requested 20270120-20270122 to 20270124-20270126 after a depth-width test-fixture collision on 20270119.",
+  "base_commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+  "seed_scan": {
+    "requested_screen_seed": 20270119,
+    "requested_confirmation_seeds": [
+      20270120,
+      20270121,
+      20270122
+    ],
+    "collisions_found": [
+      20270119
+    ],
+    "collision_detail": "Requested screen seed 20270119 collides with a depth-width screen test fixture: depth_width_wt/tests/test_depth_width_screen.py:696 uses f\"{CONTROL}_s20270119\" as an extra-run fixture directory, and depth_width_screen_config.json / depth_width_screen_schema.py mention 20270119 in the seed-scan fallback rule. No real trainer run uses 20270119; it is treated as a fixture-risk collision, so the whole contiguous block is shifted to the next unused block >= 20270123: screen 20270123 and confirmation 20270124, 20270125, 20270126.",
+    "fallback_rule": "If any requested seed collides with a main-repo or worktree config, result, doc, test fixture or git-history reference, select the next contiguous unused block >= 20270123 and document the shift before freezing. No collision was found for 20270123-20270126.",
+    "selected_screen_seed": 20270123,
+    "selected_confirmation_seeds": [
+      20270124,
+      20270125,
+      20270126
+    ],
+    "reserved_seeds_avoided": [
+      "20261226-20261232",
+      "20270101-20270104",
+      "20270105-20270107",
+      "20270108-20270110",
+      "20270111",
+      "20270115-20270118"
+    ],
+    "method": "2026-12-29 scan of the main repo (tracked and untracked text files), all local %TEMP%/opencode/*_wt worktrees, top-level %TEMP%/opencode JSON/log/txt/ps1/md/tsv files, and git history (-S/-G) for exact references to 20270119-20270122 and the fallback block 20270123-20270129. 20270119 had only the depth-width test fixture / fallback-string hits above; 20270120-20270122 had zero hits; the selected fallback block 20270123-20270126 had zero hits across all scanned roots and git history."
+  },
+  "seeds": [
+    20270124,
+    20270125,
+    20270126
+  ],
+  "run_order": [
+    {
+      "arm": "deltanet75_muon_control",
+      "seed": 20270124
+    },
+    {
+      "arm": "deltanet50_muon",
+      "seed": 20270124
+    },
+    {
+      "arm": "deltanet75_muon_control",
+      "seed": 20270125
+    },
+    {
+      "arm": "deltanet50_muon",
+      "seed": 20270125
+    },
+    {
+      "arm": "deltanet75_muon_control",
+      "seed": 20270126
+    },
+    {
+      "arm": "deltanet50_muon",
+      "seed": 20270126
+    }
+  ],
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 0.5,
+    "control_arm": "deltanet75_muon_control",
+    "candidate_arm": "deltanet50_muon",
+    "expected_params": {
+      "deltanet75_muon_control": 63388840,
+      "deltanet50_muon": 63384856
+    },
+    "paired_delta_params_candidate_minus_control": -3984,
+    "paired_delta_pct_vs_control": -0.006285,
+    "criterion": "Fail-closed: every arm's expected_params and actual eval.json params must equal the frozen exact CPU-verified count (dense baseline 63,389,184; control/earlyfull ff=2771 63,388,840 = -344 / -0.000543%; deltanet50 ff=2871 63,384,856 = -4,328 / -0.006828%) and lie within the frozen 0.5% capacity tolerance of dense 63,389,184. Muon does not change parameter count."
+  },
+  "optimizer": {
+    "name": "muon",
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_nesterov": true,
+    "muon_wd": 0.1,
+    "muon_scale": "standard",
+    "adamw_lr": 0.0006,
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_weight_decay": 0.1,
+    "note": "Exact confirmed Muon flags: --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard (Nesterov enabled by default). Muon on all 2D hidden matrices; AdamW fallback group lr 6e-4, betas (0.9, 0.95), weight_decay 0.1; both groups follow warmup+cosine from their base lrs."
+  },
+  "source_manifest": {
+    "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      }
+    },
+    "arm_files": {
+      "deltanet75_muon_control": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "deltanet50_muon": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "deltanet75_earlyfull_muon": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    }
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all runs; runner fails closed if size/token count/vocab range or pinned shard SHA-256 ee24177e...e428e differs. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Frozen 63M protocol identical to confirmed GDN+Muon / Screen 2: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, AdamW lr 6e-4 / Muon base lr 0.02, betas 0.9/0.95, wd 0.1, cosine warmup 16, causal_sdpa, no gradient checkpointing, log_every 20, val_every 100 (trainer built-in 16-window limit), save_every 500; gate metric is fixed 64-window research/eval_pretrain.py loss. No per-arm tuning."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out next-token NLL over the last 64 windows of the shared shard (seq 512, tokenizer chat_en_bpe8k.json, device cuda); eval metrics params/step/seen/config are validated fail-closed against each arm's expected_params and expected_config_subset (no modern block/TTT/speedrun flags allowed)."
+  },
+  "arms": {
+    "deltanet75_muon_control": {
+      "family": "architecture_optimizer_control",
+      "description": "Confirmed capacity-matched Gated DeltaNet75 hybrid + Muon control: schedule L,L,L,F,L,L,L,F (linear-attn ratio 0.75, chunk impl, chunk 64, conv kernel 4), ff=2771 (63,388,840 params, -344 / -0.000543% vs dense 63,389,184), Muon flags --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard. Re-verified against the confirmed deltanet+Muon package config/parameters.",
+      "source": {
+        "branch": "research/gdn-structural-screen",
+        "worktree_name": "gdn_structural_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/gdn_structural_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/GDN_STRUCTURAL_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2771
+      },
+      "expected_params": 63388840,
+      "param_delta_vs_baseline_pct": -0.000543,
+      "param_matched": true,
+      "cli_args": [
+        "--linear-attn-ratio",
+        "0.75",
+        "--linear-attn-impl",
+        "chunk",
+        "--linear-attn-chunk-size",
+        "64",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "layer_types": [
+          "linear",
+          "linear",
+          "linear",
+          "full",
+          "linear",
+          "linear",
+          "linear",
+          "full"
+        ],
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "ff": 2771,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "adamw_betas": [
+          0.9,
+          0.95
+        ],
+        "adamw_weight_decay": 0.1,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63388840,
+        "capacity_delta_params": -344
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2771,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "modern_deltanet": false,
+        "rope": false,
+        "rmsnorm": false,
+        "swiglu": false,
+        "qk_norm": false,
+        "value_residual": false,
+        "gated_attn": false,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.75,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "linear",
+          "linear",
+          "linear",
+          "full",
+          "linear",
+          "linear",
+          "linear",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Confirmed GDN75+Muon architecture/optimizer control (exact confirmed package flags, params 63,388,840, schedule L,L,L,F,L,L,L,F); no modern block, no TTT, no speedrun flags.",
+        "Same frozen recipe and seed as the two screen candidates; no per-arm tuning."
+      ]
+    },
+    "deltanet50_muon": {
+      "family": "architecture_optimizer_ratio",
+      "description": "Gated DeltaNet 1:1 hybrid (ratio 0.50) + Muon: schedule L,F,L,F,L,F,L,F (four linear GDN layers, four full-attention layers), chunk impl, chunk 64, conv kernel 4, ff=2871 (63,384,856 params, -4,328 / -0.006828% vs dense 63,389,184), Muon flags --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard.",
+      "source": {
+        "branch": "research/gdn-structural-screen",
+        "worktree_name": "gdn_structural_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/gdn_structural_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/GDN_STRUCTURAL_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2871
+      },
+      "expected_params": 63384856,
+      "param_delta_vs_baseline_pct": -0.006828,
+      "param_matched": true,
+      "cli_args": [
+        "--linear-attn-ratio",
+        "0.50",
+        "--linear-attn-impl",
+        "chunk",
+        "--linear-attn-chunk-size",
+        "64",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "linear_attn_ratio": 0.5,
+        "hybrid_layers": null,
+        "layer_types": [
+          "linear",
+          "full",
+          "linear",
+          "full",
+          "linear",
+          "full",
+          "linear",
+          "full"
+        ],
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "ff": 2871,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "adamw_betas": [
+          0.9,
+          0.95
+        ],
+        "adamw_weight_decay": 0.1,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63384856,
+        "capacity_delta_params": -4328
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2871,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "modern_deltanet": false,
+        "rope": false,
+        "rmsnorm": false,
+        "swiglu": false,
+        "qk_norm": false,
+        "value_residual": false,
+        "gated_attn": false,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.5,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "linear",
+          "full",
+          "linear",
+          "full",
+          "linear",
+          "full",
+          "linear",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Capacity match: ff=2871 gives 63,384,856 params vs dense 63,389,184 (-4,328, -0.006828%), nearest integer to the exact equal-parameter solution ff=2871.35; within the 0.5% tolerance.",
+        "Only ratio/schedule/ff differ from the confirmed GDN75+Muon control; optimizer flags and recipe are identical; no modern block.",
+        "1:1 schedule uses four linear and four full layers, so the long-context trade-off is untested at seq 512."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 6,
+    "seeds_required": 3,
+    "comparator_arm": "deltanet75_muon_control",
+    "candidate_arm": "deltanet50_muon",
+    "candidate": "deltanet50",
+    "require_all_per_seed_deltas_negative": true,
+    "mean_delta_threshold_nats": -0.01,
+    "threshold_float_tolerance_nats": 1e-12,
+    "pass_rule": "PASS iff all 6 paired runs (3 deltanet75_muon_control comparator + 3 deltanet50_muon candidate, paired by seeds 20270124-20270126) are VALID AND all 3 per-seed deltas (candidate_eval_loss - comparator_eval_loss) are strictly < 0 AND the arithmetic mean of the 3 per-seed deltas is <= -0.01 nats (1e-12 nats float-representation tolerance only lets an exact -0.01 boundary pass).",
+    "fail_rule": "FAIL (valid data, gate not met) if all 6 paired runs are VALID and at least one of: any per-seed delta >= 0, or mean(delta) > -0.01 nats.",
+    "no_data_rule": "NO-DATA if any of the 6 paired runs is missing, extra, duplicate, corrupt, tampered or fails fail-closed config/schema/CLI/corpus/params/eval-config checks; NO-DATA can never PASS. Seeds are never dropped and no outcome-driven retries or per-arm tuning are allowed.",
+    "report_metrics": [
+      "per-run and per-seed eval loss (nats), ppl, bpb, params and capacity match for comparator and candidate",
+      "per-seed delta (candidate - comparator), delta bpb, wall/tok_s/peak-memory ratios (descriptive only)",
+      "aggregate delta mean, sample sd (ddof=1), min, max, paired Cohen's dz, mean losses/bpb/ppl/wall/tok_s/peak memory, all gate conditions individually",
+      "all 6 run integrity statuses and exact problems; config hashes, source manifest and corpus pins"
+    ],
+    "fairness": "Both arms use the same paired seeds 20270124-20270126, identical frozen recipe, pinned 1 GB corpus-v6 shard, tokenizer, 400,031,744 tokens, 64-window held-out eval, Muon flags (--optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard), no modern block and identical mainline source commit 93e12a83796cc7fbd0a6e9234607b4d1792193e4. Only the pre-registered ratio/placement/ff geometry differs; no per-arm tuning.",
+    "caveats": [
+      "Confirmation only: not a release, capability, ASI/RSI or Terminal-Bench claim.",
+      "Seeds 20270124-20270126 are the shifted fresh contiguous block >= 20270123; 20270119 collided with a depth-width test fixture, so the whole requested block was shifted.",
+      "Long-context claims are not supported by seq 512; the deltanet50 1:1 schedule uses four linear GDN and four full-attention layers (vs six linear / two full in control), so its long-context trade-off is untested.",
+      "All arms use the mainline Gated DeltaNet + Muon implementation at base commit 93e12a83 (CPU parity-tested against the confirmed deltanet+Muon pin); no modern block, TTT or speedrun flags.",
+      "Wall time, tok/s and peak memory are descriptive only, not gate inputs; final held-out eval loss is the gate metric.",
+      "Only the screen winner's pre-frozen confirmation config may be launched; no per-arm or post-run tuning; failed/NO-DATA results are kept and never promoted."
+    ],
+    "no_claim": "Pre-registered 3-seed paired confirmation only: a PASS confirms the selected deltanet50 Gated DeltaNet structural candidate over paired deltanet75+Muon control at the frozen 400M-token recipe. It is not a release, capability, ASI/RSI or Terminal-Bench claim."
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<phase_key>/<arm>_s<seed>/run.json and eval.json both exist, parse as strict JSON, and pass fail-closed validate_run_artifacts schema/CLI/corpus/params/config/checkpoint checks.",
+    "partial_training": "If the final checkpoint exists at step 3052 / seen 400031744, reuse it and only run eval (or skip if artifacts valid). If an intermediate checkpoint exists, continue with --resume using identical frozen flags; training retried up to runner.max_run_attempts and eval up to runner.eval_attempts.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes.",
+    "note": "Artifacts are phase-scoped under artifacts/<phase_key>/ so screen and confirmation runs never collide; no per-arm tuning on resume."
+  },
+  "runner": {
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "workspace": "/workspace/gdnstructural",
+    "note": "Pod runner verifies all bundle pins/config hashes, arm trainer/eval CLI --help acceptance, downloads/verifies the shared shard once, and runs config run_order sequentially under artifacts/<phase_key>/."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 6,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 8.4,
+    "estimated_cost_usd": 2.52,
+    "ttl_hours": 16.0,
+    "spend_cap_usd": 5.5,
+    "note": "Planning estimates only, not results: ~80k tok/s -> ~5,000 s (~1.39 h) per run; 6 runs x 1.39 h = ~8.4 h at ~80k tok/s; TTL 16 h, cap $5.50 at $0.30/h (estimated $2.52). Watcher timeout equals TTL and destroys the pod on success, failure or timeout (lium rm retries + exact lium ps --json identity absence verification); no idle pods are left running. Local-only project: no publishing; no GPU training launched at freeze time."
+  }
+}

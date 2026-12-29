@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "harness": "gdn_structural",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+  "requested_seeds": {
+    "screen": 20270119,
+    "confirmation": [
+      20270120,
+      20270121,
+      20270122
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270123,
+    "confirmation": [
+      20270124,
+      20270125,
+      20270126
+    ]
+  },
+  "seed_scan": {
+    "requested_screen_seed": 20270119,
+    "requested_confirmation_seeds": [
+      20270120,
+      20270121,
+      20270122
+    ],
+    "collisions_found": [
+      20270119
+    ],
+    "collision_detail": "Requested screen seed 20270119 collides with a depth-width screen test fixture: depth_width_wt/tests/test_depth_width_screen.py:696 uses f\"{CONTROL}_s20270119\" as an extra-run fixture directory, and depth_width_screen_config.json / depth_width_screen_schema.py mention 20270119 in the seed-scan fallback rule. No real trainer run uses 20270119; it is treated as a fixture-risk collision, so the whole contiguous block is shifted to the next unused block >= 20270123: screen 20270123 and confirmation 20270124, 20270125, 20270126.",
+    "fallback_rule": "If any requested seed collides with a main-repo or worktree config, result, doc, test fixture or git-history reference, select the next contiguous unused block >= 20270123 and document the shift before freezing. No collision was found for 20270123-20270126.",
+    "selected_screen_seed": 20270123,
+    "selected_confirmation_seeds": [
+      20270124,
+      20270125,
+      20270126
+    ],
+    "reserved_seeds_avoided": [
+      "20261226-20261232",
+      "20270101-20270104",
+      "20270105-20270107",
+      "20270108-20270110",
+      "20270111",
+      "20270115-20270118"
+    ],
+    "method": "2026-12-29 scan of the main repo (tracked and untracked text files), all local %TEMP%/opencode/*_wt worktrees, top-level %TEMP%/opencode JSON/log/txt/ps1/md/tsv files, and git history (-S/-G) for exact references to 20270119-20270122 and the fallback block 20270123-20270129. 20270119 had only the depth-width test fixture / fallback-string hits above; 20270120-20270122 had zero hits; the selected fallback block 20270123-20270126 had zero hits across all scanned roots and git history."
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/gdn_structural_screen_config.json",
+      "config_sha256_lf": "ff12a07b1eec2b10ea9cce028af37b0475f6ca764c75395c87e221460c51854e",
+      "config_canonical_sha256": "ab315ea6031f856f6a0bc3d00315f0343b0f5e8ae15ceee3b10c2f5fc7fecbf0",
+      "round": "gdn_structural_screen_v1",
+      "name": "gdn_structural_screen_63m_20261229",
+      "seeds": [
+        20270123
+      ],
+      "arms": [
+        "deltanet75_muon_control",
+        "deltanet50_muon",
+        "deltanet75_earlyfull_muon"
+      ],
+      "expected_params": {
+        "deltanet75_muon_control": 63388840,
+        "deltanet50_muon": 63384856,
+        "deltanet75_earlyfull_muon": 63388840
+      },
+      "expected_runs": 3,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_deltanet50": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_deltanet50",
+      "candidate": "deltanet50",
+      "config": "research/gdn_structural_confirm_deltanet50_config.json",
+      "config_sha256_lf": "6cd434811008469fbadbf4a56e0c1ebec1004191ac24d3e5630ff8d7fb1d8ade",
+      "config_canonical_sha256": "c904bb186a6028feb539024cf09364bcaf021607deb83a96f42130b8db539876",
+      "round": "gdn_structural_confirmation_v1",
+      "name": "gdn_structural_confirm_deltanet50_63m_20261229",
+      "seeds": [
+        20270124,
+        20270125,
+        20270126
+      ],
+      "arms": [
+        "deltanet75_muon_control",
+        "deltanet50_muon"
+      ],
+      "expected_params": {
+        "deltanet75_muon_control": 63388840,
+        "deltanet50_muon": 63384856
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_earlyfull": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_earlyfull",
+      "candidate": "earlyfull",
+      "config": "research/gdn_structural_confirm_earlyfull_config.json",
+      "config_sha256_lf": "da3c39e8400f742708202b704afe2131d2bdc8b5913d792563c6774e00a3c123",
+      "config_canonical_sha256": "9ae26f3519b64bb6a79cef03c0247b5073dc45cb24d878bf3e76a89e0e095df0",
+      "round": "gdn_structural_confirmation_v1",
+      "name": "gdn_structural_confirm_earlyfull_63m_20261229",
+      "seeds": [
+        20270124,
+        20270125,
+        20270126
+      ],
+      "arms": [
+        "deltanet75_muon_control",
+        "deltanet75_earlyfull_muon"
+      ],
+      "expected_params": {
+        "deltanet75_muon_control": 63388840,
+        "deltanet75_earlyfull_muon": 63388840
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "deltanet75_muon_control": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2771
+      },
+      "expected_params": 63388840,
+      "param_delta_vs_baseline_pct": -0.000543,
+      "cli_args": [
+        "--linear-attn-ratio",
+        "0.75",
+        "--linear-attn-impl",
+        "chunk",
+        "--linear-attn-chunk-size",
+        "64",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "schedule": "LLLFLLLF",
+      "layer_types": [
+        "linear",
+        "linear",
+        "linear",
+        "full",
+        "linear",
+        "linear",
+        "linear",
+        "full"
+      ],
+      "linear_attn_ratio": 0.75,
+      "hybrid_layers": null,
+      "ff": 2771,
+      "source_manifest_sha256": "c3bf08f04b026a32d39b19c16c26daac51fffb0c620332932ec7fbd2b9c65e0a"
+    },
+    "deltanet50_muon": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2871
+      },
+      "expected_params": 63384856,
+      "param_delta_vs_baseline_pct": -0.006828,
+      "cli_args": [
+        "--linear-attn-ratio",
+        "0.50",
+        "--linear-attn-impl",
+        "chunk",
+        "--linear-attn-chunk-size",
+        "64",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "schedule": "LFLFLFLF",
+      "layer_types": [
+        "linear",
+        "full",
+        "linear",
+        "full",
+        "linear",
+        "full",
+        "linear",
+        "full"
+      ],
+      "linear_attn_ratio": 0.5,
+      "hybrid_layers": null,
+      "ff": 2871,
+      "source_manifest_sha256": "c3bf08f04b026a32d39b19c16c26daac51fffb0c620332932ec7fbd2b9c65e0a"
+    },
+    "deltanet75_earlyfull_muon": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2771
+      },
+      "expected_params": 63388840,
+      "param_delta_vs_baseline_pct": -0.000543,
+      "cli_args": [
+        "--hybrid-layers",
+        "F,L,L,L,F,L,L,L",
+        "--linear-attn-impl",
+        "chunk",
+        "--linear-attn-chunk-size",
+        "64",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "schedule": "FLLLFLLL",
+      "layer_types": [
+        "full",
+        "linear",
+        "linear",
+        "linear",
+        "full",
+        "linear",
+        "linear",
+        "linear"
+      ],
+      "linear_attn_ratio": 0.0,
+      "hybrid_layers": "F,L,L,L,F,L,L,L",
+      "ff": 2771,
+      "source_manifest_sha256": "c3bf08f04b026a32d39b19c16c26daac51fffb0c620332932ec7fbd2b9c65e0a"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "Phase A screen (3 runs, seed 20270123): all runs VALID; deltanet50_muon and deltanet75_earlyfull_muon each pass iff eval_loss <= deltanet75_muon_control eval_loss - 0.01 nats (1e-12 tolerance). If neither passes -> NO-GO; if one passes -> that candidate; if both pass -> lower screen eval loss, with practical tie-break |loss difference| <= 0.005 nats (1e-12 tolerance) selecting deltanet50_muon (fewer slow GDN layers, expected faster).",
+    "confirmation_gate": "Phase B paired confirmation (only the screen winner's pre-frozen config; seeds 20270124-20270126; 6 runs control+candidate per seed): PASS iff all 6 runs VALID, all 3 per-seed deltas (candidate - control) < 0, and mean delta <= -0.01 nats (1e-12 tolerance); otherwise FAIL if valid, NO-DATA if missing/invalid/extra/duplicate/tampered; NO-DATA never promotes.",
+    "tie_break": "Both screen candidates pass: lower screen eval loss wins; if absolute eval-loss difference <= 0.005 nats (1e-12 tolerance), select deltanet50_muon.",
+    "candidate_launch_rule": "Launch only confirm_deltanet50 if selected candidate is deltanet50, or confirm_earlyfull if selected candidate is earlyfull. On screen NO-GO launch neither and retain confirmed deltanet75+Muon. All-arms-linear boundary arm intentionally omitted.",
+    "no_claim": "Pre-registered structural screen + paired confirmation only; no result is claimed at freeze time; no GPU training occurred at freeze. Not a release, capability, ASI/RSI or Terminal-Bench claim. Long-context behavior is not tested at seq 512."
+  }
+}
