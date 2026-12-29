@@ -1,0 +1,234 @@
+{
+  "corpus": {
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "dtype": "uint16-le",
+    "end_token_id": 2,
+    "full_bytes": 12000007500,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "full_tokens": 6000003750,
+    "train_shard_1gb": {
+      "bytes": 1000000000,
+      "download_range": "bytes=0-999999999",
+      "download_url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+      "local_path": "data/corpus_v6_shard_1gb.bin",
+      "note": "training uses only tokens [0, 500,000,000); E0 is the last 64 windows of this shard via research/eval_pretrain.py",
+      "sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+      "tokens": 500000000
+    },
+    "url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "vocab": 8192
+  },
+  "corpus_manifest": {
+    "finalized_at": "2026-12-01T20:14:11Z",
+    "schema": "atomzero.pretrain.v1",
+    "sha256": "f22bae909a42265b74abca7b7b556904bb90dbfd0df1079ce733fb9e218881ce",
+    "source_blocks_token_ranges": {
+      "code": [
+        3945402910,
+        5145404244
+      ],
+      "dolly": [
+        5996891449,
+        6000003750
+      ],
+      "fineweb_edu": [
+        0,
+        3807655081
+      ],
+      "math": [
+        5145404244,
+        5234863513
+      ],
+      "smoltalk": [
+        5234863513,
+        5734864123
+      ],
+      "ultrachat": [
+        5734864123,
+        5996891449
+      ],
+      "wikitext": [
+        3807655081,
+        3945402910
+      ]
+    },
+    "source_order": [
+      "fineweb_edu",
+      "wikitext",
+      "code",
+      "math",
+      "smoltalk",
+      "ultrachat",
+      "dolly"
+    ],
+    "sources": {
+      "code": {
+        "tokens": 1200001334
+      },
+      "dolly": {
+        "tokens": 3112301
+      },
+      "fineweb_edu": {
+        "tokens": 3807655081
+      },
+      "math": {
+        "tokens": 89459269
+      },
+      "smoltalk": {
+        "tokens": 500000610
+      },
+      "ultrachat": {
+        "tokens": 262027326
+      },
+      "wikitext": {
+        "tokens": 137747829
+      }
+    },
+    "summed_tokens": 6000003750,
+    "url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/manifest.json"
+  },
+  "created_utc": "2026-12-29T15:18:05Z",
+  "design_proposal": {
+    "base_commit": "9d6b2fde6b755a630f082eeaea6748fef6977f05",
+    "branch": "research/jepa-round20-blocklatent",
+    "path": "docs/JEPA_ROUND20_BLOCKLATENT_DESIGN_PROPOSAL.md",
+    "section": "fresh_eval_slice"
+  },
+  "freeze_checks": {
+    "all_slice_sha256_match": true,
+    "all_slices_fetched": true,
+    "r19_manifest_sha256_match": true,
+    "ranges_verified": true,
+    "tokenizer_sha256_match": true
+  },
+  "overlap_checks": {
+    "e0_window_source": "last 64 windows of shard 1 inside [0, 500,000,000)",
+    "r20_slice_disjoint_from_all_r19_reserved_slices": true,
+    "r20_slice_disjoint_from_r19_dev_fineweb": true,
+    "r20_slice_disjoint_from_r19_fresh_fineweb_far": true,
+    "r20_slice_outside_training_shard": true,
+    "r20_slice_within_full_corpus": true,
+    "r20_slice_within_source_block": true,
+    "training_shard_tokens": [
+      0,
+      500000000
+    ],
+    "verified_by": "integer token-range checks + SHA-256 pins"
+  },
+  "protocol": {
+    "bytes_per_slice": 65664,
+    "seq": 512,
+    "tokens_per_slice": 32832,
+    "window_formula": "slice token ids = 64 consecutive non-overlapping windows of 513 tokens; for each window x=ids[:-1] (512), y=ids[1:] (512), token-mean CE matching research/eval_pretrain.py",
+    "windows": 64
+  },
+  "r19_reference": {
+    "path": "research/jepa_newdirection_slices_manifest.json",
+    "reserved_slices": [
+      {
+        "byte_end_inclusive": 2000065663,
+        "byte_start": 2000000000,
+        "bytes": 65664,
+        "domain": "fineweb_edu",
+        "name": "dev_fineweb",
+        "role": "stage0_local_pilot_only",
+        "sha256": "5a39fcd5042f94a67c6eae7ec7041793454ae9d1c7353be63dbb8a85cf75ca18",
+        "token_end_exclusive": 1000032832,
+        "token_start": 1000000000
+      },
+      {
+        "byte_end_inclusive": 4000065663,
+        "byte_start": 4000000000,
+        "bytes": 65664,
+        "domain": "fineweb_edu",
+        "name": "fresh_fineweb_far",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "5a656ff5a99dd6eb03ba84ad8c5e195d0fcb1d2f37de505325e251901c9b69e5",
+        "token_end_exclusive": 2000032832,
+        "token_start": 2000000000
+      },
+      {
+        "byte_end_inclusive": 7715375825,
+        "byte_start": 7715310162,
+        "bytes": 65664,
+        "domain": "wikitext",
+        "name": "fresh_wikitext",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "56267ae42574d63f89d2e6e2d72c48f511c3d3b17ff85924e1928ee4d4099941",
+        "token_end_exclusive": 3857687913,
+        "token_start": 3857655081
+      },
+      {
+        "byte_end_inclusive": 8890871483,
+        "byte_start": 8890805820,
+        "bytes": 65664,
+        "domain": "code",
+        "name": "fresh_code",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "8803a2fe52c6f3e392660bc61d442c0de0efd614a677ca60090a3c0719aedfdd",
+        "token_end_exclusive": 4445435742,
+        "token_start": 4445402910
+      },
+      {
+        "byte_end_inclusive": 10370874151,
+        "byte_start": 10370808488,
+        "bytes": 65664,
+        "domain": "math",
+        "name": "fresh_math",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "43d59a3d2fe0bc40830f6579cacb4a0832a04a142bc68c262b67d63f074af18d",
+        "token_end_exclusive": 5185437076,
+        "token_start": 5185404244
+      },
+      {
+        "byte_end_inclusive": 10969792689,
+        "byte_start": 10969727026,
+        "bytes": 65664,
+        "domain": "smoltalk",
+        "name": "fresh_smoltalk",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "49690613a6b98fcbfb7c73210026081d7b25ed2f4f98bffbc0dbbee75c60e398",
+        "token_end_exclusive": 5484896345,
+        "token_start": 5484863513
+      },
+      {
+        "byte_end_inclusive": 11709793909,
+        "byte_start": 11709728246,
+        "bytes": 65664,
+        "domain": "ultrachat",
+        "name": "fresh_ultrachat",
+        "role": "stage1_fresh_domain_suite",
+        "sha256": "b397e50dfcbef1ceab5b7947a68c16d2196cbc1de82d820f1f3702ddf5502e1a",
+        "token_end_exclusive": 5854896955,
+        "token_start": 5854864123
+      }
+    ],
+    "sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963"
+  },
+  "schema": "atomzero.jepa_round20.slices.manifest.v1",
+  "slices": {
+    "dev_fineweb_r20": {
+      "byte_end_inclusive": 3000065663,
+      "byte_start": 3000000000,
+      "bytes": 65664,
+      "decoded_max_id": 8187,
+      "decoded_min_id": 2,
+      "decoded_prefix": "drolase from Bifidobacterium longum BB536. Applied and environmental microbiology. 1995;61(7):2577-2582.\n- Gorissen L, De Vuyst L, Raes K, De Smet S, Leroy F. C",
+      "domain": "fineweb_edu",
+      "name": "dev_fineweb_r20",
+      "prefix_sha256": "4ef99f087fc4b348786f818f1334ea8129ccf0dece5847905ffc659d5f75b1cc",
+      "role": "stage0_local_pilot_only",
+      "sha256": "b05dfc9985e1b45e54226db3c0b346ccddbf953c4872f700be940f561c66f2fc",
+      "source_block": "fineweb_edu",
+      "token_end_exclusive": 1500032832,
+      "token_start": 1500000000,
+      "verified": true
+    }
+  },
+  "status": "frozen",
+  "tokenizer": {
+    "default_path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "vocab": 8192
+  }
+}
