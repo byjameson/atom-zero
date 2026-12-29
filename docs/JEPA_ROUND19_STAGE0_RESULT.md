@@ -102,7 +102,9 @@ this result.
 
 ## 5. Retained artifacts
 
-All 9 run directories, eval JSONs, checkpoints, runner log, seed scan,
-preflight, slice manifest and `summary.json` remain under the worktree
-`artifacts/jepa_round19_stage0/` (61 files, 1,117,775,569 bytes; local
-RTX 3050 outputs, no Lium pod used or opened for this pilot).
+All 9 run directories, eval JSONs, checkpoints, runner log, seed scan and
+preflight remain under the worktree `artifacts/jepa_round19_stage0/`; the
+frozen slice manifest remains at `research/jepa_newdirection_slices_manifest.json`
+and the D0 eval slice at `artifacts/jepa_round19_stage0/slices/dev_fineweb.bin`
+(61 files, 1,117,775,569 bytes in the artifact directory; local RTX 3050
+outputs, no Lium pod used or opened for this pilot).
