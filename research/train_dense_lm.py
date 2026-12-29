@@ -354,12 +354,13 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
 
     Model dimensions (vocab/dim/layers/heads/ff) and max_seq are compared
     whenever present in the saved config; legacy configs that omit a field are
-    treated as compatible. The modern feature flags and logit_softcap default
-    to their legacy-off values when absent. ``causal_sdpa`` also defaults to
-    False for pre-modern checkpoints that did not record it. ``modern_block``
-    and ``modern_deltanet`` are derived preset aliases and are not compared on
-    their own because the six feature flags and the hybrid layer schedule fully
-    determine the architecture.
+    treated as compatible. The modern feature flags, logit_softcap and the
+    opt-in multi-scale causal conv keys (``ms_conv`` / ``ms_conv_dilations`` /
+    ``ms_conv_kernel``) default to their legacy-off values when absent.
+    ``causal_sdpa`` also defaults to False for pre-modern checkpoints that did
+    not record it. ``modern_block`` and ``modern_deltanet`` are derived preset
+    aliases and are not compared on their own because the six feature flags
+    and the hybrid layer schedule fully determine the architecture.
     """
     bad: list[str] = []
     for key in ("vocab", "dim", "layers", "heads", "ff", "max_seq"):
@@ -397,6 +398,32 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
             and int(saved.get("bigram_buckets", 2048))
             != int(current.get("bigram_buckets", 2048))):
         bad.append("bigram_buckets")
+    # Opt-in multi-scale causal conv keys: default-off legacy configs omit them.
+    old_ms = saved.get("ms_conv", "none")
+    new_ms = current.get("ms_conv", "none")
+    if not isinstance(old_ms, str) or not isinstance(new_ms, str) \
+            or old_ms != new_ms:
+        bad.append("ms_conv")
+    old_dil = saved.get("ms_conv_dilations", [])
+    new_dil = current.get("ms_conv_dilations", [])
+    if old_dil is None:
+        old_dil = []
+    if new_dil is None:
+        new_dil = []
+    try:
+        same_dil = [int(x) for x in old_dil] == [int(x) for x in new_dil]
+    except (TypeError, ValueError):
+        same_dil = False
+    if not same_dil:
+        bad.append("ms_conv_dilations")
+    old_k = saved.get("ms_conv_kernel", 4)
+    new_k = current.get("ms_conv_kernel", 4)
+    try:
+        same_k = int(old_k) == int(new_k)
+    except (TypeError, ValueError):
+        same_k = False
+    if not same_k:
+        bad.append("ms_conv_kernel")
     # Hybrid schedule/kernel fields are compared when recorded in the saved
     # config; legacy dense configs that omit them stay compatible.
     saved_layers = saved.get("layer_types")
@@ -433,7 +460,8 @@ def check_resume_architecture(saved: dict, current: dict) -> None:
         f"resume architecture mismatch ({details}); pass the same "
         "model size/architecture flags as the checkpoint "
         "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa, "
-        "modern-block flags and hybrid --linear-attn-*/--hybrid-layers)")
+        "modern-block flags, --ms-conv and hybrid "
+        "--linear-attn-*/--hybrid-layers)")
 
 
 class ChunkSampler:
@@ -677,6 +705,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bigram-buckets", type=int, default=2048,
                         help="number of hashed bigram embedding buckets "
                              "(default 2048; only used with --bigram-hash)")
+    parser.add_argument("--ms-conv", choices=("none", "3scale", "local"),
+                        default="none",
+                        help="opt-in multi-scale causal depthwise conv "
+                             "residual before each full-attention block: "
+                             "'none' (default, off/bit-identical), '3scale' "
+                             "(kernel 4, dilations 1,2,4) or 'local' "
+                             "(kernel 4, dilation 1 only); conv weights are "
+                             "zero-initialized and stay on AdamW")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -794,6 +830,7 @@ def main() -> int:
                           unet_skips=args.unet_skips,
                           bigram_hash=args.bigram_hash,
                           bigram_buckets=args.bigram_buckets,
+                          ms_conv=args.ms_conv,
                           **ttt_kwargs).to(device)
     if source_cfg is not None:
         expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)
