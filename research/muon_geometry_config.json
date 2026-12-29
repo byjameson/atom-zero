@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "harness": "muon_geometry",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+  "requested_seeds": {
+    "screen": 20270127,
+    "confirmation": [
+      20270128,
+      20270129,
+      20270130
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270131,
+    "confirmation": [
+      20270201,
+      20270202,
+      20270203
+    ]
+  },
+  "seed_scan": {
+    "requested_screen_seed": 20270127,
+    "requested_confirmation_seeds": [
+      20270128,
+      20270129,
+      20270130
+    ],
+    "collisions_found": [
+      20270129
+    ],
+    "collision_detail": "2026-12-29 strict bounded-reference scan across the main repo, 52 other local %TEMP%/opencode/*_wt worktrees, top-level %TEMP%/opencode config/log/doc files, and git history across all refs (3684 commits): requested seeds 20270127, 20270128 and 20270130 had zero bounded hits; 20270129 had exactly one bounded textual hit in the GDN structural package's descriptive scan-range string 'fallback block 20270123-20270129' (gdn_structural_wt research/gdn_structural_schema.py and configs, commit deb8c1eb), not assigned to any run. Per the strict zero-hit rule the whole requested block was shifted to the next contiguous zero-hit block >= 20270131: screen 20270131 and confirmation 20270201, 20270202, 20270203.",
+    "fallback_rule": "If any requested seed has any bounded reference (including a descriptive scan-range string) in the main repo, any other %TEMP%/opencode/*_wt worktree, top-level temp config/log/doc files, or git history across all refs, select the next contiguous unused 4-seed block >= 20270127 with zero bounded hits and document the shift before freezing. No bounded hit was found for 20270131-20270203.",
+    "selected_screen_seed": 20270131,
+    "selected_confirmation_seeds": [
+      20270201,
+      20270202,
+      20270203
+    ],
+    "reserved_seeds_avoided": [
+      "20261226-20261232",
+      "20270101-20270104",
+      "20270105-20270107",
+      "20270108-20270110",
+      "20270111",
+      "20270115-20270118",
+      "20270119",
+      "20270123-20270126"
+    ],
+    "method": "2026-12-29 scan of 53 roots (main repo + 52 other %TEMP%/opencode/*_wt worktrees; excludes the new muon_geometry_wt), tracked and untracked text files (json/md/py/txt/sh/ps1/log/tsv/yaml/yml/toml), top-level %TEMP%/opencode files, and git history across all refs (3684 commits) with bounded regex (^|[^0-9])seed([^0-9]|$) for 20270127-20270203. Bounded hits: 20270129 only (GDN structural package descriptive scan-range string, commit deb8c1eb); 20270127, 20270128, 20270130, 20270131, 20270201, 20270202, 20270203 zero hits. Selected block 20270131-20270203 had zero bounded hits across all scanned roots and git history; no downstream fixture reference to 20270131-20270203 was found."
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/muon_geometry_screen_config.json",
+      "config_sha256_lf": "8379fb2be57506d21fa723e9b45df2d58e057c4f04267a5a42af38c0ff6cf81e",
+      "config_canonical_sha256": "79ad4e0faea1f65d7db503e14d01613b7653263fcdfd532a16917d451a082f5a",
+      "round": "muon_geometry_screen_v1",
+      "name": "muon_geometry_screen_63m_20261229",
+      "seeds": [
+        20270131
+      ],
+      "arms": [
+        "modern_muon_control",
+        "modern_muon_lr001",
+        "modern_muon_lr004",
+        "modern_muon_wd0"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "modern_muon_lr001": 63027047,
+        "modern_muon_lr004": 63027047,
+        "modern_muon_wd0": 63027047
+      },
+      "expected_runs": 4,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_lr001": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_lr001",
+      "candidate": "lr001",
+      "config": "research/muon_geometry_confirm_lr001_config.json",
+      "config_sha256_lf": "49bf54a8122ab071da67686e4824163c87f969351432b6d89789a856b5f4f9cc",
+      "config_canonical_sha256": "5f1b87cbfddc78523a42e436006073f56eebe946cd21c1f25e603f0c11c6161a",
+      "round": "muon_geometry_confirmation_v1",
+      "name": "muon_geometry_confirm_lr001_63m_20261229",
+      "seeds": [
+        20270201,
+        20270202,
+        20270203
+      ],
+      "arms": [
+        "modern_muon_control",
+        "modern_muon_lr001"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "modern_muon_lr001": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_lr004": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_lr004",
+      "candidate": "lr004",
+      "config": "research/muon_geometry_confirm_lr004_config.json",
+      "config_sha256_lf": "a64b02fdd9b3b5bbb423fc6fa76de490d8a77d1fd8cce9c939745b51d8f0bdfa",
+      "config_canonical_sha256": "f1286bb06a034899cc83386c3b7d2c7fffe3b2042ffe2d1ff099ecbf635d1f95",
+      "round": "muon_geometry_confirmation_v1",
+      "name": "muon_geometry_confirm_lr004_63m_20261229",
+      "seeds": [
+        20270201,
+        20270202,
+        20270203
+      ],
+      "arms": [
+        "modern_muon_control",
+        "modern_muon_lr004"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "modern_muon_lr004": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_wd0": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_wd0",
+      "candidate": "wd0",
+      "config": "research/muon_geometry_confirm_wd0_config.json",
+      "config_sha256_lf": "56d60bfb794021226574d4ed779ec247609577db7ee248a064d3578a09baa795",
+      "config_canonical_sha256": "7e3f8c3b3d73ece2cb27dc58f9f5c34849fea79bee34ee828179ba8ffdd45728",
+      "round": "muon_geometry_confirmation_v1",
+      "name": "muon_geometry_confirm_wd0_63m_20261229",
+      "seeds": [
+        20270201,
+        20270202,
+        20270203
+      ],
+      "arms": [
+        "modern_muon_control",
+        "modern_muon_wd0"
+      ],
+      "expected_params": {
+        "modern_muon_control": 63027047,
+        "modern_muon_wd0": 63027047
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 16.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_muon_control": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "source_manifest_sha256": "a4412d5711e065cf573aa33738be7c755fb9c1bd57c8148eaae934db3d7ab3bb"
+    },
+    "modern_muon_lr001": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.01",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.01,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.01,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "source_manifest_sha256": "a4412d5711e065cf573aa33738be7c755fb9c1bd57c8148eaae934db3d7ab3bb"
+    },
+    "modern_muon_lr004": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.04",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.04,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.04,
+      "muon_wd": 0.1,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "source_manifest_sha256": "a4412d5711e065cf573aa33738be7c755fb9c1bd57c8148eaae934db3d7ab3bb"
+    },
+    "modern_muon_wd0": {
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.0",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.0,
+        "muon_scale": "standard"
+      },
+      "muon_lr": 0.02,
+      "muon_wd": 0.0,
+      "ff": 2048,
+      "architecture_preset": "modern_block",
+      "source_manifest_sha256": "a4412d5711e065cf573aa33738be7c755fb9c1bd57c8148eaae934db3d7ab3bb"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "Phase A screen (4 runs, seed 20270131): all runs VALID; lr001, lr004 and wd0 each pass iff eval_loss <= modern_muon_control eval_loss - 0.01 nats (1e-12 tolerance). If none passes -> NO-GO; if one passes -> that candidate; if multiple pass -> lowest screen eval loss, with practical tie-break |loss difference| <= 0.005 nats (1e-12 tolerance, inclusive) within the tied-lowest passing set choosing first in conservative priority lr001 > lr004 > wd0 (prefer LR change over WD removal; lower LR over higher LR).",
+    "confirmation_gate": "Phase B paired confirmation (only the screen winner's pre-frozen config; seeds 20270201-20270203; 6 runs control+candidate per seed): PASS iff all 6 runs VALID, all 3 per-seed deltas (candidate - control) < 0, and mean delta <= -0.01 nats (1e-12 tolerance); otherwise FAIL if valid, NO-DATA if missing/invalid/extra/duplicate/tampered; NO-DATA never promotes.",
+    "tie_break": "Multiple screen candidates pass: lower screen eval loss wins; if passing candidates are within 0.005 nats (1e-12 tolerance, inclusive) of the lowest passing loss, select first in priority lr001 > lr004 > wd0.",
+    "candidate_launch_rule": "Launch only confirm_lr001 if selected candidate is lr001, confirm_lr004 if lr004, or confirm_wd0 if wd0. On screen NO-GO launch none and retain confirmed Modern+Muon control (lr 0.02, wd 0.1).",
+    "no_claim": "Pre-registered optimizer update-geometry screen + paired confirmation only; no result is claimed at freeze time; no GPU training occurred at freeze. Not a release, capability, ASI/RSI or Terminal-Bench claim. Long-context behavior is not tested at seq 512."
+  }
+}
