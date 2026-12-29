@@ -21,13 +21,13 @@ EXPECTED_STAGE = "stage0_local_pilot"
 EXPECTED_NAME = "jepa_round19_stage0_p15_local_20261229"
 EXPECTED_CONFIG_PATH = "research/jepa_round19_stage0_config.json"
 EXPECTED_CONFIG_SHA256 = (
-    "be3e0eaa9fce058d9543bd986021dfd6659ac32d0f5ed59ecaa25d9a40d45878"
+    "4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543"
 )
 EXPECTED_CONFIG_SHA256_LF = (
-    "be3e0eaa9fce058d9543bd986021dfd6659ac32d0f5ed59ecaa25d9a40d45878"
+    "4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543"
 )
 EXPECTED_CONFIG_CANONICAL_SHA256 = (
-    "5195ab213216b77a45259315b1dd23a2c18f3d6781d09b43cbafc56b6651c877"
+    "43a683586dddb18008881b4ba1346e7d828730578c673eadf6dacc1160070973"
 )
 EXPECTED_SLICE_MANIFEST_PATH = (
     "research/jepa_newdirection_slices_manifest.json"
@@ -875,7 +875,8 @@ def expected_gate_rule(cfg) -> dict:
             "D0/confirmation overlap; no forbidden seeds; seed scan ok"),
         "S0_G1_mechanics_health": (
             "primary latent_dyn all 3 seeds: head params == 121920; "
-            "trunk == 13791401; D0 predicted and target latents "
+            "trunk == 13791401; T4 probe on the fixed first 8 E0 "
+            "windows: predicted and target latents "
             "effective_rank >= 3.0 and energy_fraction >= 0.05; "
             "prediction gain over copy baseline >= 0.10; CE finite; "
             "base final D0 NLL < 6.0 nats"),

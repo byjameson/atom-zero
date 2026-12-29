@@ -15,7 +15,7 @@ Terminal-Bench claim.
   (`research/jepa-new-direction` @ `f7faaf29`,
   SHA-256 `125728672a88da7482e1e2969c73258677d28512529f976086c53eea14771759`)
 - **Frozen Stage 0 config:** `research/jepa_round19_stage0_config.json`
-  SHA-256 `be3e0eaa9fce058d9543bd986021dfd6659ac32d0f5ed59ecaa25d9a40d45878`
+  SHA-256 `4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543`
 - **Frozen slice manifest:** `research/jepa_newdirection_slices_manifest.json`
   SHA-256 `54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963`
 - **Target hardware:** local NVIDIA GeForce RTX 3050 6GB Laptop GPU (local
@@ -169,10 +169,16 @@ tolerance in the pass direction (`delta_D0 <= -0.005 + 1e-12`;
   checks; no fresh Stage 1 slice scored; no forbidden seeds; seed scan ok;
   checkpoint files SHA match; no missing/extra/duplicate/tampered artifacts.
 - **S0-G1 mechanics/health (primary `latent_dyn`, all 3 seeds):**
-  head params == 121,920; trunk == 13,791,401; D0 predicted AND target latents
-  `effective_rank >= 3.0` and `energy_fraction >= 0.05`; prediction gain
-  (`prediction_gain`) >= 0.10; CE finite; `base` final D0 NLL `< 6.0` nats
-  (all base seeds).
+  head params == 121,920; trunk == 13,791,401; T4 probe on the fixed first 8
+  E0 windows: predicted AND target latents `effective_rank >= 3.0` and
+  `energy_fraction >= 0.05`; prediction gain (`prediction_gain`) >= 0.10;
+  CE finite; `base` final D0 NLL `< 6.0` nats (all base seeds).
+- **Pre-launch audit erratum (2026-12-29):** the design proposal Section 5.6
+  informally says "on D0" for S0-G1 mechanics; the frozen implementation
+  and this prereg use the T4 mechanism probe on the fixed first 8 E0
+  windows (`probe_source = fixed_first_8_e0_windows`). D0 remains the
+  spoken-LM NLL co-metric and S0-G2 signal slice. This wording clarification
+  was made before any Stage 0 pilot run; thresholds and data are unchanged.
 - **S0-G2 directional signal:** paired mean over 3 seeds
   `delta_D0 = NLL_latent_dyn(D0) - NLL_base(D0) <= -0.005` nats; at least 2/3
   per-seed deltas `< 0`; mean `latent_dyn` D0 NLL `<` mean `latent_perm` D0
@@ -244,7 +250,7 @@ ones.
 - RTX 3050 tiny smoke: actual trainer CLI P15 `--jepa-mode nextlat` 2 optimizer
   steps (batch 16, grad_accum 4, seq 512 = 65,536 tokens, random tokens,
   non-pilot seed) completed forward/backward/save/load and
-  `eval_lm_jepa.py --device cuda --slices none` (E0 64 windows + T4 probes)
+  `eval_lm_jepa.py --device cuda --slices dev_fineweb` (D0 slice + E0 64 windows + T4 probes)
   with rc 0, e0 loss finite, probe rank/energy finite, rollout n_starts=128.
   This is a build smoke only, not gate evidence.
 - **Known design clarifications/deviations:** (1) `sigreg_only` applies SIGReg
@@ -270,7 +276,7 @@ ones.
 | `docs/JEPA_ROUND19_LM_JEPA_DESIGN_PROPOSAL.md` | `125728672a88da7482e1e2969c73258677d28512529f976086c53eea14771759` |
 | `research/jepa_newdirection_slices_preview.json` | `92112667606f46f52c0b5bcb91cf0da3e27ec1b9964ac7e954008aca079e7867` |
 | `research/jepa_newdirection_slices_manifest.json` | `54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963` |
-| `research/jepa_round19_stage0_config.json` | `be3e0eaa9fce058d9543bd986021dfd6659ac32d0f5ed59ecaa25d9a40d45878` |
+| `research/jepa_round19_stage0_config.json` | `4c7f852cf9789f1ecd2866a00dcaa7f71aee5c662e4e1f682068df5420b7c543` |
 | `src/atomzero/jepa_lm.py` | `171b45380fdfc67c8ce66d81df6d44f10369a39d55ce1bef2f5f1b3f713ac285` |
 | `src/atomzero/jepa.py` | `1fa95e9f64d4a69199499ab18d03f0ee83fba039b7e309b646382a9a44c76cbf` |
 | `src/atomzero/transformer.py` | `b4b53eb993d5880dd5a01d9d9ea7c7fc85967e376efba34c3acc95c258b59345` |
@@ -282,7 +288,7 @@ ones.
 | `research/eval_lm_jepa.py` | `53f0347c1339193d6c0579f87be8d6ecb3737941cbc60b005708747e681ea077` |
 | `research/adapter_runtime.py` | `a7cbf29643b146d09aed9cdb1c321be38185286b96037711f2189ac66862368c` |
 | `research/build_jepa_lm_slices.py` | `5ef62c391f9ebf13b0da82ff365bca280ee403378140276f290b33286d146b1c` |
-| `research/jepa_round19_stage0_schema.py` | `0f27dde16907bbc1d3cc9556a3e613e67991f6d171cfcdb344e97fdd26461daf` |
+| `research/jepa_round19_stage0_schema.py` | `b3cf18d12134e30e9b2306fc4ebb0d2a74d40079eaa1f46cb5413800f113ac6f` |
 | `research/jepa_round19_stage0_runner.py` | `e4755f1ae12ec3a12eeaab5ab0f0793e1f84eade5f0df269ef8020f82ff3c523` |
 | `research/jepa_round19_stage0_aggregate.py` | `747419cf6789390e7517491339536502aa99231930cad0107ed3a47dcab5d997` |
 | `tests/test_jepa_lm.py` | `02bf46563b74c6cbec66fa97bd2762f962ac1f82ce95f739ba18aee2086da3a3` |

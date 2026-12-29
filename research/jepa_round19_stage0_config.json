@@ -202,7 +202,7 @@
   },
   "gate_rule": {
     "S0_G0_integrity": "9/9 runs complete 1526 steps / 50,003,968 tokens; finite losses; exact configs/params/trunk-hash/per-seed-init equality/data-order equality; D0 slice SHA match; no D0/confirmation overlap; no forbidden seeds; seed scan ok",
-    "S0_G1_mechanics_health": "primary latent_dyn all 3 seeds: head params == 121920; trunk == 13791401; D0 predicted and target latents effective_rank >= 3.0 and energy_fraction >= 0.05; prediction gain over copy baseline >= 0.10; CE finite; base final D0 NLL < 6.0 nats",
+    "S0_G1_mechanics_health": "primary latent_dyn all 3 seeds: head params == 121920; trunk == 13791401; T4 probe on the fixed first 8 E0 windows: predicted and target latents effective_rank >= 3.0 and energy_fraction >= 0.05; prediction gain over copy baseline >= 0.10; CE finite; base final D0 NLL < 6.0 nats",
     "S0_G2_directional_signal": "paired mean over 3 seeds delta_D0 = NLL_latent_dyn(D0) - NLL_base(D0) <= -0.005 nats; >= 2/3 per-seed deltas < 0; mean latent_dyn D0 NLL < mean latent_perm D0 NLL with >= 2/3 paired deltas (latent_dyn - latent_perm) < 0",
     "all_runs_required": 9,
     "arms": [
