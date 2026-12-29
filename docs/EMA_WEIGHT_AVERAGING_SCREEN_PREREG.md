@@ -62,16 +62,16 @@ runner, aggregate, watcher, bundle builder and pod `check_env.py`):
 ### Built bundle record (local only; no launch)
 
 - Bundle dir: `%TEMP%/opencode/ema_bundle`
-- Tar: `%TEMP%/opencode/ema_bundle.tar` - **426,145 bytes**, SHA-256
-  `24f88b2f31a442fbcc0fdd95654ac94dc8c70c94f1c2d02bd9fd2b9772bc8c77`
-  (placeholder to be replaced by the final rebuild record below if changed)
+- Tar: `%TEMP%/opencode/ema_bundle.tar` - **426,085 bytes**, SHA-256
+  `4e3422a9b88be888200929d3a340c058ca048c52070b5dea80b8b9f08db1568e`
+  (deterministic rebuild after clean commit is byte-identical)
 - SHA/size manifest: `%TEMP%/opencode/ema_bundle_sha256.txt`
 - Build meta: `%TEMP%/opencode/ema_build_meta.json`
 - `pins.json`: 55 pinned files (plus `pins.json` itself = 56 regular files in
   the tar; 3 arms x 12 source files = 36, 3 phase configs + umbrella + 5
   harness modules = 9, tokenizer = 1, generated `check_env.py` + 2 generic
   scripts + 3 phase start + 3 phase status scripts = 9), SHA-256
-  `9e9b7b36b9ff20a711fa385979235d7eff15d5571ee78e4bcc151d3f0c2be664`.
+  `907d2eabfa04cd7787c50c45329d3f3aeaac82772f8e463f6b999153460b7354`.
 
 ## Provenance and confirmed Modern+Muon control
 
@@ -194,9 +194,12 @@ Requested and frozen seeds: screen **20270324**; paired confirmation
 
 Result: **zero operational collisions; requested seeds retained with no
 shift.** Evidence receipt: `%TEMP%/opencode/ema_seed_scan.json` (SHA-256
-`f3953735b891f19cbbf0938c8e9783817f7a771209d5b8964cefb2bd855c58c4`). No other
-worktree was altered. Concurrent agents may add descriptive prose around
-seeds; only operational assignments/reservations block freezing.
+`a9d2d06b6ba1130f37ca91793108627c037f99d32423cab3fc2396358ed09c28`; includes
+the later concurrent `modern_ttt_wt` package note: it shifted its own seeds to
+20270401-20270404 and mentions 20270324-27 only in prose/seed-scan/negative
+test assertion). No other worktree was altered. Concurrent agents may add
+descriptive prose around seeds; only operational assignments/reservations
+block freezing.
 
 ## Frozen arms (exact flags and parameters)
 
@@ -566,8 +569,40 @@ remove only the exact pod with `lium rm --name-only <huid> -y` and verify with
 
 ## Verification evidence at freeze time (local CPU only; no GPU launch)
 
-(to be filled from final test/bundle verification runs; see final build
-report `%TEMP%/opencode/ema_build_report.md` for exact counts/times/hashes)
+- New suite: `python -m pytest tests/test_ema.py -q` => **48 passed in
+  536.32s (0:08:56)** (CPU-only; includes default-off bit parity vs base
+  `c0cb77b2` trainer, exact EMA update math/no bias correction, checkpoint
+  save/load/resume shadow restoration fail-closed cases, eval EMA weights and
+  metadata validation incl. tied-weight correctness, flags/params/config
+  parity, seed/fixture checks, tie/boundary gates, aggregate/runner/watcher/
+  bundle tamper and fail-closed cases).
+- Targeted existing tests: `python -m pytest tests/test_modern_muon_combo.py
+  tests/test_transformer_causal.py tests/test_muon_optimizer.py -q` =>
+  **26 passed in 13.76s**.
+- Extracted bundle outside worktree (`%TEMP%/ema_verify_extract_final`):
+  `check_env.py --skip-cuda` => rc=0, `ok=true`, 55/55 pins checked, no errors/
+  warnings (python 3.11.9, torch 2.13.0+cu126, tokenizers 0.23.3);
+  runner `--preflight-only` => rc=0, `ok=true`, `config_valid=true`,
+  `pins_ok=true`, `tokenizer_ok=true`, `problems=[]`, and every arm
+  `compile_ok=true`, `cli_help_ok=true`, `ema_behavior_ok=true` for `screen`
+  (all 3 arms), `confirmation --candidate ema_0p995` (control + 995) and
+  `confirmation --candidate ema_0p999` (control + 999). Preflight was CPU-only
+  under concurrent local CPU load (123.27s / 73.16s / 83.98s wall; on pod
+  preflight runs once per phase).
+- Bundle determinism: independent `--verify-tar` => ok, 56 files, 55 pins,
+  426,085 bytes, SHA-256
+  `4e3422a9b88be888200929d3a340c058ca048c52070b5dea80b8b9f08db1568e`;
+  clean-worktree rebuild produces a byte-identical tar (`rebuild_sha ==
+  build_sha`).
+- Seed scan evidence at `%TEMP%/opencode/ema_seed_scan.json`: zero
+  operational hits/collisions; only non-operational spare-metadata/planning
+  mentions documented above; no seed shift.
+- No GPU training, CUDA call, Lium pod, watcher launch or main-tree edit
+  occurred during build/freeze; main tree is untouched by this worktree (note:
+  main `agent/dev` advanced concurrently from base `c0cb77b2` to other
+  commits; this branch remains based on the inspected `c0cb77b2` and was not
+  rebased/merged).
+- Full build report: `%TEMP%/opencode/ema_build_report.md`.
 
 ## Audit checklist (pre-launch / pre-promotion)
 
