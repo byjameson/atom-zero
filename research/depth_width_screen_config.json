@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "harness": "depth_width_screen",
+  "round": "depth_width_screen_v1",
+  "name": "depth_width_screen_63m_20261229",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Pre-registered 4-seed paired screen of capacity-matched depth/width reallocation on the current best confirmed 63M backbone (Modern block preset + Muon optimizer). Three arms x four fresh seeds 20270115-20270118 = 12 sequential runs on one RTX 4090 pod at the frozen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and last-64 held-out eval: control modern_muon_8l768_control (8L/768/12H/ff2048, 63,027,047 params), modern_muon_12l640 (12L/640/10H/ff1664, 63,367,427 params), modern_muon_6l896 (6L/896/14H/ff2240, 62,843,609 params). All three arms share identical Modern block + Muon flags, optimizer, recipe and eval; only layers/dim/heads/ff geometry differs. Frozen gate per depth arm: PROMOTED iff integrity_ok (all 12 runs VALID) AND mean paired per-seed delta (candidate - paired control) <= -0.01 nats AND all 4 per-seed deltas < 0 (1e-12 tolerance); otherwise NO-GO; if neither promotes, CONTROL_RETAINED; both promoted -> lower mean eval loss, with pre-registered tie-break within 0.005 nats by lower mean wall-clock then lower expected params. Screening/fixed-threshold comparison only, not a significance claim, no multiplicity adjustment; not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "base_commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+  "seeds": [
+    20270115,
+    20270116,
+    20270117,
+    20270118
+  ],
+  "seed_scan": {
+    "scan_date": "2026-12-29",
+    "requested_seeds": [
+      20270115,
+      20270116,
+      20270117,
+      20270118
+    ],
+    "claimed_by_other_packages": {
+      "20270101-20270104": "modern_deltanet screen/confirmation seeds (present in modern_deltanet config/docs/tests)",
+      "20270108-20270110": "modern_retention_confirmation seeds (present in modern_retention_wt config/schema/runner/tests)",
+      "20270111-20270114": "options screen seeds assigned elsewhere; no matching 63M LM trainer config/result/doc found in the scanned main repo or *_wt worktrees"
+    },
+    "roots_scanned": 52,
+    "tracked_hits": 0,
+    "untracked_hits": 0,
+    "collisions_found": [],
+    "fresh_seeds": [
+      20270115,
+      20270116,
+      20270117,
+      20270118
+    ],
+    "fallback_rule": "If any requested seed had collided, choose the next contiguous unused block of 4 seeds >= 20270119 and document the scan before freezing. No collision was found, so no fallback was used.",
+    "method": "2026-12-29 scan for exact regex 2027011[5-8] over tracked and untracked *.json, *.md, *.py, *.txt, *.sh, *.log files in the main repo plus every %TEMP%/opencode/*_wt worktree (52 roots: main + 51 worktrees): git grep (tracked) returned 0 hits; Select-String over untracked files returned 0 hits. No 63M LM trainer config, result or doc claims 20270115-20270118."
+  },
+  "run_order": [
+    {
+      "arm": "modern_muon_8l768_control",
+      "seed": 20270115
+    },
+    {
+      "arm": "modern_muon_12l640",
+      "seed": 20270115
+    },
+    {
+      "arm": "modern_muon_6l896",
+      "seed": 20270115
+    },
+    {
+      "arm": "modern_muon_8l768_control",
+      "seed": 20270116
+    },
+    {
+      "arm": "modern_muon_12l640",
+      "seed": 20270116
+    },
+    {
+      "arm": "modern_muon_6l896",
+      "seed": 20270116
+    },
+    {
+      "arm": "modern_muon_8l768_control",
+      "seed": 20270117
+    },
+    {
+      "arm": "modern_muon_12l640",
+      "seed": 20270117
+    },
+    {
+      "arm": "modern_muon_6l896",
+      "seed": 20270117
+    },
+    {
+      "arm": "modern_muon_8l768_control",
+      "seed": 20270118
+    },
+    {
+      "arm": "modern_muon_12l640",
+      "seed": 20270118
+    },
+    {
+      "arm": "modern_muon_6l896",
+      "seed": 20270118
+    }
+  ],
+  "capacity_match": {
+    "baseline_params": 63027047,
+    "baseline_arm": "modern_muon_8l768_control",
+    "tolerance_pct": 0.55,
+    "expected_params": {
+      "modern_muon_8l768_control": 63027047,
+      "modern_muon_12l640": 63367427,
+      "modern_muon_6l896": 62843609
+    },
+    "delta_params_vs_control": {
+      "modern_muon_8l768_control": 0,
+      "modern_muon_12l640": 340380,
+      "modern_muon_6l896": -183438
+    },
+    "delta_pct_vs_control": {
+      "modern_muon_8l768_control": 0.0,
+      "modern_muon_12l640": 0.540054,
+      "modern_muon_6l896": -0.291046
+    },
+    "ff_search": {
+      "range": [
+        1024,
+        4096
+      ],
+      "multiple_of": 64,
+      "head_dim_required": 64,
+      "control_params": 63027047,
+      "results": {
+        "modern_muon_12l640": {
+          "dim": 640,
+          "layers": 12,
+          "heads": 10,
+          "head_dim": 64,
+          "ff": 1664,
+          "params": 63367427,
+          "delta_params_vs_control": 340380,
+          "delta_pct_vs_control": 0.540054,
+          "nearest_multiple_of_64": 1664,
+          "exact_target_ff": 1649.2257,
+          "note": "Nearest multiple of 64 is ff=1664 (+340,380 params, +0.540054%), which is 0.040054 percentage points above the 0.5% design target; no multiple-of-64 ff lies within 0.5% (ff=1600 gives -1.7995%). Geometry not altered; frozen tolerance raised only to 0.55% and exact expected params enforced fail-closed."
+        },
+        "modern_muon_6l896": {
+          "dim": 896,
+          "layers": 6,
+          "heads": 14,
+          "head_dim": 64,
+          "ff": 2240,
+          "params": 62843609,
+          "delta_params_vs_control": -183438,
+          "delta_pct_vs_control": -0.291046,
+          "nearest_multiple_of_64": 2240,
+          "exact_target_ff": 2251.37,
+          "note": "Nearest multiple of 64 is ff=2240 (-183,438 params, -0.291046%), within 0.5%."
+        }
+      }
+    },
+    "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-computed parameter count (control 8L/768/12H/ff2048 = 63,027,047; 12L/640/10H/ff1664 = 63,367,427; 6L/896/14H/ff2240 = 62,843,609), and every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly. Every arm must lie within the frozen 0.55% capacity tolerance of control baseline_params=63,027,047. Delta params vs control: control 0 (0%), 12L640 +340,380 (+0.540054%), 6L896 -183,438 (-0.291046%); the 12L640 nearest multiple-of-64 ff=1664 exceeds the 0.5% design target by 0.040054 pp because 0.5% is infeasible under the frozen multiple-of-64 ff constraint (documented design tension; geometry not altered). ff search over 1024-4096 multiples of 64 frozen in capacity_match.ff_search. Small param-count differences are descriptive; exact expected params and tolerance are checked fail-closed. No per-arm tuning."
+  },
+  "source_manifest": {
+    "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      }
+    },
+    "arm_files": {
+      "modern_muon_8l768_control": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_muon_12l640": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_muon_6l896": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    }
+  },
+  "optimizer": {
+    "name": "muon",
+    "muon_lr": 0.02,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_nesterov": true,
+    "muon_wd": 0.1,
+    "muon_scale": "standard",
+    "adamw_lr": 0.0006,
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_weight_decay": 0.1,
+    "optimizer_routing": "Muon on all 2D hidden matrices (including modern SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight), AdamW on embeddings, RMSNorm/QK-norm scales, 1D norms/gates/biases and the tied head",
+    "note": "Exact Muon flags on all three arms: --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard (Nesterov enabled by default). AdamW fallback group uses --lr 6e-4, betas (0.9, 0.95), weight_decay 0.1; both groups follow the same warmup+cosine schedule shape from their base lrs."
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all 12 runs; runner fails closed if computed shard SHA-256, byte size, token count or vocab range differs. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks, identical to the confirmed Modern+Muon protocol."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Identical frozen 63M recipe to the Modern block + Muon confirmation: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens; AdamW fallback cosine lr 6e-4 (betas 0.9/0.95, wd 0.1), Muon base lr 0.02 with identical cosine+warmup shape, warmup 16, causal SDPA, no gradient checkpointing, log_every 20, val_every 100, save_every 500; no per-arm tuning. val_every uses the trainer's built-in 16-window validation; gate metric is the fixed 64-window research/eval_pretrain.py loss."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "checkpoint_arg": "<run_artifacts>/ckpt via --checkpoint <run_artifacts>/ckpt",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out next-token NLL over the same last 64 windows of the shared shard (seq 512, tokenizer data/chat_en_bpe8k.json, device cuda), literal loss key only. params/step/seen/config are validated fail-closed against each arm's expected_params and expected_config_subset; checkpoint step/seen/params/config/optimizer metadata is recorded in run.json and validated by the aggregate. Every run.json must record positive train_wall_seconds, consistent tok_s and positive peak_memory_mib (plus non-null GPU/RSS components); missing/invalid fields are NO-DATA."
+  },
+  "arms": {
+    "modern_muon_8l768_control": {
+      "family": "control",
+      "role": "control",
+      "description": "Control: current best confirmed 63M backbone (Modern block preset + Muon optimizer) at the confirmed 8L/dim768/12H/ff2048 geometry (head_dim 64), 63,027,047 params. All arms use the identical frozen recipe, Modern block flags, Muon optimizer flags and eval; only the layers/dim/heads/ff geometry differs.",
+      "source": {
+        "branch": "research/depth-width-screen",
+        "worktree_name": "depth_width_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_width_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/DEPTH_WIDTH_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params_vs_control": 0
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Current best confirmed 63M architecture (Modern block + Muon, ff=2048, 63,027,047 params); control for both paired depth/width contrasts.",
+        "Same frozen train/eval recipe, shard, tokenizer and Muon flags as both candidate arms; geometry args are explicit --layers 8 --dim 768 --heads 12 --ff 2048.",
+        "Wall time, tok/s and peak memory are descriptive context only and are not gate inputs."
+      ]
+    },
+    "modern_muon_12l640": {
+      "family": "depth_width_reallocation",
+      "role": "depth_candidate",
+      "description": "Depth arm 1: deeper/narrower reallocation 12L/dim640/10H/ff1664 (640/10=64 head_dim; 1664 is the nearest multiple of 64 to the param-matching ff, giving 63,367,427 params, +340,380 / +0.540054% vs control). Same Modern block + Muon flags and frozen recipe as control.",
+      "source": {
+        "branch": "research/depth-width-screen",
+        "worktree_name": "depth_width_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_width_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/DEPTH_WIDTH_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 640,
+        "layers": 12,
+        "heads": 10,
+        "ff": 1664
+      },
+      "expected_params": 63367427,
+      "param_delta_vs_baseline_pct": 0.540054,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 640,
+        "layers": 12,
+        "heads": 10,
+        "ff": 1664,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63367427,
+        "capacity_delta_params_vs_control": 340380
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 640,
+        "layers": 12,
+        "heads": 10,
+        "ff": 1664,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Nearest multiple-of-64 ff=1664 to the exact 63,027,047-param target (target ff ~1649.226); resulting 63,367,427 params is +340,380 (+0.540054%) vs control. This slightly exceeds the 0.5% design target because 0.5% is mathematically infeasible at ff multiples of 64 for 12L/640/10H; the frozen capacity tolerance is 0.55% rather than altering layers/dim/heads or allowing non-multiple-of-64 ff. Exact expected params remain fail-closed.",
+        "head_dim remains 64 (640/10); all Modern block features and Muon flags identical to control; geometry args are explicit --layers 12 --dim 640 --heads 10 --ff 1664.",
+        "Wall time, tok/s and peak memory are descriptive context only and are not gate inputs."
+      ]
+    },
+    "modern_muon_6l896": {
+      "family": "depth_width_reallocation",
+      "role": "depth_candidate",
+      "description": "Depth arm 2: shallower/wider reallocation 6L/dim896/14H/ff2240 (896/14=64 head_dim; 2240 is the nearest multiple of 64 to the param-matching ff, giving 62,843,609 params, -183,438 / -0.291046% vs control). Same Modern block + Muon flags and frozen recipe as control.",
+      "source": {
+        "branch": "research/depth-width-screen",
+        "worktree_name": "depth_width_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/depth_width_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/DEPTH_WIDTH_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 896,
+        "layers": 6,
+        "heads": 14,
+        "ff": 2240
+      },
+      "expected_params": 62843609,
+      "param_delta_vs_baseline_pct": -0.291046,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "dim": 896,
+        "layers": 6,
+        "heads": 14,
+        "ff": 2240,
+        "head_dim": 64,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 62843609,
+        "capacity_delta_params_vs_control": -183438
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 896,
+        "layers": 6,
+        "heads": 14,
+        "ff": 2240,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Nearest multiple-of-64 ff=2240 to the exact 63,027,047-param target (target ff ~2251.37); resulting 62,843,609 params is -183,438 (-0.291046%) vs control, within the frozen 0.55% capacity tolerance. Exact expected params remain fail-closed.",
+        "head_dim remains 64 (896/14); all Modern block features and Muon flags identical to control; geometry args are explicit --layers 6 --dim 896 --heads 14 --ff 2240.",
+        "Wall time, tok/s and peak memory are descriptive context only and are not gate inputs."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 12,
+    "seeds_required": 4,
+    "control_arm": "modern_muon_8l768_control",
+    "depth_arms": [
+      "modern_muon_12l640",
+      "modern_muon_6l896"
+    ],
+    "arms": [
+      "modern_muon_8l768_control",
+      "modern_muon_12l640",
+      "modern_muon_6l896"
+    ],
+    "seeds_per_arm": 4,
+    "primary_contrast": "paired per-seed delta_s = eval_loss(candidate, s) - eval_loss(paired control, s) on the same seed s; negative means the depth/width candidate has lower held-out loss than the paired 8L/768 control",
+    "mean_delta_threshold_nats": -0.01,
+    "threshold_float_tolerance_nats": 1e-12,
+    "require_all_per_seed_deltas_negative": true,
+    "negative_delta_float_tolerance_nats": 1e-12,
+    "promote_decision": "PROMOTED",
+    "no_go_decision": "NO-GO",
+    "default_decision": "CONTROL_RETAINED",
+    "no_data_decision": "NO-DATA",
+    "tie_break_max_mean_loss_diff_nats": 0.005,
+    "tie_break_rule": "If both depth arms are PROMOTED: (1) if |mean_eval_loss(A) - mean_eval_loss(B)| > 0.005 nats, designate the arm with the lower mean eval loss over its 4 seeds as overall winner; (2) otherwise (absolute difference <= 0.005 nats), prefer the arm with the lower arithmetic mean training wall-clock seconds over its 4 valid runs; (3) if mean wall-clock seconds are exactly equal, prefer the arm with the lower expected parameter count; (4) if those are also equal (they are not: 62,843,609 vs 63,367,427), prefer modern_muon_12l640 before modern_muon_6l896 in frozen depth_arms order. If exactly one depth arm is PROMOTED it is the overall winner without tie-break; if none are PROMOTED the overall verdict is CONTROL_RETAINED and the control arm is retained.",
+    "promote_rule": "For each depth arm independently: PROMOTED iff integrity_ok (all 12 expected runs present and VALID with exact frozen params/config/seed/harness/CLI/corpus/eval pins and no missing/duplicate/corrupt/extra/invalid artifact) AND all 4 paired per-seed deltas delta_s = candidate_eval_loss - paired_control_eval_loss are strictly negative with 1e-12 nats float tolerance (delta_s < -1e-12) AND the arithmetic mean of the 4 deltas is <= -0.01 nats (1e-12 nats float-representation tolerance only at the exact boundary: mean <= -0.01 + 1e-12). Otherwise, with valid integrity, that arm is NO-GO. This is a fixed-threshold screening/non-inferiority-style comparison, not a significance claim; no multiplicity adjustment.",
+    "fail_rule": "With valid integrity (all 12 runs VALID), a depth arm not meeting both promotion conditions is NO-GO; if neither depth arm is PROMOTED the overall verdict is CONTROL_RETAINED. No post-run tuning, seed dropping or threshold changes; wall/tok_s/peak-memory are descriptive only.",
+    "no_data_rule": "NO-DATA (never PROMOTED and never CONTROL_RETAINED evidence) if the frozen config or hashes fail validation, any of the 12 expected runs is missing, duplicate, corrupt or fails any fail-closed schema/identity/order/CLI/corpus/config-hash/manifest-hash/params/checkpoint/optimizer/tok_s/peak-memory/eval check, any extra seed/arm artifact directory is present, or technical retries are exhausted. Seeds are never dropped; no outcome-driven reruns or per-arm tuning.",
+    "no_claim": "Pre-registered 4-seed paired depth/width capacity-reallocation screen only: a PROMOTED depth arm is a fixed-threshold screening result that its frozen 4-seed mean paired delta is <= -0.01 nats with all 4 per-seed deltas < 0 versus the paired 8L/768 Modern+Muon control on these seeds; it is not a significance test, includes no multiplicity adjustment, and is not a release, capability, ASI/RSI or Terminal-Bench claim. Publishing remains local-only.",
+    "throughput_note": "Wall time, tok/s and peak memory are reported as descriptive context only and are not gate inputs; they are used only in the pre-registered tie-break if both depth arms are PROMOTED and their mean eval-loss difference is <= 0.005 nats.",
+    "report_metrics": [
+      "for all three arms: per-seed eval loss (nats), mean eval loss, ppl, bpb, params/expected params/capacity match, train wall seconds, tok/s and peak memory (combined MiB, GPU MiB, RSS MiB)",
+      "for each depth arm vs paired control: per-seed deltas delta_s = candidate - control, mean, sample sd (ddof=1), min, max, Cohen's dz (mean/sd; None if sd == 0 or fewer than 2 deltas), mean delta bpb, wall ratio, tok/s ratio and peak-memory ratio",
+      "each depth arm verdict PROMOTED or NO-GO, exact gate condition booleans (integrity_ok, all 4 deltas strictly < -1e-12, mean delta <= -0.01 + 1e-12), overall verdict PROMOTED/CONTROL_RETAINED/NO-DATA, overall winner and tie-break details when both depth arms PROMOTE",
+      "all 12 run VALID/NO-DATA statuses, exact fail-closed problems, extra artifact dirs, config/hash validation status and no-claim wording"
+    ],
+    "fairness": "All three arms run on one RTX 4090 pod, paired within each of four fresh seeds 20270115-20270118 in seed-major order (control, 12L640, 6L896 per seed), with identical frozen recipe, pinned 1 GB corpus-v6 shard SHA-256, tokenizer, 400,031,744 tokens, 64-window held-out eval, Modern block preset flags and Muon optimizer flags. Only explicit layers/dim/heads/ff geometry differs; identical pinned source files from base commit 93e12a83796cc7fbd0a6e9234607b4d1792193e4. No per-arm tuning; only technical retries with --resume on identical flags.",
+    "caveats": [
+      "Screening/fixed-threshold comparison only: a PROMOTED verdict does not establish statistical significance; no multiplicity adjustment across the two depth contrasts; wall/tok_s/peak memory are descriptive except the pre-registered tie-break rule.",
+      "Seeds 20270115-20270118 are fresh: exact scan across main repo and all 51 %TEMP%/opencode/*_wt worktrees found zero tracked/untracked hits for 2027011[5-8] in configs/docs/code/logs; retention already claims 20270108-20270110 and options 20270111-20270114 elsewhere.",
+      "Capacity tension: ff12=1664 (nearest multiple of 64) gives 63,367,427 params (+0.540054% vs control), slightly above the 0.5% design target because no multiple-of-64 ff satisfies 0.5% for 12L/640/10H; frozen capacity tolerance is 0.55% and exact expected params are fail-closed. Alternative non-multiple-of-64 ff was rejected per the frozen multiple-of-64 search rule; geometry was not fudged.",
+      "Modern block + Muon is ~2x slower than dense with small Muon orthogonalization overhead; wall time, tok/s and peak memory vary with shared GPU conditions and are descriptive context only (except tie-break). Final held-out eval loss on fixed windows is the gate metric.",
+      "A NO-DATA verdict fails closed and can never be reported as PROMOTED or CONTROL_RETAINED evidence; failed/invalid runs and exact counts/hashes are kept; no outcome-driven retries or flag/threshold changes.",
+      "Preparation evidence at freeze time is local CPU only (exact CPU parameter counts and finite CPU forward for all three geometries, schema/config validation, synthetic PROMOTED/NO-GO/CONTROL_RETAINED/NO-DATA/tie-break tests, fail-closed watcher/runner tests, deterministic bundle assembly and isolated extracted-bundle preflight); no GPU training, pod launch or pod mutation occurred."
+    ]
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<arm>_s<seed>/run.json and eval.json both exist, parse as JSON, pass the fail-closed validate_run_artifacts checks, AND artifacts/<arm>_s<seed>/ckpt/model.pt exists with checkpoint step 3052, seen 400031744, expected params, matching architecture config and matching Muon optimizer metadata.",
+    "partial_training": "If ckpt/model.pt exists at final step 3052 / seen 400031744 with matching config/optimizer metadata, reuse it and only run eval. If it exists at an intermediate step, continue with --resume on identical frozen flags (checkpoint optimizer/architecture metadata is validated before resume). Training is retried up to runner.max_run_attempts and eval up to runner.eval_attempts on transient failure using the same frozen flags.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues with remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes; seeds are never dropped.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. A resumed trainer from a different architecture or optimizer fails closed on its own validation."
+  },
+  "runner": {
+    "workspace": "/workspace/depthwidth",
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "note": "One pod, 12 sequential runs (3 arms x 4 seeds) in frozen seed-major run order; workspace /workspace/depthwidth; runner owns the frozen recipe flags and rejects arm cli_args that override them; runner writes artifacts/validated_complete.json when all 12 runs validate at final check."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 12,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 8.5,
+    "estimated_cost_usd": 2.55,
+    "ttl_hours": 14.0,
+    "spend_cap_usd": 4.5,
+    "note": "Planning estimate only, not results: 12 sequential paired runs (3 arms x 4 seeds) on one RTX 4090-class pod, expected ~0.55-0.75 h/run = ~7-10 h total (central estimate 8.5 h, ~$2.55 at $0.30/h). Frozen TTL 14 h and spend cap $4.50; one pod; watcher destroys the pod immediately after verified artifact download and validation."
+  }
+}
