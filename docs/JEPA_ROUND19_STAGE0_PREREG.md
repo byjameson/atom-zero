@@ -129,12 +129,13 @@ x=ids[:-1], y=ids[1:], token-mean CE/bpb.
   worktrees, top-level temp text files, and `git log --all -G` history scan;
   design/prereg/config/tests of this Round19 branch are allowlisted because
   they declare the seeds by design.
-- Result at freeze-time preflight: `ok = true`, **0 forbidden hits**, 149
+- Result at post-commit preflight: `ok = true`, **0 forbidden hits**, 173
   allowlisted hits, **58 worktrees** scanned (main repo included), temp
-  top-level scanned, git history checked (only commit `f7faaf29` design doc
-  path allowlisted); config/source pins/manifest/tokenizer/CLI help/param audit
-  all passed. Preflight receipt is in the session logs; the runner re-runs the
-  scan fail-closed before training and refuses to launch on any forbidden hit.
+  top-level scanned, git history checked (only commits `4cba3346` and
+  `f7faaf29` and their allowlisted Round19 paths matched); config/source
+  pins/manifest/tokenizer/CLI help/param audit all passed. Preflight receipt
+  is in the session scratch logs; the runner re-runs the scan fail-closed
+  before training and refuses to launch on any forbidden hit.
 
 ## 6. Metrics and mechanism probes (T4)
 
