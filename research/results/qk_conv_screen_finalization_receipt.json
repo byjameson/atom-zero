@@ -183,14 +183,45 @@
         "threshold_nats": -0.01
       }
     },
-    "confirmation_launched": false,
     "control_arm": "modern_muon_control",
     "control_eval_loss": 2.9396082870662212,
     "control_params": 63027047,
     "gate_pass": false,
+    "gate_rule": {
+      "candidate_selection": "both pass -> lower screen eval loss; if |eval loss difference| <= 0.005 nats (1e-12 tolerance) choose qkv; one passes -> that candidate; neither -> NO-GO",
+      "no_data_rule": "NO-DATA if any of the 3 runs is missing, extra, duplicate, corrupt, tampered or fails fail-closed config/schema/CLI/corpus/params/eval-config checks; NO-DATA can never select a candidate or PASS. Seeds are never dropped; no outcome-driven retries or per-arm tuning.",
+      "no_go_rule": "Screen NO-GO means launch neither pre-frozen confirmation config and retain the confirmed Modern+Muon control; record exact losses/blockers and stop.",
+      "pass_rule": "Screen PASS/selection: with delta = eval_loss(candidate) - eval_loss(control), each candidate passes iff all 3 runs are VALID and delta <= -0.01 nats (1e-12 nats float tolerance only at the exact boundary). Neither passing -> NO-GO. Both passing -> lower screen eval loss wins; |diff| <= 0.005 nats -> pre-registered tie-break chooses qk_conv_qkv.",
+      "tie_break": {
+        "both_pass_rule": "Both candidates pass => select the candidate with the lower screen eval loss; if |eval_loss(qk_conv_qkv) - eval_loss(qk_conv_qk)| <= 0.005 nats (1e-12 float tolerance, exact 0.005 boundary is a tie), select qk_conv_qkv.",
+        "note": "Pre-registered tie-break chooses qk_conv_qkv because it is an exact capacity match to control (63,027,047 params, 0 delta) with cleaner attribution (conv on projected q,k,v vs qk's -6,144 / -0.009748% parameter deficit and no v conv).",
+        "practical_tie_choice": "qkv",
+        "practical_tie_threshold_nats": 0.005
+      }
+    },
     "integrity_ok": true,
     "n_runs_total": 3,
     "n_runs_valid": 3,
+    "no_go_interpretation": {
+      "confirmation_configs_not_launched": [
+        "research/qk_conv_confirm_qkv_config.json",
+        "research/qk_conv_confirm_qk_config.json"
+      ],
+      "confirmation_launched": false,
+      "confirmation_seeds_not_run": [
+        20270310,
+        20270311,
+        20270312
+      ],
+      "no_reruns": true,
+      "no_seed_changes": true,
+      "no_threshold_changes": true,
+      "no_tuning": true,
+      "promote_candidate": false,
+      "retain_confirmed_control": "modern_muon_control (confirmed Modern+Muon 8L/768/12H/ff2048, 63,027,047 params)",
+      "select_candidate": false,
+      "verdict": "NO-GO"
+    },
     "overall": {
       "conditions": {
         "all_3_runs_valid": true,
@@ -208,13 +239,93 @@
       "tie_break_applied": false,
       "verdict": "NO-GO"
     },
+    "per_arm": [
+      {
+        "arm": "modern_muon_control",
+        "bpb": 1.1019214481009358,
+        "delta_vs_control_bpb": 0.0,
+        "delta_vs_control_nats": 0.0,
+        "eval_loss": 2.9396082870662212,
+        "params": 63027047,
+        "passed": null,
+        "peak_memory_mib": 9153.0,
+        "ppl": 18.908438181626174,
+        "role": "control (confirmed Modern+Muon 63M, ff=2048, --qk-conv none)",
+        "run_id": "modern_muon_control_s20270309",
+        "seed": 20270309,
+        "status": "VALID",
+        "tok_s": 163445.04351378957,
+        "train_wall_seconds": 2447.5
+      },
+      {
+        "arm": "qk_conv_qkv",
+        "bpb": 1.101548861997228,
+        "delta_vs_control_bpb": -0.0003725861037078282,
+        "delta_vs_control_nats": -0.0009939521551132202,
+        "eval_loss": 2.938614334911108,
+        "params": 63027047,
+        "passed": false,
+        "peak_memory_mib": 9365.0,
+        "ppl": 18.889653435861508,
+        "role": "candidate (--qk-conv qkv, ff=2044, exact capacity match)",
+        "run_id": "qk_conv_qkv_s20270309",
+        "seed": 20270309,
+        "status": "VALID",
+        "tok_s": 136552.90800477896,
+        "train_wall_seconds": 2929.5
+      },
+      {
+        "arm": "qk_conv_qk",
+        "bpb": 1.102905369113319,
+        "delta_vs_control_bpb": 0.0009839210123832043,
+        "delta_vs_control_nats": 0.002624817192554474,
+        "eval_loss": 2.9422331042587757,
+        "params": 63020903,
+        "passed": false,
+        "peak_memory_mib": 9541.0,
+        "ppl": 18.958134568682617,
+        "role": "candidate (--qk-conv qk, ff=2045, -6,144 params)",
+        "run_id": "qk_conv_qk_s20270309",
+        "seed": 20270309,
+        "status": "VALID",
+        "tok_s": 139442.18627997767,
+        "train_wall_seconds": 2868.8
+      }
+    ],
     "problems": [],
     "selected_arm": null,
     "selected_candidate": null,
     "selection_reason": "neither qkv nor qk reached the -0.01 nats screen threshold versus control",
+    "sources_and_pins": {
+      "arm_source_files": [
+        "research/__init__.py",
+        "research/adapter_runtime.py",
+        "research/eval_pretrain.py",
+        "research/train_dense_lm.py",
+        "src/atomzero/__init__.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/lora.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+      "bundle_tar_sha256": "475cb17ca29466020cb8b1ad0b8ea1c79067e527ab2bdda2a06f48c532fbd440",
+      "config_sha256_lf": {
+        "confirmation_qk": "24f0ef9318f54ce8d7a63eefabb8c316a9990860f0993f6297cd78bd1a0d0cf4",
+        "confirmation_qkv": "accb272d1cc6bd4c156eaf996fa0683280c4695e48ae9a28ed896655de0b2070",
+        "screen": "b2207319f3a3aff89d0353d3fd29b7c479e47ebd80064cf82a0b53516973cb4d",
+        "umbrella": "3b97893a031346eceedce1c0e3d32917e5bc0d74f86b570d3f92dd5705b6cf18"
+      },
+      "feature_source_commit": "274372c14fdbc3d1e6c0499b6dbda6e97a5f75ce",
+      "pins_count": 43,
+      "pins_sha256": "9ff5fc172edb2707b0afd90eb25e1f60b4fb01709c3c854da0543fab3775e83c",
+      "source_manifest_sha256": "16f0bc3875a604d286bfbff54eea1abdb10ba81d6ec707a8a88f3b5014a00cf8"
+    },
+    "threshold_float_tolerance_nats": 1e-12,
     "threshold_nats": -0.01
   },
-  "generated_utc": "2026-12-29T17:14:31Z",
+  "generated_utc": "2026-12-29T17:33:23Z",
   "harness": "qk_conv",
   "independent_verification": {
     "aggregate_rerun": {
@@ -606,6 +717,11 @@
   "seed": 20270309,
   "status": "FINALIZED",
   "tests": {
+    "merged_agent_dev_main": {
+      "bundle_determinism_note": "test_bundle_deterministic_verification_and_pins requires the frozen sibling qk_conv_wt worktree and pinned source commit; it passes in qk_conv_wt (part of 67 passed) and fails in mainline agent/dev after source divergence/sibling path absence for the pre-existing depth_mix bundle test too (environment/package-local test, not a qk-conv result change).",
+      "tests_test_qk_conv_and_test_depth_mix": "37 passed in 42.60s (pre-enrichment run; plus 3 selected config/screen tests -> 40 passed in 167.65s after compatibility adapter)",
+      "tests_test_qk_conv_screen_non_bundle": "40 passed, 1 deselected in 124.97s"
+    },
     "worktree_pytest": {
       "command": "python -B -m pytest -q tests/test_qk_conv.py tests/test_qk_conv_screen.py",
       "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt",
