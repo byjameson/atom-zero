@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "harness": "depth_mix",
+  "kind": "umbrella_index",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "base_commit": "564251143d355987b07fc840992431879d4d6c59",
+  "source_commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+  "requested_seeds": {
+    "screen": 20270204,
+    "confirmation": [
+      20270205,
+      20270206,
+      20270207
+    ]
+  },
+  "selected_seeds": {
+    "screen": 20270204,
+    "confirmation": [
+      20270205,
+      20270206,
+      20270207
+    ]
+  },
+  "seed_scan": {
+    "scan_date": "2026-12-29",
+    "requested_seeds": [
+      20270204,
+      20270205,
+      20270206,
+      20270207
+    ],
+    "requested_screen_seed": 20270204,
+    "requested_confirmation_seeds": [
+      20270205,
+      20270206,
+      20270207
+    ],
+    "collisions_found": [],
+    "prior_unexpected_hits": [],
+    "expected_planning_hits": [
+      "C:/Users/biris/AppData/Local/Temp/opencode/next_arch_report_recovered.txt: read-only architecture planning report that proposes Branch 1 seeds 20270204-20270207; not a trainer config, run, result or prior seed reservation"
+    ],
+    "roots_scanned": 65,
+    "files_listed": 571974,
+    "tracked_hits": 0,
+    "untracked_hits": 0,
+    "filesystem_hits": 0,
+    "top_level_tmp_files_scanned": 5949,
+    "top_level_tmp_hits": 1,
+    "git_history_hits": 0,
+    "refs_scanned": 155,
+    "selected_screen_seed": 20270204,
+    "selected_confirmation_seeds": [
+      20270205,
+      20270206,
+      20270207
+    ],
+    "reserved_seeds_avoided": [
+      "20261226-20261232",
+      "20270101-20270104",
+      "20270105-20270107",
+      "20270108-20270110",
+      "20270111",
+      "20270115-20270118",
+      "20270119-20270122",
+      "20270123-20270126",
+      "20270127-20270130",
+      "20270131-20270203"
+    ],
+    "fallback_rule": "If any requested seed had collided with a real trainer config, result, seed assignment or reserved block, choose the next contiguous unused block of 4 seeds >= 20270208 and document the scan before freezing. No collision was found, so no fallback was used.",
+    "method": "2026-12-29T10:06:55Z fail-closed scan immediately before freezing: exact regex 2027020[4-7] over tracked files (git grep) and filesystem files (ripgrep, excluding .git) in the main repo plus every git worktree (65 unique roots including this worktree: 0 tracked hits, 0 filesystem hits across 571,974 listed files); top-level %TEMP%/opencode files (5,949 files: 1 hit, the read-only planning report next_arch_report_recovered.txt that proposes these Branch 1 seeds; 0 prior trainer config/result/config-seed collisions); git history across all refs (git log --all -G and -S per seed, 155 refs: 0 hits). Seed block 20270204-20270207 is fresh and contiguous; no prior/unexpected hits."
+  },
+  "phases": {
+    "screen": {
+      "phase": "screen",
+      "phase_key": "screen",
+      "candidate": null,
+      "config": "research/depth_mix_screen_config.json",
+      "config_sha256_lf": "3dde1aae0ea3c9c000145bd2a2d2a84b5d35172661548a6f5207a18d3e632ff0",
+      "config_canonical_sha256": "a1211b3381ce9ba5dc96913396b4e3495195711880af2b5ca2d90206bdda3fd9",
+      "round": "depth_mix_screen_v1",
+      "name": "depth_mix_screen_63m_20261229",
+      "seeds": [
+        20270204
+      ],
+      "arms": [
+        "modern_muon_8l768_control",
+        "depthmix_static_vec",
+        "depthmix_dynamic_scalar"
+      ],
+      "expected_params": {
+        "modern_muon_8l768_control": 63027047,
+        "depthmix_static_vec": 63048551,
+        "depthmix_dynamic_scalar": 63048579
+      },
+      "expected_runs": 3,
+      "budget": {
+        "ttl_hours": 10.0,
+        "spend_cap_usd": 3.5
+      }
+    },
+    "confirmation_static_vec": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_static_vec",
+      "candidate": "static_vec",
+      "config": "research/depth_mix_confirm_static_vec_config.json",
+      "config_sha256_lf": "8daabcd26fb17d23ee6d7e0cac2145ef5170d094550d4cddfb44fab225cb92e3",
+      "config_canonical_sha256": "53af017b027a9f879137d4fb992a544b5b09c7132cc0d834c79aef457aad92b8",
+      "round": "depth_mix_confirmation_v1",
+      "name": "depth_mix_confirm_static_vec_63m_20261229",
+      "seeds": [
+        20270205,
+        20270206,
+        20270207
+      ],
+      "arms": [
+        "modern_muon_8l768_control",
+        "depthmix_static_vec"
+      ],
+      "expected_params": {
+        "modern_muon_8l768_control": 63027047,
+        "depthmix_static_vec": 63048551
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    },
+    "confirmation_dynamic_scalar": {
+      "phase": "confirmation",
+      "phase_key": "confirmation_dynamic_scalar",
+      "candidate": "dynamic_scalar",
+      "config": "research/depth_mix_confirm_dynamic_scalar_config.json",
+      "config_sha256_lf": "cc26e4208384dd7f6b93bbb1c46a467389def7a8d193c0a98ae804c8b8ce8b77",
+      "config_canonical_sha256": "96c74469115798e6ba56edddd81e56cf966c7f43482e15744c774414a03c110c",
+      "round": "depth_mix_confirmation_v1",
+      "name": "depth_mix_confirm_dynamic_scalar_63m_20261229",
+      "seeds": [
+        20270205,
+        20270206,
+        20270207
+      ],
+      "arms": [
+        "modern_muon_8l768_control",
+        "depthmix_dynamic_scalar"
+      ],
+      "expected_params": {
+        "modern_muon_8l768_control": 63027047,
+        "depthmix_dynamic_scalar": 63048579
+      },
+      "expected_runs": 6,
+      "budget": {
+        "ttl_hours": 14.0,
+        "spend_cap_usd": 5.5
+      }
+    }
+  },
+  "arms": {
+    "modern_muon_8l768_control": {
+      "family": "architecture_optimizer_control",
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": 0.0,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "depth_mix": "none",
+      "ff": 2048,
+      "source_commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+      "source_manifest_sha256": "73edeeb580477323128c63125c304ad83547998a94cd35181ea11a72c278636a"
+    },
+    "depthmix_static_vec": {
+      "family": "depth_mix_residual",
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63048551,
+      "param_delta_vs_baseline_pct": 0.034119,
+      "cli_args": [
+        "--modern-block",
+        "--depth-mix",
+        "static_vec",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "depth_mix": "static_vec",
+      "ff": 2048,
+      "source_commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+      "source_manifest_sha256": "73edeeb580477323128c63125c304ad83547998a94cd35181ea11a72c278636a"
+    },
+    "depthmix_dynamic_scalar": {
+      "family": "depth_mix_residual",
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63048579,
+      "param_delta_vs_baseline_pct": 0.034163,
+      "cli_args": [
+        "--modern-block",
+        "--depth-mix",
+        "dynamic_scalar",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "depth_mix": "dynamic_scalar",
+      "ff": 2048,
+      "source_commit": "297f6cd4c072cc2308ed6cd0dd2836bb32f1e5a6",
+      "source_manifest_sha256": "73edeeb580477323128c63125c304ad83547998a94cd35181ea11a72c278636a"
+    }
+  },
+  "decision_summary": {
+    "screen_gate": "Phase A screen (3 runs, seed 20270204): all 3 runs VALID; static_vec and dynamic_scalar each pass iff delta = eval_loss(candidate) - eval_loss(control) <= -0.01 nats vs modern_muon_8l768_control (1e-12 tolerance). If neither passes -> NO-GO (selected_candidate null, gate_pass false). If one passes -> that candidate. If both pass -> lower screen eval loss wins; practical tie-break |loss difference| <= 0.005 nats (1e-12 tolerance) selects static_vec (smaller/cleaner constant mixing).",
+    "confirmation_gate": "Phase B paired confirmation (only the screen winner's pre-frozen config; seeds 20270205-20270207; 6 runs control+candidate per seed): PASS iff all 6 runs VALID, all 3 per-seed deltas (candidate - control) < 0, and mean delta <= -0.01 nats (1e-12 tolerance); otherwise FAIL if valid, NO-DATA if missing/invalid/extra/duplicate/tampered. NO-DATA never promotes.",
+    "tie_break": "Both screen candidates pass: lower screen eval loss wins; if |eval loss difference| <= 0.005 nats (1e-12 tolerance), select static_vec.",
+    "candidate_launch_rule": "Launch only depth_mix_confirm_static_vec_config.json if selected_candidate is static_vec, or depth_mix_confirm_dynamic_scalar_config.json if selected_candidate is dynamic_scalar, and only if screen summary integrity_ok is true, verdict == CANDIDATE_SELECTED, gate_pass is true, and selected_candidate is in {static_vec,dynamic_scalar}. On screen NO-GO launch neither and retain confirmed Modern+Muon 8L/768 control.",
+    "no_claim": "Pre-registered screening + paired confirmation only; no result is claimed at freeze time; no GPU training occurred at freeze. Not a release, capability, ASI/RSI or Terminal-Bench claim. Long-context behavior is not tested at seq 512."
+  }
+}
