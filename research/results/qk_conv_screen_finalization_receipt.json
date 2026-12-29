@@ -1,0 +1,648 @@
+{
+  "archive": {
+    "archive_ok_utc": "2026-12-29T17:03:24Z",
+    "artifacts": {
+      "bytes": 317301,
+      "files": 30
+    },
+    "dirs": 11,
+    "no_accidental_overwrite_note": "Read-only probe before pass 1 recorded remote root absent (parent entries only prior 2026-12-29 archives; target_name_in_parent=false). Pass 2 upload skipped four verification files whose content changed with unchanged size because archive_to_storage.py uploads only when remote size differs; recursive SHA-256 verify pass 2 detected exactly those four files, they were removed from our own /atomzero-archive/2026-12-29/qk_conv_screen/result_meta and re-uploaded in the refresh pass (plus refreshed results doc/receipt/counts); final remote tree equals stage exactly with 0 missing/extra files or dirs and 0 size/SHA-256 mismatches on two final passes. Other date folders/archives were not touched.",
+    "passes": [
+      {
+        "end": "2026-12-29T17:03:24Z",
+        "label": "PASS1_PLACEHOLDER",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T17:02:19Z"
+      },
+      {
+        "end": "2026-12-29T17:07:19Z",
+        "label": "FINAL_EMBEDDED_RECEIPT",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T17:06:30Z"
+      },
+      {
+        "end": "2026-12-29T17:09:44Z",
+        "label": "FINAL_REFRESH_SAME_SIZE",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T17:08:58Z"
+      }
+    ],
+    "probe_initial": {
+      "exists": false,
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "modernretention_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallelblock_screen",
+        "peri_norm_screen"
+      ],
+      "remote_root": "/atomzero-archive/2026-12-29/qk_conv_screen",
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T17:02:05Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/qk_conv_screen",
+    "remote_verification": {
+      "pass1_json": {
+        "bytes": 376,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_remote_verify_pass1.json",
+        "sha256": "c3aafdeafca779efcbbe72f95741a3f7504cc3821bd3aae564e94cf5518dd0ec"
+      },
+      "pass1_pre_final_placeholder": {
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1004218,
+        "local_dirs": 11,
+        "local_files": 62,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": true,
+        "remote_bytes": 1004218,
+        "remote_dirs": 11,
+        "remote_files": 62,
+        "sha256_mismatches": [],
+        "size_mismatches": [],
+        "ts": "2026-12-29T17:04:03Z"
+      },
+      "pass2_json": {
+        "bytes": 576,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_remote_verify_pass2.json",
+        "sha256": "16f1c0e7a350b79814b832755df8bc6d801ac9bf560d9bd354f8899983c5b501"
+      },
+      "pass2_pre_refresh_detected_same_size_stale": {
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1033646,
+        "local_dirs": 11,
+        "local_files": 62,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": false,
+        "remote_bytes": 1033646,
+        "remote_dirs": 11,
+        "remote_files": 62,
+        "sha256_mismatches": [
+          "result_meta/lium_ps_qk_conv_final.json",
+          "result_meta/qk_conv_check_env_extracted.json",
+          "result_meta/qk_conv_screen_summary_verify.json",
+          "result_meta/qk_conv_verification.json"
+        ],
+        "size_mismatches": [],
+        "ts": "2026-12-29T17:08:08Z"
+      },
+      "pass3_json": {
+        "bytes": 376,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_remote_verify_pass3.json",
+        "sha256": "f8049696f93321ee672e59c8ea5ab952dd3336259bdae8ccd71b5007fed11e05"
+      },
+      "pass3_post_refresh": {
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1034503,
+        "local_dirs": 11,
+        "local_files": 62,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": true,
+        "remote_bytes": 1034503,
+        "remote_dirs": 11,
+        "remote_files": 62,
+        "sha256_mismatches": [],
+        "size_mismatches": [],
+        "ts": "2026-12-29T17:10:34Z"
+      },
+      "pass4_json": {
+        "bytes": 376,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_remote_verify_pass4.json",
+        "sha256": "75061c05c52b815b314088754dc2dffa7802947a2b832e8a16472771d8c91ab4"
+      },
+      "pass4_recheck": {
+        "extra": [],
+        "extra_dirs": [],
+        "local_bytes": 1034503,
+        "local_dirs": 11,
+        "local_files": 62,
+        "missing": [],
+        "missing_dirs": [],
+        "ok": true,
+        "remote_bytes": 1034503,
+        "remote_dirs": 11,
+        "remote_files": 62,
+        "sha256_mismatches": [],
+        "size_mismatches": [],
+        "ts": "2026-12-29T17:11:22Z"
+      }
+    },
+    "result_meta": {
+      "bytes": 717202,
+      "files": 32
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\archive_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from qk_conv_wt with --remote-root and no --delete-local",
+    "total": {
+      "bytes": 1034503,
+      "files": 62
+    }
+  },
+  "discrepancies": [],
+  "gate": {
+    "candidate_params": {
+      "modern_muon_control": 63027047,
+      "qk_conv_qk": 63020903,
+      "qk_conv_qkv": 63027047
+    },
+    "candidates": {
+      "qk": {
+        "arm": "qk_conv_qk",
+        "control_eval_loss": 2.9396082870662212,
+        "delta_vs_control_bpb": 0.0009839210123832043,
+        "delta_vs_control_nats": 0.002624817192554474,
+        "eval_loss": 2.9422331042587757,
+        "passed": false,
+        "run_id": "qk_conv_qk_s20270309",
+        "threshold_nats": -0.01
+      },
+      "qkv": {
+        "arm": "qk_conv_qkv",
+        "control_eval_loss": 2.9396082870662212,
+        "delta_vs_control_bpb": -0.0003725861037078282,
+        "delta_vs_control_nats": -0.0009939521551132202,
+        "eval_loss": 2.938614334911108,
+        "passed": false,
+        "run_id": "qk_conv_qkv_s20270309",
+        "threshold_nats": -0.01
+      }
+    },
+    "confirmation_launched": false,
+    "control_arm": "modern_muon_control",
+    "control_eval_loss": 2.9396082870662212,
+    "control_params": 63027047,
+    "gate_pass": false,
+    "integrity_ok": true,
+    "n_runs_total": 3,
+    "n_runs_valid": 3,
+    "overall": {
+      "conditions": {
+        "all_3_runs_valid": true,
+        "candidate_selected": false,
+        "config_valid": true,
+        "qk_passed": false,
+        "qkv_passed": false
+      },
+      "gate_pass": false,
+      "no_claim": "Pre-registered single-seed screen only: not a release, capability, ASI/RSI or Terminal-Bench claim; no long-context claim at seq 512.",
+      "no_data_runs": [],
+      "selected_arm": null,
+      "selected_candidate": null,
+      "selection_reason": "neither qkv nor qk reached the -0.01 nats screen threshold versus control",
+      "tie_break_applied": false,
+      "verdict": "NO-GO"
+    },
+    "problems": [],
+    "selected_arm": null,
+    "selected_candidate": null,
+    "selection_reason": "neither qkv nor qk reached the -0.01 nats screen threshold versus control",
+    "threshold_nats": -0.01
+  },
+  "generated_utc": "2026-12-29T17:14:31Z",
+  "harness": "qk_conv",
+  "independent_verification": {
+    "aggregate_rerun": {
+      "diff_keys": [
+        "artifacts_dir",
+        "generated_utc"
+      ],
+      "generated_utc_delivered": "2026-12-29T16:46:43Z",
+      "generated_utc_rerun": "2026-12-29T17:04:55Z",
+      "log_bytes": 2115,
+      "log_sha256": "727264b11f0029a4701137712b7b735b25137700343772a50bb833d370f245a0",
+      "rc": 0,
+      "summary_bytes": 58185,
+      "summary_sha256": "0f9b80dc28d0c9925cdde87fb768c086191fcb0b1c3256611720b5c3e62e6b09"
+    },
+    "aggregate_rerun_log": {
+      "bytes": 2115,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_screen_aggregate_verify.log",
+      "sha256": "727264b11f0029a4701137712b7b735b25137700343772a50bb833d370f245a0"
+    },
+    "aggregate_rerun_summary": {
+      "bytes": 58185,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_screen_summary_verify.json",
+      "sha256": "0f9b80dc28d0c9925cdde87fb768c086191fcb0b1c3256611720b5c3e62e6b09"
+    },
+    "bundle_and_pins": {
+      "build_meta": {
+        "bytes": 35757,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_build_tmp\\qk_conv_build_meta.json",
+        "sha256": "27981c8d159653183cc80b9ab6ca9fdf530c20b73110d7a398f0453adcfe109c"
+      },
+      "bundle_sha_txt": {
+        "bytes": 163,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_build_tmp\\qk_conv_bundle_sha256.txt",
+        "sha256": "e553d63d4191c1b1969a4af25788220a18d26175f9f84f738ff5123e0586b382"
+      },
+      "bundle_tar": {
+        "bytes": 344332,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_bundle.tar",
+        "sha256": "475cb17ca29466020cb8b1ad0b8ea1c79067e527ab2bdda2a06f48c532fbd440"
+      },
+      "bundle_tar_bytes": 344332,
+      "bundle_tar_gzip_magic_1f8b": true,
+      "bundle_tar_regular_files": 44,
+      "bundle_tar_sha256": "475cb17ca29466020cb8b1ad0b8ea1c79067e527ab2bdda2a06f48c532fbd440",
+      "check_env_extracted": {
+        "bytes": 3000,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\check_env_extracted.json",
+        "sha256": "2865261acc7eacaf109265e4cd250122fe97a91415207b4eb376a9f6d2f276a5"
+      },
+      "pins": {
+        "bytes": 35978,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_artifacts\\pins.json",
+        "sha256": "9ff5fc172edb2707b0afd90eb25e1f60b4fb01709c3c854da0543fab3775e83c"
+      },
+      "pins_bytes": 35978,
+      "pins_count": 43,
+      "pins_sha256": "9ff5fc172edb2707b0afd90eb25e1f60b4fb01709c3c854da0543fab3775e83c"
+    },
+    "checks_failed": 0,
+    "checks_passed": 112,
+    "checks_total": 112,
+    "config_hashes": {
+      "confirmation_qk": {
+        "bytes": 25049,
+        "canonical_sha256": "676ac90f75e157df0c1973e2b2a2a17826241e88fe9a6cf9bb402f74e0734b54",
+        "has_bom": false,
+        "has_crlf": false,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_confirm_qk_config.json",
+        "problems": [],
+        "sha256": "24f0ef9318f54ce8d7a63eefabb8c316a9990860f0993f6297cd78bd1a0d0cf4",
+        "sha256_lf": "24f0ef9318f54ce8d7a63eefabb8c316a9990860f0993f6297cd78bd1a0d0cf4"
+      },
+      "confirmation_qkv": {
+        "bytes": 25023,
+        "canonical_sha256": "4b605455e5fe0fcebfe35e924ffcc0a03c62c91db03be1a7f6a65b81bb1cb7d5",
+        "has_bom": false,
+        "has_crlf": false,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_confirm_qkv_config.json",
+        "problems": [],
+        "sha256": "accb272d1cc6bd4c156eaf996fa0683280c4695e48ae9a28ed896655de0b2070",
+        "sha256_lf": "accb272d1cc6bd4c156eaf996fa0683280c4695e48ae9a28ed896655de0b2070"
+      },
+      "screen": {
+        "bytes": 30584,
+        "canonical_sha256": "4cfbfac21933ff4205fc46e20c242db787540f4e191ed657d237a07dac104a47",
+        "has_bom": false,
+        "has_crlf": false,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_screen_config.json",
+        "problems": [],
+        "sha256": "b2207319f3a3aff89d0353d3fd29b7c479e47ebd80064cf82a0b53516973cb4d",
+        "sha256_lf": "b2207319f3a3aff89d0353d3fd29b7c479e47ebd80064cf82a0b53516973cb4d"
+      },
+      "umbrella": {
+        "bytes": 8796,
+        "canonical_sha256": "852d40d227d57dd5de0c9e99a63590d1ccc9ada77fa988ac4596b68fd4a1910c",
+        "has_bom": false,
+        "has_crlf": false,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_config.json",
+        "problems": [],
+        "sha256": "3b97893a031346eceedce1c0e3d32917e5bc0d74f86b570d3f92dd5705b6cf18",
+        "sha256_lf": "3b97893a031346eceedce1c0e3d32917e5bc0d74f86b570d3f92dd5705b6cf18"
+      }
+    },
+    "manifest": {
+      "bytes": 7076,
+      "count": 30,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_artifacts_manifest.json",
+      "payload_bytes": 317301,
+      "sha256": "8577346efc7da67e78ecbe1a28c9e9c2b5def1058bc0461a2e6cfbaaf75a74fb",
+      "tar_bytes": 50446,
+      "tar_sha256": "2fdd9e2e7d87f8bc1b4ad01dc80580959c9f221769c5d8df4b716c34fd6d1ede"
+    },
+    "ok": true,
+    "output": {
+      "bytes": 5197,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\verify_qk_conv_independent.out",
+      "sha256": "70fc23e6bc0f52c7280308b07ecf3548980f8fda4b70d3d69bacddfebca99061"
+    },
+    "raw_runs_recomputed": {
+      "abs_eval_loss_diff_candidates_nats": 0.003618769347667694,
+      "bpb": {
+        "modern_muon_control": 1.1019214481009358,
+        "qk_conv_qk": 1.102905369113319,
+        "qk_conv_qkv": 1.101548861997228
+      },
+      "control_eval_loss": 2.9396082870662212,
+      "deltas_bpb": {
+        "qk": 0.0009839210123832043,
+        "qkv": -0.0003725861037078282
+      },
+      "deltas_nats": {
+        "qk": 0.002624817192554474,
+        "qkv": -0.0009939521551132202
+      },
+      "gate_pass": false,
+      "losses": {
+        "modern_muon_control": 2.9396082870662212,
+        "qk_conv_qk": 2.9422331042587757,
+        "qk_conv_qkv": 2.938614334911108
+      },
+      "params": {
+        "modern_muon_control": 63027047,
+        "qk_conv_qk": 63020903,
+        "qk_conv_qkv": 63027047
+      },
+      "passed": {
+        "qk": false,
+        "qkv": false
+      },
+      "selected_arm": null,
+      "selected_candidate": null,
+      "selection_reason": "neither qkv nor qk reached the -0.01 nats screen threshold versus control"
+    },
+    "report": {
+      "bytes": 32805,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_verification.json",
+      "sha256": "ff8c3fc334783ae7f103491a5f7a73477eafd54e8ac7b9ae461c0118ae62961c"
+    },
+    "script": {
+      "bytes": 57352,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\verify_qk_conv_independent.py",
+      "sha256": "20215dbcdd6119ed64f14b4735afd1fe35865d4e75b8338f3afb641733e246fc"
+    },
+    "source_manifest_sha256": "16f0bc3875a604d286bfbff54eea1abdb10ba81d6ec707a8a88f3b5014a00cf8",
+    "verdict": "NO-GO"
+  },
+  "key_hashes": {
+    "aggregate_log": {
+      "bytes": 2153,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_aggregate.log",
+      "sha256": "b86153adfe84f7248fa6c236bee38518d8c20c99cf16003066888f4a0b6eeb9b"
+    },
+    "archive_counts_json": {
+      "bytes": 787,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\archive_stage_2026-12-29\\result_meta\\qk_conv_screen_counts_bytes.json",
+      "sha256": "9456d53fb935b33a9555ec56cb63941373a25ab4365d91a8ab5e0fff694de809"
+    },
+    "archive_log": {
+      "bytes": 2590,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\archive_qk_conv_2026-12-29.log",
+      "sha256": "a1d3a289488b1cf13ddddc8ff6df75a9d413f0ff88f9fa7d8d3640b8810ff548"
+    },
+    "archive_receipt_md": {
+      "bytes": 3764,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\receipt_qk_conv_screen.md",
+      "sha256": "5fc545f6e371760660b3e828a9171bb3fb28229fff8355cad9f80ef3c7f55d2d"
+    },
+    "archive_verify_log": {
+      "bytes": 1124,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\archive_qk_conv_2026-12-29_verify.log",
+      "sha256": "6f4e72f83fdde3e3cb48853fdb21430ee71040dd5c188d38b71b1374c25b489a"
+    },
+    "artifacts_manifest": {
+      "bytes": 7076,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_artifacts_manifest.json",
+      "sha256": "8577346efc7da67e78ecbe1a28c9e9c2b5def1058bc0461a2e6cfbaaf75a74fb"
+    },
+    "build_meta": {
+      "bytes": 35757,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_build_tmp\\qk_conv_build_meta.json",
+      "sha256": "27981c8d159653183cc80b9ab6ca9fdf530c20b73110d7a398f0453adcfe109c"
+    },
+    "bundle_sha_txt": {
+      "bytes": 163,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_build_tmp\\qk_conv_bundle_sha256.txt",
+      "sha256": "e553d63d4191c1b1969a4af25788220a18d26175f9f84f738ff5123e0586b382"
+    },
+    "bundle_tar": {
+      "bytes": 344332,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_bundle.tar",
+      "sha256": "475cb17ca29466020cb8b1ad0b8ea1c79067e527ab2bdda2a06f48c532fbd440"
+    },
+    "check_env_extracted": {
+      "bytes": 3000,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\check_env_extracted.json",
+      "sha256": "2865261acc7eacaf109265e4cd250122fe97a91415207b4eb376a9f6d2f276a5"
+    },
+    "config_confirm_qk": {
+      "bytes": 25049,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_confirm_qk_config.json",
+      "sha256": "24f0ef9318f54ce8d7a63eefabb8c316a9990860f0993f6297cd78bd1a0d0cf4"
+    },
+    "config_confirm_qkv": {
+      "bytes": 25023,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_confirm_qkv_config.json",
+      "sha256": "accb272d1cc6bd4c156eaf996fa0683280c4695e48ae9a28ed896655de0b2070"
+    },
+    "config_screen": {
+      "bytes": 30584,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_screen_config.json",
+      "sha256": "b2207319f3a3aff89d0353d3fd29b7c479e47ebd80064cf82a0b53516973cb4d"
+    },
+    "config_umbrella": {
+      "bytes": 8796,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_config.json",
+      "sha256": "3b97893a031346eceedce1c0e3d32917e5bc0d74f86b570d3f92dd5705b6cf18"
+    },
+    "launch_log": {
+      "bytes": 39348,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\run_qk_conv_screen_launch.log",
+      "sha256": "8a78522acaa00f801ee045548e810179f7bae6b50483cffa0f6eed55dfae7a19"
+    },
+    "lium_pod_info": {
+      "bytes": 2022,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\lium_qk_conv_screen.json",
+      "sha256": "0a4bfd1199207d1331a7fcfb046a0d3782a8d31153fa5159bb758cade33a11cd"
+    },
+    "lium_ps_final_snapshot": {
+      "bytes": 5171,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\lium_ps_qk_conv_final.json",
+      "sha256": "1b6812968909cfcb79c53411fa0e1636a691ac8b469a34c1f02a29e70830177d"
+    },
+    "lium_up_log": {
+      "bytes": 6922,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\lium_up_atomzero-qkconv.json",
+      "sha256": "6764b31bbd982904135dbd5fd69dc85e512e386f44a2fc09da8483408aac3ad9"
+    },
+    "pins": {
+      "bytes": 35978,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_artifacts\\pins.json",
+      "sha256": "9ff5fc172edb2707b0afd90eb25e1f60b4fb01709c3c854da0543fab3775e83c"
+    },
+    "prereg_final": {
+      "bytes": 28867,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\docs\\QK_CONV_SCREEN_PREREG.md",
+      "sha256": "5150c23a29942e657881b0ee0cff1c49722ee6a745218396ec7357623eef3173"
+    },
+    "pytest_log": {
+      "bytes": 111,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_pytest.log",
+      "sha256": "464a7929f8908724fcda03e218c7e9a06f7691b315c8d25ec0de54e41a1a558c"
+    },
+    "remote_probe_initial": {
+      "bytes": 547,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\remote_probe_initial.json",
+      "sha256": "04537fa1b2a50eced83f2f5c66bbd0e5193fe963d309e0fe13851c34cd79bea0"
+    },
+    "rerun_log": {
+      "bytes": 2115,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_screen_aggregate_verify.log",
+      "sha256": "727264b11f0029a4701137712b7b735b25137700343772a50bb833d370f245a0"
+    },
+    "rerun_summary": {
+      "bytes": 58185,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_screen_summary_verify.json",
+      "sha256": "0f9b80dc28d0c9925cdde87fb768c086191fcb0b1c3256611720b5c3e62e6b09"
+    },
+    "results_doc": {
+      "bytes": 31037,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\docs\\QK_CONV_SCREEN_RESULTS.md",
+      "sha256": "b938f254db05e2cf6e9f5e2fe8e9daa722b8483a90316f50b361f2e67b332759"
+    },
+    "results_tar_gz": {
+      "bytes": 50446,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_results.tar.gz",
+      "sha256": "2fdd9e2e7d87f8bc1b4ad01dc80580959c9f221769c5d8df4b716c34fd6d1ede"
+    },
+    "schema_py": {
+      "bytes": 96372,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_schema.py",
+      "sha256": "a82c0a3d0a33f434f6ed1e0612a8cab2561bc1641cdf92f3d52f2bb32db370f6"
+    },
+    "seed_scan": {
+      "bytes": 13039,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt\\research\\qk_conv_seed_scan.json",
+      "sha256": "c4c468900242e72683c0086fc348969ad2f6590123cc716ae12a3f19c8fcc081"
+    },
+    "summary": {
+      "bytes": 58176,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_summary.json",
+      "sha256": "5bb0e94bcc1838c1b817fcd7a5734eca60fb08b73b3691e5dfced8440b8fc7a1"
+    },
+    "verify_output": {
+      "bytes": 5197,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\verify_qk_conv_independent.out",
+      "sha256": "70fc23e6bc0f52c7280308b07ecf3548980f8fda4b70d3d69bacddfebca99061"
+    },
+    "verify_remote_script": {
+      "bytes": 5155,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\verify_remote_qk_conv_archive.py",
+      "sha256": "3394cacac7b5c4a2a1341c424e71cda396515a16b2a1aa09358adbf1a866c686"
+    },
+    "verify_report": {
+      "bytes": 32805,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_verification.json",
+      "sha256": "ff8c3fc334783ae7f103491a5f7a73477eafd54e8ac7b9ae461c0118ae62961c"
+    },
+    "verify_script": {
+      "bytes": 57352,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\verify_qk_conv_independent.py",
+      "sha256": "20215dbcdd6119ed64f14b4735afd1fe35865d4e75b8338f3afb641733e246fc"
+    },
+    "watch_done": {
+      "bytes": 9658,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_watch_done.json",
+      "sha256": "35576787ff1a4882c2228e194d213fd8e6783aa28a37ce86540b8853105a1026"
+    },
+    "watch_log": {
+      "bytes": 35034,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_watch.log",
+      "sha256": "53a0f987a071abcc88b65da036800d0e45923f0be52e2d29d7260d6800751e8e"
+    },
+    "watch_stderr_log": {
+      "bytes": 0,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_watch_stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "watch_stdout_log": {
+      "bytes": 35024,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_screen_watch_stdout.log",
+      "sha256": "2ca4d2623ef9185b3a7d36cf96ed7f7acbc07d3a9de3ff6e0a94f702d25cd35c"
+    }
+  },
+  "name": "qk_conv_screen_63m_20261229",
+  "ok": true,
+  "phase": "screen",
+  "pod_removal": {
+    "confirm_pod_name": "atomzero-qkconv-confirm",
+    "confirm_pod_present": false,
+    "fresh_lium_ps_count": 4,
+    "fresh_lium_ps_names": [
+      "atomzero-config2-confirm",
+      "atomzero-cmm-clean2",
+      "atomzero-parallelgdn",
+      "atomzero-msconv-confirm"
+    ],
+    "fresh_lium_ps_rc": 0,
+    "fresh_lium_ps_snapshot": {
+      "bytes": 5171,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\lium_ps_qk_conv_final.json",
+      "sha256": "1b6812968909cfcb79c53411fa0e1636a691ac8b469a34c1f02a29e70830177d"
+    },
+    "no_pods_modified": true,
+    "pod_huid": "brave-matrix-57",
+    "pod_id": "184a709d-06a0-4875-936b-8310422014aa",
+    "pod_name": "atomzero-qkconv",
+    "rm_cli_note": "known lium post-removal traceback after successful removal",
+    "rm_cli_rc": 1,
+    "rm_output_contains": "Removed 1 pod(s): brave-matrix-57",
+    "target_present": false,
+    "watch_done_aggregate_rc": 0,
+    "watch_done_pod_removed_attempted": true,
+    "watch_done_pod_removed_verified": true
+  },
+  "receipt_json_path": "research/results/qk_conv_screen_finalization_receipt.json",
+  "round": "qk_conv_screen_v1",
+  "schema": "qk_conv_screen_finalization_receipt_v1",
+  "seed": 20270309,
+  "status": "FINALIZED",
+  "tests": {
+    "worktree_pytest": {
+      "command": "python -B -m pytest -q tests/test_qk_conv.py tests/test_qk_conv_screen.py",
+      "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt",
+      "failed": 0,
+      "log": {
+        "bytes": 111,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_finalize_tmp\\qk_conv_pytest.log",
+        "sha256": "464a7929f8908724fcda03e218c7e9a06f7691b315c8d25ec0de54e41a1a558c"
+      },
+      "passed": 67,
+      "result": "67 passed in 121.78s (0:02:01)"
+    }
+  },
+  "unresolved": [],
+  "verdict": "NO-GO",
+  "warnings": [
+    "Known lium rm post-removal traceback rc=1 after printing Removed 1 pod(s): brave-matrix-57; pod absence verified by watch_done pod_removed_verified=true and fresh read-only lium ps --json (4 other pods, no target).",
+    "Actual pod spend cap $2.60 (launch log cap=2.6, pod info spend_cap_usd=2.6) vs frozen $3.50 ceiling; lium up printed Budget $3.50 at $0.26/h, TTL 10h, usage ~2.3h (~$0.60). Lower safety cap, not a gate input.",
+    "qk_conv_bundle.tar is a gzip-compressed tar stream despite .tar suffix (magic 1f8b), 344,332 B SHA matches prereg/build meta and launch log local=remote; 44 regular entries verified.",
+    "watch_done.pod_ps is a truncated 2,103-char lium ps output with no target identity; watch.log and watch_stdout.log differ only on U+FFFD vs '?' replacement characters (35,034 vs 35,024 B), stderr 0 B, final WATCH_DONE present in both.",
+    "Raw run.json final_train_val_loss is null; gate uses literal eval.json loss, verified equal to run.json eval_loss for all 3 arms.",
+    "archive_to_storage.py compares only remote byte size before upload; four same-size changed result_meta verification files were skipped in pass 2, detected by remote SHA-256 verify, removed from our own qk_conv_screen archive root and uploaded in the refresh pass; final two verify passes are exact (62/62 files, 1,034,503 bytes, 11/11 dirs)."
+  ],
+  "worktree": {
+    "branch": "research/qk-conv",
+    "doc_bytes": 31037,
+    "doc_commit": "5878d25e7a9c1873e205c3803e2116b8c1879252",
+    "doc_commit_files": [
+      "docs/QK_CONV_SCREEN_RESULTS.md"
+    ],
+    "doc_commit_parent": "8cc04f11da7cee63f37a21669bafc4f9455577a9",
+    "doc_equals_archived_result_meta_copy": true,
+    "doc_head_blob_equals_worktree_file": true,
+    "doc_path": "docs/QK_CONV_SCREEN_RESULTS.md",
+    "doc_sha256": "b938f254db05e2cf6e9f5e2fe8e9daa722b8483a90316f50b361f2e67b332759",
+    "head_before_doc_commit": "8cc04f11da7cee63f37a21669bafc4f9455577a9",
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\qk_conv_wt",
+    "post_doc_commit_porcelain": ""
+  }
+}
