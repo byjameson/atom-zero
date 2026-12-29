@@ -1,0 +1,225 @@
+{
+  "archive": {
+    "archive_ok_utc": "2026-12-29T21:26:19Z",
+    "passes": [
+      {
+        "archive_ok_utc": "2026-12-29T21:26:19Z",
+        "end": "2026-12-29T21:26:19Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T21:24:19Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T21:27:43Z",
+        "end": "2026-12-29T21:27:43Z",
+        "label": "PASS2_FINAL",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T21:26:38Z"
+      },
+      {
+        "archive_ok_utc": "2026-12-29T21:28:58Z",
+        "end": "2026-12-29T21:28:58Z",
+        "label": "PASS3_FINAL_REFRESH",
+        "ok": true,
+        "rc": 0,
+        "start": "2026-12-29T21:27:54Z"
+      }
+    ],
+    "probe_initial": {
+      "archive_root_entries_sample": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "PLAN_4.6.0.md",
+        "code_lora_v2_s23.tar.gz",
+        "continual_exact_r32.tar.gz"
+      ],
+      "parent": "/atomzero-archive/2026-12-29",
+      "parent_entries": [
+        "clean_modern_muon_confirmation",
+        "depthmix_screen",
+        "depthwidth_screen",
+        "future_head_screen",
+        "gated_attn_v2_screen",
+        "gdn_structural_screen",
+        "jepa19_artifacts",
+        "jepa19_result_meta",
+        "jepa20_artifacts",
+        "modernretention_confirmation",
+        "multiscale_conv_confirmation",
+        "muon_cautious_screen",
+        "muon_geometry_screen",
+        "parallel_gdn_residual_screen",
+        "parallelblock_screen",
+        "peri_norm_screen",
+        "qk_conv_screen"
+      ],
+      "remote_root": "/atomzero-archive/2026-12-29/config_sweep_2_confirmation_logit_softcap_15",
+      "target_exists": false,
+      "target_name_in_parent": false,
+      "ts": "2026-12-29T21:18:43Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-29/config_sweep_2_confirmation_logit_softcap_15",
+    "remote_verification": {
+      "expected_bytes": 2658314,
+      "expected_dirs": 17,
+      "expected_files": 102,
+      "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\archive_config_sweep_2_confirmation_2026-12-29_verify.log",
+      "note": "post-upload recursive SHA-256 verification (two final passes) confirmed exact files/bytes/dirs and zero mismatches",
+      "script": "verify_remote_config_sweep_2_confirmation_archive.py"
+    },
+    "stage_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\archive_stage_2026-12-29",
+    "tool": "research/archive_to_storage.py from config_sweep_2_wt with --remote-root and no --delete-local"
+  },
+  "artifacts": {
+    "bytes": 567357,
+    "files": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\next_wave_scan_tmp\\config_sweep_2_watch\\config_sweep_2_confirmation_logit_softcap_15_artifacts"
+  },
+  "counts_json_path": "result_meta/config_sweep_2_confirmation_counts_bytes.json",
+  "docs": {
+    "prereg": {
+      "bytes": 39587,
+      "path": "docs/CONFIG_SWEEP_2_SCREEN_PREREG.md",
+      "sha256": "814457c11b952edae83a21d02bcc85c63f2f5d78ebb870211d3104cda14d7330"
+    },
+    "receipt_md": {
+      "bytes": 3475,
+      "path": "receipt_config_sweep_2_confirmation.md",
+      "sha256": "8db64a6b69385fecf12f2ef54eef6c4bddbfc5d71d730328d05a96e6b6145d8b"
+    },
+    "results": {
+      "bytes": 21578,
+      "path": "docs/CONFIG_SWEEP_2_CONFIRMATION_RESULTS.md",
+      "sha256": "554bb72b018dd26de1a33e9c553978c77bb18385aefb49e211a2fe555af9ad6b"
+    },
+    "screen_summary": {
+      "bytes": 95688,
+      "path": "config_sweep_2_screen_summary.json",
+      "sha256": "421f4cea0b307271e992b4634e91f00bdfaf65aa1a180f2d265115a9a8047dbb"
+    }
+  },
+  "harness": "config_sweep_2",
+  "manifest": {
+    "artifact_bytes": 567357,
+    "bytes": 12723,
+    "count": 51,
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\next_wave_scan_tmp\\config_sweep_2_watch\\config_sweep_2_confirmation_logit_softcap_15_artifacts_manifest.json",
+    "sha256": "27f5ccfbc56c5a8470f973491040eca34e9d001baf3adf7f07552251771c09da",
+    "tar_bytes": 75925,
+    "tar_sha256": "4ed4cebef14fe304e360521f3a0cd5d9213d7ff655051a95f8d73a0f08567a7b"
+  },
+  "name": "config_sweep_2_confirm_logit_softcap_15_63m_20261229",
+  "phase": "confirmation",
+  "receipt_json_path": "research/results/config_sweep_2_confirmation_finalization_receipt.json",
+  "result_meta": {
+    "bytes": 2090957,
+    "files": 51
+  },
+  "round": "config_sweep_2_confirmation_v1",
+  "schema": "config_sweep_2_confirmation_finalization_receipt_v1",
+  "status": "FINALIZED",
+  "summary": {
+    "bytes": 109302,
+    "generated_utc": "2026-12-29T21:06:57Z",
+    "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\next_wave_scan_tmp\\config_sweep_2_watch\\config_sweep_2_confirmation_logit_softcap_15_summary.json",
+    "sha256": "04189b05d9255979101161660dd5a7871881e60981d2bef400f245ac01e72d72"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_config_sweep_2.py",
+    "cwd": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt",
+    "log": {
+      "bytes": 110,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\config_sweep_2_pytest.log",
+      "sha256": "f27358c32e055327beaf3a5769b94ac2a0233e4d7492695c3d829e8b5e48c479"
+    },
+    "tail": [
+      ".........................................................                [100%]",
+      "57 passed in 73.64s (0:01:13)"
+    ]
+  },
+  "total": {
+    "bytes": 2658314,
+    "dirs": 17,
+    "files": 102
+  },
+  "unresolved": [],
+  "verdict": "PASS",
+  "verification": {
+    "aggregate_rerun_generated_utc": "2026-12-29T21:18:26Z",
+    "aggregate_rerun_log": {
+      "bytes": 1925,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\config_sweep_2_confirmation_logit_softcap_15_aggregate_verify.log",
+      "sha256": "a3986d71f39b4f045f9cc30794e446c6a828c5e5b7bedac53ea1bff4d634a2e0"
+    },
+    "aggregate_rerun_parity_except_generated_utc_and_path": true,
+    "aggregate_rerun_summary": {
+      "bytes": 109302,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\config_sweep_2_confirmation_logit_softcap_15_summary_verify.json",
+      "sha256": "da5789ee8891d04195d24cfdb5ee04b6000fc60ac2c0a487d6264501f2b98a41"
+    },
+    "cpu_params": {
+      "bytes": 630,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\cpu_params.json",
+      "sha256": "a97a779fe3b5854dca2166a7495ff3575e4a17172b951934400a8b274c0037e4"
+    },
+    "cpu_params_script": {
+      "bytes": 2083,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\cpu_params.py",
+      "sha256": "8ce5f9c2cf51adcd0b8ebfae3ab570a675680c0eedf38402f870039b320e2997"
+    },
+    "cpu_params_verified": true,
+    "discrepancies": [],
+    "fresh_lium_ps": {
+      "bytes": 3796,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\lium_ps_config_sweep_2_final.json",
+      "sha256": "3ffde6f84b8e5dceb492af1c6f3d79a187adaa078613c9d966d304edc67272fc"
+    },
+    "independent_checks_failed": 0,
+    "independent_checks_passed": 304,
+    "independent_checks_total": 304,
+    "mean_delta_nats": -0.011387436340252558,
+    "param_counts": {
+      "logit_softcap_15": 63027047,
+      "modern_muon_control": 63027047
+    },
+    "per_seed_deltas_nats": [
+      -0.009556334465742111,
+      -0.013887248933315277,
+      -0.010718725621700287
+    ],
+    "screen_winner": {
+      "screen_seed": 20270313,
+      "screen_summary": {
+        "bytes": 95688,
+        "path": "config_sweep_2_screen_summary.json",
+        "sha256": "421f4cea0b307271e992b4634e91f00bdfaf65aa1a180f2d265115a9a8047dbb"
+      },
+      "selected_candidate": "logit_softcap_15",
+      "tie_break_applied": true
+    },
+    "source_manifest_sha256": "3af95b1c1aedb4a580e7c057384aacab1fff296239d098e0139e05b351b0718b",
+    "strict_json_duplicate_nonfinite_rejected": true,
+    "verification_report": {
+      "bytes": 8916,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\config_sweep_2_confirmation_verification.json",
+      "sha256": "25d2911232331dcf7e103cd2dcee0b70a1dfa20ab1a26ac6f5a90b4cbe6813e0"
+    },
+    "verification_script": {
+      "bytes": 40053,
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_finalize_tmp\\verify_config_sweep_2_confirmation.py",
+      "sha256": "e105a3cbefaaffbaa607970ff106c324fd93d76f8da277146fd102775b33b87f"
+    }
+  }
+}
