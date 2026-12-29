@@ -12,6 +12,13 @@ from atomzero.gated_deltanet import GatedDeltaNet
 MODERN_BLOCK_FEATURES = (
     "rope", "rmsnorm", "swiglu", "qk_norm", "value_residual", "gated_attn")
 
+# Opt-in attention-internal causal depthwise short conv on projected q/k/v
+# (default off). Placement is frozen: after the qkv projection/chunk and
+# before the head reshape, RoPE and QK-norm.
+QK_CONV_MODES = ("none", "qkv", "qk")
+QK_CONV_KERNEL = 4
+QK_CONV_PLACEMENT = "after_qkv_projection_before_rope_qk_norm"
+
 
 def _autocast_enabled(device_type: str) -> bool:
     try:
@@ -54,6 +61,86 @@ class RMSNorm(nn.Module):
         y = (xf * torch.rsqrt(
             xf.square().mean(dim=-1, keepdim=True) + self.eps)) * self.weight.float()
         return y.to(x.dtype)
+
+
+class _ZeroInitDepthwiseConv1d(nn.Conv1d):
+    """Depthwise Conv1d whose weight is zero-initialized without RNG use.
+
+    ``nn.Conv1d.__init__`` calls ``reset_parameters`` after allocating the
+    weight; overriding it with a zero fill keeps the trunk initialization
+    RNG stream bit-identical to the default-off control model.
+    """
+
+    def reset_parameters(self) -> None:
+        nn.init.zeros_(self.weight)
+
+
+class CausalQKConv(nn.Module):
+    """Causal depthwise conv (kernel 4) on projected q/k (and optionally v).
+
+    Input tensors are the projected ``(B, T, D)`` q/k/v chunks; each channel
+    is convolved over time independently with left zero padding of
+    ``kernel_size - 1`` (= 3) so position ``t`` only sees tokens
+    ``t, t-1, t-2, t-3``. The conv is a residual branch:
+    ``out = x + conv(x)``. Weight layout is ``(D, 1, 4)`` (3D, routed to
+    AdamW), no bias, zero-initialized (so ``out == x`` at step 0).
+    ``mode`` is ``"qkv"`` (conv on q, k and v) or ``"qk"`` (conv on q and k
+    only; v passes through unchanged).
+    """
+
+    def __init__(self, dim: int, mode: str,
+                 kernel_size: int = QK_CONV_KERNEL):
+        super().__init__()
+        if mode not in ("qkv", "qk"):
+            raise ValueError(
+                f"CausalQKConv mode must be 'qkv' or 'qk', got {mode!r}")
+        if int(kernel_size) != QK_CONV_KERNEL:
+            raise ValueError(
+                f"CausalQKConv kernel_size must be {QK_CONV_KERNEL}, "
+                f"got {kernel_size!r}")
+        if int(dim) < 1:
+            raise ValueError("CausalQKConv dim must be >= 1")
+        self.dim = int(dim)
+        self.mode = mode
+        self.kernel_size = int(kernel_size)
+        self.q_conv = _ZeroInitDepthwiseConv1d(
+            self.dim, self.dim, kernel_size=self.kernel_size,
+            groups=self.dim, bias=False)
+        self.k_conv = _ZeroInitDepthwiseConv1d(
+            self.dim, self.dim, kernel_size=self.kernel_size,
+            groups=self.dim, bias=False)
+        self.v_conv = (
+            _ZeroInitDepthwiseConv1d(
+                self.dim, self.dim, kernel_size=self.kernel_size,
+                groups=self.dim, bias=False)
+            if mode == "qkv" else None)
+
+    def _apply_conv(self, conv: nn.Conv1d, x: torch.Tensor) -> torch.Tensor:
+        if x.dim() != 3:
+            raise ValueError(
+                f"CausalQKConv expects (B,T,D), got {tuple(x.shape)}")
+        b, t, d = x.shape
+        if d != self.dim:
+            raise ValueError(
+                f"CausalQKConv expected dim {self.dim}, got {d}")
+        if t == 0:
+            return x
+        pad = self.kernel_size - 1
+        # Conv1d expects (B, C, L); projected q/k/v is (B, T, D), C == D.
+        padded = F.pad(x.transpose(1, 2), (pad, 0))
+        y = conv(padded)
+        if y.shape[-1] > t:
+            y = y[..., -t:]
+        return x + y.transpose(1, 2)
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor,
+                v: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor,
+                                          torch.Tensor]:
+        q = self._apply_conv(self.q_conv, q)
+        k = self._apply_conv(self.k_conv, k)
+        if self.v_conv is not None:
+            v = self._apply_conv(self.v_conv, v)
+        return q, k, v
 
 
 class SwiGLU(nn.Module):
@@ -163,8 +250,16 @@ class Block(nn.Module):
                  rmsnorm: bool = False, swiglu: bool = False,
                  qk_norm: bool = False, gated_attn: bool = False,
                  capture_value: bool = False,
-                 use_value_residual: bool = False):
+                 use_value_residual: bool = False,
+                 qk_conv: str = "none"):
         super().__init__()
+        if not isinstance(qk_conv, str) or qk_conv not in QK_CONV_MODES:
+            raise ValueError(
+                f"qk_conv must be one of {list(QK_CONV_MODES)}, "
+                f"got {qk_conv!r}")
+        self.qk_conv_mode = qk_conv
+        self.qk_conv = (
+            CausalQKConv(dim, qk_conv) if qk_conv != "none" else None)
         norm = ((lambda: RMSNorm(dim)) if rmsnorm
                 else (lambda: nn.LayerNorm(dim)))
         self.ln1 = norm()
@@ -209,6 +304,13 @@ class Block(nn.Module):
         self._modern_attention = bool(
             rope or qk_norm or gated_attn or capture_value
             or use_value_residual)
+        if self.qk_conv is not None:
+            if not self._modern_attention:
+                raise ValueError(
+                    "qk_conv requires the modern attention path "
+                    "(rope/qk_norm/gated_attn/value_residual)")
+            if not causal_sdpa:
+                raise ValueError("qk_conv requires causal_sdpa=True")
 
     def _causal_attention(self, h):
         """Causal SDPA using the MultiheadAttention parameter layout.
@@ -232,6 +334,10 @@ class Block(nn.Module):
         b, t, dim = h.shape
         qkv = F.linear(h, self.attn.in_proj_weight, self.attn.in_proj_bias)
         q, k, v = qkv.chunk(3, dim=-1)
+        if self.qk_conv is not None:
+            # Frozen placement: causal depthwise conv on projected q/k(/v)
+            # before the head reshape, RoPE and QK-norm.
+            q, k, v = self.qk_conv(q, k, v)
         q = q.view(b, t, self.heads, self.head_dim).transpose(1, 2)
         k = k.view(b, t, self.heads, self.head_dim).transpose(1, 2)
         v = v.view(b, t, self.heads, self.head_dim).transpose(1, 2)
@@ -401,6 +507,13 @@ class TransformerLM(nn.Module):
       where valid to the Gated DeltaNet hybrid (default 3:1 L,L,L,F schedule).
     - ``speedrun_tricks`` / ``smear_gate`` / ``unet_skips`` / ``bigram_hash``:
       modded-nanogpt style speedrun architectural tricks.
+    - ``qk_conv``: opt-in causal depthwise short conv (kernel 4) on projected
+      q/k/v inside modern attention (``none`` default/off, ``qkv`` conv on
+      q,k,v, ``qk`` conv on q,k only). Applied after the qkv projection/chunk
+      and before head reshape, RoPE and QK-norm; zero-initialized without RNG
+      use; 3D depthwise weights stay on AdamW. Requires the full modern block
+      preset, causal SDPA and dense full-attention layers with no TTT,
+      speedrun or hybrid flags.
     """
 
     _BIGRAM_P1 = 1000003
@@ -428,10 +541,15 @@ class TransformerLM(nn.Module):
                  value_residual: bool = False, gated_attn: bool = False,
                  logit_softcap: float = 0.0,
                  modern_block: bool = False,
-                 modern_deltanet: bool = False):
+                 modern_deltanet: bool = False,
+                 qk_conv: str = "none"):
         super().__init__()
         if logit_softcap < 0:
             raise ValueError("logit_softcap must be >= 0")
+        if not isinstance(qk_conv, str) or qk_conv not in QK_CONV_MODES:
+            raise ValueError(
+                f"qk_conv must be one of {list(QK_CONV_MODES)}, "
+                f"got {qk_conv!r}")
         if modern_deltanet:
             modern_block = True
             if (not (isinstance(hybrid_layers, str)
@@ -490,6 +608,33 @@ class TransformerLM(nn.Module):
                 raise ValueError(
                     "TTT memory is only supported on full-attention layers; "
                     f"selected linear GatedDeltaNet layers: {linear_selected}")
+        if qk_conv != "none":
+            if modern_deltanet:
+                raise ValueError(
+                    "qk_conv is not supported with modern_deltanet")
+            if any(t != "full" for t in layer_types):
+                raise ValueError(
+                    "qk_conv is only supported on full-attention layers; "
+                    f"layer_types={layer_types}")
+            if selected:
+                raise ValueError(
+                    "qk_conv is not supported with TTT memory layers: "
+                    f"selected={list(selected)}")
+            if ttt_mode != "residual" or memory_module not in (None, "none",
+                                                               "ttt"):
+                raise ValueError(
+                    "qk_conv is not supported with TTT memory flags")
+            if (speedrun_tricks or smear_gate or unet_skips or bigram_hash):
+                raise ValueError(
+                    "qk_conv is not supported with speedrun trick flags")
+            if not (rope and rmsnorm and swiglu and qk_norm and value_residual
+                    and gated_attn):
+                raise ValueError(
+                    "qk_conv requires the full modern block preset "
+                    "(rope, rmsnorm, swiglu, qk_norm, value_residual, "
+                    "gated_attn)")
+            if not causal_sdpa:
+                raise ValueError("qk_conv requires causal_sdpa=True")
 
         self.vocab = vocab
         self.dim = dim
@@ -500,6 +645,9 @@ class TransformerLM(nn.Module):
         self.causal_sdpa = causal_sdpa
         self.modern_block = bool(modern_block)
         self.modern_deltanet = bool(modern_deltanet)
+        self.qk_conv = str(qk_conv)
+        self.qk_conv_kernel = QK_CONV_KERNEL
+        self.qk_conv_placement = QK_CONV_PLACEMENT
         self.rope = bool(rope)
         self.rmsnorm = bool(rmsnorm)
         self.swiglu = bool(swiglu)
@@ -555,7 +703,8 @@ class TransformerLM(nn.Module):
                 rope=self.rope, rmsnorm=self.rmsnorm, swiglu=self.swiglu,
                 qk_norm=self.qk_norm, gated_attn=self.gated_attn,
                 capture_value=self.value_residual and full_seen == 0,
-                use_value_residual=self.value_residual and full_seen > 0))
+                use_value_residual=self.value_residual and full_seen > 0,
+                qk_conv=self.qk_conv))
             full_seen += 1
         self.blocks = nn.ModuleList(blocks)
         self.ln = RMSNorm(dim) if self.rmsnorm else nn.LayerNorm(dim)
@@ -573,7 +722,9 @@ class TransformerLM(nn.Module):
 
         Legacy dense configs (without opt-in keys) produce the exact dense
         architecture; opt-in keys reconstruct TTT memory, Gated DeltaNet
-        hybrid layers, speedrun tricks and modern-block features.
+        hybrid layers, speedrun tricks, modern-block features and the
+        attention-internal qk conv (``qk_conv`` with kernel/placement
+        validation; absent keys mean default-off ``none``).
         """
         kwargs: dict = {}
         ttt = config.get("ttt") or {}
@@ -593,6 +744,31 @@ class TransformerLM(nn.Module):
                 layer_types = list(config["layer_types"])
                 hybrid_layers = "".join(
                     "L" if t == "linear" else "F" for t in layer_types)
+        qk_conv = config.get("qk_conv", "none")
+        if not isinstance(qk_conv, str) or qk_conv not in QK_CONV_MODES:
+            raise ValueError(f"invalid checkpoint qk_conv {qk_conv!r}")
+        if "qk_conv_kernel" in config:
+            kernel = config.get("qk_conv_kernel")
+            if isinstance(kernel, bool) or not isinstance(kernel, (int, str)):
+                raise ValueError(
+                    f"checkpoint qk_conv_kernel {kernel!r} expected "
+                    f"{QK_CONV_KERNEL}")
+            try:
+                kernel_int = int(kernel)
+            except (TypeError, ValueError):
+                raise ValueError(
+                    f"checkpoint qk_conv_kernel {kernel!r} expected "
+                    f"{QK_CONV_KERNEL}") from None
+            if kernel_int != QK_CONV_KERNEL:
+                raise ValueError(
+                    f"checkpoint qk_conv_kernel {kernel!r} expected "
+                    f"{QK_CONV_KERNEL}")
+        if "qk_conv_placement" in config:
+            placement = config.get("qk_conv_placement")
+            if placement != QK_CONV_PLACEMENT:
+                raise ValueError(
+                    f"checkpoint qk_conv_placement {placement!r} expected "
+                    f"{QK_CONV_PLACEMENT!r}")
         return cls(
             int(config["vocab"]), int(config["dim"]), int(config["layers"]),
             int(config["heads"]), int(config["ff"]),
@@ -617,11 +793,18 @@ class TransformerLM(nn.Module):
             logit_softcap=float(config.get("logit_softcap", 0.0)),
             modern_block=bool(config.get("modern_block", False)),
             modern_deltanet=bool(config.get("modern_deltanet", False)),
+            qk_conv=qk_conv,
             **kwargs)
 
     def config_dict(self) -> dict:
-        """Config dict sufficient to rebuild this model and its state dict."""
-        return {
+        """Config dict sufficient to rebuild this model and its state dict.
+
+        Default-off ``qk_conv`` adds no keys, so the control config and
+        checkpoint remain bit-identical to the pre-feature baseline. Enabled
+        modes serialize ``qk_conv``, ``qk_conv_kernel`` and
+        ``qk_conv_placement``.
+        """
+        cfg = {
             "vocab": self.vocab,
             "dim": self.dim,
             "layers": self.layers,
@@ -651,6 +834,11 @@ class TransformerLM(nn.Module):
             "bigram_hash": self.use_bigram_hash,
             "bigram_buckets": self.bigram_buckets,
         }
+        if self.qk_conv != "none":
+            cfg["qk_conv"] = self.qk_conv
+            cfg["qk_conv_kernel"] = self.qk_conv_kernel
+            cfg["qk_conv_placement"] = self.qk_conv_placement
+        return cfg
 
     def architecture_config(self) -> dict:
         return self.config_dict()

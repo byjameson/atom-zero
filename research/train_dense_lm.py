@@ -28,7 +28,14 @@ import torch.distributed as dist
 import torch.utils.checkpoint
 
 from atomzero.muon import build_optimizer
-from atomzero.transformer import GatedDeltaNetBlock, TransformerLM, resolve_layer_schedule
+from atomzero.transformer import (
+    GatedDeltaNetBlock,
+    QK_CONV_KERNEL,
+    QK_CONV_MODES,
+    QK_CONV_PLACEMENT,
+    TransformerLM,
+    resolve_layer_schedule,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -418,7 +425,98 @@ def architecture_mismatch(saved: dict, current: dict) -> list[str]:
             same = saved[key] == current[key]
         if not same:
             bad.append(key)
+    # Opt-in attention-internal qk conv keys: default-off legacy configs omit
+    # them; absent keys mean qk_conv="none", kernel 4, frozen placement.
+    old_qk = saved.get("qk_conv", "none")
+    new_qk = current.get("qk_conv", "none")
+    if not isinstance(old_qk, str) or not isinstance(new_qk, str) \
+            or old_qk != new_qk:
+        bad.append("qk_conv")
+    old_k = saved.get("qk_conv_kernel", QK_CONV_KERNEL)
+    new_k = current.get("qk_conv_kernel", QK_CONV_KERNEL)
+    try:
+        if isinstance(old_k, bool) or isinstance(new_k, bool):
+            raise ValueError("bool kernel")
+        same_k = int(old_k) == int(new_k)
+    except (TypeError, ValueError):
+        same_k = False
+    if not same_k:
+        bad.append("qk_conv_kernel")
+    old_p = saved.get("qk_conv_placement", QK_CONV_PLACEMENT)
+    new_p = current.get("qk_conv_placement", QK_CONV_PLACEMENT)
+    if old_p != new_p:
+        bad.append("qk_conv_placement")
     return bad
+
+
+def qk_conv_param_count(config: dict) -> int:
+    """Expected depthwise conv parameter count for an enabled qk_conv config."""
+    mode = config.get("qk_conv", "none")
+    if mode not in ("qkv", "qk"):
+        return 0
+    n_convs = 3 if mode == "qkv" else 2
+    return (int(config["layers"]) * n_convs * int(config["dim"])
+            * int(config.get("qk_conv_kernel", QK_CONV_KERNEL)))
+
+
+def qk_conv_checkpoint_metadata(model) -> dict | None:
+    """Checkpoint payload metadata for enabled qk_conv (None when off)."""
+    mode = getattr(model, "qk_conv", "none")
+    if mode == "none":
+        return None
+    conv_params = sum(
+        int(p.numel()) for name, p in model.named_parameters()
+        if ".qk_conv." in name or name.startswith("qk_conv."))
+    meta = {
+        "mode": mode,
+        "kernel": int(model.qk_conv_kernel),
+        "placement": model.qk_conv_placement,
+        "params": int(conv_params),
+        "layers": int(model.layers),
+        "dim": int(model.dim),
+    }
+    want = qk_conv_param_count(model.config_dict())
+    if meta["params"] != want:
+        raise SystemExit(
+            f"internal qk_conv metadata mismatch params={meta['params']} "
+            f"expected {want}")
+    return meta
+
+
+def qk_conv_checkpoint_problems(checkpoint: dict, current: dict) -> list[str]:
+    """Fail-closed resume/init check of qk_conv checkpoint metadata."""
+    if not isinstance(checkpoint, dict):
+        return ["checkpoint is not an object"]
+    saved = checkpoint.get("config")
+    saved_cfg = saved if isinstance(saved, dict) else {}
+    mode = saved_cfg.get("qk_conv", "none")
+    meta = checkpoint.get("qk_conv")
+    problems: list[str] = []
+    if mode == "none":
+        if meta is not None:
+            if not isinstance(meta, dict) or meta.get("mode", "none") != "none":
+                problems.append("qk_conv metadata present on default-off checkpoint")
+        return problems
+    if mode not in ("qkv", "qk"):
+        return [f"invalid saved qk_conv mode {mode!r}"]
+    if not isinstance(meta, dict):
+        return ["checkpoint qk_conv metadata missing"]
+    want = {
+        "mode": mode,
+        "kernel": int(saved_cfg.get("qk_conv_kernel", QK_CONV_KERNEL)),
+        "placement": saved_cfg.get("qk_conv_placement", QK_CONV_PLACEMENT),
+        "params": qk_conv_param_count(saved_cfg),
+        "layers": int(saved_cfg.get("layers", -1)),
+        "dim": int(saved_cfg.get("dim", -1)),
+    }
+    for key, val in want.items():
+        if meta.get(key) != val:
+            problems.append(
+                f"qk_conv.{key}={meta.get(key)!r} expected {val!r}")
+    extra = sorted(set(meta) - set(want))
+    if extra:
+        problems.append(f"qk_conv metadata unexpected keys {extra}")
+    return problems
 
 
 def check_resume_architecture(saved: dict, current: dict) -> None:
@@ -433,7 +531,8 @@ def check_resume_architecture(saved: dict, current: dict) -> None:
         f"resume architecture mismatch ({details}); pass the same "
         "model size/architecture flags as the checkpoint "
         "(--dim/--layers/--heads/--ff/--seq/--causal-sdpa, "
-        "modern-block flags and hybrid --linear-attn-*/--hybrid-layers)")
+        "modern-block flags, --qk-conv and hybrid "
+        "--linear-attn-*/--hybrid-layers)")
 
 
 class ChunkSampler:
@@ -677,6 +776,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bigram-buckets", type=int, default=2048,
                         help="number of hashed bigram embedding buckets "
                              "(default 2048; only used with --bigram-hash)")
+    parser.add_argument("--qk-conv", choices=QK_CONV_MODES, default="none",
+                        help="opt-in attention-internal causal depthwise "
+                             "short conv (kernel 4, zero-initialized, 3D "
+                             "weights on AdamW) on projected q/k/v: 'none' "
+                             "(default, off/bit-identical baseline), 'qkv' "
+                             "(conv on q, k and v) or 'qk' (conv on q and k "
+                             "only); requires --modern-block, --causal-sdpa, "
+                             "dense full-attention layers and no "
+                             "hybrid/TTT/speedrun flags")
     parser.add_argument("--ddp", action="store_true",
                         help="manual-gradient DDP; launch with torchrun")
     parser.add_argument("--grad-bucket", action="store_true",
@@ -709,6 +817,33 @@ def main() -> int:
             raise SystemExit("--muon-lr must be > 0")
         if args.muon_wd is not None and args.muon_wd < 0:
             raise SystemExit("--muon-wd must be >= 0")
+    if args.qk_conv != "none":
+        if args.arch == "modern-deltanet" or args.modern_deltanet:
+            raise SystemExit(
+                "--qk-conv is not supported with --modern-deltanet")
+        if float(args.linear_attn_ratio) != 0.0 \
+                or str(args.hybrid_layers).strip():
+            raise SystemExit(
+                "--qk-conv is only supported on dense full-attention layers "
+                "(no --linear-attn-ratio/--hybrid-layers)")
+        if (args.memory_module != "none"
+                or bool(str(args.ttt_layers).strip())
+                or int(args.ttt_every) != 0
+                or args.ttt_mode != "residual"
+                or int(args.ttt_chunk) != 32
+                or int(args.ttt_heads) != 0
+                or float(args.ttt_eps) != 1e-6
+                or bool(args.ttt_no_learnable_init)):
+            raise SystemExit(
+                "--qk-conv is not supported with TTT memory flags")
+        if (args.speedrun_tricks or args.smear_gate or args.unet_skips
+                or args.bigram_hash):
+            raise SystemExit(
+                "--qk-conv is not supported with speedrun trick flags")
+        if not (args.modern_block or args.arch == "modern"):
+            raise SystemExit("--qk-conv requires --modern-block")
+        if not args.causal_sdpa:
+            raise SystemExit("--qk-conv requires --causal-sdpa")
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
@@ -794,6 +929,7 @@ def main() -> int:
                           unet_skips=args.unet_skips,
                           bigram_hash=args.bigram_hash,
                           bigram_buckets=args.bigram_buckets,
+                          qk_conv=args.qk_conv,
                           **ttt_kwargs).to(device)
     if source_cfg is not None:
         expected_ttt = _ttt_config_from_checkpoint(source_cfg, args.heads)
@@ -814,6 +950,15 @@ def main() -> int:
                 "checkpoint architecture mismatch for: "
                 + ", ".join(mismatch)
                 + "; pass the same architecture flags as the checkpoint")
+    for ck_label, ck_obj in (("resume", resume_checkpoint),
+                             ("init", init_checkpoint)):
+        if ck_obj is not None:
+            qk_problems = qk_conv_checkpoint_problems(
+                ck_obj, model.config_dict())
+            if qk_problems:
+                raise SystemExit(
+                    f"checkpoint qk_conv metadata mismatch ({ck_label}): "
+                    + "; ".join(qk_problems))
     params = sum(p.numel() for p in model.parameters())
     optimizer = build_optimizer(
         model, args.optimizer, lr=args.lr, betas=ADAMW_BETAS,
@@ -926,7 +1071,7 @@ def main() -> int:
             meta = optimizer_metadata(args)
             saved_optimizer_config = checkpoint_optimizer_config(
                 args, optimizer)
-            atomic_save(out / "model.pt", {
+            payload = {
                 "config": model.config_dict(),
                 "state": model.state_dict(), "step": step,
                 "total_steps": total_steps, "seen": seen * world,
@@ -939,7 +1084,11 @@ def main() -> int:
                 "samplers": sampler_states,
                 "torch_rng": torch.get_rng_state(),
                 "torch_rngs": rng_states,
-            })
+            }
+            qk_meta = qk_conv_checkpoint_metadata(model)
+            if qk_meta is not None:
+                payload["qk_conv"] = qk_meta
+            atomic_save(out / "model.pt", payload)
             if args.hf_ckpt_repo:
                 try:
                     hf_upload_checkpoint(out, args.hf_ckpt_repo, step)
