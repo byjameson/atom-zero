@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "harness": "modern_retention_confirmation",
+  "round": "modern_retention_confirmation_v1",
+  "name": "modern_retention_confirmation_63m_20261229",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Pre-registered 3-seed paired retention/non-inferiority confirmation at 63M of the two modern-block leave-one-out retention candidates from the single-seed ablation (loo_rmsnorm, loo_value_residual) plus a new exploratory combined-removal arm (loo_both), each paired against modern_full on the same seed. Four arms x three fresh seeds 20270108-20270110 = 12 sequential runs on one RTX 4090 pod with the frozen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and last-64 held-out eval. Frozen gate: fail-closed integrity on all 12 runs; per candidate, decision NONINFERIOR iff mean paired delta (candidate - modern_full) <= +0.01 nats AND every one of the 3 per-seed deltas <= +0.01 nats (1e-12 float tolerance), otherwise RETAINED (default retain). Non-inferiority/retention gate only, not a significance test, not a superiority claim, no multiplicity adjustment; throughput/wall/peak memory are descriptive context only. Confirmation only: not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "base_commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+  "seeds": [20270108, 20270109, 20270110],
+  "run_order": [
+    {"arm": "modern_full", "seed": 20270108},
+    {"arm": "loo_rmsnorm", "seed": 20270108},
+    {"arm": "loo_value_residual", "seed": 20270108},
+    {"arm": "loo_both", "seed": 20270108},
+    {"arm": "modern_full", "seed": 20270109},
+    {"arm": "loo_rmsnorm", "seed": 20270109},
+    {"arm": "loo_value_residual", "seed": 20270109},
+    {"arm": "loo_both", "seed": 20270109},
+    {"arm": "modern_full", "seed": 20270110},
+    {"arm": "loo_rmsnorm", "seed": 20270110},
+    {"arm": "loo_value_residual", "seed": 20270110},
+    {"arm": "loo_both", "seed": 20270110}
+  ],
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 1.0,
+    "comparator_arm": "modern_full",
+    "primary_candidate_arms": ["loo_rmsnorm", "loo_value_residual"],
+    "exploratory_candidate_arm": "loo_both",
+    "candidate_arms": ["loo_rmsnorm", "loo_value_residual", "loo_both"],
+    "paired_delta_params_candidate_minus_comparator": {
+      "loo_rmsnorm": 13056,
+      "loo_value_residual": -7,
+      "loo_both": 13049
+    },
+    "paired_delta_pct_vs_comparator": {
+      "loo_rmsnorm": 0.020715,
+      "loo_value_residual": -0.000011,
+      "loo_both": 0.020704
+    },
+    "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-computed parameter count (modern_full --modern-block ff=2048 63,027,047; loo_rmsnorm explicit flags ff=2048 63,040,103; loo_value_residual explicit flags ff=2048 63,027,040; loo_both explicit flags ff=2048 63,040,096) and every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly; every arm must lie within the frozen 1.0% capacity tolerance of dense reference baseline_params=63,389,184. Paired parameter deltas candidate - modern_full: loo_rmsnorm +13,056 (+0.020715%), loo_value_residual -7 (-0.000011%), loo_both +13,049 (+0.020704%); reported, not tuning gates. No per-arm tuning; fail-closed mismatch is never NONINFERIOR."
+  },
+  "source_manifest": {
+    "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+    "arm_files": {
+      "modern_full": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "loo_rmsnorm": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "loo_value_residual": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "loo_both": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    },
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      }
+    }
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix fetched once per pod by HTTP Range and shared by all 12 runs; shard_sha256 is pinned from the verified Screen 1/Screen 2/ablation/modern-deltanet shard. Runner fails closed if computed shard SHA-256, byte size, token count or vocab range differs. Train sampler consumes the first 781312 non-overlapping 513-token chunks (< 974658 available); validation is the last 64 chunks, identical to the frozen 63M protocol."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 6e-4,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Identical frozen 63M recipe to Screen 1/2, the confirmed modern-block package and the modern-block ablation screen: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, AdamW cosine lr 6e-4, warmup 16, causal_sdpa, no gradient checkpointing, no per-arm tuning. val_every=100 in-training validation uses the trainer's built-in 16-window limit; the gate metric is the fixed 64-window research/eval_pretrain.py loss below. The runner owns these flags and rejects arm cli_args overriding them."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "checkpoint_arg": "<run_artifacts>/ckpt via --checkpoint <run_artifacts>/ckpt",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out NLL over the same last-64 windows of the shared shard using data/chat_en_bpe8k.json, main next-token loss only. params/step/seen/config are validated fail-closed against each arm's expected_params and expected_config_subset, and the checkpoint metadata step/seen/params/config match is recorded in run.json and validated by the aggregate. Every run.json must record positive train_wall_seconds, consistent tok_s and positive peak_memory_mib (plus non-null GPU/RSS components); missing/invalid fields are NO-DATA."
+  },
+  "arms": {
+    "modern_full": {
+      "family": "architecture_ablation",
+      "role": "control",
+      "dropped_component": null,
+      "exploratory": false,
+      "replicated_screen_candidate": false,
+      "description": "Comparator / paired control: confirmed modern block preset (--modern-block: RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention), 8L dim 768 12H ff=2048, 63,027,047 params. Exact control from the single-seed ablation (seed 20261226: eval loss 3.0917890); paired first within every seed.",
+      "source": {
+        "branch": "research/modern-retention-confirmation",
+        "worktree_name": "modern_retention_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_retention_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/MODERN_BLOCK_ABLATION_RESULTS.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 2048},
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "param_matched": true,
+      "cli_args": ["--modern-block"],
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 6e-4,
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params": -362137
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {"enabled": false},
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Paired control; exact confirmed modern-block architecture/flags at the frozen 400,031,744-token recipe and ff=2048 (63,027,047 params, -362,137 / -0.571291% vs dense reference 63,389,184), within the frozen 1.0% capacity tolerance. No per-arm tuning.",
+        "With --modern-block the transformer serializes modern_block=true plus all six feature booleans true; individual-flag leave-one-out arms serialize modern_block=false plus their exact per-component booleans.",
+        "Modern block is slower than dense in earlier runs; wall time, tok/s and peak memory are descriptive context only, not gate inputs."
+      ]
+    },
+    "loo_rmsnorm": {
+      "family": "architecture_ablation",
+      "role": "retention_candidate",
+      "dropped_component": "rmsnorm",
+      "exploratory": false,
+      "replicated_screen_candidate": true,
+      "description": "Primary retention candidate from the single-seed ablation: leave-one-out modern block without RMSNorm (LayerNorm instead), other five components enabled individually without --modern-block (explicit flags --rope --swiglu --qk-norm --value-residual --gated-attn), ff=2048, 63,040,103 params. Ablation seed 20261226 eval loss 3.0961415, drop +0.004353 vs modern_full 3.0917890; retention candidate only, requires this fresh multi-seed paired confirmation.",
+      "source": {
+        "branch": "research/modern-retention-confirmation",
+        "worktree_name": "modern_retention_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_retention_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/MODERN_BLOCK_ABLATION_RESULTS.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 2048},
+      "expected_params": 63040103,
+      "param_delta_vs_baseline_pct": -0.550695,
+      "param_matched": true,
+      "cli_args": ["--rope", "--swiglu", "--qk-norm", "--value-residual", "--gated-attn"],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 6e-4,
+        "warmup": 16,
+        "params": 63040103,
+        "capacity_delta_params": -349081
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {"enabled": false},
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Removing RMSNorm restores LayerNorm weight+bias on all 17 norms (+13,056 params vs modern_full; 63,040,103, -349,081 / -0.550695% vs dense reference 63,389,184, +13,056 / +0.020715% vs modern_full). Capacity matched within 1.0%; no per-arm tuning.",
+        "Individual flags (not --modern-block) make the checkpoint/eval config serialize modern_block=false, rope=true, rmsnorm=false, swiglu=true, qk_norm=true, value_residual=true, gated_attn=true; frozen expected_config_subset captures this exactly as in the ablation package.",
+        "Non-inferiority/retention gate only: NONINFERIOR means dropping RMSNorm stayed within the frozen +0.01-nat margin on three fresh seeds; it does not show RMSNorm is unnecessary or harmful, is not a significance test and is not a superiority claim."
+      ]
+    },
+    "loo_value_residual": {
+      "family": "architecture_ablation",
+      "role": "retention_candidate",
+      "dropped_component": "value_residual",
+      "exploratory": false,
+      "replicated_screen_candidate": true,
+      "description": "Primary retention candidate from the single-seed ablation: leave-one-out modern block without value residual, other five components enabled individually without --modern-block (explicit flags --rope --rmsnorm --swiglu --qk-norm --gated-attn), ff=2048, 63,027,040 params. Ablation seed 20261226 eval loss 3.0938943, drop +0.002105 vs modern_full 3.0917890; retention candidate only, requires this fresh multi-seed paired confirmation.",
+      "source": {
+        "branch": "research/modern-retention-confirmation",
+        "worktree_name": "modern_retention_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_retention_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/MODERN_BLOCK_ABLATION_RESULTS.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 2048},
+      "expected_params": 63027040,
+      "param_delta_vs_baseline_pct": -0.571303,
+      "param_matched": true,
+      "cli_args": ["--rope", "--rmsnorm", "--swiglu", "--qk-norm", "--gated-attn"],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 6e-4,
+        "warmup": 16,
+        "params": 63027040,
+        "capacity_delta_params": -362144
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {"enabled": false},
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "Removing value residual drops seven scalar value_gate params (-7 params vs modern_full; 63,027,040, -362,144 / -0.571303% vs dense reference 63,389,184, -7 / -0.000011% vs modern_full). Capacity matched within 1.0%; no per-arm tuning.",
+        "Individual flags (not --modern-block) make the checkpoint/eval config serialize modern_block=false, rope=true, rmsnorm=true, swiglu=true, qk_norm=true, value_residual=false, gated_attn=true; frozen expected_config_subset captures this exactly as in the ablation package.",
+        "Non-inferiority/retention gate only: NONINFERIOR means dropping value residual stayed within the frozen +0.01-nat margin on three fresh seeds; it does not show value residual is unnecessary or harmful, is not a significance test and is not a superiority claim."
+      ]
+    },
+    "loo_both": {
+      "family": "architecture_ablation",
+      "role": "exploratory_combined",
+      "dropped_component": ["rmsnorm", "value_residual"],
+      "exploratory": true,
+      "replicated_screen_candidate": false,
+      "description": "NEW pre-registered exploratory combined-removal arm (NOT in the single-seed ablation): leaves out both RMSNorm and value residual while keeping the other four modern components enabled individually without --modern-block (explicit flags --rope --swiglu --qk-norm --gated-attn), ff=2048, 63,040,096 params. Uses the same frozen +0.01-nat non-inferiority gate but is labeled exploratory/combined; supported for simplification only if NONINFERIOR and reported as prospective evidence, not as a replicated screen.",
+      "source": {
+        "branch": "research/modern-retention-confirmation",
+        "worktree_name": "modern_retention_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/modern_retention_wt",
+        "commit": "93e12a83796cc7fbd0a6e9234607b4d1792193e4",
+        "doc": "docs/MODERN_BLOCK_ABLATION_RESULTS.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {"dim": 768, "layers": 8, "heads": 12, "ff": 2048},
+      "expected_params": 63040096,
+      "param_delta_vs_baseline_pct": -0.550706,
+      "param_matched": true,
+      "cli_args": ["--rope", "--swiglu", "--qk-norm", "--gated-attn"],
+      "documented_defaults": {
+        "modern_block": false,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "adamw",
+        "adamw_lr": 6e-4,
+        "warmup": 16,
+        "params": 63040096,
+        "capacity_delta_params": -349088
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": false,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": false,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": false,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "ttt": {"enabled": false},
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false
+      },
+      "caveats": [
+        "New exploratory/combined arm not present in the single-seed ablation; expected params 63,040,096 = modern_full 63,027,047 + 13,056 (LayerNorm replaces RMSNorm) - 7 (no value residual gates) (-349,088 / -0.550706% vs dense reference 63,389,184, +13,049 / +0.020704% vs modern_full), CPU-verified on the pinned base commit before freeze. Capacity matched within 1.0%; no per-arm tuning.",
+        "Individual flags (not --modern-block) make the checkpoint/eval config serialize modern_block=false, rope=true, rmsnorm=false, swiglu=true, qk_norm=true, value_residual=false, gated_attn=true; frozen expected_config_subset captures this exactly.",
+        "Exploratory/combined: same frozen gate, but supported for simplification only if NONINFERIOR and reported as prospective evidence, not as a replicated screen. NONINFERIOR only means the combined removal stayed within the frozen +0.01-nat margin on three fresh seeds; it is not a significance/superiority claim and does not show any component is unnecessary or harmful."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 12,
+    "seeds_required": 3,
+    "comparator_arm": "modern_full",
+    "candidate_arms": ["loo_rmsnorm", "loo_value_residual", "loo_both"],
+    "primary_candidate_arms": ["loo_rmsnorm", "loo_value_residual"],
+    "exploratory_candidate_arm": "loo_both",
+    "retention_margin_nats": 0.01,
+    "threshold_float_tolerance_nats": 1e-12,
+    "require_all_per_seed_deltas_lte_margin": true,
+    "require_mean_delta_lte_margin": true,
+    "default_decision": "RETAINED",
+    "noninferior_decision": "NONINFERIOR",
+    "direction": "paired per-seed delta_s = eval_loss(candidate, s) - eval_loss(modern_full, s) on the same seed s; positive delta means the candidate is worse (higher loss)",
+    "noninferior_rule": "NONINFERIOR iff all 12 runs are VALID (integrity_ok=true) AND mean(delta_s) <= +0.01 nats AND every one of the 3 per-seed deltas delta_s <= +0.01 nats, with a 1e-12 nats float-representation tolerance only; otherwise RETAINED (default retain). This is a non-inferiority/retention gate, NOT a significance test and NOT a superiority claim. No multiplicity adjustment; throughput, wall time and peak memory are descriptive context only and are not gate inputs.",
+    "retain_rule": "RETAINED when all 12 runs are VALID and the non-inferiority condition is not met (mean delta > +0.01 nats or any per-seed delta > +0.01 nats outside the 1e-12 float tolerance). RETAINED is the default decision and label whenever non-inferiority is not established.",
+    "no_data_rule": "NO-DATA (never NONINFERIOR and never RETAINED evidence) if the frozen config or hashes fail validation, any of the 12 expected runs is missing, corrupt or fails any fail-closed schema/identity/order/CLI/corpus/config-hash/manifest-hash/params/checkpoint/tok_s/peak-memory/eval check, any duplicate or extra seed/arm artifact is present, or a technical retry is exhausted. Seeds are never dropped; no outcome-driven reruns, threshold changes or per-arm tuning are allowed; only identical-flag technical retries with --resume are allowed.",
+    "no_claim": "Pre-registered 3-seed paired retention/non-inferiority confirmation only: the decision only says whether dropping a component is quality-noninferior within the frozen +0.01-nat margin versus paired modern_full on fresh seeds 20270108-20270110. It is NOT a significance test, NOT a superiority claim, does NOT show a component is unnecessary or harmful, and does NOT show the modern block is replaced. It is not a release, capability, ASI/RSI or Terminal-Bench claim; publishing remains local-only.",
+    "interpretation_rule": "No component may be called unnecessary, harmful or removable outside the frozen +0.01-nat non-inferiority margin, and the modern block is not claimed to be replaced. NONINFERIOR only means dropping the component stayed within the frozen margin on these three fresh seeds; RETAINED is the default when that condition is not met. No significance or superiority test is claimed.",
+    "exploratory_note": "loo_both drops both rmsnorm and value_residual; it was NOT in the single-seed ablation and is a new pre-registered exploratory/combined arm in the same frozen confirmation. It uses the same gate but is labeled exploratory/combined; it is supported for simplification only if it passes NONINFERIOR and is reported as prospective evidence, not as a replicated screen.",
+    "multiplicity_note": "All three contrasts (two ablation retention candidates loo_rmsnorm and loo_value_residual plus one exploratory combined arm loo_both) are reported descriptively with mean, sample sd (ddof=1), dz and per-seed deltas. No multiplicity adjustment is applied; no significance or superiority test is claimed.",
+    "throughput_note": "Wall time, tok/s and peak memory are reported as descriptive context only (candidate vs paired modern_full) and are not gate inputs.",
+    "forbidden_claims": [
+      "component is unnecessary",
+      "component is harmful",
+      "modern block is replaced",
+      "significance or superiority claim",
+      "release, capability, ASI/RSI or Terminal-Bench claim"
+    ],
+    "report_metrics": [
+      "per-candidate paired per-seed deltas delta_s = candidate - modern_full eval loss (nats), mean, sample sd (ddof=1), min, max, Cohen's dz (mean/sd; None if sd == 0 or fewer than 2 deltas)",
+      "per-candidate decision NONINFERIOR or RETAINED (NO-DATA on integrity failure) and exact condition booleans: all 12 runs valid, all 3 per-seed deltas present, all per-seed deltas <= +0.01, mean delta <= +0.01",
+      "per-seed, per-arm and mean eval loss, ppl, bpb, params, expected params and capacity deltas vs dense reference 63,389,184 and paired modern_full",
+      "exact exploratory/combined labeling for loo_both and prospective-only support rule",
+      "per-arm and per-seed training wall seconds, tok/s, peak memory (GPU/RSS/combined) and candidate/comparator ratios as descriptive context only (not gate inputs)",
+      "all 12 run VALID/NO-DATA statuses, exact fail-closed problems, extra artifact dirs, config/hash validation status and no-claim wording"
+    ],
+    "fairness": "All four arms run paired within each seed on the same RTX 4090 pod, comparator modern_full first then loo_rmsnorm, loo_value_residual and loo_both, on the same fresh seeds 20270108-20270110, same verified 1 GB corpus-v6 shard (pinned SHA-256), same tokenizer, same 400,031,744 tokens, same last-64 evaluation windows, same eval script/windows/seq and same frozen recipe. Identical source files from pinned base commit 93e12a83796cc7fbd0a6e9234607b4d1792193e4; only the frozen architecture CLI flags differ. No per-arm tuning; only technical retries with --resume on identical flags.",
+    "caveats": [
+      "Retention/non-inferiority confirmation only: decisions say only whether dropping a component stayed within the frozen +0.01-nat margin on three fresh seeds; they are not significance or superiority claims, do not show any component is unnecessary or harmful, and do not show the modern block is replaced. Not a release, capability, ASI/RSI or Terminal-Bench claim.",
+      "Seeds 20270108-20270110 are fresh: the preferred triple 20270105-20270107 was scanned first and 20270105 occurred once as a rejected-mutation literal in tests/test_modern_deltanet_confirmation.py; treating that conservatively as a collision, the next contiguous unused triple >= 20270108 (20270108-20270110) has zero hits across the main repo, docs, git history, temp files and all 50 local *_wt worktrees. No existing 63M trainer config, result or summary uses these seeds.",
+      "Capacity caveat: all four arms keep ff=2048 and lie within 0.69% of dense reference 63,389,184 (63,027,047 to 63,040,103); actual params must match expected exactly; paired capacity deltas vs modern_full are small (+13,056, -7, +13,049 params) and reported, not gated.",
+      "loo_both is a new pre-registered exploratory/combined arm not present in the single-seed ablation; it uses the same gate but is prospective evidence only, not a replicated screen. No multiplicity adjustment across the three contrasts.",
+      "Throughput, wall time and peak memory vary with shared GPU conditions and are descriptive context only, not gate inputs; final eval loss on fixed held-out windows is the decision metric.",
+      "A NO-DATA verdict fails closed and cannot be reported as NONINFERIOR or RETAINED evidence; seeds are never dropped; failed/invalid runs and exact counts are kept; no outcome-driven retries or flag/threshold changes.",
+      "Preparation evidence at freeze time is local CPU only (CPU parameter counts for all 4 arms, schema/config validation, synthetic NONINFERIOR/RETAINED/NO-DATA aggregate cases, fail-closed watcher/runner tests, deterministic bundle assembly and isolated extracted-bundle preflight); no GPU training or pod launch occurred."
+    ]
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<arm>_s<seed>/run.json and eval.json both exist, parse as JSON, pass the fail-closed validate_run_artifacts checks, AND artifacts/<arm>_s<seed>/ckpt/model.pt exists with checkpoint step 3052, seen 400031744, expected params and matching architecture config.",
+    "partial_training": "If ckpt/model.pt exists at final step 3052 / seen 400031744 with matching config, reuse it and only run eval. If it exists at an intermediate step, continue with --resume on identical frozen flags. Training is retried up to runner.max_run_attempts and eval up to runner.eval_attempts on transient failure using the same frozen flags.",
+    "failed_run_policy": "A failed run is recorded in status.json failed map and the runner continues with remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes; seeds are never dropped.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. A resumed trainer from a different architecture fails closed on config mismatch in its own code."
+  },
+  "runner": {
+    "workspace": "/workspace/modernretention",
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "note": "One pod, 12 sequential runs (4 arms x 3 seeds) in frozen run order; workspace /workspace/modernretention; runner owns the frozen recipe flags and rejects arm cli_args that override them."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 12,
+    "price_per_hour_usd": 0.30,
+    "estimated_wall_hours": 7.0,
+    "estimated_cost_usd": 2.10,
+    "ttl_hours": 14.0,
+    "spend_cap_usd": 4.5,
+    "note": "Planning estimate only, not results: 12 sequential runs (4 arms x 3 seeds) on one RTX 4090-class pod, expected ~0.4-0.7 h/run after the modern throughput fix => ~5-9 h total (central estimate ~7.0 h, ~$2.10 at $0.30/h). Proposed TTL 14 h and spend cap $4.50; one pod; watcher destroys the pod immediately after verified artifact download and validation."
+  }
+}
