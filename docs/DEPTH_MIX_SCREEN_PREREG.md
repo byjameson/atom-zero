@@ -498,6 +498,15 @@ normalizes CRLF to LF. All pinned bundle files are LF-only.
   `2259d92567067d0f760e23e8c5926bdce5ece3e589eebd5ce15fb4ab5a75965a`.
 - Source manifest canonical SHA-256:
   `73edeeb580477323128c63125c304ad83547998a94cd35181ea11a72c278636a`.
+- Built bundle tar (deterministic, from the frozen package):
+  **337,018 bytes**, SHA-256
+  `fd4ce6d9ed2a634729473b39aaa6874842326b7935ba947f10ae87398d1e9fc5`;
+  `pins.json` 37,507 bytes, SHA-256
+  `fd10a7258f13e86dfac0e0dbeabf36f66508b37297103bbe8ccfff4490fd80e9`,
+  49 pinned files (50 tar entries including `pins.json`); an independent
+  rebuild produced byte-identical tar/pins; extracted-bundle `check_env.py
+  --skip-cuda` passed 49/49 pins and runner `--preflight-only` passed for
+  screen + both confirmations outside the worktree with clean PYTHONPATH.
 
 | File | Bytes (LF) | SHA-256 (LF-normalized = committed blob bytes) |
 | --- | ---: | --- |
