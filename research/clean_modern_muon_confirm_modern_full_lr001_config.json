@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "harness": "clean_modern_muon",
+  "round": "clean_modern_muon_confirmation_v1",
+  "phase": "confirmation",
+  "phase_key": "confirmation_modern_full_lr001",
+  "candidate": "modern_full_lr001",
+  "name": "clean_modern_muon_confirm_modern_full_lr001_63m_20261229",
+  "created_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Pre-registered Phase B 3-seed paired confirmation of candidate modern_full_lr001 (arm modern_full_lr001) versus paired control modern_full_muon on fresh seeds 20270221, 20270222, 20270223 (6 sequential runs: control then candidate per seed) on one RTX 4090 pod with the frozen 400,031,744-token recipe, pinned 1 GB corpus-v6 shard and last-64 held-out eval. Frozen gate_type=superiority; only this config may be launched if the screen selects this candidate. Confirmation only; not a release, capability, ASI/RSI or Terminal-Bench claim.",
+  "base_commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+  "seed_scan": {
+    "requested_screen_seed": 20270220,
+    "requested_confirmation_seeds": [
+      20270221,
+      20270222,
+      20270223
+    ],
+    "collisions_found": [],
+    "collision_detail": "2026-12-29 fail-closed seed scan found zero operational references (no trainer config, result, selected seed, test fixture or run reservation assigns 20270220, 20270221, 20270222 or 20270223) across the main repo tracked and untracked files, git history across all refs, and all other registered worktrees. Only descriptive textual mentions exist outside this package: the concurrent multiscale_causal_conv_wt worktree (which allocates its own different earlier seed block) mentions '>= 20270220' in its fallback_rule string in 5 research files, and the read-only source design report next_arch_report_recovered.txt allocates 20270220-20270223 to this Branch 5. Neither assigns these seeds to any other run or reservation; no shift is required and these files outside this worktree were not modified.",
+    "fallback_rule": "Fail-closed: if any prior config, result, doc, test fixture, worktree or git-history reference assigned or reserved any of 20270220-20270223 to another run, stop and report a blocker or document a shift to the next contiguous unused block before freezing. The scan found zero operational hits, so the frozen seeds 20270220-20270223 are retained with no shift; only the descriptive fallback-string/provenance mentions documented in collision_detail were found.",
+    "selected_screen_seed": 20270220,
+    "selected_confirmation_seeds": [
+      20270221,
+      20270222,
+      20270223
+    ],
+    "reserved_seeds_avoided": [
+      "all previously reserved or used seed blocks on other branches were avoided during the fail-closed scan and are deliberately not enumerated here; this package uses only 20270220-20270223"
+    ],
+    "method": "2026-12-29 fail-closed scan for exact references 20270220-20270223: main repo tracked/untracked text files (git grep -F plus full ripgrep text scan excluding only unreadable secret files), all registered git worktrees (68 other roots including the concurrent depth_mix_wt, gated_attn_v2_wt, parallel_gdn_residual_wt and multiscale_causal_conv_wt worktrees), all *_wt directories and top-level files under %TEMP%/opencode, and git history across all refs (git log --all -S and -G). Results: main repo 0 hits; git history 0 hits; all other worktrees 0 hits except 5 descriptive fallback_rule strings '>= 20270220' in multiscale_causal_conv_wt; top-level temp files 0 hits except source design report next_arch_report_recovered.txt, multiscale attempt/report helpers, and this package's own temp build scripts. Full evidence saved at %TEMP%/opencode/_clean_modern_muon_seed_scan.json."
+  },
+  "seeds": [
+    20270221,
+    20270222,
+    20270223
+  ],
+  "run_order": [
+    {
+      "arm": "modern_full_muon",
+      "seed": 20270221
+    },
+    {
+      "arm": "modern_full_lr001",
+      "seed": 20270221
+    },
+    {
+      "arm": "modern_full_muon",
+      "seed": 20270222
+    },
+    {
+      "arm": "modern_full_lr001",
+      "seed": 20270222
+    },
+    {
+      "arm": "modern_full_muon",
+      "seed": 20270223
+    },
+    {
+      "arm": "modern_full_lr001",
+      "seed": 20270223
+    }
+  ],
+  "capacity_match": {
+    "baseline_params": 63389184,
+    "tolerance_pct": 1.0,
+    "control_arm": "modern_full_muon",
+    "candidate_arm": "modern_full_lr001",
+    "expected_params": {
+      "modern_full_muon": 63027047,
+      "modern_full_lr001": 63027047
+    },
+    "paired_delta_params_candidate_minus_control": 0,
+    "paired_delta_pct_vs_control": 0.0,
+    "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-verified parameter count (modern_full_muon and modern_full_lr001 with --modern-block ff=2048: 63,027,047; modern_clean_lr002 and modern_clean_lr001 with explicit clean flags --rope --swiglu --qk-norm --gated-attn ff=2048: 63,040,096; paired delta +13,049 / +0.020704% vs control). Every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly, and every arm must lie within the frozen 1.0% capacity tolerance of dense reference baseline_params=63,389,184; Muon lr does not change parameter count. Reported deltas are not tuning gates."
+  },
+  "optimizer": {
+    "name": "muon",
+    "muon_lr_control": 0.02,
+    "muon_lr_lr001": 0.01,
+    "muon_momentum": 0.95,
+    "muon_ns_steps": 5,
+    "muon_nesterov": true,
+    "muon_wd": 0.1,
+    "muon_scale": "standard",
+    "adamw_lr": 0.0006,
+    "adamw_betas": [
+      0.9,
+      0.95
+    ],
+    "adamw_weight_decay": 0.1,
+    "optimizer_routing": "Muon on all 2D hidden matrices (including SwiGLU gate_proj/up_proj/down_proj and 2D attn_gate.weight), AdamW on embeddings, LayerNorm/RMSNorm/QK-norm weights and biases, 1D gates/scalars and the tied head",
+    "note": "Muon on all 2D hidden matrices; AdamW fallback group lr 6e-4, betas (0.9, 0.95), weight_decay 0.1. Frozen Muon flags: momentum 0.95, NS steps 5, Nesterov on (default), wd 0.1, scale standard. muon_lr is 0.02 for modern_full_muon and modern_clean_lr002, and 0.01 for modern_full_lr001 and modern_clean_lr001 (single-flag lr screen). Both groups follow the same warmup 16 + cosine schedule from their base lrs."
+  },
+  "source_manifest": {
+    "commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+    "files": {
+      "src/atomzero/__init__.py": {
+        "blob_sha1": "2d83268ca3cbba4c1bdf25e6acc8340f708fd6ba",
+        "sha256_lf": "592ee5c0fc91b2c2836aa090d8007737f04ad9b52616a5efd9811efce82ccf45"
+      },
+      "src/atomzero/transformer.py": {
+        "blob_sha1": "defb8ac915e4fdfd499a0cb9d46770d7f18dc60f",
+        "sha256_lf": "fff77c7fccb057d898127cb57bc2ff5fb092c906d014cefbf972505ed92961af"
+      },
+      "src/atomzero/lora.py": {
+        "blob_sha1": "45fe47633eccea16db811af6c9b773815fb02a9f",
+        "sha256_lf": "3b6b8cd4fa4e4c34b4357dd7ade7b0a920321b51bdd02a81cd2098279bc39ed3"
+      },
+      "src/atomzero/gated_deltanet.py": {
+        "blob_sha1": "eed6180fc58d38fc6accf867f5e6ea2e53f8a232",
+        "sha256_lf": "d3a5177346573057d29bb908aff31f8549b93bda1a0f7307b4aee71913127e8c"
+      },
+      "src/atomzero/muon.py": {
+        "blob_sha1": "19ed003fac528b1aeb1b058c0e2c6fb2d9cfffcf",
+        "sha256_lf": "7e7bd1a983221a88de12996ba2afd463fb8eb166826f7d7498ea74ea385749a4"
+      },
+      "src/atomzero/ttt_memory.py": {
+        "blob_sha1": "46a795824a6af36cd2a5f8c16c93a3680bdeec46",
+        "sha256_lf": "8416215c902bed581f176fe74f2a910de9515bb4c66f618f10fdface5bc41771"
+      },
+      "research/__init__.py": {
+        "blob_sha1": "5000358f9858ff2937a91ff6d7ab2655245b8ed0",
+        "sha256_lf": "56816291cd7f8ce2911bd9381123b83067ad9facd2bfc818b2bebca73c492bab"
+      },
+      "research/train_dense_lm.py": {
+        "blob_sha1": "c2650545678f0b4d8e931e2e36fc633a36a94fb9",
+        "sha256_lf": "c4162a9fc604863b3105a62aeca16833ed3790ae6fd2e7a181f8726f0938df86"
+      },
+      "research/eval_pretrain.py": {
+        "blob_sha1": "5f62f2c4bd126f62db57bec0965ca0cd39345c6f",
+        "sha256_lf": "a2113647e57a9d2830e4b15413fcedd018696858c6f475115dcd8ae01613b0a3"
+      },
+      "research/adapter_runtime.py": {
+        "blob_sha1": "211ab1688c9d90ac6a5f47a6ada27bfe69b6a03a",
+        "sha256_lf": "0a38826614b5f9e16557d11180d6bc6652c7935bcab3a5b5199c7889aa000f91"
+      }
+    },
+    "arm_files": {
+      "modern_full_muon": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_clean_lr002": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_full_lr001": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "modern_clean_lr001": [
+        "src/atomzero/__init__.py",
+        "src/atomzero/transformer.py",
+        "src/atomzero/lora.py",
+        "research/__init__.py",
+        "research/train_dense_lm.py",
+        "research/eval_pretrain.py",
+        "research/adapter_runtime.py",
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ]
+    }
+  },
+  "corpus": {
+    "source": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "full_file_bytes": 12000007500,
+    "full_file_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "shard_bytes": 1000000000,
+    "shard_tokens": 500000000,
+    "shard_sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "dtype": "uint16-le",
+    "vocab": 8192,
+    "local_shard_path": "data/corpus_v6_shard_1gb.bin",
+    "note": "One contiguous 1 GB prefix (500,000,000 uint16 tokens) of byjameson/atom-zero-corpus-v6 tokens.bin fetched once per pod by HTTP Range and shared by all runs; shard_sha256 is pinned ee24177e...e428e and the runner fails closed on size, token count, vocab range or SHA-256 mismatch. Train sampler consumes the first 781,312 non-overlapping 513-token chunks; validation is the last 64 chunks."
+  },
+  "recipe": {
+    "seq": 512,
+    "batch": 32,
+    "grad_accum": 8,
+    "tokens_per_step": 131072,
+    "steps": 3052,
+    "tokens": 400031744,
+    "lr": 0.0006,
+    "warmup": 16,
+    "log_every": 20,
+    "val_every": 100,
+    "val_chunks": 64,
+    "save_every": 500,
+    "causal_sdpa": true,
+    "gradient_checkpointing": false,
+    "note": "Identical frozen 63M recipe to the screen and confirmed Modern+Muon packages: 3052 steps x batch 32 x grad_accum 8 x seq 512 = 400,031,744 tokens, AdamW fallback lr 6e-4, Muon base lr 0.02 (control) or 0.01 (candidate lr001), betas 0.9/0.95, wd 0.1, cosine warmup 16, causal_sdpa, no gradient checkpointing, log_every 20, val_every 100, save_every 500; gate metric is fixed 64-window research/eval_pretrain.py loss. No per-arm tuning."
+  },
+  "eval": {
+    "script": "research/eval_pretrain.py",
+    "windows": 64,
+    "seq": 512,
+    "tokenizer": "data/chat_en_bpe8k.json",
+    "metric": "loss",
+    "device": "cuda",
+    "note": "Held-out NLL over the same last 64 windows of the shared 1 GB shard using data/chat_en_bpe8k.json, main next-token loss only (literal 'loss'). params/step/seen/windows/seq/config are validated fail-closed against each arm's exact expected_params and expected_config_subset. Every run.json must record positive train_wall_seconds, consistent tok_s and positive peak_memory_mib (plus non-null GPU/RSS components), and checkpoint optimizer metadata must match the arm's frozen Muon config; missing/invalid fields are NO-DATA."
+  },
+  "arms": {
+    "modern_full_muon": {
+      "family": "modern_muon_control",
+      "description": "Confirmed Modern+Muon control: exact confirmed modern block preset (--modern-block: RoPE, RMSNorm, SwiGLU, QK-norm, value residual, gated attention), 8L/dim 768/12H/ff=2048 (63,027,047 params, -362,137 / -0.571291% vs dense 63,389,184), exact confirmed Muon flags --optimizer muon --muon-lr 0.02 --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard. Frozen at base commit aebfc3f3; config-only package, no model code changes.",
+      "source": {
+        "branch": "research/clean-modern-muon",
+        "worktree_name": "clean_modern_muon_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/clean_modern_muon_wt",
+        "commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+        "doc": "docs/CLEAN_MODERN_MUON_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.02",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.02,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params": -362137
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Confirmed Modern+Muon architecture/optimizer control (exact confirmed flags, params 63,027,047, ff=2048); no model code changes.",
+        "Same frozen recipe and seed as the three screen arms; no per-arm tuning.",
+        "AdamW fallback group remains lr 6e-4, betas (0.9, 0.95), weight_decay 0.1 in every arm."
+      ]
+    },
+    "modern_full_lr001": {
+      "family": "modern_muon_candidate",
+      "description": "Confirmed Modern+Muon with Muon lr 0.01: identical confirmed modern block preset (--modern-block, ff=2048, 63,027,047 params) and recipe, with exactly one optimizer flag changed from control: --muon-lr 0.01; --muon-momentum 0.95 --muon-ns-steps 5 --muon-wd 0.1 --muon-scale standard unchanged.",
+      "source": {
+        "branch": "research/clean-modern-muon",
+        "worktree_name": "clean_modern_muon_wt",
+        "worktree": "C:/Users/biris/AppData/Local/Temp/opencode/clean_modern_muon_wt",
+        "commit": "aebfc3f3d56d7ac0f2d0ee670ea3e29d7873409b",
+        "doc": "docs/CLEAN_MODERN_MUON_SCREEN_PREREG.md"
+      },
+      "extra_files": [
+        "src/atomzero/gated_deltanet.py",
+        "src/atomzero/muon.py",
+        "src/atomzero/ttt_memory.py"
+      ],
+      "model": {
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048
+      },
+      "expected_params": 63027047,
+      "param_delta_vs_baseline_pct": -0.571291,
+      "param_matched": true,
+      "cli_args": [
+        "--modern-block",
+        "--optimizer",
+        "muon",
+        "--muon-lr",
+        "0.01",
+        "--muon-momentum",
+        "0.95",
+        "--muon-ns-steps",
+        "5",
+        "--muon-wd",
+        "0.1",
+        "--muon-scale",
+        "standard"
+      ],
+      "optimizer_config": {
+        "muon_lr": 0.01,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard"
+      },
+      "documented_defaults": {
+        "modern_block": true,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "ff": 2048,
+        "optimizer": "muon",
+        "adamw_lr": 0.0006,
+        "muon_lr": 0.01,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "muon_nesterov": true,
+        "muon_wd": 0.1,
+        "muon_scale": "standard",
+        "warmup": 16,
+        "params": 63027047,
+        "capacity_delta_params": -362137
+      },
+      "expected_config_subset": {
+        "vocab": 8192,
+        "dim": 768,
+        "layers": 8,
+        "heads": 12,
+        "ff": 2048,
+        "max_seq": 512,
+        "causal_sdpa": true,
+        "modern_block": true,
+        "modern_deltanet": false,
+        "rope": true,
+        "rmsnorm": true,
+        "swiglu": true,
+        "qk_norm": true,
+        "value_residual": true,
+        "gated_attn": true,
+        "logit_softcap": 0.0,
+        "linear_attn_ratio": 0.0,
+        "hybrid_layers": null,
+        "linear_attn_impl": "chunk",
+        "linear_attn_chunk_size": 64,
+        "linear_attn_conv_kernel": 4,
+        "layer_types": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "ttt": {
+          "enabled": false
+        },
+        "speedrun_tricks": false,
+        "smear_gate": false,
+        "unet_skips": false,
+        "bigram_hash": false,
+        "bigram_buckets": 2048
+      },
+      "caveats": [
+        "Single-variable arm: only --muon-lr differs from control (0.02 -> 0.01); architecture/params identical to control (63,027,047); AdamW fallback group lr 6e-4 unchanged; wd stays 0.1.",
+        "Muon lr screen pass requires eval_loss <= control - 0.01 nats at the frozen single seed; no per-arm tuning."
+      ]
+    }
+  },
+  "decision": {
+    "all_runs_required": 6,
+    "seeds_required": 3,
+    "comparator_arm": "modern_full_muon",
+    "candidate_arm": "modern_full_lr001",
+    "candidate": "modern_full_lr001",
+    "gate_type": "superiority",
+    "noninferiority_margin_nats": 0.01,
+    "superiority_threshold_nats": -0.01,
+    "threshold_float_tolerance_nats": 1e-12,
+    "require_all_per_seed_deltas_lte_margin": false,
+    "require_mean_delta_lte_margin": false,
+    "require_all_per_seed_deltas_negative": true,
+    "require_mean_delta_lte_superiority_threshold": true,
+    "pass_rule": "PASS iff all 6 runs are VALID AND every one of the 3 per-seed deltas delta_s < 0 (strictly negative; boundary 0 excluded) AND mean(delta_s) <= -0.01 nats, where delta_s = eval_loss(candidate, s) - eval_loss(modern_full_muon, s), with 1e-12 nats float tolerance (mean boundary inclusive: <= -0.01 + 1e-12).",
+    "fail_rule": "FAIL iff all 6 runs are VALID and the frozen pass_rule does not hold; gate_pass=false and the candidate is not promoted.",
+    "no_data_rule": "NO-DATA (never PASS and never FAIL evidence) if the frozen config or hashes fail validation, any of the 6 expected runs is missing, corrupt, extra, duplicate or fails any fail-closed schema/identity/order/CLI/corpus/config-hash/manifest-hash/optimizer/params/checkpoint/eval check, or a technical retry is exhausted. Seeds are never dropped; no outcome-driven reruns or flag/threshold changes.",
+    "report_metrics": [
+      "all 6 runs' eval loss, ppl, bpb, params, expected params, capacity match and VALID/NO-DATA statuses",
+      "per-seed paired deltas delta_s = candidate - modern_full_muon in nats and bpb, mean, sample sd (ddof=1), min, max, paired Cohen's dz",
+      "all condition booleans: clean noninferiority per-seed/mean, superiority per-seed negativity/mean threshold, gate_type, gate_pass and verdict PASS/FAIL/NO-DATA",
+      "training wall seconds, tok/s and peak memory (GPU/RSS/combined) as descriptive context only (not gate inputs)",
+      "frozen config/manifest hashes, optimizer_config metadata and source manifest identity"
+    ],
+    "fairness": "Control and candidate run paired within each seed on one RTX 4090 pod in frozen order control then candidate for seeds 20270221, 20270222, 20270223, on the same verified 1 GB corpus-v6 shard, same tokenizer, same 400,031,744 tokens, same last-64 eval windows and same frozen recipe. Identical pinned 10-file mainline source closure at base commit aebfc3f3; only the frozen arm CLI flags differ. No per-arm tuning; only technical retries with --resume on identical flags.",
+    "caveats": [
+      "Only the screen winner's pre-frozen confirmation config may be launched; launching a confirmation config for a non-selected candidate is forbidden.",
+      "Paired confirmation over 3 fresh seeds only; no significance or broader capability claim beyond the frozen gate; seq 512 means long-context claims are not supported.",
+      "Throughput, wall time and peak memory vary with shared GPU conditions and are descriptive context only, not gate inputs; gate metric is fixed held-out eval loss.",
+      "A NO-DATA verdict fails closed and cannot be reported as PASS or FAIL evidence; seeds are never dropped; failed/invalid runs and exact counts are kept.",
+      "Capacity tolerance is 1.0% of dense reference 63,389,184; actual params must equal each arm's exact expected count; parameter deltas are reported, not tuned."
+    ],
+    "no_claim": "Pre-registered 3-seed paired confirmation only: the verdict only reports whether this candidate met the frozen paired gate on seeds 20270221-20270223. Not a significance test and not a superiority claim beyond the frozen gate, not a release, capability, ASI/RSI or Terminal-Bench claim; publishing remains local-only."
+  },
+  "resume": {
+    "skip_run_if": "artifacts/<phase_key>/<arm>_s<seed>/run.json and eval.json both exist, parse as strict JSON (no duplicate keys), pass validate_run_artifacts, AND ckpt/model.pt exists with checkpoint step 3052, seen 400031744, expected params, expected architecture config and expected optimizer metadata (optimizer_name=muon, optimizer_config, base_lr=6e-4, warmup=16).",
+    "partial_training": "If ckpt/model.pt exists at final step 3052 / seen 400031744 with matching params/config/optimizer, reuse it and only run eval. If it exists at an intermediate step, continue with --resume on identical frozen flags. Training is retried up to runner.max_run_attempts and eval up to runner.eval_attempts on transient failure using identical flags.",
+    "failed_run_policy": "A failed run is recorded in status_<phase_key>.json failed map and the runner continues with remaining pre-registered runs; overall pod state is failed if any run failed. No outcome-driven reruns or flag changes; seeds are never dropped.",
+    "note": "No per-arm hyperparameter tuning on resume; checkpoints and logs are overwritten/appended only by the arm's own trainer. A resumed trainer from different architecture/optimizer flags fails closed on config mismatch; technical retries reuse identical frozen flags."
+  },
+  "runner": {
+    "max_run_attempts": 2,
+    "eval_attempts": 3,
+    "download_chunk_bytes": 67108864,
+    "download_attempts_per_chunk": 8,
+    "preflight_check_cli_help": true,
+    "workspace": "/workspace/cleanmodernmuon",
+    "note": "One pod, sequential runs in frozen run_order; workspace /workspace/cleanmodernmuon; runner owns frozen recipe flags and rejects arm cli_args that override them."
+  },
+  "budget": {
+    "pod_gpu": "1x RTX 4090",
+    "pod_count": 1,
+    "sequential_runs": 6,
+    "price_per_hour_usd": 0.3,
+    "estimated_wall_hours": 3.84,
+    "estimated_cost_usd": 1.15,
+    "ttl_hours": 14.0,
+    "spend_cap_usd": 5.5,
+    "note": "Planning estimate only, not results: 6 sequential runs on one RTX 4090-class pod; estimated 3.84 h / $1.15 at $0.30/h; TTL 14.0 h and spend cap $5.5; watcher destroys the pod immediately after verified artifact download and validation."
+  }
+}
