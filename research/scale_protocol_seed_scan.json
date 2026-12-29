@@ -1,0 +1,120 @@
+{
+  "allocated_seed_block": [
+    20270317,
+    20270331
+  ],
+  "broad_block_hits_total": 14,
+  "collisions_found": [],
+  "confirmation_optional_seed": 20270318,
+  "continuation_optional_seed": 20270319,
+  "exact_requested_seed_hits_total": 0,
+  "excluded_from_scan": [
+    "next_wave_scan_tmp (planning report expected allocation hits; not operational)",
+    "scale_protocol_wt (this package worktree; own authored seeds)",
+    "scale_protocol_build_tmp (build temp/scripts)"
+  ],
+  "expected_planning_report_hits": [
+    "next_wave_scan_tmp/next_wave_report.txt lines 476-487 seed allocation (reserve D: scale protocol 20270317 screen, 20270318 optional paired confirmation, 20270319 optional 6B continuation, 20270320-31 spare) and lines 528-628 scaling roadmap; planning-only, excluded."
+  ],
+  "external_hits": [],
+  "fallback_rule": "If any requested seed collides with another branch/fixture, stop and report a blocker or shift to the next contiguous unused block >= 20270320 with a documented scan before launch. No collision was found; no shift was used.",
+  "file_globs": [
+    "*.json",
+    "*.md",
+    "*.py",
+    "*.txt",
+    "*.sh",
+    "*.ps1",
+    "*.log",
+    "*.tsv",
+    "*.yaml",
+    "*.yml",
+    "*.toml",
+    "*.cfg",
+    "*.ini",
+    "*.rst",
+    "*.jsonl",
+    "*.csv"
+  ],
+  "git_history": {
+    "broad_block_regex_log_all_G": {
+      "commits": 0
+    },
+    "exact_requested_seed_hits": 0,
+    "note": "git log --all --oneline -G broad regex on main repo shared refs returned 0 commits; exact regex is a subset -> 0."
+  },
+  "jepa_overlap": [],
+  "jepa_pilot_seeds_checked": [
+    20261251,
+    20261252,
+    20261253
+  ],
+  "jepa_stage1_reserved_checked": [
+    20261261,
+    20261262,
+    20261263
+  ],
+  "method": "2026-12-29 fail-closed external scan: ripgrep recursive scan over main repo, all registered worktrees, unregistered temp *_wt dirs and temp opencode tree (excluding next_wave_scan_tmp, this worktree and build tmp) plus git history. Broad block regex scanned 74 roots (1526.7s); every hit was inspected: 0 exact requested-seed hits, 14 planning-range-end mentions in concurrent config_sweep_2_wt, 0 git commits. Planning report hits are expected allocation planning only.",
+  "other_allocation_overlap": [],
+  "other_allocations_checked": [
+    "20261226-20261232",
+    "20270101-20270107",
+    "20270108-20270110",
+    "20270115-20270118",
+    "20270123-20270126",
+    "20270131-20270203",
+    "20270204-20270223",
+    "20270224-20270316"
+  ],
+  "planning_range_hits_expected": {
+    "broad_lines_inspected": 7,
+    "count": 14,
+    "explanation": "The broader 20270224-20270331 allocation-block regex matched 14 lines in the concurrent config_sweep_2_wt package (its own files and audit copies) that mention the planning block end 20270331 in \"20270224-20270331\" and/or its own allocation 20270313-20270316. Every matched line was inspected: none match or assign 20270317, 20270318, 20270319 or 20270320; filtering with the exact requested-seed regex yields 0 hits. These are expected planning/range mentions, not real seed collisions, and were not modified.",
+    "files": [
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_config.json",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_confirm_heads_16_config.json",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_confirm_heads_8_config.json",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_confirm_logit_softcap_15_config.json",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_confirm_logit_softcap_30_config.json",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_schema.py",
+      "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\config_sweep_2_wt\\research\\config_sweep_2_screen_config.json"
+    ]
+  },
+  "raw_broad_scan_elapsed_s": 1526.7,
+  "receipt_sha256_note": "pinned in research/scale_protocol_schema.py and pins.json",
+  "regex_broad_block_scanned": "202703(1[7-9]|2[0-9]|3[01])",
+  "regex_exact_requested": "202703(1[7-9]|20)",
+  "requested_seeds": [
+    20270317,
+    20270318,
+    20270319,
+    20270320
+  ],
+  "root_categories": {
+    "main_repo_tracked_and_untracked": true,
+    "registered_worktrees": true,
+    "temp_opencode_recursive": true,
+    "unregistered_temp_wt_dirs": true
+  },
+  "roots_scanned": 74,
+  "scan_date": "2026-12-29",
+  "schema": "atomzero.scale_protocol.seed_scan.v1",
+  "screen_seed": 20270317,
+  "spare_seeds": [
+    20270320,
+    20270321,
+    20270322,
+    20270323,
+    20270324,
+    20270325,
+    20270326,
+    20270327,
+    20270328,
+    20270329,
+    20270330,
+    20270331
+  ],
+  "total_external_hits": 0,
+  "total_history_hits": 0,
+  "zero_external_hits": true
+}

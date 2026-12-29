@@ -1,0 +1,279 @@
+{
+  "co_primary_metric": {
+    "definition": "exact research/eval_pretrain.py --windows 64 --seq 512 protocol over the last 64 windows of the 1GB shard, equal to scoring the frozen e0_shard_last64.bin slice",
+    "direction": "lower_is_better",
+    "gate_use": "required valid/finite report and delta diagnostics; primary gate is fresh_macro_nll",
+    "name": "e0_nll",
+    "required_report": true,
+    "slice": "e0_shard_last64",
+    "unit": "nats_per_token"
+  },
+  "corpus": {
+    "dataset": "byjameson/atom-zero-corpus-v6",
+    "dtype": "uint16-le",
+    "end_token_id": 2,
+    "full_bytes": 12000007500,
+    "full_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+    "full_tokens": 6000003750,
+    "train_shard_1gb": {
+      "bytes": 1000000000,
+      "download_range": "bytes=0-999999999",
+      "download_url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+      "local_path": "data/corpus_v6_shard_1gb.bin",
+      "note": "training uses only tokens [0, 500,000,000); E0 is the last 64 windows of this shard via research/eval_pretrain.py",
+      "sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+      "tokens": 500000000
+    },
+    "url": "https://huggingface.co/datasets/byjameson/atom-zero-corpus-v6/resolve/main/tokens.bin",
+    "vocab": 8192
+  },
+  "created_utc": "2026-12-29T00:00:00Z",
+  "diagnostic_slices": [
+    "dev_fineweb"
+  ],
+  "harness": "scale_protocol",
+  "overlap_checks": {
+    "all_slices_outside_jepa_stage0_training_shard_except_e0": true,
+    "all_slices_pairwise_disjoint": true,
+    "all_slices_within_full_corpus": true,
+    "e0_inside_training_shard_requires_exclusion": true,
+    "e0_not_in_source_manifest": true,
+    "fresh_slices_not_used_in_stage0": true,
+    "verified_by": "integer token-range checks + SHA-256 pins + unit tests"
+  },
+  "primary_fresh_slices": [
+    "fresh_code",
+    "fresh_fineweb_far",
+    "fresh_math",
+    "fresh_smoltalk",
+    "fresh_ultrachat",
+    "fresh_wikitext"
+  ],
+  "primary_metric": {
+    "definition": "equal-weight macro mean over the six fresh domain slices (fresh_code, fresh_fineweb_far, fresh_math, fresh_smoltalk, fresh_ultrachat, fresh_wikitext) of per-slice token-mean cross-entropy NLL: math.fsum(losses)/6",
+    "direction": "lower_is_better",
+    "name": "fresh_macro_nll",
+    "s2_s3_gate": {
+      "boundary_tolerance": 1e-12,
+      "comparison": "paired_126m_minus_63m_on_fresh_macro_nll",
+      "max_delta_nats": -0.05,
+      "pass_rule": "delta <= -0.05 + 1e-12; both runs VALID/finite"
+    },
+    "s4_gate": {
+      "boundary_tolerance": 1e-12,
+      "comparison": "final_45777_minus_mid_19317_on_fresh_macro_nll",
+      "max_delta_nats": -0.08,
+      "pass_rule": "delta <= -0.08 + 1e-12; final finite; slices/diagnostics valid; resume validation ok"
+    },
+    "slices": [
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext"
+    ],
+    "unit": "nats_per_token"
+  },
+  "protocol": {
+    "bytes_per_slice": 65664,
+    "seq": 512,
+    "tokens_per_slice": 32832,
+    "window_formula": "slice token ids = 64 consecutive non-overlapping windows of 513 tokens; for each window x=ids[:-1] (512), y=ids[1:] (512), token-mean CE matching research/eval_pretrain.py",
+    "windows": 64
+  },
+  "purpose": "Frozen scale-protocol held-out evaluation manifest. Seven fresh Stage1/Stage0 frozen 64x513 slices from the pinned JEPA new-direction slice manifest plus the standard E0 last-64-window slice of the 1GB corpus-v6 shard. Primary metric: equal-weight fresh six-domain macro NLL (fresh_macro_nll). E0 is co-primary/required report. dev_fineweb is diagnostic only (used by JEPA Stage0, never scored/tuned during scale runs beyond reporting). All slices are excluded from training via research/scale_protocol_sampler.py. No tuning on frozen eval.",
+  "schema": "atomzero.scale_protocol.eval_manifest.v1",
+  "slice_order": [
+    "dev_fineweb",
+    "fresh_code",
+    "fresh_fineweb_far",
+    "fresh_math",
+    "fresh_smoltalk",
+    "fresh_ultrachat",
+    "fresh_wikitext",
+    "e0_shard_last64"
+  ],
+  "slices": {
+    "dev_fineweb": {
+      "byte_end_inclusive": 2000065663,
+      "byte_start": 2000000000,
+      "bytes": 65664,
+      "decoded_max_id": 8183,
+      "decoded_min_id": 2,
+      "decoded_prefix": " to posterity.\nVictorian productions of Shakespeare often sought pictorial effects in \"authentic\" historical costumes and sets. The staging of the reported sea ",
+      "domain": "fineweb_edu",
+      "file": "research/scale_protocol_eval_slices/dev_fineweb.bin",
+      "name": "dev_fineweb",
+      "prefix_sha256": "f334cc368730e33b51c11e0d52d78310594d73fcc53e213744212deff808e384",
+      "role": "stage0_local_pilot_only",
+      "sha256": "5a39fcd5042f94a67c6eae7ec7041793454ae9d1c7353be63dbb8a85cf75ca18",
+      "source_block": "fineweb_edu",
+      "token_end_exclusive": 1000032832,
+      "token_start": 1000000000,
+      "verified": true
+    },
+    "e0_shard_last64": {
+      "byte_end_inclusive": 999999107,
+      "byte_start": 999933444,
+      "bytes": 65664,
+      "decoded_max_id": 8188,
+      "decoded_min_id": 2,
+      "derivation": "last 64 non-overlapping 513-token windows of the 1GB corpus-v6 shard (500,000,000 tokens): starts = arange(0, 500000000-512-1, 513)[-64:], first start 499966722, last start 499999041, end exclusive 499999554; exact research/eval_pretrain.py --windows 64 --seq 512 E0 protocol",
+      "domain": "fineweb_edu",
+      "file": "research/scale_protocol_eval_slices/e0_shard_last64.bin",
+      "name": "e0_shard_last64",
+      "role": "co_primary_e0",
+      "sha256": "a255986459bcd273d390eff78bfec4a846423127ef751f1bcf66c1f0d590c11b",
+      "source_block": "fineweb_edu",
+      "token_end_exclusive": 499999554,
+      "token_start": 499966722,
+      "verified": true
+    },
+    "fresh_code": {
+      "byte_end_inclusive": 8890871483,
+      "byte_start": 8890805820,
+      "bytes": 65664,
+      "decoded_max_id": 8189,
+      "decoded_min_id": 2,
+      "decoded_prefix": ", WITHOUT\n#    WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n#    License for the specific language governing permissions and limitat",
+      "domain": "code",
+      "file": "research/scale_protocol_eval_slices/fresh_code.bin",
+      "name": "fresh_code",
+      "prefix_sha256": "b783da81730147e2a69497eb555e7803a2677c2bc494f58a5401cfa086901414",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "8803a2fe52c6f3e392660bc61d442c0de0efd614a677ca60090a3c0719aedfdd",
+      "source_block": "code",
+      "token_end_exclusive": 4445435742,
+      "token_start": 4445402910,
+      "verified": true
+    },
+    "fresh_fineweb_far": {
+      "byte_end_inclusive": 4000065663,
+      "byte_start": 4000000000,
+      "bytes": 65664,
+      "decoded_max_id": 8187,
+      "decoded_min_id": 2,
+      "decoded_prefix": " with drought, is making it hard for one billion people to drink clean water. Modern technologies allow us to purify and desalinate water, but they are expensiv",
+      "domain": "fineweb_edu",
+      "file": "research/scale_protocol_eval_slices/fresh_fineweb_far.bin",
+      "name": "fresh_fineweb_far",
+      "prefix_sha256": "2d2be19b286b2d8862eb29d24530d198673ed27ea6e6cfc2c655472bda0bcf80",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "5a656ff5a99dd6eb03ba84ad8c5e195d0fcb1d2f37de505325e251901c9b69e5",
+      "source_block": "fineweb_edu",
+      "token_end_exclusive": 2000032832,
+      "token_start": 2000000000,
+      "verified": true
+    },
+    "fresh_math": {
+      "byte_end_inclusive": 10370874151,
+      "byte_start": 10370808488,
+      "bytes": 65664,
+      "decoded_max_id": 8183,
+      "decoded_min_id": 0,
+      "decoded_prefix": "Substituting each value of $a$ into the polynomial, we can solve for $X$.\nFor $a = -71$:\n$x^3 + 3x^2 - 71x + X = 0$\nSince we don't have any information about th",
+      "domain": "math",
+      "file": "research/scale_protocol_eval_slices/fresh_math.bin",
+      "name": "fresh_math",
+      "prefix_sha256": "9670733cee38aa547f276e3949b53076b9ef45c05087b417047754eb16737a30",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "43d59a3d2fe0bc40830f6579cacb4a0832a04a142bc68c262b67d63f074af18d",
+      "source_block": "math",
+      "token_end_exclusive": 5185437076,
+      "token_start": 5185404244,
+      "verified": true
+    },
+    "fresh_smoltalk": {
+      "byte_end_inclusive": 10969792689,
+      "byte_start": 10969727026,
+      "bytes": 65664,
+      "decoded_max_id": 8188,
+      "decoded_min_id": 0,
+      "decoded_prefix": "lay work, or unique hardware.\n\nThroughout the process, I'm always checking in with my intuition, making sure the design feels authentic and true to the client's",
+      "domain": "smoltalk",
+      "file": "research/scale_protocol_eval_slices/fresh_smoltalk.bin",
+      "name": "fresh_smoltalk",
+      "prefix_sha256": "eb2c55239f930024983edb64227a27b8f6154da1298f41c29f62816a9c86570e",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "49690613a6b98fcbfb7c73210026081d7b25ed2f4f98bffbc0dbbee75c60e398",
+      "source_block": "smoltalk",
+      "token_end_exclusive": 5484896345,
+      "token_start": 5484863513,
+      "verified": true
+    },
+    "fresh_ultrachat": {
+      "byte_end_inclusive": 11709793909,
+      "byte_start": 11709728246,
+      "bytes": 65664,
+      "decoded_max_id": 8191,
+      "decoded_min_id": 0,
+      "decoded_prefix": " during periods of high production and release it during periods of low production.\n\nFinally, there is the challenge of maintaining and monitoring solar equipme",
+      "domain": "ultrachat",
+      "file": "research/scale_protocol_eval_slices/fresh_ultrachat.bin",
+      "name": "fresh_ultrachat",
+      "prefix_sha256": "ed4a3c6f61b85a82279f46613f20960d37f8969e8a8de19eafbffd55eac6e23e",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "b397e50dfcbef1ceab5b7947a68c16d2196cbc1de82d820f1f3702ddf5502e1a",
+      "source_block": "ultrachat",
+      "token_end_exclusive": 5854896955,
+      "token_start": 5854864123,
+      "verified": true
+    },
+    "fresh_wikitext": {
+      "byte_end_inclusive": 7715375825,
+      "byte_start": 7715310162,
+      "bytes": 65664,
+      "decoded_max_id": 8191,
+      "decoded_min_id": 2,
+      "decoded_prefix": " by presenting a hierarchical view of WinFS Items . It automatically generated virtual folders based on access permissions , date and other metadata , and prese",
+      "domain": "wikitext",
+      "file": "research/scale_protocol_eval_slices/fresh_wikitext.bin",
+      "name": "fresh_wikitext",
+      "prefix_sha256": "426973a0d29d0e215c0fae85a03d28fd0d8ea8d3c7fc3f931e5245afbe3bbf61",
+      "role": "stage1_fresh_domain_suite",
+      "sha256": "56267ae42574d63f89d2e6e2d72c48f511c3d3b17ff85924e1928ee4d4099941",
+      "source_block": "wikitext",
+      "token_end_exclusive": 3857687913,
+      "token_start": 3857655081,
+      "verified": true
+    }
+  },
+  "source_manifest": {
+    "path": "research/jepa_newdirection_slices_manifest.json",
+    "sha256": "54e9f4b06161969b32c038591fc7e0ae6e43d743258e8624a7c52143ec60b963",
+    "source_branch": "research/jepa-round19-stage0-fix",
+    "source_manifest_commit": "4cba3346acfc2799cbe6ba5c3cc3e017f6ed3050",
+    "source_worktree_commit": "9fe4df6f4a5e85604041baeb084e93765c4caebf"
+  },
+  "stages": {
+    "freshness": "JEPA Stage0 used dev_fineweb only for the local pilot; the six fresh domain slices were reserved fresh for Stage1 and are scored by scale protocol without having been used for any scale tuning; E0 is the standard shard co-metric; all eight ranges are pairwise disjoint and disjoint from the JEPA Stage0 training shard [0, 500000000); E0 lies inside [0, 500000000) and is explicitly excluded from scale training via the sampler.",
+    "scale_all_slices_scored": [
+      "dev_fineweb",
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext",
+      "e0_shard_last64"
+    ],
+    "stage0_jepa_used_slices": [
+      "dev_fineweb"
+    ],
+    "stage1_fresh_before_scale": [
+      "fresh_code",
+      "fresh_fineweb_far",
+      "fresh_math",
+      "fresh_smoltalk",
+      "fresh_ultrachat",
+      "fresh_wikitext"
+    ]
+  },
+  "status": "frozen",
+  "tokenizer": {
+    "path": "data/chat_en_bpe8k.json",
+    "sha256": "158f9fc22d37f895f98042cd721dd7bd83a35fbe9f17f426da28569be1ff2339",
+    "vocab": 8192
+  }
+}
